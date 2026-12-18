@@ -374,6 +374,251 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Šaurjoslas digitālo režīmu programma radioamatieriem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Būvējums: commit %1, zars %2, %3, būvējums %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Balstīts uz WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>versija, ko IC8TEM modificējis kopš 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Tas nav oficiālais WSJT-X: ziņojiet par problēmām IC8TEM, nevis WSJT Development Team.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; ir WSJT Development Team preču zīme.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>FT8 un FT4 protokoli ar LDPC(174,91) kodu, CRC-14 un BP+OSD dekoderu: Steve Franke, K9AN, Bill Somerville, G4WJS, un Joe Taylor, K1JT (QEX, 2020. gada jūlijs/augusts).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, 2005. gada septembris/oktobris), Rīda-Solomona (63,12) kods; Franke-Taylor mīkstā lēmuma dekoders, ko izstrādājuši Steve Franke, K9AN, un K1JT (QEX, 2016. gada maijs/jūnijs), balstīts uz Phil Karn, KA9Q, Berlekamp-Massey dekoderu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) un JT9 (2012): K1JT; konvolūcijas kods K=32, r=1/2 un Phil Karn, KA9Q, Fano secīgais dekoders; WSPR dekoders (wsprd) lielākoties K9AN darbs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021, pēc 2016. gada QRA64): K1JT, G4WJS, K9AN un Nico Palermo, IV3NWV; Q-āri repeat-accumulate (QRA) kodi un to dekoders — IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 un FST4W (2020): K9AN, G4WJS un K1JT; LDPC (240,101) un (240,74) kodi un BP+OSD dekoders — K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN un K1JT (QEX, 2017. gada septembris/oktobris); LDPC (128,90) kods — K9AN, īso ziņojumu (MSK40) LDPC (32,16) kods — K9AN un K1JT, belief-propagation dekoders — K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT un K9AN; Q-ārs polārais kods (127,50) un tā dekoders — Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (savu Mēness atbalsu mērīšana): K1JT (QEX, 2016. gada septembris/oktobris); paplašināts WSJT-X 2.6, autori KA1GT, DL3WDG un K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteoru izkliede: FSK441 (2001), JT6M (2003), JTMS un ISCAT (2010), autors K1JT (WSJT), bez FEC; FSK315 (2015), FSK441 ar 315 bodiem 10 m diapazonam, autors ND0B; MSKMS: pirmā MSK144 versija (K9AN un K1JT LDPC (128,80) kods) ar meteoru izkliedes atskaitēm dB, no MSHV. Šo režīmu dekoderus C++ pārrakstījis Hrisimir Hristov, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (bākas): Bo Hansen, OZ2M (Next Generation Beacons), sinhronizācijas vektors — Klaus, DJ5HG; JT4 konvolūcijas kods ar KA9Q Fano dekoderu; dekoderu C++ pārrakstījis LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), ar FT8/FT4 LDPC(174,91) kodu; dekoderu C++ pārrakstījis LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Kods un idejas no citām programmām, ar to autoriem un licencēm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA un JTDX komanda, GPLv3: daudzpavedienu FT8 dekoders (ft8var), krāsas, filtri un automātiskās secības noteikumi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Saskarnes tulkojumi (fr, pt, pt-BR, sv, tr, et, hr, lv un daļa pārējo) no JTDX 2.2.160-rc9 tulkotājiem, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (mape mshv/): meteoru izkliedes režīmi JTMS, FSK441, FSK315, ISCAT, JT6M, MS displejs, trokšņu slāpētājs, FT8/FT4 dekoders SDR kanāliem, Multi Answer ideja un ierobežojumi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, un Salvatore Raccampo, 9H1SR, GPLv3: superldpc (papildu LDPC gājiens, ko uzrakstījis IU8LMC, arī SSE2 versijā; atsevišķs AVX2 bloks, NEON versija un labojums procesoriem bez AVX2 — 9H1SR) un vēlās FT8/FT4 fāzes jt9 programma (commit 94c6f44, darbojas atsevišķi mapē decodium, Qt6, Windows 10 vai jaunāka).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
+        <translation>Pielāgošana NBMODES (AVX2/SSE2 izvēle, daudzpavedienu dekodera pieslēgums, AP pārbaude, minimāls būvējuma ielāps): IC8TEM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
+        <translation>LDPC tabulas pārbaudītas pret Karlis Goba, YL3JG, ft8_lib (MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: FT8/FT4 dreifa atgūšanas algoritms un DSP rutīnas; paldies IZ6NNH arī par dalīšanos idejās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE un līdzautori, GPLv3: W&amp;amp;P+ Hunt idejas (Pounce, prioritāšu rinda, Auto CQ, Auto Answer, Auto Call Next), pārrakstītas NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Portējumi, autors Manoj Kumar R, VU2CPL (mshv-macos-port un jtdx-vu, GPLv3): pamatfunkcijas un idejas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protokols.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Icom tīkla protokols, kā to dokumentējuši wfview (W6EL, M0VSE un līdzautori, GPLv3) un kappanhang (HA2NON, MIT); kods nav kopēts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>MSK144 trokšņu rīki (MSHV-IC8TEM): lineārās prognozes slāpētājs, portēts no Michael Wild, DL2FW, UHSDR programmaparatūras alt_noise_blanking() (GPLv3); impulsu slāpētājs pēc WDSP NB2 parauga (Warren Pratt, NR0V, GPLv2 vai jaunāka).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Signāla filtri (rinda Signāls), kods rakstīts NBMODES: NB2 seko WDSP NB2 trokšņu slāpētājam (Warren Pratt, NR0V, GPLv2 vai jaunāka), ar "ar un bez" otro gājienu no MSHV-IC8TEM (IC8TEM, uz LZ2HV MSHV bāzes) un izvēles lineārās prognozes labošanu kā UHSDR slāpētājā (Michael Wild, DL2FW, GPLv3); ZAP seko vecā WSJT ZAP (Joe Taylor, K1JT, un WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Idejas no JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3), pārrakstītas C++ bez koda kopēšanas: SDR dekodējumu pauze Tx laikā, ppm korekcija, slāpētāja slieksnis, platjoslas krāsas un brīdinājumi, DX klastera/UDP izejas, I/Q izeja QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Idejas, pārrakstītas bez koda kopēšanas: SDR trokšņu slāpētājs Linrad garā (Leif Asbrink, SM5BSZ); vāju FSK441 pingu summēšana no FSK441-PLUS (GW4WND, MIT); Club Log sūtīšanas noteikumi no Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Bibliotēkas, dati un servisi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 vai jaunāka; FFTW &amp;mdash; M. Frigo un S. G. Johnson, GPLv2 vai jaunāka; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (attēli CC BY 4.0); Inter fonti &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt tulkojumi (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q un ExtIO (tāda pati arhitektūra kā programmai: 64 bitu ar 64 bitu versiju, 32 bitu ar 32 bitu versiju), ko vada NBMODES-IC8TEM; pārējie SDR caur SDRangel (F4EXB, GPLv3) — atsevišķa programma, nav iekļauta. SDRplay API, FTDI D3XX draiveris un ExtIO DLL nav iekļauti: tos instalē no to ražotājiem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Dati: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT un state_data.bin &amp;mdash; JTDX; lokatori &amp;mdash; G7VRD; LoTW lietotāji &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Tiešsaistes servisi (izmantoti, nav iekļauti): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X klasteris un citi DX klasteri, ON4KST tērzēšana, LoTW (ARRL), eQSL, lidmašīnu dati no airplanes.live un OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>IC8TEM darbs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Viss pārējais ir IC8TEM darbs (kods rakstīts ar Claude, Anthropic, palīdzību): tostarp Multi Answer ar vienlaicīgiem slotiem, vēlā fāze, W&amp;amp;P+ Hunt, skati un izkārtojumi, filtri, TCI, tēmas, SDR uztveršana, FT8 Aktivitāte, automātiskais Hound, izsaukuma uzlikšana. Pirmkodā IC8TEM daļas ir atzīmētas ar NBMODES-IC8TEM vai IC8TEM; saraksts pa failiem ir docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Paldies beta testētājiem</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Īpašs paldies:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Testētāji:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Idejas QO-100 (Rx frekvence žurnālā, Tx frekvence logā Žurnālā QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ Hunt: idejas arī no</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer ar vienlaicīgiem laika slotiem: tā pati ideja kā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus žurnālus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM un WSJT-X tiek izplatīti saskaņā ar</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License 3. versija (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -938,6 +1183,10 @@
     <message>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation>Izsaukuma signāli, kuru pēdējā augšupielāde LoTW ir vecāka par šo datumu, netiek skaitīti kā LoTW lietotāji (dienu lauks tiek ignorēts)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>vietējais CAT</translation>
     </message>
 </context>
 <context>
@@ -2457,6 +2706,178 @@ Piemērot tos?</translation>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
         <translation>FT8/FT4/FT2 automātiskā secība: pēc tik daudziem viena un tā paša ziņojuma raidījumiem bez atbildes pārtrauc raidīšanu vai atgriežas pie CQ, ja atzīmēts “pēc tam CQ” (0 = nekad; watchdog joprojām darbojas). Tikai ar ieslēgtu Auto Seq; ne ar Multi Answer un īpašajām aktivitātēm (Fox/Hound, sacensības).</translation>
     </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Radio izslēgšana aizverot nav iespējota.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT nav pievienots.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES raida vai Tx ir iespējots: vispirms apturiet Tx.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES koplieto radio ar citām programmām (Rigctl vai TCI serveris).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Šo radio vai CAT savienojumu nevar izslēgt no NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Izslēgt radio, kad NBMODES aizveras?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Kad apstiprināsiet iziešanu no NBMODES, tas izslēgs radio caur CAT.
+
+Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES koplieto radio (Rigctl vai TCI serveris). Neizmantojiet to, ja citas programmas sasniedz radio caur virtuālu COM portu vai tīkla tiltu (ser2net). Dažus radio nevar atkal ieslēgt caur CAT: pārbaudiet savējo, pirms uz to paļaujaties.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Ēterā vēl nepārbaudīti režīmi</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Ar NBMODES ēterā vēl nav pārbaudīts: pēc noklusējuma izslēgts. Atzīmēts = režīmu var izvēlēties (eksperimentāls). Atsauksmes uz ic8tem@gmail.com ir laipni gaidītas.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Iespējot Q65 (eksperimentāls)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Iespējot JT65 (eksperimentāls)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Lietot DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Dzinējs: %1</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Otrais FSK441 dekoders (N), pēc izvēles</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Apturēt Tx, ja SWR paliek virs</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Vajag «Nolasīt un rādīt PWR un SWR» (Hamlib) vai TCI radio. Raidīšanas laikā, ja SWR norādītās sekundes paliek virs sliekšņa, NBMODES aptur Tx, parāda brīdinājumu un ieraksta iemeslu detalizētajā žurnālā. Izslēgts diapazonos ar transverteru. Pēc noklusējuma izslēgts.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>SWR slieksnis (tā pati vērtība kā Rīki › Tx jauda un SWR › Apturēt Tx virs SWR)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 nolasījumi</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Cik ilgi SWR jāpaliek virs sliekšņa (0 = divi augsti nolasījumi pēc kārtas, kā iepriekš)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>ilgums</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>SDR noklusējums</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>TCI Tx audio buferēšanas laiks, ko sūta SDR programmai (tx_stream_audio_buffering). 0 = nesūtīt, SDR programma patur savu vērtību. Neizmantojiet to Rx aizkaves labošanai: jūsu Tx signāla DT kļūtu nepareizs.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Tx audio buferis:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>FT8/FT4/FT2 automātiskā secība: pārtraukt raidīšanu (Iespējot Tx izslēgts, DX izsaukums paliek), ja izsauktā stacija vispār nav dekodēta, pat ne uz citām stacijām, tik daudzus uztveršanas periodus pēc kārtas (0 = nekad). Atšķiras no "Atkārtojumi bez atbildes": šis pamana DX, kas izgaisis vai beidzis darbu (QRT).</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Apturēt Tx, ja DX nav dekodēts:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>tad gaidīt DX un izsaukt atkal, kad tas dekodēts</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Atzīmēts: ja DX nav dekodēts iepriekš norādītos periodus, Tx apstājas kā parasti, un NBMODES tad gaida šo DX (kā labais klikšķis uz Iespējot Tx, oranžs rāmis): tiklīdz tas atkal dekodēts, to atkal izsauc līdz Tx sarga laikam, tad NBMODES atkal gaida, ne vairāk kā 3 reizes. Ierakstīts QSO, Apturēt Tx, labais klikšķis uz Iespējot Tx, citas stacijas izsaukšana vai CQ beidz gaidīšanu. Nav atzīmēts (noklusējums): Tx vienkārši apstājas.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Atļaut Tx tajā pašā frekvencē, kur DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: ja izsaucat DX viņa paša frekvencē un viņš atbild citai stacijai, Tx netiek apturēts (noklusējums). Ja nav atzīmēts: Tx apstājas, kā WSJT-X un JTDX, lai nenosegtu šo QSO. Fox/Hound, sacensībās, Hunt un Multi Answer apturēšana saglabājas.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pauze, kamēr DX strādā ar citu staciju</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Kamēr izsaucat DX (Tx1/Tx2) un viņš strādā ar citu staciju, NBMODES neraida (Iespējot Tx paliek ieslēgts) un turpina pats, kad šis QSO beidzas (RR73/73/CQ), vai pēc 4 periodiem, kad tas nav dzirdēts.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Virzīts CQ tikai, ja man</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Automātiskās atbildes uz CQ (Wait and Pounce, CQ: First/Max Dist...) izlaiž virzītus CQ, kas nav domāti jums: cits kontinents (CQ NA no Eiropas), CQ DX no jūsu paša kontinenta, CQ ar frekvenci (CQ 145). Dubultklikšķis vienmēr ir brīvs.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Dažādi</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Audio ar 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lūgt SDR programmai TCI audio ar 12000 Hz, nevis 48000 Hz: četrreiz mazāk datu un nav vajadzīgs diskretizācijas samazināšanas filtrs, noderīgi lēnos datoros. Ja SDR programma to nepieņem, NBMODES turpina strādāt ar 48000 Hz. Stājas spēkā nākamajā TCI audio startā.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Radio jau tiek izmantots</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Cits NBMODES vada šo radio: no šīs kopijas, kas tikai uztver audio, CAT tests nav iespējams. Lai vadītu radio no šejienes, aizveriet otru NBMODES un restartējiet šo vai izvēlieties citu radio vai portu.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2938,6 +3359,16 @@ Kļūda: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stacijas, kas mani izsauc, redzamas arī tad, kad saraksts ritinās: klikšķis — parādīt rindu, dubultklikšķis — atbildēt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Apšaubāms dekodējums: viltus dekodējumu pārbaude (N2) uzskata, ka šī rinda, visticamāk, ir viltus (signāls, laika nobīde, izsaukuma signāls, valsts vai lokators nesaskan). Tā ir tikai atzīmēta, nekad netiek noņemta: pārbaudiet to pirms atbildes. Ja stacija tiek dzirdēta atkal, pārbaude iemācās, ka tā bija īsta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Aizdomīga rinda: meteoru izkliedes teksta režīmos (bez kļūdu pārbaudes) rinda ar mazāk nekā diviem izsaukuma signāliem bieži ir troksnis. Tā ir tikai atzīmēta, nekad netiek noņemta: pārbaudiet to pirms atbildes.</translation>
     </message>
 </context>
 <context>
@@ -4669,6 +5100,11 @@ Kļūda: %2 - %3</translation>
         <source>getting a configuration item</source>
         <translation>konfigurācijas vienuma nolasīšana</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Radio portu aizņem cita programma vai neaizvērta NBMODES kopija: atvienojiet radio USB kabeli uz dažām sekundēm (vai restartējiet Windows).</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -6103,6 +6539,16 @@ Kļūda: %2 - %3</translation>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Kļūda: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>Tx frekvence</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frekvence, kurā raidījāt (MHz): žurnāla lauks FREQ. Satelītiem tā ir augšupsaite (uplink). Tikai lasāms.</translation>
     </message>
 </context>
 <context>
@@ -17474,6 +17920,2668 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertējošs transponders: augšupsaite jāraida LSB (Iestatījumi › Radio › Režīms uz „Nav” un radio TX VFO uz LSB/LSB-D), citādi FT8 toņi pienāk apgriezti.</translation>
     </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Gatavo izsaukuma signālu sarakstu…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet klasteris…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / komandas…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Lidmašīnu dati (apmaiņa ar servisiem)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>VHF e Superiori avots (.feed fails)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Radio barošana</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Ieslēgt radio</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>No jauna pievieno CAT un lūdz radio ieslēgties (Hamlib, vietējais Kenwood/Yaesu CAT, TCI). Daudzi radio izslēgti zaudē USB portu: tad tas nevar darboties.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Izslēgt radio…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Izslēdz radio caur CAT un aizver CAT. Nekad raidīšanas laikā vai ar iespējotu Tx, nekad, kamēr NBMODES koplieto radio. Hamlib un vietējais CAT seriālajā vai USB portā.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Šis CAT savienojums nevar ieslēgt radio no NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Ieslēdz radio: CAT pievienojas no jauna…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Izslēgt radio tagad?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT tiks aizvērts. Lai atkal lietotu radio: Rīki › Radio barošana › Ieslēgt radio, vai ieslēdziet to ar roku un nospiediet OK Iestatījumos vai frekvences pogu.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Izslēgšanas komanda nosūtīta radio, CAT aizvērts</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Radio jau ir pievienots, raida vai tiek koplietots ar citām programmām.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>CAT nevarēja atvērt no jauna</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Radio netika izslēgts</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: ar NBMODES ēterā vēl nav pārbaudīts, tāpēc pagaidām izslēgts. Noklikšķiniet, lai lasītu vairāk un tomēr to iespējotu (eksperimentāls).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 ēterā vēl nav pārbaudīts un ir izslēgts: varat to iespējot izvēlnē Režīms vai Iestatījumi &gt; Vispārīgi</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME skats izslēgts: Q65 un JT65 ēterā vēl nav pārbaudīti un ir izslēgti. Varat tos iespējot izvēlnē Režīms vai Iestatījumi &gt; Vispārīgi.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 ēterā vēl nav pārbaudīts</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; ar NBMODES ēterā vēl nav pārbaudīts, tāpēc pagaidām paliek izslēgts.&lt;/p&gt;&lt;p&gt;Lūdzu, esiet pacietīgi: tas tiks iespējots, tiklīdz būs pārbaudīts ēterā. Ja vēlaties palīdzēt, izmēģiniet to un sūtiet savas atsauksmes (kas darbojas, kas ne, detalizēto žurnālu) uz &lt;a href="mailto:ic8tem@gmail.com"&gt;ic8tem@gmail.com&lt;/a&gt; un atbalstiet projektu &lt;a href="https://ko-fi.com/ic8tem"&gt;Ko-fi&lt;/a&gt;. Paldies!&lt;/p&gt;&lt;p&gt;Varat to tomēr iespējot kā eksperimentālu režīmu. Tas paliek iespējots; varat to atkal izslēgt Iestatījumi &amp;gt; Vispārīgi.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Tomēr iespējot (eksperimentāls)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 atkal izslēgts (Iestatījumi &gt; Vispārīgi): pārslēgts uz FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 ēterā vēl nav pārbaudīts un ir izslēgts: startēts režīmā %2. Varat to iespējot izvēlnē Režīms vai Iestatījumi &gt; Vispārīgi.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY uz %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Skeds beidzās pēc %1 min: Tx atspējots</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Skeds: Tx periods paliek %1 līdz skeda beigām (poga Sked MS displejā)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>garš</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>īss</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS makro (kā MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Makro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>MS režīmu makro, kā MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Dekodēt pēc EME aiztures): Tx4 paliek RRR, EME netiek izmantots RR73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR un Tx līdz 73 saņemšanai ir ieslēgti. "Atspējot Tx pēc 73 nosūtīšanas" ir ieslēgts: EME 73 var būt jānosūta vairāk nekā vienreiz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Atpakaļ uz CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Atpakaļ uz CQ frekvenci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, Tx %3 Hz / Rx %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Atpakaļ uz frekvenci, kurā saucāt CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ frekvence: %1. Ne raidīšanas, skaņošanas laikā vai ar ieslēgtu Iespējot Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ frekvence: %1. Saucāt CQ citā diapazonā: vispirms mainiet diapazonu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ frekvence: %1. Saucāt CQ citā režīmā: vispirms mainiet režīmu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Jau esat CQ frekvencē: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Atpakaļ uz frekvenci, kurā saucāt CQ. Tā tiek atcerēta, kad tiek noraidīts CQ: vēl nav neviena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Atpakaļ uz CQ frekvenci %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Slēpt daļēji noraidītos ziņojumus</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Valsts prefikss blakus nosaukumam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Rādīt kartītes Statuss, Rindas un saraksti un Uztveršanas opcijas atsevišķā logā, ko varat pārvietot jebkur (arī kompaktajā, MSHV un JTDX skatā)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: ar 100 Hz dekodē ātrāk</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: izmantojiet 0, ja vien signāls nedreifē (izkliede no lidmašīnām)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>zīmē CPU: ar GPU atmiņa nepārtraukti auga (līdz programmas aizvēršanai)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Ar GPU ūdenskritums aizņēma arvien vairāk atmiņas (par %1 MB vairāk): tagad zīmē CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Nav frekvences %1 diapazonam režīmā %2: pievienojiet to Fails › Iestatījumi › Frekvences.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Radio nav apstiprinājis %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Radio nepārgāja uz %1 MHz (%2): tas joprojām ir %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN un SUB nevar būt vienā diapazonā. Ja %2 ir SUB uztvērējā, samainiet MAIN/SUB radio (vai pārvietojiet SUB uz citu diapazonu) un noklikšķiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm vajag izvēles 23 cm bloku; arī MAIN un SUB nevar būt vienā diapazonā (samainiet MAIN/SUB radio un noklikšķiniet vēlreiz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Pārbaudiet, vai radio ir šis diapazons un vai tas to pieņem caur CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nav sākts: Tx skala %1 MHz ir %2 kHz attālumā no Rx skalas %3 MHz (robeža %4 kHz). Tx frekvence nosūtīta vēlreiz; pārbaudiet Split darbību (Iestatījumi › Radio) un VFO B radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nav sākts: Tx skala %1 MHz ir %2 kHz attālumā no Rx skalas %3 MHz (robeža %4 kHz). Pārbaudiet Split darbību (Iestatījumi › Radio) un VFO B radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spots %1 nav pieņemts: Skaņot ir ieslēgts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spots %1: Iespējot Tx izslēgts pirms QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spots %1: Iespējot Tx izslēgts; ēterā esošais ziņojums pabeidz savu periodu, tad QSY</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Audio zaudēts: perioda pēdējās %1 s pienāca novēloti un netika dekodētas. Iemesli: dators pārāk noslogots, skaņas karte vai USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Radio neatbild: vai tas ir ieslēgts? Vai kabelis un ports ir pareizi? Vai cita programma (Ham Radio Deluxe, Log4OM, N1MM...) izmanto radio portu?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Pēc pirmās minūtes mēģina ik pēc 30 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Uztveršanas audio nāk no radio TCI audio (Iestatījumi › Audio, «TCI audio RX»), tāpēc «Uztvert no SDR» nedarbojas. Lai dekodētu SDR I/Q, izvēlieties «Iespējot dubulto klausīšanos», atveriet Rīki › HF platjoslas klausīšanās (SDR) vai noņemiet atzīmi «TCI audio RX».</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Std ziņ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Pārbauda %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Versija %1 lejupielādēta un pārbaudīta: gaida jūsu apstiprinājumu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Versija %1 lejupielādēta un pārbaudīta: lai to instalētu, ieslēdziet automātiskos atjauninājumus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Versija %1 gatava: nākamajā startā jautāsim vēlreiz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>NBMODES atjauninājums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 ir lejupielādēts un pārbaudīts (SHA-256).
+
+Instalēt tagad? NBMODES restartēsies ar to pašu radio, tiklīdz neraidāt un Iespējot Tx ir izslēgts 2 minūtes.
+
+Vēlāk: nākamajā startā jautāsim vēlreiz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Instalēt tagad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>adrese nav atļauta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>pakotnes vietā pienāca tīmekļa lapa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>izmērs atšķiras no GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>nepietiek atmiņas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Versija %1 nav sagatavota: %2 (mēģinās vēlāk)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Diskā %1 nepietiek vietas drošam atjauninājumam: brīvi %2 MB, vajag %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>nevar nolasīt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>fails ir pārāk liels</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>pārāk daudz pāradresāciju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>nepilnīga lejupielāde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>60 s nav datu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>pārtraukts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Cits NBMODES logs gatavo versiju %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>Versijas %1 sagatavotie faili ir nepilnīgi: lejupielādē no jauna</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Pārbaudīt, lejupielādēt un verificēt pašam, tad jautāt pirms instalēšanas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES skatās tikai oficiālos laidienus GitHub, startējot, ne biežāk kā reizi dienā, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Izstrādes versija: NBMODES skatās tikai izstrādes laidienus GitHub (ar atzīmi -dev), startējot, ne biežāk kā reizi dienā, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR caur tīklu, tikai uztveršana; adrese laukā Fails vai DLL, piem. 192.168.1.20:5555 rate=48000 gain=10, tukšs = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (HF uztvērējs caur tīklu, 0-30 MHz, tikai uztveršana, seko radio; adrese laukā Fails vai DLL, piem. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>Ar KiwiSDR korekcija netiek izmantota: uztvērējs uztur pareizu pulksteni ar GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR audio (USB, ko demodulē uztvērējs, vismazākā tīkla slodze, 0-30 MHz, tikai uztveršana, seko radio; adrese laukā Fails vai DLL, piem. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Skalas frekvence — grieziet šeit peles ritenīti, lai to mainītu: virs cipara tas maina šo ciparu, citur ±1 kHz. Noklikšķiniet uz cipara augšējās puses, lai to palielinātu par vienu, uz apakšējās — lai samazinātu (labais klikšķis palielina). Noklikšķiniet blakus cipariem, lai ierakstītu frekvenci.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Skalas frekvence</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Frekvence MHz (piem. 14.074 vai 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Frekvence nav saprasta: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>opcija «Dubultklikšķis uz izsaukuma iespējo Tx» ir izslēgta (Iestatījumi › Vispārīgi)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>šim ziņojumam nav paredzēts</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>Skaņot ir ieslēgts</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>radio režīms vēl nav gatavs</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>atteikts (diapazona robežas vai radio)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Dubultklikšķis uz %1: Iespējot Tx nav ieslēgts, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Brīvais split: augšupsaite %1 MHz ir ārpus transpondera. Pārvietojiet Tx audio frekvenci vai Rx skalu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · brīvais split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Brīvais split: iestatiet Iestatījumi › Radio › Iekārta uz “Nav” ar PTT DTR vai RTS radio COM portā (vai VOX), citādi raidīšana tiek atteikta (ar CAT programma izslēgtu radio split un raidītu Rx frekvencē).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Brīvais split: iestatiet Iestatījumi › Radio › Split darbība uz “Nav”, citādi raidīšana tiek atteikta (programma joprojām pārvietotu Tx frekvenci).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (radio skala = Tx skala mīnus augšupkonvertora oscilators)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>Arī FT4 un Q65 (ne ar Q65 vidējošanu vai manuālu atkārtošanu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Uztveršanas opcijas</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · jutīgais dzinējs apturēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Jutīgais dzinējs (eksperimentāls)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 priekšapstrāde (eksperimentāla)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 daudzpavedienu · JTDX 2.2.160-rc9 bāze un nesēja noņemšana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 papildus (eksperimentāls)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 daudzpavedienu · papildu rindas, dekodējot failus; ēterā vēlā fāze jau izmanto b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT8 daudzpavedienu/FT4 · atkārtoti mēģina to, ko citi palaida garām, rindas ar «?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Atiestatīt to, ko neironu tīkli ir iemācījušies…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Tīkli (N1 meteoru pingi, N2 apšaubāmi FT8/FT4 dekodējumi, N6 platjoslas klausīšanās kanāli, C15 mainīti lokatori, MS a priori) mācās no šīs stacijas, kamēr strādājat. Tas dzēš to, ko tie iemācījušies, un sāk no jauna ar iebūvētajiem svariem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Neironu tīkli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Dzēst to, ko neironu tīkli iemācījušies šajā stacijā, un sākt no jauna ar iebūvētajiem svariem?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP atbilde: izsaukums izvēlēts, Tx paliek izslēgts (apturēts augsta SWR dēļ), nospiediet Iespējot Tx, lai turpinātu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>SDR avota kļūda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Pārbaudiet Fails › SDR uztveršanas avots. Skaņas karte nav iesaistīta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q plūsma, atjaunināta ik pēc 2 s. Zaļš: paraugi pienāk pareizā ātrumā, no pareizā centra. Dzeltens: startē, gaida centru (dds) no servera, vai neregulāra plūsma. Sarkans: SDR netiek uztverts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>nav atvērts: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>uztveršanas audio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>dubultā klausīšanās</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>otrais kanāls %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>platjoslas klausīšanās vai I/Q izeja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, centrs %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(loga centrs, gaida dds no servera)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>nav savienots, pievienojas no jauna pats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>savienots, bet nav I/Q paraugu, restartē plūsmu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>serveris sūta uztvērēju %1, nevis izvēlēto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>visi paraugi ir nulle (vai SDR uztvērējs ir ieslēgts?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>apturēts pēc vairākiem mēģinājumiem: atveriet atkal Fails › SDR uztveršanas avots</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>startē…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>I/Q paraugi nepienāk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>pienāk %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(neregulāra plūsma)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>raida: plūsma netiek pārbaudīta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>dubultā klausīšanās apturēta: otrais kanāls tiek dekodēts tikai MSK144, FT8 un FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · tikai S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · tikai S %2 · tikai R %3 (%4, kopš %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dubultā klausīšanās (S = SDR, R = radio): rindas, ko dzirdēja abi (S+R), tikai SDR (atzīmētas « S») un tikai radio, 15 minūšu blokos (00, 15, 30, 45), saskaitītas perioda beigās. Detalizētajā žurnālā ir viena rinda katram periodam un kopsavilkums ik pēc 15 minūtēm.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · tikai S %2 · tikai R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Iepriekšējās 15 minūtes (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Kopš programmas starta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Attālais uztvērējs: rindas, ko dzirdēja tikai SDR, neizraisa automātiskas atbildes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Atzīmēt radio rindas ar «S+R» (ar «S +n dB», ja SDR dzirdēja labāk) un «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Saglabāt katra perioda SDR audio blakus radio WAV (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Abu uztvērēju vēlākai salīdzināšanai. Tikai ar Fails › Saglabāt › Saglabāt visu, tāpat kā radio WAV. Apmēram 360 kB ik pēc 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP atbilde atteikta: rindu dzirdēja tikai attālais SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO ar %1 ierakstīts žurnālā (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>skaņas kartes ieeja pārslogota: samaziniet radio vai Windows ierakstīšanas līmeni, nevis Vol RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Uztveršanas skaļums: palielina vai samazina audio pēc skaņas kartes. Ja skaņas kartes ieeja ir pārslogota, samaziniet radio vai Windows ierakstīšanas līmeni: Vol RX to nevar novērst</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP brīvais teksts atteikts: staciju dzirdēja tikai attālais SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP DX izsaukums atteikts: staciju dzirdēja tikai attālais SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS displejs, otrais kanāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Atkal atver SDR otrā kanāla meteoru izkliedes displeju (Fails › SDR uztveršanas avots)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>Ar dubulto klausīšanos tajā pašā frekvencē SDR rindas nonāk Joslas aktivitātē, atzīmētas ar « S»: otra MS displeja nav.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Otrais kanāls ir izslēgts: ieslēdziet to Fails › SDR uztveršanas avots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Dubultā klausīšanās: rindas, ko dzirdēja tikai SDR, Joslas aktivitātē ir atzīmētas ar « S»; rindas, ko dzirdēja gan radio, gan SDR (S+R), patur radio rindu un tiek tikai saskaitītas šeit (kopš programmas starta).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>ExtIO DLL, tāda pati arhitektūra kā programmai (64 bitu ar 64 bitu versiju, 32 bitu ar 32 bitu versiju)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Paslēpt izsaukuma signālu, lokatoru un valstu rindas virs Rx frekvences, lai dekodējumiem būtu vairāk vietas. Filtri turpina darboties; noņemiet atzīmi, lai tās atkal rediģētu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Saraksti: Q65 Pile-up (izvēlne Dekodēšana), Multi Answer (☰ › Automatizācija) · Hound rinda, kad esat Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokols:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Rotatora adrese (host:port), tukša — rotators izslēgts:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stacija (rotators, jauda, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Viens logs rotatoram un no radio nolasītajai jaudai, SWR un ALC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Automātiskā augšupielāde uz %1 apturēta: %2.
+
+QSO paliek rindā un tiek nosūtīti, kad mainās akreditācijas dati (izslēdziet un ieslēdziet augšupielādes opciju, lai tos ievadītu), vai nākamajā startā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Žurnāla augšupielāde %1 apturēta: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Žurnāla augšupielāde</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Teksts ar FreeType (mazāk CPU, pēc restarta)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Ieslēgts: tekstu zīmē FreeType, daudz mazāk CPU vecos datoros (burti nedaudz gaišāki un platāki). Izslēgts: Windows GDI kā agrāk. Stājas spēkā nākamajā programmas startā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Teksta zīmēšanas maiņa stājas spēkā nākamajā programmas startā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Izslēgts. Ieslēgts tas pēc kārtas atbild ikvienam, kas jūs izsauc pēc jūsu CQ. Opcijas: ☰ › Automatizācija › Multi Answer opcijas….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Viena komandu rinda augšējās joslas un pogu vietā, Joslas aktivitāte pilnā augstumā un šaura labā kolonna: divi NBMODES blakus vienā ekrānā</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Automatizācija</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Izvēlne</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX skats, divas kolonnas</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Izkārtojums kā JTDX: Joslas aktivitāte un Rx frekvence blakus pilnā platumā, komandas joslā zemāk. Ja logs ir pārāk mazs, tiek izmantots parastais JTDX skats</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Izcelt dekodējumus ar šiem izsaukuma signāliem (slīpraksta lielie burti, ar pogu Krāsa izvēlētajā krāsā). Atdaliet ar komatiem vai atstarpēm; * = jebkādas rakstzīmes, piem. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Izcelt dekodējumus ar šiem lokatoriem ziņojumā (slīpraksta lielie burti, ar pogu Krāsa izvēlētajā krāsā), piem. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Izcelt dekodējumus no šīm valstīm (slīpraksta lielie burti, ar pogu Krāsa izvēlētajā krāsā). Nosaukumi kā DXCC sarakstā vai prefiksi, atdalīti ar komatiem, piem. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Paslēpt izsaukuma signālu, lokatoru un valstu rindas virs Rx frekvences, lai dekodējumiem būtu vairāk vietas. Izcelšana turpina darboties; noņemiet atzīmi, lai tās atkal rediģētu</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Krāsa</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Ar izsaukuma signālu, lokatoru un valstu rindām izcelto dekodējumu krāsa</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Izcelto dekodējumu krāsa</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Izcelt izsaukuma signālus, lokatorus, valstis…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: attēlošanas filtri vairs neko neslēpj. Ieslēdzot to, tiek izslēgti Filtri un CQ/73; ieslēdzot kādu no tiem, Bypass izslēdzas.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Noņemt korekciju</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Korekcija notiek maziem soļiem, pa vienam katrā periodā, līdz %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Pulksteņa korekcija noņemta</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES izmanto datora laiku tādu, kāds tas ir. Automātiskā korekcija ir izslēgta: ieslēdziet to atkal zemāk vai ar labo klikšķi uz NTP nobīdes.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES izmanto datora laiku tādu, kāds tas ir.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Pulksteņa korekcija %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Tā sākas nākamā perioda sākumā (nekad raidīšanas laikā).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Pulksteņa korekcija tiks noņemta nākamā perioda sākumā</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Automātiskā korekcija ir izslēgta: ieslēdziet to atkal zemāk vai ar labo klikšķi uz NTP nobīdes.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Datora pulkstenis steidzas %1 s: NBMODES koriģē 3 s, cik vien var</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Datora pulkstenis atpaliek %1 s: NBMODES koriģē 3 s, cik vien var</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES koriģē ne vairāk kā ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Salabojiet Windows laiku: Iestatījumi › Laiks un valoda › Sinhronizēt tūlīt (Windows 7: Datums un laiks › Interneta laiks › Atjaunināt tūlīt).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Datora pulkstenis steidzas %1 s: koriģēts %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Datora pulkstenis atpaliek %1 s: koriģēts %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Aizvērt: parādīsies atkal tikai tad, ja mērījums mainīsies</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Piemērot korekciju automātiski: no NTP, ja serveris atbild, citādi no FT8/FT4 dekodējumu vidējā DT</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Izmērīts ar NTP serveri %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Izmērīts ar FT8/FT4 dekodējumu vidējo DT (NTP serveris saka, ka datora pulkstenis ir pareizs).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Neviens NTP serveris neatbild: izmērīts ar FT8/FT4 dekodējumu vidējo DT.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP serveris saka, ka datora pulkstenis ir pareizs: aizkave, visticamāk, ir audio (skaņas kartē vai radio). Korekcija pēc dekodējumiem pārbīda arī jūsu raidījumus.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 un FT4 vajag pulksteni ±0,5 s robežās.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>No šī brīža NBMODES izmanto datora laiku %1 s uztveršanai, raidīšanai un dekodējumu laika zīmogiem; Windows pulkstenis netiek mainīts.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Noņemt korekciju (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP serveris...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Šī datora UTC laiks un tā nobīde no NTP servera (labais klikšķis: pulksteņa korekcija un serveris)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Korekcija pārbīda tikai NBMODES periodus (uztveršana, raidīšana, dekodējumu UTC laiks); Windows pulkstenis netiek mainīts. Vēl labāk: uzturiet Windows sinhronizētu (piem., Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Izslēgts. Ieslēdziet to šeit vai no ☰ › Automatizācija › Multi Answer: tad šī kartīte rāda raidīšanas slotus un jūs izsaucošo rindu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Šīs izvēles attiecas uz atbildēm uz &lt;b&gt;jūsu&lt;/b&gt; CQ. Lai izsauktu vienu staciju, tiklīdz tā dekodēta (arī bez uzraudzības): ierakstiet tās izsaukumu laukā &lt;b&gt;DX Call&lt;/b&gt; un &lt;b&gt;ar labo pogu noklikšķiniet uz Iespējot Tx&lt;/b&gt;. Lai turpinātu gaidīt DX, kad tas nav dekodēts: Iestatījumi › Vispārīgi, «tad gaidīt DX un izsaukt atkal, kad tas dekodēts».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Izvēlieties to ☰ › Automatizācija › Atbilde uz CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 nav dekodēts: Tx izslēgts, gaida %1 (Tx atsāksies, tiklīdz tas dekodēts)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Nav QSO ar %1 pēc %2 izsaukumiem: vairs negaida</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Maina diapazonu ik pēc N periodiem, pēc nakts, dienas un krēslas joslas jūsu lokatorā. Kamēr ieslēgts, raidīšana paliek bloķēta.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Diapazonu rotācijas klausīšanās</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Iestatiet savu lokatoru Iestatījumi › Vispārīgi: tas vajadzīgs saullēktam un saulrietam.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Diapazonu rotācijas klausīšanās ieslēgta: raidīšana bloķēta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Diapazonu rotācijas klausīšanās izslēgta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx): raidīšana bloķēta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Diapazonu rotācijas klausīšanās: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nav apstiprināts LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO nosūtīts, %1 vēl rindā</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: augšupielāde neizdevās, %1 QSO rindā — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>bloķēts: diapazonu rotācijas klausīšanās (tikai Rx)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Q65 sākotnējie iestatījumi pēc lietojuma</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, apakšrežīms %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. Radio frekvence netiek mainīta.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, Dekodēt pēc EME aiztures</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65 sākotnējais iestatījums: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · vidējošanai vajag "Ieslēgt VHF un apakšrežīmu funkcijas" Iestatījumi &gt; Vispārīgi</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65 sākotnējais iestatījums nav piemērots: režīms bloķēts vai notiek raidīšana</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 izkliedei no lidmašīnām (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stacijas pārbaude…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Tikai lasīšanas pārbaude: COM porti, skaņas kartes, citas radio programmas, Windows pulkstenis, UDP uz žurnālu un kas mainījies kopš sesijas, kas darbojās</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx bloķēts: bloķēšanas grupas “%2” instance “%1” raida. Tx sāksies, kad tā beigs, ja vēl laikā, citādi nākamajā Tx periodā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx apturēts: cita bloķēšanas grupas “%1” instance pārņēma, kamēr šī bija iestrēgusi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Bloķēt Tx starp instancēm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Divām vai vairākām NBMODES instancēm (startētām ar --rig-name), kas koplieto antenu, pastiprinātāju vai diapazonu: instance nekad nesāk raidīt, kamēr raida cita tās pašas bloķēšanas grupas instance. Ieslēdziet to katrā instancē, kam jāpiedalās. Ja instance aizveras nepareizi, bloķējums tiek atbrīvots uzreiz; ja tā uzkaras — pēc %1 s. Tikai šajā datorā, bez tīkla.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Bloķēt Tx, ja cita instance raida</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Viena otru bloķē tikai instances ar vienu un to pašu grupu (lielie burti un atstarpes galos neskaitās)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Bloķēšanas grupa:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Tagad: bloķēšana šajā datorā nav pieejama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Tagad: neviena grupas “%1” instance neraida.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Tagad: šī instance raida (grupa “%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Tagad: “%1” raida (grupa “%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Bloķēt Tx starp instancēm…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Vienas bloķēšanas grupas NBMODES instances nekad neraida vienlaikus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Brīdinājums: Tx bloķēšana starp instancēm šajā datorā nav pieejama: šī instance nepārbauda pārējās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx gaida: ir bloķēšanas grupas “%2” instances %1 kārta, šī raidīja pēdējā.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Slēpt ziņojumus ar nezināmu izsaukumu &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Paslēpj ziņojumus ar izsaukuma signālu, ko nevarēja atšifrēt (&lt;...&gt;): uz tiem nevar atbildēt. Ziņojumi ar jūsu izsaukuma signālu vienmēr paliek redzami.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Slēpt nezināmus DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Paslēpj ziņojumus no izsaukuma signāla, kas nav nevienā cty.dat DXCC teritorijā (bieži viltus dekodējums). Ziņojumi ar jūsu izsaukuma signālu un notiekošo DX vienmēr paliek redzami.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Rādīt tikai CQ, RR73 un 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Rāda tikai CQ/QRZ un ziņojumus, kas beidz QSO (RR73, 73): kas ir brīvs tagad vai pēc brīža. Ziņojumi ar jūsu izsaukuma signālu un notiekošo DX vienmēr paliek redzami; «Bypass» rāda visu.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY ziņojums...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Sastādīt brīvā teksta QSY ziņojumu (piemēram, QSY 14080 FT4) un ievietot to Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY ziņojums</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(pārāk garš)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Jaunā frekvence:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Režīms:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: dekodēt tikai radio Rx filtra iekšpusē</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 meklē signālus tikai radio paziņotajā Rx filtrā (TCI radio: SunSDR, ExpertSDR...): nav kandidātu tur, kur radio neko nelaiž cauri, mazāk CPU lēnos datoros. Pēc noklusējuma izslēgts: ar šauru filtru stacijas ārpus tā netiek dekodētas. Bez filtra no radio (Hamlib CAT dod tikai platumu, ne atrašanās vietu) dekodē kā līdz šim.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>&lt;...&gt; izsaukumi</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>nezināms DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>tikai CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Kalibrēt ALC ar Skaņot…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX, līdz radio ALC rāda Iestatījumi › Dažādi mērķa vērtību. Vajag radio, kas paziņo ALC caur CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Dekodējumu vēsture (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Meklēt ALL.TXT saglabātos dekodējumus pēc izsaukuma signāla, diapazona, režīma un UTC datumiem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Skaņas kartes ieeja pārslogota (%1 paraugi pilnā skalā): samaziniet radio USB/AF līmeni vai Windows ierakstīšanas līmeni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>ALC kalibrēšana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Radio nav pievienots caur CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Vispirms apturiet raidīšanu un izslēdziet Iespējot Tx.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Ne WSPR, FST4W vai Echo: vispirms izvēlieties FT8 (vai citu režīmu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES raidīs nesēju (Skaņot) %1 Hz ne ilgāk kā 25 sekundes un pārvietos Vol TX, līdz radio ALC rādīs %2 %.
+
+Jābūt pievienotai antenai vai slodzes ekvivalentam. Varat apturēt jebkurā brīdī ar Skaņot vai Apturēt Tx.
+
+ALC tiek nolasīts tikai ar Iestatījumi › Radio › Nolasīt un rādīt PWR un SWR.
+
+Sākt?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>Skaņot nesākās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>Notiek ALC kalibrēšana: Skaņot ieslēgts, Vol TX pārvietojas pats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Gatavs: ALC %1 % ar Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX ir maksimumā, bet ALC joprojām zem mērķa: palieliniet radio USB/ACC ieejas līmeni vai samaziniet mērķi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX ir minimumā, bet ALC joprojām virs mērķa: samaziniet radio USB/ACC ieejas līmeni vai palieliniet mērķi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Nav pabeigts 25 sekundēs: Vol TX atjaunots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Nav ALC rādījuma no radio: pārbaudiet Iestatījumi › Radio › Nolasīt un rādīt PWR un SWR un vai radio paziņo ALC caur CAT. Vol TX atjaunots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Apturēts: Vol TX atjaunots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>ALC kalibrēšana ir atspējota ar --test-mode: tā ieslēgtu īstā radio raidīšanu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>ALC kalibrēšana: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>DXpedīciju kalendārs nav atjaunināts: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>failā nav notikumu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>fails lielāks par 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>DXpedīciju kalendārs: %1 operācijas, šodien aktīvi %2 izsaukuma signāli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>Šodien aktīvās DXpedīcijas (NG3K kalendārs, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Pievienot tās DXpedīciju sarakstam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Lejupielādēt kalendāru reizi dienā (apmēram 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Atjaunināt tagad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Nekad nav lejupielādēts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Atjaunināts %1 UTC. Šodien aktīvi: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Lejupielādē…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter karte</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Atvērt PSK Reporter karti pārlūkā: kas dzirdēja manu izsaukuma signālu pēdējās 15 minūtēs pašreizējā diapazonā un režīmā.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Vispirms ievadiet savu izsaukuma signālu Iestatījumos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Cik augstu virs trokšņa līmeņa jābūt impulsam, lai to noņemtu. Zemāks = vairāk impulsu noņemts, bet arī spēcīgu signālu virsotnes; noklusējums ir 14 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>slieksnis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>SDR kristāla frekvences kļūda. Netiek izmantota ar QO-100 (bāka to koriģē), ar IC-7610 un TCI (kalibrējiet radio) un ar rtl_tcp, ja adresē jau ir ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Kalibrēt…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Aprēķina korekciju no signāla, kura patieso audio frekvenci zināt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Frekvences korekcija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>SDR frekvences kalibrēšana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Noskaņojiet signālu, kura frekvenci zināt (bāku, nesēju, staciju, ko vienlaikus dzird radio).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>SDR rādītā audio frekvence</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Patiesā audio frekvence</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Apturēt SDR kanālus radio diapazonā raidīšanas laikā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>Ja antena koplietota ar radio, jūsu Tx laikā SDR dzird tikai jūsu signālu: šie periodi netiek dekodēti (mazāk CPU, nav viltus rindu). Pauzē tikai platjoslas kanāli un otrais kanāls radio diapazonā; ne ar QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Meklētais %1 dzirdēts %2 MHz %3 (HF platjoslas klausīšanās)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>Ar šo avotu korekcija netiek izmantota: kalibrējiet radio vai mainiet ppm= rtl_tcp adresē.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Rezultāts ir %1 ppm, daudz SDR (%2 Hz šajā frekvencē). Varbūt «rādītā» un «patiesā» ir samainītas? Tomēr izmantot?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>DX klastera serveris nav startēts portā %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Platjoslas klausīšanās uz UDP: iestatiet UDP serveri Iestatījumi › Ziņošana</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>I/Q izeja QMAP/MAP65, centrs (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Sūta 96 kHz I/Q ap šo frekvenci Linrad tīkla formātā: QMAP vai MAP65 izvēlieties tīkla ieeju (ports 50004). Q65 un JT65 EME bez Linrad. SDR jāaptver frekvence (ar transverteru iestatiet tā nobīdi laukā augstāk un atstājiet QMAP/MAP65 frekvences nobīdi 0; QMAP ar 96000 Hz). Ar 192 kS/s SDR centra līnija iekrīt izejā. CPU: daži procenti ar 2,4 MS/s, daudz vairāk ar 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>Datora, kurā darbojas QMAP/MAP65, IP adrese (127.0.0.1 = šis dators)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Uz QMAP/MAP65 sūtīto 96 kHz centrs (piem. 144.125 vai 1296.065 ar transverteru)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profiles</source>
+        <translation>Profili</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Pirms profila maiņas apturiet raidīšanu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile: %1</source>
+        <translation>Profils: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Pirms profila maiņas izslēdziet Iespējot Tx un Skaņot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Notiek QSO: pabeidziet to vai notīriet DX izsaukumu pirms profila maiņas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Pirms profila maiņas aizveriet logu Žurnālā QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Pirms profila maiņas ierakstiet žurnālā pabeigto QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Your changes were not saved.</source>
+        <translation>Jūsu izmaiņas netika saglabātas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile</source>
+        <translation>Jauns profils</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit profile</source>
+        <translation>Rediģēt profilu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Grid locator</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>Ievadiet nosaukumu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>That name is already used.</source>
+        <translation>Šis nosaukums jau tiek izmantots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a valid callsign.</source>
+        <translation>Ievadiet derīgu izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Ievadiet lokatoru, piemēram, JN35 vai JN35ab.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile</source>
+        <translation>Dzēst profilu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile %1?</source>
+        <translation>Dzēst profilu %1?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Rediģēt…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete…</source>
+        <translation>Dzēst…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Jauns profils: nosaukums, izsaukuma signāls un lokators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile…</source>
+        <translation>Jauns profils…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit this profile…</source>
+        <translation>Rediģēt šo profilu…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete this profile…</source>
+        <translation>Dzēst šo profilu…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile 1</source>
+        <translation>Profils 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Profils (izsaukuma signāls un lokators); dekodējumi paliek</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Teksta izmērs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Šādi dekodējumi izskatīsies Joslas aktivitātē un Rx frekvencē</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Dekodējumi: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Logi un pogas: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Dekodētā teksta fonts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Logu un pogu fonts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Izvēlēties…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Mazāks</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Lielāks</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Vēlāk tos varat atkal mainīt Iestatījumi › Vispārīgi › Fonts.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Izveidot atbalsta pakotni…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip IC8TEM ar detalizēto žurnālu, iestatījumiem bez parolēm un datora aprakstu. Nekas netiek nosūtīts.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air aktivētāji (api.pota.app), nolasīti ik pēc 90 s, kamēr šis logs ir atvērts</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spoti, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>zaļās rindas = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spots no %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Nokavētie CQ: šis CQ tika dzirdēts režīmā %1, tagad režīms ir %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Nokavētie CQ: šis CQ tika dzirdēts %1, tagad diapazons ir %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>Tx brīvajā spraugā: ne raidīšanas laikā</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>Tx brīvajā spraugā: tikai FT8 un FT4 (ne kā Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>Tx brīvajā spraugā: šajā diapazonā vēl nav dekodējumu</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>Tx brīvajā spraugā: nav brīvas spraugas vismaz %1 Hz, Tx paliek %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: brīvās spraugas %2-%3 Hz vidus (pēdējo %4 periodu dekodējumi)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>Tx platākajā brīvajā spraugā</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Pārvieto Tx frekvenci uz platākā brīvā posma vidu starp 250 un 2950 Hz, skatoties pēdējo 4 periodu dekodējumus (FT8, FT4). Tikai tad, kad lūdzat: nekad pats.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx platākajā brīvajā spraugā (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx platākajā brīvajā spraugā</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Nokavētie CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Kas sauca CQ un nav žurnālā šajā diapazonā: izsaukums, diapazons, pēdējais SNR, cik reizes dzirdēts, cik sen. Vāc tikai, kamēr logs ir atvērts.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slēpt pastāvīgos nesējus (iemācītā maska)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Iemācās audio frekvences ar pastāvīgu nesēju (tas paliek, kad maināt radio frekvenci) un ūdenskritumā zīmē tās trokšņa līmenī. Tikai zīmējums: dekoderi saņem audio nemainītu. Maska izslēdzas pati, kad nesējs pazūd, un saglabājas starp startiem.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 apstājas pēc tik daudziem dekodējumiem vienā periodā (kā MSHV «Max decoded signals»): lēnos datoros dekoders pabeidz laikā. Visi = bez ierobežojuma</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteoru izkliede: rinda periodiem bez dekodējumiem</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Joslas aktivitātē raustīta līnija «nav dekodējumu» atzīmē katru uztveršanas periodu, kurā nekas nav dekodēts (kā MSHV). Ne raidīšanas periodiem vai no uztveršanas izslēgtiem periodiem</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Brīdināt, izsaucot jau strādātu staciju (diapazons un režīms)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Pēc dubultklikšķa uz dekodējuma statusa josla paziņo, vai izsaukums jau ir žurnālā šajā diapazonā un režīmā. Tikai brīdinājums: izsaukums turpinās kā parasti</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Žurnāla ikdienas kopija (pēdējās 14 dienas)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Katru dienu un pēc tam katru stundu ADIF žurnāls un wsjtx.log tiek kopēti mapē log-copies (viena mape dienā, tiek glabātas pēdējās 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Atvērt žurnāla kopiju mapi</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Atvērt avāriju ziņojumu mapi</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksportēt NBMODES iestatījumus failā…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Raksta visus iestatījumus .ini failā, bez parolēm un servisu atslēgām</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importēt NBMODES iestatījumus no faila…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Nolasa failu, kas izveidots ar «Eksportēt NBMODES iestatījumus»: vērtības stājas spēkā nākamajā startā</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Brīdināt, ja ALC paliek virs skalas vidus</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Tx laikā, ja radio ALC 3 sekundes paliek virs 50%, statusa josla brīdina vienreiz katrā raidījumā: samaziniet Vol TX (digitālajos režīmos nevajadzētu izmantot ALC). Vajag jaudu un SWR no CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Brīdināt, ja jauda nokrītas zem puses</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Tx laikā, ja no radio nolasītā jauda 3 sekundes paliek zem puses no iepriekšējā raidījuma šajā diapazonā, statusa josla brīdina vienreiz: pārbaudiet antenu, pastiprinātāju un kabeļus</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Sūtīt 73 pēc RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Ieslēgts (parasti): pēc mana R+atskaites un DX RR73 tiek nosūtīts viens 73. Izslēgts (kā MSHV): QSO tiek ierakstīts žurnālā pie RR73, un raidīšana apstājas bez 73. FT8, FT4, FT2 un Q65; ne ar īpašām aktivitātēm vai Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES pagājušajā reizē aizvērās avārijas dēļ: ziņojums saglabāts (Fails › Žurnāls › Atvērt avāriju ziņojumu mapi)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nav dekodējumu</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksportēt NBMODES iestatījumus</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Iestatījumi (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nevarēja ierakstīt %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Iestatījumi eksportēti: %1 vērtības (paroles un atslēgas izlaistas)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importēt NBMODES iestatījumus</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 nav atrasti iestatījumi</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vērtības tiks piemērotas nākamajā NBMODES startā (paroles, logu pozīcijas, citas konfigurācijas, mapes, radio porti, skaņas kartes, izsaukums un lokators netiek skarti). Turpināt?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Aizveriet un restartējiet NBMODES, lai piemērotu iestatījumus.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Spektrs un dekodēšana sāksies no %1 Hz (WideGraph/StartFreq failā): mainiet to ar «Start» logā Spektrs.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: samaziniet Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Jauda %1 W, zem puses no pēdējā raidījuma (%2 W): pārbaudiet antenu un kabeļus</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 jau ir žurnālā %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Brīvais split: radio tiek izmantots tikai PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programma radio nesūta Tx frekvenci: izvēlieties Iestatījumi › Radio › Iekārta “Nav” ar PTT DTR vai RTS radio COM portā (vai VOX), Split darbība “Nav”, un noskaņojiet radio ar roku. Parādītā un žurnālā ierakstītā frekvence ir pāra frekvence, piem. QO-100: Rx 10489.540, Tx 2400.040 MHz (radio uz 432.040 MHz ar 1968 MHz augšupkonvertoru).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Brīvais split: radio ir tikai PTT. Iestatījumi › Radio: Iekārta “Nav” un PTT DTR vai RTS radio COM portā (vai VOX), Split darbība “Nav”. Programma nesūta Tx frekvenci: noskaņojiet radio ar roku, lai tas raidītu augšupsaitē %1 MHz uz skalas (radio skala = augšupsaite mīnus augšupkonvertora oscilators, piem. 2400.040 − 1968 = 432.040 MHz). Parādītā frekvence ir lejupsaite: “OK un iet uz Rx frekvenci” to novieto uz %2 MHz. QSO tiek ierakstīts žurnālā ar augšupsaiti (FREQ/BAND) un lejupsaiti FREQ_RX/BAND_RX; raidīšana tiek atteikta tikai tad, ja augšupsaite ir ārpus transpondera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Izsaukuma signāla apakšprofili</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Konfigurācijas (radio, audio, viss)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Fiksēt Tx frekv.  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC darbojas: Vol TX samazināts līdz %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC joprojām darbojas ar par 6 dB zemāku Vol TX: samaziniet vadību vai jaudu radio</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Žurnālā QSO: vispirms apstipriniet vai atceliet atvērto %1 logu Žurnālā QSO</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Žurnālā QSO: šis QSO jau tiek ierakstīts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 ir tukšs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» nāk no jūsu makro un neatbilst formātam: tas tiek sūtīts kā brīvs teksts, un Auto Seq to neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» nāk no jūsu makro un neatbilst formātam: kā brīvs teksts tiek sūtīts tikai «%3», un Auto Seq to neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» nāk no jūsu makro un nav tāda veida ziņojums, kāds vajadzīgs šai rindai: Auto Seq to šeit neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Ziņojums neatbilst formātam</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Iestatījumi › Makro parāda, kā izlabot makro.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 no jūsu makro neatbilst formātam: tika nosūtīts standarta ziņojums «%2» (nospiediet Iespējot Tx, lai apstiprinātu savējo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>ziemeļi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>austrumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>dienvidi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>rietumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotators: HOT %1 %2° (tiešais %3°, %4 puse; DX vērsts uz HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteoru izkliedes HOT A/B rotatoram…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS un ISCAT režīmā sūtīt rotatoru uz HOT A vai HOT B tiešā virziena vietā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteoru izkliedes HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Sūtīt rotatoru uz HOT A vai HOT B tiešā virziena vietā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Tikai MSK144, FSK441, JT6M, JTMS un ISCAT; citi režīmi un lidmašīnu izkliede izmanto tiešo virzienu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automātiski (labākā puse sporādiskajiem meteoriem tagad)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (pa kreisi no trases)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (pa labi no trases)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>HOT punkts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 tabula (kā WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Ģeometriski: attālums no trases līnijas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>HOT punktu attālums no trases vidus, perpendikulāri (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Meteoru sliežu vidējais augstums (E slānis): maina tikai parādīto elevāciju, ne azimutu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Attālums no trases</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Sliežu augstums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Tabula: AMS Bulletin 203 (W8WN lapa). Puse pēc vietējā laika: OZ1RH. Lai skatītos uz to pašu punktu, jūsu korespondents izmanto otru burtu: jūsu A ir viņa B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Ievadiet DX izsaukuma signālu un lokatoru, lai redzētu azimutu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, tiešais %4°
+HOT A %5° · HOT B %6° · nobīde %7° · elevācija %8°
+Labākais tagad sporādiskajiem meteoriem: %9 puse = HOT %10. Nosūtīts rotatoram: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Puse fiksēta skeda sākumā: HOT %1, līdz DX mainās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>ārpus antenas daivas (antena %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Derīgs rotatoram, ko vada NBMODES (Rīki › Rotators: rotctld vai PstRotator UDP, arī uz YA-ROT). YA-ROT 1.0.4 nolasa HOT azimutu no nbmodes_status.txt; vecākas versijas saņem tikai lokatoru un HOT aprēķina pašas.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 ir %2: Fox/Hound režīmā radio nepārvietojas</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 ir %2: iestatīta tikai frekvence</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Komandas</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Ģenerēt ziņojumus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radio nav pievienots (NBMODES pievienojas no jauna): izvēlēts %1, un radio tiks pārslēgts tur, tiklīdz tas atbildēs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radio neatbild (tā ports ir bloķēts): izvēlēts %1, un radio tiks pārslēgts tur, tiklīdz tas atbildēs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Radio neatbild: savienojums jau %1 s ir bloķēts tā porta draiverī, tāpēc diapazona un frekvences maiņas to nesasniedz. Atvienojiet radio USB kabeli uz dažām sekundēm (vai izslēdziet un ieslēdziet radio): NBMODES pievienosies no jauna pats.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Radio atkal atbild.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI savienojums zaudēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Cits NBMODES jau vada radio «%1» (%2). Šī kopija šajā sesijā startē bez CAT: tā tikai uztver audio, nevada radio un neraida. Jūsu iestatījumi netiek mainīti: lai vadītu radio no šejienes, aizveriet otru NBMODES un restartējiet šo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Ar audio caur TCI šī kopija nesaņem arī audio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radio jau tiek izmantots</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>bloķēts: radio vada cits NBMODES (tikai klausīšanās)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Tikai klausīšanās: radio vada cits NBMODES, raidīšanas nav.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Šis NBMODES atkal vada radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR programma (ExpertSDR, Thetis...) pārstāja atbildēt, kamēr TCI savienojums vēl ir atvērts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR programma (ExpertSDR, Thetis...) aizvēra TCI savienojumu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES pats pievienojas no jauna ik pēc 5 s; nekas netiek raidīts, līdz savienojums atjaunojas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: atkal savienots ar SDR programmu pēc %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: nav savienojuma ar SDR programmu jau %1 s. NBMODES pats pievienojas no jauna ik pēc 5 s; raidīšanas nav, līdz tas atjaunojas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>Tx nav sākts: izvēlētais diapazons vēl nav sasniedzis radio. Pagaidiet, līdz radio atbild, vai izvēlieties diapazonu vēlreiz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Sīkāk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib nesniedza sīkāku informāciju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Pēdējie Hamlib ziņojumi (arī detalizētajā žurnālā):</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedīcija (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Izslēgts (parastais FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Parastais FT8: ne Fox, ne Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Izsaucu DXpedīciju, kas izmanto Fox režīmu</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Izsaucu DXpedīciju, kas izmanto SuperFox viļņa formu</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Es esmu DXpedīcija: atbildu vairākiem Hound vienlaikus</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Es esmu DXpedīcija un raidu SuperFox viļņa formu</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Tikai FT8 (pārslēdz uz FT8). Izslēdz Iespējot Tx.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox un Hound: kas ir ieslēgts tagad; noklikšķiniet, lai izvēlētos</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox un Hound nevar mainīt raidīšanas laikā. Vispirms apturiet raidīšanu.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Iespējot Tx ir ieslēgts vai notiek QSO.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>Notiek QSO ar %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox ir DXpedīcijas stacija: jūs atbildat vairākiem Hound vienlaikus, prom no parastās FT8 frekvences. Izmantojiet to tikai tad, ja jūs esat DXpedīcija.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox ir DXpedīcijas stacija ar SuperFox viļņa formu: Hound jāizmanto SuperHound. Izmantojiet to tikai tad, ja jūs esat DXpedīcija, prom no parastās FT8 frekvences.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>Iestatījumos nav iestatīta verifikācijas atslēga (OTP): Hound nevar pārbaudīt jūsu signālu.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Iespējot Tx tiks izslēgts. Turpināt?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox un Hound izslēgti. Iespējot Tx ir izslēgts.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 ir tikai FT8: izslēgts režīmā %2. Iespējot Tx ir izslēgts.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 ieslēgts. Iespējot Tx ir izslēgts.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer nedarbojas ar Fox vai SuperFox: tas ieslēdzas atkal ar parasto FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer izslēgts, kamēr ieslēgts Fox: tas ieslēdzas atkal ar parasto FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer atkal ieslēgts (Fox izslēgts). Iespējot Tx ir izslēgts.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Aktīvi, šeit nav redzami: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Apakšrežīms %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Šīs parastā skata komandas šajā skatā ir paslēptas, bet joprojām darbojas ar šīm vērtībām. Mainiet tās parastajā vai MSHV skatā. Noklikšķiniet, lai paslēptu šo piezīmi.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer tiks izslēgts, kamēr ieslēgts Fox; tas ieslēdzas atkal ar parasto FT8.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Rādīt rindas Režīms un Diapazons</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nesēji (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Pastāvīgos nesējus (birdies, parazītiskos signālus) audio joslā atrod pēc vidējā spektra un pirms dekodera noņem ar šauriem robu filtriem (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, kas saudzē pingus (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Tiek apslāpēti tikai īsi impulsi (līdz apmēram 8 ms) krietni virs trokšņa; garāks kāpums, piemēram, pings, netiek skarts (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoders (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Bez klikšķiem (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pingi, kas īsāki par apmēram 25 ms, ar vienādu enerģiju visā joslā un bez 4 FSK441 toņiem (platjoslas klikšķi, piem. termostats), tiek atmesti pirms dekodēšanas, MSHV un «N». Klikšķis ar peli vienmēr dekodē. Katrs tiek ierakstīts detalizētajā žurnālā kā IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>A-priori filtrs; statistika un aizturētās rindas ir Rīki › A-priori benchmark</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (tikai CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: citu īsie ziņojumi (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodēšanas dziļums</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vēlā fāze</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP rindas</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Tiek aizturēti tikai a-priori dekodējumi, kas vājāki par šo</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Dreifa atgūšana</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, no 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Pielāgot dekoderu datoram</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>tiešraidē</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Kandidātu retināšana (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoders (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Kuri MSK144 dekoderi darbojas</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: citu īsie ziņojumi</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>ar SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Tikai radio Rx filtra iekšpusē</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 ar un bez</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, AGC kompensācija</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2, kas saudzē pingus</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP nesēji</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Bez klikšķiem</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, lokatori, kontinenti</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Tikai jaunie</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>ar ieslēgtiem Filtriem</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>izslēdz Filtrus</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>šajā diapazonā</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Strādāts = visa diapazonu grupa</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF un augstāk</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteoru izkliede</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signāla tīrīšana</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Rādāmās rindas</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Rādīt sākuma ekrānu vēlreiz</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Sākuma ekrāns atkal parādīsies nākamajā programmas palaišanas reizē.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Sākuma ekrāns jau ir ieslēgts: tas parādās katrā programmas palaišanas reizē.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Raidīšana apturēta</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES raidīšanas laikā neatbildēja ilgāk par 15 s: PTT un audio tika atbrīvoti un “Iespējot TX” tika izslēgts. Pārbaudiet radio, pēc tam manuāli atkal iespējojiet TX.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disks ir gandrīz pilns (%1 MB brīvi): izdzēsti %2 saglabāti WAV faili, kas vecāki par vienu dienu (%3 MB). Pēdējās dienas WAV faili paliek.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disks ir gandrīz pilns (%1 MB brīvi). Nav saglabātu WAV failu, kas vecāki par vienu dienu un ko varētu dzēst: atbrīvojiet nedaudz vietas diskā.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17720,6 +20828,445 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertējošs transponders: augšupsaite jāraida LSB (Iestatījumi › Radio › Režīms uz „Nav” un radio TX VFO uz LSB/LSB-D), citādi FT8 toņi pienāk apgriezti.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 platais skats</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Platajam skatam vajag uztveršanu no SDR: atzīmējiet «Lietot QO-100» un «Uztvert no SDR» Iestatījumi › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split izslēgts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Dekodēšana:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>tikai FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>tikai FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>Tx dzinējs:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>Tx šeit</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>tikai klausīšanās · dubultklikšķis, lai raidītu %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>Tx %1 · radio %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · bāka %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Maina diapazonu ik pēc N periodiem, pēc nakts, dienas un krēslas joslas jūsu lokatorā. Kamēr ieslēgts, raidīšana paliek bloķēta.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Diapazonu rotācijas klausīšanās</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Iestatiet savu lokatoru Iestatījumi › Vispārīgi: tas vajadzīgs saullēktam un saulrietam.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Diapazonu rotācijas klausīšanās ieslēgta: raidīšana bloķēta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Diapazonu rotācijas klausīšanās izslēgta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx): raidīšana bloķēta</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Diapazonu rotācijas klausīšanās: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nav apstiprināts LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO nosūtīts, %1 vēl rindā</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: augšupielāde neizdevās, %1 QSO rindā — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Stacijas pārbaude…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Tikai lasīšanas pārbaude: COM porti, skaņas kartes, citas radio programmas, Windows pulkstenis, UDP uz žurnālu un kas mainījies kopš sesijas, kas darbojās</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx bloķēts: bloķēšanas grupas “%2” instance “%1” raida. Tx sāksies, kad tā beigs, ja vēl laikā, citādi nākamajā Tx periodā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx apturēts: cita bloķēšanas grupas “%1” instance pārņēma, kamēr šī bija iestrēgusi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Bloķēt Tx starp instancēm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Divām vai vairākām NBMODES instancēm (startētām ar --rig-name), kas koplieto antenu, pastiprinātāju vai diapazonu: instance nekad nesāk raidīt, kamēr raida cita tās pašas bloķēšanas grupas instance. Ieslēdziet to katrā instancē, kam jāpiedalās. Ja instance aizveras nepareizi, bloķējums tiek atbrīvots uzreiz; ja tā uzkaras — pēc %1 s. Tikai šajā datorā, bez tīkla.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Bloķēt Tx, ja cita instance raida</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Viena otru bloķē tikai instances ar vienu un to pašu grupu (lielie burti un atstarpes galos neskaitās)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Bloķēšanas grupa:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Tagad: bloķēšana šajā datorā nav pieejama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Tagad: neviena grupas “%1” instance neraida.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Tagad: šī instance raida (grupa “%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Tagad: “%1” raida (grupa “%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Bloķēt Tx starp instancēm…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Vienas bloķēšanas grupas NBMODES instances nekad neraida vienlaikus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Brīdinājums: Tx bloķēšana starp instancēm šajā datorā nav pieejama: šī instance nepārbauda pārējās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx gaida: ir bloķēšanas grupas “%2” instances %1 kārta, šī raidīja pēdējā.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Izveidot atbalsta pakotni…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip IC8TEM ar detalizēto žurnālu, iestatījumiem bez parolēm un datora aprakstu. Nekas netiek nosūtīts.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air aktivētāji (api.pota.app), nolasīti ik pēc 90 s, kamēr šis logs ir atvērts</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spoti, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>zaļās rindas = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spots no %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Nokavētie CQ: šis CQ tika dzirdēts režīmā %1, tagad režīms ir %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Nokavētie CQ: šis CQ tika dzirdēts %1, tagad diapazons ir %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>Tx brīvajā spraugā: ne raidīšanas laikā</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>Tx brīvajā spraugā: tikai FT8 un FT4 (ne kā Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>Tx brīvajā spraugā: šajā diapazonā vēl nav dekodējumu</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>Tx brīvajā spraugā: nav brīvas spraugas vismaz %1 Hz, Tx paliek %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: brīvās spraugas %2-%3 Hz vidus (pēdējo %4 periodu dekodējumi)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>Tx platākajā brīvajā spraugā</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Pārvieto Tx frekvenci uz platākā brīvā posma vidu starp 250 un 2950 Hz, skatoties pēdējo 4 periodu dekodējumus (FT8, FT4). Tikai tad, kad lūdzat: nekad pats.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx platākajā brīvajā spraugā (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx platākajā brīvajā spraugā</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Nokavētie CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Kas sauca CQ un nav žurnālā šajā diapazonā: izsaukums, diapazons, pēdējais SNR, cik reizes dzirdēts, cik sen. Vāc tikai, kamēr logs ir atvērts.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slēpt pastāvīgos nesējus (iemācītā maska)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Iemācās audio frekvences ar pastāvīgu nesēju (tas paliek, kad maināt radio frekvenci) un ūdenskritumā zīmē tās trokšņa līmenī. Tikai zīmējums: dekoderi saņem audio nemainītu. Maska izslēdzas pati, kad nesējs pazūd, un saglabājas starp startiem.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 apstājas pēc tik daudziem dekodējumiem vienā periodā (kā MSHV «Max decoded signals»): lēnos datoros dekoders pabeidz laikā. Visi = bez ierobežojuma</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteoru izkliede: rinda periodiem bez dekodējumiem</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>Joslas aktivitātē raustīta līnija «nav dekodējumu» atzīmē katru uztveršanas periodu, kurā nekas nav dekodēts (kā MSHV). Ne raidīšanas periodiem vai no uztveršanas izslēgtiem periodiem</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Brīdināt, izsaucot jau strādātu staciju (diapazons un režīms)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Pēc dubultklikšķa uz dekodējuma statusa josla paziņo, vai izsaukums jau ir žurnālā šajā diapazonā un režīmā. Tikai brīdinājums: izsaukums turpinās kā parasti</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Žurnāla ikdienas kopija (pēdējās 14 dienas)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Katru dienu un pēc tam katru stundu ADIF žurnāls un wsjtx.log tiek kopēti mapē log-copies (viena mape dienā, tiek glabātas pēdējās 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Atvērt žurnāla kopiju mapi</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Atvērt avāriju ziņojumu mapi</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Eksportēt NBMODES iestatījumus failā…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Raksta visus iestatījumus .ini failā, bez parolēm un servisu atslēgām</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Importēt NBMODES iestatījumus no faila…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Nolasa failu, kas izveidots ar «Eksportēt NBMODES iestatījumus»: vērtības stājas spēkā nākamajā startā</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Brīdināt, ja ALC paliek virs skalas vidus</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Tx laikā, ja radio ALC 3 sekundes paliek virs 50%, statusa josla brīdina vienreiz katrā raidījumā: samaziniet Vol TX (digitālajos režīmos nevajadzētu izmantot ALC). Vajag jaudu un SWR no CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Brīdināt, ja jauda nokrītas zem puses</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Tx laikā, ja no radio nolasītā jauda 3 sekundes paliek zem puses no iepriekšējā raidījuma šajā diapazonā, statusa josla brīdina vienreiz: pārbaudiet antenu, pastiprinātāju un kabeļus</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Sūtīt 73 pēc RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Ieslēgts (parasti): pēc mana R+atskaites un DX RR73 tiek nosūtīts viens 73. Izslēgts (kā MSHV): QSO tiek ierakstīts žurnālā pie RR73, un raidīšana apstājas bez 73. FT8, FT4, FT2 un Q65; ne ar īpašām aktivitātēm vai Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES pagājušajā reizē aizvērās avārijas dēļ: ziņojums saglabāts (Fails › Žurnāls › Atvērt avāriju ziņojumu mapi)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nav dekodējumu</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Eksportēt NBMODES iestatījumus</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Iestatījumi (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nevarēja ierakstīt %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Iestatījumi eksportēti: %1 vērtības (paroles un atslēgas izlaistas)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Importēt NBMODES iestatījumus</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 nav atrasti iestatījumi</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vērtības tiks piemērotas nākamajā NBMODES startā (paroles, logu pozīcijas, citas konfigurācijas, mapes, radio porti, skaņas kartes, izsaukums un lokators netiek skarti). Turpināt?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Aizveriet un restartējiet NBMODES, lai piemērotu iestatījumus.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: samaziniet Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Jauda %1 W, zem puses no pēdējā raidījuma (%2 W): pārbaudiet antenu un kabeļus</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 jau ir žurnālā %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Brīvais split: radio tiek izmantots tikai PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Programma radio nesūta Tx frekvenci: izvēlieties Iestatījumi › Radio › Iekārta “Nav” ar PTT DTR vai RTS radio COM portā (vai VOX), Split darbība “Nav”, un noskaņojiet radio ar roku. Parādītā un žurnālā ierakstītā frekvence ir pāra frekvence, piem. QO-100: Rx 10489.540, Tx 2400.040 MHz (radio uz 432.040 MHz ar 1968 MHz augšupkonvertoru).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Brīvais split: radio ir tikai PTT. Iestatījumi › Radio: Iekārta “Nav” un PTT DTR vai RTS radio COM portā (vai VOX), Split darbība “Nav”. Programma nesūta Tx frekvenci: noskaņojiet radio ar roku, lai tas raidītu augšupsaitē %1 MHz uz skalas (radio skala = augšupsaite mīnus augšupkonvertora oscilators, piem. 2400.040 − 1968 = 432.040 MHz). Parādītā frekvence ir lejupsaite: “OK un iet uz Rx frekvenci” to novieto uz %2 MHz. QSO tiek ierakstīts žurnālā ar augšupsaiti (FREQ/BAND) un lejupsaiti FREQ_RX/BAND_RX; raidīšana tiek atteikta tikai tad, ja augšupsaite ir ārpus transpondera.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17727,6 +21274,326 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Vadīta IC-7300 (HF) pārbaude…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT caur USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Pievienojiet IC-7300 ar USB kabeli. Iestatījumi › Radio: iekārta «Icom IC-7300» (Hamlib 3073), radio COM ports, 115200 bodi; radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Nospiediet «Pārbaudīt CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Poga «Pārbaudīt CAT» kļūst zaļa, un galvenais logs rāda radio frekvenci.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Frekvences nolasīšana (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Pagrieziet radio galveno skalu uz 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Frekvence galvenajā logā seko skalai apmēram sekundes laikā.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Frekvences rakstīšana (40 m un 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Izvēlieties 40 m galvenā loga diapazonu sarakstā, tad 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Radio pāriet uz 7.074.00 un tad uz 14.074.00 bez kļūdas ziņojuma.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Režīms USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Iestatījumi › Radio › Režīms: «Data/Pkt». Vienreiz nomainiet diapazonu, lai režīms tiktu nosūtīts.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Radio displejs rāda USB-D (USB ar D no DATA), nevis vienkāršu USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT caur CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Pievienojiet slodzes ekvivalentu vai noskaņotu antenu un iestatiet radio RF jaudu zemu (10 %). Iestatījumi › Radio › PTT metode: CAT. Nospiediet «Pārbaudīt PTT» paši, tad nospiediet vēlreiz, lai apturētu.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Radio pāriet uz Tx (sarkans Tx indikators) un atgriežas Rx, kad vēlreiz nospiežat pogu.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Pārbaudīt PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>RF jaudas nolasīšana un iestatīšana</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Skatiet slīdni «Jauda» blakus Vol TX (tas parādās tikai tad, ja radio piedāvā savu RF jaudu). Pārvietojiet to uz 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Slīdnis sākas ar radio RF POWER vērtību; pēc pārvietošanas radio rāda 10 % (raidīšana nav vajadzīga).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>Rx audio līmenis</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Iestatījumi › Audio › Ieeja: radio «USB Audio CODEC». Klausieties 14.074 MHz, kad diapazons atvērts.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Līmeņa mērītājs apakšā pa kreisi paliek starp 30 un 60 dB (zaļš); ūdenskritums rāda FT8 signālus.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Skaņot ar mazu jaudu uz slodzes ekvivalentu</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Slodzes ekvivalents pievienots, RF jauda 10 %. Nospiediet «Skaņot» paši; nospiediet vēlreiz, lai apturētu.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Radio raida apmēram 10 W nesēju izvēlēto laiku un tad apstājas; SWR tuvu 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Skaņot</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC uz nulles</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Skaņošanas laikā parādiet ALC mērītāju radio (taustiņš METER). Samaziniet Vol TX (vai radio USB MOD Level), līdz ALC josla pazūd.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC uz nulles, jauda joprojām stabila: raidītais signāls ir tīrs.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>FT8 dekodējumi 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Režīms FT8, diapazons 20 m (14.074 MHz), F Tol maksimumā. Pagaidiet divus periodus.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Joslas aktivitātē 30 sekunžu laikā parādās rindas.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>Dekodējumu DT</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Skatiet dekodēto rindu DT kolonnu.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>Lielākā daļa staciju ir starp -0,5 un +0,5 s; ja nē, sinhronizējiet datora pulksteni.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Pilns FT8 QSO ar Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq ieslēgts. Dubultklikšķis uz CQ un nospiediet «Iespējot Tx» paši; atbildiet kā parasti.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Secība pati sasniedz RR73/73, un atveras logs Žurnālā QSO.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Iespējot Tx</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>Tx sargs</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Iestatījumi › Vispārīgi › Tx sargs: īss laiks testam (piem. 2 min). Sauciet CQ ar «Iespējot Tx» paši un gaidiet, neko neaiztiekot.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Kad laiks beidzies, Tx apstājas pats, un tiek parādīts sarga ziņojums.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Labais klikšķis uz Iespējot Tx (izsaukuma noturēšana)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>Ar izsaukuma signālu laukā DX Call ar labo pogu noklikšķiniet uz «Iespējot Tx».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Izsaukums tiek noturēts: jūs to izsaucat sarga laikā, tad programma atkal gaida, neizsaucot.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Imitēt</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Iestatījumi › Radio › Split darbība: «Iekārta», tad «Imitēt». Katru reizi raidiet paši ar «Skaņot», Tx frekvencei esot virs 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Iekārta»: radio izmanto VFO B raidīšanai. «Imitēt»: radio frekvence Tx laikā pārvietojas. Abos gadījumos audio tonis paliek starp 1500 un 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Frekvence pēc diapazona maiņas</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Ar diapazonu sarakstu pārejiet uz 40 m, tad 20 m, tad atpakaļ uz 40 m.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Radio katru reizi atgriežas uz 7.074.00 USB-D režīmā; nav nepareiza diapazona, nav nepareiza režīma.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>IZDEVĀS</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>NEIZDEVĀS</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>IZLAISTS</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>NAV VEIKTS</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>NBMODES-IC8TEM vadīts IC-7300 tests (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Versija: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Datums: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Izdevās %1, neizdevās %2, izlaisti %3, nav veikti %4 (no %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Tests nekad neraida pats: katru raidīšanu sāka operators.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Gaidāmais: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Piezīme: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Vadīts IC-7300 tests (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Tests nevada radio un nekad neraida: katru raidīšanu sākat jūs ar solī nosaukto pogu. Izmantojiet slodzes ekvivalentu vai noskaņotu antenu un mazu jaudu.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Kas jādara</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Gaidāmais rezultāts</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Piezīme (pēc izvēles)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Ko redzējāt: COM ports, nolasītās vērtības, ziņojumi…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Izdevās</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Neizdevās</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Izlaist</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Saglabāt atskaiti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Atskaiti nevarēja saglabāt %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Atskaite saglabāta: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Solis %1 no %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Šim solim vajag raidīšanu. Sāciet to paši ar «%1» galvenajā logā un apturiet to paši: tests nekad neraida.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Atkarīgs no soļa, kas neizdevās: %1. Varat to tomēr veikt vai izlaist.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Izdevās %1 · neizdevās %2 · izlaisti %3 · jāveic %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>tests pabeigts</translation>
     </message>
 </context>
 <context>
@@ -18222,6 +22089,106 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <location filename="../widgets/NbmPingDisplay.cpp" line="229"/>
         <source>no previous period yet</source>
         <translation>iepriekšējā perioda vēl nav</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>nevar rakstīt %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>izvēlieties radio seriālo portu Iestatījumi &gt; Radio</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>nevar atvērt %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>seriālais ports ir aizvērts</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: nevar nolasīt «%1» (piemērs: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, tīkls)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: nevar nolasīt «%1» (piemērs: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: ierakstiet uztvērēja adresi laukā Fails vai DLL (piemērs: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR audio</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: pārāk daudz lietotāju, visi kanāli aizņemti; jauns mēģinājums pēc 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: parole atteikta vai nav brīva kanāla bez paroles (pwd= laukā Fails vai DLL); jauns mēģinājums pēc 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: uztvērējs nedarbojas vai tiek atjaunināts; jauns mēģinājums pēc 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: uztvērējs sūta uz citu adresi (%1): ierakstiet to laukā Fails vai DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: sasniegts uztvērēja laika limits (%1); jauns mēģinājums pēc 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: aizkave %1 s ir par lielu FT8 (virs 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: uztvērējs nesūta GPS laiku, DT nav koriģēts (ierakstiet ritardo= laukā Fails vai DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: tīkla aizkave %1 s ir par lielu FT8 (virs 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz ir ārpus uztvērēja diapazona (0-30 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>zīmē CPU: ar šo videokarti GPU ūdenskritums aizņēma arvien vairāk atmiņas</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC nav apstiprināts LoTW</translation>
     </message>
 </context>
 <context>
@@ -19060,6 +23027,11 @@ Kļūda(%2): %3</translation>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>NBMODES-IC8TEM starta informācija. Esc, lai aizvērtu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Vairs nerādīt</translation>
     </message>
 </context>
 <context>
@@ -19981,6 +23953,18 @@ Piemērs: radio uz 144 MHz, lai parādītu 10368 MHz -&gt; nobīde -10224 MHz.</
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
         <translation>Nulle</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Vadīklas</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Mērogs</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Mērogot spektru pēc mediānas vērtības.</translation>
     </message>
 </context>
 <context>
@@ -23060,6 +27044,37 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
         <source>History sources...</source>
         <translation>Vēstures avoti...</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Ieslēgt radio startējot</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pirmajā CAT savienojumā pēc NBMODES starta ieslēgt radio caur CAT. Hamlib (radio, kas to atbalsta), vietējais Kenwood/Yaesu CAT un TCI. Daudzi radio izslēgti zaudē USB portu: tad tos var ieslēgt tikai seriālais ports vai tīkla savienojums. Pēc noklusējuma izslēgts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Izslēgt radio aizverot</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad aizverat NBMODES un apstiprināt iziešanu, izslēgt radio caur CAT. Nekad raidīšanas laikā vai ar iespējotu Tx, pēc CAT kļūdas vai avārijas, kad CAT restartējas, mainot konfigurāciju vai atjauninot, vai kamēr NBMODES koplieto radio (Rigctl vai TCI serveris). Hamlib un vietējais CAT seriālajā vai USB portā; ne TCI vai tīkla radio. Pēc noklusējuma izslēgts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Identificēties kā WSJT-X caur UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Sūtīt UDP ziņojumus ar klienta nosaukumu WSJT-X, nevis NBMODES-IC8TEM, žurnāla programmām, kas pieņem ziņojumus tikai no WSJT-X (izmēģiniet, ja žurnāla programma no šīs programmas neko nesaņem). Neizmantojiet to, kamēr WSJT-X sūta uz to pašu serveri: abas programmas izskatītos kā viena.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Brīvā teksta frāzes (kā līdz šim, Tx rindu izvēlne)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23174,6 +27189,54 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <translation>Ja godprātīgi izmantojat jebkuru WSJT-X, MAP65, QMAP vai saistīto palīgprogrammu daļu saskaņā ar GNU General Public License noteikumiem, jūsu atvasinātajā darbā labi redzamā vietā jāparāda šāds autortiesību paziņojums:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Iepriekšējais %1 vēl aizveras: gaida, kamēr tas beigs...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Negaidīt</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 jau darbojas, bet šī kopija neatbild (tā, iespējams, iestrēga aizverot).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Aizvērt iestrēgušo kopiju un startēt normāli» aizver to tā, kā to darītu Uzdevumu pārvaldnieks, un startē ar jūsu parastajiem iestatījumiem.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Aizvērt iestrēgušo kopiju un startēt normāli</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Otra instance citam radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows nevar aizvērt iestrēgušo kopiju (%1): tā ir aizturēta radio porta draiverī.
+
+Atvienojiet radio USB kabeli uz dažām sekundēm (vai izslēdziet radio), pievienojiet to atkal un startējiet %2 vēlreiz. Ja tā joprojām ir iestrēgusi, restartējiet Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 jau ir atvērts.
+
+Lai vienlaikus izmantotu citu radio, piešķiriet šai instancei nosaukumu (piem. IC9700). Tā startē ar jūsu iestatījumu kopiju, bez radio: izvēlieties tās radio Iestatījumi › Radio. Nākamreiz varat to startēt tieši ar  -r &lt;nosaukums&gt;.</translation>
     </message>
 </context>
 <context>
@@ -23592,6 +27655,100 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <source>Remove access</source>
         <translation>Noņemt piekļuvi</translation>
     </message>
+    <message>
+        <source>new</source>
+        <translation>jauns</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>nekad nav strādāts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>jauns %1</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>nav atrasts cty.dat</translation>
+    </message>
+    <message>
+        <source>Continent</source>
+        <translation>Kontinents</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>CQ zona</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>ITU zona</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>Attālums, azimuts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(no DXCC centra)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>QSO žurnālā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>Pēdējais QSO</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Diapazoni</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Režīmi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Vārds (žurnāls)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Nav atrasts QRZ.com</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Vārds</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adrese</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-pasts</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23642,6 +27799,18 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <location filename="../widgets/NbmCluster.cpp" line="73"/>
         <source>no answer in %1 s</source>
         <translation>nav atbildes %1 s laikā</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(paslēpts)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(nav nosūtīts: nav savienojuma)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(nav nosūtīts: nav pieteicies)</translation>
     </message>
 </context>
 <context>
@@ -23761,32 +27930,36 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
         <translation>Kolonnas seko secībai, kādā dekoderi iesaistās (1., 2. …): daudzpavedienu = BP+OSD (JTDX), tad superldpc (Decodium), ja BP un OSD neizdodas, tad SD (MSHV), tad FT8S (JTDX, tikai QSO laikā). QSO laikā SD un FT8S arī vispirms ātri apskata DX signālu. Neizmantotā dekodera kolonnas ir pa labi, ar «—».</translation>
     </message>
+    <message>
+        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
+        <translation>Jutīgā dzinēja rindas («?») tiek skaitītas superldpc.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
         <source>unknown DXCC</source>
-        <translation type="vanished">Nezināms DXCC</translation>
+        <translation>Nezināms DXCC</translation>
     </message>
     <message>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: nekad nav strādāts (ATNO)</translation>
+        <translation>%1: nekad nav strādāts (ATNO)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: jauns diapazonā %2 (strādāts: %3, apstiprināts LoTW)</translation>
+        <translation>%1: jauns diapazonā %2 (strādāts: %3, apstiprināts LoTW)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: jauns diapazonā %2 (strādāts: %3, nav apstiprināts)</translation>
+        <translation>%1: jauns diapazonā %2 (strādāts: %3, nav apstiprināts)</translation>
     </message>
     <message>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: apstiprināts LoTW diapazonā %2</translation>
+        <translation>%1: apstiprināts LoTW diapazonā %2</translation>
     </message>
     <message>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: strādāts diapazonā %2, nav apstiprināts</translation>
+        <translation>%1: strādāts diapazonā %2, nav apstiprināts</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
@@ -23797,6 +27970,21 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: jauns DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: jauns %2 (strādāts %3, apstiprināts Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: apstiprināts %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC strādāti %1, apstiprināti %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24097,6 +28285,18 @@ Izvēlieties Mēģināt vēlreiz pēc otras instances aizvēršanas.</translatio
     <message>
         <source>new on the band</source>
         <translation>jauns joslā</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Vienāds punktu skaits: vispirms tagad visatvērtākais ceļš (UTC laiks, diapazons, attālums, diena/nakts abos galos)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Tikai DXCC, kas nav apstiprināti LoTW (apstiprinājumi nolasīti no žurnāla vai LoTW atskaites)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Neliels bonuss tiem, kas kļūst stiprāki, sods tiem, kas vājinās (SNR tendence)</translation>
     </message>
 </context>
 <context>
@@ -24728,6 +28928,26 @@ PTT notiek caur CAT.</translation>
         <source>To: %1 ✕</source>
         <translation>Kam: %1 ✕</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Šīs stacijas pēdējā ziņojumā atrasts skeda pieprasījums: viens klikšķis iestata DX izsaukumu, frekvenci, režīmu, Tx periodu un sāk skedu NBMODES (tērzēšanā nekas netiek nosūtīts)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>es 1.</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>es 2.</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Skeds: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Gatavs nosūtīšanai: nospiediet Sūtīt (vai Enter), lai nosūtītu, vai notīriet</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24849,6 +29069,41 @@ PTT notiek caur CAT.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>trūkst pieteikšanās datu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO pieņemti (Club Log tos apstrādā minūtes laikā)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO atteikts, nolikts malā uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>nav atbildes (%1), rinda mēģina atkārtoti pati</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>akreditācijas dati atteikti (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>serviss lūdza apstāties (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO atteikti pēc kārtas, pārbaudiet izsaukuma signālu un iestatījumus (pēdējā atbilde: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log atteica %1 QSO: pārbaudiet, vai izsaukuma signāls ir jūsu kontā, vai akreditācijas datus (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25226,6 +29481,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC datums GGGGMMDD, pēc izvēles ar hhmmss; atdalītāji tiek ignorēti.
 Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Izraksts vienai stacijai (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Izraksts OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Stacijas izsaukuma signāls (ieskaitot /P, /M un /QRP; ar citu prefiksu vai sufiksu tikai šis izsaukuma signāls):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Žurnālā nav QSO ar %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO ar %1 (OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO ar %2. Kopējiet rindas stacijas (vai tās QSL menedžera) OQRS veidlapā vai saglabājiet tās ADIF vai CSV formātā augšupielādei.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Saglabāt ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Saglabāt CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Saglabāt ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Saglabāt CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Tas ir pats žurnāla fails: izvēlieties citu faila nosaukumu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Žurnālu izmanto cita programma: nekas netika mainīts, mēģiniet vēlreiz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Žurnāla drošības kopiju nevarēja ierakstīt (disks pilns?): žurnāls netika mainīts.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25400,6 +29730,22 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ brīvā slotā (kā MSHV): ja QSO ir mazāk nekā slotu, brīvs slots izsauc CQ</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Vienāds punktu skaits: vispirms tagad visatvērtākais ceļš (UTC laiks, diapazons, attālums, diena/nakts abos galos)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Vispirms DXCC, kas nav apstiprināti LoTW (apstiprinājumi nolasīti no žurnāla vai LoTW atskaites)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>Rindā neliels bonuss tiem, kas kļūst stiprāki, un sods tiem, kas vājinās (SNR tendence)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Katras stacijas pēdējās 4 reizes: +3 dB vai vairāk ir pieaugums, -3 dB vai mazāk ir vājināšanās. Tikai vienas grupas iekšienē: «atbildēt tagad» un pusē pabeigti QSO joprojām ir pirmie. Ne ar «ierašanās secībā».</translation>
     </message>
 </context>
 <context>
@@ -25743,6 +30089,10 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <source>server not found</source>
         <translation>serveris nav atrasts</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>tīkla kļūda</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26071,6 +30421,97 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Could not save: %1</source>
         <translation>Neizdevās saglabāt: %1</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Skeds</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Skeds %1'</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Skeds: Tx periods (1./2.) visu skedu paliek tas, kas izvēlēts tagad, un pēc minūtēm labajā pusē skeds beidzas pats ar atspējotu Tx. Nejaušu QSO atmešana skeda laikā netiek piemērota</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Skeda ilgums: beigās Tx tiek atspējots</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>G</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>Ī</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>Dec numurs atbilst sarkanajai līnijai spektrā; ms kolonna ir pinga garums, Ī = īss pings, G = garš pings (1 s vai vairāk); — = pings nav dekodēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>Arī MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Uztverot šo režīmu, darbināt arī WSJT-X MSK144 dekoderu ar to pašu audio (MSK144 rindas Joslas aktivitātē). Izslēgts: mazāk CPU, tiek dekodēts tikai šis režīms. Saglabāts katram režīmam; JT6M tas nekad nedarbojas</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoders (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Otrais FSK441 dekoders (N), pēc izvēles, pēc noklusējuma izslēgts. Tas darbojas pēc MSHV ar to pašu audio un meklē pingus tikai 4 toņos, ar perioda klusākās sekundes troksni; platjoslas klikšķi tiek atmesti. CPU: apmēram 20 ms uz 30 s periodu jaunā datorā, dažas reizes vairāk vecā. Rindas, ko atradis tikai tas, ir atzīmētas ar (N): tās tiek rādītas un ierakstītas žurnālā, bet nevirza automātisko secību un neskaitās kā dzirdēts DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Bez klikšķiem</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pingi, kas īsāki par apmēram 25 ms, ar vienādu enerģiju visā joslā un bez 4 FSK441 toņiem (platjoslas klikšķi, piem. termostats), tiek atmesti pirms dekodēšanas, MSHV un «N». Klikšķis ar peli vienmēr dekodē. Katrs tiek ierakstīts detalizētajā žurnālā kā IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Zils</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Pelēks</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Klasisks</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Meteoru izkliedes displeja krāsas (tikai zīmējums, dekodēšana nemainās)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Rx audio frekvences zaļā līnija (F Tol loga centrs) displejā</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Minimālais pinga stiprums dekodēšanai šajā režīmā (MSHV «S Limit»; ISCAT: «Sync»). Samaziniet to vājiem pingiem (vairāk dekodējumu un vairāk viltus rindu), palieliniet, ja troksnis dod pārāk daudz rindu. Saglabāts atsevišķi JTMS, ISCAT un JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26570,6 +31011,146 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR avots &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q fails nav atrasts: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q fails nav WAV fails</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q failam jābūt 16 bitu stereo WAV (I kreisajā, Q labajā)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q fails ir tukšs</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q skaņas karte "%1" nav atrasta</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>skaņas karte "%1" nepieņem 16 bitu stereo ar %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q skaņas karte nesāka darboties</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>nederīga TCI adrese (piem. localhost:40001 vai localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
+        <translation>šī ExtIO DLL ir 32 bitu, bet NBMODES ir 64 bitu: to nevar ielādēt (IC-7610 izvēlieties "IC-7610 direct"; citiem plānots 32 bitu tilts)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>šī ExtIO DLL ir 64 bitu, bet šis NBMODES ir 32 bitu: to nevar ielādēt (izmantojiet 64 bitu NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>šī ExtIO DLL ir citam procesoram (PE machine 0x%1): to nevar ielādēt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO DLL nav ielādēta: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL nav pilnīga ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: ierīce nav atrasta</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q formāts %1 netiek atbalstīts</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: atvēršana neizdevās</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: plūsma nav sākta</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX draiveris nav atrasts (FTD3XX.dll / libftd3xx): instalējiet Icom USB I/Q pakotni</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>nav D3XX ierīces: vai IC-7610 ir pievienots [USB 2] portam ar USB 3 kabeli?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>[USB 2] portu nevarēja atvērt</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>radio nepieņēma I/Q ieslēgšanu (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API nav atrasts: instalējiet to no https://www.sdrplay.com/api/ (tas nav iekļauts NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay serviss nedarbojas</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API versija %1 ir pārāk veca (vajag 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>nav pievienota RSP</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP aizņem cita programma</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams neizdevās</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: plūsma nav sākta</translation>
     </message>
 </context>
 <context>
@@ -27226,6 +31807,24 @@ Rācija tiek pievienota no jauna, kad nospiežat OK: pirms raidīšanas pārbaud
         <source>Macros, log uploads, passwords</source>
         <translation type="vanished">Makro, žurnālu augšupielāde, paroles</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>spektrs un dekodēšana sāksies no %1 Hz: mainiet to ar «Start» logā Spektrs</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>tas pats radio ar citu nosaukumu NBMODES: pārbaudiet modeli, tad atzīmējiet</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 citas tēmas krāsas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Ziņojumu filtri</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27312,6 +31911,22 @@ no Costantino IC8TEM</translation>
         <location filename="../widgets/NbmStrips.cpp" line="101"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
         <translation>Atvērt meteoru izkliedes displeju (pingi un to dekodējumi)</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Režīms: izvēlieties to no saraksta (rinda Režīms ir paslēpta; parādiet to atkal Skats › Rādīt rindas Režīms un Diapazons)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Diapazons: izvēlieties to no saraksta (rinda Diapazons ir paslēpta; parādiet to atkal Skats › Rādīt rindas Režīms un Diapazons)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Statuss</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>Mazā logā kartītes Statuss, Rindas un saraksti un Uztveršanas opcijas ir sakļautas, lai atstātu vietu dekodējumiem: šī poga tās atkal parāda.</translation>
     </message>
 </context>
 <context>
@@ -27495,6 +32110,183 @@ no Costantino IC8TEM</translation>
         <source>not understood: %1</source>
         <translation>nav saprasts: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q plūsma: nav savienots, pievienojas no jauna pats…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q plūsma: savienots, bet nav paraugu, restartē plūsmu…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q plūsma: serveris sūta uztvērēju %1, nevis izvēlēto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q plūsma: visi paraugi ir nulle (vai SDR uztvērējs ir ieslēgts?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q plūsma apturēta pēc vairākiem mēģinājumiem: aizveriet un atveriet atkal šo logu vai SDR uztveršanas avotu, lai mēģinātu vēlreiz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>kanāls %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>un vēl %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Ārpus SDR joslas (%1-%2 MHz), nav dekodēti: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Pārvietojiet SDR centru vai palieliniet tā diskretizācijas frekvenci, vai noņemiet tos no saraksta.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>Ar TCI centrs ir radio DDS, un NBMODES to nevar pārvietot: pārvietojiet DDS radio vai palieliniet TCI I/Q diskretizācijas frekvenci, vai noņemiet tos no saraksta.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q piedāvā tikai 48000, 96000, 192000 un 384000 S/s: tiks pieprasīts %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>Ar TCI centrs ir radio DDS (NBMODES to nevar pārvietot): ar %1 S/s tiek uztverti tikai kanāli ar skalas frekvenci no %2 kHz zem līdz %3 kHz virs DDS.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>Ar TCI centrs ir radio DDS, un NBMODES to nevar pārvietot: pārvietojiet DDS radio vai noņemiet tos no saraksta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Ar komatiem atdalītas skalas frekvences MHz; visām jāiekrīt SDR joslā. Frekvencei var sekot tās režīmi, piem. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; bez režīma tiek izmantots labajā pusē izvēlētais režīms</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Dubultklikšķis: noskaņot radio tur un ielikt izsaukumu DX Call · labais klikšķis: spots uz DX klasteri · sarkans: izsaukums man, oranžs: Wanted, violets: jauns DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Brīdinājumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Iztukšo abus sarakstus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Jauns DXCC (darbvirsmas un Telegram paziņojumi ar Iestatījumi › Paziņojumi noteikumiem: ne biežāk kā reizi 10 minūtēs katrai valstij un diapazonam, kopā ar Joslas aktivitāti) un Wanted stacijas (statusa josla: reizi 10 minūtēs katrai stacijai un diapazonam) arī no šiem kanāliem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Sūtīt citām programmām:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Sūta šos dekodējumus uz Iestatījumi › Ziņošana UDP serveri (WSJT-X formāts, GridTracker un žurnāla programmām) kā atsevišķu klientu «… - WIDE» ar kanāla frekvenci, lai radio frekvence neizskatītos mainīta. Klients parādās ar pirmo platjoslas dekodējumu; papildu UDP adresāti šīs rindas nesaņem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ALL_WIDE fails</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Raksta šos dekodējumus ALL_WIDE_yyyymmdd.TXT (viens fails dienā) blakus ALL.TXT. Ar daudziem kanāliem līdz 100 MB dienā: faili, kas vecāki par 30 dienām, tiek dzēsti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>DX klastera serveris, ports</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX klastera serveris: «DX de» spoti par šeit un radio dekodētajām stacijām, N1MM+, DXLog, Log4OM… (pievienojiet žurnāla programmu 127.0.0.1 un šim portam). Tā pati stacija tajā pašā diapazonā tiek spotota ne biežāk kā ik pēc 5 minūtēm</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>arī no tīkla</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Var pievienoties arī citi lokālā tīkla datori (Windows var lūgt to atļaut ugunsmūrī)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Kāpēc</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Dzirdēts</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX brīdinājumi</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Tikai QSO vērti DX, viena rinda katrai stacijai ar visiem diapazoniem un režīmiem, kuros tā dzirdama, svarīgākie vispirms: jauns DXCC, jauns diapazons, jauns režīms, DXpedīcija, Wanted. Rinda pazūd pēc 15 minūtēm, ja stacija nav dzirdēta, vai kad QSO ir ierakstīts žurnālā · dubultklikšķis: noskaņot radio tur, tās režīmā (FT8/FT4) · labais klikšķis: nospotot (vienmēr ar apstiprinājuma logu)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>jauns DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>jauns diapazons</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>jauns režīms</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedīcija</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>režīms</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27508,6 +32300,4567 @@ no Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lai rediģētu krāsu, veiciet uz tās dubultklikšķi.&lt;/p&gt;&lt;p&gt;Ar peles labo pogu ievietojiet vai dzēsiet krāsas.&lt;/p&gt;&lt;p&gt;Krāsas augšā apzīmē vājus signālus,&lt;/p&gt;&lt;p&gt;bet krāsas apakšā apzīmē spēcīgus&lt;/p&gt;&lt;p&gt;signālus. Var būt līdz 256 krāsām.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>vietējais CAT: PTT uz CAT porta RTS nedarbojas ar Plūsmas vadība Aparatūra, izvēlieties Nav</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>vietējais CAT: radio nav pievienots</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>vietējais CAT: split radio netiek atbalstīts, izvēlieties Split darbība "Imitēt"</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS makro (kā MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Makro pēc reģiona:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Reģions %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Makro opcija JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Atskaite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ un kārtas numurs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mans izsaukums = %M   Viņa izsaukums = %T   Atskaite (RST vai RSQ) = %R
+4 rakstzīmju lokators = %G4   6 rakstzīmju lokators = %G6
+Nejauša QRG = %QRG   Kārtas numurs = %N
+Mans sufikss = %O   Viņa sufikss = %H
+Atdalošais cipars + mans sufikss = %SO   Atdalošais cipars + viņa sufikss = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Iestatīt noklusējuma makro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makro JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Makro MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Makro izmantotās vērtības</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R ar "RSQ un kārtas numurs": salasāmība 1-5, stiprums un kvalitāte 1-9 (kā MSHV, noklusējums 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>Tx RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, sūta ar 3 cipariem (001); tas palielinās par vienu ar katru žurnālā ierakstītu QSO ar "RSQ un kārtas numurs".</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Kārtas numurs:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>skala</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: 3 kHz cipari, kur klausāties (piem. 370 frekvencei 144.370). Tukšs: pašreizējās frekvences kHz cipari.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES ir sešas Tx rindas: Tx7 (CQ ar QRG, kā MSHV) tiek glabāts šeit; lai sauktu CQ ar QRG, ielieciet šo makro Tx6. NBMODES automātiskā secība seko šo makro ziņojumiem (atskaite, RSQ vai lokators).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Tas nav derīgs datora nosaukums vai IP adrese.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Šī IPv4 adrese nav derīga: vajag četrus skaitļus no 0 līdz 255, piem. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Šī IPv6 adrese nav derīga.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>Ierakstiet IPv6 adresi kvadrātiekavās: [adrese]:ports.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Ierakstiet adresi bez kvadrātiekavām.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Portam jābūt skaitlim no 1 līdz 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Šeit ierakstiet tikai adresi; portam ir savs lauks.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Trūkst servera nosaukuma vai adreses.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Šeit vajag IP adresi: nosaukumi nedarbojas (šis dators: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Šī ir multicast grupa: šeit vajag viena datora adresi.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Šī multicast grupa netiek atbalstīta (neviennozīmīga Ethernet adrese). Izvēlieties citu, piem. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>Uz šo adresi neko nevar nosūtīt.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Pēc # ierakstiet uztvērēja numuru, piem. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stacija</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotators</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Tagad</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimuts</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Pagriezt</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Apturēt</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Jaudas mērītājs (no radio)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Jauda</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotators izslēgts.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotatora iestatījumi…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Pastiprinātājs un antenu pārslēgs: nākamajā fāzē.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Rotators neatbild: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Uz DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Garais ceļš (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Nav izvēlēts DX</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, nav lokatora</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Rādījumi izslēgti: Iestatījumi › Radio › «Nolasīt un rādīt PWR un SWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Vērtības tikai Tx laikā. ALC, ja radio to sūta.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log atteica akreditācijas datus: pārbaudiet tos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>pagaidiet dažas minūtes pirms atkārtotas lejupielādes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>testa režīmā nav servera</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>mans izsaukuma signāls nav iestatīts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Trūkst Club Log akreditācijas datu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>tīkla kļūda %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>atbilde nav saprasta (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log atteica (HTTP %1): pārbaudiet akreditācijas datus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Lejupielādē…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Pēdējā lejupielāde: %1 UTC — %2 DXCC strādāti, %3 apstiprināti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Nekad nav lejupielādēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Pēdējais mēģinājums: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(glabāts sistēmas atslēgu glabātuvē)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log DXCC statuss un Telegram brīdinājumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log DXCC statuss un Telegram brīdinājumi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>DXCC statuss no Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Lejupielādēt DXCC statusu no Club Log (startējot un ik pēc 6 stundām)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Strādātie un apstiprinātie DXCC pa diapazoniem, ieskaitot papīra QSL un ar citām programmām veiktos QSO, apvienoti ar lokālo žurnālu ATNO un jauna diapazona brīdinājumiem. Izmanto žurnāla augšupielādes Club Log akreditācijas datus (e-pasts, lietotnes parole, API atslēga) vai Club Log API tokenu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Lejupielādēt tagad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log akreditācijas dati…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram brīdinājumi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>Sūtīt DXCC brīdinājumus uz Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Jauns DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC jauns diapazonā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (no @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>jūsu lietotāja numurs vai @kanāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Bota tokens:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Izveidojiet botu ar @BotFather un vienreiz nosūtiet tam ziņu; chat ID ir jūsu Telegram lietotāja numurs. Tokens tiek glabāts tikai sistēmas atslēgu glabātuvē, nekad iestatījumu failā vai žurnālā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Pārbaudīt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Aizmirst tokenu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Nav sistēmas atslēgu glabātuves: akreditācijas dati derīgi tikai šai sesijai.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Tokens noņemts no atslēgu glabātuves.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Bota tokens nav derīgs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Chat ID nav derīgs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>Testa režīmā nav Telegram servera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Sūta…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Testa ziņojums: DXCC brīdinājumi pienāks šeit.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Tests: ziņojums nosūtīts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Tests neizdevās: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log akreditācijas dati (sistēmas atslēgu glabātuve)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-pasts:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Lietotnes parole:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>Lietotnes API atslēga:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API tokens (cl_…, pēc izvēles):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Tie paši akreditācijas dati tiek izmantoti QSO augšupielādei uz Club Log. Tukši lauki patur saglabāto vērtību.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Sistēmas atslēgu glabātuve nepieņēma akreditācijas datus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Sistēmas atslēgu glabātuve nepieņēma bota tokenu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram brīdinājumiem vajag derīgu bota tokenu un chat ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>nederīgs bota tokens vai chat ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>rinda pilna, mēģiniet vēlāk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>nosūtīts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>tīkla kļūda %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>testa režīmā nav servera</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Gaidīt</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES neatbild</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES neatbild jau %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Atbalsta pakotni sagatavoju šeit:
+%1
+Nosūtiet to IC8TEM ar dažiem vārdiem par to, ko darījāt.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Neizdevās sagatavot atbalsta pakotni (izvēlne Palīdzība, kad NBMODES atkal darbojas).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>BRĪDINĀJUMS: radio tika lūgts raidīt. Pirms aizvēršanas NBMODES mēģina atlaist PTT; ja radio paliek raidīšanā, pārslēdziet to uz uztveršanu ar roku.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Aizvērt programmu?
+
+Aizvērt: NBMODES aizveras tagad (pēdējās loga, diapazona un režīma izmaiņas var netikt saglabātas).
+Gaidīt: dodiet tai vairāk laika; šis ziņojums pazūd pats, ja NBMODES atkopjas.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Nevarēju apstiprināt, ka PTT ir atlaists: radio, iespējams, joprojām raida.
+
+Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Raidīšana tika apturēta (PTT un audio atbrīvoti). Tā neatsāksies pati: “Iespējot TX” tiek izslēgts, kad NBMODES atkopjas.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>BRĪDINĀJUMS: mēģināju apturēt raidīšanu, bet radio to neapstiprināja. Tūlīt manuāli pārslēdziet radio uz uztveršanu.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Nevar ierakstīt %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>iestatījumi, bez parolēm, API atslēgām, tokeniem un e-pasta adresēm</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>programmas versija, Windows, RAM, CPU, ekrāni, skaņas kartes, radio un porti</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>detalizētā žurnāla opcijas</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>detalizētais žurnāls</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, tikai pēdējie %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Nav iekļauts: ADIF žurnāls, WAV ieraksti, ALL.TXT, datubāze, paroles un atslēgas. Jūsu Windows lietotāja mape ir ierakstīta kā %USERPROFILE%. Nekas netiek nosūtīts: failu nosūtāt jūs.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Atbalsta pakotne</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>.zip fails, ko nosūtīt IC8TEM, kad kaut kas nedarbojas. Tajā būs:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Fails: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Mainīt mapi…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atcelt</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Izveidot pakotni</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Atbalsta pakotnes mape</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Gatavs. Nosūtiet šo failu IC8TEM (nekas nav nosūtīts):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Atvērt mapi</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Gatavo atbalsta pakotni…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>nesalasāma atbilde</translation>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: non riuscito</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: nederīgs fails</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 jauni)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 jauni)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>avoti nav sasniedzami vai pārāk mazi: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>no iepriekšējā CALL3.TXT: %1 (+%2 ar 6 rakstzīmēm)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>ēterā iemācītie lokatori: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>fiksētie lokatori: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT rakstīšana neizdevās</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 izsaukuma signāli — %2. Iepriekšējais ir CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Diapazonu rotācijas klausīšanās (tikai Rx)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Klausīšanās bez uzraudzības (piemēram, naktī, ar spotiem PSK Reporter): diapazons mainās ik pēc N periodiem, izvēlēts pēc nakts, dienas un krēslas joslas jūsu lokatorā. Ideja no SQ5WBW BANDHOPPER.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>nakts</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>rīta krēslas josla</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>diena</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>vakara krēslas josla</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Lokators %1: saule šodien neuzlec vai nenoriet. Tagad: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Lokators %1: saullēkts %2 UTC, saulriets %3 UTC. Tagad: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Iestatiet savu lokatoru Iestatījumi › Vispārīgi: tas vajadzīgs saullēktam un saulrietam.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Periodi katrā diapazonā</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Krēslas josla ap saullēktu un saulrietu</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Nakts</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Saullēkts</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Saulriets</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Kamēr ieslēgta diapazonu rotācijas klausīšanās, raidīšana ir bloķēta: Iespējot Tx, Skaņot un CQ ir izslēgti. Diapazons mainās tikai pēc perioda pēdējā dekodējuma, nekad raidīšanas laikā.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO atmests: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Nokavētie CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Kas sauca CQ un nav žurnālā šajā diapazonā (tiek vākts tikai, kamēr šis logs ir atvērts, ne vairāk kā %1). Dubultklikšķis: izsaukt to, kā dubultklikšķis uz dekodētās rindas.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Izsaukums</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Diapazons</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Dzirdēts</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Pēdējo reizi dzirdēts</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stacija</numerusform>
+            <numerusform>%n stacijas</numerusform>
+            <numerusform>%n staciju</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Režīmi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Vārds (žurnāls)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Nav atrasts %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Vārds</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Adrese</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-pasts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com piekļuve…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML abonementa lietotājs un parole</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com piekļuve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vārds, adrese un lokators nāk no QRZ.com XML servisa, kam vajag QRZ.com XML abonementu. Parole tiek glabāta sistēmas atslēgu glabātuvē, nekad iestatījumu failā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>jūsu izsaukuma signāls QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>saglabāta – atstājiet tukšu, lai paturētu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com parole</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Lietotājs:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Parole:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Tukšs lietotājs un Saglabāt: QRZ.com piekļuve tiek noņemta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Sistēmas atslēgu glabātuve nav pieejama: paroli nevar saglabāt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Noņemt piekļuvi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Vairāk Skats › Izsaukuma informācija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH piekļuve…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com (bezmaksas) lietotājs un parole, ko izmanto, ja QRZ.com nav konfigurēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH piekļuve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Vārds, adrese un lokators nāk no HamQTH.com (bezmaksas konts), ko izmanto, ja QRZ.com nav konfigurēts. Parole tiek glabāta sistēmas atslēgu glabātuvē, nekad iestatījumu failā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>jūsu lietotājvārds HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH parole</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Tukšs lietotājs un Saglabāt: HamQTH piekļuve tiek noņemta.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>nav konfigurēts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>nav atbildes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH piekļuve atteikta: %1</translation>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: jauns %2 (strādāts %3, nav apstiprināts)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: apstiprināts LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: strādāts %2, nav apstiprināts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC strādāti %1, apstiprināti LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: jauns DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Konfigurācijas ceļi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(vēl nav izveidots)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Instance: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration in use: %1</source>
+        <translation>Lietošanā esošā konfigurācija: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Ar --config pieprasītā konfigurācija: %1 (--view-cfg to nepiemēro)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Programmas mape: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Iestatījumu fails (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Datu mape (ALL.TXT, cty.dat, datubāze): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF žurnāls: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Detalizētais žurnāls: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Detalizētā žurnāla ikdienas kopijas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Detalizētā žurnāla vecākas kopijas: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Kļūdu ziņojumi (avārijas): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>WAV saglabāšanas mape: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Pagaidu mape (darbības laikā): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Izsaukuma signāls: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Lokators: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>nav iestatīts</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Radio (CAT): nav, bez CAT vadības</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Radio (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI adrese: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT seriālais ports: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT tīkla adrese: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Pirmā iestatīšana veikta: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>jā</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>nē</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Atrastie seriālie porti: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>nav</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Šī instance nekad nav startēta: nekas nav izveidots.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Configuration in use</source>
+        <translation>Lietošanā esošā konfigurācija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT seriālais ports</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT ātrums (bodi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT datu biti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT stopbiti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT plūsmas vadība</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT piespiedu DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT piespiedu RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT tīkla adrese</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB ierīce</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI adrese</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT metode</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT ports</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Split darbība</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>Tx audio avots</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>CAT aptaujas intervāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Audio ieeja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Audio ieejas kanāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Audio izeja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Audio izejas kanāls</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI audio (Rx)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI audio (Tx)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP serveris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>UDP servera ports</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP saskarnes (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Pieņemt UDP pieprasījumus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM serveris</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>N1MM servera ports</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Sūtīt uz N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>nav</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Radio nav iestatīts (CAT: Nav): frekvence un PTT netiek vadīti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Ja vēlaties CAT vadību: Iestatījumi › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Radio caur OmniRig (%1): COM portu atver OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Pārbaudiet COM portu OmniRig iestatījumos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Radio caur TCI (%1): COM ports netiek izmantots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Radio caur tīklu (%1, %2): COM ports netiek izmantots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Radio caur USB (%1): COM ports netiek izmantots.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Radio %1: CAT nav izvēlēts COM ports.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Izvēlieties seriālo portu Iestatījumi › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT ports %1: COM portu sarakstu nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT ports %1 ir pieejams (radio %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT ports %1 neeksistē (esošie porti: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Pievienojiet atkal USB kabeli un ieslēdziet radio, vai izvēlieties pareizo portu Iestatījumi › Radio: citā USB ligzdā Windows var piešķirt citu numuru.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT ar VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT caur CAT, bet radio nav iestatīts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Izvēlieties radio Iestatījumi › Radio vai citu PTT metodi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT caur CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT ar %1 CAT portā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT ports %1: COM portu sarakstu nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT ports %1 (%2) ir pieejams.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT ports %1 (%2) neeksistē (esošie porti: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Pievienojiet atkal PTT saskarni vai izvēlieties pareizo portu Iestatījumi › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI audio (caur tīklu).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: nav izvēlēta skaņas karte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Izvēlieties radio skaņas karti Iestatījumi › Audio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: skaņas karšu sarakstu nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» ir pieejama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» nav pieejama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Pievienojiet atkal USB skaņas karti (vai ieslēdziet radio), vai izvēlieties to atkal Iestatījumi › Audio. Pieejamas: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Šī instance jau ir atvērta: pārbaude nolasa tās saglabātos iestatījumus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>NBMODES instance «%1» ir atvērta un izmanto to pašu portu %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>COM portu var atvērt tikai viena programma: piešķiriet katrai instancei savu radio un portu vai aizveriet vienu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>NBMODES instance «%1» ir atvērta ar citiem portiem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 ir atvērts: tas ir radio izvēlētais CAT savienojums.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 ir atvērts: ja tas izmanto to pašu radio, tas tur COM portu aizņemtu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Aizveriet to vai piešķiriet tam citu radio/portu (šī pārbaude neko neaizver).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Darbojošos programmu sarakstu nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Neviena cita zināma radio programma nav atvērta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>Datora pulksteņa nobīde, izmērīta ar NTP: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Sinhronizējiet pulksteni (Windows: Datums un laiks › Interneta laiks) vai izmantojiet laika sinhronizācijas programmu; FT8 vajag precizitāti pussekundes robežās.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Windows laika sinhronizācija ir izslēgta (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Ieslēdziet Interneta laiku sadaļā Datums un laiks vai izmantojiet laika sinhronizācijas programmu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Windows Time serviss darbojas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Windows Time serviss ir apturēts (Windows 7 tas startē pats apmēram reizi nedēļā).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>FT8 labāk der programma, kas bieži sinhronizē, vai iestatiet servisu «Windows Time» uz automātisku (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Windows Time servisa stāvokli nevarēja nolasīt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Pēdējā sinhronizācija: Windows 7 bez administratora tiesībām to nerāda; pulksteņa nobīdi mēra NBMODES, kamēr tas ir atvērts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Sūtīšana uz žurnāla programmām caur UDP ir izslēgta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>Lai izmantotu JTAlert, GridTracker vai Log4OM: Iestatījumi › Ziņošana › UDP serveris (parasti 127.0.0.1, ports 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP ports «%1» nav derīgs.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Izmantojiet skaitli no 1024 līdz 65535 (parasti 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP serveris «%1» nav derīga adrese.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Ierakstiet adresi, piemēram, 127.0.0.1 (šis dators) vai 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP ports %1 ir sistēmas ports (zem 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Izmantojiet žurnāla programmas portu, parasti 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP uz %1 (šis dators).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast uz %1 bez tīkla saskarnes.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Izvēlieties saskarnes (vismaz loopback) Iestatījumi › Ziņošana.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast uz %1: vairākas programmas var klausīties kopā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP uz citu datoru (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Pārbaudiet, vai šī datora ugunsmūris ielaiž portu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM un UDP serveris izmanto to pašu adresi un portu %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Piešķiriet N1MM savu portu (parasti 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Iestatījumi nav atrasti: šī instance nekad nav startēta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Startējiet NBMODES vienreiz ar to pašu --rig-name un aizpildiet Iestatījumus.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Atsauce vēl nav saglabāta: tā tiek saglabāta, kad NBMODES pirmo reizi tiek normāli aizvērts.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Vai nospiediet «Izmantot pašreizējos iestatījumus kā atsauci», kad viss darbojas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Nav atšķirību no %1 atsauces.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: bija «%2», tagad «%3» (%4 atsauce).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>tukšs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Ja stacija iepriekš darbojās, šī izmaiņa ir pirmā aizdomās turamā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Radio un porti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Skaņas kartes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Citas radio programmas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Pulkstenis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP uz žurnāla programmām</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Kas mainījies?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Stacijas pārbaude</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Stacijas pārbaude — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Šī pārbaude tikai lasa: tā nemaina iestatījumus, neatver portus, neaizver programmas.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Pārbaudīt vēlreiz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Izmantot pašreizējos iestatījumus kā atsauci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Saglabā radio, portu, audio un UDP iestatījumus (nekad paroles) kā atsauci sadaļai «Kas mainījies?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Kopēt atskaiti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 zaļi, %2 dzelteni, %3 sarkani.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Radio %1: savienojuma veidu (COM ports vai tīkls) no šejienes nevar noteikt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Atveriet pārbaudi no programmas (izvēlne Palīdzība), lai pilnībā pārbaudītu radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT ar %1 caur radio programmu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT ar %1: portu no šejienes nevar noteikt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT ar %1, bet tam nav COM porta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Izvēlieties PTT portu Iestatījumi › Radio vai citu PTT metodi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Notiek raidīšana: pārbaude gaida raidīšanas beigas. Tad nospiediet «Pārbaudīt vēlreiz».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m jonosfēras izkliede (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP jonosfēras izkliede (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m jonosfēras izkliede (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m un 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo un lietus izkliede (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Izkliede no lidmašīnām (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>Tx signāls sasniedz %1 Hz: virs ~%2 Hz radio SSB filtrs nogriež augšējos toņus, samaziniet Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 ar 15 s virs 5 GHz: lidmašīnu izkliedes Doplera efektam vajag Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>EME nav ieteicami 15 s periodi: izmantojiet 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz ir plats šim datoram: dekodēšana ilgst ilgāk, parasti pietiek ar 100-200 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Main window</source>
+        <translation>Galvenais logs</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automātiski (paslēptas, ja loga platums mazāks par 1100 px)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Vienmēr rādītas</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Vienmēr paslēptas</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Rindas Režīms un Diapazons:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rindas Režīms un Diapazons zem zilās joslas augšā (parastais skats).&lt;/p&gt;&lt;p&gt;Paslēptas: abas rindas pazūd, dekodējumi iegūst augstumu, un zilajā joslā tā vietā ir saraksti Režīms un Diapazons. Kādi režīmi un diapazoni tiek piedāvāti, joprojām izvēlas Skats › Režīmu un diapazonu pogas.&lt;/p&gt;&lt;p&gt;Automātiski: paslēptas, ja logs ir šaurāks par 1100 px, rādītas, ja platāks. Šeit vai ar roku izvēlnē Skats izdarīta izvēle ir spēkā jebkurā platumā.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Lēns dators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Augstāka prioritāte NBMODES un tā dekoderiem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES un dekoders darbojas ar prioritāti «virs normālas», vēlā dekodēšanas fāze ar «zem normālas». Vecā datorā antivīrusa skenēšana vai pārlūks vairs neaizkavē dekodējumus.&lt;/p&gt;&lt;p&gt;Izslēgts: viss ar normālu prioritāti, kā agrāk.&lt;/p&gt;&lt;p&gt;Datorā ar 2 vai mazāk kodoliem paaugstināts tiek tikai NBMODES: dekoderi paliek ar normālu prioritāti, lai CAT programmām netrūktu resursu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Uztveršanas līmenis</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Automātiski regulēt Vol RX (līmeņa mērītājs ap 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tikai uztveršanas laikā: ne vairāk kā viens 3 dB solis ar Vol RX slīdni ik pēc diviem periodiem, ja vidējais līmenis paliek ārpus 24-36 dB. Periodi ar raidīšanu tiek ignorēti. Ne ar TCI AGC opciju.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Brīdināt, ja skaņas kartes ieeja ir pārslogota</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ziņojums statusa joslā (ne biežāk kā ik pēc 5 minūtēm), kad daudzi paraugi sasniedz pilnu skalu pirms Vol RX. Vol RX to nevar salabot: samaziniet radio USB/AF izeju vai Windows ierakstīšanas līmeni.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>ALC kalibrēšana ar Skaņot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>Kalibrēšanas beigās vēlamais ALC rādījums (Rīki › Kalibrēt ALC ar Skaņot). Palieciet zem 30 %: virs tā NBMODES raidīšanas laikā pats samazina Vol TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>ALC mērķis:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Sāciet to no Rīki › Kalibrēt ALC ar Skaņot: tas raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX. Vajag radio, kas paziņo ALC caur CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Papildu UDP adresāti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Līdz 3 papildu programmām, kas saņem tos pašus UDP ziņojumus kā cilnes Ziņošana UDP serveris (piem. JTAlert, GridTracker un žurnāla programma kopā, bez multicast). Skaitliska adrese vai localhost, kols un ports.&lt;/p&gt;&lt;p&gt;Tie tiek izmantoti tikai tad, ja ir iestatīts galvenais UDP serveris.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Vājas stacijas (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Atkārtot manu RR73, ja otra stacija ir vāja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pēc mana pirmā RR73 (vai RRR) stacijai, kurai nosūtīju atskaiti, kas vienāda ar slieksni vai zem tā, Iespējot Tx paliek ieslēgts un RR73 tiek nosūtīts vēlreiz, lai pazaudēts RR73 neatstātu QSO pusē. Tas apstājas uzreiz, ja stacija sūta 73 vai RR73, izsauc kādu citu vai sauc CQ. Ne ar Multi Answer, Fox un Hound.&lt;/p&gt;&lt;p&gt;QSO tiek ierakstīts žurnālā tikai vienreiz, pie pirmā RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Nosūtītā atskaite vienāda vai zem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>papildu RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>Idejas no Decodium 4.0 Core Shannon, autors IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Nav.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Tiks izmantoti: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Tiks izmantoti: %1 — ignorēti (nav skaitliska adrese:ports vai vairāk nekā 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>nav</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Meklēt iestatījumos (piem. PTT, seriālais ports, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Ierakstiet vienu vai vairākus vārdus: saraksts rāda atbilstošos iestatījumus; izvēlieties vienu, lai atvērtu tā cilni un redzētu lauka iemirgošanos.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(nekas nav atrasts)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Dekodējumu vēsture (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>izsaukuma signāls (vesels vārds) vai ziņojuma vārdi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Izsaukuma signāls vai teksts:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Visi diapazoni</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Diapazons:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Tukšs = visi režīmi. «Q65» atrod arī Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Režīms:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>No (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>līdz:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Tikai uztvertās rindas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Meklēt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Eksportēt CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>Nolasa ALL.TXT tikai tad, kad nospiežat Meklēt.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Diapazons</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Režīms</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Ziņojums</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Nav ALL.TXT mapē %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Apturēt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Meklē…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>Atrastas %1 rindas %2 failā(-os), nolasītas %3 rindas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — parādītas: pēdējās %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — no %1 līdz %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — labākais signāls %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (apturēts)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Eksportēt CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV faili (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Nevar ierakstīt %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 rindas ierakstītas %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: DAX kanālam, ko SmartSDR piešķir jūsu slice, jābūt "DAX RX" ierīces kanālam, un DAX ierīce nedrīkst būt Windows noklusējuma skaņas ierīce.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Atrastas SmartSDR DAX skaņas kartes: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX skaņas kartes nav atrastas. Startējiet SmartSDR un DAX, tad nospiediet Atsvaidzināt.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Attāluma mērvienība</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Kilometri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Jūdzes</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(tas pats lauks, kas cilnē Vispārīgi)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Makro pēc reģiona</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Reģions %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makro opcija JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Atskaite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokators</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ un kārtas numurs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>Tx RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ, ko sūta ar «RSQ un kārtas numurs» (%R), kā MSHV: R 1-5, S un Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Numurs</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Kārtas numurs (%N); tas palielinās par vienu ar katru QSO, kas ierakstīts ar «RSQ un kārtas numurs»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makro opcija MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Aktivitātes veids</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Standarta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Field Day apmaiņa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Roundup apmaiņa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Tā pati izvēle kā Papildu › Īpašā darbības aktivitāte (viens iestatījums, divas vietas). Fox un Hound paliek programmas ziņā.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Vietturi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Mans izsaukums = %M   Viņa izsaukums = %T   Atskaite (RST vai RSQ) = %R   4 rakstzīmju lokators = %G4
+6 rakstzīmju lokators = %G6   Klausīšanās frekvence (QRG) = %QRG   Kārtas numurs = %N
+Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO   Atdalošais cipars + viņa sufikss = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Ģenerēt ziņojumus</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Atkal parāda makro ziņojumus ar K1ABC kā otru staciju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makro JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Iestatīt noklusējuma makro</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makro MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Ar Fox vai Hound ziņojumus sastāda programma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Rinda paliek tukša.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Dažas rakstzīmes netiek sūtītas FSK441, JT6M, JTMS vai ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 ir tukšs: rinda paliek tukša.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 neatbilst FT8 formātam: tas kļūst par brīvu tekstu, un Auto Seq to neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 neatbilst FT8 formātam: tas kļūst par 13 rakstzīmju brīvu tekstu («%2»), un Auto Seq to neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 ir standarta ziņojums, bet ne tāda veida, kāds vajadzīgs šai rindai (Tx2 atskaite, Tx3 R + atskaite, Tx4 RRR vai RR73, Tx5 73, Tx6 un Tx7 CQ): Auto Seq to šeit neatpazīst.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Varat to saglabāt, bet galvenajā logā Tx rinda paliek ar sarkanu apmali, un pirms tās raidīšanas parādās brīdinājums.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet klasteris</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Komanda:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>piem. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Sūtīt</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Apturēt ritināšanu</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Dubultklikšķis uz «DX de» rindas: QSY un DX izsaukums, nekad Tx</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(gaida savienojumu)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>savienots</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>atvienots</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Atvienot</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Savienot</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(paslēpts)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Lidmašīnu dati</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Lidmašīnu dati: apmaiņa ar airplanes.live, VHF e Superiori un OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Serviss</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Pieprasījums</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Laiks</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Baiti</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Atlikušais limits</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kļūda</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Kods</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Reiss</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Pozīcija</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Augstums ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Ātrums kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Kurss</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Vecums</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultāts</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Kontroles tabula</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Saņemtais teksts</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live un OpenSky izmanto HTTPS: dati ceļo šifrēti, bet programma tos nolasa atklātā veidā (vienkāršs JSON). VHF e Superiori izmanto HTTP: nekas nav šifrēts. Vienīgais nelasāmais elements ir OpenSky piekļuves tokens; tokeni, paroles un noslēpumi šeit vienmēr ir paslēpti.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Tikai izmantotie</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Apturēt</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Paturēt redzamo; jaunas apmaiņas netiek pievienotas</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopēt</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Notīrīt</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Gaida nākamo apmaiņu (ik pēc 30 s, kamēr ieslēgta Izkliede no lidmašīnām).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(tukša atbilde)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… nogriezts pie 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>izmantots</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>izmantots: logs %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>atmests: nav pozīcijas</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>atmests: uz zemes</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>atmests: nav augstuma</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>atmests: zem 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>atmests: zem 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Nav lidmašīnu: tukša atbilde</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Nav lidmašīnu: atbildi nevar nolasīt (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 lidmašīnas atbildē, %2 izmantotas logiem%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (parādītas pirmās %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: lidmašīnu avots</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: lidmašīnu avots (AirScout .feed fails)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Nav importēts.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Importēts: serveris %1, lietotājs %2, parole %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>trūkst</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Izmanto tikai kā rezervi: kad airplanes.live nav atbildējis 2 minūtes, tad OpenSky. Parole tiek glabāta tikai sistēmas atslēgu glabātuvē, nekad iestatījumos vai žurnālā.&lt;br&gt;&lt;b&gt;Brīdinājums:&lt;/b&gt; šis serveris izmanto HTTP bez šifrēšanas, tāpēc parole tīklā ceļo lasāma. Neizmantojiet paroli, ko lietojat citur.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Importēt .feed failu…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori feed fails</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;Visi faili (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Failu nevar nolasīt.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Tas nav derīgs Virtual Radar Server .feed fails (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>trūkst lietotāja</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Importēts. NBMODES .feed fails vairs nav vajadzīgs; glabājiet to privāti.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Importēts tikai šai sesijai: nav sistēmas atslēgu glabātuves.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Izkliede no lidmašīnām ir izslēgta (Piederumi › Izkliede no lidmašīnām): nav apmaiņas.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Izkliede no lidmašīnām darbojas no 50 MHz uz augšu: šajā diapazonā nav apmaiņas.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Trūkst mana lokatora (Iestatījumi): nav apmaiņas.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Trūkst DX lokatora: nav apmaiņas, līdz tiek ievadīts DX lokators.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Apmaiņa ik pēc 30 s. Secība: airplanes.live, tad VHF e Superiori, tad OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Apmaiņa ik pēc 30 s. Secība: airplanes.live, tad OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Izcelt izsaukuma signālus, lokatorus un valstis</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Atbilstošie dekodējumi tiek rakstīti slīpraksta lielajiem burtiem, zemāk izvēlētajā krāsā, visos skatos. Rindas, kas izsauc mani, paliek sarkanas.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Saraksts ieslēgts</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Izsaukuma signāli</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Atdaliet ar komatiem vai atstarpēm; * = jebkādas rakstzīmes, piem. 3Y*, */P. IC8TEM atbilst arī IC8TEM/P un EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Lokatori</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Ziņojumā ierakstītais lokators, piem. JN*, KN05. 6 rakstzīmju lokators atbilst arī savam 4 rakstzīmju kvadrātam, jo FT8 ziņojumi nes tikai 4 rakstzīmes</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Valstis</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Nosaukumi kā DXCC sarakstā vai prefiksi, atdalīti ar komatiem, piem. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Krāsa…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Izcelto dekodējumu krāsa</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Kā izskatās izcelts dekodējums</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Signāls</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Rindas</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Vairāk…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Dziļums</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodēšanas dziļums</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Vairāk (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Visas pārējās uztveršanas opcijas; skaitlis rāda, cik atšķiras no noklusējuma</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Uztveršanas opcijas</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Dekodēšana</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>cik daudz strādā dekoders</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signāla tīrīšana</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>maina audio pirms dekodera</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Rādāmās rindas</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>neskar ne audio, ne dekoderu</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc un SD dekoders: vienmēr ieslēgti</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>Nav efekta režīmā %1: darbojas režīmā %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>Nav efekta režīmā %1.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Rāda vai paslēpj rindas Režīms un Diapazons; ja paslēptas, zilajā joslā ir saraksti Režīms un Diapazons.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Pats koriģē NBMODES izmantoto laiku: no NTP vai no dekodējumu DT, ja neviens NTP serveris neatbild. Windows pulkstenis nemainās.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Atgriežas pie datora laika, kāds tas ir, un izslēdz automātisko korekciju.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>NTP serveris, ar kuru salīdzina datora pulksteni. Ja tas neatbild, tiek izmēģināti publiski rezerves serveri.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Ieraksti, žurnāli, saraksti, imports un Iestatījumi.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Ko redzat ekrānā: logi, izkārtojums, krāsas.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Režīms un uztveršana: cik dziļi dekodēt un kuras rindas rādīt.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4 palīgi, EME, izkliede no lidmašīnām, tērzēšana, klasteris un atsevišķi logi.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, stacijas vadība, raidīšanas aizsardzība, serveri, kalibrēšana un testi.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Rokasgrāmatas, īsinājumtaustiņi, atjauninājumi un kļūdu ziņojumi.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Pārslēgties starp saglabātām izsaukuma signāla, radio un iestatījumu kopām.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Ko programma drīkst darīt pati: atbildēt, izsaukt un likt rindā stacijas. Automātiskās secības var raidīt.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Atbild vairākām stacijām, kas jūs izsauc, vienai pēc otras. Raida.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Cik stacijas sekot vienlaikus un cik reizes atkārtot.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Meklē vēlamās stacijas un izsauc tās pati. Raida.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Ko medīt un cik ilgi uzstāt.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Gaida izvēlētu staciju un izsauc to, tiklīdz tā ir dzirdama. Raida.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Kurai stacijai atbildēt pēc jūsu CQ un kuru izsauc Wait and Pounce. Raida.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Pēc jūsu CQ atbild arī stacijām, kas jau ir žurnālā. Raida.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Logs ar strādātajiem un trūkstošajiem lokatoriem un DXCC.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Strādāt ar DXpedīciju (Hound) vai būt DXpedīcijai (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Parastais FT8, bez DXpedīcijas režīma.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Jūs izsaucat DXpedīcijas Fox.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Jūs izsaucat Fox, kas izmanto SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Jūs esat DXpedīcija un atbildat vairākām stacijām vienlaikus. Raida.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Jūs esat DXpedīcija ar SuperFox signālu. Raida.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Pats ieslēdz Hound, kad dzirdams Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Meklē SuperFox signālu arī tad, kad esat parastajā FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Atver ierakstītu WAV failu un dekodē to pašreizējā režīmā.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Atver un dekodē WAV, kas seko pēdējam, tajā pašā mapē.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Dekodē vienu pēc otra visus mapē atlikušos WAV failus.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Kurus audio ierakstus un teksta failus glabāt diskā.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Bez ierakstiem: mazāk vietas diskā. Dekodējumi paliek ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Glabā WAV tikai tiem periodiem, kuros kaut kas tika dekodēts.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Glabā katra perioda WAV: labi signālu izpētei, bet ātri piepilda disku.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Startējot dzēš VISUS saglabāšanas mapes failus, kas vecāki par 30 dienām, ne tikai ierakstus.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Pēc cik dienām saglabātie WAV faili tiek dzēsti. Mūžīgi tos patur, ja vien nav atzīmēts 30 dienu vienums.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Dzēš visus saglabāšanas mapes ierakstus. Tos nevar atgūt.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Kā glabāt ALL.TXT, failu ar visiem dekodējumiem: viens fails, viens gadā vai viens mēnesī.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
+        <translation>Viens ALL.TXT visam: viegli meklēt, bet tas nemitīgi aug.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Katru gadu sākas jauns fails.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Katru mēnesi sākas jauns fails: ieteicams, ja daudz dekodējat.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Pārtrauc dekodējumu rakstīšanu diskā: jaunie neietilpst dekodējumu vēsturē.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Dzēš lietošanā esošo ALL.TXT failu. Iepriekšējo mēnešu vai gadu faili paliek.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Cik daudz rakstīt programmas iekšējā žurnālā.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Raksta tikai svarīgos notikumus.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Raksta daudz vairāk detaļu: tikai problēmas izpētei.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Neraksta programmas notikumus.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Uztvert no SDR (arī caur tīklu) skaņas kartes vietā.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Viss par žurnālu: logs, kopijas, imports, augšupielāde, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Logs ar žurnāla QSO: meklēt, labot, sūtīt.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Brīdinājums, kad izsaucat staciju, ar kuru jau strādāts šajā diapazonā un režīmā.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Reizi dienā saglabā žurnāla kopiju, par pēdējām 14 dienām.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Atver mapi ar žurnāla ikdienas kopijām.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Atver mapi ar ziņojumiem, kas rakstīti, kad programma aizveras pati: noderīgi kļūdas ziņošanai.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Atver NBMODES datu mapi: wsjtx.log, ALL.TXT un citi faili.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Atver mapi, kurā ir ADIF žurnāls.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Iekopē NBMODES žurnālā ar citu programmu veiktos QSO.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Pats nosūta katru QSO uz tiešsaistes žurnāliem. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Tiklīdz saglabājat QSO, tas tiek nosūtīts uz QRZ.com. Vajag jūsu Logbook atslēgu.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Tiklīdz saglabājat QSO, tas tiek nosūtīts uz Club Log. Vajag jūsu Club Log pieteikšanos.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Strādātās un apstiprinātās valstis pēc Club Log datiem un Telegram brīdinājumi par trūkstošajām.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Raksta pašreizējo sacensību žurnālu Cabrillo formātā nosūtīšanai organizatoriem.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Raksta Cabrillo žurnālu ARRL EME sacensībām.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Iztukšo sacensību žurnālu un sāk no jauna. Ja vajag, vispirms eksportējiet Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Dzēš ADIF žurnālu: QSO un jau strādāto krāsas pazūd. Atgūt to var tikai ikdienas kopijas.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Dzēš wsjtx.log, vienkāršo QSO sarakstu. ADIF žurnāls nemainās.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Programmas izmantotie saraksti: ignorētās stacijas, lokatori, izsaucēji.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Pievienot vai noņemt izsaukuma signālus, kurus nevēlaties redzēt vai izsaukt.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Iztukšo sarakstu: ignorētās stacijas atkal kļūst redzamas.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Tagad lejupielādē izsaukuma signālu un lokatoru sarakstu, ko izmanto attālumam un virzienam. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Reizi dienā pats lejupielādē lokatorus un LoTW lietotāju sarakstu.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Ar G7VRD meklē to staciju lokatorus, kuras to nesūta.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Dzēš saglabātos saliktos izsaukuma signālus: noderīgi, ja WSPR vai FST4W rāda nepareizu izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Iztukšo nesen dzirdēto Q65 staciju sarakstu.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Cik daudz detalizētā žurnāla paturēt — to izmanto problēmu izpratnei.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Lietošanā esošajā failā glabātās dienas: mazāk dienu, vieglāks fails.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Pēc cik dienām arhivētie žurnāli tiek dzēsti.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Atver mapi, kurā atrodas NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Atver mapi ar pagājušo dienu žurnāliem.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Kopē izsaukuma signālu, lokatoru, radio un audio no programmas, kas jau instalēta šajā datorā.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Saglabā jūsu NBMODES iestatījumus failā — kā kopiju vai citam datoram.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Ielādē iepriekš failā saglabātos NBMODES iestatījumus.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Atkal soli pa solim vada cauri izsaukuma signālam, radio un audio.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Izsaukuma signāls, radio, audio, frekvences, krāsas un viss pārējais.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Aizver NBMODES. Notiekošā raidīšana apstājas.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Meklēt pagātnes dekodējumus ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Atver lielo logu ar ūdenskritumu un spektru.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Rāda meteoru izkliedes režīmu (MSK144, FSK441…) pingus.</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Otrs meteoru izkliedes displejs otrajam uztveršanas kanālam.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Rāda vai paslēpj spektra pastiprinājuma, nulles un ātruma vadīklas.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Panelis ar to, kas zināms par izvēlēto izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Ziņojumi, lai vienotos ar DX par citu frekvenci.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Sagatavo ziņojumu, kas lūdz DX pāriet uz citu frekvenci vai režīmu.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Saņemto QSY pieprasījumu saraksts.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Atver paziņojumu, kad kāds lūdz jūs mainīt frekvenci.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Kā izkārtoti galvenā loga paneļi.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Pats izvēlas izkārtojumu, kas vislabāk der logam.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Dekodējumu saraksts aizņem visu augstumu: redzams vairāk rindu.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>Abi saraksti augšā un vadīklas apakšā, kā WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Visi paneļi, lielam logam.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Mazs logs ar būtiskāko.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Izkārtojums kā MSHV, meteoru izkliedei.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Izkārtojums kā JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Izkārtojums kā JTDX, ar abiem dekodējumu sarakstiem blakus.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Pārvieto diapazonu un režīmu pogas uz labo pusi.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Pārvieto kartītes Statuss un uztveršanas opcijas uz atsevišķu logu.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Krāsa, lai atšķirtu šo programmas kopiju no citām.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Rāda pogas HF diapazona maiņai ar vienu klikšķi.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Rāda diapazonu pogas no 50 MHz uz augšu.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Izvēlieties, kurus režīmus un diapazonus rādīt kā pogas.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Zem Tx lauka rāda stacijas, kas jūs izsauc.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Tēmas, krāsas un ūdenskrituma zīmēšana. Dekodēšana nemainās.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Visas programmas krāsas. Mainās uzreiz, bez restarta.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Tumšs fons: naktī mazāk nogurdina acis.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Dekodēto rindu krāsas: CQ, jauna valsts, jauns lokators, mans izsaukuma signāls.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Kas zīmē ūdenskritumu: videokarte vai procesors. Mainiet tikai tad, ja ūdenskritums raustās.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Paslēpj pastāvīgos nesējus, ko programma ir iemācījusies.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Kā atzīmēt stacijas, kas jau ir žurnālā, un tās, kas jūs uztvēra.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Iekrāso arī atskaites un sveicienus, ne tikai CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Zaļš fons jau strādātām stacijām.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Pārsvītrota rinda jau strādātām stacijām, kā JTDX. Izslēdz Pasvītrot.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Pasvītrota rinda jau strādātām stacijām. Izslēdz Pārsvītrot.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Dzeltenā krāsā atzīmē tos, kas uztvēra jūsu signālu pēc PSK Reporter datiem. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Zīmes “mani uztvēra” forma: vismazāk pamanāmā.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Zīmes “mani uztvēra” forma: redzama no tālienes.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Zīmes “mani uztvēra” forma: rombs līnijas vietā.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Zīme rindas beigās LoTW lietotājiem: QSO, visticamāk, tiks apstiprināts.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Tikai klausīšanās: paslēpj apakšējās vadīklas, lai palielinātu dekodējumu logus.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Zīmē tekstu ar mazāku procesora slodzi. Darbojas no nākamā starta.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Maina režīmu. Radio pāriet uz jaunā režīma frekvenci.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Ļoti vāji signāli garajos un vidējos viļņos: lēni periodi, no 15 sekundēm līdz pusstundai.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Sacensības un ātri QSO: 7,5 sekunžu periodi. Mazāk jutīgs nekā FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Visvairāk lietotais: 15 sekunžu periodi, QSO apmēram minūtē.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Vāji signāli mikroviļņos un EME: 60 sekunžu periodi.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Vāji signāli HF ar ļoti šauru joslu: 60 sekunžu periodi.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME un vāji signāli VHF: 60 sekunžu periodi. Ja bloķēts, atbloķējiet to Iestatījumi › Vispārīgi.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, jonosfēras izkliede un izkliede no lidmašīnām: tiek galā ar vājiem nestabiliem signāliem. Ja bloķēts, atbloķējiet to Iestatījumi › Vispārīgi.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY.</source>
+        <translation>Brīva rakstīšana no tastatūras, kā RTTY.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteoru izkliede: notver sekundes daļas ilgus pingus. No 28 MHz uz augšu.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Kā WSPR, bet garajiem un vidējiem viļņiem: mēra izplatīšanos, bez QSO. Var raidīt pats.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Mēra izplatīšanos ar mazu jaudu, bez QSO. Var raidīt pats.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Klausās jūsu atbalsi no Mēness. Raida ar intervāliem, kad Tx ir iespējots.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Tikai Q65 un JT65, izkliede no lidmašīnām izslēgta; noklikšķiniet vēlreiz, lai atgrieztos.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Mēra radio frekvences kļūdu ar atskaites stacijām. Neraida.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Vieglākais: lēniem datoriem. Palaiž garām vājākos signālus.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Kompromiss starp ātrumu un vājiem signāliem.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Atrod vairāk vāju signālu, bet vairāk noslogo procesoru.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Izmēģinājuma dekoders, kas meklē vājākus signālus: vairāk darba datoram.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Izmēģinājuma signāla sagatavošana, ņemta no JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Darbina arī WSJT-X b8 dekoderu: dažas stacijas vairāk, vairāk darba datoram.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Trešais, vēlāks dekodēšanas gājiens: atrod vēl dažas stacijas, vairāk izmanto procesoru.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Atmet maz ticamus FT8 dekodējumus: mazāk izdomātu rindu, daži vāji signāli zūd.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Atgūst signālus, kas slīd frekvencē, no 144 MHz uz augšu.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Cik tālu frekvencē signāls drīkst aizslīdēt, kamēr to meklē.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Vispirms ieslēdziet Dreifa atgūšanu.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Klausās ar SDR un radio kopā: divkāršo datora slodzi.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Dekodē tikai to, kas iziet cauri radio uztveršanas filtram.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>FT8 dekodera smalkie iestatījumi. Lēnā datorā pietiek ar datora jaudu.</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Izmanto vairākus procesora kodolus kopā: dekodē ātrāk. Ieteicams ar 2 vai vairāk kodoliem.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Cik kodolus izmantot FT8. Auto gandrīz vienmēr der.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Cik reizes iziet cauri tam pašam periodam: vairāk ciklu, vairāk signālu un vairāk darba datoram.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Cikli, ko izmanto ar izslēgtu Tx: tikai klausoties ir vairāk laika dekodēšanai.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Cik ļoti uzstāt jūsu Rx frekvences tuvumā, kur DX atbild.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Cik vājus signālus meklēt: jutīgāks atrod vairāk, bet var vairāk kļūdīties.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Meklē tikai drošus signālus: ātrākais.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Pieņem vājākus signālus.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Zemi sliekšņi un vēl viens gājiens: jutīgākais un lēnākais.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Kad sākt dekodēšanu. Agri: vairāk laika atbildei. Vēlu: vairāk signālu.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Dekodē divreiz: vienreiz agri, vienreiz, kad periods beidzies.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Dekodē trīsreiz, perioda beigās: pirmās rindas ātrāk, vairāk darba datoram.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Sāk pirms perioda beigām: lēniem datoriem. Var palaist garām vēlās stacijas.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Sāk parastajā brīdī.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Gaida ilgāk: dzird arī stacijas, kuru pulkstenis atpaliek.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Meklē DX Call izsaukuma signālu visā audio joslā, ne tikai Rx frekvencē.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Palīdzība vājiem signāliem: jau zināmā informācija (AP) un vairāku periodu summēšana.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Izmanto iepriekš dzirdētās stacijas, lai tās atkal dekodētu, kad tās ir vājākas.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Rāda vāju AP dekodējumu tikai tad, ja to apstiprina otrs: mazāk viltus rindu.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Izmanto jau zināmo (jūsu izsaukuma signālu, DX), lai dekodētu vājākus signālus.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Izmanto jau zināmo (jūsu izsaukuma signālu, DX), lai dekodētu vājākus JT65 signālus.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Mērķtiecīgi meklē DX Call ierakstīto izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Noņem atzīmes a1, a2… rindu beigās, kas dekodētas ar AP palīdzību.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Summē vairākus viena ziņojuma periodus, lai izceltu ļoti vājus signālus.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Salīdzina signālu ar zināmiem izsaukuma signāliem: palīdz EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Pēc veiksmīgas dekodēšanas periodu summa sākas atkal no nulles.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Meteoru izkliedes dekoderi un palīgi.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Kuru dekoderu izmantot MSK144 pingiem.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Summē viena pinga kadrus: palīdz ar vājiem pingiem.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Raksta rindu arī periodiem bez dekodējumiem, lai redzētu, ka uztveršana turpinās.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Otrs FSK441 dekoders blakus pirmajam.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Rāda arī īsos MSK144 ziņojumus starp citām stacijām.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Lēniem datoriem: kā atvieglot dekoderu.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Ja dators nevar pabeigt laikā, tas pats samazina dekodera piepūli un vēlāk to atkal palielina.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Pārbauda mazāk FT8 kandidātu, lai lēns dators pabeigtu laikā.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Trokšņu slāpētājs un cita uztvertā signāla tīrīšana.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Noņem impulsu troksni, dekodējot gan ar to, gan bez tā.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Noņem impulsu troksni, nenogriežot meteoru pingus.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Noņem pastāvīgos nesējus pirms MSK144 dekodēšanas.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Kompensē pastiprinājuma izmaiņas, ko izraisa radio AGC.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Noņem klikšķus pirms FSK441 dekodēšanas.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Filtri dekodētajām rindām: tie slēpj, bet nemaina dekodēšanu.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Ieslēdz vai izslēdz izvēlētos filtrus.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Izvēlieties, kuras valstis, lokatorus un kontinentus redzēt. Tie darbojas ar ieslēgtiem Filtriem.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Izsaukuma signāli, lokatori un valstis, ko rādīt slīpraksta lielajiem burtiem jūsu izvēlētā krāsā. Tie neko neslēpj.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Uz brīdi rāda visu, nezaudējot filtru izvēles.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Rāda tikai CQ un 73 rindas.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Rāda tikai šajā diapazonā jaunas valstis vai lokatorus.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Paslēpj stacijas, kas jau ir žurnālā.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Rāda tikai stacijas, kas izmanto LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Stacija, ar kuru strādāts vienā diapazonā, skaitās strādāta visā grupā (HF vai VHF un augstāk).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Ja tas pats ziņojums periodā dekodēts divreiz, rāda to tikai vienreiz.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Ziņojums mainīts 2 s laikā no raidīšanas sākuma: atmestā ziņojuma rinda tiek aizstāta, kā JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Dekodētajās rindās raksta valsts prefiksu pirms valsts nosaukuma (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Klikšķis uz ūdenskrituma vairs nepārvieto Rx un Tx frekvences.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Turpina uztvert, kamēr raidāt: satelītiem vai divām antenām.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>EME DXpedīcijai: liek rindā Q65 stacijas, kas izsauc.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Iestata Q65 ar vienu klikšķi katram lietojumam: EME, jonosfēras izkliede, tropo, lidmašīnas. Radio frekvence nemainās.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Lielākais JT65 staciju skaits periodā: lēnos datoros dekoders pabeidz laikā.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Aktivitāte, vairākas atbildes, meklētās stacijas un diapazonu grafiks FT8 un FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>Jau strādāts tikai kopš vakara sākuma, FT8 Aktivitātei.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Laiki, diapazoni un punktu skaitīšanas noteikumi.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Izsaukuma signāli, kurus meklējat: programma brīdina, kad tos dzird.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Katrā UTC stundā pāriet uz tai izvēlēto FT8 diapazonu, nekad QSO laikā.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Izvēlieties FT8 diapazonu katrai diennakts stundai (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Maina diapazonu ik pēc dažiem periodiem, tikai klausoties. Raidīšana paliek bloķēta.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Izvēlieties diapazonus un cik periodus palikt katrā.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Pēc RR73 saņemšanas nosūta pēdējo 73. Raida.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Rīki sakariem caur Mēnesi.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Mēness pozīcija, Doplers un signāla pasliktināšanās.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Mēness atbalss grafiks režīmā Echo.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Kad Mēness ir redzams gan jums, gan DX.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Atver EME operatoru tērzēšanu. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Jūsu uztveršanas sistēmas trokšņa temperatūra pa diapazoniem: izmanto Dgrd aprēķinam.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Pārinstalē Microsoft komponentu, kas vajadzīgs EME tērzēšanai.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>VHF un augstāku frekvenču sakari ar atstarošanu no lidmašīnām.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Rāda, kad lidmašīna būs pusceļā starp jums un DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Iestata Q65-15B ar Max Drift 50, kas piemērots ātrajām atstarošanām no lidmašīnām.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Raksta KST tērzēšanai laikus, kad lidmašīna būs pusceļā: jūs ielīmējat un nosūtāt.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Attālums, augstums un brīdinājumi par lidmašīnām.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>No kuriem servisiem iegūt lidmašīnu datus un ko tiem sūtīt.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Ielādē failu, kas norāda, kur nolasīt lidmašīnu pozīcijas.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX klasteris un operatoru tērzēšana. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX spoti reāllaikā. Dubultklikšķis: radio pāriet uz frekvenci.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Klastera adrese, pieteikšanās un filtri.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Klasteris kā vienkāršs teksts, kur varat rakstīt komandas.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>ON4KST tērzēšana sakaru sarunāšanai VHF, UHF, mikroviļņos, 6 m un zemajos diapazonos.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>KST tērzēšanas izsaukuma signāls, parole un istaba.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Atsevišķi logi ar sarakstiem un grafikiem.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Tagad aktīvo staciju saraksts ar punktiem un prioritāti.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Kuri periodi tiek summēti.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Vajag JT4 vai JT65 režīmu ar VHF funkcijām.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>Pašreizējās sacensībās veiktie QSO.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO, kas veikti, kad jūs esat Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Kas uztvēra jūsu WSPR raidījumu, ar attālumu un dB. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Karte un saraksts ar tiem, kas jūs uztver pēc PSK Reporter datiem. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ, kas dzirdēti, kamēr bijāt aizņemts, lai tos atsauktu.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Raidīt vienā diapazonā un uztvert citā: satelīti un split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Ar SDR klausās FT8 un FT4 vairākos HF diapazonos vienlaikus. Tikai uztveršana.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Jūsu stacijas rotators, jauda un SWR vienā logā.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Griež antenu ar PstRotator vai rotctld: noklikšķiniet uz dekodējuma, lai vērstu to tur.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Rāda, kur vērst antenu meteoru izkliedei šajā stundā.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>Gatavie ziņojumi FSK441, JTMS, ISCAT un JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Aizsardzības un brīdinājumi raidīšanas laikā.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Aptur Tx, ja SWR dažas sekundes paliek virs šīs vērtības. Vajag ieslēgt SWR pārbaudi Iestatījumi › Radio.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Ja radio ALC darbojas, pats samazina Tx skaļumu: tīrāks signāls.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Brīdinājums, ja ALC raidīšanas laikā paliek virs skalas vidus.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Brīdinājums, ja raidītā jauda nokrītas zem puses.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Cik ilgi Skaņot paliek ieslēgts. Skaņot raida nesēju.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Ļauj žurnālam un citām programmām izmantot radio kopā ar NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Ļauj citām šī datora programmām vadīt radio caur NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Ļauj programmām, kas izmanto TCI, pievienoties NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Ieslēgt un izslēgt radio no datora, ja modelis to atļauj.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Ieslēdz radio caur vadības kabeli.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Izslēdz radio pēc apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Uztveršanas precīzie regulējumi: vajadzīgi reti.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Dzēš mērījumu un atgriežas pie nekoriģētā spektra.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Mēra radio filtru tikai uz trokšņa: pēc tam spektrs izskatās plakans.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Mēra radio filtra fāzi: uzlabo MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Rāda un piemēro izmērīto fāzes korekciju.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>FreqCal režīmā pēc kārtas klausās atskaites stacijas un mēra radio kļūdu. Neraida.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Aprēķina korekciju no mērījumiem un, ja apstiprināt, to piemēro.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Programmas pārbaudes un salīdzinājumi ar citiem dekoderiem.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Pati pārbauda programmu un datoru un parāda kopsavilkumu. Neko nemaina.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Darbina JTDX ar to pašu audio, lai salīdzinātu dekodējumus.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Darbina MSHV ar to pašu audio, lai salīdzinātu dekodējumus.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Pati veic virkni pārbaužu un uzraksta atskaiti.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Mēra, ko a-priori informācija pievieno parauga signāliem.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Vadīts tests ar IC-7300 HF diapazonos, soli pa solim. Daži soļi raida.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Karte ar tiem, kas uztver jūs, un tiem, kurus uztverat jūs, pēc PSK Reporter datiem.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Sagatavo ziņojumu, lai vienotos par citu frekvenci.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>Ja atvērtas vairākas kopijas, neļauj tām raidīt vienlaikus.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Iestata audio līmeni, izmantojot Skaņot un radio ALC. Raida.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Izveido citu profilu, piemēram, portatīvajam darbam vai speciālam izsaukuma signālam.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Maina lietošanā esošā profila nosaukumu un izsaukuma signālu.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Pilnas konfigurācijas tiek veidotas izvēlnē Konfigurācijas.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>NBMODES rokasgrāmata.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X rokasgrāmata oficiālajā vietnē, angļu valodā. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>Datorā instalētā WSJT-X rokasgrāmata: darbojas bez interneta.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>WSJT-X laidiena piezīmes oficiālajā vietnē, angļu valodā. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Īsas rokasgrāmatas atsevišķiem režīmiem, angļu valodā.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Kā strādāt ar DXpedīciju: Fox un Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Kā strādāt ar DXpedīciju, kas izmanto SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Darba sākšana ar FST4 un FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Darba sākšana ar Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Tiem, kas izmanto MAP65 EME ar platjoslas uztvērēju.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Tiem, kas izmanto QMAP, lai redzētu visu EME joslu.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Noderīgi faili no interneta.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Parauga ieraksti, lai izmēģinātu dekoderus bez radio.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Labas un sliktas dienas EME gada laikā.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Visas taustiņu kombinācijas.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Ko dara klikšķis, dubultklikšķis un labais klikšķis ar Ctrl, Shift un Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Prefiksi un sufiksi, kas ietilpst parastā JT65 ziņojumā.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Iesaka labākos iestatījumus šī datora procesoram, atmiņai un ekrānam.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Cik daudz atmiņas un procesora NBMODES izmanto tagad.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Meklē jaunu versiju un ļauj izvēlēties, kad to instalēt. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Raksta IC8TEM par kļūdu vai ideju.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Savāc žurnālus un iestatījumus vienā failā, ko nosūtīt palīdzības saņemšanai, bez parolēm.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Programmas autori un licence.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>WSJT-X nosaukuma lietošanas noteikumi.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Versija, autori un pateicības.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Dzēš to, ko neironu tīkli ir iemācījušies no jūsu signāliem.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Pārbauda audio, radio, pulksteni un iestatījumus un saka, kas jālabo.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Rāda šos skaidrojumus, kad rādītājs atrodas uz izvēlnes vienuma.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Ieteicams: šodien izmanto abus dekoderus.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Vienmēr izmanto abus: notver vairāk pingu.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Tikai viens dekoders: mazāk darba datoram, dažu pingu mazāk.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Tikai MSHV dekoders: mazāk darba datoram, dažu pingu mazāk.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Izvēles ir spēkā no nākamā programmas starta.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>Apturēšana pēc SWR nedarbojas diapazonos ar transverteru.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Neatbild pats: jūs izvēlaties ar dubultklikšķi.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Atbild pirmajai dekodētajai stacijai. Raida.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Atbild vistālākajai stacijai. Raida.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Atbild spēcīgākajam signālam: drošāks QSO. Raida.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Atbild vājākajam signālam. Raida.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Izsaucēji nejaušā secībā.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Izsaucēji izsaukuma signālu secībā.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Izsaucēji lokatoru secībā.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Spēcīgākie signāli vispirms.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Vistālākās stacijas vispirms.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Nesen dzirdētās stacijas vispirms.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Izsaucēji, grupēti pēc kontinenta.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Augstākais punktu skaits vispirms.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Ar saliktu izsaukuma signālu pilnais izsaukums tiek likts pirmajā ziņojumā.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Pilnais izsaukums tiek likts atskaites ziņojumā.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Pilnais izsaukums tiek likts tikai noslēguma 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Tur DTR līniju augstā līmenī: dažām saskarnēm to vajag barošanai.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Tur DTR līniju zemā līmenī.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Tur RTS līniju augstā līmenī: dažām saskarnēm to vajag barošanai.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Tur RTS līniju zemā līmenī.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Pārslēdzas uz šo profilu: ar to saglabātie izsaukuma signāls, lokators un radio iestatījumi.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Dzēš lietošanā esošo profilu pēc apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Atver Konfigurācijas: izveidot, kopēt, pārdēvēt un dzēst tās.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Restartē programmu ar šo konfigurāciju: radio, audio un viss pārējais.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Šī ir tā, kas tiek lietota.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Maina šī profila nosaukumu, izsaukuma signālu un lokatoru.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Dzēš šo profilu pēc apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Ko varat darīt ar šo konfigurāciju.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Restartē programmu ar šo konfigurāciju.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Izveido šīs konfigurācijas kopiju.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Kopē šīs konfigurācijas iestatījumus pāri citai.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Atjauno šai konfigurācijai rūpnīcas iestatījumus.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Maina šīs konfigurācijas nosaukumu.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Dzēš šo konfigurāciju.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Rāda neapstrādāto tekstu, ko sūta KST serveris.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Vēlreiz pieprasa serverim lietotāju sarakstu.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Sāk tukšu žurnālu, saglabājot vecā kopiju.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Saglabā žurnāla kopiju blakus tam, ar datumu un laiku.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Pievieno ADIF faila QSO, izlaižot tos, kas jau ir.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Pievieno QSO no citas žurnāla programmas datubāzes.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Raksta ADIF failā tikai atlasītos QSO.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Raksta visu žurnālu ADIF failā.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Raksta žurnālu Cabrillo formātā sacensībām.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Raksta žurnālu EDI formātā VHF un UHF sacensībām.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Izgūst QSO ar vienu staciju, lai atbildētu uz QSL pieprasījumu.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Nosūta atlasītos QSO (vai visus pēc apstiprinājuma) šim servisam. Vajag internetu.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Atkal dekodē tikai šo pingu ar šauru logu.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Atkal dekodē šo pingu ar divreiz garāku logu.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Nosūta šīs stacijas spotu uz DX klasteri: visi to redz.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Nosūta šīs stacijas spotu uz DXSummit: visi to redz.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Pārvieto radio uz šī signāla frekvenci.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Iztukšo šo dekodējumu sarakstu. Saglabātais žurnāls nemainās.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Pārstāj sekot šai stacijai.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Atkal izsauc šo staciju, sākot mēģinājumus no nulles. Raida.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Atliek šo staciju atpakaļ rindā.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Ļauj programmai pašai koriģēt šo vērtību.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>Lai samazinātu Skaņot jaudu, pārvietojiet Vol TX slīdni.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Atver logu ar visiem dekodēto rindu filtriem.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Pievieno frekvenci tabulai.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Noņem atlasītās rindas no tabulas.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Pievieno trūkstošās ieteiktās frekvences.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Aizstāj tabulu ar faila tabulu.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Saglabā tabulu failā.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Pievieno tabulai faila frekvences.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Atjauno tabulai rūpnīcas frekvences.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Pievieno diapazonu stacijas tabulai.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Noņem atlasītās rindas.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Noņem atlasītos ziņojumus.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Izvēlieties šāda veida rindas teksta krāsu.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Atstāj parasto teksta krāsu.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Izvēlieties šāda veida rindas fona krāsu.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Noņem fona krāsu.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Atjauno šim vienumam Default 1 krāsas.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>WSJT-X oriģinālās krāsas.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>WSJT-X otrā krāsu kopa.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>NBMODES krāsas, piemērotas gaišām tēmām.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>NBMODES krāsas, piemērotas tumšām tēmām.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Tiem, kas jauc sarkano un zaļo.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Tiem, kas jauc zilo un dzelteno.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Ļoti spilgtas krāsas, salasāmas no tālienes.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Maigas krāsas krēslainai telpai.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Solarized palete.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Bez krāsām, tikai pelēkie toņi.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Atgriežas pie Default 1 krāsām. Jūsu izvēles tiek zaudētas.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Atgriežas pie Default 2 krāsām. Jūsu izvēles tiek zaudētas.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Izvēlņu rīka padomi</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Sākuma ekrāns, kas izslēgts ar “Vairs nerādīt”, atkal parādās nākamajā palaišanas reizē.</translation>
     </message>
 </context>
 </TS>
