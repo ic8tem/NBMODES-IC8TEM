@@ -88,6 +88,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
+#include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -1584,6 +1585,14 @@ private:
   void nbmListenOnlyApplyLock ();           // voce 485: Abilita TX, Tune e CQ grigi col motivo
   bool m_nbmListenOnlyLocked {false};
   QList<QPair<bool, QString>> m_nbmListenOnlySaved;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita (cavo USB staccato):
+  // niente tentativi d'apertura finche' manca, controllo ogni 5 s, CAT riaperto appena torna (mainwindow_v499.cpp)
+  nbm::catport::Watch m_nbmCatPort;
+  QTimer m_nbmCatPortPoll;                  // ogni 5 s, solo mentre la porta manca
+  QTimer m_nbmCatPortSettle;                // messaggio di Windows dei dispositivi cambiati: un controllo solo
+  void nbmCatPortSetup ();
+  bool nbmCatPortCheck (char const * why, bool failing = false);   // vero se la porta manca
+  bool nbmCatPortPresent (QString const& port) const;
   bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)

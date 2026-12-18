@@ -10569,6 +10569,21 @@ bool Configuration::cat_thread_stuck () const
   return m_->cat_watch_.stuck ();
 }
 
+// IC8TEM-Claude (18/12, voce 499): vedi Configuration.hpp e widgets/NbmCatPortWatch.hpp
+QString Configuration::cat_serial_port () const
+{
+  if (m_->rig_listen_only_ || m_->is_tci_) return {};   // voce 485: la copia in solo ascolto non si riconnette mai
+  if (TransceiverFactory::Capabilities::serial != m_->transceiver_factory_.CAT_port_type (m_->rig_params_.rig_name))
+    return {};
+  return m_->rig_params_.serial_port;
+}
+
+void Configuration::cat_port_lost (QString const& reason)
+{
+  if (!m_->rig_active_) return;
+  m_->handle_transceiver_failure (reason);
+}
+
 void Configuration::impl::handle_transceiver_failure (QString const& reason)
 {
   LOG_ERROR ("handle_transceiver_failure: " << summarize_transceiver_failure (reason));

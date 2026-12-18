@@ -22123,6 +22123,21 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>La radio risponde di nuovo.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>La porta %1 della radio è sparita (cavo USB staccato o radio spenta?). NBMODES controlla ogni 5 s e si ricollega da solo appena la porta torna; la trasmissione resta spenta finché non la riattivi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>La porta %1 della radio è sparita.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>La porta %1 della radio è tornata: mi ricollego. La trasmissione resta spenta finché non la riattivi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI connection lost</source>
         <translation>Collegamento TCI perso</translation>

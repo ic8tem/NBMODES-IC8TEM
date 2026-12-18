@@ -1743,6 +1743,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // lo diceva nessuno (niente errore, niente riconnessione): la finestra sembrava non rispondere ai pulsanti delle bande
   connect (&m_config, &Configuration::cat_thread_stuck_changed, this, [this] (bool stuck, qint64 waitingMs) {
       if (m_closing) return;
+      // IC8TEM-Claude (18/12, voce 499): porta gia' data per sparita (cavo staccato): l'avviso giusto e' gia' fuori
+      if (stuck && m_nbmCatPort.missing ())
+        {
+          LOG_INFO ("CAT: thread della radio fermo da " << waitingMs / 1000 << " s con la porta sparita: avviso gia' dato");
+          return;
+        }
       if (stuck)
         {
           QString const text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
@@ -1758,6 +1764,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (m_nbmOfflineBand) nbmApplyOfflineBand ("thread della radio di nuovo libero");
         }
     });
+  nbmCatPortSetup ();   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita
   // IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3; decisione di IC8TEM via sessione generale: se
   // ExpertSDR smette di rispondere NBMODES «Riconnette da solo», con un avviso nella barra, un tentativo ogni 5 s come
   // col CAT, e non trasmette finche' il collegamento non e' tornato). I tentativi li fa TCITransceiver (voce 36, e la
@@ -15787,6 +15794,8 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
     }
   Transceiver::TransceiverState old_state {m_rigState};
   if (!old_state.online () && s.online ()) s_nbmRigOnlineMs = QDateTime::currentMSecsSinceEpoch ();   // voce IZ7NLJ 12/12
+  // voce 499: la porta del CAT appena aperto si segna come vista (solo una porta vista puo' «sparire»)
+  if (!old_state.online () && s.online ()) nbmCatPortCheck ("CAT aperto");
   // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
   if (s.online () && m_nbmCatReconnect.retrying ())
     {
@@ -15939,6 +15948,17 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
 
 void MainWindow::rigFailure (QString const& reason)
 {
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM sparita (cavo USB staccato): niente
+  // tentativi d'apertura a vuoto, si guarda ogni 5 s se torna (nbmCatPortCheck, widgets/mainwindow_v499.cpp). Per
+  // primo: anche il cavo staccato durante un comando di frequenza (Fake It e Multi Answer ne mandano a ogni TX) e'
+  // una porta sparita, non una frequenza rifiutata
+  if (nbmCatPortCheck ("guasto del CAT", true))
+    {
+      m_nbmFreqFailurePending = false;
+      m_nbmFailedDial = 0;
+      m_nbmFailedTxPath = false;
+      return;
+    }
   if (m_nbmFreqFailurePending)
     {
       // IC8TEM-Claude (12/12, log di IZ7NLJ, IC8TEM: «tutte»): con Ham Radio Deluxe la radio si e' collegata alle
