@@ -21086,6 +21086,92 @@ Until the file is back, decoding does not start.</source>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Декодирование остановлено, пока файл не вернётся. В окне сообщения объясняется, какого файла не хватает и что делать.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>дальние</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>новые</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Нет свежих данных: PSK Reporter ответил в последний раз в %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Кто меня принимает</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Порядок: сначала новые или сначала дальние (щёлкните, чтобы изменить)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Открыть полный список в отдельном окне</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Кто меня принимает · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Станции, принявшие вас на %1 за последние %2 мин, по данным PSK Reporter (обновлено в %3 UTC).
+Позывной, SNR в дБ, расстояние или страна, сколько минут назад. ⧉ открывает полный список.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter не читается: жёлтое подчёркивание «меня принял» выключено.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>В тестовом режиме данных PSK Reporter нет.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Ожидание PSK Reporter (чтение каждые 10 минут)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Ни одна станция ещё не приняла вас на %1 за последние %2 мин.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Станции, принимающие меня (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Станции, принимающие меня (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Все станции, принявшие вас за последние 30 минут: позывной, диапазон, дБ, расстояние, страна, сколько минут назад. Читает PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Диапазон</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Минут назад</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Ни одна станция не приняла вас за последние %1 мин.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Жёлтое подчёркивание «меня принял» выключено: список читается из PSK Reporter только пока открыто это окно, каждые 5 минут.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n станция за последние 30 минут · обновлено в %1 UTC</numerusform>
+            <numerusform>%n станции за последние 30 минут · обновлено в %1 UTC</numerusform>
+            <numerusform>%n станций за последние 30 минут · обновлено в %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37578,6 +37664,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Заставка, отключённая флажком «Больше не показывать», снова появится при следующем запуске.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Все станции, принявшие вас за последние 30 минут, с дБ и расстоянием, по данным PSK Reporter. Нужен интернет.</translation>
     </message>
 </context>
 <context>

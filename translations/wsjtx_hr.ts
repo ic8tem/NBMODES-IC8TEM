@@ -20874,6 +20874,92 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Dekodiranje je zaustavljeno dok se datoteka ne vrati. Prozor s porukom objašnjava koja datoteka nedostaje i što učiniti.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>najdalje</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>najnovije</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Nema svježih podataka: PSK Reporter je zadnji put odgovorio u %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Tko me prima</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Redoslijed: prvo najnovije ili prvo najdalje (kliknite za promjenu)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Otvori cijeli popis u zasebnom prozoru</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Tko me prima · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Postaje koje su vas primile na %1 u zadnjih %2 minuta, prema PSK Reporteru (ažurirano u %3 UTC).
+Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara cijeli popis.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter se ne čita: žuto podcrtavanje „primio me je“ je isključeno.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Nema podataka PSK Reportera u probnom načinu.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Čekam PSK Reporter (čita se svakih 10 minuta)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Nijedna postaja vas još nije primila na %1 u zadnjih %2 minuta.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Postaje koje me primaju (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Postaje koje me primaju (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, dB, udaljenost, država, prije koliko minuta. Čita PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Pojas</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Prije minuta</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Nijedna postaja vas nije primila u zadnjih %1 minuta.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Žuto podcrtavanje „primio me je“ je isključeno: popis se čita iz PSK Reportera samo dok je ovaj prozor otvoren, svakih 5 minuta.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n postaja u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+            <numerusform>%n postaje u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+            <numerusform>%n postaja u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37394,6 +37480,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Početni zaslon, isključen s „Ne prikazuj ovo ponovno”, ponovno se pojavljuje pri sljedećem pokretanju.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta, s dB i udaljenošću, prema PSK Reporteru. Treba internet.</translation>
     </message>
 </context>
 <context>

@@ -21909,6 +21909,90 @@ Until the file is back, decoding does not start.</source>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>ファイルが戻るまでデコードは停止します。メッセージのウィンドウに、どのファイルがなく、何をすればよいかが説明されています。</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>遠い順</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>新しい順</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>最近のデータなし：PSK Reporter が最後に応答したのは %1 UTC です。</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>誰が受信しているか</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>順序：新しい順または遠い順（クリックで切り替え）</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>完全なリストを別ウィンドウで開く</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>誰が受信しているか · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>PSK Reporter によると、過去 %2 分間に %1 で自局を受信した局（%3 UTC 更新）。
+コールサイン、dB 単位の SNR、距離または国、何分前か。⧉ で完全なリストを開きます。</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter は読み込まれません：黄色の下線「自局を受信済み」がオフです。</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>テストモードでは PSK Reporter のデータはありません。</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>PSK Reporter を待っています（10 分ごとに読み込み）…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>過去 %2 分間に %1 で自局を受信した局はまだありません。</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>自局を受信している局 (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>自局を受信している局 (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、dB、距離、国、何分前か。PSK Reporter を読み込みます。</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>何分前</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>過去 %1 分間に自局を受信した局はありません。</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>黄色の下線「自局を受信済み」がオフです：リストはこのウィンドウが開いている間だけ、5 分ごとに PSK Reporter から読み込まれます。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>過去 30 分間に %n 局 · %1 UTC 更新</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38532,6 +38616,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>「今後表示しない」でオフにした起動画面が、次回の起動時に再び表示されます。</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter によると、過去 30 分間に自局を受信したすべての局を dB と距離つきで表示します。インターネットが必要です。</translation>
     </message>
 </context>
 <context>

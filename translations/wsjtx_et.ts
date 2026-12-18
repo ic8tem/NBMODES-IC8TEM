@@ -20872,6 +20872,91 @@ Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>Dekodeerimine on peatatud, kuni fail on tagasi. Teateaken selgitab, milline fail puudub ja mida teha.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>kaugeimad</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>uusimad</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Värskeid andmeid pole: PSK Reporter vastas viimati kell %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Kes mind kuuleb</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Järjekord: uusimad ees või kaugeimad ees (muutmiseks klõpsa)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Ava täielik loend eraldi aknas</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Kes mind kuuleb · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Jaamad, mis said sind viimase %2 minuti jooksul bändil %1 vastu, PSK Reporteri järgi (uuendatud kell %3 UTC).
+kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku loendi.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporterit ei loeta: kollane allajoonimine „on mind vastu võtnud“ on välja lülitatud.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Katserežiimis PSK Reporteri andmeid pole.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Ootan PSK Reporterit (loetakse iga 10 minuti järel)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Ükski jaam pole sind veel viimase %2 minuti jooksul bändil %1 vastu võtnud.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Jaamad, mis mind kuulevad (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Jaamad, mis mind kuulevad (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis: kutsung, bänd, dB, kaugus, riik, mitu minutit tagasi. Loeb PSK Reporterit.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bänd</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Minuteid tagasi</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Ükski jaam pole sind viimase %1 minuti jooksul vastu võtnud.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Kollane allajoonimine „on mind vastu võtnud“ on välja lülitatud: loendit loetakse PSK Reporterist ainult siis, kui see aken on avatud, iga 5 minuti järel.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n jaam viimase 30 minuti jooksul · uuendatud kell %1 UTC</numerusform>
+            <numerusform>%n jaama viimase 30 minuti jooksul · uuendatud kell %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37400,6 +37485,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>Valikuga „Ära näita seda enam” välja lülitatud avakuva ilmub järgmisel käivitamisel uuesti.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis, dB ja kaugusega, PSK Reporteri järgi. Vajab internetti.</translation>
     </message>
 </context>
 <context>

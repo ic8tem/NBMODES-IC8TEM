@@ -21505,6 +21505,90 @@ Until the file is back, decoding does not start.</source>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>在檔案恢復之前，解碼將保持停止。訊息視窗會說明缺少哪個檔案以及該怎麼做。</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>最遠</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>最新</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>沒有最新資料：PSK Reporter 上次回應時間為 %1 UTC。</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>誰在接收我</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>順序：最新優先或最遠優先（點擊切換）</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>在獨立視窗中開啟完整清單</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>誰在接收我 · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>根據 PSK Reporter，過去 %2 分鐘內在 %1 上接收到您的電台（%3 UTC 更新）。
+呼號、以 dB 為單位的 SNR、距離或國家/地區、幾分鐘前。⧉ 可開啟完整清單。</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>不讀取 PSK Reporter：黃色底線「已收到我」已關閉。</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>測試模式下沒有 PSK Reporter 資料。</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>正在等待 PSK Reporter（每 10 分鐘讀取一次）…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>過去 %2 分鐘內，還沒有電台在 %1 上接收到您。</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>接收我的電台 (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>接收我的電台 (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>過去 30 分鐘內接收到您的每個電台：呼號、波段、dB、距離、國家/地區、幾分鐘前。讀取 PSK Reporter。</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>幾分鐘前</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>過去 %1 分鐘內沒有電台接收到您。</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>黃色底線「已收到我」已關閉：僅在此視窗開啟時才從 PSK Reporter 讀取清單，每 5 分鐘一次。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>過去 30 分鐘內 %n 個電台 · %1 UTC 更新</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38116,6 +38200,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>以「不再顯示」關閉的啟動畫面將在下次啟動時重新出現。</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>根據 PSK Reporter，過去 30 分鐘內接收到您的每個電台，附 dB 和距離。需要連網。</translation>
     </message>
 </context>
 <context>

@@ -21067,6 +21067,90 @@ Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
         <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
         <translation>A dekódolás addig áll, amíg a fájl vissza nem kerül. Az üzenetablak elmagyarázza, melyik fájl hiányzik, és mit kell tenni.</translation>
     </message>
+    <message>
+        <source>farthest first</source>
+        <translation>legtávolabbi</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>legújabb</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Nincs friss adat: a PSK Reporter utoljára %1 UTC-kor válaszolt.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Ki vesz engem</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Sorrend: legújabb elöl vagy legtávolabbi elöl (kattintással váltható)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>A teljes lista megnyitása külön ablakban</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Ki vesz engem · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Az állomások, amelyek az elmúlt %2 percben vettek Önt a(z) %1 sávon, a PSK Reporter szerint (frissítve %3 UTC-kor).
+Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a teljes listát.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>A PSK Reporter nincs olvasva: a sárga aláhúzás „vett engem” ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Tesztüzemmódban nincs PSK Reporter-adat.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Várakozás a PSK Reporterre (10 percenként olvassa)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Az elmúlt %2 percben még egyetlen állomás sem vette Önt a(z) %1 sávon.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Engem vevő állomások (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Engem vevő állomások (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt: hívójel, sáv, dB, távolság, ország, hány perce. A PSK Reportert olvassa.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Sáv</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Perce</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Az elmúlt %1 percben egyetlen állomás sem vette Önt.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>A sárga aláhúzás „vett engem” ki van kapcsolva: a lista csak e ablak nyitva tartása alatt, 5 percenként olvasódik a PSK Reporterből.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n állomás az elmúlt 30 percben · frissítve %1 UTC-kor</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37533,6 +37617,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
         <translation>A „Ne mutassa többé” jelölővel kikapcsolt kezdőképernyő a következő indításkor ismét megjelenik.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Minden állomás, amely az elmúlt 30 percben vette Önt, dB-lel és távolsággal, a PSK Reporter szerint. Internetet igényel.</translation>
     </message>
 </context>
 <context>
