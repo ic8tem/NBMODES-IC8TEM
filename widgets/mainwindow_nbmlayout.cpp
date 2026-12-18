@@ -2533,6 +2533,12 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       f.setPointSize (18);   // 11/12 IK0NHT: come il foglio di stile qui sopra
       f.setBold (true);
       bigClock->setMinimumWidth (QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) + 26);
+      // IC8TEM-Claude (18/12, voce 500, IU1DOF: «:3:50:54», ora tagliata a 1680x940): anche col carattere vero
+      // dell'etichetta; 2 x (bordo 2 + margine 10) del foglio di stile e 6 px di aria (NbmTickLabel.hpp)
+      bigClock->setSampleExtra (2 * (2 + 10) + 6);
+      LOG_INFO ("Orologio grande: carattere \"" << bigClock->fontInfo ().family ().toStdString () << "\" " << bigClock->fontInfo ().pixelSize ()
+                << " px, «00:00:00» largo " << bigClock->fontMetrics ().horizontalAdvance (QStringLiteral ("00:00:00"))
+                << " px (in Courier New " << QFontMetrics {f}.horizontalAdvance (QStringLiteral ("00:00:00")) << "), minimo " << bigClock->minimumWidth ());
     }
     clkRow->addWidget (bigClock);
     clkRow->addWidget (txBox);
@@ -6144,6 +6150,14 @@ void MainWindow::nbmApplyTooltips ()
                   if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
                   // 12/12 (sottoprofili, prova del cambio senza clic): «prof1» passa al profilo 1, «dx:IK0NHT» scrive il DX
                   // e rigenera i messaggi come farebbe l'operatore; nel registro nominativo, locatore, Tx1 e Tx6
+                  // IC8TEM-Claude (18/12, voce 500, IC8TEM: «vista jtdx manca il puntamento azimut della stazione»): «grid:JN61»
+                  // scrive il locatore DX (Az e km nell'etichetta, per la foto della vista JTDX)
+                  if (id.startsWith (QLatin1String ("grid:")))
+                    {
+                      ui->dxGridEntry->setText (id.mid (5));
+                      LOG_INFO ("Prova NBM_GRAB: " << id.toStdString () << " -> «" << ui->labAz->text ().toStdString () << "»");
+                      return;
+                    }
                   if (id.startsWith (QLatin1String ("prof")) || id.startsWith (QLatin1String ("dx:")))
                     {
                       if (id.startsWith (QLatin1String ("dx:"))) {ui->dxCallEntry->setText (id.mid (3)); genStdMsgs (m_rpt);}
@@ -7395,7 +7409,24 @@ void MainWindow::nbmSetAsideWindow (bool on)
               // prima volta: larga quanto la colonna, alta quanto la finestra principale, accanto a destra
               int const wid = std::max (360, sc->width () + 16);
               w->resize (wid, std::max (480, height ()));
-              w->move (frameGeometry ().right () - wid - 40, frameGeometry ().top () + 60);
+              // IC8TEM-Claude (18/12, voce 500, IU1DOF: foto con «Stato e decodifica» sopra Attivita' di banda, le scritte
+              // «Modi: Vista...» e la legenda): prima si apriva dentro il bordo destro della finestra principale. Ora accanto,
+              // fuori dalla finestra, dal lato dello schermo con piu' posto; se non c'e' posto ne' a destra ne' a sinistra,
+              // contro il bordo dello schermo da quel lato (copre il meno possibile). Poi la posizione si ricorda come prima
+              QRect const fg = frameGeometry ();
+              auto * scr = screen ();
+              QRect const av = scr ? scr->availableGeometry () : fg;
+              int const frameW = 16;   // cornice e bordi della finestra nuova (non ancora mostrata)
+              int const roomR = av.right () - fg.right ();
+              int const roomL = fg.left () - av.left ();
+              int x;
+              if (roomR >= wid + frameW) x = fg.right () + 1;
+              else if (roomL >= wid + frameW) x = fg.left () - wid - frameW;
+              else x = roomR >= roomL ? av.right () - wid - frameW : av.left ();
+              int const y = std::max (av.top (), std::min (fg.top (), av.bottom () - std::max (480, height ()) - 40));   // 40: barra del titolo
+              w->move (x, y);
+              LOG_INFO ("Finestra «Stato e decodifica»: prima apertura a x=" << x << " (posto a destra " << roomR
+                        << " px, a sinistra " << roomL << " px, larga " << wid << ")");
             }
           LOG_INFO ("Colonna Stato/Code/Decodifica: finestra separata creata (primo uso)");
         }
@@ -8220,6 +8251,16 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // la casella vera resta nella scheda nascosta dalla vista e conta lo stesso (nbm::shown, voce 420)
       put (ui->lookupButton, 4, 0);
       put (ui->addButton, 4, 1);
+      // IC8TEM-Claude (18/12, voce 500, IC8TEM: «vista jtdx manca il puntamento azimut della stazione»): Az e km del DX
+      // (labAz, la riempie on_dxGridEntry_textChanged) restavano nella scheda QSO, che questa vista nasconde. Ora una riga
+      // sotto Cerca e Aggiungi, a tutta larghezza (nei modi MS c'e' anche HOT A/B ed El) e allineata a sinistra, sotto DX
+      // Call e Locatore DX. Alta sempre una riga di testo anche vuota: col locatore che arriva o se ne va la colonna dei
+      // comandi non cambia altezza (le tre e le due colonne si scelgono dall'altezza). Uscendo torna nella scheda QSO
+      if (borrow (ui->labAz))
+        {
+          ui->labAz->setMinimumHeight (ui->labAz->fontMetrics ().height () + 2);
+          g->addWidget (ui->labAz, 5, 0, 1, 5, Qt::AlignLeft | Qt::AlignVCenter);
+        }
 
       // IC8TEM-Claude (8/12, IC8TEM: «procedi con fase 2 e 3»): i comandi del bozzetto che NBMODES aveva solo nei menu o
       // nelle Impostazioni. Sono widget nuovi della vista (uscendo si cancellano) e ognuno resta allineato a quello che
@@ -12663,6 +12704,14 @@ void MainWindow::nbmPlaceTxRows (bool column)
                              QSize {textW + 4 + tm.left () + tm.right () + 1, ui->tx1->fontMetrics ().height ()}, ui->tx1).width ();
       minTx = std::max (styled, textW + 24);
     }
+  else
+    {
+      // IC8TEM-Claude (18/12, voce 500, IU1DOF: foto a ~1250x900, Tx1-Tx6 su tre coppie di colonne illeggibili, «A33AA IL»,
+      // «1DOF JN:»): in griglia il minimo era 90 px fissi e la scheda stretta li schiacciava fin li'. Ora almeno i due
+      // nominativi di un messaggio tipico («IK0ABC IC8TEM») piu' la cornice: il nominativo si legge sempre; il rapporto
+      // o il locatore in coda possono restare fuori (il campo scorre)
+      minTx = std::max (minTx, QFontMetrics {ui->tx1->font ()}.horizontalAdvance (QStringLiteral ("IK0ABC IC8TEM")) + 24);
+    }
   for (int i = 0; i < 6; ++i)
     {
       int const row = column ? i : i / 2;
@@ -12671,8 +12720,16 @@ void MainWindow::nbmPlaceTxRows (bool column)
       g->addWidget (tb[i], row, col + 1);
       g->addWidget (tx[i], row, col + 2);
       tx[i]->setMinimumWidth (minTx);   // finestre strette: i messaggi si accorciano, non si sovrappongono
+      // voce 500 (revisione): Tx5 e' una tendina, in griglia la freccia toglie posto al testo
+      if (!column)
+        if (auto * cb = qobject_cast<QComboBox *> (tx[i]))
+          cb->setMinimumWidth (minTx + cb->style ()->pixelMetric (QStyle::PM_ScrollBarExtent, nullptr, cb) + 4);
       if (m_nbmMock && m_nbmMock->msCard.side) tx[i]->setFixedWidth (nbm::mshvMsTxFieldWidth (ui->tx1));   // voce 95
     }
+  // IC8TEM-Claude (18/12, voce 500, IU1DOF: vuoto sotto Ricerca/Aggiungi accanto a Tx1-Tx6 in colonna, piu' alti di frequenza
+  // e DX): in colonna 3 px fra le righe come nella vista JTDX (15 px in meno alla scheda), in griglia 6 come prima. Prima la
+  // spaziatura restava quella dell'ultima vista (3 dopo la JTDX, 6 altrimenti)
+  g->setVerticalSpacing (column ? 3 : 6);
   g->setColumnStretch (2, 1);
   if (!column) g->setColumnStretch (5, 1);
   g->setRowStretch (column ? 6 : 3, 1);   // il pulsante va nella finestra Altri comandi
@@ -13028,6 +13085,22 @@ void MainWindow::nbmArrangeTxGrid ()
       connect (radio, &QAbstractButton::toggled, field, mark);
       mark (radio->isChecked ());
       if (auto * b = qobject_cast<QAbstractButton *> (tb[i])) b->setText (QString {"Tx&%1"}.arg (i + 1));
+    }
+  // IC8TEM-Claude (18/12, voce 500, IU1DOF: «1DOF JN:», «\A IU1I»): dopo setText il cursore resta in fondo e un campo piu'
+  // stretto del messaggio ne mostrava la coda. Scritto dal programma (il campo non ha il fuoco), si vede l'inizio: il
+  // nominativo del DX. Chi sta scrivendo nel campo non viene toccato. Al giro dopo (revisione): msgtype () rimette la
+  // posizione di prima subito dopo setText
+  for (int i = 0; i < 6; ++i)
+    {
+      QLineEdit * le = qobject_cast<QLineEdit *> (tx[i]);
+      if (!le)
+        if (auto * cb = qobject_cast<QComboBox *> (tx[i])) le = cb->lineEdit ();   // Tx5
+      if (!le) continue;
+      connect (le, &QLineEdit::textChanged, le, [le] {
+          QTimer::singleShot (0, le, [le] {
+              if (!le->hasFocus () && le->cursorPosition () != 0) le->setCursorPosition (0);
+            });
+        });
     }
   g->setColumnMinimumWidth (3, 0);
   g->setHorizontalSpacing (6);

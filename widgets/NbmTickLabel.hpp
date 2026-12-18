@@ -33,9 +33,28 @@ namespace nbm
     }
     QString tick () const {return tick_;}
 
+    // IC8TEM-Claude (18/12, voce 500, IU1DOF: foto della vista normale a 1680x940, «:3:50:54», l'ora tagliata a sinistra):
+    // la larghezza minima si calcolava con un QFont «Courier New» fatto a mano; se il carattere vero dell'etichetta (foglio
+    // di stile, sostituzioni di Windows, DPI) e' piu' largo, la colonna stretta della scheda la schiacciava fin li' e le cifre
+    // uscivano dal riquadro. Ora il minimo e' il campione scritto col carattere vero, piu' bordo e margini del foglio di stile
+    // (extraPx), e si rifa' quando cambiano carattere o stile
+    void setSampleExtra (int extraPx)
+    {
+      extra_ = extraPx;
+      fitSample ();
+    }
+
   protected:
+    void changeEvent (QEvent * e) override
+    {
+      QLabel::changeEvent (e);
+      if (extra_ >= 0 && (e->type () == QEvent::FontChange || e->type () == QEvent::StyleChange)) fitSample ();
+    }
+
     void paintEvent (QPaintEvent * e) override
     {
+      // voce 500: anche qui (DPI cambiati col desktop remoto o col monitor, senza FontChange): il minimo cresce e basta
+      if (extra_ >= 0 && fontMetrics ().horizontalAdvance (text ()) + extra_ > minimumWidth ()) fitSample ();
       QFrame::paintEvent (e);   // bordo del foglio di stile (lo sfondo lo disegna già Qt)
       QPainter p {this};
       QStyleOption opt;
@@ -48,7 +67,15 @@ namespace nbm
     }
 
   private:
+    void fitSample ()
+    {
+      ensurePolished ();
+      int const w = fontMetrics ().horizontalAdvance (text ()) + extra_;
+      if (w > minimumWidth ()) setMinimumWidth (w);
+    }
+
     QString tick_;
+    int extra_ {-1};
   };
 }
 
