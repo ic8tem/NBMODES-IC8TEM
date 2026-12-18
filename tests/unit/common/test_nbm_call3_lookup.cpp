@@ -8,6 +8,7 @@
 #include <QFile>
 #include <QNetworkAccessManager>
 #include <QTemporaryDir>
+#include <QDir>   // voce 486: call3FailedAndMissing
 #include <QThread>
 
 #include "widgets/NbmG7.hpp"
@@ -312,6 +313,32 @@ private Q_SLOTS:
     QCOMPARE (spy.at (0).at (0).toBool (), true);
     QCOMPARE (spy.at (1).at (0).toBool (), false);
     QVERIFY (g7.call3Known ("ik0pet"));
+  }
+
+  // IC8TEM-Claude (18/12, voce 486, sessione generale): lettura dell'indice non riuscita -> la fase tardiva legge
+  // CALL3.TXT da se' (call3Failed); file assente -> indice vuoto ma pronto (niente da leggere a parte)
+  void call3FailedAndMissing ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    QNetworkAccessManager nam;
+    {
+      auto const path = d.filePath ("CALL3.TXT");
+      QVERIFY (QDir {d.path ()}.mkdir ("CALL3.TXT"));   // c'e' ma non si apre come file: timbro -2
+      nbm::G7Locator g7 {&nam, path};
+      g7.setEnabled (false);
+      QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Failed (), 20000);
+      QVERIFY (!g7.call3Ready ());
+      QVERIFY (!g7.call3Known ("IK0PET"));   // e parte la rilettura (la prima subito, poi ogni 60 s)
+      QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow (), 20000);
+      QVERIFY (g7.call3Failed ());
+    }
+    {
+      nbm::G7Locator g7 {&nam, d.filePath ("assente/CALL3.TXT")};
+      g7.setEnabled (false);
+      QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Ready (), 20000);
+      QVERIFY (!g7.call3Failed ());
+    }
   }
 
   // IC8TEM-Claude (17/12, voce 486): la lettura veloce da' lo stesso indice della lettura di prima (stessi nominativi,

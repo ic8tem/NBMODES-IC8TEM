@@ -563,8 +563,66 @@ void MainWindow::nbmLateDbPrefetch ()
     });
 }
 
+// IC8TEM-Claude (18/12, voce 486, sessione generale: «se quell'indice non è pronto o la sua lettura non è riuscita CALL3
+// si legge come prima, ma sempre in sottofondo e mai nel thread della finestra»). Indice dei locatori ancora in lettura
+// (avvio, 0,4-3 s): si aspetta lui, invece di leggere due volte lo stesso file a 20 MB sui PC vecchi; intanto, come per
+// gli ALLCALL7 della 487, i nominativi che sono solo in CALL3 non valgono.
+void MainWindow::nbmLateCall3Fallback ()
+{
+  // revisione: prima il tentativo dell'indice (al piu' ogni 60 s); se parte, call3Failed diventa falso e qui si aspetta
+  if (m_nbmG7) m_nbmG7->call3RetryIfFailed ();
+  if (m_nbmG7 && m_nbmG7->call3Ready ())
+    {
+      // revisione: riserva ancora in lettura quando l'indice torna buono: il risultato non serve, il QFuture non deve
+      // tenerlo (10 MB) per tutta la sessione
+      if (m_nbmLateCall3Loading && m_nbmLateCall3Future.isFinished ())
+        {
+          m_nbmLateCall3Loading = false;
+          m_nbmLateCall3Future = {};
+        }
+      if (m_nbmLateCall3Db)
+        {
+          m_nbmLateCall3Db.reset ();
+          LOG_INFO ("FASE TARDIVA: indice di CALL3 di nuovo buono, riserva liberata");
+        }
+      return;
+    }
+  if (m_nbmLateCall3Loading)
+    {
+      if (!m_nbmLateCall3Future.isFinished ()) return;
+      m_nbmLateCall3Loading = false;
+      std::shared_ptr<nbm::late::CallDb> db;
+      try {db = m_nbmLateCall3Future.result ();} catch (...) {}
+      m_nbmLateCall3Future = {};
+      if (db)
+        {
+          m_nbmLateCall3Db = std::move (db);
+          LOG_INFO ("FASE TARDIVA: indice di CALL3 non riuscito, CALL3.TXT letto a parte: " << m_nbmLateCall3Db->size ()
+                    << " nominativi, " << m_nbmLateCall3Db->bytes () / 1024 << " KB");
+        }
+      else
+        LOG_WARN ("FASE TARDIVA: CALL3.TXT non leggibile neanche a parte, si riprova fra 60 s");
+      m_nbmLateCall3Retry.start ();
+      return;
+    }
+  if (m_nbmLateCall3Db || (m_nbmG7 && !m_nbmG7->call3Failed ())) return;   // riserva gia' pronta, o indice in lettura
+  if (m_nbmLateCall3Retry.isValid () && m_nbmLateCall3Retry.elapsed () < 60000) return;
+  auto const path = m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT");
+  m_nbmLateCall3Loading = true;
+  m_nbmLateCall3Future = QtConcurrent::run ([path] () -> std::shared_ptr<nbm::late::CallDb> {
+      QFile f {path};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return nullptr;
+      auto db = std::make_shared<nbm::late::CallDb> ();
+      db->reserve (std::size_t (f.size () / 16));
+      while (!f.atEnd ()) db->add (nbm::late::callOfLine (f.readLine ()));
+      db->finish ();
+      return db;
+    });
+}
+
 bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
 {
+  nbmLateCall3Fallback ();   // voce 486
   if (!m_nbmLateDbLoaded)
     {
       nbmLateDbPrefetch ();
@@ -609,7 +667,9 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
       // voce 486: CALL3 dall'indice dei locatori (anche i nominativi senza locatore)
-      auto const inCall3 = [this] (QString const& c) {return m_nbmG7 && m_nbmG7->call3Known (c);};
+      auto const inCall3 = [this] (QString const& c) {
+          return (m_nbmG7 && m_nbmG7->call3Known (c)) || (m_nbmLateCall3Db && m_nbmLateCall3Db->contains (c));
+        };
       if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
           && !inCall3 (x) && !inCall3 (base)
           && x != m_config.my_callsign ()

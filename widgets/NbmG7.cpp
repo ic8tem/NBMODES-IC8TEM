@@ -924,13 +924,18 @@ namespace nbm
   bool G7Locator::call3Known (QString const& call)
   {
     if (!index_) return false;
-    if (index_->stampSize == -2 && !writing_ && !loader_.isRunning () && (!canWrite || canWrite ())
+    call3RetryIfFailed ();
+    return index_->known (call);
+  }
+
+  void G7Locator::call3RetryIfFailed ()
+  {
+    if (index_ && index_->stampSize == -2 && !writing_ && !loader_.isRunning () && (!canWrite || canWrite ())
         && (!call3Retry_.isValid () || call3Retry_.elapsed () >= 60000))
       {
         call3Retry_.start ();
         reloadIndex ();
       }
-    return index_->known (call);
   }
 
   bool G7Locator::call3Grid (QString const& call, QString * grid)

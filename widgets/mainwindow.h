@@ -1627,6 +1627,14 @@ private:
   bool m_nbmLateDbLoading {false};
   QFuture<std::shared_ptr<nbm::late::CallDb>> m_nbmLateDbFuture;
   void nbmLateDbPrefetch ();
+  // IC8TEM-Claude (18/12, voce 486, sessione generale): CALL3 viene dall'indice dei locatori (G7Locator::call3Known); se
+  // la sua lettura non e' riuscita (o non c'e' G7) CALL3.TXT si legge come prima, in sottofondo, in questa riserva, che
+  // si libera appena l'indice torna buono
+  std::shared_ptr<nbm::late::CallDb> m_nbmLateCall3Db;
+  QFuture<std::shared_ptr<nbm::late::CallDb>> m_nbmLateCall3Future;
+  QElapsedTimer m_nbmLateCall3Retry;
+  bool m_nbmLateCall3Loading {false};   // un QFuture vuoto risulta gia' iniziato e finito (Qt 5): serve un segno a parte
+  void nbmLateCall3Fallback ();
   QFile m_allTxtFile;                 // IC8TEM-Claude (12/12, voce 390 C1): ALL.TXT aperto per la raffica del periodo
   QTimer * m_allTxtClose {nullptr};   // lo chiude 1 s dopo la prima riga
   nbm::MultiAnswerSettings m_nbmMa;

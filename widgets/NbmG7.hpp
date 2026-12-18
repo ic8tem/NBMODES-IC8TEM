@@ -154,6 +154,13 @@ namespace nbm
     // condividere. false finche' l'indice non e' pronto; se l'ultima lettura del file non e' riuscita (antivirus,
     // sostituzione in corso: timbro -2) si rilegge in sottofondo, al massimo ogni 60 s
     bool call3Known (QString const& call);
+    // voce 486 (sessione generale): indice pronto dal file (anche vuoto se CALL3.TXT non c'e'), oppure ultima lettura non
+    // riuscita e nessuna rilettura in corso: allora la fase tardiva legge CALL3.TXT da se', in sottofondo
+    bool call3Ready () const {return index_ && index_->stampSize != -2;}
+    bool call3Failed () const {return index_ && index_->stampSize == -2 && !loader_.isRunning ();}
+    // rilettura dopo una lettura non riuscita, al massimo ogni 60 s (anche dentro call3Known). La fase tardiva la chiama
+    // prima di guardare call3Failed: il primo tentativo e' dell'indice, cosi' le due letture non partono insieme
+    void call3RetryIfFailed ();
     // 1/12: impara dai locatori decodificati in aria. Nominativo assente: entra. Locatore diverso da CALL3.TXT
     // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
