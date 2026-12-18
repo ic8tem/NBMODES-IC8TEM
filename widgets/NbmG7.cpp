@@ -1370,7 +1370,7 @@ namespace nbm
     learned_.clear ();
     leftovers_ = false;   // voce 492: se c'erano, sono nel lotto e quindi anche in CALL3-in-attesa.txt
     // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): prima di tutto il lotto va in CALL3-in-attesa.txt, qui e
-    // subito (pochi kB: 0-2 ms misurati in --test-mode), non nel thread: sui PC con 2 core il pool dei thread puo' essere
+    // subito (pochi kB: 4-7 ms misurati in --test-mode sull'i7), non nel thread: sui PC con 2 core il pool dei thread puo' essere
     // occupato dal salvataggio orario e dall'aggiornamento quotidiano, e il thread di chiusura partirebbe troppo tardi.
     // Se poi la scrittura in CALL3.TXT non finisce entro i 30 s di main.cpp, i locatori entrano al prossimo avvio
     {
