@@ -18236,7 +18236,8 @@ void MainWindow::nbmSecondChannel (QVector<short> const& x, qint64 utcMs)
 void MainWindow::nbmEnsurePing2 (QString const& mode)
 {
   if (m_nbmPing2) return;
-  m_nbmPing2 = new nbm::PingDisplay {this};
+  // IC8TEM-Claude (18/12, voce 491): il secondo display salva le sue scelte in NBM/PingDisplay2 (copia del primo al primo avvio)
+  m_nbmPing2 = new nbm::PingDisplay {this, nbm::PingDisplay::Channel::Second};
   m_nbmPing2->setMode ("MSK144");
   m_nbmPing2->myCall = [this] {return m_config.my_callsign ();};   // voce 442
   m_nbmPing2->setWindowTitle (tr ("MS display, second channel: %1 MHz %2")
