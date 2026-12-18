@@ -20922,6 +20922,46 @@ HOT A %5° · HOT B %6° · смещение %7° · угол места %8°
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Диск почти заполнен (свободно %1 МБ). Нет сохранённых WAV-файлов старше одного дня для удаления: освободите место на диске.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Передача остановлена: включите её снова, когда звук вернётся.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Отправка в N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP-сервер для JTAlert, GridTracker и программ ведения журнала</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP-порт уже используется</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Порт %1 (%2) уже используется другим NBMODES, открытым на этом ПК: «%3».
+
+Две копии на одном порту смешивают свои данные в принимающей их программе. NBMODES предлагает порт %4, который не использует ни один другой NBMODES. Если вы его измените, укажите тот же порт в программе, принимающей данные.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Использовать порт %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Другой порт...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Оставить порт %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Новый порт для: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

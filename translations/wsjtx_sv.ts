@@ -20694,6 +20694,46 @@ Bäst just nu för sporadiska meteorer: sida %9 = HOT %10. Skickat till rotorn: 
         <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
         <translation>Disken är nästan full (%1 MB ledigt). Det finns inga sparade WAV-filer äldre än en dag att ta bort: frigör lite utrymme på disken.</translation>
     </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Sändningen stoppad: aktivera den igen när ljudet är tillbaka.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Sändning till N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP-server, för JTAlert, GridTracker och loggprogrammen</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP-porten används redan</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Port %1 (%2) används redan av en annan NBMODES som är öppen på den här datorn: ”%3”.
+
+Två kopior på samma port blandar sina data i programmet som tar emot dem. NBMODES föreslår port %4, som ingen annan NBMODES använder. Om du ändrar den, ställ in samma port i programmet som tar emot data.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Använd port %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>En annan port...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Behåll port %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Ny port för: %1</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
