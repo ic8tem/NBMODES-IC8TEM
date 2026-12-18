@@ -22,6 +22,7 @@
 #include <QWidget>
 #include <QDateTime>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QPointer>
@@ -129,7 +130,8 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
   return true;
 }
 
-// WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra
+// WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.
+// Nella cartella restano gli ultimi 5 (nbm::decrestart::wavsToDelete)
 void MainWindow::nbmDecoderExitWav ()
 {
   int const capacity = static_cast<int> (sizeof (dec_data.d2) / sizeof (dec_data.d2[0]));
@@ -160,6 +162,11 @@ void MainWindow::nbmDecoderExitWav ()
         LOG_INFO ("DECODER: WAV del periodo per l'assistenza: " << QDir::toNativeSeparators (name).toStdString () << ".wav");
       else
         LOG_WARN ("DECODER: WAV per l'assistenza non scritto (" << error.toStdString () << ")");
+      // sessione generale (18/12): nella cartella restano solo gli ultimi 5 WAV del decoder (solo i nostri, dal nome)
+      QDir const folder {QFileInfo {name}.absolutePath ()};
+      for (auto const& old : nbm::decrestart::wavsToDelete (folder.entryList ({QStringLiteral ("NBMODES-decoder-*.wav")}, QDir::Files)))
+        if (QFile::remove (folder.filePath (old)))
+          LOG_INFO ("DECODER: tolto il WAV piu' vecchio per l'assistenza " << old.toStdString ());
     });
 }
 

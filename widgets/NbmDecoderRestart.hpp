@@ -7,6 +7,8 @@
 #ifndef NBM_DECODER_RESTART_HPP
 #define NBM_DECODER_RESTART_HPP
 
+#include <QRegularExpression>
+#include <QStringList>
 #include <QtGlobal>
 #include <QVector>
 
@@ -16,13 +18,12 @@ namespace nbm
   {
     static constexpr qint64 kWindowMs = 600000;   // 10 minuti
     static constexpr int kWarnCount = 3;          // avviso dalla terza uscita nella finestra
-    static constexpr int kMaxWavs = 5;            // WAV per l'assistenza al massimo per sessione (spazio sul Desktop)
+    static constexpr int kKeepWavs = 5;           // WAV per l'assistenza tenuti nella cartella (gli ultimi)
 
     struct State
     {
       QVector<qint64> times;    // ore (orologio monotono, ms) delle uscite negli ultimi 10 minuti
       qint64 lastWarnMs {-1};   // ora dell'ultimo avviso (-1 = mai)
-      int wavsSaved {0};        // WAV gia' salvati in questa sessione
     };
 
     struct Decision
@@ -62,12 +63,21 @@ namespace nbm
           d.warn = true;
           s.lastWarnMs = nowMs;
         }
-      if (s.wavsSaved < kMaxWavs)
-        {
-          d.saveWav = true;
-          ++s.wavsSaved;
-        }
+      d.saveWav = true;   // i piu' vecchi si cancellano dopo (wavsToDelete)
       return d;
+    }
+
+    // sessione generale (18/12): se il decoder si chiude spesso i WAV sul Desktop si accumulano. Si tengono gli ultimi
+    // kKeepWavs; fra i nomi della cartella contano solo quelli scritti da NBMODES (NBMODES-decoder-aaaammgg-hhmmssZ.wav,
+    // l'ora nel nome li mette in ordine), ogni altro file resta. Restituisce i nomi da cancellare, i piu' vecchi
+    inline QStringList wavsToDelete (QStringList const& names, int keep = kKeepWavs)
+    {
+      static QRegularExpression const ours {QStringLiteral ("^NBMODES-decoder-\\d{8}-\\d{6}Z\\.wav$")};
+      QStringList mine;
+      for (auto const& n : names)
+        if (ours.match (n).hasMatch ()) mine << n;
+      mine.sort ();
+      return keep >= 0 && mine.size () > keep ? mine.mid (0, mine.size () - keep) : QStringList {};
     }
 
     // revisione: il decoder nuovo che non riesce a partire (esce o non risponde durante l'avvio) dopo un'uscita da solo.

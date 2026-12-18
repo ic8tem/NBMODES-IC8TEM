@@ -68,12 +68,22 @@ private Q_SLOTS:
     QCOMPARE (warns, 2);   // a 30 s e a 10 minuti e 30 s
   }
 
-  void wavLimitati ()
+  void soloGliUltimi5Wav ()
   {
+    // sessione generale: si tengono gli ultimi 5 NBMODES-decoder-*.wav, si cancellano solo i nostri
+    QStringList names {"NBMODES-decoder-20261218-101500Z.wav", "NBMODES-decoder-20261218-090000Z.wav",
+                       "NBMODES-decoder-20261217-235959Z.wav", "NBMODES-decoder-20261218-101515Z.wav",
+                       "NBMODES-decoder-20261218-101530Z.wav", "NBMODES-decoder-20261218-101545Z.wav",
+                       "NBMODES-decoder-20261218-101600Z.wav",
+                       "NBMODES-decoder-vecchio.wav", "foto.wav", "NBMODES-assistenza-20261218-1000Z.zip",
+                       "NBMODES-decoder-20261210-101500Z.wav.txt"};
+    QCOMPARE (wavsToDelete (names), (QStringList {"NBMODES-decoder-20261217-235959Z.wav",
+                                                  "NBMODES-decoder-20261218-090000Z.wav"}));
+    QVERIFY (wavsToDelete (names.mid (0, 5)).isEmpty ());
+    QVERIFY (wavsToDelete ({}).isEmpty ());
+    // il WAV si salva sempre (la cartella resta piccola grazie a wavsToDelete)
     State s;
-    int wavs = 0;
-    for (int i = 0; i < 20; ++i) wavs += onExit (s, i * 3600000LL, false).saveWav;
-    QCOMPARE (wavs, kMaxWavs);
+    for (int i = 0; i < 20; ++i) QVERIFY (onExit (s, i * 3600000LL, false).saveWav);
   }
 
   void frenoSeEsceDiContinuo ()
