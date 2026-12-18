@@ -28,6 +28,7 @@
 #include <QMetaObject>
 
 #include "SettingsGroup.hpp"
+#include "widgets/NbmAppSettings.hpp"
 #include "PerformanceTrace.hpp"
 #include "qt_helpers.hpp"
 #include "widgets/MessageBox.hpp"
@@ -306,6 +307,8 @@ MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_n
       throw std::runtime_error {QString {"Cannot access \"%1\" for writing"}
         .arg (settings_.fileName ()).toStdString ()};
     }
+  // voce 461 (secondo giro): lo stesso .ini per il display MS e la banda larga (widgets/NbmAppSettings.hpp)
+  nbm::appSettingsFile () = settings_.fileName ();
 
   // deal with transient, now defunct, settings key
   if (settings_.contains (multi_settings_current_group_key))

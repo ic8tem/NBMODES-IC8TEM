@@ -153,11 +153,73 @@ Difetti trovati (nessuno impedisce di compilare):
 | `displaytext.cpp`, `nbmRemoveLastBlocks` (465 non committata) | se le righe TX sostituite sono le sole del pannello resta un blocco vuoto in cima | una riga bianca | estetico |
 | traduzioni (465) | i testi nuovi non hanno il tedesco | in tedesco esce l'inglese | minore |
 
+## 6. Secondo giro (17/12 sera, prima della compilazione finale)
+
+Su rel1100 **7ec47d987**, poi unita al ramo man mano che cresceva: 9e2c06bd4 (481 e ringraziamenti) e 1010dd453 (460).
+Tutto compilato da capo nel banco `wsjtx-tests` (programma e test, `-Werror -Wall -Wextra -O3`, Fortran `-Wall`).
+
+- **Avvisi ed errori di compilazione**: nessuno, né C++ né Fortran, su tutto l'albero. Unico errore: un test (sotto).
+- **Test che non partono**: `test_nbm_ping_display` (e le varianti scala 1,5 e 1,75) non si compilava più: dalla voce
+  473 `NbmPingDisplay.cpp` scrive nel registro e il test non aveva Boost.Log. Corretto nel CMake del test.
+- **Suite completa** (`ctest -j3 --repeat after-timeout:2`, 21:39-22:23, su 9e2c06bd4 più le correzioni): 1065/1066.
+  L'unico caduto, `test_tci_sim_smoke`, da solo passa 2 volte su 2 e non è cambiato dopo la 1.10.0: fragile sotto carico.
+  `test_configuration_radio` e `test_hrd_transceiver` col limite a 180 s ora passano anche nella suite.
+- **`test_configuration_dialog_layout` (segnalato dalla 402 e dalla generale)**: con `ctest` (piattaforma offscreen)
+  passa sempre; lanciato sulla piattaforma `windows` vera falliva in 2 casi su 23, i due Tahoma di
+  `selectedTabKeepsItsWidth` («Genera&l: serve 51, c'e' 49»). Il programma è giusto: il foglio di stile disegna la scheda
+  scelta con `font-weight: 600`, che Qt 5 converte in 75 (grassetto), e con quello «General» misura 49 su 49. Il test
+  misurava col semigrassetto (63), che con Tahoma è sintetico e più largo. Corretto il peso nel test (il difetto della
+  voce 429 lo rileva ancora). `languageControlHasLabelAndRemainsReachable` qui passa sempre (offscreen e windows, stile
+  normale e Fusion, scala 1,5): se da voi fallisce ancora, serve l'uscita del test (schermo e scala).
+- **32 bit e Windows 7** (revisione da `d7635423d` in poi, più grep da v1.10.0): niente che rompa la i686 o Win7.
+  Gli eseguibili compilati non importano API di Windows 8+. `test_nbm_pe_machine` ora gira anche nelle prove a 32 bit
+  del workflow (MXE e Wine).
+- **Conflitti di unione rimasti**: nessun segno `<<<<<<<`/`=======`/`>>>>>>>` in `.ts`, CMake e sorgenti; i 37 `.ts` hanno
+  tag bilanciati e nessun messaggio doppio; ogni `.cpp` nuovo è nel CMake; nessun nome di test doppio.
+- **`objectName` doppi**: ce ne sono molti, ma sono classi di stile (`nbmMuted`, `nbmCardTitle`...) o finestre diverse.
+  Nessun nome cercato con `findChild` è definito due volte nello stesso albero.
+- **Patch e rami in fila**: la 460 e la 481 sono entrate in rel1100 durante il giro e compilano con il resto; il ramo dei
+  manuali (480) tocca solo documenti.
+
+Chiavi .ini usate in due modi (revisione delle chiavi toccate da v1.10.0, poi verificate a mano):
+
+| Dove | Difetto | Effetto | Correzione |
+|---|---|---|---|
+| `NbmPingDisplay.cpp` (21 punti), `NbmWideWatch.cpp` (4) | usavano `QSettings {}`, ma NBMODES non imposta l'organizzazione e su Windows un `QSettings {}` senza organizzazione non legge né scrive niente (`AccessError`, provato con un programmino) | **tutte** le scelte del display MS (velocità, tono, contrasto, tavolozza, inizio e larghezza di banda, «Tempo reale», uno o due display, righe Rx/Tx, MSK144 anche, «S Limit») e della banda larga (modo, modi per canale) si perdevano a ogni riavvio; «S Limit» non arrivava al motore, che lo legge dall'.ini | `nbm::appSettings ()` (nuovo `widgets/NbmAppSettings.hpp`) apre lo stesso .ini di MultiSettings; slider salvati al rilascio; test `test_nbm_app_settings` |
+| `NbmJtdxFullImport.hpp:205` | «Controls» dello spettro di JTDX importato su `WideGraph/HideControls`, che dalla voce 426 non conta più (vince `NBM/SpectrumControls`) | voce data per importata ma senza effetto | portata su `NBM/SpectrumControls`, rovesciata |
+| `NbmJtdxFullImport.hpp` (già noto) | `NFT8Passes` e `NFT8Cycles` sulla stessa chiave | risolto: `convert ()` scarta `NFT8Cycles` se c'è `NFT8Passes` | — |
+
+Innocui, verificati: `NBM/CandThin` (default -1 solo nell'autoprova), `NBM/Sdr/Backend` («sdrplay» proposto dalla scheda
+QO-100 senza chiave salvata, voluto), `NBM/Rotor/Port` (intero letto anche come testo), `CQTxfreq`/`CQTxFreq` (refuso di
+WSJT-X, le chiavi .ini su Windows non badano alle maiuscole). Da aggiungere se si vuole: `Configuration/RigPower` e
+`RigPower_off` di JTDX non sono nella tabella d'import (sono le stesse chiavi di NBMODES). Nota: il secondo display MS
+usa le stesse chiavi del primo; ora che si salvano, vince l'ultimo che cambia.
+
+### Dopo l'unione della 460 e due lavori piccoli (18/12 notte)
+
+- Unione di rel1100 1010dd453 (voce 460, patch di layout e «Tx CQ» in grigio): compilazione completa con -Werror,
+  0 avvisi; 9 test (finestra Impostazioni ×3, cq_return, gpu_leak, pe_machine, app_settings, header_fit,
+  tx_on_dx_freq) passati 2 volte su 2; Win7 OK.
+- Voce 483 seguito (IC8TEM: «Decodifica sempre fino a 4000 Hz»): `nbm::decodeband::highHz`, decoder principale,
+  fase tardiva, secondo canale SDR, liste QO-100. La revisione ha trovato che il taglio al filtro RX della radio
+  (voce 253) non agiva nel FT8 multithread di serie e che la fase tardiva leggeva una banda gia' riscritta da
+  dataSink (voce 484): corretti.
+- Voce 454 seguito (IC8TEM: «All'avvio, max 1 al giorno»): `nbm::version::startupCheckDue`, data in
+  `NBM/Update/LastCheckUtc` (UTC). La revisione ha trovato che dopo un «Controlla ora» con «Più tardi» la domanda
+  non tornava al prossimo avvio: corretto togliendo la data quando c'e' una versione nuova.
+- Compilazione completa di tutto (-Werror) 0 avvisi; 10 test vicini (decode_band, version_compare, waterfall_scale,
+  late_*, qo100, mshv_*, decode_operating_context) passati 2 volte su 2; Win7 OK.
+
 ## Correzioni fatte
 
 - `tests/unit/packjt77/test_packjt77sdvar_invariants.f90`: firma nuova di `tonesdvar` (thread 1), vettori per thread,
   caso «fallito» con un messaggio davvero non codificabile e con l'hash non risolto `<...>`, caso nuovo per i call
   composti fra `< >`. Ricompilato nel turno e lanciato due volte: passa.
+- Secondo giro: Boost.Log nel test del display MS; impostazioni del display MS e della banda larga nello stesso .ini del
+  programma (`NbmAppSettings.hpp`, `MultiSettings.cpp`), slider salvati al rilascio, test nuovo; «Controls» di JTDX su
+  `NBM/SpectrumControls`; peso della scheda scelta in `selectedTabKeepsItsWidth`; `test_nbm_pe_machine` nelle prove
+  a 32 bit. Ogni correzione è passata da una revisione avversaria; una mia prima correzione di «S Limit» partiva da una
+  premessa sbagliata ed è stata annullata (b58f6a118).
 
 ## Da decidere
 

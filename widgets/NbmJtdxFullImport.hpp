@@ -202,7 +202,9 @@ namespace nbm
         {"WideGraph/Timestamp", "WideGraph/Timestamp", Conv::Same, Waterfall},
         {"WideGraph/Bars", "WideGraph/Bars", Conv::Same, Waterfall},
         {"WideGraph/Freq", "WideGraph/Freq", Conv::Same, Waterfall},
-        {"WideGraph/HideControls", "WideGraph/HideControls", Conv::Same, Waterfall},
+        // voce 461 (secondo giro): i comandi dello spettro di NBMODES seguono NBM/SpectrumControls (voce 426, visibili =
+        // true), che all'avvio vince su WideGraph/HideControls: importato li', «Controls» di JTDX non cambiava niente
+        {"WideGraph/HideControls", "NBM/SpectrumControls", Conv::Invert, Waterfall},
         // ---- finestra principale e uso
         {"Configuration/Font", "Configuration/Font", Conv::Same, Operating},
         {"Configuration/DecodedTextFont", "Configuration/DecodedTextFont", Conv::Same, Operating},

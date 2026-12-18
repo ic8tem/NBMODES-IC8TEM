@@ -1561,9 +1561,11 @@ set_tests_properties (test_nbm_ping_columns PROPERTIES TIMEOUT 300)
 # NBMODES-IC8TEM, voce 160: display MS ridisegnato solo nella striscia nuova, pixel uguali al ridisegno completo
 # IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): dopo la voce 11 il display usa il tetto CPU e la taratura delle reti (NbmNetLearn)
 add_executable (test_nbm_ping_display test_nbm_ping_display.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPingDisplay.cpp ${CMAKE_SOURCE_DIR}/lib/nbm_pingfeatures.cpp
-  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp nbm_net_learn_cty_stub.cpp)
+  ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFalseDecode.cpp nbm_net_learn_cty_stub.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_ping_display PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_ping_display Qt5::Widgets Qt5::Test)
+# voce 461 (secondo giro): dalla voce 473 il display scrive nel registro (LOG_INFO), serve Boost.Log come agli altri test
+target_link_libraries (test_nbm_ping_display Boost::log_setup Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_ping_display COMMAND test_nbm_ping_display)
 set_tests_properties (test_nbm_ping_display PROPERTIES TIMEOUT 300 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_test (NAME test_nbm_ping_display_scala150 COMMAND test_nbm_ping_display)
@@ -1824,6 +1826,21 @@ target_include_directories (test_nbm_pe_machine PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_pe_machine Qt5::Test)
 add_test (NAME test_nbm_pe_machine COMMAND test_nbm_pe_machine)
 set_tests_properties (test_nbm_pe_machine PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 461 secondo giro): impostazioni del display MS e della banda larga nello stesso .ini del
+# programma (widgets/NbmAppSettings.hpp); QSettings {} senza organizzazione su Windows non salvava niente
+add_executable (test_nbm_app_settings test_nbm_app_settings.cpp)
+target_include_directories (test_nbm_app_settings PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_app_settings Qt5::Test)
+add_test (NAME test_nbm_app_settings COMMAND test_nbm_app_settings)
+set_tests_properties (test_nbm_app_settings PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (17/12, voce 483 seguito, IC8TEM: «Decodifica sempre fino a 4000 Hz»): limite alto della decodifica
+add_executable (test_nbm_decode_band test_nbm_decode_band.cpp)
+target_include_directories (test_nbm_decode_band PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_decode_band Qt5::Test)
+add_test (NAME test_nbm_decode_band COMMAND test_nbm_decode_band)
+set_tests_properties (test_nbm_decode_band PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (17/12, voce 478): cosa sta nella barra blu in alto (profilo, tendine Modo e Banda), secondo la larghezza
 add_executable (test_nbm_header_fit test_nbm_header_fit.cpp)

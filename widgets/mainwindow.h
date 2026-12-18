@@ -1555,6 +1555,8 @@ private:
   // tardivi (utc): la protezione dei lotti conta solo le righe che il principale poteva vedere (Hound 200-1000 Hz,
   // cascata stretta)
   QList<QPair<QString, QPair<int, int>>> m_nbmLateBand;
+  int m_nbmDecodeNfa {200};    // voce 483 seguito: banda dell'ultima decodifica del decoder principale
+  int m_nbmDecodeNfb {4000};
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
