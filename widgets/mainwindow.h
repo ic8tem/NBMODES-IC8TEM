@@ -3349,6 +3349,9 @@ private:
   bool nbmDecoderMissingPopup (QString const& file, bool retry);
   bool nbmProcessFileMissing (QString const& program);
   QStringList m_nbmMissingShown;
+  void nbmDecoderMissingBar (QString const& file);
+  QString m_nbmMissingFile;          // file del decoder che manca (vuoto: niente)
+  QLabel * m_nbmMissingLabel {nullptr};
   bool m_nbmDecExitPending {false};
   int m_nbmDecStartRetries {0};
   nbm::decrestart::State m_nbmDecExit;

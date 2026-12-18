@@ -7581,7 +7581,8 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
       && Ft8MtdDecodeCoordinator::Stage::Final != ft8Stage)
     {
       ui->DecodeButton->setChecked (false);
-      showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+      // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
+      if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
       return;
     }
   if (!m_dataAvailable || m_TRperiod == 0.0)
