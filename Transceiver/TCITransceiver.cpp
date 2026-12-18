@@ -2,6 +2,7 @@
 #include "Transceiver/TCIProtocol.hpp"
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "Transceiver/NbmTciOptions.hpp"   // IC8TEM-Claude (11/12, voce 254)
+#include "Transceiver/NbmTciPtt.hpp"   // IC8TEM-Claude (18/12, voce 508)
 
 #include <QRegularExpression>
 #include <QElapsedTimer>
@@ -513,6 +514,10 @@ int TCITransceiver::do_start ()
   busy_drive_ = false;
   busy_PTT_ = false;
   busy_rx2_ = false;
+  pending_ptt_off_ = false;   // voce 508
+  ptt_on_sent_.invalidate ();
+  ptt_off_resends_ = 0;
+  mox_warned_ = false;
   rx2_ = false;
   requested_rx2_ = false;
   started_rx2_ = false;
@@ -636,6 +641,14 @@ void TCITransceiver::do_stop ()
   if (endingContinuous) Q_EMIT continuousReceptionStopped (m_jttyPublisher.mailbox ());
   CAT_TRACE ("TCITransceiver TCI close\n");
   if (!commander_) return;
+  // IC8TEM-Claude (18/12, voce 508, revisione): radio chiusa durante o subito dopo una TX (anche dentro l'attesa
+  // della conferma del PTT-on): l'OFF parte prima di chiudere il collegamento, un OFF in piu' non fa danni
+  pending_ptt_off_ = false;
+  if (inConnected && (PTT_ || requested_PTT_))
+    {
+      CAT_WARNING ("TCI: chiusura con la radio in TX o con un PTT in corso: mando l'OFF");
+      sendTextMessage (trx_command (false));
+    }
   if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
   agc_gain_known_ = false;      // alla riapertura si rilegge il valore della radio
   agc_gain_manual_ = false;
@@ -1019,6 +1032,23 @@ void TCITransceiver::processMessage(const QString &str)
             update_PTT(PTT_);
             power_ = 0; if (do_pwr_) update_power (0);
             swr_ = 0; if (do_pwr_) update_swr (0);
+          }
+          // IC8TEM-Claude (18/12, voce 508): la radio dice TX ma NBMODES ha chiesto RX. Entro 2 s dal NOSTRO PTT-on
+          // e' la coda di quell'ON (il «true» tardivo delle 17:03 di IW2DNI): si rimanda l'OFF (al massimo 3 volte).
+          // Revisione: misurata dall'OFF la finestra spegneva anche il MOX dato a mano o la TX di un altro client TCI
+          // nei 5 s dopo la fine della nostra TX; dall'ON (una TX FT8 dura 13 s) non succede. Il resto si lascia
+          // e l'avviso nel registro si scrive una volta per episodio
+          else if (tci_Ready && PTT_ && !requested_PTT_) {
+            qint64 const sinceOn = ptt_on_sent_.isValid () ? ptt_on_sent_.elapsed () : -1;
+            if (nbm::tciptt::resendOff (PTT_, requested_PTT_, busy_PTT_, sinceOn, ptt_off_resends_)) {
+              ++ptt_off_resends_;
+              CAT_WARNING ("TCI: la radio e' andata in TX " << sinceOn << " ms dopo il PTT-on di NBMODES, gia' spento: OFF ripetuto ("
+                           << ptt_off_resends_ << "/" << nbm::tciptt::kMaxResends << ")");
+              sendTextMessage (trx_command (false));
+            } else if (!busy_PTT_ && !mox_warned_) {
+              mox_warned_ = true;
+              CAT_WARNING ("TCI: la radio e' in TX senza richiesta di NBMODES (MOX dall'SDR o un altro programma?): lasciata com'e'");
+            }
           }
         }
         break;
@@ -1609,6 +1639,18 @@ void TCITransceiver::do_ptt (bool on)
 {
   TRACE_CAT ("TCITransceiver", on << state ());
   if (use_for_ptt_) {
+    mox_warned_ = false;
+    // IC8TEM-Claude (18/12, voce 508, registro di IW2DNI 17:03:00 UTC, vedi NbmTciPtt.hpp): un PTT-off arrivato
+    // mentre il PTT-on aspetta la conferma della radio (set annidato o chiusura della radio) prima si perdeva e la
+    // radio restava in TX. Ora l'OFF parte subito (il websocket e' ordinato: la radio esegue l'ON e poi l'OFF) e il
+    // PTT-on, finita l'attesa, lo ripete finche' la radio non conferma
+    if (nbm::tciptt::deferOff (on, busy_PTT_, requested_PTT_))
+      {
+        pending_ptt_off_ = true;
+        CAT_WARNING ("TCI PTT: OFF chiesto mentre il PTT-on aspetta la conferma della radio: mandato subito, confermato dopo");
+        if (inConnected) sendTextMessage (trx_command (false));
+        return;
+      }
     if (on != PTT_) {
       CAT_DEBUG ("TCI PTT request " << (on ? "ON" : "OFF") << " rx=" << rx_.toStdString ()
                  << " connected=" << inConnected << " ready=" << tci_Ready
@@ -1651,17 +1693,42 @@ void TCITransceiver::do_ptt (bool on)
       }
       else busy_PTT_ = true;
       requested_PTT_ = on;
-      // NBMODES: ",tci" asks ExpertSDR to transmit the TCI audio stream; without it the SDR uses
-      // its own TX source (e.g. a virtual audio cable fed by NBMODES' sound-card output).
-      if (ESDR3 && tci_tx_audio_) {
-        const QString cmd = CmdTrx + SmDP + rx_ + SmCM + (on ? "true" : "false") + SmCM + "tci"+ SmTZ;
-        sendTextMessage(cmd);
-      } else {
-        const QString cmd = CmdTrx + SmDP + rx_ + SmCM + (on ? "true" : "false") + SmTZ;
-        sendTextMessage(cmd);
-      }
-      mysleep3(1000);
+      ptt_off_resends_ = 0;
+      if (on) ptt_on_sent_.start ();
+      // voce 508: un PTT-off non confermato entro 1 s si ripete (fino a 3 volte) prima di darlo per fallito.
+      // Revisione: con la radio chiusa nel frattempo (stop dentro l'attesa) non si apre un'altra attesa
+      int const attempts = on ? 1 : nbm::tciptt::kOffAttempts;
+      for (int a = 0; a < attempts; ++a)
+        {
+          if (!tci_Ready || !inConnected) break;
+          if (a) CAT_WARNING ("TCI PTT: OFF non confermato dalla radio entro 1 s, ripetuto (" << a + 1 << "/" << attempts << ")");
+          sendTextMessage (trx_command (on));
+          mysleep3 (1000);
+          if (requested_PTT_ == PTT_) break;
+        }
       busy_PTT_ = false;
+      // voce 508: il PTT-off chiesto durante questo PTT-on si manda adesso, anche se la radio non ha ancora
+      // confermato il TX (alle 17:03 la conferma e' arrivata dopo l'OFF)
+      if (pending_ptt_off_)
+        {
+          pending_ptt_off_ = false;
+          // revisione: dopo una chiusura della radio (tci_Ready falso) niente altre attese: l'OFF l'ha gia' mandato
+          // do_stop, e un'attesa nuova qui poteva far distruggere l'oggetto mentre e' ancora in uso
+          if (on && tci_Ready && inConnected)
+            {
+              CAT_WARNING ("TCI PTT: confermo l'OFF chiesto durante il PTT-on (radio " << (PTT_ ? "in TX" : "non ancora in TX") << ")");
+              busy_PTT_ = true;
+              requested_PTT_ = false;
+              for (int a = 0; a < nbm::tciptt::kOffAttempts; ++a)
+                {
+                  if (!tci_Ready || !inConnected) break;
+                  sendTextMessage (trx_command (false));
+                  mysleep3 (1000);
+                  if (!PTT_) break;
+                }
+              busy_PTT_ = false;
+            }
+        }
       if (requested_PTT_ == PTT_) {
         update_PTT(PTT_);
         if (PTT_ && do_snr_) {
@@ -1674,6 +1741,14 @@ void TCITransceiver::do_ptt (bool on)
         }
       } else {
         printf("%s TCI failed set ptt %d->%d\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),PTT_,requested_PTT_);
+        // IC8TEM-Claude (18/12, voce 508, revisione): PTT-on non confermato entro 1 s. Prima la radio si chiudeva e,
+        // se la conferma arrivava dopo (SDR lento), restava in TX senza che nessuno mandasse l'OFF: ora l'OFF parte
+        // prima di chiudere (la radio, ordinata, esegue l'ON tardivo e poi l'OFF)
+        if (requested_PTT_ && !PTT_ && inConnected)
+          {
+            CAT_WARNING ("TCI PTT: ON non confermato dalla radio entro 1 s: mando l'OFF prima di chiudere");
+            sendTextMessage (trx_command (false));
+          }
         error_ = tr ("TCI failed to set ptt");
         tci_Ready = false;
         throw error {tr ("TCI failed to set ptt")};
@@ -1686,6 +1761,14 @@ void TCITransceiver::do_ptt (bool on)
     TRACE_CAT ("TCITransceiver", "TCI should use PTT via CAT");
     throw error {tr ("TCI should use PTT via CAT")};
   }
+}
+
+// NBMODES: ",tci" asks ExpertSDR to transmit the TCI audio stream; without it the SDR uses
+// its own TX source (e.g. a virtual audio cable fed by NBMODES' sound-card output).
+QString TCITransceiver::trx_command (bool on) const
+{
+  if (ESDR3 && tci_tx_audio_) return CmdTrx + SmDP + rx_ + SmCM + (on ? "true" : "false") + SmCM + "tci" + SmTZ;
+  return CmdTrx + SmDP + rx_ + SmCM + (on ? "true" : "false") + SmTZ;
 }
 
 void TCITransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)

@@ -154,6 +154,7 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  QString trx_command (bool on) const;   // voce 508: «trx:rx,true|false[,tci];»
 
   void do_poll () override;
   void do_audio (bool on) override;
@@ -330,6 +331,12 @@ private:
   bool busy_split_;
   bool busy_drive_;
   bool busy_PTT_; 
+  // IC8TEM-Claude (18/12, voce 508, TX bloccato di IW2DNI su SunSDR): PTT-off chiesto durante un PTT-on in attesa
+  // di conferma, ora del nostro ultimo PTT-on («true» tardivo della radio), OFF rimandati, avviso MOX gia' scritto
+  bool pending_ptt_off_ {false};
+  QElapsedTimer ptt_on_sent_;
+  int ptt_off_resends_ {0};
+  bool mox_warned_ {false};
   bool busy_rx2_;  
   QHash<QString,Tci_Cmd> mapCmd_;
   // Receive audio buffering
