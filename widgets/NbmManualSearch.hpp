@@ -89,54 +89,102 @@ namespace nbm
       return s.simplified ();
     }
 
-    // minuscole, senza accenti, apostrofi e trattini come spazi
+    // lettere dei sistemi di scrittura senza spazi fra le parole (giapponese, cinese): ogni carattere e' una parola
+    inline bool isCjk (QChar c)
+    {
+      auto const u = c.unicode ();
+      return (u >= 0x3040 && u <= 0x30FF) || (u >= 0x3400 && u <= 0x4DBF) || (u >= 0x4E00 && u <= 0x9FFF)
+        || (u >= 0xF900 && u <= 0xFAFF);
+    }
+
+    // minuscole, senza accenti (ma i segni dei kana e il resto del CJK restano com'e'), apostrofi come spazi
     inline QString fold (QString const& s)
     {
-      auto const d = s.toLower ().normalized (QString::NormalizationForm_D);
       QString out;
-      out.reserve (d.size ());
-      for (auto c : d)
+      out.reserve (s.size ());
+      for (auto c : s)
         {
-          if (c.category () == QChar::Mark_NonSpacing) continue;
-          if (c == QChar {0x2019} || c == QLatin1Char {'\''}) {out += QLatin1Char {' '}; continue;}
-          out += c;
+          if (c.unicode () < 0x80) {out += c.toLower (); continue;}
+          if (c == QChar {0x2019} || c == QChar {0x2018}) {out += QLatin1Char {' '}; continue;}
+          if (isCjk (c)) {out += c; continue;}
+          auto const d = QString {c.toLower ()}.normalized (QString::NormalizationForm_D);
+          for (auto k : d) if (k.category () != QChar::Mark_NonSpacing) out += k;
         }
       return out;
     }
 
-    // parole (lettere e cifre, anche «ft8», «144», «w&p» diventa «w» «p»)
+    // parole (lettere e cifre); ogni carattere CJK e' una parola
     inline QStringList words (QString const& s)
     {
       static QRegularExpression const re {QStringLiteral ("[\\p{L}\\p{N}]+")};
       QStringList out;
       auto const f = fold (s);
       auto it = re.globalMatch (f);
-      while (it.hasNext ()) out << it.next ().captured ();
+      while (it.hasNext ())
+        {
+          auto const w = it.next ().captured ();
+          bool cjk = false;
+          for (auto c : w) if (isCjk (c)) {cjk = true; break;}
+          if (!cjk) {out << w; continue;}
+          QString cur;
+          for (auto c : w)
+            {
+              if (isCjk (c)) {if (!cur.isEmpty ()) {out << cur; cur.clear ();} out << QString {c};}
+              else cur += c;
+            }
+          if (!cur.isEmpty ()) out << cur;
+        }
       return out;
     }
 
+    // parole vuote (italiano e inglese): da sole non fanno trovare niente e non contano nella ricerca
+    inline bool isStopWord (QString const& w)
+    {
+      static QSet<QString> const stop = [] {
+        QSet<QString> s;
+        for (auto const * x : {"il", "lo", "la", "le", "gli", "i", "un", "una", "uno", "di", "da", "in", "con", "su", "per",
+                               "tra", "fra", "a", "e", "o", "ma", "come", "che", "non", "del", "della", "dei", "delle",
+                               "al", "alla", "ai", "si", "se", "mi", "ti", "ci", "the", "an", "of", "to", "on", "for",
+                               "and", "or", "is", "are", "how", "do", "what", "it", "my", "i", "dove", "cosa", "cos",
+                               "quale", "quali", "dello", "degli", "nel", "nella", "nei", "nelle"})
+          s << QString::fromLatin1 (x);
+        return s;
+      } ();
+      return stop.contains (w);
+    }
+
+    // le parole di una ricerca: senza le parole vuote (se non resta altro, tutte)
+    inline QStringList queryWords (QString const& q)
+    {
+      auto const all = words (q);
+      QStringList keep;
+      for (auto const& w : all) if (!isStopWord (w)) keep << w;
+      return keep.isEmpty () ? all : keep;
+    }
+
     // radice leggera (idea di M. F. Porter, «An algorithm for suffix stripping», 1980, molto ridotta): poche desinenze
-    // italiane e inglesi, poi la vocale finale; le parole corte e i numeri restano come sono
+    // italiane e inglesi (anche due di seguito: «settings» -> «setting» -> «sett»), poi la vocale finale; le parole
+    // corte e i numeri restano come sono
     inline QString stem (QString w)
     {
       if (w.size () <= 3) return w;
-      bool digits = false;
-      for (auto c : w) if (c.isDigit ()) {digits = true; break;}
-      if (digits) return w;
+      for (auto c : w) if (c.isDigit ()) return w;
       static char const * const suffixes[] = {
         "azioni", "azione", "zioni", "zione", "mente", "menti", "mento", "abili", "abile", "ibili", "ibile",
         "ando", "endo", "ante", "anti", "ente", "enti", "ati", "ate", "ato", "ata", "iti", "ite", "ito", "ita",
         "uti", "ute", "uto", "uta", "are", "ere", "ire", "ing", "ers", "ies", "ed", "er", "es", "s"};
-      for (auto const * suf : suffixes)
+      for (int pass = 0; pass < 2; ++pass)
         {
-          auto const n = int (qstrlen (suf));
-          if (w.size () - n >= 4 && w.endsWith (QLatin1String {suf})) {w.chop (n); break;}
+          bool cut = false;
+          for (auto const * suf : suffixes)
+            {
+              auto const n = int (qstrlen (suf));
+              int const minLeft = (n == 1 || n == 3 /* ing, are... */) ? 3 : 4;
+              if (w.size () - n >= minLeft && w.endsWith (QLatin1String {suf})) {w.chop (n); cut = true; break;}
+            }
+          if (!cut) break;
         }
-      if (w.size () > 4)
-        {
-          auto const last = w.at (w.size () - 1);
-          if (QStringLiteral ("aeiou").contains (last)) w.chop (1);
-        }
+      if (w.size () >= 4 && QStringLiteral ("aeiou").contains (w.at (w.size () - 1))) w.chop (1);
       return w;
     }
 
@@ -219,6 +267,15 @@ namespace nbm
             auto const t = plainText (b.next ().captured (2));
             if (!t.isEmpty ()) s.blocks << t;
           }
+        // didascalie delle figure (pandoc: <div class="figcaption">)
+        static QRegularExpression const capRe {QStringLiteral ("<(?:div|figcaption)\\b[^>]*figcaption[^>]*>(.*?)</(?:div|figcaption)>"),
+                                               QRegularExpression::DotMatchesEverythingOption | QRegularExpression::CaseInsensitiveOption};
+        auto cp = capRe.globalMatch (body);
+        while (cp.hasNext ())
+          {
+            auto const t2 = plainText (cp.next ().captured (1));
+            if (!t2.isEmpty ()) s.blocks << t2;
+          }
         s.blocks.removeDuplicates ();
         out << s;
       };
@@ -226,7 +283,7 @@ namespace nbm
         {
           auto const m = it.next ();
           auto const id = m.captured (2);
-          if (id == QLatin1String {"TOC"}) continue;
+          if (id == QLatin1String {"TOC"} || id == QLatin1String {"toc-title"}) continue;
           flush (m.capturedStart ());
           level = m.captured (1).toInt ();
           auto inner = m.captured (3);
@@ -281,24 +338,44 @@ namespace nbm
       QVector<Section> const& sections () const {return sections_;}
       int size () const {return sections_.size ();}
 
+      // una parola cercata: radici esatte (la sua e i sinonimi) e, se la parola non e' una radice del manuale (la si sta
+      // ancora scrivendo), l'inizio di parole piu' lunghe (con peso minore)
+      struct Term
+      {
+        QStringList exact;
+        QStringList prefix;
+        QString stem;
+        bool partial {false};
+      };
+
+      QVector<Term> terms (QString const& query) const
+      {
+        QVector<Term> out;
+        for (auto const& w : queryWords (query))
+          {
+            Term t;
+            t.stem = stem (w);
+            t.exact << t.stem;
+            for (auto const& syn : synonymGroups ()) if (syn.contains (t.stem)) t.exact += syn;
+            t.exact.removeDuplicates ();
+            t.partial = !df_.contains (t.stem) && t.stem.size () >= 2;
+            if (t.partial)
+              {
+                int cap = 80;
+                for (auto const& v : vocab_)
+                  if (v.startsWith (t.stem) && !t.exact.contains (v)) {t.prefix << v; if (--cap == 0) break;}
+              }
+            out << t;
+          }
+        return out;
+      }
+
       // ricerca: le migliori max sezioni, in ordine
       QVector<Hit> search (QString const& query, int max = 25) const
       {
         QVector<Hit> hits;
-        auto const qwords = words (query);
-        if (qwords.isEmpty () || sections_.isEmpty ()) return hits;
-        // per ogni parola cercata: le radici che valgono (prefisso di 4+ lettere, sinonimi)
-        QVector<QStringList> groups;
-        for (auto const& w : qwords)
-          {
-            auto const st = stem (w);
-            QStringList g {st};
-            for (auto const& syn : synonymGroups ()) if (syn.contains (st)) g += syn;
-            if (st.size () >= 4)
-              for (auto const& v : vocab_) if (v.startsWith (st)) g << v;
-            g.removeDuplicates ();
-            groups << g;
-          }
+        auto const ts = terms (query);
+        if (ts.isEmpty () || sections_.isEmpty ()) return hits;
         double const avg = double (totalLen_) / sections_.size ();
         double const k1 = 1.2, b = 0.75, N = sections_.size ();
         for (int i = 0; i < docs_.size (); ++i)
@@ -306,18 +383,18 @@ namespace nbm
             auto const& d = docs_[i];
             double score = 0.;
             int matched = 0;
-            for (auto const& g : groups)
+            for (auto const& t : ts)
               {
                 double best = 0.;
-                for (auto const& t : g)
-                  {
-                    auto const tf = 3. * d.title.value (t) + d.body.value (t);
-                    if (tf <= 0.) continue;
-                    auto const n = df_.value (t);
-                    auto const idf = std::log (1. + (N - n + 0.5) / (n + 0.5));
-                    auto const part = idf * tf * (k1 + 1.) / (tf + k1 * (1. - b + b * d.len / avg));
-                    best = std::max (best, part);
-                  }
+                auto consider = [&] (QString const& term, double weight) {
+                  auto const tf = 3. * d.title.value (term) + d.body.value (term);
+                  if (tf <= 0.) return;
+                  auto const n = df_.value (term);
+                  auto const idf = std::log (1. + (N - n + 0.5) / (n + 0.5));
+                  best = std::max (best, weight * idf * tf * (k1 + 1.) / (tf + k1 * (1. - b + b * d.len / avg)));
+                };
+                for (auto const& e : t.exact) consider (e, 1.0);
+                for (auto const& p : t.prefix) consider (p, 0.6);
                 if (best > 0.) {score += best; ++matched;}
               }
             if (matched == 0) continue;
@@ -327,24 +404,25 @@ namespace nbm
             h.matched = matched;
             hits << h;
           }
-        std::sort (hits.begin (), hits.end (), [] (Hit const& a, Hit const& b) {
-            if (a.matched != b.matched) return a.matched > b.matched;
-            return a.score > b.score;
+        std::sort (hits.begin (), hits.end (), [] (Hit const& a, Hit const& b2) {
+            if (a.matched != b2.matched) return a.matched > b2.matched;
+            return a.score > b2.score;
           });
         if (hits.size () > max) hits.resize (max);
-        for (auto& h : hits) h.snippet = snippet (sections_[h.section], groups);
+        auto const marks = queryStems (query);
+        for (auto& h : hits) h.snippet = snippet (sections_[h.section], marks);
         return hits;
       }
 
-      // le radici che una ricerca accende (per evidenziare nel testo)
+      // le radici che una ricerca accende, per evidenziare nel testo: quelle esatte e i sinonimi; l'inizio di parola
+      // (parola ancora incompleta) e' segnato con «*» in fondo
       QStringList queryStems (QString const& query) const
       {
         QStringList out;
-        for (auto const& w : words (query))
+        for (auto const& t : terms (query))
           {
-            auto const st = stem (w);
-            out << st;
-            for (auto const& syn : synonymGroups ()) if (syn.contains (st)) out += syn;
+            out += t.exact;
+            if (t.partial) out << t.stem + QLatin1Char {'*'};
           }
         out.removeDuplicates ();
         return out;
@@ -355,7 +433,10 @@ namespace nbm
       {
         auto const st = stem (fold (word));
         for (auto const& s : stems)
-          if (st == s || (s.size () >= 4 && st.startsWith (s))) return true;
+          {
+            if (s.endsWith (QLatin1Char {'*'})) {if (st.startsWith (s.left (s.size () - 1))) return true;}
+            else if (st == s) return true;
+          }
         return false;
       }
 
@@ -368,10 +449,8 @@ namespace nbm
       };
 
       // il blocco con piu' parole cercate, tagliato attorno alla prima, con le parole in grassetto
-      static QString snippet (Section const& s, QVector<QStringList> const& groups)
+      static QString snippet (Section const& s, QStringList const& flat)
       {
-        QStringList flat;
-        for (auto const& g : groups) flat += g;
         int bestBlock = -1, bestCount = 0;
         for (int i = 0; i < s.blocks.size (); ++i)
           {

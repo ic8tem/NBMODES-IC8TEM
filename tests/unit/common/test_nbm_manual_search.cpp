@@ -76,6 +76,109 @@ private slots:
     QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("spettro"));
   }
 
+  // plurali e desinenze: le due forme si trovano a vicenda (rete/reti, nota/note, rig/rigs, log/logs, settings/setting)
+  void stemsPluralsTogether ()
+  {
+    for (auto const& p : {QPair<char const *, char const *> {"rete", "reti"}, {"nota", "note"}, {"rig", "rigs"},
+                          {"log", "logs"}, {"setting", "settings"}, {"key", "keys"}, {"tune", "tuning"},
+                          {"modo", "mode"}, {"banda", "band"}})
+      QCOMPARE (stem (fold (QString::fromLatin1 (p.first))), stem (fold (QString::fromLatin1 (p.second))));
+    QVERIFY (stem (QStringLiteral ("ros")) == QStringLiteral ("ros"));
+  }
+
+  // una parola che e' una radice del manuale non si allunga in parole diverse («setting» non trova «settori»)
+  void exactStemDoesNotExpand ()
+  {
+    Index idx;
+    idx.add (parseHtml (QStringLiteral (
+      "<body><h1 id=\"a\">Impostazioni</h1><p>Le settings e il setting della radio.</p>"
+      "<h1 id=\"b\">Settori</h1><p>I settori del cielo e la settimana.</p></body>"), 0));
+    auto hits = idx.search (QStringLiteral ("setting"));
+    QCOMPARE (hits.size (), 1);
+    QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("a"));
+    // una parola incompleta si allunga: «settim» trova «settimana»
+    hits = idx.search (QStringLiteral ("settim"));
+    QCOMPARE (hits.size (), 1);
+    QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("b"));
+    // due lettere: «se» non deve far esplodere niente
+    QVERIFY (idx.search (QStringLiteral ("se")).size () <= 2);
+  }
+
+  // la sezione con TUTTE le parole sta sopra anche se un'altra ha una parola rara con punteggio piu' alto
+  void allWordsBeatRareSingleWord ()
+  {
+    QString html = QStringLiteral ("<body>");
+    html += QStringLiteral ("<h1 id=\"rara\">Zzrare zzrare zzrare</h1><p>zzrare zzrare zzrare zzrare</p>");
+    html += QStringLiteral ("<h1 id=\"entrambe\">Altro</h1><p>alfa zzrare nel mezzo di un testo piuttosto lungo che parla di cose.</p>");
+    for (int i = 0; i < 30; ++i) html += QStringLiteral ("<h2 id=\"x%1\">Alfa %1</h2><p>alfa alfa</p>").arg (i);
+    html += QStringLiteral ("</body>");
+    Index idx;
+    idx.add (parseHtml (html, 0));
+    auto const hits = idx.search (QStringLiteral ("alfa zzrare"));
+    QVERIFY (hits.size () >= 2);
+    QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("entrambe"));
+    QCOMPARE (hits[0].matched, 2);
+    // la sezione di sola parola rara c'e' ma sta sotto
+    bool seenRare = false;
+    for (auto const& h : hits) if (idx.sections ()[h.section].anchor == QLatin1String {"rara"}) seenRare = true;
+    QVERIFY (seenRare);
+  }
+
+  // parole vuote: «come cambio la frequenza» trova la sezione della frequenza prima di quelle con «come» e «la»
+  void stopWordsDoNotCount ()
+  {
+    Index idx;
+    idx.add (parseHtml (QStringLiteral (
+      "<body><h1 id=\"f\">La frequenza</h1><p>Si cambia con la rotella.</p>"
+      "<h1 id=\"g\">Come fare la cosa</h1><p>Come si fa la cosa che la riguarda, come la prima volta, la seconda.</p></body>"), 0));
+    auto const hits = idx.search (QStringLiteral ("come cambio la frequenza"));
+    QVERIFY (!hits.isEmpty ());
+    QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("f"));
+    // da sola una parola vuota si cerca lo stesso
+    QVERIFY (!idx.search (QStringLiteral ("la")).isEmpty ());
+  }
+
+  // giapponese e cinese: ogni carattere e' una parola, una parte di frase si trova
+  void cjkSearch ()
+  {
+    Index idx;
+    idx.add (parseHtml (QString::fromUtf8 (
+      "<body><h1 id=\"a\">表示の設定</h1><p>どの表示でも同じコマンドが使えます。</p>"
+      "<h1 id=\"b\">ログ</h1><p>各QSOの記録です。</p></body>"), 0));
+    auto hits = idx.search (QString::fromUtf8 ("表示"));
+    QVERIFY (!hits.isEmpty ());
+    QCOMPARE (idx.sections ()[hits[0].section].anchor, QStringLiteral ("a"));
+    hits = idx.search (QString::fromUtf8 ("コマンド"));
+    QVERIFY (!hits.isEmpty ());
+    // il segno dei kana non si perde: «と» e «ど» sono parole diverse
+    QVERIFY (fold (QString::fromUtf8 ("ど")) == QString::fromUtf8 ("ど"));
+  }
+
+  // il titolo «Indice» di pandoc html5 non e' una sezione; le didascalie delle figure si trovano
+  void tocTitleAndCaptions ()
+  {
+    auto const s = parseHtml (QStringLiteral (
+      "<body><nav id=\"TOC\"><h2 id=\"toc-title\">Indice</h2><ul><li>x</li></ul></nav>"
+      "<h1 id=\"a\">Uno</h1><p>testo</p><div class=\"figcaption\">Schermata della finestra pronta</div></body>"), 0);
+    QCOMPARE (s.size (), 1);
+    QCOMPARE (s[0].anchor, QStringLiteral ("a"));
+    Index idx;
+    idx.add (s);
+    QVERIFY (!idx.search (QStringLiteral ("pronta")).isEmpty ());
+  }
+
+  // query strane: una lettera, cifre, segni, tag HTML nel testo cercato
+  void oddQueries ()
+  {
+    Index idx;
+    idx.add (parseHtml (kHtml, 0));
+    for (auto const q : {"a", "8", "4000", "!!!", "<b>ros</b>", "ft8", "  ros  "})
+      (void) idx.search (QString::fromLatin1 (q));
+    auto const hits = idx.search (QStringLiteral ("4000"));
+    QVERIFY (!hits.isEmpty ());
+    QVERIFY (hits[0].snippet.contains (QStringLiteral ("<b>4000</b>")));
+  }
+
   void allWordsComeFirst ()
   {
     Index idx;
@@ -136,7 +239,10 @@ private slots:
     // tutte le parole: la sezione che le ha tutte e due sta sopra
     hits = idx.search (QStringLiteral ("profilo sottoprofili"));
     QVERIFY (!hits.isEmpty ());
-    QVERIFY (hits[0].matched >= 1);
+    QCOMPARE (hits[0].matched, 2);
+    // le due parole sono sinonimi del gruppo «profilo»: la prima sezione parla di profili
+    auto const& top = idx.sections ()[hits[0].section];
+    QVERIFY (fold (top.title + top.blocks.join (QLatin1Char {' '})).contains (QStringLiteral ("profil")));
   }
 };
 
