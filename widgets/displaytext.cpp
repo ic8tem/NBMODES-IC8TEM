@@ -53,6 +53,7 @@
 #include "logbook/logbook.h"
 #include "Logger.hpp"
 #include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
+#include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 
 #include "qt_helpers.hpp"
 #include "moc_displaytext.cpp"
@@ -161,8 +162,8 @@ DisplayText::DisplayText(QWidget *parent)
   viewport ()->setCursor (Qt::ArrowCursor);
   setWordWrapMode (QTextOption::NoWrap);
 
-  // max lines to limit heap usage
-  document ()->setMaximumBlockCount (5000);
+  // max lines to limit heap usage (voce 481 A14: 2000 sui PC con 4 GB o meno, NbmPanelLines.hpp)
+  document ()->setMaximumBlockCount (s_nbmMaxLines);
 
   // context menu erase action
   setContextMenuPolicy (Qt::CustomContextMenu);
@@ -1244,8 +1245,8 @@ void DisplayText::new_period ()
   // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
   m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_config->decodes_from_top ()) {
-    document ()->setMaximumBlockCount (4800);
-    document ()->setMaximumBlockCount (5000);
+    document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
+    document ()->setMaximumBlockCount (s_nbmMaxLines);
   }
   alertsTimer.stop ();
   disconnect (&alertsTimer, &QTimer::timeout, this, &DisplayText::AudioAlerts);
@@ -1346,11 +1347,12 @@ QString DisplayText::appendWorkedB4 (QString message, DecodeClassification const
           // really in Alaska still reads "U.S.A. AK", not "Alaska AK").
           // Worked-before/DXCC credit above is unaffected; this only
           // changes what's shown.
-          extra += "U.S.A.";
+          extra += nbm::countryText ("U.S.A.", "K", nbm::prefixBesideCountry ());   // voce 465
         }
       else
         {
-          extra += looked_up.display_name (entity_view);
+          extra += nbm::countryText (looked_up.display_name (entity_view), looked_up.identity (entity_view).primary_prefix,
+                                     nbm::prefixBesideCountry ());   // voce 465: «IT9 Sicily»
         }
     }
 
@@ -1510,6 +1512,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         state = rawState;
       }
   }
+  // IC8TEM-Claude (17/12, voce 465, IC8TEM su «Prefisso e stato»: «USA e Canada», come JTDX): la provincia canadese,
+  // dal nominativo, alle stesse condizioni dello stato USA. Variabile a parte: «state» decide anche «U.S.A.»
+  QString nbmProvince;
+  if (dxRecord.dxcc.primary_prefix == QLatin1String ("VE") && m_config->GridMap ()
+      && (CQcall || is_73 || m_config->GridMapAll ()))
+    nbmProvince = nbm::canadaProvince (facts.sender);
   //NJ0A
 
   if (haveFSpread)
@@ -1580,9 +1588,10 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           } else if (!state.isEmpty () || entityMismatch) {
               // Same reasoning as the CQ-line case above: a grid-derived
               // U.S. state overrides the callsign's own DXCC entity name.
-              extra += "U.S.A.";
+              extra += nbm::countryText ("U.S.A.", "K", nbm::prefixBesideCountry ());   // voce 465
           } else {
-              extra += looked_up.display_name (entity_view);
+              extra += nbm::countryText (looked_up.display_name (entity_view), looked_up.identity (entity_view).primary_prefix,
+                                     nbm::prefixBesideCountry ());   // voce 465: «IT9 Sicily»
           }
           message = leftJustifyAppendage(message, extra);
         }
@@ -1794,7 +1803,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       } else {
           extra = "      ";
       }
-      message = leftJustifyAppendage(message, state);    //NJ0A
+      message = leftJustifyAppendage(message, state.isEmpty () ? nbmProvince : state);    //NJ0A, voce 465: provincia
   }
 
   // display distance and azimuth
@@ -2137,6 +2146,25 @@ void DisplayText::displayTransmittedText(QString text, QString modeTx, qint32 tx
     QColor fg;
     highlight_types types {Highlight::Tx};
     set_colours (m_config, &bg, &fg, types);
+    // IC8TEM-Claude (17/12, voce 465, HideTxMessages di JTDX «Hide partially transmitted messages»): messaggio
+    // cambiato entro 2 s dall'inizio della TX -> la riga TX di prima, se e' ancora l'ultima, si sostituisce
+    qint64 const nbmNow = QDateTime::currentMSecsSinceEpoch ();
+    // revisione: «TUNE» (Accorda premuto subito dopo) non prende il posto della riga TX
+    bool const nbmFox = modeTx.startsWith (QLatin1String ("FT8fox")) || text.trimmed () == QLatin1String ("TUNE");
+    if (!m_nbmLastTxLines.isEmpty ()
+        && nbm::replacePreviousTx (nbm::hidePartialTx (), nbmNow - m_nbmLastTxMs,
+                                   nbmLastBlockTexts (m_nbmLastTxLines.size ()) == m_nbmLastTxLines,
+                                   txFreq == m_nbmLastTxFreq, nbmFox))
+      {
+        nbmRemoveLastBlocks (m_nbmLastTxLines.size ());
+        LOG_INFO ("Riga TX interrotta sostituita (" << (nbmNow - m_nbmLastTxMs) << " ms): "
+                  << m_nbmLastTxLines.join (" | ").toStdString ());
+      }
+    int nbmTxLines = 0;
+    auto const insertText = [this, &nbmTxLines] (QString const& line, QColor bg_, QColor fg_) {
+        ++nbmTxLines;
+        DisplayText::insertText (line, bg_, fg_);
+      };
     if(bSuperfox and t.contains(";")) {
       int i0=t.indexOf(";");
       int i1=t.indexOf("<");
@@ -2166,6 +2194,33 @@ void DisplayText::displayTransmittedText(QString text, QString modeTx, qint32 tx
       else
         insertText (t, bg, fg);
     }
+    m_nbmLastTxLines = nbmLastBlockTexts (nbmTxLines);
+    m_nbmLastTxMs = nbmNow;
+    m_nbmLastTxFreq = txFreq;
+}
+
+// IC8TEM-Claude (17/12, voce 465): i testi delle ultime n righe del pannello, dalla piu' vecchia (vuoto se mancano)
+QStringList DisplayText::nbmLastBlockTexts (int n) const
+{
+  QStringList out;
+  auto b = document ()->lastBlock ();
+  for (int i = 0; i < n && b.isValid (); ++i, b = b.previous ()) out.prepend (b.text ());
+  return out.size () == n ? out : QStringList {};
+}
+
+// IC8TEM-Claude (17/12, voce 465): toglie le ultime n righe, con il ritorno a capo prima
+void DisplayText::nbmRemoveLastBlocks (int n)
+{
+  if (n <= 0) return;
+  auto b = document ()->lastBlock ();
+  for (int i = 1; i < n && b.isValid (); ++i) b = b.previous ();
+  if (!b.isValid ()) return;
+  QTextCursor c {document ()};
+  c.beginEditBlock ();   // revisione: una sola ridisposizione, come insertText
+  c.setPosition (b.position () > 0 ? b.position () - 1 : 0);
+  c.movePosition (QTextCursor::End, QTextCursor::KeepAnchor);
+  c.removeSelectedText ();
+  c.endEditBlock ();
 }
 
 void DisplayText::displayQSY(QString text)

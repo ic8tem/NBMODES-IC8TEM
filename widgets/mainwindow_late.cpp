@@ -14,6 +14,8 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "widgets/NbmLateBatch.hpp"   // voce 484
+#include "widgets/NbmG7.hpp"          // voce 486: CALL3 dall'indice dei locatori
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
 #include "Decoder/DecoderAnnotations.hpp"
@@ -26,6 +28,7 @@
 #include <QOperatingSystemVersion>
 #include <QRegularExpression>
 #include <QSettings>
+#include <QtConcurrent/QtConcurrentRun>   // IC8TEM-Claude (17/12, voce 487): database della fase tardiva in sottofondo
 #include <QStandardPaths>
 #include <QTextStream>
 #include <QThread>
@@ -49,16 +52,8 @@ namespace
   constexpr int kLateSamples = 15 * 12000;
   constexpr int kHsymSamples = 3456;            // un mezzo simbolo FT8 = 0,288 s a 12 kHz
 
-  QString lateNorm (QString const& msg)
-  {
-    QStringList w;
-    for (auto const& x : msg.simplified ().split (' ', Qt::SkipEmptyParts))
-      {
-        static QRegularExpression const tag {R"(^(a\d+|[?^*.]|\d+%|L|\(L\)|S|d)$)"};
-        if (!tag.match (x).hasMatch ()) w << x;
-      }
-    return w.mid (0, 3).join (' ').remove ('<').remove ('>');
-  }
+  // IC8TEM-Claude (17/12, voce 484): spostata in widgets/NbmLateBatch.hpp, uguale, per provarla da sola
+  using nbm::late::lateNorm;
 
   bool writeWav (QString const& path, QVector<short> const& x, int kLateSamples)
   {
@@ -104,6 +99,9 @@ void MainWindow::nbmLateSnapshot (int samples)
   // 1.0.4: anche FT4 (periodo 7,5 s); per FT8 e FT4 la stessa catena: 3 tempi di WSJT-X, poi beta8 a una
   // passata, MSHV e Decodium sullo stesso audio
   if (!m_nbmLateAct || !m_nbmLateAct->isChecked () || !(m_mode == "FT8" || m_mode == "FT4") || m_diskData) return;
+  // IC8TEM-Claude (17/12, voce 487, revisione): il database parte gia' qui, anche col primo periodo a meta' (scartato
+  // sotto): cosi' e' pronto prima delle righe tardive del primo periodo intero
+  nbmLateDbPrefetch ();
   int const full = m_mode == "FT4" ? 90000 : kLateSamples;
   int const n = qBound (0, samples > 0 ? samples : m_ihsym * kHsymSamples, full);
   if (n < (m_mode == "FT4" ? 6 * 12000 : 12 * 12000)) return;
@@ -142,9 +140,17 @@ void MainWindow::nbmLateMaybeStart ()
   if (finalMs > 3500) {skip (QString {"la decodifica finale ha impiegato %1 ms su 4000 utili"}.arg (finalMs)); return;}
   if (QThread::idealThreadCount () < 2) {skip ("processore a un solo thread"); return;}
 
-  QDir tmp {QStandardPaths::writableLocation (QStandardPaths::TempLocation)};
-  tmp.mkpath ("NBMODES-tardiva");
-  tmp.cd ("NBMODES-tardiva");
+  // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false, sul mio pc,
+  // quindi puoi vedere il mio verboso»): la cartella era %TEMP%\NBMODES-tardiva per tutte le istanze e il WAV si chiama
+  // con l'ora del periodo: un'altra istanza aperta nello stesso momento (una seconda radio, o un'istanza di prova con
+  // l'audio di registrazioni) scriveva lo stesso file e cancellava gli altri *.wav. Alle 174130 il beta8 e il Decodium di
+  // IC8TEM hanno decodificato l'audio dell'altra istanza: «SV2CWV JA2JBT -16» a 912 Hz, «JA2LWA BA6IM OM65» a 1600 Hz
+  // (L), 21 righe di cui solo 6 note su 67 del decoder principale. Ora la cartella sta dentro quella temporanea
+  // dell'istanza (una sola per istanza, protetta dal suo file .lock), in una sottocartella per non mescolare i file del
+  // decoder tardivo (decoded.txt, timer.out) con quelli del decoder principale.
+  QDir tmp {m_config.temp_dir ()};
+  tmp.mkpath ("tardiva");
+  tmp.cd ("tardiva");
   // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
   auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
@@ -181,6 +187,7 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateMshvLines.clear ();
           m_nbmLateMshvUtc = m_nbmLateUtc;
           m_nbmLateMshvStartMs = now;
+          m_nbmLateMshv->setDecodeHighHz (m_nbmDecodeNfb);   // voce 483 seguito: come il decoder principale
           m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
         }
     }
@@ -332,7 +339,12 @@ void MainWindow::nbmLateMaybeStart ()
                 QDir::toNativeSeparators (m_config.writeable_data_dir ().absoluteFilePath ("nbm_hashcalls.txt")));
     m_nbmLateProc->setProcessEnvironment (env);
   }
+  // voce 484 (revisione): banda della decodifica finale appena conclusa, per la protezione dei lotti in nbmLateIngest
+  // voce 483 seguito (revisione): la banda salvata in decode (), non dec_data, che dataSink riscrive a ogni blocco
+  m_nbmLateBand.append (qMakePair (m_nbmLateUtc, qMakePair (m_nbmDecodeNfa, m_nbmDecodeNfb)));
+  while (m_nbmLateBand.size () > 8) m_nbmLateBand.removeFirst ();
   m_nbmLateStartMs = now;
+  nbmLateDbPrefetch ();   // IC8TEM-Claude (17/12, voce 487): il database pronto prima delle prime righe tardive
   m_nbmLateProc->start (exe, args);
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
   LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
@@ -359,6 +371,28 @@ void MainWindow::nbmLateFinished ()
 void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+[~+]\s+(.*)$)"};
+  // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false»; «anche in
+  // vista jtdx»): protezione di riserva oltre alla cartella per istanza. Se la fonte tardiva ritrova meno del 40% delle
+  // righe già note, l'audio non è quello del periodo (log 174130: 21 righe, 6 note, tutte JA/BY/HL di un'altra
+  // istanza) e il lotto si scarta intero: con i Filtri che mostrano solo l'Asia erano le uniche righe in vista.
+  // Revisione: si conta solo dentro la banda decodificata dal principale in quel periodo; senza la banda (prova
+  // NBM_LATE_SELFTEST, che non passa dal decoder principale) la protezione non si applica.
+  int bandIdx = -1;
+  for (int k = m_nbmLateBand.size () - 1; k >= 0; --k)
+    if (m_nbmLateBand[k].first == utc) {bandIdx = k; break;}
+  if (bandIdx >= 0)
+  {
+    auto const band = m_nbmLateBand[bandIdx].second;
+    auto const c = nbm::late::countBatch (rawLines, utc, [this] (QString const& m) {return m_nbmLateSeen.contains (m);},
+                                          band.first, band.second);
+    if (nbm::late::foreignBatch (c))
+      {
+        m_nbmLateRejected += c.lines - c.known;
+        LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, lotto scartato: "
+                  << c.lines << " righe ma solo " << c.known << " gia' viste, non e' l'audio di questo periodo");
+        return;
+      }
+  }
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
   for (auto const& raw : rawLines)
     {
@@ -495,26 +529,119 @@ void MainWindow::nbmLateNoteDecode (QString const& message)
 
 // filtro anti-falsi delle sole righe tardive: formato standard, ogni nominativo noto
 // (ALLCALL7, CALL3 o sentito nell'ultima ora)
-bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
+// IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): il caricamento del
+// database (2 x ALLCALL7 + CALL3.TXT, 1,28 milioni di nominativi) si faceva nel thread della finestra alla prima riga
+// tardiva: nel registro di IC8TEM la finestra resta ferma circa 3 s a ogni avvio sull'i7 (16/12 19:26:31.76 ->
+// 19:26:34.62; 17/12 05:07:48.15 -> 05:07:51.47 e 06:49:01.10 -> 06:49:04.50), su un PC vecchio molto di piu', proprio
+// durante le prime decodifiche. Ora parte in sottofondo all'avvio della prima fase tardiva; finche' non e' pronto
+// valgono solo i nominativi sentiti nell'ultima ora (le righe con nominativi mai sentiti si scartano come prima).
+// Stessa RAM di prima: il vettore si costruisce nel thread e poi si sposta qui.
+void MainWindow::nbmLateDbPrefetch ()
 {
-  if (!m_nbmLateDbLoaded)
-    {
-      m_nbmLateDbLoaded = true;
-      for (auto const& path : {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
-                               m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT"),
-                               m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT")})
+  if (m_nbmLateDbLoaded || m_nbmLateDbLoading) return;
+  m_nbmLateDbLoading = true;
+  // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Sì, nella 1.11.0» per un solo indice per CALL3 e fase tardiva): qui solo i due
+  // ALLCALL7 (100 mila righe). CALL3.TXT (1,32 milioni di righe, circa 10 MB in un secondo indice) non si legge piu': per
+  // CALL3 si chiede all'indice dei locatori (G7Locator::call3Known), costruito in sottofondo all'avvio e poi usato solo
+  // nel thread della finestra, come questa funzione
+  QStringList const paths {m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"),
+                           m_config.writeable_data_dir ().absoluteFilePath ("ALLCALL7.TXT")};
+  m_nbmLateDbFuture = QtConcurrent::run ([paths] {
+      auto db = std::make_shared<nbm::late::CallDb> ();
+      for (auto const& path : paths)
         {
           QFile f {path};
           if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
           // IC8TEM-Claude (12/12, voce 390 A1): circa 17 byte a riga nel CALL3 di serie (7 in ALLCALL7); la stima evita
           // le copie del vettore mentre cresce (finish poi restituisce quello che avanza)
-          m_nbmLateDb.reserve (m_nbmLateDb.size () + std::size_t (f.size () / 16));
+          db->reserve (db->size () + std::size_t (f.size () / 16));
           while (!f.atEnd ())
-            m_nbmLateDb.add (nbm::late::callOfLine (f.readLine ()));
+            db->add (nbm::late::callOfLine (f.readLine ()));
         }
-      m_nbmLateDb.finish ();
-      LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
-                << m_nbmLateDb.bytes () / 1024 << " KB");
+      db->finish ();
+      return db;
+    });
+}
+
+// IC8TEM-Claude (18/12, voce 486, sessione generale: «se quell'indice non è pronto o la sua lettura non è riuscita CALL3
+// si legge come prima, ma sempre in sottofondo e mai nel thread della finestra»). Indice dei locatori ancora in lettura
+// (avvio, 0,4-3 s): si aspetta lui, invece di leggere due volte lo stesso file a 20 MB sui PC vecchi; intanto, come per
+// gli ALLCALL7 della 487, i nominativi che sono solo in CALL3 non valgono.
+void MainWindow::nbmLateCall3Fallback ()
+{
+  // revisione: prima il tentativo dell'indice (al piu' ogni 60 s); se parte, call3Failed diventa falso e qui si aspetta
+  if (m_nbmG7) m_nbmG7->call3RetryIfFailed ();
+  if (m_nbmG7 && m_nbmG7->call3Ready ())
+    {
+      // revisione: riserva ancora in lettura quando l'indice torna buono: il risultato non serve, il QFuture non deve
+      // tenerlo (10 MB) per tutta la sessione
+      if (m_nbmLateCall3Loading && m_nbmLateCall3Future.isFinished ())
+        {
+          m_nbmLateCall3Loading = false;
+          m_nbmLateCall3Future = {};
+        }
+      if (m_nbmLateCall3Db)
+        {
+          m_nbmLateCall3Db.reset ();
+          LOG_INFO ("FASE TARDIVA: indice di CALL3 di nuovo buono, riserva liberata");
+        }
+      return;
+    }
+  if (m_nbmLateCall3Loading)
+    {
+      if (!m_nbmLateCall3Future.isFinished ()) return;
+      m_nbmLateCall3Loading = false;
+      std::shared_ptr<nbm::late::CallDb> db;
+      try {db = m_nbmLateCall3Future.result ();} catch (...) {}
+      m_nbmLateCall3Future = {};
+      if (db)
+        {
+          m_nbmLateCall3Db = std::move (db);
+          LOG_INFO ("FASE TARDIVA: indice di CALL3 non riuscito, CALL3.TXT letto a parte: " << m_nbmLateCall3Db->size ()
+                    << " nominativi, " << m_nbmLateCall3Db->bytes () / 1024 << " KB");
+        }
+      else
+        LOG_WARN ("FASE TARDIVA: CALL3.TXT non leggibile neanche a parte, si riprova fra 60 s");
+      m_nbmLateCall3Retry.start ();
+      return;
+    }
+  if (m_nbmLateCall3Db || (m_nbmG7 && !m_nbmG7->call3Failed ())) return;   // riserva gia' pronta, o indice in lettura
+  if (m_nbmLateCall3Retry.isValid () && m_nbmLateCall3Retry.elapsed () < 60000) return;
+  auto const path = m_config.writeable_data_dir ().absoluteFilePath ("CALL3.TXT");
+  m_nbmLateCall3Loading = true;
+  m_nbmLateCall3Future = QtConcurrent::run ([path] () -> std::shared_ptr<nbm::late::CallDb> {
+      QFile f {path};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return nullptr;
+      auto db = std::make_shared<nbm::late::CallDb> ();
+      db->reserve (std::size_t (f.size () / 16));
+      while (!f.atEnd ()) db->add (nbm::late::callOfLine (f.readLine ()));
+      db->finish ();
+      return db;
+    });
+}
+
+bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
+{
+  nbmLateCall3Fallback ();   // voce 486
+  if (!m_nbmLateDbLoaded)
+    {
+      nbmLateDbPrefetch ();
+      if (m_nbmLateDbFuture.isFinished ())
+        {
+          m_nbmLateDbLoaded = true;
+          m_nbmLateDbLoading = false;
+          try   // revisione: un'eccezione del thread (poca memoria sui PC a 32 bit) si rilancerebbe a ogni riga
+            {
+              if (auto const db = m_nbmLateDbFuture.result ()) m_nbmLateDb = std::move (*db);
+            }
+          catch (...)
+            {
+              LOG_WARN ("FASE TARDIVA: database dei nominativi non caricato (errore nel thread)");
+            }
+          m_nbmLateDbFuture = {};
+          LOG_INFO ("FASE TARDIVA: database dei nominativi caricato, " << m_nbmLateDb.size () << " nominativi, "
+                    << m_nbmLateDb.bytes () / 1024 << " KB");
+        }
     }
   auto const w = message.split (' ', Qt::SkipEmptyParts);
   if (w.size () < 2) {*why = "messaggio corto"; return false;}
@@ -539,7 +666,12 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
+      // voce 486: CALL3 dall'indice dei locatori (anche i nominativi senza locatore)
+      auto const inCall3 = [this] (QString const& c) {
+          return (m_nbmG7 && m_nbmG7->call3Known (c)) || (m_nbmLateCall3Db && m_nbmLateCall3Db->contains (c));
+        };
       if (!m_nbmLateDb.contains (x) && !m_nbmLateDb.contains (base) && !m_nbmLateCalls.contains (x) && !m_nbmLateCalls.contains (base)
+          && !inCall3 (x) && !inCall3 (base)
           && x != m_config.my_callsign ()
           && (dxCall.size () < 3 || (x != dxCall && Radio::base_callsign (x) != dxBase)))
         {*why = "nominativo sconosciuto: " + x; return false;}

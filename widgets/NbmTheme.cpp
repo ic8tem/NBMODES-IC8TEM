@@ -84,6 +84,13 @@ QWidget#nbmHeader QLabel#nbmHeaderTitleSmall { font-weight: 700; }
 QLabel#lh_decodes_headings_label, QLabel#rh_decodes_headings_label { background-color: @head@; color: @fore2@; }
 QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 5px 12px; }
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
+/* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
+QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
+QWidget#nbmHeader QPushButton::menu-indicator { image: none; width: 0px; }
+QWidget#nbmHeader QComboBox { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 1px 6px 1px 8px; min-height: 0px; max-height: 19px; }
+QWidget#nbmHeader QComboBox:hover { background: @barbtn@; }
+QWidget#nbmHeader QComboBox::drop-down { border: 0; width: 16px; }
+QWidget#nbmHeader QComboBox QAbstractItemView { background: @panel@; color: @fore@; selection-background-color: @accent@; selection-color: @accentfore@; }
 QWidget#nbmModeStrip, QWidget#nbmBandStrip { border-bottom: 1px solid @border@; }
 QWidget#nbmModeStrip QLabel, QWidget#nbmBandStrip QLabel { color: @muted@; }
 QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 10px; padding: 3px 11px; min-height: 18px; }

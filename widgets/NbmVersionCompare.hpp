@@ -7,6 +7,7 @@
 #define NBM_VERSION_COMPARE_HPP
 
 #include <QByteArray>
+#include <QDateTime>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -188,6 +189,28 @@ namespace nbm
     inline bool shouldAsk (AskState const& s)
     {
       return s.staged && s.updatesOn && !s.confirmed && !s.refused && !s.transmitting && !s.modalOpen && !s.askOpen;
+    }
+
+    // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo automatico si fa
+    // solo all'avvio e solo se l'ultimo controllo riuscito (elenco delle release letto, anche 304, anche quello a mano)
+    // ha piu' di 20 ore (sessione generale, 18/12: margine perche' chi accende ogni giorno alla stessa ora abbia il
+    // controllo tutti i giorni; la data si scrive 90 s dopo l'avvio, con 24 ore cadeva a giorni alterni).
+    // Mai fatto, data illeggibile o nel futuro (orologio spostato indietro): si controlla.
+    qint64 constexpr kMinCheckGapMs = 20LL * 60 * 60 * 1000;
+    inline bool startupCheckDue (QDateTime const& lastOkUtc, QDateTime const& nowUtc)
+    {
+      if (!lastOkUtc.isValid () || !nowUtc.isValid ()) return true;
+      qint64 const age = lastOkUtc.msecsTo (nowUtc);
+      return age < 0 || age > kMinCheckGapMs;
+    }
+
+    // data dell'ultimo controllo riuscito nelle impostazioni (NBM/Update/LastCheckUtc): ISO 8601 in UTC, con la «Z»
+    inline QString lastCheckText (QDateTime const& utc) {return utc.toUTC ().toString (Qt::ISODate);}
+    inline QDateTime lastCheckFromText (QString const& text)
+    {
+      auto t = QDateTime::fromString (text.trimmed (), Qt::ISODate);
+      if (t.isValid () && t.timeSpec () == Qt::LocalTime) t.setTimeSpec (Qt::UTC);   // senza «Z»: e' comunque UTC
+      return t.toUTC ();
     }
 
     // IC8TEM-Claude (16/12, voce 454): la versione viene dal tag della release e finisce in percorsi e nello script

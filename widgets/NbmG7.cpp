@@ -8,6 +8,7 @@
 #include <QFileInfo>
 #include <QDateTime>
 #include <QElapsedTimer>   // IC8TEM-Claude (4/12, T1 misura)
+#include <QThread>         // voce 487: attesa della scrittura di chiusura
 #include <cmath>
 #include <string>          // IC8TEM-Claude (4/12, T1 misura)
 #include <QJsonArray>
@@ -20,6 +21,7 @@
 #include <QSaveFile>
 #include <QSet>
 #include <QTimer>
+#include <QMutex>        // voce 487: un salvataggio di CALL3-imparati.txt alla volta
 #include <QUrl>
 #include <QtConcurrent/QtConcurrentRun>
 #include <algorithm>
@@ -48,6 +50,29 @@ namespace
     grid = p[1].trimmed ().toUpper ();
     return !call.isEmpty () && valid_grid (grid);
   }
+
+  // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): lettura veloce di CALL3.TXT per Call3Index::load. Il caricamento
+  // costava 7 s di CPU col CALL3 di serie (4,2 s nel registro di IK0LYL), quasi tutti in QString, split ed espressione
+  // regolare per ognuna delle 1,32 milioni di righe. Qui le righe solo ASCII si guardano sui byte con le stesse regole
+  // di split_line (spazi ai lati come QString::trimmed, maiuscole, locatore come valid_grid); quelle con byte oltre 0x7F
+  // passano dalla via di prima. Banco tools/bench486: stesso indice voce per voce in 0,4 s
+  bool qt_space (char c) {return c == ' ' || (c >= '\t' && c <= '\r');}   // QString::isSpace sui caratteri ASCII
+  char ascii_upper (char c) {return c >= 'a' && c <= 'z' ? char (c - 'a' + 'A') : c;}
+  // locatore gia' in maiuscolo, regole di valid_grid
+  bool grid_bytes_ok (char const * g, int n)
+  {
+    if (n != 4 && n != 6) return false;
+    if (g[0] < 'A' || g[0] > 'R' || g[1] < 'A' || g[1] > 'R' || g[2] < '0' || g[2] > '9' || g[3] < '0' || g[3] > '9') return false;
+    return n == 4 || (g[4] >= 'A' && g[4] <= 'X' && g[5] >= 'A' && g[5] <= 'X');
+  }
+  // come Call3Index::hash sul nominativo in maiuscolo (solo ASCII)
+  quint64 call_hash_bytes (char const * b, char const * e)
+  {
+    quint64 h = 1469598103934665603ULL;
+    for (char const * p = b; p < e; ++p) {h ^= quint64 (static_cast<unsigned char> (ascii_upper (*p))); h *= 1099511628211ULL;}
+    return h;
+  }
+  quint64 pack_grid6 (char const * g) {quint64 k = 0; std::memcpy (&k, g, 6); return k;}
 
   QString pick_value (QJsonValue const& v)
   {
@@ -568,21 +593,92 @@ namespace nbm
     // IC8TEM-Claude (16/12, voce 419): misura dal file (circa 16 byte a riga nel CALL3.TXT di IC8TEM, 1,27 milioni
     // di righe): prima 1.100.000 fisso e oltre si raddoppiava il vettore (35 MB per un momento invece di 20)
     idx->entries_.reserve (std::max<qint64> (1100000, f.size () / 15));
-    QHash<QString, int> counts;
+    // IC8TEM-Claude (17/12, voce 486): locatori a 6 caratteri contati sui byte (niente QString per voce)
+    QHash<quint64, int> counts;
     bool pinned = false;
     QString call, grid;
-    while (!f.atEnd ())
+    auto add = [&] (quint64 key, char const * g, int n) {
+      if (n == 6) ++counts[pack_grid6 (g)];
+      Entry e {key, {}, quint8 (n), quint8 (pinned)};
+      std::memcpy (e.grid, g, size_t (std::min (6, n)));
+      idx->entries_.push_back (e);
+    };
+    // IC8TEM-Claude (17/12, voce 486): nominativo di una riga senza locatore valido, regola di nbm::late::callOfLine
+    // (riga non vuota e non commento, parte prima della prima virgola), almeno 3 caratteri
+    auto noGrid = [&] (QString const& c) {
+      auto const k = c.trimmed ().toUpper ();
+      if (k.size () >= 3) idx->noGrid_.push_back (hash (k));
+    };
+    // via di prima, per le righe con byte oltre 0x7F
+    auto slow = [&] (char const * b, char const * e) {
+      auto const raw = QString::fromLatin1 (b, int (e - b));
+      auto const t = raw.trimmed ();
+      if (t == kManual || t == kCluster) {pinned = true; return;}
+      if (t == kBody) {pinned = false; return;}
+      if (split_line (raw, call, grid))
+        {
+          auto const g = grid.toLatin1 ();
+          add (hash (call), g.constData (), g.size ());
+          return;
+        }
+      if (t.isEmpty () || t.startsWith ("//") || t.startsWith ("ZZZZ")) return;
+      noGrid (t.left (t.indexOf (',')));   // senza virgola: tutta la riga, come callOfLine
+    };
+    // una riga senza '\n'; la via di prima riceveva la riga con '\n' (e '\r'), che trimmed toglie comunque
+    auto line = [&] (char const * b, char const * e) {
+      // la via di prima (QString::fromLatin1 di un QByteArray) si fermava al primo byte zero
+      if (auto const z = static_cast<char const *> (std::memchr (b, 0, size_t (e - b)))) e = z;
+      for (char const * p = b; p < e; ++p)
+        if (static_cast<unsigned char> (*p) >= 0x80) {slow (b, e); return;}
+      while (b < e && qt_space (*b)) ++b;
+      while (e > b && qt_space (e[-1])) --e;
+      int const n = int (e - b);
+      if (!n) return;
+      auto const is = [b, n] (char const * s) {return n == int (std::strlen (s)) && !std::memcmp (b, s, size_t (n));};
+      if (is (kManual) || is (kCluster)) {pinned = true; return;}
+      if (is (kBody)) {pinned = false; return;}
+      if ((n >= 2 && b[0] == '/' && b[1] == '/') || (n >= 4 && !std::memcmp (b, "ZZZZ", 4))) return;
+      char const * c1 = static_cast<char const *> (std::memchr (b, ',', size_t (n)));
+      char const * const ce0 = c1 ? c1 : e;
+      char const * cb = b;
+      char const * ce = ce0;
+      while (cb < ce && qt_space (*cb)) ++cb;
+      while (ce > cb && qt_space (ce[-1])) --ce;
+      if (c1 && cb < ce)
+        {
+          char const * c2 = static_cast<char const *> (std::memchr (c1 + 1, ',', size_t (e - c1 - 1)));
+          char const * gb = c1 + 1;
+          char const * ge = c2 ? c2 : e;
+          while (gb < ge && qt_space (*gb)) ++gb;
+          while (ge > gb && qt_space (ge[-1])) --ge;
+          int const gn = int (ge - gb);
+          char g[6];
+          if (gn == 4 || gn == 6)
+            {
+              for (int i = 0; i < gn; ++i) g[i] = ascii_upper (gb[i]);
+              if (grid_bytes_ok (g, gn)) {add (call_hash_bytes (cb, ce), g, gn); return;}
+            }
+        }
+      if (ce - cb >= 3) idx->noGrid_.push_back (call_hash_bytes (cb, ce));
+    };
+    // a blocchi da 1 MB: niente file intero in memoria (21 MB) e niente QByteArray per riga
+    QByteArray carry;
+    for (;;)
       {
-        auto const raw = QString::fromLatin1 (f.readLine ());
-        auto const t = raw.trimmed ();
-        if (t == kManual || t == kCluster) {pinned = true; continue;}
-        if (t == kBody) {pinned = false; continue;}
-        if (!split_line (raw, call, grid)) continue;
-        if (grid.size () == 6) ++counts[grid];
-        Entry e {hash (call), {}, quint8 (grid.size ()), quint8 (pinned)};
-        std::memcpy (e.grid, grid.toLatin1 ().constData (), std::min<int> (6, grid.size ()));
-        idx->entries_.push_back (e);
+        QByteArray chunk = f.read (1 << 20);
+        if (chunk.isEmpty ()) break;
+        if (!carry.isEmpty ()) {chunk.prepend (carry); carry.clear ();}
+        char const * p = chunk.constData ();
+        char const * const end = p + chunk.size ();
+        while (p < end)
+          {
+            char const * nl = static_cast<char const *> (std::memchr (p, '\n', size_t (end - p)));
+            if (!nl) {carry = QByteArray {p, int (end - p)}; break;}
+            line (p, nl);
+            p = nl + 1;
+          }
       }
+    if (!carry.isEmpty ()) line (carry.constData (), carry.constData () + carry.size ());
     std::stable_sort (idx->entries_.begin (), idx->entries_.end (),
                       [] (Entry const& a, Entry const& b) {return a.key < b.key;});
     // a parità di nominativo vale la prima voce (blocchi a mano e cluster sono in cima)
@@ -591,8 +687,27 @@ namespace nbm
                          idx->entries_.end ());
     idx->entries_.shrink_to_fit ();
     for (auto it = counts.cbegin (); it != counts.cend (); ++it)
-      if (it.value () >= 50) idx->placeholders_.insert (it.key ());
+      if (it.value () >= 50)
+        {
+          quint64 const k = it.key ();
+          idx->placeholders_.insert (QString::fromLatin1 (reinterpret_cast<char const *> (&k), 6));
+        }
+    // voce 486: senza locatore, tolti i doppioni e i nominativi che un locatore ce l'hanno in un'altra riga
+    auto& ng = idx->noGrid_;
+    std::sort (ng.begin (), ng.end ());
+    ng.erase (std::unique (ng.begin (), ng.end ()), ng.end ());
+    auto const& es = idx->entries_;
+    ng.erase (std::remove_if (ng.begin (), ng.end (), [&es] (quint64 k) {
+        auto const it = std::lower_bound (es.begin (), es.end (), k, [] (Entry const& x, quint64 key) {return x.key < key;});
+        return it != es.end () && it->key == k;
+      }), ng.end ());
+    ng.shrink_to_fit ();
     return idx;
+  }
+
+  bool Call3Index::known (QString const& call) const
+  {
+    return lookup (call) || std::binary_search (noGrid_.begin (), noGrid_.end (), hash (call));
   }
 
   int Call3Index::lookup (QString const& call, QString * grid, bool * pinned) const
@@ -657,17 +772,20 @@ namespace nbm
     , tick_ {new QTimer {this}}
     , flushTimer_ {new QTimer {this}}
   {
+    waitCloseWrite (30000);   // voce 487: cambio di configurazione, la finestra di prima puo' star scrivendo CALL3.TXT
     connect (&loader_, &QFutureWatcher<std::shared_ptr<Call3Index>>::finished, this, [this] {
         index_ = loader_.result ();
         // voce 447 A6 (revisione): indice nuovo, la risposta dall'indice di prima finisce qui (e nessun confronto con
         // l'indirizzo di un indice gia' liberato)
         flushIndex_ = nullptr;
         ownSize_ = ownMs_ = -2;
+        Q_EMIT indexBuilding (false);   // IC8TEM-Claude (18/12, voce 486, per la riga della 487 nella barra di stato)
       });
     connect (tick_, &QTimer::timeout, this, &G7Locator::tick);
     tick_->start (60 * 1000);
     connect (flushTimer_, &QTimer::timeout, this, &G7Locator::flush);
     flushTimer_->start (10 * 60 * 1000);
+    call3Saved_.start ();   // IC8TEM-Claude (18/12, voce 486): la prima scrittura di CALL3.TXT dopo un'ora
     reloadIndex ();
     // IC8TEM-Claude (5/12, C15): il neurone riprende pesi, conteggi e casi in attesa dalla sessione prima
     neuron_.load (neuronFile ());
@@ -678,6 +796,7 @@ namespace nbm
 
   G7Locator::~G7Locator ()
   {
+    writeLearnedFile ();   // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt ancora in attesa
     if (neuron_.dirty) neuron_.save (neuronFile ());
   }
 
@@ -765,6 +884,7 @@ namespace nbm
   void G7Locator::reloadIndex ()
   {
     if (loader_.isRunning ()) return;
+    Q_EMIT indexBuilding (true);   // IC8TEM-Claude (18/12, voce 486): la rilettura da capo parte (false al finished)
     auto const path = path_;
     loader_.setFuture (QtConcurrent::run ([path] {
         // IC8TEM-Claude (4/12, T1 misura): durata della rilettura completa, per confrontarla con la via veloce
@@ -798,6 +918,24 @@ namespace nbm
     QString g;
     if (index_ && index_->lookup (c, &g)) return g;
     return heard_.value (c);
+  }
+
+  // IC8TEM-Claude (18/12, voce 486): vedi NbmG7.hpp
+  bool G7Locator::call3Known (QString const& call)
+  {
+    if (!index_) return false;
+    call3RetryIfFailed ();
+    return index_->known (call);
+  }
+
+  void G7Locator::call3RetryIfFailed ()
+  {
+    if (index_ && index_->stampSize == -2 && !writing_ && !loader_.isRunning () && (!canWrite || canWrite ())
+        && (!call3Retry_.isValid () || call3Retry_.elapsed () >= 60000))
+      {
+        call3Retry_.start ();
+        reloadIndex ();
+      }
   }
 
   bool G7Locator::call3Grid (QString const& call, QString * grid)
@@ -925,26 +1063,58 @@ namespace nbm
 
   // C15: i locatori cambiati confermati in aria restano anche quando CALL3.TXT viene riscritto dalle fonti
   // (prima la riscrittura rimetteva il locatore vecchio delle fonti): CALL3-imparati.txt accanto a CALL3.TXT
+  // IC8TEM-Claude (17/12, voce 487 parte 3, IC8TEM: «poi a ruota studia le ottimizzazioni di cpu-gpu-ram»): prima ogni
+  // locatore (soprattutto dagli spot DM4X del cluster, ~1440 in 16 ore nel registro di IC8TEM del 16-17/12, a raffiche
+  // all'avvio) leggeva, divideva in righe e riscriveva tutto CALL3-imparati.txt (10.300 righe, 257 KB) nel thread della
+  // finestra: misurato su copia 18-58 ms a chiamata sull'i7, punte di 2,35 s (QSaveFile e antivirus), ~370 MB scritti
+  // su disco per sessione. Ora le righe si raccolgono e si scrivono insieme in sottofondo 20 s dopo la prima, e alla
+  // chiusura. Stesso file, stesse righe (una per nominativo, l'ultima vince).
   void G7Locator::rememberLearned (QString const& call, QString const& grid)
   {
-    QFileInfo const fi {path_};
-    QString const file = fi.absolutePath () + "/CALL3-imparati.txt";
-    QStringList lines;
-    {
-      QFile f {file};
-      if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-        for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
-          if (!l.trimmed ().isEmpty () && !l.startsWith (call + ',')) lines << l.trimmed ();
-    }
-    if (lines.isEmpty () || !lines.first ().startsWith ("//"))
-      lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
-    lines << call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd");
-    QSaveFile sf {file};
-    if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+    learnedFile_.insert (call, call + ',' + grid + ',' + QDateTime::currentDateTimeUtc ().toString ("yyyy-MM-dd"));
+    if (!learnedTimer_)
       {
-        sf.write ((lines.join ('\n') + '\n').toLatin1 ());
-        sf.commit ();
+        learnedTimer_ = new QTimer {this};
+        learnedTimer_->setSingleShot (true);
+        connect (learnedTimer_, &QTimer::timeout, this, &G7Locator::writeLearnedFile);
       }
+    if (!learnedTimer_->isActive ()) learnedTimer_->start (20000);
+  }
+
+  void G7Locator::writeLearnedFile ()
+  {
+    if (learnedTimer_) learnedTimer_->stop ();
+    if (learnedFile_.isEmpty ()) return;
+    QString const file = QFileInfo {path_}.absolutePath () + "/CALL3-imparati.txt";
+    auto const batch = learnedFile_;
+    learnedFile_.clear ();
+    QtConcurrent::run ([file, batch] {
+        // un salvataggio alla volta: due scritture insieme perderebbero le righe della prima
+        static QMutex mutex;
+        QMutexLocker lock {&mutex};
+        QStringList lines;
+        {
+          QFile f {file};
+          if (f.open (QIODevice::ReadOnly | QIODevice::Text))
+            for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
+              {
+                auto const t = l.trimmed ();
+                if (t.isEmpty ()) continue;
+                auto const comma = t.indexOf (',');
+                if (comma > 0 && batch.contains (t.left (comma))) continue;   // sostituita da quella nuova
+                lines << t;
+              }
+        }
+        if (lines.isEmpty () || !lines.first ().startsWith ("//"))
+          lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
+        for (auto it = batch.cbegin (); it != batch.cend (); ++it) lines << it.value ();
+        QSaveFile sf {file};
+        if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
+          {
+            sf.write ((lines.join ('\n') + '\n').toLatin1 ());
+            sf.commit ();
+          }
+      });
   }
 
   bool G7Locator::clusterCorrection (QString const& call0, QString const& grid0)
@@ -1033,6 +1203,12 @@ namespace nbm
   {
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): ogni 10 minuti
     if (learned_.isEmpty () || writing_ || (canWrite && !canWrite ())) return;
+    // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT (20 MB) si rilegge e si riscrive
+    // tutto a ogni salvataggio: prima ogni 10 minuti (0,4-1 s di disco meccanico e un picco di RAM ogni volta), ora al piu'
+    // una volta l'ora; alla chiusura sempre (flushAtClose, voce 487). I locatori in attesa valgono subito lo stesso
+    // (overlay_); se il PC si spegne di colpo si perde al piu' un'ora di locatori imparati, che tornano dalle decodifiche
+    // (revisione: l'ora riparte solo da un salvataggio riuscito; se non riesce si riprova al giro dopo, 10 minuti)
+    if (!call3SaveDue (!learned_.isEmpty (), call3Saved_.elapsed ())) return;
     writing_ = true;
     // voce 447 A6: indice e nominativi di questo salvataggio; il file scritto da un salvataggio prima non vale piu'
     ownSize_ = ownMs_ = -2;
@@ -1050,6 +1226,8 @@ namespace nbm
         auto const r = watcher->result ();
         watcher->deleteLater ();
         writing_ = false;
+        flushBatch_.clear ();   // voce 486
+        if (r.n >= 0) call3Saved_.restart ();   // voce 486 (revisione): l'ora conta dall'ultimo salvataggio riuscito
         if (r.n < 0) {for (auto it = batch.cbegin (); it != batch.cend (); ++it) learned_.insert (it.key (), it.value ());}
         else if (r.n > 0)
           {
@@ -1094,6 +1272,7 @@ namespace nbm
         else   // IC8TEM-Claude (4/12, T1 misura)
           LOG_INFO ("T1 CALL3: aggiornamento non riuscito in " << r.t1Ms << " ms (CALL3.TXT non leggibile o non scrivibile), si riprova");
       });
+    flushBatch_ = batch;   // voce 486 (revisione): per flushAtClose
     watcher->setFuture (QtConcurrent::run ([path, batch] {
         FlushResult r;
         QElapsedTimer t;   // IC8TEM-Claude (4/12, T1 misura)
@@ -1102,6 +1281,7 @@ namespace nbm
         r.t1Ms = t.elapsed ();
         return r;
       }));
+    flushFuture_ = QFuture<void> {watcher->future ()};
   }
 
   void G7Locator::flushNow ()
@@ -1109,6 +1289,66 @@ namespace nbm
     if (neuron_.dirty) neuron_.save (neuronFile ());   // IC8TEM-Claude (5/12, C15): alla chiusura
     if (learned_.isEmpty ()) return;
     if (applyLearned (path_, learned_) >= 0) learned_.clear ();
+  }
+
+  // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma e prova a correggerle»,
+  // registro di IC8TEM del 17/12, ore UTC): ogni chiusura restava ferma 3,4-5,1 s nel thread della finestra fra
+  // «RETI: apprendimento salvato» e decoder.shutdown (06:44:35.98 -> 06:44:41.09; uguale alle 06:52 e il 16/12 alle
+  // 22:47). Era flushNow: riscrive CALL3.TXT (20 MB, 1,27 milioni di righe; «via veloce in 2516-3149 ms» sull'i7) e su un
+  // PC vecchio con disco lento puo' durare molto di piu', con la finestra bianca e chi chiude da Gestione attivita'.
+  // Qui la scrittura va nel thread di sottofondo: la finestra si chiude subito e il processo aspetta la fine della
+  // scrittura in ~QCoreApplication (che attende il pool globale dei thread). Il file si scrive con QSaveFile: se il
+  // processo venisse ucciso a meta', CALL3.TXT resta quello di prima. Il lambda non tocca this (apply_learned e' libera).
+  void G7Locator::flushAtClose (QFuture<void> update)
+  {
+    if (neuron_.dirty) neuron_.save (neuronFile ());   // piccolo: resta qui
+    writeLearnedFile ();   // parte 3: CALL3-imparati.txt, anche lui in sottofondo
+    // IC8TEM-Claude (18/12, voce 486, revisione avversaria): col salvataggio ogni ora i locatori in attesa possono
+    // essere un'ora di lavoro. Se un salvataggio orario e' in corso la chiusura non si salta piu' (prima la finestra
+    // non chiamava flushAtClose): il thread di chiusura aspetta quello orario e ripete anche il suo lotto (se e' gia'
+    // scritto non cambia niente; se non e' riuscito, va scritto ora: il G7Locator che lo rimetteva in coda non c'e' piu')
+    auto batch = learned_;
+    if (writing_)
+      for (auto it = flushBatch_.cbegin (); it != flushBatch_.cend (); ++it)
+        if (!batch.contains (it.key ())) batch.insert (it.key (), it.value ());
+    if (batch.isEmpty ()) return;
+    auto const path = path_;
+    learned_.clear ();
+    // voce 486 (sessione generale): anche l'aggiornamento quotidiano in corso ('update'); il limite resta quello della
+    // 487 (main.cpp aspetta closeWrite al massimo 30 s)
+    closeWrite () = writeAfter (path, batch, {writing_ ? flushFuture_ : QFuture<void> {}, update});
+  }
+
+  QFuture<void> G7Locator::writeAfter (QString const& path, QHash<QString, QString> const& learned,
+                                       QList<QFuture<void>> const& waitFor)
+  {
+    return QtConcurrent::run ([path, learned, waits = waitFor] () mutable {
+        for (auto& f : waits) f.waitForFinished ();   // un QFuture vuoto risulta gia' finito
+        apply_learned (path, learned, nullptr);
+      });
+  }
+
+  // IC8TEM-Claude (17/12, voce 487, revisione avversaria): la scrittura di chiusura non deve incrociarsi con un'altra
+  // istanza appena avviata (il blocco dell'istanza si toglieva prima), con la finestra nuova del cambio di
+  // configurazione (stesso processo) ne' essere tagliata dall'uscita forzata della voce 479 (TerminateProcess)
+  QFuture<void>& G7Locator::closeWrite ()
+  {
+    static QFuture<void> f;
+    return f;
+  }
+
+  bool G7Locator::waitCloseWrite (int ms)
+  {
+    auto& f = closeWrite ();
+    if (f.isFinished ()) return true;
+    QElapsedTimer t;
+    t.start ();
+    while (!f.isFinished () && t.elapsed () < ms) QThread::msleep (20);
+    if (f.isFinished ()) return true;
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «Fino a 30 s»): QSaveFile sostituisce CALL3.TXT solo a scrittura
+    // completa; chi chiama decide se uscire (main.cpp) o andare avanti (cambio di configurazione: la scrittura arriva)
+    LOG_WARN ("CALL3.TXT: salvataggio di chiusura non finito dopo " << ms / 1000 << " s");
+    return false;
   }
 
   // IC8TEM-Claude T1 (4/12): il corpo e' passato in apply_learned (sopra): via veloce riga per riga quando il file

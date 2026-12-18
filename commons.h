@@ -16,6 +16,9 @@
 
 #include "DecoderParams.h"
 
+/* IC8TEM-Claude (17/12, voce 481 A9): nella GUI dec_data sta in un'area solo riservata e impegnata alla prima lettura
+   o scrittura (NbmLazyAlloc.hpp). Non passare d2, ss o savg direttamente a un'API di sistema (ReadFile, WriteFile,
+   fwrite, buffer audio): prima nbm::lazy_commit, oppure copiare in un buffer proprio. */
 typedef struct dec_data {
   float ss[184*NSMAX];
   float savg[NSMAX];

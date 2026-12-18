@@ -18,6 +18,13 @@
 # il .nbmpkg2 a 64 bit e gli x64 non si aggiornavano. Ora si prende (solo quello della versione del TAG: una run di
 # collaudo di un'altra versione non passa), e la release non si pubblica se manca uno dei due
 # pacchetti di aggiornamento (windows-x64 e windows-x86).
+# IC8TEM-Claude (17/12, voce 454, IC8TEM: «gli installatori finali si compilano solo online, su GitHub Actions, sia x64
+# sia x86»): i quattro file Windows (installatore e .nbmpkg2, x64 e x86) arrivano solo dalle RUNS, mai da FILE_RAMO:
+#   - x64: build-windows.yml lanciato a mano con version=<versione del TAG>; si prendono «wsjtx-<v>-windows-x86_64-update»
+#     e «wsjtx-<v>-windows-x86_64-installer» (wsjtx-<v>-win64.exe, rinominato NBMODES-IC8TEM-<v>-windows-x64-setup.exe);
+#   - x86: nbmodes-win32.yml con la stessa versione («nbmodes-ic8tem-windows-x86»).
+# La release non si pubblica se manca uno dei quattro. In piu' si allega NBMODES-IC8TEM-<v>.sha256 (formato di
+# sha256sum, si controlla con «sha256sum -c»), fatto con le impronte che GitHub calcola sugli allegati.
 name: NBMODES-IC8TEM carica nella release
 
 on:
@@ -49,16 +56,24 @@ jobs:
             git clone --quiet --depth 1 --branch "$FILE_RAMO" "https://github.com/$GITHUB_REPOSITORY.git" pezzi
             for primo in pezzi/*.parte-aa; do
               f=$(basename "${primo%.parte-aa}")
+              case "$f" in
+                *-windows-*-setup.exe|*.nbmpkg|*.nbmpkg2)
+                  echo "::error::$f: gli installatori Windows e i pacchetti di aggiornamento si compilano solo su GitHub Actions (RUNS), non sul PC"
+                  exit 1 ;;
+              esac
               cat "pezzi/$f".parte-* > "out/$f"
             done
             ( cd out && sha256sum -c ../pezzi/SHA256.txt )
           fi
+          V="${TAG#v}"
+          SUMS="NBMODES-IC8TEM-$V.sha256"
           for run in $RUNS; do
             names=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" \
                       -q '.artifacts[] | select(.expired == false)
-                          | select((.name | startswith("nbmodes-ic8tem-")) or (.name == "wsjtx-'"${TAG#v}"'-windows-x86_64-update"))
+                          | select((.name | startswith("nbmodes-ic8tem-")) or (.name == "wsjtx-'"$V"'-windows-x86_64-update")
+                                   or (.name == "wsjtx-'"$V"'-windows-x86_64-installer"))
                           | .name')
-            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-* o wsjtx-*-windows-x86_64-update"; exit 1; fi
+            if [ -z "$names" ]; then echo "::error::run $run: nessun artefatto nbmodes-ic8tem-* o wsjtx-$V-windows-x86_64-(update|installer)"; exit 1; fi
             for n in $names; do
               echo "== run $run: $n"
               gh run download "$run" -n "$n" -D "dl/$run/$n"
@@ -66,6 +81,9 @@ jobs:
           done
           # solo i pacchetti: i file SHA256 delle singole run si rifanno qui sotto tutti insieme
           if [ -d dl ]; then find dl -type f ! -iname '*sha256*' -exec cp -v {} out/ \; ; fi
+          # l'installatore x64 di build-windows.yml esce col nome di WSJT-X: prende quello delle release NBMODES
+          if [ -f "out/wsjtx-$V-win64.exe" ]; then mv -v "out/wsjtx-$V-win64.exe" "out/NBMODES-IC8TEM-$V-windows-x64-setup.exe"; fi
+          rm -f "out/$SUMS"   # si rifa' qui sotto, dalle impronte di GitHub
           [ -n "$(ls out)" ] || { echo "::error::niente da allegare"; exit 1; }
           if ! gh release view "$TAG" --json tagName -q .tagName; then
             gh release create "$TAG" --verify-tag --draft --title "$TITOLO" --notes-file "$NOTE"
@@ -78,7 +96,7 @@ jobs:
           # vede le bozze: si cerca il tag nell'elenco (col GITHUB_TOKEN del workflow le bozze ci sono).
           gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
             -q ".[] | select(.tag_name == \"$TAG\") | .assets[] | ((.digest // \"sha256:?\") | ltrimstr(\"sha256:\")) + \"  \" + .name" \
-            | tee impronte.txt
+            | awk -v s="$SUMS" '$2 != s' | tee impronte.txt
           [ -s impronte.txt ] || { echo "::error::release $TAG non trovata o senza allegati"; exit 1; }
           ( cd out && sha256sum * | sed 's/ \*/  /' ) | while read -r riga; do
             grep -qxF "$riga" impronte.txt || { echo "::error::impronta diversa: $riga (la release resta com'era)"; exit 1; }
@@ -91,15 +109,24 @@ jobs:
               [ -f "out/$nome" ] || { echo "::error::allegato non controllato in questo giro: $nome (la release resta bozza)"; exit 1; }
             done < impronte.txt
           fi
-          # voce 454 seguito (R5-17): senza uno dei due pacchetti di aggiornamento una parte degli utenti non si aggiorna
-          for arch in x64 x86; do
-            awk -v n="NBMODES-IC8TEM-${TAG#v}-windows-$arch-update.nbmpkg2" '$2 == n && length ($1) == 64 {f = 1} END {exit !f}' impronte.txt \
-              || { echo "::error::manca il pacchetto di aggiornamento windows-$arch (.nbmpkg2): la release resta com'era"; exit 1; }
+          # voce 454 seguito (R5-17): senza uno dei due pacchetti di aggiornamento una parte degli utenti non si aggiorna;
+          # voce 454 (17/12): e senza i due installatori chi installa da zero non trova la sua versione
+          for nome in windows-x64-update.nbmpkg2 windows-x86-update.nbmpkg2 windows-x64-setup.exe windows-x86-setup.exe; do
+            awk -v n="NBMODES-IC8TEM-$V-$nome" '$2 == n && length ($1) == 64 {f = 1} END {exit !f}' impronte.txt \
+              || { echo "::error::manca NBMODES-IC8TEM-$V-$nome: la release resta com'era"; exit 1; }
           done
+          # file con le impronte di tutti gli allegati (tranne se stesso), controllato anche lui dopo il caricamento
+          awk 'length ($1) == 64' impronte.txt > "$SUMS"
+          if [ "$(wc -l < "$SUMS")" != "$(wc -l < impronte.txt)" ]; then echo "::error::allegati senza impronta di GitHub: la release resta com'era"; exit 1; fi
+          gh release upload "$TAG" --clobber "$SUMS"
+          atteso=$(sha256sum "$SUMS" | cut -d' ' -f1)
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            -q ".[] | select(.tag_name == \"$TAG\") | .assets[] | select(.name == \"$SUMS\") | (.digest // \"\") | ltrimstr(\"sha256:\")" > impronta-sums.txt
+          [ "$(cat impronta-sums.txt)" = "$atteso" ] || { echo "::error::$SUMS caricato male: la release resta com'era"; exit 1; }
           if [ -n "$NOTE" ]; then
             { cat "$NOTE"; printf '\n### SHA-256\n\n```\n'; cat impronte.txt; printf '```\n'; } > note.md
             gh release edit "$TAG" --notes-file note.md
           fi
           # voce 454: anche --prerelease=false (una bozza di collaudo nasce prerelease e i programmi la ignorerebbero)
           gh release edit "$TAG" --draft=false --prerelease=false --latest
-          { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo "$atteso  $SUMS"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

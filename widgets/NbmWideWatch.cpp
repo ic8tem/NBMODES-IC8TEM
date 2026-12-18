@@ -5,6 +5,7 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmWideModes.hpp"
 #include "widgets/NbmNetLearn.hpp"
+#include "widgets/NbmAppSettings.hpp"   // voce 461 (secondo giro): impostazioni nello stesso .ini del programma
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -52,7 +53,7 @@ namespace nbm
       // IC8TEM-Claude (11/12, voce 11): i pesi della N6 stanno in Reti-apprese.txt (nbm::n6Neuron, letti dalla finestra
       // principale all'avvio, vecchi pesi di QSettings compresi)
       // IC8TEM-Claude (5/12, T3 multimodo): il modo della finestra si ritrova all'avvio (prima ripartiva sempre in FT8)
-      auto const m = wide::parseModes (QSettings {}.value ("NBM/Wide/DefaultMode").toString ());
+      auto const m = wide::parseModes (nbm::appSettings ()->value ("NBM/Wide/DefaultMode").toString ());
       if (!m.isEmpty ()) mode_ = m.join ('+');   // forma normale: "FT8+FT4"
     }
     auto * v = new QVBoxLayout {this};
@@ -233,7 +234,7 @@ namespace nbm
         QStringList ignored;
         wide::parseDials (edit_->text (), d, m, &ignored);
         mode_ = modeBox_->currentText ();
-        QSettings {}.setValue ("NBM/Wide/DefaultMode", mode_);
+        nbm::appSettings ()->setValue ("NBM/Wide/DefaultMode", mode_);
         saveModes (d, m);
         setChannels (d, m);
         // IC8TEM-Claude (8/12, voce 22): quello che non e' una frequenza ne' un modo si dice, nel riquadro e nel registro
@@ -416,13 +417,13 @@ namespace nbm
     QStringList out;
     for (int i = 0; i < d.size () && i < explicitModes.size (); ++i)
       if (!explicitModes[i].isEmpty ()) out << QString::number (d[i] / 1e6, 'f', 4) + '=' + explicitModes[i].join ('+');
-    QSettings {}.setValue ("NBM/Wide/ChannelModes", out);
+    nbm::appSettings ()->setValue ("NBM/Wide/ChannelModes", out);
   }
 
   void WideWatch::setDialsHz (QList<double> const& d)
   {
     // IC8TEM-Claude (5/12, T3 multimodo): i modi delle frequenze vengono da quelli salvati all'ultimo Applica
-    QStringList const saved = QSettings {}.value ("NBM/Wide/ChannelModes").toStringList ();
+    QStringList const saved = nbm::appSettings ()->value ("NBM/Wide/ChannelModes").toStringList ();
     QList<QStringList> m;
     for (double hz : d)
       {

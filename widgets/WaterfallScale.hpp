@@ -80,6 +80,17 @@ public:
     return int(std::ceil(spanHz / hzPerPx - 0.0001));
   }
 
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG Gianni non scendeva sotto 500 Hz; IC8TEM: «dobbiamo avere di base la partenza di
+  // uno spettro audio che sia 0-3000hz»): i Bins/Pixel piu' fitti (interi, almeno 1) con cui widthPx pixel arrivano
+  // ALMENO a spanHz (il limite alto della decodifica e' il bordo destro della cascata se va oltre 4000 Hz: voce 483
+  // seguito, widgets/NbmDecodeBand.hpp), quindi mai sotto (revisione: arrotondando al piu' vicino con 1200 px si fermava a 2636 Hz). FT8: 1024 px -> 4 (0-3000 Hz),
+  // 1535 px -> 3 (0-3373 Hz), 800 px -> 6 (0-3516 Hz). 0 se larghezza o risoluzione non sono note: chi chiama non cambia
+  static int binsPerPixelForSpanHz(double spanHz, int widthPx, double fftBinWidthHz)
+  {
+    if(!(spanHz > 0.0) || widthPx <= 0 || !(fftBinWidthHz > 0.0)) return 0;
+    return std::max(1, int(std::ceil(spanHz / (widthPx * fftBinWidthHz) - 0.0001)));
+  }
+
   // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): con la cascata stretta
   // l'ultima scritta dell'asse usciva a meta' dal bordo destro («30» invece di «3000» a 1024 px). Bordo sinistro
   // della scritta larga textWidth centrata sulla tacca centreX, tenuta dentro [0, areaWidth]; -1 (non si scrive) se

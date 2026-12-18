@@ -2,7 +2,10 @@
 // NBMODES-IC8TEM, voci 230-237: scheda «Varie» delle Impostazioni. Vedi NbmExtrasPage.hpp.
 #include "NbmExtrasPage.hpp"
 
+#include <algorithm>
+
 #include <QCheckBox>
+#include <QComboBox>
 #include <QFormLayout>
 #include <QGroupBox>
 #include <QHBoxLayout>
@@ -13,6 +16,7 @@
 #include <QVBoxLayout>
 
 #include "NbmDecodiumIdeas.hpp"
+#include "NbmHeaderFit.hpp"   // voce 478
 
 namespace nbm
 {
@@ -23,6 +27,23 @@ namespace nbm
     setObjectName (QStringLiteral ("nbmExtrasPage"));
     auto * v = new QVBoxLayout {this};
 
+    // voce 478 (IC8TEM 17/12): le righe Modo e Banda sotto la barra blu: di serie nascoste sotto 1100 px; si puo' fissare la scelta
+    {
+      auto * g = new QGroupBox {tr ("Main window"), this};
+      auto * f = new QFormLayout {g};
+      modeBandRows_ = new QComboBox {g};
+      modeBandRows_->setObjectName (QStringLiteral ("nbmModeBandRowsChoice"));
+      modeBandRows_->addItem (tr ("Automatic (hidden below 1100 px of window width)"), QStringLiteral ("auto"));
+      modeBandRows_->addItem (tr ("Always shown"), QStringLiteral ("show"));
+      modeBandRows_->addItem (tr ("Always hidden"), QStringLiteral ("hide"));
+      modeBandRows_->setToolTip (tr ("<html><head/><body><p>The Mode and Band rows under the blue bar at the top (normal view).</p>"
+                                     "<p>Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band "
+                                     "lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.</p>"
+                                     "<p>Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice "
+                                     "made here, or by hand in the View menu, holds at every width.</p></body></html>"));
+      f->addRow (tr ("Mode and Band rows:"), modeBandRows_);
+      v->addWidget (g);
+    }
     // 232: priorita' dei processi
     {
       auto * g = new QGroupBox {tr ("Slow PC"), this};
@@ -134,6 +155,7 @@ namespace nbm
 
   void ExtrasPage::load ()
   {
+    modeBandRows_->setCurrentIndex (std::max (0, modeBandRows_->findData (nbm::headerfit::rows::textOf (nbm::headerfit::rows::choiceFrom (settings_->value ("NBM/Layout/ModeBandRows").toString ())))));   // voce 478
     priority_->setChecked (settings_->value ("NBM/ProcPriority", false).toBool ());
     rxAuto_->setChecked (settings_->value ("NBM/RxAutoLevel", false).toBool ());
     rxClip_->setChecked (settings_->value ("NBM/RxClipWarn", true).toBool ());
@@ -153,6 +175,7 @@ namespace nbm
     auto put = [&] (char const * key, QVariant const& v, QVariant const& def) {
         if (settings_->value (key, def) != v) {settings_->setValue (key, v); changed = true;}
       };
+    put ("NBM/Layout/ModeBandRows", modeBandRows_->currentData ().toString (), QStringLiteral ("auto"));   // voce 478
     put ("NBM/ProcPriority", priority_->isChecked (), false);
     put ("NBM/RxAutoLevel", rxAuto_->isChecked (), false);
     put ("NBM/RxClipWarn", rxClip_->isChecked (), true);

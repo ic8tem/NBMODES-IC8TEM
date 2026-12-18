@@ -48,6 +48,8 @@ namespace nbm
   // IC8TEM-Claude (4/12, risorse): orologio monotono in ms per gli intervalli (non salta quando un programma
   // di sincronizzazione sposta l'ora del PC)
   qint64 monoMs ();
+  // IC8TEM-Claude (17/12, voce 481): memoria impegnata del solo programma in MB (Windows); -1 se non nota
+  double ownCommitMB ();
 
   // IC8TEM-Claude (4/12, risorse): mette ogni processo avviato da 'p' (a ogni start) nel Job Object dei decoder
   // (Windows; senza limiti e senza chiusura dei figli alla fine), così la CPU dei decoder che vivono pochi

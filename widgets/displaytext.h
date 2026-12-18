@@ -98,6 +98,10 @@ public:
   void setNbmCallMenuHook (std::function<void (QMenu *, QString const&)> hook) {nbm_call_menu_hook_ = std::move (hook);}
 
   explicit DisplayText(QWidget *parent = nullptr);
+  // IC8TEM-Claude (17/12, voce 481 A14): righe tenute dai pannelli, da nbm::panelMaxLines (RAM del PC); main () la
+  // fissa prima di creare la finestra, vale per i pannelli creati dopo
+  static void setNbmMaxLines (int lines) {s_nbmMaxLines = lines;}
+  static int nbmMaxLines () {return s_nbmMaxLines;}
   void set_configuration (Configuration const * configuration, bool high_volume = false);
   void setContentFont (QFont const&);
   QFont contentFont () const {return char_font_;}
@@ -171,6 +175,13 @@ private:
 
   Configuration const * m_config;
   bool m_bPrincipalPrefix;
+  // IC8TEM-Claude (17/12, voce 465): ultima scrittura di displayTransmittedText, per «Nascondi le TX interrotte»
+  // (righe scritte, in fondo al pannello, quando e su che frequenza)
+  QStringList m_nbmLastTxLines;
+  qint64 m_nbmLastTxMs {-1};
+  qint32 m_nbmLastTxFreq {-1};
+  QStringList nbmLastBlockTexts (int n) const;
+  void nbmRemoveLastBlocks (int n);
   // stile della prossima riga inserita (NBMODES): consumato da insertText
   bool m_nbmStrike {false};
   bool m_nbmPskUnderline {false};
@@ -181,6 +192,7 @@ private:
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};
+  static inline int s_nbmMaxLines {5000};   // voce 481 A14
   static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};

@@ -61,7 +61,11 @@ namespace
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Strada A», «controllo all'avvio e ogni 24 ore con ETag»): prima ogni
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
-  int const kCheckEveryMs = 24 * 60 * 60 * 1000;
+  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): niente piu' controllo ogni 24 ore
+  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 20 ore (version::startupCheckDue)
+  int const kStartupCheckDelayMs = 90 * 1000;
+  char const * const kLastCheckKey = "NBM/Update/LastCheckUtc";
+  int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
   int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
   // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB)
@@ -164,6 +168,7 @@ namespace
     // installazione a riserva solo i file che ci sono gia' (/XL salta quelli che la riserva non ha). Se la copia vera
     // si ferma a meta' (antivirus, disco) si rimettono i vecchi (/MIN:1 salta i segnaposto vuoti dei file nuovi).
     // Senza /IS i file rimasti uguali (quelli che la copia non e' riuscita a scrivere, magari ancora bloccati) si saltano.
+    script += "if exist \"%NBM_UPD_BAK%.ok\" del /f /q \"%NBM_UPD_BAK%.ok\"\r\n";
     script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
     script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_BAK%\" /E /CREATE /XJ /R:2 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
     script += "if errorlevel 8 goto nobackup\r\n";
@@ -172,9 +177,18 @@ namespace
     script += "echo %date% %time% copia di riserva fatta>> \"%NBM_UPD_LOG%\"\r\n";
     script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
     script += "set rc=%errorlevel%\r\n";
-    script += "echo robocopy %rc%>> \"%NBM_UPD_LOG%\"\r\n";
+    // redirezione in testa: con «echo robocopy 1>> file» cmd prende «1>>» per un handle e il numero si perde
+    script += ">> \"%NBM_UPD_LOG%\" echo robocopy %rc%\r\n";
     script += "if %rc% GEQ 8 goto restore\r\n";
-    script += "rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
+    // IC8TEM-Claude (17/12, voce 454, IC8TEM: la copia di riserva si tiene «Fino al primo avvio riuscito»): qui non si
+    // cancella piu'; il segno <installazione>\.nbm-old.ok (fuori dalla riserva, cosi' la riserva contiene solo i file
+    // vecchi) dice a NBMODES che la copia e' finita bene e che, se la versione nuova parte bene, la riserva si puo'
+    // togliere (Updater::dropBackupIfStartedWell). Se l'avvio fallisce, resta.
+    // via i segnaposto vuoti dei file nuovi (/CREATE): nella riserva restano solo i file della versione di prima, e chi
+    // torna indietro a mano puo' ricopiarla tutta sopra l'installazione senza mettere file vuoti al posto dei nuovi
+    script += "for /r \"%NBM_UPD_BAK%\" %%f in (*) do if %%~zf==0 del /f /q \"%%f\" >nul 2>&1\r\n";
+    script += "> \"%NBM_UPD_BAK%.ok\" echo %NBM_UPD_FROM% %NBM_UPD_TO%\r\n";
+    script += "echo %date% %time% copia riuscita: la copia di riserva resta fino al primo avvio riuscito>> \"%NBM_UPD_LOG%\"\r\n";
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":restore\r\n";
@@ -185,7 +199,7 @@ namespace
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":restorefailed\r\n";
-    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in %NBM_UPD_BAK%>> \"%NBM_UPD_LOG%\"\r\n";
+    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in \"%NBM_UPD_BAK%\">> \"%NBM_UPD_LOG%\"\r\n";
     script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
     script += "goto :eof\r\n";
     script += ":nobackup\r\n";
@@ -322,8 +336,9 @@ namespace nbm
     , askTimer_ {new QTimer {this}}
     , pumpTimer_ {new QTimer {this}}
   {
-    timer_->setInterval (kCheckEveryMs);
-    connect (timer_, &QTimer::timeout, this, [this] {checkNow (false);});
+    timer_->setSingleShot (true);
+    timer_->setInterval (kRetryAfterErrorMs);
+    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (true);});
     askTimer_->setInterval (kAskEveryMs);
     connect (askTimer_, &QTimer::timeout, this, [this] {maybeAsk ();});
     pumpTimer_->setInterval (kPumpMs);
@@ -477,8 +492,123 @@ namespace nbm
     setStatus (QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows"));
     return;
 #endif
-    QTimer::singleShot (90 * 1000, this, [this] {checkNow (false);});
-    timer_->start ();
+    started_ = true;
+    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (false);});
+    QTimer::singleShot (kGoodStartMs, this, [this] {dropBackupIfStartedWell ();});
+  }
+
+  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo all'avvio si salta se
+  // l'ultimo riuscito ha meno di 20 ore (margine sul giorno); la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
+  // data, si ferma al primo controllo riuscito. Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu
+  // (checkNow (true)) non passa di qui e si fa sempre
+  void Updater::autoCheck (bool retry)
+  {
+    // revisione: gia' in corso (un «Controlla ora» nei primi 90 s), versione gia' pronta o aggiornamenti spenti:
+    // niente da fare, e la riga di stato non si tocca
+    if (busy_ || !stagedVersion_.isEmpty () || !enabled ()) return;
+    if (g_iptt != 0)
+      {
+        QTimer::singleShot (30 * 1000, this, [this, retry] {autoCheck (retry);});
+        return;
+      }
+    if (!retry)
+      {
+        auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
+        if (!version::startupCheckDue (last, QDateTime::currentDateTimeUtc ()))
+          {
+            LOG_INFO ("AGGIORNAMENTO: ultimo controllo riuscito " << version::lastCheckText (last).toStdString ()
+                      << ", meno di 20 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
+            setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2")
+                       .arg (current_, last.toLocalTime ().toString ("dd/MM HH:mm")));
+            return;
+          }
+      }
+    checkNow (false);
+  }
+
+  // controllo riuscito = elenco delle release letto e niente da preparare o da chiedere (aggiornato, o versione gia'
+  // scartata). Con una versione nuova trovata la data non si scrive: al prossimo avvio si controlla di nuovo, cosi'
+  // uno scaricamento interrotto riprende e una domanda rifiutata si rifa' («lo richiede al prossimo avvio»)
+  void Updater::noteCheckOk ()
+  {
+    timer_->stop ();
+    settings_->setValue (kLastCheckKey, version::lastCheckText (QDateTime::currentDateTimeUtc ()));
+  }
+
+  void Updater::retryLater ()
+  {
+    if (started_) timer_->start ();
+  }
+
+  // IC8TEM-Claude (17/12, voce 454, IC8TEM: copia di riserva «Fino al primo avvio riuscito»): avvio riuscito = finestra
+  // principale aperta e nessuna finestra modale (gli errori di avvio, per esempio jt9 che non parte, sono finestre
+  // modali sopra la principale) in due controlli di fila a 60 s l'uno dall'altro (revisione avversaria: il primo
+  // controllo arriva 60 s dopo la costruzione, sui PC vecchi la finestra puo' essere aperta da un attimo). Un avvio che
+  // si chiude o si blocca prima non arriva qui. Si cancella solo una riserva col segno .nbm-old.ok (copia finita bene);
+  // senza segno i file vecchi possono servire e si lasciano. Prima si rinomina (un colpo solo: o c'e' la riserva intera
+  // o non c'e'), poi si cancella nel thread dell'aggiornatore, anche i resti di un giro rimasto a meta'. removeTree non
+  // entra nei collegamenti; un .nbm-old che e' un collegamento non si tocca.
+  void Updater::dropBackupIfStartedWell (int triesLeft, QString const& installDir)
+  {
+    QDir bin {QCoreApplication::applicationDirPath ()};
+    QDir inst = bin;
+    if (bin.dirName ().compare ("bin", Qt::CaseInsensitive) == 0) inst.cdUp ();
+    if (!installDir.isEmpty ()) inst.setPath (installDir);
+    QString const bak = inst.filePath (".nbm-old"), mark = inst.filePath (".nbm-old.ok");
+    QFileInfo const bakInfo {bak};
+    bool const hasBak = bakInfo.isDir () && !bakInfo.isSymLink () && !bakInfo.isJunction ();
+    auto const filters = QDir::Dirs | QDir::Files | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot;
+    bool const leftovers = !inst.entryList ({".nbm-old.cancella-*"}, filters).isEmpty ();
+    if (!hasBak && QFileInfo::exists (mark)) QFile::remove (mark);   // segno rimasto solo
+    bool drop = false;
+    if (hasBak && !QFileInfo::exists (mark))
+      LOG_WARN ("AGGIORNAMENTO: la copia di riserva " << QDir::toNativeSeparators (bak).toStdString ()
+                << " resta: l'ultimo aggiornamento non e' finito bene e i file della versione di prima sono li'");
+    else if (hasBak)
+      {
+        bool shown = false;
+        for (auto * w : QApplication::topLevelWidgets ())
+          if (w->inherits ("QMainWindow") && w->isVisible ()) {shown = true; break;}
+        bool const good = shown && !QApplication::activeModalWidget ();
+        if (good && goodStartSeen_) drop = true;
+        else
+          {
+            goodStartSeen_ = good;
+            if (triesLeft > 0)
+              QTimer::singleShot (kGoodStartMs, this, [this, triesLeft, installDir] {dropBackupIfStartedWell (triesLeft - 1, installDir);});
+            return;
+          }
+      }
+    if (drop)
+      {
+        QString const dropping = inst.filePath (QStringLiteral (".nbm-old.cancella-%1").arg (QCoreApplication::applicationPid ()));
+        if (!QDir {}.rename (bak, dropping))
+          {
+            LOG_WARN ("AGGIORNAMENTO: avvio riuscito, ma la copia di riserva " << QDir::toNativeSeparators (bak).toStdString ()
+                      << " non si puo' togliere ora (permessi o file in uso): si riprova al prossimo avvio");
+            return;
+          }
+        QFile::remove (mark);
+        LOG_INFO ("AGGIORNAMENTO: avvio riuscito, si cancella la copia di riserva della versione di prima");
+      }
+    else if (!leftovers) return;
+    QString const root = inst.absolutePath ();
+    auto * watcher = new QFutureWatcher<bool> {this};
+    connect (watcher, &QFutureWatcher<bool>::finished, this, [watcher, root] {
+        if (watcher->result ())
+          LOG_INFO ("AGGIORNAMENTO: copia di riserva cancellata da " << QDir::toNativeSeparators (root).toStdString ());
+        else
+          LOG_WARN ("AGGIORNAMENTO: copia di riserva cancellata solo in parte in " << QDir::toNativeSeparators (root).toStdString ()
+                    << ": si riprova al prossimo avvio");
+        watcher->deleteLater ();
+      });
+    watcher->setFuture (QtConcurrent::run (workerPool (), [root, filters] {
+        bool ok = true;
+        QDir const r {root};
+        for (auto const& n : r.entryList ({".nbm-old.cancella-*"}, filters))
+          ok = removeTree (r.filePath (n)) && ok;
+        return ok;
+      }));
   }
 
   void Updater::checkNow (bool manual)
@@ -537,7 +667,6 @@ namespace nbm
     int const http = reply->attribute (QNetworkRequest::HttpStatusCodeAttribute).toInt ();
     if (http == 304 && !lastList_.isEmpty ())
       {
-        if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
         LOG_INFO ("AGGIORNAMENTO: elenco delle release invariato (304)");
         onReleaseList (lastList_, false);
         return;
@@ -548,13 +677,23 @@ namespace nbm
         // IC8TEM-Claude (6/12, V2 in REQUISITI: «se GitHub non risponde tace e riprova dopo un'ora»):
         // nessun popup (solo la riga di stato e il registro); il prossimo tentativo automatico fra 60 minuti,
         // poi si torna al controllo normale alla prima risposta buona
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);   // solo se il controllo automatico e' acceso
+        retryLater ();   // solo se il controllo automatico e' partito (start)
         LOG_WARN ("AGGIORNAMENTO: GitHub non risponde (" << http << ", " << reply->errorString ().toStdString () << ")");
         setStatus (QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (reply->errorString ()));
         return;
       }
-    if (timer_->isActive () && timer_->interval () != kCheckEveryMs) timer_->start (kCheckEveryMs);
-    lastList_ = reply->readAll ();
+    auto const body = reply->readAll ();
+    // voce 454 seguito (revisione): una risposta che non e' l'elenco delle release (pagina di accesso di un Wi-Fi,
+    // corpo troncato) e' un errore, non un controllo riuscito che fermerebbe i controlli per un giorno
+    if (!QJsonDocument::fromJson (body).isArray ())
+      {
+        busy_ = false;
+        retryLater ();
+        LOG_WARN ("AGGIORNAMENTO: la risposta di GitHub non e' l'elenco delle release (" << http << ", " << body.size () << " byte)");
+        setStatus (QCoreApplication::translate ("MainWindow", "GitHub not reachable: %1").arg (QStringLiteral ("HTTP %1").arg (http)));
+        return;
+      }
+    lastList_ = body;
     etag_ = reply->rawHeader ("ETag");
     onReleaseList (lastList_, false);
   }
@@ -580,6 +719,7 @@ namespace nbm
       {
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: la " << bestVersion.toStdString () << " era gia' stata scartata con lo stesso digest: non la riscarico");
+        noteCheckOk ();   // voce 454 seguito
         setStatus (QCoreApplication::translate ("MainWindow", "Package %1 discarded: checksum does not match").arg (bestVersion));
         return;
       }
@@ -588,6 +728,7 @@ namespace nbm
         busy_ = false;
         LOG_INFO ("AGGIORNAMENTO: nessuna versione piu' recente di " << current_.toStdString () << " (canale "
                   << chan.toStdString () << ", pacchetto windows-" << version::buildArch ().toStdString () << ")");
+        if (!fake) noteCheckOk ();   // voce 454 seguito
         setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2").arg (current_, QDateTime::currentDateTime ().toString ("HH:mm")));
         return;
       }
@@ -603,6 +744,10 @@ namespace nbm
         setStatus (QCoreApplication::translate ("MainWindow", "Test: version %1 would be downloaded (channel %2)").arg (bestVersion, chan));
         return;
       }
+    // voce 454 seguito (revisione): c'e' una versione nuova da preparare o da chiedere: si toglie la data dell'ultimo
+    // controllo riuscito, cosi' al prossimo avvio si controlla di nuovo anche se e' passato meno di un giorno (lo
+    // scaricamento interrotto riprende, la domanda rifiutata si rifa'), anche dopo un «Controlla ora»
+    settings_->remove (kLastCheckKey);
     // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 1): prima si tolgono le cartelle e i pacchetti
     // vecchi, poi, se la versione e' gia' scompattata e il segno torna, e' pronta subito: niente lettura, niente
     // SHA-256, niente scompattazione a ogni avvio
@@ -612,7 +757,7 @@ namespace nbm
     if (!locked)
       {
         busy_ = false;
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        retryLater ();
         LOG_INFO ("AGGIORNAMENTO: un'altra finestra di NBMODES sta preparando la " << bestVersion.toStdString () << ": riprovo fra un'ora");
         setStatus (QCoreApplication::translate ("MainWindow", "Another NBMODES window is preparing version %1").arg (bestVersion));
         return;
@@ -852,7 +997,7 @@ namespace nbm
       }
     busy_ = false;
     lock_.reset ();
-    if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+    retryLater ();
     LOG_WARN ("AGGIORNAMENTO: scaricamento della " << version.toStdString () << " non riuscito: " << why.toStdString ()
               << (keepPart ? " (la parte scaricata resta, si riprende da li')" : ""));
     setStatus (QCoreApplication::translate ("MainWindow", "Download of %1 failed: %2").arg (version, why));
@@ -1015,7 +1160,7 @@ namespace nbm
       {
         // revisione avversaria: un errore passeggero non fa scegliere una versione piu' vecchia ne' cancellare il
         // pacchetto tenuto; si riprova la stessa fra un'ora (il pacchetto verificato resta, niente riscaricamento)
-        if (timer_->isActive ()) timer_->start (kRetryAfterErrorMs);
+        retryLater ();
         LOG_WARN ("AGGIORNAMENTO: " << version.toStdString () << " non preparata (si riprova fra un'ora): " << why.toStdString ());
       }
     setStatus (why);
