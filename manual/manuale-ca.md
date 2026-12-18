@@ -147,6 +147,35 @@ Les macros Tx1–Tx7 com a MSHV, també per a MSK144, FT8, FT4, Q65 i JT65, són
 - **Comprovació d'actualitzacions com a màxim un cop al dia**: NBMODES no consulta GitHub a cada engegada; **Comprova ara** comprova sempre de seguida.
 - **Pantalla d'inici**: si has marcat **Do not show this again** (no ho tornis a mostrar), torna a aparèixer un cop amb cada versió nova; ara la casella sempre agafa el clic.
 
+## Darreres novetats de la 1.11.0
+
+- **En PC que no donen l'abast** (punt 490): la primera descodificació arriba fins a 3000 Hz en lloc de 4000, després es redueixen els cicles i la sensibilitat; torna sola a 4000 Hz quan el PC té altra vegada marge. Mira «PC lents: reducció de candidats» al capítol **Descodificació**.
+- **Vista JTDX** (punt 500): sota **Cercar** i **Afegir** es llegeixen l'azimut i la distància del DX (**Az** i **km**; en els modes MS també **HOT** i **El**), com a JTDX. Els botons Tx1–Tx6 es poden llegir amb la finestra estreta, i la finestra separada **Estat i descodificació** s'obre al costat de la principal.
+- **Vista compacta: «Qui em rep»** (punt 503): amb Multi Answer apagat, la seva targeta mostra **Qui em rep**, les darreres estacions que t'han rebut segons PSK Reporter (indicatiu, dB, distància, minuts enrere); «recents/llunyanes» canvia l'ordre i ⧉ obre la llista completa, que també és a **Finestres › Estacions que em reben (PSK Reporter)**.
+- **Sense ressaltats vermell i blau** (punt 502): els ressaltats vermell (indicatiu del DX) i blau (locator del DX) heretats de WSJT-X Improved s'han tret a totes les vistes; les dues caselles ja no són a la Configuració.
+- **Multi Answer** (punt 499): una estació treta de la cua que no respon mai es deixa després de 3 crides; la que ja ha respost segueix «Intents per slot abans d'abandonar-lo». Si torna a cridar, torna a la cua. Si canvies de banda amb el comandament de la ràdio, Multi Answer i la Caça W&P+ s'aturen.
+- **FT-847** (punt 504): marca **Llegeix i mostra PWR i SWR** (Configuració › Ràdio) i posa la tecla METER de la ràdio en PO: en TX NBMODES mostra la potència com JTDX (watts indicatius). La potència de l'FT-847 no es pot ajustar per CAT: en lloc del control lliscant **Potència** hi ha el text «Potència: a la ràdio».
+- **Port CAT** (punt 499): si el port COM del CAT desapareix, es torna a connectar sol quan torna (la TX es queda apagada). NBMODES corregeix un mode de ràdio equivocat (punt 497). **Prova de CAT** en una còpia de només escolta es queda en vermell («Ràdio ja en ús») (punt 491).
+- **Ajuda i primera engegada** (punt 491): **Ajuda › Torna a mostrar la pantalla d'inici**; a la primera engegada d'una versió nova apareix una finestra petita amb les novetats i **Obre el manual**, una sola vegada; la segona pantalla MS té la seva pròpia configuració; la importació de JTDX porta també l'engegada i l'apagada de la ràdio (RigPower); el zip de suport es diu `NBMODES-support-…zip`.
+- **Encallat mentre transmet** (punt 494): si NBMODES es queda encallat més de 15 segons mentre transmet, deixa anar sol el PTT i l'àudio i apaga **Activa TX**: la transmissió no torna a començar fins que l'activis una altra vegada.
+- **Disc** (punt 494): els registres detallats no superen els 200 MB en total; amb menys de 500 MB lliures al disc, NBMODES esborra els WAV desats de més d'un dia (mai els de l'últim dia).
+- **Àudio i suspensió** (punt 495): àudio aturat: avís als 5 s i nou intent; després d'una suspensió apaga Activa TX i torna a connectar ràdio i àudio (una correcció del rellotge no és una suspensió); port UDP ja ocupat: una finestra proposa ports nous o en busca d'altres.
+- **Autoreparació** (punt 496): un descodificador que es tanca es reinicia sol; un log ADIF bloquejat: fitxer de reserva i nou intent; les finestres fora de la pantalla tornen a la pantalla. Si l'antivirus posa en quarantena el descodificador o una de les seves DLL, NBMODES no es tanca: un avís diu quin fitxer falta i com recuperar-lo (o reinstal·lar), amb **Torna-ho a provar**; mentre falta, un text vermell fix t'ho recorda i un clic al damunt torna a obrir l'avís.
+- **Memòria, ALL.TXT, duplicats, .ini** (punts 497 i 499): la versió de 32 bits amb poca memòria n'allibera una mica i avisa una sola vegada; ALL.TXT és un fitxer per mes; un QSO duplicat es registra igualment amb un avís; un .ini de configuració malmès se substitueix sol per la còpia de seguretat.
+- **Proves (`--test-mode`)** (punt 492): NBMODES no descarrega res d'internet (CALL3, LoTW, cty.dat, Hamlib, mostres, calendari de DXpedicions). Els locators apresos van a `CALL3-in-attesa.txt` i a CALL3.TXT en tancar; un CALL3.TXT amb blocs duplicats al final es neteja sol sense perdre entrades; les entrades manuals, fixes i del clúster ja no canvien amb els spots.
+
+### Fer servir JTAlert amb NBMODES-IC8TEM
+
+JTAlert encara no coneix NBMODES-IC8TEM pel nom: en engegar busca WSJT-X (`wsjtx.exe`) i pren el port UDP de la seva configuració. Per això cal engegar WSJT-X una vegada, abans de NBMODES.
+
+1. A WSJT-X, Configuració › Informes, anota l'adreça i el port del «Servidor UDP» (normalment `127.0.0.1` i `2237`); deixa activada «Accepta sol·licituds UDP».
+2. A NBMODES, a la mateixa pestanya: **la mateixa adreça i el mateix port**, «Accepta sol·licituds UDP» activada i «Identifica't com a WSJT-X per UDP» activada. Tanca NBMODES.
+3. Engega WSJT-X i després JTAlert; espera que es connecti.
+4. Tanca WSJT-X; **deixa JTAlert en marxa**.
+5. Obre NBMODES: al cap de pocs segons JTAlert rep les descodificacions, els avisos i els QSO registrats, i amb un doble clic en un indicatiu a JTAlert se li respon a NBMODES.
+
+No facis servir mai WSJT-X i NBMODES alhora al mateix port UDP ni amb la mateixa ràdio. El port ha de ser el mateix als dos i JTAlert només el llegeix en engegar: si el canvies, tanca-ho tot i torna a començar. Si reinicies JTAlert, repeteix els passos 3-5. Deixa activada «Identifica't com a WSJT-X per UDP». Amb `--rig-name`, fes servir el mateix nom als dos. JTAlert 2.100 i posteriors no funcionen a Windows 7 ni a 8.
+
 ## Gràcies
 
 Gràcies als autors de les idees dels filtres **NB2** (NR0V, LZ2HV, DL2FW) i **ZAP** (K1JT i el WSJT Development Group), a PA1HD per les idees per a QO-100 i als testers que han provat aquesta versió: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY i els altres. Mira també el capítol **Agraïments**.

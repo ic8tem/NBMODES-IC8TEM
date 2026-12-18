@@ -217,6 +217,15 @@ Vedi «Lingua e nomi dei comandi» nel capitolo **Che cos'è NBMODES**.
   3000 Hz si decodificano anche se nello spettro non li vedi.
 - **Rotella solo dopo un clic** (voce 446): Vol RX, Vol TX, AGC e Potenza cambiano con la rotella solo dopo un clic sul
   cursore, così non si cambiano per sbaglio passandoci sopra col mouse.
+- **Vista JTDX: azimut e distanza del DX** (voce 500): sotto **Cerca** e **Aggiungi** si leggono azimut e distanza del DX
+  (**Az** e **km**; nei modi MS anche **HOT** ed **El**), come in JTDX. I pulsanti **Tx1–Tx6** si leggono anche con la
+  finestra stretta, e la finestra **Stato e decodifica** staccata si apre accanto alla principale.
+- **Vista compatta: «Chi mi riceve»** (voce 503): con la Multi Answer spenta, la sua scheda mostra **Chi mi riceve**, le
+  ultime stazioni che ti hanno ricevuto secondo PSK Reporter (nominativo, dB, distanza, minuti fa); «recenti/lontane»
+  cambia l'ordine e **⧉** apre l'elenco completo, che c'è anche in **Finestre › Stazioni che mi ricevono (PSK
+  Reporter)**.
+- **Secondo display MS con impostazioni sue** (voce 491): il display MS del secondo canale SDR ricorda le sue scelte
+  (tono, contrasto, velocità, tavolozza…) senza più cambiare quelle del primo.
 
 Descrizione completa nel capitolo **La finestra principale**.
 
@@ -242,6 +251,9 @@ capitolo **Fare un QSO**.
 - **Caselle dei filtri senza limite di lunghezza** (voce 444) e nome breve del paese valido anche nei Filtri DXCC
   («Germany»).
 - «Solo CQ/73» filtra anche nella vista SWL e sulle righe AP confermate (voce 460).
+- **Niente fondo rosso sul DX e blu sul suo locatore** (voce 502): le evidenze **rossa** (nominativo del DX) e **blu**
+  (locatore del DX), ereditate da WSJT-X Improved, sono tolte in ogni vista; le due caselle non ci sono più nelle
+  Impostazioni. Restano l'avviso sonoro del DX e le evidenze mandate via UDP da JTAlert e GridTracker.
 
 Descrizione completa nel capitolo **Colori, notifiche e filtri**.
 
@@ -251,6 +263,7 @@ Descrizione completa nel capitolo **Colori, notifiche e filtri**.
 i filtri dei messaggi, le liste Wanted nei Ricercati, gli avvisi e il locatore fino a 8 caratteri; con l'audio TCI
 accende anche l'audio TX via TCI (voci 465 e 428). Prende anche i paesi Wanted (entità WAE comprese), i filtri di JTDX
 che nascondono nominativi o paesi (se in JTDX erano accesi), **Nascondi le TX interrotte** e il numero di passate FT8.
+Porta anche l'accensione all'avvio e lo spegnimento alla chiusura della radio (**RigPower**, voce 491).
 Password e token non si prendono mai. Vedi «Importare le impostazioni
 da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 
@@ -264,6 +277,9 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
   i nominativi dopo OM6KDD non si trovavano (voce 419).
 - **Decodifica almeno fino a 4000 Hz** (voci 483 e 461): anche la fase tardiva e il secondo canale SDR, che prima si
   fermavano a 3200 Hz.
+- **Sui PC che non ce la fanno** (voce 490): prima si decodifica fino a **3000 Hz invece di 4000**, poi si riducono cicli
+  e sensibilità. Quando il PC ha di nuovo margine si torna a 4000 Hz da soli. Vedi «PC lenti: il decoder si adatta da
+  solo» nel capitolo **Decodifica**.
 - **«Tx CQ» in grigio subito** quando il nominativo diventa composto, anche alla chiusura delle Impostazioni e al cambio
   di sottoprofilo; la frequenza CQ si può scrivere solo con «Tx CQ» acceso (voce 460).
 - **Due NBMODES aperti** (voce 484): le decodifiche della fase tardiva non si mescolano più fra le due copie; prima una
@@ -302,6 +318,15 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - **Orologio corretto da solo** (voce 476): se l'orologio del PC è avanti o indietro, NBMODES lo misura col server NTP
   (o, se nessun server risponde, col DT medio delle decodifiche) e corregge fino a 3 secondi per ricevere e
   trasmettere, senza toccare l'orologio di Windows. Vedi «Correzione automatica dell'orologio».
+- **FT-847: potenza in trasmissione** (voce 504): spunta **Leggere e visualizzare PWR e SWR** (*Impostazioni › Radio*) e
+  metti il tasto METER della radio su PO: in TX NBMODES mostra la potenza come JTDX (watt indicativi). La potenza
+  dell'FT-847 non si imposta via CAT: al posto del cursore **Potenza** c'è la scritta «Potenza: dalla radio».
+- **Porta COM del CAT sparita** (voce 499): se la porta della radio sparisce (cavo staccato) e poi torna, NBMODES si
+  ricollega da solo; la TX resta spenta finché non la riaccendi tu.
+- **Banda cambiata dalla manopola della radio** (voce 499): con Multi Answer o Caccia W&P+ accese, si fermano entrambe.
+- **Modo della radio sbagliato** (voce 497): se la radio risulta su un modo sbagliato, NBMODES lo rimette a posto da solo.
+- **Test CAT in una copia in solo ascolto** (voce 491): resta rosso e il messaggio dice «Radio già in uso», perché da
+  quella copia la prova non si può fare.
 
 ## Log
 
@@ -309,6 +334,8 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - Frequenza RX del log calcolata con l'audio RX e campo **Frequenza TX** nella finestra Log QSO: idee di PA1HD per il
   QO-100 (voce 443).
 - La finestra del log si aggiorna dopo ogni QSO e il pulsante Log QSO non resta muto (voce 405).
+- **QSO doppio** (voce 497): un QSO che c'è già nel log si registra lo stesso, con un avviso.
+- **Log ADIF bloccato** (voce 496): se il file del log è bloccato e non si può scrivere, NBMODES scrive in un file di riserva e riprova più tardi.
 
 ## SDR, ascolto largo, cluster e aerei
 
@@ -338,6 +365,11 @@ Le macro Tx1–Tx7 come in MSHV, anche per MSK144, FT8, FT4, Q65 e JT65, stanno 
 Impostazioni; **☰ › Strumenti › Macro MS (come MSHV)…** apre quella scheda. Le macro di serie danno gli stessi messaggi
 di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**.
 
+## Multi Answer: chi non risponde mai
+
+**Chi preso dalla coda non risponde mai viene lasciato dopo 3 chiamate** (voce 499); chi ha già risposto segue «Prove per
+slot prima di lasciarlo». Se richiama, torna in coda. Vedi «Comandi sulla coda e sugli slot» nel capitolo **Multi Answer**.
+
 ## Memoria sui PC con poca RAM
 
 - **Cascata e scheda grafica** (voce 481): con alcune schede grafiche la cascata disegnata dalla GPU continuava a
@@ -358,7 +390,24 @@ di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**
   prepara sul Desktop un file zip per l'assistenza da mandare a IC8TEM. Puoi scegliere **Aspetta** o **Chiudi**.
 - **«Elenco nominativi…»** (voce 487): questa riga nella barra di stato compare mentre NBMODES rilegge l'elenco dei
   nominativi, così non sembra fermo.
-- **Registri verbosi** (voce 487): si tengono gli ultimi 30 giorni, poi si cancellano da soli.
+- **Registri verbosi** (voce 487): si tengono gli ultimi 30 giorni, poi si cancellano da soli. Dalla voce 494 non
+  superano **200 MB in tutto**.
+- **Trasmissione bloccata** (voce 494): se NBMODES resta bloccato per più di 15 secondi mentre trasmette, toglie da solo
+  PTT e audio e spegne **Abilita TX**: la trasmissione non riparte finché non la riaccendi tu.
+- **Audio fermo e standby** (voce 495): se l'audio si ferma, avviso dopo 5 s e nuovo tentativo; dopo lo standby del PC
+  si spegne **Abilita TX** e si riconnettono radio e audio. Se la porta UDP è già occupata compare una finestra che
+  propone porte nuove o ne cerca altre.
+- **Decoder, log, finestre e antivirus** (voce 496): il decoder che si chiude riparte da solo; le finestre fuori schermo
+  tornano sullo schermo; se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
+  dice quale file manca e come ripristinarlo, e c'è **Riprova**.
+- **Memoria della 32 bit e ALL.TXT** (voce 497): con poca memoria la versione a 32 bit ne libera e avvisa una volta;
+  ALL.TXT diventa un file al mese.
+- **Copia di sicurezza del .ini** (voce 499): se il file delle impostazioni è rovinato, NBMODES rimette da solo la copia
+  di sicurezza.
+- **Prove con `--test-mode`** (voce 492): non scaricano niente da internet; i locatori imparati vanno in
+  `CALL3-in-attesa.txt`.
+
+Il dettaglio sta in «Cosa fa NBMODES da solo quando qualcosa si ferma» nel capitolo **Strumenti di controllo**.
 
 ## Aggiornamenti e file salvati più sicuri
 
@@ -372,6 +421,12 @@ di prima (voce 427). Vedi «Macro come in MSHV» nel capitolo **Meteor scatter**
   avvio; **Controlla ora** controlla sempre subito.
 - **Schermata di avvio** (voce 489): se hai spuntato **Non mostrare più**, ricompare una volta a ogni versione nuova;
   ora la casella prende sempre il clic.
+- **Aiuto › Mostra di nuovo la schermata d'avvio** (voce 491): la schermata ricompare al prossimo avvio.
+- **Novità al primo avvio** (voce 491): al primo avvio di una versione nuova compare una finestrella con le novità e il
+  pulsante **Apri il manuale**. Si vede una volta sola.
+- **Zip dell'assistenza** (voce 491): si chiama sempre `NBMODES-support-…zip`.
+- **File salvati** (voce 494): con meno di 500 MB liberi sul disco NBMODES cancella i WAV salvati più vecchi di un
+  giorno (mai quelli dell'ultimo giorno).
 
 ## Ringraziamenti
 
@@ -793,7 +848,12 @@ Test di collaudo**: ora è tutto OK.
 
 Mentre NBMODES parte compare la **schermata di avvio**. Se spunti **Non mostrare più** non la vedi più, ma dalla 1.11.0
 ricompare **una volta a ogni versione nuova**. Ora la casella prende sempre il clic: la schermata si nasconde da sola
-quando si apre una finestra che chiede una risposta.
+quando si apre una finestra che chiede una risposta. Per rivederla quando vuoi: **☰ › Aiuto › Mostra di nuovo la
+schermata d'avvio** (compare al prossimo avvio).
+
+**Le novità, una volta sola.** Al primo avvio di una versione nuova compare anche una finestrella con le novità, col
+pulsante **Apri il manuale**. Non ricompare finché non esce un'altra versione, non compare mai insieme alla finestra
+di benvenuto del primo avvio (in quel caso aspetta l'avvio dopo) e non compare mai con `--force-setup`.
 
 Al primo avvio (quando non c'è ancora una posizione salvata) la finestra principale si apre **ingrandita** a tutto
 schermo. Dopo si riapre com'era alla chiusura.
@@ -1303,6 +1363,13 @@ T/R…». Il riquadro è nascosto col Fox e nel Q65 Pile-up. Le schede Stato e O
 usa la finestra separata); Code e liste ricompare solo per Fox e per il Pile-up Q65. In WSPR la colonna delle schede
 resta.
 
+**«Chi mi riceve» (dalla 1.11.0, voce 503).** In FT8 e FT4, con la Multi Answer **spenta**, la sua scheda mostra **Chi mi
+riceve**: le ultime stazioni che ti hanno ricevuto secondo PSK Reporter, con nominativo, dB, distanza (o paese) e minuti
+fa; le righe sono 3 sotto gli 820 pixel di altezza, 5 da 820 e 6 da 1000. Il collegamento **recenti/lontane** cambia
+l'ordine e **⧉** apre l'elenco completo in una finestra a parte, che c'è anche in **Finestre › Stazioni che mi ricevono
+(PSK Reporter)**. Non fa richieste nuove: usa quelle che NBMODES fa già ogni 10 minuti. Con la Multi Answer accesa
+torna la sua scheda. In prova (`--test-mode`) non legge PSK Reporter.
+
 La prima volta, lo **Spettro** si mette da solo sotto la finestra, largo uguale; poi resta dove lo sposti tu.
 
 **Quando la fascia non entra.** Se la finestra è stretta, la fascia cede i pezzi uno alla volta: prima la tendina dei
@@ -1371,7 +1438,13 @@ Cose da sapere:
   comando di «Blocca Freq TX» delle altre viste e la scelta resta al cambio fra FT8 e FT4;
 - c'è il pulsante **DXpedition** per Fox e Hound (vedi «Hound automatico e SuperFox») e la scheda Fox si vede intera
   anche a 1024×768;
-- i comandi accesi che questa vista non mostra sono elencati nella barra di stato («⚠ Attivi e non visibili qui: …»).
+- i comandi accesi che questa vista non mostra sono elencati nella barra di stato («⚠ Attivi e non visibili qui: …»);
+- **azimut e distanza del DX** (dalla 1.11.0, voce 500): sotto **Cerca** e **Aggiungi**, a sinistra sotto DX Call e
+  locatore, si leggono **Az** e **km**, e nei modi MS anche **HOT** ed **El**, come in JTDX. Uscendo dalla vista JTDX
+  tornano al loro posto;
+- i pulsanti **Tx1–Tx6** si leggono anche con la finestra stretta (il più stretto fa ancora stare «IK0ABC IC8TEM»);
+- la finestra **Stato e decodifica** staccata si apre accanto alla principale, dal lato dove c'è più posto, e ricorda la
+  sua posizione.
 
 ### Bande e modi a destra («colonna»)
 
@@ -1725,6 +1798,9 @@ Il collegamento segue il protocollo Icom come lo documentano wfview (Elliott Lig
 ### Dati del RIG: potenza e ROS
 
 - **Leggere e visualizzare PWR e SWR**: con le radio Hamlib che lo permettono, NBMODES legge potenza e ROS durante la trasmissione e li mostra.
+- **Yaesu FT-847** (dalla 1.11.0, voce 504): spunta questa casella e metti il tasto **METER** della radio su **PO**: in
+  trasmissione NBMODES mostra la potenza come JTDX (watt indicativi, dal misuratore della radio). La potenza dell'FT-847
+  **non si imposta via CAT**: al posto del cursore **Potenza** c'è la scritta «Potenza: dalla radio».
 - **Ferma la TX se il ROS resta sopra** [soglia] **per** [secondi]: spenta di serie. Serve la casella sopra (Hamlib) oppure una radio TCI. Se durante la trasmissione il ROS resta sopra la soglia (2,5 di serie) per i secondi scelti (2 di serie, da 0 a 10; con 0 la casella mostra «2 letture»: bastano due letture alte di fila), NBMODES ferma la TX, mostra un avviso e scrive il motivo nel registro dettagliato. Sulle bande con transverter non interviene. La soglia (da 1,2 a 5,0) è la stessa di *Strumenti › Potenza TX e ROS › Ferma la TX oltre il ROS*. L'idea (ROS sopra soglia per 2 s di fila, poi TX ferma) è di VU3EXH, dal firmware dell'sBITX.
 
 > **Consiglio:** se il controllo si accende «a vuoto» con l'accordatore che lavora nei primi istanti, alza i secondi invece di alzare la soglia.
@@ -1812,6 +1888,8 @@ Quando un'istanza del gruppo trasmette, le altre non partono: nella barra di sta
 Dalla 1.11.0, se apri un secondo NBMODES con la **stessa radio** di uno già aperto, il secondo non si blocca contendendo la porta: parte **senza CAT, in solo ascolto**. Compare il riquadro **«Radio già in uso»**: «Un altro NBMODES comanda già la radio «…» (…). Questa copia parte senza CAT per questa sessione: riceve solo l'audio, non comanda la radio e non trasmette. Le impostazioni non cambiano: per comandare la radio da qui chiudi l'altro NBMODES e riavvia questo.»
 
 - Abilita TX, Tune e CQ sono grigi; la riga TX dice «Solo ascolto: la radio è comandata da un altro NBMODES, niente TX.».
+- **Test CAT** (*Impostazioni › Radio*) in questa copia resta **rosso** e il Test PTT resta spento: il messaggio «Radio
+  già in uso» dice che da questa copia la prova non si può fare.
 - Con l'audio via TCI la seconda copia non riceve nemmeno l'audio.
 - Vale per la stessa porta COM o lo stesso TCI (stesso indirizzo, porta e ricevitore: RX1 e RX2 della stessa radio non si bloccano a vicenda). Non vale per None, rigctld, Omni-Rig, DX Lab, HRD e FLRig, che sanno già condividere la radio.
 - Quando la radio torna libera compare «Questo NBMODES comanda di nuovo la radio.».
@@ -1928,6 +2006,35 @@ Opzioni di NBMODES:
 - **Uscita ADIF (UDP)**: è un riquadro a parte, con la casella **Abilita l'uscita ADIF** e un suo indirizzo. A ogni QSO registrato manda un record ADIF semplice al programma che lo aspetta; non manda decodifiche né stato.
 
 Per mandare gli stessi messaggi a più programmi insieme senza multicast, usa **Destinatari UDP in più** nella scheda **Varie**.
+
+### Usare JTAlert con NBMODES-IC8TEM
+
+JTAlert non conosce ancora NBMODES-IC8TEM per nome. Quando si avvia cerca il programma WSJT-X (`wsjtx.exe`) e dalle sue
+impostazioni prende la porta UDP. Dopo l'aggancio gli bastano i messaggi UDP. Per questo basta far partire WSJT-X
+una volta sola, prima di NBMODES. Procedura provata da IC8TEM con JTAlert 2.100 o successivo.
+
+1. In WSJT-X, in **Impostazioni › Segnalazione**, guarda «UDP Server» e la porta (di solito `127.0.0.1` e `2237`).
+   Lascia acceso «Accetta richieste UDP».
+2. In NBMODES, nella stessa scheda, metti **lo stesso indirizzo e la stessa porta**, accendi «Accetta richieste UDP»
+   e accendi «Presentati come WSJT-X sulla UDP». Chiudi NBMODES.
+3. Avvia WSJT-X. Avvia JTAlert e aspetta che si agganci (in alto compaiono banda e modo di WSJT-X).
+4. Chiudi WSJT-X. **Non chiudere JTAlert.**
+5. Apri NBMODES. Dopo pochi secondi JTAlert riceve le decodifiche, gli avvisi e i QSO registrati. Il doppio clic su
+   un nominativo in JTAlert risponde in NBMODES.
+
+Avvertenze:
+
+- **Mai WSJT-X e NBMODES aperti insieme** sulla stessa porta UDP o sulla stessa radio (CAT e audio).
+- La porta deve essere uguale nei due programmi. JTAlert la legge solo quando parte: se la cambi, chiudi tutto e rifai da capo.
+- Se riavvii JTAlert, rifai i passi 3, 4 e 5.
+- «Presentati come WSJT-X sulla UDP»: tienila accesa. Così NBMODES si presenta sulla UDP con lo stesso nome di WSJT-X
+  («WSJT-X») e JTAlert non vede un programma diverso da quello a cui si è agganciato. Cambiala solo con JTAlert chiuso:
+  quando cambia, NBMODES manda «chiuso» col nome vecchio.
+- Se usi `--rig-name`, avvia WSJT-X e NBMODES con **lo stesso** `--rig-name`. Il nome UDP diventa «WSJT-X - <nome>» in tutti e due.
+- Con JTAlert, GridTracker e un log insieme usa il multicast, impostato uguale nei due programmi, oppure la lista «UDP in più» di NBMODES.
+- I modi che JTAlert non conosce (per esempio alcuni modi meteor scatter di NBMODES) possono comparire come modo sconosciuto.
+- Le versioni di JTAlert dalla 2.100 in poi non girano su Windows 7 e 8 (vogliono .NET 10). Su Windows 7 si usa un JTAlert precedente,
+  con la stessa procedura (non ancora provata da noi).
 
 ## Registro e LoTW
 
@@ -2087,6 +2194,13 @@ Su un PC vecchio la decodifica finale può non finire in tempo. Se arriva tardi,
 Nella vista JTDX la stessa riduzione c'è nella casella **CL** (CL Auto = automatica, oppure una percentuale fissa).
 
 ### Come funziona
+
+**Il primo gradino è la banda** (dalla 1.11.0, voce 490). Sui PC che non ce la fanno, prima si decodifica fino a **3000 Hz
+invece di 4000**; solo se a 3000 Hz il decoder è ancora in ritardo si passa ai gradini qui sotto (cicli e sensibilità e,
+nell'FT8 multithread, i candidati). Quando il PC ha di nuovo margine per un po', la decodifica torna da sola fino a
+4000 Hz. Nessuna finestra: nel registro dettagliato la riga «DECODIFICA: banda ridotta, limite alto 3000 Hz invece di
+4000 Hz» dice quando succede. Non vale per l'Hound (resta a 1000 Hz), per il Q65 in EME e se hai scelto tu uno spettro
+più largo di 4000 Hz.
 
 Con il decoder FT8 multithread il regolatore scende a gradini:
 
@@ -2290,6 +2404,11 @@ I colori seguono JTDX: **il colore riguarda sempre l'intera riga**.
 - Lo **sfondo** dice che cosa è nuovo: DXCC, quadrato, prefisso, nominativo (anche zona CQ, zona ITU, stato), sia «in assoluto» sia «sulla banda/modo». La riga con una novità è anche in **grassetto**.
 - **Già lavorato**: di serie la riga ha lo **sfondo verde** (colore «Già lavorato»); in **Vista › Aspetto › Già lavorato** puoi scegliere invece **Barrato** o **Sottolineato**.
 - Di serie i colori delle novità valgono solo per le righe da lavorare (CQ, 73 e chi ti chiama), così Attività di banda non diventa un arlecchino. Per colorare anche rapporti, R-xx, RRR e RR73 accendi **Vista › Aspetto › Già lavorato › Colore su tutte le righe (CQ, rapporti, RRR, 73)**: è la stessa scelta di **Evidenzia anche gli altri messaggi standard** in **Impostazioni › Notifiche**.
+
+**Niente rosso sul DX e blu sul locatore** (dalla 1.11.0, voce 502). Le evidenze **rossa** (sul nominativo del DX) e
+**blu** (sul suo locatore) che NBMODES ereditava da WSJT-X Improved non ci sono più, in nessuna vista: le due caselle
+sono sparite dalle Impostazioni, così nessun colore copre quelli di NBMODES. L'avviso sonoro del DX e le evidenze che
+JTAlert o GridTracker mandano via UDP restano.
 
 Altri segni che puoi trovare sulla riga:
 
@@ -2816,6 +2935,8 @@ Con «novità, poi il più lontano» l'ordine è:
 
 Con un solo slot, «Rispondi subito» risponde subito a quella stazione. Con più slot la stazione va **in cima alla coda** e prende il primo slot libero.
 
+**Chi non risponde mai** (dalla 1.11.0). Chi preso dalla coda non risponde mai viene lasciato dopo **3 chiamate**; chi ha già risposto segue **Prove per slot prima di lasciarlo**. Se richiama, torna in coda.
+
 Con la Multi Answer il doppio clic mette in coda anche chi hai già lavorato: la regola «Salta chi è già lavorato» vale solo per chi ti chiama da solo.
 
 **Prove.** **Prove per slot prima di lasciarlo** (4 di serie, da 1 a 20): dopo tante trasmissioni senza risposta la stazione si lascia e non si riprende per 10 minuti. Se però risponde di nuovo, si riprende.
@@ -2888,6 +3009,10 @@ La Multi Answer non riaccende mai la TX dopo **Ferma TX**, il **watchdog** o un 
 Per ripartire premi **Abilita TX**, oppure fai doppio clic su una stazione: vale come presenza alla radio e azzera il watchdog.
 
 Se cambi banda o frequenza (più di 10 kHz) dopo un QSO, la TX non riparte da sola col CQ sulla frequenza nuova.
+
+Se la banda la cambi dalla **manopola della radio** (la radio resta più di un secondo e mezzo su un'altra banda), la
+Multi Answer e la Caccia W&P+ si fermano da sole e le code della banda vecchia si svuotano; la barra di stato lo dice. Una
+frequenza diversa nella stessa banda non ferma niente.
 
 Se cambi **sottoprofilo** (nominativo), coda e slot si azzerano: così non rispondi col nominativo nuovo a chi chiamava quello vecchio.
 
@@ -3187,6 +3312,10 @@ Ci sono due modi di vederlo:
   **«Periodo intero»** e **«Periodo precedente»**, e in fondo la statistica della sessione;
 - **dentro la Vista MSHV** (Vista › Disposizione finestra › Vista MSHV): il display fa parte della finestra, con più
   comandi (vedi la tabella sotto). Qui la statistica non si vede.
+
+Il **secondo display MS** (quello del secondo canale SDR) ha le **impostazioni sue** (tono, contrasto, livello della riga
+bianca, velocità, inizio, larghezza, 2D/1D, D1/D2, tavolozza, riga Rx, Tempo reale, «Anche MSK144»): la prima volta
+copia quelle del primo, poi le sue scelte non cambiano più il primo (dalla 1.11.0).
 
 Sopra ogni pannello c'è il promemoria: **clic sinistro: finestra stretta**, **clic destro: finestra doppia**. Le linee
 rosse segnano le decodifiche.
@@ -4473,7 +4602,8 @@ semplice: **File › Log verboso › Apri la cartella del log verboso**.
 
 Le righe vecchie vanno nella cartella `verbose-archive`, un file per giorno (`NBMODES-verbose-AAAA-MM-GG.log`). Le scelte
 valgono **dal prossimo avvio**. Dalla 1.11.0 i file d'archivio più vecchi di **Tieni nell'archivio** si cancellano
-davvero, all'avvio e al massimo una volta al giorno; il file attuale `NBMODES-verbose.log` non si cancella mai.
+davvero, all'avvio e al massimo una volta al giorno; il file attuale `NBMODES-verbose.log` non si cancella mai. Dalla 1.11.0 i registri verbosi (file attuale e archivio
+insieme) **non superano 200 MB in tutto**.
 
 > **PC vecchi.** Lascia spento «CAT della radio in dettaglio»: scrive ogni domanda alla radio e il file cresce in fretta.
 > Accendilo solo per studiare un problema della radio, poi spegnilo.
@@ -4514,7 +4644,7 @@ Lo zip va nella cartella **Documenti › NBMODES-segnalazioni**, con data e ora 
 **Aiuto › Crea pacchetto per l'assistenza…** (a video in inglese: **«Create support package…»**; anche
 `nbmodes --support-bundle`). Prepara un .zip per IC8TEM con il registro dettagliato, le impostazioni **senza password,
 chiavi API, token e indirizzi e-mail**, le opzioni del registro e la descrizione del PC (versione, Windows, RAM, CPU,
-schermi, schede audio, radio e porte).
+schermi, schede audio, radio e porte). Dalla 1.11.0 il file si chiama sempre `NBMODES-support-AAAAMMGG-hhmmssZ.zip`.
 
 1. La finestra **«Pacchetto per l'assistenza»** elenca cosa entrerà nello zip.
 2. Con **Cambia cartella…** scegli dove salvarlo.
@@ -4542,6 +4672,54 @@ l'import di un ADIF):
 
 NBMODES non si chiude mai da solo. Se il pacchetto non si riesce a preparare, la finestra lo dice: crealo da **☰ ›
 Aiuto › Crea pacchetto per l'assistenza…** quando NBMODES funziona di nuovo.
+
+## Cosa fa NBMODES da solo quando qualcosa si ferma
+
+Dalla 1.11.0 NBMODES si accorge di molti guasti e rimedia da solo, senza finestre che bloccano. Quello che segue è
+l'elenco, con le voci dei lavori fra parentesi.
+
+### Trasmissione e audio
+
+- **Programma bloccato mentre trasmette** (voce 494). Se NBMODES resta bloccato per più di **15 secondi** mentre
+  trasmette, toglie da solo PTT e audio e spegne **Abilita TX**: la trasmissione non riparte finché non la riaccendi tu.
+- **Audio fermo** (voce 495). Se l'audio si ferma compare un avviso dopo 5 secondi e NBMODES riprova ad aprirlo.
+- **Dopo lo standby** (voce 495). Quando il PC si risveglia dallo standby NBMODES spegne **Abilita TX** e riconnette radio e
+  audio. Una correzione dell'ora del PC non è uno standby e non fa niente di tutto questo.
+- **Porta UDP già occupata** (voce 495). Se un altro programma tiene la porta UDP, compare una finestra che propone
+  porte nuove oppure ne cerca altre libere.
+- **Porta COM del CAT sparita** (voce 499). Se la porta della radio sparisce (per esempio il cavo USB staccato),
+  NBMODES chiude il CAT e ferma la TX; quando la porta torna si ricollega da solo. La TX resta spenta finché non la
+  riaccendi tu.
+- **Banda cambiata dalla manopola** (voce 499). Se la radio resta su un'altra banda, Multi Answer e Caccia W&P+ si
+  fermano.
+
+### Decoder, file e finestre
+
+- **Il decoder si chiude** (voce 496): riparte da solo.
+- **Log ADIF bloccato** (voce 496): NBMODES scrive in un file di riserva e riprova.
+- **Finestre fuori schermo** (voce 496): tornano sullo schermo.
+- **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
+  dice quale file manca, come ripristinarlo (o reinstallare) e c'è **Riprova**. Finché il file manca, una scritta rossa
+  fissa lo ricorda e cliccandola si riapre l'avviso.
+- **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
+  (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
+  nome che finisce in `.rovinato-<data>` e avvisa.
+
+### Memoria, radio e log
+
+- **Versione a 32 bit con poca memoria** (voce 497): libera memoria e avvisa una volta sola.
+- **Modo della radio sbagliato** (voce 497): NBMODES lo rimette a posto da solo.
+- **ALL.TXT** (voce 497): un file al mese.
+- **QSO doppio** (voce 497): si registra lo stesso, con un avviso.
+- **Disco quasi pieno** (voce 494): con meno di 500 MB liberi NBMODES cancella i WAV salvati più vecchi di un giorno
+  (mai quelli dell'ultimo giorno); i registri verbosi non superano 200 MB in tutto.
+
+### Prove con --test-mode
+
+Nelle prove (`--test-mode`) NBMODES **non scarica niente da internet**: né CALL3, LoTW, cty.dat, Hamlib, i campioni o il
+calendario delle DXpedition. I locatori imparati vanno in `CALL3-in-attesa.txt` e in `CALL3.TXT` alla chiusura. Un
+`CALL3.TXT` con blocchi doppi in fondo si ripulisce da solo senza perdere voci; le voci a mano, fisse e del cluster non
+cambiano più con gli spot.
 
 ## Risorse (RAM e CPU)
 

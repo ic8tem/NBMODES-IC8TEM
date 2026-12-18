@@ -147,6 +147,35 @@ MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Aya
 - **Güncelleme kontrolü en fazla günde bir kez**: NBMODES her başlatmada GitHub'a sormaz; **Şimdi denetle** her zaman hemen kontrol eder.
 - **Açılış ekranı**: **Do not show this again** (bunu bir daha gösterme) işaretlediyseniz her yeni sürümde bir kez yeniden görünür; kutu artık tıklamayı her zaman alır.
 
+## 1.11.0'ın son eklemleri
+
+- **Yetişemeyen PC'lerde** (madde 490): ilk kod çözme 4000 yerine 3000 Hz'e kadar çıkar, sonra döngüler ve duyarlılık azaltılır; PC'nin yeniden boş payı olunca program kendiliğinden 4000 Hz'e döner. **Kod çözme** bölümündeki «Yavaş PC'ler: aday listesini seyreltme» kısmına bakın.
+- **JTDX görünümü** (madde 500): **Arama** ve **Ekle** düğmelerinin altında DX'in azimutunu ve uzaklığını görürsünüz (**Az** ve **km**; MS modlarında ayrıca **HOT** ve **El**), JTDX'teki gibi. Tx1–Tx6 düğmeleri dar bir pencerede de okunur, ayrı **Durum ve kod çözme** penceresi ana pencerenin yanında açılır.
+- **Kompakt görünüm: «Beni kim alıyor»** (madde 503): Multi Answer kapalıyken kartında **Beni kim alıyor** bulunur; PSK Reporter'a göre sizi alan son istasyonlar (çağrı işareti, dB, uzaklık, kaç dakika önce). «en yeni/en uzak» sıralamayı değiştirir, ⧉ tam listeyi açar; tam liste **Pencereler › Beni alan istasyonlar (PSK Reporter)** içinde de vardır.
+- **Kırmızı/mavi vurgu yok** (madde 502): WSJT-X Improved'dan kalan kırmızı (DX çağrı işareti) ve mavi (DX lokatörü) vurgular her görünümde kaldırıldı; Ayarlar'daki iki kutu da gitti.
+- **Multi Answer** (madde 499): kuyruktan alınan ve hiç yanıt vermeyen bir istasyon 3 çağrıdan sonra bırakılır; daha önce yanıt vermiş olan «Bir slotu bırakmadan önceki deneme sayısı» ayarına uyar. Yeniden çağırırsa kuyruğa geri döner. Bant telsizin düğmesiyle değiştirilirse Multi Answer ve Av W&P+ durur.
+- **FT-847** (madde 504): **PWR ve SWR'yi oku ve göster** kutusunu işaretleyin (Ayarlar › Telsiz) ve telsizin METER tuşunu PO'ya getirin: yayında NBMODES gücü JTDX gibi gösterir (yaklaşık watt). FT-847'nin gücü CAT ile ayarlanamaz: **Güç** kaydırıcısının yerinde «Güç: telsizden» yazısı vardır.
+- **CAT portu** (madde 499): CAT COM portu kaybolursa geri geldiğinde program kendiliğinden yeniden bağlanır (TX kapalı kalır). Yanlış telsiz modunu NBMODES kendisi düzeltir (madde 497). Yalnızca dinleme kopyasında **CAT Testi** kırmızı kalır («Telsiz zaten kullanımda») (madde 491).
+- **Yardım ve ilk başlatma** (madde 491): **Yardım › Açılış ekranını yeniden göster**; yeni bir sürümün ilk başlatmasında haberleri ve **Kılavuzu aç** düğmesini içeren küçük bir pencere yalnızca bir kez görünür; ikinci MS ekranının kendi ayarları vardır; JTDX'ten aktarım telsizin açılıp kapanmasını da (RigPower) getirir; destek zip dosyasının adı `NBMODES-support-…zip`'tir.
+- **Yayın sırasında takılma** (madde 494): NBMODES yayın sırasında 15 saniyeden uzun takılı kalırsa PTT'yi ve sesi kendiliğinden bırakır ve **TX Etkinleştir**'i kapatır: siz yeniden açana kadar yayın yeniden başlamaz.
+- **Disk** (madde 494): ayrıntılı loglar toplamda 200 MB'ı geçmez; diskte 500 MB'tan az yer kalırsa NBMODES bir günden eski kaydedilmiş WAV dosyalarını siler (son güne ait olanları asla).
+- **Ses ve bekleme modu** (madde 495): ses durursa 5 sn sonra bir uyarı ve yeni bir deneme; bekleme modundan sonra program **TX Etkinleştir**'i kapatır, telsizi ve sesi yeniden bağlar (saat düzeltmesi bekleme modu sayılmaz); UDP portu zaten doluysa bir pencere yeni portlar önerir veya başkalarını arar.
+- **Kendini onarma** (madde 496): kapanan bir kod çözücü kendiliğinden yeniden başlar; kilitli bir ADIF logu: yedek dosya ve yeni deneme; ekran dışında kalan pencereler ekrana geri gelir. Antivirüs kod çözücüyü veya DLL'lerinden birini karantinaya alırsa NBMODES kapanmaz: bir uyarı hangi dosyanın eksik olduğunu ve nasıl geri getirileceğini (veya yeniden kurulacağını) söyler, **Yeniden dene** düğmesiyle; dosya yokken sabit kırmızı bir yazı hatırlatır ve ona tıklamak uyarıyı yeniden açar.
+- **Bellek, ALL.TXT, çiftler, .ini** (madde 497 ve 499): az belleği olan 32 bit sürüm biraz bellek boşaltır ve bir kez uyarır; ALL.TXT ayda bir dosyadır; çift bir QSO uyarıyla birlikte yine de loglanır; bozulmuş bir ayar .ini dosyası yedek kopyayla kendiliğinden değiştirilir.
+- **Testler (`--test-mode`)** (madde 492): NBMODES internetten hiçbir şey indirmez (CALL3, LoTW, cty.dat, Hamlib, örnekler, DXpedition takvimi). Öğrenilen lokatörler `CALL3-in-attesa.txt` dosyasına ve kapanışta CALL3.TXT'ye gider; sonunda yinelenen blokları olan bir CALL3.TXT kayıp vermeden kendiliğinden temizlenir; elle girilen, sabit ve cluster girişleri artık spotlarla değişmez.
+
+### JTAlert'i NBMODES-IC8TEM ile kullanma
+
+JTAlert NBMODES-IC8TEM'i henüz adıyla tanımaz: başlarken WSJT-X'i (`wsjtx.exe`) arar ve UDP portunu onun ayarlarından alır. Bu yüzden NBMODES'tan önce WSJT-X'i bir kez başlatın.
+
+1. WSJT-X'te Settings › Reporting içinde «UDP Server» adresini ve portunu not edin (genellikle `127.0.0.1` ve `2237`); «Accept UDP requests» açık kalsın.
+2. NBMODES'ta aynı sekmede: **aynı adres ve aynı port**, «Accept UDP requests» açık ve «Identify as WSJT-X over UDP» açık. NBMODES'u kapatın.
+3. WSJT-X'i, sonra JTAlert'i başlatın; JTAlert bağlanana kadar bekleyin.
+4. WSJT-X'i kapatın; **JTAlert çalışmaya devam etsin**.
+5. NBMODES'u açın: birkaç saniye sonra JTAlert çözümleri, uyarıları ve loglanan QSO'ları alır ve JTAlert'te bir çağrı işaretine çift tıklamak NBMODES'ta ona yanıt verir.
+
+WSJT-X ile NBMODES'u asla aynı UDP portunda veya aynı telsizle birlikte çalıştırmayın. Port ikisinde de aynı olmalıdır ve JTAlert onu yalnızca başlarken okur: değiştirirseniz her şeyi kapatıp yeniden başlatın. JTAlert'i yeniden başlatırsanız 3-5. adımları tekrarlayın. «Identify as WSJT-X over UDP» açık kalsın. `--rig-name` ile her ikisi için de aynı adı kullanın. JTAlert 2.100 ve sonrası Windows 7 veya 8'de çalışmaz.
+
 ## Teşekkür
 
 **NB2** (NR0V, LZ2HV, DL2FW) ve **ZAP** (K1JT ve WSJT Development Group) filtrelerinin fikir sahiplerine, QO-100 fikirleri için PA1HD'ye ve bu sürümü deneyen testçilere teşekkürler: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY ve diğerleri. Testçiler **Teşekkürler** bölümünde de yer alır.

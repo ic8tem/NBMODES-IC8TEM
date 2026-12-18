@@ -80,9 +80,13 @@ loggar</a></li>
 id="toc-sakrare-uppdateringar-och-sparade-filer"><span
 class="toc-section-number">2.15</span> Säkrare uppdateringar och sparade
 filer</a></li>
+<li><a href="#senaste-tillaggen-i-1.11.0"
+id="toc-senaste-tillaggen-i-1.11.0"><span
+class="toc-section-number">2.16</span> Senaste tilläggen i
+1.11.0</a></li>
 <li><a href="#tack-for-den-har-versionen"
 id="toc-tack-for-den-har-versionen"><span
-class="toc-section-number">2.16</span> Tack för den här
+class="toc-section-number">2.17</span> Tack för den här
 versionen</a></li>
 </ul></li>
 <li><a href="#nytt-i-1.5.0" id="toc-nytt-i-1.5.0"><span
@@ -675,8 +679,115 @@ nu</strong> kontrollerar alltid direkt.</li>
 this again</strong> (visa inte detta igen) visas den igen en gång med
 varje ny version; nu tar rutan alltid emot klicket.</li>
 </ul>
+<h2 id="senaste-tillaggen-i-1.11.0"><a name="senaste-tillaggen-i-1.11.0"></a><span
+class="header-section-number">2.16</span> Senaste tilläggen i
+1.11.0</h2>
+<ul>
+<li><strong>På datorer som inte hänger med</strong> (punkt 490): Den
+första avkodningen går upp till 3000 Hz i stället för 4000, sedan
+minskas antalet pass och känsligheten; när datorn har utrymme igen går
+den av sig själv tillbaka till 4000 Hz. Se avsnittet <strong>Långsamma
+datorer: färre kandidater</strong>.</li>
+<li><strong>JTDX-vy</strong> (punkt 500): Under <strong>Slå upp</strong>
+och <strong>Lägg till</strong> läser du DX-stationens azimut och avstånd
+(<strong>Az</strong> och <strong>km</strong>; i MS-sätten även
+<strong>HOT</strong> och <strong>El</strong>), som i JTDX. Knapparna
+Tx1–Tx6 går att läsa med ett smalt fönster, och det avskilda fönstret
+<strong>Status och avkodning</strong> öppnas bredvid huvudfönstret.</li>
+<li><strong>Kompakt vy: «Vem tar emot mig»</strong> (punkt 503): Med
+Multi Answer avstängt visar kortet <strong>Vem tar emot mig</strong> de
+senaste stationerna som har tagit emot dig enligt PSK Reporter (signal,
+dB, avstånd, minuter sedan); «senaste/längst bort» ändrar ordningen och
+⧉ öppnar hela listan, som också finns under <strong>Fönster › Stationer
+som tar emot mig (PSK Reporter)</strong>.</li>
+<li><strong>Inga röda och blå markeringar</strong> (punkt 502): De röda
+(DX-stationens signal) och blå (DX-stationens lokator) markeringarna som
+kom från WSJT-X Improved är borttagna i alla vyer; de två rutorna är
+borta från Inställningar.</li>
+<li><strong>Multi Answer</strong> (punkt 499): En station från kön som
+aldrig svarar lämnas efter 3 anrop; en som redan har svarat följer
+inställningen «Försök per slot innan den lämnas». Om den anropar igen
+hamnar den tillbaka i kön. Om du byter band med radions ratt stannar
+Multi Answer och Jakt W&amp;P+.</li>
+<li><strong>FT-847</strong> (punkt 504): Kryssa i <strong>Läs och visa
+PWR och SWR</strong> (Inställningar › Radio) och ställ radions
+METER-knapp på PO: Vid TX visar NBMODES effekten som JTDX (ungefärliga
+watt). Effekten på FT-847 går inte att ställa in via CAT: I stället för
+reglaget <strong>Effekt</strong> finns texten «Effekt: på radion».</li>
+<li><strong>CAT-port</strong> (punkt 499): Om COM-porten för CAT
+försvinner återansluter NBMODES av sig själv när den kommer tillbaka (TX
+förblir avstängt). Ett fel läge på radion rättas av NBMODES (punkt 497).
+<strong>Testa CAT</strong> i en kopia som bara lyssnar förblir röd
+(«Radion används redan») (punkt 491).</li>
+<li><strong>Hjälp och första start</strong> (punkt 491): <strong>Hjälp ›
+Visa startskärmen igen</strong>; vid första starten av en ny version
+visas, bara en gång, ett litet fönster med nyheterna och knappen
+<strong>Öppna handboken</strong>; den andra MS-displayen har egna
+inställningar; JTDX-importen tar också med på- och avslagning av radion
+(RigPower); support-zip-filen heter
+<code>NBMODES-support-…zip</code>.</li>
+<li><strong>Fast under sändning</strong> (punkt 494): Om NBMODES fastnar
+i mer än 15 sekunder under sändning släpper det själv PTT och ljud och
+stänger av <strong>Aktivera Tx</strong>: Sändningen startar inte igen
+förrän du slår på den på nytt.</li>
+<li><strong>Disk</strong> (punkt 494): De detaljerade loggarna
+överstiger inte 200 MB totalt; med mindre än 500 MB ledigt på disken tar
+NBMODES bort de sparade WAV-filer som är äldre än en dag (aldrig de från
+den senaste dagen).</li>
+<li><strong>Ljud och viloläge</strong> (punkt 495): Om ljudet står still
+kommer en varning efter 5 sekunder och ett nytt försök; efter viloläge
+stänger NBMODES av <strong>Aktivera Tx</strong> och återansluter radio
+och ljud (en klockrättning är inte viloläge); om UDP-porten redan är
+upptagen erbjuder ett fönster nya portar eller letar efter andra.</li>
+<li><strong>Självreparation</strong> (punkt 496): En avkodare som stängs
+startar om av sig själv; en låst ADIF-logg: reservfil och nytt försök;
+fönster utanför skärmen kommer tillbaka till skärmen. Om
+antivirusprogrammet sätter avkodaren eller någon av dess DLL:er i
+karantän stängs inte NBMODES: En varning säger vilken fil som saknas och
+hur du återställer den (eller installerar om), med knappen
+<strong>Försök igen</strong>; så länge den saknas påminner en fast röd
+text om det, och ett klick på den öppnar varningen igen.</li>
+<li><strong>Minne, ALL.TXT, dubbletter, .ini</strong> (punkt 497 och
+499): 32-bitarsversionen med lite minne frigör en del och varnar en
+gång; ALL.TXT är en fil per månad; ett dubbelt QSO loggas ändå med en
+varning; en skadad .ini med inställningar ersätts av sig själv med
+säkerhetskopian.</li>
+<li><strong>Tester (<code>--test-mode</code>)</strong> (punkt 492):
+NBMODES laddar inte ner något från internet (CALL3, LoTW, cty.dat,
+Hamlib, exempel, DXpedition-kalender). Inlärda lokatorer hamnar i
+<code>CALL3-in-attesa.txt</code> och i CALL3.TXT vid stängning; en
+CALL3.TXT med dubbla block på slutet städar upp sig själv utan att
+förlora poster; manuella, fasta och klusterposter ändras inte längre med
+spotarna.</li>
+</ul>
+<h3 id="sa-anvander-du-jtalert-med-nbmodes-ic8tem"><a name="sa-anvander-du-jtalert-med-nbmodes-ic8tem"></a><span
+class="header-section-number">2.16.1</span> Så använder du JTAlert med
+NBMODES-IC8TEM</h3>
+<p>JTAlert känner ännu inte till NBMODES-IC8TEM vid namn: Vid start
+letar det efter WSJT-X (<code>wsjtx.exe</code>) och tar UDP-porten från
+dess inställningar. Starta därför WSJT-X en gång, före NBMODES.</p>
+<ol style="list-style-type: decimal">
+<li>Notera i WSJT-X under Inställningar › Reporting adressen och porten
+för «UDP Server» (oftast <code>127.0.0.1</code> och <code>2237</code>);
+låt «Accept UDP requests» vara på.</li>
+<li>Skriv i NBMODES, på samma flik, <strong>samma adress och samma
+port</strong>, med «Accept UDP requests» och «Identify as WSJT-X over
+UDP» på. Stäng NBMODES.</li>
+<li>Starta WSJT-X och sedan JTAlert; vänta tills det har kopplat upp
+sig.</li>
+<li>Stäng WSJT-X; <strong>låt JTAlert vara igång</strong>.</li>
+<li>Öppna NBMODES: Efter några sekunder får JTAlert avkodningar, larm
+och loggade QSO, och ett dubbelklick på en signal i JTAlert besvarar den
+i NBMODES.</li>
+</ol>
+<p>Kör aldrig WSJT-X och NBMODES samtidigt på samma UDP-port eller samma
+radio. Porten måste vara densamma i båda, och JTAlert läser den bara vid
+start: Om du ändrar den, stäng allt och starta om. Om du startar om
+JTAlert, upprepa steg 3–5. Låt «Identify as WSJT-X over UDP» vara på.
+Med <code>--rig-name</code> använder du samma namn för båda. JTAlert
+2.100 och senare går inte på Windows 7 eller 8.</p>
 <h2 id="tack-for-den-har-versionen"><a name="tack-for-den-har-versionen"></a><span
-class="header-section-number">2.16</span> Tack för den här
+class="header-section-number">2.17</span> Tack för den här
 versionen</h2>
 <p>Tack till upphovsmännen till idéerna bakom filtren
 <strong>NB2</strong> (NR0V, LZ2HV, DL2FW) och <strong>ZAP</strong> (K1JT

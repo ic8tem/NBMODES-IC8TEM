@@ -147,6 +147,35 @@ Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65, nalaze se na k
 - **Provjera ažuriranja najviše jednom dnevno**: NBMODES ne pita GitHub pri svakom pokretanju; **Provjeri sada** uvijek odmah provjerava.
 - **Početni zaslon**: ako ste označili **Do not show this again** (ne prikazuj ponovno), on se ponovno pojavi jednom sa svakom novom inačicom; sada okvir uvijek prihvaća klik.
 
+## Zadnje dopune u 1.11.0
+
+- **Na računalima koja ne stižu** (stavka 490): prvo dekodiranje ide do 3000 Hz umjesto do 4000, zatim se smanjuju ciklusi i osjetljivost; kad računalo opet ima mjesta, samo se vraća na 4000 Hz. Pogledajte odjeljak **Spora računala** u poglavlju **Dekodiranje**.
+- **JTDX prikaz** (stavka 500): uz **Potraži** i **Dodaj** čitate azimut i udaljenost DX-a (**Az** i **km**; u MS vrstama rada i **HOT** i **El**), kao u JTDX-u. Tipke Tx1–Tx6 mogu se čitati i s uskim prozorom, a odvojeni prozor **Stanje i dekodiranje** otvara se uz glavni.
+- **Kompaktni prikaz: «Tko me prima»** (stavka 503): s isključenim Multi Answerom njegova kartica pokazuje **Tko me prima**, zadnje postaje koje su vas primile prema PSK Reporteru (pozivni znak, dB, udaljenost, prije koliko minuta); «recent/far» (nedavno/daleko) mijenja redoslijed, a ⧉ otvara cijeli popis, koji je i u **Prozori › Postaje koje me primaju (PSK Reporter)**.
+- **Bez crvenih i plavih isticanja** (stavka 502): crvena (pozivni znak DX-a) i plava (lokator DX-a) isticanja naslijeđena iz WSJT-X Improved uklonjena su u svim prikazima; dva okvira nestala su iz Postavki.
+- **Multi Answer** (stavka 499): postaja uzeta iz reda koja nikad ne odgovori napušta se nakon 3 poziva; ona koja je već odgovorila slijedi «Pokušaja po slotu prije napuštanja». Ako ponovno zove, vraća se u red. Ako opseg promijenite okretnim gumbom na uređaju, Multi Answer i Lov W&P+ se zaustavljaju.
+- **FT-847** (stavka 504): označite **Očitaj i prikaži PWR i SWR** (Postavke › Radio) i na uređaju postavite tipku METER na PO: u TX-u NBMODES prikazuje snagu kao JTDX (okvirni vati). Snaga FT-847 ne može se podesiti preko CAT-a: umjesto klizača **Snaga** stoji tekst «Snaga: na radiju».
+- **CAT priključak** (stavka 499): ako COM priključak za CAT nestane, ponovno se spaja sam kad se vrati (TX ostaje isključen). Pogrešnu vrstu rada na uređaju NBMODES sam ispravlja (stavka 497). **Isprobaj CAT** u kopiji samo za slušanje ostaje crven («Radio je već u upotrebi») (stavka 491).
+- **Pomoć i prvo pokretanje** (stavka 491): **Pomoć › Ponovno prikaži početni zaslon**; pri prvom pokretanju nove inačice pojavi se mali prozor s novostima i **Otvori priručnik**, samo jednom; drugi MS prikaz ima vlastite postavke; JTDX uvoz donosi i uključivanje/isključivanje uređaja (RigPower); zip za podršku zove se `NBMODES-support-…zip`.
+- **Zaglavljen tijekom odašiljanja** (stavka 494): ako NBMODES ostane zaglavljen dulje od 15 sekundi dok odašilje, sam otpušta PTT i zvuk i isključuje Omogući TX: odašiljanje se ne pokreće ponovno dok ga opet ne uključite.
+- **Disk** (stavka 494): detaljni dnevnici ukupno ne prelaze 200 MB; s manje od 500 MB slobodnog mjesta na disku NBMODES briše spremljene WAV datoteke starije od jednog dana (nikad one iz zadnjeg dana).
+- **Zvuk i stanje mirovanja** (stavka 495): zaustavljen zvuk: upozorenje nakon 5 s i novi pokušaj; nakon stanja mirovanja isključuje Omogući TX i ponovno spaja uređaj i zvuk (ispravak sata nije stanje mirovanja); UDP priključak već zauzet: prozor nudi nove priključke ili traži druge.
+- **Samopopravak** (stavka 496): dekoder koji se zatvori sam se ponovno pokreće; zaključani ADIF dnevnik: pričuvna datoteka i novi pokušaj; prozori izvan zaslona vraćaju se na zaslon. Ako antivirus stavi dekoder ili neku njegovu DLL datoteku u karantenu, NBMODES se ne zatvara: upozorenje kaže koja datoteka nedostaje i kako je vratiti (ili ponovno instalirati), uz **Pokušaj ponovno**; dok datoteka nedostaje, stalni crveni tekst podsjeća na to, a klik na njega ponovno otvara upozorenje.
+- **Memorija, ALL.TXT, duplikati, .ini** (stavke 497 i 499): 32-bitna inačica s malo memorije oslobađa dio memorije i jednom upozorava; ALL.TXT je jedna datoteka po mjesecu; dvostruki QSO ipak se upisuje, uz upozorenje; oštećeni .ini s postavkama sam se zamjenjuje sigurnosnom kopijom.
+- **Ispitivanja (`--test-mode`)** (stavka 492): NBMODES ne preuzima ništa s interneta (CALL3, LoTW, cty.dat, Hamlib, uzorke, kalendar DXpedicija). Naučeni lokatori idu u `CALL3-in-attesa.txt` i pri zatvaranju u CALL3.TXT; CALL3.TXT s dvostrukim blokovima na kraju sam se očisti bez gubitka unosa; ručni, fiksni i cluster unosi više se ne mijenjaju sa spotovima.
+
+### Korištenje JTAlerta s NBMODES-IC8TEM
+
+JTAlert još ne poznaje NBMODES-IC8TEM po imenu: pri pokretanju traži WSJT-X (`wsjtx.exe`) i iz njegovih postavki uzima UDP priključak. Zato jednom pokrenite WSJT-X, prije NBMODES-a.
+
+1. U WSJT-X-u, Postavke › Izvještavanje, zapišite adresu i priključak «UDP Server» (obično `127.0.0.1` i `2237`); ostavite uključeno «Accept UDP requests» (prihvati UDP zahtjeve).
+2. U NBMODES-u, ista kartica: **ista adresa i isti priključak**, «Prihvatite UDP zahtjeve» uključeno i «Predstavi se kao WSJT-X preko UDP-a» uključeno. Zatvorite NBMODES.
+3. Pokrenite WSJT-X, zatim JTAlert; pričekajte da se spoji.
+4. Zatvorite WSJT-X; **JTAlert ostavite da radi**.
+5. Otvorite NBMODES: nakon nekoliko sekundi JTAlert prima dekodiranja, upozorenja i upisane QSO-e, a dvostruki klik na pozivni znak u JTAlertu odgovara mu u NBMODES-u.
+
+Nikad ne pokrećite WSJT-X i NBMODES zajedno na istom UDP priključku ili istom uređaju. Priključak mora biti isti u oba programa, a JTAlert ga čita samo pri pokretanju: ako ga promijenite, zatvorite sve i pokrenite iznova. Ako ponovno pokrenete JTAlert, ponovite korake 3-5. «Predstavi se kao WSJT-X preko UDP-a» neka ostane uključeno. S `--rig-name` upotrijebite isto ime u oba programa. JTAlert 2.100 i noviji ne rade na Windowsima 7 i 8.
+
 ## Zahvale za ovu inačicu
 
 Hvala autorima ideja za filtre **NB2** (NR0V, LZ2HV, DL2FW) i **ZAP** (K1JT i WSJT Development Group), PA1HD-u za ideje za QO-100 te testerima koji su isprobali ovu inačicu: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY i ostalima. Testeri su navedeni i u poglavlju **Zahvale**.

@@ -80,8 +80,12 @@ Protokolle</a></li>
 id="toc-sicherere-updates-und-gespeicherte-dateien"><span
 class="toc-section-number">2.15</span> Sicherere Updates und
 gespeicherte Dateien</a></li>
+<li><a href="#letzte-erganzungen-der-1.11.0"
+id="toc-letzte-erganzungen-der-1.11.0"><span
+class="toc-section-number">2.16</span> Letzte Ergänzungen der
+1.11.0</a></li>
 <li><a href="#dank" id="toc-dank"><span
-class="toc-section-number">2.16</span> Dank</a></li>
+class="toc-section-number">2.17</span> Dank</a></li>
 </ul></li>
 <li><a href="#neu-in-1.5.0" id="toc-neu-in-1.5.0"><span
 class="toc-section-number">3</span> Neu in 1.5.0</a></li>
@@ -702,7 +706,124 @@ again</strong> (Nicht mehr anzeigen) angehakt, erscheint er mit jeder
 neuen Version noch einmal; jetzt nimmt das Kästchen den Klick immer
 an.</li>
 </ul>
-<h2 id="dank"><a name="dank"></a><span class="header-section-number">2.16</span> Dank</h2>
+<h2 id="letzte-erganzungen-der-1.11.0"><a name="letzte-erganzungen-der-1.11.0"></a><span
+class="header-section-number">2.16</span> Letzte Ergänzungen der
+1.11.0</h2>
+<ul>
+<li><strong>Auf PCs, die nicht mithalten</strong> (Eintrag 490): Die
+erste Dekodierung geht bis 3000 Hz statt bis 4000, danach werden
+Durchläufe und Empfindlichkeit verringert; sobald der PC wieder Luft
+hat, geht sie von selbst auf 4000 Hz zurück. Siehe den Abschnitt
+<strong>Langsame PCs: Ausdünnen der Kandidaten</strong>.</li>
+<li><strong>JTDX-Ansicht</strong> (Eintrag 500): Unter
+<strong>Nachschlagen</strong> und <strong>Hinzufügen</strong> liest du
+Azimut und Entfernung des DX (<strong>Az</strong> und
+<strong>km</strong>; in den MS-Modi auch <strong>HOT</strong> und
+<strong>El</strong>), wie in JTDX. Die Tasten Tx1–Tx6 lassen sich auch
+mit einem schmalen Fenster lesen, und das abgetrennte Fenster
+<strong>Status and decoding</strong> (Status und Dekodierung) öffnet
+sich neben dem Hauptfenster.</li>
+<li><strong>Kompaktansicht: «Wer empfängt mich»</strong> (Eintrag 503):
+Bei ausgeschaltetem Multi Answer zeigt die Karte <strong>Wer empfängt
+mich</strong>, die letzten Stationen, die dich laut PSK Reporter
+empfangen haben (Rufzeichen, dB, Entfernung, vor wie vielen Minuten);
+«neueste/weiteste» ändert die Reihenfolge, und ⧉ öffnet die vollständige
+Liste, die es auch unter <strong>Fenster › Stationen, die mich empfangen
+(PSK Reporter)</strong> gibt.</li>
+<li><strong>Keine roten und blauen Hervorhebungen mehr</strong> (Eintrag
+502): Die roten (Rufzeichen des DX) und blauen (Locator des DX)
+Hervorhebungen, die von WSJT-X Improved stammten, sind in jeder Ansicht
+entfernt; die beiden Kästchen sind aus den Einstellungen
+verschwunden.</li>
+<li><strong>Multi Answer</strong> (Eintrag 499): Eine Station aus der
+Warteschlange, die nie antwortet, wird nach 3 Rufen verlassen; eine, die
+schon geantwortet hat, folgt der Einstellung «Versuche pro Slot, bevor
+er verlassen wird». Ruft sie wieder, kommt sie zurück in die
+Warteschlange. Wechselst du das Band am Knopf des Funkgeräts, halten
+Multi Answer und Jagd W&amp;P+ an.</li>
+<li><strong>FT-847</strong> (Eintrag 504): Hake <strong>PWR und SWR
+lesen und anzeigen</strong> an (Einstellungen › Funkgerät) und stelle
+die METER-Taste des Funkgeräts auf PO: Im TX zeigt NBMODES die Leistung
+wie JTDX (Watt als Richtwert). Die Leistung des FT-847 lässt sich nicht
+über CAT einstellen: Statt des Schiebereglers <strong>Leistung</strong>
+steht dort der Text «Leistung: am Gerät».</li>
+<li><strong>CAT-Port</strong> (Eintrag 499): Verschwindet der COM-Port
+für CAT, verbindet sich NBMODES von selbst neu, sobald er zurückkommt
+(TX bleibt aus). Ein falscher Modus des Funkgeräts wird von NBMODES
+korrigiert (Eintrag 497). <strong>CAT testen</strong> in einer Kopie nur
+zum Hören bleibt rot («Funkgerät bereits belegt») (Eintrag 491).</li>
+<li><strong>Hilfe und erster Start</strong> (Eintrag 491): <strong>Hilfe
+› Startbildschirm wieder anzeigen</strong>; beim ersten Start einer
+neuen Version erscheint, nur einmal, ein kleines Fenster mit den
+Neuigkeiten und der Taste <strong>Handbuch öffnen</strong>; die zweite
+MS-Anzeige hat eigene Einstellungen; der JTDX-Import übernimmt auch das
+Ein- und Ausschalten des Funkgeräts (RigPower); die Support-Zip-Datei
+heißt <code>NBMODES-support-…zip</code>.</li>
+<li><strong>Beim Senden hängen geblieben</strong> (Eintrag 494): Bleibt
+NBMODES beim Senden länger als 15 Sekunden hängen, gibt es PTT und Audio
+von selbst frei und schaltet <strong>Tx aktivieren</strong> aus: Das
+Senden beginnt erst wieder, wenn du es wieder einschaltest.</li>
+<li><strong>Festplatte</strong> (Eintrag 494): Die ausführlichen
+Protokolle überschreiten zusammen nicht 200 MB; bei weniger als 500 MB
+freiem Platz auf der Festplatte löscht NBMODES die gespeicherten
+WAV-Dateien, die älter als einen Tag sind (nie die des letzten
+Tages).</li>
+<li><strong>Audio und Standby</strong> (Eintrag 495): Bleibt das Audio
+stehen, kommt nach 5 Sekunden eine Warnung und ein neuer Versuch; nach
+dem Standby schaltet NBMODES <strong>Tx aktivieren</strong> aus und
+verbindet Funkgerät und Audio neu (eine Korrektur der Uhr ist kein
+Standby); ist der UDP-Port schon belegt, bietet ein Fenster neue Ports
+an oder sucht andere.</li>
+<li><strong>Selbstreparatur</strong> (Eintrag 496): Ein Decoder, der
+sich schließt, startet von selbst neu; ein gesperrtes ADIF-Log:
+Ersatzdatei und neuer Versuch; Fenster außerhalb des Bildschirms kommen
+auf den Bildschirm zurück. Stellt das Antivirenprogramm den Decoder oder
+eine seiner DLLs unter Quarantäne, schließt sich NBMODES nicht: Eine
+Warnung sagt, welche Datei fehlt und wie du sie wiederherstellst (oder
+neu installierst), mit der Taste <strong>Erneut versuchen</strong>;
+solange sie fehlt, erinnert ein fester roter Text daran, und ein Klick
+darauf öffnet die Warnung wieder.</li>
+<li><strong>Speicher, ALL.TXT, Duplikate, .ini</strong> (Einträge 497
+und 499): Die 32-Bit-Version mit wenig Speicher gibt etwas frei und
+warnt einmal; ALL.TXT ist eine Datei pro Monat; ein doppeltes QSO wird
+trotzdem geloggt, mit einer Warnung; eine beschädigte .ini mit den
+Einstellungen wird von selbst durch die Sicherungskopie ersetzt.</li>
+<li><strong>Tests (<code>--test-mode</code>)</strong> (Eintrag 492):
+NBMODES lädt nichts aus dem Internet (CALL3, LoTW, cty.dat, Hamlib,
+Beispiele, DXpedition-Kalender). Gelernte Locatoren gehen in
+<code>CALL3-in-attesa.txt</code> und beim Schließen in CALL3.TXT; eine
+CALL3.TXT mit doppelten Blöcken am Ende räumt sich selbst auf, ohne
+Einträge zu verlieren; manuelle, feste und Cluster-Einträge ändern sich
+nicht mehr mit den Spots.</li>
+</ul>
+<h3 id="jtalert-mit-nbmodes-ic8tem-benutzen"><a name="jtalert-mit-nbmodes-ic8tem-benutzen"></a><span
+class="header-section-number">2.16.1</span> JTAlert mit NBMODES-IC8TEM
+benutzen</h3>
+<p>JTAlert kennt NBMODES-IC8TEM noch nicht beim Namen: Beim Start sucht
+es WSJT-X (<code>wsjtx.exe</code>) und übernimmt den UDP-Port aus dessen
+Einstellungen. Starte also WSJT-X einmal, vor NBMODES.</p>
+<ol style="list-style-type: decimal">
+<li>Notiere in WSJT-X unter Einstellungen › Berichte (Reporting) die
+Adresse und den Port des «UDP Server» (meist <code>127.0.0.1</code> und
+<code>2237</code>); lass «Accept UDP requests» eingeschaltet.</li>
+<li>Trage in NBMODES, im selben Reiter, <strong>dieselbe Adresse und
+denselben Port</strong> ein, mit «Accept UDP requests» und «Identify as
+WSJT-X over UDP» eingeschaltet. Schließe NBMODES.</li>
+<li>Starte WSJT-X und dann JTAlert; warte, bis es sich verbunden
+hat.</li>
+<li>Schließe WSJT-X; <strong>lass JTAlert laufen</strong>.</li>
+<li>Öffne NBMODES: Nach wenigen Sekunden erhält JTAlert Dekodierungen,
+Alarme und geloggte QSOs, und ein Doppelklick auf ein Rufzeichen in
+JTAlert beantwortet es in NBMODES.</li>
+</ol>
+<p>Lass WSJT-X und NBMODES nie zusammen auf demselben UDP-Port oder
+demselben Funkgerät laufen. Der Port muss in beiden gleich sein, und
+JTAlert liest ihn nur beim Start: Änderst du ihn, schließe alles und
+starte neu. Startest du JTAlert neu, wiederhole die Schritte 3–5. Lass
+«Identify as WSJT-X over UDP» eingeschaltet. Mit <code>--rig-name</code>
+benutze für beide denselben Namen. JTAlert 2.100 und neuer läuft nicht
+unter Windows 7 oder 8.</p>
+<h2 id="dank"><a name="dank"></a><span class="header-section-number">2.17</span> Dank</h2>
 <p>Dank an die Urheber der Ideen für die Filter <strong>NB2</strong>
 (NR0V, LZ2HV, DL2FW) und <strong>ZAP</strong> (K1JT und die WSJT
 Development Group), an PA1HD für die QO-100-Ideen und an die Tester

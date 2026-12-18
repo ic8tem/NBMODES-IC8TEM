@@ -80,8 +80,12 @@ class="toc-section-number">2.14</span> Aizvēršana, sastingšana un
 id="toc-drosaki-atjauninajumi-un-saglabatie-faili"><span
 class="toc-section-number">2.15</span> Drošāki atjauninājumi un
 saglabātie faili</a></li>
+<li><a href="#pedejie-papildinajumi-versija-1.11.0"
+id="toc-pedejie-papildinajumi-versija-1.11.0"><span
+class="toc-section-number">2.16</span> Pēdējie papildinājumi versijā
+1.11.0</a></li>
 <li><a href="#paldies" id="toc-paldies"><span
-class="toc-section-number">2.16</span> Paldies</a></li>
+class="toc-section-number">2.17</span> Paldies</a></li>
 </ul></li>
 <li><a href="#kas-jauns-versija-1.5.0"
 id="toc-kas-jauns-versija-1.5.0"><span
@@ -675,7 +679,114 @@ vienmēr pārbauda uzreiz.</li>
 again</strong> (vairs nerādīt), tas parādās vēlreiz vienu reizi ar katru
 jaunu versiju; lodziņš tagad vienmēr pieņem klikšķi.</li>
 </ul>
-<h2 id="paldies"><a name="paldies"></a><span class="header-section-number">2.16</span>
+<h2 id="pedejie-papildinajumi-versija-1.11.0"><a name="pedejie-papildinajumi-versija-1.11.0"></a><span
+class="header-section-number">2.16</span> Pēdējie papildinājumi versijā
+1.11.0</h2>
+<ul>
+<li><strong>Datoros, kas netiek galā</strong> (490. punkts): pirmā
+dekodēšana iet līdz 3000 Hz, nevis 4000, pēc tam tiek samazināti cikli
+un jutība; kad datoram atkal ir rezerve, tā pati atgriežas pie 4000 Hz.
+Skat. nodaļas <strong>Dekodēšana</strong> sadaļu «Lēni datori».</li>
+<li><strong>JTDX skats</strong> (500. punkts): pie pogām
+<strong>Meklēt</strong> un <strong>Pievienot</strong> tu vari nolasīt DX
+azimutu un attālumu (<strong>Az</strong> un <strong>km</strong>; MS
+režīmos arī <strong>HOT</strong> un <strong>El</strong>), kā JTDX. Pogas
+Tx1–Tx6 var nolasīt arī ar šauru logu, un atsevišķais logs
+<strong>Statuss un dekodēšana</strong> atveras blakus galvenajam.</li>
+<li><strong>Kompaktais skats: «Kas mani uztver»</strong> (503. punkts):
+ar izslēgtu Multi Answer tā kartīte rāda <strong>Kas mani
+uztver</strong>, pēdējās stacijas, kas tevi uztvēra pēc PSK Reporter
+(izsaukuma signāls, dB, attālums, pirms cik minūtēm); «recent/far»
+(nesenās/tālākās) maina secību, bet ⧉ atver pilnu sarakstu, kas ir arī
+izvēlnē <strong>Logi › Stacijas, kas mani uztver (PSK
+Reporter)</strong>.</li>
+<li><strong>Nav sarkanā un zilā izcēluma</strong> (502. punkts):
+sarkanais (DX izsaukuma signāls) un zilais (DX lokators) izcēlums, kas
+mantots no WSJT-X Improved, ir noņemts visos skatos; abi lodziņi no
+Iestatījumiem ir pazuduši.</li>
+<li><strong>Multi Answer</strong> (499. punkts): no rindas paņemta
+stacija, kas nekad neatbild, tiek atstāta pēc 3 izsaukumiem; tā, kas jau
+ir atbildējusi, seko iestatījumam «Mēģinājumi slotā pirms tā
+atstāšanas». Ja tā sauc atkal, tā atgriežas rindā. Ja joslu nomaina ar
+iekārtas pogu, Multi Answer un Medības W&amp;P+ apstājas.</li>
+<li><strong>FT-847</strong> (504. punkts): atzīmē <strong>Nolasīt un
+rādīt PWR un SWR</strong> (Iestatījumi › Iekārta) un iestatī iekārtas
+METER taustiņu uz PO: raidīšanā NBMODES rāda jaudu kā JTDX (orientējoši
+vati). FT-847 jaudu nevar iestatīt caur CAT: <strong>Jauda</strong>
+slīdņa vietā ir teksts «Jauda: radio».</li>
+<li><strong>CAT ports</strong> (499. punkts): ja CAT COM ports pazūd,
+programma pati savienojas no jauna, kad tas atgriežas (TX paliek
+izslēgts). Nepareizu iekārtas režīmu NBMODES izlabo pats (497. punkts).
+<strong>Pārbaudīt CAT</strong> kopijā, kas tikai klausās, paliek sarkans
+(«Radio jau tiek izmantots») (491. punkts).</li>
+<li><strong>Palīdzība un pirmā palaišana</strong> (491. punkts):
+<strong>Palīdzība › Rādīt sākuma ekrānu vēlreiz</strong>; jaunas
+versijas pirmajā palaišanā parādās neliels logs ar jaunumiem un
+<strong>Atvērt rokasgrāmatu</strong>, tikai vienu reizi; otrajam MS
+displejam ir savi iestatījumi; JTDX imports atnes arī iekārtas
+ieslēgšanu un izslēgšanu (RigPower); atbalsta zip failam ir nosaukums
+<code>NBMODES-support-…zip</code>.</li>
+<li><strong>Iestrēgšana raidīšanas laikā</strong> (494. punkts): ja
+NBMODES raidīšanas laikā iestrēgst ilgāk par 15 sekundēm, tas pats
+atlaiž PTT un audio un izslēdz Iespējot Tx: raidīšana neatsākas, kamēr
+tu to atkal neieslēdz.</li>
+<li><strong>Disks</strong> (494. punkts): detalizētie žurnāli kopā
+nepārsniedz 200 MB; ja diskā ir mazāk par 500 MB brīvas vietas, NBMODES
+izdzēš saglabātos WAV failus, kas vecāki par vienu dienu (nekad pēdējās
+dienas failus).</li>
+<li><strong>Audio un gaidstāve</strong> (495. punkts): apstājies audio:
+brīdinājums pēc 5 s un jauns mēģinājums; pēc gaidstāves izslēdz Iespējot
+Tx un no jauna savieno iekārtu un audio (pulksteņa labojums nav
+gaidstāve); UDP ports jau aizņemts: logs piedāvā jaunus portus vai meklē
+citus.</li>
+<li><strong>Pašlabošanās</strong> (496. punkts): dekoderis, kas
+aizveras, pats startē no jauna; bloķēts ADIF žurnāls: rezerves fails un
+jauns mēģinājums; logi ārpus ekrāna atgriežas ekrānā. Ja antivīruss
+ievieto karantīnā dekoderi vai kādu no tā DLL, NBMODES neaizveras:
+brīdinājums pasaka, kāds fails trūkst un kā to atjaunot (vai
+pārinstalēt), ar <strong>Mēģināt vēlreiz</strong>; kamēr fails trūkst,
+to atgādina nemainīgs sarkans teksts, un klikšķis uz tā atkal atver
+brīdinājumu.</li>
+<li><strong>Atmiņa, ALL.TXT, dublikāti, .ini</strong> (497. un 499.
+punkts): 32 bitu versija ar maz atmiņas atbrīvo daļu un brīdina
+vienreiz; ALL.TXT ir viens fails mēnesī; dublikāta QSO tomēr tiek
+ierakstīts, ar brīdinājumu; bojāts iestatījumu .ini tiek pats nomainīts
+ar rezerves kopiju.</li>
+<li><strong>Testi (<code>--test-mode</code>)</strong> (492. punkts):
+NBMODES neko nelejupielādē no interneta (CALL3, LoTW, cty.dat, Hamlib,
+paraugi, DX ekspedīciju kalendārs). Iemācītie lokatori iet uz
+<code>CALL3-in-attesa.txt</code> un aizverot uz CALL3.TXT; CALL3.TXT ar
+dubultiem blokiem beigās pats sevi iztīra, nezaudējot ierakstus;
+manuālie, fiksētie un cluster ieraksti vairs nemainās līdz ar
+spotiem.</li>
+</ul>
+<h3 id="jtalert-lietosana-ar-nbmodes-ic8tem"><a name="jtalert-lietosana-ar-nbmodes-ic8tem"></a><span
+class="header-section-number">2.16.1</span> JTAlert lietošana ar
+NBMODES-IC8TEM</h3>
+<p>JTAlert vēl nepazīst NBMODES-IC8TEM pēc nosaukuma: startējot tas
+meklē WSJT-X (<code>wsjtx.exe</code>) un UDP portu ņem no tā
+iestatījumiem. Tāpēc vienreiz palaid WSJT-X pirms NBMODES.</p>
+<ol style="list-style-type: decimal">
+<li>WSJT-X programmā, Settings › Reporting, pieraksti «UDP Server»
+adresi un portu (parasti <code>127.0.0.1</code> un <code>2237</code>);
+atstāj «Accept UDP requests» ieslēgtu.</li>
+<li>NBMODES tajā pašā cilnē (Iestatījumi › Ziņošana): <strong>tā pati
+adrese un tas pats ports</strong>, «Pieņemt UDP pieprasījumus» ieslēgts
+un «Identificēties kā WSJT-X caur UDP» ieslēgts. Aizver NBMODES.</li>
+<li>Palaid WSJT-X, tad JTAlert; pagaidi, kamēr tas pieslēdzas.</li>
+<li>Aizver WSJT-X; <strong>JTAlert atstāj darbojamies</strong>.</li>
+<li>Atver NBMODES: pēc dažām sekundēm JTAlert saņem dekodēšanas,
+brīdinājumus un ierakstītos QSO, un dubultklikšķis uz izsaukuma signāla
+JTAlert logā atbild tam NBMODES.</li>
+</ol>
+<p>Nekad nedarbini WSJT-X un NBMODES vienlaikus ar vienu un to pašu UDP
+portu vai vienu un to pašu iekārtu. Portam jābūt vienādam abās
+programmās, un JTAlert to nolasa tikai startējot: ja to maini, aizver
+visu un sāc no jauna. Ja pārstartē JTAlert, atkārto 3.–5. soli. Atstāj
+«Identificēties kā WSJT-X caur UDP» ieslēgtu. Ar <code>--rig-name</code>
+abiem lieto vienu un to pašu nosaukumu. JTAlert 2.100 un jaunāki
+nedarbojas operētājsistēmās Windows 7 un 8.</p>
+<h2 id="paldies"><a name="paldies"></a><span class="header-section-number">2.17</span>
 Paldies</h2>
 <p>Paldies <strong>NB2</strong> filtru (NR0V, LZ2HV, DL2FW) un
 <strong>ZAP</strong> (K1JT un WSJT Development Group) ideju autoriem,
