@@ -2,6 +2,7 @@
 #include "NbmUpdater.hpp"
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
+#include "NbmTestNoNet.hpp"   // voce 492: niente download in prova
 #include "Logger.hpp"
 #include "nbm_variant.h"   // voce 29: NBM_SVILUPPO
 
@@ -616,7 +617,14 @@ namespace nbm
     // IC8TEM-Claude (9/12, voce 29 provata): solo con --test-mode, NBM_UPDATE_RELEASES_FILE indica un file JSON
     // come la risposta di GitHub (/releases): niente rete, niente scaricamento, si mostra solo la scelta
     auto const fakeList = qEnvironmentVariable ("NBM_UPDATE_RELEASES_FILE");
-    if (QStandardPaths::isTestModeEnabled () && !fakeList.isEmpty ())
+    auto const net = testnet::programUpdate (QStandardPaths::isTestModeEnabled (), !fakeList.isEmpty ());
+    // IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in prova»): in --test-mode niente rete
+    if (net == testnet::Net::Blocked)
+      {
+        LOG_INFO ("AGGIORNAMENTO: --test-mode, nessun controllo su GitHub e nessuno scaricamento (prove senza internet)");
+        return;
+      }
+    if (net == testnet::Net::FakeList)
       {
         if (busy_) return;
         QFile f {fakeList};
