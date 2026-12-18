@@ -1,5 +1,9 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.12.0 (deciso da IC8TEM il 18/12)
+
+- **506**: cluster DX che «tace». IC8TEM: «ok segna come commit per 1.12». Caso reale: zip dell'assistenza di IW2DNI del 18/12 20:42 UTC, dalle 19:13 UTC il server DM4X (dm4x.ddns.net:8500) accetta il collegamento, non manda nulla (nessun invito «login:», nessuno spot) e lo chiude dopo 135 s esatti; NBMODES riprova dopo 60 s e si ricomincia (26 chiusure in un'ora e mezza, pallino rosso nella riga Rete del riquadro Stato anche a collegamento già tornato). Provato dal PC di sviluppo: 135,0 s e 0 byte sia senza nominativo sia con N0CALL. Da fare in `widgets/NbmCluster.cpp` (`ClusterClient`): se un server chiude più volte di fila senza aver mandato neanche un byte (o senza l'invito entro N s), passare da solo al server di riserva (se c'è) e scriverlo nella riga Rete con un testo chiaro («il server non risponde: uso la riserva X»); senza riserva, allungare l'attesa fra i tentativi invece di 60 s fissi. La riga rossa deve tornare verde quando il collegamento riparte. Prova in `tests/unit/` con un server finto che accetta e tace. DA FARE.
+
 ## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
 
 1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.
