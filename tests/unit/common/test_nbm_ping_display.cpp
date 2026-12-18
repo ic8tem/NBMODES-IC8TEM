@@ -7,6 +7,8 @@
 #include <QAbstractButton>
 #include <QApplication>
 #include <QBackingStore>
+#include <QComboBox>
+#include <QSlider>
 #include <QLabel>
 #include <QLayout>
 #include <QPushButton>
@@ -186,6 +188,58 @@ private Q_SLOTS:
     QCoreApplication::setApplicationName ("test_nbm_ping_display");
     QSettings::setDefaultFormat (QSettings::IniFormat);
     QSettings::setPath (QSettings::IniFormat, QSettings::UserScope, dir_.path ());
+  }
+
+  // IC8TEM-Claude (18/12, voce 491, nota della 461 secondo giro): il display del secondo canale ha le sue chiavi
+  // (NBM/PingDisplay2); al primo avvio copia una volta i valori del primo; poi le sue scelte non toccano il primo
+  void second_channel_has_own_keys ()
+  {
+    namespace pk = nbm::pingkeys;
+    // regole pure
+    QCOMPARE (pk::key (pk::Channel::First, "Tone"), QStringLiteral ("NBM/PingDisplay/Tone"));
+    QCOMPARE (pk::key (pk::Channel::Second, "Tone"), QStringLiteral ("NBM/PingDisplay2/Tone"));
+    QCOMPARE (pk::keysToCopy ({"Tone", "Speed"}, {}), (QStringList {"Tone", "Speed"}));
+    QCOMPARE (pk::keysToCopy ({"Tone", "Speed"}, {"Speed"}), (QStringList {"Tone"}));      // il secondo vince
+    QVERIFY (pk::keysToCopy ({"Tone", "Speed"}, {pk::copiedMarker ()}).isEmpty ());         // una volta sola
+    QVERIFY (pk::keysToCopy ({}, {}).isEmpty ());                                           // primo mai regolato
+    {
+      QSettings st;
+      st.clear ();
+      st.setValue ("NBM/PingDisplay/Live", false);
+      st.setValue ("NBM/PingDisplay/Palette", 2);
+      st.setValue ("NBM/PingDisplay/CurveLevelDb", 6);
+      st.setValue ("NBM/PingDisplay/Msk144Also/FSK", true);
+    }
+    {
+      nbm::PingDisplay second {nullptr, nbm::PingDisplay::Channel::Second};
+      QCOMPARE (second.channel (), nbm::PingDisplay::Channel::Second);
+      auto * pal = second.findChild<QComboBox *> ("nbmPingPalette");
+      QVERIFY (pal);
+      QCOMPARE (pal->currentIndex (), 2);                 // valore copiato dal primo
+      auto * level = second.findChild<QSlider *> ("nbmPingCurveLevel");
+      QVERIFY (level);
+      QCOMPARE (level->value (), 6);
+      pal->setCurrentIndex (1);
+      level->setValue (-4);
+    }
+    {
+      QSettings st;
+      QCOMPARE (st.value ("NBM/PingDisplay/Palette").toInt (), 2);        // il primo non cambia
+      QCOMPARE (st.value ("NBM/PingDisplay/CurveLevelDb").toInt (), 6);
+      QCOMPARE (st.value ("NBM/PingDisplay2/Palette").toInt (), 1);
+      QCOMPARE (st.value ("NBM/PingDisplay2/CurveLevelDb").toInt (), -4);
+      QVERIFY (st.value ("NBM/PingDisplay2/Msk144Also/FSK").toBool ());
+      QVERIFY (st.value ("NBM/PingDisplay2/" + pk::copiedMarker ()).toBool ());
+      st.setValue ("NBM/PingDisplay/Palette", 0);                         // cambio del primo dopo la copia
+    }
+    {
+      nbm::PingDisplay second {nullptr, nbm::PingDisplay::Channel::Second};   // nessuna nuova copia
+      QCOMPARE (second.findChild<QComboBox *> ("nbmPingPalette")->currentIndex (), 1);
+      nbm::PingDisplay first;
+      QCOMPARE (first.findChild<QComboBox *> ("nbmPingPalette")->currentIndex (), 0);
+      QCOMPARE (first.findChild<QSlider *> ("nbmPingCurveLevel")->value (), 6);
+    }
+    QSettings {}.clear ();
   }
 
   // voce 160: un periodo azzerato non tiene le zone della rete N1 del periodo prima (ne' le toglie al periodo copiato)

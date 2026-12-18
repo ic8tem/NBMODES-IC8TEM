@@ -6,6 +6,7 @@
 #ifndef NBM_PING_DISPLAY_HPP
 #define NBM_PING_DISPLAY_HPP
 
+#include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
 #include <functional>
 #include <QByteArray>
 #include <QElapsedTimer>
@@ -75,7 +76,10 @@ namespace nbm
   {
     Q_OBJECT
   public:
-    explicit PingDisplay (QWidget * parent = nullptr);
+    // IC8TEM-Claude (18/12, voce 491): il display del secondo canale SDR salva le sue scelte in NBM/PingDisplay2
+    using Channel = pingkeys::Channel;
+    explicit PingDisplay (QWidget * parent = nullptr, Channel channel = Channel::First);
+    Channel channel () const {return channel_;}
     // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
     // grandezza delle scritte»): misura di partenza della finestra a parte (820x570, era 1240x880), per chi non ha una
     // misura salvata in NBM/PingDisplayGeometry
@@ -218,6 +222,8 @@ namespace nbm
     QCheckBox * nb_;
     QCheckBox * auto_;
     QString msMode_ {"MSK144"};
+    Channel channel_ {Channel::First};   // voce 491: gruppo delle chiavi salvate (primo o secondo canale)
+    QString pkey (QString const& name) const {return pingkeys::key (channel_, name);}
     void runAuto (PingPeriod & p);
     // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi … li voglio vedere subito»): ping del periodo in corso
     // decodificati appena finiti (finestra stretta), poi con la finestra doppia appena c'e' l'audio, senza clic

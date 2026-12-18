@@ -516,9 +516,27 @@ namespace nbm
   };
 
   // ---------------------------------------------------------------- finestra
-  PingDisplay::PingDisplay (QWidget * parent)
+  PingDisplay::PingDisplay (QWidget * parent, Channel channel)
     : QWidget {parent, Qt::Window}
+    , channel_ {channel}
   {
+    // IC8TEM-Claude (18/12, voce 491): il secondo display, al primo avvio col gruppo suo, parte dai valori del primo
+    if (channel_ == Channel::Second)
+      {
+        auto const st = nbm::appSettings ();
+        st->beginGroup (pingkeys::group (Channel::First));
+        auto const first = st->allKeys ();
+        st->endGroup ();
+        st->beginGroup (pingkeys::group (Channel::Second));
+        auto const copy = pingkeys::keysToCopy (first, st->allKeys ());
+        st->endGroup ();
+        for (auto const& k : copy) st->setValue (pkey (k), st->value (pingkeys::key (Channel::First, k)));
+        if (!st->contains (pkey (pingkeys::copiedMarker ())))
+          {
+            st->setValue (pkey (pingkeys::copiedMarker ()), true);
+            LOG_INFO ("Display MS del secondo canale: " << copy.size () << " scelte copiate dal primo display");
+          }
+      }
     setWindowTitle (tr ("Meteor scatter display"));
     // IC8TEM-Claude (6/12, IC8TEM: «la finestra dei ping, pure con la schermata scura, rimane a sfondo chiaro»):
     // una QWidget finestra non e' QDialog/QMainWindow, il tema la riconosce da questa proprieta'
@@ -659,11 +677,11 @@ namespace nbm
       sl->setFixedWidth (260);
       sl->setToolTip (ll->toolTip ());
       sl->setObjectName ("nbmPingCurveLevel");
-      curveLevelDb_ = nbm::appSettings ()->value ("NBM/PingDisplay/CurveLevelDb", 0).toInt ();
+      curveLevelDb_ = nbm::appSettings ()->value (pkey ("CurveLevelDb"), 0).toInt ();
       sl->setValue (int (curveLevelDb_));
       auto * val = new QLabel {levelW_};
       val->setMinimumWidth (54);
-      connect (sl, &QSlider::sliderReleased, this, [sl] {nbm::appSettings ()->setValue ("NBM/PingDisplay/CurveLevelDb", sl->value ());});
+      connect (sl, &QSlider::sliderReleased, this, [this, sl] {nbm::appSettings ()->setValue (pkey ("CurveLevelDb"), sl->value ());});
       levelLabel_ = ll;
       levelSlider_ = sl;
       levelVal_ = val;
@@ -671,7 +689,7 @@ namespace nbm
           curveLevelDb_ = db;
           showLevel (db);
           // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio
-          if (!sl->isSliderDown ()) nbm::appSettings ()->setValue ("NBM/PingDisplay/CurveLevelDb", db);
+          if (!sl->isSliderDown ()) nbm::appSettings ()->setValue (pkey ("CurveLevelDb"), db);
           if (full_) full_->update ();
           if (prev_) prev_->update ();
         });
@@ -703,12 +721,12 @@ namespace nbm
     // ---- voce 67: colonna a destra del display (come «TUNE DISP» di MSHV)
     {
       auto const st = nbm::appSettings ();   // voce 461: QSettings {} non salvava niente
-      tone_ = qBound (0, st->value ("NBM/PingDisplay/Tone", 50).toInt (), 100);
-      contrast_ = qBound (0, st->value ("NBM/PingDisplay/Contrast", 50).toInt (), 100);
-      startHz_ = qBound (0, st->value ("NBM/PingDisplay/StartHz", 0).toInt (), 3000);
-      bandHz_ = qBound (2000, st->value ("NBM/PingDisplay/BandHz", 3000).toInt (), 5000);
-      speed_ = qBound (1, st->value ("NBM/PingDisplay/Speed", 9).toInt (), 9);
-      liveOn_ = st->value ("NBM/PingDisplay/Live", true).toBool ();
+      tone_ = qBound (0, st->value (pkey ("Tone"), 50).toInt (), 100);
+      contrast_ = qBound (0, st->value (pkey ("Contrast"), 50).toInt (), 100);
+      startHz_ = qBound (0, st->value (pkey ("StartHz"), 0).toInt (), 3000);
+      bandHz_ = qBound (2000, st->value (pkey ("BandHz"), 3000).toInt (), 5000);
+      speed_ = qBound (1, st->value (pkey ("Speed"), 9).toInt (), 9);
+      liveOn_ = st->value (pkey ("Live"), true).toBool ();
       side_ = new QWidget {display};
       side_->setObjectName ("nbmPingSide");
       side_->setAttribute (Qt::WA_StyledBackground);
@@ -723,7 +741,7 @@ namespace nbm
       sv->addWidget (tl);
       auto * sliders = new QHBoxLayout;
       sliders->setSpacing (8);
-      auto slider = [this, sliders] (int value, QString const& tip, char const * key, int * target) {
+      auto slider = [this, sliders] (int value, QString const& tip, QString const& key, int * target) {
           auto * s = new QSlider {Qt::Vertical, side_};
           s->setRange (0, 100);
           s->setValue (value);
@@ -732,20 +750,20 @@ namespace nbm
           connect (s, &QSlider::valueChanged, this, [this, s, key, target] (int x) {
               *target = x;
               // voce 461 (secondo giro): trascinando non si riscrive l'.ini a ogni passo, si salva al rilascio
-              if (!s->isSliderDown ()) nbm::appSettings ()->setValue (QString::fromLatin1 (key), x);
+              if (!s->isSliderDown ()) nbm::appSettings ()->setValue (key, x);
               rebuildImage (current_);
               rebuildImage (previous_);
               full_->update ();
               prev_->update ();
             });
-          connect (s, &QSlider::sliderReleased, this, [s, key] {nbm::appSettings ()->setValue (QString::fromLatin1 (key), s->value ());});
+          connect (s, &QSlider::sliderReleased, this, [s, key] {nbm::appSettings ()->setValue (key, s->value ());});
           sliders->addWidget (s, 0, Qt::AlignHCenter);
           return s;
         };
       slider (tone_, tr ("Tone: brighter or darker waterfall (drawing only, decoding does not change)"),
-              "NBM/PingDisplay/Tone", &tone_);
+              pkey ("Tone"), &tone_);
       slider (contrast_, tr ("Contrast: how quickly weak signals turn yellow (drawing only, decoding does not change)"),
-              "NBM/PingDisplay/Contrast", &contrast_);
+              pkey ("Contrast"), &contrast_);
       sv->addLayout (sliders, 1);
       auto pair = [this, sv] (QString const& a, QString const& b, QPushButton *& outA, QPushButton *& outB) {
           auto * h = new QHBoxLayout;
@@ -768,22 +786,22 @@ namespace nbm
       b1D_->setToolTip (tr ("1D: one display only, twice as tall (D1 or D2)"));
       bD1_->setToolTip (tr ("D1: with one display, show the current period"));
       bD2_->setToolTip (tr ("D2: with one display, show the previous period"));
-      bool const one = st->value ("NBM/PingDisplay/OneDisplay", false).toBool ();
-      bool const second = st->value ("NBM/PingDisplay/SecondDisplay", false).toBool ();
+      bool const one = st->value (pkey ("OneDisplay"), false).toBool ();
+      bool const second = st->value (pkey ("SecondDisplay"), false).toBool ();
       (one ? b1D_ : b2D_)->setChecked (true);
       (second ? bD2_ : bD1_)->setChecked (true);
       for (auto * x : {b2D_, b1D_, bD1_, bD2_})
         connect (x, &QPushButton::toggled, this, [this] (bool on) {
             if (!on) return;
             auto const st = nbm::appSettings ();   // una scrittura per le due chiavi
-            st->setValue ("NBM/PingDisplay/OneDisplay", b1D_->isChecked ());
-            st->setValue ("NBM/PingDisplay/SecondDisplay", bD2_->isChecked ());
+            st->setValue (pkey ("OneDisplay"), b1D_->isChecked ());
+            st->setValue (pkey ("SecondDisplay"), bD2_->isChecked ());
             applyPanels ();
           });
       // IC8TEM-Claude (11/12, voce MSHV 234, come «Palette» e i marcatori RX/TX di MSHV): tavolozza del display e righe della
       // frequenza Rx/Tx (solo disegno)
-      palette_ = qBound (0, st->value ("NBM/PingDisplay/Palette", 0).toInt (), 2);
-      rxTxLines_ = st->value ("NBM/PingDisplay/RxTxLines", true).toBool ();
+      palette_ = qBound (0, st->value (pkey ("Palette"), 0).toInt (), 2);
+      rxTxLines_ = st->value (pkey ("RxTxLines"), true).toBool ();
       {
         auto * pal = new QComboBox {side_};
         pal->setObjectName ("nbmPingPalette");
@@ -792,7 +810,7 @@ namespace nbm
         pal->setToolTip (tr ("Colours of the meteor scatter display (drawing only, decoding does not change)"));
         connect (pal, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {
             palette_ = qBound (0, i, 2);
-            nbm::appSettings ()->setValue ("NBM/PingDisplay/Palette", palette_);
+            nbm::appSettings ()->setValue (pkey ("Palette"), palette_);
             rebuildImage (current_);
             rebuildImage (previous_);
             full_->update ();
@@ -807,7 +825,7 @@ namespace nbm
         lines->setToolTip (tr ("Green line of the Rx audio frequency (centre of the F Tol window) on the display"));
         connect (lines, &QPushButton::toggled, this, [this] (bool on) {
             rxTxLines_ = on;
-            nbm::appSettings ()->setValue ("NBM/PingDisplay/RxTxLines", on);
+            nbm::appSettings ()->setValue (pkey ("RxTxLines"), on);
             full_->update ();
             prev_->update ();
           });
@@ -885,7 +903,7 @@ namespace nbm
                            tr ("How often the display is redrawn while the period comes in: 9 = at every audio block, 1 = slowest (less CPU)"));
       connect (speed, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
           speed_ = x;
-          nbm::appSettings ()->setValue ("NBM/PingDisplay/Speed", x);
+          nbm::appSettings ()->setValue (pkey ("Speed"), x);
         });
       auto * start = spin (tr ("Start"), 0, 3000, 100, startHz_, QStringLiteral (" Hz"),
                            tr ("Lowest audio frequency shown on the display"));
@@ -893,13 +911,13 @@ namespace nbm
                           tr ("Audio bandwidth shown on the display (up to 6000 Hz in all)"));
       connect (start, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
           startHz_ = x;
-          nbm::appSettings ()->setValue ("NBM/PingDisplay/StartHz", x);
+          nbm::appSettings ()->setValue (pkey ("StartHz"), x);
           full_->update ();
           prev_->update ();
         });
       connect (band, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int x) {
           bandHz_ = x;
-          nbm::appSettings ()->setValue ("NBM/PingDisplay/BandHz", x);
+          nbm::appSettings ()->setValue (pkey ("BandHz"), x);
           full_->update ();
           prev_->update ();
         });
@@ -1039,7 +1057,7 @@ namespace nbm
                                 "Saved for each mode; in JT6M it never runs"));
       connect (mskAlso_, &QCheckBox::toggled, this, [this] (bool on) {
           auto const fam = msk144Family (msMode_);
-          if (!fam.isEmpty ()) nbm::appSettings ()->setValue ("NBM/PingDisplay/Msk144Also/" + fam, on);
+          if (!fam.isEmpty ()) nbm::appSettings ()->setValue (pkey ("Msk144Also/" + fam), on);
         });
       h->addWidget (mskAlso_);
       updateMskAlso ();
@@ -1064,7 +1082,7 @@ namespace nbm
                       liveOn_);
       connect (live_, &QPushButton::toggled, this, [this] (bool on) {
           liveOn_ = on;
-          nbm::appSettings ()->setValue ("NBM/PingDisplay/Live", on);
+          nbm::appSettings ()->setValue (pkey ("Live"), on);
           Q_EMIT liveChanged (on);
         });
       auto * txl = new QLabel {QStringLiteral ("TX:"), status_};
@@ -1254,7 +1272,7 @@ namespace nbm
     if (!mskAlso_) return;
     auto const fam = msk144Family (msMode_);
     QSignalBlocker block {mskAlso_};
-    mskAlso_->setChecked (!fam.isEmpty () && nbm::appSettings ()->value ("NBM/PingDisplay/Msk144Also/" + fam, false).toBool ());
+    mskAlso_->setChecked (!fam.isEmpty () && nbm::appSettings ()->value (pkey ("Msk144Also/" + fam), false).toBool ());
     mskAlso_->setVisible (!fam.isEmpty ());
   }
 
