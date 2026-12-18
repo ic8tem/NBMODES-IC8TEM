@@ -84,6 +84,13 @@ jobs:
           # l'installatore x64 di build-windows.yml esce col nome di WSJT-X: prende quello delle release NBMODES
           if [ -f "out/wsjtx-$V-win64.exe" ]; then mv -v "out/wsjtx-$V-win64.exe" "out/NBMODES-IC8TEM-$V-windows-x64-setup.exe"; fi
           rm -f "out/$SUMS"   # si rifa' qui sotto, dalle impronte di GitHub
+          # IC8TEM-Claude (18/12, IC8TEM: «Anche il vecchio .nbmpkg»): le 1.9.0 e 1.10.0 cercano solo «.nbmpkg» e non
+          # vedono il .nbmpkg2. Il contenuto e' lo stesso (make-nbm-update-pkg.py non e' cambiato dalla 1.10.0): una copia
+          # col nome vecchio, SOLO a 64 bit, fa aggiornare da sole le 64 bit. Le 1.10.0 a 32 bit potrebbero prenderla per
+          # sbaglio: IC8TEM ha accettato il rischio, e le note e il post dicono di reinstallare a mano la 32 bit.
+          if [ -f "out/NBMODES-IC8TEM-$V-windows-x64-update.nbmpkg2" ]; then
+            cp -v "out/NBMODES-IC8TEM-$V-windows-x64-update.nbmpkg2" "out/NBMODES-IC8TEM-$V-windows-x64-update.nbmpkg"
+          fi
           [ -n "$(ls out)" ] || { echo "::error::niente da allegare"; exit 1; }
           if ! gh release view "$TAG" --json tagName -q .tagName; then
             gh release create "$TAG" --verify-tag --draft --title "$TITOLO" --notes-file "$NOTE"
@@ -111,7 +118,7 @@ jobs:
           fi
           # voce 454 seguito (R5-17): senza uno dei due pacchetti di aggiornamento una parte degli utenti non si aggiorna;
           # voce 454 (17/12): e senza i due installatori chi installa da zero non trova la sua versione
-          for nome in windows-x64-update.nbmpkg2 windows-x86-update.nbmpkg2 windows-x64-setup.exe windows-x86-setup.exe; do
+          for nome in windows-x64-update.nbmpkg2 windows-x86-update.nbmpkg2 windows-x64-update.nbmpkg windows-x64-setup.exe windows-x86-setup.exe; do
             awk -v n="NBMODES-IC8TEM-$V-$nome" '$2 == n && length ($1) == 64 {f = 1} END {exit !f}' impronte.txt \
               || { echo "::error::manca NBMODES-IC8TEM-$V-$nome: la release resta com'era"; exit 1; }
           done
