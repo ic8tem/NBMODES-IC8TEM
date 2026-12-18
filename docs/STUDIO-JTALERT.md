@@ -4,7 +4,20 @@ IC8TEM, 18/12/2026: «farsi riconoscere da jtalert, come fare?».
 
 È uno studio: il codice non cambia finché IC8TEM non sceglie.
 
-## In breve
+## Esito (18/12, prova di IC8TEM)
+
+- IC8TEM usa **JTAlert 2.100 o successivo**.
+- La sua prova: «se io avvio wsjtx exe, poi lo chiudo, apro nbmodes e funziona tutto regolare».
+  Quindi JTAlert ha bisogno di vedere `wsjtx.exe` **solo all'avvio**, per agganciarsi. Dopo gli bastano la porta UDP
+  (letta dal `.ini` di WSJT-X) e i messaggi di NBMODES. La prova A del capitolo 4 è superata, anche senza rinominare nulla.
+- Scelta di IC8TEM: **niente segnaposto `wsjtx.exe` nel programma**, per ora (la soluzione B resta nel cassetto).
+  Si usa il trucco, con la procedura scritta per l'operatore in `docs/JTALERT-OPERATORE.md` (italiano e inglese).
+- **Sì alla richiesta a VK3AMA** (soluzione C): il testo inglese è nel capitolo 7, lo manda IC8TEM.
+- Da chiarire: in quale stato era «Presentati come WSJT-X» durante la prova. Dal codice NBMODES accetta i comandi UDP
+  con qualsiasi id, quindi l'id conta solo per JTAlert. Nella procedura la consiglio accesa, così l'id è identico
+  a quello di WSJT-X.
+
+## In breve (lo studio prima della prova)
 
 - JTAlert **non** si accorge di un programma dalla sola UDP. Prima cerca fra i processi aperti
   **`wsjtx.exe`**, **`jtdx.exe`** o **`mshv.exe`**. Poi legge dalla riga di comando il `--rig-name`.
@@ -163,12 +176,52 @@ per chi ha JTAlert nuovo e resta per gli altri.
 
 ## 6. Domande per IC8TEM
 
+(Risposte del 18/12 nel capitolo «Esito», in alto.)
+
 1. Quale versione di JTAlert usi tu, e quale i tester su Windows 7?
 2. Puoi fare tu la prova A (copia rinominata `wsjtx.exe`, porta del `.ini` di WSJT-X, `/wsjtx`) e dirmi se JTAlert
    vede le decodifiche?
 3. Se la prova va bene: va bene la soluzione B (segnaposto `wsjtx.exe` più `.ini` specchio in una cartella `WSJT-X - NBMODES`,
    spenta di serie)?
 4. Vuoi scrivere anche a VK3AMA (soluzione C)? Se sì, preparo io il testo in inglese, e lo mandi tu.
+
+## 7. Testo per VK3AMA (in inglese, lo manda IC8TEM)
+
+Oggetto: JTAlert support request for NBMODES-IC8TEM (GPL fork of WSJT-X 3.3)
+
+> Hello Laurie,
+>
+> first of all, thank you for JTAlert: many of our users run it every day.
+>
+> I am IC8TEM, and I maintain NBMODES-IC8TEM, a GPL fork of WSJT-X 3.3 for older Windows PCs. It adds a few
+> meteor scatter and VHF modes: https://github.com/ic8tem/NBMODES-IC8TEM/releases
+>
+> Our UDP interface is the WSJT-X 3.3 protocol, unchanged: same messages, schema 3, Reply, Highlight Callsign,
+> Configure and so on. JTAlert already works with it, but only if WSJT-X is started first so that JTAlert can attach.
+> Then WSJT-X is closed and NBMODES is opened on the same UDP port.
+>
+> Would you consider recognising NBMODES-IC8TEM directly? The details are:
+>
+> - process: `nbmodes.exe` (decoder `nbmodes-decoder.exe`); `--rig-name` works as in WSJT-X;
+> - settings file: `%LOCALAPPDATA%\NBMODES-IC8TEM\NBMODES-IC8TEM.ini`, or with a rig name
+>   `%LOCALAPPDATA%\NBMODES-IC8TEM - <rig>\NBMODES-IC8TEM - <rig>.ini`;
+> - UDP keys in that file, `[Configuration]` group, same names as WSJT-X: `UDPServer`, `UDPServerPort`,
+>   `UDPInterface`, `UDPTTL`, `AcceptUDPRequests`, `MyCall`, `MyGrid`;
+> - UDP client id: `NBMODES-IC8TEM` (or `NBMODES-IC8TEM - <rig>`). An option can send `WSJT-X` instead,
+>   for programs that accept only that name;
+> - Heartbeat version field: `3.3.0` (the WSJT-X base); the NBMODES version is in the window title;
+> - ADIF log: `nbmodes_log.adi` in the same folder.
+>
+> If anything else would help (mode names in the Status message, a test build, log files), I will be glad to send it.
+>
+> Thank you for your time and 73,
+> IC8TEM
+
+Note per IC8TEM prima di mandarla:
+
+- il nome «Laurie» (VK3AMA) è quello pubblico che usa nel forum HamApps: controllalo, o scrivi solo «Hello»;
+- mandala dal forum HamApps (Support@HamApps.groups.io) o dal contatto del sito hamapps.com. Nel file non ci sono indirizzi privati;
+- se vuoi aggiungi una riga sugli utenti con Windows 7, che restano sui JTAlert vecchi.
 
 ## Fonti
 
