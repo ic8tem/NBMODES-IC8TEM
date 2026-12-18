@@ -30505,6 +30505,57 @@ En vermell si no és una data vàlida: aleshores no es filtra res</translation>
         <source>The PDF manual could not be opened: %1</source>
         <translation>No s&apos;ha pogut obrir el manual PDF: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Cerca al manual (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Escriu una o més paraules, en qualsevol ordre. Els resultats s&apos;obren sota aquesta línia: Intro obre el primer, les fletxes trien, Esc tanca. També troba les entrades de menú (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Lloc anterior d&apos;aquesta pàgina on apareixen les paraules cercades</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Lloc següent d&apos;aquesta pàgina on apareixen les paraules cercades</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menú</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>No s&apos;ha trobat res per a «%1». Prova amb menys paraules o amb paraules diferents.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Cap resultat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Preparant l&apos;índex de cerca…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>On és: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultat per a «%1» · Intro obre, fletxes trien, Esc tanca · %2 ms</numerusform>
+            <numerusform>%n resultats per a «%1» · Intro obre, fletxes trien, Esc tanca · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

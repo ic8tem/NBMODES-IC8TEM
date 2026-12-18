@@ -30038,6 +30038,57 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-handboken kunde inte öppnas: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Handbok</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Sök i handboken (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Skriv ett eller flera ord, i valfri ordning. Resultaten öppnas under den här raden: Enter öppnar det första, piltangenterna väljer, Esc stänger. Den hittar också menyvalen (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Föregående ställe på sidan där de sökta orden förekommer</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Nästa ställe på sidan där de sökta orden förekommer</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Meny</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Inget hittades för ”%1”. Prova med färre eller andra ord.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Inga resultat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Förbereder sökindexet…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Var den finns: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultat för ”%1” · Enter öppnar, piltangenter väljer, Esc stänger · %2 ms</numerusform>
+            <numerusform>%n resultat för ”%1” · Enter öppnar, piltangenter väljer, Esc stänger · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

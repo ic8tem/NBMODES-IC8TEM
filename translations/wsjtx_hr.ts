@@ -30078,6 +30078,58 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF priručnik nije moguće otvoriti: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Priručnik</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Traži u priručniku (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Upišite jednu ili više riječi, bilo kojim redoslijedom. Rezultati se otvaraju ispod ovog retka: Enter otvara prvi, strelice biraju, Esc zatvara. Pronalazi i stavke izbornika (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Prethodno mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Sljedeće mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Izbornik</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Ništa nije pronađeno za „%1“. Pokušajte s manje riječi ili s drugim riječima.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nema rezultata · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Priprema indeksa pretraživanja…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Gdje se nalazi: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultat za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

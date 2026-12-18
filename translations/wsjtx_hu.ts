@@ -30226,6 +30226,56 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <source>The PDF manual could not be opened: %1</source>
         <translation>A PDF kézikönyv nem nyitható meg: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Kézikönyv</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Keresés a kézikönyvben (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Írjon be egy vagy több szót, tetszőleges sorrendben. Az eredmények e sor alatt nyílnak meg: az Enter az elsőt nyitja meg, a nyilak választanak, az Esc bezár. A menüpontokat (☰ › …) is megtalálja.</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>A keresett szavak előző előfordulási helye ezen az oldalon</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>A keresett szavak következő előfordulási helye ezen az oldalon</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menü</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nincs találat erre: „%1”. Próbáljon kevesebb vagy más szavakat.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nincs találat · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>A keresési index előkészítése…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Hol található: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n találat erre: „%1” · Enter megnyit, nyilak választanak, Esc bezár · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

@@ -30809,6 +30809,56 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The PDF manual could not be opened: %1</source>
         <translation>無法開啟 PDF 手冊:%1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>手冊</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>在手冊中尋找 (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>輸入一個或多個詞，順序不限。結果會在此行下方展開：Enter 開啟第一項，方向鍵選擇，Esc 關閉。也能搜尋選單項目 (☰ › …)。</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>本頁中出現所搜尋詞語的上一個位置</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>本頁中出現所搜尋詞語的下一個位置</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>選單</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>找不到「%1」。請嘗試減少詞語或改用其他詞語。</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>沒有結果 · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>正在準備搜尋索引…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>位置：☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>「%1」共 %n 個結果 · Enter 開啟，方向鍵選擇，Esc 關閉 · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

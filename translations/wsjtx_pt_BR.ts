@@ -30106,6 +30106,57 @@ Em vermelho quando não é uma data válida: nesse caso nada é filtrado</transl
         <source>The PDF manual could not be opened: %1</source>
         <translation>Não foi possível abrir o manual PDF: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manual</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Procurar no manual (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Digite uma ou mais palavras, em qualquer ordem. Os resultados se abrem abaixo desta linha: Enter abre o primeiro, as setas escolhem, Esc fecha. Também encontra as entradas de menu (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Lugar anterior desta página onde aparecem as palavras procuradas</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Próximo lugar desta página onde aparecem as palavras procuradas</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nada encontrado para “%1”. Tente com menos palavras ou com palavras diferentes.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nenhum resultado · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Preparando o índice de busca…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Onde fica: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n resultado para “%1” · Enter abre, setas escolhem, Esc fecha · %2 ms</numerusform>
+            <numerusform>%n resultados para “%1” · Enter abre, setas escolhem, Esc fecha · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

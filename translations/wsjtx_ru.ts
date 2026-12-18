@@ -30263,6 +30263,58 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The PDF manual could not be opened: %1</source>
         <translation>Не удалось открыть руководство PDF: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Руководство</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Поиск в руководстве (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Введите одно или несколько слов в любом порядке. Результаты откроются под этой строкой: Enter открывает первый, стрелки выбирают, Esc закрывает. Поиск находит и пункты меню (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Предыдущее место на этой странице, где встречаются искомые слова</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Следующее место на этой странице, где встречаются искомые слова</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Меню</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>По запросу «%1» ничего не найдено. Попробуйте меньше слов или другие слова.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Нет результатов · %1 мс</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Подготовка поискового индекса…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Где это находится: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n результат по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+            <numerusform>%n результата по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+            <numerusform>%n результатов по запросу «%1» · Enter открывает, стрелки выбирают, Esc закрывает · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

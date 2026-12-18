@@ -31225,6 +31225,56 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF マニュアルを開けませんでした: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>マニュアル</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>マニュアル内を検索 (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>1 つ以上の単語を、順序を問わず入力してください。結果はこの行の下に開きます。Enter で先頭を開き、矢印キーで選択し、Esc で閉じます。メニュー項目 (☰ › …) も検索されます。</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる前の位置</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる次の位置</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>「%1」は見つかりませんでした。単語を減らすか、別の単語でお試しください。</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>結果なし · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>検索インデックスを準備しています…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>場所: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>「%1」の結果 %n 件 · Enter で開く、矢印キーで選択、Esc で閉じる · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

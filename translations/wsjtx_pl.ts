@@ -30624,6 +30624,58 @@ Na czerwono, gdy data jest nieprawidłowa: wtedy nic nie jest filtrowane</transl
         <source>The PDF manual could not be opened: %1</source>
         <translation>Nie można otworzyć podręcznika PDF: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Podręcznik</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Szukaj w podręczniku (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Wpisz jedno lub kilka słów, w dowolnej kolejności. Wyniki otwierają się pod tym wierszem: Enter otwiera pierwszy, strzałki wybierają, Esc zamyka. Znajduje też pozycje menu (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Poprzednie miejsce na tej stronie, w którym występują szukane słowa</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Następne miejsce na tej stronie, w którym występują szukane słowa</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nic nie znaleziono dla „%1”. Spróbuj z mniejszą liczbą słów lub innymi słowami.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Brak wyników · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Przygotowywanie indeksu wyszukiwania…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Gdzie to jest: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n wynik dla „%1” · Enter otwiera, strzałki wybierają, Esc zamyka · %2 ms</numerusform>
+            <numerusform>%n wyniki dla „%1” · Enter otwiera, strzałki wybierają, Esc zamyka · %2 ms</numerusform>
+            <numerusform>%n wyników dla „%1” · Enter otwiera, strzałki wybierają, Esc zamyka · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

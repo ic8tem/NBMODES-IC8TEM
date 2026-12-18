@@ -29775,6 +29775,58 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF rokasgrāmatu neizdevās atvērt: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Rokasgrāmata</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Meklēt rokasgrāmatā (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Ierakstiet vienu vai vairākus vārdus jebkurā secībā. Rezultāti atveras zem šīs rindas: Enter atver pirmo, bultiņas izvēlas, Esc aizver. Tā atrod arī izvēlnes ierakstus (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Iepriekšējā vieta šajā lapā, kur parādās meklētie vārdi</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Nākamā vieta šajā lapā, kur parādās meklētie vārdi</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Izvēlne</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nekas nav atrasts pēc „%1“. Mēģiniet ar mazāk vārdiem vai ar citiem vārdiem.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nav rezultātu · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Tiek sagatavots meklēšanas indekss…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Kur tas atrodas: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultāts par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+            <numerusform>%n rezultāti par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+            <numerusform>%n rezultātu par „%1“ · Enter atver, bultiņas izvēlas, Esc aizver · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>

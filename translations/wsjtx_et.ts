@@ -30088,6 +30088,57 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF-juhendit ei õnnestunud avada: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Juhend</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Otsi juhendist (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Sisesta üks või mitu sõna, suvalises järjekorras. Tulemused avanevad selle rea all: Enter avab esimese, nooleklahvid valivad, Esc sulgeb. Leiab ka menüükirjed (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Eelmine koht sellel lehel, kus otsitud sõnad esinevad</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Järgmine koht sellel lehel, kus otsitud sõnad esinevad</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menüü</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>„%1“ kohta ei leitud midagi. Proovi vähemate või teiste sõnadega.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Tulemusi pole · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Otsinguindeksi ettevalmistamine…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Kus see asub: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n tulemus: „%1“ · Enter avab, nooleklahvid valivad, Esc sulgeb · %2 ms</numerusform>
+            <numerusform>%n tulemust: „%1“ · Enter avab, nooleklahvid valivad, Esc sulgeb · %2 ms</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>
