@@ -21608,7 +21608,7 @@ void MainWindow::nbmRamWatchdog ()
   // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): nel registro di IK0LYL la cascata su GPU
   // faceva crescere la memoria di ~35 MB a periodo fino a 5,8 GB impegnati; qui sotto (RAM libera < 500 MB) la si
   // fermava solo per 60 s e poi si tornava alla GPU. Se la guardia vede la crescita (o il calo dopo lo spegnimento), la
-  // cascata va alla CPU fino alla chiusura del programma e, in «Auto», per 30 giorni con la stessa scheda
+  // cascata va alla CPU fino alla chiusura del programma e, in «Auto», per 7 giorni con la stessa scheda
   // (NBM/GpuLeakCard = «scheda|data», letto da gpuWaterfallWanted; «Sempre con la GPU» dal menu lo toglie)
 
   // solo per le prove (--test-mode con NBM_TEST_GPU e NBM_TEST_GPU_LEAK=<MB ogni 10 s>): la perdita del driver di
@@ -21637,7 +21637,7 @@ void MainWindow::nbmRamWatchdog ()
                       ? QString {"memoria impegnata scesa di %1 MB allo spegnimento per poca RAM"}.arg (mb)
                       : QString {"memoria impegnata cresciuta di %1 MB in meno di 10 minuti"}.arg (mb))
                 .arg (card)
-                .arg (autoSet ? QString {" e, in Auto, per 30 giorni"} : QString {}));
+                .arg (autoSet ? QString {" e, in Auto, per 7 giorni"} : QString {}));
       nbmApplyGpuWaterfall ();
       showStatusMessage (tr ("With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU").arg (mb));
     }

@@ -34,9 +34,9 @@ Quando scatta:
 - la cascata passa alla CPU (come WSJT-X) fino alla chiusura del programma;
 - nel registro c'è una riga «NBM waterfall: memoria impegnata cresciuta di … MB …»;
 - nella barra di stato compare un messaggio;
-- in «Auto» si ricorda la scheda per 30 giorni (`NBM/GpuLeakCard` = «scheda|data»): nelle sessioni dopo la cascata parte già dalla CPU, con il motivo scritto nel registro e nella finestra del PC (Vista › Disegno di waterfall e spettro resta su «Automatico»).
+- in «Auto» si ricorda la scheda per 7 giorni (`NBM/GpuLeakCard` = «scheda|data»): nelle sessioni dopo la cascata parte già dalla CPU, con il motivo scritto nel registro e nella finestra del PC (Vista › Disegno di waterfall e spettro resta su «Automatico»).
 
-Dopo 30 giorni si riprova, perché un driver nuovo può averla corretta. «Sempre con la GPU» scelto dal menu toglie il ricordo e riaccende la guardia.
+Dopo 7 giorni (IC8TEM, 18/12; prima 30) si riprova, perché un driver nuovo può averla corretta. «Sempre con la GPU» scelto dal menu toglie il ricordo e riaccende la guardia.
 
 Le crescite legittime restano sotto la soglia:
 
