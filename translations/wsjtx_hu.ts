@@ -21003,6 +21003,38 @@ Ha továbbra is előfordul, készítse el a támogatási csomagot (Súgó menü)
         <source>Open the manual</source>
         <translation>Kézikönyv megnyitása</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Hiányzik egy dekóderfájl</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>Az NBMODES nem tudja elindítani a dekódert, mert ez a fájl hiányzik vagy le van tiltva:
+
+%1
+
+Gyakran a vírusirtó helyezte karanténba. Nyissa meg a vírusirtót, nézze meg a karantént (vagy a védelmi előzményeket), állítsa vissza a fájlt és engedélyezze, például az NBMODES mappa kivételekhez adásával. Ellenkező esetben telepítse újra az NBMODES-t.
+
+Amíg a fájl vissza nem kerül, a dekódolás nem indul el.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>egy DLL, amelyre a(z) %1 programnak szüksége van (Windows-kód: %2). Windows 7 alatt hiányozhat a KB2999226 Windows-frissítés (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Újra</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>Az NBMODES most bezárul.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

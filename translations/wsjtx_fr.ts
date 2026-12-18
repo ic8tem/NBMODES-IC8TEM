@@ -20801,6 +20801,38 @@ Si cela se reproduit, créez le paquet d'assistance (menu Aide) et envoyez-le à
         <source>Open the manual</source>
         <translation>Ouvrir le manuel</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Fichier du décodeur manquant</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ne peut pas démarrer le décodeur car ce fichier est manquant ou bloqué :
+
+%1
+
+Souvent, l'antivirus l'a mis en quarantaine. Ouvrez l'antivirus, regardez dans la quarantaine (ou l'historique de protection), restaurez le fichier et autorisez-le, par exemple en ajoutant le dossier de NBMODES aux exclusions. Sinon, réinstallez NBMODES.
+
+Tant que le fichier n'est pas revenu, le décodage ne démarre pas.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>une DLL nécessaire à %1 (code Windows %2). Sous Windows 7, la mise à jour Windows KB2999226 (Universal C Runtime) est peut-être absente.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Réessayer</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES va maintenant se fermer.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

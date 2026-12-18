@@ -21441,6 +21441,38 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>Open the manual</source>
         <translation>開啟手冊</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>缺少解碼器檔案</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES 無法啟動解碼器，因為此檔案遺失或被封鎖：
+
+%1
+
+通常是防毒軟體把它移到了隔離區。請開啟防毒軟體，查看隔離區（或防護記錄），還原該檔案並允許它，例如把 NBMODES 資料夾加入排除項目。否則請重新安裝 NBMODES。
+
+在檔案恢復之前，解碼不會開始。</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 所需的 DLL（Windows 代碼 %2）。在 Windows 7 上可能缺少 Windows 更新 KB2999226（Universal C Runtime）。</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>重試</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES 現在將關閉。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

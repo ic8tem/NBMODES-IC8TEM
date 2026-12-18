@@ -20803,6 +20803,38 @@ Bu tekrar ederse destek paketini oluşturun (Yardım menüsü) ve aynı klasörd
         <source>Open the manual</source>
         <translation>Kılavuzu aç</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Çözücü dosyası eksik</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES çözücüyü başlatamıyor çünkü bu dosya eksik veya engellenmiş:
+
+%1
+
+Çoğu zaman virüsten koruma programı onu karantinaya almıştır. Virüsten koruma programını açın, karantinaya (veya koruma geçmişine) bakın, dosyayı geri yükleyin ve izin verin; örneğin NBMODES klasörünü istisnalara ekleyin. Aksi halde NBMODES'u yeniden yükleyin.
+
+Dosya geri gelene kadar çözme başlamaz.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 için gereken bir DLL (Windows kodu %2). Windows 7'de KB2999226 Windows güncellemesi (Universal C Runtime) eksik olabilir.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Yeniden dene</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES şimdi kapanacak.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

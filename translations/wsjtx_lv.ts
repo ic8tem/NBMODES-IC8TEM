@@ -20682,6 +20682,38 @@ Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūti
         <source>Open the manual</source>
         <translation>Atvērt rokasgrāmatu</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Trūkst dekodētāja faila</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES nevar palaist dekodētāju, jo šī faila trūkst vai tas ir bloķēts:
+
+%1
+
+Bieži vien antivīruss to ir pārvietojis uz karantīnu. Atveriet antivīrusu, apskatiet karantīnu (vai aizsardzības vēsturi), atjaunojiet failu un atļaujiet to, piemēram, pievienojot NBMODES mapi izņēmumiem. Pretējā gadījumā pārinstalējiet NBMODES.
+
+Kamēr fails nav atpakaļ, dekodēšana nesākas.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL, kas vajadzīga %1 (Windows kods %2). Windows 7 var trūkt Windows atjauninājuma KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Mēģināt vēlreiz</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES tagad aizvērsies.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

@@ -21979,6 +21979,38 @@ Si sigue ocurriendo, crea el paquete de soporte (menú Ayuda) y envíalo a IC8TE
         <source>Open the manual</source>
         <translation>Abrir el manual</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Falta un archivo del decodificador</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES no puede iniciar el decodificador porque este archivo falta o está bloqueado:
+
+%1
+
+A menudo el antivirus lo ha movido a cuarentena. Abre el antivirus, mira en la cuarentena (o en el historial de protección), restaura el archivo y permítelo, por ejemplo añadiendo la carpeta de NBMODES a las exclusiones. Si no, reinstala NBMODES.
+
+Mientras el archivo no vuelva, la decodificación no arranca.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL que necesita %1 (código de Windows %2). En Windows 7 puede faltar la actualización de Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Reintentar</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES se cerrará ahora.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

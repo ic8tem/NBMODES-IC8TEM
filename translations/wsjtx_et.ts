@@ -20808,6 +20808,38 @@ Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos sam
         <source>Open the manual</source>
         <translation>Ava käsiraamat</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Dekoodri fail puudub</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ei saa dekooderit käivitada, sest see fail puudub või on blokeeritud:
+
+%1
+
+Sageli on viirusetõrje selle karantiini viinud. Avage viirusetõrje, vaadake karantiini (või kaitseajalugu), taastage fail ja lubage see, näiteks lisades NBMODES-i kausta erandite hulka. Muidu paigaldage NBMODES uuesti.
+
+Kuni fail pole tagasi, dekodeerimine ei käivitu.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL, mida %1 vajab (Windowsi kood %2). Windows 7-s võib puududa Windowsi uuendus KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Proovi uuesti</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES sulgub nüüd.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

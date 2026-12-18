@@ -20810,6 +20810,38 @@ Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i poš
         <source>Open the manual</source>
         <translation>Otvori priručnik</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Nedostaje datoteka dekodera</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ne može pokrenuti dekoder jer ova datoteka nedostaje ili je blokirana:
+
+%1
+
+Često ju je antivirus premjestio u karantenu. Otvorite antivirus, pogledajte karantenu (ili povijest zaštite), vratite datoteku i dopustite je, na primjer dodavanjem mape NBMODES među izuzeća. Inače ponovno instalirajte NBMODES.
+
+Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL koji treba %1 (Windows kod %2). Na Windows 7 možda nedostaje Windows ažuriranje KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Pokušaj ponovno</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES će se sada zatvoriti.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

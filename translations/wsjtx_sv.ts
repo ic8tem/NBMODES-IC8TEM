@@ -20794,6 +20794,38 @@ Om det fortsätter, skapa supportpaketet (menyn Hjälp) och skicka det till IC8T
         <source>Open the manual</source>
         <translation>Öppna handboken</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Avkodarfil saknas</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan inte starta avkodaren eftersom den här filen saknas eller är blockerad:
+
+%1
+
+Ofta har antivirusprogrammet flyttat den till karantän. Öppna antivirusprogrammet, titta i karantänen (eller skyddshistoriken), återställ filen och tillåt den, till exempel genom att lägga till NBMODES-mappen bland undantagen. Annars installera om NBMODES.
+
+Tills filen är tillbaka startar inte avkodningen.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>en DLL som %1 behöver (Windows-kod %2). På Windows 7 kan Windows-uppdateringen KB2999226 (Universal C Runtime) saknas.</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Försök igen</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES stängs nu.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

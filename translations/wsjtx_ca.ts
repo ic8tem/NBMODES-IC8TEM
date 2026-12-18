@@ -21185,6 +21185,38 @@ Si continua passant, crea el paquet de suport (menú Ajuda) i envia'l a IC8TEM j
         <source>Open the manual</source>
         <translation>Obre el manual</translation>
     </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Falta un fitxer del descodificador</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES no pot iniciar el descodificador perquè aquest fitxer falta o està bloquejat:
+
+%1
+
+Sovint l'antivirus l'ha mogut a la quarantena. Obre l'antivirus, mira a la quarantena (o a l'historial de protecció), restaura el fitxer i permet-lo, per exemple afegint la carpeta de NBMODES a les exclusions. Si no, reinstal·la NBMODES.
+
+Mentre el fitxer no torni, la descodificació no arrenca.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL que necessita %1 (codi de Windows %2). A Windows 7 pot faltar l'actualització de Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Torna-ho a provar</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES es tancarà ara.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
