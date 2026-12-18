@@ -168,6 +168,51 @@ private:
     first.unlock ();
     QVERIFY (second.tryLock (0));
   }
+
+  // IC8TEM-Claude (18/12, voce 491): Test CAT nella copia in solo ascolto, mai verde con la «None»
+  Q_SLOT void test_cat_is_never_green_in_listen_only ()
+  {
+    QVERIFY (rs::testCatGreen (true, false));    // radio vera in linea: verde come sempre
+    QVERIFY (!rs::testCatGreen (true, true));    // «None» del solo ascolto: «Radio gia' in uso»
+    QVERIFY (!rs::testCatGreen (false, false));  // fuori linea: niente verde
+  }
+
+  // IC8TEM-Claude (18/12, voce 491): Test CAT su un'altra porta libera: TX, Tune e CQ restano fermi fino all'OK
+  Q_SLOT void test_cat_on_a_free_port_waits_for_ok ()
+  {
+    using Step = rs::Session::Step;
+    // avvio senza Impostazioni aperte: come prima
+    auto a = rs::afterOpen (false, true, false);   // radio di un altro NBMODES
+    QVERIFY (a.listenOnly);
+    QVERIFY (!a.pendingOff);
+    a = rs::afterOpen (false, false, false);        // avvio normale
+    QVERIFY (!a.listenOnly);
+    QVERIFY (!a.pendingOff);
+    // in solo ascolto, Test CAT su una porta libera con le Impostazioni aperte: TX ancora ferma, ritorno in sospeso
+    a = rs::afterOpen (true, false, true);
+    QVERIFY (a.listenOnly);
+    QVERIFY (a.pendingOff);
+    // poi Test CAT di nuovo sulla radio negata: niente piu' sospeso
+    a = rs::afterOpen (true, true, true);
+    QVERIFY (a.listenOnly);
+    QVERIFY (!a.pendingOff);
+    // OK: la TX torna solo se la radio confermata e' nostra o senza porta da bloccare
+    QVERIFY (rs::okReleasesListenOnly (true, Step::Keep));
+    QVERIFY (rs::okReleasesListenOnly (true, Step::Free));
+    QVERIFY (!rs::okReleasesListenOnly (true, Step::ListenOnly));   // OK con la radio negata di prima
+    QVERIFY (!rs::okReleasesListenOnly (true, Step::TryLock));      // radio confermata mai aperta
+    QVERIFY (!rs::okReleasesListenOnly (false, Step::Keep));        // niente in sospeso: niente da fare
+    // sessione: Test CAT su COM7 libera dopo COM4 negata, poi OK con la COM7
+    rs::Session s;
+    s.after ("cat-com4", rs::Session::Lock::Busy);
+    QCOMPARE (s.after ("cat-com7", rs::Session::Lock::Taken), Step::Keep);
+    QVERIFY (rs::okReleasesListenOnly (true, s.before ("cat-com7")));
+    QVERIFY (!rs::okReleasesListenOnly (true, s.before ("cat-com4")));   // OK tornando alla COM4: resta in solo ascolto
+    // senza Impostazioni aperte (avvio, riconnessione) una radio libera toglie il solo ascolto come prima
+    a = rs::afterOpen (true, false, false);
+    QVERIFY (!a.listenOnly);
+    QVERIFY (!a.pendingOff);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmRigShare)

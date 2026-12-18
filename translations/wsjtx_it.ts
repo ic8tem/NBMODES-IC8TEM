@@ -2198,6 +2198,14 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
         <translation>Errore del rig</translation>
     </message>
     <message>
+        <source>Radio already in use</source>
+        <translation>Radio già in uso</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Un altro NBMODES comanda questa radio: da questa copia, che riceve solo l&apos;audio, il Test CAT non si può fare. Per comandare la radio da qui chiudi l&apos;altro NBMODES e riavvia questo, oppure scegli un&apos;altra radio o porta.</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="9525"/>
         <source>Not found</source>
         <comment>audio device missing</comment>

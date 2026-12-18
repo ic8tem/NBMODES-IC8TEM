@@ -1127,6 +1127,11 @@ private:
   nbm::rigshare::Session rig_share_;
   std::unique_ptr<QLockFile> rig_share_lock_;
   bool rig_listen_only_ {false};
+  // IC8TEM-Claude (18/12, voce 491): la radio aperta adesso e' la «None» del solo ascolto (Test CAT non verde); un Test
+  // CAT su una radio libera con le Impostazioni aperte lascia il solo ascolto «in sospeso» fino all'OK
+  bool rig_opened_listen_only_ {false};
+  bool rig_listen_off_pending_ {false};
+  QString rig_share_key (TransceiverFactory::ParameterPack const& data) const;
   bool rig_share_apply (TransceiverFactory::ParameterPack& data);
   void rig_share_release (char const * why);
   TransceiverFactory transceiver_factory_;
@@ -6945,6 +6950,22 @@ void Configuration::impl::accept ()
                                 // the underlying models before we
                                 // access them
 
+  // IC8TEM-Claude (18/12, voce 491): Test CAT su una radio libera dalla copia in solo ascolto: la TX torna adesso, con
+  // l'OK, e solo se la radio confermata e' nostra o senza porta da bloccare (nbm::rigshare::okReleasesListenOnly)
+  if (rig_listen_off_pending_)
+    {
+      rig_listen_off_pending_ = false;
+      if (nbm::rigshare::okReleasesListenOnly (true, rig_share_.before (rig_share_key (temp_rig_params)))
+          && !rig_opened_listen_only_ && rig_listen_only_)
+        {
+          LOG_INFO ("Radio: \"" << temp_rig_params.rig_name.toStdString () << "\" confermata con OK, la TX torna possibile");
+          rig_listen_only_ = false;
+          Q_EMIT self_->rig_listen_only_changed (false, temp_rig_params.rig_name, QString {}, false);
+        }
+      else
+        LOG_INFO ("Radio: OK con la radio di un altro NBMODES, resta il solo ascolto");
+    }
+
   sync_transceiver (true);	// force an update
 
   //
@@ -7460,6 +7481,9 @@ void Configuration::impl::reject ()
           rig_share_release ("Impostazioni annullate senza radio");   // voce 485
         }
     }
+  // IC8TEM-Claude (18/12, voce 491): Annulla dopo un Test CAT su una radio libera: il solo ascolto resta
+  if (rig_listen_off_pending_) LOG_INFO ("Radio: Impostazioni annullate, resta il solo ascolto");
+  rig_listen_off_pending_ = false;
 
   // qDebug () << "Configure::reject: audio i/p:" << audio_input_device_.deviceName ()
   //           << "chan:" << audio_input_channel_
@@ -8190,6 +8214,17 @@ void Configuration::impl::on_test_CAT_push_button_clicked ()
     }
 
   set_rig_invariants ();
+  // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora): nella copia in solo ascolto la
+  // radio scelta e' di un altro NBMODES e si e' aperta la «None», che risponde sempre: prima il pulsante diventava verde
+  if (rig_opened_listen_only_)
+    {
+      ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: red;}");
+      LOG_INFO ("Test CAT: radio gia' comandata da un altro NBMODES, nessuna prova");
+      MessageBox::warning_message (this, tr ("Radio already in use"),
+                                   tr ("Another NBMODES is controlling this radio: the CAT test is not possible from this "
+                                       "copy, which only receives the audio. To control the radio from here, close the "
+                                       "other NBMODES and restart this one, or choose another radio or port."));
+    }
 }
 
 void Configuration::impl::on_pbTestCloudlog_clicked ()
@@ -10394,7 +10429,14 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
       ui_->test_PTT_push_button->setChecked (
         tx_inhibit_active_ ? cached_rig_state_.ptt () : state.ptt ());
 
-      if (isVisible ())
+      // IC8TEM-Claude (18/12, voce 491): la «None» del solo ascolto risponde sempre: niente verde, il pulsante resta
+      // rosso con «Radio gia' in uso» (on_test_CAT_push_button_clicked) e il Test PTT resta spento
+      if (isVisible () && !nbm::rigshare::testCatGreen (true, rig_opened_listen_only_))
+        {
+          ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: red;}");
+          ui_->test_PTT_push_button->setEnabled (false);
+        }
+      else if (isVisible ())
         {
           ui_->test_CAT_push_button->setStyleSheet ("QPushButton {background-color: green;}");
 
@@ -10492,13 +10534,19 @@ bool Configuration::rig_listen_only () const
 // anche se si ritarda»). Prima di creare la radio: se la sua porta COM (o host:porta#RX del TCI) e' gia' presa da un
 // altro NBMODES vivo, per tutta la sessione si crea la radio «None» con PTT VOX, solo qui: rig_params_ e il .ini non
 // cambiano. La TX la ferma MainWindow (rig_listen_only). Vero se la radio e' in solo ascolto.
+QString Configuration::impl::rig_share_key (TransceiverFactory::ParameterPack const& data) const
+{
+  auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
+  return nbm::rigshare::key (data.rig_name, TransceiverFactory::Capabilities::tci == port_type, data.tci_port,
+                             TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+}
+
 bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& data)
 {
   using Step = nbm::rigshare::Session::Step;
   auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
   bool const tci = TransceiverFactory::Capabilities::tci == port_type;
-  auto const key = nbm::rigshare::key (data.rig_name, tci, data.tci_port,
-                                       TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+  auto const key = rig_share_key (data);
   QString const where = tci ? data.tci_port : data.serial_port;
   QString const rigName = data.rig_name;
   auto step = rig_share_.before (key);
@@ -10556,10 +10604,18 @@ bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& da
       data.ptt_port.clear ();                                       // nessuna porta COM per RTS/DTR
       data.force_dtr = data.force_rts = false;
     }
-  if (listen != rig_listen_only_)
+  rig_opened_listen_only_ = listen;
+  // IC8TEM-Claude (18/12, voce 491): con le Impostazioni aperte (Test CAT su un'altra porta) il solo ascolto resta
+  // fino all'OK (accept); Annulla riapre la radio di prima (reject)
+  auto const shown = nbm::rigshare::afterOpen (rig_listen_only_, listen, isVisible ());
+  if (shown.pendingOff && !rig_listen_off_pending_)
+    LOG_INFO ("Radio: \"" << rigName.toStdString () << "\" su " << where.toStdString ()
+              << " libera, ma la TX resta ferma fino all'OK delle Impostazioni");
+  rig_listen_off_pending_ = shown.pendingOff;
+  if (shown.listenOnly != rig_listen_only_)
     {
-      rig_listen_only_ = listen;
-      Q_EMIT self_->rig_listen_only_changed (listen, rigName, where, tci);
+      rig_listen_only_ = shown.listenOnly;
+      Q_EMIT self_->rig_listen_only_changed (shown.listenOnly, rigName, where, tci);
     }
   return listen;
 }
