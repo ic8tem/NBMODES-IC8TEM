@@ -21827,9 +21827,11 @@ bool MainWindow::nbmAdaptActive () const
 // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): limite alto della decodifica (nfb) del
 // decoder principale, della fase tardiva e del secondo canale SDR. Ridotto a 3000 Hz solo con l'adattamento al PC
 // acceso (menu del decoder, di serie acceso) e solo dopo che il decoder non ce l'ha fatta (BandGuard)
+// revisione: mai ridotto nel Q65 in EME (sensibilita' piena), anche se la banda si era ridotta prima dell'EME
 int MainWindow::nbmDecodeHighHz () const
 {
-  return nbm::decodeband::highHz (m_wideGraph->Fmax (), nbmAdaptActive () && m_nbmBandGuard.reduced ());
+  bool const q65Eme = "Q65" == m_mode && nbmQ65Eme ();
+  return nbm::decodeband::highHz (m_wideGraph->Fmax (), nbmAdaptActive () && !q65Eme && m_nbmBandGuard.reduced ());
 }
 
 void MainWindow::nbmBandGuardReset (char const * why)
@@ -21862,31 +21864,44 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
                      : q65 ? nbm::q65_max_level (m_ndepth & 7, nbmQ65Eme ())
                            : nbm::depth_max_level (m_ndepth & 7);
   auto const budget = q65 ? nbm::q65_budget_ms (trPeriod) : nbm::decode_budget_ms (trPeriod);
-  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): la stessa misura decide la banda. Due
-  // decodifiche su tre oltre il tempo (dopo le prime due): fino a 3000 Hz invece di 4000 (dalla decodifica dopo); di nuovo 4000 dopo una
-  // serie di decodifiche veloci. Solo nel registro verboso
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa», e prima la banda, poi cicli e
+  // sensibilita'): la banda e' il primo gradino del regolatore. Alla prima decodifica oltre il tempo (dopo le prime due)
+  // il limite alto scende a 3000 Hz invece di 4000 (dalla decodifica dopo) e quella decodifica non toglie altro
+  // (spare); torna a 4000 per ultima, con il regolatore di nuovo a zero e dopo una serie di decodifiche veloci
+  // (BandGuard, NbmDecodeBand.hpp). Solo nel registro verboso
   // revisione: in Hound senza «Rx All Freqs» la decodifica si ferma a 1000 Hz e non dice niente dei 4000
   bool const houndNarrow = m_specOp == SpecOp::HOUND && !m_config.superFox () && !ui->cbRxAll->isChecked ();
   auto const fullHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), false);
   auto const reducedHz = nbm::decodeband::highHz (m_wideGraph->Fmax (), true);
-  switch (houndNarrow ? nbm::decodeband::BandGuard::Change::None : m_nbmBandGuard.observe (elapsedMs, budget))
+  bool const bandChangesLimit = reducedHz != fullHz;
+  // revisione: in EME il regolatore non riduce niente (q65_max_level), la sensibilita' conta piu' di un periodo in
+  // ritardo: nemmeno la banda
+  bool const bandOff = houndNarrow || (q65 && nbmQ65Eme ());
+  // revisione: EME o Hound acceso senza cambiare modo (nessun reset): la riduzione presa prima non resta in memoria
+  if (bandOff && m_nbmBandGuard.reduced ())
+    {
+      if (houndNarrow) m_nbmBandGuard.reset ();   // Hound: limite a 1000 Hz, niente da scrivere sui 4000
+      else nbmBandGuardReset ("Q65 in EME: sensibilita' piena");
+    }
+  // revisione: le prime decodifiche dopo l'avvio o un reset non contano nemmeno per il regolatore, se no all'avvio
+  // cicli e sensibilita' scendevano prima della banda
+  bool const bandSkip = !bandOff && m_nbmBandGuard.skipping ();
+  auto const band = bandOff ? nbm::decodeband::BandGuard::Change::None
+                            : m_nbmBandGuard.observe (elapsedMs, budget, m_nbmLoad.level () == 0, bandChangesLimit);
+  switch (band)
     {
     case nbm::decodeband::BandGuard::Change::Reduced:
-      if (reducedHz == fullHz)   // revisione: spettro scelto oltre 4000 Hz, la riduzione non cambia niente
-        {
-          LOG_INFO ("DECODIFICA: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
-                    << mode.toStdString () << "), ma lo spettro va fino a " << fullHz << " Hz: banda lasciata com'e'");
-          break;
-        }
       LOG_INFO ("DECODIFICA: banda ridotta, limite alto " << reducedHz << " Hz invece di " << fullHz
                 << " Hz: il decoder non finisce in tempo (" << elapsedMs << " ms su " << budget << " utili, "
-                << nbm::decodeband::BandGuard::kLateToReduce << " decodifiche su " << nbm::decodeband::BandGuard::kWindow
-                << " oltre il tempo, " << mode.toStdString () << "); si torna a " << fullHz << " Hz dopo "
+                << mode.toStdString () << "); "
+                << (m_nbmLoad.level () == 0 ? "primo gradino prima di ridurre il decoder (regolatore al livello "
+                                            : "il regolatore era gia' salito (Hound o EME prima: livello ")
+                << m_nbmLoad.level () << "); si torna a " << fullHz << " Hz con il regolatore di nuovo a zero e dopo "
                 << m_nbmBandGuard.need () << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct
                 << "% del tempo");
       break;
     case nbm::decodeband::BandGuard::Change::Restored:
-      if (reducedHz != fullHz)
+      if (bandChangesLimit)
         LOG_INFO ("DECODIFICA: banda di nuovo fino a " << fullHz << " Hz (" << m_nbmBandGuard.need ()
                 << " decodifiche di fila sotto il " << nbm::decodeband::BandGuard::kFastPct << "% del tempo, "
                 << mode.toStdString () << ")");
@@ -21894,8 +21909,10 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
     default:
       break;
     }
+  if (bandSkip) return;
   int const before = m_nbmLoad.level ();
-  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0)) return;
+  if (!m_nbmLoad.observe (elapsedMs, budget, maxLevel, mtd ? thinSteps : 0,
+                          nbm::decodeband::governorSpare (band, bandChangesLimit))) return;
   int const level = m_nbmLoad.level ();
   QString what;
   if (mtd)

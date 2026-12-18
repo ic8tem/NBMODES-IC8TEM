@@ -114,10 +114,11 @@ La CPU della GUI più alta con la fase tardiva viene dal numero di passate, non 
 
 ## Proposte (decide IC8TEM)
 
-1. **Registrazioni del banco in un posto fisso** (per esempio `NBMODES-build\bench-wav\`, FT8, FT4, Q65-30A, MSK144):
-   quelle della 481 nelle scratchpad sono già sparite, e oggi FT4 e Q65 si sono potuti misurare solo a vuoto.
-2. **Una copia della 1.10.0 vera** (exe e DLL estratti dall'installatore, o build del tag v1.10.0) accanto al banco,
-   per i confronti con la versione pubblicata.
+1. ~~**Registrazioni del banco in un posto fisso**~~ fatto il 18/12: `NBMODES-build\banco-registrazioni\` (ft8, ft4,
+   q65, msk144, 28 MB, con LEGGIMI.md).
+2. ~~**Una copia della 1.10.0 vera**~~ fatto il 18/12: `NBMODES-build\banco-1.10.0\`, i file dell'installatore
+   pubblicato (`-13dic-f`, SHA256 60f9fd3c…, codice 25bc060ed) presi dalla cartella di preparazione di CPack in
+   `wsjtx-build-1100`, che ha prodotto proprio quel setup.exe (stessa impronta). Niente installazione.
 3. **Rifare il giro corto dopo le voci 491-497** (domanda di IC8TEM del 18/12): FT8, FT8 con fase tardiva e
    CALL3, decoder da solo, a PC fermo (senza build delle altre sessioni), sulla build con le voci unite.
 4. ~~**4000 Hz sui PC a 2 core**~~ decisa e fatta, vedi sotto (prima proposta: solo se IC8TEM vuole): quando il regolatore del carico
@@ -131,33 +132,52 @@ IC8TEM, 18/12, sui 4000 Hz: «Ridurre solo se non ce la fa». Le misure dicono c
 finale FT8 ha superato il tempo utile (4 s) in molti periodi, e su un PC vecchio 2-3 volte più lento per core il
 costo dei 4000 Hz (+0,5-0,8 s di CPU a periodo) arriva proprio sul limite.
 
-- `nbm::decodeband::BandGuard` (widgets/NbmDecodeBand.hpp), funzione pura: guarda la stessa misura del regolatore
-  del carico (durata della decodifica finale dal vivo contro il tempo utile: 4 s FT8, 2 s FT4, quello del Q65).
-  - **riduce** quando 2 delle ultime 3 decodifiche sono oltre il tempo (una sola lenta non basta; anche un PC a
-    cavallo del limite viene ridotto); le prime 2 dopo l’avvio, un nuovo modo o un cambio delle impostazioni non
-    contano (la prima dopo l’avvio durava 7-17 s anche sull’i7);
-  - **torna a 4000 Hz** dopo 20 decodifiche di fila sotto il 60% del tempo (misurate a 3000 Hz: con il +11-27% dei
-    4000 Hz restano sotto l’80%); se ricade entro 40 decodifiche dal ritorno l’attesa raddoppia (40, 80, al massimo
-    160: 40 minuti in FT8);
-  - nuovo modo o periodo, impostazioni del decoder cambiate, adattamento acceso o spento: di nuovo 4000 Hz.
+Ordine deciso da IC8TEM la mattina del 18/12 (riga «Altre decisioni del 18/12 mattina» in REQUISITI): **prima la
+banda, poi cicli e sensibilità**, precisato il pomeriggio del 18/12: **«Prima i 3000 Hz»**, il regolatore toglie
+cicli o sensibilità solo se a 3000 Hz il decoder è ancora in ritardo. La prima versione (6be47b294) faceva il contrario: il regolatore saliva alla prima
+decodifica in ritardo, la banda alla seconda su tre. Rifatta così:
+
+- `nbm::decodeband::BandGuard` (widgets/NbmDecodeBand.hpp), funzione pura, è il **primo gradino del regolatore del
+  carico** (`DecodeLoadGovernor`, NbmDecodeLoad.hpp) e guarda la stessa misura: la durata della decodifica finale dal
+  vivo contro il tempo utile (4 s FT8, 2 s FT4, quello del Q65).
+  - **riduce** alla prima decodifica oltre il tempo; in quella decodifica il regolatore riceve `spare = 1`
+    (`governorSpare`): era misurata a 4000 Hz, quindi non alza il livello **nemmeno oltre il 175%**, non conta per il
+    salto ai candidati (oltre il 125% due volte di fila) né per il raddoppio, azzera solo il conto delle buone. Le
+    decodifiche dopo, a 3000 Hz, se sono ancora in ritardo fanno salire il regolatore come nella 1.10.0;
+  - le prime 2 decodifiche dopo l'avvio, un nuovo modo o un cambio delle impostazioni non contano, **né per la banda
+    né per il regolatore** (all'avvio la prima durava 5-17 s anche sull'i7);
+  - **torna a 4000 Hz per ultima**: solo con il regolatore di nuovo al livello 0 e dopo 20 decodifiche di fila sotto
+    il 60% del tempo (misurate a 3000 Hz: con il +11-27% dei 4000 Hz restano sotto l'80%). Se ricade entro 40
+    decodifiche dal ritorno l'attesa raddoppia (40, 80, al massimo 160: 40 minuti in FT8); dopo 160 decodifiche di
+    fila in tempo a 4000 Hz torna a metà;
+  - nuovo modo o periodo, impostazioni del decoder cambiate, adattamento acceso o spento: di nuovo 4000 Hz e attesa
+    da capo.
 - Il limite ridotto vale per il decoder principale, la fase tardiva (MSHV e beta8 ricevono lo stesso `nfb`), il
-  secondo canale SDR e QO-100. Hound resta a 1000 Hz; uno spettro più largo di 4000 Hz scelto dall’operatore vince.
+  secondo canale SDR e QO-100. Esclusi: Hound (resta a 1000 Hz), Q65 in EME (il regolatore lì non riduce niente) e
+  lo spettro più largo di 4000 Hz scelto dall'operatore (vince lo spettro; il regolatore sale come prima).
 - Solo con «Adatta il decoder alla potenza del PC» acceso (di serie acceso) e mai nelle decodifiche da file.
 - Registro verboso: «DECODIFICA: banda ridotta, limite alto 3000 Hz invece di 4000 Hz: il decoder non finisce in
-  tempo (… ms su … utili, 2 decodifiche di fila, FT8); si torna a 4000 Hz dopo 20 decodifiche …» e «DECODIFICA:
-  banda di nuovo fino a 4000 Hz (…)». Nessun messaggio nella finestra.
-- Prova `test_nbm_decode_band`: 15 PASS (10 casi nuovi: avvio, una lenta non basta, 2 su 3, PC a cavallo del limite,
-  PC veloce mai ridotto, ritorno dopo 20 veloci, una oltre il 60% azzera il conto, raddoppio fino a 160, ricaduta
-  lontana senza raddoppio, reset, valori non validi).
-- Revisione avversaria, corretti: (1) il limite ridotto entrava nell’identità della finale FT8 in coda
-  (`DecodeOperatingContext::decodeHighFrequency`) e la riduzione la faceva scartare come «obsoleta», perdendo proprio
-  il periodo del PC in ritardo: ora l’identità usa il limite pieno; (2) registro falso con lo spettro oltre 4000 Hz;
-  (3) «2 di fila» non scattava su un PC a cavallo del limite: ora 2 su 3; (4) falso positivo all’avvio; (5) Hound a
-  1000 Hz contava. Lasciati: la prova dal vivo (LiveAudioTestController) accetta 3000 o 4000; l’attesa raddoppiata
-  vale per tutti i modi della sessione.
-- Ordine con il regolatore del carico: la banda e il regolatore guardano le stesse decodifiche. Il regolatore sale già
-  alla prima in ritardo, la banda alla seconda su tre: se il primo gradino del regolatore basta, la banda resta a
-  4000 Hz. Da far confermare a IC8TEM (l’alternativa è ridurre prima la banda e poi cicli e sensibilità).
+  tempo (… ms su … utili, FT8); primo gradino prima di ridurre il decoder (regolatore al livello 0); si torna a
+  4000 Hz con il regolatore di nuovo a zero e dopo 20 decodifiche …» e «DECODIFICA: banda di nuovo fino a 4000 Hz (…)».
+  Nessun messaggio nella finestra.
+- Prove: `test_nbm_decode_band` 19 su 19 (prima la banda, la banda per ultima, avvio lento che non conta per
+  nessuno, PC veloce mai ridotto, ritorno dopo 20 veloci, ritorno solo col regolatore a zero, raddoppio fino a 160 e
+  ritorno a metà, spettro oltre 4000, reset, valori non validi) e `test_nbm_decode_load` 10 su 10 (`spare`).
+  Compilati a mano: nella build locale i test sono spenti (`WSJT_ENABLE_TESTS`).
+- Revisione avversaria della prima versione, corretti: identità della finale FT8 in coda col limite pieno; registro
+  falso con lo spettro oltre 4000 Hz; falso positivo all'avvio; Hound a 1000 Hz. Revisione della versione «prima la
+  banda», corretti: (1) all'avvio cicli e sensibilità scendevano prima della banda (le 2 decodifiche saltate le vedeva
+  il regolatore); (2) l'attesa raddoppiata non calava mai e passava dall'FT4 all'FT8; (3) con lo spettro oltre
+  4000 Hz la riduzione restava in memoria e scattava in silenzio stringendo lo spettro; (4) Q65 in EME; (6) righe di
+  registro non vere. Lasciati, perché vengono dall'ordine deciso: (5) il motore sensibile e l'rc9 si sospendono dal
+  livello 1 del regolatore, quindi alla seconda decodifica in ritardo invece che alla prima. Il punto (7), oltre il 175%
+  scendevano insieme la banda e un gradino, è corretto con «Prima i 3000 Hz». Nella barra «Decoder back to your settings» può comparire mentre la
+  banda è ancora a 3000 Hz (la banda va solo nel registro, come deciso). Revisione di «Prima i 3000 Hz» (sopra
+  rel1100), corretti: con l'EME acceso a modo invariato la banda restava a 3000 Hz per sempre (ora nel Q65 in EME il
+  limite è sempre pieno e la riduzione presa prima si azzera, con la riga nel registro); allargando e poi stringendo lo
+  spettro la banda tornava a 4000 Hz con il regolatore ancora sopra lo 0 (ora resta ridotta); la riga «primo gradino»
+  era falsa se il regolatore era già salito in Hound o in EME. Nessun caso trovato in cui il regolatore sale prima o
+  insieme alla banda con lo spettro fino a 4000 Hz.
 
 Prova nel programma vero (build `wsjtx-build-v490` di 6be47b294, `--test-mode`, FT8 con la fase tardiva, 300 s
 dopo 45 s di riscaldamento). Per stare peggio di un PC a 2 core l’ho fatta girare su **un solo processore logico**
