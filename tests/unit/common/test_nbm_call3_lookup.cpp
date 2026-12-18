@@ -13,6 +13,7 @@
 
 #include "widgets/NbmG7.hpp"
 #include "widgets/NbmLateCallDb.hpp"   // voce 486: regola della fase tardiva di prima (callOfLine)
+#include "widgets/NbmCall3Pending.hpp"  // voce 492: CALL3-in-attesa.txt
 
 #include <QFileInfo>
 #include <QHash>
@@ -20,6 +21,7 @@
 #include <QSet>
 #include <QSaveFile>                      // voce 486: closeWaitsForUpdate
 #include <QSemaphore>
+#include <QScopeGuard>                    // voce 492
 #include <QtConcurrent/QtConcurrentRun>
 
 using nbm::Call3Index;
@@ -337,8 +339,13 @@ private Q_SLOTS:
         QSaveFile out {path};
         if (out.open (QIODevice::WriteOnly)) {out.write ("// aggiornato\nIK0PET,JN61,,,\nOH2BH,KP20,,,\n"); out.commit ();}
       });
+    // voce 492 (revisione): se una verifica qui sotto fallisce, il thread dell'aggiornamento non resta fermo per sempre
+    auto release = qScopeGuard ([&go, update] () mutable {if (!update.isFinished ()) {go.release (); update.waitForFinished ();}});
     QHash<QString, QString> learned;
     learned.insert ("YU1ABC", "KN04");
+    // voce 492: come flushAtClose, prima il file a parte e poi la scrittura in sottofondo
+    QVERIFY (nbm::G7Locator::savePending (path, learned));
+    auto const pending = d.filePath (nbm::call3pending::fileName ());
     auto close = nbm::G7Locator::writeAfter (path, learned, {QFuture<void> {}, update});
     QThread::msleep (300);
     QVERIFY (!close.isFinished ());   // aspetta l'aggiornamento
@@ -347,6 +354,7 @@ private Q_SLOTS:
       QVERIFY (f.open (QIODevice::ReadOnly));
       QVERIFY (!f.readAll ().contains ("YU1ABC"));
     }
+    QCOMPARE (nbm::G7Locator::loadPending (path), learned);   // voce 492: intanto il locatore e' al sicuro nel file
     go.release ();
     close.waitForFinished ();
     QFile f {path};
@@ -355,6 +363,184 @@ private Q_SLOTS:
     QVERIFY2 (text.contains ("OH2BH,KP20"), text.constData ());    // il file dell'aggiornamento resta
     QVERIFY2 (text.contains ("YU1ABC,KN04"), text.constData ());   // e il locatore della chiusura c'e'
     QVERIFY (text.contains ("IK0PET,JN61"));
+    QVERIFY (!QFile::exists (pending));   // voce 492: scritto, il file a parte non serve piu'
+  }
+
+  // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): le regole di CALL3-in-attesa.txt, senza file
+  void pendingRules ()
+  {
+    using namespace nbm::call3pending;
+    // file a meta' dopo uno spegnimento di colpo: valgono solo le righe intere e nella forma giusta
+    QByteArray const raw {"// commento\nYU1ABC,KN04\r\n  oh2bh , !KP20AB \nDL1XX,JO6\nW1AW,FN31PR,,,\nAB,JN61\n"
+                          "IK0PET,JN61\nBAD CALL,JN61\nK1ABC,SS00\nK1ABC2,!JN61\n\nIK0PET,JN62AA\nS51QQQ,JN76"};
+    auto const p = parse (raw);
+    QCOMPARE (p.size (), 3);
+    QCOMPARE (p.value ("YU1ABC"), QStringLiteral ("KN04"));
+    QVERIFY (!p.contains ("OH2BH"));                              // minuscole: non e' una riga scritta da NBMODES
+    QCOMPARE (p.value ("IK0PET"), QStringLiteral ("JN62AA"));     // l'ultima vince
+    QCOMPARE (p.value ("K1ABC2"), QStringLiteral ("!JN61"));      // sostituisce quello di CALL3.TXT
+    QVERIFY (!p.contains ("S51QQQ"));                             // riga tagliata (senza a capo): non vale
+    QVERIFY (!p.contains ("W1AW") && !p.contains ("DL1XX") && !p.contains ("AB") && !p.contains ("K1ABC"));
+    QVERIFY (parse (QByteArray (4096, '\0')).isEmpty ());        // zeri di NTFS
+    QVERIFY (parse ("").isEmpty ());
+    QVERIFY (parse (QByteArray::fromHex ("c3a8e282ac0a2c0a2c2c0a")).isEmpty ());
+    QVERIFY (valueOk ("JN61") && valueOk ("!JN61AB") && !valueOk ("!!JN61") && !valueOk ("JN61A") && !valueOk ("jn61"));
+    QVERIFY (callOk ("EA8/OH2TTT") && !callOk ("IK") && !callOk ("<IK0PET>") && !callOk ("IK0PET,"));
+    // si legge quello che si scrive
+    QHash<QString, QString> a {{"YU1ABC", "KN04"}, {"K1ABC2", "!JN61AB"}, {"EA8/OH2TTT", "IL18"}};
+    QCOMPARE (parse (text (a)), a);
+    QCOMPARE (text (a), text (QHash<QString, QString> {{"EA8/OH2TTT", "IL18"}, {"K1ABC2", "!JN61AB"}, {"YU1ABC", "KN04"}}));
+    // chiusura: il lotto (piu' nuovo) vince su quello che il file ha gia'
+    auto const m = merge ({{"YU1ABC", "KN04"}, {"OH2BH", "KP20"}}, {{"YU1ABC", "KN04FR"}, {"W1AW", "FN31"}});
+    QCOMPARE (m, (QHash<QString, QString> {{"YU1ABC", "KN04FR"}, {"OH2BH", "KP20"}, {"W1AW", "FN31"}}));
+    // dopo la scrittura si tolgono solo le voci scritte con lo stesso locatore: un locatore diverso nel file (piu' nuovo,
+    // messo dalla chiusura mentre un salvataggio scriveva quello vecchio) resta
+    QCOMPARE (remainder (m, {{"YU1ABC", "KN04AA"}, {"W1AW", "FN31"}}),
+              (QHash<QString, QString> {{"YU1ABC", "KN04FR"}, {"OH2BH", "KP20"}}));
+    QVERIFY (remainder (m, m).isEmpty ());
+    // ...salvo i locatori ripresi all'avvio, sostituiti in learned_ da uno piu' nuovo: la voce del file non serve piu'
+    QCOMPARE (remainder (m, {{"YU1ABC", "KN04AA"}}, {{"YU1ABC", "KN04FR"}}),
+              (QHash<QString, QString> {{"OH2BH", "KP20"}, {"W1AW", "FN31"}}));
+    // ma un ripreso che il lotto non ha resta, e un ripreso diverso da quello del file non toglie niente
+    QCOMPARE (remainder (m, {{"W1AW", "FN31"}}, {{"OH2BH", "KP20"}}).size (), 2);
+    QCOMPARE (remainder (m, {{"YU1ABC", "KN04AA"}}, {{"YU1ABC", "KN04"}}).size (), 3);
+    // all'avvio
+    QCOMPARE (startStep (false, true, false, false, false), Step::Nothing);
+    QCOMPARE (startStep (true, true, false, false, false), Step::Write);
+    QCOMPARE (startStep (true, false, false, false, false), Step::Wait);   // indice non pronto
+    QCOMPARE (startStep (true, true, true, false, false), Step::Wait);     // salvataggio in corso
+    QCOMPARE (startStep (true, true, false, true, false), Step::Wait);     // aggiornamento quotidiano in corso
+    QCOMPARE (startStep (true, true, false, false, true), Step::Wait);     // chiusura della finestra di prima
+    // i locatori ripresi non aspettano l'ora; senza, si aspetta come prima
+    QVERIFY (nbm::call3SaveDue (true, 0, true));
+    QVERIFY (!nbm::call3SaveDue (false, 0, true));
+    QVERIFY (!nbm::call3SaveDue (true, 10 * 60 * 1000, false));
+    QVERIFY (nbm::call3SaveDue (true, nbm::kCall3SaveMs, false));
+  }
+
+  // voce 492: la chiusura non ha fatto in tempo (processo uscito dopo 30 s): al prossimo avvio i locatori valgono
+  // subito, entrano in CALL3.TXT in sottofondo e il file a parte si cancella; una riga tagliata non rompe niente
+  void pendingNextStart ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("// prova\nIK0PET,JN61,,,\nOH2BH,KP20,,,\n");
+    }
+    auto const pending = d.filePath (nbm::call3pending::fileName ());
+    {
+      QFile f {pending};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("// in attesa\nYU1ABC,KN04FR\nOH2BH,!KP20LE\nS51QQQ,JN7");   // l'ultima riga e' tagliata
+    }
+    QNetworkAccessManager nam;
+    nbm::G7Locator g7 {&nam, path};
+    g7.setEnabled (false);
+    QVERIFY (g7.leftovers ());
+    QCOMPARE (g7.known ("YU1ABC"), QStringLiteral ("KN04FR"));   // valgono subito
+    QCOMPARE (g7.known ("OH2BH"), QStringLiteral ("KP20LE"));
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.leftovers () && !g7.writing (), 30000);
+    QVERIFY (!QFile::exists (pending));
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = f.readAll ();
+    QVERIFY2 (text.contains ("YU1ABC,KN04FR"), text.constData ());
+    QVERIFY2 (text.contains ("OH2BH,KP20LE"), text.constData ());   // stazione spostata: sostituito
+    QVERIFY2 (!text.contains ("OH2BH,KP20,"), text.constData ());
+    QVERIFY (!text.contains ("S51QQQ"));
+    QVERIFY (text.contains ("IK0PET,JN61"));
+    // l'indice si e' aggiornato (sul posto o riletto) e risponde col file nuovo
+    QString g;
+    QTRY_VERIFY_WITH_TIMEOUT (g7.call3Grid ("YU1ABC", &g), 20000);
+    QCOMPARE (g, QStringLiteral ("KN04FR"));
+  }
+
+  // voce 492: all'avvio l'aggiornamento quotidiano sta riscrivendo CALL3.TXT: i locatori ripresi aspettano e il file a
+  // parte resta; finito l'aggiornamento (che rilegge l'indice) entrano nel file nuovo
+  void pendingWaitsForUpdate ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("// prova\nIK0PET,JN61,,,\n");
+    }
+    QVERIFY (nbm::G7Locator::savePending (path, {{"YU1ABC", "KN04"}}));
+    QNetworkAccessManager nam;
+    nbm::G7Locator g7 {&nam, path};
+    g7.setEnabled (false);
+    bool updating = true;
+    g7.canWrite = [&updating] {return !updating;};
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow (), 20000);
+    QThread::msleep (500);
+    QCoreApplication::processEvents ();
+    QVERIFY (g7.leftovers () && !g7.writing ());
+    QVERIFY (QFile::exists (d.filePath (nbm::call3pending::fileName ())));
+    {
+      QSaveFile out {path};   // l'aggiornamento riscrive CALL3.TXT
+      QVERIFY (out.open (QIODevice::WriteOnly));
+      out.write ("// aggiornato\nIK0PET,JN61,,,\nOH2BH,KP20,,,\n");
+      QVERIFY (out.commit ());
+    }
+    updating = false;
+    g7.reloadIndex ();   // come MainWindow alla fine dell'aggiornamento
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.leftovers () && !g7.writing (), 30000);
+    QVERIFY (!QFile::exists (d.filePath (nbm::call3pending::fileName ())));
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = f.readAll ();
+    QVERIFY2 (text.contains ("OH2BH,KP20") && text.contains ("YU1ABC,KN04"), text.constData ());
+  }
+
+  // voce 492: file a parte solo di zeri (spegnimento di colpo): si toglie, nessun errore, CALL3.TXT non si tocca; e due
+  // chiusure in fila nello stesso processo (cambio di configurazione) tengono le righe di tutte e due finche' non sono
+  // scritte
+  void pendingJunkAndTwoCloses ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    QByteArray const call3 {"// prova\nIK0PET,JN61,,,\n"};
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (call3);
+    }
+    auto const pending = d.filePath (nbm::call3pending::fileName ());
+    {
+      QFile f {pending};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write (QByteArray (2048, '\0'));
+    }
+    QNetworkAccessManager nam;
+    {
+      nbm::G7Locator g7 {&nam, path};
+      g7.setEnabled (false);
+      QVERIFY (!g7.leftovers ());
+      QVERIFY (!QFile::exists (pending));
+      QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow (), 20000);
+    }
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    QCOMPARE (f.readAll (), call3);
+    // prima chiusura e seconda (piu' nuova per YU1ABC) prima che la prima abbia scritto
+    QVERIFY (nbm::G7Locator::savePending (path, {{"YU1ABC", "KN04"}, {"OH2BH", "KP20"}}));
+    QVERIFY (nbm::G7Locator::savePending (path, {{"YU1ABC", "KN04FR"}, {"W1AW", "FN31"}}));
+    QCOMPARE (nbm::G7Locator::loadPending (path),
+              (QHash<QString, QString> {{"YU1ABC", "KN04FR"}, {"OH2BH", "KP20"}, {"W1AW", "FN31"}}));
+    // la prima ha scritto il suo lotto: YU1ABC resta, perche' il file ha il locatore piu' nuovo della seconda
+    // (revisione avversaria: prima si toglieva e, se la seconda non finiva, tornava il locatore vecchio)
+    nbm::G7Locator::settlePending (path, {{"YU1ABC", "KN04"}, {"OH2BH", "KP20"}});
+    QCOMPARE (nbm::G7Locator::loadPending (path), (QHash<QString, QString> {{"YU1ABC", "KN04FR"}, {"W1AW", "FN31"}}));
+    nbm::G7Locator::settlePending (path, {{"YU1ABC", "KN04FR"}, {"W1AW", "FN31"}});   // e poi la seconda
+    QVERIFY (!QFile::exists (pending));
+    nbm::G7Locator::settlePending (path, {{"W1AW", "FN31"}});   // senza file: niente
+    QVERIFY (!QFile::exists (pending));
   }
 
   // IC8TEM-Claude (18/12, voce 486, sessione generale): lettura dell'indice non riuscita -> la fase tardiva legge
