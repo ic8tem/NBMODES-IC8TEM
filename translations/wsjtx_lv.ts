@@ -31305,6 +31305,14 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <source>Radio RF power</source>
         <translation>Radio RF jauda</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Jauda: radio</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Šis radio nepieņem RF jaudu caur CAT: iestatiet to radio. Ja sadaļā Iestatījumi › Radio ir atzīmēts „Nolasīt un rādīt PWR un SWR“, NBMODES raidīšanas laikā rāda izejas jaudu, ja radio to sūta.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

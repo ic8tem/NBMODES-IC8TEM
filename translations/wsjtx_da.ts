@@ -32883,6 +32883,14 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <source>Radio RF power</source>
         <translation>Radioens RF-effekt</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Effekt: på radioen</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Denne radio accepterer ikke RF-effekten via CAT: indstil den på radioen. Med “Læs og vis PWR samt SWR” afkrydset i Indstillinger › Radio viser NBMODES udgangseffekten under udsendelse, hvis radioen sender den.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

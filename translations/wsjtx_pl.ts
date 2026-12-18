@@ -32154,6 +32154,14 @@ Na czerwono, gdy data jest nieprawidłowa: wtedy nic nie jest filtrowane</transl
         <source>Radio RF power</source>
         <translation>Moc RF radia</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Moc: w radiu</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>To radio nie przyjmuje mocy RF przez CAT: ustaw ją w radiu. Gdy w Ustawienia › Radio zaznaczono „Odczytuj i wyświetlaj PWR oraz SWR”, NBMODES pokazuje moc wyjściową podczas nadawania, jeśli radio ją wysyła.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

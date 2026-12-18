@@ -31793,6 +31793,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>Мощность ВЧ радиостанции</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Мощность: на радио</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Это радио не принимает ВЧ-мощность по CAT: установите её на радио. Если в Настройки › Радио отмечено «Считывать и показывать мощность и КСВ», NBMODES показывает выходную мощность во время передачи, если радио её присылает.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>

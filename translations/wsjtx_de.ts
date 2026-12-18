@@ -32058,6 +32058,14 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
         <source>Radio RF power</source>
         <translation>HF-Leistung des Funkgeräts</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Leistung: am Gerät</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Dieses Funkgerät nimmt die HF-Leistung nicht per CAT an: Stellen Sie sie am Funkgerät ein. Wenn „PWR und SWR lesen und anzeigen“ unter Einstellungen › Funkgerät angehakt ist, zeigt NBMODES die Ausgangsleistung während der Sendung an, sofern das Funkgerät sie sendet.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
