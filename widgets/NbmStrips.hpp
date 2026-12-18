@@ -82,6 +82,7 @@ namespace nbm
     void refitHeader () {scheduleHeaderFit ();}
     void setHeaderWants (bool profile, bool combos);   // la vista chiede la pillola; la vista usa le righe (quindi le tendine se nascoste)
     bool profileInHeader () const {return profileInHeader_;}
+    bool headerFitted () const {return headerFitted_;}   // la barra blu e' stata misurata almeno una volta
     int headerFirstButtonIndex () const;   // dove inserire Fox/Hound nell'angolo destro: dopo le tendine
     Q_SIGNAL void profileHeaderChanged (bool inHeader);
     int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
@@ -124,6 +125,7 @@ namespace nbm
     bool wantProfile_ {false};
     bool wantCombos_ {false};
     bool profileInHeader_ {false};
+    bool headerFitted_ {false};
     bool fitPending_ {false};
     QPointer<QMenuBar> bar_;
     QLabel * title_ {nullptr};
