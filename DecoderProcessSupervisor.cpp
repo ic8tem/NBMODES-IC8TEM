@@ -249,6 +249,11 @@ QByteArray DecoderProcessSupervisor::diagnosticsTail ()
 void DecoderProcessSupervisor::processError (QProcess::ProcessError error)
 {
   if (stopped ()) return;
+  // IC8TEM-Claude (18/12, voce 496 pezzo 4, revisione): un crash durante l'avvio (anche l'uscita del caricatore di
+  // Windows per una DLL che manca, 0xC0000135, che Qt conta come crash) arriva prima qui (Crashed) e poi in
+  // processFinished: lo riporta solo processFinished, come StartExit con il codice vero, cosi' la finestra distingue
+  // la DLL mancante (popup) da un crash qualsiasi (riprove del pezzo 1). StartError resta per FailedToStart e simili
+  if (starting () && QProcess::Crashed == error) return;
   if (starting ())
     {
       failStartup (DecoderBackend::Failure::Kind::StartError, m_process.errorString ());

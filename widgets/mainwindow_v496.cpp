@@ -318,17 +318,27 @@ namespace
 // quale file e cosa fare, con una riga nel registro. Il programma resta aperto senza decodifica: niente riavvio
 // automatico (pezzo 1) ne' riprove, si riprova solo col pulsante «Riprova» dopo aver rimesso il file.
 // Vero se il guasto era questo (gestito qui)
+namespace
+{
+#ifdef Q_OS_WIN
+  constexpr bool nbmWindows = true;
+#else
+  constexpr bool nbmWindows = false;
+#endif
+}
+
 bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
 {
   using Kind = DecoderBackend::Failure::Kind;
   if (m_closing || !m_valid || m_automated_test) return false;
-  bool const exists = !failure.program.isEmpty () && QFileInfo::exists (failure.program);
+  auto const exe = nbm::decmissing::exeFile (failure.program, nbmWindows);
+  bool const exists = !exe.isEmpty () && QFileInfo::exists (exe);
   auto const cause = nbm::decmissing::cause (Kind::StartError == failure.kind, Kind::StartExit == failure.kind,
                                              failure.code, exists);
   if (nbm::decmissing::Cause::None == cause) return false;
   m_nbmDecExitPending = false;   // niente riprove automatiche del pezzo 1: il file non torna da solo
   m_nbmDecStartRetries = 0;
-  auto const program = QDir::toNativeSeparators (failure.program);
+  auto const program = QDir::toNativeSeparators (exe);
   QString file;
   QString why;
   switch (cause)
@@ -343,7 +353,7 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
       break;
     case nbm::decmissing::Cause::Dll:
       {
-        QDir const dir {QFileInfo {failure.program}.absolutePath ()};
+        QDir const dir {QFileInfo {exe}.absolutePath ()};
         auto const missing = nbm::decmissing::missingDlls ([&dir] (QString const& n) {return dir.exists (n);});
         auto const code = QStringLiteral ("0x") + QString::number (quint32 (failure.code), 16).toUpper ().rightJustified (8, QLatin1Char {'0'});
         if (missing.isEmpty ())
@@ -386,7 +396,7 @@ bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
       LOG_INFO ("DECODER: nuovo tentativo chiesto dall'operatore dopo il file mancante");
       QTimer::singleShot (0, this, [this] {
           if (!m_closing && !m_decoderBackend->restartInProgress () && !m_decoderBackend->available ())
-            requestDecoderRestart ("retry after missing decoder file (voce 496)");
+            nbmDecoderExitRestart (0);   // gli stessi controlli, e aspetta se wsprd ha la decodifica
         });
       return true;
     }
@@ -397,10 +407,11 @@ bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
 // popup che spiega cosa fare, poi il comportamento di prima (chiusura). Vero se il file manca
 bool MainWindow::nbmProcessFileMissing (QString const& program)
 {
-  if (m_automated_test || program.isEmpty () || QFileInfo::exists (program)) return false;
-  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (program).toStdString () << " (antivirus?)");
-  if (!nbm::decmissing::firstTime (m_nbmMissingShown, program)) return true;
-  nbmDecoderMissingPopup (QDir::toNativeSeparators (program), false);
+  auto const exe = nbm::decmissing::exeFile (program, nbmWindows);
+  if (m_automated_test || exe.isEmpty () || QFileInfo::exists (exe)) return false;
+  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (exe).toStdString () << " (antivirus?)");
+  if (!nbm::decmissing::firstTime (m_nbmMissingShown, exe)) return true;
+  nbmDecoderMissingPopup (QDir::toNativeSeparators (exe), false);
   return true;
 }
 

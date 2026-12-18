@@ -45,6 +45,16 @@ private Q_SLOTS:
     QCOMPARE (missingDlls (exists), QStringList {"libgcc_s_seh-1.dll"});
   }
 
+  void nomeSenzaEstensione ()
+  {
+    // il decoder si lancia come «nbmodes-decoder»: il file vero ha «.exe» su Windows
+    QCOMPARE (exeFile ("C:/NBMODES/bin/nbmodes-decoder", true), QString {"C:/NBMODES/bin/nbmodes-decoder.exe"});
+    QCOMPARE (exeFile ("C:/NBMODES/bin/nbmodes-decoder.exe", true), QString {"C:/NBMODES/bin/nbmodes-decoder.exe"});
+    QCOMPARE (exeFile ("C:/NB.MODES/bin/nbmodes-wsprd", true), QString {"C:/NB.MODES/bin/nbmodes-wsprd.exe"});
+    QCOMPARE (exeFile ("/opt/nbmodes/bin/jt9", false), QString {"/opt/nbmodes/bin/jt9"});
+    QCOMPARE (exeFile ("", true), QString {});
+  }
+
   void unaVoltaPerFile ()
   {
     // niente cicli di popup per wsprd lanciato a ogni periodo

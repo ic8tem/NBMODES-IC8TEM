@@ -8,6 +8,7 @@
 #ifndef NBM_DECODER_MISSING_HPP
 #define NBM_DECODER_MISSING_HPP
 
+#include <QFileInfo>
 #include <QString>
 #include <QStringList>
 #include <QtGlobal>
@@ -35,6 +36,14 @@ namespace nbm
     {
       auto const c = quint32 (exitCode);
       return c == kDllNotFound || c == kEntryPointNotFound || c == kBadImage;
+    }
+
+    // il decoder e wsprd si lanciano senza estensione (NBM_DECODER_EXE = «nbmodes-decoder»): Windows aggiunge «.exe»,
+    // QFileInfo::exists no. Il nome del file vero, per vedere se c'e' e per il popup (revisione del 18/12)
+    inline QString exeFile (QString const& program, bool windows)
+    {
+      if (windows && !program.isEmpty () && QFileInfo {program}.suffix ().isEmpty ()) return program + QStringLiteral (".exe");
+      return program;
     }
 
     // startError: il processo non e' partito (QProcess FailedToStart); startExit: e' uscito prima della stretta di mano
