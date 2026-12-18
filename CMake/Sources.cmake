@@ -378,6 +378,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
   widgets/mainwindow_show_messages.cpp
+  widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp
   widgets/mainwindow_bandhopping.cpp
   widgets/mainwindow_rxhop.cpp

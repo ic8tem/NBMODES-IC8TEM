@@ -14415,6 +14415,11 @@ Il comando CAT automatico arriva nella rc4 completa.</translation>
         <translation>NBMODES riavvia da solo la scheda audio ogni 5 s.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Trasmissione fermata: riattivala quando l'audio è tornato.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5452"/>
         <source>NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.</source>
         <translation>NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti.</translation>

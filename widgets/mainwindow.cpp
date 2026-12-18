@@ -11915,7 +11915,29 @@ void MainWindow::startSoundcardInputStream ()
 {
   m_rx_audio_buffer_frames_active = rxAudioBufferFrames ();
   m_rx_audio_buffer_restart_pending = false;
-  Q_EMIT startAudioInputStream (m_config.audio_input_device ()
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): la stessa scheda, cercata per nome fra quelle
+  // presenti adesso. Dopo un cavo USB staccato e riattaccato (o dopo lo standby) Windows le da' spesso un altro numero:
+  // con quella salvata all'avvio il riavvio automatico ogni 5 s non la riapriva piu'.
+  QAudioDeviceInfo device = m_config.audio_input_device ();
+  if (!device.isNull ())
+    {
+      auto const devices = QAudioDeviceInfo::availableDevices (QAudio::AudioInput);
+      QStringList names;
+      int exact = -1;
+      for (int i = 0; i < devices.size (); ++i)
+        {
+          names << devices.at (i).deviceName ();
+          if (exact < 0 && devices.at (i) == device) exact = i;
+        }
+      int const at = nbm::audiostall::pickByName (names, device.deviceName (), exact);
+      if (at >= 0 && at != exact)
+        {
+          LOG_INFO ("Scheda audio: \"" << device.deviceName ().toStdString ()
+                    << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
+          device = devices.at (at);
+        }
+    }
+  Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor
                                 , m_config.audio_input_channel ());
