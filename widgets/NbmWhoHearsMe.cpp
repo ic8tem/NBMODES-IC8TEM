@@ -4,6 +4,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QSet>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
@@ -12,6 +13,7 @@
 #include <cmath>
 #include "Logger.hpp"
 #include "widgets/NbmPskHeard.hpp"
+#include "widgets/nbm_heard_list.hpp"
 #include "moc_NbmWhoHearsMe.cpp"
 
 namespace nbm
@@ -42,6 +44,7 @@ namespace nbm
   {
     auto const now = QDateTime::currentDateTimeUtc ();
     if (myCall.isEmpty () || (asked_.isValid () && asked_.secsTo (now) < 300)) return;
+    if (QStandardPaths::isTestModeEnabled ()) return;   // IC8TEM-Claude (18/12, voce 503): niente rete nelle prove
     // IC8TEM-Claude (5/12, filtro a priori, revisione): limite comune a tutte le richieste PSKReporter del programma
     // (prima «Chi mi sente» non lo segnava ne' lo guardava): se e' troppo presto si riprova appena si puo'
     {
@@ -73,7 +76,7 @@ namespace nbm
     QNetworkRequest req {url};
     req.setRawHeader ("User-Agent", "NBMODES-IC8TEM");
     auto * reply = nam_->get (req);
-    connect (reply, &QNetworkReply::finished, this, [this, reply] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, asked = myCall.toUpper ()] {
         reply->deleteLater ();
         if (reply->error () != QNetworkReply::NoError)
           {
@@ -83,7 +86,9 @@ namespace nbm
             return;
           }
         pskNoteAnswerOk ();
-        reports_ = parse (reply->readAll ());
+        auto const xml = reply->readAll ();
+        reports_ = parse (xml);
+        heard::storeSet (heard::parse (xml), QDateTime::currentSecsSinceEpoch (), asked);   // IC8TEM-Claude (18/12, voce 503)
         for (auto& x : reports_) if (bandOf) x.band = bandOf (x.freq);
         updated_ = QDateTime::currentDateTimeUtc ();
         LOG_INFO ("CHI MI SENTE: " << reports_.size () << " rapporti dell'ultima mezz'ora da PSK Reporter");

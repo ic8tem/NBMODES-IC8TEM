@@ -390,6 +390,9 @@ void MainWindow::nbmMenuTree ()
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
     if (auto * who = act ("nbmActWhoHearsMe")) {detach (who); m_nbmWinMenu->addAction (who);}
+  // IC8TEM-Claude (18/12, voce 503): l'elenco delle stazioni che mi ricevono, subito sotto
+  if (m_nbmWinMenu)
+    if (auto * heard = act ("nbmActHeardList")) {detach (heard); m_nbmWinMenu->addAction (heard);}
 
   // ---- Strumenti ----
   auto * toolsTx = newSub (ui->menuTools, "nbmMenuTxPower", tr ("TX power and SWR"));

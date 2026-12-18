@@ -2003,6 +2003,13 @@ private:
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;
   QPointer<QWidget> m_nbmWhoWin;
+  // IC8TEM-Claude (18/12, voce 503, IU1DOF): «Chi mi riceve», le stazioni che mi hanno ricevuto secondo PSK Reporter, nella
+  // scheda Multi Answer spenta della vista compatta e in una finestra a parte (dati gia' scaricati: nbm_heard_list.hpp)
+  void nbmHeardEnrich ();                       // banda e distanza delle ricezioni nuove (una volta per risposta)
+  QString nbmHeardWhere (QString const& call, int km) const;   // «1234 km» o il paese
+  void nbmHeardWindow ();
+  void nbmRefreshCompactHeard (bool want, bool force);
+  QPointer<QWidget> m_nbmHeardWin;
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;

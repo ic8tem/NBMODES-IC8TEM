@@ -16,6 +16,12 @@ target_include_directories (test_echo_txshift PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_echo_txshift Qt5::Test)
 add_test (NAME test_echo_txshift COMMAND test_echo_txshift)
 
+# voce 503 (IU1DOF): «Chi mi riceve» da PSK Reporter, logica pura di widgets/nbm_heard_list.hpp
+add_executable (test_heard_list test_heard_list.cpp)
+target_include_directories (test_heard_list PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_heard_list Qt5::Test)
+add_test (NAME test_heard_list COMMAND test_heard_list)
+
 # voce 107 (voce 79): correzioni RX/TX al passo della radio senza tremolio (widgets/nbm_doppler_step.hpp)
 add_executable (test_doppler_step test_doppler_step.cpp)
 target_include_directories (test_doppler_step PRIVATE ${CMAKE_SOURCE_DIR})

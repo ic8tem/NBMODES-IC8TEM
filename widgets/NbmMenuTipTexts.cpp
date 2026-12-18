@@ -263,6 +263,7 @@ namespace nbm
         {"fox_log_action", QT_TRANSLATE_NOOP ("NbmMenuTips", "The QSOs made when you are the Fox."), nullptr, false, false},
         {"nbmActWsprWho", QT_TRANSLATE_NOOP ("NbmMenuTips", "Who received your WSPR transmission, with distance and dB. Needs the Internet."), nullptr, false, false},
         {"nbmActWhoHearsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Map and list of who is receiving you according to PSK Reporter. Needs the Internet."), nullptr, false, false},
+        {"nbmActHeardList", QT_TRANSLATE_NOOP ("NbmMenuTips", "Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet."), nullptr, false, false},
         {"nbmActMissedCq", QT_TRANSLATE_NOOP ("NbmMenuTips", "CQs heard while you were busy, to call them back."), nullptr, false, false},
         {"nbmActCrossband", QT_TRANSLATE_NOOP ("NbmMenuTips", "Transmit on one band and receive on another: satellites and split."), nullptr, false, false},
         {"nbmActHfWide", QT_TRANSLATE_NOOP ("NbmMenuTips", "With an SDR listens to FT8 and FT4 on several HF bands together. Receive only."), nullptr, false, false},

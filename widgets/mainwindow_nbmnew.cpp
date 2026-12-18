@@ -7,6 +7,8 @@
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmWhoHearsMe.hpp"
+#include "widgets/NbmPskHeard.hpp"
+#include "widgets/nbm_heard_list.hpp"
 #include "widgets/NbmTropoAlert.hpp"
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmStationWindow.hpp"
@@ -37,6 +39,8 @@
 #include <QVBoxLayout>
 #include <QComboBox>
 #include <QToolButton>
+#include <QTreeWidget>
+#include <QHash>
 
 extern "C" void azdist_ (char * MyGrid, char * HisGrid, double * utch, int * nAz, int * nEl,
                          int * nDmiles, int * nDkm, int * nHotAz, int * nHotABetter,
@@ -82,6 +86,57 @@ void MainWindow::nbmSetupNewFeatures ()
     if (auto * m = menu_of (ui->actionAstronomical_data)) {m->addSeparator (); m->addAction (a);}
     else menuBar ()->addAction (a);
   }
+  // IC8TEM-Claude (18/12, voce 503, IC8TEM: «anche una finestra a parte con elenco di chi ci riceve pskreporter»)
+  {
+    auto * a = new QAction {tr ("Stations receiving me (PSK Reporter)…"), this};
+    a->setObjectName (QStringLiteral ("nbmActHeardList"));
+    a->setToolTip (tr ("Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter."));
+    connect (a, &QAction::triggered, this, [this] {nbmHeardWindow ();});
+    if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
+    else menuBar ()->addAction (a);
+  }
+  // solo per le prove a vista (NBM_TEST_GUI + NBM_HEARD_DEMO=1|empty|win): ricezioni finte, perche' in --test-mode
+  // PSK Reporter non si interroga. «empty» = nessuna ricezione (riga di avviso), «win» apre anche la finestra
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_HEARD_DEMO"))
+    QTimer::singleShot (3000, this, [this] {
+        auto const how = qEnvironmentVariable ("NBM_HEARD_DEMO");
+        qint64 const now = QDateTime::currentSecsSinceEpoch ();
+        QVector<nbm::heard::Entry> v;
+        if (how != QLatin1String ("empty"))
+          {
+            struct D {char const * call; char const * grid; int snr; int minAgo; qint64 hzOff;};
+            qint64 const rx = m_operatingFrequency.rx ();
+            for (auto const& d : {D {"IU1DOF", "JN44", -8, 1, 1500}, D {"K1ABC", "FN42", -19, 2, 1500}, D {"IK0NHT", "JN61", 4, 3, 1500},
+                                  D {"VK2XYZ", "QF56", -22, 5, 1500}, D {"G4XYZ", "IO91", -12, 6, 1500}, D {"G4XYZ", "IO91", -3, 20, 1500},
+                                  D {"JA1XYZ", "PM95", -20, 9, 1500}, D {"EA8XYZ", "", -14, 11, 1500}, D {"IW2DNI", "JN45", 0, 14, 1500},
+                                  D {"PY2XYZ", "GG66", -17, 18, 1500}, D {"ZS6XYZ", "KG44", -21, 25, 1500},
+                                  D {"OH6XYZ", "KP23", -10, 45, 1500},          // troppo vecchia: non si vede
+                                  D {"IZ7NLJ", "JN81", -5, 4, 7000000}})        // altra banda: solo nella finestra
+              {
+                nbm::heard::Entry e;
+                e.call = d.call;
+                e.grid = d.grid;
+                e.snr = d.snr;
+                e.freq = rx + d.hzOff;
+                e.t = now - d.minAgo * 60 - 10;
+                v << e;
+              }
+          }
+        nbm::heard::storeSet (v, now);
+        LOG_INFO ("Prova NBM_HEARD_DEMO=" << how.toStdString () << ": " << v.size () << " ricezioni finte");
+        nbmRefreshCompactMa ();   // la vista compatta vede il numero nuovo di nbm::heard::store ().gen
+        if (how == QLatin1String ("win"))
+          {
+            nbmHeardWindow ();
+            if (qEnvironmentVariableIsSet ("NBM_GRAB"))
+              QTimer::singleShot (6000, this, [this] {
+                  auto path = qEnvironmentVariable ("NBM_GRAB");
+                  path.replace (QLatin1String (".png"), QLatin1String ("-finestra.png"));
+                  if (m_nbmHeardWin) m_nbmHeardWin->grab ().save (path);
+                  LOG_INFO ("Prova NBM_HEARD_DEMO: finestra salvata in " << path.toStdString ());
+                });
+          }
+      });
 
   // ---- N8: avviso tropo / Es (dalle sole decodifiche) ----
   m_nbmTropo = new nbm::TropoAlert {};
@@ -484,4 +539,171 @@ void MainWindow::nbmWhoHearsMeWindow ()
   m_nbmWhoWin->show ();
   m_nbmWhoWin->raise ();
   m_nbmWho->fetch (m_config.my_callsign ());
+}
+
+// IC8TEM-Claude (18/12, voce 503, IU1DOF: «si possano indicare le stazioni che ci ricevono»; IC8TEM: «anche una finestra
+// a parte con elenco di chi ci riceve pskreporter»). Banda e distanza si calcolano una volta per risposta di PSK Reporter
+// (al massimo ogni 5-10 minuti), non a ogni ridisegno: sui PC vecchi resta solo l'ordinamento di poche centinaia di righe.
+void MainWindow::nbmHeardEnrich ()
+{
+  static quint32 doneGen = 0;
+  static QString doneGrid;
+  auto& st = nbm::heard::store ();
+  auto const myGrid = m_config.my_grid ().left (6);
+  if (st.gen == doneGen && myGrid == doneGrid) return;
+  doneGen = st.gen;
+  doneGrid = myGrid;
+  QHash<QString, int> kmOf;   // stesso locatore, stesso calcolo
+  for (auto& e : st.entries)
+    {
+      e.band = m_config.bands ()->find (Frequency (e.freq));
+      auto const it = kmOf.constFind (e.grid);
+      if (it != kmOf.cend ()) {e.km = *it; continue;}
+      int km = 0;
+      e.km = nbmGridDistAz (e.grid, &km, nullptr) ? km : -1;
+      kmOf.insert (e.grid, e.km);
+    }
+}
+
+QString MainWindow::nbmHeardWhere (QString const& call, int km) const
+{
+  if (km >= 0) return QStringLiteral ("%1 km").arg (km);
+  auto const country = m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (call) : QString {};
+  return country.isEmpty () ? QStringLiteral ("—") : country;
+}
+
+namespace
+{
+  // colonne numeriche ordinate per numero, non per testo («—» = sconosciuto, in fondo)
+  class NbmHeardItem final : public QTreeWidgetItem
+  {
+  public:
+    using QTreeWidgetItem::QTreeWidgetItem;
+    bool operator< (QTreeWidgetItem const& o) const override
+    {
+      int const c = treeWidget () ? treeWidget ()->sortColumn () : 0;
+      auto const a = data (c, Qt::UserRole), b = o.data (c, Qt::UserRole);
+      if (a.isValid () && b.isValid ()) return a.toLongLong () < b.toLongLong ();
+      return text (c) < o.text (c);
+    }
+  };
+}
+
+void MainWindow::nbmHeardWindow ()
+{
+  if (!m_nbmHeardWin)
+    {
+      m_nbmHeardWin = new QWidget {this, Qt::Window};
+      m_nbmHeardWin->setObjectName ("nbmHeardWindow");
+      m_nbmHeardWin->setProperty ("nbmWindow", true);   // sfondo del tema (vedi NbmTheme)
+      m_nbmHeardWin->setAttribute (Qt::WA_StyledBackground);
+      m_nbmHeardWin->setWindowTitle (tr ("Stations receiving me (PSK Reporter)"));
+      m_nbmHeardWin->resize (560, 420);
+      auto * v = new QVBoxLayout {m_nbmHeardWin};
+      auto * top = new QHBoxLayout;
+      auto * bandBox = new QComboBox {m_nbmHeardWin};
+      bandBox->setObjectName ("nbmHeardBand");
+      bandBox->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+      top->addWidget (bandBox);
+      top->addStretch (1);
+      v->addLayout (top);
+      auto * tree = new QTreeWidget {m_nbmHeardWin};
+      tree->setObjectName ("nbmHeardTree");
+      tree->setColumnCount (7);
+      tree->setHeaderLabels ({tr ("Callsign"), tr ("Band"), QStringLiteral ("dB"), tr ("Distance"), tr ("Country"), tr ("Locator"), tr ("Minutes ago")});
+      tree->setRootIsDecorated (false);
+      tree->setUniformRowHeights (true);
+      tree->setSortingEnabled (true);
+      tree->sortByColumn (6, Qt::AscendingOrder);   // dalla piu' recente; clic sull'intestazione per la distanza o i dB
+      tree->header ()->setSectionResizeMode (QHeaderView::ResizeToContents);
+      tree->header ()->setSectionResizeMode (4, QHeaderView::Stretch);   // il paese prende lo spazio libero
+      tree->header ()->setStretchLastSection (false);
+      v->addWidget (tree, 1);
+      auto * status = new QLabel {m_nbmHeardWin};
+      status->setObjectName ("nbmHeardStatus");
+      status->setWordWrap (true);
+      v->addWidget (status);
+      auto refresh = [this, tree, bandBox, status] {
+          if (!m_nbmHeardWin || !m_nbmHeardWin->isVisible ()) return;
+          nbmHeardEnrich ();
+          auto const& st = nbm::heard::store ();
+          qint64 const nowS = QDateTime::currentSecsSinceEpoch ();
+          // bande presenti nell'ultima mezz'ora
+          {
+            QStringList bands;
+            for (auto const& e : nbm::heard::pick (st.entries, nowS, 30 * 60, {}, false, 0))
+              if (!e.band.isEmpty () && !bands.contains (e.band)) bands << e.band;
+            QStringList now;
+            for (int i = 1; i < bandBox->count (); ++i) now << bandBox->itemText (i);
+            if (now != bands || !bandBox->count ())
+              {
+                auto const cur = bandBox->currentData ().toString ();
+                QSignalBlocker b {bandBox};
+                bandBox->clear ();
+                bandBox->addItem (tr ("all bands"), QString {});
+                for (auto const& b : bands) bandBox->addItem (b, b);
+                int const idx = bandBox->findData (cur);
+                bandBox->setCurrentIndex (idx >= 0 ? idx : 0);
+              }
+          }
+          auto const rows = nbm::heard::pick (st.entries, nowS, 30 * 60, bandBox->currentData ().toString (), false, 0);
+          tree->setUpdatesEnabled (false);
+          tree->setSortingEnabled (false);
+          tree->clear ();
+          for (auto const& e : rows)
+            {
+              auto * it = new NbmHeardItem {tree};
+              int const min = nbm::heard::minutesAgo (nowS, e.t);
+              it->setText (0, e.call);
+              it->setText (1, e.band);
+              it->setText (2, QString::number (e.snr));
+              it->setData (2, Qt::UserRole, e.snr);
+              it->setText (3, e.km >= 0 ? QStringLiteral ("%1 km").arg (e.km) : QStringLiteral ("—"));
+              it->setData (3, Qt::UserRole, e.km);
+              auto const country = m_nbmWho && m_nbmWho->countryOf ? m_nbmWho->countryOf (e.call) : QString {};
+              it->setText (4, country.isEmpty () ? QStringLiteral ("—") : country);
+              it->setText (5, e.grid);
+              it->setText (6, QString::number (min));
+              it->setData (6, Qt::UserRole, nowS - e.t);
+              for (int c : {2, 3, 6}) it->setTextAlignment (c, Qt::AlignRight | Qt::AlignVCenter);
+            }
+          tree->setSortingEnabled (true);
+          tree->setUpdatesEnabled (true);
+          bool const underline = m_settings->value ("NBM/PskUnderline", true).toBool ();
+          QString s = !st.fetchedS
+            ? (QStandardPaths::isTestModeEnabled () ? tr ("No PSK Reporter data in test mode.") : tr ("Waiting for PSK Reporter…"))
+            : rows.isEmpty () && nowS - st.fetchedS > 20 * 60
+              ? tr ("No recent data: PSK Reporter last answered at %1 UTC.").arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"))
+            : rows.isEmpty () ? tr ("No station has received you in the last %1 minutes.").arg (30)
+            : tr ("%n station(s) in the last 30 minutes · updated %1 UTC", nullptr, rows.size ())
+                .arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
+          if (!underline)
+            s += QStringLiteral ("\n") + tr ("The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.");
+          status->setText (s);
+        };
+      connect (bandBox, QOverload<int>::of (&QComboBox::currentIndexChanged), m_nbmHeardWin, [refresh] (int) {refresh ();});
+      if (m_nbmPsk) connect (m_nbmPsk, &nbm::PskHeard::updated, m_nbmHeardWin, [refresh] (int) {refresh ();});
+      if (m_nbmWho) connect (m_nbmWho.data (), &nbm::WhoHearsMe::changed, m_nbmHeardWin, refresh);
+      // una volta al minuto (eta' e righe scadute) e solo a finestra visibile; senza le sottolineature gialle la
+      // finestra chiede lei a PSK Reporter, come «Chi mi sente», con lo stesso limite (5 minuti e limite comune)
+      auto * timer = new QTimer {m_nbmHeardWin};
+      timer->setObjectName ("nbmHeardTimer");
+      timer->setInterval (60 * 1000);
+      auto * kick = new QTimer {m_nbmHeardWin};   // il primo giro subito all'apertura
+      kick->setObjectName ("nbmHeardKick");
+      kick->setSingleShot (true);
+      kick->setInterval (0);
+      auto tick = [this, timer, refresh] {
+          if (!m_nbmHeardWin->isVisible ()) {timer->stop (); return;}
+          if (m_nbmWho && !m_settings->value ("NBM/PskUnderline", true).toBool ()) m_nbmWho->fetch (m_config.my_callsign ());
+          refresh ();
+        };
+      connect (timer, &QTimer::timeout, m_nbmHeardWin, tick);
+      connect (kick, &QTimer::timeout, m_nbmHeardWin, tick);
+    }
+  m_nbmHeardWin->show ();
+  m_nbmHeardWin->raise ();
+  m_nbmHeardWin->activateWindow ();
+  if (auto * timer = m_nbmHeardWin->findChild<QTimer *> ("nbmHeardTimer")) timer->start ();   // poi ogni minuto
+  if (auto * kick = m_nbmHeardWin->findChild<QTimer *> ("nbmHeardKick")) kick->start ();
 }
