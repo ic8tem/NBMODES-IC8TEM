@@ -21715,6 +21715,26 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>备用文件中的 QSO 已添加到日志：%1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES 占用了大量内存（%1 MB）：已清除解码面板中较早的行和延迟解码缓存。一切继续正常工作。</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>电台仍停在 %1，不接受 %2：发射已停止。请检查电台上的模式，然后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>电台原来处于 %1：NBMODES 已将其切回 %2。</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>电台处于不适合数字模式的模式：发射已停止，并已将电台切回其数字模式。按“启用发射”继续。</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>重复：%1 已在日志中，%2 %3（%4 分钟前）。该 QSO 仍已记录。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36721,8 +36741,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>如何保存 ALL.TXT（包含所有解码的文件）：一个文件、每年一个或每月一个。</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>所有内容一个 ALL.TXT：便于搜索，但会不断增大。</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>只用一个 ALL.TXT：每月初（UTC）旧文件会变为 ALL-yyyy-mm.TXT，并开始一个新文件。不会删除任何内容。</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

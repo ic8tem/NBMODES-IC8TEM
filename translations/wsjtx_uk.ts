@@ -20719,6 +20719,26 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO з резервного файлу додано до журналу: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES використовував багато пам'яті (%1 МБ): старі рядки панелей декодування та кеш пізнього декодування очищено. Усе продовжує працювати.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Трансивер залишається в режимі %1 і не приймає %2: передачу зупинено. Перевірте режим на трансивері, потім натисніть Дозволити передачу.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Трансивер був у режимі %1: NBMODES повернув його в режим %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Трансивер був у режимі, непридатному для цифрових видів зв'язку: передачу зупинено, а трансивер повернуто в цифровий режим. Натисніть Дозволити передачу, щоб продовжити.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Дублікат: %1 уже є в журналі на %2 %3 (%4 хв тому). QSO все одно записано.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35600,8 +35620,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Як зберігати ALL.TXT, файл з усіма декодуваннями: один файл, по одному на рік або на місяць.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Один ALL.TXT для всього: легко шукати, але він постійно росте.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Один ALL.TXT: на початку кожного місяця (UTC) старий стає ALL-рррр-мм.TXT, і починається новий. Нічого не видаляється.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

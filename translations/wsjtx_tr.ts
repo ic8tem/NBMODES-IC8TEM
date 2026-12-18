@@ -20767,6 +20767,26 @@ Bu tekrar ederse destek paketini oluşturun (Yardım menüsü) ve aynı klasörd
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>Yedek dosyadaki QSO'lar loga eklendi: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES çok fazla bellek kullanıyordu (%1 MB): çözme panellerinin eski satırları ve geç çözme önbelleği temizlendi. Her şey çalışmaya devam ediyor.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Telsiz %1 modunda kalıyor ve %2 modunu kabul etmiyor: yayın durduruldu. Telsizdeki modu kontrol edin, ardından TX Etkinleştir'e basın.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Telsiz %1 modundaydı: NBMODES onu tekrar %2 moduna aldı.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Telsiz dijital modlara uygun olmayan bir moddaydı: yayın durduruldu ve telsiz dijital moduna geri alındı. Devam etmek için TX Etkinleştir'e basın.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Yinelenen: %1 günlükte zaten var, %2 %3 (%4 dk önce). QSO yine de kaydedildi.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35696,8 +35716,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Tüm çözümlerin bulunduğu ALL.TXT dosyasının nasıl tutulacağı: tek dosya, yılda bir veya ayda bir.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Her şey için tek ALL.TXT: araması kolay, ama sürekli büyür.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Tek bir ALL.TXT: her ayın başında (UTC) eski dosya ALL-yyyy-aa.TXT olur ve yenisi başlar. Hiçbir şey silinmez.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

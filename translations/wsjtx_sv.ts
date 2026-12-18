@@ -20758,6 +20758,26 @@ Om det fortsätter, skapa supportpaketet (menyn Hjälp) och skicka det till IC8T
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO från reservfilen tillagda i loggen: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES använde mycket minne (%1 MB): äldre rader i avkodningspanelerna och cachen för sen avkodning rensades. Allt fortsätter att fungera.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radion blir kvar i %1 och accepterar inte %2: sändningen stoppad. Kontrollera moden på radion och tryck sedan på Aktivera TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radion var i %1: NBMODES ställde tillbaka den i %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radion var i en mod som inte passar för digitala moder: sändningen stoppad och radion återställd till sin digitala mod. Tryck på Aktivera TX för att fortsätta.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dubblett: %1 finns redan i loggen på %2 %3 (för %4 min sedan). QSO:t loggades ändå.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35679,8 +35699,8 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>Hur ALL.TXT, filen med alla avkodningar, sparas: en fil, en per år eller en per månad.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>En enda ALL.TXT för allt: lätt att söka i, men den växer hela tiden.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>En enda ALL.TXT: i början av varje månad (UTC) blir den gamla ALL-åååå-mm.TXT och en ny börjar. Inget raderas.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

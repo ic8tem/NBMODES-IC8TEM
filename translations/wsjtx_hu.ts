@@ -20967,6 +20967,26 @@ Ha továbbra is előfordul, készítse el a támogatási csomagot (Súgó menü)
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>A tartalékfájlból a naplóhoz adott QSO-k: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>Az NBMODES sok memóriát használt (%1 MB): a dekódoló panelek régebbi sorait és a késői dekódolás gyorsítótárát kiürítettük. Minden tovább működik.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>A rádió %1 üzemmódban marad, és nem fogadja el a(z) %2 üzemmódot: az adás leállt. Ellenőrizze az üzemmódot a rádión, majd nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>A rádió %1 üzemmódban volt: az NBMODES visszaállította %2 üzemmódra.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>A rádió digitális módokra alkalmatlan üzemmódban volt: az adás leállt, és a rádiót visszaállítottuk digitális üzemmódjába. A folytatáshoz nyomja meg a TX engedélyezése gombot.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikátum: %1 már szerepel a naplóban (%2 %3, %4 perccel ezelőtt). A QSO-t ennek ellenére naplóztuk.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35863,8 +35883,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Hogyan tárolja az ALL.TXT-t, az összes dekódolást tartalmazó fájlt: egy fájl, évenként egy vagy havonta egy.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Egyetlen ALL.TXT mindenhez: könnyű benne keresni, de folyamatosan nő.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Egyetlen ALL.TXT: minden hónap elején (UTC) a régi ALL-éééé-hh.TXT néven archiválódik, és újat kezd. Semmi sem törlődik.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

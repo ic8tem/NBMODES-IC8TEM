@@ -21302,6 +21302,26 @@ Jeśli to się powtarza, utwórz pakiet wsparcia (menu Pomoc) i wyślij go do IC
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO z pliku zapasowego dodane do logu: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES używał dużo pamięci (%1 MB): starsze wiersze paneli dekodowania i pamięć podręczna późnego dekodowania zostały wyczyszczone. Wszystko działa dalej.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radio pozostaje w trybie %1 i nie przyjmuje %2: nadawanie zatrzymane. Sprawdź tryb na radiu, a potem naciśnij Włącz TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radio było w trybie %1: NBMODES przywrócił tryb %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radio było w trybie nieodpowiednim dla emisji cyfrowych: nadawanie zatrzymane, a radio przywrócone do trybu cyfrowego. Naciśnij Włącz TX, aby kontynuować.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikat: %1 jest już w logu na %2 %3 (%4 min temu). QSO zostało mimo to zapisane.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36267,8 +36287,8 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <translation>Jak przechowywać ALL.TXT, plik ze wszystkimi dekodowaniami: jeden plik, jeden na rok lub jeden na miesiąc.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Jeden ALL.TXT na wszystko: łatwy do przeszukiwania, ale ciągle rośnie.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Jeden plik ALL.TXT: na początku każdego miesiąca (UTC) stary staje się ALL-rrrr-mm.TXT i zaczyna się nowy. Nic nie jest usuwane.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

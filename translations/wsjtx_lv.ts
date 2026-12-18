@@ -20646,6 +20646,26 @@ Ja tas turpinās, izveidojiet atbalsta pakotni (izvēlne Palīdzība) un nosūti
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO no rezerves faila pievienoti žurnālam: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES izmantoja daudz atmiņas (%1 MB): dekodēšanas paneļu vecākās rindas un vēlīnās dekodēšanas kešatmiņa tika iztīrītas. Viss turpina darboties.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radio paliek režīmā %1 un nepieņem %2: raidīšana apturēta. Pārbaudiet radio režīmu un pēc tam nospiediet Iespējot TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radio bija režīmā %1: NBMODES to atgrieza režīmā %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radio bija digitālajiem režīmiem nepiemērotā režīmā: raidīšana apturēta un radio atgriezts savā digitālajā režīmā. Lai turpinātu, nospiediet Iespējot TX.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dublikāts: %1 jau ir žurnālā %2 %3 (pirms %4 min). QSO tomēr tika ierakstīts.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35419,8 +35439,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Kā glabāt ALL.TXT, failu ar visiem dekodējumiem: viens fails, viens gadā vai viens mēnesī.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Viens ALL.TXT visam: viegli meklēt, bet tas nemitīgi aug.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Viens ALL.TXT: katra mēneša sākumā (UTC) vecais kļūst par ALL-gggg-mm.TXT un sākas jauns. Nekas netiek dzēsts.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

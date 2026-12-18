@@ -21207,6 +21207,26 @@ Wenn es weiterhin passiert, erstellen Sie das Support-Paket (Menü Hilfe) und se
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSOs aus der Reservedatei zum Log hinzugefügt: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES hat viel Speicher belegt (%1 MB): ältere Zeilen der Dekodierfenster und der Cache der späten Dekodierung wurden geleert. Alles funktioniert weiter.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Das Funkgerät bleibt in %1 und akzeptiert %2 nicht: Sendung gestoppt. Prüfen Sie den Modus am Funkgerät und drücken Sie dann „TX aktivieren“.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Das Funkgerät war in %1: NBMODES hat es auf %2 zurückgestellt.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Das Funkgerät war in einem für digitale Modi ungeeigneten Modus: Sendung gestoppt und das Funkgerät wieder in seinen Digitalmodus gestellt. Drücken Sie „TX aktivieren“, um fortzufahren.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikat: %1 steht bereits im Log auf %2 %3 (vor %4 Min.). Das QSO wurde trotzdem geloggt.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36170,8 +36190,8 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <translation>Wie ALL.TXT, die Datei mit allen Dekodierungen, geführt wird: eine Datei, eine pro Jahr oder eine pro Monat.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Eine einzige ALL.TXT für alles: leicht zu durchsuchen, wächst aber ständig.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Eine einzige ALL.TXT: Am Anfang jedes Monats (UTC) wird die alte zu ALL-jjjj-mm.TXT und eine neue beginnt. Nichts wird gelöscht.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

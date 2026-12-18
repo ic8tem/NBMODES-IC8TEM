@@ -21943,6 +21943,26 @@ Si sigue ocurriendo, crea el paquete de soporte (menú Ayuda) y envíalo a IC8TE
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO del archivo de reserva añadidos al registro: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES estaba usando mucha memoria (%1 MB): se borraron las líneas más antiguas de los paneles de decodificación y la caché de la decodificación tardía. Todo sigue funcionando.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>La radio sigue en %1 y no acepta %2: transmisión detenida. Comprueba el modo en la radio y pulsa Activar TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>La radio estaba en %1: NBMODES la ha vuelto a poner en %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>La radio estaba en un modo no apto para los modos digitales: transmisión detenida y radio devuelta a su modo digital. Pulsa Activar TX para continuar.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplicado: %1 ya está en el registro en %2 %3 (hace %4 min). El QSO se registró de todos modos.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37051,8 +37071,8 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <translation>Cómo conservar ALL.TXT, el archivo con todas las decodificaciones: un archivo, uno por año o uno por mes.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Un único ALL.TXT para todo: fácil de buscar, pero no deja de crecer.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Un único ALL.TXT: al comienzo de cada mes (UTC) el antiguo pasa a ser ALL-aaaa-mm.TXT y empieza uno nuevo. No se borra nada.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

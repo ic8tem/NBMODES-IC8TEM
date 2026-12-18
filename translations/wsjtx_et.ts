@@ -20772,6 +20772,26 @@ Kui see kordub, looge tugipakett (menüü Abi) ja saatke see IC8TEM-ile koos sam
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>Varufailist logisse lisatud QSO-d: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES kasutas palju mälu (%1 MB): dekodeerimispaneelide vanemad read ja hilise dekodeerimise vahemälu tühjendati. Kõik töötab edasi.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Raadio jääb tööliiki %1 ega aktsepteeri tööliiki %2: saade peatatud. Kontrollige raadio tööliiki ja vajutage siis Luba TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Raadio oli tööliigis %1: NBMODES seadis selle tagasi tööliiki %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Raadio oli digitaalsetele tööliikidele sobimatus tööliigis: saade peatatud ja raadio seati tagasi oma digitaalsesse tööliiki. Jätkamiseks vajutage Luba TX.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikaat: %1 on juba logis (%2 %3, %4 min tagasi). QSO logiti sellest hoolimata.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35729,8 +35749,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Kuidas hoida faili ALL.TXT, kõigi dekodeeringutega faili: üks fail, üks aastas või üks kuus.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Üks ALL.TXT kõige jaoks: lihtne otsida, kuid kasvab pidevalt.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Üks ALL.TXT: iga kuu alguses (UTC) muutub vana failiks ALL-aaaa-kk.TXT ja algab uus. Midagi ei kustutata.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

@@ -21809,6 +21809,26 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>予備ファイルの QSO をログに追加しました：%1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES が多くのメモリを使っていました（%1 MB）：デコード欄の古い行と遅延デコードのキャッシュを消去しました。すべて動作を続けます。</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>無線機は %1 のままで、%2 を受け付けません：送信を停止しました。無線機のモードを確認してから、「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>無線機は %1 でした：NBMODES が %2 に戻しました。</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>無線機がデジタルモードに適さないモードでした：送信を停止し、無線機をデジタルモードに戻しました。続けるには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>重複：%1 はすでにログにあります（%2 %3、%4 分前）。QSO はそのまま記録しました。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36862,8 +36882,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>全デコードを記録する ALL.TXT の保存方法: 1ファイル、年ごと、月ごと。</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>すべてを1つの ALL.TXT に: 検索しやすいですが、大きくなり続けます。</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>ALL.TXT は 1 つだけ：毎月の初め（UTC）に古いファイルは ALL-yyyy-mm.TXT になり、新しいファイルが始まります。何も削除されません。</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

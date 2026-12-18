@@ -20774,6 +20774,26 @@ Se continuar acontecendo, crie o pacote de suporte (menu Ajuda) e envie-o ao IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSOs do arquivo de reserva adicionados ao log: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>O NBMODES estava usando muita memória (%1 MB): as linhas mais antigas dos painéis de decodificação e o cache da decodificação tardia foram limpos. Tudo continua funcionando.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>O rádio permanece em %1 e não aceita %2: transmissão interrompida. Verifique o modo no rádio e pressione Iniciar Tx.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>O rádio estava em %1: o NBMODES o colocou de volta em %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>O rádio estava em um modo inadequado para os modos digitais: transmissão interrompida e rádio colocado de volta em seu modo digital. Pressione Iniciar Tx para continuar.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplicado: %1 já está no log em %2 %3 (há %4 min). O QSO foi registrado mesmo assim.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -35747,8 +35767,8 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Como manter o ALL.TXT, o arquivo com todas as decodificações: um arquivo, um por ano ou um por mês.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Um único ALL.TXT para tudo: fácil de pesquisar, mas não para de crescer.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Um único ALL.TXT: no início de cada mês (UTC) o antigo passa a ser ALL-aaaa-mm.TXT e um novo começa. Nada é excluído.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>

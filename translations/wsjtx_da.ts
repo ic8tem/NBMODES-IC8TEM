@@ -21935,6 +21935,26 @@ Hvis det bliver ved, så opret supportpakken (menuen Hjælp) og send den til IC8
         <source>QSOs from the reserve file added to the log: %1</source>
         <translation>QSO'er fra reservefilen føjet til loggen: %1</translation>
     </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES brugte meget hukommelse (%1 MB): ældre linjer i afkodningspanelerne og cachen til sen afkodning blev ryddet. Alt fortsætter med at virke.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radioen forbliver i %1 og accepterer ikke %2: udsendelsen er stoppet. Kontroller tilstanden på radioen, og tryk derefter på Aktiver TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radioen var i %1: NBMODES satte den tilbage til %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radioen var i en tilstand, der ikke egner sig til digitale modes: udsendelsen er stoppet, og radioen er sat tilbage til sin digitale tilstand. Tryk på Aktiver TX for at fortsætte.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Dublet: %1 er allerede i loggen på %2 %3 (for %4 min. siden). QSO'en blev alligevel logget.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36995,8 +37015,8 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Hvordan ALL.TXT, filen med alle dekodninger, føres: én fil, én pr. år eller én pr. måned.</translation>
     </message>
     <message>
-        <source>A single ALL.TXT for everything: easy to search, but it keeps growing.</source>
-        <translation>Én enkelt ALL.TXT til alt: let at søge i, men den vokser hele tiden.</translation>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Én enkelt ALL.TXT: i begyndelsen af hver måned (UTC) bliver den gamle til ALL-åååå-mm.TXT, og en ny begynder. Intet slettes.</translation>
     </message>
     <message>
         <source>A new file starts every year.</source>
