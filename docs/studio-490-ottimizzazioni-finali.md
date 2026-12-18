@@ -179,21 +179,22 @@ decodifica in ritardo, la banda alla seconda su tre. Rifatta così:
   era falsa se il regolatore era già salito in Hound o in EME. Nessun caso trovato in cui il regolatore sale prima o
   insieme alla banda con lo spettro fino a 4000 Hz.
 
-Prova nel programma vero (build `wsjtx-build-v490` di 6be47b294, `--test-mode`, FT8 con la fase tardiva, 300 s
-dopo 45 s di riscaldamento). Per stare peggio di un PC a 2 core l’ho fatta girare su **un solo processore logico**
-(affinità 1, 8 thread OpenMP), con il PC al 100% per le build di altre sessioni:
+Prova nel programma vero di «Prima i 3000 Hz» (build `wsjtx-build-v490` di 8e110f019 sopra rel1100,
+`--test-mode`, FT8 con la fase tardiva, 300 s dopo 45 s di riscaldamento, **un solo processore logico**):
 
-- in ritardo solo 2 decodifiche finali su 22: la prima del giro (5,3 s, ignorata come avvio) e una a 10,4 s dopo un
-  blocco di 38 s del PC. Il regolatore è salito 0 → 1 → 3 e da lì le finali sono finite in 1,9-2,9 s su 4 s;
-- quindi mai 2 su 3: **nessuna riga «DECODIFICA: banda ridotta»**, la banda è rimasta a 4000 Hz, come vuole «Ridurre
-  solo se non ce la fa» (qui ce la fa, con il regolatore);
-- nessuna finale FT8 scartata («Canceling obsolete pending FT8 final decode»: 0); 5 fasi tardive saltate perché la
-  finale era in ritardo, come prima;
-- GUI 8,9% di un core, decoder 30%, privata 257 MB (GUI) e 255 MB (decoder), righe in linea con le prove a 2 core.
+- da solo sul core il decoder ce la fa (finali in 1,9-2,9 s su 4 s): **nessuna riduzione**, come vuole «Ridurre solo
+  se non ce la fa». Lo stesso con 2 processi di carico sullo stesso core (il decoder ha 8 thread e si prende quasi
+  tutto il core);
+- con 16 processi di carico sullo stesso core (fermati per PID alla fine): prima e seconda decodifica ignorate
+  (14,7 s all'avvio); alle 13:34:53 UTC **«DECODIFICA: banda ridotta, limite alto 3094 Hz invece di 4000 Hz … (9749 ms
+  su 4000 utili, FT8); primo gradino prima di ridurre il decoder (regolatore al livello 0)»** (3094 = fine dello
+  spettro); il regolatore sale **dopo**, solo con decodifiche a 3000 Hz ancora in ritardo: 0 → 1 alle 13:35:49
+  (5177 ms), 1 → 2 alle 13:37:19 (5821 ms). Nessuna finale FT8 scartata («Canceling obsolete»: 0); nelle registrazioni
+  non ci sono segnali sopra 3000 Hz, quindi l'ALL.TXT non cambia (massimo 2906 Hz prima, 3007 Hz dopo);
+- GUI 2,9% di un core (picco 16,8%), decoder 20%, memoria privata 262 MB (GUI) e 255 MB (decoder) a fine prova.
 
-Il passaggio a 3000 Hz e il ritorno a 4000 Hz sono provati solo dal test `test_nbm_decode_band` (15 su 15, compilato
-a mano: nella build locale i test sono spenti, `WSJT_ENABLE_TESTS`). Nel programma vero non sono riuscito a
-provocarlo: il regolatore rimette in tempo il decoder prima che la banda arrivi a 2 ritardi su 3.
+Il ritorno a 4000 Hz (regolatore a 0, poi 20 decodifiche sotto il 60%) è provato solo dai test: con il carico acceso
+per tutta la prova il regolatore non torna a zero.
 
 ## Come rifare le misure
 
