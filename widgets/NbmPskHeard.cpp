@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmPskHeard.hpp"
 #include "NbmLocatorVote.hpp"
+#include "nbm_heard_list.hpp"
 
 #include <QDateTime>
 #include <QHash>
@@ -9,6 +10,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QStandardPaths>
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
@@ -113,6 +115,7 @@ namespace nbm
     if (c == call_) return;
     call_ = c;
     pskHeardMe ().clear ();
+    heard::storeReset (c);   // IC8TEM-Claude (18/12, voce 503): le ricezioni dell'altro nominativo non valgono piu'
   }
 
   void PskHeard::setEnabled (bool on)
@@ -135,6 +138,9 @@ namespace nbm
   void PskHeard::fetch ()
   {
     if (busy_ || call_.isEmpty () || !nam_ || !timer_->isActive ()) return;
+    // IC8TEM-Claude (18/12, voce 503): niente richieste di rete nelle prove (--test-mode), come la G7; i dati finti
+    // per le foto li mette NBM_HEARD_DEMO (mainwindow_nbmheard.cpp)
+    if (QStandardPaths::isTestModeEnabled ()) return;
     // IC8TEM-Claude (5/12, filtro a priori, revisione): mai a ridosso di un'altra richiesta PSKReporter del programma
     {
       qint64 const now = QDateTime::currentMSecsSinceEpoch ();
@@ -158,7 +164,7 @@ namespace nbm
     req.setHeader (QNetworkRequest::UserAgentHeader, "NBMODES-IC8TEM");
     busy_ = true;
     auto * reply = nam_->get (req);
-    connect (reply, &QNetworkReply::finished, this, [this, reply] {
+    connect (reply, &QNetworkReply::finished, this, [this, reply, asked = call_] {
       busy_ = false;
       reply->deleteLater ();
       if (reply->error () != QNetworkReply::NoError)
@@ -175,7 +181,11 @@ namespace nbm
         }
       timer_->setInterval (10 * 60 * 1000);
       pskNoteAnswerOk ();
-      auto const heard = parsePskReceivers (reply->readAll ());
+      auto const xml = reply->readAll ();
+      auto const heard = parsePskReceivers (xml);
+      // IC8TEM-Claude (18/12, voce 503, IU1DOF): la stessa risposta, con SNR, locatore e ora, per l'elenco «Chi mi riceve»
+      // della vista compatta e della sua finestra (nessuna richiesta in piu')
+      heard::storeSet (heard::parse (xml), QDateTime::currentSecsSinceEpoch (), asked);
       pskHeardMe () = heard;
       // IC8TEM-Claude (8/12): restano quelli visti dal cluster DM4X negli ultimi 30 minuti
       {

@@ -198,6 +198,8 @@
 #include "NbmMshvEngine.hpp"
 #include "NbmFsk441NRunner.hpp"   // IC8TEM-Claude (11/12, voce 210): secondo motore FSK441 «N»
 #include "nbm_ms_txgen.hpp"
+#include "widgets/nbm_heard_list.hpp"
+#include "widgets/NbmWhoHearsMe.hpp"   // voce 503: «Chi mi riceve» (PSK Reporter) nella vista compatta
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
@@ -853,6 +855,15 @@ struct MainWindow::NbmMockup
   QPointer<QCheckBox> maSwitch;
   QPointer<QLabel> maState;                // «3/3 slot · coda 2 · −4,8 dB/slot»
   QPointer<QLabel> maOffText;
+  // IC8TEM-Claude (18/12, voce 503, IU1DOF): a Multi Answer spenta, chi mi riceve secondo PSK Reporter
+  QPointer<QWidget> heardBox;
+  QPointer<QLabel> heardTitle;
+  QPointer<QLabel> heardText;
+  QPointer<QTimer> heardTimer;
+  bool heardPskHooked {false}, heardWhoHooked {false};   // arrivo di dati nuovi collegato
+  QString heardBand;                       // ultima banda mostrata
+  quint32 heardGen {0};                    // ultimo arrivo di dati mostrato (nbm::heard::store ().gen)
+  int heardRows {0};
   QPointer<QTreeWidget> maSlots;
   QPointer<QLabel> maQueueHead;
   QPointer<QTreeWidget> maQueue;
@@ -9774,6 +9785,50 @@ void MainWindow::nbmApplyCompactSide (bool on)
                             "nbmMuted", c);
       mk.maOffText->setWordWrap (true);
       cl->addWidget (mk.maOffText);
+      // IC8TEM-Claude (18/12, voce 503, IU1DOF: «nella vista compatta, quando non è in funzione multi answer, se non ci
+      // siano altri comandi, si possano indicare le stazioni che ci ricevono»): sotto l'interruttore, poche righe fisse
+      // (nominativo, dB, distanza o paese, minuti fa), senza barre di scorrimento. Dati gia' scaricati per le
+      // sottolineature gialle (nessuna richiesta in piu'); si ridisegna al massimo una volta al minuto e solo qui.
+      {
+        auto * hb = new QWidget {c};
+        hb->setObjectName ("nbmHeardBox");
+        auto * hv = new QVBoxLayout {hb};
+        hv->setContentsMargins (0, 2, 0, 0);
+        hv->setSpacing (1);
+        // titolo con due collegamenti (niente pulsanti: la scheda spenta resta bassa): ordine e finestra a parte
+        mk.heardTitle = label (tr ("Who receives me"), "nbmMuted", hb);
+        mk.heardTitle->setTextFormat (Qt::RichText);
+        mk.heardTitle->setWordWrap (true);   // revisione: mai piu' largo della colonna destra
+        mk.heardTitle->setTextInteractionFlags (Qt::LinksAccessibleByMouse);
+        mk.heardTitle->setToolTip (tr ("Order: latest first or farthest first (click to change)") + QLatin1Char ('\n')
+                                   + QStringLiteral ("⧉ ") + tr ("Open the full list in a separate window"));
+        connect (mk.heardTitle.data (), &QLabel::linkActivated, this, [this] (QString const& link) {
+            if (link == QLatin1String ("open")) {nbmHeardWindow (); return;}
+            m_settings->setValue ("NBM/Heard/FarFirst", !m_settings->value ("NBM/Heard/FarFirst", false).toBool ());
+            nbmRefreshCompactHeard (true, true);
+          });
+        hv->addWidget (mk.heardTitle);
+        mk.heardText = new QLabel {hb};
+        mk.heardText->setObjectName ("nbmHeardText");
+        {
+          QFont mono {"Courier New", font ().pointSize ()};
+          mono.setStyleHint (QFont::Monospace);
+          mk.heardText->setFont (mono);
+        }
+        mk.heardText->setTextFormat (Qt::PlainText);
+        mk.heardText->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+        mk.heardText->setWordWrap (false);   // righe in colonna; i messaggi vanno a capo (nbmRefreshCompactHeard)
+        hv->addWidget (mk.heardText);
+        mk.heardTimer = new QTimer {hb};
+        mk.heardTimer->setInterval (60 * 1000);
+        connect (mk.heardTimer.data (), &QTimer::timeout, this, [this] {nbmRefreshCompactHeard (true, true);});
+        // arrivo di dati nuovi: subito, se l'elenco si vede
+        // (il collegamento a PskHeard e WhoHearsMe si fa in nbmRefreshCompactHeard: avviando gia' in vista compatta questa
+        // scheda nasce prima di loro)
+        hb->hide ();
+        cl->addWidget (hb);
+        mk.heardBox = hb;
+      }
       auto tree = [this, c] (QStringList const& heads) {
           auto * t = new QTreeWidget {c};
           t->setColumnCount (heads.size ());
@@ -10629,7 +10684,7 @@ void MainWindow::nbmRefreshCompactMa ()
         }
     }
   if (mk.g19CmdSync) mk.g19CmdSync ();   // voce 405, punto 5: riquadro Comandi (Multi Answer spenta o assente)
-  if (!show) return;
+  if (!show) {nbmRefreshCompactHeard (false, false); return;}
 
   bool const on = m_nbmMaOn;
   if (mk.maSwitch && mk.maSwitch->isChecked () != on) {QSignalBlocker b {mk.maSwitch.data ()}; mk.maSwitch->setChecked (on);}
@@ -10644,6 +10699,7 @@ void MainWindow::nbmRefreshCompactMa ()
   // voce 405, punto 5: con il riquadro Comandi sotto, della Multi Answer spenta resta solo l'interruttore (bozzetto)
   bool const offText = !on && !(mk.g19Cmd && !mk.g19Cmd->isHidden ());
   if (mk.maOffText && mk.maOffText->isHidden () == offText) mk.maOffText->setVisible (offText);
+  nbmRefreshCompactHeard (!on, false);   // voce 503: a Multi Answer spenta, chi mi riceve
   if (!on && mk.g19CmdSync) mk.g19CmdSync ();   // altezza della scheda spenta con slot e coda gia' nascosti
   if (!on) return;
 
@@ -10740,6 +10796,117 @@ void MainWindow::nbmRefreshCompactMa ()
       }
     if (mk.maQueueHead->isHidden () == !m_nbmMaQueue.isEmpty ()) mk.maQueueHead->setVisible (!m_nbmMaQueue.isEmpty ());   // coda vuota: niente titolo
   }
+}
+
+// IC8TEM-Claude (18/12, voce 503, IU1DOF: «nella vista compatta, quando non è in funzione multi answer, se non ci siano
+// altri comandi, si possano indicare le stazioni che ci ricevono»). Righe della banda in uso, ultima mezz'ora (quanto
+// copre la richiesta a PSK Reporter), le piu' recenti o le piu' lontane in alto. Il lavoro vero (banda e distanza) si fa
+// una volta per risposta (nbmHeardEnrich); qui solo quando cambiano dati, banda, numero di righe o il minuto (timer da
+// 60 s acceso solo con l'elenco in vista). Nessun lavoro fuori dalla vista compatta o a finestra ridotta a icona.
+void MainWindow::nbmRefreshCompactHeard (bool want, bool force)
+{
+  if (!m_nbmMock || !m_nbmMock->heardBox) return;
+  auto& mk = *m_nbmMock;
+  want = want && mk.g19 && mk.maCard && !mk.maCard->isHidden ();
+  if (mk.heardBox->isHidden () == want)
+    {
+      mk.heardBox->setVisible (want);
+      force = true;
+    }
+  if (mk.heardTimer)
+    {
+      if (want && !mk.heardTimer->isActive ()) mk.heardTimer->start ();
+      else if (!want && mk.heardTimer->isActive ()) mk.heardTimer->stop ();
+    }
+  if (!want) return;
+  auto const& st = nbm::heard::store ();
+  // revisione: a finestra ridotta a icona niente lavoro, ma al ripristino si ridisegna (il conto non torna)
+  if (isMinimized ()) {mk.heardGen = st.gen - 1; return;}
+  // arrivo di dati nuovi: subito (collegato qui, non alla nascita della scheda: avviando gia' in vista compatta la
+  // scheda nasce prima di PskHeard)
+  auto onData = [this] {
+      if (m_nbmMock && m_nbmMock->heardBox && !m_nbmMock->heardBox->isHidden ()) nbmRefreshCompactHeard (true, false);
+    };
+  if (!mk.heardPskHooked && m_nbmPsk)
+    {
+      connect (m_nbmPsk, &nbm::PskHeard::updated, mk.heardBox.data (), [onData] (int) {onData ();});
+      mk.heardPskHooked = true;
+    }
+  if (!mk.heardWhoHooked && m_nbmWho)
+    {
+      connect (m_nbmWho.data (), &nbm::WhoHearsMe::changed, mk.heardBox.data (), onData);
+      mk.heardWhoHooked = true;
+    }
+  auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+  // poche righe e niente barre: 3 nella finestra bassa (1366x768, anche a mezzo schermo), 5 da 820 px, 6 da 1000 px
+  int const rows = height () >= 1000 ? 6 : height () >= 820 ? 5 : 3;
+  if (!force && band == mk.heardBand && rows == mk.heardRows && st.gen == mk.heardGen) return;
+  mk.heardBand = band;
+  mk.heardRows = rows;
+  mk.heardGen = st.gen;
+  nbmHeardEnrich ();
+  int const maxAgeMin = 30;
+  bool const far = m_settings->value ("NBM/Heard/FarFirst", false).toBool ();
+  qint64 const nowS = QDateTime::currentSecsSinceEpoch ();
+  // tutte le stazioni della banda (per il conto nel titolo), poi le prime righe
+  auto const all = nbm::heard::pick (st.entries, nowS, maxAgeMin * 60, band, far, 0);
+  {
+    auto const head = all.isEmpty () ? tr ("Who receives me") : tr ("Who receives me · %1").arg (all.size ());
+    auto const t = QStringLiteral ("<b>%1</b>&nbsp;&nbsp; <a href=\"order\">%2</a>&nbsp;&nbsp; <a href=\"open\">⧉</a>")
+                     .arg (head.toHtmlEscaped (), (far ? tr ("farthest first") : tr ("latest first")).toHtmlEscaped ());
+    if (mk.heardTitle->text () != t) mk.heardTitle->setText (t);
+  }
+  QStringList lines;
+  for (int i = 0; i < std::min (rows, int (all.size ())); ++i)
+    {
+      auto const& e = all[i];
+      auto where = nbmHeardWhere (e.call, e.km);
+      if (where.size () > 8) where = where.left (8);
+      lines << QStringLiteral ("%1 %2 %3 %4'").arg (e.call.left (10), -10).arg (e.snr, 3).arg (where, 8)
+                 .arg (nbm::heard::minutesAgo (nowS, e.t), 2);
+    }
+  QString text, tip;
+  bool const underline = m_settings->value ("NBM/PskUnderline", true).toBool ();
+  if (!lines.isEmpty ())
+    {
+      text = lines.join (QLatin1Char ('\n'));
+      tip = tr ("Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).\n"
+                "Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.")
+              .arg (band).arg (maxAgeMin).arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
+    }
+  else if (!underline && !st.fetchedS)
+    text = tr ("PSK Reporter is not read: the yellow underline «has copied me» is off.");
+  else if (!st.fetchedS)
+    text = QStandardPaths::isTestModeEnabled () ? tr ("No PSK Reporter data in test mode.")
+                                                : tr ("Waiting for PSK Reporter (read every 10 minutes)…");
+  else if (nowS - st.fetchedS > 20 * 60)   // revisione: PSK Reporter rallentato (429), dati vecchi, non «nessuno»
+    text = tr ("No recent data: PSK Reporter last answered at %1 UTC.")
+             .arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
+  else
+    text = tr ("No station has received you yet on %1 in the last %2 minutes.").arg (band.isEmpty () ? QStringLiteral ("—") : band).arg (maxAgeMin);
+  // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere della scheda (revisione:
+  // in Courier la riga in piu' non entrava nell'altezza data alla scheda nella colonna stretta)
+  bool const msg = lines.isEmpty ();
+  if (mk.heardText->wordWrap () != msg)
+    {
+      mk.heardText->setWordWrap (msg);
+      if (msg) mk.heardText->setFont (mk.heardTitle->font ());
+      else
+        {
+          QFont mono {"Courier New", font ().pointSize ()};
+          mono.setStyleHint (QFont::Monospace);
+          mk.heardText->setFont (mono);
+        }
+    }
+  if (mk.heardText->text () != text) mk.heardText->setText (text);
+  if (mk.heardText->toolTip () != tip) mk.heardText->setToolTip (tip);
+  // il riquadro prende l'altezza dal sizeHint (NbmNoHfwBox): per il testo che va a capo la si chiede alla larghezza vera
+  {
+    int const w = mk.maCard->width () - 24;
+    int const h = msg && w > 80 ? mk.heardText->heightForWidth (w) : 0;
+    if (mk.heardText->minimumHeight () != h) mk.heardText->setMinimumHeight (h);
+  }
+  if (mk.g19CmdSync) mk.g19CmdSync ();   // altezza della scheda spenta con le righe nuove
 }
 
 // IC8TEM-Claude (10/12, voce 118): con piu' istanze (-r) ognuna si riconosce a colpo d'occhio in ogni vista, non solo
