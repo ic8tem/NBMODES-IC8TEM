@@ -40,6 +40,16 @@ namespace nbm
       return it != logged.cend () && nowMs - it.value () < kWindowMs;
     }
 
+    // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Lo registra e avvisa»): QSO doppio = stesso nominativo (base), banda e modo
+    // gia' nel log da meno di 10 minuti (la stessa finestra della guardia V11 e della Multi Answer). Da quanti ms e'
+    // nel log; -1 = non e' un doppio. Va chiesto PRIMA di noteLogged (che segna il QSO nuovo)
+    inline qint64 duplicateAgeMs (QHash<QString, qint64> const& logged, QString const& call, QString const& band,
+                                  QString const& mode, qint64 nowMs)
+    {
+      if (!recentlyLogged (logged, call, band, mode, nowMs)) return -1;
+      return qMax (qint64 (0), nowMs - logged.value (key (call, band, mode)));
+    }
+
     // QSO registrato (a mano o in automatico): si tolgono le voci scadute e si ricorda questo
     inline void noteLogged (QHash<QString, qint64>& logged, QString const& call, QString const& band,
                             QString const& mode, qint64 nowMs)

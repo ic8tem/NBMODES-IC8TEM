@@ -14021,6 +14021,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;
   if (request) request->context->logState = QsoCompletion::LogState::Accepted;
+  // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Lo registra e avvisa»): stesso nominativo, banda e modo gia' nel log da
+  // meno di 10 minuti: il QSO va nel log come sempre, con «doppio» nel registro e un fumetto. Prima di noteLogged
+  nbmQsoDuplicateCheck (call, m_config.bands ()->find (dial_freq), request ? request->data.mode : mode);
   // IC8TEM-Claude (9/12, V11): ogni QSO nel log (a mano o in automatico) blocca per 10 minuti le registrazioni
   // automatiche dello stesso nominativo, banda e modo (vedi scheduleLogQso)
   nbm::logguard::noteLogged (m_nbmLogGuard, call, m_config.bands ()->find (dial_freq),

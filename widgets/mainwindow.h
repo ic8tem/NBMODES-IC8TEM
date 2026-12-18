@@ -3171,6 +3171,7 @@ private:
   void nbmAllTxtMonthly ();                                        // ALL.TXT -> ALL-AAAA-MM.TXT a inizio mese
   int m_nbmAllTxtMonth {0};                                        // mese (anno*12+mese, UTC) gia' controllato
   qint64 m_nbmAllTxtRetryMs {0};                                   // ultimo tentativo (dopo un rifiuto: 60 s)
+  void nbmQsoDuplicateCheck (QString const& call, QString const& band, QString const& mode);   // QSO doppio
   void add_child_to_event_filter (QObject *);
   void remove_child_from_event_filter (QObject *);
   void setup_status_bar (bool vhf);

@@ -3,7 +3,8 @@
 // «Comportamenti anomali, terzo giro del 18/12 mattina»). Le decisioni sono in funzioni pure:
 //  - memoria della versione a 32 bit, «Libera e avvisa»: widgets/NbmMemGuard.hpp (test_nbm_mem_guard);
 //  - modo sbagliato della radio, «Rimetto io il modo giusto»: widgets/NbmRigModeFix.hpp (test_nbm_rig_mode_fix);
-//  - ALL.TXT, «Un file al mese»: widgets/NbmAllTxtFiles.hpp (test_nbm_alltxt_files).
+//  - ALL.TXT, «Un file al mese»: widgets/NbmAllTxtFiles.hpp (test_nbm_alltxt_files);
+//  - QSO doppi, «Lo registra e avvisa»: nbm::logguard::duplicateAgeMs in widgets/NbmLogGuard.hpp (test_nbm_log_guard).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
@@ -26,6 +27,7 @@
 #include "widgets/NbmPanelLines.hpp"  // nbm::kBuild32Bit
 #include "widgets/NbmRigModeFix.hpp"
 #include "widgets/NbmAllTxtFiles.hpp"
+#include "widgets/NbmLogGuard.hpp"
 #include "widgets/displaytext.h"
 
 extern qint32 g_iptt;
@@ -230,4 +232,19 @@ void MainWindow::nbmAllTxtMonthly ()
     }
   m_nbmAllTxtMonth = month;
   m_nbmAllTxtRetryMs = 0;
+}
+
+// IC8TEM-Claude (18/12, voce 497, IC8TEM: «Lo registra e avvisa»): da acceptQSO, prima che il QSO nuovo sia segnato nella
+// guardia dei 10 minuti. Non registra e non toglie niente: il QSO va nel log come sempre. La guardia V11 (registrazioni
+// automatiche dello stesso QSO, RR73 mio e 73 dell'altro) resta com'era: qui arrivano le registrazioni a mano, quelle
+// degli slot della Multi Answer (nbmMaLogSlot, con il loro nominativo e non m_hisCall) e gli altri percorsi
+void MainWindow::nbmQsoDuplicateCheck (QString const& call, QString const& band, QString const& mode)
+{
+  qint64 const age = nbm::logguard::duplicateAgeMs (m_nbmLogGuard, call, band, mode, QDateTime::currentMSecsSinceEpoch ());
+  if (age < 0) return;
+  int const minutes = int ((age + 30000) / 60000);
+  LOG_WARN ("LOG QSO " << call.toStdString () << " doppio: stesso nominativo, banda " << band.toStdString () << " e modo "
+            << mode.toStdString () << " gia' nel log da " << age / 1000 << " s; registrato lo stesso");
+  nbmV497Tip (tr ("Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.")
+                .arg (call, band, mode).arg (minutes), ui->logQSOButton);
 }

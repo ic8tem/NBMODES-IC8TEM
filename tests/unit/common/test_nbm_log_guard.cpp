@@ -161,6 +161,44 @@ private Q_SLOTS:
     QVERIFY (lb.request (true, "IK0ABC", "20m", "FT8", t0 + 11 * minute));
     QCOMPARE (lb.written, 4);
   }
+
+  // IC8TEM-Claude (18/12, voce 497, IC8TEM: «Lo registra e avvisa»): QSO doppio entro 10 minuti, chiesto prima di
+  // noteLogged; il QSO si registra lo stesso (qui si conta solo l'avviso)
+  void duplicateWarnsButLogs ()
+  {
+    QHash<QString, qint64> g;
+    qint64 const t0 = 1000000000;
+    qint64 const minute = 60000;
+    QCOMPARE (duplicateAgeMs (g, "IK0ABC", "20m", "FT8", t0), qint64 (-1));   // primo QSO: niente
+    noteLogged (g, "IK0ABC", "20m", "FT8", t0);
+    QCOMPARE (duplicateAgeMs (g, "IK0ABC/P", "20m", "ft8", t0 + 3 * minute), qint64 (3 * minute));   // stesso base
+    QCOMPARE (duplicateAgeMs (g, "IK0ABC", "40m", "FT8", t0 + minute), qint64 (-1));    // altra banda
+    QCOMPARE (duplicateAgeMs (g, "IK0ABC", "20m", "FT4", t0 + minute), qint64 (-1));    // altro modo
+    QCOMPARE (duplicateAgeMs (g, "IK0ABD", "20m", "FT8", t0 + minute), qint64 (-1));    // altra stazione
+    QCOMPARE (duplicateAgeMs (g, "IK0ABC", "20m", "FT8", t0 + 10 * minute), qint64 (-1));   // oltre 10 minuti
+    QCOMPARE (duplicateAgeMs (g, "", "20m", "FT8", t0), qint64 (-1));
+  }
+
+  // Multi Answer a slot: tre stazioni registrate nello stesso periodo non sono doppi fra loro; solo un secondo log della
+  // stessa stazione lo e'. L'avviso non crea registrazioni: si contano quelle fatte
+  void multiAnswerSlotsNoFalseDuplicates ()
+  {
+    QHash<QString, qint64> g;
+    qint64 const t0 = 2000000000;
+    int written = 0, warned = 0;
+    auto log = [&] (QString const& call, qint64 t) {
+      if (duplicateAgeMs (g, call, "20m", "FT8", t) >= 0) ++warned;
+      noteLogged (g, call, "20m", "FT8", t);
+      ++written;
+    };
+    log ("JF4GRK", t0);
+    log ("IQ4JO", t0 + 200);
+    log ("<PA1HD/P>", t0 + 400);
+    QCOMPARE (warned, 0);
+    log ("IQ4JO", t0 + 4 * 60000);   // IQ4JO richiama e si rifa' il QSO
+    QCOMPARE (warned, 1);
+    QCOMPARE (written, 4);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmLogGuard)

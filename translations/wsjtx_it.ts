@@ -6790,6 +6790,11 @@ Errore (%2):%3</translation>
     <name>MainWindow</name>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Doppio: %1 è già nel log in %2 %3 (%4 min fa). Il QSO è stato registrato lo stesso.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
         <translation>La radio resta in %1 e non accetta %2: trasmissione fermata. Controlla il modo sulla radio, poi premi Abilita TX.</translation>
     </message>
