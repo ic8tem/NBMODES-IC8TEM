@@ -8,6 +8,8 @@
 
 #include <functional>
 
+#include <QtGlobal>
+
 namespace nbm
 {
   namespace power
@@ -15,6 +17,13 @@ namespace nbm
     enum class Event {Suspend, Resume};
     // una sola funzione per volta: la finestra principale nuova (cambio di configurazione) sostituisce la vecchia
     void install (std::function<void (Event)> onEvent);
+
+    // IC8TEM-Claude (18/12, voce 495, generale: «la voce 476 corregge da sola l'orologio di Windows»): millisecondi
+    // dall'avvio del PC, standby e ibernazione compresi, sempre in avanti e mai toccati dall'ora di Windows. La 476
+    // sposta l'ora (NTP o DT medio delle decodifiche): con l'ora di Windows un salto avanti di 5 s sembrava audio
+    // fermo (TX spenta) e uno di oltre un minuto sembrava uno standby. Windows: GetTickCount64 (da Vista, va bene per
+    // Windows 7); Linux: CLOCK_BOOTTIME; altrove il monotono di Qt. Sempre maggiore di 0 (0 = «mai» nei controlli).
+    qint64 uptimeMs ();
   }
 }
 

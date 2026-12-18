@@ -5,7 +5,7 @@
 // un'eventuale TX si ferma, radio e audio si riaprono e il registro lo dice.
 // Il risveglio si vede in due modi: il messaggio di Windows (WM_POWERBROADCAST, PBT_APMRESUMEAUTOMATIC o
 // PBT_APMRESUMESUSPEND, da Windows 2000: va bene per Windows 7) e, come riserva e fuori da Windows, un buco nel
-// giro del timer di 1 s (orologio monotono o orologio del PC fermi o saltati di oltre kGapMs). I due segni dello
+// giro del timer di 1 s (orologio dall'avvio del PC, standby compreso, saltato di oltre kGapMs; l'ora di Windows no). I due segni dello
 // stesso risveglio arrivano a pochi secondi l'uno dall'altro: conta il primo (kQuietMs).
 // Funzioni pure, senza widget: le prova test_nbm_resume.
 #ifndef NBM_RESUME_HPP
@@ -21,27 +21,35 @@ namespace nbm
                                                 // di un minuto e' gia' un guasto: spegnere la TX e' prudente)
     static constexpr qint64 kQuietMs = 120000;  // segni dello stesso risveglio: uno solo
     static constexpr qint64 kReopenDelayMs = 5000;   // radio e audio si riaprono dopo 5 s: le porte USB ripartono
+    static constexpr qint64 kClockJumpMs = 2000;     // ora di Windows spostata: oltre 2 s si scrive nel registro
 
     class Detector
     {
     public:
-      // giro del timer: mono = orologio monotono (ms), wall = orologio del PC (ms). true = risveglio da gestire.
-      // revisione: useWall falso su Windows (li' c'e' l'avviso del sistema): una sincronizzazione che sposta l'orologio
-      // del PC di oltre un minuto (PC vecchio con la pila scarica) non deve chiudere e riaprire la radio
-      bool tick (qint64 mono, qint64 wall, bool useWall = true)
+      // giro del timer: mono = millisecondi dall'avvio del PC, standby compreso (nbm::power::uptimeMs), wall = ora
+      // di Windows (ms). true = risveglio da gestire.
+      // IC8TEM-Claude (18/12, voce 495, generale: «un salto dell'ora dovuto alla correzione non deve sembrare uno
+      // standby»): decide solo mono. L'ora di Windows la sposta anche NBMODES (voce 476, NTP o DT medio): un suo salto
+      // non e' uno standby, e clockJumpMs () lo riporta per il registro.
+      bool tick (qint64 mono, qint64 wall)
       {
         bool gap = false;
+        clockJump_ = 0;
         if (armed_)
           {
             qint64 const dm = mono - lastMono_;
-            qint64 const dw = wall - lastWall_;   // all'indietro (orologio corretto): non conta
-            gap = dm > kGapMs || (useWall && dw > kGapMs);
+            gap = dm > kGapMs;
+            qint64 const jump = (wall - lastWall_) - dm;   // quanto l'ora di Windows e' andata oltre il tempo vero
+            if (!gap && (jump > kClockJumpMs || jump < -kClockJumpMs)) clockJump_ = jump;
           }
         armed_ = true;
         lastMono_ = mono;
         lastWall_ = wall;
         return gap && fire (mono);
       }
+
+      // ultimo giro: ora di Windows spostata di questi ms (avanti > 0, indietro < 0) senza standby; 0 = niente
+      qint64 clockJumpMs () const {return clockJump_;}
 
       // messaggio di risveglio del sistema (Windows). true = risveglio da gestire
       bool event (qint64 mono) {return fire (mono);}
@@ -64,6 +72,7 @@ namespace nbm
       qint64 lastMono_ {0};
       qint64 lastWall_ {0};
       qint64 lastFire_ {0};
+      qint64 clockJump_ {0};
     };
   }
 }

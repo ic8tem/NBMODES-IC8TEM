@@ -1,10 +1,12 @@
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Spegne Abilita TX e riconnette»): ripresa dopo standby o ibernazione
 #include <QtTest>
 #include "widgets/NbmResume.hpp"
+#include "widgets/NbmPowerEvents.hpp"
 
 using nbm::resume::Detector;
 using nbm::resume::kGapMs;
 using nbm::resume::kQuietMs;
+using nbm::resume::kClockJumpMs;
 
 class TestNbmResume : public QObject
 {
@@ -19,7 +21,7 @@ private Q_SLOTS:
 
   void monotonicGapIsAResume ()
   {
-    // Windows: l'orologio monotono va avanti anche in standby
+    // il tempo dall'avvio del PC (GetTickCount64, CLOCK_BOOTTIME) va avanti anche in standby
     Detector d;
     d.tick (0, 0);
     d.tick (1000, 1000);
@@ -27,12 +29,17 @@ private Q_SLOTS:
     QVERIFY (!d.tick (2000 + kGapMs + 1, 2000 + kGapMs + 1));
   }
 
-  void wallClockGapIsAResume ()
+  // IC8TEM-Claude (18/12, voce 495, generale: «un salto dell'ora dovuto alla correzione non deve sembrare uno
+  // standby»): la voce 476 sposta l'ora di Windows (NTP o DT medio). Prima su Linux un salto avanti di un'ora era uno
+  // standby; ora decide solo il tempo dall'avvio del PC e il salto si legge in clockJumpMs per il registro
+  void clockSetForwardIsNotAResume ()
   {
-    // Linux: l'orologio monotono si ferma in standby, quello del PC no
     Detector d;
     d.tick (0, 0);
-    QVERIFY (d.tick (1000, 3600000));
+    QVERIFY (!d.tick (1000, 3601000));          // ora di Windows avanti di un'ora in un giro di 1 s
+    QCOMPARE (d.clockJumpMs (), qint64 {3600000});
+    QVERIFY (!d.tick (2000, 3602000));          // il giro dopo e' normale
+    QCOMPARE (d.clockJumpMs (), qint64 {0});
   }
 
   void clockSetBackwardsIsNot ()
@@ -40,6 +47,27 @@ private Q_SLOTS:
     Detector d;
     d.tick (0, 3600000);
     QVERIFY (!d.tick (1000, 0));   // orologio del PC corretto all'indietro
+    QCOMPARE (d.clockJumpMs (), qint64 {-3601000});
+  }
+
+  void smallCorrectionIsNotLogged ()
+  {
+    // la 476 di solito sposta l'ora di poco (DT medio): sotto kClockJumpMs niente riga nel registro
+    Detector d;
+    d.tick (0, 0);
+    QVERIFY (!d.tick (1000, 1000 + kClockJumpMs));
+    QCOMPARE (d.clockJumpMs (), qint64 {0});
+    QVERIFY (!d.tick (2000, 2000 + kClockJumpMs + kClockJumpMs + 1));
+    QCOMPARE (d.clockJumpMs (), kClockJumpMs + 1);
+  }
+
+  void standbyAndClockJumpTogetherIsAResume ()
+  {
+    // standby vero mentre l'ora e' stata corretta: conta lo standby, e il salto non si scrive a parte
+    Detector d;
+    d.tick (0, 0);
+    QVERIFY (d.tick (1000 + kGapMs + 1, 7200000));
+    QCOMPARE (d.clockJumpMs (), qint64 {0});
   }
 
   void shortFreezeIsNot ()
@@ -59,13 +87,13 @@ private Q_SLOTS:
     QVERIFY (d.event (500000 + kQuietMs));   // un altro standby, piu' tardi: si'
   }
 
-  void windowsIgnoresWallClockJumps ()
+  void onlyUptimeGapCounts ()
   {
-    // revisione: su Windows conta l'avviso del sistema; l'orologio del PC sincronizzato in avanti non e' uno standby
+    // l'ora di Windows ferma (o tornata indietro) mentre il tempo dall'avvio salta di oltre un minuto: standby
     Detector d;
-    d.tick (0, 0, false);
-    QVERIFY (!d.tick (1000, 3600000, false));
-    QVERIFY (d.tick (1000 + kGapMs + 1, 3600000, false));   // il monotono fermo da oltre un minuto si'
+    d.tick (0, 3600000);
+    QVERIFY (!d.tick (1000, 3600000));
+    QVERIFY (d.tick (1000 + kGapMs + 1, 3600000));
   }
 
   void secondStandbySoonAfterCounts ()
@@ -77,6 +105,17 @@ private Q_SLOTS:
     d.suspending ();
     QVERIFY (d.event (130000));
     QVERIFY (!d.event (130500));   // lo stesso avviso a un'altra finestra
+  }
+
+  void uptimeMovesForward ()
+  {
+    // nbm::power::uptimeMs: mai 0 (0 = «mai» nei controlli) e sempre in avanti
+    qint64 const a = nbm::power::uptimeMs ();
+    QTest::qSleep (60);
+    qint64 const b = nbm::power::uptimeMs ();
+    QVERIFY (a > 0);
+    QVERIFY (b - a >= 30);
+    QVERIFY (b - a < 10000);
   }
 
   void gapThenMessageCountOnce ()

@@ -64,3 +64,29 @@ namespace nbm
   }
 }
 #endif
+
+#if defined (Q_OS_LINUX)
+#include <time.h>
+#elif !defined (Q_OS_WIN)
+#include <QElapsedTimer>
+#endif
+
+namespace nbm
+{
+  namespace power
+  {
+    qint64 uptimeMs ()
+    {
+#if defined (Q_OS_WIN)
+      return static_cast<qint64> (GetTickCount64 ()) + 1;
+#elif defined (Q_OS_LINUX)
+      timespec ts {};
+      clock_gettime (CLOCK_BOOTTIME, &ts);
+      return static_cast<qint64> (ts.tv_sec) * 1000 + ts.tv_nsec / 1000000 + 1;
+#else
+      static QElapsedTimer const t = [] {QElapsedTimer e; e.start (); return e;} ();
+      return t.elapsed () + 1;
+#endif
+    }
+  }
+}
