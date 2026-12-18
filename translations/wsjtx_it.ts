@@ -18648,6 +18648,21 @@ Finché il file non torna, la decodifica non parte.</translation>
         <translation>Ora NBMODES si chiude.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Decoder mancante: decodifica ferma. Clicca qui per sapere cosa fare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Un file del decoder manca o è bloccato, spesso dall&apos;antivirus. Clicca per vedere quale file e come ripristinarlo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>La decodifica è ferma finché il file non torna. La finestra del messaggio spiega quale file manca e cosa fare.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
         <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>
