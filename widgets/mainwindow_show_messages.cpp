@@ -111,6 +111,14 @@ void MainWindow::subProcessError (QString const& program, QStringList const& pro
 {
   if (m_valid)
     {
+      // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): se l'eseguibile (es. wsprd) manca, per
+      // esempio in quarantena dall'antivirus, il popup spiega quale file e cosa fare invece del messaggio di sistema
+      if (nbmProcessFileMissing (program))
+        {
+          m_valid = false;              // ensures exit if still constructing
+          QTimer::singleShot (0, this, SLOT (close ()));
+          return;
+        }
       QStringList arguments;
       for (auto argument: processArguments)
         {

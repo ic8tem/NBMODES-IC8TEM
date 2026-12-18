@@ -2,7 +2,8 @@
 // IC8TEM-Claude (18/12, voce 496): comportamenti anomali, secondo giro (decisioni di IC8TEM del 18/12 mattina).
 //  1. decoder che si chiude da solo: «Riavvio da solo» (regola in widgets/NbmDecoderRestart.hpp);
 //  2. log ADIF bloccato da un altro programma: «File di riserva e riprova» (logbook/NbmAdifReserve.hpp);
-//  3. finestra fuori dallo schermo all'avvio: «La riporto sullo schermo» (widgets/NbmScreenFit.hpp).
+//  3. finestra fuori dallo schermo all'avvio: «La riporto sullo schermo» (widgets/NbmScreenFit.hpp);
+//  4. decoder che manca all'avvio (antivirus): «Spiego cosa fare» (widgets/NbmDecoderMissing.hpp).
 // Le decisioni sono funzioni pure con i loro test; qui solo i collegamenti con la finestra.
 #include "mainwindow.h"
 #include "Configuration.hpp"
@@ -10,6 +11,7 @@
 #include "Logger.hpp"
 #include "Audio/WavFile.hpp"
 #include "NbmDecoderRestart.hpp"
+#include "NbmDecoderMissing.hpp"
 #include "NbmLogWindow.hpp"
 #include "logbook/NbmAdifReserve.hpp"
 #include "NbmScreenFit.hpp"
@@ -26,6 +28,8 @@
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QPointer>
+#include <QPushButton>
+#include <QSplashScreen>
 #include <QStandardPaths>
 #include <QTimer>
 #include <QtConcurrent/QtConcurrentRun>
@@ -305,6 +309,99 @@ namespace
                 << rect (f.frame) << (f.resized ? ", rimpicciolita" : "") << ")");
     }
   };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 4. Decoder che manca all'avvio
+// IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): regole in widgets/NbmDecoderMissing.hpp. Se il
+// decoder non parte perche' il suo eseguibile o una DLL mancano (antivirus che li mette in quarantena) un popup dice
+// quale file e cosa fare, con una riga nel registro. Il programma resta aperto senza decodifica: niente riavvio
+// automatico (pezzo 1) ne' riprove, si riprova solo col pulsante «Riprova» dopo aver rimesso il file.
+// Vero se il guasto era questo (gestito qui)
+bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
+{
+  using Kind = DecoderBackend::Failure::Kind;
+  if (m_closing || !m_valid || m_automated_test) return false;
+  bool const exists = !failure.program.isEmpty () && QFileInfo::exists (failure.program);
+  auto const cause = nbm::decmissing::cause (Kind::StartError == failure.kind, Kind::StartExit == failure.kind,
+                                             failure.code, exists);
+  if (nbm::decmissing::Cause::None == cause) return false;
+  m_nbmDecExitPending = false;   // niente riprove automatiche del pezzo 1: il file non torna da solo
+  m_nbmDecStartRetries = 0;
+  auto const program = QDir::toNativeSeparators (failure.program);
+  QString file;
+  QString why;
+  switch (cause)
+    {
+    case nbm::decmissing::Cause::Exe:
+      file = program;
+      why = QStringLiteral ("manca l'eseguibile");
+      break;
+    case nbm::decmissing::Cause::Blocked:
+      file = program;
+      why = QStringLiteral ("Windows non lo avvia (") + failure.reason + QStringLiteral (")");
+      break;
+    case nbm::decmissing::Cause::Dll:
+      {
+        QDir const dir {QFileInfo {failure.program}.absolutePath ()};
+        auto const missing = nbm::decmissing::missingDlls ([&dir] (QString const& n) {return dir.exists (n);});
+        auto const code = QStringLiteral ("0x") + QString::number (quint32 (failure.code), 16).toUpper ().rightJustified (8, QLatin1Char {'0'});
+        if (missing.isEmpty ())
+          file = tr ("a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 "
+                     "(Universal C Runtime) may be missing.").arg (program, code);
+        else
+          for (auto const& n : missing) file += (file.isEmpty () ? QString {} : QStringLiteral ("\n")) + QDir::toNativeSeparators (dir.filePath (n));
+        why = QStringLiteral ("manca una DLL, codice ") + code
+          + (missing.isEmpty () ? QString {} : QStringLiteral (": ") + missing.join (QStringLiteral (", ")));
+      }
+      break;
+    case nbm::decmissing::Cause::None:
+      return false;
+    }
+  LOG_WARN ("DECODER: non parte, " << why.toStdString () << " (" << program.toStdString ()
+            << "). Antivirus? Popup all'operatore, decodifica ferma finche' il file non torna");
+  // il popup fuori dal segnale del processo (a volte arriva dentro QProcess::start, nel costruttore)
+  QTimer::singleShot (0, this, [this, file] {nbmDecoderMissingPopup (file, true);});
+  return true;
+}
+
+// popup del file mancante. retry: pulsante «Riprova» che rilancia il decoder (solo per il decoder principale); senza,
+// NBMODES poi si chiude come prima (wsprd: la decodifica WSPR resterebbe a meta')
+bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
+{
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  QMessageBox box {QMessageBox::Warning, tr ("Decoder file missing"),
+                   tr ("NBMODES cannot start the decoder because this file is missing or blocked:\n\n%1\n\n"
+                       "Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine "
+                       "(or protection history), restore the file and allow it, for example by adding the NBMODES folder "
+                       "to the exclusions. Otherwise reinstall NBMODES.\n\n"
+                       "Until the file is back, decoding does not start.").arg (file)
+                   + (retry ? QString {} : QStringLiteral ("\n\n") + tr ("NBMODES will now close.")),
+                   QMessageBox::NoButton, this};
+  QPushButton * again = retry ? box.addButton (tr ("Retry"), QMessageBox::AcceptRole) : nullptr;
+  box.addButton (QMessageBox::Close);
+  box.exec ();
+  if (again && box.clickedButton () == again)
+    {
+      LOG_INFO ("DECODER: nuovo tentativo chiesto dall'operatore dopo il file mancante");
+      QTimer::singleShot (0, this, [this] {
+          if (!m_closing && !m_decoderBackend->restartInProgress () && !m_decoderBackend->available ())
+            requestDecoderRestart ("retry after missing decoder file (voce 496)");
+        });
+      return true;
+    }
+  return false;
+}
+
+// processi lanciati a ogni decodifica (wsprd in WSPR): se l'eseguibile manca, al posto del messaggio di sistema lo stesso
+// popup che spiega cosa fare, poi il comportamento di prima (chiusura). Vero se il file manca
+bool MainWindow::nbmProcessFileMissing (QString const& program)
+{
+  if (m_automated_test || program.isEmpty () || QFileInfo::exists (program)) return false;
+  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (program).toStdString () << " (antivirus?)");
+  if (!nbm::decmissing::firstTime (m_nbmMissingShown, program)) return true;
+  nbmDecoderMissingPopup (QDir::toNativeSeparators (program), false);
+  return true;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

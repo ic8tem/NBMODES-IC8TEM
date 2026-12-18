@@ -18554,6 +18554,43 @@ Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandal
         <translation>QSO del file di riserva aggiunti al log: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>una DLL che serve a %1 (codice di Windows %2). Su Windows 7 potrebbe mancare l&apos;aggiornamento di Windows KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>Manca un file del decoder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES non riesce ad avviare il decoder perché questo file manca o è bloccato:
+
+%1
+
+Spesso è l&apos;antivirus che l&apos;ha messo in quarantena. Apri l&apos;antivirus, guarda nella quarantena (o nella cronologia della protezione), ripristina il file e consentilo, per esempio aggiungendo la cartella di NBMODES alle esclusioni. Altrimenti reinstalla NBMODES.
+
+Finché il file non torna, la decodifica non parte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>Riprova</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>Ora NBMODES si chiude.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
         <translation>ingresso della scheda audio saturo: abbassa il livello della radio o di registrazione di Windows, non il Vol RX</translation>

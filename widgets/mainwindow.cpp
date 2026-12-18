@@ -8335,6 +8335,8 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
   using Kind = DecoderBackend::Failure::Kind;
   // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
   // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
+  // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
+  if (nbmDecoderFileMissing (failure)) return;
   if (nbmDecoderReplacementFailed (failure)) return;
   switch (failure.kind)
     {
