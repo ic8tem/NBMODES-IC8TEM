@@ -2114,8 +2114,9 @@ int main(int argc, char *argv[])
       // niente distacco delle DLL con un thread del pool ucciso a meta')
       if (!nbm::G7Locator::waitCloseWrite (30000))
         {
+          // IC8TEM-Claude (18/12, voce 492, IC8TEM: «File a parte»): i locatori non scritti non si perdono piu'
           LOG_WARN ("CALL3.TXT: si esce senza aspettare oltre i 30 s: il file di prima resta intatto (salvataggio atomico),"
-                    " persi solo i nominativi nuovi di questa sessione");
+                    " i locatori di questa sessione restano in CALL3-in-attesa.txt ed entrano al prossimo avvio");
           multi_settings.settings ()->sync ();
           boost::log::core::get ()->flush ();
           std::fflush (nullptr);
