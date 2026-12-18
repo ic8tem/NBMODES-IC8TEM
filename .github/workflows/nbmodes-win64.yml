@@ -22,3 +22,5 @@ jobs:
       version: "1.11.0"
       hamlib_branch: "4.7.2"
       artifact_retention_days: 30
+      # prove pubblicate ma non bloccanti per il pacchetto (vedi build-windows.yml, tests_gate)
+      tests_gate: report

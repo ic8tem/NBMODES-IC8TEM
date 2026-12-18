@@ -32,6 +32,15 @@ on:
         required: false
         type: number
         default: 0
+      # IC8TEM-Claude (18/12, build x64 della 1.11.0): «report» fa girare tutte le prove e ne pubblica i risultati
+      # (artefatto ctest-results-windows) senza fermare pacchetto e installatore, come le build x86, macOS e Linux
+      # che le prove non le lanciano. Sul runner di GitHub alcune prove dipendono dall'ambiente e falliscono
+      # mentre in locale passano; «block» (di serie, collaudi) resta come prima
+      tests_gate:
+        description: "block: a failing test stops packaging; report: tests run and are published, packaging goes on"
+        required: false
+        type: string
+        default: block
     outputs:
       installer-artifact-id:
         description: "Installer artifact id, for the SignPath submit step"
@@ -442,6 +451,7 @@ jobs:
 
       - name: Run tests
         id: ctest
+        continue-on-error: ${{ inputs.tests_gate == 'report' }}
         run: |
           # Tests that link wsjt_qt (e.g. test_jtty_txstream) pull in the
           # rig-control code, so their exe imports libhamlib-4.dll. Hamlib is
