@@ -6790,7 +6790,7 @@ Errore (%2):%3</translation>
     <name>MainWindow</name>
     <message>
         <source>Preparing the callsign list…</source>
-        <translation>Preparo l&apos;elenco dei nominativi…</translation>
+        <translation>Elenco nominativi…</translation>
     </message>
     <message>
         <source>Telnet cluster…</source>
