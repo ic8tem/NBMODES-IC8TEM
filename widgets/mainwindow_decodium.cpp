@@ -36,6 +36,7 @@
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmDecodeHistory.hpp"
 #include "widgets/NbmDecodiumIdeas.hpp"
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 #include "widgets/NbmWheelGuard.hpp"   // voce 446: VolumeCauseScope
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp (PTT acceso)
@@ -570,6 +571,15 @@ void MainWindow::nbmDxcalApply ()
 void MainWindow::nbmDxcalDownload (bool manual)
 {
   if (m_nbmDxcalReply) return;
+  // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode nemmeno
+  // «Aggiorna ora» scarica il calendario. Riga nel registro e segnale di fine, cosi' il dialogo riabilita il pulsante
+  // e rimette la riga com'era (il messaggio non lo legge); nessuna scritta nuova a video. L'automatico e' gia' fermo
+  if (nbm::testnet::fileDownload (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
+    {
+      LOG_INFO ("Calendario DXpedition (voce 235): --test-mode, niente scaricamento (prove senza internet)");
+      Q_EMIT nbmDxcalUpdated (QString {});
+      return;
+    }
   QNetworkRequest req {QUrl {kDxcalUrl}};
   req.setHeader (QNetworkRequest::UserAgentHeader, QStringLiteral ("NBMODES-IC8TEM"));
   req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);

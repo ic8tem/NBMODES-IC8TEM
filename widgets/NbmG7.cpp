@@ -706,8 +706,11 @@ namespace nbm
     auto slow = [&] (char const * b, char const * e) {
       auto const raw = QString::fromLatin1 (b, int (e - b));
       auto const t = raw.trimmed ();
-      if (t == kManual || t == kCluster) {pinned = true; return;}
-      if (t == kBody) {pinned = false; return;}
+      // IC8TEM-Claude (18/12, voce 492 seguito, IC8TEM: «niente download in prova», punto deciso dalla generale):
+      // segnaposto riconosciuti come in apply_learned e Call3Updater::merge (block_marker: anche con la spiegazione
+      // dopo, come nel CALL3.TXT di serie, e il blocco FISSI). Prima, sul file di serie, a mano, fisse e cluster non
+      // risultavano fissate: observe e G7VRD potevano mostrare un locatore nuovo che apply_learned poi non scriveva
+      if (int const m = block_marker (t)) {pinned = m != 4; return;}
       if (split_line (raw, call, grid))
         {
           auto const g = grid.toLatin1 ();
@@ -727,9 +730,9 @@ namespace nbm
       while (e > b && qt_space (e[-1])) --e;
       int const n = int (e - b);
       if (!n) return;
-      auto const is = [b, n] (char const * s) {return n == int (std::strlen (s)) && !std::memcmp (b, s, size_t (n));};
-      if (is (kManual) || is (kCluster)) {pinned = true; return;}
-      if (is (kBody)) {pinned = false; return;}
+      // voce 492 seguito: segnaposto con block_marker, come nella via lenta (solo le righe «// [», poche)
+      if (n >= 4 && !std::memcmp (b, "// [", 4))
+        if (int const m = block_marker (QString::fromLatin1 (b, n))) {pinned = m != 4; return;}
       if ((n >= 2 && b[0] == '/' && b[1] == '/') || (n >= 4 && !std::memcmp (b, "ZZZZ", 4))) return;
       char const * c1 = static_cast<char const *> (std::memchr (b, ',', size_t (n)));
       char const * const ce0 = c1 ? c1 : e;
@@ -814,8 +817,8 @@ namespace nbm
     return it->len;
   }
 
-  // IC8TEM-Claude T1 (4/12): stesso risultato di load sul file appena scritto, senza rileggerlo. Le voci a mano e
-  // del cluster (pinned) vengono prima nel file e load tiene la prima: non si toccano. Le nuove si fondono dal fondo,
+  // IC8TEM-Claude T1 (4/12): stesso risultato di load sul file appena scritto, senza rileggerlo. Le voci a mano,
+  // fisse e del cluster (pinned) vengono prima nel file e load tiene la prima: non si toccano. Le nuove si fondono dal fondo,
   // con una sola reserve esatta (niente raddoppio della capacita' e niente buffer temporaneo).
   void Call3Index::patch (std::vector<std::pair<QString, QString>> const& changes, QHash<QString, int> const& gridCounts)
   {
@@ -1024,7 +1027,9 @@ namespace nbm
     auto const call = raw.trimmed ().toUpper ();
     if (call.size () < 3 || call.contains ('/') || call.contains ('-') || call.contains ('<')) return;
     if (overlay_.contains (call)) return;
-    if (index_->lookup (call) == 6) return;
+    // voce 492 seguito (revisione avversaria): neanche le voci fisse a 4 caratteri (I0AMW,JN61): la risposta si scartava
+    bool pinned = false;
+    if (index_->lookup (call, nullptr, &pinned) == 6 || pinned) return;
     auto const now = QDateTime::currentDateTimeUtc ();
     auto const a = asked_.constFind (call);
     if (a != asked_.cend () && a.value ().secsTo (now) < 24 * 3600) return;
@@ -1246,6 +1251,14 @@ namespace nbm
     static QRegularExpression const g6 {"^[A-R]{2}[0-9]{2}[A-X]{2}$"};
     if (call.size () < 3 || !g6.match (grid).hasMatch ()) return false;
     if (grid.endsWith ("LL") || grid.endsWith ("MM")) return false;   // centro del quadrato messo per riempire
+    // IC8TEM-Claude (18/12, voce 492 seguito, revisione avversaria): una voce a mano, fissa o del cluster vale sopra
+    // tutto e apply_learned non la riscrive: lo spot non deve cambiarla nemmeno in memoria (overlay_), se no colori e
+    // distanze mostravano per tutta la sessione un locatore che CALL3.TXT non avra' mai
+    if (index_)
+      {
+        bool pinned = false;
+        if (index_->lookup (call, nullptr, &pinned) && pinned) return false;
+      }
     auto const have = known (call);
     if (have == grid) return false;
     learned_.insert (call, QLatin1Char ('!') + grid);

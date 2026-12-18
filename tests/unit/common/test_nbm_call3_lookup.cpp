@@ -106,8 +106,11 @@ namespace
           if (lc.size () >= 3) r.late.insert (QString::fromLatin1 (lc));
           auto const raw = QString::fromLatin1 (bytes);
           auto const t = raw.trimmed ();
-          if (t == "// [LIVETROPOVHF-MANUALI]" || t == "// [LIVETROPOVHF-CLUSTER]") {pinned = true; continue;}
-          if (t == "// [LIVETROPOVHF-FONTI]") {pinned = false; continue;}
+          // voce 492 seguito (18/12): segnaposto anche con la spiegazione dopo e blocco FISSI, come Call3Updater::merge
+          // (prima il confronto era esatto e sul CALL3 di serie a mano, fisse e cluster non risultavano fissate)
+          if (t.startsWith ("// [LIVETROPOVHF-MANUALI]") || t.startsWith ("// [NBMODES-FISSI]")
+              || t.startsWith ("// [LIVETROPOVHF-CLUSTER]")) {pinned = true; continue;}
+          if (t.startsWith ("// [LIVETROPOVHF-FONTI]")) {pinned = false; continue;}
           if (!split_line (raw, call, grid)) continue;
           if (grid.size () == 6) ++r.counts[grid];
           if (!r.first.contains (call)) r.first.insert (call, qMakePair (grid, pinned));
@@ -125,7 +128,11 @@ namespace
     out += "// CALL3 difficile della prova voce 486\n";
     out += "// [LIVETROPOVHF-MANUALI]\n";
     out += "  dl1abc , jn70ab ,,,\n";            // voce a mano, minuscole e spazi
-    out += "// [LIVETROPOVHF-CLUSTER]\n";
+    // voce 492 seguito: blocco FISSI con la spiegazione dopo il segnaposto, come nel CALL3 di serie, e un commento «// [»
+    out += "// [NBMODES-FISSI] locatori fissi / fixed locators\n";
+    out += "I0AMW,JN61,,,\n";
+    out += "// [ALTRO] un commento qualsiasi\n";
+    out += "// [LIVETROPOVHF-CLUSTER] localit\xE0 dichiarata\n";   // revisione: segnaposto per la via lenta (byte > 0x7F)
     out += "\tW2XYZ\t,\tFN20\t,x\n";              // tabulazioni
     out += "  // [LIVETROPOVHF-FONTI]  \r\n";     // marcatore con spazi e CR
     out += "DL1ABC,JO62,,,\n";                   // doppione della voce a mano: vale quella
@@ -452,8 +459,14 @@ private Q_SLOTS:
     QString g;
     QCOMPARE (idx->lookup ("OH2BH", &g), 6);
     QCOMPARE (g, QStringLiteral ("KP20LE"));
-    QCOMPARE (idx->lookup ("IK0PET", &g), 6);
+    bool pinned = false;
+    QCOMPARE (idx->lookup ("IK0PET", &g, &pinned), 6);
     QCOMPARE (g, QStringLiteral ("JN61FU"));
+    // voce 492 seguito: segnaposto con la spiegazione riconosciuti anche dall'indice: a mano, fisse e cluster fissate
+    QVERIFY (pinned);
+    QVERIFY (idx->lookup ("IK8ZZZ", &g, &pinned) && pinned);
+    QVERIFY (idx->lookup ("YU4DUI", &g, &pinned) && pinned);
+    QVERIFY (idx->lookup ("OH2BH", &g, &pinned) && !pinned);
     QVERIFY (idx->known ("2E0AJS"));   // la fase tardiva lo conosce ancora
     QCOMPARE (idx->lookup ("1A3A", &g), 6);
     // una seconda scrittura resta pulita
@@ -504,6 +517,27 @@ private Q_SLOTS:
     writeAllOf (path, crlf);
     QCOMPARE (nbm::G7Locator::applyLearned (path, {{"AB1CDF", "FN43"}}), 1);
     QCOMPARE (readAllOf (path), fast);
+  }
+
+  // IC8TEM-Claude (18/12, voce 492 seguito, revisione avversaria): uno spot del cluster non cambia in memoria una voce
+  // a mano o fissa del CALL3 di serie (segnaposto con la spiegazione dopo); una voce delle fonti invece si'
+  void clusterKeepsPinned ()
+  {
+    QTemporaryDir d;
+    QVERIFY (d.isValid ());
+    auto const path = d.filePath ("CALL3.TXT");
+    writeAllOf (path, seriesCall3 ());
+    QNetworkAccessManager nam;
+    nbm::G7Locator g7 {&nam, path};
+    g7.setEnabled (false);
+    QTRY_VERIFY_WITH_TIMEOUT (!g7.indexBuildingNow () && g7.call3Ready (), 20000);
+    QVERIFY (!g7.clusterCorrection ("IK0PET", "JN61FV"));   // fissa
+    QVERIFY (!g7.clusterCorrection ("IK8ZZZ", "JN70AB"));   // a mano
+    QVERIFY (!g7.clusterCorrection ("YU4DUI", "KN04FT"));   // cluster
+    QVERIFY (g7.clusterCorrection ("OH2BH", "KP20LE"));     // fonti: si'
+    QString g;
+    QVERIFY (g7.call3Grid ("IK0PET", &g));
+    QCOMPARE (g, QStringLiteral ("JN61FU"));
   }
 
   // IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in prova»): in --test-mode niente
@@ -799,6 +833,11 @@ private Q_SLOTS:
         QCOMPARE (idx->lookup ("DL1ABC", &g, &p), 6);
         QVERIFY (p);
         QCOMPARE (g, QString {"JN70AB"});
+        p = false;
+        QCOMPARE (idx->lookup ("I0AMW", &g, &p), 4);   // voce 492 seguito: blocco FISSI con la spiegazione
+        QVERIFY (p);
+        QVERIFY (!idx->known ("// [ALTRO] un commento qualsiasi"));
+        QVERIFY (idx->lookup ("W2XYZ", &g, &p) == 4 && p);   // dopo il segnaposto CLUSTER letto dalla via lenta
         QCOMPARE (idx->lookup ("VK2ZZZ"), 4);
         QCOMPARE (idx->lookup ("HB9ABC", &g), 6);
         QCOMPARE (g, QString {"JN47AB"});
