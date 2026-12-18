@@ -20855,6 +20855,18 @@ Dosya geri gelene kadar çözme başlamaz.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Telsiz %1 bandından %2 bandına geçti: yayın, Multi Answer ve Hunt durduruldu, eski bandın çağrıları temizlendi. Bunları yeni bantta yeniden açın.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Çözücü eksik: çözme durdu. Ne yapılacağını görmek için buraya tıklayın</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Bir çözücü dosyası eksik veya engellenmiş, çoğu zaman virüsten koruma programı yüzünden. Hangi dosya olduğunu ve nasıl geri yükleneceğini görmek için tıklayın.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dosya geri gelene kadar çözme durmuştur. İleti penceresi hangi dosyanın eksik olduğunu ve ne yapılacağını açıklar.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

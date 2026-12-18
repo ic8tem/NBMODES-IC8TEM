@@ -20853,6 +20853,18 @@ Tant que le fichier n'est pas revenu, le décodage ne démarre pas.</translation
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>La radio est passée de %1 à %2 : émission, Multi Answer et Hunt arrêtés, appels de l&apos;ancienne bande effacés. Réactivez-les sur la nouvelle bande.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Décodeur manquant : décodage arrêté. Cliquez ici pour savoir quoi faire</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Un fichier du décodeur est manquant ou bloqué, souvent par l&apos;antivirus. Cliquez pour voir de quel fichier il s&apos;agit et comment le restaurer.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Le décodage est arrêté tant que le fichier n&apos;est pas revenu. La fenêtre de message explique quel fichier manque et quoi faire.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

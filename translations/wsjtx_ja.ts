@@ -21897,6 +21897,18 @@ Until the file is back, decoding does not start.</source>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>無線機が %1 から %2 に移りました：送信、Multi Answer、Hunt を停止し、古いバンドのコールを消去しました。新しいバンドでもう一度オンにしてください。</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>デコーダがありません：デコードが停止しています。対処方法はここをクリック</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>デコーダのファイルが見つからないか、ブロックされています（ウイルス対策ソフトが原因のことが多い）。クリックすると、どのファイルか、どう復元するかが表示されます。</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>ファイルが戻るまでデコードは停止します。メッセージのウィンドウに、どのファイルがなく、何をすればよいかが説明されています。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

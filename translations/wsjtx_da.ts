@@ -22023,6 +22023,18 @@ Indtil filen er tilbage, starter afkodningen ikke.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Radioen skiftede fra %1 til %2: udsendelse, Multi Answer og Hunt stoppet, kaldene fra det gamle bånd ryddet. Slå dem til igen på det nye bånd.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Dekoder mangler: afkodningen er stoppet. Klik her for at se, hvad du skal gøre</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>En dekoderfil mangler eller er blokeret, ofte af antivirusprogrammet. Klik for at se, hvilken fil det er, og hvordan du gendanner den.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Afkodningen er stoppet, indtil filen er tilbage. Meddelelsesvinduet forklarer, hvilken fil der mangler, og hvad du skal gøre.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

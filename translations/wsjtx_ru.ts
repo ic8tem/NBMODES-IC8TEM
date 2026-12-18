@@ -21074,6 +21074,18 @@ Until the file is back, decoding does not start.</source>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Радио перешло с %1 на %2: передача, Multi Answer и Hunt остановлены, вызовы старого диапазона удалены. Включите их снова на новом диапазоне.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Декодер отсутствует: декодирование остановлено. Нажмите здесь, чтобы узнать, что делать</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Файл декодера отсутствует или заблокирован, часто антивирусом. Нажмите, чтобы увидеть, что это за файл и как его восстановить.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Декодирование остановлено, пока файл не вернётся. В окне сообщения объясняется, какого файла не хватает и что делать.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>

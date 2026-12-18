@@ -21295,6 +21295,18 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
         <translation>Das Funkgerät ist von %1 auf %2 gewechselt: Sendung, Multi Answer und Hunt gestoppt, die Rufe des alten Bandes gelöscht. Schalten Sie sie auf dem neuen Band wieder ein.</translation>
     </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Decoder fehlt: Dekodierung angehalten. Hier klicken, um zu sehen, was zu tun ist</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Eine Decoder-Datei fehlt oder ist blockiert, oft vom Virenscanner. Klicken Sie, um zu sehen, welche Datei es ist und wie Sie sie wiederherstellen.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Die Dekodierung ist angehalten, bis die Datei wieder da ist. Das Meldungsfenster erklärt, welche Datei fehlt und was zu tun ist.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
