@@ -19,6 +19,7 @@ class QAction;
 class QComboBox;
 class QHBoxLayout;
 class QLabel;
+class QMenuBar;
 class QPushButton;
 
 namespace nbm
@@ -49,8 +50,6 @@ namespace nbm
     // tratteggiata (proprieta' nbmLocked del tema), fumetto che lo spiega; il clic resta (porta al popup)
     void setModeLocked (QString const& name, bool locked, QString const& tip);
     void addModeHint ();
-    // IC8TEM-Claude (12/12, sottoprofili per nominativo): una riga in piu' in fondo alle fasce
-    void addExtraRow (QWidget * row);
     // IC8TEM-Claude (7/12, voce 17): pillola che si accende e si spegne (non un modo: non entra nei modi nascosti
     // ne' nella tendina dei modi), in un gruppo suo
     void addToggle (QString const& name, QAction * action);
@@ -65,11 +64,27 @@ namespace nbm
     QStringList hiddenBands () const {return hiddenBands_;}
     QList<QList<QPushButton *>> bandGroups () const {return bandGroups_;}
     // larghezze della colonna rifatte (dopo che il programma ha rimisurato le pillole delle bande)
-    void refreshSideWidths () {if (side_) applySideWidths (); else if (oneRow_) syncOneRow ();}   // in alto le misura nbmFitBandPill
+    void refreshSideWidths () {if (side_) applySideWidths (); if (oneRow_ || wantCombos_) syncOneRow ();}   // in alto le misura nbmFitBandPill
     // IC8TEM-Claude (16/12, voce 407): sulle finestre basse e strette Modo e Banda su una riga sola, con due tendine
     // al posto delle pillole (le pillole restano e comandano: la tendina fa il loro clic). La riga dei profili le sta accanto
     void setOneRow (bool on);
     bool oneRow () const {return oneRow_;}
+    // IC8TEM-Claude (17/12, voce 478): le righe Modo e Banda si possono nascondere (Vista e Impostazioni): la barra intera si
+    // toglie dalla finestra. Con le righe nascoste la barra blu in alto ha le tendine Modo e Banda (setHeaderWants)
+    void setRowsShown (bool shown);
+    bool rowsShown () const {return rowsShown_;}
+    void setVisible (bool visible) override;   // con le righe nascoste resta nascosta, comunque la tratti la disposizione
+    // voce 478: la barra blu (barra dei menu con titolo e pulsanti agli angoli). La pillola del profilo (la riempie la
+    // finestra) sta subito dopo il titolo, a sinistra, prima di ☰ Menu (IC8TEM 17/12); le tendine Modo e Banda e «Stato»
+    // nell'angolo destro, prima di Fox/Hound. Cedono per primi il sottotitolo e poi la pillola (NbmHeaderFit.hpp); le tendine mai
+    void attachMenuBar (QMenuBar * bar);
+    QWidget * profileSlot () const {return profileSlot_;}
+    void refitHeader () {scheduleHeaderFit ();}
+    void setHeaderWants (bool profile, bool combos);   // la vista chiede la pillola; la vista usa le righe (quindi le tendine se nascoste)
+    bool profileInHeader () const {return profileInHeader_;}
+    bool headerFitted () const {return headerFitted_;}   // la barra blu e' stata misurata almeno una volta
+    int headerFirstButtonIndex () const;   // dove inserire Fox/Hound nell'angolo destro: dopo le tendine
+    Q_SIGNAL void profileHeaderChanged (bool inHeader);
     int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
     void setSelectedTest (std::function<bool (QWidget const *)> test) {selected_ = std::move (test);}   // banda corrente
     // pulsante «Stato» della barra in alto: apre e piega la colonna Stato sulle finestre piccole
@@ -87,9 +102,13 @@ namespace nbm
     // IC8TEM-Claude (4/12): in colonna una pillola per riga, tutte larghe come la più larga
     void applySideWidths ();
     void syncOneRow ();
-    void placeExtraRow ();
+    QComboBox * makeCombo (QWidget * parent, char const * name, FlowLayout * pills);
+    void applyRowsVisibility ();
+    void placeAsideButton ();
+    void fitHeader ();
+    void scheduleHeaderFit ();
     QList<QPushButton *> shownPills (FlowLayout * l) const;
-    void fillCombo (QComboBox * c, QList<QPushButton *> const& pills);
+    bool fillCombo (QComboBox * c, QList<QPushButton *> const& pills);   // vero se le voci sono cambiate
     bool oneRow_ {false};
     QWidget * oneStrip_ {nullptr};
     QHBoxLayout * oneLayout_ {nullptr};
@@ -97,7 +116,26 @@ namespace nbm
     QComboBox * modeCombo_ {nullptr};
     QComboBox * bandCombo_ {nullptr};
     QPushButton * asideButton_ {nullptr};
-    QPointer<QWidget> extraRow_;
+    enum class AsideAt {Bands, OneRow, Header};
+    AsideAt asideAt_ {AsideAt::Bands};
+    bool rowsShown_ {true};
+    bool visibleWanted_ {true};
+    bool subtitleFit_ {true};
+    int cornerKey_ {-1};
+    bool wantProfile_ {false};
+    bool wantCombos_ {false};
+    bool profileInHeader_ {false};
+    bool headerFitted_ {false};
+    bool fitPending_ {false};
+    QPointer<QMenuBar> bar_;
+    QLabel * title_ {nullptr};
+    QWidget * headerExtra_ {nullptr};          // nell'angolo destro: tendine Modo e Banda, «Stato» (nascosto se vuoto)
+    QHBoxLayout * extraLayout_ {nullptr};
+    QWidget * profileSlot_ {nullptr};
+    QLabel * hdrModeLabel_ {nullptr};
+    QLabel * hdrBandLabel_ {nullptr};
+    QComboBox * hdrMode_ {nullptr};
+    QComboBox * hdrBand_ {nullptr};
     std::function<bool (QWidget const *)> selected_;
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;

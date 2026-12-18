@@ -42,6 +42,10 @@ namespace nbm
     void setApGated (bool on) {apGated_ = on;}
     void setApScope (QString const& scope) {apScope_ = scope;}   // canale (banda larga: dial e modo del periodo)
     void setApDialHz (qint64 hz) {apDialHz_ = hz;}   // IC8TEM-Claude (6/12): filtro a priori spento di serie dai 50 MHz
+    // IC8TEM-Claude (17/12, voce 483 seguito, IC8TEM: «Decodifica sempre fino a 4000 Hz»): limite alto in Hz di
+    // FT8/FT4/FT2/Q65 di MSHV, dato al decoder a ogni periodo; 0 = quello di serie di MSHV (200-3200 Hz). La fase
+    // tardiva e il secondo canale SDR prendono quello del decoder principale (almeno 4000 Hz)
+    void setDecodeHighHz (int hz) {decodeHighHz_ = hz;}
     void release ();                          // libera il decoder (cambio a un modo non MSHV)
     // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglia dei ping (dB, -2..+6, MSHV +1) e testo parziale dei ping
     // corti. Vale da subito e a ogni cambio di modo; negli altri modi il decoder torna ai valori di MSHV. Le righe
@@ -115,6 +119,7 @@ namespace nbm
     bool apGated_ {true};
     QString apScope_;
     qint64 apDialHz_ {0};   // frequenza del canale (0 = non nota: vale l'interruttore)
+    int decodeHighHz_ {0};   // voce 483 (seguito): 0 = banda di serie di MSHV
     ApRepeatGate apGate_;
     // comuni a tutti i motori (radio e secondo canale SDR): i parziali sono statici di DecoderMs
     static int fskThresholdDb_;

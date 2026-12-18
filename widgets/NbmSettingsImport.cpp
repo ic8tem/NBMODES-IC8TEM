@@ -38,11 +38,14 @@
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "qt_helpers.hpp"
+#include "NbmCtyPrefix.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "models/IARURegions.hpp"
 #include "Audio/AudioDevice.hpp"
 #include "NbmMshvImport.hpp"
 #include "NbmMshvFullImport.hpp"
+#include "NbmImportSpectrumStart.hpp"
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -343,6 +346,18 @@ namespace
   };
 
   QString warn (QString const& t) {return QString {"⚠ "} + t;}
+
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG; sessione generale: «se il file porta StartFreq sopra 0, importalo pure, ma
+  // scrivi nel riepilogo dell'import che lo spettro e la decodifica partono da quella frequenza»): la riga che porta
+  // WideGraph/StartFreq sopra 0 lo dice, e il registro verboso pure (non se NBMODES parte gia' da li')
+  void spectrumStartNote (Item & it, QSettings * settings)
+  {
+    int const hz = nbm::importSpectrum::startHz (it.pending);
+    if (!hz || settings->value (nbm::importSpectrum::key (), 0).toInt () == hz) return;
+    it.note = warn (nbm::SettingsImportDialog::tr ("the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window").arg (hz))
+      + QStringLiteral (" · ") + it.note;
+    LOG_INFO ("Importazione: " << it.label << " porta l'inizio dello spettro a " << hz << " Hz (anche la decodifica parte da li')");
+  }
 
   QRegularExpression const& callRe ()
   {
@@ -724,7 +739,25 @@ namespace
             for (auto const& k : nbm::jtdxFull::otherFilterKeys () + nbm::jtdxFull::otherAlertKeys ()
                                  + QStringList {"NBM/Filter/On", "Configuration/alert_Enabled"})
               if (settings->contains (k)) current[k] = settings->value (k);
-            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current);
+            // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM): l'elenco ignorati di adesso (niente doppioni) e il
+            // cty.dat che usa il programma (quello aggiornato nella cartella dei dati, se c'e'), per i paesi di JTDX
+            {
+              QFile ig {config.writeable_data_dir ().absoluteFilePath ("ignore.list")};
+              QStringList calls;
+              if (ig.open (QIODevice::ReadOnly | QIODevice::Text))
+                for (auto const& e : QString::fromUtf8 (ig.readAll ()).split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts))
+                  calls << e.toUpper ();
+              current[nbm::importPending::ignoreListKey ()] = calls;
+              current["Common/HideIgnored"] = settings->value ("Common/HideIgnored", false);
+            }
+            nbm::cty::Table ctyTable;
+            {
+              QFile ctyFile {writable_override_or_installed_file_path (config.writeable_data_dir (), config.data_dir (), "cty.dat")};
+              if (ctyFile.open (QIODevice::ReadOnly | QIODevice::Text)) ctyTable = nbm::cty::parse (QString::fromLatin1 (ctyFile.readAll ()));
+              LOG_INFO ("Importazione JTDX: cty.dat " << (ctyTable.isEmpty () ? "non letto" : "letto") << ", "
+                        << ctyTable.entities.size () << " paesi (per i paesi Wanted e il filtro paesi)");
+            }
+            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current, &ctyTable);
             QString const groupName[] {
               nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
               nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
@@ -765,6 +798,7 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }
             if (!res.skipped.isEmpty ())
@@ -1107,6 +1141,7 @@ namespace
           it.note = g == nbm::mshvFull::Uncertain
             ? warn (nbm::SettingsImportDialog::tr ("meaning not verified: tick it only if you are sure"))
             : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+          spectrumStartNote (it, settings);   // voce 483
           L.items << it;
         }
       auto const offsets = [&] {nbm::MshvSettings ms; ms.values = values; return ms.transverterOffsets ();} ();

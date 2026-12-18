@@ -19,6 +19,7 @@ public:
   Q_SIGNAL void disabled ();
 
 protected:
+  bool event (QEvent *) override;   // voce 489: si nasconde se una finestra modale la blocca
   bool eventFilter (QObject *, QEvent *) override;
 
 private:

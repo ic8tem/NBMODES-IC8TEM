@@ -316,6 +316,7 @@ TCITransceiver::TCITransceiver (logger_type * logger, std::unique_ptr<Transceive
   m_jttyDrainTimer = new QTimer {this};
   m_jttyDrainTimer->setInterval (25);
   connect (m_jttyDrainTimer, &QTimer::timeout, this, &TCITransceiver::poll_jtty_drain);
+  liveClock_.start ();   // voce 485: orologio del controllo di vita del collegamento
 }
 
 void TCITransceiver::onConnected()
@@ -353,6 +354,8 @@ void TCITransceiver::onDisconnected()
         }
       CAT_WARNING ("TCI: collegamento perso" << (transmitting ? " in trasmissione (TX fermata)" : "")
                    << ", nuovo tentativo fra 5 s");
+      // IC8TEM-Claude (17/12, voce 485, IC8TEM: «Riconnette da solo»): la finestra lo dice e non trasmette finche' non torna
+      Q_EMIT link_state_changed (false, stale_close_);
       // un timer suo: l'intervallo di poll del TCI porta anche i flag (audio, potenza...) e non serve qui
       if (!linkTimer_)
         {
@@ -361,6 +364,7 @@ void TCITransceiver::onDisconnected()
         }
       linkTimer_->start (1000);
     }
+  stale_close_ = false;
   CAT_TRACE ("TCITransceiver entered TCI onDisonnected and inConnected==false\n");
 }
 
@@ -414,6 +418,8 @@ int TCITransceiver::do_start ()
     connect(commander_,SIGNAL(binaryMessageReceived(QByteArray)),this,SLOT(onBinaryReceived(QByteArray)));
     connect(commander_,SIGNAL(textMessageReceived(QString)),this,SLOT(onMessageReceived(QString)));
     connect(commander_,SIGNAL(error(QAbstractSocket::SocketError)),this,SLOT(onError(QAbstractSocket::SocketError)));
+    // IC8TEM-Claude (17/12, voce 485): il pong del server dimostra che il collegamento e' vivo (liveness_check)
+    connect (commander_, &QWebSocket::pong, this, [this] (quint64, QByteArray const&) {liveness_.pong (liveClock_.elapsed ());});
   }
   if (!tci_loop1_) {
     tci_loop1_ = new QEventLoop  {this};
@@ -598,6 +604,7 @@ int TCITransceiver::do_start ()
       const QString cmd = CmdSmeter + SmDP + rx_ + SmCM + "0" +  SmTZ;
       sendTextMessage(cmd);
     }
+    liveness_.connected (liveClock_.elapsed ());   // voce 485: da qui si controlla che il server sia vivo
     do_poll ();
     if (ESDR3) {
       const QString cmd = CmdTxSensorsEnable + SmDP + (do_pwr_ ? "true" : "false") + SmCM + "500" +  SmTZ;
@@ -754,6 +761,7 @@ void TCITransceiver::do_stop ()
 
 void TCITransceiver::onMessageReceived(const QString &str)
 {
+  liveness_.heard (liveClock_.elapsed ());   // voce 485
   // IC8TEM-Claude (9/12, voce 36): un comando puo' arrivare spezzato in due messaggi WebSocket; i pezzi si
   // riuniscono. Un pezzo finale senza «;» passa appena arriva il comando dopo, o comunque dopo 50 ms.
   auto const parts = msgBuffer_.feed (str, [this] (QString const& head) {return mapCmd_.contains (head);});
@@ -1116,8 +1124,13 @@ void TCITransceiver::onBinaryReceived(const QByteArray &data)
 {
   auto const * pStream = TciStream::header (data);
   if (!pStream) {
+    liveness_.heard (liveClock_.elapsed ());   // voce 485
     return;
   }
+  // IC8TEM-Claude (17/12, voce 485): ogni pacchetto e' un segno di vita; l'audio RX del nostro ricevitore conta anche
+  // come audio arrivato (prima del controllo di audio_: il flusso c'e' anche col Monitor spento)
+  if (pStream->type == TciStream::RxAudioStream && pStream->receiver == rx_.toUInt ()) liveness_.audio (liveClock_.elapsed ());
+  else liveness_.heard (liveClock_.elapsed ());
 
   if (pStream->type != last_type) {
     last_type = pStream->type;
@@ -1613,7 +1626,9 @@ void TCITransceiver::do_ptt (bool on)
             {
               QEventLoop loop;
               QTimer::singleShot (50, &loop, &QEventLoop::quit);
+              ++wait_depth_;   // voce 485
               loop.exec ();
+              --wait_depth_;
             }
           CAT_DEBUG ("TCI PTT: after " << waited.elapsed () << " ms connected=" << inConnected
                      << " ready=" << tci_Ready << " power=" << _power_);
@@ -1848,6 +1863,7 @@ void TCITransceiver::do_poll ()
   if (reconnect_.retrying ()) {tci_link_poll (); return;}
   if (!error_.isEmpty()) {tci_Ready = false; throw error {error_};}
   else if (!tci_Ready) throw error {tr ("TCI could not be opened")};
+  if (liveness_check ()) return;   // voce 485: collegamento appeso appena chiuso, riprova la voce 36
   update_split(split_);
   observe_mode (get_mode());
   if (do_pwr_ && PTT_) {update_power (power_ * 100); update_swr (swr_*10);}
@@ -1858,6 +1874,54 @@ void TCITransceiver::do_poll ()
       sendTextMessage(cmd);
     }
   }
+}
+
+// IC8TEM-Claude (17/12, voce 485, tester IW2DNI, SunSDR + ExpertSDR3 in TCI, IC8TEM: «iw2dni con expertsdr3 sunsdr lamenta
+// blocchi di funzionamento di nbmodes, legati a blocchi di funzionamento del collegamento alla radio»): la riconnessione
+// della voce 36 parte solo se il server chiude il collegamento. Con ExpertSDR fermo e il collegamento aperto NBMODES
+// restava «collegato» per sempre: niente audio TCI (niente decodifiche), cambi di banda rifiutati dopo 2 s, TX che
+// fallisce. Ogni mezzo secondo (do_poll): dopo 5 s di silenzio un ping WebSocket; con l'audio fermo e il collegamento
+// vivo si richiede «audio_start» (ogni 30 s al piu'); dopo 20 s senza nessun segno di vita, se il server su questo
+// collegamento rispondeva ai ping o mandava l'audio, il collegamento si chiude e partono i tentativi ogni 5 s, senza
+// finestre (onDisconnected). Mai dentro un comando in corso (le sue attese girano su loop annidati: revisione, anche
+// quelle senza flag busy_, contate da wait_depth_) ne' in TX.
+bool TCITransceiver::liveness_check ()
+{
+  if (!commander_) return false;
+  qint64 const now = liveClock_.elapsed ();
+  if (wait_depth_ > 0 || link_polling_ || busy_rx_frequency_ || busy_other_frequency_ || busy_split_
+      || busy_mode_ || busy_PTT_ || busy_rx2_)
+    {
+      liveness_.skipped (now);   // revisione: giro saltato ma thread vivo (non un buco da standby)
+      return false;
+    }
+  bool const transmitting = PTT_ || requested_PTT_ || m_state != Idle;
+  // revisione: l'audio si aspetta (e si richiede) solo da chi ha scelto l'audio RX via TCI, non da chi riceve un
+  // «audio_start» che non ha chiesto (altro client dello stesso SDR)
+  switch (liveness_.tick (now, inConnected && tci_Ready, tci_audio_ && _power_, transmitting))
+    {
+    case nbm::TciLiveness::Action::Ping:
+      commander_->ping ();
+      break;
+    case nbm::TciLiveness::Action::RestartAudio:
+      if (nbm::TciReconnect::shouldLog (liveness_.audioRequests ()))   // i primi 5, poi uno ogni 12 (6 minuti)
+        CAT_WARNING ("TCI: il collegamento risponde ma l'audio RX non arriva da " << liveness_.audioQuietMs (now) / 1000
+                     << " s: richiedo di nuovo audio_start (" << liveness_.audioRequests () << ")");
+      sendTextMessage (CmdAudioStart + SmDP + rx_ + SmTZ);
+      break;
+    case nbm::TciLiveness::Action::Stale:
+      CAT_WARNING ("TCI: nessun messaggio dal server da " << liveness_.quietMs (now) / 1000 << " s, "
+                   << (liveness_.answersPing () ? "nemmeno la risposta ai ping (prima rispondeva)"
+                                                : "nemmeno l'audio, che prima arrivava")
+                   << ": programma SDR fermo con il collegamento aperto. Lo chiudo, nuovo tentativo fra 5 s");
+      stale_close_ = true;
+      commander_->abort ();
+      if (inConnected) onDisconnected ();   // se Qt non ha gia' segnalato la chiusura dentro abort ()
+      return true;
+    case nbm::TciLiveness::Action::None:
+      break;
+    }
+  return false;
 }
 
 auto TCITransceiver::get_mode (bool requested) -> MODE
@@ -1960,50 +2024,50 @@ auto TCITransceiver::string_to_frequency (QString const& s) const -> Frequency
 void TCITransceiver::mysleep1 (int ms)
 {
   if (ms) tci_timer1_->start(ms);
-  tci_loop1_->exec();
+  {++wait_depth_; tci_loop1_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer1_->isActive() && tci_Ready) tci_timer1_->stop();
 }
 void TCITransceiver::mysleep2 (int ms)
 {
   if (ms) tci_timer2_->start(ms);
-  tci_loop2_->exec();
+  {++wait_depth_; tci_loop2_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer2_->isActive()) tci_timer2_->stop();
 }
 void TCITransceiver::mysleep3 (int ms)
 {
   if (ms) tci_timer3_->start(ms);
-  tci_loop3_->exec();
+  {++wait_depth_; tci_loop3_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer3_->isActive()) tci_timer3_->stop();
 }
 void TCITransceiver::mysleep4 (int ms)
 {
   if (ms) tci_timer4_->start(ms);
-  tci_loop4_->exec();
+  {++wait_depth_; tci_loop4_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer4_->isActive()) tci_timer4_->stop();
 }
 void TCITransceiver::mysleep5 (int ms)
 {
   if((tci_loop5_ && (tci_loop5_->isRunning())) || (tci_timer5_ && tci_timer5_->isActive())) return;
   if (ms) tci_timer5_->start(ms);
-  tci_loop5_->exec();
+  {++wait_depth_; tci_loop5_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer5_->isActive()) tci_timer5_->stop();
 }
 void TCITransceiver::mysleep6 (int ms)
 {
   if (ms) tci_timer6_->start(ms);
-  tci_loop6_->exec();
+  {++wait_depth_; tci_loop6_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer6_->isActive()) tci_timer6_->stop();
 }
 void TCITransceiver::mysleep7 (int ms)
 {
     if (ms) tci_timer7_->start(ms);
-    tci_loop7_->exec();
+    {++wait_depth_; tci_loop7_->exec(); --wait_depth_;}   // voce 485
     if (tci_timer7_->isActive()) tci_timer7_->stop();
 }
 void TCITransceiver::mysleep8 (int ms)
 {
     if (ms) tci_timer8_->start(ms);
-    tci_loop8_->exec();
+    {++wait_depth_; tci_loop8_->exec(); --wait_depth_;}   // voce 485
     if (tci_timer8_->isActive()) tci_timer8_->stop();
 }
 // Modulator part
@@ -2510,6 +2574,8 @@ void TCITransceiver::tci_link_poll ()
       if (tci_resume ())
         {
           reconnect_.restored (QDateTime::currentMSecsSinceEpoch ());
+          liveness_.connected (liveClock_.elapsed ());   // voce 485
+          Q_EMIT link_state_changed (true, false);
           CAT_WARNING ("TCI: collegamento ripristinato dopo " << reconnect_.lastDownMs () / 1000 << " s");
         }
       return;

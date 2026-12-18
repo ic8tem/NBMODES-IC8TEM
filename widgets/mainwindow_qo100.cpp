@@ -15,6 +15,8 @@
 #include "Logger.hpp"
 #include "NbmQo100.hpp"
 #include "NbmMshvEngine.hpp"
+#include "NbmDecodeBand.hpp"   // voce 483 seguito
+#include "widegraph.h"   // voce 483 seguito: Fmax () dello spettro
 #include "models/Bands.hpp"
 #include "models/StationList.hpp"
 #include "widgets/NbmQo100View.hpp"
@@ -477,6 +479,8 @@ void MainWindow::nbmQo100Audio (ReceiveAudio const& audio)
             }
           if (m_nbmQo100Engine->mode () != m_nbmQo100CompMode) m_nbmQo100Engine->setMode (m_nbmQo100CompMode);
           m_nbmQo100Engine->setApDialHz (qint64 (m_operatingFrequency.rx ()));
+          // voce 483 seguito (IC8TEM: «Decodifica sempre fino a 4000 Hz»): come il decoder principale, non 3200 Hz
+          m_nbmQo100Engine->setDecodeHighHz (nbm::decodeband::highHz (m_wideGraph->Fmax ()));
           auto const utc = QDateTime::fromMSecsSinceEpoch (m_nbmQo100Period * per, Qt::UTC).toString ("hhmmss");
           m_nbmQo100Comp->new_period ();
           m_nbmQo100Engine->decodePeriod (m_nbmQo100Buf.constData (), m_nbmQo100Buf.size (), utc, m_nbmQo100CompMode);

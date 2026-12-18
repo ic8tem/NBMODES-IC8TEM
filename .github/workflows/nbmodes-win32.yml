@@ -359,7 +359,7 @@ jobs:
           export PATH="$PWD/mxe/usr/bin:$PATH"
           S="$PWD/mxe/usr/$MXE_TARGET"
           W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine"
           # stesse opzioni della «Compilazione», con le prove accese
           "$MXE_TARGET-cmake" -S . -B build-test -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -407,7 +407,7 @@ jobs:
         run: |
           set -euo pipefail
           S="$PWD/mxe/usr/$MXE_TARGET"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine"
           # niente Mono e Gecko: chiederebbero di scaricarli e non servono a prove da console. err+module: una DLL
           # mancante si legge nel registro; QT_FORCE_STDERR_LOGGING: i messaggi di Qt su stderr e non nel debugger
           export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine32" WINEDEBUG=-all,err+module WINEDLLOVERRIDES="mscoree,mshtml="

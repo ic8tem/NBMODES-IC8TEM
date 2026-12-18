@@ -8,7 +8,7 @@
   aggiornamenti tornano automatici.
 - NBMODES scarica e verifica (SHA-256) la versione nuova da solo, poi chiede **«Installo ora?»**, mai durante la
   trasmissione. Con «Più tardi» lo richiede al prossimo avvio.
-- Controllo all'avvio e una volta al giorno, solo sulle versioni ufficiali.
+- Controllo all'avvio, al massimo una volta al giorno, solo sulle versioni ufficiali.
 - **Nessun token GitHub serve**: il campo che lo chiedeva era un resto delle versioni di prova. Un token salvato in
   passato viene tolto dal portachiavi; se ne avevi creato uno su github.com, revocalo da lì.
 - C'è anche il pacchetto di aggiornamento a 32 bit.
@@ -20,7 +20,7 @@
   32-bit version no longer takes the 64-bit package, which made it unusable. After that, updates are automatic again.
 - NBMODES downloads and verifies (SHA-256) the new version by itself, then asks **"Install now?"**, never while
   transmitting. With "Later" it asks again at the next start.
-- Check at start-up and once a day, official versions only.
+- Check at start-up, at most once a day, official versions only.
 - **No GitHub token is needed**: the field asking for it was left over from the test versions. A token saved in the
   past is removed from the keychain; if you had created one on github.com, revoke it there.
 - There is now a 32-bit update package too.

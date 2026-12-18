@@ -1,6 +1,7 @@
 #!/bin/bash
 # turno-build.sh <nome-sessione> <comando...>
 # Compilazioni a turno fra tutte le sessioni. IC8TEM 16/12 notte: «una build alla volta»; 16/12 mattina: «Sì, due insieme».
+# IC8TEM 17/12 23:10: «Sì, aggiungilo» (terzo posto, turno-build.lock3: 3 x 3 = 9 thread su 8, la coda parte prima).
 # Due posti (cartelle-lucchetto atomiche): turno-build.lock e turno-build.lock2. Esegue il comando e libera il suo posto
 # anche se il comando fallisce. Ogni build resta a -j 3 (2 x 3 = 6 thread su 8).
 #
@@ -85,7 +86,7 @@ while :; do
     fi
     sleep 60; continue
   fi
-  for P in "$B/turno-build.lock" "$B/turno-build.lock2"; do
+  for P in "$B/turno-build.lock" "$B/turno-build.lock2" "$B/turno-build.lock3"; do
     # posto lasciato da una sessione morta da piu' di 3 ore: lo libero
     # 17/12 (segnalato dalla 407): il file "chi" puo' sparire fra il controllo e stat (posto appena liberato o non
     # ancora scritto); senza data valida non si fa il conto, cosi' niente «arithmetic syntax error».

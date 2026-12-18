@@ -36,7 +36,49 @@ IC8TEM: «quando hai finito questa unione, devi rileggere tutto quello che ti ho
 - **Documento tecnico sulla decodifica** (14/12): «apri nuova sessione per discussione di un documento tecnico che spieghi come sia effettuata la decodifica nei vari modi (ft8 ft4 q65 msk144 fsk441 etc)»: sessione `doc-decodifica-modi` aperta, nessun commit ancora. Decisione: «JTTY COME FST4 E QRA64 NON MI INTERESSANO DA AGGIUNGERE AL PROGRAMMA, COSì COME JS8CALL».
 - **439**: i rami del cloud toccano solo FT8, nessun file FT4.
 
+## Voce 486 (18/12): indice binario di CALL3 accanto al .txt — DA FARE solo se un tester ha poca RAM
+
+IC8TEM, 18/12, sulla domanda dello studio `docs/studio-486-sqlite.md`: «Solo se un tester ha poca RAM».
+- Cosa: l'indice di CALL3 (16 byte a voce, 19 MB) salvato in `CALL3.idx` accanto a CALL3.TXT e letto mappato in memoria
+  (`QFile::map`); si rifà da solo quando il .txt cambia (timbro di dimensione e ora, come `Call3Index::stampSize`).
+- Guadagno misurato (banco `tools/bench486`, modo `mmap`): circa 19 MB in meno di memoria impegnata; in uso 10-19 MB in
+  meno all'avvio, che risalgono un po' con le ricerche (pagine del file che Windows riprende se servono). CPU: quasi
+  niente dopo la lettura veloce della 486 (0,4 s una volta all'avvio).
+- Costo: 4-6 ore; a ogni salvataggio dei locatori (ora ogni ora) va riscritto anche il .idx (19 MB).
+- Quando: solo se un tester con poca RAM lo chiede o se il registro mostra la RAM al limite con il CALL3 grande.
+
+## Voce 489 (17/12, IC8TEM): casella «Non mostrare più» della schermata d'avvio — FATTA il 17/12, resta il menu Aiuto
+IC8TEM: «c'è un problema con la schermata di avvio prima della gui principale: non funziona il tickbox di eliminazione dal prossimo avvio».
+- Fatto (commit 3f861ba0d, unito in rel1100 con 86ba3c4d8): la schermata si nasconde quando una finestra modale la blocca (prima restava in primo piano, disabilitata, con la casella sorda); casella tradotta; «una volta a ogni versione» con `NbmSplashOffForVersion` in [MultiSettings] (il vecchio `Splash_v1.7=false` diventa 1.10.0). Prova `test_nbm_splash_checkbox`.
+- **Da fare dopo la 1.11.0**: una voce nel menu Aiuto per riaccendere la schermata d'avvio (togliere `NbmSplashOffForVersion` dal gruppo comune con `MultiSettings::remove_common_value`), con il suo fumetto in `widgets/NbmMenuTipTexts.cpp` (voce 412) e il posto nel riordino dei menu (`widgets/mainwindow_nbmmenus.cpp`, `place (ui->menuHelp, …)`). Oggi, una volta spenta, la schermata torna solo alla versione nuova successiva. Lasciata fuori stanotte perché tocca il menu ad albero e i fumetti.
+## Voce 461 (secondo giro, 17-18/12): tre cose da fare dopo, non urgenti — DA FARE
+Dal controllo degli errori della 461 (report `docs/verifica-461-compilazione.md` § 6); la sessione generale il 18/12:
+«vanno in COMMIT-MANCANTI, non stanotte».
+1. **Aggiornamenti, una data per istanza e per configurazione.** `NBM/Update/LastCheckUtc` (voce 454 seguito) sta nel
+   .ini della configurazione corrente: con due radio (`--rig-name`, un .ini ciascuna) o con più configurazioni di
+   MultiSettings (al cambio le chiavi si spostano) i controlli all'avvio possono essere due o più al giorno. Come
+   `Rejected`, `Failed` e `Pending`. Se si vuole un solo controllo per PC: data in un valore comune
+   (`MultiSettings::set_common_value`, oggi l'Updater riceve solo un `QSettings*`) o in un file accanto alla cartella
+   di stage degli aggiornamenti.
+2. **Secondo display MS con le chiavi del primo.** Il secondo display (secondo canale SDR) legge e scrive le stesse
+   chiavi del primo (`NBM/MsSLimit`, livelli, tono e contrasto in `widgets/NbmPingDisplay.cpp`): spostando uno
+   slider del secondo cambia quello salvato del primo al prossimo avvio. Da decidere se le vuole separate (prefisso
+   per canale) o uguali di proposito.
+3. **Import JTDX senza potenza.** `RigPower` e `RigPower_off` del JTDX.ini non sono nella tabella di
+   `widgets/NbmJtdxFullImport.hpp`: la potenza in TX e quella a TX spenta non arrivano. Vedere a cosa corrispondono in
+   NBMODES (potenza memorizzata per banda?) prima di aggiungerle.
+
+## Voce 483 (17/12, IU8MHG): spettro audio di base 0-3000 Hz, «Inizio» sempre in vista — FATTA il 17/12
+IC8TEM: «iu8mhg gianni non riesce a scendere di frequenza audio sotto i 500hz. sarà questa anche una impostazione modificabile, ma dobbiamo avere di base la partenza di uno spettro audio che sia 0-3000hz. va citato nei ringraziamenti. ti metto anche il verboso».
+- Causa (pacchetto di assistenza di Gianni, 1.10.0, 17/12 17:22 UTC): il 16/12 alle 19:40 Gianni ha importato 276 valori dal suo WSJT-X.ini, fra cui `WideGraph/StartFreq=500` e `HideControls=true`. La casella «Inizio» stava fra i comandi nascosti dello Spettro (Vista › Comandi dello spettro, spenti di serie), quindi non la trovava; con lo spettro da 500 Hz anche il decodificatore cerca solo da 500 Hz in su (`nfa` = inizio dello spettro). Nei profili HF/VHF lo spettro non c'è.
+- Fatto (`widgets/widegraph.cpp`): la casella «Inizio» è nella testata dello Spettro accanto a Palette, Velocità, Guadagno e Zero, sempre in vista, da 0 Hz. Alla prima apertura in assoluto (Bins/Pixel mai salvati) i Bins/Pixel si scelgono per vedere almeno 0-3000 Hz (mai meno: il bordo destro della cascata è anche il limite alto della decodifica) con la larghezza vera della cascata, rifatti per 5 s se la vista la ridimensiona; risoluzione di FT8, non quella di un modo lento; finché la scelta non è avvenuta i Bins/Pixel non si salvano; se l'operatore li tocca prima vale la sua scelta (`WaterfallScale::binsPerPixelForSpanHz`; FT8: 1024 px → 4, 0-3000 Hz; 1535 px → 3, 0-3373 Hz); il registro verboso scrive «Spettro alla prima apertura: …». Poi valgono i valori salvati. Partenza di serie 0 Hz, come prima.
+- Non cambia: chi ha già le impostazioni (come Gianni) tiene partenza e Bins/Pixel salvati: mette «Inizio» a 0 dalla testata. L'importazione porta ancora la partenza dello spettro del file (decisione della sessione generale: «importalo pure»), ma ora lo dice: l'import di un .ini (Impostazioni › Importa, quello usato da Gianni) lo scrive nella domanda prima di applicare, l'import completo da JTDX e quello da MSHV nella nota della riga «Spettro e cascata» («⚠ lo spettro e la decodifica partiranno da N Hz: si cambia con «Inizio» nella finestra Spettro»), e il registro verboso pure (`widgets/NbmImportSpectrumStart.hpp`).
+- Prova `test_waterfall_scale` (binsPerPixelForAboutThreeKilohertz, importedSpectrumStartIsReported). Revisione avversaria: corretti l'arrotondamento (al più vicino accorciava spettro e decodifica sotto 3000 Hz, ora per eccesso), la scelta persa se lo Spettro non si apriva al primo avvio, la larghezza cambiata dalle viste compatta e MSHV, la risoluzione dei modi lenti; avviso dell'import solo se l'inizio cambia davvero. Ringraziamenti: Gianni, IU8MHG già in rel1100 (sessione generale).
+
 ## Voce 464 (17/12): display MS più piccolo del 33% — FATTA il 17/12
+## Ringraziamenti (17/12): Luigi IZ8DSX, Giacobbe IC8FAX, via IQ6TC — FATTA il 17/12 (solo testi)
+IC8TEM: «ringraziamenti anche a Luigi IZ8DSX», «IQ6TC NON DEVE ESSERE RINGRAZIATO PERCHE E' CALL DEL CLUB DI IU6PPX», «IC8FAX GIACOBBE DEVE ESSERE RINGRAZIATO».
+- `widgets/about.cpp`, `README.md` (it/en), `manual/manuale-*.md` (21 lingue), `docs/COLLABORATORI.md`. Da fare dopo l'unione: rigenerare `manual_it.html`, `manual_en.html` e i PDF (in quelli c'è ancora IQ6TC).
 
 IC8TEM (foto del display MS): «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la grandezza delle scritte».
 - Finestra a parte da 820x570 (era 1240x880, di fatto 1707x919 per la riga dei comandi), minimo circa 560x450; stessi caratteri; riga in alto a capo, frase dei clic con «…» e fumetto, scala dei secondi diradata, margine sinistro 14 px, pannelli minimi 100 px, altezza minima che segue la larghezza (`widgets/NbmPingDisplay.cpp`, funzioni pure in `widgets/NbmPingSize.hpp`).
@@ -77,12 +119,14 @@ IC8TEM: «inserisci nei ringraziamenti chi ha prodotto il filtro zap e chi ha pr
 IC8TEM, con la foto della scheda Notifications e il suo JTDX.ini: «studia i colori di jtdx, le impostazioni, così migliori l'import delle impostazioni». Ramo `claude/v465-import-jtdx-colori-97be5e`; studio in `docs/studio-465-import-jtdx.md`.
 - **Fatto**: due serie di colori (chiara e scura), colori anche come testo, «RR73/73», filtri nascondi liberi/contest/telemetria/mio continente, liste Wanted nell'elenco Ricercati, «togli dopo il log», avvisi sonori AlertOn*, riga di riepilogo nel registro. Non tocca `mainwindow_nbmlayout.cpp`.
 - **Prova in test-mode** (copia di exe e DLL, `laytest-v465`, Rig=None, radio/CAT/PTT/audio tolti dall'import): letto solo la copia del JTDX.ini messa sotto `qttest\JTDX`; registro «638 chiavi nel file, 236 importate, 402 ignorate»; le righe della demo DXCC passano da #c06060 (NBMODES) a #c09994 (colorNewState di IC8TEM); serie scura importata a parte. Foto in `NBMODES-build\foto-465\`; profilo di prova rimesso com'era, copie del JTDX.ini tolte.
-- **Visto in prova, fuori voce**: il locatore a 8 caratteri di JTDX (JN70CN83) è segnato «non valido» e non si importa.
-- **Da decidere con IC8TEM** (domande nello studio):
-  - «don't show it» va su «Nascondi già lavorati» (nasconde anche i CQ): va bene?
-  - paesi Wanted di JTDX (prefissi DXCC): convertirli in nomi col cty.dat?
-  - filtri callsign/country di JTDX, che **nascondono**: lista nera e «DXCC no», oppure evidenziazione (441)?
-  - funzioni mancanti: nascondi le mie TX, solo CQ, solo CQ e 73, filtro di parole (Content), prefisso e stato accanto al paese, «già lavorato» dal log da una data, bande a orario, limiti di ripetizione della sequenza, avviso prefisso nuovo, RigPower nel .ini della radio.
+- **Revisione avversaria del seguito**: tenute le correzioni su entità solo WAE in «DXCC no» (scartate col perché), «Nascondi › elenco ignorati» non acceso se l'elenco aveva già nominativi (lo dice), ignore.list non scritto segnato nel registro, «TUNE» che non sostituisce la riga TX. Detto e lasciato: «Nascondi le TX interrotte» scatta solo se la riga TX è ancora l'ultima del pannello, come in JTDX; se fra le due TX arriva una decodifica (in FT8 capita spesso) la riga resta.
+- **Locatore a 8 caratteri** (JN70CN83, visto in prova): ora si importa a 4, 6 e 8 caratteri (commit 495deb092).
+- **Risposte di IC8TEM alle 4 domande** (17/12, dalla sessione generale), fatte nel seguito della voce:
+  - «don't show it» → «Nascondi già lavorati»: «Sì, va bene così» (niente da cambiare).
+  - paesi Wanted: «i nomi dei paesi ricercati vanno secondo i prefissi, compreso della lista wae (is0 it9)». Ogni prefisso di JTDX diventa il nome del suo paese dal cty.dat che usa il programma (`widgets/NbmCtyPrefix.hpp`): IS0 → «"Sardinia"», IT9 → «"Sicily"» (WAE), I → «"Italy"», JD1/O → «"Ogasawara"»; i Ricercati confrontavano già il nome DXCC e quello WAE (voce 116). Prova sul cty.dat vero con IS0, IT9 e I8, WAE spente e accese. Una voce «"Italy"» prende anche la Sicilia (è Italia per il DXCC), non la Sardegna (paese DXCC a sé).
+  - filtri per nominativo e per paese di JTDX → «Nascondere, come JTDX»: i nominativi vanno nell'elenco ignorati (`ignore.list`, confronto esatto, anche /P) con «Filtri › Nascondi › elenco ignorati»; la «lista nera» a parole di NBMODES no, perché cerca pezzi di testo (K9TD nasconderebbe anche K9TDX). I paesi vanno in «Filtri › DXCC no» col prefisso principale del cty.dat, e accendono i Filtri come «nascondi il mio continente». Filtro spento in JTDX: non si copia (in NBMODES nasconderebbe subito) e lo si dice.
+  - funzioni nuove scelte «Nascondi le mie TX» e «Prefisso e stato». Nel codice di JTDX, HideTxMessages è «Hide partially transmitted messages»: se il messaggio cambia entro 2 s dall'inizio della TX, la riga di prima si sostituisce. Lo studio la descriveva male, come «non scrive le proprie TX». Ora c'è: Decodifica › Righe da mostrare › «Nascondi le TX interrotte» (stessa frequenza, mai nel Fox né con le righe della Multi Answer a più slot). Le proprie TX si tolgono del tutto con Impostazioni › «Tx messages to Rx frequency window» (Tx2QSO), che si importava già. «Prefisso accanto al paese» (Vista › Aspetto, «IT9 Sicily»): JTDX scrive il prefisso **al posto** del nome, e quello NBMODES lo aveva già (Show principal prefix instead of country name); lo stato USA (stateName) è «Map Grid locator to U.S. State», già presente e ora importato. Poi IC8TEM: «USA e Canada» (stato USA e provincia canadese, come JTDX): la provincia canadese ora c'è, dal nominativo (`nbm::canadaProvince`), alle stesse condizioni dello stato USA; lo `state_data.bin` di JTDX ha solo gli stati USA. Voci di menu con objectName, fumetto in `NbmMenuTipTexts.cpp` e italiano (regola della 412). Non tocca `mainwindow_nbmlayout.cpp`: le due voci non stanno nella finestra Filtri (costruita lì).
+  - le altre funzioni mancanti (solo CQ, filtro di parole, bande a orario…): IC8TEM «le altre no».
 
 ## Voce 460 (17/12): punti bassi della verifica 451 — FATTA in parte il 17/12
 
@@ -104,10 +148,10 @@ Dalla verifica 451 (IC8TEM: «fra 6 ore vorrei una nuova verifica su codice prin
     - R2-5: impostazioni rilette per ogni riga della radio (`nbmDivRemoteSecond`); serve una cache;
     - R1-8: una riga LOG_WARN a ogni QSY col secondo canale del KiwiSDR (`NbmSdrInput.cpp:346-365`);
     - R4-4: avviso ALC a ogni TX (`warnedLimit_` azzerato da `endTx`); una volta per banda o base, insieme alla R4-1.
-  - `mainwindow_nbmlayout.cpp`, quando sarà libero:
-    - R3-6: la casella della frequenza CQ torna attiva a ogni cambio di modo anche con «Tx CQ» spento (~12512); serve `setEnabled (!mshv && ui->cbCQTx->isChecked ())`;
-    - R3-7: il timer da 500 ms gira anche a finestra ridotta a icona;
-    - R3-3: `stat->sizeHint ()` è letto prima del controllo; solo pulizia.
+  - ~~`mainwindow_nbmlayout.cpp`~~ FATTO il 17/12 sul ramo v460-punti-bassi sopra rel1100 7ec47d987:
+    - ~~R3-6~~ la frequenza CQ è attiva solo con «Tx CQ» acceso e usabile;
+    - ~~R3-7~~ il timer da 500 ms non lavora a finestra ridotta a icona;
+    - ~~R3-3~~ `stat` controllato prima di `sizeHint` (dopo la 402 il titolo si accorcia lo stesso).
   - ramo 441, all'unione (sessione 419, dettagli già mandati): R6-2 (jolly come regex), R6-3 (paesi ricalcolati a ogni nbmLoadFilter), R6-4, R6-5, R6-8 (manuale).
 - **Decisi da IC8TEM e FATTI il 17/12** (commit ee75d231f, 37abcb31b, uniti in rel1100 22e56a74c):
   - R3-9, «Filtrare davvero»: nella vista SWL «Solo CQ/73» filtra come nelle altre viste (il Bypass filtrava già);
@@ -134,6 +178,16 @@ IC8TEM: «commit iz1dnq: il programma va in trasmissione su sub-banda cw e non i
 - Fatto (ramo `claude/v455-tx-vfo-iz1dnq-571331` da rel1100 b2144ea62): VFO B ignorato col Fake It, controllo della dial TX (±3 kHz attorno alla RX o allo spostamento dell'audio TX) prima di ogni TX: TX rimandata e, se non si corregge subito, TX non avviata con registro e barra di stato; prove `test_nbm_tx_window`, `test_emulate_split_transceiver`, `test_rig_frequency_change_policy`. IZ1DNQ nei ringraziamenti.
 - Da provare da IZ1DNQ con la versione nuova: stesso HRD e «Fake It», VFO B lasciato su 14,020: la TX deve uscire vicino a 14,074. Subito, con la 1.10.0: mettere il VFO B uguale al VFO A (A=B) prima di avviare, o Split operation «Radio» (Rig).
 
+## Voce 456 (16/12, IK0NHT): vista JTDX sugli schermi da 15" — STUDIO il 16/12, da scegliere il bozzetto
+
+- IC8TEM: «commit ik0nht pierluigi». Studio `docs/studio-456-jtdx-15pollici.md`, bozzetti `docs/bozzetti/voce-456-jtdx-15.md`.
+- **466 (17/12, A come seconda scelta nel menu Vista)**: FATTA nel ramo `claude/v456-jtdx-15pollici-e28c0a`: Vista › Disposizione finestra › «Vista JTDX a due colonne» (`nbmActViewJtdx2`, chiave `NBM/Jtdx/Style` = two), forma `nbm::jtdxfit::planTwo`, fascia dei comandi `mk.jtdxStrip` sotto il divisore; fumetto nella tabella della 412 e due stringhe in `wsjtx_it.ts`; provata a vista a 1280x720, 1366x697, 1536x864, 1803x925, con Multi Answer, Echo, ritorno alla vista a tre colonne, uscita e rientro. Foto in `docs/bozzetti/voce-456/prototipo-A-*.png`.
+- Fatto: foto delle misure di oggi, `widgets/NbmJtdxFit.hpp` + `test_nbm_jtdx_fit`.
+- SCELTO da IC8TEM il 17/12: **B (tre colonne)** e poi, su richiesta, **anche la A (due colonne come JTDX) come scelta nel menu: voce 466** (assegnata dalla sessione generale il 17/12, in un commit separato dopo la B; ordine: B con la correzione di Echo, poi la 466) (Vista › Disposizione finestra, due voci per la vista JTDX; B di serie; salvata nel .ini; se non ci sta, torna alla disposizione di oggi; ogni voce nuova con objectName e riga in NbmMenuTipTexts.cpp, voce 412). DA FARE: applicare `v456-nbmlayout.patch` (B, note fra sessioni, si applica su rel1100 3c0c49cfd) quando `mainwindow_nbmlayout.cpp` è libero, poi la A; prova sul 15" di IK0NHT.
+- Da chiedere a IK0NHT: foto o registro di quando «dice che non ci entra» (il programma non ha quella scritta).
+- FATTO il 17/12 (commit 4d4add4a1): la finestra principale parte ingrandita solo al primo avvio, senza geometria nel .ini (`NbmFirstStartWindow.hpp`, `NBM_NO_FIRSTMAX=1` per le prove); prova a video in coda per la build.
+- Difetti già presenti nella vista JTDX, visti il 17/12: **Echo senza colonna comandi — corretto nella patch** (una riga in `nbmSetMainArrangement`: la colonna destra resta nella vista JTDX; provato a vista a 1366x697, comandi visibili con Frequenza RX nascosta); **con Multi Answer a 1366x697 Tx6 tagliato dalla scheda Multi Answer (155 px) → VOCE 475** (IC8TEM: «Scheda MA più piccola»: stringere righe, margini e spazi finché Tx1-Tx6 sono interi a 1366x697, scritte uguali, niente cambia sopra i 1366 px). Fatto il 17/12: `widgets/NbmMaCardFit.hpp` + `test_nbm_ma_card_fit` (margini 8/4, spazio 2, elenco 40 px, solo vista JTDX e finestra ≤ 1366) committati; il gancio nel layout è `v456-475-nbmlayout.patch` (note fra sessioni, si applica dopo `v456-nbmlayout.patch`), provato a vista: a 1366x697 Tx1-Tx6 e tutte le righe in alto intere, a 1280x720 intere, a 1536x864 uguale a prima. Ordine nel turno del layout: B con Echo, poi 475, poi 466.
+
 ## Voce 454 (16/12, IZ7AUH): token e aggiornamenti automatici da GitHub — STUDIO il 16/12, una correzione
 
 IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, come procedere in autonomia tramite github?».
@@ -143,7 +197,7 @@ IC8TEM: «commit iz7auh: dobbiamo fissare i token per aggiornamenti automatici, 
 - Domande per IC8TEM: da solo o con conferma; strada A o anche B (`latest.json`); come proteggere le 1.9.0/1.10.0 a 32 bit già installate.
 - **Risposte (16/12) e FATTO**: «Con conferma», «Nome nuovo del pacchetto» (`.nbmpkg2`), «Strada A»; il token «non serve». Domanda «Installo ora?», canale solo stabile, token cancellato al primo avvio, 24 ore con ETag, pacchetti scartati non riscaricati, `Uninstall.exe` protetto; workflow in commit a parte (pacchetto x86, `.nbmpkg2`, impronte prima della pubblicazione).
 - **Seguito del 17/12 (verifica 451: R5-1, R5-2, R5-7, R5-8, R5-16, R5-17)**: lo script non copia più col processo vecchio vivo (R5-8); timer della domanda fermo con gli aggiornamenti spenti (R5-16); `carica-release` prende il `.nbmpkg2` x64 (artefatto `wsjtx-<v>-windows-x86_64-update`) e non pubblica senza tutti e due i pacchetti (R5-17). una sola copia in `%TEMP%` con il segno `<versione>.ready` (niente lavoro ripetuto all'avvio), pulizia delle cartelle per PID e delle versioni vecchie, lucchetto fra istanze; scaricamento a pezzi su file con ripresa (`Range`), SHA-256 e scompattazione a pezzi, tutto in pausa durante la TX, in un thread suo a priorità minima; errori di disco e memoria non scartano più la release. Prova di funzionamento con server locale in `scratchpad`, non nel repository.
-- **Resta**: la patch della finestra (`v454-nbmlayout.patch` nella cartella delle note) dopo la 402 e la 452; alla prossima release il pacchetto va chiamato `…-windows-x64-update.nbmpkg2` e `…-windows-x86-update.nbmpkg2` anche se si compila sul PC (FILE_RAMO), e le note devono dire che chi ha la 1.9.0 o la 1.10.0 reinstalla a mano una volta (frammento in `.github/note-release/frammenti/voce-454-aggiornamenti.md`); prova vera con la prima release. ~~Ancora aperto: se una copia di robocopy fallisce a metà non c'è copia di riserva~~ FATTO il 17/12 (sessione generale): copia di riserva dei soli file sostituiti in `<installazione>\.nbm-old`, rimessa se robocopy esce con 8 o più, spazio controllato prima (se manca non si aggiorna e lo dice). Limite: un file originale vuoto (0 byte) non si rimette; i file nuovi già copiati restano.
+- **Resta**: ~~la patch della finestra (`v454-nbmlayout.patch` nella cartella delle note) dopo la 402 e la 452~~ FATTA il 17/12 sopra la rel1100 cc3147c9c (finestra senza token e senza scelta delle versioni; nella build di sviluppo il testo dice che guarda le release -dev); le pagine `manual_*.html` vanno rigenerate col flusso del manuale; alla prossima release il pacchetto va chiamato `…-windows-x64-update.nbmpkg2` e `…-windows-x86-update.nbmpkg2` anche se si compila sul PC (FILE_RAMO), e le note devono dire che chi ha la 1.9.0 o la 1.10.0 reinstalla a mano una volta (frammento in `.github/note-release/frammenti/voce-454-aggiornamenti.md`); prova vera con la prima release. ~~Ancora aperto: se una copia di robocopy fallisce a metà non c'è copia di riserva~~ FATTO il 17/12 (sessione generale): copia di riserva dei soli file sostituiti in `<installazione>\.nbm-old`, rimessa se robocopy esce con 8 o più, spazio controllato prima (se manca non si aggiorna e lo dice). Limite: un file originale vuoto (0 byte) non si rimette; i file nuovi già copiati restano.
 
 ## Voce 453 (16/12, IK3BNO): la pillola «23 cm» non chiama la banda 1296 — FATTA il 16/12
 

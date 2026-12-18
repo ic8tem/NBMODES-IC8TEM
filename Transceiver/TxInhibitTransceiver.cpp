@@ -54,6 +54,7 @@ TxInhibitTransceiver::TxInhibitTransceiver (logger_type * logger,
   connect (wrapped_.get (), &Transceiver::jtty_enqueue_failed, this, &Transceiver::jtty_enqueue_failed);
   connect (wrapped_.get (), &Transceiver::update, this, &Transceiver::update);
   connect (wrapped_.get (), &Transceiver::rf_power_level, this, &Transceiver::rf_power_level);
+  connect (wrapped_.get (), &Transceiver::link_state_changed, this, &Transceiver::link_state_changed);   // voce 485
   connect (wrapped_.get (), &Transceiver::frequency_result, this, &Transceiver::frequency_result);
   connect (wrapped_.get (), &Transceiver::frequency_observation,
            this, &Transceiver::frequency_observation);

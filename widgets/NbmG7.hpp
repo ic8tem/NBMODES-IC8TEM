@@ -9,6 +9,7 @@
 // del cluster. Nessun file a parte: CALL3.TXT si riscrive al massimo ogni 10 minuti e alla chiusura.
 #include <QObject>
 #include <QDateTime>
+#include <QElapsedTimer>   // voce 486
 #include <QFutureWatcher>
 #include <QHash>
 #include <QSet>
@@ -34,6 +35,10 @@ namespace nbm
     // 0 = assente, altrimenti 4 o 6; pinned = voce a mano o dal cluster
     int lookup (QString const& call, QString * grid = nullptr, bool * pinned = nullptr) const;
     int size () const {return int (entries_.size ());}
+    // IC8TEM-Claude (17/12, voce 486, IC8TEM: «stanotte»): nominativo presente in CALL3.TXT, anche in una riga senza
+    // locatore valido («2E0AJS,,,,»: 56.737 nel CALL3 di serie). Serve al filtro anti-falsi della fase tardiva, che prima
+    // rileggeva tutto CALL3.TXT nel thread della finestra in un suo indice (+10 MB); stessa regola di nbm::late::callOfLine
+    bool known (QString const& call) const;
     // C15: locatore a 6 caratteri dato a moltissimi nominativi (es. PM86TF a 447 JA): e' un segnaposto
     // di qualche fonte, non la posizione vera della stazione
     bool placeholder (QString const& grid) const {return grid.size () == 6 && placeholders_.contains (grid);}
@@ -52,8 +57,20 @@ namespace nbm
     qint64 stampMs {-1};
   private:
     std::vector<Entry> entries_;
+    std::vector<quint64> noGrid_;   // voce 486: hash (come hash ()) dei nominativi senza locatore valido, ordinati
     QSet<QString> placeholders_;
   };
+
+  // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Ogni ora e alla chiusura»): CALL3.TXT coi locatori imparati si riscrive al piu'
+  // una volta l'ora (il timer gira ogni 10 minuti per il neurone); alla chiusura sempre (G7Locator::flushAtClose)
+  // Un minuto di margine: il timer di 10 minuti non e' preciso al millisecondo e al sesto giro (59:59,999) si
+  // scriverebbe solo al settimo, dopo 70 minuti
+  constexpr qint64 kCall3SaveMs = 60 * 60 * 1000;
+  constexpr qint64 kCall3SaveSlackMs = 60 * 1000;
+  inline bool call3SaveDue (bool pending, qint64 msSinceLastSave)
+  {
+    return pending && msSinceLastSave >= kCall3SaveMs - kCall3SaveSlackMs;
+  }
 
   // IC8TEM-Claude (5/12, C15): il neurone dei locatori cambiati che si addestra da solo sugli esiti veri.
   // Ogni caso (cambio fatto o prove scartate) resta «in attesa»; l'esito arriva da una decodifica successiva
@@ -105,11 +122,27 @@ namespace nbm
     void reloadIndex ();          // dopo un aggiornamento di CALL3.TXT
     void request (QString const& call);
     void flush ();                // scrive in CALL3.TXT i locatori trovati (in un thread a parte)
-    void flushNow ();             // alla chiusura: scrive subito
+    void flushNow ();             // scrive subito, nel thread di chi chiama
+    // voce 487: alla chiusura, scrittura in sottofondo (la finestra non resta ferma). voce 486 (sessione generale, IC8TEM
+    // vuole tutto nella 1.11.0): 'update' e' la riscrittura dell'aggiornamento quotidiano di CALL3.TXT in corso (vuoto se
+    // non c'e'): la chiusura la aspetta nel suo thread e scrive il suo lotto subito dopo, invece di saltare
+    void flushAtClose (QFuture<void> update = {});
+    // il thread di flushAtClose: aspetta 'waitFor' (salvataggio orario, aggiornamento quotidiano) e poi scrive 'learned'
+    static QFuture<void> writeAfter (QString const& path, QHash<QString, QString> const& learned,
+                                     QList<QFuture<void>> const& waitFor);
+    // voce 487 (revisione): aspetta al massimo ms la scrittura di flushAtClose. Prima di togliere il blocco dell'istanza
+    // (main.cpp), nell'uscita forzata (beforeForcedExit) e nel G7Locator della finestra nuova (cambio di configurazione)
+    static bool waitCloseWrite (int ms);   // vero = scrittura finita (o nessuna)
+    static QFuture<void>& closeWrite ();   // la scrittura di chiusura in corso (una per processo)
     bool writing () const {return writing_;}
     QString lastStatus () const {return status_;}
     std::function<bool ()> canWrite;   // falso mentre l'aggiornamento quotidiano riscrive CALL3.TXT
     Q_SIGNAL void statusChanged (QString const&);
+    // IC8TEM-Claude (18/12, voce 486, d'accordo con la 487 per «Preparo l'elenco dei nominativi…» nella barra di stato):
+    // true quando parte la rilettura da capo dell'indice di CALL3.TXT, false quando e' pronta. Tutti e due dal thread
+    // della finestra. La prima rilettura parte nel costruttore, prima di ogni connect: per quella c'e' indexBuildingNow
+    Q_SIGNAL void indexBuilding (bool busy);
+    bool indexBuildingNow () const {return loader_.isRunning ();}
     // scrive in CALL3.TXT i locatori, con le regole di LIVETROPOVHF; restituisce quanti sono entrati
     static int applyLearned (QString const& path, QHash<QString, QString> const& learned);
     static QString pick (QString const& json_value_or_text);
@@ -120,6 +153,20 @@ namespace nbm
     // dopo il caricamento (tasto «Aggiungi», scaricamento dalle Impostazioni, modifica a mano): allora l'indice si
     // rilegge in sottofondo e chi chiama legge il file con Call3Index::scan
     bool call3Grid (QString const& call, QString * grid);
+    // IC8TEM-Claude (18/12, voce 486, IC8TEM: «Sì, nella 1.11.0» per un solo indice per CALL3 e fase tardiva): la fase
+    // tardiva chiede qui se un nominativo e' in CALL3.TXT (anche senza locatore) invece di leggersi il file in un secondo
+    // indice. L'indice si costruisce in un thread e passa qui nel thread della finestra (finished del loader); da li' lo
+    // usano solo il thread della finestra (questa funzione, lookup, patch) e nessun altro thread: niente blocchi da
+    // condividere. false finche' l'indice non e' pronto; se l'ultima lettura del file non e' riuscita (antivirus,
+    // sostituzione in corso: timbro -2) si rilegge in sottofondo, al massimo ogni 60 s
+    bool call3Known (QString const& call);
+    // voce 486 (sessione generale): indice pronto dal file (anche vuoto se CALL3.TXT non c'e'), oppure ultima lettura non
+    // riuscita e nessuna rilettura in corso: allora la fase tardiva legge CALL3.TXT da se', in sottofondo
+    bool call3Ready () const {return index_ && index_->stampSize != -2;}
+    bool call3Failed () const {return index_ && index_->stampSize == -2 && !loader_.isRunning ();}
+    // rilettura dopo una lettura non riuscita, al massimo ogni 60 s (anche dentro call3Known). La fase tardiva la chiama
+    // prima di guardare call3Failed: il primo tentativo e' dell'indice, cosi' le due letture non partono insieme
+    void call3RetryIfFailed ();
     // 1/12: impara dai locatori decodificati in aria. Nominativo assente: entra. Locatore diverso da CALL3.TXT
     // (stazione spostata o portatile): entra solo se sentito in almeno 3 periodi diversi, in 2 minuti diversi,
     // mai con una decodifica incerta; le voci a mano e del cluster non si toccano. Ogni caso nel registro.
@@ -143,6 +190,9 @@ namespace nbm
     // dall'indice di prima, salvo i nominativi salvati, finche' la rilettura in sottofondo non e' pronta
     Call3Index const * flushIndex_ {nullptr};   // indice da cui e' partito l'ultimo salvataggio (solo confronto)
     QSet<QString> flushKeys_;                   // nominativi dell'ultimo salvataggio
+    // voce 486 (revisione): salvataggio orario in corso, per la scrittura di chiusura (lo aspetta e ripete il suo lotto)
+    QHash<QString, QString> flushBatch_;
+    QFuture<void> flushFuture_;
     qint64 ownSize_ {-2};
     qint64 ownMs_ {-2};
     std::shared_ptr<Call3Index> index_;
@@ -156,6 +206,13 @@ namespace nbm
     QHash<QString, QString> heard_;        // sentiti in aria, assenti da CALL3.TXT (solo per questa sessione)          // prove di locatore cambiato, per nominativo
     QTimer * tick_;
     QTimer * flushTimer_;
+    QElapsedTimer call3Retry_;   // voce 486: ultima rilettura dopo una lettura non riuscita (call3Known)
+    QElapsedTimer call3Saved_;   // voce 486: ultima scrittura di CALL3.TXT coi locatori imparati (ogni ora)
+    // IC8TEM-Claude (17/12, voce 487): righe di CALL3-imparati.txt in attesa (nominativo -> riga), scritte insieme in
+    // sottofondo 20 s dopo la prima (writeLearnedFile) invece che una riscrittura del file per ogni locatore
+    QHash<QString, QString> learnedFile_;
+    QTimer * learnedTimer_ {nullptr};
+    void writeLearnedFile ();
     QString status_;
   };
 }

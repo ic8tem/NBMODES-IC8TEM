@@ -600,8 +600,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and 64-bit ExtIO controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO a 64 bit comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO (stessa architettura del programma: 64 bit con la versione a 64 bit, 32 bit con quella a 32 bit) comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -640,6 +640,14 @@
         <location filename="../widgets/about.cpp"/>
         <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
         <translation>Idee per il QO-100 (frequenza RX nel log, frequenza TX nella finestra Log QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>Caccia W&amp;amp;P+: idee anche di</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer a slot simultanei: idea uguale a quella di</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -2905,6 +2913,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Spuntata: quando il DX non è decodificato per i periodi indicati sopra, la TX si ferma come sempre e poi NBMODES resta in attesa di quel DX (come col tasto destro su Abilita TX, cornice arancione): appena viene decodificato di nuovo lo richiama, al massimo per il tempo del watchdog TX, poi torna ad attendere, al massimo 3 volte. Un QSO a log, Halt TX, il tasto destro su Abilita TX, la chiamata a un&apos;altra stazione o il CQ chiudono l&apos;attesa. Non spuntata (di serie): la TX si ferma e basta.</translation>
     </message>
     <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Permetti la TX sulla stessa frequenza del DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: se chiami il DX sulla sua frequenza e lui risponde a un&apos;altra stazione, la TX non si ferma (di serie). Non spuntata: la TX si ferma, come in WSJT-X e JTDX, per non coprire quel QSO. Fox/Hound, contest, Caccia e Multi Answer tengono lo stop.</translation>
+    </message>
+    <message>
         <source>Pause while the DX works another station</source>
         <translation>Pausa mentre il DX lavora un&apos;altra stazione</translation>
     </message>
@@ -5034,6 +5050,11 @@ Errore: %2 - %3</translation>
 <context>
     <name>HamlibTransceiver</name>
     <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. La porta della radio è tenuta da un altro programma, o da una copia di NBMODES che non si è chiusa: stacca per qualche secondo il cavo USB della radio (oppure riavvia Windows).</translation>
+    </message>
+    <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="403"/>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="451"/>
         <source>Hamlib initialisation error</source>
@@ -6767,6 +6788,10 @@ Errore (%2):%3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Elenco nominativi…</translation>
+    </message>
     <message>
         <source>Telnet cluster…</source>
         <translation>Telnet cluster…</translation>
@@ -13688,6 +13713,14 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <translation>Nascondi i messaggi di telemetria</translation>
     </message>
     <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Nascondi le TX interrotte</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Prefisso accanto al paese</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="2208"/>
         <source>FT8: hides telemetry messages (a single hexadecimal word).</source>
         <translation>FT8: nasconde i messaggi di telemetria (una sola parola esadecimale).</translation>
@@ -13981,6 +14014,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <location filename="../widgets/mainwindow.cpp" line="19963"/>
         <source>Free RAM %1 MB: %2</source>
         <translation>RAM libera %1 MB: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>disegnato dalla CPU: con la GPU la memoria continuava a crescere (fino alla chiusura del programma)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>Con la GPU il waterfall continuava a prendere memoria (%1 MB in più): ora lo disegna la CPU</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1656"/>
@@ -15443,8 +15486,13 @@ Più tardi: te lo richiedo al prossimo avvio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up and once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES guarda solo le release ufficiali su GitHub, all&apos;avvio e una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES guarda solo le release ufficiali su GitHub, all&apos;avvio, al massimo una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Build di sviluppo: NBMODES guarda solo le release di sviluppo su GitHub (con tag -dev), all&apos;avvio, al massimo una volta al giorno, senza nessun token. Il pacchetto si controlla con la sua impronta SHA-256; poi NBMODES chiede «Installo ora?» (mai durante la trasmissione) e si riavvia a stazione ferma.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="210"/>
@@ -18577,6 +18625,11 @@ Controlla l&apos;antenna</translation>
         <translation>DLL ExtIO, solo a 64 bit (quasi tutte le ExtIO per HDSDR sono a 32 bit)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>DLL ExtIO, stessa architettura del programma (64 bit con la versione a 64 bit, 32 bit con quella a 32 bit)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
         <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
         <translation>IC-7610 diretto, porta I/Q [USB 2] (driver FTDI D3XX del pacchetto Icom)</translation>
@@ -19900,6 +19953,14 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Disposizione come JTDX: Attività di banda a sinistra a tutta altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e Ferma</translation>
     </message>
     <message>
+        <source>JTDX view, two columns</source>
+        <translation>Vista JTDX a due colonne</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Disposizione come JTDX: Attività di banda e Frequenza RX affiancate a tutta larghezza, i comandi in una fascia sotto. Se la finestra è troppo piccola si usa la solita vista JTDX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6637"/>
         <source>Spot</source>
         <translation>Spot</translation>
@@ -20085,6 +20146,114 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1752"/>
         <source>Correct automatically</source>
         <translation>Correggi da solo</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Togli la correzione</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>La correzione prosegue a piccoli passi, uno per periodo, fino a %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Correzione dell&apos;orologio tolta</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è. La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES usa l&apos;ora del PC così com&apos;è.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Correzione dell&apos;orologio %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Parte all&apos;inizio del prossimo periodo (mai durante la trasmissione).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>La correzione dell&apos;orologio si toglie all&apos;inizio del prossimo periodo</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>La correzione automatica è spenta: riaccendila qui sotto o col tasto destro sullo scarto NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC avanti %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Orologio del PC indietro %1 s: NBMODES corregge 3 s, il massimo</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES corregge al massimo ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Sistema l&apos;ora di Windows: Impostazioni › Data/ora › Sincronizza ora (su Windows 7: Data e ora › Ora Internet › Aggiorna).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Orologio del PC avanti %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Orologio del PC indietro %1 s: corretto %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Chiudi: torna solo se la misura cambia</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Applica la correzione da solo: da NTP quando un server risponde, altrimenti dal DT medio delle decodifiche FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Misurato col server NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Misurato col DT medio delle decodifiche FT8/FT4 (per il server NTP l&apos;orologio del PC è giusto).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Nessun server NTP risponde: misurato col DT medio delle decodifiche FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>Per il server NTP l&apos;orologio del PC è giusto: il ritardo è probabilmente nell&apos;audio (scheda audio o radio). Correggere dalle decodifiche sposta anche le tue trasmissioni.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 e FT4 vogliono l&apos;orologio entro ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Da ora NBMODES usa l&apos;ora del PC %1 s per ricevere, trasmettere e dare l&apos;ora alle decodifiche; l&apos;orologio di Windows non si tocca.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Togli la correzione (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>Server NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>Ora UTC di questo PC e scarto dal server NTP (tasto destro: correzione dell&apos;orologio e server)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>La correzione sposta solo i periodi di NBMODES (ricezione, trasmissione, ora UTC delle decodifiche); l&apos;orologio di Windows non si tocca. Meglio ancora: tenere Windows sincronizzato (per esempio Meinberg NTP).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1755"/>
@@ -21675,6 +21844,10 @@ Avvio?</translation>
         <translation>Chiudi e riapri NBMODES per applicare le impostazioni.</translation>
     </message>
     <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Lo spettro e la decodifica partiranno da %1 Hz (WideGraph/StartFreq nel file): si cambia con «Inizio» nella finestra Spettro.</translation>
+    </message>
+    <message>
         <source>ALC at %1%: lower Vol TX</source>
         <translation>ALC al %1%: abbassa Vol TX</translation>
     </message>
@@ -21928,6 +22101,106 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
     <message>
         <source>Generate messages</source>
         <translation>Genera messaggi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non è collegata (NBMODES si sta ricollegando): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>La radio non risponde (la sua porta è bloccata): %1 è scelta e la radio ci andrà appena risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>La radio non risponde: il collegamento è fermo da %1 s dentro il driver della sua porta, quindi i cambi di banda e di frequenza non le arrivano. Stacca per qualche secondo il cavo USB della radio (oppure spegnila e riaccendila): NBMODES si ricollega da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>La radio risponde di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>Collegamento TCI perso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Un altro NBMODES comanda già la radio «%1» (%2). Questa copia parte senza CAT per questa sessione: riceve solo l'audio, non comanda la radio e non trasmette. Le impostazioni non cambiano: per comandare la radio da qui chiudi l'altro NBMODES e riavvia questo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Con l'audio via TCI questa copia non riceve nemmeno l'audio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radio già in uso</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>bloccata: la radio è comandata da un altro NBMODES (solo ascolto)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Solo ascolto: la radio è comandata da un altro NBMODES, niente TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Questo NBMODES comanda di nuovo la radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>Il programma SDR (ExpertSDR, Thetis...) ha smesso di rispondere con il collegamento TCI ancora aperto.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>Il programma SDR (ExpertSDR, Thetis...) ha chiuso il collegamento TCI.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES si ricollega da solo ogni 5 s; non trasmette niente finché il collegamento non torna.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: di nuovo collegato al programma SDR dopo %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: nessun collegamento con il programma SDR da %1 s. NBMODES si ricollega da solo ogni 5 s; niente TX finché non torna.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX non avviata: la banda scelta non è ancora arrivata alla radio. Aspetta che la radio risponda, oppure scegli di nuovo la banda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Dettagli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib non ha dato altri dettagli.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Ultimi messaggi di Hamlib (anche nel registro verboso):</translation>
     </message>
 </context>
 <context>
@@ -23483,6 +23756,11 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <translation>disegnato dalla CPU: meno di 6 GB di RAM</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>disegnato dalla CPU: con questa scheda grafica il waterfall sulla GPU continuava a prendere memoria</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="239"/>
         <source>drawn by the CPU: the GPU is already %1% busy</source>
         <translation>disegnato dalla CPU: la GPU è già occupata al %1%</translation>
@@ -24546,6 +24824,11 @@ Errore(%2): %3</translation>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Informazioni di avvio di NBMODES-IC8TEM. Esc per chiudere.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Non mostrare più</translation>
     </message>
 </context>
 <context>
@@ -29081,6 +29364,54 @@ To use another radio at the same time, give this instance a name (e.g. IC9700). 
 
 Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Ogni istanza ha le sue impostazioni; la prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>La copia precedente di %1 si sta ancora chiudendo: aspetto che finisca...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Non aspettare</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 è già in esecuzione, ma quella copia non risponde (forse si è bloccata durante la chiusura).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«Chiudi la copia bloccata e riparti normalmente» la chiude come farebbe Gestione attività e riparte con le tue impostazioni di sempre.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Chiudi la copia bloccata e riparti normalmente</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Seconda istanza per un&apos;altra radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows non riesce a chiudere la copia bloccata (%1): è ferma dentro il driver della porta della radio.
+
+Stacca per qualche secondo il cavo USB della radio (oppure spegni la radio), ricollegalo e avvia di nuovo %2. Se resta bloccata, riavvia Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 è già aperto.
+
+Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700). Parte con una copia delle tue impostazioni, senza la radio: scegli la sua radio in Impostazioni › Radio. La prossima volta puoi avviarla direttamente con  -r &lt;nome&gt;.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ApBenchmark</name>
@@ -31949,6 +32280,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 <context>
     <name>nbm::NtpCheck</name>
     <message>
+        <source>network error</source>
+        <translation>errore di rete</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmNtp.cpp" line="38"/>
         <source>no reply</source>
         <translation>nessuna risposta</translation>
@@ -33028,6 +33363,10 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
 <context>
     <name>nbm::SettingsImportDialog</name>
     <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>lo spettro e la decodifica partiranno da %1 Hz: si cambia con «Inizio» nella finestra Spettro</translation>
+    </message>
+    <message>
         <source>same radio under another name in NBMODES: check the model, then tick it</source>
         <translation>in NBMODES la stessa radio ha un altro nome: controlla il modello, poi spuntala</translation>
     </message>
@@ -33689,6 +34028,14 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
 </context>
 <context>
     <name>nbm::TopBars</name>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Modo: si sceglie dall&apos;elenco (la riga Modo è nascosta; si rimostra in Vista › Mostra le righe Modo e Banda)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Banda: si sceglie dall&apos;elenco (la riga Banda è nascosta; si rimostra in Vista › Mostra le righe Modo e Banda)</translation>
+    </message>
     <message>
         <source>Status</source>
         <translation>Stato</translation>
@@ -34541,6 +34888,59 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <location filename="../widgets/NbmTelegram.cpp" line="87"/>
         <source>no server in test mode</source>
         <translation>nessun server nel modo di prova</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Aspetta</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES non risponde</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES non risponde da %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Ho preparato il pacchetto per l&apos;assistenza in:
+%1
+Mandalo a IC8TEM con due parole su cosa stavi facendo.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Non sono riuscito a preparare il pacchetto per l&apos;assistenza (menu Aiuto, quando NBMODES funziona di nuovo).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>ATTENZIONE: alla radio era stato chiesto di trasmettere. Prima di chiudere NBMODES prova a togliere il PTT; se la radio resta in trasmissione, mettila in ricezione a mano.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Chiudo il programma?
+
+Chiudi: NBMODES si chiude subito (le ultime modifiche a finestra, banda e modo possono non essere salvate).
+Aspetta: gli dai altro tempo; se NBMODES si riprende questo messaggio sparisce da solo.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Non ho la conferma che il PTT sia stato tolto: la radio potrebbe essere ancora in trasmissione.
+
+Metti subito la radio in ricezione a mano (o spegnila).</translation>
     </message>
 </context>
 <context>
@@ -35809,6 +36209,30 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
 <context>
     <name>nbm::ExtrasPage</name>
     <message>
+        <source>Main window</source>
+        <translation>Finestra principale</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automatico (nascoste sotto 1100 px di larghezza della finestra)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Sempre mostrate</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Sempre nascoste</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Righe Modo e Banda:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Le righe Modo e Banda sotto la barra blu in alto (vista normale).&lt;/p&gt;&lt;p&gt;Nascoste: le due righe spariscono, le decodifiche prendono l&apos;altezza e la barra blu ha al loro posto le tendine Modo e Banda. Quali modi e quali bande si offrono si sceglie sempre in Vista › Pulsanti dei modi e delle bande.&lt;/p&gt;&lt;p&gt;Automatico: nascoste con la finestra più stretta di 1100 px, mostrate se è più larga. Una scelta fatta qui, o a mano nel menu Vista, vale a ogni larghezza.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
         <source>Slow PC</source>
         <translation>PC lento</translation>
@@ -36842,6 +37266,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Mostra le righe Modo e Banda</translation>
+    </message>
+    <message>
         <source>ZAP carriers (MSK144)</source>
         <translation>ZAP portanti (MSK144)</translation>
     </message>
@@ -37101,6 +37529,22 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 </context>
 <context>
     <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Mostra o nasconde le righe Modo e Banda; nascoste, la barra blu ha le tendine Modo e Banda.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Corregge da solo l&apos;ora usata da NBMODES: da NTP, o dal DT delle decodifiche quando nessun server NTP risponde. L&apos;orologio di Windows non cambia.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Torna all&apos;ora del PC così com&apos;è e spegne la correzione automatica.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>Il server NTP con cui si confronta l&apos;orologio del PC. Se non risponde, si provano server pubblici di riserva.</translation>
+    </message>
     <message>
         <source>Recordings, logs, lists, import and Settings.</source>
         <translation>Registrazioni, log, elenchi, importazione e Impostazioni.</translation>
@@ -37500,6 +37944,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Layout like JTDX.</source>
         <translation>Disposizione come JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Disposizione come JTDX, con le due liste di decodifica affiancate.</translation>
     </message>
     <message>
         <source>Moves band and mode buttons to the right side.</source>
@@ -37924,6 +38372,14 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>If the same message is decoded twice in a period, shows it only once.</source>
         <translation>Se lo stesso messaggio è decodificato due volte nel periodo, lo mostra una volta sola.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Messaggio cambiato entro 2 s dall&apos;inizio della trasmissione: la riga del messaggio lasciato si sostituisce, come in JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Scrive il prefisso del paese prima del suo nome sulle righe decodificate (IT9 Sicily).</translation>
     </message>
     <message>
         <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>

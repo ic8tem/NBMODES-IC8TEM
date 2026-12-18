@@ -8,6 +8,7 @@
 #include "Configuration.hpp"
 #include "MessageBox.hpp"
 #include "NbmDxped.hpp"
+#include "NbmStrips.hpp"   // voce 478: dove inserire il pulsante nell angolo della barra blu
 
 #include <QBoxLayout>
 #include <QDir>
@@ -96,7 +97,9 @@ void MainWindow::nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, Q
         QFont bold = m_nbmDxpedHeaderBtn->font ();
         bold.setBold (true);
         m_nbmDxpedHeaderBtn->setMinimumWidth (QFontMetrics {bold}.horizontalAdvance (QStringLiteral ("SuperHound")) + 40);
-        l->insertWidget (0, m_nbmDxpedHeaderBtn);
+        // voce 478: dopo la pillola del profilo e le tendine Modo e Banda (IC8TEM: «prima di Fox/Hound»)
+        auto * const tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+        l->insertWidget (tb ? tb->headerFirstButtonIndex () : 0, m_nbmDxpedHeaderBtn);
       }
   if (compactBar)
     if (auto * l = qobject_cast<QBoxLayout *> (compactBar->layout ()))

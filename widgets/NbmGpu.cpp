@@ -1,6 +1,8 @@
 #include "NbmGpu.hpp"
 #include "NbmHostDialogs.hpp"
+#include "NbmGpuLeakGuard.hpp"   // voce 481: gpuLeakMemoActive
 
+#include <QDate>
 #include <QFile>
 #include <QFileInfo>
 #include <QCoreApplication>
@@ -257,6 +259,14 @@ namespace nbm
       {
         auto const ram = totalRamMB ();
         if (ram > 0 && ram < 6000) {say (QObject::tr ("drawn by the CPU: less than 6 GB of RAM")); return false;}
+        // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): con questa scheda la guardia
+        // (NbmGpuLeakGuard.hpp) ha gia' visto la memoria crescere senza fermarsi con la cascata su GPU: in «Auto» resta
+        // alla CPU anche nelle sessioni dopo, per 7 giorni (18/12, IC8TEM; poi si riprova: un driver nuovo puo' averla
+        // corretta). nbm::gpuLeakMemoActive in NbmGpuLeakGuard.hpp.
+        // Valore «scheda|aaaa-mm-gg». La scelta esplicita «GPU» lo toglie (MainWindow) e la guardia resta accesa
+        auto const leak = s ? s->value ("NBM/GpuLeakCard").toString () : QString {};
+        if (gpuLeakMemoActive (leak, gpuName (), QDate::currentDate ()))
+          {say (QObject::tr ("drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory")); return false;}
       }
     auto const& g = detectGpu ();
     if (!g.glOk) {say (QObject::tr ("drawn by the CPU: OpenGL not available")); return false;}

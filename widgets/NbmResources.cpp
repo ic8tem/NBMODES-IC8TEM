@@ -31,6 +31,19 @@ namespace nbm
     return t.elapsed ();
   }
 
+  // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): memoria impegnata del solo programma, per
+  // la guardia della cascata su GPU (NbmGpuLeakGuard.hpp); una chiamata leggera, senza i processi figli
+  double ownCommitMB ()
+  {
+#ifdef Q_OS_WIN
+    PROCESS_MEMORY_COUNTERS_EX m {};
+    m.cb = sizeof m;
+    if (GetProcessMemoryInfo (GetCurrentProcess (), reinterpret_cast<PROCESS_MEMORY_COUNTERS *> (&m), sizeof m))
+      return m.PrivateUsage / 1048576.0;
+#endif
+    return -1.;
+  }
+
   QStringList ResourceAlarm::update (ResourceShare const& s)
   {
     QStringList out;

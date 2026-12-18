@@ -242,6 +242,12 @@
 #include <vector>
 #include <utility>
 #include <iostream>
+#include <cstdio>
+#include <cstdlib>
+#ifdef Q_OS_WIN
+#include <qt_windows.h>   // voce 479: TerminateProcess nell'uscita forzata
+#endif
+#include <boost/log/core.hpp>   // voce 479: flush del registro prima dell'uscita immediata
 
 #include "pimpl_impl.hpp"
 #include "Logger.hpp"
@@ -261,8 +267,13 @@
 #include "item_delegates/MessageItemDelegate.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
+#include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
+#include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
+#include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
+#include <QLockFile>
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
+#include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): uscita forzata
 #include "Transceiver/Transceiver.hpp"
 #include "models/Bands.hpp"
 #include "models/IARURegions.hpp"
@@ -906,6 +917,8 @@ private:
   QPushButton * cat_auto_detect_button_ {nullptr};
   bool cat_auto_detect_running_ {false};
   bool cat_auto_detect_on_show_ {false};
+  bool open_rig_failure_reported_ {false};   // voce 479: open_rig ha gia' passato il guasto (riquadro rosso)
+  bool have_rig_box_open_ {false};           // voce 479: finestra «Failed to open connection to rig» gia' aperta
   //bool set_mode ();
   void close_rig (bool failed = false);
   TransceiverFactory::ParameterPack gather_rig_data ();
@@ -1105,6 +1118,17 @@ private:
   Configuration * const self_;  // back pointer to public interface
 
   QThread * transceiver_thread_;
+  // IC8TEM-Claude (17/12, voce 479, IK0LYL): «ping» vuoto al thread della radio ogni 5 s (cat_watch_tick)
+  QObject * cat_ping_marker_ {nullptr};
+  nbm::cat::ThreadWatch cat_watch_;
+  QElapsedTimer cat_watch_clock_;
+  void cat_watch_tick ();
+  // IC8TEM-Claude (17/12, voce 485): blocco della radio fra istanze (stessa COM o stesso host:porta#RX TCI)
+  nbm::rigshare::Session rig_share_;
+  std::unique_ptr<QLockFile> rig_share_lock_;
+  bool rig_listen_only_ {false};
+  bool rig_share_apply (TransceiverFactory::ParameterPack& data);
+  void rig_share_release (char const * why);
   TransceiverFactory transceiver_factory_;
   QList<QMetaObject::Connection> rig_connections_;
 
@@ -1203,6 +1227,7 @@ private:
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
   QSpinBox * nbm_dx_not_decoded_ {nullptr};        // IC8TEM-Claude (11/12, voce 250): NBM/DxNotDecodedPeriods
+  QCheckBox * nbm_tx_on_dx_freq_ {nullptr};        // IC8TEM-Claude (17/12, voce 482, IK0NHT): NBM/AllowTxOnDxFreq
   QCheckBox * nbm_dx_not_decoded_wait_ {nullptr};  // IC8TEM-Claude (11/12, IK0NHT): poi attendi il DX (NBM/DxNotDecodedWait)
   QCheckBox * nbm_hold_dx_busy_ {nullptr};         // voce 251: NBM/HoldWhenDxBusy
   QCheckBox * nbm_strict_directed_cq_ {nullptr};   // voce 251: NBM/StrictDirectedCq
@@ -2043,6 +2068,7 @@ QString Configuration::transceiver_power_off_now (bool tx_busy, bool shared)
   LOG_INFO ("voce 413: spegnimento della radio chiesto a mano (Strumenti)");
   m_->manual_off_ = true;   // prima di chiudere: nessuna riapertura nemmeno dentro i segnali di close_rig
   m_->power_off_and_close (false);
+  m_->rig_share_release ("radio spenta a mano");   // voce 485
   return {};
 }
 
@@ -4477,6 +4503,16 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       waitRow->addWidget (nbm_dx_not_decoded_wait_);
       waitRow->addStretch (1);
       grid->addLayout (waitRow, grid->rowCount (), 1, 1, 3);
+      // IC8TEM-Claude (17/12, voce 482, IK0NHT Pierluigi via IC8TEM: «nbmodes si rifiuta di chiamare sulla stessa
+      // frequenza della stazione che si chiama ... Si potrebbe rimuovere?»): la regola di WSJT-X (e di JTDX) che ferma la
+      // TX quando il DX risponde a un altro sulla mia frequenza diventa una scelta, accesa di serie (nbm::txondx)
+      auto * dxFreqRow = new QHBoxLayout;
+      nbm_tx_on_dx_freq_ = new QCheckBox {tr ("Allow TX on the same frequency as the DX")};
+      nbm_tx_on_dx_freq_->setObjectName (QStringLiteral ("nbm_tx_on_dx_freq_check_box"));
+      nbm_tx_on_dx_freq_->setToolTip (tr ("FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop."));
+      dxFreqRow->addWidget (nbm_tx_on_dx_freq_);
+      dxFreqRow->addStretch (1);
+      grid->addLayout (dxFreqRow, grid->rowCount (), 1, 1, 3);
       auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
       connect (nbm_dx_not_decoded_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_dx_not_decoded_wait_, followWait);
     }
@@ -4758,6 +4794,27 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
   transceiver_thread_ = new QThread {this};
   transceiver_thread_->start ();
+  {
+    // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): se il thread della radio resta fermo in una chiamata alla porta
+    // nessun errore arriva mai e i cambi di banda restano in coda per sempre. Un oggetto vuoto vive nel thread della
+    // radio e ogni 5 s gli si manda un ping: se non torna entro 45 s si avvisa (cat_thread_stuck_changed)
+    cat_ping_marker_ = new QObject;
+    cat_ping_marker_->moveToThread (transceiver_thread_);
+    connect (transceiver_thread_, &QThread::finished, cat_ping_marker_, &QObject::deleteLater);
+    cat_watch_clock_.start ();
+    auto * cat_watch_timer = new QTimer {this};
+    connect (cat_watch_timer, &QTimer::timeout, this, [this] {cat_watch_tick ();});
+    cat_watch_timer->start (5000);
+    // IC8TEM-Claude (17/12, voce 487, IC8TEM: «se comunque dovesse bloccarsi, puoi proporre un popup in cui annunci la
+    // chiusura»): se la finestra e' ferma e l'utente sceglie di chiudere, il cane da guardia (altro thread) ferma la
+    // radio prima di uscire. Il segnale emesso da quel thread arriva in coda al thread della radio (connessione
+    // automatica fra thread diversi); Transceiver::stop toglie il PTT e lo split come la chiusura normale. Il marcatore
+    // accodato dopo dice che stop e' stato eseguito (gli eventi dello stesso thread si eseguono in ordine).
+    nbm::guiwatch::setRigStop ([this] (std::function<void ()> done) {
+        Q_EMIT stop_transceiver ();
+        QMetaObject::invokeMethod (cat_ping_marker_, [done] {done ();}, Qt::QueuedConnection);
+      });
+  }
 
   ui_->eqsluser_edit->setText (eqsl_username_);
   ui_->eqslpasswd_edit->setText (eqsl_passwd_);
@@ -4767,10 +4824,35 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
 
 Configuration::impl::~impl ()
 {
+  nbm::guiwatch::setRigStop ({});   // IC8TEM-Claude (17/12, voce 487): il cane da guardia non tocca piu' questa radio
   {
     PerformanceTrace::Phase transceiver_thread {"transceiver_thread.shutdown"};
     transceiver_thread_->quit ();
-    transceiver_thread_->wait ();
+    // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, IC8TEM: «l'ho terminato con la X praticamente sperando che si
+    // riprendesse al riavvio mi è uscita quella dice vuoi una seconda istanza»): qui si aspettava il thread della radio
+    // SENZA limite, e solo dopo si salvavano le impostazioni. Con Hamlib fermo in una chiamata sulla porta (CAT in
+    // riconnessione da ore) la finestra spariva ma il processo restava vivo per sempre, con il blocco dell'istanza:
+    // il riavvio lo vedeva «gia' aperto». Ora al massimo 10 s; poi si salva tutto, si scrive il perche' nel registro e
+    // si esce subito (il thread fermo in Hamlib non si puo' distruggere: QThread chiuderebbe il programma con un errore).
+    if (!transceiver_thread_->wait (10000))
+      {
+        LOG_ERROR ("Chiusura: il thread della radio non si e' fermato entro 10 s (CAT bloccato in Hamlib o nel driver"
+                   " della porta): impostazioni salvate, uscita immediata senza aspettarlo");
+        settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
+        write_settings ();
+        settings_->sync ();
+        boost::log::core::get ()->flush ();
+        std::fflush (nullptr);
+        if (auto const& release = nbm::instance::beforeForcedExit ()) release ();   // blocco dell'istanza (main.cpp)
+        if (rig_share_lock_) rig_share_lock_->unlock ();   // voce 485: e quello della radio
+        // revisione: niente ExitProcess (std::_Exit): con il thread fermo che tiene un lock del loader o dell'heap il
+        // distacco delle DLL potrebbe bloccarsi anche lui. Si salta pure MultiSettings::exit (cambio di configurazione
+        // chiesto proprio ora): le impostazioni sono gia' salvate qui sopra.
+#ifdef Q_OS_WIN
+        TerminateProcess (GetCurrentProcess (), 0);
+#endif
+        std::_Exit (0);
+      }
   }
   // audio TCI a 12 kHz: dopo la chiusura della radio (do_stop riporta l'SDR a 48000) si salva lo stato vero
   settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
@@ -5048,6 +5130,7 @@ void Configuration::impl::initialize_models ()
   // IC8TEM-Claude (11/12, revisione 1.9.0): spenta di serie per la prima release ufficiale (con un DX a slot multipli la
   // TX restava in pausa); chi la vuole la accende qui
   if (nbm_hold_dx_busy_) nbm_hold_dx_busy_->setChecked (settings_->value ("NBM/HoldWhenDxBusy", false).toBool ());
+  if (nbm_tx_on_dx_freq_) nbm_tx_on_dx_freq_->setChecked (settings_->value ("NBM/AllowTxOnDxFreq", true).toBool ());   // voce 482
   if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
@@ -7239,6 +7322,7 @@ void Configuration::impl::accept ()
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
   if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
   if (nbm_hold_dx_busy_) settings_->setValue ("NBM/HoldWhenDxBusy", nbm_hold_dx_busy_->isChecked ());
+  if (nbm_tx_on_dx_freq_) settings_->setValue ("NBM/AllowTxOnDxFreq", nbm_tx_on_dx_freq_->isChecked ());   // voce 482
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
@@ -7373,6 +7457,7 @@ void Configuration::impl::reject ()
       else
         {
           close_rig ();
+          rig_share_release ("Impostazioni annullate senza radio");   // voce 485
         }
     }
 
@@ -9564,10 +9649,22 @@ bool Configuration::impl::have_rig ()
 {
   if (manual_off_) return false;   // voce 413: radio spenta a mano, il CAT resta chiuso
   if (cat_auto_detect_running_) return false;   // la ricerca automatica del CAT sta usando la porta
+  open_rig_failure_reported_ = false;
   if (!open_rig ())
     {
-      MessageBox::critical_message (this, tr ("Rig control error")
-                                    , tr ("Failed to open connection to rig"));
+      // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, IC8TEM: «vivo che non rispondeva»): se la radio non si crea
+      // (eccezione nella costruzione: impostazione rifiutata, porta sbagliata) il guasto e' gia' passato alla finestra
+      // principale, che mostra il riquadro rosso e riprova da sola ogni 5/30 s. Qui c'era in piu' una finestra modale
+      // «Failed to open connection to rig» a ogni tentativo: con la riconnessione automatica si accumulavano e
+      // bloccavano tutta la finestra (anche dietro la principale). Resta solo per i rifiuti non gia' segnalati.
+      if (open_rig_failure_reported_)
+        LOG_WARN ("CAT: apertura della radio non riuscita (gia' segnalata nel riquadro rosso), niente finestra modale");
+      else if (!have_rig_box_open_)   // mai una dentro l'altra (il controllo della riconnessione gira ogni 500 ms)
+        {
+          QScopedValueRollback<bool> open {have_rig_box_open_, true};
+          MessageBox::critical_message (this, tr ("Rig control error")
+                                        , tr ("Failed to open connection to rig"));
+        }
     }
   return rig_active_;
 }
@@ -9660,6 +9757,8 @@ bool Configuration::impl::open_rig (bool force)
           // sessione (non a ogni riavvio: chi l'ha spenta a mano la ritrova spenta). Il bit va solo alla radio,
           // non in saved_rig_params_, cosi' non fa sembrare cambiate le impostazioni al prossimo OK.
           auto create_data = rig_data;
+          // IC8TEM-Claude (17/12, voce 485): radio gia' comandata da un altro NBMODES -> «None» per questa sessione
+          rig_share_apply (create_data);
           if (!power_on_done_ || power_on_now_)
             {
               power_on_done_ = true;
@@ -9703,6 +9802,8 @@ bool Configuration::impl::open_rig (bool force)
                                        rig.get (), &Transceiver::rx_gain_restore);
           rig_connections_ << connect (rig.get (), &Transceiver::rf_power_level,
                                        self_, &Configuration::transceiver_rf_power_level);
+          rig_connections_ << connect (rig.get (), &Transceiver::link_state_changed,      // voce 485
+                                       self_, &Configuration::transceiver_link_changed);
           rf_power_asked_ = false;
           rig_connections_ << connect (this, &Configuration::impl::receive_drain,
                                        rig.get (), &Transceiver::requestContinuousReceiveDrain);
@@ -9817,6 +9918,7 @@ bool Configuration::impl::open_rig (bool force)
         }
       catch (std::exception const& e)
         {
+          open_rig_failure_reported_ = true;   // voce 479: il guasto lo mostra handle_transceiver_failure
           handle_transceiver_failure (e.what ());
         }
 
@@ -10100,6 +10202,7 @@ void Configuration::impl::transceiver_ptt (bool on)
   if (on && !self_->radio_mode_ready ()) return;
   cached_rig_state_.online (true); // we want the rig online
   cached_rig_state_.ptt (on);
+  nbm::guiwatch::setTxRequested (cached_rig_state_.ptt () || cached_rig_state_.tune ());   // voce 487
   // qDebug () << "Configuration::impl::transceiver_ptt: n:" << transceiver_command_number_ + 1 << "on:" << on;
   LOG_TRACE ("emitting set_transceiver: requested state:" << cached_rig_state_);
   send_transceiver (on ? configured_mode () : Transceiver::UNK);
@@ -10127,6 +10230,7 @@ void Configuration::impl::transceiver_tune (bool on)
   cached_rig_state_.online (true); // we want the rig online
   //cached_rig_state_.ptt (on);
   cached_rig_state_.tune (on);
+  nbm::guiwatch::setTxRequested (cached_rig_state_.ptt () || cached_rig_state_.tune ());   // voce 487
   // qDebug () << "Configuration::impl::transceiver_ptt: n:" << transceiver_command_number_ + 1 << "on:" << on;
   LOG_TRACE ("emitting set_transceiver: requested state:" << cached_rig_state_);
   send_transceiver ();
@@ -10336,6 +10440,135 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
     }
 }
 
+void Configuration::impl::cat_watch_tick ()
+{
+  if (cat_auto_detect_running_) return;   // la ricerca delle impostazioni CAT tiene il thread occupato apposta
+  qint64 const now = cat_watch_clock_.elapsed ();
+  switch (cat_watch_.tick (now, rig_active_))
+    {
+    case nbm::cat::ThreadWatch::Tick::SendPing:
+      // il ritorno passa dalla coda della finestra: se impl sparisce prima, Qt toglie l'evento con lui
+      QMetaObject::invokeMethod (cat_ping_marker_, [this] {
+          QMetaObject::invokeMethod (this, [this] {
+              qint64 const back = cat_watch_clock_.elapsed ();
+              if (cat_watch_.pong (back))
+                {
+                  LOG_WARN ("CAT: il thread della radio risponde di nuovo (era fermo da " << cat_watch_.lastDelayMs () / 1000 << " s)");
+                  Q_EMIT self_->cat_thread_stuck_changed (false, cat_watch_.lastDelayMs ());
+                }
+              nbm::guiwatch::setCatStuck (false);   // voce 487
+            }, Qt::QueuedConnection);
+        }, Qt::QueuedConnection);
+      break;
+    case nbm::cat::ThreadWatch::Tick::Stuck:
+      LOG_ERROR ("CAT: il thread della radio non risponde da " << cat_watch_.waitingMs (now) / 1000
+                 << " s (chiamata ferma in Hamlib o nel driver della porta " << rig_params_.serial_port.toStdString ()
+                 << "): i comandi, cambi di banda compresi, restano in coda finche' non si sblocca");
+      Q_EMIT self_->cat_thread_stuck_changed (true, cat_watch_.waitingMs (now));
+      nbm::guiwatch::setCatStuck (true);   // voce 487
+      break;
+    case nbm::cat::ThreadWatch::Tick::Nothing:
+      break;
+    }
+}
+
+// IC8TEM-Claude (17/12, voce 485, revisione): CAT chiuso senza riaprirlo (spegnimento a mano, Annulla senza radio):
+// la porta e' libera, il blocco si lascia a un'altra copia (non in close_rig, che gira anche dentro open_rig)
+void Configuration::impl::rig_share_release (char const * why)
+{
+  if (!rig_share_lock_) return;
+  LOG_INFO ("Radio: lascio il blocco di \"" << rig_share_.held ().toStdString () << "\" (" << why << ")");
+  rig_share_lock_.reset ();
+  rig_share_.released ();
+}
+
+bool Configuration::rig_listen_only () const
+{
+  return m_->rig_listen_only_;
+}
+
+// IC8TEM-Claude (17/12, voce 485, decisione di IC8TEM via sessione generale: con due NBMODES aperti sulla stessa radio
+// il secondo «Avvisa e parte senza CAT», riceve solo l'audio, non comanda la radio e non trasmette; IC8TEM: «Stanotte,
+// anche se si ritarda»). Prima di creare la radio: se la sua porta COM (o host:porta#RX del TCI) e' gia' presa da un
+// altro NBMODES vivo, per tutta la sessione si crea la radio «None» con PTT VOX, solo qui: rig_params_ e il .ini non
+// cambiano. La TX la ferma MainWindow (rig_listen_only). Vero se la radio e' in solo ascolto.
+bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& data)
+{
+  using Step = nbm::rigshare::Session::Step;
+  auto const port_type = transceiver_factory_.CAT_port_type (data.rig_name);
+  bool const tci = TransceiverFactory::Capabilities::tci == port_type;
+  auto const key = nbm::rigshare::key (data.rig_name, tci, data.tci_port,
+                                       TransceiverFactory::Capabilities::serial == port_type, data.serial_port);
+  QString const where = tci ? data.tci_port : data.serial_port;
+  QString const rigName = data.rig_name;
+  auto step = rig_share_.before (key);
+  if (step != Step::Keep)
+    {
+      // radio senza porta da bloccare, o cambiata: quella di prima si lascia agli altri
+      if (rig_share_lock_)
+        {
+          LOG_INFO ("Radio: lascio il blocco di \"" << rig_share_.held ().toStdString () << "\"");
+          rig_share_lock_.reset ();
+          rig_share_.released ();
+        }
+    }
+  if (step == Step::TryLock)
+    {
+      auto const path = QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
+        .absoluteFilePath (nbm::rigshare::lockFileName (key));
+      auto lock = std::make_unique<QLockFile> (path);
+      lock->setStaleLockTime (0);   // come il blocco dell'istanza: gli orfani (processo morto) li toglie QLockFile
+      // di un altro NBMODES solo se il blocco si legge (PID vivo: gli orfani li ha gia' tolti tryLock); un file
+      // illeggibile (rovinato) non si sa di chi sia: generale, «se non si riesce a leggere o scrivere il blocco,
+      // l'avvio resta normale e lo scrivi nel registro»
+      qint64 pid {0};
+      QString app;
+      auto const result = nbm::rigshare::take (*lock, path, &pid, &app);
+      step = rig_share_.after (key, result);
+      if (step == Step::Keep)
+        {
+          rig_share_lock_ = std::move (lock);
+          LOG_INFO ("Radio: \"" << data.rig_name.toStdString () << "\" su " << where.toStdString ()
+                    << " comandata da questa copia di NBMODES (blocco " << key.toStdString () << ")");
+        }
+      else if (step == Step::Free)
+        {
+          // cartella non scrivibile, file illeggibile: non si sa niente degli altri, si apre la radio come prima
+          LOG_WARN ("Radio: blocco " << path.toStdString () << (lock->error () == QLockFile::LockFailedError
+                                                               ? " presente ma illeggibile" : " non creato")
+                    << " (errore " << int (lock->error ()) << "): la radio si apre come sempre, senza controllo delle"
+                    " altre copie");
+        }
+      else
+        {
+          LOG_WARN ("Radio: \"" << data.rig_name.toStdString () << "\" su " << where.toStdString ()
+                    << " e' gia' comandata da un altro NBMODES (" << app.toStdString () << ", PID " << pid
+                    << "): questa copia parte senza CAT per tutta la sessione, riceve solo l'audio e non trasmette;"
+                    " le impostazioni non cambiano");
+        }
+    }
+  bool const listen = step == Step::ListenOnly;
+  if (listen)
+    {
+      data.rig_name = TransceiverFactory::basic_transceiver_name_;   // «None»: nessuna porta aperta
+      data.ptt_type = TransceiverFactory::PTT_method_VOX;            // nessuna porta per il PTT (e la TX e' ferma)
+      data.split_mode = TransceiverFactory::split_mode_none;
+      data.ptt_port.clear ();                                       // nessuna porta COM per RTS/DTR
+      data.force_dtr = data.force_rts = false;
+    }
+  if (listen != rig_listen_only_)
+    {
+      rig_listen_only_ = listen;
+      Q_EMIT self_->rig_listen_only_changed (listen, rigName, where, tci);
+    }
+  return listen;
+}
+
+bool Configuration::cat_thread_stuck () const
+{
+  return m_->cat_watch_.stuck ();
+}
+
 void Configuration::impl::handle_transceiver_failure (QString const& reason)
 {
   LOG_ERROR ("handle_transceiver_failure: " << summarize_transceiver_failure (reason));
@@ -10355,6 +10588,7 @@ void Configuration::impl::handle_transceiver_failure (QString const& reason)
 
 void Configuration::impl::close_rig (bool failed)
 {
+  nbm::guiwatch::setTxRequested (false);   // IC8TEM-Claude (17/12, voce 487, revisione): radio chiusa, niente PTT chiesto
   set_test_ptt_state (TestPttState::Idle);
   frequency_adapter_.new_connection ();
   deferred_frequency_retry_scheduled_ = false;

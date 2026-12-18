@@ -308,6 +308,8 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmhot.cpp
   widgets/mainwindow_nbmcallarm.cpp
   widgets/NbmNtp.cpp
+  widgets/NbmClockPopup.cpp   # IC8TEM-Claude (17/12): popup esterno dell'orologio
+  widgets/mainwindow_orologio.cpp
   widgets/NbmGridWindow.cpp
   widgets/NbmCallInfo.cpp
   widgets/NbmCallInfoOnline.cpp
@@ -325,6 +327,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmRxHop.cpp
   widgets/NbmCollaudo.cpp
   widgets/NbmSupportBundle.cpp
+  widgets/NbmGuiWatch.cpp
   widgets/NbmAirCheckupWindow.cpp
   widgets/mainwindow_band.cpp
   widgets/mainwindow_crossband.cpp
@@ -357,6 +360,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
+  widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu
   widgets/mainwindow_cqreturn.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp

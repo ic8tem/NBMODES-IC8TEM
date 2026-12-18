@@ -8,6 +8,9 @@
 // dello stesso quadrato. Sotto i 50.000 nominativi il file non si tocca. Il vecchio va in CALL3.bak.
 // Un solo file, nello stesso formato (CALL,LOCATORE,,,): vale anche per LIVETROPOVHF, JTDX e MSHV.
 #include <QObject>
+#include <QFuture>         // voce 486
+#include <QNetworkReply>   // voce 486
+#include <QPointer>        // voce 486
 #include <QByteArray>
 #include <QList>
 #include <QPair>
@@ -44,6 +47,11 @@ namespace nbm
     static QString fixedRevision () {return QStringLiteral ("NBMODES 2026-12-08");}
     bool busy () const {return busy_;}
     void start ();
+    // IC8TEM-Claude (18/12, voce 486, sessione generale): alla chiusura. Gli scaricamenti in corso si fermano (CALL3.TXT
+    // non e' ancora toccato, si riprova al prossimo avvio); la riscrittura gia' partita no: writeFuture la da' a
+    // G7Locator::flushAtClose, che la aspetta e scrive i locatori dell'ultima ora subito dopo
+    void stopDownloads ();
+    QFuture<void> writeFuture () const {return write_;}
     Q_SIGNAL void finished (bool ok, QString const& summary);
   private:
     void next ();
@@ -52,6 +60,9 @@ namespace nbm
     QString path_;
     QString installed_;
     bool busy_ {false};
+    bool stopped_ {false};               // voce 486: chiusura, niente piu' scaricamenti ne' riscrittura
+    QPointer<QNetworkReply> reply_;      // voce 486: scaricamento in corso (per stopDownloads)
+    QFuture<void> write_;                // voce 486: riscrittura di CALL3.TXT in corso (vuoto se non c'e')
     int index_ {0};
     QList<QByteArray> data_;
   };
