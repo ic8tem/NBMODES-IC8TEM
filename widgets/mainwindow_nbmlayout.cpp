@@ -2430,8 +2430,23 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * head = new QWidget {h.title->parentWidget ()};
       head->setObjectName ("nbmPanelHead");
       head->setAttribute (Qt::WA_StyledBackground);
-      auto * hl = new QHBoxLayout {head};
-      hl->setContentsMargins (12, 7, 12, 7);
+      // IC8TEM-Claude (19/12, voce 539): la testata di Attivita' di banda ha due righe (rows): sopra titolo e pulsanti
+      // (hl), sotto il rapporto delle decodifiche quando accanto al titolo non entra. Margini e spaziature come prima.
+      QVBoxLayout * rows = nullptr;
+      QHBoxLayout * hl = nullptr;
+      if (h.title == ui->lh_decodes_title_label)
+        {
+          rows = new QVBoxLayout {head};
+          rows->setContentsMargins (12, 7, 12, 7);
+          hl = new QHBoxLayout;
+          hl->setContentsMargins (0, 0, 0, 0);
+          rows->addLayout (hl);
+        }
+      else
+        {
+          hl = new QHBoxLayout {head};
+          hl->setContentsMargins (12, 7, 12, 7);
+        }
       h.layout->removeWidget (h.title);
       h.title->setParent (head);
       h.title->setObjectName ("nbmPanelTitle");
@@ -2514,8 +2529,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           auto * clr = head->findChild<QToolButton *> (QStringLiteral ("nbmPanelErase"));
           auto * stat = m_nbmStatLabel.data ();
           QString const full = clr->text ();
-          auto * fitHead = new NbmArrangeWatch {[head, title, bp, clr, stat, full] {
-              auto const * hl = head->layout ();
+          // voce 539 (revisione): la riga si sceglie col rapporto piu' lungo possibile (stesse scritte tradotte di
+          // nbmDecodeStatsDone), non col testo del periodo: se no a meta' strada saltava sopra e sotto ogni 15 s
+          QString const statSample = tr ("%1 · avg DT %4 s\ndelivered %2 s (avg %3 s)")
+            .arg (tr ("%1 decodes (%2 shown)").arg (888).arg (888))
+            .arg (QStringLiteral ("-88.8"), QStringLiteral ("-88.8"), QStringLiteral ("-8.88"));
+          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample] {
+              auto const * hl = head->layout ();   // voce 539: margini di rows (12/12 come prima), spaziatura della riga
+              auto const spacing = row->spacing ();
               auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
               int const frame = clr->sizeHint ().width () - width (clr->text (), clr);
               // IC8TEM-Claude (17/12, voce 402): titolo lungo («Stazioni che chiamano la DXpedition IC8TEM» col Fox)
@@ -2530,7 +2551,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               // il «Bypass» della testata non c'e' nella vista JTDX (resta quello dei comandi): niente spazio per lui
               int const bypass_w = bp->isHidden () ? 0 : bp->sizeHint ().width () + 8;
               int const others = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
-                  + bypass_w + width (full, clr) + frame + 8 + 4 * hl->spacing ();
+                  + bypass_w + width (full, clr) + frame + 8 + 4 * spacing;
               int const need = others + title_want;
               QString const text = head->width () >= need ? full : QStringLiteral ("✕");
               if (clr->text () != text) clr->setText (text);
@@ -2538,9 +2559,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               // acceso il titolo accorciato deve lasciargli il suo spazio (revisione 17/12)
               // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-3): stat letto solo dopo il controllo che c'e' (pulizia,
               // oggi non puo' mancare); senza rapporto il titolo si accorcia lo stesso
-              bool const show = stat && head->width () >= need + 16 + stat->sizeHint ().width ();
+              // IC8TEM-Claude (19/12, voce 539, IC8TEM: «per tutte le GUI sono scomparse le righe di segnalazione del
+              // numero di decodifiche ed il tempo di consegna»): se accanto al titolo non entra, il rapporto non si
+              // nasconde piu': va nella riga sotto il titolo, e li' va a capo invece di allargare la colonna. La misura
+              // e' quella del testo su due righe (senza a capo automatico), qualunque sia la riga dove sta ora, e mai
+              // meno di quella del rapporto campione (statSample).
+              QFontMetrics const statFm {stat ? stat->font () : QFont {}};
+              int const stat_w = stat ? std::max (statFm.size (0, stat->text ()).width (), statFm.size (0, statSample).width ())
+                  + 2 * stat->margin ()
+                  + stat->contentsMargins ().left () + stat->contentsMargins ().right () : 0;
+              bool const show = stat && head->width () >= need + 16 + stat_w;
               int const room = head->width () - (others - width (full, clr) + width (text, clr))
-                  - (show ? 16 + stat->sizeHint ().width () + hl->spacing () : 0);
+                  - (show ? 16 + stat_w + spacing : 0);
               QString const shown = title_full_w > room
                 ? title->fontMetrics ().elidedText (full_title, Qt::ElideRight, std::max (room, 4 * title->fontMetrics ().averageCharWidth ()))
                 : full_title;
@@ -2551,7 +2581,25 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (cut) title->setToolTip (full_title);
               else if (title->property ("nbmTitleCut").toBool ()) title->setToolTip (QString {});   // solo il fumetto messo qui
               title->setProperty ("nbmTitleCut", cut);
-              if (stat && stat->isHidden () == show) stat->setVisible (show);
+              if (stat)
+                {
+                  bool const inRow = row->indexOf (stat) >= 0;
+                  if (show && !inRow)
+                    {
+                      rows->removeWidget (stat);
+                      stat->setWordWrap (false);
+                      row->insertWidget (2, stat);   // dopo titolo e spazio di 16 px, come alla creazione
+                    }
+                  else if (!show && inRow)
+                    {
+                      row->removeWidget (stat);
+                      stat->setWordWrap (true);
+                      rows->addWidget (stat);
+                    }
+                  // vuoto (prima della prima decodifica) non occupa la riga sotto il titolo
+                  bool const visible = !stat->text ().isEmpty ();
+                  if (stat->isHidden () == visible) stat->setVisible (visible);
+                }
             }, head};
           head->setProperty ("nbmFitOnLayout", true);
           head->installEventFilter (fitHead);
@@ -6573,6 +6621,86 @@ void MainWindow::nbmApplyTooltips ()
   tip (ui->WSPRfreqSpinBox, tr ("WSPR transmit audio frequency"));
   for (auto * b : {ui->pbSF1, ui->pbSF2, ui->pbSF3, ui->pbSF4, ui->pbSF5, ui->pbSF6, ui->pbSF7, ui->pbSF8})
     tip (b, tr ("Superfox: choose this slot"));
+
+  // IC8TEM-Claude (19/12, voce 539, IC8TEM: «per tutte le GUI sono scomparse le righe di segnalazione del numero di
+  // decodifiche ed il tempo di consegna delle decodifiche, ivi includendo il calcolo della media del DT»): prova senza
+  // schermo (ctest test_wsjtx_stat_label_*). NBM_TEST_GUI + NBM_STAT_CHECK=<file.txt>: finestra a NBM_STAT_CHECK_SIZE
+  // (di serie 1366x768), poi le viste normale, compatta, MSHV, JTDX e JTDX a due colonne una dopo l'altra, come
+  // l'operatore; in ciascuna il rapporto lo scrive nbmDecodeStatsDone (la strada vera di fine decodifica) con un
+  // periodo lungo (38 righe, 35 mostrate). Il rapporto deve essere visibile, con testo, intero dentro la testata e
+  // dentro la finestra. Scrive OK/ERRORE ed esce con 1 se manca anche una sola vista.
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_STAT_CHECK"))
+    QTimer::singleShot (6000, this, [this] {
+        auto const file = qEnvironmentVariable ("NBM_STAT_CHECK");
+        int w = 1366, h = 768;
+        auto const sz = qEnvironmentVariable ("NBM_STAT_CHECK_SIZE").split (QLatin1Char ('x'));
+        if (sz.size () == 2 && sz[0].toInt () > 0 && sz[1].toInt () > 0) {w = sz[0].toInt (); h = sz[1].toInt ();}
+        if (isMaximized ()) showNormal ();
+        resize (w, h);
+        auto lines = std::make_shared<QStringList> ();
+        auto errors = std::make_shared<int> (0);
+        struct V {char const * name; QAction * act;};
+        auto views = std::make_shared<QList<V>> ();
+        if (m_nbmMock)
+          *views = {V {"normale", m_nbmMock->viewNormalAct.data ()}, V {"compatta", m_nbmMock->viewCompactAct.data ()},
+                    V {"MSHV", m_nbmMock->viewMshvAct.data ()}, V {"JTDX", m_nbmMock->viewJtdxAct.data ()},
+                    V {"JTDX a due colonne", m_nbmMock->viewJtdx2Act.data ()}};
+        auto step = std::make_shared<std::function<void (int)>> ();
+        *step = [this, file, w, h, lines, errors, views, step] (int i) {
+            if (i >= views->size ())
+              {
+                *lines << QStringLiteral ("viste senza rapporto: %1").arg (*errors);
+                QFile f {file};
+                if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+                  {
+                    QTextStream ts {&f};
+                    ts.setCodec ("UTF-8");
+                    for (auto const& l : *lines) ts << l << '\n';
+                  }
+                LOG_INFO ("Prova voce 539 (rapporto delle decodifiche) scritta in " << file.toStdString ());
+                QCoreApplication::exit (*errors || views->isEmpty () ? 1 : 0);
+                return;
+              }
+            auto const v = views->at (i);
+            if (v.act && !v.act->isChecked ()) v.act->trigger ();
+            if (width () != w || height () != h) resize (w, h);
+            // in catena: il cambio di vista blocca per qualche secondo, il rapporto arriva dopo come a fine periodo
+            QTimer::singleShot (2500, this, [this, v, w, h, lines, errors, i, step] {
+                m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
+                m_nbmStatN = 38;
+                m_nbmStatShown = 35;
+                m_nbmStatDtSum = 38 * 0.12;
+                nbmDecodeStatsDone ();
+                QTimer::singleShot (1500, this, [this, v, w, h, lines, errors, i, step] {
+                    auto * stat = m_nbmStatLabel.data ();
+                    auto * head = stat ? stat->parentWidget () : nullptr;
+                    bool const shown = stat && stat->isVisible () && !stat->visibleRegion ().isEmpty ();
+                    bool const text = stat && !stat->text ().trimmed ().isEmpty ();
+                    QRect const r = stat && head ? QRect {stat->mapTo (head, QPoint {}), stat->size ()} : QRect {};
+                    // in riga accanto al titolo: misura intera; sotto il titolo (a capo automatico): altezza per la larghezza
+                    bool const below = stat && stat->wordWrap ();
+                    bool const whole = stat && head && head->rect ().contains (r)
+                        && (below ? stat->height () >= stat->heightForWidth (stat->width ())
+                                  : stat->width () >= stat->sizeHint ().width () && stat->height () >= stat->sizeHint ().height ())
+                        && rect ().contains (QRect {stat->mapTo (this, QPoint {}), stat->size ()});
+                    bool const ok = v.act && v.act->isChecked () && shown && text && whole;
+                    if (!ok) ++*errors;
+                    *lines << QStringLiteral ("%1 vista %2 (%3x%4, finestra %5x%6): rapporto visibile %7, testo «%8», %9x%10 su %11x%12"
+                                              " in testata larga %13, %14")
+                      .arg (ok ? QStringLiteral ("OK    ") : QStringLiteral ("ERRORE"), QString::fromLatin1 (v.name))
+                      .arg (w).arg (h).arg (width ()).arg (height ())
+                      .arg (shown ? 1 : 0)
+                      .arg (stat ? stat->text ().replace (QLatin1Char ('\n'), QStringLiteral (" / ")) : QStringLiteral ("<manca>"))
+                      .arg (stat ? stat->width () : 0).arg (stat ? stat->height () : 0)
+                      .arg (stat ? stat->sizeHint ().width () : 0).arg (stat ? stat->sizeHint ().height () : 0)
+                      .arg (head ? head->width () : 0)
+                      .arg (below ? QStringLiteral ("sotto il titolo") : QStringLiteral ("accanto al titolo"));
+                    (*step) (i + 1);
+                  });
+              });
+          };
+        (*step) (0);
+      });
 
   // prova senza schermo: NBM_GRAB=<file.png> salva la finestra principale dopo 6 s
   // IC8TEM-Claude (4/12, layout 1.3.13): solo per le prove; NBM_GRAB_SIZE=LxA sceglie la misura
@@ -19645,6 +19773,12 @@ void MainWindow::nbmDecodeStatsDone ()
                            .arg (delay >= 0 ? "+" + QString::number (delay, 'f', 1) : QString::number (delay, 'f', 1))
                            .arg (QString::number (avg, 'f', 1))
                            .arg (dt >= 0 ? "+" + QString::number (dt, 'f', 2) : QString::number (dt, 'f', 2)));
+  // IC8TEM-Claude (19/12, voce 539): un QLabel nascosto che cambia testo non avvisa la testata (Qt manda il
+  // LayoutRequest al genitore solo per i figli visibili): il rapporto nascosto una volta, con la testata stretta o
+  // prima del primo testo, restava nascosto per sempre. Qui la testata rifà il conto a ogni periodo.
+  if (m_nbmStatLabel->isHidden ())
+    if (auto * head = m_nbmStatLabel->parentWidget ())
+      QCoreApplication::postEvent (head, new QEvent {QEvent::LayoutRequest});
 }
 
 // IC8TEM-Claude (17/12, voce 476): nbmClockFixRefresh e nbmClockFixApply stanno in widgets/mainwindow_orologio.cpp
