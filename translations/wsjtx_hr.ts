@@ -37716,4 +37716,1023 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>TCI poslužitelj za druge programe (ws://%1:%2, lokalna mreža)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>lagano</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>srednje</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>teško</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>vrlo teško</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>u redu</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>oprezno</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>ne preporučuje se</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Sve opcije koje opterećuju CPU i memoriju (RAM), na jednom mjestu. Svaki okvir je isti kao onaj na njegovom uobičajenom mjestu: ono što ovdje promijenite ide tamo kada pritisnete OK. Opterećenje = prosječni udio JEDNE jezgre starog računala (jezgra starog računala vrijedi otprilike trećinu jezgre modernog i7) i MB RAM-a koje opcija dodaje kada je uključena.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mjereno sada, svake 3 sekunde dok je ova kartica otvorena: NBMODES i njegovi dekoderi zajedno, isti brojevi kao u Pomoć › Resursi (RAM i CPU).&lt;/p&gt;&lt;p&gt;RAM u upotrebi = fizička memorija; rezervirano = memorija koju je program rezervirao (i ona koju Windows drži na disku).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Lagani profil za stara računala…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Isključuje teške opcije koje nisu potrebne za održavanje QSO-a (nakon potvrde koja ih navodi). Izbori odlaze na svoja uobičajena mjesta kada pritisnete OK; Odustani ostavlja sve kako je bilo.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Opcija</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Opterećenje</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>lagano: ispod 3% stare jezgre i ispod 20 MB; srednje: 3-15% ili 20-60 MB; teško: 15-40% ili 60-150 MB; vrlo teško: preko 40%, preko 150 MB ili jedan proces dekodera više u svakom razdoblju</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Prosječni postotak JEDNE jezgre starog računala, dodan kada je opcija uključena</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM-a koje opcija dodaje kada je uključena</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Staro računalo</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Ocjena za staro računalo: 2 jezgre, 4 GB RAM-a, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Ovo računalo</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Ocjena za računalo na kojem NBMODES sada radi</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Uobičajeno mjesto: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Kada opterećuje: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Izmjereni brojevi (studije 390-490, na i7, preračunati na staru jezgru).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Brojevi procijenjeni iz koda.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Ovo računalo (jezgre: %1, RAM: %2 GB): %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>staro ili slabo računalo, držite teške opcije isključenima</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>dovoljno snažno za većinu opcija</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Ovo računalo: nepoznato.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Procjena s ovim izborima na starom računalu s 2 jezgre: oko %1% cijelog računala (%2% jedne jezgre) i %3 MB RAM-a, u FT8 tijekom dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Previše: dekodiranja će kasniti. Koristite lagani profil.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Visoko: isključite neku tešku opciju.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Opcije koje nisu uračunate (stanje nepoznato): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mjereno sada (kao u Pomoć › Resursi): još nije dostupno.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mjereno sada (kao u Pomoć › Resursi): RAM u upotrebi %1 MB (%2% računala), rezervirano %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% računala</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Lagani profil se već koristi: nema teških opcija koje treba isključiti.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Lagani profil za stara računala</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Ove opcije će se promijeniti:
+
+• %1
+
+Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako je bilo.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Čišćenje signala</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekoder</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Dodatni dekoderi i kasna faza</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Prijemnici i poslužitelji</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Prikaz</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Mreža, dnevnik i datoteke</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Redak Signal › NB2; ☰ › Dekodiranje › Čišćenje signala</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>svako razdoblje, ali samo kada u zvuku ima impulsa; u FT4 i Q65 drugo potpuno dekodiranje</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Uključite ga samo uz pravu impulsnu smetnju. U Q65 na računalu s 2 jezgre može udvostručiti rad dekodera.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 kompenzacija AGC-a (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Redak Signal › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>samo FT8, završno dekodiranje, samo kada se razina promijeni za 2 dB ili više</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nositelja (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekodiranje › Čišćenje signala</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>samo MSK144, u svakom audio bloku</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 koji štedi pingove (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Sakrij stalne nositelje (naučena maska)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Prikaz › Izgled › Iscrtavanje vodopada i spektra</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>u svakom retku vodopada</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart na SDR I/Q</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Datoteka › SDR izvor za prijam…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>uvijek dok SDR prima; više pri visokoj brzini uzorkovanja</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Osjetljivi pogon (eksperimentalno)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekodiranje</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 višenitno završno dekodiranje i FT4; sam se pauzira kada je računalo na granici</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: oko 4% više rada za dekoder; FT4: oko 45% više.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Ulazni dio JTDX rc9 (eksperimentalno)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>svako FT8 višenitno dekodiranje; sam se pauzira kada je računalo na granici</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dubina dekodiranja</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Redak Signal › Dubina; ☰ › Dekodiranje</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>svako dekodiranje: u FT8 višenitnom gotovo ništa, više u FT4, Q65, JT65 i MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Brzo</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normalno</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Duboko</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>U FT8 ostavite Duboko: tamo ne košta gotovo ništa.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 ciklusi dekodiranja</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekodiranje › Parametri › Ciklusi dekodiranja</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>svako FT8 višenitno dekodiranje (1, 2, 3 ciklusa = 3, 6, 9 prolaza); regulator opterećenja uklanja jedan kada računalo kasni</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 ciklus</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 ciklusa</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 ciklusa</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8 ciklusi dekodiranja samo pri slušanju</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekodiranje › Parametri › Ciklusi dekodiranja › Samo slušanje (TX isključen)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>samo s isključenim TX-om: zamjenjuje redak iznad</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Kao gore</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>Osjetljivost FT8 dekodera</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekodiranje › Parametri › Osjetljivost dekodera</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>svako FT8 višenitno dekodiranje; regulator opterećenja nju prvu smanjuje</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Najniža</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Niski pragovi</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Niski pragovi + potprolaz</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Pokretanje FT8 dekodera</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekodiranje › Parametri › Pokretanje dekodera</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>svako FT8 razdoblje: 2-Stage i 3-Stage dodaju jedno ili dva ranija dekodiranja</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Rano</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Kasno</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Prorjeđivanje FT8 kandidata</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekodiranje › Snaga računala › Prorjeđivanje FT8 kandidata</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>svako FT8 višenitno dekodiranje</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatski</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Isključeno: svi kandidati</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>Na 40 probnih razdoblja: 40% = 13% manje vremena za 0,2% manje dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Prilagodi dekoder računalu</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekodiranje › Snaga računala</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>uvijek: kada računalo kasni smanjuje kandidate, osjetljivost i cikluse te dekodira do 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Uključeno</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Isključeno</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Držite ga uključenim: na sporom računalu upravo on olakšava rad.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP povijest</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekodiranje › AP i usrednjavanje</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Korisno i jeftino: u redu i na starom računalu.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadrži slaba nepotvrđena AP dekodiranja</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>za svaki slabi AP redak; nekoliko upita na PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Omogući AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>svako FT8 dekodiranje</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Širokopojasna pretraga DX znaka</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekodiranje › Parametri</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>svako FT8 višenitno dekodiranje s upisanim DX znakom</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Oporavak drifta (od 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekodiranje › Oporavak drifta</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 od 144 MHz naviše, samo u razdobljima kada DX nije dekodiran</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Prepoznaj SuperFox u normalnom FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekodiranje › Vrsta rada</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>jedno SuperFox dekodiranje više svakih 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Već je isključeno prema zadanim postavkama na računalima s manje od 4 dretve.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Usrednjavanje (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>samo Q65 i JT65, svako razdoblje</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Kasna faza (3. dekodiranje)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekodiranje › Kasna faza FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>svako FT8/FT4 razdoblje nakon završnog dekodiranja; sama se preskače kada završno dekodiranje kasni</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Manje od 1% redaka više na zauzetom opsegu (6 sati detaljnog zapisnika operatera).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Kasna faza: MSHV pogon</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>samo u datoteci postavki (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>svako razdoblje, samo s uključenom kasnom fazom</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Kada se isključi, već učitani pogon ostaje u memoriji do ponovnog pokretanja.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Kasna faza: Decodium pogon</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>samo u datoteci postavki (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>svako razdoblje, samo s uključenom kasnom fazom i na Windows 10 ili novijem</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Na Windows 7 nikad ne radi.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX paralelno (usporedba)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Alati › Testovi i usporedbe</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>uvijek dok je JTDX otvoren: cijeli program koji dekodira svako razdoblje</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Samo za testove.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralelno (usporedba)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>uvijek dok je MSHV otvoren: cijeli program koji dekodira svako razdoblje</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekoderi</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekodiranje › Meteor scatter › MSK144 dekoderi</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>samo MSK144, pri svakom pingu; mnogo više s gustim pingovima</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatski (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Samo WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Samo MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Samo MSHV je najlakše, ali tada WSJT-X više ne dekodira svaki ping u stvarnom vremenu.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Zbroji okvire unutar pinga (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>samo MSK144, na pingovima</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Držite uključeno: kad je isključeno, slabi pingovi se gube.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS prikaz: Auto (neuronska mreža)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS prikaz › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>na kraju svakog MS razdoblja: do 4 zone dekodirane kao da ste kliknuli</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS prikaz: Stvarno vrijeme</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS prikaz › Stvarno vrijeme</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 s pingovima: do 12 pingova po razdoblju, po 2 pokušaja</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Ostaju dekodiranje na kraju razdoblja i ono na klik.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS prikaz: i MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS prikaz › I MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>u svakom audio bloku, u FSK441, JTMS i ISCAT s MS prikazom</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Samo za sebe zauzima više od jedne stare jezgre.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Postavke › Općenito; ☰ › Dekodiranje › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>samo FSK441, svako razdoblje</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Dvostruko slušanje SDR + radio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>uvijek s uključenim SDR-om: drugi kanal dekodiran svako razdoblje</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Drugi kanal SDR-a</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>svako razdoblje drugog kanala</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Lakše u FSK441, teže u MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>Širokopojasno HF slušanje (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Alati › Širokopojasno HF slušanje</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>svako razdoblje svakog kanala; s «Popuni» do cijele stare jezgre</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Na starom računalu najviše 2-4 FT8 kanala; svaki dodatni način rada na kanalu (FT4, FT2) košta otprilike još toliko.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q izlaz za QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>uvijek dok SDR prima</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI poslužitelj za druge programe</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Alati › Poslužitelji za druge programe</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>samo dok je neki program spojen</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld poslužitelj za druge programe</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>samo kada drugi program zatraži</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Iscrtavanje vodopada i spektra</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>uvijek; s GPU-om upravljački program grafičke kartice uzima 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatski (GPU ako je prikladan)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Uvijek s GPU-om</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Uvijek s CPU-om</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Ispod 6 GB RAM-a izbor Automatski već crta s CPU-om.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Iscrtavanje teksta</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Prikaz › Tekst s FreeTypeom</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>uvijek, pri svakom iscrtanom tekstu; promjena vrijedi od sljedećeg pokretanja</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Prikaz prozora</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Prikaz › Raspored glavnog prozora</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>uvijek, dok stižu dekodiranja</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompaktni</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, dva stupca</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Stanice koje me zovu ispod okvira TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Prikaz</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>uvijek, 4 puta u sekundi</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Dodaci › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>svakih 30 s, samo od 50 MHz naviše</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Ažuriraj CALL3.TXT i LoTW svaki dan</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Datoteka › Popisi i baze podataka</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>jednom dnevno: preuzimanje, spajanje i ponovno zapisivanje, s kratkim vrhom potrošnje memorije</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Jedini veliki vrh u danu na računalu s 4 GB: može se isključiti i povremeno ažurirati ručno.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Dopuni lokatore koji nedostaju iz G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>najviše jedan upit u minuti</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Žuto podcrtano: primio me je (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Prikaz › Izgled › Već rađeno</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>jedan upit svakih 10 minuta i DM4X klaster</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter klaster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>samo u datoteci postavki (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>uvijek dok je spojen, samo s uključenim žutim podcrtavanjem</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter spotiranje</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Postavke › Izvještavanje</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>svaki dekodirani redak ide u predmemoriju, jedan paket svake 2 minute</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Šalji frekvenciju i način rada u Cloudlog ili Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>jedan upit u sekundi dok se mijenjaju frekvencija ili način rada, inače jedan u minuti</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: tko vas je primio (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Dodaci › Prozori</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>samo WSPR: jedan upit 5 minuta nakon svakog odašiljanja</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Spremanje WAV datoteka</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Datoteka › Spremanje</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>svako razdoblje: kopija zvuka zapisana u zasebnoj niti</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ništa</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Spremi dekodirano</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Spremi sve</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Lagano za CPU; na malom disku spremajte samo dekodirane.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Dnevna kopija dnevnika (posljednjih 14 dana)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Datoteka › Dnevnik</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>svaki sat, samo ako se dnevnik promijenio</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT radija podrobno u detaljnom zapisniku</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Datoteka › Detaljni zapisnik</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>uvijek, nakon ponovnog pokretanja: jedan redak za svako CAT ispitivanje</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Samo za proučavanje problema s radijem.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Viši prioritet za NBMODES i njegove dekodere</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Postavke › Razno › Sporo računalo</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>pregled procesa svakih 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Preporučeno na starom računalu: antivirus ili preglednik više ne uzrokuju kašnjenje dekodiranja.</translation>
+    </message>
+</context>
 </TS>

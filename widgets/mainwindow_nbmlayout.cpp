@@ -17961,6 +17961,31 @@ void MainWindow::nbmResourcesWindow ()
   dlg->show ();
 }
 
+// IC8TEM-Claude (19/12, voce 531, IT9SVJ: «magari riporti pure il carico in MB che proviene dal popup»): la linguetta
+// «CPU LOAD» mostra gli stessi numeri della riga Totale di questa finestra (measureProcesses, nbmCpuOneCore, nbmShare),
+// con un suo stato della CPU fra una lettura e l'altra. Si chiama solo a linguetta visibile, ogni 3 s; restart (alla
+// riapertura) azzera lo stato: la CPU si mostra dalla lettura dopo, non come media di tutto il tempo a linguetta chiusa
+nbm::CpuLoadPage::Usage MainWindow::nbmCpuLoadUsage (bool restart)
+{
+  static NbmCpuState st;
+  if (restart) st = NbmCpuState {};
+  auto const list = nbm::measureProcesses ();
+  auto const cpu = nbmCpuOneCore (st, list);
+  double const totalRam = nbm::totalRamMB ();
+  auto const share = nbmShare (list, cpu, totalRam, st.jobOneCore);
+  nbm::CpuLoadPage::Usage u;
+  u.ramMB = 0;
+  u.commitMB = 0;
+  for (auto const& p : list)
+    {
+      u.ramMB += p.ramMB;
+      u.commitMB += p.commitMB;
+    }
+  u.ramPct = totalRam > 0 ? share.ramPct : -1;
+  u.cpuPct = share.cpuPct;
+  return u;
+}
+
 // D5: modo MS in trasmissione = modo scelto nel display MS (MSK144 resta il generatore originale)
 int MainWindow::nbmMsTxModeId () const
 {

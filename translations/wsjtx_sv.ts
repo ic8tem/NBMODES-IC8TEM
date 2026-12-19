@@ -37671,4 +37671,1023 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <translation>TCI-server för andra program (ws://%1:%2, lokalt nätverk)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>lätt</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>medel</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>tung</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>mycket tung</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>går bra</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>med försiktighet</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>rekommenderas inte</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Alla alternativ som belastar CPU:n och minnet (RAM), på ett ställe. Varje ruta är samma som på sin vanliga plats: det du ändrar här hamnar där när du trycker OK. Belastning = genomsnittlig andel av EN kärna i en gammal dator (en kärna i en gammal dator motsvarar ungefär en tredjedel av en kärna i en modern i7) och MB RAM, som tillkommer när alternativet är på.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mätt nu, var 3:e sekund medan den här fliken är öppen: NBMODES och dess avkodare tillsammans, samma siffror som Hjälp › Resurser (RAM och CPU).&lt;/p&gt;&lt;p&gt;RAM i bruk = fysiskt minne; reserverat = minne som programmet har reserverat (även det som Windows håller på disken).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Lätt profil för gamla datorer…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Stänger av de tunga alternativen som inte behövs för att köra QSO:n (efter en bekräftelse som listar dem). Valen hamnar på sina vanliga platser när du trycker OK; Avbryt lämnar allt som det var.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Alternativ</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Belastning</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>lätt: under 3% av en gammal kärna och under 20 MB; medel: 3-15% eller 20-60 MB; tung: 15-40% eller 60-150 MB; mycket tung: över 40%, över 150 MB, eller en avkodningsprocess till vid varje period</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Genomsnittlig procent av EN kärna i en gammal dator, som tillkommer när alternativet är på</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM som tillkommer när alternativet är på</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Gammal dator</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Bedömning för en gammal dator: 2 kärnor, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Denna dator</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Bedömning för datorn som NBMODES körs på nu</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Vanlig plats: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>När den belastar: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Uppmätta siffror (studier 390-490, på en i7, omräknade till en gammal kärna).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Siffror uppskattade från koden.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Denna dator: %1 kärnor, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>en gammal eller liten dator, håll de tunga alternativen avstängda</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>tillräckligt kraftfull för de flesta alternativ</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Denna dator: okänd.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Uppskattning med dessa val på en gammal dator med 2 kärnor: cirka %1% av hela datorn (%2% av en kärna) och %3 MB RAM, i FT8 under avkodning.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>För mycket: avkodningarna kommer för sent. Använd den lätta profilen.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Högt: stäng av något tungt alternativ.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Alternativ som inte räknats (okänt tillstånd): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mätt nu (som i Hjälp › Resurser): inte tillgängligt än.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mätt nu (som i Hjälp › Resurser): RAM i bruk %1 MB (%2% av datorn), reserverat %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% av datorn</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Den lätta profilen används redan: inget tungt alternativ att stänga av.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Lätt profil för gamla datorer</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Dessa alternativ ändras:
+
+• %1
+
+Ändringen sparas när du trycker OK i Inställningar; Avbryt lämnar allt som det var.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalrensning</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Avkodare</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Extra avkodare och sen fas</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Mottagare och servrar</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Grafik</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Nätverk, logg och filer</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Störningsbegränsare NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Raden Signal › NB2; ☰ › Avkodning › Signalrensning</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>varje period, men bara när ljudet har impulser; i FT4 och Q65 en andra hel avkodning</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Slå på den bara vid verkliga impulsstörningar. I Q65 på en dator med 2 kärnor kan den fördubbla avkodarens arbete.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC-kompensering (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Raden Signal › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>endast FT8, slutlig avkodning, bara när nivån ändras med 2 dB eller mer</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP bärvågor (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Avkodning › Signalrensning</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>endast MSK144, vid varje ljudblock</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 som skonar pingarna (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Dölj fasta bärvågor (inlärd mask)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Visa › Utseende › Ritning av vattenfall och spektrum</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>vid varje vattenfallsrad</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart på SDR:ens I/Q</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Arkiv › SDR-mottagningskälla…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>alltid medan SDR:en tar emot; mer vid hög samplingshastighet</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Känslig motor (experimentell)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Avkodning</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>flertrådad slutlig FT8-avkodning och FT4; den pausar automatiskt när datorn når sin gräns</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: cirka 4% mer arbete för avkodaren; FT4: cirka 45% mer.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9-front end (experimentell)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>varje flertrådad FT8-avkodning; den pausar automatiskt när datorn når sin gräns</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Avkodningsdjup</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Raden Signal › Djup; ☰ › Avkodning</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>varje avkodning: i flertrådad FT8 nästan inget, mer i FT4, Q65, JT65 och MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Snabb</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Djup</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>Behåll Djup i FT8: där kostar det nästan inget.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8-avkodningscykler</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Avkodning › Parametrar › Avkodningscykler</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>varje flertrådad FT8-avkodning (1, 2, 3 cykler = 3, 6, 9 pass); belastningsregulatorn tar bort en när datorn ligger efter</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 cykel</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 cykler</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 cykler</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8-avkodningscykler vid endast lyssning</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Avkodning › Parametrar › Avkodningscykler › Endast lyssning (TX av)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>bara med TX av: ersätter raden ovan</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Som ovan</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8-avkodarens känslighet</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Avkodning › Parametrar › Avkodarens känslighet</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>varje flertrådad FT8-avkodning; belastningsregulatorn sänker den först</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Låga trösklar</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Låga trösklar + delpass</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8-avkodarens start</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Avkodning › Parametrar › Avkodarens start</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>varje FT8-period: 2-Stage och 3-Stage lägger till en eller två tidiga avkodningar</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Tidig</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Sen</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Gallring av FT8-kandidater</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Avkodning › Datorns kapacitet › Gallring av FT8-kandidater</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>varje flertrådad FT8-avkodning</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Av: alla kandidater</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>På 40 testperioder: 40% = 13% mindre tid för 0,2% färre avkodningar.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Anpassa avkodaren till datorn</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Avkodning › Datorns kapacitet</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>alltid: när datorn ligger efter tar den bort kandidater, känslighet och cykler, och avkodar upp till 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>På</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Håll den på: på en långsam dator är det den som minskar arbetet.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP-historik</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Avkodning › AP och medelvärde</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Nyttig och kostar lite: går bra även på en gammal dator.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Håll kvar svaga obekräftade AP-avkodningar</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>för varje svag AP-rad; några förfrågningar till PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Aktivera AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>varje FT8-avkodning</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Bredbandig sökning efter DX-anrop</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Avkodning › Parametrar</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>varje flertrådad FT8-avkodning när ett DX-anrop är ifyllt</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Driftåterhämtning (från 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Avkodning › Driftåterhämtning</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 från 144 MHz och uppåt, bara i perioder när DX-stationen inte avkodas</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Känn igen SuperFox i normal FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Avkodning › Mod</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>en extra SuperFox-avkodning var 30:e s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Redan av som standard på datorer med färre än 4 trådar.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Medelvärdesbildning (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>endast Q65 och JT65, varje period</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Sen fas (3:e avkodningen)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Avkodning › FT8/FT4 sen fas</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>varje FT8/FT4-period efter den slutliga avkodningen; den hoppas över automatiskt när den slutliga avkodningen är sen</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Mindre än 1% fler rader på ett livligt band (6 timmar av operatörens logg).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Sen fas: MSHV-motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>bara i inställningsfilen (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>varje period, bara med den sena fasen påslagen</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Om den stängs av stannar den redan laddade motorn i minnet till omstarten.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Sen fas: Decodium-motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>bara i inställningsfilen (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>varje period, bara med den sena fasen påslagen och Windows 10 eller senare</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Den körs aldrig på Windows 7.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX parallellt (jämförelse)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Verktyg › Tester och jämförelser</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>alltid medan JTDX är öppet: ett helt program som avkodar varje period</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Bara för tester.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallellt (jämförelse)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>alltid medan MSHV är öppet: ett helt program som avkodar varje period</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144-avkodare</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Avkodning › Meteorscatter › MSK144-avkodare</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>endast MSK144, vid varje ping; mycket mer med täta pingar</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatisk (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Endast WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Endast MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Endast MSHV är lättast, men då avkodar WSJT-X inte längre varje ping i realtid.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Summera ramar inom en ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>endast MSK144, på pingarna</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Håll den på: utan den försvinner de svaga pingarna.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS-display: Auto (neuralt nätverk)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS-display › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>i slutet av varje MS-period: upp till 4 zoner avkodas som med ett klick</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS-display: Realtid</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS-display › Realtid</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 med pingar: upp till 12 pingar per period, 2 försök vardera</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Avkodningen i slutet av perioden och den vid klick finns kvar.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS-display: även MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS-display › Även MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>vid varje ljudblock, i FSK441, JTMS och ISCAT med MS-displayen</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Ensam tar den mer än en gammal kärna.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2:a avkodare (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Inställningar › Allmänt; ☰ › Avkodning › Meteorscatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>endast FSK441, varje period</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Dubbel avlyssning SDR + radio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>alltid med SDR:en på: en andra kanal avkodas varje period</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR:ens andra kanal</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>varje period i den andra kanalen</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Lättare i FSK441, tyngre i MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF-bredbandsavlyssning (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Verktyg › HF-bredbandsavlyssning</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>varje period i varje kanal; med «Fyll» upp till en hel gammal kärna</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>På en gammal dator högst 2-4 FT8-kanaler; varje extra mod på en kanal (FT4, FT2) kostar ungefär lika mycket till.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q-utgång för QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>alltid medan SDR:en tar emot</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server för andra program</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Verktyg › Servrar för andra program</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>bara medan ett program är anslutet</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld-server för andra program</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>bara när ett annat program frågar</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Ritning av vattenfall och spektrum</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>alltid; med GPU:n tar grafikdrivrutinen 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatisk (GPU om lämplig)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Alltid med GPU:n</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Alltid med CPU:n</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Under 6 GB RAM ritar Automatisk redan med CPU:n.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Textritning</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Visa › Text med FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>alltid, vid varje ritad text; ändringen gäller från nästa start</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Fönstervy</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Visa › Huvudfönstrets layout</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>alltid, medan avkodningarna kommer</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakt</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, två kolumner</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Stationer som anropar mig under TX-rutan</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Visa</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>alltid, 4 gånger i sekunden</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Tillbehör › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>var 30:e s, bara från 50 MHz och uppåt</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Uppdatera CALL3.TXT och LoTW varje dag</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Arkiv › Listor och databaser</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>en gång om dagen: nedladdning, sammanslagning och omskrivning, med en kort minnestopp</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Dagens enda stora topp på en dator med 4 GB: den kan stängas av och uppdateras för hand då och då.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Fyll i saknade lokatorer från G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>högst en förfrågan per minut</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Gul understrykning: har tagit emot mig (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Visa › Utseende › Tidigare körd</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>en förfrågan var 10:e minut och DM4X-klustret</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter-kluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>bara i inställningsfilen (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>alltid medan den är ansluten, bara med gul understrykning påslagen</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter-spotting</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Inställningar › Rapportering</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>varje avkodad rad hamnar i en cache, ett paket varannan minut</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Skicka frekvens och mod till Cloudlog eller Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>en förfrågan per sekund medan frekvens eller mod ändras, annars en per minut</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: vem som hörde dig (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Tillbehör › Fönster</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>endast WSPR: en förfrågan 5 minuter efter varje sändning</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Spara WAV-filer</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Arkiv › Spara</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>varje period: en kopia av ljudet skrivs i en egen tråd</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Spara avkodade</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Spara allt</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Lätt för CPU:n; på en liten disk sparar du bara de avkodade.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopia av loggen (senaste 14 dagarna)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Arkiv › Logg</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>varje timme, bara om loggen har ändrats</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Radions CAT i detalj i den detaljerade loggen</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Arkiv › Detaljerad logg</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>alltid, efter omstart: en rad för varje CAT-avfrågning</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Bara för att undersöka ett radioproblem.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Högre prioritet för NBMODES och dess avkodare</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Inställningar › Övrigt › Långsam dator</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>en titt på processerna var 10:e s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Rekommenderas på en gammal dator: ett antivirusprogram eller en webbläsare gör inte längre avkodningarna sena.</translation>
+    </message>
+</context>
 </TS>

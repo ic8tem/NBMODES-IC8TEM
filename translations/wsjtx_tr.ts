@@ -37686,4 +37686,1023 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Diğer programlar için TCI sunucusu (ws://%1:%2, yerel ağ)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>hafif</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>orta</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>ağır</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>çok ağır</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>uygun</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>dikkatle</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>önerilmez</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>CPU'ya ve belleğe (RAM) yük getiren tüm seçenekler tek yerde. Her kutu, her zamanki yerindeki kutunun aynısıdır: burada değiştirdikleriniz Tamam'a bastığınızda oraya geçer. Yük = eski bir PC'nin TEK çekirdeğinin ortalama payı (eski bir PC'nin bir çekirdeği, modern bir i7 çekirdeğinin yaklaşık üçte biri kadardır) ve seçenek açıkken eklenen MB RAM.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Şu anki ölçüm, bu sekme açıkken her 3 saniyede bir: NBMODES ve çözücüleri birlikte, Yardım › Kaynaklar (RAM ve CPU) ile aynı sayılar.&lt;/p&gt;&lt;p&gt;Kullanılan RAM = fiziksel bellek; ayrılan = programın ayırdığı bellek (Windows'un diskte tuttuğu da dahil).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Eski PC'ler için hafif profil…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;QSO yapmak için gerekmeyen ağır seçenekleri kapatır (önce bunları listeleyen bir onay gelir). Seçimler Tamam'a bastığınızda her zamanki yerlerine geçer; İptal her şeyi olduğu gibi bırakır.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Seçenek</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Yük</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>hafif: eski bir çekirdeğin 3%'ünden ve 20 MB'tan az; orta: 3-15% veya 20-60 MB; ağır: 15-40% veya 60-150 MB; çok ağır: 40%'tan fazla, 150 MB'tan fazla ya da her periyotta bir çözücü işlemi daha</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Seçenek açıkken eklenen, eski bir PC'nin TEK çekirdeğinin ortalama yüzdesi</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>Seçenek açıkken eklenen MB RAM</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Eski PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Eski bir PC için değerlendirme: 2 çekirdek, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Bu PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>NBMODES'in şu anda çalıştığı PC için değerlendirme</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Her zamanki yeri: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Ne zaman yük getirir: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Ölçülmüş sayılar (390-490 çalışmaları, bir i7'de, eski bir çekirdeğe göre hesaplandı).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Koddan tahmin edilen sayılar.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Bu PC: %1 çekirdek, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>eski veya küçük bir PC, ağır seçenekleri kapalı tutun</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>çoğu seçenek için yeterince güçlü</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Bu PC: bilinmiyor.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Bu seçimlerle 2 çekirdekli eski bir PC'de tahmin: tüm PC için yaklaşık %1% (bir çekirdek için %2%) ve %3 MB RAM, FT8'de çözme sırasında.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Çok fazla: çözümler geç gelecek. Hafif profili kullanın.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Yüksek: bazı ağır seçenekleri kapatın.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Sayılmayan seçenekler (durumu bilinmiyor): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Şu anki ölçüm (Yardım › Kaynaklar'daki gibi): henüz yok.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Şu anki ölçüm (Yardım › Kaynaklar'daki gibi): kullanılan RAM %1 MB (PC'nin %2%), ayrılan %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>PC'nin %1%</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Hafif profil zaten kullanılıyor: kapatılacak ağır seçenek yok.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Eski PC'ler için hafif profil</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Şu seçenekler değişecek:
+
+• %1
+
+Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi olduğu gibi bırakır.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Sinyal temizleme</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Çözücü</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Ek çözücüler ve geç aşama</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Alıcılar ve sunucular</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Görüntü</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Ağ, log ve dosyalar</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Gürültü susturucu NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Sinyal satırı › NB2; ☰ › Kod Çöz › Sinyal temizleme</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>her periyotta, ama yalnızca seste darbeler olduğunda; FT4 ve Q65'te ikinci bir tam çözme</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Yalnızca gerçek darbeli gürültüde açın. 2 çekirdekli bir PC'de Q65'te çözücünün işini ikiye katlayabilir.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC telafisi (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Sinyal satırı › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>yalnızca FT8, son çözme, yalnızca seviye 2 dB veya daha fazla değiştiğinde</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP taşıyıcılar (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Kod Çöz › Sinyal temizleme</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>yalnızca MSK144, her ses bloğunda</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>Ping'leri koruyan NB2 (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Sabit taşıyıcıları gizle (öğrenilmiş maske)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Görünüm › Dış görünüş › Şelale ve spektrum çizimi</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>her şelale satırında</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>SDR I/Q üzerinde NB-smart</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Dosya › SDR alış kaynağı…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>SDR alırken her zaman; yüksek örnekleme hızlarında daha fazla</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Hassas motor (deneysel)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Kod Çöz</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 çoklu iş parçacıklı son çözme ve FT4; PC sınırındayken kendiliğinden durur</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: çözücü için yaklaşık 4% daha fazla iş; FT4: yaklaşık 45% daha fazla.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 ön ucu (deneysel)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>her FT8 çoklu iş parçacıklı çözmede; PC sınırındayken kendiliğinden durur</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Çözme derinliği</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Sinyal satırı › Derinlik; ☰ › Kod Çöz</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>her çözmede: çoklu iş parçacıklı FT8'de neredeyse hiç, FT4, Q65, JT65 ve MSK144'te daha fazla</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Hızlı</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Derin</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8'de Derin olarak bırakın: orada neredeyse hiç yük getirmez.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 çözme döngüleri</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Kod Çöz › Parametreler › Çözme döngüleri</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>her FT8 çoklu iş parçacıklı çözmede (1, 2, 3 döngü = 3, 6, 9 geçiş); PC geç kaldığında yük düzenleyici bir döngüyü kaldırır</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 döngü</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 döngü</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 döngü</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>Yalnızca dinlerken FT8 çözme döngüleri</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Kod Çöz › Parametreler › Çözme döngüleri › Yalnızca dinleme (TX kapalı)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>yalnızca TX kapalıyken: yukarıdaki satırın yerini alır</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Yukarıdaki gibi</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 çözücü hassasiyeti</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Kod Çöz › Parametreler › Çözücü hassasiyeti</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>her FT8 çoklu iş parçacıklı çözmede; yük düzenleyici önce bunu düşürür</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>En düşük</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Düşük eşikler</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Düşük eşikler + alt geçiş</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 çözücü başlangıcı</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Kod Çöz › Parametreler › Çözücü başlangıcı</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>her FT8 periyodunda: 2-Stage ve 3-Stage bir veya iki erken çözme ekler</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Erken</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Geç</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 aday azaltma</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Kod Çöz › PC gücü › FT8 aday azaltma</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>her FT8 çoklu iş parçacıklı çözmede</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Otomatik</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Kapalı: tüm adaylar</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 test periyodunda: 40% = 0,2% daha az çözme karşılığında 13% daha az süre.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Çözücüyü PC'ye uyarla</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Kod Çöz › PC gücü</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>her zaman: PC geç kaldığında adayları, hassasiyeti ve döngüleri azaltır ve 3000 Hz'e kadar çözer</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Açık tutun: yavaş bir PC'de işi hafifleten odur.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP geçmişi</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Kod Çöz › AP ve ortalama</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Faydalı ve ucuz: eski bir PC'de de uygun.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>her zayıf AP satırı için; PSK Reporter'a birkaç istek</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>AP'yi etkinleştir (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>her FT8 çözmede</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Geniş bantta DX Çağrı İşareti arama</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Kod Çöz › Parametreler</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>DX çağrı işareti yazılıyken her FT8 çoklu iş parçacıklı çözmede</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Kayma kurtarma (144 MHz'den itibaren)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Kod Çöz › Kayma kurtarma</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>144 MHz ve üstünde FT8, yalnızca DX'in çözülmediği periyotlarda</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Normal FT8'de de SuperFox'u tanı</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Kod Çöz › Mod</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>her 30 s'de bir SuperFox çözmesi daha</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>4'ten az iş parçacığı olan PC'lerde varsayılan olarak zaten kapalı.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Ortalama (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>yalnızca Q65 ve JT65, her periyotta</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Geç aşama (3. çözme)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Kod Çöz › FT8/FT4 geç aşama</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>son çözmeden sonra her FT8/FT4 periyodunda; son çözme geç kaldığında kendiliğinden atlanır</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Kalabalık bir bantta 1%'den az fazladan satır (operatörün 6 saatlik günlüğü).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Geç aşama: MSHV motoru</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>yalnızca ayar dosyasında (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>her periyotta, yalnızca geç aşama açıkken</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Kapatılınca, zaten yüklenmiş motor yeniden başlatmaya kadar bellekte kalır.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Geç aşama: Decodium motoru</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>yalnızca ayar dosyasında (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>her periyotta, yalnızca geç aşama açıkken ve Windows 10 veya sonrasında</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Windows 7'de hiç çalışmaz.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>Paralel JTDX (karşılaştırma)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Araçlar › Testler ve karşılaştırmalar</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>JTDX açık olduğu sürece her zaman: her periyotta çözen başlı başına bir program</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Yalnızca testler için.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>Paralel MSHV (karşılaştırma)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>MSHV açık olduğu sürece her zaman: her periyotta çözen başlı başına bir program</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 çözücüleri</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Kod Çöz › Meteor scatter › MSK144 çözücüleri</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>yalnızca MSK144, her ping'de; sık ping'lerde çok daha fazla</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Otomatik (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Yalnızca WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Yalnızca MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Yalnızca MSHV en hafifidir, ama o zaman WSJT-X her ping'i artık gerçek zamanlı çözmez.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Bir ping içindeki çerçeveleri topla (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>yalnızca MSK144, ping'lerde</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Açık tutun: kapalıyken zayıf ping'ler kaybolur.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS ekranı: Otomatik (sinir ağı)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS ekranı › Otomatik</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>her MS periyodunun sonunda: tıklamadaki gibi en fazla 4 bölge çözülür</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS ekranı: Gerçek zamanlı</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS ekranı › Gerçek zamanlı</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>ping'li MSK144: periyot başına en fazla 12 ping, her biri için 2 deneme</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Periyot sonundaki çözme ve tıklamayla yapılan çözme kalır.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS ekranı: MSK144 de</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS ekranı › MSK144 de (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>her ses bloğunda, MS ekranıyla FSK441, JTMS ve ISCAT'te</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Tek başına eski bir çekirdekten fazlasını kullanır.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. çözücü (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ayarlar › Genel; ☰ › Kod Çöz › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>yalnızca FSK441, her periyotta</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Çift dinleme SDR + telsiz</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>SDR açıkken her zaman: her periyotta çözülen ikinci bir kanal</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR ikinci kanalı</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>ikinci kanalın her periyodunda</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441'de daha hafif, MSK144'te daha ağır.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF geniş bant dinleme (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Araçlar › HF geniş bant dinleme</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>her kanalın her periyodunda; «Doldur» ile eski bir çekirdeğin tamamına kadar</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Eski bir PC'de en fazla 2-4 FT8 kanalı; bir kanaldaki her ek mod (FT4, FT2) yaklaşık bir o kadar daha yük getirir.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>QMAP/MAP65 için I/Q çıkışı</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>SDR alırken her zaman</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Diğer programlar için TCI sunucusu</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Araçlar › Diğer programlar için sunucular</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>yalnızca bir program bağlıyken</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>Diğer programlar için rigctld sunucusu</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>yalnızca başka bir program istediğinde</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Şelale ve spektrum çizimi</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>her zaman; GPU ile ekran kartı sürücüsü 30-75 MB alır</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Otomatik (uygunsa GPU)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Her zaman GPU ile</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Her zaman CPU ile</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>6 GB RAM'in altında Otomatik zaten CPU ile çizer.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Metin çizimi</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Görünüm › FreeType ile metin</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>her zaman, çizilen her metinde; değişiklik bir sonraki başlatmada geçerli olur</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Pencere görünümü</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Görünüm › Ana pencere düzeni</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>her zaman, çözümler gelirken</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakt</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, iki sütun</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>TX kutusunun altında beni çağıranlar</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Görünüm</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>her zaman, saniyede 4 kez</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Aksesuarlar › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>her 30 s'de bir, yalnızca 50 MHz ve üstünde</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT ve LoTW'yi her gün güncelle</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Dosya › Listeler ve veritabanları</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>günde bir kez: indirme, birleştirme ve yeniden yazma, kısa bir bellek tepesiyle</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>4 GB'lık bir PC'de günün tek büyük tepesi: kapatılıp arada bir elle güncellenebilir.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Eksik lokatörleri G7VRD'den tamamla</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>en fazla dakikada bir istek</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Sarı alt çizgi: beni aldı (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Görünüm › Dış görünüş › Daha önce çalışılanlar</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>her 10 dakikada bir istek ve DM4X cluster</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter cluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>yalnızca ayar dosyasında (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>bağlıyken her zaman, yalnızca sarı alt çizgi açıkken</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter'a spot gönderme</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Ayarlar › Raporlama</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>çözülen her satır bir önbelleğe gider, her 2 dakikada bir paket</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Frekansı ve modu Cloudlog'a veya Wavelog'a gönder</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>frekans veya mod değişirken saniyede bir istek, aksi halde dakikada bir</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: sizi kim aldı (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Aksesuarlar › Pencereler</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>yalnızca WSPR: her yayından 5 dakika sonra bir istek</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV dosyalarını kaydet</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Dosya › Kaydet</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>her periyotta: sesin bir kopyası ayrı bir iş parçacığında yazılır</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Hiçbiri</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Çözülenleri kaydet</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Tümünü kaydet</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>CPU için hafif; küçük bir diskte yalnızca çözülenleri kaydedin.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Logun günlük kopyası (son 14 gün)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Dosya › Log</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>saatte bir, yalnızca log değiştiyse</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Ayrıntılı günlükte telsizin tüm CAT bilgisi</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Dosya › Ayrıntılı günlük</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>her zaman, yeniden başlatmadan sonra: her CAT sorgusu için bir satır</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Yalnızca bir telsiz sorununu incelemek için.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>NBMODES ve çözücüleri için daha yüksek öncelik</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Ayarlar › Çeşitli › Yavaş PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>her 10 s'de bir işlemlere bir bakış</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Eski bir PC'de önerilir: bir antivirüs veya tarayıcı artık çözümleri geciktirmez.</translation>
+    </message>
+</context>
 </TS>

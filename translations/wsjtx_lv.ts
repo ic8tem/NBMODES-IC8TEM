@@ -37413,4 +37413,1023 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>TCI serveris citām programmām (ws://%1:%2, lokālais tīkls)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>viegla</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>vidēja</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>smaga</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>ļoti smaga</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>labi</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>uzmanīgi</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>nav ieteicams</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Visas opcijas, kas noslogo CPU un atmiņu (RAM), vienuviet. Katra rūtiņa ir tā pati, kas savā ierastajā vietā: tas, ko maināt šeit, nonāk tur, kad nospiežat OK. Slodze = vidējā daļa no VIENA vecā datora kodola (vecā datora kodols ir aptuveni trešdaļa no moderna i7 kodola) un MB RAM, kas nāk klāt, kad opcija ir ieslēgta.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mērīts tagad, ik pēc 3 sekundēm, kamēr šī cilne ir atvērta: NBMODES un tā dekoderi kopā, tie paši skaitļi kā Palīdzība › Resursi (RAM un CPU).&lt;/p&gt;&lt;p&gt;Izmantotā RAM = fiziskā atmiņa; rezervētā = programmas rezervētā atmiņa (arī tā, ko Windows tur diskā).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Vieglais profils veciem datoriem…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izslēdz smagās opcijas, kas nav vajadzīgas QSO veikšanai (pēc apstiprinājuma, kurā tās ir uzskaitītas). Izvēles nonāk savās ierastajās vietās, kad nospiežat OK; Atcelt atstāj visu, kā bija.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Opcija</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Slodze</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>viegla: zem 3% no viena veca kodola un zem 20 MB; vidēja: 3-15% vai 20-60 MB; smaga: 15-40% vai 60-150 MB; ļoti smaga: virs 40%, virs 150 MB vai vēl viens dekodēšanas process katrā periodā</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Vidējā procentuālā daļa no VIENA vecā datora kodola, kas nāk klāt, kad opcija ir ieslēgta</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM, kas nāk klāt, kad opcija ir ieslēgta</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Vecs dators</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Vērtējums vecam datoram: 2 kodoli, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Šis dators</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Vērtējums datoram, kurā tagad darbojas NBMODES</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Ierastā vieta: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Kad noslogo: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Skaitļi izmērīti (pētījumi 390-490, uz i7, pārrēķināti vecam kodolam).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Skaitļi novērtēti pēc koda.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Šis dators: %1 kodoli, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>vecs vai mazs dators, turiet smagās opcijas izslēgtas</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>pietiekami jaudīgs lielākajai daļai opciju</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Šis dators: nav zināms.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Novērtējums ar šīm izvēlēm vecā datorā ar 2 kodoliem: aptuveni %1% no visa datora (%2% no viena kodola) un %3 MB RAM, FT8 režīmā dekodēšanas laikā.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Par daudz: dekodējumi pienāks ar nokavēšanos. Izmantojiet vieglo profilu.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Augsta: izslēdziet kādu smagu opciju.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Neieskaitītās opcijas (stāvoklis nav zināms): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mērīts tagad (kā Palīdzība › Resursi): vēl nav pieejams.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mērīts tagad (kā Palīdzība › Resursi): izmantotā RAM %1 MB (%2% no datora), rezervētā %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% no datora</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Vieglais profils jau tiek lietots: nav smagu opciju, ko izslēgt.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Vieglais profils veciem datoriem</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Mainīsies šīs opcijas:
+
+• %1
+
+Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu, kā bija.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signāla tīrīšana</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekoders</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Papildu dekoderi un vēlā fāze</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Uztvērēji un serveri</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Attēlojums</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Tīkls, žurnāls un faili</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Trokšņu slāpētājs NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Rinda Signāls › NB2; ☰ › Dekodēšana › Signāla tīrīšana</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>katrā periodā, bet tikai tad, ja audio signālā ir impulsi; FT4 un Q65 režīmā otra pilna dekodēšana</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Ieslēdziet tikai pie īstiem impulsu traucējumiem. Q65 režīmā datorā ar 2 kodoliem tas var divkāršot dekodera darbu.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC kompensācija (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Rinda Signāls › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>tikai FT8, gala dekodēšana, tikai tad, ja līmenis mainās par 2 dB vai vairāk</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nesēji (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekodēšana › Signāla tīrīšana</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>tikai MSK144, katrā audio blokā</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, kas saudzē pingus (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Slēpt pastāvīgos nesējus (iemācītā maska)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Skats › Izskats › Ūdenskrituma un spektra zīmēšana</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>katrā ūdenskrituma rindā</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart SDR I/Q signālā</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fails › SDR uztveršanas avots…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>vienmēr, kamēr SDR uztver; vairāk pie augstas diskretizācijas frekvences</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Jutīgais dzinējs (eksperimentāls)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekodēšana</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 daudzpavedienu gala dekodēšana un FT4; apstājas pats, kad dators ir pie robežas</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: dekoderim aptuveni par 4% vairāk darba; FT4: aptuveni par 45% vairāk.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 priekšapstrāde (eksperimentāla)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>katrā FT8 daudzpavedienu dekodēšanā; apstājas pati, kad dators ir pie robežas</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodēšanas dziļums</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Rinda Signāls › Dziļums; ☰ › Dekodēšana</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>katrā dekodēšanā: FT8 daudzpavedienu režīmā gandrīz nekas, vairāk FT4, Q65, JT65 un MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Ātrs</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normāls</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Dziļš</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8 režīmā atstājiet Dziļš: tur tas gandrīz neko nemaksā.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 dekodēšanas cikli</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekodēšana › Parametri › Dekodēšanas cikli</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>katrā FT8 daudzpavedienu dekodēšanā (1, 2, 3 cikli = 3, 6, 9 gājieni); slodzes regulators noņem vienu, kad dators kavējas</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 cikls</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 cikli</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 cikli</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8 dekodēšanas cikli tikai klausoties</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekodēšana › Parametri › Dekodēšanas cikli › Tikai klausīšanās (TX izslēgts)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>tikai ar izslēgtu TX: aizstāj rindu augstāk</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Kā augstāk</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 dekodētāja jutība</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekodēšana › Parametri › Dekodētāja jutība</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>katrā FT8 daudzpavedienu dekodēšanā; slodzes regulators to samazina vispirms</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimālā</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Zemi sliekšņi</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Zemi sliekšņi + apakšgājiens</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 dekodētāja starts</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekodēšana › Parametri › Dekodētāja starts</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>katrā FT8 periodā: 2-Stage un 3-Stage pievieno vienu vai divas agrākas dekodēšanas</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Agri</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Vēlu</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 kandidātu retināšana</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekodēšana › Datora jauda › FT8 kandidātu retināšana</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>katrā FT8 daudzpavedienu dekodēšanā</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automātisks</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Izslēgts: visi kandidāti</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 testa periodos: 40% = par 13% mazāk laika, zaudējot 0,2% dekodējumu.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Pielāgot dekoderi datora jaudai</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekodēšana › Datora jauda</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>vienmēr: kad dators kavējas, tas samazina kandidātus, jutību un ciklus un dekodē līdz 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ieslēgts</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Turiet ieslēgtu: lēnā datorā tieši tas atvieglo darbu.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP vēsture</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekodēšana › AP un vidējošana</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Noderīgi un lēti: der arī vecam datoram.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>katrai vājai AP rindai; daži pieprasījumi uz PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Ieslēgt AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>katrā FT8 dekodēšanā</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Platjoslas DX izsaukuma meklēšana</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekodēšana › Parametri</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>katrā FT8 daudzpavedienu dekodēšanā, ja ierakstīts DX izsaukums</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Dreifa atgūšana (no 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekodēšana › Dreifa atgūšana</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 no 144 MHz uz augšu, tikai periodos, kad DX netiek dekodēts</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Atpazīt SuperFox arī parastajā FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekodēšana › Režīms</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>vēl viena SuperFox dekodēšana ik pēc 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Datoros ar mazāk nekā 4 pavedieniem jau pēc noklusējuma izslēgts.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Vidējošana (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>tikai Q65 un JT65, katrā periodā</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Vēlā fāze (3. dekodēšana)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekodēšana › FT8/FT4 vēlā fāze</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>katrā FT8/FT4 periodā pēc gala dekodēšanas; tiek automātiski izlaista, ja gala dekodēšana kavējas</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Mazāk nekā 1% vairāk rindu noslogotā joslā (6 stundas no operatora žurnāla).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Vēlā fāze: MSHV dzinējs</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>tikai iestatījumu failā (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>katrā periodā, tikai ar ieslēgtu vēlo fāzi</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Ja izslēgts, jau ielādētais dzinējs paliek atmiņā līdz restartam.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Vēlā fāze: Decodium dzinējs</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>tikai iestatījumu failā (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>katrā periodā, tikai ar ieslēgtu vēlo fāzi un Windows 10 vai jaunāku</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Windows 7 sistēmā tas nekad nedarbojas.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX paralēli (salīdzināšanai)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Rīki › Testi un salīdzinājumi</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>vienmēr, kamēr JTDX ir atvērts: vesela programma, kas dekodē katrā periodā</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Tikai testiem.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralēli (salīdzināšanai)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>vienmēr, kamēr MSHV ir atvērts: vesela programma, kas dekodē katrā periodā</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekoderi</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekodēšana › Meteoru izkliede › MSK144 dekoderi</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>tikai MSK144, katrā pingā; daudz vairāk ar biežiem pingiem</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automātisks (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Tikai WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Tikai MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Tikai MSHV ir visvieglākais, bet tad WSJT-X vairs nedekodē katru pingu reāllaikā.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Summēt kadrus viena pinga ietvaros (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>tikai MSK144, pingos</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Turiet ieslēgtu: ja izslēgts, vājie pingi pazūd.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS displejs: Auto (neironu tīkls)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS displejs › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>katra MS perioda beigās: dekodē līdz 4 zonām, kā ar klikšķi</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS displejs: Reāllaiks</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS displejs › Reāllaiks</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 ar pingiem: līdz 12 pingiem periodā, katram 2 mēģinājumi</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Dekodēšana perioda beigās un ar klikšķi saglabājas.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS displejs: arī MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS displejs › Arī MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>katrā audio blokā, FSK441, JTMS un ISCAT režīmā ar MS displeju</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Šī opcija viena pati aizņem vairāk nekā vienu vecu kodolu.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoders (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Iestatījumi › Vispārīgi; ☰ › Dekodēšana › Meteoru izkliede</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>tikai FSK441, katrā periodā</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Divkārša klausīšanās SDR + radio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>vienmēr ar ieslēgtu SDR: otrs kanāls tiek dekodēts katrā periodā</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR otrais kanāls</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>otrā kanāla katrā periodā</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Vieglāks FSK441 režīmā, smagāks MSK144 režīmā.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF platjoslas klausīšanās (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Rīki › HF platjoslas klausīšanās</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>katra kanāla katrā periodā; ar «Aizpildīt» līdz veselam vecam kodolam</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Vecā datorā ne vairāk kā 2-4 FT8 kanāli; katrs papildu režīms kanālā (FT4, FT2) maksā aptuveni vēl tikpat.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q izeja QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>vienmēr, kamēr SDR uztver</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris citām programmām</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Rīki › Serveri citām programmām</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>tikai kamēr ir pieslēgta kāda programma</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld serveris citām programmām</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>tikai tad, kad cita programma pieprasa</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Ūdenskrituma un spektra zīmēšana</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>vienmēr; ar GPU video draiveris aizņem 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automātisks (GPU, ja piemērots)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Vienmēr ar GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Vienmēr ar CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Ar mazāk nekā 6 GB RAM režīms Automātisks jau zīmē ar CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Teksta zīmēšana</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Skats › Teksts ar FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>vienmēr, katru reizi zīmējot tekstu; izmaiņas stājas spēkā pēc nākamās palaišanas</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Loga skats</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Skats › Galvenā loga izkārtojums</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>vienmēr, kamēr pienāk dekodējumi</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakts</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, divas kolonnas</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Stacijas, kas mani izsauc, zem TX lodziņa</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Skats</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>vienmēr, 4 reizes sekundē</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Piederumi › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>ik pēc 30 s, tikai no 50 MHz uz augšu</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Atjaunināt CALL3.TXT un LoTW katru dienu</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fails › Saraksti un datubāzes</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>reizi dienā: lejupielāde, apvienošana un pārrakstīšana, ar īsu atmiņas maksimumu</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Vienīgais lielais dienas maksimums datorā ar 4 GB: to var izslēgt un laiku pa laikam atjaunināt manuāli.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Aizpildīt trūkstošos lokatorus no G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>ne vairāk kā viens pieprasījums minūtē</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Dzeltena pasvītra: mani ir uztvēris (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Skats › Izskats › Jau nostrādāts</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>pieprasījums ik pēc 10 minūtēm un DM4X klasteris</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter klasteris</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>tikai iestatījumu failā (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>vienmēr, kamēr ir savienots, tikai ar ieslēgtu dzelteno pasvītru</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Spotu sūtīšana uz PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Iestatījumi › Ziņošana</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>katra dekodētā rinda nonāk kešatmiņā, pakete ik pēc 2 minūtēm</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Sūtīt frekvenci un režīmu uz Cloudlog vai Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>viens pieprasījums sekundē, kamēr mainās frekvence vai režīms, citādi viens minūtē</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: kas jūs uztvēra (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Piederumi › Logi</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>tikai WSPR: pieprasījums 5 minūtes pēc katras raidīšanas</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV failu saglabāšana</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fails › Saglabāt</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>katrā periodā: audio kopija, ierakstīta atsevišķā pavedienā</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nav</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Saglabāt dekodētos</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Saglabāt visu</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>CPU slodze neliela; mazā diskā saglabājiet tikai dekodētos.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Žurnāla ikdienas kopija (pēdējās 14 dienas)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fails › Žurnāls</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>ik stundu, tikai ja žurnāls ir mainījies</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Radio CAT sīkāk detalizētajā žurnālā</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fails › Detalizētais žurnāls</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>vienmēr, pēc restarta: rinda par katru CAT vaicājumu</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Tikai radio problēmas izpētei.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Augstāka prioritāte NBMODES un tā dekoderiem</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Iestatījumi › Dažādi › Lēns dators</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>procesu pārbaude ik pēc 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Ieteicams vecā datorā: antivīruss vai pārlūks vairs neaizkavē dekodējumus.</translation>
+    </message>
+</context>
 </TS>

@@ -112,6 +112,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "logbook/logbook.h"
 #include "astro.h"
 #include "widgets/nbm_doppler_step.hpp"
+#include "widgets/NbmCpuLoadPage.hpp"   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): Usage della linguetta «CPU LOAD»
 #include "widgets/nbm_sdr_status.hpp"   // IC8TEM-Claude (13/12, voce 381): riga SDR del riquadro Stato
 #include "qtextbrowser.h"
 #include "widgets/QSYMessageCreator.h"
@@ -2074,6 +2075,8 @@ private:
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
+  nbm::CpuLoadPage::Usage nbmCpuLoadUsage (bool restart);   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): stessa misura, per la linguetta «CPU LOAD»
+  void nbmCpuLoadSetup ();   // voce 531: aggancio delle righe di «CPU LOAD» alle azioni dei menu (widgets/mainwindow_cpuload.cpp)
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
   void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
   void nbmFsk441TrModeChanged (QString const& msMode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441

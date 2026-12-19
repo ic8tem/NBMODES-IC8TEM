@@ -38852,4 +38852,1023 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>他のプログラム用TCIサーバー(ws://%1:%2、ローカルネットワーク)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>軽い</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>中程度</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>重い</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>とても重い</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>問題なし</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>要注意</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>おすすめしない</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>CPU とメモリ (RAM) に負担をかけるオプションを一か所にまとめました。各項目はいつもの場所にあるものと同じです: ここで変えた内容は OK を押すとそちらに反映されます。負荷 = オプションをオンにしたときに増える、古い PC の 1 コアに対する平均の割合 (古い PC の 1 コアは最新の i7 の 1 コアの約 3 分の 1) と RAM の MB 数。</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;今の測定値 (このタブを開いている間、3 秒ごと): NBMODES とそのデコーダーの合計で、ヘルプ › リソース (RAM と CPU) と同じ数値です。&lt;/p&gt;&lt;p&gt;使用中の RAM = 物理メモリ。コミット済み = プログラムが確保したメモリ (Windows がディスクに置いている分も含む)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>古い PC 向けの軽量プロファイル…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;QSO に必要のない重いオプションをオフにします (対象を一覧で確認してから)。選んだ内容は OK を押すといつもの場所に反映されます。キャンセルを押すとすべて元のままです。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>オプション</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>負荷</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>軽い: 古いコアの 3% 未満かつ 20 MB 未満。中程度: 3-15% または 20-60 MB。重い: 15-40% または 60-150 MB。とても重い: 40% 超、150 MB 超、または周期ごとにデコーダーのプロセスが 1 つ増えるもの</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>オプションをオンにしたときに増える、古い PC の 1 コアに対する平均の割合</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>オプションをオンにしたときに増える RAM (MB)</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>古い PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>古い PC での評価: 2 コア、RAM 4 GB、Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>この PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>いま NBMODES が動いている PC での評価</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>いつもの場所: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>負荷がかかるとき: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>実測値 (調査 390-490、i7 で測定して古いコアに換算)。</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>コードから見積もった数値。</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>この PC: %1 コア、RAM %2 GB: %3。</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>古いか小さい PC です。重いオプションはオフのままにしてください</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>ほとんどのオプションに十分な性能です</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>この PC: 不明。</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>この設定で 2 コアの古い PC の場合の見積もり: FT8 のデコード中に PC 全体の約 %1% (1 コアの %2%)、RAM %3 MB。</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>負荷が大きすぎます: デコードが遅れて表示されます。軽量プロファイルを使ってください。</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>負荷が高め: 重いオプションをいくつかオフにしてください。</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>数えていないオプション (状態が不明): %1。</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>今の測定値 (ヘルプ › リソース と同じ): まだ取得できません。</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>今の測定値 (ヘルプ › リソース と同じ): 使用中の RAM %1 MB (PC の %2%)、コミット済み %3 MB、CPU %4。</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>PC の %1%</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>軽量プロファイルはすでに使われています: オフにする重いオプションはありません。</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>古い PC 向けの軽量プロファイル</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>次のオプションが変わります:
+
+• %1
+
+変更は設定で OK を押したときに保存されます。キャンセルを押すとすべて元のままです。</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>信号のクリーニング</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>デコーダー</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>追加のデコーダーと後半フェーズ</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>受信機とサーバー</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>ネットワーク、ログ、ファイル</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>ノイズブランカー NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>「信号」の行 › NB2、☰ › デコード › 信号のクリーニング</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>毎周期、ただしオーディオにパルスがあるときだけ。FT4 と Q65 ではデコードをもう 1 回まるごと実行</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>本当にパルス性のノイズがあるときだけオンにしてください。2 コアの PC の Q65 ではデコーダーの処理が 2 倍になることがあります。</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC 補償 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>「信号」の行 › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>FT8 のみ、最終デコード、レベルが 2 dB 以上変わったときだけ</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>キャリアを ZAP (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › デコード › 信号のクリーニング</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>MSK144 のみ、オーディオブロックごと</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>ピングを残す NB2 (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>固定キャリアを隠す (学習マスク)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › 表示 › 外観 › ウォーターフォールとスペクトラムの描画</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>ウォーターフォールの 1 行ごと</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>SDR の I/Q に NB-smart</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › ファイル › SDR受信ソース…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>SDR の受信中は常に。サンプルレートが高いほど重い</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>高感度エンジン (実験的)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › デコード</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 マルチスレッドの最終デコードと FT4。PC が限界のときは自動で一時停止</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: デコーダーの処理が約 4% 増加。FT4: 約 45% 増加。</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 フロントエンド (実験的)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 マルチスレッドのデコードごと。PC が限界のときは自動で一時停止</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>デコードの深さ</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>「信号」の行 › 深さ、☰ › デコード</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>デコードごと: FT8 マルチスレッドではほとんどなし、FT4、Q65、JT65、MSK144 では多め</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>高速</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>ディープ</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8 ではディープのままに: FT8 ではほとんど負荷がかかりません。</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 デコード回数</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › デコード › パラメータ › デコード回数</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>FT8 マルチスレッドのデコードごと (1、2、3 回 = 3、6、9 パス)。PC の処理が遅れると負荷調整機能が 1 回減らします</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 回</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 回</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 回</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>受信のみのときの FT8 デコード回数</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › デコード › パラメータ › デコード回数 › 受信のみ(TX オフ)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>TX オフのときだけ: 上の行の代わりに使われます</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>上と同じ</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 デコーダ感度</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › デコード › パラメータ › デコーダ感度</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>FT8 マルチスレッドのデコードごと。負荷調整機能が最初に下げます</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>最小</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>低閾値</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>低閾値 + サブパス</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 デコーダスタート</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › デコード › パラメータ › デコーダスタート</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>FT8 の毎周期: 2-Stage と 3-Stage は早めのデコードを 1 回または 2 回追加</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>早期</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>後期</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 候補の間引き</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › デコード › PC の性能 › FT8 候補の間引き</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>FT8 マルチスレッドのデコードごと</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>オフ: すべての候補</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>テスト 40 周期で: 40% = 時間が 13% 減り、デコード数は 0.2% 減。</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>デコーダを PC に合わせる</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › デコード › PC の性能</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>常に: PC の処理が遅れると候補・感度・回数を減らし、3000 Hz までデコード</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>オンのままに: 遅い PC で処理を軽くするのはこの機能です。</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP履歴</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › デコード › AP と平均化</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>便利で軽い: 古い PC でも問題ありません。</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>弱い未確認の AP デコードを保留</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>弱い AP の行ごと。PSK Reporter への問い合わせが少し</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>AP使用 (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>FT8 のデコードごと</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>ワイドバンドDXコールサーチ</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › デコード › パラメータ</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>DX コールを入力しているときの FT8 マルチスレッドのデコードごと</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>ドリフト回復 (144 MHz 以上)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › デコード › ドリフト回復</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>144 MHz 以上の FT8、DX がデコードされない周期だけ</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>通常の FT8 でも SuperFox を認識</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › デコード › モード</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>30 秒ごとに SuperFox のデコードを 1 回追加</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>スレッドが 4 未満の PC では、すでに既定でオフです。</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>平均化 (Q65、JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>Q65 と JT65 のみ、毎周期</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>後半フェーズ (3 回目のデコード)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › デコード › FT8/FT4 後半フェーズ</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>FT8/FT4 の毎周期、最終デコードの後。最終デコードが遅れたときは自動でスキップ</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>混雑したバンドで増える行は 1% 未満 (オペレーターのログ 6 時間分)。</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>後半フェーズ: MSHV エンジン</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>設定ファイルのみ (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>毎周期、後半フェーズがオンのときだけ</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>オフにしても、読み込み済みのエンジンは再起動までメモリに残ります。</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>後半フェーズ: Decodium エンジン</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>設定ファイルのみ (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>毎周期、後半フェーズがオンで Windows 10 以降のときだけ</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Windows 7 では動作しません。</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX を並行実行 (比較)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › ツール › テストと比較</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>JTDX が開いている間は常に: 毎周期デコードするプログラム 1 本分まるごと</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>テスト専用です。</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV を並行実行 (比較)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>MSHV が開いている間は常に: 毎周期デコードするプログラム 1 本分まるごと</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 デコーダー</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › デコード › メテオスキャッタ › MSK144 デコーダー</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>MSK144 のみ、ピングごと。ピングが多いとかなり重くなる</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>自動 (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>WSJT-X のみ</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>MSHV のみ</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>「MSHV のみ」が最も軽いですが、その場合 WSJT-X はピングごとのリアルタイムデコードをしなくなります。</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>ピング内のフレームを加算 (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>MSK144 のみ、ピングに対して</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>オンのままに: オフにすると弱いピングを取り逃がします。</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS 表示: 自動 (ニューラルネットワーク)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS 表示 › 自動</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>MS の各周期の終わり: 最大 4 か所をクリックと同じようにデコード</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS 表示: リアルタイム</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS 表示 › リアルタイム</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>ピングのある MSK144: 1 周期に最大 12 ピング、各 2 回試行</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>周期の終わりのデコードとクリックでのデコードは残ります。</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS 表示: MSK144 も</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS 表示 › MSK144 も (FSK441、JTMS、ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>オーディオブロックごと、MS 表示を使う FSK441、JTMS、ISCAT で</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>これだけで古いコア 1 つ分以上を使います。</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 第2デコーダ (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 一般、☰ › デコード › メテオスキャッタ</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>FSK441 のみ、毎周期</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>SDR + 無線機のデュアル受信</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>SDR がオンのときは常に: 第 2 チャンネルを毎周期デコード</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR の第 2 チャンネル</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>第 2 チャンネルの毎周期</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441 では軽め、MSK144 では重め。</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF 広帯域受信 (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › ツール › HF 広帯域受信</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>全チャンネルの毎周期。«埋める» では古いコア 1 つ分まるごとまで</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>古い PC では FT8 は最大 2-4 チャンネルまで。1 つのチャンネルにモード (FT4, FT2) を追加するごとに、ほぼ同じだけ負荷が増えます。</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>QMAP/MAP65 用の I/Q 出力</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>SDR の受信中は常に</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>他のプログラム用 TCI サーバー</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › ツール › 他のプログラム用のサーバー</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>プログラムが接続している間だけ</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>他のプログラム用 rigctld サーバー</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>他のプログラムから要求があったときだけ</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>ウォーターフォールとスペクトラムの描画</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>常に。GPU を使うとビデオドライバーが 30-75 MB 使用</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>自動 (適していれば GPU)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>常に GPU で描画</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>常に CPU で描画</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>RAM が 6 GB 未満なら、「自動」でもすでに CPU で描画します。</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>文字の描画</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › 表示 › FreeType で文字描画</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>常に、文字を描くたびに。変更は次回の起動から有効</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>ウィンドウの表示</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › 表示 › メインウィンドウの配置</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>常に、デコードが届いている間</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>コンパクト</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX、2 列</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>自局を呼んでいる局を TX 枠の下に表示</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › 表示</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>常に、1 秒に 4 回</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>航空機散乱</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › アクセサリ › 航空機散乱</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>30 秒ごと、50 MHz 以上のみ</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT と LoTW を毎日更新</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › ファイル › リストとデータベース</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>1 日 1 回: ダウンロード、統合、書き直し。メモリが短時間ピークになる</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>4 GB の PC で 1 日のうち唯一の大きなピーク: オフにして、ときどき手動で更新することもできます。</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>不足しているロケータを G7VRD から補完</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>問い合わせは最大で 1 分に 1 回</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>黄色の下線: 自局を受信済み (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › 表示 › 外観 › 交信済み</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>10 分ごとに 1 回の問い合わせと DM4X クラスター</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter クラスター</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>設定ファイルのみ (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>接続中は常に、黄色の下線がオンのときだけ</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter へのスポット</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>設定 › レポート</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>デコードした行はすべてキャッシュに入り、2 分ごとに 1 パケット送信</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>周波数とモードを Cloudlog または Wavelog に送信</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>周波数やモードが変わっている間は 1 秒に 1 回、それ以外は 1 分に 1 回の問い合わせ</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: 自局を受信した局 (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › アクセサリ › ウィンドウ</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>WSPR のみ: 送信のたびに 5 分後に 1 回の問い合わせ</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV ファイルの保存</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › ファイル › 保存</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>毎周期: オーディオのコピーを別スレッドで書き込み</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>デコードしたメッセージを保存</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>すべて保存</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>CPU には軽い。ディスクが小さいときはデコードしたものだけ保存してください。</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>ログの日次コピー (直近 14 日)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › ファイル › ログ</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>1 時間ごと、ログが変わったときだけ</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>無線機の CAT を詳細ログに詳しく記録</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › ファイル › 詳細ログ</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>常に、再起動後: CAT の問い合わせごとに 1 行</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>無線機の問題を調べるときだけ。</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>NBMODES とそのデコーダの優先度を上げる</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>設定 › その他 › 遅い PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>10 秒ごとにプロセスを確認</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>古い PC におすすめ: ウイルス対策ソフトやブラウザーがあってもデコードが遅れなくなります。</translation>
+    </message>
+</context>
 </TS>
