@@ -10218,7 +10218,12 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
   // NBMODES-IC8TEM (30/11): ogni messaggio indirizzato a me finisce nel registro con l'esito
   // dell'auto-sequenza, cosi' una risposta non seguita si vede nel verbose
   auto const words = message.messageWords ();
-  bool const forMe = words.size () > 1 && Radio::base_callsign (words.value (1)) == Radio::base_callsign (m_config.my_callsign ());
+  // IC8TEM-Claude (19/12, voce 513): messageWords () e' [0] riga, [1] gruppo «dual», [2] destinatario, [3] mittente;
+  // con value (1) la riga «PER ME» non usciva quasi mai (0 righe nel registro di IW2DNI del 19/12): solo col messaggio
+  // doppio «MIOCALL RR73; ALTRO <FOX> -10» della fase tardiva, dove [1] sono io (si tiene anche quel caso)
+  QString const myBase = Radio::base_callsign (m_config.my_callsign ());
+  bool const forMe = words.size () > 2 && (Radio::base_callsign (words.value (2)) == myBase
+                                           || (!words.value (1).isEmpty () && Radio::base_callsign (words.value (1)) == myBase));
   QString const hisBefore = m_hisCall;
   int const ntxBefore = m_ntx;
   auto const plan = DecodedMessageReaction::planAutoSequence(
@@ -10237,14 +10242,18 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
     {
       QString deCall, deGrid;
       message.deCallAndGrid (deCall, deGrid);
-      bool const followed = m_ntx != ntxBefore || m_hisCall != hisBefore;
+      // IC8TEM-Claude (19/12, voce 513, revisione): anche un piano che rimette lo stesso Tx (il DX ripete il rapporto)
+      // e' seguito; prima contava solo il cambio di Tx o di DX e scriveva «NON SEGUITA» a torto
+      bool const followed = m_ntx != ntxBefore || m_hisCall != hisBefore
+        || plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted;
       LOG_INFO ("PER ME: \"" << message.string ().left (message.string ().indexOf (QChar::Nbsp) < 0 ? message.string ().size () : message.string ().indexOf (QChar::Nbsp)).trimmed ().toStdString ()
                 << "\" da " << deCall.toStdString () << " · DX attuale " << hisBefore.toStdString ()
                 << " · Tx" << ntxBefore << " -> Tx" << m_ntx << " · auto-seq " << (ui->cbAutoSeq->isChecked () ? "si" : "no")
                 << " · Tx abilitata " << (m_auto ? "si" : "no") << " · freq " << message.frequencyOffset ()
                 << " (Rx " << ui->RxFreqSpinBox->value () << ", Tx " << ui->TxFreqSpinBox->value () << ", toll. " << start_tolerance << ")"
                 << (followed ? " · SEGUITA" : " · NON SEGUITA"));
-      if (!followed && Radio::base_callsign (deCall) != Radio::base_callsign (hisBefore))
+      // con Multi Answer o Caccia i chiamanti li mette in coda il programma: il doppio clic non serve
+      if (!followed && !m_nbmMaOn && !m_nbmHuntOn && Radio::base_callsign (deCall) != Radio::base_callsign (hisBefore))
         LOG_INFO ("PER ME NON SEGUITA: " << deCall.toStdString () << " risponde mentre il DX e' " << hisBefore.toStdString ()
                   << " (serve il doppio clic sulla riga)");
     }
