@@ -44,6 +44,9 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 | IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande | 479, 481 |
 | IU8MHG | Gianni | prove delle versioni di collaudo; segnalazione e registro verboso: spettro e decodifica fermi sotto 500 Hz dopo l'import da WSJT-X | 483 |
+| IK2JUG | Stefano | server TCI per gli altri programmi con parametri cambiabili (porta, indirizzo, audio, CAT) | 525 |
+| IT9SVJ | Salvo | audio TX che cala in FT8 (guardia ALC); barra dei secondi con conto alla rovescia in tutte le viste; pulsanti più stretti; linguetta CPU LOAD | 527, 530, 531 |
+| IZ8EDJ | Oreste | CQ selettivi (CQ NA) bloccati nella vista JTDX da un falso avviso SuperFox | 529 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
