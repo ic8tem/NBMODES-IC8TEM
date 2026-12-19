@@ -18581,6 +18581,10 @@ Split libre : aucune fréquence TX n'est envoyée à la radio, accordez-la à la
         <translation>Options de réception</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volumes et TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · moteur sensible en pause</translation>
     </message>

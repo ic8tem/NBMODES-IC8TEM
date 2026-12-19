@@ -19023,6 +19023,10 @@ Freier Split: es wird keine TX-Frequenz an das Funkgerät gesendet, von Hand abs
         <translation>Empfangsoptionen</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Lautstärke und TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · empfindliche Engine pausiert</translation>
     </message>

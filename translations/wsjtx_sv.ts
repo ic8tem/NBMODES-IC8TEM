@@ -18574,6 +18574,10 @@ Fri split: ingen Tx-frekvens skickas till riggen, ställ in den för hand (rigge
         <translation>Mottagningsalternativ</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volym och TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · känslig motor pausad</translation>
     </message>

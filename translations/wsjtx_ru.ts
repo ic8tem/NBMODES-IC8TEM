@@ -18802,6 +18802,10 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
         <translation>Параметры приёма</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Громкость и TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · чувствительный движок приостановлен</translation>
     </message>

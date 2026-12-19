@@ -18965,6 +18965,10 @@ Split lliure: no s'envia cap freqüència TX a l'equip, sintonitza'l a mà (dial
         <translation>Opcions de recepció</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volums i TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · motor sensible en pausa</translation>
     </message>

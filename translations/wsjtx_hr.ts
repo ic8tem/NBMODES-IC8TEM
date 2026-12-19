@@ -18590,6 +18590,10 @@ Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala u
         <translation>Opcije prijema</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Glasnoća i TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · osjetljivi pogon pauziran</translation>
     </message>

@@ -18590,6 +18590,10 @@ Split livre: nenhuma frequência de TX é enviada ao rádio, sintonize-o manualm
         <translation>Opções de recepção</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volumes e TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · motor sensível em pausa</translation>
     </message>

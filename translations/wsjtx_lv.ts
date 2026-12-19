@@ -18462,6 +18462,10 @@ Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (rad
         <translation>Uztveršanas opcijas</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Skaļums un TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · jutīgais dzinējs apturēts</translation>
     </message>
