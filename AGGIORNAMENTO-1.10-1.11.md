@@ -166,6 +166,10 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - **Radio col TCI** (voce 485): se il programma dell'SDR (ExpertSDR, Thetis…) smette di rispondere col collegamento
   ancora aperto, o l'audio RX non arriva più, NBMODES se ne accorge, lo scrive nella barra di stato e si ricollega da
   solo ogni 5 secondi; finché il collegamento non torna non trasmette.
+- **TX bloccato col TCI** (voce 508, segnalato da IW2DNI con SunSDR): uno stop della trasmissione arrivato mentre
+  NBMODES aspettava ancora la conferma dell'accensione andava perso e la radio restava in TX. Ora lo stop si manda
+  appena possibile e, se la radio risulta ancora in TX subito dopo, si ripete; alla chiusura o alla disconnessione
+  NBMODES spegne sempre la trasmissione. Se la TX viene accesa dall'SDR o da un altro programma, un solo avviso.
 - **Secondo NBMODES sulla stessa radio** (voce 485): se un altro NBMODES comanda già la stessa radio (stessa porta COM o
   stesso TCI), la seconda copia parte **senza CAT, in solo ascolto**: riceve l'audio, non comanda la radio e non
   trasmette. Le impostazioni non cambiano.
@@ -383,6 +387,7 @@ Full description in the **Colors, notifications and filters** chapter.
 - **Double click on a spot with Enable Tx on**: the band changes and Enable Tx switches off, so the old message does not go out on the new band (item 459).
 - On Linux the sound card drop-down is a normal list with a scroll bar (item 449).
 - **Radios on TCI** (item 485): if the SDR program (ExpertSDR, Thetis…) stops answering with the connection still open, or the RX audio no longer arrives, NBMODES notices it, says so in the status bar and reconnects by itself every 5 seconds; it does not transmit until the connection is back.
+- **TX stuck on TCI** (item 508, reported by IW2DNI with a SunSDR): a transmit stop arriving while NBMODES was still waiting for the confirmation of the start got lost and the radio stayed in TX. Now the stop is sent as soon as possible and repeated if the radio still reports TX right after; on closing or disconnecting NBMODES always turns transmission off. If TX is turned on from the SDR or another program, a single warning.
 - **A second NBMODES on the same radio** (item 485): if another NBMODES already controls the same radio (same COM port or same TCI), the second copy starts **without CAT, listen only**: it receives the audio, does not control the radio and does not transmit. The settings do not change.
 - **CAT stuck in the driver** (item 479): if the radio does not answer for 45 seconds a warning appears with what to do (unplug the USB cable for a few seconds); NBMODES reconnects by itself, every 5 seconds and after the first minute every 30. The **Details** link in the red box shows the last Hamlib messages, and the Hamlib error is written in a single sentence.
 - **Copy stuck at start** (item 479): if a copy of NBMODES stayed stuck while closing, at start you can close it and start normally.
