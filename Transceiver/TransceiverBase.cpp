@@ -505,6 +505,7 @@ void TransceiverBase::apply_frequency (TransceiverState const& s, RigFrequency::
   frequency_results_[index] = result;
   frequency_polls_remaining_[index] = polls_to_stabilize;
   frequency_resends_remaining_[index] = frequency_resends;
+  frequency_ptt_tail_waits_remaining_[index] = frequency_ptt_tail_waits;   // IC8TEM-Claude (19/12, voce 538, DK5EW)
   frequency_modes_[index] = s.mode ();
   last_wanted_[index] = value;
   if (request.target != value || (!index && !value))
@@ -611,6 +612,31 @@ void TransceiverBase::frequency_poll_complete ()
           bool const transmitting = requested_.ptt () || actual_.ptt ();
           bool const current = result.request.path == path && last_wanted_[index]
             && within_resolution (result.request.target, last_wanted_[index], frequency_resolution_);
+          // IC8TEM-Claude (19/12, voce 538, DK5EW): IC-9700 su Hamlib 4.7.2, «Fake It», PTT via CAT. La radio legge
+          // il PTT acceso per circa 1,2 s dopo il PTT spento in quasi ogni fine TX (registro di DK5EW: update «PTT:
+          // on» a :00.3 e :30.3 dopo il PTT spento a :59.1 e :29.1), cioe' proprio alla terza lettura qui. Quando in
+          // quei 0,85 s la RX rimandata dal set del PTT spento non si rilegge ancora (comando perso o non eseguito
+          // finche' la radio trasmette), «transmitting» era vero solo per il PTT letto e la RX finiva «rifiutata in
+          // TX»: radio chiusa e TX ferma con «RIG failure» (18:51:29, 18:52:29, 19:36:59). Ma la TX e' gia' finita
+          // (PTT spento chiesto e mandato): qui non e' il difetto 1 (TX sul VFO sbagliato, PTT voluto) e per il
+          // difetto 2 (PTT spento perso) chiudere subito non serve. Si ripete il PTT spento e si aspettano altre
+          // polls_to_stabilize letture, al massimo frequency_ptt_tail_waits volte, senza mai mandare la frequenza a
+          // una radio che legge il PTT acceso (difetto 3). Se poi il PTT si legge spento e la RX non e' ancora
+          // confermata, il rinvio qui sotto (ricezione pulita) la rimanda, come alle 19:36:29.875; se la radio resta
+          // in TX dopo tutte le attese si da' per fallita come prima (close_rig e shutdown rimandano il PTT spento)
+          bool const ptt_tail = !requested_.ptt () && actual_.ptt ();
+          if (ptt_tail && current && frequency_ptt_tail_waits_remaining_[index])
+            {
+              --frequency_ptt_tail_waits_remaining_[index];
+              frequency_polls_remaining_[index] = polls_to_stabilize;
+              CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
+                           << " Hz non ancora confermata: la TX e' finita ma la radio legge ancora il PTT acceso;"
+                           " PTT spento ripetuto, attendo altre " << polls_to_stabilize << " letture (restano "
+                           << frequency_ptt_tail_waits_remaining_[index] << " attese)");
+              do_ptt (false);
+              do_post_ptt (false);
+              continue;
+            }
           if (frequency_resends_remaining_[index] && !transmitting && current)
             {
               --frequency_resends_remaining_[index];

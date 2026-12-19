@@ -1181,6 +1181,36 @@ private slots:
     QCOMPARE (g.observe (70000, b17, b20, true), A::Wait);
     QCOMPARE (g.confirm (72000, b17, false), A::Nothing);
   }
+
+  // --- voce 538 (DK5EW 19/12): la MA a uno slot va avanti al 73/RR73, non all'OK della finestra Log QSO ------------
+
+  void closeOnAutomaticLogRequestOnly ()
+  {
+    // 19:27:15 «TX: messaggio "DL3DCW DK5EW 73"»: richiesta di log automatica, MA accesa, uno slot: si chiude
+    QVERIFY (nbm::ma::closeOnLogRequest (true, 1, true, "DL3DCW", false));
+    QVERIFY (!nbm::ma::closeOnLogRequest (true, 1, false, "DL3DCW", false));   // pulsante Log QSO: vale l'OK, come prima
+    QVERIFY (!nbm::ma::closeOnLogRequest (false, 1, true, "DL3DCW", false));   // MA spenta
+    QVERIFY (!nbm::ma::closeOnLogRequest (true, 3, true, "DL3DCW", false));    // slot simultanei: registrano gia' all'RR73
+    QVERIFY (!nbm::ma::closeOnLogRequest (true, 1, true, "  ", false));        // campo DX vuoto
+    // stesso QSO gia' chiuso (mio RR73 registrato subito, voce 5, poi il 73 dell'altro; 73 ripetuto): una volta sola
+    QVERIFY (!nbm::ma::closeOnLogRequest (true, 1, true, "DL3DCW", true));
+  }
+
+  void loggedAfterCloseOnlyLogs ()
+  {
+    using S = nbm::ma::LoggedStep;
+    // il log di DK5EW: chiuso in aria alle 19:27:15, OK nella finestra Log QSO alle 19:35:30. Intanto la MA e' tornata al
+    // CQ o lavora PA3CWS: l'OK del QSO chiuso registra e basta
+    QCOMPARE (nbm::ma::loggedStep (true, "DL3DCW", QString {}, QString {}), S::AlreadyClosed);
+    QCOMPARE (nbm::ma::loggedStep (true, "DL3DCW", "PA3CWS", "PA3CWS"), S::AlreadyClosed);
+    // un QSO mai chiuso in aria (pulsante Log QSO a meta' QSO): la registrazione fa avanzare la MA come prima
+    QCOMPARE (nbm::ma::loggedStep (false, "OK1DTC", "OK1DTC", "OK1DTC"), S::Advance);
+    QCOMPARE (nbm::ma::loggedStep (false, "OK1DTC/P", QString {}, "OK1DTC"), S::Advance);   // nominativo base
+    QCOMPARE (nbm::ma::loggedStep (false, "OK1DTC", QString {}, QString {}), S::Advance);     // niente da confrontare
+    // registrazione di un altro nominativo (finestra vecchia, nominativo corretto a mano) mentre la MA lavora PA3CWS:
+    // il QSO in corso non si tocca (revisione avversaria della 538)
+    QCOMPARE (nbm::ma::loggedStep (false, "DL3DCW", "PA3CWS", "PA3CWS"), S::Other);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmMultiAnswerSim)
