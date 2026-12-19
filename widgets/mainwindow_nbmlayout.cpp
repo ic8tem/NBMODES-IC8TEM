@@ -35,6 +35,8 @@
 #include "NbmCardNarrow.hpp"   // IC8TEM-Claude 11/12, voce 320: scheda dei comandi stretta (compattazione 4)
 #include "NbmBannerFit.hpp"   // IC8TEM-Claude 9/12, voce 89: riquadro degli errori senza giro di ridisegni
 #include "NbmTickLabel.hpp"   // IC8TEM-Claude 12/12, voce 390 A2: orologio grande senza rifare il layout
+#include "NbmPeriodBar.hpp"   // IC8TEM-Claude 19/12, voce 527 (IT9SVJ): barra dei secondi in tutte le viste
+#include <QVarLengthArray>
 #include "NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1: FreeType o GDI
 #include "revision_utils.hpp"
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
@@ -722,6 +724,11 @@ struct MainWindow::NbmMockup
   bool listsInRight {false};               // la scheda «Code e liste» sta nella colonna destra (vista compatta)
   QPointer<QAction> compactAct;
   QPointer<QWidget> compactBar;
+  // IC8TEM-Claude (19/12, voce 527, IT9SVJ: «la barra di avanzamento dei secondi appaia in tutte le gui, con il timeout
+  // di conteggio»): tutte le barre del periodo (scheda della normale, riga sotto la fascia della compatta e della MSHV,
+  // riga sotto l'orologio della JTDX); le aggiorna lo stesso timer dell'orologio, solo quelle sullo schermo
+  QList<QPointer<QProgressBar>> periodBars;
+  QPointer<QProgressBar> compactPeriodBar;  // voce 527: sotto la fascia, quando quella della scheda e' un doppione
   QPointer<QToolButton> compactMenuBtn;
   int compactTxH {0};   // voce 402: altezza del riquadro TX in compatta (tre righe), col Fox ne serve di piu'
   QPointer<QComboBox> compactBand;
@@ -2739,53 +2746,63 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (txBox->text () != txt) txBox->setText (txt);
         if (txBox->styleSheet () != css) txBox->setStyleSheet (css);
       });
-    connect (tick, &QTimer::timeout, this, [this, per] {
+    mk.periodBars << per;   // voce 527: le altre viste aggiungono le loro
+    // IC8TEM-Claude (19/12, voce 527, IT9SVJ: «la barra di avanzamento dei secondi appaia in tutte le gui, con il timeout
+    // di conteggio»): lo stesso giro aggiorna tutte le barre del periodo sullo schermo (una per vista: di solito una sola
+    // e' visibile). Le nascoste si saltano: prima la barra della scheda si aggiornava anche nella compatta, dove era
+    // nascosta. I conti sono in NbmPeriodBar.hpp (provati con FT4, FT8, Q65 e MSK144)
+    connect (tick, &QTimer::timeout, this, [this] {
+        if (!m_nbmMock) return;
+        QVarLengthArray<QProgressBar *, 4> shown;
+        for (auto const& b : m_nbmMock->periodBars)
+          if (b && b->isVisible ()) shown.append (b.data ());
+        if (shown.isEmpty ()) return;   // nessuna barra sullo schermo: niente conti ne' ridisegni
         qint64 const ms = nbm::clockfix::nowMs ();
-        double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
-        qint64 const perMs = qint64 (trp * 1000);
-        qint64 const idx = (ms % 86400000) / perMs;
-        double const into = double (ms % perMs) / perMs;
-        bool const even = idx % 2 == 0;
-        bool const mine = ui->txFirstCheckBox->isChecked () == even;
-        int const left = int (std::ceil ((1.0 - into) * trp));
+        auto const st = nbm::periodbar::compute (ms, m_TRperiod, ui->txFirstCheckBox->isChecked ());
         QString const text = tr ("%1 UTC · %2 · %3 s").arg (QDateTime::fromMSecsSinceEpoch (ms, Qt::UTC).toString ("hh:mm:ss"))
-                               .arg (even ? tr ("1st even") : tr ("2nd odd")).arg (left);
-        // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
-        // CPU e RAM»): la barra si ridisegnava 5 volte al secondo col foglio di stile e due volte a giro (setValue
-        // ridisegna subito, setFormat dopo): 23-39% della CPU della GUI a riposo nelle misure. Ora si ridisegna una
-        // volta, quando cambia il secondo scritto o il colore; il tema si rilegge dalle impostazioni solo allora
-        bool const newSecond = text != per->format ();
-        QString theme = per->property ("nbmThemeName").toString ();
-        if (newSecond || theme.isEmpty ())
-          {
-            theme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
-            per->setProperty ("nbmThemeName", theme);
-          }
+                               .arg (st.even ? tr ("1st even") : tr ("2nd odd")).arg (st.left);
         // rosso mentre trasmetto (come JTDX), verde nel mio periodo di TX, grigio in ascolto
         bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-        // IC8TEM-Claude (5/12, tema scuro): sui temi scuri pista, bordo e scritta nei colori del tema (prima
-        // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
-        // Temi chiari e WSJT-X classico come prima.
-        bool const dark = nbm::isDarkTheme (theme);
-        QString const color = txNow ? "#d93025" : mine ? "#2e9e48" : dark ? "#56607a" : "#9aa0a6";
-        QString const key = dark ? color + QLatin1Char ('|') + theme : color;
-        bool const recolor = per->property ("nbmColor").toString () != key;
-        if (!newSecond && !recolor) return;
-        per->setUpdatesEnabled (false);
-        per->setFormat (text);
-        per->setValue (int (into * 1000));
-        if (recolor)
+        QString settingsTheme;   // letto dalle impostazioni al piu' una volta per giro
+        for (auto * per : shown)
           {
-            per->setProperty ("nbmColor", key);
-            if (dark)
-              per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {background: %2; color: %3; border: 1px solid %4; border-radius: 4px; text-align: center; font-weight: 600;}"
-                                           "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}
-                                  .arg (color, nbm::themeColor (theme, "pill"), nbm::themeColor (theme, "fore"), nbm::themeColor (theme, "pillborder")));
-            else
-              per->setStyleSheet (QString {"QProgressBar#nbmPeriodBar {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
-                                           "QProgressBar#nbmPeriodBar::chunk {background: %1; border-radius: 3px;}"}.arg (color));
+            // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
+            // CPU e RAM»): la barra si ridisegnava 5 volte al secondo col foglio di stile e due volte a giro (setValue
+            // ridisegna subito, setFormat dopo): 23-39% della CPU della GUI a riposo nelle misure. Ora si ridisegna una
+            // volta, quando cambia il secondo scritto o il colore; il tema si rilegge dalle impostazioni solo allora
+            bool const newSecond = text != per->format ();
+            QString theme = per->property ("nbmThemeName").toString ();
+            if (newSecond || theme.isEmpty ())
+              {
+                if (settingsTheme.isEmpty ()) settingsTheme = m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+                theme = settingsTheme;
+                per->setProperty ("nbmThemeName", theme);
+              }
+            // IC8TEM-Claude (5/12, tema scuro): sui temi scuri pista, bordo e scritta nei colori del tema (prima
+            // pista bianca con scritta nera); il grigio dell'ascolto piu' scuro, cosi' la scritta chiara si legge.
+            // Temi chiari e WSJT-X classico come prima.
+            bool const dark = nbm::isDarkTheme (theme);
+            QString const color = QLatin1String {nbm::periodbar::color (txNow, st.mine, dark)};
+            QString const key = dark ? color + QLatin1Char ('|') + theme : color;
+            bool const recolor = per->property ("nbmColor").toString () != key;
+            if (!newSecond && !recolor) continue;
+            per->setUpdatesEnabled (false);
+            per->setFormat (text);
+            per->setValue (st.value);
+            if (recolor)
+              {
+                per->setProperty ("nbmColor", key);
+                QString const id = per->objectName ();   // voce 527: ogni barra col suo nome (nbmPeriodBar, nbmPeriodBarTop...)
+                if (dark)
+                  per->setStyleSheet (QString {"QProgressBar#%5 {background: %2; color: %3; border: 1px solid %4; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                               "QProgressBar#%5::chunk {background: %1; border-radius: 3px;}"}
+                                      .arg (color, nbm::themeColor (theme, "pill"), nbm::themeColor (theme, "fore"), nbm::themeColor (theme, "pillborder"), id));
+                else
+                  per->setStyleSheet (QString {"QProgressBar#%2 {border: 1px solid #c6cbd2; border-radius: 4px; text-align: center; font-weight: 600;}"
+                                               "QProgressBar#%2::chunk {background: %1; border-radius: 3px;}"}.arg (color, id));
+              }
+            per->setUpdatesEnabled (true);   // un solo ridisegno per i cambi qui sopra
           }
-        per->setUpdatesEnabled (true);   // un solo ridisegno per i cambi qui sopra
       });
     tick->start ();
   }
@@ -8106,6 +8123,25 @@ void MainWindow::nbmBuildCompact ()
   bar->hide ();
   ui->verticalLayout_6->insertWidget (0, bar);
   mk.compactBar = bar;
+  // IC8TEM-Claude (19/12, voce 527, IT9SVJ: «la barra di avanzamento dei secondi appaia in tutte le gui, con il timeout
+  // di conteggio»): nella compatta e nella MSHV la barra del periodo della scheda e' nascosta come doppione della fascia,
+  // ma nella fascia c'erano solo l'ora e «TX 15/45» (in basso a sinistra la barretta grigia della barra di stato, senza
+  // secondi). Ora una riga bassa subito sotto la fascia, sotto l'orologio, a tutta larghezza: stessa scritta
+  // («09:13:07 UTC · 1° pari · 8 s») e stessi colori della vista normale. Non sta nella fascia: li' la larghezza e' gia'
+  // contata al pixel (NbmCompactBarFit, G19 a 750 px) e la barra farebbe cedere frequenza e pulsanti
+  {
+    auto * per = new QProgressBar {ui->centralWidget};
+    per->setObjectName (QStringLiteral ("nbmPeriodBarTop"));
+    per->setRange (0, 1000);
+    per->setTextVisible (true);
+    per->setMinimumHeight (16);
+    per->setMaximumHeight (20);
+    per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+    per->hide ();   // la mostra nbmApplyCompact solo quando quella della scheda e' nascosta
+    ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (bar) + 1, per, 0);
+    mk.compactPeriodBar = per;
+    mk.periodBars << per;
+  }
 
   // Multi Answer spento: al posto della scheda, un riquadro piccolo con l'interruttore e due righe
   if (mk.rightLayout)
@@ -8383,7 +8419,9 @@ void MainWindow::nbmApplyMshvLayout (bool on)
           auto * l = new QVBoxLayout {top};
           l->setContentsMargins (0, 0, 0, 0);   // O9: bordi a zero come MSHV
           l->setSpacing (0);
-          ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (mk.compactBar) + 1, top, 0);
+          // voce 527: sotto la riga dei secondi, che resta attaccata alla fascia (sotto l'orologio)
+          QWidget * const above = mk.compactPeriodBar ? static_cast<QWidget *> (mk.compactPeriodBar.data ()) : mk.compactBar.data ();
+          ui->verticalLayout_6->insertWidget (ui->verticalLayout_6->indexOf (above) + 1, top, 0);
           mk.mshvTop = top;
         }
       if (changed && m_nbmPing && !m_nbmPing->embedded ()) mk.pingWasOpen = m_nbmPing->isVisible ();
@@ -8581,7 +8619,11 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           mk.jtdxBottom = box (mk.rightCol, "nbmJtdxBottom", false);
         }
       auto * g = static_cast<QGridLayout *> (mk.jtdxTop->layout ());
-      auto put = [&] (QWidget * w, int r, int c, int cs = 1) {if (borrow (w)) g->addWidget (w, r, c, 1, cs);};
+      // IC8TEM-Claude (19/12, voce 527, IT9SVJ: «la barra di avanzamento dei secondi appaia in tutte le gui, con il timeout
+      // di conteggio»): sotto la riga di frequenza, ora e «TX 15/45» la barra dei secondi (riga 1 della griglia); le righe
+      // dei comandi del bozzetto scendono di una. jr = riga del bozzetto -> riga della griglia
+      auto jr = [] (int r) {return r >= 1 ? r + 1 : r;};
+      auto put = [&] (QWidget * w, int r, int c, int cs = 1) {if (borrow (w)) g->addWidget (w, jr (r), c, 1, cs);};
       // riga 0: S, frequenza (due colonne), ora UTC, TX 15/45
       put (ui->readFreq, 0, 0);
       put (ui->labDialFreq, 0, 1, 2);
@@ -8614,13 +8656,29 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       if (borrow (ui->labAz))
         {
           ui->labAz->setMinimumHeight (ui->labAz->fontMetrics ().height () + 2);
-          g->addWidget (ui->labAz, 5, 0, 1, 5, Qt::AlignLeft | Qt::AlignVCenter);
+          g->addWidget (ui->labAz, jr (5), 0, 1, 5, Qt::AlignLeft | Qt::AlignVCenter);
         }
 
       // IC8TEM-Claude (8/12, IC8TEM: «procedi con fase 2 e 3»): i comandi del bozzetto che NBMODES aveva solo nei menu o
       // nelle Impostazioni. Sono widget nuovi della vista (uscendo si cancellano) e ognuno resta allineato a quello che
       // comanda: la stessa cosa si cambia anche dal menu o dalle Impostazioni, ogni mezzo secondo si ricontrolla
       auto own = [&mk] (QWidget * w) {mk.jtdxOwn << w; return w;};
+      // IC8TEM-Claude (19/12, voce 527, IT9SVJ): la barra dei secondi della vista normale (la scheda qui e' nascosta) nella
+      // riga 1, sotto frequenza, ora e «TX 15/45», a tutta larghezza. Widget della vista: uscendo si cancella; la lista
+      // delle barre perde da sola il puntatore (QPointer), qui si tolgono quelli vuoti delle entrate di prima
+      {
+        auto& bars = mk.periodBars;
+        bars.erase (std::remove_if (bars.begin (), bars.end (), [] (QPointer<QProgressBar> const& b) {return !b;}), bars.end ());
+        auto * per = new QProgressBar {mk.jtdxTop};
+        own (per);
+        per->setObjectName (QStringLiteral ("nbmPeriodBarJtdx"));
+        per->setRange (0, 1000);
+        per->setTextVisible (true);
+        per->setMinimumHeight (16);
+        per->setToolTip (tr ("UTC time and T/R period: red = transmitting, green = my transmit period, grey = receive"));
+        g->addWidget (per, 1, 0, 1, 5);
+        bars << per;
+      }
       auto mirror = [this, &mk] (QAbstractButton * b, std::function<bool ()> get, std::function<void (bool)> set) {
           b->setCheckable (true);
           b->setChecked (get ());
@@ -8653,7 +8711,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             else m_psk_Reporter.sendReport (true);   // come chiudendo le Impostazioni: chiude la connessione
             LOG_INFO ("Vista JTDX: Spot (PSK Reporter) " << (v ? "acceso" : "spento"));
           });
-        g->addWidget (spot, 1, 1);
+        g->addWidget (spot, jr (1), 1);
       }
       // riga 2: ▲ = Tx come Rx, ▼ = Rx come Tx (i due pulsanti di WSJT-X accanto a Tx e Rx)
       {
@@ -8673,7 +8731,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         connect (dn, &QPushButton::clicked, ui->pbT2R, &QPushButton::click);
         new NbmFollowEnabled {up, ui->pbR2T};
         new NbmFollowEnabled {dn, ui->pbT2R};
-        g->addWidget (w, 2, 2);
+        g->addWidget (w, jr (2), 2);
       }
       // riga 3: DT = ritardo fra PTT e audio TX (Impostazioni)
       {
@@ -8701,7 +8759,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
                 dt->setValue (m_config.txDelay ());
               }
           };
-        g->addWidget (dt, 3, 3);
+        g->addWidget (dt, jr (3), 3);
       }
       // riga 4: Ricercati = Caccia W&P+ (lista Ricercati, menu Strumenti)
       // IC8TEM-Claude (11/12, voce 291, IC8TEM: «mi metti un tickbox che faccia scomparire le righe del wanted», con la
@@ -8725,7 +8783,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         }
       // voce 445: senza Auto Seq (doppione di AutoTX) la cella a destra e' libera: Ricercati, Nascondi e Colore la prendono
       // (a 876 px di finestra erano tagliati in «Ric», «Na»)
-      g->addWidget (wantedCell, 4, 3, 1, 2);
+      g->addWidget (wantedCell, jr (4), 3, 1, 2);
       // IC8TEM-Claude (9/12, IC8TEM: «CL è la percentuale di candidate list thinning ... Autotx è uguale al comando AutoSeq
       // ... TX/RX split è la copia del comando "blocca la freq tx". Per opportunità puoi scegliere anche le formulazioni
       // da JTDX che non necessitano di traduzioni»): scritte di JTDX, suggerimenti gia' tradotti dei comandi che copiano
@@ -8769,7 +8827,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         mk.jtdxSyncs << [cl = QPointer<QSpinBox> {cl}, fromSetting] {
             if (cl && !cl->hasFocus () && cl->value () != fromSetting ()) {QSignalBlocker k {cl}; cl->setValue (fromSetting ());}
           };
-        g->addWidget (cl, 2, 3);
+        g->addWidget (cl, jr (2), 3);
       }
       // riga 3: AutoTX = AutoSeq; riga 4: Tx/Rx Split = Blocca la Freq Tx
       {
@@ -8777,7 +8835,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         at->setObjectName ("nbmJtdxAutoTx");
         mirror (at, [this] {return ui->cbAutoSeq->isChecked ();}, [this] (bool v) {ui->cbAutoSeq->setChecked (v);});
         new NbmFollowEnabled {at, ui->cbAutoSeq};   // voce 445 (1.3): grigio quando lo e' Auto Seq
-        g->addWidget (at, 3, 4);
+        g->addWidget (at, jr (3), 4);
         auto * sp2 = pushB (QStringLiteral ("Tx/Rx Split"), ui->cbHoldTxFreq->toolTip (), mk.jtdxTop);
         sp2->setObjectName ("nbmJtdxTxRxSplit");
         // IC8TEM-Claude (17/12, voce 445 1.1): come il clic sulla casella vera (on_cbHoldTxFreq_clicked salva la scelta
@@ -8787,7 +8845,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             on_cbHoldTxFreq_clicked (v);
           });
         new NbmFollowEnabled {sp2, ui->cbHoldTxFreq};
-        g->addWidget (sp2, 4, 2);
+        g->addWidget (sp2, jr (4), 2);
       }
 
       // le righe di JTDX sopra Frequenza RX: nominativi, locatori e paesi da evidenziare. Il (pre/suf)fisso di JTDX non
@@ -9791,6 +9849,9 @@ void MainWindow::nbmApplyCompact (bool on)
         if (auto * w = qso->findChild<QWidget *> (QString::fromLatin1 (n))) dup << w;
     bool const noDup = bar && !mk.wspr && mk.infoW && mk.infoW->layout ();
     for (auto * w : dup) if (w && w->isHidden () != noDup) w->setVisible (!noDup);
+    // IC8TEM-Claude (19/12, voce 527, IT9SVJ): la barra del periodo sparisce dalla scheda solo se c'e' quella sotto la
+    // fascia: c'e' una barra sola sullo schermo, in ogni vista (in WSPR resta quella della scheda, come prima)
+    if (mk.compactPeriodBar && mk.compactPeriodBar->isHidden () == noDup) mk.compactPeriodBar->setVisible (noDup);
   }
   nbmApplyCompactSide (on && !mk.wspr);
   nbmApplyInstanceLook (on);
@@ -11586,14 +11647,15 @@ void MainWindow::nbmRefreshCompactBar ()
         }
       if (mk.compactFoot)
         {
-          double const trp = m_TRperiod > 0 ? m_TRperiod : 15.0;
-          qint64 const perMs = std::max<qint64> (1000, qint64 (trp * 1000));
-          qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+          // IC8TEM-Claude (19/12, voce 527, revisione): stessi conti e stesso orologio corretto (nbm::clockfix) della barra
+          // dei secondi sotto la fascia, che ora si vede insieme a questa: prima l'ora del PC, e con l'orologio sfasato
+          // di 1-2 s le due barre cambiavano colore in momenti diversi
+          auto const st = nbm::periodbar::compute (nbm::clockfix::nowMs (), m_TRperiod, ui->txFirstCheckBox->isChecked ());
           bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
-          bool const mine = ((now / perMs) % 2 == 0) == ui->txFirstCheckBox->isChecked ();
+          bool const mine = st.mine;
           if (mk.footPeriod)
             {
-              mk.footPeriod->setValue (int ((now % perMs) * 1000 / perMs));
+              mk.footPeriod->setValue (st.value);
               auto const css = QStringLiteral ("QProgressBar#nbmFootPeriod {border: none; border-radius: 4px; background: #dfe3e8;}"
                                                "QProgressBar#nbmFootPeriod::chunk {background: %1; border-radius: 4px;}")
                   .arg (txNow ? "#d93025" : mine ? "#139650" : "#9aa0a6");
@@ -20510,9 +20572,12 @@ void MainWindow::nbmRefreshStatusCard ()
       // IC8TEM-Claude (12/12, voce 390 A2, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di
       // CPU e RAM»): «periodo x/y s» cambiava ogni secondo e rifaceva il layout di tutta la finestra. Quando la barra
       // del periodo si vede (orario e secondi che restano) qui non si ripete
-      static QPointer<QProgressBar> perBar;   // findChild su tutta la finestra una volta, non ogni secondo
-      if (!perBar || perBar->window () != this) perBar = findChild<QProgressBar *> (QStringLiteral ("nbmPeriodBar"));
-      if (progressBar.maximum () > 0 && !(perBar && perBar->isVisible ()))
+      // IC8TEM-Claude (19/12, voce 527, IT9SVJ): le barre sono una per vista (scheda, sotto la fascia, JTDX): conta
+      // quella sullo schermo, qualunque sia (prima solo quella della scheda, cercata per nome)
+      bool perShown = false;
+      for (auto const& b : mk.periodBars)
+        if (b && b->isVisible ()) {perShown = true; break;}
+      if (progressBar.maximum () > 0 && !perShown)
         parts << whole (tr ("period %1/%2 s").arg (progressBar.value ()).arg (progressBar.maximum ()));
       auto const wd = watchdog_label.text ().trimmed ();
       if (!wd.isEmpty ()) parts << whole (wd.toHtmlEscaped ());
