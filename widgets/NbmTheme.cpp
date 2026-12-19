@@ -82,7 +82,7 @@ QWidget#nbmHeader QLabel#nbmSubtitle { color: @barmuted@; }
 QWidget#nbmHeader QLabel#nbmTitle { font-size: 16pt; font-weight: 700; }
 QWidget#nbmHeader QLabel#nbmHeaderTitleSmall { font-weight: 700; }
 QLabel#lh_decodes_headings_label, QLabel#rh_decodes_headings_label { background-color: @head@; color: @fore2@; }
-QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 5px 12px; }
+QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 5px 12px; min-height: 22px; }
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 /* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
 QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
@@ -135,16 +135,21 @@ QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
 /* IC8TEM-Claude (8/12, IC8TEM: «rimpicciolire i bottoni ... il bordo dei bottoni potrebbe essere piu' aderente al testo»; carattere Inter) */
-QPushButton[nbmBig="true"] { min-height: 24px; padding: 3px 8px; border-radius: 5px; font-size: 10pt; }
-QToolButton#nbmTuneMenu { min-height: 24px; min-width: 12px; padding: 3px 6px 3px 3px; border-radius: 5px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
+/* IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni, quando si usa il carattere ms shell dig. ma in
+   generale dovresti restringere i bottoni in tutte le gui»): nella finestra principale pulsanti e campi alti quanto il testo
+   piu' 2 px sopra e sotto (min-height 16 px + 1+1 di margine + bordo = mai sotto 20 px, cliccabili sui PC vecchi), non piu' un
+   minimo fisso di 22-24 px piu' 3-4 px di margine (32 px anche con MS Shell Dlg da 13 px); margini laterali 6 px (erano 8-14).
+   Valori in px logici: a scala 125% e 150% crescono con lo schermo. Le finestre di dialogo restano come prima. */
+QPushButton[nbmBig="true"] { min-height: 16px; padding: 1px 7px; border-radius: 5px; font-size: 10pt; }
+QToolButton#nbmTuneMenu { min-height: 15px; min-width: 12px; padding: 0px 6px 0px 3px; border-radius: 5px; border: 1px solid @pillborder@; border-bottom: 1px solid @muted@; background: @pill@; }
 QToolButton#nbmTuneMenu::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-position: center center; width: 10px; height: 10px; }
-QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0; padding: 2px 6px; }
-QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 20px; padding: 3px 9px; }
+QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 16px; padding: 1px 5px; }
+QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 16px; padding: 1px 6px; }
 QWidget#nbmPanelHead { background-color: @head@; border: 1px solid @border@; border-bottom: 0; border-top-left-radius: 8px; border-top-right-radius: 8px; }
 QWidget#nbmPanelHead QLabel { background: transparent; }
 QLabel#nbmPanelTitle { color: @fore2@; font-weight: 600; }
 QLabel#nbmPanelCols { color: @muted@; }
-QToolButton#nbmPanelErase { color: @muted@; background: transparent; border: 1px solid @border@; border-radius: 5px; padding: 1px 8px; }
+QToolButton#nbmPanelErase { color: @muted@; background: transparent; border: 1px solid @border@; border-radius: 5px; padding: 0px 8px; }
 QToolButton#nbmPanelErase:hover { color: @accent@; border-color: @accent@; }
 QPushButton[nbmFieldLabel="true"], QLabel[nbmFieldLabel="true"] { background: transparent; border: 0; color: @muted@; padding: 0; text-align: left; }
 QWidget#nbmMoreBar { border-top: 1px solid @border@; }
@@ -194,6 +199,23 @@ QDialog QToolButton::menu-indicator, QMainWindow QToolButton::menu-indicator { i
 QDialog QToolButton::menu-button, QMainWindow QToolButton::menu-button { border: 0; width: 18px; }
 QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
+/* IC8TEM-Claude (19/12, voce 530, IT9SVJ): finestra principale piu' compatta (vedi sopra, pulsanti nbmBig); i campi hanno gia'
+   1 px interno sopra e sotto: minimo 18 px e niente margine verticale. Ai QToolButton Qt aggiunge 3 px DOPO il minimo:
+   minimo 15 px (15 + 3 + bordo = 20). Tutti 20 px con un carattere da 13-14 px (prova test_nbm_button_height) */
+QMainWindow QPushButton { min-height: 16px; padding: 1px 6px; }
+QMainWindow QPushButton[nbmPill="true"] { min-height: 16px; padding: 1px 8px; }
+QMainWindow QToolButton { min-height: 15px; padding: 0px 6px; }
+QMainWindow QToolButton[popupMode="2"] { padding-right: 18px; }
+QMainWindow QLineEdit, QMainWindow QSpinBox, QMainWindow QDoubleSpinBox, QMainWindow QComboBox, QMainWindow QDateTimeEdit { min-height: 18px; padding: 0px 6px; }
+QMainWindow QCheckBox, QMainWindow QRadioButton { spacing: 6px; min-height: 16px; }
+/* voce 530 (revisione): le regole qui sopra valgono per tutto cio' che discende dalla finestra principale, comprese le finestre
+   di dialogo aperte da lei (Impostazioni, messaggi): li' si rimettono i valori di prima, stessa specificita' ma scritti dopo */
+QDialog QPushButton { min-height: 22px; padding: 4px 14px; }
+QDialog QPushButton[nbmPill="true"] { min-height: 18px; padding: 3px 11px; }
+QDialog QToolButton { min-height: 22px; padding: 4px 22px 4px 12px; }
+QDialog QToolButton[popupMode="2"] { padding-right: 22px; }
+QDialog QLineEdit, QDialog QSpinBox, QDialog QDoubleSpinBox, QDialog QComboBox, QDialog QDateTimeEdit { min-height: 22px; padding: 2px 8px; }
+QDialog QCheckBox, QDialog QRadioButton { spacing: 8px; min-height: 22px; }
 QDialog QTabWidget::pane { border: 1px solid @border@; border-radius: 8px; top: -1px; background: @card@; }
 QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 2px; }
 /* IC8TEM-Claude (16/12, voce 429, IZ0JNY «requencie»): Qt misura la scheda col carattere della barra e disegna
@@ -212,11 +234,12 @@ QMenuBar QToolButton#qt_menubar_ext_button { min-height: 0; min-width: 0; paddin
 QMenuBar QToolButton#qt_menubar_ext_button:hover { background: @barbtn@; }
 QMenuBar QToolButton#qt_menubar_ext_button::menu-indicator { image: none; width: 0px; }
 /* IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi nella variante piu' bassa (finestre poco alte) */
-QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 20px; padding: 2px 7px; }
-QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 20px; padding: 2px 6px 2px 3px; }
+/* voce 530: la normale e' gia' alta quanto il testo piu' 2 px: la bassa e' uguale */
+QPushButton[nbmBig="true"][nbmLow="true"] { min-height: 16px; padding: 1px 7px; }
+QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 15px; padding: 0px 6px 0px 3px; }
 /* IC8TEM-Claude (12/12, voce 322): scheda stretta, margini dei pulsanti grandi piu' piccoli (tedesco a 1024x768) */
-QPushButton[nbmBig="true"][nbmTight="true"] { padding: 3px 4px; }
-QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 2px 4px; }
+QPushButton[nbmBig="true"][nbmTight="true"] { padding: 1px 4px; }
+QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 1px 4px; }
 )QSS";
 
   // IC8TEM-Claude (5/12, tema scuro): regole aggiunte SOLO ai temi scuri, cosi' i temi chiari restano come
@@ -292,6 +315,9 @@ QMainWindow QComboBox#respondComboBox { min-height: 16px; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }
+/* voce 530 (revisione): sugli schermi piccoli Tx n e pulsanti con il menu come prima (le regole della voce 530 sono piu' specifiche) */
+QPushButton#txb1, QPushButton#txb2, QPushButton#txb3, QPushButton#txb4, QPushButton#txb5, QPushButton#txb6 { min-height: 0px; }
+QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
 )QSS";
   // IC8TEM-Claude (6/12, compilazione 1.4.0): isSmallScreen e setScreenSizeMode stanno in widgets/NbmScreen.cpp,
   // dentro libwsjt_qt: le usa anche Configuration.cpp, e test_astro (che linka solo libwsjt_qt) non trovava il simbolo

@@ -219,7 +219,9 @@ QToolButton * MainWindow::nbmWaitPounceButton (QWidget * parent, QString const& 
   auto * b = nbm::wp::makeButton (nbmWaitPounceAction (), parent, name);
   s_wpButtons << b;
   // acceso = verde come la spia di Caccia W&P+; si vede anche nei temi scuri
-  b->setStyleSheet (QStringLiteral ("QToolButton {padding: 3px 8px; font-weight: 600;}"
+  // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere i bottoni»): niente margine verticale e minimo 15 px (Qt aggiunge
+  // 3 px ai QToolButton dopo il minimo): 20 px con MS Shell Dlg (erano 26-28)
+  b->setStyleSheet (QStringLiteral ("QToolButton {padding: 0px 8px; min-height: 15px; font-weight: 600;}"
                                     " QToolButton:checked {background: #7CFC9A; color: #000; border: 1px solid #2E8B57;"
                                     " border-radius: 4px;}"));
   QTimer::singleShot (0, this, [this] {nbmWaitPounceSync ();});
@@ -230,7 +232,7 @@ QToolButton * MainWindow::nbmGridButton (QWidget * parent, QString const& name, 
 {
   auto * b = nbm::wp::makeButton (nbmGridAction (), parent, name);
   if (!text.isEmpty ()) b->setText (text);   // testo corto (l'azione resta quella)
-  b->setStyleSheet (QStringLiteral ("QToolButton {padding: 3px 8px;}"));
+  b->setStyleSheet (QStringLiteral ("QToolButton {padding: 0px 8px; min-height: 15px;}"));   // voce 530, come W&P
   return b;
 }
 

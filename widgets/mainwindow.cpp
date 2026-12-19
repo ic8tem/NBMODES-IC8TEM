@@ -21,6 +21,7 @@
 #include "NbmHousekeeping.hpp"   // IC8TEM-Claude (18/12, voce 494 punto 3): disco quasi pieno, WAV vecchi
 #include <QFutureWatcher>
 #include <QStorageInfo>
+#include <QHash>   // IC8TEM-Claude (19/12, voce 530): fogli di stile compatti gia' calcolati
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -252,6 +253,11 @@ bool nbmIsSelectedPill (QWidget const * w) {return w && w->styleSheet () == g_nb
 // di WSJT-X sui temi chiari e su WSJT-X classico, colori del tema sui temi scuri (vedi applyApplicationStyle)
 static QString g_nbmDxCallIdle {"background-color: #e1e1e1; color: #000000; border-color: #adadad;"};
 static bool g_nbmDarkTheme {false};   // IC8TEM-Claude (5/12, tema scuro): tema NBMODES scuro attivo
+// IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni ... in tutte le gui»): con un tema NBMODES
+// attivo (foglio di stile con il minimo di 16 px per i pulsanti, NbmTheme.cpp) gli stili per widget di WSJT-X (Abilita TX,
+// Monitor, Nominativo DX, Hound, bande evidenziate...) passano da 3 px di margine sopra e sotto a 1 px: erano 24-25 px
+// accanto ai pulsanti del tema da 20-21. Con «WSJT-X classico» (senza minimo) restano come in WSJT-X.
+static bool g_nbmThemeButtons {false};
 
 extern "C" {
   void sfox_pack_(char* line, char* ckey, bool* more_cqs, bool* send_msg,
@@ -277,6 +283,20 @@ namespace {
 
   void set_style_sheet_if_changed(QWidget * widget, QString const& style_sheet)
   {
+    if (g_nbmThemeButtons && style_sheet.contains (QLatin1String {"padding: 3px;"}))   // voce 530: vedi g_nbmThemeButtons
+      {
+        // pochi fogli diversi, chiamata molte volte al secondo: la versione compatta si fa una volta sola (PC vecchi)
+        static QHash<QString, QString> compactSheets;
+        auto it = compactSheets.constFind (style_sheet);
+        if (it == compactSheets.constEnd ())
+          {
+            QString compact {style_sheet};
+            compact.replace (QLatin1String {"padding: 3px;"}, QLatin1String {"padding: 1px 3px;"});
+            it = compactSheets.insert (style_sheet, compact);
+          }
+        if (widget->styleSheet() != *it) widget->setStyleSheet(*it);
+        return;
+      }
     if (widget->styleSheet() != style_sheet) widget->setStyleSheet(style_sheet);
   }
 
@@ -3426,15 +3446,17 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     auto const c = [&nbmTheme] (char const * v) {return nbm::themeColor (nbmTheme, v);};
     if (!nbm::themeStyleSheet (nbmTheme).isEmpty ())
       {
-        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none;}"}
+        // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere i bottoni in tutte le gui»): pillole delle bande come quelle
+        // dei modi nel tema (NbmTheme.cpp): alte quanto il testo piu' 2 px (erano 3+3 px su un minimo di 18 px)
+        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 10px; padding: 1px 8px; min-height: 16px; outline: none;}"}
           .arg (c ("pill"), c ("pillfore"), c ("pillborder"));
         g_nbmIdleDark = g_nbmIdle;
-        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none; font-weight: 600;}"}
+        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 1px 8px; min-height: 16px; outline: none; font-weight: 600;}"}
           .arg (c ("accent"), c ("accentfore"));
         // IC8TEM-Claude (5/12, schermi piccoli): pulsanti delle bande sottili come le pillole dei modi
         if (nbm::isSmallScreen ())
           for (auto * s : {&g_nbmIdle, &g_nbmSel})
-            s->replace (QStringLiteral ("padding: 3px 11px; min-height: 18px;"), QStringLiteral ("padding: 0px 7px; min-height: 0px; max-height: 16px; font-size: 8pt;"));
+            s->replace (QStringLiteral ("padding: 1px 8px; min-height: 16px;"), QStringLiteral ("padding: 0px 7px; min-height: 0px; max-height: 16px; font-size: 8pt;"));
       }
     else
       {
@@ -3445,6 +3467,7 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     // IC8TEM-Claude (5/12, tema scuro): Nominativo DX a riposo nei colori del tema scuro (era un riquadro
     // grigio chiaro); acceso (Wait & Call, rosso) e avviso (giallo) restano come in WSJT-X
     g_nbmDarkTheme = nbm::isDarkTheme (nbmTheme);
+    g_nbmThemeButtons = !nbm::themeStyleSheet (nbmTheme).isEmpty ();   // voce 530
     g_nbmDxCallIdle = g_nbmDarkTheme
       ? QString {"background-color: %1; color: %2; border-color: %3;"}.arg (c ("pill"), c ("fore2"), c ("pillborder"))
       : QStringLiteral ("background-color: #e1e1e1; color: #000000; border-color: #adadad;");
@@ -3557,7 +3580,8 @@ void MainWindow::updateMainWindowControlSizes()
       button->ensurePolished ();
       auto text = button->text ();
       text.remove (QLatin1Char ('&'));
-      auto const horizontalRoom = 4 * button->fontMetrics ().horizontalAdvance (QStringLiteral ("M"));
+      // voce 530 (IT9SVJ): con un tema NBMODES margini laterali piccoli come gli altri pulsanti (2 «M» invece di 4)
+      auto const horizontalRoom = (g_nbmThemeButtons ? 2 : 4) * button->fontMetrics ().horizontalAdvance (QStringLiteral ("M"));
       button->setMinimumWidth (qMax (button->minimumSizeHint ().width (),
                                     button->fontMetrics ().horizontalAdvance (text) + horizontalRoom));
     }
@@ -3570,6 +3594,15 @@ void MainWindow::updateMainWindowControlSizes()
       button->setMinimumHeight (0);
       button->setMaximumHeight (QWIDGETSIZE_MAX);
       button->ensurePolished ();
+      // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni»): con un tema NBMODES l'altezza la da'
+      // il foglio di stile (testo piu' poco, mai sotto 20 px); il minimo di WSJT-X (1,5-1,75 volte il carattere) rendeva
+      // Abilita TX e Monitor 28 px e Ferma TX 24 nella stessa riga di pulsanti da 20. Si rilegge il minimo del foglio.
+      if (g_nbmThemeButtons)
+        {
+          button->style ()->unpolish (button);
+          button->style ()->polish (button);
+          return;
+        }
       button->setMinimumHeight (preferredHeight);
     };
   for (auto * button : {ui->logQSOButton, ui->stopButton, ui->EraseButton,

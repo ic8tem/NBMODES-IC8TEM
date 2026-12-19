@@ -116,11 +116,13 @@ namespace nbm
       setObjectName (QStringLiteral ("nbmListenBlock"));
       auto * lines = new QVBoxLayout {this};
       lines->setContentsMargins (0, 0, 0, 0);
-      lines->setSpacing (4);
-      for (auto * l : {top_, bottom_}) {l->setSpacing (4); lines->addLayout (l);}
+      lines->setSpacing (3);
+      for (auto * l : {top_, bottom_}) {l->setSpacing (3); lines->addLayout (l);}
       // spento: l'aspetto del tema; acceso: verde come «Filtri»; grigio: in questo modo non fa niente
+      // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni»): niente margine verticale e minimo 15 px
+      // (Qt aggiunge 3 px ai QToolButton dopo il minimo): 20 px con MS Shell Dlg (erano 30-33); 3 px fra i pulsanti
       setStyleSheet (QStringLiteral (
-          "QToolButton {padding: 3px 6px;}"
+          "QToolButton {padding: 0px 6px; min-height: 15px;}"
           // la freccia sta nel testo (come nel bozzetto): quella di Qt finiva sopra il nome della profondita'
           "QToolButton#nbmListenDepth::menu-indicator {image: none; width: 0px;}"
           "QToolButton[nbmState=\"on\"] {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443; border-radius: 4px; font-weight: 700;}"

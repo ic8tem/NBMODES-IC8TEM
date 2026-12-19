@@ -40,6 +40,7 @@
 #include "NbmMsMacrosDialog.hpp"   // IC8TEM-Claude 11/12, voce 148: macro MS come MSHV
 #include "NbmIc7300CheckupDialog.hpp"   // IC8TEM-Claude 10/12, voce 102: collaudo guidato IC-7300
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
+#include "NbmButtonAudit.hpp"   // IC8TEM-Claude 19/12, voce 530: misura dei pulsanti nelle foto (NBM_GRAB_BUTTONS)
 #include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
 #include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
 #include "NbmMaCardShow.hpp"  // IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore
@@ -492,6 +493,10 @@ namespace
     auto css = nbmHuntButtonCssBase (on, theme);
     if (nbm::isSmallScreen ())
       css.replace (QStringLiteral ("padding: 6px 14px;"), QStringLiteral ("padding: 0px 8px; font-size: 8pt;"));
+    // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere i bottoni in tutte le gui»): alto quanto il testo piu' 2 px come
+    // gli altri pulsanti (con 6+6 px era 30 px accanto a W&P da 22)
+    else
+      css.replace (QStringLiteral ("padding: 6px 14px;"), QStringLiteral ("padding: 1px 10px; min-height: 16px;"));
     return css;
   }
 
@@ -6668,6 +6673,15 @@ void MainWindow::nbmApplyTooltips ()
               }
             LOG_INFO ("Prova NBM_GRAB: finestra " << width () << "x" << height () << " salvata in " << file
                       << (ok ? "" : " (errore)"));
+            // IC8TEM-Claude (19/12, voce 530, IT9SVJ): NBM_GRAB_BUTTONS=1 scrive accanto alla foto <foto>.pulsanti.txt
+            // (altezza dei pulsanti contro il carattere, spazi, testi troncati, pulsanti tagliati dal bordo)
+            if (qEnvironmentVariableIsSet ("NBM_GRAB_BUTTONS"))
+              {
+                auto const lines = nbm::buttons::report (this);
+                QFile out {file + QStringLiteral (".pulsanti.txt")};
+                if (out.open (QIODevice::WriteOnly | QIODevice::Text)) out.write (lines.join (QLatin1Char ('\n')).toUtf8 () + '\n');
+                LOG_INFO ("Prova NBM_GRAB: " << lines.value (1) << "; " << lines.value (2) << "; " << lines.value (3));
+              }
             // IC8TEM-Claude (11/12, voce 179 ex 135): misura del riquadro rosso nella foto (altezza vera contro
             // quella del testo alla sua larghezza, e una riga di testo) per dire senza guardare se e' troppo alto
             if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->isVisible ())

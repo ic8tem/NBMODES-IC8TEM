@@ -658,6 +658,23 @@ set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (19/12, voce 530, IT9SVJ): pulsanti e campi della finestra principale alti quanto il testo piu' poco
+# (non un minimo fisso), mai sotto 20 px, anche a scala 125% e 150%
+add_executable (test_nbm_button_height test_nbm_button_height.cpp)
+target_include_directories (test_nbm_button_height PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_button_height PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
+target_link_libraries (test_nbm_button_height wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_button_height PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_button_height COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_125 COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_150 COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_dpi120 COMMAND test_nbm_button_height)
+set_tests_properties (test_nbm_button_height PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+set_tests_properties (test_nbm_button_height_125 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.25" TIMEOUT 60)
+set_tests_properties (test_nbm_button_height_150 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.5" TIMEOUT 60)
+# Windows a 125% con Qt 5.15 (fattore arrotondato a 1): caratteri piu' grandi in px, valori del foglio di stile invariati
+set_tests_properties (test_nbm_button_height_dpi120 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_FONT_DPI=120" TIMEOUT 60)
+
 # IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta G19 a 750/960/1366 px, italiano e tedesco
 add_executable (test_nbm_compact_bar_fit test_nbm_compact_bar_fit.cpp)
 target_link_libraries (test_nbm_compact_bar_fit Qt5::Widgets Qt5::Test)
