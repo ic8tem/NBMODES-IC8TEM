@@ -43,6 +43,7 @@
 #include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
 #include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
 #include "NbmMaCardShow.hpp"  // IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore
+#include "NbmListenBlock.hpp"   // IC8TEM-Claude (19/12, voce 536, IK0NHT): blocco di ascolto a capo nella colonna Stato
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
@@ -799,6 +800,10 @@ struct MainWindow::NbmMockup
   QPointer<QWidget> sideExtra;             // contenitore sotto i volumi (dentro volW, nascosto fuori dalla vista normale)
   QHBoxLayout * sideRowA {nullptr};        // W&P, Caccia W&P+, ⚙
   QHBoxLayout * sideRowB {nullptr};        // Locatori e DXCC, Watchdog TX
+  QHBoxLayout * sideRowC {nullptr};        // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX a capo nella colonna Stato stretta
+  bool sideWdWrapped {false};
+  std::function<bool (bool)> wrapSideWd;   // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX a capo (true) o accanto a Locatori
+  std::function<int ()> sideWdNeed;        // ... larghezza della riga Locatori + Watchdog TX senza andare a capo
   bool sideOn {false};
   QPointer<QWidget> wdLabel;               // «Watchdog TX» della riga 3
   QPointer<QWidget> asideGrid;             // «Locatori e DXCC…» della colonna Decodifica
@@ -1381,6 +1386,7 @@ namespace
         });
     }
     std::function<void (int user, int applied)> onUser;   // l'operatore ha scelto (0 = automatica)
+    std::function<int ()> autoPref;   // IC8TEM-Claude (19/12, voce 536, IK0NHT): larghezza a cui le schede non vanno a capo (0 = non nota)
     QString handleTip;
     int userWidth () const {return user_;}
     int appliedWidth () const {return last_;}
@@ -1399,7 +1405,22 @@ namespace
       int const lo = asideMin ();
       int const hi = asideMax ();
       int const leftMin = std::max (left->minimumWidth (), left->minimumSizeHint ().width ());
-      int const autoW = std::max (lo, std::min (std::min (std::max (total / 4, autoMin_), autoMax_), hi));
+      // IC8TEM-Claude (19/12, voce 536, IK0NHT: «i separatori non devono essere spostati dal programma ma solo dagli utenti»): le
+      // schede della colonna vanno a capo (Opzioni ascolto, Volumi e TX), il minimo del contenuto non spinge piu' la
+      // maniglia. La larghezza automatica e' un valore di partenza: un quarto del corpo, o quanto serve alle schede per
+      // non andare a capo (autoPref), fra 310 e 400 px di contenuto. Si sceglie all'avvio (6 s per far arrivare tutte le
+      // schede) e poi solo quando cambia la larghezza della finestra: una scritta che si allunga («Altro (1)»), un cambio
+      // di modo o di pagina non la muovono piu'. La larghezza scelta trascinando resta quella dell'operatore
+      // revisione: i 6 s contano da quando la finestra e' visibile (su un PC lento la costruzione puo' durarne di piu')
+      bool const settling = !isVisible () || !settle_.isValid () || settle_.elapsed () < 6000;
+      if (isVisible () && !settle_.isValid ()) settle_.start ();
+      if (autoW_ <= 0 || total != autoTotal_ || settling)
+        {
+          int const pref = autoPref ? autoPref () : 0;
+          autoW_ = std::min (std::max ({total / 4, pref, autoMin_}), autoMax_);
+          autoTotal_ = total;
+        }
+      int const autoW = std::max (lo, std::min (autoW_, hi));
       // IC8TEM-Claude (5/12, colonna destra, dopo la revisione): la larghezza scelta non toglie alla parte
       // principale lo spazio che le serve per stare anche in ALTEZZA (leftNeed_, da nbmFitMainArrangement):
       // prima, allargando la colonna al massimo a 1366x728 o 1511x965, la parte principale scendeva alla
@@ -1432,6 +1453,7 @@ namespace
     {
       auto * h = new NbmBodyHandle {orientation (), this, [this] {
           user_ = 0;
+          autoW_ = 0;   // revisione: di nuovo automatica = si ricalcola (finestra e schede di adesso)
           apply ();
           if (onUser) onUser (0, last_);
         }};
@@ -1445,6 +1467,9 @@ namespace
     int autoMax_ {400};
     int leftNeed_ {0};
     int cap_ {0};
+    int autoW_ {0};          // IC8TEM-Claude (19/12, voce 536, IK0NHT): larghezza automatica scelta per questa larghezza del corpo
+    int autoTotal_ {-1};
+    QElapsedTimer settle_;   // dalla prima misura: per 6 s la larghezza automatica segue l'arrivo delle schede
   };
 
   // IC8TEM-Claude (9/12, voce 100, IC8TEM: «queste informazioni mi metti opzionale da menu a tendina che io possa
@@ -3037,9 +3062,68 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       mk.sideRowB->setSpacing (6);
       exV->addLayout (mk.sideRowA);
       exV->addLayout (mk.sideRowB);
+      mk.sideRowC = new QHBoxLayout;   // IC8TEM-Claude (19/12, voce 536, IK0NHT): vuota finche' Watchdog TX non va a capo
+      mk.sideRowC->setSpacing (6);
+      exV->addLayout (mk.sideRowC);
       ex->hide ();
       volV->addWidget (ex);
       mk.sideExtra = ex;
+      // IC8TEM-Claude (19/12, voce 536, IK0NHT: «i separatori non devono essere spostati dal programma»): nella scheda «Volumi e TX»
+      // della colonna Stato la riga Locatori e DXCC + Watchdog TX (~340 px) era la piu' larga della colonna e la teneva
+      // larga. Se la colonna e' piu' stretta, Watchdog TX (scritta e casella) va a capo su una riga propria, e torna
+      // accanto a Locatori quando c'e' posto o quando i volumi lasciano la colonna (nbmPlaceSideExtra)
+      mk.sideWdNeed = [this] {
+          if (!m_nbmMock) return 0;
+          auto& m = *m_nbmMock;
+          auto sh = [] (QWidget * w) {return w && !w->isHidden () ? w->sizeHint ().width () : 0;};
+          int const wd = sh (m.wdLabel) + 6 + sh (m_nbmWatchdogSpin);
+          return sh (m.asideGrid) + 12 + 6 + wd;   // Locatori, 12 px, Watchdog TX, casella (spaziatura 6)
+        };
+      mk.wrapSideWd = [this] (bool wrap) {
+          if (!m_nbmMock) return false;
+          auto& m = *m_nbmMock;
+          QWidget * const wdl = m.wdLabel;
+          QWidget * const wd = m_nbmWatchdogSpin;
+          if (!m.sideRowB || !m.sideRowC || !wdl || !wd) return false;
+          // revisione: lo stato si legge da dove stanno davvero (la MSHV li presta alla riga «TX:» del display e li rimette
+          // nella riga di Locatori): un indicatore a parte restava «a capo» a torto
+          bool const inC = m.sideRowC->indexOf (wdl) >= 0 && m.sideRowC->indexOf (wd) >= 0;
+          bool const inB = m.sideRowB->indexOf (wdl) >= 0 && m.sideRowB->indexOf (wd) >= 0;
+          if (!inC)
+            for (int i = m.sideRowC->count () - 1; i >= 0; --i)   // riempitivo rimasto da un «a capo» di prima
+              if (!m.sideRowC->itemAt (i)->widget ()) delete m.sideRowC->takeAt (i);
+          m.sideWdWrapped = inC;
+          if (wrap == inC || (!inB && !inC)) return false;   // gia' cosi', o altrove (riga 3, accanto a Vol TX): non si tocca
+          auto * from = wrap ? m.sideRowB : m.sideRowC;
+          bool const hl = wdl->isHidden (), hs = wd->isHidden ();
+          int const at = from->indexOf (wdl);
+          from->removeWidget (wdl);
+          from->removeWidget (wd);
+          if (wrap)
+            {
+              // lo spazio di 12 px prima della scritta resta nella riga di Locatori: si toglie
+              if (at > 0)
+                if (auto * it = from->itemAt (at - 1); it && it->spacerItem () && it->spacerItem ()->sizeHint ().width () == 12)
+                  delete from->takeAt (at - 1);
+              m.sideRowC->addWidget (wdl);
+              m.sideRowC->addWidget (wd);
+              m.sideRowC->addStretch (1);
+            }
+          else
+            {
+              while (auto * it = m.sideRowC->takeAt (0)) delete it;   // il riempitivo
+              int const end = nbm::card::beforeTrailingStretch (m.sideRowB);
+              m.sideRowB->insertSpacing (end, 12);
+              m.sideRowB->insertWidget (end + 1, wdl);
+              m.sideRowB->insertWidget (end + 2, wd);
+            }
+          wdl->setVisible (!hl);
+          wd->setVisible (!hs);
+          m.sideWdWrapped = wrap;
+          m.sideRowB->invalidate ();
+          m.sideRowC->invalidate ();
+          return true;   // chi misura subito dopo deve rimisurare dal basso (nbmMeasureMinWidth)
+        };
     }
     // IC8TEM-Claude (13/12, IC8TEM: «memorizza che non ci siamo», vista normale a 1803x925): nella scheda stretta
     // (compattazione 4) con frequenza e DX affiancati la riga di Tx1-Tx6 e' gia' larga ~670 px: li' sotto i quattro volumi
@@ -4368,6 +4452,31 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     bodySplit->addWidget (asideScroll);
     bodySplit->setStretchFactor (1, 0);
     bodySplit->setAutoRange (310 + asideScroll->barWidth (), 400 + asideScroll->barWidth ());
+    // IC8TEM-Claude (19/12, voce 536, IK0NHT): valore di partenza della larghezza automatica: quanto serve perche' le schede non vadano
+    // a capo (Opzioni ascolto su due righe, Locatori e DXCC accanto a Watchdog TX), come la larghezza di prima. Lo legge
+    // solo NbmBodySplitter::apply all'avvio e quando cambia la larghezza della finestra
+    bodySplit->autoPref = [this, asideScroll] {
+        if (!m_nbmMock || !m_nbmMock->aside) return 0;
+        auto& m = *m_nbmMock;
+        QWidget * const a = m.aside;
+        // revisione: solo a colonna gia' disposta (schede piu' strette della colonna per i loro margini): prima della
+        // prima disposizione tutto e' largo uguale e i margini delle schede non si conterebbero (0 = non ancora nota)
+        if (!a->isVisible () || a->width () <= 0) return 0;
+        int w = a->minimumSizeHint ().width ();
+        for (auto * b : a->findChildren<nbm::listen::Block *> ())
+          if (b->isVisibleTo (a))
+            {
+              if (b->width () <= 0 || b->width () >= a->width ()) return 0;
+              w = std::max (w, b->unwrappedWidth () + a->width () - b->width ());
+            }
+        if (m.sideExtra && m.sideWdNeed && m.volsCardSlot && m.volW && m.volsCardSlot->indexOf (m.volW) >= 0
+            && m.sideExtra->isVisibleTo (a))
+          {
+            if (m.sideExtra->width () <= 0 || m.sideExtra->width () >= a->width ()) return 0;
+            w = std::max (w, m.sideWdNeed () + a->width () - m.sideExtra->width ());
+          }
+        return w + asideScroll->barWidth ();
+      };
     bodySplit->setUserWidth (m_settings->value ("NBM/Layout/AsideWidth", 0).toInt ());
     if (bodySplit->userWidth () > 0)
       LOG_INFO ("Disposizione finestra: colonna Stato/Code/Decodifica scelta dall'operatore, " << bodySplit->userWidth () << " px");
@@ -6238,6 +6347,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                     << bs->asideMin () << ", massimo " << bs->capNow () << "; per entrare in altezza la parte principale chiede " << bs->leftNeed () << " px; contenuto min "
                     << (m_nbmMock->aside ? m_nbmMock->aside->minimumSizeHint ().width () : 0) << "), parte principale "
                     << bs->sizes ().value (0) << " px");
+        // IC8TEM-Claude (19/12, voce 536, IK0NHT): la colonna Stato va a capo invece di allargarsi: righe del blocco di ascolto, Watchdog
+        // TX a capo e controlli tagliati della colonna (deve restare «nessuno»)
+        if (m_nbmMock->aside && m_nbmMock->asideScroll && m_nbmMock->asideScroll->isVisible ())
+          {
+            QStringList lines;
+            for (auto * b : m_nbmMock->aside->findChildren<nbm::listen::Block *> ())
+              if (b->isVisibleTo (m_nbmMock->aside)) lines << QString::number (b->lines ());
+            auto const cut = nbm::card::clipped (m_nbmMock->aside);
+            LOG_INFO ("LAYOUTDBG colonna Stato larga " << m_nbmMock->aside->width () << " px: Opzioni ascolto su "
+                      << (lines.isEmpty () ? QStringLiteral ("-") : lines.join ('/')) << " righe, Watchdog TX "
+                      << (m_nbmMock->sideWdWrapped ? "a capo" : "accanto a Locatori") << ", tagliati: "
+                      << (cut.isEmpty () ? QStringLiteral ("nessuno") : cut.join (' ')));
+          }
         // IC8TEM-Claude (5/12, scelta disposizione): voci del menu e minimo vero del pannello Attivita' di banda
         if (auto * band = ui->decodes_splitter->widget (0))
           LOG_INFO ("LAYOUTDBG menu disposizione: «" << (m_nbmMock->arrBandAct ? m_nbmMock->arrBandAct->text () : QString {})
@@ -11735,6 +11857,7 @@ void MainWindow::nbmFitMainArrangement ()
         && !mk.asideScroll->isHidden () && mk.aside && mk.asideLayout && mk.volsCard && mk.volsCardSlot && mk.volW
         && mk.asideScroll->viewport ()->height () > 100;   // colonna gia' alla sua misura
     bool want = false;
+    bool wdWrap = false;      // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX a capo nella scheda «Volumi e TX»
     bool wantHeard = false;   // voce 523 (finestra massimizzata): «Chi mi riceve» nell'altezza che resta
     int spread = 0;           // voce 523: px in piu' per ogni spaziatura fra le schede quando «Chi mi riceve» non ci sta
     if (eligible)
@@ -11757,8 +11880,20 @@ void MainWindow::nbmFitMainArrangement ()
         // l'altezza non dipende dalla larghezza (nessuna scritta va a capo), ma dal cursore Potenza: compare solo quando
         // la radio via CAT dice di offrirla, e allunga la scheda di una riga (revisione: va rimisurata)
         auto const * rfp = mk.volW->findChild<QWidget *> (QStringLiteral ("nbmRfPower"));
-        QString const k = font ().toString () + (rfp && !rfp->isHidden () ? QStringLiteral ("|potenza") : QString {});
+        // revisione: la scheda non deve allargare la colonna (W&P, Caccia e ⚙ o Locatori e Watchdog in fila): si
+        // confronta con la parte visibile della colonna, non con la colonna stessa (che con i volumi dentro si e' gia' adattata)
+        int const roomW = mk.asideScroll->viewport ()->width () - al->contentsMargins ().left () - al->contentsMargins ().right ();
+        // IC8TEM-Claude (19/12, voce 536, IK0NHT): se la riga Locatori e DXCC + Watchdog TX non ci sta, Watchdog TX va a capo (prima
+        // la riga teneva la colonna larga ~366 px); si decide prima di misurare la scheda, che cosi' si misura com'e'
+        int cardSides = 0;
+        if (auto const * cl = mk.volsCard->layout ())
+          cardSides = cl->contentsMargins ().left () + cl->contentsMargins ().right ();
+        if (auto const * cf = qobject_cast<QFrame *> (mk.volsCard.data ())) cardSides += 2 * cf->frameWidth ();
+        wdWrap = mk.sideWdNeed && cardSides + mk.sideWdNeed () > roomW;
+        QString const k = font ().toString () + (rfp && !rfp->isHidden () ? QStringLiteral ("|potenza") : QString {})
+            + (wdWrap ? QStringLiteral ("|watchdog-a-capo") : QString {});
         bool const inside = mk.volsCardSlot->indexOf (mk.volW) >= 0;
+        bool const wdMoved = inside && mk.wrapSideWd && mk.wrapSideWd (wdWrap);   // revisione: spostata ora, si rimisura dal basso
         auto cardH = [&mk, aw] (bool trial) {
             // revisione: subito dopo lo spostamento di prova i layout annidati (etichetta e valore in riga, spaziature
             // azzerate) tengono le misure vecchie: si invalidano dal basso verso l'alto. A volumi gia' dentro sono giuste
@@ -11766,13 +11901,14 @@ void MainWindow::nbmFitMainArrangement ()
             mk.volsCard->layout ()->activate ();
             return mk.volsCard->hasHeightForWidth () ? mk.volsCard->heightForWidth (aw) : mk.volsCard->sizeHint ().height ();
           };
-        if (inside) {mk.volsAsideH = cardH (false); mk.volsAsideKey = k;}
+        if (inside) {mk.volsAsideH = cardH (wdMoved); mk.volsAsideKey = k;}
         else if (mk.volsAsideKey != k)
           {
             left->setUpdatesEnabled (false);
             mk.aside->setUpdatesEnabled (false);
             QScopedValueRollback<bool> trial {mk.volsAside, true};
             nbmSetCardCompact (mk.compact);
+            if (mk.wrapSideWd && mk.volsCardSlot->indexOf (mk.volW) >= 0) mk.wrapSideWd (wdWrap);   // si rimette con i volumi (nbmSetCardCompact)
             mk.volsAsideH = mk.volsCardSlot->indexOf (mk.volW) >= 0 ? cardH (true) : 0;
             mk.volsAsideKey = k;
             mk.volsAside = false;
@@ -11780,9 +11916,6 @@ void MainWindow::nbmFitMainArrangement ()
             mk.aside->setUpdatesEnabled (true);
             left->setUpdatesEnabled (true);
           }
-        // revisione: la scheda non deve allargare la colonna (W&P, Caccia e ⚙ o Locatori e Watchdog in fila): si
-        // confronta con la parte visibile della colonna, non con la colonna stessa (che con i volumi dentro si e' gia' adattata)
-        int const roomW = mk.asideScroll->viewport ()->width () - al->contentsMargins ().left () - al->contentsMargins ().right ();
         want = nbm::card::volumesInAside (mk.volsAsideW <= roomW, mk.volsAside && inside, freeH, mk.volsAsideH);
         if (want != mk.volsAside)
           LOG_INFO ("Vista normale: volumi, W&P, Caccia e Watchdog " << (want ? "nella scheda «Volumi e TX» della colonna Stato"
@@ -11855,6 +11988,9 @@ void MainWindow::nbmFitMainArrangement ()
         nbmSetCardCompact (mk.compact);
         left->setUpdatesEnabled (true);
       }
+    // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX a capo solo con i volumi nella colonna e la riga troppo larga per lei
+    if (mk.wrapSideWd && mk.volsCardSlot && mk.volW)
+      mk.wrapSideWd (want && wdWrap && mk.volsCardSlot->indexOf (mk.volW) >= 0);
   }
   if (qso->isHidden ())
     {
@@ -12635,8 +12771,14 @@ void MainWindow::nbmFitMainArrangement ()
         {
           int const tot = s[0] + s[1];
           int const rightMin = std::max (rc->minimumSizeHint ().width (), rc->minimumWidth ());
-          int const target = std::max (bandNarrowMin, std::min (bandMin, tot - rightMin));
-          if (s[0] < target)
+          // IC8TEM-Claude (19/12, voce 536, IK0NHT: «i separatori non devono essere spostati dal programma ma solo dagli utenti»): nella
+          // vista normale la larghezza trascinata dall'operatore (NBM/Layout/BandUserShare) vale anche col pannello stretto,
+          // in tutte e due le direzioni; solo i minimi (banda stretta e Frequenza RX con la scheda) la limitano
+          int const user = mk.mshvView || !mk.cardNarrowOk () ? 0
+              : tot * qBound (0, m_settings->value ("NBM/Layout/BandUserShare", 0).toInt (), 1000) / 1000;
+          int const target = user > 0 ? std::max (bandNarrowMin, std::min (user, tot - rightMin))
+                                      : std::max (bandNarrowMin, std::min (bandMin, tot - rightMin));
+          if (s[0] < target || (user > 0 && std::abs (s[0] - target) > 4 && target < tot))
             {
               s[1] = tot - target;
               s[0] = target;
@@ -12674,7 +12816,7 @@ void MainWindow::nbmFitMainArrangement ()
     {
       sp->setProperty ("nbmBandUser", true);
       connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {
-          if (!m_nbmMock || !m_nbmMock->qsoRight || m_nbmMock->mshvView || !m_nbmMock->cardNarrowOk () || m_nbmMock->bandNarrow) return;
+          if (!m_nbmMock || !m_nbmMock->qsoRight || m_nbmMock->mshvView || !m_nbmMock->cardNarrowOk ()) return;   // IC8TEM-Claude (19/12, voce 536, IK0NHT): anche col pannello stretto
           // revisione: in millesimi del divisore, non in pixel (300 px scelti su una finestra piccola restavano 300 px
           // anche a tutto schermo, coi messaggi tagliati). Si azzera scegliendo la disposizione dal menu
           auto const s = ui->decodes_splitter->sizes ();
@@ -12865,6 +13007,7 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
     }
   else
     {
+      if (mk.wrapSideWd) mk.wrapSideWd (false);   // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX di nuovo accanto a Locatori, poi alla riga 3
       // riempitivi delle righe sotto i volumi
       for (auto * r : {mk.sideRowA, mk.sideRowB})
         for (int i = r->count () - 1; i >= 0; --i)
@@ -13121,6 +13264,7 @@ void MainWindow::nbmSetCardCompact (int level)
   }
   mk.compact = level;
   nbmPlaceSideExtra (mk, want == 2 || want == 3 || want == 4);   // voce 111; voce 320: restano sotto i volumi anche sotto Tx1-Tx6; voce 523: e nella colonna
+  if (want != 4 && mk.wrapSideWd) mk.wrapSideWd (false);   // IC8TEM-Claude (19/12, voce 536, IK0NHT): fuori dalla colonna Watchdog TX non va a capo
   if (want == 3 && mk.placeVolRows) mk.placeVolRows ();   // 13/12: i comandi appena arrivati sotto i volumi (scheda stretta)
   mk.qsoCard->updateGeometry ();
 }
@@ -15553,7 +15697,14 @@ void MainWindow::nbmListenFillSlots ()
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
-  if (mk.listenCardSlot) mk.listenCardSlot->addWidget (nbmListenNewBlock (nullptr, true));
+  // IC8TEM-Claude (19/12, voce 536, IK0NHT: «le opzioni di ascolto si possono anche allungare verso il basso senza spostare il
+  // separatore verso sinistra»): nella colonna Stato il blocco va a capo e cresce in altezza invece di allargare la colonna
+  if (mk.listenCardSlot)
+    if (auto * lb = nbmListenNewBlock (nullptr, true))
+      {
+        if (auto * b = qobject_cast<nbm::listen::Block *> (lb)) b->setWrap (true);
+        mk.listenCardSlot->addWidget (lb);
+      }
   if (mk.listenRow) mk.listenRow->layout ()->addWidget (nbmListenNewBlock (mk.listenRow, true));
   // partendo nella vista compatta o JTDX la disposizione e' stata costruita prima del blocco: si aggiunge ora
   if (mk.g19)
