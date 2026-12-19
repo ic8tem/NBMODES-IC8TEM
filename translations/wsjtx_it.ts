@@ -2957,6 +2957,38 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Chiede al programma SDR l&apos;audio TCI a 12000 Hz invece di 48000 Hz: quattro volte meno dati e niente filtro di sottocampionamento, utile sui PC lenti. Se il programma SDR non lo accetta, NBMODES continua a 48000 Hz. Vale dal prossimo avvio dell&apos;audio TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Server TCI per gli altri programmi</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect to ws://127.0.0.1 on this port: they receive the RX audio and the CAT state (frequency, mode, split, TX) and can set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools.</source>
+        <translation>I programmi che parlano TCI (log, pannelli, skimmer) si collegano a ws://127.0.0.1 su questa porta: ricevono l&apos;audio RX e lo stato CAT (frequenza, modo, split, TX) e possono impostare la frequenza. Trasmissione e modo restano di NBMODES. Il server si accende da Strumenti.</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Di serie 41001. Non la porta del server TCI della radio (ExpertSDR 40001, Thetis 50001) né quella del server rigctld.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>La porta %1 non è fra %2 e %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>La porta %1 è quella del server TCI della radio: scegline un&apos;altra (di serie 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>La porta %1 è già usata dal server rigctld di NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>La porta %1 è già usata da un altro programma su questo computer.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Porta:</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17102,8 +17134,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3816"/>
-        <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency. Transmission stays with NBMODES.</source>
-        <translation>I programmi che parlano solo TCI si collegano qui: leggono e impostano la frequenza di NBMODES. La trasmissione resta di NBMODES.</translation>
+        <source>Programs that only speak TCI connect here: they read and set NBMODES&apos; frequency, read the mode and receive the RX audio. Transmission stays with NBMODES. Port: Settings › Reporting.</source>
+        <translation>I programmi che parlano solo TCI si collegano qui: leggono e impostano la frequenza di NBMODES, leggono il modo e ricevono l&apos;audio RX. La trasmissione resta di NBMODES. Porta: Impostazioni › Segnalazione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3826"/>

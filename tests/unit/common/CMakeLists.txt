@@ -606,6 +606,16 @@ target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 target_link_libraries (test_nbm_colors wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Boost::log_setup)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)
 
+# IC8TEM-Claude (19/12, voce 525): server TCI per gli altri programmi: porta, audio RX, comandi CAT (WebSocket locale)
+add_executable (test_nbm_tci_relay
+  test_nbm_tci_relay.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_include_directories (test_nbm_tci_relay PRIVATE ${CMAKE_SOURCE_DIR}/lib)
+target_link_libraries (test_nbm_tci_relay wsjt_qt wsjt_cxx Qt5::Test Qt5::WebSockets Qt5::Network Boost::log_setup)
+add_test (NAME test_nbm_tci_relay COMMAND test_nbm_tci_relay)
+
 # IC8TEM-Claude (9/12, voce 19): prefiltro di aircraft::windows(), stesse finestre del calcolo completo (dati finti)
 add_executable (test_nbm_aircraft_prefilter
   test_nbm_aircraft_prefilter.cpp

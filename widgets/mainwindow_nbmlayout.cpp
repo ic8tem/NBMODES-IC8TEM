@@ -4577,6 +4577,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // R7: server TCI per i programmi che parlano solo TCI (Strumenti), spento di serie.
   // Porta di serie 41001: 40001 (ExpertSDR) e 50001 (Thetis) sono quelle dei server TCI delle radio
+  // IC8TEM-Claude (19/12, voce 525, IC8TEM: «il server tci per altre applicazioni deve avere la porta modificabile. e
+  // poi deve transitare sia audio sia comandi cat»): porta da Impostazioni › Segnalazione (NBM/TciServerPort, il
+  // server si riavvia al cambio), modo reale della radio, VFO di TX e split in lettura; l'audio ricevuto arriva ai
+  // programmi che chiedono audio_start (live_data_sink in mainwindow.cpp). TX e modo restano di NBMODES.
   {
     nbm::RigView view;
     view.frequency = [this] {return qint64 (m_operatingFrequency.rx ());};
@@ -4584,18 +4588,39 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (m_transmitting || m_tune) return false;
         return requestNominalFrequencyChange (Frequency (hz), FrequencyRequestOrigin::User);
       };
-    view.mode = [] {return QString {"PKTUSB"};};
+    view.mode = [this] {
+        switch (m_rigState.mode ())
+          {
+          case Transceiver::LSB: return QString {"LSB"};
+          case Transceiver::USB: return QString {"USB"};
+          case Transceiver::CW: case Transceiver::CW_R: return QString {"CW"};
+          case Transceiver::AM: return QString {"AM"};
+          case Transceiver::FM: return QString {"FM"};
+          case Transceiver::DIG_L: return QString {"PKTLSB"};
+          case Transceiver::DIG_FM: return QString {"PKTFM"};
+          default: return QString {"PKTUSB"};   // DIG_U, FSK e modo non letto: come prima
+          }
+      };
     view.ptt = [this] {return m_transmitting || m_tune;};
+    view.txFrequency = [this] {return m_rigState.split () ? qint64 (m_operatingFrequency.tx ()) : qint64 {0};};
+    view.split = [this] {return m_rigState.split ();};
     m_nbmTciServer = new nbm::TciServer {view, this};
-    auto const port = quint16 (m_settings->value ("NBM/TciServerPort", 41001).toUInt ());
+    auto const portNow = [this] {
+        return quint16 (qBound (nbm::tcirelay::kMinPort, m_settings->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt (),
+                                nbm::tcirelay::kMaxPort));
+      };
+    auto const sourceFor = [] (int p) {return QStringLiteral ("TCI 127.0.0.1:%1").arg (p);};   // IC8TEM-Claude (7/12, voce 30)
+    auto const port = portNow ();
     auto * act = new QAction {tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (port), this};
     act->setObjectName (QStringLiteral ("nbmActTci"));   // IC8TEM-Claude (5/12, menu ad albero)
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
-    act->setToolTip (tr ("Programs that only speak TCI connect here: they read and set NBMODES' frequency. "
-                         "Transmission stays with NBMODES."));
-    auto const source = QStringLiteral ("TCI 127.0.0.1:%1").arg (port);   // IC8TEM-Claude (7/12, voce 30)
-    connect (act, &QAction::toggled, this, [this, port, act, source] (bool on) {
+    act->setToolTip (tr ("Programs that only speak TCI connect here: they read and set NBMODES' frequency, read the mode and "
+                         "receive the RX audio. Transmission stays with NBMODES. Port: Settings › Reporting."));
+    auto const source = sourceFor (port);
+    connect (act, &QAction::toggled, this, [this, act, portNow, sourceFor] (bool on) {
+        auto const port = portNow ();
+        auto const source = sourceFor (port);
         m_settings->setValue ("NBM/TciServer", on);
         if (!on) {m_nbmTciServer->stop (); m_nbmNetIssues.remove (source); nbmRefreshMockup (); return;}
         if (!m_nbmTciServer->start (port))
@@ -4617,6 +4642,28 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             nbmNetProblem (source, tr ("Port %1 is already in use").arg (port));
           }
       }
+    // voce 525: porta cambiata in Impostazioni: nuova scritta e server riavviato sulla porta nuova (se acceso o
+    // acceso ma non partito: la scelta salvata e' quella che conta, come per «Riconnetti»)
+    connect (&m_config, &Configuration::nbm_tci_server_port_changed, this, [this, act, sourceFor] (int oldPort, int newPort) {
+        LOG_INFO ("TCI server: porta cambiata in Impostazioni da " << oldPort << " a " << newPort);
+        m_nbmNetIssues.remove (sourceFor (oldPort));
+        act->setText (tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (newPort));
+        if (m_settings->value ("NBM/TciServer", false).toBool ())
+          {
+            // revisione: start () diretto come all'avvio. Passando da toggled, una porta occupata spegneva anche la
+            // scelta salvata e «Riconnetti» non riprovava piu'
+            m_nbmTciServer->stop ();
+            bool const ok = m_nbmTciServer->start (quint16 (newPort));
+            {QSignalBlocker b {act}; act->setChecked (ok);}
+            if (ok) nbmNetOk (sourceFor (newPort));
+            else
+              {
+                nbmNetProblem (sourceFor (newPort), tr ("Port %1 is already in use").arg (newPort));
+                nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (newPort));
+              }
+          }
+        nbmRefreshMockup ();
+      });
   }
 
   // G4 popup 5, 10, 11: DX cluster

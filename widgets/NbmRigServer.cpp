@@ -2,6 +2,7 @@
 #include "NbmRigServer.hpp"
 
 #include <QHostAddress>
+#include <QPair>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTimer>
@@ -123,12 +124,16 @@ namespace nbm
     QString tciMode (QString const& rigMode)
     {
       auto const m = rigMode.toUpper ();
+      // IC8TEM-Claude (19/12, voce 525): modi letti dalla radio (prima il modo era sempre PKTUSB)
+      if (m == "PKTLSB" || m == "DIGL") return "digl";
       if (m.contains ("LSB")) return "lsb";
-      if (m == "CW") return "cw";
+      if (m == "CW" || m == "CWR") return "cw";
       if (m == "AM") return "am";
-      if (m == "FM") return "nfm";
-      return m.startsWith ("PKT") ? "digu" : "usb";
+      if (m == "FM" || m == "PKTFM") return "nfm";
+      return m.startsWith ("PKT") || m == "DIGU" ? "digu" : "usb";
     }
+
+    QString tf (bool on) {return on ? QStringLiteral ("true") : QStringLiteral ("false");}
   }
 
   TciServer::TciServer (RigView view, QObject * parent)
@@ -161,8 +166,11 @@ namespace nbm
   void TciServer::stop ()
   {
     timer_->stop ();
-    for (auto const& c : clients_) if (c) c->close ();
+    // voce 525: copia della lista, la chiusura puo' togliere il programma da clients_ mentre si scorre
+    auto const clients = clients_;
+    for (auto const& c : clients) if (c) c->close ();
     clients_.clear ();
+    state_.clear ();
     if (server_->isListening ())
       {
         server_->close ();
@@ -176,18 +184,28 @@ namespace nbm
   QStringList TciServer::greeting () const
   {
     auto const f = view_.frequency ? view_.frequency () : 0;
+    auto const txf = view_.txFrequency ? view_.txFrequency () : 0;
     auto const mode = tciMode (view_.mode ? view_.mode () : QString {});
     bool const tx = view_.ptt && view_.ptt ();
+    bool const split = view_.split && view_.split ();
     return {
       "protocol:ExpertSDR3,1.9;", "device:NBMODES-IC8TEM;", "receive_only:false;",
       "trx_count:1;", "channels_count:1;", "vfo_limits:10000,2000000000;", "if_limits:-48000,48000;",
       "modulations_list:am,lsb,usb,cw,nfm,digl,digu;",
       QString {"dds:0,%1;"}.arg (f), "if:0,0,0;", QString {"vfo:0,0,%1;"}.arg (f),
-      QString {"modulation:0,%1;"}.arg (mode), QString {"trx:0,%1;"}.arg (tx ? "true" : "false"),
+      QString {"vfo:0,1,%1;"}.arg (txf > 0 ? txf : f),                       // voce 525
+      QString {"modulation:0,%1;"}.arg (mode), QString {"trx:0,%1;"}.arg (tf (tx)),
+      QString {"split_enable:0,%1;"}.arg (tf (split)),                       // voce 525
+      "audio_samplerate:48000;",                                             // voce 525
       "rx_enable:0,true;", "ready;"};
   }
 
   QStringList TciServer::reply (QString const& command)
+  {
+    return reply (command, probe_);
+  }
+
+  QStringList TciServer::reply (QString const& command, Client & client)
   {
     auto const c = command.trimmed ();
     if (c.isEmpty ()) return {};
@@ -199,12 +217,13 @@ namespace nbm
     if (name == "vfo" || name == "dds")
       {
         int const valueAt = name == "vfo" ? 2 : 1;
+        auto const ch = name == "vfo" && args.size () > 1 ? args.at (1).trimmed () : QString {"0"};
         if (args.size () > valueAt)
           {
             bool ok {false};
             auto const hz = args.at (valueAt).trimmed ().toLongLong (&ok);
-            if (!ok || hz <= 0 || (name == "vfo" && args.at (1).trimmed () != "0")
-                || !view_.setFrequency || !view_.setFrequency (hz))
+            // voce 525: la frequenza di TX (VFO 1) la calcola NBMODES dalla frequenza audio di TX: non si cambia da fuori
+            if (!ok || hz <= 0 || ch != "0" || !view_.setFrequency || !view_.setFrequency (hz))
               {
                 LOG_INFO ("TCI server: frequenza rifiutata: " << c);
               }
@@ -217,22 +236,143 @@ namespace nbm
         auto const now = view_.frequency ? view_.frequency () : f;
         if (name == "vfo")
           {
-            auto const ch = args.size () > 1 ? args.at (1).trimmed () : QString {"0"};
+            if (ch == "1")   // voce 525: VFO di TX (uguale alla RX senza split)
+              {
+                auto const txf = view_.txFrequency ? view_.txFrequency () : 0;
+                return {QString {"vfo:0,1,%1;"}.arg (txf > 0 ? txf : now)};
+              }
             return {QString {"vfo:0,%1,%2;"}.arg (ch).arg (ch == "0" ? now : 0)};
           }
         return {QString {"dds:0,%1;"}.arg (now)};
       }
-    if (name == "modulation") return {QString {"modulation:0,%1;"}.arg (tciMode (view_.mode ? view_.mode () : QString {}))};
+    if (name == "modulation")
+      {
+        // voce 525 (revisione): il modo resta di NBMODES (Impostazioni › Radio › Modo), come trx: la risposta e' il
+        // modo reale della radio
+        if (args.size () > 1) LOG_INFO ("TCI server: modo chiesto da un altro programma, lasciato a NBMODES: " << c);
+        return {QString {"modulation:0,%1;"}.arg (tciMode (view_.mode ? view_.mode () : QString {}))};
+      }
     if (name == "trx")
       {
         // la trasmissione resta di NBMODES: una richiesta "trx:0,true" riceve lo stato reale
         if (args.size () > 1) LOG_INFO ("TCI server: richiesta di trasmissione ignorata: " << c);
-        return {QString {"trx:0,%1;"}.arg (view_.ptt && view_.ptt () ? "true" : "false")};
+        return {QString {"trx:0,%1;"}.arg (tf (view_.ptt && view_.ptt ()))};
+      }
+    if (name == "split_enable")
+      {
+        // voce 525: lo split lo gestisce NBMODES (Impostazioni › Radio): in sola lettura, come trx
+        if (args.size () > 1) LOG_INFO ("TCI server: split chiesto da un altro programma, lasciato a NBMODES: " << c);
+        return {QString {"split_enable:0,%1;"}.arg (tf (view_.split && view_.split ()))};
+      }
+    // voce 525: audio RX verso il programma che lo chiede, nel suo formato
+    if (name == "audio_samplerate")
+      {
+        if (!args.isEmpty ())
+          {
+            bool ok {false};
+            auto const r = args.last ().trimmed ().toUInt (&ok);
+            if (ok && tcirelay::validRate (r) && r != client.fmt.rate)
+              {
+                client.fmt.rate = r;
+                client.rs.setRate (r);
+                client.pending.clear ();
+              }
+          }
+        return {QString {"audio_samplerate:%1;"}.arg (client.fmt.rate)};
+      }
+    if (name == "audio_stream_sample_type")
+      {
+        quint32 t;
+        if (!args.isEmpty () && tcirelay::parseSampleType (args.last (), &t)) client.fmt.type = t;
+        return {QString {"audio_stream_sample_type:%1;"}.arg (tcirelay::sampleTypeName (client.fmt.type))};
+      }
+    if (name == "audio_stream_channels")
+      {
+        bool ok {false};
+        auto const n = args.isEmpty () ? 0u : args.last ().trimmed ().toUInt (&ok);
+        if (ok && (n == 1 || n == 2))
+          {
+            client.fmt.channels = n;
+            client.fmt.frames = tcirelay::clampFrames (client.fmt.frames, n);
+          }
+        return {QString {"audio_stream_channels:%1;"}.arg (client.fmt.channels)};
+      }
+    if (name == "audio_stream_samples")
+      {
+        bool ok {false};
+        auto const n = args.isEmpty () ? 0u : args.last ().trimmed ().toUInt (&ok);
+        if (ok && n > 0) client.fmt.frames = tcirelay::clampFrames (n, client.fmt.channels);
+        return {QString {"audio_stream_samples:%1;"}.arg (client.fmt.frames)};
+      }
+    if (name == "audio_start" || name == "audio_stop")
+      {
+        // un solo ricevitore (trx_count:1): si accetta 0 o niente
+        if (!args.isEmpty () && args.first ().trimmed () != "0" && !args.first ().trimmed ().isEmpty ()) return {};
+        bool const on = name == "audio_start";
+        if (on != client.audio)
+          LOG_INFO ("TCI server: audio RX " << (on ? "chiesto" : "fermato") << " da un altro programma ("
+                    << client.fmt.rate << " Hz, " << tcirelay::sampleTypeName (client.fmt.type).toStdString ()
+                    << ", " << client.fmt.channels << " canali)");
+        client.audio = on;
+        client.pending.clear ();
+        client.rs.reset ();
+        return {name + ":0;"};
       }
     if (name == "if") return {"if:0,0,0;"};
     if (name == "rx_enable") return {"rx_enable:0,true;"};
     if (name == "protocol" || name == "device" || name == "ready") return greeting ();
     return {};
+  }
+
+  bool TciServer::audioWanted () const
+  {
+    for (auto const& e : state_) if (e.second.audio) return true;
+    return false;
+  }
+
+  void TciServer::feedRxAudio (qint16 const * samples, int count)
+  {
+    if (!samples || count <= 0 || state_.empty ()) return;
+    // voce 525: prima si preparano i pacchetti, poi si mandano a socket ancora vivi (un invio puo' far arrivare la
+    // chiusura del programma e togliere la sua voce da state_)
+    QList<QPair<QPointer<QWebSocket>, QByteArray>> out;
+    for (auto & e : state_)
+      {
+        auto & c = e.second;
+        if (!c.audio) continue;
+        c.rs.feed (samples, count, c.pending);
+        std::size_t const fr = tcirelay::clampFrames (c.fmt.frames, c.fmt.channels);
+        std::size_t off = 0;
+        while (c.pending.size () - off >= fr)
+          {
+            out << qMakePair (QPointer<QWebSocket> {e.first}, tcirelay::rxAudioFrame (0, c.fmt, c.pending.data () + off, quint32 (fr)));
+            off += fr;
+          }
+        c.pending.erase (c.pending.begin (), c.pending.begin () + std::ptrdiff_t (off));
+      }
+    for (auto const& p : out)
+      {
+        if (!p.first || !p.first->isValid ()) continue;
+        auto it = state_.find (p.first.data ());
+        if (it == state_.end ()) continue;
+        auto const queued = p.first->bytesToWrite ();
+        bool const full = it->second.dropping ? queued > tcirelay::kResumeQueuedBytes : queued > tcirelay::kMaxQueuedBytes;
+        if (full != it->second.dropping)
+          {
+            it->second.dropping = full;
+            if (full) LOG_WARN ("TCI server: un programma collegato non legge l'audio (coda oltre "
+                                << tcirelay::kMaxQueuedBytes / 1024 << " kB): pacchetti saltati");
+            else LOG_INFO ("TCI server: il programma collegato legge di nuovo l'audio");
+          }
+        if (!full) p.first->sendBinaryMessage (p.second);
+      }
+  }
+
+  void TciServer::feedRxBlock (quint64 epoch, int start, qint16 const * samples, int count)
+  {
+    if (!samples || count <= 0) return;
+    int const skip = cursor_.freshFrom (epoch, start, count);
+    if (skip < count && audioWanted ()) feedRxAudio (samples + skip, count - skip);
   }
 
   void TciServer::onConnection ()
@@ -241,15 +381,21 @@ namespace nbm
       {
         LOG_INFO ("TCI server: collegato " << s->peerAddress ().toString () << ':' << s->peerPort ());
         clients_ << QPointer<QWebSocket> {s};
+        state_[s] = Client {};   // voce 525: formato di serie (48000 Hz, float32, 2 canali), audio spento
         if (!timer_->isActive ()) timer_->start ();   // voce 397 C10
         connect (s, &QWebSocket::textMessageReceived, this, [this, s] (QString const& msg) {
             for (auto const& part : msg.split (';', SkipEmptyParts))
-              for (auto const& r : reply (part)) s->sendTextMessage (r);
+              {
+                auto it = state_.find (s);
+                if (it == state_.end ()) return;   // voce 525: programma gia' scollegato
+                for (auto const& r : reply (part, it->second)) s->sendTextMessage (r);
+              }
           });
         connect (s, &QWebSocket::disconnected, this, [this, s] {
             LOG_INFO ("TCI server: scollegato");
             clients_.removeAll (QPointer<QWebSocket> {s});
             clients_.removeAll (QPointer<QWebSocket> {});   // voce 397 C10: anche i gia' distrutti
+            state_.erase (s);   // voce 525
             if (clients_.isEmpty ()) timer_->stop ();
             s->deleteLater ();
           });
@@ -271,9 +417,31 @@ namespace nbm
     if (tx != lastPtt_)
       {
         lastPtt_ = tx;
-        out << QString {"trx:0,%1;"}.arg (tx ? "true" : "false");
+        out << QString {"trx:0,%1;"}.arg (tf (tx));
       }
-    for (auto const& c : clients_)
+    // voce 525: anche modo, split e VFO di TX cambiati in NBMODES o sulla radio
+    auto const mode = tciMode (view_.mode ? view_.mode () : QString {});
+    if (mode != lastMode_)
+      {
+        if (!lastMode_.isEmpty ()) out << QString {"modulation:0,%1;"}.arg (mode);
+        lastMode_ = mode;
+      }
+    bool const split = view_.split && view_.split ();
+    if (split != lastSplit_)
+      {
+        lastSplit_ = split;
+        out << QString {"split_enable:0,%1;"}.arg (tf (split));
+      }
+    auto const txf = view_.txFrequency ? view_.txFrequency () : 0;
+    auto const txShown = txf > 0 ? txf : f;
+    if (txShown != lastTxFreq_)
+      {
+        lastTxFreq_ = txShown;
+        out << QString {"vfo:0,1,%1;"}.arg (txShown);
+      }
+    if (out.isEmpty ()) return;
+    auto const clients = clients_;
+    for (auto const& c : clients)
       if (c) for (auto const& r : out) c->sendTextMessage (r);
   }
 }

@@ -9,6 +9,10 @@
 #include <QPointer>
 #include <QString>
 #include <functional>
+#include <map>
+#include <vector>
+
+#include "NbmTciRelay.hpp"   // IC8TEM-Claude (19/12, voce 525)
 
 class QTcpServer;
 class QTcpSocket;
@@ -24,6 +28,10 @@ namespace nbm
     std::function<bool (qint64)> setFrequency; // false se non accettata
     std::function<QString ()> mode;            // es. "PKTUSB"
     std::function<bool ()> ptt;
+    // IC8TEM-Claude (19/12, voce 525): per il server TCI (vuote = come prima): frequenza di TX (0 = uguale alla RX) e
+    // split della radio
+    std::function<qint64 ()> txFrequency;
+    std::function<bool ()> split;
   };
 
   class RigctlServer final : public QObject
@@ -46,6 +54,11 @@ namespace nbm
   // R7: server TCI (protocollo ExpertSDR 1.9 su WebSocket) per i programmi che parlano solo TCI
   // (log, pannelli, mappe). Frequenza in lettura/scrittura e modo; lo stato di trasmissione e'
   // solo in lettura: un altro programma non puo' mettere NBMODES in trasmissione.
+  // IC8TEM-Claude (19/12, voce 525): porta scelta in Impostazioni; passano anche l'audio RX (audio_start, formato a
+  // scelta del programma) e piu' comandi CAT (modo reale della radio, VFO di TX, split). Frequenza in scrittura come
+  // prima; modo, split, trx e l'audio TX dei programmi collegati restano rifiutati: il PTT resta di NBMODES con le sue
+  // protezioni (voci 508/509) e il modo lo tiene NBMODES (revisione: un «modulation:0,usb» di un logger metteva il
+  // controllo del modo in «ceduto», con TX fermata e frequenze rifiutate; con Modo «Nessuno» FT8 usciva in CW o AM).
   class TciServer final : public QObject
   {
     Q_OBJECT
@@ -58,9 +71,29 @@ namespace nbm
     // un comando TCI (senza ';') -> risposte (ognuna terminata da ';'), vuota se non serve
     QStringList reply (QString const& command);
     QStringList greeting () const;
+    // voce 525: audio ricevuto da NBMODES (12000 Hz, 16 bit) per i programmi che hanno chiesto audio_start
+    void feedRxAudio (qint16 const * samples, int count);
+    // un blocco ReceiveAudio (periodo, primo campione, campioni): si manda solo la parte non ancora mandata
+    void feedRxBlock (quint64 epoch, int start, qint16 const * samples, int count);
+    bool audioWanted () const;
   private:
+    struct Client
+    {
+      bool audio {false};
+      tcirelay::AudioFormat fmt;
+      tcirelay::Resampler rs;
+      std::vector<float> pending;
+      bool dropping {false};   // coda d'invio piena: pacchetti saltati (scritto una volta nel registro)
+    };
+    QStringList reply (QString const& command, Client & client);
     void onConnection ();
     void poll ();
+    std::map<QWebSocket *, Client> state_;   // voce 525: formato e audio di ogni programma collegato
+    Client probe_;                           // per reply () senza programma (prove)
+    tcirelay::BlockCursor cursor_;
+    QString lastMode_;
+    bool lastSplit_ {false};
+    qint64 lastTxFreq_ {-1};
     RigView view_;
     QWebSocketServer * server_;
     QTimer * timer_;
