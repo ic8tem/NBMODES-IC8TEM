@@ -15568,9 +15568,9 @@ Kontrollera antennen</translation>
         <translation>ExtIO-DLL, endast 64-bitars (de flesta ExtIO för HDSDR är 32-bitars)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 direkt, I/Q-port [USB 2] (FTDI D3XX-drivrutin från Icom-paketet)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 direkt, I/Q-port [USB 2] (FTDI D3XX-drivrutin: FTD3XX.dll med samma antal bitar som programmet; dess fil eller mapp i Fil eller DLL, tomt = automatisk sökning)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -31740,9 +31740,39 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <translation>FTDI D3XX-drivrutinen hittades inte (FTD3XX.dll / libftd3xx): installera Icoms USB I/Q-paket</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll i %1 innehåller inte D3XX-funktionerna (gammal eller annan version): installera aktuell FTD3XX.dll från FTDI:s webbplats (sidan D3XX Drivers) i %2, eller ange dess sökväg i Fil eller DLL under SDR-mottagningskälla.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1-bitars) i %2 kunde inte läsas in: kopiera %1-bitars FTD3XX.dll från FTDI:s webbplats (sidan D3XX Drivers) till %3, eller ange dess sökväg i Fil eller DLL under SDR-mottagningskälla.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Hittade FTD3XX.dll (%1-bitars) i %2: denna NBMODES är %3-bitars och behöver %3-bitars FTD3XX.dll (FTDI:s webbplats, sidan D3XX Drivers). Kopiera den till %4, eller ange dess sökväg i Fil eller DLL under SDR-mottagningskälla.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX-drivrutinen hittades inte (FTD3XX.dll). 1) Installera FTDI D3XX-drivrutinen (Icoms USB I/Q-paket eller FTDI:s webbplats, sidan D3XX Drivers); 2) kopiera %1-bitars FTD3XX.dll till %2, eller ange dess sökväg i Fil eller DLL under SDR-mottagningskälla; 3) anslut IC-7610:s [USB 2]-port med en USB 3-kabel.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>ingen D3XX-enhet: är IC-7610 ansluten till porten [USB 2] med en USB 3-kabel?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Inte heller den FTD3XXWU.dll som följer med NBMODES (FTDI:s WinUSB-drivrutin) ser radion: med drivrutinen från Icom-paketet behövs FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>På Linux behöver en vanlig användare också udev-regeln för USB 0c26:0029 (filen 99-icom-ic7610-d3xx.rules, se manualen, «IC-7610 direkt»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>

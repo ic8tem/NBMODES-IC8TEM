@@ -1,0 +1,3 @@
+# NBMODES-IC8TEM (19/12, voce 537): permesso di leggere la porta [USB 2] I/Q dell'IC-7610 (FT601, USB 0c26:0029)
+# senza essere root. Copia in /etc/udev/rules.d/, poi: sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"

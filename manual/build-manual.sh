@@ -16,11 +16,16 @@ for L in $LANGS; do
     --metadata pagetitle="NBMODES" --template=template-qt.html -o manual_$L.html
   node qt-anchors.js manual_$L.html
   # HTML per la stampa (CSS completo) e PDF A4
+  # IC8TEM-Claude (19/12, voce 537): da Git Bash Chrome (programma Windows) non trova /tmp/... e non crea il PDF:
+  # file di stampa in ${TMPDIR:-/tmp} e, se c'e' cygpath, percorsi Windows a Chrome (pagina e PDF)
+  PRINT=${TMPDIR:-/tmp}/nbm_manual_print_$L.html
   pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
-    --css=print.css --embed-resources --standalone -o /tmp/nbm_manual_print_$L.html
+    --css=print.css --embed-resources --standalone -o "$PRINT"
+  PDF=$(pwd)/NBMODES-manuale-$L.pdf
+  if command -v cygpath >/dev/null 2>&1; then PRINT=$(cygpath -w "$PRINT"); PDF=$(cygpath -w "$PDF"); fi
   if [ -n "$CHROME" ]; then
     "$CHROME" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
-      --print-to-pdf=NBMODES-manuale-$L.pdf /tmp/nbm_manual_print_$L.html 2>/dev/null
+      --print-to-pdf="$PDF" "$PRINT" 2>/dev/null
   else
     echo "Chrome non trovato: PDF non creato per $L" >&2
   fi

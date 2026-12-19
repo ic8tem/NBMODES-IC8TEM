@@ -129,6 +129,40 @@ install (FILES
   RENAME LICENSE-QDarkStyleSheet.md
   )
 
+# IC8TEM-Claude (19/12, voce 537, IC8TEM: «incamera questi driver che faranno parte del tuo installatore», dopo l'avviso
+# sulle licenze FTDI e Silicon Labs, vedi contrib/drivers/LEGGIMI.md): driver di FTDI e di Icom per l'IC-7610.
+#  - Windows: FTD3XXWU.dll (D3XX WinUSB 1.4.0.6) della larghezza del programma accanto a nbmodes.exe; nella cartella
+#    drivers/ i pacchetti Icom (USB I/Q per l'IC-7610, porta seriale CP210x), che NBMODES non avvia da solo;
+#  - Linux: libftd3xx.so 1.1.8 in lib/ (la carica Audio/NbmSdrIcomD3xx.cpp) e la regola udev per l'IC-7610.
+# Si spengono con -DNBM_BUNDLE_VENDOR_DRIVERS=OFF.
+option (NBM_BUNDLE_VENDOR_DRIVERS "Installa i driver FTDI D3XX e i pacchetti Icom (contrib/drivers)" ON)
+if (NBM_BUNDLE_VENDOR_DRIVERS)
+  set (_nbm_drv "${CMAKE_CURRENT_SOURCE_DIR}/contrib/drivers")
+  if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+    set (_nbm_drv_bits 64)
+  else ()
+    set (_nbm_drv_bits 32)
+  endif ()
+  if (WIN32)
+    if (_nbm_drv_bits EQUAL 64)
+      install (FILES "${_nbm_drv}/ftdi-d3xx/windows-x64/FTD3XXWU.dll" DESTINATION ${CMAKE_INSTALL_BINDIR})
+    else ()
+      install (FILES "${_nbm_drv}/ftdi-d3xx/windows-x86/FTD3XXWU.dll" DESTINATION ${CMAKE_INSTALL_BINDIR})
+    endif ()
+    install (FILES "${_nbm_drv}/ftdi-d3xx/LICENCE-FTDI-D3XX.txt" "${_nbm_drv}/LEGGIMI.md" DESTINATION drivers)
+    install (DIRECTORY "${_nbm_drv}/icom-ic7610-usb-iq" "${_nbm_drv}/icom-cp210x" DESTINATION drivers)
+  elseif (NOT APPLE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64|i[3-6]86|x86)$")
+    if (_nbm_drv_bits EQUAL 64)
+      set (_nbm_ftd3xx_so "${_nbm_drv}/ftdi-d3xx/linux-x86_64/libftd3xx.so.1.1.8")
+    else ()
+      set (_nbm_ftd3xx_so "${_nbm_drv}/ftdi-d3xx/linux-x86_32/libftd3xx.so.1.1.8")
+    endif ()
+    install (FILES "${_nbm_ftd3xx_so}" DESTINATION lib RENAME libftd3xx.so)
+    install (FILES "${_nbm_drv}/ftdi-d3xx/LICENCE-FTDI-D3XX.txt" "${_nbm_drv}/ftdi-d3xx/99-icom-ic7610-d3xx.rules"
+      "${_nbm_drv}/LEGGIMI.md" DESTINATION ${CMAKE_INSTALL_DOCDIR}/drivers)
+  endif ()
+endif ()
+
 install (FILES
   ${WSJTX_DATA_FILES}
   DESTINATION ${WSJT_DATA_DESTINATION}
