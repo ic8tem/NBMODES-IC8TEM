@@ -257,7 +257,7 @@ Kui kasutad mitut raadiot või jaama, on iga WSJT-X konfiguratsioon **profiil**.
 
 Samas menüüs, osas «Vaade», valid vaate: **Tavavaade**, **Kompaktne vaade**, **MSHV vaade** või **JTDX-vaade**. Alates versioonist 1.11.0 on käsud igas vaates samad; sisselülitatud käsk, mida vaade ei näita, on loetletud kirjega «**⚠ Active, not shown here: …**» (aktiivne, siin ei näidata).
 
-**JTDX-vaade** kasutab **kolme veergu** (Sagedusala tegevus, Rx sagedus ja käsud kõrvuti), kui aken seda lubab, näiteks 15-tolliste ekraanidel 1366×768 või 1280×720 juures. **JTDX view, two columns** (JTDX-vaade, kaks veergu) paneb dekodeeringud täislaiuses kõrvuti ja käsud nende alla ribale.
+**JTDX-vaade** on nagu JTDX-is: Sagedusala tegevus vasakul täiskõrguses, käsud Rx sageduse kohal ja all, kitsaste nuppudega. Alates 1.12.0 kolme ja kahe veeruga kujusid enam ei ole.
 
 Kui valitud paigutus aknasse ei mahu, kasutab NBMODES lähimat, mis mahub, ja kirjutab selle logisse (rida «Disposizione finestra»).
 

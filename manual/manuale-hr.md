@@ -257,7 +257,7 @@ Ako koristite više uređaja ili stanica, svaka konfiguracija WSJT-X-a je **prof
 
 U istom izborniku, u dijelu s prikazima, birate prikaz: **Normalni prikaz**, **Kompaktni prikaz**, **MSHV prikaz** ili **JTDX prikaz**. Od inačice 1.11.0 naredbe su iste u svim prikazima; naredba koja je uključena, a prikaz je ne pokazuje, navodi se u «⚠ Active, not shown here: …» (aktivno, ovdje nije prikazano).
 
-**JTDX prikaz** koristi **tri stupca** (Aktivnost na opsegu, RX frekvencija i naredbe jedno uz drugo) kad prozor to dopušta, na primjer na zaslonima od 15" s 1366×768 ili 1280×720. **JTDX view, two columns** (JTDX prikaz, dva stupca) stavlja dekodiranja jedno uz drugo u punoj širini, a naredbe u traku ispod.
+**JTDX prikaz** je kao u JTDX-u: Aktivnost na opsegu lijevo po cijeloj visini, naredbe iznad i ispod RX frekvencije, s uskim gumbima. Od 1.12.0 više nema oblika s tri i s dva stupca.
 
 Ako odabrani raspored ne stane u prozor, NBMODES koristi najbliži koji stane i zapisuje to u dnevnik (red «Disposizione finestra»).
 

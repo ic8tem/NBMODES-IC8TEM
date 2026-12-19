@@ -11498,16 +11498,21 @@ void MainWindow::guiUpdate()
           nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #ff0000;}"));
           progressBar.setFormat ("%v/%m");
           } else {
+            // IC8TEM-Claude (19/12, voce 534, revisione): coi temi di NBMODES la barra sta su fondo scuro (NbmTheme, QStatusBar
+            // QProgressBar): scritta bianca; nera solo col tema nativo «WSJT-X classico» (nel foglio di stile dell'applicazione
+            // manca il blocco del tema, marcato da nbm::applyThemeTo con «/*NBM-THEME-BEGIN*/»)
+            QString const nbmTxText = qApp->styleSheet ().contains (QLatin1String ("/*NBM-THEME-BEGIN*/"))
+                ? QStringLiteral ("#ffffff") : QStringLiteral ("#000000");
 #ifdef WIN32
             if(m_TRperiod > 99) {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m ");
             } else {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m  ");
             }
 #else
-            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}"));
+            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}").arg (nbmTxText));
             progressBar.setFormat ("%v/%m");
 #endif
           }

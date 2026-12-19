@@ -257,7 +257,7 @@ Jeśli używasz kilku radiostacji lub stanowisk, każda konfiguracja WSJT-X jest
 
 W tym samym menu, w części «Widok», wybierasz widok: **Widok normalny**, **Widok kompaktowy**, **Widok MSHV** lub **Widok JTDX**. Od wersji 1.11.0 polecenia są takie same w każdym widoku; włączone polecenie, którego widok nie pokazuje, jest wymienione jako «**⚠ Active, not shown here: …**» (aktywne, tu niewidoczne).
 
-**Widok JTDX** używa **trzech kolumn** (Aktywność pasma, Częstotliwość RX i polecenia obok siebie), gdy okno na to pozwala, na przykład na ekranach 15" przy 1366×768 lub 1280×720. **JTDX view, two columns** (widok JTDX, dwie kolumny) ustawia dekodowania obok siebie na całą szerokość, a polecenia w pasku pod nimi.
+**Widok JTDX** wygląda jak w JTDX: Aktywność pasma po lewej na całą wysokość, polecenia nad i pod Częstotliwością RX, z wąskimi przyciskami. Od 1.12.0 nie ma już układów z trzema i z dwiema kolumnami.
 
 Jeśli wybrany układ nie mieści się w oknie, NBMODES używa najbliższego, który się mieści, i zapisuje to w logu (linia «Disposizione finestra»).
 

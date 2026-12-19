@@ -257,7 +257,7 @@ Bruger du flere radioer eller stationer, er hver WSJT-X-konfiguration en **profi
 
 I samme menu, afsnittet «Vis», vælger du visningen: **Normal visning**, **Kompakt visning**, **MSHV-visning** eller **JTDX-visning**. Fra 1.11.0 er kommandoerne de samme i alle visninger; en kommando, der er slået til, men ikke vises i visningen, står som **⚠ Active, not shown here: …** (aktiv, vises ikke her: …).
 
-**JTDX-visning** bruger **tre kolonner** (Båndaktivitet, Rx frekvens og kommandoer side om side), når vinduet tillader det, for eksempel på 15"-skærme med 1366×768 eller 1280×720. **JTDX view, two columns** (JTDX-visning, to kolonner) sætter dekodningerne side om side i fuld bredde og kommandoerne i en strimmel nedenunder.
+**JTDX-visning** er som i JTDX: Båndaktivitet til venstre i fuld højde, kommandoerne over og under Rx frekvens, med smalle knapper. Fra 1.12.0 findes formerne med tre og to kolonner ikke længere.
 
 Hvis det valgte layout ikke kan være i vinduet, bruger NBMODES det nærmeste, der kan, og skriver det i loggen (linjen «Disposizione finestra»).
 

@@ -257,7 +257,7 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 
 I samma meny, avsnittet «Visa», väljer du vy: **Normal vy**, **Kompakt vy**, **MSHV-vy** eller **JTDX-vy**. Sedan 1.11.0 är kommandona desamma i alla vyer; ett kommando som är på men inte visas i vyn listas som **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
 
-**JTDX-vyn** använder **tre kolumner** (Bandaktivitet, Rx-frekvens och kommandon sida vid sida) när fönstret tillåter det, till exempel på 15"-skärmar med 1366×768 eller 1280×720. **JTDX view, two columns** (JTDX-vy, två kolumner) lägger avkodningarna sida vid sida i full bredd och kommandona i en remsa under dem.
+**JTDX-vyn** är som i JTDX: Bandaktivitet till vänster i full höjd, kommandona över och under Rx-frekvens, med smala knappar. Från 1.12.0 finns formerna med tre och med två kolumner inte längre.
 
 Om den valda layouten inte får plats använder NBMODES den närmaste som får plats och skriver det i loggen (raden «Disposizione finestra»).
 

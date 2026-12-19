@@ -257,7 +257,7 @@ Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **pr
 
 Tajā pašā izvēlnē, sadaļā «Skats», izvēlies skatu: **Parastais skats**, **Kompaktais skats**, **MSHV skats** vai **JTDX skats**. Kopš versijas 1.11.0 komandas ir vienādas katrā skatā; ieslēgta komanda, ko skats nerāda, ir uzskaitīta kā «**⚠ Active, not shown here: …**» (aktīvs, šeit netiek rādīts).
 
-**JTDX skats** izmanto **trīs kolonnas** (Joslas aktivitāte, Rx frekvence un komandas blakus), ja logs to atļauj, piemēram, 15 collu ekrānos ar 1366×768 vai 1280×720. **JTDX view, two columns** (JTDX skats, divas kolonnas) novieto dekodēšanas blakus pilnā platumā un komandas joslā zem tām.
+**JTDX skats** ir kā JTDX: Joslas aktivitāte kreisajā pusē visā augstumā, komandas virs un zem Rx frekvences, ar šaurām pogām. Kopš 1.12.0 trīs un divu kolonnu formu vairs nav.
 
 Ja izvēlētais izkārtojums logā neietilpst, NBMODES izmanto tuvāko, kas ietilpst, un ieraksta to žurnālā (rinda «Disposizione finestra»).
 

@@ -257,7 +257,7 @@ Els **subperfils per indicatiu** són una altra cosa: canvien només l'indicatiu
 
 Al mateix menú, a la part de les vistes, tries la vista: **Vista normal**, **Vista compacta**, **Vista MSHV** o **Vista JTDX**. Des de la 1.11.0 les ordres són les mateixes a totes les vistes; una ordre activada que la vista no mostra apareix a «⚠ Active, not shown here: …» (activa, no es mostra aquí).
 
-La **Vista JTDX** fa servir **tres columnes** (Activitat de banda, Freqüència RX i ordres una al costat de l'altra) quan la finestra ho permet, per exemple a les pantalles de 15" a 1366×768 o 1280×720. **JTDX view, two columns** (vista JTDX, dues columnes) posa les descodificacions una al costat de l'altra a tota l'amplada i les ordres en una franja a sota.
+La **Vista JTDX** és com a JTDX: Activitat de banda a l'esquerra a tota l'alçada, les ordres a sobre i a sota de Freqüència RX, amb botons estrets. Des de la 1.12.0 ja no hi ha les formes de tres i de dues columnes.
 
 Si la disposició triada no hi cap, NBMODES fa servir la més propera que hi cap i ho escriu al registre (línia «Disposizione finestra»).
 

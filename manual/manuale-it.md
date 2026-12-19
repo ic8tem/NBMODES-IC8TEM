@@ -1407,20 +1407,12 @@ dei comandi.
 ### Vista JTDX
 
 **A cosa serve:** a chi arriva da JTDX e vuole i comandi negli stessi posti. Attività di banda a sinistra a tutta
-altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e
-Ferma. La barra di stato in basso c'è, come in JTDX.
+altezza, a destra i comandi sopra e sotto la finestra Frequenza RX: i pulsanti a coppie (Abilita TX, Ferma TX, Log QSO,
+Accorda, Monitor, Stop...) sono stretti come in JTDX, larghi quanto la loro scritta, e lo spazio che resta va ai
+messaggi Tx1–Tx6. Potenza (Vol TX) in verticale accanto allo strumento S. La barra di stato in basso c'è, come in JTDX.
 
-**Due disposizioni** (dalla 1.11.0), in **☰ › Vista › Disposizione finestra**:
-
-- **Vista JTDX** (di serie): a **tre colonne** quando la finestra lo permette, cioè Attività di banda, Frequenza RX e la
-  colonna dei comandi affiancate. Pensata per gli schermi da 15": ci sta a 1366×768 e a 1280×720 (anche 1920×1080 col
-  testo al 150%). Le tre colonne non si usano quando il modo spegne Frequenza RX (Echo, WSPR, QO-100) o quando sotto i
-  comandi sono aperte la Multi Answer o «Code e liste»: allora resta la disposizione di prima.
-- **Vista JTDX a due colonne**: Attività di banda e Frequenza RX affiancate a tutta larghezza e i comandi in una fascia
-  sotto. Se la finestra è troppo piccola (servono almeno 8 righe di decodifiche sopra la fascia) si usa la vista JTDX
-  normale.
-
-Non c'è una soglia fissa in pixel: NBMODES calcola se le colonne ci stanno con la larghezza delle righe di decodifica.
+Dalla 1.12.0 la vista JTDX è una sola, sempre in questa forma: non ci sono più la forma a tre colonne e la voce
+«Vista JTDX a due colonne» (avevano Frequenza RX alta quanto la finestra, diversa da JTDX).
 
 Cose da sapere:
 
