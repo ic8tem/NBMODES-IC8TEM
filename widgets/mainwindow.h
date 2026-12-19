@@ -2264,6 +2264,19 @@ private:
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
+  // IC8TEM-Claude (19/12, voce 528, IC8TEM per IK5AEQ: «Variante A»): vista «1024» essenziale FT8 sopra la compatta
+  // (widgets/mainwindow_v528.cpp, conti in NbmView1024.hpp); da nbmlayout solo gli agganci
+  struct Nbm1024;
+  Nbm1024 * m_nbm1024 {nullptr};          // nasce alla prima scelta della vista, figlio della finestra
+  bool nbm1024On () const;
+  void nbm1024Setup ();                   // voce Vista › Disposizione finestra › Vista 1024
+  void nbm1024SyncAction ();              // fine di nbmSyncViewActions
+  void nbm1024AfterCompact ();            // fine di nbmApplyCompact (true)
+  void nbm1024BeforeCompactOff (bool forget);   // inizio di nbmApplyCompact (false) / nbmApplyCompactSide (false)
+  void nbm1024Enter ();
+  void nbm1024Arrange (bool force);       // Tx1-Tx6 in colonna o in griglia secondo l'altezza
+  void nbm1024Enforce ();                 // fine di nbmRefreshCompactMa / nbmRefreshCompactBar
+  void nbm1024Release ();
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
