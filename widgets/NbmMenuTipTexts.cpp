@@ -281,6 +281,7 @@ namespace nbm
         {"nbmMenuServers", QT_TRANSLATE_NOOP ("NbmMenuTips", "Lets the log and other programs use the radio together with NBMODES."), nullptr, false, false},
         {"nbmActRigctld", QT_TRANSLATE_NOOP ("NbmMenuTips", "Lets other programs on this PC control the radio through NBMODES."), nullptr, false, false},
         {"nbmActTci", QT_TRANSLATE_NOOP ("NbmMenuTips", "Lets programs that use TCI connect to NBMODES."), nullptr, false, false},
+        {"nbmActTciParams", QT_TRANSLATE_NOOP ("NbmMenuTips", "Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself."), nullptr, false, false},
         {"nbmMenuRigPower", QT_TRANSLATE_NOOP ("NbmMenuTips", "Switch the radio on and off from the PC, if the model allows it."), nullptr, false, false},
         {"nbmActRigPowerOn", QT_TRANSLATE_NOOP ("NbmMenuTips", "Switches on the radio through the control cable."), nullptr, false, false},
         {"nbmActRigPowerOff", QT_TRANSLATE_NOOP ("NbmMenuTips", "Switches off the radio, after a confirmation."), nullptr, false, false},

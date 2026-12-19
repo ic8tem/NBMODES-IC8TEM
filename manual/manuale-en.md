@@ -1718,7 +1718,7 @@ The **Footswitch T/R** box (box **Use footswitch**, **Port:** and **Input:**) le
 Often the log program (Log4OM, N1MM, a rotator program…) wants to read the radio's frequency while NBMODES uses it. A serial port, though, can be opened by only one program. Instead of a port splitter (com0com and similar) use the NBMODES servers:
 
 - **Tools › Servers for other programs › rigctld server for other programs (127.0.0.1:4532)**: the other programs choose the Hamlib radio «NET rigctl» (model 2) with address `127.0.0.1:4532`. They read and set the NBMODES frequency without opening the radio's CAT port. PTT stays with NBMODES.
-- **Tools › Servers for other programs › TCI server for other programs (ws://127.0.0.1:41001)**: for programs that speak only TCI. They read and set the frequency; transmission stays with NBMODES.
+- **Tools › Servers for other programs › TCI server for other programs (ws://127.0.0.1:41001)**: for programs that speak TCI (loggers, panels, skimmers). They receive the RX audio and the CAT state; transmission stays with NBMODES. The details are in «The TCI server for other programs», below.
 
 Both items are off by default; a tick turns them on and the choice stays at the next start. If the port is already in use the item turns off and a warning appears: for the rigctld server «Port 4532 is already in use (is another rigctld running?)», for the TCI server «Port 41001 is already in use».
 
@@ -1726,6 +1726,28 @@ Both items are off by default; a tick turns them on and the choice stays at the 
 
 **Why it is better than a splitter.** With a splitter on the CAT port, the replies meant for the other program arrive too. NBMODES throws them away, but if 8 times in a row it gets no reply to its power and SWR reading, it shows the **«CAT: missing replies»** box: frequency and PTT keep working, and the warning tells you to connect the other programs to the rigctld server.
 
+#### The TCI server for other programs
+
+The TCI server passes NBMODES' audio and CAT to programs that speak TCI, for example a skimmer, a panel or a logger on this PC or on another PC at home.
+
+**How to turn it on.** Tick **Tools › Servers for other programs › TCI server for other programs**. The item's text shows the real address to connect to, for example `ws://127.0.0.1:41001`, or `ws://192.168.1.10:41001` with the local network. In the other program choose a TCI radio at that address.
+
+**The parameters.** You change them from **Tools › Servers for other programs › TCI server parameters…**. The same fields are also in **Settings › Reporting**, in the **TCI server for other programs** box. The two places always stay aligned, and the choice is saved in the configuration file.
+
+- **Port**: 41001 by default. It cannot be the port of the radio's TCI server (ExpertSDR 40001, Thetis 50001), nor the one of the rigctld server, nor one already in use. At OK the reason appears in red.
+- **Listen on**: **Only this PC (127.0.0.1)**, the default and the safest choice, or **Local network**. With the local network every PC at home can connect, without a password. NBMODES refuses public addresses and web pages opened in a browser, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.
+- **RX audio**: when ticked, the programs that ask for it receive the audio NBMODES is receiving, from the sound card or from the radio's TCI. **Default audio** is the format for programs that do not ask for one: sample rate (12000, 24000 or 48000 Hz), sample type and mono or stereo. Almost all TCI programs choose their own format.
+- **CAT**: **Read only** or **Read and change the frequency**. In read only the programs see frequency, mode, split and transmit state, but change nothing.
+
+**It restarts by itself.** If the server is on, at OK it restarts by itself with the new parameters. With a new port, address or default format the connected programs disconnect and reconnect. Audio on/off and CAT apply at once, without disconnecting anyone.
+
+**What passes:**
+
+- the RX audio, in the format the program asks for;
+- the frequency, the radio's real mode, the TX VFO, split and transmit state, updated as soon as they change;
+- if chosen in the parameters, frequency changes from the other program (not while transmitting).
+
+**What stays blocked:** transmission, TX audio, split and mode. PTT stays with NBMODES, with its TX protections. Another program cannot put NBMODES on the air. NBMODES keeps mode and split because they go with the digital mode in use. If a logger changed the mode, NBMODES would stop TX and refuse frequency changes. With the mode not under control, an FT8 signal could go out in CW or AM.
 #### Lock TX between instances
 
 If you open two or more NBMODES (started with `--rig-name`) that share an antenna, an amplifier or a band, you can stop them from transmitting together.

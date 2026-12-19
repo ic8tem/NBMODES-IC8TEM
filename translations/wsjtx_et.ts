@@ -2870,6 +2870,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Teine NBMODES juhib seda raadiot: sellest koopiast, mis võtab vastu ainult heli, ei ole CAT-test võimalik. Raadio juhtimiseks siit sulgege teine NBMODES ja taaskäivitage see, või valige teine raadio või port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>TCI-d rääkivad programmid (logiprogrammid, paneelid, skimmerid) ühenduvad siia: nad saavad RX-heli ja CAT-oleku (sagedus, režiim, split, TX) ning, kui lubatud, seavad sagedust. Saatmine ja režiim jäävad NBMODES-i juurde. Serveri lülitad sisse menüüs Tööriistad, kus on ka need parameetrid.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20985,6 +20993,22 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer on sees ja selle kaart peidetud. Klõpsa, et kaarti uuesti näidata</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Ainult TCI-d rääkivad programmid ühenduvad siia: nad loevad CAT-olekut ja RX-heli ning, kui lubatud, seavad NBMODES-i sagedust. Saatmine jääb NBMODES-i juurde. Parameetrid: Tööriistad › Serverid teistele programmidele.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI serveri parameetrid…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveri lülitad sisse ja välja menüüs Tööriistad › Serverid teistele programmidele. Samad parameetrid on menüüs Seaded › Raporteerimine.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37530,6 +37554,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Näitab või peidab Multi Answeri kaarti. Multi Answer jääb sisse või välja.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI serveri port, aadress, heli ja CAT. Kui server töötab, käivitub see ise uuesti.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37572,6 +37600,125 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Uuendatud käsiraamat itaalia, inglise ja veel 19 keeles.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Kui server töötab, käivitub see uute parameetritega ise uuesti. Saatmine ja teiste programmide TX-heli jäävad blokeerituks.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Saada RX-heli programmidele, mis seda küsivad</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Vaikimisi 41001. Mitte raadio TCI serveri port (ExpertSDR 40001, Thetis 50001) ega rigctld serveri port.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Ainult see arvuti (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Kohtvõrk (koduvõrgu arvutid)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Ainult see arvuti on turvaline valik. Kohtvõrk laseb ühenduda ka logiprogrammil või skimmeril mõnes teises kodu arvutis.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Kuulab:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Hoiatus: iga kohtvõrgu arvuti saab ühenduda ilma paroolita, saada RX-heli ja, kui allpool lubatud, muuta sagedust. Avalikud aadressid lükatakse tagasi, kuid ära kunagi ava seda porti ruuteris. Windows võib küsida, kas lasta NBMODES tulemüürist läbi: luba seda ainult privaatvõrkudes.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programmid, mis küsivad audio_start, saavad heli, mida NBMODES parajasti vastu võtab, enda valitud vormingus.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Ainult lugemine (sagedus, režiim, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Lugemine ja sageduse muutmine</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Saatmine, TX-heli, režiim ja split jäävad mõlemal juhul NBMODES-i juurde.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bitine ujukoma</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Vaikimisi heli:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Vorming, mida programm saab, kuni küsib teist. Enamik TCI programme valib oma; 48000 Hz, 32-bitine ujukoma, stereo on ExpertSDR-i oma.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 ei ole vahemikus %2 kuni %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 on raadio TCI serveri port: vali mõni teine (vaikimisi 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Porti %1 kasutab juba NBMODES-i rigctld server.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Porti %1 kasutab juba teine programm selles arvutis.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI server teistele programmidele (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI server teistele programmidele (ws://%1:%2, kohtvõrk)</translation>
     </message>
 </context>
 </TS>

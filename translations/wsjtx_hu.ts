@@ -2846,6 +2846,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Egy másik NBMODES vezérli ezt a rádiót: erről a példányról, amely csak a hangot veszi, a CAT-teszt nem lehetséges. Ha innen szeretné vezérelni a rádiót, zárja be a másik NBMODES-t és indítsa újra ezt, vagy válasszon másik rádiót vagy portot.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI szerver más programok számára</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>A TCI-t ismerő programok (naplók, panelek, skimmerek) ide csatlakoznak: megkapják az RX hangot és a CAT állapotot (frekvencia, mód, split, TX), és ha engedélyezve van, beállítják a frekvenciát. Az adás és a mód az NBMODES-nál marad. A szervert az Eszközök menüben lehet bekapcsolni, ott vannak ezek a paraméterek is.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21179,6 +21187,22 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>A Multi Answer be van kapcsolva, a kártyája rejtve. Kattints a kártya újbóli megjelenítéséhez</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>A csak TCI-t ismerő programok ide csatlakoznak: olvassák a CAT állapotot és az RX hangot, és ha engedélyezve van, beállítják az NBMODES frekvenciáját. Az adás az NBMODES-nál marad. Paraméterek: Eszközök › Kiszolgálók más programoknak.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI szerver paraméterei…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI szerver más programok számára</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>A szervert az Eszközök › Kiszolgálók más programoknak menüben lehet be- és kikapcsolni. Ugyanezek a paraméterek a Beállítások › Jelentés lapon is megvannak.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37662,6 +37686,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Megjeleníti vagy elrejti a Multi Answer kártyát. A Multi Answer be- vagy kikapcsolva marad.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>A TCI szerver portja, címe, hangja és CAT-je. Ha a szerver be van kapcsolva, magától újraindul.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37704,6 +37732,125 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Frissített kézikönyv olaszul, angolul és további 19 nyelven.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Ha a szerver be van kapcsolva, magától újraindul az új paraméterekkel. Az adás és a többi program TX hangja továbbra is tiltva marad.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Az RX hang küldése azoknak a programoknak, amelyek kérik</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Alapértelmezés 41001. Nem a rádió TCI szerverének portja (ExpertSDR 40001, Thetis 50001), és nem is a rigctld szerveré.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Csak ez a PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Helyi hálózat (az otthoni hálózat PC-i)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>A Csak ez a PC a biztonságos választás. Helyi hálózat esetén egy másik otthoni PC-n futó napló vagy skimmer is csatlakozhat.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Figyelés itt:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Figyelem: a helyi hálózat bármely PC-je jelszó nélkül csatlakozhat, megkaphatja az RX hangot, és ha lent engedélyezve van, módosíthatja a frekvenciát. A nyilvános címeket elutasítja, de ezt a portot soha ne nyissa meg a routeren. A Windows megkérdezheti, hogy átengedje-e az NBMODES-t a tűzfalon: csak magánhálózatokra engedélyezze.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Az audio_start kérést küldő programok az NBMODES által éppen vett hangot kapják, az általuk választott formátumban.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Csak olvasás (frekvencia, mód, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Olvasás és frekvenciaváltás</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Az adás, a TX hang, a mód és a split mindkét esetben az NBMODES-nál marad.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16 bites egész</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24 bites egész</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32 bites egész</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32 bites lebegőpontos</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Sztereó</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Alapértelmezett hang:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Az a formátum, amelyet egy program kap, amíg nem kér másikat. A legtöbb TCI program a sajátját választja; 48000 Hz, 32 bites lebegőpontos, sztereó az ExpertSDR formátuma.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>A(z) %1 port nincs %2 és %3 között.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>A(z) %1 port a rádió TCI szerverének portja: válasszon másikat (alapértelmezés 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>A(z) %1 portot már az NBMODES rigctld szervere használja.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>A(z) %1 portot már egy másik program használja ezen a számítógépen.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI szerver más programok számára (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI szerver más programok számára (ws://%1:%2, helyi hálózat)</translation>
     </message>
 </context>
 </TS>

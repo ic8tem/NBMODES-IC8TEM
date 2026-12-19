@@ -2878,6 +2878,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Cits NBMODES vada šo radio: no šīs kopijas, kas tikai uztver audio, CAT tests nav iespējams. Lai vadītu radio no šejienes, aizveriet otru NBMODES un restartējiet šo vai izvēlieties citu radio vai portu.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris citām programmām</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Programmas, kas runā TCI (žurnāli, paneļi, skimeri), pieslēdzas šeit: tās saņem RX audio un CAT stāvokli (frekvence, režīms, split, TX) un, ja atļauts, iestata frekvenci. Raidīšana un režīms paliek NBMODES pārziņā. Serveri ieslēdz izvēlnē Rīki, kur ir arī šie parametri.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20860,6 +20868,22 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer ir ieslēgts un tā kartīte paslēpta. Noklikšķiniet, lai kartīti atkal parādītu</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Programmas, kas runā tikai TCI, pieslēdzas šeit: tās nolasa CAT stāvokli un RX audio un, ja atļauts, iestata NBMODES frekvenci. Raidīšana paliek NBMODES pārziņā. Parametri: Rīki › Serveri citām programmām.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI servera parametri…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI serveris citām programmām</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveri ieslēdz un izslēdz izvēlnē Rīki › Serveri citām programmām. Tie paši parametri ir Iestatījumi › Ziņošana.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37222,6 +37246,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Rāda vai slēpj Multi Answer kartīti. Multi Answer paliek ieslēgts vai izslēgts.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI servera ports, adrese, audio un CAT. Ja serveris ir ieslēgts, tas pats restartējas.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37264,6 +37292,125 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Atjaunināta rokasgrāmata itāliešu, angļu un vēl 19 valodās.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Ja serveris ir ieslēgts, tas pats restartējas ar jaunajiem parametriem. Raidīšana un TX audio no citām programmām paliek bloķēti.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Sūtīt RX audio programmām, kas to pieprasa</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Noklusējums 41001. Ne radio TCI servera ports (ExpertSDR 40001, Thetis 50001), ne rigctld servera ports.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Ports:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Tikai šis dators (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Lokālais tīkls (mājas tīkla datori)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Tikai šis dators ir drošā izvēle. Lokālais tīkls ļauj pieslēgties arī žurnālam vai skimerim citā mājas datorā.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Klausās uz:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Uzmanību: jebkurš lokālā tīkla dators var pieslēgties bez paroles, saņemt RX audio un, ja zemāk atļauts, mainīt frekvenci. Publiskās adreses tiek noraidītas, taču nekad neatveriet šo portu maršrutētājā. Windows var jautāt, vai ļaut NBMODES cauri ugunsmūrim: atļaujiet to tikai privātiem tīkliem.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programmas, kas pieprasa audio_start, saņem audio, ko NBMODES pašlaik uztver, to izvēlētajā formātā.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Tikai lasīšana (frekvence, režīms, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Lasīšana un frekvences maiņa</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Raidīšana, TX audio, režīms un split abos gadījumos paliek NBMODES pārziņā.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16 bitu vesels skaitlis</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24 bitu vesels skaitlis</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32 bitu vesels skaitlis</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32 bitu peldošais punkts</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Noklusējuma audio:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Formāts, ko programma saņem, līdz tā pieprasa citu. Lielākā daļa TCI programmu izvēlas savu; 48000 Hz, 32 bitu peldošais punkts, stereo ir ExpertSDR formāts.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Ports %1 nav starp %2 un %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Ports %1 ir radio TCI servera ports: izvēlieties citu (noklusējums 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Portu %1 jau izmanto NBMODES rigctld serveris.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Portu %1 jau izmanto cita programma šajā datorā.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI serveris citām programmām (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI serveris citām programmām (ws://%1:%2, lokālais tīkls)</translation>
     </message>
 </context>
 </TS>

@@ -193,6 +193,7 @@
 #include "echograph.h"
 #include "astro.h"
 #include "NbmRigServer.hpp"
+#include "NbmTciServerParams.hpp"   // IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI
 #include "NbmCluster.hpp"
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
@@ -4832,65 +4833,121 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     view.txFrequency = [this] {return m_rigState.split () ? qint64 (m_operatingFrequency.tx ()) : qint64 {0};};
     view.split = [this] {return m_rigState.split ();};
     m_nbmTciServer = new nbm::TciServer {view, this};
-    auto const portNow = [this] {
-        return quint16 (qBound (nbm::tcirelay::kMinPort, m_settings->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt (),
-                                nbm::tcirelay::kMaxPort));
-      };
-    auto const sourceFor = [] (int p) {return QStringLiteral ("TCI 127.0.0.1:%1").arg (p);};   // IC8TEM-Claude (7/12, voce 30)
-    auto const port = portNow ();
-    auto * act = new QAction {tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (port), this};
+    // IC8TEM-Claude (19/12, voce 525 seguito, IC8TEM: «il server tci, utile per far passare audio e cat ad altri
+    // software, che si crea nel menù, deve avere i parametri cambiabili»): porta, indirizzo (solo questo PC o rete
+    // locale), audio RX si/no, CAT in sola lettura o con la frequenza, formato audio di serie. Stanno nell'.ini
+    // (tcirelay::loadParams) e si cambiano da Strumenti › Server per gli altri programmi › Parametri del server TCI… o
+    // da Impostazioni › Segnalazione (gli stessi campi). applied = i parametri con cui gira il server adesso.
+    using nbm::TciServerParamsEditor;
+    auto applied = std::make_shared<nbm::tcirelay::ServerParams> (nbm::tcirelay::loadParams (*m_settings));
+    m_nbmTciServer->setOptions (applied->audio, applied->catWrite, applied->format);
+    auto * act = new QAction {TciServerParamsEditor::menuText (*applied), this};
     act->setObjectName (QStringLiteral ("nbmActTci"));   // IC8TEM-Claude (5/12, menu ad albero)
     act->setCheckable (true);
     act->setChecked (m_settings->value ("NBM/TciServer", false).toBool ());
-    act->setToolTip (tr ("Programs that only speak TCI connect here: they read and set NBMODES' frequency, read the mode and "
-                         "receive the RX audio. Transmission stays with NBMODES. Port: Settings › Reporting."));
-    auto const source = sourceFor (port);
-    connect (act, &QAction::toggled, this, [this, act, portNow, sourceFor] (bool on) {
-        auto const port = portNow ();
-        auto const source = sourceFor (port);
+    act->setToolTip (tr ("Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set "
+                         "NBMODES' frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs."));
+    connect (act, &QAction::toggled, this, [this, act, applied] (bool on) {
+        auto const source = TciServerParamsEditor::sourceName (*applied);
         m_settings->setValue ("NBM/TciServer", on);
         if (!on) {m_nbmTciServer->stop (); m_nbmNetIssues.remove (source); nbmRefreshMockup (); return;}
-        if (!m_nbmTciServer->start (port))
+        act->setText (TciServerParamsEditor::menuText (*applied));   // l'indirizzo della rete locale puo' essere cambiato
+        if (!m_nbmTciServer->start (quint16 (applied->port), applied->lan))
           {
-            act->setChecked (false);
-            nbmNetProblem (source, tr ("Port %1 is already in use").arg (port));
-            nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (port));
+            // revisione (voce 525 seguito): la spunta si toglie senza spegnere la scelta salvata, come all'avvio, cosi'
+            // «Riconnetti» e i parametri nuovi riprovano (prima un solo fallimento la salvava spenta)
+            {QSignalBlocker b {act}; act->setChecked (false);}
+            nbmNetProblem (source, tr ("Port %1 is already in use").arg (applied->port));
+            nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (applied->port));
           }
         else nbmNetOk (source);
       });
     ui->menuTools->addAction (act);
     if (act->isChecked ())
       {
-        if (m_nbmTciServer->start (port)) nbmNetOk (source);
+        auto const source = TciServerParamsEditor::sourceName (*applied);
+        if (m_nbmTciServer->start (quint16 (applied->port), applied->lan)) nbmNetOk (source);
         else
           {
             // la voce si spegne (la scelta salvata resta accesa: «Riconnetti» riprova la porta)
             {QSignalBlocker b {act}; act->setChecked (false);}
-            nbmNetProblem (source, tr ("Port %1 is already in use").arg (port));
+            nbmNetProblem (source, tr ("Port %1 is already in use").arg (applied->port));
           }
       }
-    // voce 525: porta cambiata in Impostazioni: nuova scritta e server riavviato sulla porta nuova (se acceso o
-    // acceso ma non partito: la scelta salvata e' quella che conta, come per «Riconnetti»)
-    connect (&m_config, &Configuration::nbm_tci_server_port_changed, this, [this, act, sourceFor] (int oldPort, int newPort) {
-        LOG_INFO ("TCI server: porta cambiata in Impostazioni da " << oldPort << " a " << newPort);
-        m_nbmNetIssues.remove (sourceFor (oldPort));
-        act->setText (tr ("TCI server for other programs (ws://127.0.0.1:%1)").arg (newPort));
-        if (m_settings->value ("NBM/TciServer", false).toBool ())
+    // parametri salvati (dalle Impostazioni o dalla finestrina): porta, indirizzo e formato di serie -> il server acceso
+    // riparte (anche se era acceso ma non partito: la scelta salvata e' quella che conta, come per «Riconnetti»);
+    // audio si/no e CAT valgono subito senza scollegare nessuno. La voce di menu dice l'indirizzo vero.
+    auto const applyParams = [this, act, applied] {
+        auto const before = *applied;
+        auto const after = nbm::tcirelay::loadParams (*m_settings);
+        auto const change = nbm::tcirelay::paramChange (before, after);
+        *applied = after;
+        m_nbmTciServer->setOptions (after.audio, after.catWrite, after.format);
+        act->setText (TciServerParamsEditor::menuText (after));
+        if (change == nbm::tcirelay::ParamChange::None) return;
+        // revisione: la spia della porta vecchia si toglie sempre (anche a server spento dopo un avvio fallito)
+        if (TciServerParamsEditor::sourceName (before) != TciServerParamsEditor::sourceName (after))
+          m_nbmNetIssues.remove (TciServerParamsEditor::sourceName (before));
+        LOG_INFO ("TCI server: parametri nuovi: porta " << after.port << (after.lan ? ", rete locale" : ", solo questo PC")
+                  << (after.audio ? ", audio RX si'" : ", audio RX no") << (after.catWrite ? ", frequenza cambiabile" : ", CAT in sola lettura")
+                  << ", audio di serie " << after.format.rate << " Hz " << nbm::tcirelay::sampleTypeName (after.format.type).toStdString ()
+                  << ' ' << after.format.channels << " canali");
+        if (change == nbm::tcirelay::ParamChange::Restart && m_settings->value ("NBM/TciServer", false).toBool ())
           {
-            // revisione: start () diretto come all'avvio. Passando da toggled, una porta occupata spegneva anche la
-            // scelta salvata e «Riconnetti» non riprovava piu'
+            // revisione voce 525: start () diretto come all'avvio. Passando da toggled, una porta occupata spegneva
+            // anche la scelta salvata e «Riconnetti» non riprovava piu'
+            m_nbmNetIssues.remove (TciServerParamsEditor::sourceName (before));   // anche se uguale: si riprova
             m_nbmTciServer->stop ();
-            bool const ok = m_nbmTciServer->start (quint16 (newPort));
+            auto const source = TciServerParamsEditor::sourceName (after);
+            bool const ok = m_nbmTciServer->start (quint16 (after.port), after.lan);
             {QSignalBlocker b {act}; act->setChecked (ok);}
-            if (ok) nbmNetOk (sourceFor (newPort));
+            if (ok) nbmNetOk (source);
             else
               {
-                nbmNetProblem (sourceFor (newPort), tr ("Port %1 is already in use").arg (newPort));
-                nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (newPort));
+                nbmNetProblem (source, tr ("Port %1 is already in use").arg (after.port));
+                nbmShowError (tr ("TCI server"), tr ("Port %1 is already in use").arg (after.port));
               }
           }
         nbmRefreshMockup ();
+      };
+    connect (&m_config, &Configuration::nbm_tci_server_params_changed, this, applyParams);
+    // la finestrina del menu, accanto all'interruttore (gli stessi campi delle Impostazioni)
+    auto * paramsAct = new QAction {tr ("TCI server parameters…"), this};
+    paramsAct->setObjectName (QStringLiteral ("nbmActTciParams"));
+    connect (paramsAct, &QAction::triggered, this, [this, applyParams] {
+        QDialog dlg {this};
+        dlg.setWindowTitle (tr ("TCI server for other programs"));
+        auto * v = new QVBoxLayout {&dlg};
+        auto * ed = new TciServerParamsEditor;
+        ed->setParams (nbm::tcirelay::loadParams (*m_settings));
+        v->addWidget (ed);
+        auto * note = new QLabel {tr ("The server is turned on and off in Tools › Servers for other programs. "
+                                      "The same parameters are in Settings › Reporting.")};
+        note->setWordWrap (true);
+        v->addWidget (note);
+        auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel};
+        v->addWidget (bb);
+        connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
+        connect (bb, &QDialogButtonBox::accepted, &dlg, [this, &dlg, ed] {
+            auto const saved = nbm::tcirelay::loadParams (*m_settings);
+            auto const why = ed->check (m_config.nbm_radio_tci_port (), m_settings->value ("NBM/RigctldPort", 4532).toInt (), saved.port,
+                                        saved.lan, m_nbmTciServer->running ());
+            // come in Impostazioni: a server spento e porta invariata solo la scritta rossa
+            if (!why.isEmpty () && (ed->params ().port != saved.port || m_settings->value ("NBM/TciServer", false).toBool ()))
+              {
+                LOG_INFO ("Strumenti: porta del server TCI " << ed->params ().port << " rifiutata: " << why.toStdString ());
+                return;
+              }
+            dlg.accept ();
+          });
+        if (dlg.exec () != QDialog::Accepted) return;
+        auto const p = ed->params ();
+        if (p == nbm::tcirelay::loadParams (*m_settings)) return;
+        nbm::tcirelay::saveParams (*m_settings, p);
+        LOG_INFO ("Strumenti: parametri del server TCI salvati dalla finestrina del menu");
+        applyParams ();
       });
+    ui->menuTools->addAction (paramsAct);
   }
 
   // G4 popup 5, 10, 11: DX cluster

@@ -64,7 +64,12 @@ namespace nbm
     Q_OBJECT
   public:
     TciServer (RigView view, QObject * parent = nullptr);
-    bool start (quint16 port);
+    // voce 525 seguito: lan = anche la rete locale (0.0.0.0, solo indirizzi privati), altrimenti solo 127.0.0.1
+    bool start (quint16 port, bool lan = false);
+    bool lan () const {return lan_;}
+    // voce 525 seguito: audio RX concesso, frequenza cambiabile da fuori, formato audio di serie (subito, senza
+    // scollegare nessuno: chi aveva l'audio acceso e ora e' vietato riceve audio_stop)
+    void setOptions (bool audio, bool catWrite, tcirelay::AudioFormat const& defaults);
     void stop ();
     bool running () const;
     quint16 port () const;
@@ -85,6 +90,7 @@ namespace nbm
       std::vector<float> pending;
       bool dropping {false};   // coda d'invio piena: pacchetti saltati (scritto una volta nel registro)
     };
+    Client newClient () const;   // voce 525 seguito: con il formato di serie scelto
     QStringList reply (QString const& command, Client & client);
     void onConnection ();
     void poll ();
@@ -94,6 +100,10 @@ namespace nbm
     QString lastMode_;
     bool lastSplit_ {false};
     qint64 lastTxFreq_ {-1};
+    bool lan_ {false};                          // voce 525 seguito
+    bool audioAllowed_ {true};
+    bool catWrite_ {true};
+    tcirelay::AudioFormat defaults_;
     RigView view_;
     QWebSocketServer * server_;
     QTimer * timer_;

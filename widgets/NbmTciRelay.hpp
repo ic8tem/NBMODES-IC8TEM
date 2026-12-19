@@ -12,7 +12,9 @@
 
 #include <QByteArray>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QString>
+#include <QUrl>
 #include <QtEndian>
 #include <QtGlobal>
 
@@ -210,6 +212,103 @@ namespace nbm
         return skip;
       }
     };
+
+    // ------------------------------------------------------------------ parametri
+    // IC8TEM-Claude (19/12, voce 525 seguito, IC8TEM: «il server tci, utile per far passare audio e cat ad altri
+    // software, che si crea nel menù, deve avere i parametri cambiabili»): i parametri del server, gli stessi in
+    // Strumenti › Server per gli altri programmi › Parametri del server TCI… e in Impostazioni › Segnalazione (chiavi
+    // nella radice dell'.ini, come NBM/TciServer e NBM/RigctldPort)
+    struct ServerParams
+    {
+      int port {kDefaultPort};
+      bool lan {false};        // false = solo questo PC (127.0.0.1); true = anche la rete locale (0.0.0.0)
+      bool audio {true};       // l'audio RX ai programmi che lo chiedono
+      bool catWrite {true};    // true = la frequenza si cambia anche da fuori; false = CAT in sola lettura
+      AudioFormat format;      // formato di serie dell'audio (finche' il programma non ne chiede un altro)
+    };
+
+    inline bool operator== (ServerParams const& a, ServerParams const& b)
+    {
+      return a.port == b.port && a.lan == b.lan && a.audio == b.audio && a.catWrite == b.catWrite
+        && a.format.rate == b.format.rate && a.format.type == b.format.type && a.format.channels == b.format.channels;
+    }
+    inline bool operator!= (ServerParams const& a, ServerParams const& b) {return !(a == b);}
+
+    inline ServerParams loadParams (QSettings const& s)
+    {
+      ServerParams p;
+      p.port = qBound (kMinPort, s.value (QStringLiteral ("NBM/TciServerPort"), kDefaultPort).toInt (), kMaxPort);
+      p.lan = s.value (QStringLiteral ("NBM/TciServerLan"), false).toBool ();
+      p.audio = s.value (QStringLiteral ("NBM/TciServerAudio"), true).toBool ();
+      p.catWrite = s.value (QStringLiteral ("NBM/TciServerCatWrite"), true).toBool ();
+      auto const rate = s.value (QStringLiteral ("NBM/TciServerAudioRate"), 48000u).toUInt ();
+      p.format.rate = validRate (rate) ? rate : 48000u;
+      quint32 type = Float32;
+      p.format.type = parseSampleType (s.value (QStringLiteral ("NBM/TciServerAudioType"), QStringLiteral ("float32")).toString (), &type)
+        ? type : quint32 (Float32);
+      p.format.channels = s.value (QStringLiteral ("NBM/TciServerAudioChannels"), 2u).toUInt () == 1u ? 1u : 2u;
+      p.format.frames = clampFrames (p.format.frames, p.format.channels);
+      return p;
+    }
+
+    inline void saveParams (QSettings & s, ServerParams const& p)
+    {
+      s.setValue (QStringLiteral ("NBM/TciServerPort"), p.port);
+      s.setValue (QStringLiteral ("NBM/TciServerLan"), p.lan);
+      s.setValue (QStringLiteral ("NBM/TciServerAudio"), p.audio);
+      s.setValue (QStringLiteral ("NBM/TciServerCatWrite"), p.catWrite);
+      s.setValue (QStringLiteral ("NBM/TciServerAudioRate"), p.format.rate);
+      s.setValue (QStringLiteral ("NBM/TciServerAudioType"), sampleTypeName (p.format.type));
+      s.setValue (QStringLiteral ("NBM/TciServerAudioChannels"), p.format.channels);
+    }
+
+    // cosa serve quando i parametri cambiano a server acceso: porta, indirizzo o formato di serie (detto nel saluto)
+    // -> il server riparte (i programmi si ricollegano e ricevono il saluto nuovo); audio si/no e CAT -> subito, senza
+    // scollegare nessuno
+    enum class ParamChange {None, Live, Restart};
+    inline ParamChange paramChange (ServerParams const& before, ServerParams const& after)
+    {
+      if (before.port != after.port || before.lan != after.lan || before.format.rate != after.format.rate
+          || before.format.type != after.format.type || before.format.channels != after.format.channels)
+        return ParamChange::Restart;
+      if (before.audio != after.audio || before.catWrite != after.catWrite) return ParamChange::Live;
+      return ParamChange::None;
+    }
+
+    // con il server sulla rete locale entrano solo i PC della rete locale (10/8, 172.16/12, 192.168/16, 169.254/16)
+    // e questo PC (127/8): un indirizzo pubblico (porta aperta sul router per sbaglio) resta fuori
+    inline bool lanPeerAllowed (quint32 ipv4)
+    {
+      auto const in = [ipv4] (quint32 net, int bits) {return (ipv4 >> (32 - bits)) == (net >> (32 - bits));};
+      return in (0x7f000000u, 8) || in (0x0a000000u, 8) || in (0xac100000u, 12) || in (0xc0a80000u, 16)
+        || in (0xa9fe0000u, 16);
+    }
+
+    // revisione (voce 525 seguito): una pagina web aperta nel browser puo' aprire un WebSocket verso 127.0.0.1 e il
+    // browser manda la sua origine (Origin). I programmi TCI veri non la mandano, o mandano quella del server. Si
+    // accetta solo: nessuna origine, origine di questo PC (localhost, 127.x, ::1) e, con la rete locale, di un
+    // indirizzo privato scritto in cifre. «null» (file locali, iframe chiusi) e i nomi di siti restano fuori.
+    inline bool originAllowed (QString const& origin, bool lan)
+    {
+      auto const o = origin.trimmed ();
+      if (o.isEmpty ()) return true;
+      QUrl const url {o};
+      auto const host = url.host ().toLower ();
+      if (!url.isValid () || host.isEmpty ()) return false;
+      if (host == QLatin1String ("localhost") || host == QLatin1String ("::1")) return true;
+      static QRegularExpression const v4 {QStringLiteral ("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$")};
+      auto const m = v4.match (host);
+      if (!m.hasMatch ()) return false;
+      quint32 ip = 0;
+      for (int i = 1; i <= 4; ++i)
+        {
+          int const b = m.captured (i).toInt ();
+          if (b > 255) return false;
+          ip = (ip << 8) | quint32 (b);
+        }
+      if ((ip >> 24) == 127u) return true;
+      return lan && lanPeerAllowed (ip);
+    }
   }
 }
 

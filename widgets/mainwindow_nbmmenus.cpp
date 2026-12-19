@@ -398,7 +398,7 @@ void MainWindow::nbmMenuTree ()
   auto * toolsTx = newSub (ui->menuTools, "nbmMenuTxPower", tr ("TX power and SWR"));
   place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
   auto * toolsSrv = newSub (ui->menuTools, "nbmMenuServers", tr ("Servers for other programs"));
-  place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
+  place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci"), act ("nbmActTciParams")});   // voce 525 seguito
   auto * toolsPower = findChild<QMenu *> (QStringLiteral ("nbmMenuRigPower"));   // voce 413, creato da nbmRigPowerSetup
   auto * toolsCal = newSub (ui->menuTools, "nbmMenuCalibration", tr ("Calibration"));
   place (toolsCal, {ui->actionErase_reference_spectrum, ui->actionMeasure_reference_spectrum, SEP,

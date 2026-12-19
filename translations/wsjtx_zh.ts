@@ -2887,6 +2887,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>另一个 NBMODES 正在控制此电台：本副本只接收音频，无法进行 CAT 测试。要从这里控制电台，请关闭另一个 NBMODES 并重新启动本程序，或选择其他电台或端口。</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>供其他程序使用的 TCI 服务器</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>支持 TCI 的程序（日志、面板、skimmer）连接到这里：它们接收 RX 音频和 CAT 状态（频率、模式、split、TX），并在允许时设置频率。发射和模式仍由 NBMODES 控制。在“工具”中开启服务器，这些参数也在那里。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21927,6 +21935,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer 已开启，卡片已隐藏。点击可再次显示卡片</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>只支持 TCI 的程序连接到这里：可读取 CAT 状态和 RX 音频，并在允许时设置 NBMODES 的频率。发射仍由 NBMODES 控制。参数：工具 › 供其他程序使用的服务器。</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI 服务器参数…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>供其他程序使用的 TCI 服务器</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>服务器在 工具 › 供其他程序使用的服务器 中开启和关闭。相同的参数也在 设置 › 报告 中。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38520,6 +38544,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>显示或隐藏 Multi Answer 卡片。Multi Answer 保持原来的开启或关闭状态。</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI 服务器的端口、地址、音频和 CAT。服务器开启时会自动重新启动。</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -38562,6 +38590,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>手册已更新，提供意大利语、英语和另外 19 种语言。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>服务器开启时，会自动用新参数重新启动。来自其他程序的发射和 TX 音频仍被阻止。</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>把 RX 音频发送给请求它的程序</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>默认 41001。不要用电台 TCI 服务器的端口（ExpertSDR 40001，Thetis 50001），也不要用 rigctld 服务器的端口。</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>仅本机（127.0.0.1）</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>局域网（家庭网络中的电脑）</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>“仅本机”是安全的选择。“局域网”允许家里其他电脑上的日志程序或 skimmer 也能连接。</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>监听于:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>警告：局域网中的任何电脑都可以无密码连接、接收 RX 音频，并在下方允许时更改频率。公网地址会被拒绝，但切勿在路由器上开放此端口。Windows 可能会询问是否允许 NBMODES 通过防火墙：只对专用网络允许。</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>请求 audio_start 的程序会收到 NBMODES 正在接收的音频，格式由它们自己选择。</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>只读（频率、模式、split、TX）</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>读取和更改频率</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>两种情况下，发射、TX 音频、模式和 split 都由 NBMODES 控制。</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16 位整数</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24 位整数</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32 位整数</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32 位浮点</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>单声道</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>立体声</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>默认音频:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>程序在请求其他格式之前收到的格式。大多数 TCI 程序会自己选择；48000 Hz、32 位浮点、立体声是 ExpertSDR 的格式。</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>端口 %1 不在 %2 到 %3 之间。</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>端口 %1 是电台 TCI 服务器的端口：请另选一个（默认 41001）。</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>端口 %1 已被 NBMODES 的 rigctld 服务器使用。</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>端口 %1 已被本机上的其他程序使用。</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>供其他程序使用的 TCI 服务器（ws://127.0.0.1:%1）</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>供其他程序使用的 TCI 服务器（ws://%1:%2，局域网）</translation>
     </message>
 </context>
 </TS>

@@ -218,7 +218,6 @@
 #include <QNetworkInterface>
 #include <QHostInfo>
 #include <QHostAddress>
-#include <QTcpServer>   // IC8TEM-Claude (19/12, voce 525): prova della porta del server TCI
 #include <QStandardItem>
 #include <QDebug>
 #include <QDateTimeEdit>
@@ -272,6 +271,7 @@
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
+#include "widgets/NbmTciServerParams.hpp"  // voce 525 seguito: tutti i parametri, gli stessi della finestrina del menu
 #include <QLockFile>
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
@@ -1234,8 +1234,8 @@ private:
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
   QDoubleSpinBox * nbm_swr_limit_ {nullptr};   // IC8TEM-Claude (10/12, voce 184): soglia SWR (NBM/SwrLimit x100, anche in Strumenti)
-  QSpinBox * nbm_tci_server_port_ {nullptr};   // IC8TEM-Claude (19/12, voce 525): NBM/TciServerPort
-  QLabel * nbm_tci_server_error_ {nullptr};
+  // IC8TEM-Claude (19/12, voce 525 e seguito): parametri del server TCI (NBM/TciServerPort, NBM/TciServerLan...)
+  nbm::TciServerParamsEditor * nbm_tci_params_ {nullptr};
   bool nbm_tci_server_port_ok (bool show);
   QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
@@ -1757,6 +1757,10 @@ bool Configuration::footswitch_port_clash () const
   return impl::footswitch_port_clashes (m_->footswitch_port_,
                                         serial_CAT ? m_->rig_params_.serial_port : QString {},
                                         m_->rig_params_.ptt_type, m_->rig_params_.ptt_port);
+}
+int Configuration::nbm_radio_tci_port () const
+{
+  return nbm::tcirelay::localRadioTciPort (m_->rig_share_key (m_->rig_params_));
 }
 int Configuration::nbm_cat_port_type () const
 {
@@ -4507,28 +4511,15 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * box = new QGroupBox {tr ("TCI server for other programs")};
     box->setObjectName (QStringLiteral ("nbmTciServerGroup"));
     auto * v = new QVBoxLayout {box};
-    auto * about = new QLabel {tr ("Programs that speak TCI (loggers, panels, skimmers) connect to ws://127.0.0.1 on this port: "
-                                   "they receive the RX audio and the CAT state (frequency, mode, split, TX) and can set the frequency. "
-                                   "Transmission and mode stay with NBMODES. Turn the server on in Tools.")};
+    // voce 525 seguito: i campi sono gli stessi della finestrina Strumenti › Server per gli altri programmi › Parametri
+    auto * about = new QLabel {tr ("Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and "
+                                   "the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. "
+                                   "Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these "
+                                   "parameters too.")};
     about->setWordWrap (true);
     v->addWidget (about);
-    auto * row = new QHBoxLayout;
-    nbm_tci_server_port_ = new QSpinBox;
-    nbm_tci_server_port_->setRange (nbm::tcirelay::kMinPort, nbm::tcirelay::kMaxPort);
-    nbm_tci_server_port_->setToolTip (tr ("Default 41001. Not the port of the radio's TCI server (ExpertSDR 40001, Thetis 50001) "
-                                          "nor the one of the rigctld server."));
-    auto * lbl = new QLabel {tr ("Port:")};
-    lbl->setBuddy (nbm_tci_server_port_);
-    row->addWidget (lbl);
-    row->addWidget (nbm_tci_server_port_);
-    row->addStretch (1);
-    v->addLayout (row);
-    nbm_tci_server_error_ = new QLabel;
-    nbm_tci_server_error_->setWordWrap (true);
-    nbm_tci_server_error_->setStyleSheet (QStringLiteral ("color: #c62828;"));
-    nbm_tci_server_error_->hide ();
-    v->addWidget (nbm_tci_server_error_);
-    connect (nbm_tci_server_port_, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int) {nbm_tci_server_error_->hide ();});
+    nbm_tci_params_ = new nbm::TciServerParamsEditor;
+    v->addWidget (nbm_tci_params_);
     if (auto * parent = qobject_cast<QBoxLayout *> (ui_->groupBox_4->parentWidget () ? ui_->groupBox_4->parentWidget ()->layout () : nullptr))
       parent->insertWidget (parent->indexOf (ui_->groupBox_4) + 1, box);
     else
@@ -5206,12 +5197,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
   if (nbm_swr_limit_) nbm_swr_limit_->setValue (qBound (120u, settings_->value ("NBM/SwrLimit", 250).toUInt (), 500u) / 100.);   // voce 184
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
-  if (nbm_tci_server_port_)   // voce 525
-    {
-      nbm_tci_server_port_->setValue (qBound (nbm::tcirelay::kMinPort, settings_->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt (),
-                                              nbm::tcirelay::kMaxPort));
-      nbm_tci_server_error_->hide ();
-    }
+  if (nbm_tci_params_) nbm_tci_params_->setParams (nbm::tcirelay::loadParams (*settings_));   // voce 525 e seguito
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
   if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
@@ -6418,37 +6404,22 @@ void Configuration::impl::update_footswitch_controls ()
 // altro programma: no. La prova di apertura solo se la porta e' cambiata (quella in uso la tiene il nostro server).
 bool Configuration::impl::nbm_tci_server_port_ok (bool show)
 {
-  if (!nbm_tci_server_port_) return true;
-  int const port = nbm_tci_server_port_->value ();
+  if (!nbm_tci_params_) return true;
+  int const port = nbm_tci_params_->params ().port;
   int const saved = settings_->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt ();
   int const radio = nbm::tcirelay::localRadioTciPort (rig_share_key (gather_rig_data ()));
   int const rigctld = settings_->value ("NBM/RigctldPort", 4532).toInt ();
-  bool busy = false;
-  if (port != saved)
-    {
-      QTcpServer probe;
-      busy = !probe.listen (QHostAddress::LocalHost, quint16 (port));
-      probe.close ();
-    }
-  using nbm::tcirelay::PortIssue;
-  QString why;
-  switch (nbm::tcirelay::portIssue (port, radio, rigctld, busy))
-    {
-    case PortIssue::None: nbm_tci_server_error_->hide (); return true;
-    case PortIssue::OutOfRange: why = tr ("Port %1 is not between %2 and %3.").arg (port).arg (nbm::tcirelay::kMinPort).arg (nbm::tcirelay::kMaxPort); break;
-    case PortIssue::SameAsRadio: why = tr ("Port %1 is the port of the radio's TCI server: choose another one (default 41001).").arg (port); break;
-    case PortIssue::SameAsRigctld: why = tr ("Port %1 is already used by the NBMODES rigctld server.").arg (port); break;
-    case PortIssue::Busy: why = tr ("Port %1 is already in use by another program on this computer.").arg (port); break;
-    }
-  nbm_tci_server_error_->setText (why);
-  nbm_tci_server_error_->show ();
+  // voce 525 seguito: il controllo (e la scritta rossa) e' quello dei campi condivisi con la finestrina del menu
+  auto const why = nbm_tci_params_->check (radio, rigctld, saved, settings_->value ("NBM/TciServerLan", false).toBool (),
+                                          settings_->value ("NBM/TciServer", false).toBool ());
+  if (why.isEmpty ()) return true;
   // revisione: a server spento e porta invariata solo la scritta rossa (OK non si blocca per un server che non si usa,
   // per esempio un secondo NBMODES che ha come radio TCI proprio il server del primo)
   if (port == saved && !settings_->value ("NBM/TciServer", false).toBool ()) return true;
   LOG_INFO ("Impostazioni: porta del server TCI " << port << " rifiutata: " << why.toStdString ());
   if (show)
     {
-      find_tab (nbm_tci_server_port_);
+      find_tab (nbm_tci_params_->portField ());
       MessageBox::critical_message (this, tr ("TCI server for other programs"), why);
     }
   return false;
@@ -7461,14 +7432,14 @@ void Configuration::impl::accept ()
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
-  if (nbm_tci_server_port_)   // voce 525: il server acceso riparte sulla porta nuova (MainWindow)
+  if (nbm_tci_params_)   // voce 525 e seguito: il server acceso riparte o cambia subito (MainWindow)
     {
-      int const oldPort = settings_->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt ();
-      int const newPort = nbm_tci_server_port_->value ();
-      if (newPort != oldPort)
+      auto const before = nbm::tcirelay::loadParams (*settings_);
+      auto const after = nbm_tci_params_->params ();
+      if (after != before)
         {
-          settings_->setValue ("NBM/TciServerPort", newPort);
-          Q_EMIT self_->nbm_tci_server_port_changed (oldPort, newPort);
+          nbm::tcirelay::saveParams (*settings_, after);
+          Q_EMIT self_->nbm_tci_server_params_changed ();
         }
     }
   if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());

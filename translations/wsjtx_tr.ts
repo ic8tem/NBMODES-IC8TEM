@@ -2868,6 +2868,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Bu telsizi başka bir NBMODES kontrol ediyor: yalnızca sesi alan bu kopyadan CAT testi yapılamaz. Telsizi buradan kontrol etmek için diğer NBMODES'u kapatıp bunu yeniden başlatın ya da başka bir telsiz veya port seçin.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Diğer programlar için TCI sunucusu</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>TCI konuşan programlar (log programları, paneller, skimmer&apos;lar) buraya bağlanır: RX sesini ve CAT durumunu (frekans, mod, split, TX) alır ve izin verildiyse frekansı ayarlarlar. Gönderim ve mod NBMODES&apos;ta kalır. Sunucu Araçlar menüsünden açılır; bu parametreler de oradadır.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20979,6 +20987,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer açık ve kartı gizli. Kartı yeniden göstermek için tıklayın</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Yalnızca TCI konuşan programlar buraya bağlanır: CAT durumunu ve RX sesini okur ve izin verildiyse NBMODES&apos;un frekansını ayarlarlar. Gönderim NBMODES&apos;ta kalır. Parametreler: Araçlar › Diğer programlar için sunucular.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI sunucusu parametreleri…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Diğer programlar için TCI sunucusu</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Sunucu Araçlar › Diğer programlar için sunucular menüsünden açılıp kapatılır. Aynı parametreler Ayarlar › Raporlama içinde de bulunur.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37495,6 +37519,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Multi Answer kartını gösterir veya gizler. Multi Answer açık veya kapalı kalır.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI sunucusunun portu, adresi, sesi ve CAT&apos;i. Sunucu açıksa kendiliğinden yeniden başlar.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37537,6 +37565,125 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>İtalyanca, İngilizce ve 19 dilde daha güncellenmiş kılavuz.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Sunucu açıksa yeni parametrelerle kendiliğinden yeniden başlar. Diğer programlardan gelen gönderim ve TX sesi engelli kalır.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>RX sesini isteyen programlara gönder</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Varsayılan 41001. Telsizin TCI sunucusunun portu (ExpertSDR 40001, Thetis 50001) ya da rigctld sunucusunun portu olmamalı.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Yalnızca bu PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Yerel ağ (ev ağınızdaki PC&apos;ler)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Yalnızca bu PC güvenli seçimdir. Yerel ağ, evdeki başka bir PC&apos;deki bir log programının ya da skimmer&apos;ın da bağlanmasına izin verir.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Dinlenen adres:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Uyarı: yerel ağdaki her PC parolasız bağlanabilir, RX sesini alabilir ve aşağıda izin verildiyse frekansı değiştirebilir. Genel adresler reddedilir, ancak bu portu yönlendiricide asla açmayın. Windows, NBMODES&apos;un güvenlik duvarından geçmesine izin isteyebilir: yalnızca özel ağlar için izin verin.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>audio_start isteyen programlar, NBMODES&apos;un o anda aldığı sesi seçtikleri biçimde alır.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Yalnızca okuma (frekans, mod, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Okuma ve frekans değiştirme</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Gönderim, TX sesi, mod ve split her iki durumda da NBMODES&apos;ta kalır.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16 bit tamsayı</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24 bit tamsayı</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32 bit tamsayı</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32 bit kayan nokta</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Varsayılan ses:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Bir programın başka bir biçim isteyene kadar aldığı biçim. Çoğu TCI programı kendi biçimini seçer; 48000 Hz, 32 bit kayan nokta, stereo ExpertSDR&apos;ın biçimidir.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>%1 portu %2 ile %3 arasında değil.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>%1 portu telsizin TCI sunucusunun portu: başka bir port seçin (varsayılan 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>%1 portu zaten NBMODES rigctld sunucusu tarafından kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>%1 portu zaten bu bilgisayardaki başka bir program tarafından kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Diğer programlar için TCI sunucusu (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Diğer programlar için TCI sunucusu (ws://%1:%2, yerel ağ)</translation>
     </message>
 </context>
 </TS>

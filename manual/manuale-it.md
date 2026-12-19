@@ -1864,13 +1864,36 @@ Il riquadro **Pedale T/R** (casella **Usa il pedale**, **Porta:** e **Ingresso:*
 Spesso il log (Log4OM, N1MM, un programma per il rotore…) vuole leggere la frequenza della radio mentre NBMODES la usa. Una porta seriale però la può aprire un solo programma. Invece di un ripartitore di porte (com0com e simili) usa i server di NBMODES:
 
 - **Strumenti › Server per altri programmi › Server rigctld per altri programmi (127.0.0.1:4532)**: gli altri programmi scelgono la radio Hamlib «NET rigctl» (modello 2) con indirizzo `127.0.0.1:4532`. Leggono e impostano la frequenza di NBMODES senza aprire la porta CAT della radio. Il PTT resta a NBMODES.
-- **Strumenti › Server per altri programmi › Server TCI per gli altri programmi (ws://127.0.0.1:41001)**: per i programmi che parlano solo TCI. Leggono e impostano la frequenza; la trasmissione resta a NBMODES.
+- **Strumenti › Server per altri programmi › Server TCI per gli altri programmi (ws://127.0.0.1:41001)**: per i programmi che parlano TCI (log, pannelli, skimmer). Ricevono l'audio RX e lo stato CAT; la trasmissione resta a NBMODES. I dettagli sono in «Il server TCI per gli altri programmi», qui sotto.
 
 Le due voci sono spente di serie; una spunta le accende e la scelta resta al prossimo avvio. Se la porta è già occupata la voce si spegne e compare un avviso: per il server rigctld «La porta 4532 è già in uso (c'è un altro rigctld avviato?)», per il server TCI «La porta 41001 è già in uso».
 
 **Esempio.** IZ7NLJ usa NBMODES e un programma di log sullo stesso PC. In NBMODES accende il server rigctld. Nel programma di log sceglie la radio Hamlib «NET rigctl», indirizzo `127.0.0.1:4532`. Ora il log segue la frequenza di NBMODES e nessuno dei due litiga per la porta COM.
 
 **Perché è meglio di un ripartitore.** Con un ripartitore sulla porta CAT arrivano anche le risposte destinate all'altro programma. NBMODES le scarta, ma se per 8 volte di fila non riceve la risposta alla lettura di potenza e ROS mostra il riquadro **«CAT: risposte mancanti»**: frequenza e PTT continuano a funzionare, e l'avviso ti dice di collegare gli altri programmi al server rigctld.
+
+#### Il server TCI per gli altri programmi
+
+Il server TCI fa passare l'audio e il CAT di NBMODES ai programmi che parlano TCI, per esempio uno skimmer, un pannello o un log su questo PC o su un altro PC di casa.
+
+**Come si accende.** Spunta **Strumenti › Server per altri programmi › Server TCI per gli altri programmi**. Il testo della voce dice l'indirizzo vero a cui collegarsi, per esempio `ws://127.0.0.1:41001`, oppure `ws://192.168.1.10:41001` con la rete locale. Nel programma esterno scegli una radio TCI con quell'indirizzo.
+
+**I parametri.** Si cambiano da **Strumenti › Server per altri programmi › Parametri del server TCI…**. Gli stessi campi sono anche in **Impostazioni › Segnalazione**, nel riquadro **Server TCI per gli altri programmi**. I due posti restano sempre allineati e la scelta si salva nel file di configurazione.
+
+- **Porta**: di serie 41001. Non può essere quella del server TCI della radio (ExpertSDR 40001, Thetis 50001), né quella del server rigctld, né una già occupata. All'OK compare il motivo in rosso.
+- **In ascolto su**: **Solo questo PC (127.0.0.1)**, la scelta di serie e la più sicura, oppure **Rete locale**. Con la rete locale può collegarsi ogni PC di casa, senza password. NBMODES rifiuta gli indirizzi pubblici e le pagine web aperte nel browser, ma non aprire mai questa porta sul router. Windows può chiedere di far passare NBMODES dal firewall: permettilo solo per le reti private.
+- **Audio RX**: se è spuntato, i programmi che lo chiedono ricevono l'audio che NBMODES sta ricevendo, dalla scheda audio o dal TCI della radio. **Audio di serie** è il formato per chi non ne chiede uno: frequenza di campionamento (12000, 24000 o 48000 Hz), tipo di campioni e mono o stereo. Quasi tutti i programmi TCI scelgono da soli il loro formato.
+- **CAT**: **Solo lettura** oppure **Lettura e cambio di frequenza**. In sola lettura i programmi vedono frequenza, modo, split e stato di trasmissione, ma non cambiano niente.
+
+**Riparte da solo.** Se il server è acceso, all'OK riparte da solo con i parametri nuovi. Con porta, indirizzo o formato di serie nuovi i programmi collegati si scollegano e si ricollegano. Audio sì/no e CAT valgono subito, senza scollegare nessuno.
+
+**Cosa passa:**
+
+- l'audio RX, nel formato che il programma chiede;
+- la frequenza, il modo reale della radio, il VFO di TX, lo split e lo stato di trasmissione, aggiornati appena cambiano;
+- se scelto nei parametri, il cambio di frequenza dal programma esterno (non durante la trasmissione).
+
+**Cosa resta bloccato:** trasmissione, audio TX, split e modo. Il PTT resta di NBMODES, con le sue protezioni sulla TX. Un altro programma non può mandare in aria NBMODES. Il modo e lo split li tiene NBMODES perché vanno con il modo digitale in uso. Se un log cambiasse il modo, NBMODES fermerebbe la TX e rifiuterebbe i cambi di frequenza. Con il modo non controllato, un segnale FT8 potrebbe uscire in CW o in AM.
 
 #### Blocco della TX fra istanze
 

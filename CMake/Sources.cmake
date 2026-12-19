@@ -140,6 +140,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmMenuTips.cpp      # IC8TEM-Claude (16/12, voce 412): fumetti di tutti i menu
   widgets/NbmMenuTipTexts.cpp
   widgets/NbmWheelGuard.cpp   # IC8TEM-Claude (10/12, voce 113): rotella su caselle e tendine solo dopo un clic
+  widgets/NbmTciServerParams.cpp   # IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI (Impostazioni e menu)
   )
 
 set (wsjt_qtmm_CXXSRCS

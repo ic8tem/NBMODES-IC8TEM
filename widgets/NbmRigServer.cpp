@@ -7,6 +7,7 @@
 #include <QTcpSocket>
 #include <QTimer>
 #include <QWebSocket>
+#include <QWebSocketCorsAuthenticator>
 #include <QWebSocketServer>
 
 #include "Logger.hpp"
@@ -143,24 +144,72 @@ namespace nbm
     , timer_ {new QTimer {this}}
   {
     connect (server_, &QWebSocketServer::newConnection, this, &TciServer::onConnection);
+    // IC8TEM-Claude (19/12, voce 525 seguito, revisione): le pagine web aperte nel browser non entrano (audio RX e
+    // cambio di frequenza da un sito qualsiasi); i programmi TCI non mandano l'origine o mandano quella locale
+    connect (server_, &QWebSocketServer::originAuthenticationRequired, this, [this] (QWebSocketCorsAuthenticator * a) {
+        bool const ok = tcirelay::originAllowed (a->origin (), lan_);
+        if (!ok) LOG_WARN ("TCI server: rifiutata una connessione da una pagina web (origine " << a->origin () << ')');
+        a->setAllowed (ok);
+      });
     connect (timer_, &QTimer::timeout, this, &TciServer::poll);
     timer_->setInterval (300);
   }
 
-  bool TciServer::start (quint16 port)
+  bool TciServer::start (quint16 port, bool lan)
   {
     if (server_->isListening ()) server_->close ();
-    // solo in locale, come il server rigctld
-    if (!server_->listen (QHostAddress::LocalHost, port))
+    // di serie solo in locale, come il server rigctld; IC8TEM-Claude (19/12, voce 525 seguito): a scelta anche la rete
+    // locale (solo IPv4: i PC con indirizzo pubblico si rifiutano in onConnection)
+    lan_ = lan;
+    if (!server_->listen (lan ? QHostAddress::AnyIPv4 : QHostAddress::LocalHost, port))
       {
         LOG_ERROR ("TCI server: porta " << port << " non disponibile: " << server_->errorString ());
         return false;
       }
+    if (lan) LOG_WARN ("TCI server: aperto anche alla rete locale (0.0.0.0:" << port << "), senza password");
     // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: "Timer inutili"): il controllo ogni 300 ms gira solo con almeno un
     // programma collegato (prima girava sempre e tornava subito senza clienti); parte in onConnection
     if (!clients_.isEmpty ()) timer_->start ();
-    LOG_INFO ("TCI server acceso su 127.0.0.1:" << port);
+    LOG_INFO ("TCI server acceso su " << (lan ? "0.0.0.0:" : "127.0.0.1:") << port
+              << (audioAllowed_ ? ", audio RX concesso" : ", audio RX vietato")
+              << (catWrite_ ? ", frequenza cambiabile" : ", CAT in sola lettura")
+              << ", audio di serie " << defaults_.rate << " Hz " << tcirelay::sampleTypeName (defaults_.type).toStdString ()
+              << ' ' << defaults_.channels << " canali");
     return true;
+  }
+
+  // IC8TEM-Claude (19/12, voce 525 seguito): parametri che valgono subito, anche per i programmi gia' collegati
+  void TciServer::setOptions (bool audio, bool catWrite, tcirelay::AudioFormat const& defaults)
+  {
+    catWrite_ = catWrite;
+    defaults_ = defaults;
+    defaults_.channels = defaults.channels == 1 ? 1u : 2u;
+    if (!tcirelay::validRate (defaults_.rate)) defaults_.rate = 48000;
+    defaults_.frames = tcirelay::clampFrames (defaults_.frames, defaults_.channels);
+    if (audio == audioAllowed_) return;
+    audioAllowed_ = audio;
+    if (audio) return;
+    // audio vietato: chi lo riceveva si ferma e lo sa
+    QList<QPointer<QWebSocket>> stopped;
+    for (auto & e : state_)
+      if (e.second.audio)
+        {
+          e.second.audio = false;
+          e.second.pending.clear ();
+          e.second.rs.reset ();
+          stopped << QPointer<QWebSocket> {e.first};
+        }
+    for (auto const& s : stopped)
+      if (s && s->isValid ()) s->sendTextMessage (QStringLiteral ("audio_stop:0;"));
+    if (!stopped.isEmpty ()) LOG_INFO ("TCI server: audio RX vietato nei parametri, fermato a " << stopped.size () << " programmi");
+  }
+
+  TciServer::Client TciServer::newClient () const
+  {
+    Client c;
+    c.fmt = defaults_;
+    c.rs.setRate (defaults_.rate);
+    return c;
   }
 
   void TciServer::stop ()
@@ -196,7 +245,10 @@ namespace nbm
       QString {"vfo:0,1,%1;"}.arg (txf > 0 ? txf : f),                       // voce 525
       QString {"modulation:0,%1;"}.arg (mode), QString {"trx:0,%1;"}.arg (tf (tx)),
       QString {"split_enable:0,%1;"}.arg (tf (split)),                       // voce 525
-      "audio_samplerate:48000;",                                             // voce 525
+      // voce 525 seguito: il formato audio di serie scelto nei parametri
+      QString {"audio_samplerate:%1;"}.arg (defaults_.rate),
+      QString {"audio_stream_sample_type:%1;"}.arg (tcirelay::sampleTypeName (defaults_.type)),
+      QString {"audio_stream_channels:%1;"}.arg (defaults_.channels),
       "rx_enable:0,true;", "ready;"};
   }
 
@@ -223,7 +275,12 @@ namespace nbm
             bool ok {false};
             auto const hz = args.at (valueAt).trimmed ().toLongLong (&ok);
             // voce 525: la frequenza di TX (VFO 1) la calcola NBMODES dalla frequenza audio di TX: non si cambia da fuori
-            if (!ok || hz <= 0 || ch != "0" || !view_.setFrequency || !view_.setFrequency (hz))
+            // voce 525 seguito: con il CAT in sola lettura (parametri) nessun programma cambia la frequenza
+            if (!catWrite_)
+              {
+                LOG_INFO ("TCI server: frequenza rifiutata, CAT in sola lettura nei parametri: " << c);
+              }
+            else if (!ok || hz <= 0 || ch != "0" || !view_.setFrequency || !view_.setFrequency (hz))
               {
                 LOG_INFO ("TCI server: frequenza rifiutata: " << c);
               }
@@ -309,6 +366,13 @@ namespace nbm
         // un solo ricevitore (trx_count:1): si accetta 0 o niente
         if (!args.isEmpty () && args.first ().trimmed () != "0" && !args.first ().trimmed ().isEmpty ()) return {};
         bool const on = name == "audio_start";
+        // voce 525 seguito: audio RX vietato nei parametri: la risposta dice che resta fermo
+        if (on && !audioAllowed_)
+          {
+            LOG_INFO ("TCI server: audio RX chiesto da un altro programma, vietato nei parametri");
+            client.audio = false;
+            return {QStringLiteral ("audio_stop:0;")};
+          }
         if (on != client.audio)
           LOG_INFO ("TCI server: audio RX " << (on ? "chiesto" : "fermato") << " da un altro programma ("
                     << client.fmt.rate << " Hz, " << tcirelay::sampleTypeName (client.fmt.type).toStdString ()
@@ -379,9 +443,22 @@ namespace nbm
   {
     while (auto * s = server_->nextPendingConnection ())
       {
+        // IC8TEM-Claude (19/12, voce 525 seguito): sulla rete locale entrano solo gli indirizzi privati
+        if (lan_)
+          {
+            bool v4 {false};
+            auto const ip = s->peerAddress ().toIPv4Address (&v4);
+            if (!v4 || !tcirelay::lanPeerAllowed (ip))
+              {
+                LOG_WARN ("TCI server: rifiutato " << s->peerAddress ().toString () << ", non e' della rete locale");
+                s->abort ();
+                s->deleteLater ();
+                continue;
+              }
+          }
         LOG_INFO ("TCI server: collegato " << s->peerAddress ().toString () << ':' << s->peerPort ());
         clients_ << QPointer<QWebSocket> {s};
-        state_[s] = Client {};   // voce 525: formato di serie (48000 Hz, float32, 2 canali), audio spento
+        state_[s] = newClient ();   // voce 525: formato di serie dei parametri, audio spento
         if (!timer_->isActive ()) timer_->start ();   // voce 397 C10
         connect (s, &QWebSocket::textMessageReceived, this, [this, s] (QString const& msg) {
             for (auto const& part : msg.split (';', SkipEmptyParts))

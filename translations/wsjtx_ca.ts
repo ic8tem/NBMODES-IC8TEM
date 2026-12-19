@@ -2871,6 +2871,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Un altre NBMODES controla aquesta ràdio: des d'aquesta còpia, que només rep l'àudio, la prova de CAT no és possible. Per controlar la ràdio des d'aquí, tanqueu l'altre NBMODES i reinicieu aquest, o trieu una altra ràdio o un altre port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI per a altres programes</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Els programes que parlen TCI (registres, panells, skimmers) es connecten aquí: reben l&apos;àudio RX i l&apos;estat CAT (freqüència, mode, split, TX) i, si es permet, estableixen la freqüència. La transmissió i el mode es queden a NBMODES. El servidor s&apos;engega a Eines, on també hi ha aquests paràmetres.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21362,6 +21370,22 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer està actiu i la seva targeta amagada. Fes clic per tornar a veure la targeta</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Els programes que només parlen TCI es connecten aquí: llegeixen l&apos;estat CAT i l&apos;àudio RX i, si es permet, estableixen la freqüència de NBMODES. La transmissió la manté NBMODES. Paràmetres: Eines › Servidors per a altres programes.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Paràmetres del servidor TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI per a altres programes</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>El servidor s&apos;engega i s&apos;apaga a Eines › Servidors per a altres programes. Els mateixos paràmetres són a Configuració › Informes.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37946,6 +37970,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Mostra o amaga la targeta Multi Answer. Multi Answer continua actiu o apagat.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Port, adreça, àudio i CAT del servidor TCI. Si el servidor està engegat, es reinicia sol.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37988,6 +38016,125 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Manual actualitzat en italià, anglès i 19 llengües més.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Si el servidor està engegat, es reinicia sol amb els paràmetres nous. La transmissió i l&apos;àudio TX dels altres programes continuen bloquejats.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Envia l&apos;àudio RX als programes que el demanen</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Per defecte 41001. No és el port del servidor TCI de la ràdio (ExpertSDR 40001, Thetis 50001) ni el del servidor rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Només aquest PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Xarxa local (els PC de la xarxa de casa)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Només aquest PC és l&apos;opció segura. Xarxa local permet que també s&apos;hi connecti un registre o un skimmer en un altre PC de casa.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Escolta a:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Atenció: qualsevol PC de la xarxa local s&apos;hi pot connectar sense contrasenya, rebre l&apos;àudio RX i, si es permet a sota, canviar la freqüència. Les adreces públiques es rebutgen, però no obris mai aquest port al router. Windows pot demanar de deixar passar NBMODES pel tallafoc: permet-ho només per a les xarxes privades.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Els programes que demanen audio_start reben l&apos;àudio que NBMODES està rebent, en el format que triïn.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Només lectura (freqüència, mode, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Lectura i canvi de freqüència</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>La transmissió, l&apos;àudio TX, el mode i el split es queden a NBMODES en tots dos casos.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>enter de 16 bits</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>enter de 24 bits</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>enter de 32 bits</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>coma flotant de 32 bits</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Estèreo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Àudio per defecte:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>El format que rep un programa fins que en demana un altre. Gairebé tots els programes TCI trien el seu; 48000 Hz, coma flotant de 32 bits, estèreo és el d&apos;ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>El port %1 no és entre %2 i %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>El port %1 és el del servidor TCI de la ràdio: tria&apos;n un altre (per defecte 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>El port %1 ja l&apos;utilitza el servidor rigctld de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>El port %1 ja l&apos;utilitza un altre programa en aquest ordinador.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Servidor TCI per a altres programes (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Servidor TCI per a altres programes (ws://%1:%2, xarxa local)</translation>
     </message>
 </context>
 </TS>

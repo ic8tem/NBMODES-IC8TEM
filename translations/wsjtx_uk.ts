@@ -2844,6 +2844,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Цим трансивером керує інший NBMODES: з цієї копії, яка лише приймає звук, перевірка CAT неможлива. Щоб керувати трансивером звідси, закрийте інший NBMODES і перезапустіть цей або виберіть інший трансивер чи порт.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Сервер TCI для інших програм</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Програми, що працюють за TCI (логери, панелі, скімери), підключаються сюди: вони отримують RX-аудіо і стан CAT (частота, режим, split, TX) і, якщо дозволено, встановлюють частоту. Передача і режим залишаються за NBMODES. Сервер вмикається в меню Інструменти, там же є ці параметри.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20933,6 +20941,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer увімкнений, його картку сховано. Натисніть, щоб знову показати картку</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Програми, які підтримують лише TCI, підключаються сюди: вони читають стан CAT і RX-аудіо і, якщо дозволено, встановлюють частоту NBMODES. Передача залишається за NBMODES. Параметри: Інструменти › Сервери для інших програм.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Параметри сервера TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Сервер TCI для інших програм</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Сервер вмикається і вимикається в Інструменти › Сервери для інших програм. Ті самі параметри є в Налаштування › Звітування.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37403,6 +37427,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Показує або ховає картку Multi Answer. Multi Answer лишається увімкненим або вимкненим.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Порт, адреса, аудіо і CAT сервера TCI. Якщо сервер увімкнено, він сам перезапускається.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37445,6 +37473,125 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Оновлений посібник італійською, англійською та ще 19 мовами.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Якщо сервер увімкнено, він сам перезапускається з новими параметрами. Передача та TX-аудіо від інших програм залишаються заблокованими.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Надсилати RX-аудіо програмам, які його запитують</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Типово 41001. Не порт сервера TCI радіостанції (ExpertSDR 40001, Thetis 50001) і не порт сервера rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Лише цей ПК (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Локальна мережа (ПК вашої домашньої мережі)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Лише цей ПК — безпечний вибір. Локальна мережа дозволяє підключитися також логеру чи скімеру на іншому ПК у домі.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Слухати на:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Увага: будь-який ПК локальної мережі може підключитися без пароля, отримувати RX-аудіо і, якщо дозволено нижче, змінювати частоту. Публічні адреси відхиляються, але ніколи не відкривайте цей порт на роутері. Windows може запитати, чи пропускати NBMODES через брандмауер: дозвольте лише для приватних мереж.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Програми, які запитують audio_start, отримують аудіо, яке приймає NBMODES, у вибраному ними форматі.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Лише читання (частота, режим, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Читання і зміна частоти</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Передача, TX-аудіо, режим і split в обох випадках залишаються за NBMODES.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-бітне ціле</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-бітне ціле</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-бітне ціле</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-бітне з рухомою комою</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Моно</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Стерео</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Типове аудіо:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Формат, який програма отримує, доки не запитає інший. Більшість програм TCI вибирають свій; 48000 Hz, 32-бітне з рухомою комою, стерео — формат ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Порт %1 не між %2 і %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Порт %1 — це порт сервера TCI радіостанції: виберіть інший (типово 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Порт %1 уже використовує сервер rigctld NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Порт %1 уже використовує інша програма на цьому комп&apos;ютері.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Сервер TCI для інших програм (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Сервер TCI для інших програм (ws://%1:%2, локальна мережа)</translation>
     </message>
 </context>
 </TS>

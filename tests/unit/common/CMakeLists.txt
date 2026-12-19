@@ -613,8 +613,10 @@ add_executable (test_nbm_tci_relay
   ${CMAKE_SOURCE_DIR}/Logger.cpp
 )
 target_include_directories (test_nbm_tci_relay PRIVATE ${CMAKE_SOURCE_DIR}/lib)
-target_link_libraries (test_nbm_tci_relay wsjt_qt wsjt_cxx Qt5::Test Qt5::WebSockets Qt5::Network Boost::log_setup)
+# voce 525 seguito: anche i campi dei parametri (NbmTciServerParams in wsjt_qt), finestre senza schermo
+target_link_libraries (test_nbm_tci_relay wsjt_qt wsjt_cxx Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Widgets Boost::log_setup)
 add_test (NAME test_nbm_tci_relay COMMAND test_nbm_tci_relay)
+set_tests_properties (test_nbm_tci_relay PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
 # IC8TEM-Claude (9/12, voce 19): prefiltro di aircraft::windows(), stesse finestre del calcolo completo (dati finti)
 add_executable (test_nbm_aircraft_prefilter

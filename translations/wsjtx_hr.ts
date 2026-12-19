@@ -2869,6 +2869,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Drugi NBMODES upravlja ovim radiom: iz ove kopije, koja samo prima zvuk, CAT test nije moguć. Da biste radiom upravljali odavde, zatvorite drugi NBMODES i ponovno pokrenite ovaj, ili odaberite drugi radio ili port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI poslužitelj za druge programe</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Programi koji govore TCI (dnevnici, paneli, skimmeri) spajaju se ovdje: primaju RX audio i CAT stanje (frekvencija, način rada, split, TX) i, ako je dopušteno, postavljaju frekvenciju. Odašiljanje i način rada ostaju kod NBMODES-a. Poslužitelj se uključuje u izborniku Alati, gdje su i ovi parametri.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20988,6 +20996,22 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer je uključen, a kartica skrivena. Kliknite za ponovni prikaz kartice</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Programi koji govore samo TCI spajaju se ovdje: čitaju CAT stanje i RX audio i, ako je dopušteno, postavljaju frekvenciju NBMODES-a. Odašiljanje ostaje kod NBMODES-a. Parametri: Alati › Poslužitelji za druge programe.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Parametri TCI poslužitelja…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI poslužitelj za druge programe</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Poslužitelj se uključuje i isključuje u Alati › Poslužitelji za druge programe. Isti parametri su u Postavke › Izvještavanje.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37525,6 +37549,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Prikazuje ili skriva karticu Multi Answer. Multi Answer ostaje uključen ili isključen.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Port, adresa, audio i CAT TCI poslužitelja. Ako je poslužitelj uključen, sam se ponovno pokreće.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37567,6 +37595,125 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Ažuriran priručnik na talijanskom, engleskom i još 19 jezika.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Ako je poslužitelj uključen, sam se ponovno pokreće s novim parametrima. Odašiljanje i TX audio iz drugih programa ostaju blokirani.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Šalji RX audio programima koji ga traže</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Zadano 41001. Nije port TCI poslužitelja radija (ExpertSDR 40001, Thetis 50001) ni port rigctld poslužitelja.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Samo ovo računalo (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Lokalna mreža (računala vaše kućne mreže)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Samo ovo računalo je siguran izbor. Lokalna mreža dopušta da se spoji i dnevnik ili skimmer na drugom računalu u kući.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Sluša na:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Upozorenje: svako računalo lokalne mreže može se spojiti bez lozinke, primati RX audio i, ako je dolje dopušteno, mijenjati frekvenciju. Javne adrese se odbijaju, ali nikada ne otvarajte ovaj port na usmjerivaču. Windows može tražiti da propusti NBMODES kroz vatrozid: dopustite to samo za privatne mreže.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programi koji traže audio_start primaju audio koji NBMODES upravo prima, u formatu koji odaberu.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Samo čitanje (frekvencija, način rada, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Čitanje i promjena frekvencije</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Odašiljanje, TX audio, način rada i split ostaju kod NBMODES-a u oba slučaja.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bitni cijeli broj</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bitni cijeli broj</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bitni cijeli broj</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bitni pomični zarez</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Zadani audio:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Format koji program prima dok ne zatraži drugi. Većina TCI programa bira svoj; 48000 Hz, 32-bitni pomični zarez, stereo je format ExpertSDR-a.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 nije između %2 i %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 je port TCI poslužitelja radija: odaberite drugi (zadano 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Port %1 već koristi rigctld poslužitelj NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Port %1 već koristi drugi program na ovom računalu.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI poslužitelj za druge programe (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI poslužitelj za druge programe (ws://%1:%2, lokalna mreža)</translation>
     </message>
 </context>
 </TS>

@@ -2864,6 +2864,14 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>En annan NBMODES styr den här radion: CAT-testet går inte att göra från den här kopian, som bara tar emot ljudet. För att styra radion härifrån, stäng den andra NBMODES och starta om den här, eller välj en annan radio eller port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server för andra program</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Program som talar TCI (loggböcker, paneler, skimmers) ansluter här: de tar emot RX-ljudet och CAT-status (frekvens, läge, split, TX) och ställer, om det tillåts, in frekvensen. Sändning och läge stannar hos NBMODES. Servern slås på under Verktyg, där även dessa parametrar finns.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -20971,6 +20979,22 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer är på och kortet är dolt. Klicka för att visa kortet igen</translation>
     </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Program som bara talar TCI ansluter här: de läser CAT-status och RX-ljudet och ställer, om det tillåts, in NBMODES frekvens. Sändningen stannar hos NBMODES. Parametrar: Verktyg › Servrar för andra program.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Parametrar för TCI-server…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server för andra program</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Servern slås på och av under Verktyg › Servrar för andra program. Samma parametrar finns i Inställningar › Rapportering.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37480,6 +37504,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Visar eller döljer Multi Answer-kortet. Multi Answer förblir på eller av.</translation>
     </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Port, adress, ljud och CAT för TCI-servern. Om servern är på startar den om av sig själv.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37522,6 +37550,125 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Uppdaterad handbok på italienska, engelska och 19 andra språk.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Om servern är på startar den om av sig själv med de nya parametrarna. Sändning och TX-ljud från de andra programmen förblir blockerade.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Skicka RX-ljudet till programmen som begär det</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Standard 41001. Inte porten för radions TCI-server (ExpertSDR 40001, Thetis 50001) och inte heller rigctld-serverns.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Endast denna dator (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Lokalt nätverk (datorerna i ditt hemnätverk)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Endast denna dator är det säkra valet. Lokalt nätverk låter även en loggbok eller en skimmer på en annan dator i huset ansluta.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Lyssnar på:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Varning: varje dator i det lokala nätverket kan ansluta utan lösenord, ta emot RX-ljudet och, om det tillåts nedan, ändra frekvensen. Publika adresser avvisas, men öppna aldrig den här porten i routern. Windows kan fråga om NBMODES får passera brandväggen: tillåt det bara för privata nätverk.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Program som begär audio_start får ljudet som NBMODES tar emot, i det format de väljer.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Endast läsning (frekvens, läge, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Läsa och ändra frekvens</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Sändning, TX-ljud, läge och split stannar hos NBMODES i båda fallen.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bitars heltal</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bitars heltal</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bitars heltal</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bitars flyttal</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Standardljud:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Formatet ett program får tills det begär ett annat. De flesta TCI-program väljer sitt eget; 48000 Hz, 32-bitars flyttal, stereo är ExpertSDR:s.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 ligger inte mellan %2 och %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 är porten för radions TCI-server: välj en annan (standard 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Port %1 används redan av NBMODES rigctld-server.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Port %1 används redan av ett annat program på den här datorn.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI-server för andra program (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI-server för andra program (ws://%1:%2, lokalt nätverk)</translation>
     </message>
 </context>
 </TS>
