@@ -20951,6 +20951,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
             <numerusform>Son 30 dakikada %n istasyon · %1 UTC&apos;de güncellendi</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer kartı</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Multi Answer kartını tüm görünümlerde gösterir veya gizler. Gizlemek Multi Answer&apos;ı kapatmaz: açıksa üstte yeşil «MA açık» işareti görünür</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Göster</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Multi Answer kartını gizlemek için işareti kaldırın: Multi Answer açık veya kapalı kalır. Kartı yeniden görmek için: Görünüm › Multi Answer kartı veya üstteki yeşil «MA açık» işareti</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA açık</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer açık ve kartı gizli. Kartı yeniden göstermek için tıklayın</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37462,6 +37486,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Sizi son 30 dakikada alan her istasyon, dB ve mesafeyle, PSK Reporter&apos;a göre. İnternet gerekir.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Multi Answer kartını gösterir veya gizler. Multi Answer açık veya kapalı kalır.</translation>
     </message>
 </context>
 <context>

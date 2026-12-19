@@ -20832,6 +20832,30 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
             <numerusform>%n staciju pēdējo 30 minūšu laikā · atjaunots plkst. %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer kartīte</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Rāda vai slēpj Multi Answer kartīti visos skatos. Slēpšana neizslēdz Multi Answer: ja tas ir ieslēgts, augšā parādās zaļā zīme «MA ieslēgts»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Rādīt</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Noņemiet atzīmi, lai paslēptu Multi Answer kartīti: Multi Answer paliek ieslēgts vai izslēgts. Lai to atkal redzētu: Skats › Multi Answer kartīte vai zaļā zīme «MA ieslēgts» augšā</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA ieslēgts</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer ir ieslēgts un tā kartīte paslēpta. Noklikšķiniet, lai kartīti atkal parādītu</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37189,6 +37213,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Katra stacija, kas jūs uztvēra pēdējo 30 minūšu laikā, ar dB un attālumu, pēc PSK Reporter datiem. Nepieciešams internets.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Rāda vai slēpj Multi Answer kartīti. Multi Answer paliek ieslēgts vai izslēgts.</translation>
     </message>
 </context>
 <context>

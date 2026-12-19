@@ -42,6 +42,7 @@
 #include "NbmTxRowsFit.hpp"   // IC8TEM-Claude 9/12, voce 98: Tx1-Tx6 leggibili nella vista JTDX
 #include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
 #include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
+#include "NbmMaCardShow.hpp"  // IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude 10/12, voce 200: spareggio della tratta nella Caccia
 #include "NbmNotifyPage.hpp"
@@ -3889,6 +3890,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         d->show ();
       });
     head->addWidget (m_nbmMaOptBtn);
+    head->addWidget (nbmMaCardTick (c, true));   // IC8TEM-Claude (19/12, voce 524): «Mostra», per nascondere la scheda
     l->addLayout (head);
     auto * cols = label (tr ("#  Freq  Call    Loc   El  Age"), "nbmMuted", c);
     cols->setObjectName ("nbmPileupCols");
@@ -5281,6 +5283,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     m_nbmFt8Menu->addAction (maOpts);   // menù FT8/FT4 (prima in Decodifica)
     maOpts->setObjectName (QStringLiteral ("nbmActMaOptions"));   // IC8TEM-Claude (7/12): anche nel menu ☰ della vista compatta
+    nbmMaCardSetup ();   // IC8TEM-Claude (19/12, voce 524): Vista › Scheda Multi Answer (mainwindow_v524.cpp)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
     m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
@@ -6159,6 +6162,8 @@ void MainWindow::nbmApplyTooltips ()
                       return;
                     }
                   if (id == QLatin1String ("ma") && m_nbmMaAct) {m_nbmMaAct->setChecked (true); return;}   // voce 60: Multi Answer acceso
+                  // voce 524: «macard0»/«macard1» nasconde o rimette la scheda Multi Answer dal menu Vista
+                  if (id.startsWith (QLatin1String ("macard")) && m_nbmMaCardAct) {m_nbmMaCardAct->setChecked (id.endsWith ('1')); return;}
                   // 12/12 (sottoprofili, prova del cambio senza clic): «prof1» passa al profilo 1, «dx:IK0NHT» scrive il DX
                   // e rigenera i messaggi come farebbe l'operatore; nel registro nominativo, locatore, Tx1 e Tx6
                   // IC8TEM-Claude (18/12, voce 500, IC8TEM: «vista jtdx manca il puntamento azimut della stazione»): «grid:JN61»
@@ -6598,12 +6603,20 @@ void MainWindow::nbmRefreshMockup ()
         // liste sono gia' li', e il riquadro «Fox · Hound» sotto toglieva ~65 px alla pagina (a 1024x768 «Testo libero» e
         // «Invia messaggio» restavano tagliati). Se si passa alla pagina dei messaggi il riquadro torna
         bool const foxPageShown = mk.jtdxView && ui->tabWidget->currentIndex () == 1;
-        bool const any = (fox && !foxPageShown) || pileup || ma;
+        // IC8TEM-Claude (19/12, voce 524): la Multi Answer accesa solo se l'operatore non ha nascosto la scheda
+        bool const any = nbm::macardshow::narrowLists (fox && !foxPageShown, pileup, ma, m_nbmMaCardShown);
         bool moved = false;
         if (mk.listsCard && mk.listsCard->isHidden () == any) {mk.listsCard->setVisible (any); moved = true;}
         bool const off = false;   // IC8TEM-Claude (7/12, bozzetto approvato): Multi Answer si accende da ☰
         if (mk.maOffCard && mk.maOffCard->isHidden () == off) {mk.maOffCard->setVisible (off); moved = true;}
         if (moved) nbmFitMainArrangementSoon ();   // la colonna destra ha cambiato altezza
+      }
+    else if (!mk.listsInRight && mk.listsCard)
+      {
+        // IC8TEM-Claude (19/12, voce 524): vista normale (colonna Stato o finestra a parte), «Code e liste» nascosta
+        // dall'operatore resta solo per Fox e Pile-up Q65; le schede sotto salgono
+        bool const want = nbm::macardshow::asideLists (mk.wspr, fox, pileup, m_nbmMaCardShown);
+        if (mk.listsCard->isHidden () == want) {mk.listsCard->setVisible (want); nbmFitMainArrangementSoon ();}
       }
     if (mk.listsTitle) mk.listsTitle->setText (fox ? tr ("Fox · Hounds") : pileup ? tr ("Q65 Pile-up") : ma ? tr ("Multi Answer") : tr ("Queues and lists"));
     if (mk.q65Ftol) mk.q65Ftol->setVisible (!fox && m_mode == "Q65");
@@ -6631,6 +6644,7 @@ void MainWindow::nbmRefreshMockup ()
     if (mk.pileupList) mk.pileupList->setVisible (!fox && pileup && mk.pileupList->count ());
   }
   nbmRefreshCompactMa ();   // IC8TEM-Claude (8/12, voce 60): scheda Multi Answer della vista compatta G19
+  nbmMaCardSync ();         // IC8TEM-Claude (19/12, voce 524): pillola «MA accesa» con la scheda nascosta
   if (mk.statusCat)
     {
       bool const online = m_config.is_transceiver_online ();
@@ -9758,6 +9772,9 @@ void MainWindow::nbmApplyCompactSide (bool on)
       auto * head = new QHBoxLayout;
       head->setSpacing (8);
       head->addWidget (label (tr ("Multi Answer"), "nbmCardTitle", c));
+      // IC8TEM-Claude (19/12, voce 524): «Mostra» accanto al titolo, lontano dall'interruttore della Multi Answer (revisione:
+      // vicina all'interruttore poteva essere scambiata per lo spegnimento, e la MA restava accesa)
+      head->addWidget (nbmMaCardTick (c, false));
       mk.maState = new QLabel {c};
       mk.maState->setStyleSheet (QStringLiteral ("QLabel {color: #1F6FD1;}"));
       mk.maState->setToolTip (tr ("Slots in use of the slots allowed · stations in the queue · power of each slot"));
@@ -10424,7 +10441,8 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           bool const fox = m_config.special_op_id () == SpecOp::FOX;
           bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
           bool const ftx = m_mode == "FT8" || m_mode == "FT4";
-          bool const want = m.g19 && m.g19CmdInner && !fox && !pileup && !(ftx && m_nbmMaOn);
+          // voce 524: con la scheda Multi Answer nascosta il riquadro torna anche a Multi Answer accesa
+          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown);
           if (m.g19Cmd->isHidden () == want)
             {
               m.g19Cmd->setVisible (want);
@@ -10659,7 +10677,7 @@ void MainWindow::nbmRefreshCompactMa ()
   bool const fox = m_config.special_op_id () == SpecOp::FOX;
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
-  bool const show = mk.g19 && !fox && !pileup && ftx;
+  bool const show = nbm::macardshow::compactCard (mk.g19, fox, pileup, ftx, m_nbmMaCardShown);   // voce 524: o nascosta
   // voci 405 e 424: Blocca Freq TX solo nei modi che ce l'hanno, Vol TX diventa Pwr TX in WSPR
   if (mk.g19Hold) mk.g19Hold->setVisible (mk.g19 && !ui->cbHoldTxFreq->isHidden ());
   if (mk.g19TxLabel) mk.g19TxLabel->setText (ui->label->text ());
@@ -13052,6 +13070,9 @@ void MainWindow::nbmBuildMainMenu ()
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   nbmDxpedPlaceButtons (bars ? bars->headerRight () : nullptr,
                         m_nbmMock ? m_nbmMock->compactBar : nullptr,
+                        m_nbmMock ? static_cast<QWidget *> (m_nbmMock->compactWp) : nullptr);
+  // IC8TEM-Claude (19/12, voce 524): pillola «MA accesa» (Multi Answer accesa e scheda nascosta), negli stessi posti
+  nbmMaCardPlaceBadges (bars ? bars->headerRight () : nullptr, m_nbmMock ? m_nbmMock->compactBar : nullptr,
                         m_nbmMock ? static_cast<QWidget *> (m_nbmMock->compactWp) : nullptr);
   if (qEnvironmentVariableIsSet ("NBM_DXPED_DEMO")) QTimer::singleShot (9000, this, [this] {nbmDxpedDemo ();});
   // IC8TEM-Claude (17/12, voce 445): prova delle copie dei comandi (solo --test-mode con NBM_TEST_GUI e

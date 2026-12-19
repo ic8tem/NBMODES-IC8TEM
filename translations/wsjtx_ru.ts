@@ -21172,6 +21172,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
             <numerusform>%n станций за последние 30 минут · обновлено в %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Карточка Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Показывает или скрывает карточку Multi Answer во всех видах. Скрытие не выключает Multi Answer: если он включён, вверху появляется зелёная метка «MA вкл.»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Показать</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Снимите флажок, чтобы скрыть карточку Multi Answer: Multi Answer остаётся включённым или выключенным. Чтобы снова её увидеть: Вид › Карточка Multi Answer или зелёная метка «MA вкл.» вверху</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA вкл.</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer включён, его карточка скрыта. Нажмите, чтобы снова показать карточку</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37676,6 +37700,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Все станции, принявшие вас за последние 30 минут, с дБ и расстоянием, по данным PSK Reporter. Нужен интернет.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Показывает или скрывает карточку Multi Answer. Multi Answer остаётся включённым или выключенным.</translation>
     </message>
 </context>
 <context>

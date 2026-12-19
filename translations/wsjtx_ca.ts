@@ -21334,6 +21334,30 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
             <numerusform>%n estacions en els darrers 30 minuts · actualitzat a les %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Targeta Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Mostra o amaga la targeta Multi Answer a totes les vistes. Amagar-la no apaga Multi Answer: si està actiu, a dalt apareix la píndola verda «MA actiu»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostra</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Desmarca per amagar la targeta Multi Answer: Multi Answer continua actiu o apagat. Per tornar a veure-la: Visualitza › Targeta Multi Answer, o la píndola verda «MA actiu» a dalt</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA actiu</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer està actiu i la seva targeta amagada. Fes clic per tornar a veure la targeta</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37913,6 +37937,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Totes les estacions que t&apos;han rebut en els darrers 30 minuts, amb dB i distància, segons PSK Reporter. Necessita Internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Mostra o amaga la targeta Multi Answer. Multi Answer continua actiu o apagat.</translation>
     </message>
 </context>
 <context>

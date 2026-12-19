@@ -20960,6 +20960,30 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
             <numerusform>%n postaja u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Kartica Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Prikazuje ili skriva karticu Multi Answer u svim prikazima. Skrivanje ne isključuje Multi Answer: kad je uključen, gore se pojavljuje zelena oznaka «MA uklj.»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Prikaži</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Odznačite da sakrijete karticu Multi Answer: Multi Answer ostaje uključen ili isključen. Za ponovni prikaz: Prikaz › Kartica Multi Answer ili zelena oznaka «MA uklj.» gore</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA uklj.</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer je uključen, a kartica skrivena. Kliknite za ponovni prikaz kartice</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37492,6 +37516,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta, s dB i udaljenošću, prema PSK Reporteru. Treba internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Prikazuje ili skriva karticu Multi Answer. Multi Answer ostaje uključen ili isključen.</translation>
     </message>
 </context>
 <context>

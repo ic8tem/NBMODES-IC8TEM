@@ -22120,6 +22120,30 @@ Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde lis
             <numerusform>%n stationer inden for de seneste 30 minutter · opdateret kl. %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer-kort</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Viser eller skjuler Multi Answer-kortet i alle visninger. At skjule det slukker ikke Multi Answer: når det er tændt, vises den grønne pille «MA til» øverst</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Fjern fluebenet for at skjule Multi Answer-kortet: Multi Answer forbliver tændt eller slukket. Vis kortet igen: Vis › Multi Answer-kort, eller den grønne pille «MA til» øverst</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA til</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer er tændt og kortet er skjult. Klik for at vise kortet igen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38763,6 +38787,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Hver station, der har hørt dig inden for de seneste 30 minutter, med dB og afstand, ifølge PSK Reporter. Kræver internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Viser eller skjuler Multi Answer-kortet. Multi Answer forbliver tændt eller slukket.</translation>
     </message>
 </context>
 <context>

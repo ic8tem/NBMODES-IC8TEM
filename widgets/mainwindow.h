@@ -1692,6 +1692,19 @@ private:
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
   QAction * m_nbmMaAct {nullptr};
+  // IC8TEM-Claude (19/12, voce 524, IC8TEM: «multi answer potrebbe anche non vedersi, metti tickbox e menu per farlo
+  // sparire e riapparire»): la scheda Multi Answer si nasconde (Vista › Scheda Multi Answer e la casella «Mostra» nella
+  // sua testata) senza spegnere la MA; accesa e nascosta, la pillola «MA accesa» nella barra. widgets/mainwindow_v524.cpp
+  bool m_nbmMaCardShown {true};
+  QPointer<QAction> m_nbmMaCardAct;
+  QList<QPointer<QCheckBox>> m_nbmMaCardTicks;
+  QPointer<QToolButton> m_nbmMaCardHeaderBtn;
+  QPointer<QToolButton> m_nbmMaCardBarBtn;
+  void nbmMaCardSetup ();
+  void nbmMaCardSet (bool shown, char const * from);
+  QCheckBox * nbmMaCardTick (QWidget * parent, bool lists);
+  void nbmMaCardPlaceBadges (QWidget * header, QWidget * compactBar, QWidget * compactAfter);
+  void nbmMaCardSync ();
   // IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8
   nbm::BandSchedule m_nbmBandSched;
   QAction * m_nbmBandSchedAct {nullptr};
