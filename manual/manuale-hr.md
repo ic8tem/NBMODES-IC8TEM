@@ -373,6 +373,45 @@ A priori dekodiranja (označena a1…a9, q1…q3) su najslabija, ali i najizlož
 
 Od 50 MHz naviše filtar je zadano isključen (okvir «I od 50 MHz naviše»). Prozor testa prikazuje statistiku i omogućuje ručni prikaz zadržanih redova (oznaka **[MAN]**, nikad se ne prosljeđuju automatskom slijedu) ili povjerenje pošiljatelju za sesiju.
 
+### Što znači svaka oznaka
+
+Oznaka govori **što je dekoder uzeo kao poznato**: taj dio poruke nije pročitao iz signala, nego ga je pretpostavio. Ostatak («???») zaista je pročitao. Što je više dijelova uzeto kao poznato, to izlazi više slabih signala, ali je i lakše da red bude pogrešan.
+
+U FT8 rade dva dekodera: **višedretveni** (zadani, dolazi iz JTDX-a) i dekoder **WSJT-X** (s isključenim višedretvenim). Traže iste stvari, s nekoliko razlika navedenih u tablici. U primjerima ste vi IC8TEM, a u polju DX poziva je K1ABC (lokator FN42).
+
+| Oznaka | Što uzima kao poznato | Kada se pojavljuje | Koliko joj vjerovati, primjer |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: samo da je to CQ (u natjecanjima «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | kad zovete CQ ili niste u QSO-u, i nakon vašeg 73; s višedretvenim i kad zovete DX ili šaljete raport DX-u | prilično: pozivni znak i lokator pročitani su iz signala; pozivni znak koji nikad niste čuli provjerite. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: vaš pozivni znak na početku | s višedretvenim samo u 2 minute nakon vašeg odašiljanja; s WSJT-X-om kad zovete CQ, zovete DX, šaljete raport ili 73 | prilično: netko zove vas, ali pozivni znak te stanice pročitan je iz slabog signala: provjerite ga. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: vaš pozivni znak i pozivni znak DX-a | tijekom QSO-a, s običnim pozivnim znakom (bez neobičnih `/`) u polju DX poziva, samo blizu vaše RX ili TX frekvencije: do 5 Hz na HF-u, 15 Hz na 6 i 4 m, 50 Hz od 144 MHz naviše (s WSJT-X-om uvijek 50 Hz) | dobro: ostaje pročitati samo raport, R ili lokator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | cijela poruka «IC8TEM K1ABC RRR» | nakon što ste poslali R i raport (Tx3) ili RRR/RR73 (Tx4), na istoj udaljenosti od RX ili TX kao a3 | dekoder samo provjerava je li ta poruka tu: obično je točno, ali na vrlo slabom signalu može biti lažno. `IC8TEM K1ABC RRR a4` |
+| **a5** | cijela poruka «IC8TEM K1ABC 73» | kao a4 | kao a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | cijela poruka «IC8TEM K1ABC RR73» | kao a4 | kao a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | dva pozivna znaka iz reda dekodiranog 30 s ranije (isto razdoblje, parno ili neparno), na istoj frekvenciji i s istim DT-om. Dekoder isprobava sve moguće nastavke (raport, R i raport, RRR, RR73, 73, lokator) i zadržava najjasniji; ako je prethodni red bio CQ, isprobava samo isti CQ. Vrijedi za sve stanice, ne samo za vaš QSO | samo FT8. Obično iz kasne faze (dekoder MSHV), kao «a7 (L)», i s isključenim AP-om; u glavnom dekoderu samo s isključenim višedretvenim, s uključenim AP-om i ne u Fox/Houndu | srednje: ako je stanica prestala ili promijenila frekvenciju, može biti «duh» prethodnog reda. Za a priori filtar jedna a7 ne potvrđuje drugu a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | popis cijelih poruka između vas i DX-a: «IC8TEM K1ABC» samo ili s raportom (od −30 do +30), R i raport, RRR, RR73, 73 ili lokator, te «CQ K1ABC FN42» | samo FT8, samo na vašoj RX frekvenciji (±5 Hz), s pozivnim znakom **i** lokatorom DX-a u poljima, s uključenim AP-om, ne u Fox/Houndu, i samo ako u tom razdoblju nije izašao nijedan red unutar 3 Hz od vaše RX frekvencije | dekoder s popisa bira poruku najsličniju signalu. Služi za završetak teškog QSO-a; s «?» nije baš sigurna. `IC8TEM K1ABC R-18 a8` |
+| **a9** | ostale pomoći višedretvenog dekodera: CQ DX stanice koju pratite, s njezinim lokatorom («CQ K1ABC FN42»), njezini RR73 i 73 bilo kome («??? K1ABC RR73»), i sa složenim pozivnim znakom; poruke vašeg QSO-a očekivane blizu vaše RX frekvencije; pomoći u Houndu. Također redovi širokopojasnog slušanja (MSHV) s AP tipom 9 ili većim | FT8, višedretveni dekoder | najmanje sigurna: uvijek je provjerite prije odgovora. `W1XYZ K1ABC RR73 a9` |
+
+U Q65 oznaka počinje s **q**:
+
+| Oznaka | Što uzima kao poznato | Koliko joj vjerovati, primjer |
+|---|---|---|
+| **q0** | ništa: obično dekodiranje, nije a priori | kao red bez oznake. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | kao a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | kao a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», ili popis cijelih poruka između vas i DX-a, kao a8 | kao a3 ili a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», nakon što ste poslali R i raport | kao a4 (rijetka) |
+| **q5** | popis iz q3, uz traženje i drifta signala | kao a8 (rijetka) |
+
+Znamenka nakon Q65 oznake broji razdoblja zbrojena usrednjavanjem («q32» = q3 iz 2 razdoblja). «#» na kraju znači da stanica (u Q65 pile-up načinu) javlja da je primila zadnje odašiljanje svog korespondenta. A priori filtar tretira q1…q5 kao a1…a9; q0 ne.
+
+Ostali znakovi u istom stupcu:
+
+- **?** nakon poruke, sivi tekst: AP dekodiranje niske kvalitete (ili pronađeno osjetljivim motorom). a8 ga dobiva kad je sličnost s odabranom porukom slaba. a7 ga nikad nema.
+- **(L)**: red dolazi iz kasne faze; može stajati iza oznake («a7 (L)»). Sama nije a priori pomoć.
+- **d**: red vraćen ispravljanjem drifta (vidite «Drift (od 144 MHz)»). Mogao je biti pronađen i uz a priori pomoć, ali «d» to ne govori i a priori filtar ga ne zadržava.
+
+U ostalim vrstama rada: **FT4** ima samo a1, a2, a3 i a6 (a3 i a6 samo unutar 50 Hz od vaše RX frekvencije, bez AP-a u Fox/Houndu); **FST4** ima a1, a2, a3 i a6; **JT65** s AP-om ima «aN», s jednom znamenkom više kad koristi usrednjavanje. U Houndu i u natjecanjima sadržaj a1…a6 malo se mijenja (na primjer a1 = «CQ TEST ???»), a višedretveni dekoder u Houndu većinu svojih AP dekodiranja označava s a9.
+
 ## Šum i smetnje
 
 - **NB2** (FT8, «s i bez»): jedan prolaz s noise blankerom i jedan bez.

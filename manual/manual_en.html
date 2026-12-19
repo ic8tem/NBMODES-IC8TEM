@@ -3583,26 +3583,14 @@ right of Tx1–Tx6 when they do not fit there.</li>
 JTDX view</h3>
 <p><strong>What it is for:</strong> for people coming from JTDX who want
 the commands in the same places. Band activity on the left at full
-height, the commands above and below the RX Frequency window, a narrow
-column on the right with power, Tune, Monitor and Halt. The status bar
-at the bottom is there, as in JTDX.</p>
-<p><strong>Two arrangements</strong> (since 1.11.0), in <strong>☰ ›
-View › Main window arrangement</strong>:</p>
-<ul>
-<li><strong>JTDX view</strong> (default): with <strong>three
-columns</strong> when the window allows it, that is Band activity, RX
-Frequency and the column of commands side by side. Made for 15” screens:
-it fits at 1366×768 and at 1280×720 (also 1920×1080 with text at 150%).
-The three columns are not used when the mode turns RX Frequency off
-(Echo, WSPR, QO-100) or when the Multi Answer or «Queues and lists» is
-open under the commands: then the previous arrangement stays.</li>
-<li><strong>JTDX view, two columns</strong>: Band activity and RX
-Frequency side by side at full width and the commands in a strip below.
-If the window is too small (at least 8 lines of decodes are needed above
-the strip) the normal JTDX view is used.</li>
-</ul>
-<p>There is no fixed threshold in pixels: NBMODES works out whether the
-columns fit from the width of the decode lines.</p>
+height, on the right the commands above and below the RX Frequency
+window: the paired buttons (Enable TX, Halt TX, Log QSO, Tune, Monitor,
+Stop…) are narrow as in JTDX, as wide as their label, and the room left
+goes to the Tx1–Tx6 messages. Power (Vol TX) is vertical next to the S
+meter. The status bar at the bottom is there, as in JTDX.</p>
+<p>Since 1.12.0 there is one JTDX view, always in this form: the
+three-column form and the «JTDX view, two columns» entry are gone (they
+had RX Frequency as tall as the window, unlike JTDX).</p>
 <p>Things to know:</p>
 <ul>
 <li>above RX Frequency, next to <strong>Wanted</strong>, the
@@ -5633,8 +5621,195 @@ often.</p>
 <strong>Hide AP information</strong>. In <strong>Settings ›
 Notifications › Markers</strong> the box <strong>Hide hint char</strong>
 removes the a1…a9 code from the line (the «?» stays).</p>
+<h3 id="what-each-code-means"><a name="what-each-code-means"></a><span
+class="header-section-number">13.8.2</span> What each code means</h3>
+<p>The code tells you <strong>what the decoder took for
+granted</strong>: it did not read that part of the message from the
+signal, it assumed it. The rest (the «???») it really read. The more
+parts are taken for granted, the more weak signals come out, but the
+easier it is for the line to be wrong.</p>
+<p>In FT8 there are two decoders: the <strong>multithread</strong> one
+(the default, it comes from JTDX) and the <strong>WSJT-X</strong> one
+(with multithread off). They look for the same things, with a few
+differences written in the table. In the examples you are IC8TEM and the
+DX Call box holds K1ABC (grid FN42).</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it takes for granted</th>
+<th>When it appears</th>
+<th>How far to trust it, example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong></td>
+<td>«CQ ??? ???»: only that it is a CQ (in contests «CQ TEST», «CQ FD»,
+«CQ RU», «CQ WW»)</td>
+<td>when you call CQ or are not in a QSO, and after your 73; with
+multithread also when you call a DX or send them the report</td>
+<td>fairly: callsign and grid are read from the signal; check a callsign
+you have never heard. <code>CQ K1ABC FN42 a1</code></td>
+</tr>
+<tr>
+<td><strong>a2</strong></td>
+<td>«IC8TEM ??? ???»: your callsign first</td>
+<td>with multithread only in the 2 minutes after one of your
+transmissions; with WSJT-X when you call CQ, call a DX, send the report
+or the 73</td>
+<td>fairly: someone is calling you, but their callsign is read from a
+weak signal: check it. <code>IC8TEM K1ABC FN42 a2</code></td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>«IC8TEM K1ABC ???»: your callsign and the DX callsign</td>
+<td>during the QSO, with a normal callsign (no odd <code>/</code>) in
+the DX Call box, only close to your RX or TX frequency: within 5 Hz on
+HF, 15 Hz on 6 and 4 m, 50 Hz from 144 MHz up (with WSJT-X always 50
+Hz)</td>
+<td>good: only the report, the R or the grid are left to read.
+<code>IC8TEM K1ABC R-15 a3</code></td>
+</tr>
+<tr>
+<td><strong>a4</strong></td>
+<td>the whole message «IC8TEM K1ABC RRR»</td>
+<td>after you sent the R and report (Tx3) or RRR/RR73 (Tx4), at the same
+distance from RX or TX as a3</td>
+<td>the decoder only checks that this message is there: usually right,
+but on a very weak signal it can be false.
+<code>IC8TEM K1ABC RRR a4</code></td>
+</tr>
+<tr>
+<td><strong>a5</strong></td>
+<td>the whole message «IC8TEM K1ABC 73»</td>
+<td>as a4</td>
+<td>as a4. <code>IC8TEM K1ABC 73 a5</code></td>
+</tr>
+<tr>
+<td><strong>a6</strong></td>
+<td>the whole message «IC8TEM K1ABC RR73»</td>
+<td>as a4</td>
+<td>as a4. <code>IC8TEM K1ABC RR73 a6</code></td>
+</tr>
+<tr>
+<td><strong>a7</strong></td>
+<td>the two callsigns of a line decoded 30 s earlier (same period, even
+or odd), at the same frequency and the same DT. The decoder tries every
+possible follow-up (report, R and report, RRR, RR73, 73, grid) and keeps
+the clearest; if the earlier line was a CQ it only tries the same CQ. It
+works for every station, not only for your QSO</td>
+<td>FT8 only. Usually from the late phase (MSHV decoder), as «a7 (L)»,
+even with AP off; in the main decoder only with multithread off, with AP
+on and not in Fox/Hound</td>
+<td>medium: if the station stopped or changed frequency it can be a
+«ghost» of the earlier line. For the a-priori filter an a7 does not
+confirm another a7. <code>IK0NHT K1ABC RR73 a7</code></td>
+</tr>
+<tr>
+<td><strong>a8</strong></td>
+<td>a list of complete messages between you and the DX: «IC8TEM K1ABC»
+alone or with a report (−30 to +30), R and report, RRR, RR73, 73 or
+grid, and «CQ K1ABC FN42»</td>
+<td>FT8 only, only on your RX frequency (±5 Hz), with DX callsign
+<strong>and</strong> grid in the boxes, AP on, not in Fox/Hound, and
+only if in that period no line came out within 3 Hz of your RX
+frequency</td>
+<td>the decoder picks the message of the list that best matches the
+signal. It helps to finish a hard QSO; with the «?» it is not very safe.
+<code>IC8TEM K1ABC R-18 a8</code></td>
+</tr>
+<tr>
+<td><strong>a9</strong></td>
+<td>the other aids of the multithread decoder: the CQ of the DX you
+follow with their grid («CQ K1ABC FN42»), their RR73 and 73 to anybody
+(«??? K1ABC RR73»), also with a compound callsign; the messages of your
+QSO expected close to your RX frequency; the Hound aids. Also the
+wideband (MSHV) lines with an AP type of 9 or more</td>
+<td>FT8, multithread decoder</td>
+<td>the least safe: always check it before answering.
+<code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+</tbody>
+</table>
+<p>In Q65 the code starts with <strong>q</strong>:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it takes for granted</th>
+<th>How far to trust it, example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q0</strong></td>
+<td>nothing: normal decode, not a priori</td>
+<td>like a line with no code. <code>CQ K1ABC FN42 q0</code></td>
+</tr>
+<tr>
+<td><strong>q1</strong></td>
+<td>«CQ ??? ???»</td>
+<td>as a1. <code>CQ K1ABC FN42 q1</code></td>
+</tr>
+<tr>
+<td><strong>q2</strong></td>
+<td>«IC8TEM ??? ???»</td>
+<td>as a2. <code>IC8TEM K1ABC FN42 q2</code></td>
+</tr>
+<tr>
+<td><strong>q3</strong></td>
+<td>«IC8TEM K1ABC ???», or a list of complete messages between you and
+the DX, as a8</td>
+<td>as a3 or a8. <code>IC8TEM K1ABC -21 q3</code></td>
+</tr>
+<tr>
+<td><strong>q4</strong></td>
+<td>«IC8TEM K1ABC RRR», after you sent the R and report</td>
+<td>as a4 (rare)</td>
+</tr>
+<tr>
+<td><strong>q5</strong></td>
+<td>the q3 list, also searching for the signal drift</td>
+<td>as a8 (rare)</td>
+</tr>
+</tbody>
+</table>
+<p>The digit after the Q65 code counts the periods summed by averaging
+(«q32» = q3 over 2 periods). The «#» at the end means that the station
+(in Q65 pile-up mode) says it copied the last transmission of its
+partner. The a-priori filter treats q1…q5 like a1…a9; q0 not.</p>
+<p>Other marks in the same column:</p>
+<ul>
+<li><strong>?</strong> after the message, grey text: AP decode of low
+quality (or found by the sensitive engine). An a8 gets it when the match
+with the chosen message is poor. An a7 never has it.</li>
+<li><strong>(L)</strong>: the line comes from the late phase; it can
+follow a code («a7 (L)»). On its own it is not an a-priori aid.</li>
+<li><strong>d</strong>: line recovered with the drift (see «Drift (from
+144 MHz)»). It may also have been found with an a-priori aid, but the
+«d» does not say so and the a-priori filter does not hold it back.</li>
+</ul>
+<p>In the other modes: <strong>FT4</strong> has only a1, a2, a3 and a6
+(a3 and a6 only within 50 Hz of your RX frequency, no AP in Fox/Hound);
+<strong>FST4</strong> has a1, a2, a3 and a6; <strong>JT65</strong> with
+AP has «aN», with one more digit when it uses averaging. In Hound and in
+contests the content of a1…a6 changes a little (for example a1 = «CQ
+TEST ???»), and in Hound the multithread decoder marks most of its AP
+decodes a9.</p>
 <h3 id="the-a-priori-filter"><a name="the-a-priori-filter"></a><span
-class="header-section-number">13.8.2</span> The a-priori filter</h3>
+class="header-section-number">13.8.3</span> The a-priori filter</h3>
 <p>The filter holds back the weakest AP decodes until they are
 confirmed. It is set in the window <strong>Tools › Tests and comparisons
 › A-priori benchmark</strong>:</p>
@@ -5649,7 +5824,7 @@ by default, so from 50 MHz up AP decodes are shown at once as without
 the filter.</li>
 </ul>
 <h3 id="what-happens-to-a-held-decode"><a name="what-happens-to-a-held-decode"></a><span
-class="header-section-number">13.8.3</span> What happens to a held
+class="header-section-number">13.8.4</span> What happens to a held
 decode</h3>
 <ol style="list-style-type: decimal">
 <li>It goes only to ALL.TXT: it does not reach Band Activity, Rx
@@ -5672,7 +5847,7 @@ of the late phase. It is always and only a confirmation: a missing
 sender is never discarded for that. With <code>--test-mode</code> the
 program sends no spots to PSK Reporter.</p>
 <h3 id="the-a-priori-benchmark-window"><a name="the-a-priori-benchmark-window"></a><span
-class="header-section-number">13.8.4</span> The A-priori benchmark
+class="header-section-number">13.8.5</span> The A-priori benchmark
 window</h3>
 <ul>
 <li><strong>Statistics since start</strong>: by mode and code, how many
@@ -5698,7 +5873,7 @@ at −24 dB. You do not see it at once: it is in ALL.TXT. Two minutes
 later K1ABC is active on PSK Reporter and the line appears in Band
 Activity with <strong>[PSK]</strong>.</p>
 <h3 id="common-mistakes-3"><a name="common-mistakes-3"></a><span
-class="header-section-number">13.8.5</span> Common mistakes</h3>
+class="header-section-number">13.8.6</span> Common mistakes</h3>
 <ul>
 <li>«AP lines arrive late»: it is the filter. If it bothers you, raise
 the threshold (for example −24 dB) instead of switching it off.</li>

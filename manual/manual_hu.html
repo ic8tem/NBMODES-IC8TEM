@@ -1037,12 +1037,10 @@ oldalt teljes magasságban, a parancsok jobb oldalt;</li>
 óta a parancsok minden nézetben ugyanazok; egy bekapcsolt, de a nézetben
 nem látható parancsot a «<strong>⚠ Active, not shown here: …</strong>»
 (aktív, de itt nem látható) felirat jelez.</p>
-<p>A <strong>JTDX nézet</strong> <strong>három oszlopot</strong> használ
-(Sávaktivitás, RX frekvencia és parancsok egymás mellett), ha az ablak
-engedi, például 15 hüvelykes képernyőkön 1366×768-on vagy 1280×720-on. A
-<strong>JTDX view, two columns</strong> (JTDX nézet, két oszlop) a
-dekódolásokat teljes szélességben egymás mellé teszi, a parancsokat
-pedig alattuk egy sávba.</p>
+<p>A <strong>JTDX nézet</strong> olyan, mint a JTDX-ben: a Sávaktivitás
+balra, teljes magasságban, a parancsok az RX frekvencia felett és alatt,
+keskeny gombokkal. Az 1.12.0 óta nincs többé három- és kétoszlopos
+forma.</p>
 <p>Ha a választott elrendezés nem fér el az ablakban, az NBMODES a
 legközelebbi elférőt használja, és ezt a naplóba írja («Disposizione
 finestra» sor).</p>
@@ -1328,6 +1326,198 @@ MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és
 lehetővé teszi a visszatartott sorok kézi megjelenítését
 (<strong>[MAN]</strong> jel, soha nem kerül az automatikus sorrendbe),
 vagy egy küldő megbízhatónak jelölését a munkamenet idejére.</p>
+<h3 id="mit-jelentenek-a-jelolesek"><a name="mit-jelentenek-a-jelolesek"></a><span
+class="header-section-number">8.4.1</span> Mit jelentenek a
+jelölések</h3>
+<p>A jelölés megmondja, <strong>mit vett adottnak a dekóder</strong>: az
+üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A
+többit (a «???» részeket) valóban kiolvasta. Minél több részt vesz
+adottnak, annál több gyenge jel jön elő, de annál könnyebben lesz hibás
+a sor.</p>
+<p>FT8-ban két dekóder dolgozik: a <strong>többszálú</strong>
+(alapértelmezett, a JTDX-ből származik) és a <strong>WSJT-X</strong>
+dekódere (kikapcsolt többszálú dekóderrel). Ugyanazokat keresik, néhány
+eltéréssel, amelyek a táblázatban szerepelnek. A példákban te vagy az
+IC8TEM, és a DX Call mezőben K1ABC áll (lokátor FN42).</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Jelölés</th>
+<th>Mit vesz adottnak</th>
+<th>Mikor jelenik meg</th>
+<th>Mennyire megbízható, példa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong></td>
+<td>«CQ ??? ???»: csak azt, hogy CQ (versenyekben «CQ TEST», «CQ FD»,
+«CQ RU», «CQ WW»)</td>
+<td>amikor CQ-t hívsz vagy nem vagy QSO-ban, és a 73-ad után; a
+többszálúval akkor is, amikor egy DX-et hívsz vagy riportot küldesz a
+DX-nek</td>
+<td>eléggé: a hívójel és a lokátor a jelből van kiolvasva; egy sosem
+hallott hívójelet ellenőrizz. <code>CQ K1ABC FN42 a1</code></td>
+</tr>
+<tr>
+<td><strong>a2</strong></td>
+<td>«IC8TEM ??? ???»: a te hívójeled elöl</td>
+<td>a többszálúval csak egy adásod utáni 2 percben; a WSJT-X-szel amikor
+CQ-t hívsz, DX-et hívsz, riportot vagy 73-at küldesz</td>
+<td>eléggé: valaki téged hív, de a hívó állomás hívójele gyenge jelből
+van kiolvasva: ellenőrizd. <code>IC8TEM K1ABC FN42 a2</code></td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>«IC8TEM K1ABC ???»: a te hívójeled és a DX-é</td>
+<td>QSO közben, normál hívójellel (furcsa <code>/</code> nélkül) a DX
+Call mezőben, csak az RX vagy TX frekvenciád közelében: HF-en 5 Hz-en, 6
+és 4 m-en 15 Hz-en, 144 MHz-től felfelé 50 Hz-en belül (a WSJT-X-szel
+mindig 50 Hz)</td>
+<td>jó: csak a riport, az R vagy a lokátor marad kiolvasandó.
+<code>IC8TEM K1ABC R-15 a3</code></td>
+</tr>
+<tr>
+<td><strong>a4</strong></td>
+<td>a teljes «IC8TEM K1ABC RRR» üzenet</td>
+<td>miután elküldted az R-t és a riportot (Tx3) vagy az RRR/RR73-at
+(Tx4), az RX-től vagy TX-től ugyanakkora távolságon belül, mint az
+a3</td>
+<td>a dekóder csak azt ellenőrzi, hogy ez az üzenet ott van-e: általában
+helyes, de nagyon gyenge jelen lehet téves.
+<code>IC8TEM K1ABC RRR a4</code></td>
+</tr>
+<tr>
+<td><strong>a5</strong></td>
+<td>a teljes «IC8TEM K1ABC 73» üzenet</td>
+<td>mint az a4</td>
+<td>mint az a4. <code>IC8TEM K1ABC 73 a5</code></td>
+</tr>
+<tr>
+<td><strong>a6</strong></td>
+<td>a teljes «IC8TEM K1ABC RR73» üzenet</td>
+<td>mint az a4</td>
+<td>mint az a4. <code>IC8TEM K1ABC RR73 a6</code></td>
+</tr>
+<tr>
+<td><strong>a7</strong></td>
+<td>egy 30 s-mal korábban dekódolt sor két hívójele (ugyanaz a periódus,
+páros vagy páratlan), ugyanazon a frekvencián és ugyanazzal a DT-vel. A
+dekóder minden lehetséges folytatást kipróbál (riport, R és riport, RRR,
+RR73, 73, lokátor), és a legtisztábbat tartja meg; ha a korábbi sor CQ
+volt, csak ugyanazt a CQ-t próbálja. Minden állomásra érvényes, nem csak
+a te QSO-dra</td>
+<td>csak FT8. Általában a késői fázisból (MSHV dekóder), «a7 (L)»
+formában, kikapcsolt AP mellett is; a fő dekóderben csak kikapcsolt
+többszálú dekóderrel, bekapcsolt AP-vel és nem Fox/Hound módban</td>
+<td>közepes: ha az állomás abbahagyta vagy frekvenciát váltott, lehet a
+korábbi sor «szelleme». Az a priori szűrő számára egy a7 nem erősít meg
+egy másik a7-et. <code>IK0NHT K1ABC RR73 a7</code></td>
+</tr>
+<tr>
+<td><strong>a8</strong></td>
+<td>teljes üzenetek listája közted és a DX között: «IC8TEM K1ABC»
+magában vagy riporttal (−30-tól +30-ig), R és riport, RRR, RR73, 73 vagy
+lokátor, valamint «CQ K1ABC FN42»</td>
+<td>csak FT8, csak az RX frekvenciádon (±5 Hz), ha a DX hívójele
+<strong>és</strong> lokátora a mezőkben van, az AP be van kapcsolva, nem
+Fox/Hound módban, és csak ha abban a periódusban nem jött ki sor az RX
+frekvenciádtól 3 Hz-en belül</td>
+<td>a dekóder a lista azon üzenetét választja, amely a leginkább
+hasonlít a jelre. Segít lezárni egy nehéz QSO-t; «?» jellel kevéssé
+biztos. <code>IC8TEM K1ABC R-18 a8</code></td>
+</tr>
+<tr>
+<td><strong>a9</strong></td>
+<td>a többszálú dekóder egyéb segítségei: a követett DX CQ-ja a
+lokátorral («CQ K1ABC FN42»), a DX RR73-ai és 73-ai bárkinek («??? K1ABC
+RR73»), összetett hívójellel is; a QSO-d várt üzenetei az RX frekvenciád
+közelében; a Hound segítségek. Továbbá a szélessávú vétel (MSHV) sorai
+9-es vagy magasabb AP típussal</td>
+<td>FT8, többszálú dekóder</td>
+<td>a legkevésbé biztos: válasz előtt mindig ellenőrizd.
+<code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+</tbody>
+</table>
+<p>Q65-ben a jelölés <strong>q</strong>-val kezdődik:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Jelölés</th>
+<th>Mit vesz adottnak</th>
+<th>Mennyire megbízható, példa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q0</strong></td>
+<td>semmit: normál dekódolás, nem a priori</td>
+<td>mint egy jelölés nélküli sor. <code>CQ K1ABC FN42 q0</code></td>
+</tr>
+<tr>
+<td><strong>q1</strong></td>
+<td>«CQ ??? ???»</td>
+<td>mint az a1. <code>CQ K1ABC FN42 q1</code></td>
+</tr>
+<tr>
+<td><strong>q2</strong></td>
+<td>«IC8TEM ??? ???»</td>
+<td>mint az a2. <code>IC8TEM K1ABC FN42 q2</code></td>
+</tr>
+<tr>
+<td><strong>q3</strong></td>
+<td>«IC8TEM K1ABC ???», vagy teljes üzenetek listája közted és a DX
+között, mint az a8</td>
+<td>mint az a3 vagy az a8. <code>IC8TEM K1ABC -21 q3</code></td>
+</tr>
+<tr>
+<td><strong>q4</strong></td>
+<td>«IC8TEM K1ABC RRR», miután elküldted az R-t és a riportot</td>
+<td>mint az a4 (ritka)</td>
+</tr>
+<tr>
+<td><strong>q5</strong></td>
+<td>a q3 listája, a jel elcsúszását is keresve</td>
+<td>mint az a8 (ritka)</td>
+</tr>
+</tbody>
+</table>
+<p>A Q65 jelölés utáni számjegy az átlagolással összegzett periódusokat
+számolja («q32» = q3 2 perióduson át). A végén álló «#» azt jelenti,
+hogy az állomás (Q65 pile-up módban) jelzi: vette a partnere utolsó
+adását. Az a priori szűrő a q1…q5 jelöléseket úgy kezeli, mint az
+a1…a9-et; a q0-t nem.</p>
+<p>Ugyanebben az oszlopban lévő egyéb jelek:</p>
+<ul>
+<li><strong>?</strong> az üzenet után, szürke szöveg: gyenge minőségű AP
+dekódolás (vagy az érzékeny motor találta). Egy a8 akkor kapja meg, ha
+gyenge a hasonlóság a választott üzenettel. Egy a7-nél soha nincs.</li>
+<li><strong>(L)</strong>: a sor a késői fázisból jön; állhat egy jelölés
+után («a7 (L)»). Magában nem a priori segítség.</li>
+<li><strong>d</strong>: elcsúszással visszanyert sor (lásd «Elcsúszás
+(144 MHz-től)»). Lehet, hogy a priori segítséggel is találták, de a «d»
+ezt nem mondja meg, és az a priori szűrő nem tartja vissza.</li>
+</ul>
+<p>A többi üzemmódban: az <strong>FT4</strong>-nek csak a1, a2, a3 és a6
+jelölése van (az a3 és az a6 csak az RX frekvenciádtól 50 Hz-en belül,
+Fox/Hound módban nincs AP); az <strong>FST4</strong>-nek a1, a2, a3 és
+a6; a <strong>JT65</strong> AP-vel «aN» jelölést ad, egy további
+számjeggyel, ha átlagolást használ. Hound módban és versenyekben az
+a1…a6 tartalma kicsit változik (például a1 = «CQ TEST ???»), és Hound
+módban a többszálú dekóder az AP dekódolásai nagy részét a9-cel
+jelöli.</p>
 <h2 id="zaj-es-zavarok"><a name="zaj-es-zavarok"></a><span class="header-section-number">8.5</span>
 Zaj és zavarok</h2>
 <ul>

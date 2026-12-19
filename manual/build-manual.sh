@@ -8,6 +8,22 @@
 set -e
 cd "$(dirname "$0")"
 CHROME=${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)}
+# IC8TEM-Claude (19/12, voce 540): su Windows (Git Bash) Chrome e pandoc spesso non sono nel PATH, e Chrome, che e' un
+# programma Windows, non capisce i percorsi /tmp/...: i PDF non venivano creati. Si cercano nei posti soliti, si passano
+# a Chrome percorsi Windows (cygpath -w) e un profilo a parte (--user-data-dir), altrimenti con un Chrome gia' aperto
+# la stampa headless non scrive niente.
+for C in "/c/Program Files/Google/Chrome/Application/chrome.exe" "/c/Program Files (x86)/Google/Chrome/Application/chrome.exe"; do
+  if [ -z "$CHROME" ] && [ -x "$C" ]; then CHROME=$C; fi
+done
+if ! command -v pandoc >/dev/null 2>&1; then
+  for P in "/c/Users/$USERNAME/AppData/Local/Pandoc" "/c/Program Files/Pandoc"; do
+    if [ -x "$P/pandoc.exe" ]; then PATH="$P:$PATH"; break; fi
+  done
+fi
+TMPD=$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/nbm_manual_$$")
+mkdir -p "$TMPD"
+trap 'rm -rf "$TMPD" 2>/dev/null || true' EXIT
+winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
 LANGS=${*:-$(ls manuale-*.md | sed 's/manuale-\(.*\)\.md/\1/')}
 for L in $LANGS; do
   SRC=manuale-$L.md
@@ -16,16 +32,14 @@ for L in $LANGS; do
     --metadata pagetitle="NBMODES" --template=template-qt.html -o manual_$L.html
   node qt-anchors.js manual_$L.html
   # HTML per la stampa (CSS completo) e PDF A4
-  # IC8TEM-Claude (19/12, voce 537): da Git Bash Chrome (programma Windows) non trova /tmp/... e non crea il PDF:
-  # file di stampa in ${TMPDIR:-/tmp} e, se c'e' cygpath, percorsi Windows a Chrome (pagina e PDF)
-  PRINT=${TMPDIR:-/tmp}/nbm_manual_print_$L.html
   pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
-    --css=print.css --embed-resources --standalone -o "$PRINT"
-  PDF=$(pwd)/NBMODES-manuale-$L.pdf
-  if command -v cygpath >/dev/null 2>&1; then PRINT=$(cygpath -w "$PRINT"); PDF=$(cygpath -w "$PDF"); fi
+    --css=print.css --embed-resources --standalone -o "$TMPD/nbm_manual_print_$L.html"
   if [ -n "$CHROME" ]; then
+    rm -f NBMODES-manuale-$L.pdf
     "$CHROME" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
-      --print-to-pdf="$PDF" "$PRINT" 2>/dev/null
+      --user-data-dir="$(winpath "$TMPD/chrome")" \
+      --print-to-pdf="$(winpath "$PWD/NBMODES-manuale-$L.pdf")" "$(winpath "$TMPD/nbm_manual_print_$L.html")" 2>/dev/null || true
+    if [ ! -s NBMODES-manuale-$L.pdf ]; then echo "PDF non creato per $L" >&2; fi
   else
     echo "Chrome non trovato: PDF non creato per $L" >&2
   fi
