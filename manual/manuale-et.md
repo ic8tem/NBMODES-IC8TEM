@@ -373,6 +373,45 @@ A priori dekodeeringud (märgistusega a1…a9, q1…q3) on kõige nõrgemad, aga
 
 Alates 50 MHz on filter vaikimisi väljas (kast «Ka alates 50 MHz»). Võrdlustesti aken näitab statistikat ja lubab kinnihoitud ridu käsitsi näidata (märk **[MAN]**, ei lähe kunagi automaatjärjestusse) või usaldada saatjat seansi lõpuni.
 
+### Mida iga märgis tähendab
+
+Märgis ütleb, **mida dekooder pidas teadaolevaks**: seda sõnumi osa ta signaalist ei lugenud, vaid eeldas. Ülejäänu («???») luges ta päriselt. Mida rohkem osi peetakse teadaolevaks, seda rohkem nõrku signaale välja tuleb, aga seda kergemini võib rida olla vale.
+
+FT8-s töötab kaks dekoodrit: **mitmelõimeline** (vaikimisi, pärineb JTDX-ist) ja **WSJT-X** dekooder (kui mitmelõimeline on väljas). Need otsivad samu asju, mõne erinevusega, mis on tabelis kirjas. Näidetes oled sina IC8TEM ja DX kutsungi kastis on K1ABC (lokaator FN42).
+
+| Märgis | Mida peab teadaolevaks | Millal ilmub | Kui palju usaldada, näide |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: ainult et see on CQ (võistlustel «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | kui kutsud CQ-d või pole QSO-s, ja pärast sinu 73-t; mitmelõimelisega ka siis, kui kutsud DX-i või saadad talle raporti | üsna: kutsung ja lokaator on signaalist loetud; kutsung, mida pole kunagi kuulnud, kontrolli üle. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: sinu kutsung alguses | mitmelõimelisega ainult 2 minuti jooksul pärast sinu saatmist; WSJT-X-iga, kui kutsud CQ-d, kutsud DX-i, saadad raporti või 73 | üsna: keegi kutsub sind, aga tema kutsung on loetud nõrgast signaalist: kontrolli see üle. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: sinu kutsung ja DX-i kutsung | QSO ajal, kui DX kutsungi kastis on tavaline kutsung (ilma veidrate `/` märkideta), ainult sinu RX- või TX-sageduse lähedal: HF-il kuni 5 Hz, 6 ja 4 m-l 15 Hz, alates 144 MHz 50 Hz (WSJT-X-iga alati 50 Hz) | hea: lugeda jääb ainult raport, R või lokaator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | kogu sõnum «IC8TEM K1ABC RRR» | pärast seda, kui saatsid R-i ja raporti (Tx3) või RRR/RR73 (Tx4), RX- või TX-sagedusest sama kaugel kui a3 | dekooder kontrollib ainult, kas see sõnum on olemas: tavaliselt õige, aga väga nõrga signaali puhul võib olla vale. `IC8TEM K1ABC RRR a4` |
+| **a5** | kogu sõnum «IC8TEM K1ABC 73» | nagu a4 | nagu a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | kogu sõnum «IC8TEM K1ABC RR73» | nagu a4 | nagu a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | 30 s varem dekodeeritud rea kaks kutsungit (sama periood, paaris või paaritu), samal sagedusel ja sama DT-ga. Dekooder proovib kõiki võimalikke jätke (raport, R ja raport, RRR, RR73, 73, lokaator) ja jätab kõige selgema; kui eelmine rida oli CQ, proovib ainult sama CQ-d. Kehtib kõigi jaamade kohta, mitte ainult sinu QSO puhul | ainult FT8. Tavaliselt hilisest faasist (MSHV dekooder), kujul «a7 (L)», ka siis, kui AP on väljas; põhidekoodris ainult siis, kui mitmelõimeline on väljas, AP on sees ja pole Fox/Houndi | keskmiselt: kui jaam lõpetas või vahetas sagedust, võib see olla eelmise rea «kummitus». A priori filtri jaoks ei kinnita üks a7 teist a7-t. `IK0NHT K1ABC RR73 a7` |
+| **a8** | loend täielikest sõnumitest sinu ja DX-i vahel: «IC8TEM K1ABC» üksi või raportiga (−30 kuni +30), R ja raport, RRR, RR73, 73 või lokaator, ning «CQ K1ABC FN42» | ainult FT8, ainult sinu RX-sagedusel (±5 Hz), kui DX-i kutsung **ja** lokaator on kastides, AP on sees, pole Fox/Houndi, ja ainult siis, kui selles perioodis ei tulnud ühtegi rida sinu RX-sagedusest 3 Hz piires | dekooder valib loendist signaaliga kõige sarnasema sõnumi. Aitab lõpetada rasket QSO-d; «?»-ga pole see eriti kindel. `IC8TEM K1ABC R-18 a8` |
+| **a9** | mitmelõimelise dekoodri muud abid: jälgitava DX-i CQ koos tema lokaatoriga («CQ K1ABC FN42»), tema RR73 ja 73 ükskõik kellele («??? K1ABC RR73»), ka liitkutsungiga; sinu QSO oodatavad sõnumid sinu RX-sageduse lähedal; abid Houndis. Ka lairiba kuulamise (MSHV) read, mille AP tüüp on 9 või suurem | FT8, mitmelõimeline dekooder | kõige vähem kindel: kontrolli alati enne vastamist. `W1XYZ K1ABC RR73 a9` |
+
+Q65-s algab märgis tähega **q**:
+
+| Märgis | Mida peab teadaolevaks | Kui palju usaldada, näide |
+|---|---|---|
+| **q0** | mitte midagi: tavaline dekodeerimine, mitte a priori | nagu märgiseta rida. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | nagu a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | nagu a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???» või loend täielikest sõnumitest sinu ja DX-i vahel, nagu a8 | nagu a3 või a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», pärast seda, kui saatsid R-i ja raporti | nagu a4 (harv) |
+| **q5** | q3 loend, otsides ka signaali triivi | nagu a8 (harv) |
+
+Q65 märgise järel olev number loeb keskmistamisega liidetud perioode («q32» = q3 2 perioodi peale). Lõpus olev «#» tähendab, et jaam (Q65 pile-up režiimis) annab teada, et sai kätte oma partneri viimase saate. A priori filter kohtleb q1…q5 nagu a1…a9; q0 mitte.
+
+Muud märgid samas veerus:
+
+- **?** sõnumi järel, hall tekst: madala kvaliteediga AP dekodeering (või tundliku mootori leitud). a8 saab selle, kui sarnasus valitud sõnumiga on nõrk. a7-l seda kunagi pole.
+- **(L)**: rida tuleb hilisest faasist; võib olla märgise järel («a7 (L)»). Üksi pole see a priori abi.
+- **d**: triivi parandamisega taastatud rida (vaata «Triiv (alates 144 MHz)»). See võib olla leitud ka a priori abiga, aga «d» seda ei ütle ja a priori filter seda kinni ei hoia.
+
+Teistes režiimides: **FT4**-l on ainult a1, a2, a3 ja a6 (a3 ja a6 ainult sinu RX-sagedusest 50 Hz piires, Fox/Houndis AP-d pole); **FST4**-l on a1, a2, a3 ja a6; **JT65**-l on AP-ga «aN», ühe numbriga rohkem, kui kasutab keskmistamist. Houndis ja võistlustel muutub a1…a6 sisu veidi (näiteks a1 = «CQ TEST ???») ja mitmelõimeline dekooder märgib Houndis suurema osa oma AP dekodeeringutest a9-ks.
+
 ## Müra ja häired
 
 - **NB2** (FT8, «koos ja ilma»): üks läbimine mürasummutiga ja üks ilma.

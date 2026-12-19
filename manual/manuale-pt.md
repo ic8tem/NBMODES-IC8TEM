@@ -373,6 +373,45 @@ As descodificações a priori (marcadas a1…a9, q1…q3) são as mais fracas ma
 
 A partir de 50 MHz o filtro está desligado por omissão (caixa «Também a partir de 50 MHz»). A janela do benchmark mostra estatísticas e permite mostrar à mão as linhas retidas (marca **[MAN]**, nunca passada à sequência automática) ou confiar num emissor durante a sessão.
 
+### O que quer dizer cada sigla
+
+A sigla diz **o que o descodificador deu como conhecido**: essa parte da mensagem não a leu do sinal, supô-la. O resto (os «???») leu-o de facto. Quanto mais partes dá como conhecidas, mais sinais fracos aparecem, mas mais fácil é a linha estar errada.
+
+Em FT8 trabalham dois descodificadores: o **multithread** (por omissão, vem do JTDX) e o do **WSJT-X** (com o multithread desligado). Procuram as mesmas coisas, com algumas diferenças escritas na tabela. Nos exemplos o seu indicativo é IC8TEM e na caixa DX Call está K1ABC (locator FN42).
+
+| Sigla | O que dá como conhecido | Quando aparece | Quanto confiar, exemplo |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: só que é um CQ (nos concursos «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | quando chama CQ ou não está em QSO, e depois do seu 73; com o multithread também quando chama um DX ou lhe envia o relatório | bastante: indicativo e locator são lidos do sinal; verifique um indicativo que nunca ouviu. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: o seu indicativo no início | com o multithread só nos 2 minutos após uma transmissão sua; com o WSJT-X quando chama CQ, chama um DX, envia o relatório ou o 73 | bastante: alguém o está a chamar, mas o indicativo dessa estação é lido de um sinal fraco: verifique-o. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: o seu indicativo e o do DX | durante o QSO, com um indicativo normal (sem `/` estranhas) na caixa DX Call, só perto da sua frequência RX ou TX: até 5 Hz em HF, 15 Hz em 6 e 4 m, 50 Hz a partir de 144 MHz (com o WSJT-X sempre 50 Hz) | boa: falta ler só o relatório, o R ou o locator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | a mensagem inteira «IC8TEM K1ABC RRR» | depois de ter enviado o R e relatório (Tx3) ou RRR/RR73 (Tx4), à mesma distância da RX ou TX que a3 | o descodificador só verifica se essa mensagem lá está: em geral certa, mas num sinal fraquíssimo pode ser falsa. `IC8TEM K1ABC RRR a4` |
+| **a5** | a mensagem inteira «IC8TEM K1ABC 73» | como a4 | como a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | a mensagem inteira «IC8TEM K1ABC RR73» | como a4 | como a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | os dois indicativos de uma linha descodificada 30 s antes (mesmo período, par ou ímpar), na mesma frequência e com o mesmo DT. O descodificador experimenta todas as continuações possíveis (relatório, R e relatório, RRR, RR73, 73, locator) e fica com a mais clara; se a linha anterior era um CQ, experimenta só o mesmo CQ. Vale para todas as estações, não só para o seu QSO | só FT8. Normalmente da fase tardia (descodificador MSHV), como «a7 (L)», mesmo com o AP desligado; no descodificador principal só com o multithread desligado, com o AP ligado e fora de Fox/Hound | média: se a estação parou ou mudou de frequência, pode ser um «fantasma» da linha anterior. Para o filtro a priori uma a7 não confirma outra a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | uma lista de mensagens completas entre si e o DX: «IC8TEM K1ABC» sozinho ou com relatório (de −30 a +30), R e relatório, RRR, RR73, 73 ou locator, e «CQ K1ABC FN42» | só FT8, só na sua frequência RX (±5 Hz), com indicativo **e** locator do DX nas caixas, AP ligado, fora de Fox/Hound, e só se nesse período não saiu nenhuma linha a menos de 3 Hz da sua frequência RX | o descodificador escolhe a mensagem da lista mais parecida com o sinal. Serve para fechar um QSO difícil; com o «?» é pouco segura. `IC8TEM K1ABC R-18 a8` |
+| **a9** | as outras ajudas do multithread: o CQ do DX que está a seguir, com o respetivo locator («CQ K1ABC FN42»), os RR73 e 73 desse DX para qualquer estação («??? K1ABC RR73»), também com um indicativo composto; as mensagens do seu QSO esperadas perto da sua frequência RX; as ajudas em Hound. Também as linhas da descodificação de banda larga (MSHV) com um tipo de AP de 9 ou mais | FT8, descodificador multithread | a menos segura: verifique-a sempre antes de responder. `W1XYZ K1ABC RR73 a9` |
+
+Em Q65 a sigla começa por **q**:
+
+| Sigla | O que dá como conhecido | Quanto confiar, exemplo |
+|---|---|---|
+| **q0** | nada: descodificação normal, não a priori | como uma linha sem sigla. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | como a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | como a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», ou uma lista de mensagens completas entre si e o DX, como a8 | como a3 ou a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», depois de ter enviado o R e relatório | como a4 (rara) |
+| **q5** | a lista de q3, procurando também a deriva do sinal | como a8 (rara) |
+
+O algarismo depois da sigla Q65 conta os períodos somados pela média («q32» = q3 em 2 períodos). O «#» no fim quer dizer que a estação (em modo pile-up Q65) indica que copiou a última transmissão do seu correspondente. O filtro a priori trata q1…q5 como a1…a9; q0 não.
+
+Outros sinais na mesma coluna:
+
+- **?** depois da mensagem, texto cinzento: descodificação AP de baixa qualidade (ou encontrada pelo motor sensível). Uma a8 recebe-o quando a semelhança com a mensagem escolhida é fraca. Uma a7 nunca o tem.
+- **(L)**: a linha vem da fase tardia; pode seguir uma sigla («a7 (L)»). Sozinha não é uma ajuda a priori.
+- **d**: linha recuperada com a deriva (veja «Deriva (a partir de 144 MHz)»). Pode ter sido encontrada também com uma ajuda a priori, mas o «d» não o diz e o filtro a priori não a retém.
+
+Nos outros modos: o **FT4** tem só a1, a2, a3 e a6 (a3 e a6 só a menos de 50 Hz da sua frequência RX, sem AP em Fox/Hound); o **FST4** tem a1, a2, a3 e a6; o **JT65** com AP tem «aN», com mais um algarismo quando usa a média. Em Hound e nos concursos o conteúdo de a1…a6 muda um pouco (por exemplo a1 = «CQ TEST ???»), e em Hound o multithread marca a9 grande parte das suas descodificações AP.
+
 ## Ruído e interferências
 
 - **NB2** (FT8, «com e sem»): uma passagem com o noise blanker e outra sem.

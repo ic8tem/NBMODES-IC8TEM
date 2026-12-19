@@ -1004,12 +1004,9 @@ görünümü</strong> veya <strong>JTDX görünümü</strong>. 1.11.0’dan
 itibaren komutlar her görünümde aynıdır; açık olup görünümde
 gösterilmeyen bir komut «⚠ Active, not shown here: …» («açık, burada
 gösterilmiyor») olarak listelenir.</p>
-<p><strong>JTDX görünümü</strong>, pencere izin verdiğinde <strong>üç
-sütun</strong> kullanır (Bant Aktivitesi, RX Frekansı ve komutlar yan
-yana), örneğin 1366×768 veya 1280×720 çözünürlüklü 15” ekranlarda.
-<strong>JTDX view, two columns</strong> (JTDX görünümü, iki sütun)
-çözümleri tam genişlikte yan yana, komutları ise altta bir şeride
-koyar.</p>
+<p><strong>JTDX görünümü</strong> JTDX’teki gibidir: Bant Aktivitesi
+solda tam yükseklikte, komutlar RX Frekansı’nın üstünde ve altında, dar
+düğmelerle. 1.12.0’dan beri üç ve iki sütunlu biçimler yoktur.</p>
 <p>Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni
 kullanır ve bunu loga yazar («Disposizione finestra» satırı).</p>
 <h3 id="kompakt-gorunum-yan-yana-iki-nbmodes"><a name="kompakt-gorunum-yan-yana-iki-nbmodes"></a><span
@@ -1280,6 +1277,196 @@ hemen gösterir</strong>.</li>
 bekletilen satırları elle göstermenize (<strong>[MAN]</strong> işareti,
 asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize
 izin verir.</p>
+<h3 id="her-etiket-ne-anlama-gelir"><a name="her-etiket-ne-anlama-gelir"></a><span
+class="header-section-number">8.4.1</span> Her etiket ne anlama
+gelir</h3>
+<p>Etiket, <strong>kod çözücünün neyi bilinen kabul ettiğini</strong>
+söyler: mesajın o kısmını sinyalden okumamış, varsaymıştır. Geri
+kalanını («???») gerçekten okumuştur. Ne kadar çok kısım bilinen kabul
+edilirse o kadar çok zayıf sinyal çıkar, ama satırın yanlış olması da o
+kadar kolaylaşır.</p>
+<p>FT8’de iki kod çözücü çalışır: <strong>çok iş parçacıklı</strong>
+olan (varsayılan, JTDX’ten gelir) ve <strong>WSJT-X</strong> kod
+çözücüsü (çok iş parçacıklı kapalıyken). Aynı şeyleri ararlar; birkaç
+fark tabloda yazılıdır. Örneklerde siz IC8TEM’siniz ve DX çağrısı
+kutusunda K1ABC var (lokatör FN42).</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Etiket</th>
+<th>Neyi bilinen kabul eder</th>
+<th>Ne zaman görünür</th>
+<th>Ne kadar güvenilir, örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong></td>
+<td>«CQ ??? ???»: yalnızca bunun bir CQ olduğunu (yarışmalarda «CQ
+TEST», «CQ FD», «CQ RU», «CQ WW»)</td>
+<td>CQ çağırırken veya QSO’da değilken, ve 73’ünüzden sonra; çok iş
+parçacıklıyla bir DX’i çağırırken veya DX’e rapor gönderirken de</td>
+<td>oldukça: çağrı işareti ve lokatör sinyalden okunur; hiç duymadığınız
+bir çağrı işaretini kontrol edin. <code>CQ K1ABC FN42 a1</code></td>
+</tr>
+<tr>
+<td><strong>a2</strong></td>
+<td>«IC8TEM ??? ???»: başta sizin çağrı işaretiniz</td>
+<td>çok iş parçacıklıyla yalnızca bir yayınınızdan sonraki 2 dakika
+içinde; WSJT-X ile CQ çağırırken, bir DX’i çağırırken, rapor veya 73
+gönderirken</td>
+<td>oldukça: biri sizi çağırıyor, ama o istasyonun çağrı işareti zayıf
+bir sinyalden okundu: kontrol edin.
+<code>IC8TEM K1ABC FN42 a2</code></td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>«IC8TEM K1ABC ???»: sizin ve DX’in çağrı işareti</td>
+<td>QSO sırasında, DX çağrısı kutusunda normal bir çağrı işareti (garip
+<code>/</code> olmadan) varken, yalnızca RX veya TX frekansınıza yakın:
+HF’de 5 Hz, 6 ve 4 m’de 15 Hz, 144 MHz ve üstünde 50 Hz içinde (WSJT-X
+ile her zaman 50 Hz)</td>
+<td>iyi: okunacak yalnızca rapor, R veya lokatör kalır.
+<code>IC8TEM K1ABC R-15 a3</code></td>
+</tr>
+<tr>
+<td><strong>a4</strong></td>
+<td>tüm mesaj «IC8TEM K1ABC RRR»</td>
+<td>R ve raporu (Tx3) veya RRR/RR73’ü (Tx4) gönderdikten sonra, RX veya
+TX’e a3 ile aynı uzaklıkta</td>
+<td>kod çözücü yalnızca bu mesajın orada olup olmadığına bakar:
+genellikle doğrudur, ama çok zayıf bir sinyalde sahte olabilir.
+<code>IC8TEM K1ABC RRR a4</code></td>
+</tr>
+<tr>
+<td><strong>a5</strong></td>
+<td>tüm mesaj «IC8TEM K1ABC 73»</td>
+<td>a4 gibi</td>
+<td>a4 gibi. <code>IC8TEM K1ABC 73 a5</code></td>
+</tr>
+<tr>
+<td><strong>a6</strong></td>
+<td>tüm mesaj «IC8TEM K1ABC RR73»</td>
+<td>a4 gibi</td>
+<td>a4 gibi. <code>IC8TEM K1ABC RR73 a6</code></td>
+</tr>
+<tr>
+<td><strong>a7</strong></td>
+<td>30 s önce çözülmüş bir satırın iki çağrı işareti (aynı periyot, tek
+veya çift), aynı frekansta ve aynı DT’de. Kod çözücü olası tüm devamları
+dener (rapor, R ve rapor, RRR, RR73, 73, lokatör) ve en netini tutar;
+önceki satır bir CQ idiyse yalnızca aynı CQ’yu dener. Yalnızca sizin
+QSO’nuz için değil, tüm istasyonlar için geçerlidir</td>
+<td>yalnızca FT8. Genellikle geç aşamadan (MSHV kod çözücüsü), «a7 (L)»
+olarak, AP kapalıyken bile; ana kod çözücüde yalnızca çok iş parçacıklı
+kapalıyken, AP açıkken ve Fox/Hound dışında</td>
+<td>orta: istasyon durduysa veya frekans değiştirdiyse önceki satırın
+bir «hayaleti» olabilir. A priori filtresi için bir a7 başka bir a7’yi
+doğrulamaz. <code>IK0NHT K1ABC RR73 a7</code></td>
+</tr>
+<tr>
+<td><strong>a8</strong></td>
+<td>siz ve DX arasındaki tam mesajların bir listesi: tek başına veya
+raporla (−30 ile +30 arası) «IC8TEM K1ABC», R ve rapor, RRR, RR73, 73
+veya lokatör, ve «CQ K1ABC FN42»</td>
+<td>yalnızca FT8, yalnızca RX frekansınızda (±5 Hz), kutularda DX’in
+çağrı işareti <strong>ve</strong> lokatörü varken, AP açıkken, Fox/Hound
+dışında ve yalnızca o periyotta RX frekansınızın 3 Hz yakınında hiç
+satır çıkmadıysa</td>
+<td>kod çözücü listeden sinyale en çok benzeyen mesajı seçer. Zor bir
+QSO’yu bitirmeye yarar; «?» ile pek güvenli değildir.
+<code>IC8TEM K1ABC R-18 a8</code></td>
+</tr>
+<tr>
+<td><strong>a9</strong></td>
+<td>çok iş parçacıklı kod çözücünün diğer yardımları: izlediğiniz DX’in
+lokatörüyle CQ’su («CQ K1ABC FN42»), herhangi birine RR73 ve 73’leri
+(«??? K1ABC RR73»), birleşik çağrı işaretiyle de; QSO’nuzun RX
+frekansınıza yakın beklenen mesajları; Hound yardımları. Ayrıca AP türü
+9 veya üstü olan geniş bant (MSHV) satırları</td>
+<td>FT8, çok iş parçacıklı kod çözücü</td>
+<td>en az güvenilir: yanıt vermeden önce her zaman kontrol edin.
+<code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+</tbody>
+</table>
+<p>Q65’te etiket <strong>q</strong> ile başlar:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Etiket</th>
+<th>Neyi bilinen kabul eder</th>
+<th>Ne kadar güvenilir, örnek</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q0</strong></td>
+<td>hiçbir şeyi: normal çözüm, a priori değil</td>
+<td>etiketsiz bir satır gibi. <code>CQ K1ABC FN42 q0</code></td>
+</tr>
+<tr>
+<td><strong>q1</strong></td>
+<td>«CQ ??? ???»</td>
+<td>a1 gibi. <code>CQ K1ABC FN42 q1</code></td>
+</tr>
+<tr>
+<td><strong>q2</strong></td>
+<td>«IC8TEM ??? ???»</td>
+<td>a2 gibi. <code>IC8TEM K1ABC FN42 q2</code></td>
+</tr>
+<tr>
+<td><strong>q3</strong></td>
+<td>«IC8TEM K1ABC ???» veya siz ve DX arasındaki tam mesajların listesi,
+a8 gibi</td>
+<td>a3 veya a8 gibi. <code>IC8TEM K1ABC -21 q3</code></td>
+</tr>
+<tr>
+<td><strong>q4</strong></td>
+<td>«IC8TEM K1ABC RRR», R ve raporu gönderdikten sonra</td>
+<td>a4 gibi (seyrek)</td>
+</tr>
+<tr>
+<td><strong>q5</strong></td>
+<td>q3 listesi, sinyalin kaymasını da arayarak</td>
+<td>a8 gibi (seyrek)</td>
+</tr>
+</tbody>
+</table>
+<p>Q65 etiketinden sonraki rakam, ortalamayla toplanan periyotları sayar
+(«q32» = 2 periyot üzerinden q3). Sondaki «#», istasyonun (Q65 pile-up
+modunda) karşı tarafının son yayınını aldığını bildirdiği anlamına
+gelir. A priori filtresi q1…q5’i a1…a9 gibi ele alır; q0’ı değil.</p>
+<p>Aynı sütundaki diğer işaretler:</p>
+<ul>
+<li><strong>?</strong> mesajdan sonra, gri metin: düşük kaliteli AP
+çözümü (veya hassas motorun bulduğu). Seçilen mesajla benzerlik zayıf
+olduğunda bir a8 bunu alır. Bir a7’de asla olmaz.</li>
+<li><strong>(L)</strong>: satır geç aşamadan gelir; bir etiketin
+ardından gelebilir («a7 (L)»). Tek başına bir a priori yardımı
+değildir.</li>
+<li><strong>d</strong>: kayma düzeltmesiyle kurtarılan satır (bkz.
+«Kayma (144 MHz’den itibaren)»). Bir a priori yardımıyla da bulunmuş
+olabilir, ama «d» bunu söylemez ve a priori filtresi onu bekletmez.</li>
+</ul>
+<p>Diğer modlarda: <strong>FT4</strong>’te yalnızca a1, a2, a3 ve a6
+vardır (a3 ve a6 yalnızca RX frekansınızın 50 Hz yakınında, Fox/Hound’da
+AP yok); <strong>FST4</strong>’te a1, a2, a3 ve a6 vardır;
+<strong>JT65</strong>’te AP ile «aN» vardır, ortalama kullandığında bir
+rakam fazlasıyla. Hound’da ve yarışmalarda a1…a6’nın içeriği biraz
+değişir (örneğin a1 = «CQ TEST ???») ve çok iş parçacıklı kod çözücü
+Hound’da AP çözümlerinin çoğunu a9 olarak işaretler.</p>
 <h2 id="gurultu-ve-parazit"><a name="gurultu-ve-parazit"></a><span
 class="header-section-number">8.5</span> Gürültü ve parazit</h2>
 <ul>

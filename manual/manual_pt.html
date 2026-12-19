@@ -1024,12 +1024,10 @@ MSHV</strong> ou <strong>Vista JTDX</strong>. Desde a 1.11.0 os comandos
 são os mesmos em todas as vistas; um comando que está ligado mas que a
 vista não mostra aparece na lista «⚠ Active, not shown here: …» (ativo,
 não mostrado aqui).</p>
-<p>A <strong>Vista JTDX</strong> usa <strong>três colunas</strong>
-(Atividade da banda, Frequência Rx e comandos lado a lado) quando a
-janela o permite, por exemplo nos ecrãs de 15” a 1366×768 ou 1280×720.
-<strong>JTDX view, two columns</strong> (vista JTDX, duas colunas) põe
-as descodificações lado a lado em toda a largura e os comandos numa
-faixa por baixo.</p>
+<p>A <strong>Vista JTDX</strong> é como no JTDX: Atividade da banda à
+esquerda em toda a altura, os comandos acima e abaixo da Frequência Rx,
+com botões estreitos. Desde a 1.12.0 já não existem as formas de três e
+de duas colunas.</p>
 <p>Se a disposição escolhida não couber na janela, o NBMODES usa a mais
 próxima que cabe e escreve-o no registo (linha «Disposizione
 finestra»).</p>
@@ -1307,6 +1305,198 @@ a partir de 50 MHz»). A janela do benchmark mostra estatísticas e
 permite mostrar à mão as linhas retidas (marca <strong>[MAN]</strong>,
 nunca passada à sequência automática) ou confiar num emissor durante a
 sessão.</p>
+<h3 id="o-que-quer-dizer-cada-sigla"><a name="o-que-quer-dizer-cada-sigla"></a><span
+class="header-section-number">8.4.1</span> O que quer dizer cada
+sigla</h3>
+<p>A sigla diz <strong>o que o descodificador deu como
+conhecido</strong>: essa parte da mensagem não a leu do sinal, supô-la.
+O resto (os «???») leu-o de facto. Quanto mais partes dá como
+conhecidas, mais sinais fracos aparecem, mas mais fácil é a linha estar
+errada.</p>
+<p>Em FT8 trabalham dois descodificadores: o
+<strong>multithread</strong> (por omissão, vem do JTDX) e o do
+<strong>WSJT-X</strong> (com o multithread desligado). Procuram as
+mesmas coisas, com algumas diferenças escritas na tabela. Nos exemplos o
+seu indicativo é IC8TEM e na caixa DX Call está K1ABC (locator
+FN42).</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>O que dá como conhecido</th>
+<th>Quando aparece</th>
+<th>Quanto confiar, exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong></td>
+<td>«CQ ??? ???»: só que é um CQ (nos concursos «CQ TEST», «CQ FD», «CQ
+RU», «CQ WW»)</td>
+<td>quando chama CQ ou não está em QSO, e depois do seu 73; com o
+multithread também quando chama um DX ou lhe envia o relatório</td>
+<td>bastante: indicativo e locator são lidos do sinal; verifique um
+indicativo que nunca ouviu. <code>CQ K1ABC FN42 a1</code></td>
+</tr>
+<tr>
+<td><strong>a2</strong></td>
+<td>«IC8TEM ??? ???»: o seu indicativo no início</td>
+<td>com o multithread só nos 2 minutos após uma transmissão sua; com o
+WSJT-X quando chama CQ, chama um DX, envia o relatório ou o 73</td>
+<td>bastante: alguém o está a chamar, mas o indicativo dessa estação é
+lido de um sinal fraco: verifique-o.
+<code>IC8TEM K1ABC FN42 a2</code></td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>«IC8TEM K1ABC ???»: o seu indicativo e o do DX</td>
+<td>durante o QSO, com um indicativo normal (sem <code>/</code>
+estranhas) na caixa DX Call, só perto da sua frequência RX ou TX: até 5
+Hz em HF, 15 Hz em 6 e 4 m, 50 Hz a partir de 144 MHz (com o WSJT-X
+sempre 50 Hz)</td>
+<td>boa: falta ler só o relatório, o R ou o locator.
+<code>IC8TEM K1ABC R-15 a3</code></td>
+</tr>
+<tr>
+<td><strong>a4</strong></td>
+<td>a mensagem inteira «IC8TEM K1ABC RRR»</td>
+<td>depois de ter enviado o R e relatório (Tx3) ou RRR/RR73 (Tx4), à
+mesma distância da RX ou TX que a3</td>
+<td>o descodificador só verifica se essa mensagem lá está: em geral
+certa, mas num sinal fraquíssimo pode ser falsa.
+<code>IC8TEM K1ABC RRR a4</code></td>
+</tr>
+<tr>
+<td><strong>a5</strong></td>
+<td>a mensagem inteira «IC8TEM K1ABC 73»</td>
+<td>como a4</td>
+<td>como a4. <code>IC8TEM K1ABC 73 a5</code></td>
+</tr>
+<tr>
+<td><strong>a6</strong></td>
+<td>a mensagem inteira «IC8TEM K1ABC RR73»</td>
+<td>como a4</td>
+<td>como a4. <code>IC8TEM K1ABC RR73 a6</code></td>
+</tr>
+<tr>
+<td><strong>a7</strong></td>
+<td>os dois indicativos de uma linha descodificada 30 s antes (mesmo
+período, par ou ímpar), na mesma frequência e com o mesmo DT. O
+descodificador experimenta todas as continuações possíveis (relatório, R
+e relatório, RRR, RR73, 73, locator) e fica com a mais clara; se a linha
+anterior era um CQ, experimenta só o mesmo CQ. Vale para todas as
+estações, não só para o seu QSO</td>
+<td>só FT8. Normalmente da fase tardia (descodificador MSHV), como «a7
+(L)», mesmo com o AP desligado; no descodificador principal só com o
+multithread desligado, com o AP ligado e fora de Fox/Hound</td>
+<td>média: se a estação parou ou mudou de frequência, pode ser um
+«fantasma» da linha anterior. Para o filtro a priori uma a7 não confirma
+outra a7. <code>IK0NHT K1ABC RR73 a7</code></td>
+</tr>
+<tr>
+<td><strong>a8</strong></td>
+<td>uma lista de mensagens completas entre si e o DX: «IC8TEM K1ABC»
+sozinho ou com relatório (de −30 a +30), R e relatório, RRR, RR73, 73 ou
+locator, e «CQ K1ABC FN42»</td>
+<td>só FT8, só na sua frequência RX (±5 Hz), com indicativo
+<strong>e</strong> locator do DX nas caixas, AP ligado, fora de
+Fox/Hound, e só se nesse período não saiu nenhuma linha a menos de 3 Hz
+da sua frequência RX</td>
+<td>o descodificador escolhe a mensagem da lista mais parecida com o
+sinal. Serve para fechar um QSO difícil; com o «?» é pouco segura.
+<code>IC8TEM K1ABC R-18 a8</code></td>
+</tr>
+<tr>
+<td><strong>a9</strong></td>
+<td>as outras ajudas do multithread: o CQ do DX que está a seguir, com o
+respetivo locator («CQ K1ABC FN42»), os RR73 e 73 desse DX para qualquer
+estação («??? K1ABC RR73»), também com um indicativo composto; as
+mensagens do seu QSO esperadas perto da sua frequência RX; as ajudas em
+Hound. Também as linhas da descodificação de banda larga (MSHV) com um
+tipo de AP de 9 ou mais</td>
+<td>FT8, descodificador multithread</td>
+<td>a menos segura: verifique-a sempre antes de responder.
+<code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+</tbody>
+</table>
+<p>Em Q65 a sigla começa por <strong>q</strong>:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>O que dá como conhecido</th>
+<th>Quanto confiar, exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q0</strong></td>
+<td>nada: descodificação normal, não a priori</td>
+<td>como uma linha sem sigla. <code>CQ K1ABC FN42 q0</code></td>
+</tr>
+<tr>
+<td><strong>q1</strong></td>
+<td>«CQ ??? ???»</td>
+<td>como a1. <code>CQ K1ABC FN42 q1</code></td>
+</tr>
+<tr>
+<td><strong>q2</strong></td>
+<td>«IC8TEM ??? ???»</td>
+<td>como a2. <code>IC8TEM K1ABC FN42 q2</code></td>
+</tr>
+<tr>
+<td><strong>q3</strong></td>
+<td>«IC8TEM K1ABC ???», ou uma lista de mensagens completas entre si e o
+DX, como a8</td>
+<td>como a3 ou a8. <code>IC8TEM K1ABC -21 q3</code></td>
+</tr>
+<tr>
+<td><strong>q4</strong></td>
+<td>«IC8TEM K1ABC RRR», depois de ter enviado o R e relatório</td>
+<td>como a4 (rara)</td>
+</tr>
+<tr>
+<td><strong>q5</strong></td>
+<td>a lista de q3, procurando também a deriva do sinal</td>
+<td>como a8 (rara)</td>
+</tr>
+</tbody>
+</table>
+<p>O algarismo depois da sigla Q65 conta os períodos somados pela média
+(«q32» = q3 em 2 períodos). O «#» no fim quer dizer que a estação (em
+modo pile-up Q65) indica que copiou a última transmissão do seu
+correspondente. O filtro a priori trata q1…q5 como a1…a9; q0 não.</p>
+<p>Outros sinais na mesma coluna:</p>
+<ul>
+<li><strong>?</strong> depois da mensagem, texto cinzento:
+descodificação AP de baixa qualidade (ou encontrada pelo motor
+sensível). Uma a8 recebe-o quando a semelhança com a mensagem escolhida
+é fraca. Uma a7 nunca o tem.</li>
+<li><strong>(L)</strong>: a linha vem da fase tardia; pode seguir uma
+sigla («a7 (L)»). Sozinha não é uma ajuda a priori.</li>
+<li><strong>d</strong>: linha recuperada com a deriva (veja «Deriva (a
+partir de 144 MHz)»). Pode ter sido encontrada também com uma ajuda a
+priori, mas o «d» não o diz e o filtro a priori não a retém.</li>
+</ul>
+<p>Nos outros modos: o <strong>FT4</strong> tem só a1, a2, a3 e a6 (a3 e
+a6 só a menos de 50 Hz da sua frequência RX, sem AP em Fox/Hound); o
+<strong>FST4</strong> tem a1, a2, a3 e a6; o <strong>JT65</strong> com
+AP tem «aN», com mais um algarismo quando usa a média. Em Hound e nos
+concursos o conteúdo de a1…a6 muda um pouco (por exemplo a1 = «CQ TEST
+???»), e em Hound o multithread marca a9 grande parte das suas
+descodificações AP.</p>
 <h2 id="ruido-e-interferencias"><a name="ruido-e-interferencias"></a><span
 class="header-section-number">8.5</span> Ruído e interferências</h2>
 <ul>

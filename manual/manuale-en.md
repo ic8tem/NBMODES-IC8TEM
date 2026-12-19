@@ -2169,6 +2169,45 @@ An a-priori (AP) decode uses what the decoder expects to receive (your callsign,
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays).
 
+### What each code means
+
+The code tells you **what the decoder took for granted**: it did not read that part of the message from the signal, it assumed it. The rest (the «???») it really read. The more parts are taken for granted, the more weak signals come out, but the easier it is for the line to be wrong.
+
+In FT8 there are two decoders: the **multithread** one (the default, it comes from JTDX) and the **WSJT-X** one (with multithread off). They look for the same things, with a few differences written in the table. In the examples you are IC8TEM and the DX Call box holds K1ABC (grid FN42).
+
+| Code | What it takes for granted | When it appears | How far to trust it, example |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: only that it is a CQ (in contests «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | when you call CQ or are not in a QSO, and after your 73; with multithread also when you call a DX or send them the report | fairly: callsign and grid are read from the signal; check a callsign you have never heard. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: your callsign first | with multithread only in the 2 minutes after one of your transmissions; with WSJT-X when you call CQ, call a DX, send the report or the 73 | fairly: someone is calling you, but their callsign is read from a weak signal: check it. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: your callsign and the DX callsign | during the QSO, with a normal callsign (no odd `/`) in the DX Call box, only close to your RX or TX frequency: within 5 Hz on HF, 15 Hz on 6 and 4 m, 50 Hz from 144 MHz up (with WSJT-X always 50 Hz) | good: only the report, the R or the grid are left to read. `IC8TEM K1ABC R-15 a3` |
+| **a4** | the whole message «IC8TEM K1ABC RRR» | after you sent the R and report (Tx3) or RRR/RR73 (Tx4), at the same distance from RX or TX as a3 | the decoder only checks that this message is there: usually right, but on a very weak signal it can be false. `IC8TEM K1ABC RRR a4` |
+| **a5** | the whole message «IC8TEM K1ABC 73» | as a4 | as a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | the whole message «IC8TEM K1ABC RR73» | as a4 | as a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | the two callsigns of a line decoded 30 s earlier (same period, even or odd), at the same frequency and the same DT. The decoder tries every possible follow-up (report, R and report, RRR, RR73, 73, grid) and keeps the clearest; if the earlier line was a CQ it only tries the same CQ. It works for every station, not only for your QSO | FT8 only. Usually from the late phase (MSHV decoder), as «a7 (L)», even with AP off; in the main decoder only with multithread off, with AP on and not in Fox/Hound | medium: if the station stopped or changed frequency it can be a «ghost» of the earlier line. For the a-priori filter an a7 does not confirm another a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | a list of complete messages between you and the DX: «IC8TEM K1ABC» alone or with a report (−30 to +30), R and report, RRR, RR73, 73 or grid, and «CQ K1ABC FN42» | FT8 only, only on your RX frequency (±5 Hz), with DX callsign **and** grid in the boxes, AP on, not in Fox/Hound, and only if in that period no line came out within 3 Hz of your RX frequency | the decoder picks the message of the list that best matches the signal. It helps to finish a hard QSO; with the «?» it is not very safe. `IC8TEM K1ABC R-18 a8` |
+| **a9** | the other aids of the multithread decoder: the CQ of the DX you follow with their grid («CQ K1ABC FN42»), their RR73 and 73 to anybody («??? K1ABC RR73»), also with a compound callsign; the messages of your QSO expected close to your RX frequency; the Hound aids. Also the wideband (MSHV) lines with an AP type of 9 or more | FT8, multithread decoder | the least safe: always check it before answering. `W1XYZ K1ABC RR73 a9` |
+
+In Q65 the code starts with **q**:
+
+| Code | What it takes for granted | How far to trust it, example |
+|---|---|---|
+| **q0** | nothing: normal decode, not a priori | like a line with no code. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | as a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | as a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», or a list of complete messages between you and the DX, as a8 | as a3 or a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», after you sent the R and report | as a4 (rare) |
+| **q5** | the q3 list, also searching for the signal drift | as a8 (rare) |
+
+The digit after the Q65 code counts the periods summed by averaging («q32» = q3 over 2 periods). The «#» at the end means that the station (in Q65 pile-up mode) says it copied the last transmission of its partner. The a-priori filter treats q1…q5 like a1…a9; q0 not.
+
+Other marks in the same column:
+
+- **?** after the message, grey text: AP decode of low quality (or found by the sensitive engine). An a8 gets it when the match with the chosen message is poor. An a7 never has it.
+- **(L)**: the line comes from the late phase; it can follow a code («a7 (L)»). On its own it is not an a-priori aid.
+- **d**: line recovered with the drift (see «Drift (from 144 MHz)»). It may also have been found with an a-priori aid, but the «d» does not say so and the a-priori filter does not hold it back.
+
+In the other modes: **FT4** has only a1, a2, a3 and a6 (a3 and a6 only within 50 Hz of your RX frequency, no AP in Fox/Hound); **FST4** has a1, a2, a3 and a6; **JT65** with AP has «aN», with one more digit when it uses averaging. In Hound and in contests the content of a1…a6 changes a little (for example a1 = «CQ TEST ???»), and in Hound the multithread decoder marks most of its AP decodes a9.
+
 ### The a-priori filter
 
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:

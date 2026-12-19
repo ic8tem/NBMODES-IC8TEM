@@ -2328,6 +2328,45 @@ Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (i
 
 Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta).
 
+### Che cosa vuol dire ogni sigla
+
+La sigla dice **che cosa il decoder ha dato per noto**: quella parte del messaggio non l'ha letta dal segnale, l'ha supposta. Il resto (i «???») l'ha letto davvero. Più parti date per note, più segnali deboli escono, ma più facile è che la riga sia sbagliata.
+
+In FT8 lavorano due decoder: il **multithread** (di serie, viene da JTDX) e quello di **WSJT-X** (con il multithread spento). Cercano le stesse cose, con qualche differenza scritta nella tabella. Negli esempi tu sei IC8TEM e nella casella del DX c'è K1ABC (locatore FN42).
+
+| Sigla | Cosa dà per noto | Quando compare | Quanto fidarsi, esempio |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: solo che è un CQ (nei contest «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | quando chiami CQ o non sei in QSO, e dopo il tuo 73; con il multithread anche quando chiami un DX o gli mandi il rapporto | abbastanza: nominativo e locatore sono letti dal segnale; un nominativo mai sentito controllalo. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: il tuo nominativo all'inizio | con il multithread solo nei 2 minuti dopo una tua trasmissione; con WSJT-X quando chiami CQ, chiami un DX, mandi il rapporto o il 73 | abbastanza: qualcuno chiama te, ma il suo nominativo è letto da un segnale debole: controllalo. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: il tuo nominativo e quello del DX | durante il QSO, con un nominativo normale (senza `/` strani) nella casella del DX, solo vicino alla tua frequenza RX o TX: entro 5 Hz in HF, 15 Hz su 6 e 4 m, 50 Hz da 144 MHz in su (con WSJT-X sempre 50 Hz) | buona: resta da leggere solo il rapporto, l'R o il locatore. `IC8TEM K1ABC R-15 a3` |
+| **a4** | tutto il messaggio «IC8TEM K1ABC RRR» | dopo che hai mandato l'R e rapporto (Tx3) o RRR/RR73 (Tx4), alla stessa distanza dalla RX o TX di a3 | il decoder controlla solo che quel messaggio ci sia: di solito giusta, ma su un segnale debolissimo può essere un falso. `IC8TEM K1ABC RRR a4` |
+| **a5** | tutto il messaggio «IC8TEM K1ABC 73» | come a4 | come a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | tutto il messaggio «IC8TEM K1ABC RR73» | come a4 | come a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | i due nominativi di una riga decodificata 30 s prima (stesso periodo, pari o dispari), alla stessa frequenza e allo stesso DT. Il decoder prova tutti i seguiti possibili (rapporto, R e rapporto, RRR, RR73, 73, locatore) e tiene il più chiaro; se la riga di prima era un CQ prova solo lo stesso CQ. Vale per tutte le stazioni, non solo per il tuo QSO | solo FT8. Di solito dalla fase tardiva (decoder MSHV), come «a7 (L)», anche con AP spento; nel decoder principale solo con il multithread spento, con AP acceso e non in Fox/Hound | media: se la stazione ha smesso o ha cambiato frequenza può essere un «fantasma» della riga di prima. Per il filtro a priori una a7 non conferma un'altra a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | un elenco di messaggi completi fra te e il DX: «IC8TEM K1ABC» da solo o con rapporto (da −30 a +30), R e rapporto, RRR, RR73, 73 o locatore, e «CQ K1ABC FN42» | solo FT8, solo sulla tua frequenza RX (±5 Hz), con nominativo **e** locatore del DX nelle caselle, AP acceso, non in Fox/Hound, e solo se in quel periodo non è uscita nessuna riga entro 3 Hz dalla tua frequenza RX | il decoder sceglie il messaggio dell'elenco più simile al segnale. Serve a chiudere un QSO difficile; con il «?» è poco sicura. `IC8TEM K1ABC R-18 a8` |
+| **a9** | gli altri aiuti del multithread: il CQ del DX che segui con il suo locatore («CQ K1ABC FN42»), i suoi RR73 e 73 verso chiunque («??? K1ABC RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della banda larga (MSHV) con un tipo di AP da 9 in su | FT8, decoder multithread | la meno sicura: controllala sempre prima di rispondere. `W1XYZ K1ABC RR73 a9` |
+
+In Q65 la sigla comincia con **q**:
+
+| Sigla | Cosa dà per noto | Quanto fidarsi, esempio |
+|---|---|---|
+| **q0** | niente: decodifica normale, non a priori | come una riga senza sigla. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | come a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | come a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», oppure un elenco di messaggi completi fra te e il DX, come a8 | come a3 o a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», dopo che hai mandato l'R e rapporto | come a4 (rara) |
+| **q5** | l'elenco di q3, cercando anche il drift del segnale | come a8 (rara) |
+
+La cifra dopo la sigla Q65 conta i periodi sommati con la media («q32» = q3 su 2 periodi). Il «#» finale vuol dire che la stazione (in modo pile-up Q65) segnala di aver copiato l'ultima trasmissione del suo corrispondente. Il filtro a priori tratta q1…q5 come a1…a9; q0 no.
+
+Altri segni nella stessa colonna:
+
+- **?** dopo il messaggio, testo grigio: decodifica AP di qualità bassa (o trovata dal motore sensibile). Una a8 lo prende quando la somiglianza con il messaggio scelto è scarsa. Una a7 non lo ha mai.
+- **(L)**: la riga viene dalla fase tardiva; può seguire una sigla («a7 (L)»). Da sola non è un aiuto a priori.
+- **d**: riga recuperata col drift (vedi «Drift (da 144 MHz)»). Può essere stata trovata anche con un aiuto a priori, ma la «d» non lo dice e il filtro a priori non la trattiene.
+
+Negli altri modi: **FT4** ha solo a1, a2, a3 e a6 (a3 e a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound); **FST4** ha a1, a2, a3 e a6; **JT65** con AP ha «aN», con una cifra in più se usa la media. In Hound e nei contest il contenuto di a1…a6 cambia un po' (per esempio a1 = «CQ TEST ???»), e il multithread in Hound segna a9 gran parte delle sue AP.
+
 ### Il filtro a priori
 
 Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. Si regola nella finestra **Strumenti › Prove e confronti › Benchmark a priori**:
