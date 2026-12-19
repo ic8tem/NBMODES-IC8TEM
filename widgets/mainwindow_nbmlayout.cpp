@@ -6644,7 +6644,8 @@ void MainWindow::nbmApplyTooltips ()
         if (m_nbmMock)
           *views = {V {"normale", m_nbmMock->viewNormalAct.data ()}, V {"compatta", m_nbmMock->viewCompactAct.data ()},
                     V {"MSHV", m_nbmMock->viewMshvAct.data ()}, V {"JTDX", m_nbmMock->viewJtdxAct.data ()},
-                    V {"JTDX a due colonne", m_nbmMock->viewJtdx2Act.data ()}};
+                    // unione 20/12: la JTDX a due colonne l'ha tolta la voce 535; al suo posto la Vista 1024 (voce 528)
+                    V {"1024", findChild<QAction *> (QStringLiteral ("nbmActView1024"))}};
         auto step = std::make_shared<std::function<void (int)>> ();
         *step = [this, file, w, h, lines, errors, views, step] (int i) {
             if (i >= views->size ())
