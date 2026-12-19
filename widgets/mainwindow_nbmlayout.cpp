@@ -881,6 +881,20 @@ struct MainWindow::NbmMockup
   QString heardBand;                       // ultima banda mostrata
   quint32 heardGen {0};                    // ultimo arrivo di dati mostrato (nbm::heard::store ().gen)
   int heardRows {0};
+  // IC8TEM-Claude (19/12, voce 523, IC8TEM: «togli anche i 140 px vuoti a finestra massimizzata», scelto «Chi mi riceve»):
+  // la stessa lista nella vista normale, in una scheda in fondo alla colonna Stato che prende tutta l'altezza rimasta
+  QPointer<QWidget> heardCard;
+  QPointer<QLabel> heardCardTitle;
+  QPointer<QLabel> heardCardText;
+  QPointer<QTimer> heardCardTimer;
+  bool heardCardPskHooked {false}, heardCardWhoHooked {false};
+  QString heardCardBand;
+  quint32 heardCardGen {0};
+  int heardCardRows {0};
+  int heardCardWhereW {0};
+  bool heardAside {false};                 // la scheda si vede (scelta di nbmFitMainArrangement)
+  int asideGap {-1};                       // spaziatura di serie fra le schede della colonna (quella vera puo' crescere)
+  std::function<void (bool)> heardCardSync;   // ridisegna la scheda (force = anche senza dati nuovi)
   QPointer<QTreeWidget> maSlots;
   QPointer<QLabel> maQueueHead;
   QPointer<QTreeWidget> maQueue;
@@ -908,6 +922,74 @@ struct MainWindow::NbmMockup
   QIcon baseGraphIcon;
   bool baseIconSaved {false};
 };
+
+namespace
+{
+  // IC8TEM-Claude (19/12, voce 523): titolo, righe e messaggio di «Chi mi riceve», comuni alla scheda della vista compatta
+  // (voce 503) e a quella in fondo alla colonna Stato della vista normale. whereW = colonne per distanza o paese
+  struct NbmHeardShown {QString title; QString text; QString tip; bool msg {true};};
+  NbmHeardShown nbmHeardShown (QString const& band, int rows, int whereW, bool far, bool underline,
+                               std::function<QString (QString const&, int)> const& whereOf)
+  {
+    NbmHeardShown r;
+    auto const& st = nbm::heard::store ();
+    int const maxAgeMin = 30;
+    qint64 const nowS = QDateTime::currentSecsSinceEpoch ();
+    // tutte le stazioni della banda (per il conto nel titolo), poi le prime righe
+    auto const all = nbm::heard::pick (st.entries, nowS, maxAgeMin * 60, band, far, 0);
+    auto const head = all.isEmpty () ? MainWindow::tr ("Who receives me") : MainWindow::tr ("Who receives me · %1").arg (all.size ());
+    r.title = QStringLiteral ("<b>%1</b>&nbsp;&nbsp; <a href=\"order\">%2</a>&nbsp;&nbsp; <a href=\"open\">⧉</a>")
+                .arg (head.toHtmlEscaped (), (far ? MainWindow::tr ("farthest first") : MainWindow::tr ("latest first")).toHtmlEscaped ());
+    QStringList lines;
+    for (int i = 0; i < std::min (rows, int (all.size ())); ++i)
+      {
+        auto const& e = all[i];
+        auto where = whereOf (e.call, e.km);
+        if (where.size () > whereW) where = where.left (whereW);
+        lines << QStringLiteral ("%1 %2 %3 %4'").arg (e.call.left (10), -10).arg (e.snr, 3).arg (where, whereW)
+                   .arg (nbm::heard::minutesAgo (nowS, e.t), 2);
+      }
+    if (!lines.isEmpty ())
+      {
+        r.text = lines.join (QLatin1Char ('\n'));
+        r.tip = MainWindow::tr ("Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).\n"
+                                "Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.")
+                  .arg (band).arg (maxAgeMin).arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
+        r.msg = false;
+      }
+    else if (!underline && !st.fetchedS)
+      r.text = MainWindow::tr ("PSK Reporter is not read: the yellow underline «has copied me» is off.");
+    else if (!st.fetchedS)
+      r.text = QStandardPaths::isTestModeEnabled () ? MainWindow::tr ("No PSK Reporter data in test mode.")
+                                                    : MainWindow::tr ("Waiting for PSK Reporter (read every 10 minutes)…");
+    else if (nowS - st.fetchedS > 20 * 60)   // revisione: PSK Reporter rallentato (429), dati vecchi, non «nessuno»
+      r.text = MainWindow::tr ("No recent data: PSK Reporter last answered at %1 UTC.")
+                 .arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
+    else
+      r.text = MainWindow::tr ("No station has received you yet on %1 in the last %2 minutes.")
+                 .arg (band.isEmpty () ? QStringLiteral ("—") : band).arg (maxAgeMin);
+    return r;
+  }
+
+  // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
+  void nbmHeardApply (QLabel * text, QLabel * title, NbmHeardShown const& s, int pointSize)
+  {
+    if (title->text () != s.title) title->setText (s.title);
+    if (text->wordWrap () != s.msg)
+      {
+        text->setWordWrap (s.msg);
+        if (s.msg) text->setFont (title->font ());
+        else
+          {
+            QFont mono {"Courier New", pointSize};
+            mono.setStyleHint (QFont::Monospace);
+            text->setFont (mono);
+          }
+      }
+    if (text->text () != s.text) text->setText (s.text);
+    if (text->toolTip () != s.tip) text->setToolTip (s.tip);
+  }
+}
 
 namespace
 {
@@ -4151,8 +4233,110 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // una coda) la colonna supera la sua parte visibile e si allunga: si rifa' la disposizione, che li riporta nei
     // comandi se non ci stanno piu'. La colonna cambia altezza solo cosi' o col ridimensionamento della finestra
     aside->installEventFilter (new NbmArrangeWatch {[this] {
-        if (m_nbmMock && m_nbmMock->volsAside) nbmFitMainArrangementSoon ();
+        // (revisione: anche con la spaziatura allargata, che fa sforare la colonna se una scheda cresce)
+        if (m_nbmMock && (m_nbmMock->volsAside || m_nbmMock->heardAside
+                          || (m_nbmMock->asideLayout && m_nbmMock->asideGap >= 0 && m_nbmMock->asideLayout->spacing () != m_nbmMock->asideGap)))
+          nbmFitMainArrangementSoon ();
       }, aside, true});
+  }
+  {
+    // IC8TEM-Claude (19/12, voce 523, IC8TEM: «togli anche i 140 px vuoti a finestra massimizzata», scelto «Chi mi riceve»):
+    // ultima scheda della colonna, prende tutta l'altezza rimasta (nbmFitMainArrangement la mostra solo se ci stanno
+    // almeno 2 righe) e mostra tante righe quante ne entrano. Stessi dati della scheda della vista compatta (voce 503),
+    // gia' scaricati per le sottolineature gialle: nessuna richiesta in piu' a PSK Reporter
+    auto * c = card (aside);
+    auto * l = new QVBoxLayout {c};
+    l->setContentsMargins (12, 8, 12, 8);
+    l->setSpacing (4);
+    auto * t = label (tr ("Who receives me"), "nbmCardTitle", c);
+    t->setTextFormat (Qt::RichText);
+    t->setWordWrap (true);   // mai piu' largo della colonna
+    t->setTextInteractionFlags (Qt::LinksAccessibleByMouse);
+    t->setToolTip (tr ("Order: latest first or farthest first (click to change)") + QLatin1Char ('\n')
+                   + QStringLiteral ("⧉ ") + tr ("Open the full list in a separate window"));
+    connect (t, &QLabel::linkActivated, this, [this] (QString const& link) {
+        if (link == QLatin1String ("open")) {nbmHeardWindow (); return;}
+        m_settings->setValue ("NBM/Heard/FarFirst", !m_settings->value ("NBM/Heard/FarFirst", false).toBool ());
+        if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (true);
+      });
+    l->addWidget (t);
+    auto * x = new QLabel {c};
+    x->setObjectName ("nbmHeardText");
+    {
+      QFont mono {"Courier New", font ().pointSize ()};
+      mono.setStyleHint (QFont::Monospace);
+      x->setFont (mono);
+    }
+    x->setTextFormat (Qt::PlainText);
+    x->setAlignment (Qt::AlignLeft | Qt::AlignTop);
+    x->setWordWrap (false);
+    // l'altezza la decide la colonna (Ignored), non il testo; almeno 2 righe: sotto, la colonna sfora e la
+    // disposizione la toglie (osservatore della colonna qui sopra)
+    // (revisione: anche la larghezza, Ignored: la riga piu' lunga non deve allargare la colonna; il minimo lo fissa heardCardSync)
+    x->setSizePolicy (QSizePolicy::Ignored, QSizePolicy::Ignored);
+    l->addWidget (x, 1);
+    auto * tm = new QTimer {c};
+    tm->setInterval (60 * 1000);   // «N minuti fa» e cambio di banda
+    connect (tm, &QTimer::timeout, this, [this] {if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (true);});
+    // piu' alta o piu' bassa: righe in piu' o in meno
+    x->installEventFilter (new NbmArrangeWatch {[this] {
+        if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (false);
+      }, x, true});
+    c->setVisible (false);
+    asideLayout->addWidget (c);
+    mk.heardCard = c;
+    mk.heardCardTitle = t;
+    mk.heardCardText = x;
+    mk.heardCardTimer = tm;
+    mk.heardCardSync = [this] (bool force) {
+        if (!m_nbmMock || !m_nbmMock->heardCard) return;
+        auto& m = *m_nbmMock;
+        bool const want = m.heardAside && !m.heardCard->isHidden ();
+        if (want != m.heardCardTimer->isActive ())
+          {
+            if (want) m.heardCardTimer->start (); else m.heardCardTimer->stop ();
+          }
+        if (!want) return;
+        auto const& st = nbm::heard::store ();
+        if (isMinimized ()) {m.heardCardGen = st.gen - 1; return;}   // al ripristino si ridisegna
+        auto onData = [this] {
+            if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (false);
+          };
+        if (!m.heardCardPskHooked && m_nbmPsk)
+          {
+            connect (m_nbmPsk, &nbm::PskHeard::updated, m.heardCard.data (), [onData] (int) {onData ();});
+            m.heardCardPskHooked = true;
+          }
+        if (!m.heardCardWhoHooked && m_nbmWho)
+          {
+            connect (m_nbmWho.data (), &nbm::WhoHearsMe::changed, m.heardCard.data (), onData);
+            m.heardCardWhoHooked = true;
+          }
+        auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+        auto * x = m.heardCardText.data ();
+        QFont mono {"Courier New", font ().pointSize ()};
+        QFontMetrics const fm {mono};
+        int const rows = std::max (1, x->height () / std::max (1, fm.lineSpacing ()));
+        // colonne per distanza o paese: quelle che avanzano sulla riga (nominativo 10, dB 3, minuti 3, spazi 3)
+        int const whereW = std::max (8, std::min (13, x->width () / std::max (1, fm.horizontalAdvance (QLatin1Char ('0'))) - 19));
+        // revisione: almeno 2 righe nel carattere di adesso (Courier) o 2 righe di messaggio (carattere del titolo)
+        int const minH = std::max (2 * fm.lineSpacing (), 2 * QFontMetrics {m.heardCardTitle->font ()}.lineSpacing ()) + 2;
+        if (x->minimumHeight () != minH) x->setMinimumHeight (minH);
+        if (!force && band == m.heardCardBand && rows == m.heardCardRows && whereW == m.heardCardWhereW && st.gen == m.heardCardGen) return;
+        m.heardCardWhereW = whereW;
+        m.heardCardBand = band;
+        m.heardCardRows = rows;
+        m.heardCardGen = st.gen;
+        nbmHeardEnrich ();
+        nbmHeardApply (x, m.heardCardTitle, nbmHeardShown (band, rows, whereW, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
+                                                           m_settings->value ("NBM/PskUnderline", true).toBool (),
+                                                           [this] (QString const& call, int km) {return nbmHeardWhere (call, km);}),
+                       font ().pointSize ());
+        // revisione: col messaggio il testo va a capo e QLabel chiederebbe la sua altezza alla colonna (la colonna
+        // sforerebbe): l'altezza resta quella data dalla colonna, il minimo copre 2 righe di messaggio
+        auto sp = x->sizePolicy ();
+        if (sp.hasHeightForWidth ()) {sp.setHeightForWidth (false); x->setSizePolicy (sp);}
+      };
   }
   asideLayout->addStretch (1);
   {
@@ -10696,6 +10880,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
 // km ed etichette delle novita'; spenta, una riga di spiegazione. La testata di Frequenza RX dice «slot Multi Answer».
 void MainWindow::nbmRefreshCompactMa ()
 {
+  // IC8TEM-Claude (19/12, voce 523): anche «Chi mi riceve» della colonna Stato (vista normale) vede i dati nuovi messi
+  // senza segnale (ricezioni finte delle prove); esce subito se nulla e' cambiato o se la scheda non si vede
+  if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (false);
   if (!m_nbmMock || !m_nbmMock->maCard) return;
   auto& mk = *m_nbmMock;
   bool const fox = m_config.special_op_id () == SpecOp::FOX;
@@ -10840,6 +11027,7 @@ void MainWindow::nbmRefreshCompactMa ()
   }
 }
 
+
 // IC8TEM-Claude (18/12, voce 503, IU1DOF: «nella vista compatta, quando non è in funzione multi answer, se non ci siano
 // altri comandi, si possano indicare le stazioni che ci ricevono»). Righe della banda in uso, ultima mezz'ora (quanto
 // copre la richiesta a PSK Reporter), le piu' recenti o le piu' lontane in alto. Il lavoro vero (banda e distanza) si fa
@@ -10887,61 +11075,13 @@ void MainWindow::nbmRefreshCompactHeard (bool want, bool force)
   mk.heardRows = rows;
   mk.heardGen = st.gen;
   nbmHeardEnrich ();
-  int const maxAgeMin = 30;
-  bool const far = m_settings->value ("NBM/Heard/FarFirst", false).toBool ();
-  qint64 const nowS = QDateTime::currentSecsSinceEpoch ();
-  // tutte le stazioni della banda (per il conto nel titolo), poi le prime righe
-  auto const all = nbm::heard::pick (st.entries, nowS, maxAgeMin * 60, band, far, 0);
-  {
-    auto const head = all.isEmpty () ? tr ("Who receives me") : tr ("Who receives me · %1").arg (all.size ());
-    auto const t = QStringLiteral ("<b>%1</b>&nbsp;&nbsp; <a href=\"order\">%2</a>&nbsp;&nbsp; <a href=\"open\">⧉</a>")
-                     .arg (head.toHtmlEscaped (), (far ? tr ("farthest first") : tr ("latest first")).toHtmlEscaped ());
-    if (mk.heardTitle->text () != t) mk.heardTitle->setText (t);
-  }
-  QStringList lines;
-  for (int i = 0; i < std::min (rows, int (all.size ())); ++i)
-    {
-      auto const& e = all[i];
-      auto where = nbmHeardWhere (e.call, e.km);
-      if (where.size () > 8) where = where.left (8);
-      lines << QStringLiteral ("%1 %2 %3 %4'").arg (e.call.left (10), -10).arg (e.snr, 3).arg (where, 8)
-                 .arg (nbm::heard::minutesAgo (nowS, e.t), 2);
-    }
-  QString text, tip;
-  bool const underline = m_settings->value ("NBM/PskUnderline", true).toBool ();
-  if (!lines.isEmpty ())
-    {
-      text = lines.join (QLatin1Char ('\n'));
-      tip = tr ("Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).\n"
-                "Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.")
-              .arg (band).arg (maxAgeMin).arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
-    }
-  else if (!underline && !st.fetchedS)
-    text = tr ("PSK Reporter is not read: the yellow underline «has copied me» is off.");
-  else if (!st.fetchedS)
-    text = QStandardPaths::isTestModeEnabled () ? tr ("No PSK Reporter data in test mode.")
-                                                : tr ("Waiting for PSK Reporter (read every 10 minutes)…");
-  else if (nowS - st.fetchedS > 20 * 60)   // revisione: PSK Reporter rallentato (429), dati vecchi, non «nessuno»
-    text = tr ("No recent data: PSK Reporter last answered at %1 UTC.")
-             .arg (QDateTime::fromSecsSinceEpoch (st.fetchedS, Qt::UTC).toString ("hh:mm"));
-  else
-    text = tr ("No station has received you yet on %1 in the last %2 minutes.").arg (band.isEmpty () ? QStringLiteral ("—") : band).arg (maxAgeMin);
-  // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere della scheda (revisione:
-  // in Courier la riga in piu' non entrava nell'altezza data alla scheda nella colonna stretta)
-  bool const msg = lines.isEmpty ();
-  if (mk.heardText->wordWrap () != msg)
-    {
-      mk.heardText->setWordWrap (msg);
-      if (msg) mk.heardText->setFont (mk.heardTitle->font ());
-      else
-        {
-          QFont mono {"Courier New", font ().pointSize ()};
-          mono.setStyleHint (QFont::Monospace);
-          mk.heardText->setFont (mono);
-        }
-    }
-  if (mk.heardText->text () != text) mk.heardText->setText (text);
-  if (mk.heardText->toolTip () != tip) mk.heardText->setToolTip (tip);
+  // IC8TEM-Claude (19/12, voce 523): titolo, righe e messaggio in comune con la scheda della colonna Stato (nbmHeardShown)
+  auto const shown = nbmHeardShown (band, rows, 8, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
+                                    m_settings->value ("NBM/PskUnderline", true).toBool (),
+                                    [this] (QString const& call, int km) {return nbmHeardWhere (call, km);});
+  // (revisione 503: in Courier la riga in piu' non entrava nell'altezza data alla scheda nella colonna stretta)
+  nbmHeardApply (mk.heardText, mk.heardTitle, shown, font ().pointSize ());
+  bool const msg = shown.msg;
   // il riquadro prende l'altezza dal sizeHint (NbmNoHfwBox): per il testo che va a capo la si chiede alla larghezza vera
   {
     int const w = mk.maCard->width () - 24;
@@ -11659,17 +11799,22 @@ void MainWindow::nbmFitMainArrangement ()
         && !mk.asideScroll->isHidden () && mk.aside && mk.asideLayout && mk.volsCard && mk.volsCardSlot && mk.volW
         && mk.asideScroll->viewport ()->height () > 100;   // colonna gia' alla sua misura
     bool want = false;
+    bool wantHeard = false;   // voce 523 (finestra massimizzata): «Chi mi riceve» nell'altezza che resta
+    int spread = 0;           // voce 523: px in piu' per ogni spaziatura fra le schede quando «Chi mi riceve» non ci sta
     if (eligible)
       {
         auto * al = mk.asideLayout;
+        if (mk.asideGap < 0) mk.asideGap = al->spacing ();
+        int const gap = mk.asideGap;   // di serie: quella vera cresce quando avanza poco (qui sotto)
         int const aw = mk.aside->width ();
         auto itemH = [aw] (QLayoutItem * it) {return it->hasHeightForWidth () ? it->heightForWidth (aw) : it->sizeHint ().height ();};
-        // colonna senza la scheda dei volumi: schede visibili, una spaziatura per ciascuna (la scheda dei volumi e' l'ultima)
+        // colonna senza la scheda dei volumi e senza «Chi mi riceve»: schede visibili, una spaziatura per ciascuna (le due
+        // schede sono le ultime)
         int used = al->contentsMargins ().top () + al->contentsMargins ().bottom ();
         for (int i = 0; i < al->count (); ++i)
           if (auto * it = al->itemAt (i))
-            if (it->widget () && it->widget () != mk.volsCard && !it->widget ()->isHidden ())
-              used += itemH (it) + al->spacing ();
+            if (it->widget () && it->widget () != mk.volsCard && it->widget () != mk.heardCard && !it->widget ()->isHidden ())
+              used += itemH (it) + gap;
         int const freeH = mk.asideScroll->viewport ()->height () - used;
         // altezza della scheda con i volumi dentro, col carattere di adesso: si legge quando
         // ci sono; se non ci sono mai stati a questa misura, si prova spostandoli e rimettendoli (senza ridisegnare)
@@ -11708,6 +11853,64 @@ void MainWindow::nbmFitMainArrangement ()
                                                                        : "di nuovo nella scheda dei comandi")
                     << " (colonna " << aw << "x" << mk.asideScroll->viewport ()->height () << " px, libera " << freeH
                     << " px, la scheda ne chiede " << mk.volsAsideH << "x" << mk.volsAsideW << "; finestra " << width () << "x" << height () << ")");
+        // IC8TEM-Claude (19/12, voce 523, IC8TEM: «togli anche i 140 px vuoti a finestra massimizzata», scelto «Chi mi
+        // riceve»): l'altezza che resta sotto le schede (e sotto «Volumi e TX», se c'e') va alla scheda «Chi mi riceve»,
+        // se ci entrano almeno titolo e 2 righe
+        if (mk.heardCard && mk.heardCardTitle && mk.heardCardText)
+          {
+            auto const * hl = mk.heardCard->layout ();
+            // revisione: anche il bordo della scheda (QFrame#nbmCard, 1 px) e il minimo di adesso (heardCardSync)
+            auto const * fr = qobject_cast<QFrame *> (mk.heardCard.data ());
+            int const frame = fr ? fr->frameWidth () : 0;
+            int const inner = aw - al->contentsMargins ().left () - al->contentsMargins ().right ()
+                - hl->contentsMargins ().left () - hl->contentsMargins ().right () - 2 * frame;
+            QFontMetrics const fmMono {mk.heardCardText->font ()};
+            int const minText = std::max ({mk.heardCardText->minimumHeight (), 2 * fmMono.lineSpacing () + 2,
+                                           2 * QFontMetrics {mk.heardCardTitle->font ()}.lineSpacing () + 2});
+            int const heardMin = hl->contentsMargins ().top () + hl->contentsMargins ().bottom () + hl->spacing () + 2 * frame
+                + mk.heardCardTitle->heightForWidth (inner) + minText;
+            int const rest = freeH - (want ? mk.volsAsideH + gap : 0);
+            // 12 px di margine per comparire (revisione: il titolo nuovo, «Chi mi riceve · N  ...  ⧉», puo' andare a capo)
+            wantHeard = nbm::card::volumesInAside (true, mk.heardAside, rest, heardMin);
+            // IC8TEM-Claude (19/12, voce 523): se non ci sta neanche lei, i pochi px che avanzano (meno di titolo e 2
+            // righe) vanno fra le schede invece che in fondo: la colonna finisce dove finisce la parte principale
+            int cards = 0;
+            for (int i = 0; i < al->count (); ++i)
+              if (auto * it = al->itemAt (i); it && it->widget () && it->widget () != mk.heardCard && it->widget () != mk.volsCard
+                  && !it->widget ()->isHidden ())
+                ++cards;
+            if (want) ++cards;   // revisione: «Volumi e TX» si mostra dopo (nbmSetCardCompact), ma conta gia'
+            spread = !wantHeard && rest > 0 && cards >= 2 ? rest / (cards - 1) : 0;   // spazi fra le schede (lo spazio finale non ne ha)
+            if (wantHeard != mk.heardAside)
+              LOG_INFO ("Vista normale: «Chi mi riceve» " << (wantHeard ? "in fondo alla colonna Stato" : "tolto dalla colonna Stato")
+                        << " (restano " << rest << " px, la scheda ne chiede almeno " << heardMin << ")");
+          }
+      }
+    if (wantHeard != mk.heardAside || (mk.heardCard && mk.heardCard->isHidden () == wantHeard))
+      {
+        // visibile: prende tutta l'altezza rimasta (fattore 1), lo spazio finale della colonna no; nascosta: di nuovo
+        // allo spazio finale, che tiene le schede in alto
+        mk.heardAside = wantHeard;
+        if (mk.heardCard && mk.asideLayout)
+          {
+            auto * al = mk.asideLayout;
+            mk.heardCard->setVisible (wantHeard);
+            al->setStretchFactor (mk.heardCard, wantHeard ? 1 : 0);
+            for (int i = al->count () - 1; i >= 0; --i)
+              if (auto * it = al->itemAt (i); it && it->spacerItem ())
+                {
+                  al->setStretch (i, wantHeard ? 0 : 1);
+                  break;
+                }
+          }
+        if (mk.heardCardSync) mk.heardCardSync (true);
+      }
+    // spaziatura fra le schede: di serie, piu' i px avanzati (2 px di riserva per spazio, perche' la colonna non sfori); fuori dalla
+    // vista normale o con «Chi mi riceve» visibile torna quella di serie
+    if (mk.asideLayout && mk.asideGap >= 0)
+      {
+        int const g = mk.asideGap + std::max (0, spread - 2);
+        if (mk.asideLayout->spacing () != g) mk.asideLayout->setSpacing (g);
       }
     if (want != mk.volsAside || (!want && mk.volsCardSlot && mk.volW && mk.volsCardSlot->indexOf (mk.volW) >= 0))
       {
