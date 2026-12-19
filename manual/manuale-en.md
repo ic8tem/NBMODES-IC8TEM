@@ -671,9 +671,9 @@ NBMODES installs **next to** WSJT-X and JTDX without touching them. The program 
 `nbmodes-decoder`, `nbmodes-wsprd`) and folders, settings and logs are separate: you can keep all three programs on the
 same PC and use them in turn.
 
-> **What is not in the installer.** The manufacturers' libraries are not included: the SDRplay API, the FTDI D3XX driver
-> of the Icom USB I/Q package and the ExtIO DLLs. If you need them to receive from an SDR, install them from the
-> manufacturers' sites; NBMODES uses them only if it finds them.
+> **What is not in the installer.** The SDRplay API and the ExtIO DLLs are not included: if you need them to receive
+> from an SDR, install them from the manufacturers' sites; NBMODES uses them only if it finds them. Since 1.12.0 there
+> are instead, for the IC-7610, FTDI's FTD3XXWU.dll and, in the `drivers` folder, Icom's packages (see «IC-7610 direct»).
 
 ## Linux and macOS (packages to be tested)
 
@@ -3635,7 +3635,7 @@ In the **Source** drop-down list you find:
 | **ExtIO DLL** | the ExtIO DLL | Windows only; the DLL must have the same architecture as NBMODES (64 or 32 bit, see below) |
 | **SDRplay RSP (SDRplay API 3.x)** | nothing | needs the SDRplay API, installed separately; below it there are **LNA state**, **gain reduction** and **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | the address, for example `localhost:40001` | empty = the same TCI server as the radio |
-| **IC-7610 direct, [USB 2] I/Q port** | nothing | needs the FTDI D3XX driver from Icom's USB I/Q package |
+| **IC-7610 direct, [USB 2] I/Q port** | nothing (automatic search), or the FTD3XX.dll or its folder | needs the FTDI D3XX driver and an **FTD3XX.dll with the same bits as NBMODES** (64 or 32 bit, see below) |
 | **I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR)** | the name of the sound card | |
 | **SDRangel (all other SDRs)** | the SDRangel program or its start script | API on 127.0.0.1:8091, I/Q on UDP 9998 |
 | **RTL-SDR via network (rtl_tcp)** | address and options, for example `192.168.1.20:1234 gain=30` | empty = 127.0.0.1:1234 |
@@ -3644,8 +3644,8 @@ In the **Source** drop-down list you find:
 | **KiwiSDR audio (USB demodulated by the receiver…)** (1.11.0) | as above, for example `kiwi.example.org:8073 ritardo=1 comp=0` | the lightest on the network; the second channel only on the radio's frequency, no wideband |
 
 NBMODES controls the SDRs in this list directly. **All other SDRs are controlled through SDRangel**, which is a separate
-program and is not included. The SDRplay API, the FTDI D3XX driver and the ExtIO DLLs are not included either: you install
-them from the makers' websites.
+program and is not included. The SDRplay API and the ExtIO DLLs are not included either: you install them from the makers'
+websites. For the IC-7610 see below what is in the installer (1.12.0).
 
 **Who made what.** Direct reading of the IC-7610 from the [USB 2] port comes from **ic7610ftdi** by Christoph Berg
 DF7CB (MIT licence). **SDRangel** is by Edouard Griffiths F4EXB (GPLv3): it is a separate program, and NBMODES controls it
@@ -3663,6 +3663,54 @@ IC8TEM how it goes.
 NBMODES loads **32-bit ExtIO DLLs** (almost all the ones made for HDSDR), and the IC-7610 direct also works in 32 bit. A
 DLL of the wrong architecture gives a clear message («this ExtIO DLL is 64-bit and this NBMODES is 32-bit…»). If you
 only have 32-bit ExtIO DLLs, install 32-bit NBMODES. The 32-bit version has not yet been tested with a real SDR.
+
+**IC-7610 direct: the FTD3XX.dll must have the same bits as NBMODES (1.12.0).** Icom's USB I/Q package is made for
+HDSDR, which is 32-bit: it puts a **32-bit** FTD3XX.dll in the HDSDR folder. 64-bit NBMODES cannot use it. What to do
+with 64-bit NBMODES:
+
+1. install the FTDI D3XX driver (Icom package or FTDI site, **D3XX Drivers** page) and connect the IC-7610 [USB 2] port
+   with a USB 3 cable;
+2. from the FTDI site, **D3XX Drivers** page, download the Windows package and take the **64-bit FTD3XX.dll** (x64 or
+   amd64 folder of the package);
+3. copy it into the NBMODES `bin` folder, the one with `nbmodes.exe` (the NBMODES message gives it in full); or leave
+   it where you like and type in **File or DLL** of the **SDR receive source** its path (**Browse…** button) or its
+   folder. A DLL with another name (for example an ExtIO left from before) is ignored.
+
+With 32-bit NBMODES the 32-bit FTD3XX.dll of HDSDR is fine: it finds it by itself. NBMODES looks for the DLL in this
+order: the path typed in **File or DLL**, the folder of `nbmodes.exe`, `System32`, the HDSDR and FTDI folders in
+Program Files (64 and 32 bit), the Icom and FTDI folders, the D3XX driver folder in Windows (DriverStore), and last the
+Windows search (PATH). Before loading a DLL it checks whether it is 32 or 64 bit. If it finds only one of the other
+width it says so, with the path: for example «Found FTD3XX.dll (32-bit) in C:\Program Files (x86)\HDSDR\FTD3XX.dll:
+this NBMODES is 64-bit and needs the 64-bit FTD3XX.dll…». The verbose log (`NBMODES-verbose.log`) has one line for each
+path tried, with the result (in Italian): not found, 32 bit, 64 bit, loaded, not loaded (with the Windows error),
+functions missing.
+
+**What is in the installer (1.12.0).** Next to `nbmodes.exe` there is FTDI's **FTD3XXWU.dll** (D3XX 1.4.0.6 for the
+Windows **WinUSB** driver) with the same bits as NBMODES; in the NBMODES `drivers` folder there are Icom's **USB I/Q
+package** for the IC-7610 (`icom-ic7610-usb-iq\setup64.exe` and `setup32.exe`), the **CP210x** driver for the serial
+(CAT) port of Icom radios (`icom-cp210x\Win7_81_10` for Windows 7 and 8.1, `icom-cp210x\Win10` for Windows 10 and 11)
+and the licences. NBMODES does not install them by itself: run the installer you need. Note:
+
+- with the driver of the Icom package (the normal case) the classic FTD3XX.dll is needed, as explained above: the
+  FTD3XXWU.dll is made for FTDI's WinUSB driver, which by default does not recognise the IC-7610; it has not been tested
+  with the IC-7610. NBMODES tries the FTD3XX.dll first, then the FTD3XXWU.dll;
+- the FTD3XXWU.dll does not work on Windows 7 (it needs Windows 8.1 or later).
+
+On **Linux** the .deb package, the Arch package, the AppImage and the tar.gz archive have FTDI's **libftd3xx.so** (1.1.8)
+in the `lib` folder; NBMODES uses a libftd3xx already installed in the system first, then this one. To use the radio
+without being root a udev rule is needed: with the .deb package it is in
+`/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules`; otherwise create the file
+`/etc/udev/rules.d/99-icom-ic7610-d3xx.rules` by hand with this line:
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"
+```
+
+then `sudo udevadm control --reload-rules` and plug the cable in again. Without the rule NBMODES says «no D3XX device»
+and reminds you of the udev rule.
+
+The FTDI and Silicon Labs licences reserve redistribution to whoever sells the device: IC8TEM chose to include them
+anyway for the convenience of IC-7610 users (`contrib/drivers/LEGGIMI.md` in the source code).
 
 For **rtl_tcp** the «File or DLL» field accepts, besides the address, these words: `gain=` (from 0 to 60 dB, or `auto`),
 `ppm=` (crystal correction), `agc=0` or `agc=1`, `direct=0`, `1` or `2` (direct sampling, for HF with the dongles that
@@ -5248,8 +5296,10 @@ licence written in them (this is an open question).
 
 **Author:** Christoph Berg DF7CB. **Licence:** MIT. **Address:** <https://github.com/df7cb/ic7610ftdi>.
 
-**What was taken:** **the protocol** (CI-V commands on the USB pipe), rewritten in `Audio/NbmSdrIcomD3xx.cpp`. The FTDI
-D3XX driver is **not** included: it is installed with Icom's USB I/Q package.
+**What was taken:** **the protocol** (CI-V commands on the USB pipe), rewritten in `Audio/NbmSdrIcomD3xx.cpp`. Since
+1.12.0 the installer contains FTDI's FTD3XXWU.dll, Icom's USB I/Q package and, on Linux, libftd3xx.so; with Icom's
+driver and 64-bit NBMODES the 64-bit FTD3XX.dll is still needed (see «IC-7610 direct: the FTD3XX.dll must have the same
+bits as NBMODES»).
 
 **Study of the IC-7610 on 6 m (12/12):** double listening (50.313 and 50.323 FT8) and triple listening (also 50.280
 MSK144) from a single I/Q stream. It can already be done with wideband listening and the second channel; it still has to
@@ -5321,7 +5371,8 @@ it selects the slice's DAX RX and the DAX TX. By itself the program changes noth
 |---|---|---|---|
 | SDRangel | Edouard Griffiths F4EXB (<https://github.com/f4exb/sdrangel>) | GPLv3 | separate program, controlled through its API |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | separate program, NBMODES receives the stream over the network |
-| SDRplay API, FTDI D3XX driver, ExtIO DLLs | the manufacturers | their own | not included, loaded only if installed |
+| SDRplay API, ExtIO DLLs | the manufacturers | their own | not included, loaded only if installed |
+| FTD3XXWU.dll and libftd3xx.so (FTDI D3XX), Icom USB I/Q and CP210x packages | FTDI, Icom, Silicon Labs | their own (proprietary) | included since 1.12.0 next to the program, see «IC-7610 direct» |
 
 ## Log and network
 

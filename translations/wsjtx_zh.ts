@@ -15026,9 +15026,9 @@ The source was opened read-only.</source>
         <translation>ExtIO DLL，仅限 64 位（大多数 HDSDR 用的 ExtIO 是 32 位）</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 直连，[USB 2] I/Q 端口（Icom 软件包中的 FTDI D3XX 驱动）</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 直连，[USB 2] I/Q 端口（FTDI D3XX 驱动：与程序位数相同的 FTD3XX.dll；在“文件或 DLL”中填写其文件或文件夹，留空 = 自动搜索）</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -32784,9 +32784,39 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>未找到 FTDI D3XX 驱动（FTD3XX.dll / libftd3xx）：请安装 Icom USB I/Q 软件包</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%1 中的 FTD3XX.dll 不包含 D3XX 函数（版本过旧或不同）：请将 FTDI 网站（D3XX Drivers 页面）上的最新 FTD3XX.dll 安装到 %2，或在 SDR 接收源的“文件或 DLL”中指定其路径。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>无法加载 %2 中的 FTD3XX.dll（%1 位）：请将 FTDI 网站（D3XX Drivers 页面）上的 %1 位 FTD3XX.dll 复制到 %3，或在 SDR 接收源的“文件或 DLL”中指定其路径。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>在 %2 中找到 FTD3XX.dll（%1 位）：此 NBMODES 为 %3 位，需要 %3 位的 FTD3XX.dll（FTDI 网站，D3XX Drivers 页面）。请将其复制到 %4，或在 SDR 接收源的“文件或 DLL”中指定其路径。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>未找到 FTDI D3XX 驱动（FTD3XX.dll）。1）安装 FTDI D3XX 驱动（Icom USB I/Q 软件包或 FTDI 网站 D3XX Drivers 页面）；2）将 %1 位 FTD3XX.dll 复制到 %2，或在 SDR 接收源的“文件或 DLL”中指定其路径；3）用 USB 3 线缆连接 IC-7610 的 [USB 2] 端口。</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>没有 D3XX 设备：IC-7610 是否用 USB 3 线连接到 [USB 2] 端口？</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>NBMODES 自带的 FTD3XXWU.dll（FTDI WinUSB 驱动）也看不到电台：使用 Icom 软件包的驱动时需要 FTD3XX.dll。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>在 Linux 上，普通用户还需要 USB 0c26:0029 的 udev 规则（文件 99-icom-ic7610-d3xx.rules，见手册「IC-7610 直连」）。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>

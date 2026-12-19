@@ -11850,9 +11850,9 @@ NBMODESのログに取り込み: %3
         <translation>ExtIO DLL、64 ビットのみ (HDSDR 用 ExtIO の大半は 32 ビット)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 直接、[USB 2] I/Q ポート (Icom パッケージの FTDI D3XX ドライバー)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 直接、[USB 2] I/Q ポート (FTDI D3XX ドライバー: プログラムと同じビット数の FTD3XX.dll。そのファイルまたはフォルダーを「ファイルまたは DLL」に指定、空 = 自動検索)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -32925,9 +32925,39 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>FTDI D3XX ドライバが見つかりません(FTD3XX.dll / libftd3xx): Icom USB I/Q パッケージをインストールしてください</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%1 の FTD3XX.dll には D3XX の関数がありません (古いか別のバージョン): FTDI サイト (D3XX Drivers ページ) の最新の FTD3XX.dll を %2 に入れるか、SDR 受信ソースの「ファイルまたは DLL」にそのパスを指定してください。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%2 の FTD3XX.dll (%1 ビット) を読み込めませんでした: FTDI サイト (D3XX Drivers ページ) の %1 ビット版 FTD3XX.dll を %3 にコピーするか、SDR 受信ソースの「ファイルまたは DLL」にそのパスを指定してください。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>%2 に FTD3XX.dll (%1 ビット) が見つかりました: この NBMODES は %3 ビットのため、%3 ビット版 FTD3XX.dll が必要です (FTDI サイト、D3XX Drivers ページ)。%4 にコピーするか、SDR 受信ソースの「ファイルまたは DLL」にそのパスを指定してください。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX ドライバーが見つかりません (FTD3XX.dll)。1) FTDI D3XX ドライバーをインストール (Icom USB I/Q パッケージまたは FTDI サイトの D3XX Drivers ページ)、2) %1 ビット版 FTD3XX.dll を %2 にコピーするか、SDR 受信ソースの「ファイルまたは DLL」にそのパスを指定、3) IC-7610 の [USB 2] ポートを USB 3 ケーブルで接続してください。</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>D3XX デバイスがありません: IC-7610 は USB 3 ケーブルで [USB 2] ポートに接続されていますか?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>NBMODES に同梱の FTD3XXWU.dll (FTDI の WinUSB ドライバー) でも無線機が見えません: Icom パッケージのドライバーでは FTD3XX.dll が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Linux では一般ユーザーに USB 0c26:0029 用の udev ルールも必要です (ファイル 99-icom-ic7610-d3xx.rules、マニュアルの「IC-7610 直接」を参照)。</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
