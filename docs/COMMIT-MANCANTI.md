@@ -35,6 +35,8 @@
   - **539** (URGENTE, 19/12, ramo `claude/v539-riga-stat-4d65c9`) IC8TEM: «per tutte le GUI sono scomparse le righe di segnalazione del numero di decodifiche ed il tempo di consegna delle decodifiche, ivi includendo il calcolo della media del DT». FATTA: il rapporto delle decodifiche nella testata di Attività di banda non si nasconde più (accanto al titolo o sotto, scelto col testo più lungo) e si rimisura a ogni periodo; ctest `test_wsjtx_stat_label_*` a 1024, 1366 e 1920 px. Difetto già nella 1.11.0 (voce 399). Restano le foto dopo mezzanotte e la prova in aria.
   - Consigli dati a IW2DNI senza codice: «Pausa se il DX lavora un altro» e ripetizioni a 4-5; un altro server cluster; «Invia 73 dopo RR73» riacceso (fatto).
 
+- **544** STUDIO FATTO il 20/12 (ramo `claude/v544-jtty-a02f57`, solo documenti), IZ5MMT e I2SVA chiedono JTTY; IC8TEM: «studia dove prenderlo». Esito in `docs/STUDIO-JTTY-544.md`: JTTY è già intero in NBMODES (base WSJT-X 3.3.0-beta8, commit `ab7d2ff90`; TX, RX, decoder, macro, N1MM, 50 prove), solo nascosto dalla voce D6 (`mainwindow.cpp:1327`, `FrequencyList.cpp:699`, `mainwindow_settings.cpp:381`). Fonte unica: github.com/WSJTX/wsjtx (GPL-3.0-or-later). Proposta, DA DECIDERE da IC8TEM (cambia la decisione del 14/12): riaccenderlo come modo sperimentale (come Q65/JT65), portare le correzioni JTTY della beta11 e della beta13, misurare il decoder (gira nel thread della finestra) su un PC vecchio; 6-9 commit.
+
 ## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
 
 1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.
