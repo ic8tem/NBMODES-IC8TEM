@@ -13,6 +13,7 @@
 #include "widgets/NbmAircraft.hpp"
 #include "widgets/NbmLiveTropo.hpp"
 #include "widgets/NbmUpdater.hpp"
+#include "widgets/NbmVersionCompare.hpp"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -326,8 +327,9 @@ void MainWindow::nbmAutoTestUpdater (std::function<void ()> next)
   nbmAutoTestLine (writable ? "OK" : "AVVISO",
                    QString {"aggiornamenti: cartella %1 %2"}.arg (QDir::toNativeSeparators (dir))
                    .arg (writable ? "scrivibile (aggiornamenti senza amministratore)" : "NON scrivibile: serve l'installatore della rc4r o successiva"));
-  nbmAutoTestLine (m_nbmUpdater->token ().isEmpty () ? "AVVISO" : "OK",
-                   m_nbmUpdater->token ().isEmpty () ? "aggiornamenti: nessun token GitHub (le bozze di collaudo non si vedono)" : "aggiornamenti: token GitHub nel portachiavi");
+  // IC8TEM-Claude (16/12, voce 454): il token GitHub non serve piu' (solo release pubbliche): niente avviso
+  nbmAutoTestLine ("OK", QString {"aggiornamenti: release pubbliche senza token, canale %1, pacchetto windows-%2"}
+                   .arg (m_nbmUpdater->channel (), nbm::version::buildArch ()));
   m_nbmUpdater->checkNow (true);
   // si aspetta fino a 90 s l'esito (anche lo scaricamento); il riavvio resta bloccato durante il collaudo
   auto waited = std::make_shared<int> (0);

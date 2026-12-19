@@ -143,7 +143,7 @@ namespace nbm
           for (int r = rows.size () - 1; r >= 0; --r)
             {
               auto const d = rows[r].section (';', DecoderCol, DecoderCol);
-              if (d == QLatin1String ("beta8") || d == QLatin1String ("multithread")) {beta8 = d == QLatin1String ("beta8"); break;}
+              if (d == QLatin1String ("beta8") || d.startsWith (QLatin1String ("multithread"))) {beta8 = d == QLatin1String ("beta8"); break;}
             }
           auto const order = displayOrder (beta8);
           QStringList labels;

@@ -18,6 +18,7 @@
 #include <QStandardPaths>
 #include <QUrl>
 #include "NbmVerboseRest.hpp"
+#include "NbmMenuTips.hpp"
 #include <QCoreApplication>
 #include <QFile>
 #include <QKeyEvent>
@@ -29,6 +30,12 @@
 #include <QSet>
 #include <QTextStream>
 #include <QTimer>
+#include <QToolButton>
+#include <QWidgetAction>
+#include <QApplication>
+#include <QHelpEvent>
+#include <QPainter>
+#include <algorithm>
 #include <initializer_list>
 
 namespace
@@ -43,7 +50,8 @@ namespace
   {
     for (auto * w : a->associatedWidgets ())
       {
-        if (auto * m = qobject_cast<QMenu *> (w)) m->removeAction (a);
+        // voce 410: la tendina della profondita' del blocco di ascolto non e' un menu del programma: resta
+        if (auto * m = qobject_cast<QMenu *> (w)) {if (m->objectName () != QLatin1String ("nbmListenDepthMenu")) m->removeAction (a);}
         else if (auto * mb = qobject_cast<QMenuBar *> (w)) mb->removeAction (a);
       }
   }
@@ -119,6 +127,27 @@ namespace
       }
   }
 
+  // voce 412: ogni voce di ogni menu col fumetto che si vedrebbe. «MANCA» = voce con un nome e senza fumetto, o col
+  // fumetto uguale al nome (la prova automatica fallisce). Eccezioni: nessuna riga da aggiungere qui senza motivo
+  int checkTips (QTextStream& out, QMenu * m, QString const& path)
+  {
+    Q_EMIT m->aboutToShow ();   // come all'apertura vera: voci dinamiche
+    int missing = 0;
+    auto bare = [] (QString s) {s.remove ('&'); s.remove (QStringLiteral ("...")); s.remove (QChar {0x2026}); return s.trimmed ().toCaseFolded ();};
+    for (auto * a : m->actions ())
+      {
+        if (a->isSeparator () || qobject_cast<QWidgetAction *> (a)) continue;
+        QString const name = a->text ().remove ('&');
+        QString const tip = nbm::menuTipText (a, m);
+        bool const bad = !bare (name).isEmpty () && (tip.isEmpty () || bare (tip.section ('\n', 0, 0)) == bare (name));
+        if (bad) ++missing;
+        out << (bad ? "MANCA\t" : "ok\t") << path << '\t' << name << '\t' << a->objectName () << '\t'
+            << QString {tip}.replace ('\n', QStringLiteral (" / ")) << '\n';
+        if (a->menu ()) missing += checkTips (out, a->menu (), path + QStringLiteral (" > ") + name);
+      }
+    return missing;
+  }
+
   void grabMenu (QMenu * m, QString const& dir, QString const& path)
   {
     Q_EMIT m->aboutToShow ();
@@ -128,6 +157,57 @@ namespace
       if (a->menu () && a->isVisible ())
         grabMenu (a->menu (), dir, path + "_" + a->text ().remove ('&').left (24)
                   .replace (QRegularExpression {"[^A-Za-z0-9]+"}, "-"));
+  }
+
+  // voce 412, prova: ferma il puntatore su una voce e fotografa solo finestra, menu e fumetto
+  void menuTipShot (QMainWindow * win, QString const& file)
+  {
+    auto * root = win->findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+    if (!root) return;
+    win->raise ();
+    win->activateWindow ();
+    root->popup (win->mapToGlobal (QPoint {4, 30}));
+    QList<QMenu *> open {root};
+    for (auto const& name : qEnvironmentVariable ("NBM_MENU_POPUP_SUB").split (',', Qt::SkipEmptyParts))
+      {
+        auto * m = win->findChild<QMenu *> (name);
+        if (!m) {LOG_WARN ("Fumetti, foto: menu non trovato " << name); return;}
+        Q_EMIT open.last ()->aboutToShow ();
+        open.last ()->setActiveAction (m->menuAction ());
+        QKeyEvent key {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
+        QCoreApplication::sendEvent (open.last (), &key);
+        QCoreApplication::processEvents ();
+        open << m;
+      }
+    QTimer::singleShot (900, win, [win, file, open] {
+        auto const wanted = qEnvironmentVariable ("NBM_MENU_POPUP_TIP");
+        for (auto * m : open)
+          for (auto * a : m->actions ())
+            if (a->objectName () == wanted || (a->menu () && a->menu ()->objectName () == wanted))
+              {
+                m->setActiveAction (a);
+                QPoint const at = m->actionGeometry (a).center ();
+                QHelpEvent help {QEvent::ToolTip, at, m->mapToGlobal (at)};
+                QApplication::sendEvent (m, &help);
+              }
+        QTimer::singleShot (900, win, [win, file, open] {
+            QList<QWidget *> shown;
+            for (auto * w : QApplication::topLevelWidgets ())
+              if (w->isVisible () && (qobject_cast<QMenu *> (w) || w->inherits ("QTipLabel"))) shown << w;
+            std::stable_partition (shown.begin (), shown.end (), [] (QWidget * w) {return !w->inherits ("QTipLabel");});
+            QRect all {win->mapToGlobal (QPoint {}), win->size ()};
+            for (auto * w : shown) all |= w->geometry ();
+            QPixmap shot {all.size ()};
+            shot.fill (Qt::white);
+            QPainter p {&shot};
+            p.drawPixmap (win->mapToGlobal (QPoint {}) - all.topLeft (), win->grab ());
+            for (auto * w : shown) p.drawPixmap (w->geometry ().topLeft () - all.topLeft (), w->grab ());
+            p.end ();
+            shot.save (file);
+            LOG_INFO ("Fumetti, foto in " << file);
+            for (auto it = open.crbegin (); it != open.crend (); ++it) (*it)->hide ();
+          });
+      });
   }
 }
 
@@ -146,39 +226,41 @@ void MainWindow::nbmMenuTree ()
       return m ? m->menuAction () : nullptr;
     };
   // sottomenu nuovo, figlio del menu che lo contiene (cosi' findChildren sul padre lo vede)
-  auto newSub = [] (QMenu * parent, QString const& title) {
+  auto newSub = [] (QMenu * parent, char const * name, QString const& title) {
       auto * m = new QMenu {title, parent};
+      m->setObjectName (QLatin1String {name});   // voce 412: per il fumetto del sottomenu
       m->setToolTipsVisible (true);
       hideWhenEmpty (parent, m);
       return m;
     };
 
   // ---- File ----
-  auto * saveAllTxt = newSub (ui->menuSave, tr ("ALL.TXT"));
+  auto * saveAllTxt = newSub (ui->menuSave, "nbmMenuAllTxt", tr ("ALL.TXT"));
   place (saveAllTxt, {ui->actionDon_t_split_ALL_TXT, ui->actionSplit_ALL_TXT_yearly, ui->actionSplit_ALL_TXT_monthly,
                       ui->actionDisable_writing_of_ALL_TXT, SEP, ui->actionErase_ALL_TXT});
-  auto * saveEvents = newSub (ui->menuSave, tr ("Event log"));
+  auto * saveEvents = newSub (ui->menuSave, "nbmMenuEventLog", tr ("Event log"));
   place (saveEvents, {ui->actionDefault_event_logging, ui->actionDiagnostic_mode, ui->actionDisable_event_logging});
   place (ui->menuSave, {ui->actionNone, ui->actionSave_decoded, ui->actionSave_all, ui->actionRemove_after_30days,
                         sub ("nbmMenuKeepWav"), ui->actionDelete_all_wav_files_in_SaveDir, SEP,
                         saveAllTxt->menuAction (), saveEvents->menuAction ()});
-  auto * fileLog = newSub (ui->menuFile, tr ("Log"));
+  auto * fileLog = newSub (ui->menuFile, "nbmMenuLog", tr ("Log"));
   // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File
   place (fileLog, {act ("nbmActLogWindow"), SEP, ui->actionOpen_log_directory, ui->actionOpen_ADIF_log_folder, SEP,
                    sub ("nbmMenuImportQso"), sub ("nbmMenuLogUpload"), SEP,
                    ui->actionExport_Cabrillo_log, ui->actionExport_EME_Cabrillo_log, ui->reset_cabrillo_log_action, SEP,
                    ui->actionErase_wsjtx_log_adi, ui->actionErase_Tx_Log});
-  auto * fileLists = newSub (ui->menuFile, tr ("Lists and databases"));
+  auto * fileLists = newSub (ui->menuFile, "nbmMenuLists", tr ("Lists and databases"));
   place (fileLists, {act ("nbmActEditIgnore"), ui->actionErase_Ignore_List, SEP,
                      act ("nbmActCall3Now"), m_nbmCall3Auto, act ("nbmActG7vrd"), SEP,
                      ui->actionErase_WSPR_hashtable, ui->actionErase_list_of_Q65_callers});
   // IC8TEM-Claude (8/12, IC8TEM: «nel menù file metti una opzione per la formazione del log verboso»): giorni nel file
   // attuale, giorni nell'archivio, CAT in dettaglio, cartella; le scelte valgono dal prossimo avvio (NBMODES-verbose.cfg)
-  auto * fileVerbose = newSub (ui->menuFile, tr ("Verbose log"));
+  auto * fileVerbose = newSub (ui->menuFile, "nbmMenuVerbose", tr ("Verbose log"));
   {
     QDir const data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
     auto const opt = nbm::readVerboseOptions (data);
     auto * keep = fileVerbose->addMenu (tr ("Keep in the current file"));
+    keep->setObjectName (QStringLiteral ("nbmMenuVerboseKeep"));
     auto * keepGrp = new QActionGroup {keep};
     for (int d : {1, 3, 7})
       {
@@ -194,6 +276,7 @@ void MainWindow::nbmMenuTree ()
           });
       }
     auto * arch = fileVerbose->addMenu (tr ("Keep in the archive"));
+    arch->setObjectName (QStringLiteral ("nbmMenuVerboseArchive"));
     auto * archGrp = new QActionGroup {arch};
     for (int d : {30, 90, 0})
       {
@@ -209,6 +292,7 @@ void MainWindow::nbmMenuTree ()
           });
       }
     auto * rig = fileVerbose->addAction (tr ("Radio CAT in detail (larger log)"));
+    rig->setObjectName (QStringLiteral ("nbmActVerboseCat"));
     rig->setCheckable (true);
     rig->setChecked (opt.rigDebug);
     rig->setToolTip (tr ("Writes every CAT poll of the radio: only to study a radio problem"));
@@ -219,14 +303,19 @@ void MainWindow::nbmMenuTree ()
         LOG_INFO ("OPZIONE log verboso: CAT in dettaglio " << (on ? "acceso" : "spento") << " (dal prossimo avvio)");
       });
     fileVerbose->addSeparator ();
-    connect (fileVerbose->addAction (tr ("Open the verbose log folder")), &QAction::triggered, this, [data] {
+    auto * openLog = fileVerbose->addAction (tr ("Open the verbose log folder"));
+    openLog->setObjectName (QStringLiteral ("nbmActVerboseFolder"));
+    connect (openLog, &QAction::triggered, this, [data] {
         QDesktopServices::openUrl (QUrl::fromLocalFile (data.absolutePath ()));
       });
-    connect (fileVerbose->addAction (tr ("Open the archive folder")), &QAction::triggered, this, [data] {
+    auto * openArch = fileVerbose->addAction (tr ("Open the archive folder"));
+    openArch->setObjectName (QStringLiteral ("nbmActVerboseArchiveFolder"));
+    connect (openArch, &QAction::triggered, this, [data] {
         data.mkpath (QStringLiteral ("verbose-archive"));
         QDesktopServices::openUrl (QUrl::fromLocalFile (data.absoluteFilePath (QStringLiteral ("verbose-archive"))));
       });
     auto * note = fileVerbose->addAction (tr ("The choices apply from the next start"));
+    note->setObjectName (QStringLiteral ("nbmActVerboseNote"));   // voce 412
     note->setEnabled (false);
   }
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
@@ -246,68 +335,93 @@ void MainWindow::nbmMenuTree ()
       // voce 100: schede Stato / Code e liste / Decodifica in una finestra separata
       if (m_nbmAsideWindowAct) {detach (m_nbmAsideWindowAct); arr->addAction (m_nbmAsideWindowAct);}
     }
-  auto * viewQsy = newSub (ui->menuView, tr ("QSY"));
+  auto * viewQsy = newSub (ui->menuView, "nbmMenuQsy", tr ("QSY"));
   place (viewQsy, {ui->actionQSYMessage_Creator, ui->actionQSY_Monitor, ui->actionEnable_QSY_Popups});
-  auto * viewLook = newSub (ui->menuView, tr ("Appearance"));
+  auto * viewLook = newSub (ui->menuView, "nbmMenuAppearance", tr ("Appearance"));
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
-                    sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore")});
+                    sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore"), act ("nbmActCountryPrefix")});   // voce 465: prefisso accanto al paese
+  // IC8TEM-Claude (17/12, voce 412): Vista › «Fumetti nei menu», di serie acceso
+  auto * menuTips = new QAction {QCoreApplication::translate ("NbmMenuTips", "Menu tooltips"), this};
+  menuTips->setObjectName (QStringLiteral ("nbmActMenuTips"));
+  menuTips->setCheckable (true);
+  menuTips->setChecked (m_settings->value (QStringLiteral ("NBM/MenuTips"), true).toBool ());
+  nbm::setMenuTipsEnabled (menuTips->isChecked ());
+  connect (menuTips, &QAction::toggled, this, [this] (bool on) {
+      nbm::setMenuTipsEnabled (on);
+      m_settings->setValue (QStringLiteral ("NBM/MenuTips"), on);
+    });
   // IC8TEM-Claude (8/12, IC8TEM: «la dicitura grafico veloce va sostituita con display meteor scatter»)
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActTxCallsMe"), SEP,   // voce 99: Chi mi chiama, prima in fondo
-                        viewLook->menuAction (), ui->actionSWL_Mode});
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActTxCallsMe"), SEP,   // voce 99: Chi mi chiama, prima in fondo
+                        viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
+  detach (ui->actionHide_FT8_dupe_messages);   // voce 410: va in «Righe da mostrare»
   place (ui->menuParameters, {ui->actionUse_multithreaded_FT8_decoder, ui->menuFT8_threads->menuAction (),
                               ui->menuDecoding_cycles->menuAction (), ui->menuQSO_RX_freq_sensitivity->menuAction (),
                               ui->menuDecoder_sensitivity->menuAction (), ui->menuDecoder_start->menuAction (), SEP,
-                              ui->actionFT8WidebandDXCallSearch, ui->actionHide_FT8_dupe_messages});
-  auto * decAp = newSub (ui->menuDecode, tr ("AP and averaging"));
-  place (decAp, {ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
+                              ui->actionFT8WidebandDXCallSearch});
+  auto * decAp = newSub (ui->menuDecode, "nbmMenuAp", tr ("AP and averaging"));
+  // IC8TEM-Claude (16/12, voce 410, tabella approvata da IC8TEM: NBMODES-build/memoria/voce-410-gruppi-e-menu.md): AP
+  // storico e filtro a priori in «AP e media»; «Meteor scatter», «Pulizia del segnale» e «Righe da mostrare» nuovi
+  place (decAp, {act ("nbmActApHistory"), act ("nbmActApFilter"), ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
                  ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
-  auto * decPc = newSub (ui->menuDecode, tr ("PC power"));
+  auto * decMs = newSub (ui->menuDecode, "nbmMenuMs", tr ("Meteor scatter"));
+  place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
+  auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
+  place (decClean, {act ("nbmActNb2"), act ("nbmActMsNb"), act ("nbmActMsZap"), m_nbmAgcc, act ("nbmActFskNoClicks")});
+  auto * decRows = newSub (ui->menuDecode, "nbmMenuRows", tr ("Lines to show"));
+  place (decRows, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActHighlight"), SEP,
+                   act ("nbmActBypass"), act ("nbmActCqOnly"), SEP,
+                   act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
+                   ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
+  auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
-  // IC8TEM-Claude (8/12, B2): «Compensazione AGC FT8» subito sotto «Riduci decodifiche false», non in fondo
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          ui->menuParameters->menuAction (), decAp->menuAction (), decPc->menuAction (), SEP,
-                          ui->actionReduce_false_decodes, m_nbmAgcc, ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, SEP,
-                          // voce 99: le caselle della scheda Decodifica (vista normale) anche qui
-                          act ("nbmActNb2"), act ("nbmActDriftRecovery"), sub ("nbmMenuDriftMax"), act ("nbmActApHistory"), SEP,
-                          m_nbmLateAct, act ("nbmActMskDouble"), act ("nbmActQ65Pileup")});
+                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
+                          ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
+                          decClean->menuAction (), decRows->menuAction (), SEP,
+                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
     if (auto * who = act ("nbmActWhoHearsMe")) {detach (who); m_nbmWinMenu->addAction (who);}
+  // IC8TEM-Claude (18/12, voce 503): l'elenco delle stazioni che mi ricevono, subito sotto
+  if (m_nbmWinMenu)
+    if (auto * heard = act ("nbmActHeardList")) {detach (heard); m_nbmWinMenu->addAction (heard);}
 
   // ---- Strumenti ----
-  auto * toolsTx = newSub (ui->menuTools, tr ("TX power and SWR"));
+  auto * toolsTx = newSub (ui->menuTools, "nbmMenuTxPower", tr ("TX power and SWR"));
   place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
-  auto * toolsSrv = newSub (ui->menuTools, tr ("Servers for other programs"));
+  auto * toolsSrv = newSub (ui->menuTools, "nbmMenuServers", tr ("Servers for other programs"));
   place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
-  auto * toolsCal = newSub (ui->menuTools, tr ("Calibration"));
+  auto * toolsPower = findChild<QMenu *> (QStringLiteral ("nbmMenuRigPower"));   // voce 413, creato da nbmRigPowerSetup
+  auto * toolsCal = newSub (ui->menuTools, "nbmMenuCalibration", tr ("Calibration"));
   place (toolsCal, {ui->actionErase_reference_spectrum, ui->actionMeasure_reference_spectrum, SEP,
                     ui->actionMeasure_phase_response, ui->view_phase_response_action, SEP,
                     ui->actionFrequency_calibration, ui->actionSolve_FreqCal});
-  auto * toolsTests = newSub (ui->menuTools, tr ("Tests and comparisons"));
+  auto * toolsTests = newSub (ui->menuTools, "nbmMenuTests", tr ("Tests and comparisons"));
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActFiltersOn"), act ("nbmActFilters"), act ("nbmActWorkedByGroup"), SEP, act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActRotator"), act ("nbmActMsMacros"), SEP,
-                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsCal->menuAction (), toolsTests->menuAction ()});
+  place (ui->menuTools, {act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
+                         toolsTx->menuAction (), toolsSrv->menuAction (), toolsPower ? toolsPower->menuAction () : nullptr, toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----
-  auto * helpGuides = newSub (ui->menuHelp, tr ("Quick start guides"));
+  auto * helpGuides = newSub (ui->menuHelp, "nbmMenuGuides", tr ("Quick start guides"));
   place (helpGuides, {ui->actionFT8_DXpedition_Mode_User_Guide, ui->actionSuperFox_User_Guide, ui->actionQSG_FST4,
                       ui->actionQSG_Q65, ui->actionQSG_X250_M3, ui->actionQuick_Start_Guide_to_WSJT_X_2_7_and_QMAP});
-  auto * helpDl = newSub (ui->menuHelp, tr ("Downloads"));
+  auto * helpDl = newSub (ui->menuHelp, "nbmMenuDownloads", tr ("Downloads"));
   place (helpDl, {ui->download_samples_action, ui->actionDownload_EME_Ephemeris_Chart});
   place (ui->menuHelp, {act ("nbmActManual"), SEP, ui->actionOnline_User_Guide, ui->actionLocal_User_Guide, ui->actionRelease_Notes,
                         helpGuides->menuAction (), helpDl->menuAction (), SEP,
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
-                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActReport"), act ("nbmActSupportBundle"), SEP,
+                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
 
@@ -326,7 +440,25 @@ void MainWindow::nbmMenuTestHooks ()
   if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
   auto const dump = qEnvironmentVariable ("NBM_MENU_DUMP");
   auto const grabDir = qEnvironmentVariable ("NBM_MENU_GRAB");
-  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: File › Salva aperti davvero sullo schermo
+  auto const popup = qEnvironmentVariable ("NBM_MENU_POPUP");   // png: ☰ › Automatismi aperti davvero sullo schermo
+  // voce 412 (prova test_wsjtx_menu_tips): scrive i fumetti di tutti i menu ed esce, con errore se ne manca uno
+  auto const tips = qEnvironmentVariable ("NBM_MENU_TIPS_CHECK");
+  if (!tips.isEmpty ())
+    {
+      QTimer::singleShot (8000, this, [this, tips] {
+          QFile f {tips};
+          if (!f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text)) {QCoreApplication::exit (2); return;}
+          QTextStream out {&f};
+          out.setCodec ("UTF-8");
+          int missing = 0, menus = 0;
+          for (auto * top : menuBar ()->actions ())
+            if (top->menu ()) {++menus; missing += checkTips (out, top->menu (), top->text ().remove ('&'));}
+          out << "voci senza fumetto: " << missing << '\n';
+          out.flush ();
+          f.close ();
+          QCoreApplication::exit (missing || !menus ? 1 : 0);
+        });
+    }
   if (dump.isEmpty () && grabDir.isEmpty () && popup.isEmpty ()) return;
   // a fine avvio: alcune voci (modo, configurazione) cambiano visibilita' dopo il costruttore
   QTimer::singleShot (8000, this, [this, dump, grabDir, popup] {
@@ -355,7 +487,8 @@ void MainWindow::nbmMenuTestHooks ()
                   if (a->isSeparator ()) continue;
                   QStringList where;
                   for (auto * w : a->associatedWidgets ())
-                    if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
+                    if (w == this) where << QStringLiteral ("<finestra>");   // voce 400: scorciatoia che scatta ovunque
+                    else if (qobject_cast<QMenu *> (w) || qobject_cast<QMenuBar *> (w))
                       where << (qobject_cast<QMenu *> (w) ? static_cast<QMenu *> (w)->title ().remove ('&') : QStringLiteral ("<barra>"));
                   all << QString {"%1 | %2 | %3 | chk=%4%5 | en=%6 vis=%7 | in: %8"}
                     .arg (a->objectName (), a->text ().remove ('&'), a->shortcut ().toString ())
@@ -382,24 +515,36 @@ void MainWindow::nbmMenuTestHooks ()
         }
       LOG_INFO ("Menu ad albero: prova scritta (" << dump << " " << grabDir << ")");
       if (popup.isEmpty ()) return;
-      // apertura vera: File dalla barra, poi Salva con la freccia a destra; foto dello schermo
-      // nel rettangolo che contiene barra e menu aperti
+      // apertura vera (voce 400): ☰ dal pulsante della fascia (compatta, MSHV) o dalla barra, poi il sottomenu
+      // NBM_MENU_POPUP_SUB (di serie Automatismi) con la freccia a destra; foto dello schermo con finestra e menu
+      auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+      if (!root) return;
+      // voce 412: NBM_MENU_POPUP_TIP=<objectName> ferma il puntatore su una voce (sottomenu in catena in
+      // NBM_MENU_POPUP_SUB, separati da virgole) e fotografa solo finestra, menu e fumetto, mai il resto dello schermo
+      if (qEnvironmentVariableIsSet ("NBM_MENU_POPUP_TIP")) {menuTipShot (this, popup); return;}
+      auto const wanted = qEnvironmentVariable ("NBM_MENU_POPUP_SUB", QStringLiteral ("nbmMenuAutomation"));
+      auto * sub = findChild<QMenu *> (wanted);
       raise ();
       activateWindow ();
-      menuBar ()->setActiveAction (ui->menuFile->menuAction ());
-      QTimer::singleShot (800, this, [this, popup] {
-          ui->menuFile->setActiveAction (ui->menuSave->menuAction ());
-          QKeyEvent right {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
-          QCoreApplication::sendEvent (ui->menuFile, &right);
-          QTimer::singleShot (800, this, [this, popup] {
-              QRect r = menuBar ()->geometry ().translated (mapToGlobal (QPoint {}));
-              for (auto * m : {ui->menuFile, ui->menuSave}) if (m->isVisible ()) r |= m->geometry ();
+      auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
+      if (ham && ham->isVisible ()) root->popup (ham->mapToGlobal (QPoint {0, ham->height ()}));
+      else menuBar ()->setActiveAction (root->menuAction ());
+      QTimer::singleShot (800, this, [this, popup, root, sub] {
+          if (sub)
+            {
+              root->setActiveAction (sub->menuAction ());
+              QKeyEvent key {QEvent::KeyPress, Qt::Key_Right, Qt::NoModifier};
+              QCoreApplication::sendEvent (root, &key);
+            }
+          QTimer::singleShot (800, this, [this, popup, root, sub] {
+              QRect r {mapToGlobal (QPoint {}), size ()};
+              for (auto * m : {root, sub}) if (m && m->isVisible ()) r |= m->geometry ();
               if (auto * scr = screen ())
                 scr->grabWindow (0, r.x () - scr->geometry ().x (), r.y () - scr->geometry ().y (),
                                  r.width (), r.height ()).save (popup);
               LOG_INFO ("Menu ad albero: foto del menu aperto in " << popup);
-              ui->menuSave->hide ();
-              ui->menuFile->hide ();
+              if (sub) sub->hide ();
+              root->hide ();
             });
         });
     });

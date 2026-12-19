@@ -1,5 +1,7 @@
 // IC8TEM-Claude (7/12): colori e scelte della scheda Notifications di JTDX (valori dal JTDX.ini di IC8TEM)
 #include <QtTest>
+#include <QSettings>
+#include <QTemporaryDir>
 #include "widgets/NbmJtdxNotifyImport.hpp"
 
 using namespace nbm::jtdxNotify;
@@ -67,6 +69,82 @@ private Q_SLOTS:
     QVERIFY (!p.contains ("bg/Tx"));
     QCOMPARE (colours, 2);
   }
+  // IC8TEM-Claude (17/12, voce 465): le due serie intere nel pacchetto, ognuna col suo prefisso
+  void bothSets ()
+  {
+    int colours = -1, others = -1;
+    auto const p = payload (sample (), false, &colours, nullptr, &others);
+    QCOMPARE (colours, 8);
+    QCOMPARE (others, 2);
+    QCOMPARE (p.value ("light/bg/DXCC").value<QColor> (), QColor (0xff, 0x6f, 0xff));
+    QCOMPARE (p.value ("dark/bg/DXCC").value<QColor> (), QColor (0xff, 0x9b, 0x73));
+    QCOMPARE (p.value ("dark/fg/MyCall").value<QColor> (), QColor (0x86, 0xff, 0x86));
+    QCOMPARE (p.value ("light/worked/color").value<QColor> (), QColor (0, 0xff, 0));
+    QVERIFY (!p.contains ("dark/worked/color"));
+    QCOMPARE (p.value ("bg/DXCC").value<QColor> (), QColor (0xff, 0x6f, 0xff));   // senza prefisso: tema in uso
+    auto const d = payload (sample (), true);
+    QCOMPARE (d.value ("bg/DXCC").value<QColor> (), QColor (0xff, 0x9b, 0x73));
+    QCOMPARE (d.value ("light/bg/DXCC").value<QColor> (), QColor (0xff, 0x6f, 0xff));
+  }
+
+  // voce 465: colori scritti come testo dalle versioni vecchie, alfa tolta, valori non colore scartati
+  void colourForms ()
+  {
+    QCOMPARE (toColor (QColor (1, 2, 3)), QColor (1, 2, 3));
+    QCOMPARE (toColor (QString {"#ff9b73"}), QColor (0xff, 0x9b, 0x73));
+    QCOMPARE (toColor (QString {"#80ff9b73"}), QColor (0xff, 0x9b, 0x73));     // #aarrggbb: opaco
+    QCOMPARE (toColor (QString {"#00112233"}), QColor (0x11, 0x22, 0x33));     // trasparente: opaco lo stesso
+    QCOMPARE (toColor (QString {"red"}), QColor (Qt::red));
+    QVERIFY (!toColor (QString {"true"}).isValid ());
+    QVERIFY (!toColor (QString {"transparent"}).isValid ());                 // revisione: non diventa nero
+    QVERIFY (!toColor (QString {"12"}).isValid ());
+    QVERIFY (!toColor (QString {}).isValid ());
+    QVERIFY (!toColor (QVariant {}).isValid ());
+    QVariantMap raw {{"colorNewGrid_dark", QString {"#0091ff"}}, {"73RR73Marker", "false"}};
+    auto const p = payload (raw, true);
+    QCOMPARE (p.value ("bg/Grid").value<QColor> (), QColor (0, 0x91, 0xff));
+    QCOMPARE (p.value ("rr73").toBool (), false);
+  }
+
+  // voce 465: un JTDX.ini finto (valori inventati) letto con QSettings come fa l'importazione: @Variant del QColor
+  // anche fra virgolette (la 2.2.160 le mette quando nei byte c'e' «;»), il refuso ccolorCQ, i booleani come testo
+  void fakeIniLikeJtdx ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const path = dir.filePath ("JTDX.ini");
+    {
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly));
+      f.write ("[Configuration]\n"
+               "MyCall=N0CALL\nEQSLPasswd=segreto-finto\n"
+               "ccolorCQ=@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\0\\0\\0\\0\\0\\0\\0\\0)\n"
+               "colorNewDXCC_dark=@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xff\\xff\\x9b\\x9bss\\0\\0)\n"
+               "colorNewITUZBand_dark=\"@Variant(\\0\\0\\0\\x43\\x1\\xff\\xffOOYY;;\\0\\0)\"\n"
+               "colorWorkedCall_dark=@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff####&&\\0\\0)\n"
+               "newDXCC=true\nnewDXCCBand=true\nworkedDontShow=true\n73RR73Marker=true\n"
+               "JTDX_contest\\colorCQ=@Variant(\\0\\0\\0\\x43\\x1\\xff\\xff\\xff\\xff\\0\\0\\0\\0\\0\\0)\n");
+    }
+    QVariantMap raw;
+    {
+      QSettings s {path, QSettings::IniFormat};
+      s.beginGroup ("Configuration");
+      for (auto const& k : iniKeys ()) if (s.contains (k)) raw[k] = s.value (k);
+    }
+    QVERIFY (!raw.contains ("EQSLPasswd"));   // la password non e' fra le chiavi lette
+    QVERIFY (!raw.contains ("MyCall"));
+    int colours = -1, others = -1;
+    auto const p = payload (raw, true, &colours, nullptr, &others);
+    QCOMPARE (p.value ("bg/DXCC").value<QColor> (), QColor (0xff, 0x9b, 0x73));
+    QCOMPARE (p.value ("bg/ITUZoneBand").value<QColor> (), QColor (0x4f, 0x59, 0x3b));
+    QCOMPARE (p.value ("worked/color").value<QColor> (), QColor (0x23, 0x23, 0x26));
+    QCOMPARE (p.value ("light/fg/CQ").value<QColor> (), QColor (0, 0, 0));    // refuso, serie chiara
+    QCOMPARE (colours, 3);
+    QCOMPARE (others, 1);
+    QCOMPARE (p.value ("worked/hide").toBool (), true);
+    QCOMPARE (p.value ("rr73").toBool (), true);
+  }
+
   void keysAndEmpty ()
   {
     auto const k = iniKeys ();

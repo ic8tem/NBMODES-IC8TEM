@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Come NBMODES decodifica i modi digitali</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+body { font-family: "Inter", "Segoe UI", "DejaVu Sans", sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: none; }
+header#title-block-header { border-bottom: 2px solid #1f4e8c; margin-bottom: 14pt; padding-bottom: 6pt; }
+h1.title { font-size: 24pt; color: #1f4e8c; margin: 0; }
+p.subtitle { font-size: 12pt; color: #666; margin: 2pt 0 0 0; }
+nav#TOC { page-break-after: always; }
+nav#TOC ul { list-style: none; padding-left: 1.2em; }
+nav#TOC > ul { padding-left: 0; }
+nav#TOC a { color: #222; text-decoration: none; }
+h1 { font-size: 17pt; color: #1f4e8c; page-break-before: always; border-bottom: 1px solid #c8d4e3; padding-bottom: 3pt; }
+h2 { font-size: 13pt; color: #1f4e8c; margin-top: 16pt; page-break-after: avoid; }
+h3 { font-size: 11pt; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 2pt; border-radius: 2pt; }
+blockquote { background: #f3f6fa; border-left: 3pt solid #1f4e8c; margin: 8pt 0; padding: 6pt 10pt; }
+blockquote p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: avoid; }
+th, td { border: 1px solid #c8d4e3; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+th { background: #e3eaf3; }
+span.header-section-number { color: #8aa0bd; margin-right: 6pt; }
+
+img { max-width: 100%; height: auto; }
+figure { margin: 8pt 0; page-break-inside: avoid; }
+figcaption, p.caption { font-size: 9pt; color: #555; }
+</style>
+  <style type="text/css">
+body { max-width: 190mm; margin: 0 auto; }
+pre { background: #f3f6fa; border-left: 3pt solid #1f4e8c; padding: 6pt 10pt; font-size: 8.5pt; line-height: 1.3;
+white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: 8.5pt; }
+td code, li code { word-break: break-word; }
+@media print { body { max-width: none; } }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Come NBMODES decodifica i modi digitali</h1>
+<p class="subtitle">NBMODES-IC8TEM 1.10.0 — documento tecnico</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#come-leggere-questo-documento" id="toc-come-leggere-questo-documento">Come leggere questo documento</a>
+<ul>
+<li><a href="#modi-trattati-e-modi-lasciati-fuori" id="toc-modi-trattati-e-modi-lasciati-fuori">Modi trattati e modi
+lasciati fuori</a></li>
+</ul></li>
+<li><a href="#dallantenna-al-testo" id="toc-dallantenna-al-testo">1.
+Dall’antenna al testo</a>
+<ul>
+<li><a href="#laudio" id="toc-laudio">1.1 L’audio</a></li>
+<li><a href="#quando-parte-la-decodifica" id="toc-quando-parte-la-decodifica">1.2 Quando parte la
+decodifica</a></li>
+<li><a href="#spettro-e-sincronismo" id="toc-spettro-e-sincronismo">1.3
+Spettro e sincronismo</a></li>
+<li><a href="#demodulazione" id="toc-demodulazione">1.4
+Demodulazione</a></li>
+<li><a href="#correzione-derrore-e-crc" id="toc-correzione-derrore-e-crc">1.5 Correzione d’errore e CRC</a></li>
+<li><a href="#il-messaggio-a-77-bit" id="toc-il-messaggio-a-77-bit">1.6
+Il messaggio a 77 bit</a></li>
+<li><a href="#a-priori-ap" id="toc-a-priori-ap">1.7 A priori
+(AP)</a></li>
+<li><a href="#sottrazione-e-passate" id="toc-sottrazione-e-passate">1.8
+Sottrazione e passate</a></li>
+</ul></li>
+<li><a href="#ft8" id="toc-ft8">2. FT8</a>
+<ul>
+<li><a href="#il-segnale" id="toc-il-segnale">2.1 Il segnale</a></li>
+<li><a href="#il-decoder-di-wsjt-x-passo-per-passo" id="toc-il-decoder-di-wsjt-x-passo-per-passo">2.2 Il decoder di WSJT-X,
+passo per passo</a></li>
+<li><a href="#i-motori-di-nbmodes-in-ordine" id="toc-i-motori-di-nbmodes-in-ordine">2.3 I motori di NBMODES, in
+ordine</a></li>
+<li><a href="#pc-lenti" id="toc-pc-lenti">2.4 PC lenti</a></li>
+<li><a href="#superfox" id="toc-superfox">2.5 SuperFox</a></li>
+<li><a href="#limiti-soglie-e-costo" id="toc-limiti-soglie-e-costo">2.6
+Limiti, soglie e costo</a></li>
+<li><a href="#in-prova-voce-439-non-nella-1.10.0" id="toc-in-prova-voce-439-non-nella-1.10.0">2.7 In prova: voce 439 (non
+nella 1.10.0)</a></li>
+</ul></li>
+<li><a href="#ft4" id="toc-ft4">3. FT4</a></li>
+<li><a href="#ft2" id="toc-ft2">4. FT2</a></li>
+<li><a href="#q65-spento-di-serie" id="toc-q65-spento-di-serie">5. Q65
+(spento di serie)</a></li>
+<li><a href="#jt65-spento-di-serie" id="toc-jt65-spento-di-serie">6.
+JT65 (spento di serie)</a></li>
+<li><a href="#wspr" id="toc-wspr">7. WSPR</a></li>
+<li><a href="#msk144" id="toc-msk144">8. MSK144</a></li>
+<li><a href="#mskms" id="toc-mskms">9. MSKMS</a></li>
+<li><a href="#fsk441-e-fsk315" id="toc-fsk441-e-fsk315">10. FSK441 e
+FSK315</a></li>
+<li><a href="#jtms-iscat-jt6m" id="toc-jtms-iscat-jt6m">11. JTMS, ISCAT,
+JT6M</a></li>
+<li><a href="#echo-e-pi4" id="toc-echo-e-pi4">12. Echo e PI4</a>
+<ul>
+<li><a href="#echo" id="toc-echo">Echo</a></li>
+<li><a href="#pi4-non-selezionabile" id="toc-pi4-non-selezionabile">PI4
+(non selezionabile)</a></li>
+</ul></li>
+<li><a href="#differenze-trovate-fra-manuale-e-codice" id="toc-differenze-trovate-fra-manuale-e-codice">13. Differenze trovate
+fra manuale e codice</a></li>
+<li><a href="#chi-ha-fatto-cosa" id="toc-chi-ha-fatto-cosa">14. Chi ha
+fatto cosa</a></li>
+<li><a href="#cosa-manca" id="toc-cosa-manca">15. Cosa manca</a></li>
+</ul>
+</nav>
+<p>Documento tecnico, 16/12/2026. Descrive la <strong>1.10.0</strong>
+(commit <code>fd9ff586d</code>, ramo <code>rel1100</code>). Tutti i
+numeri di riga si riferiscono a quel commit.</p>
+<h1 id="come-leggere-questo-documento">Come leggere questo
+documento</h1>
+<ul>
+<li>Ogni capitolo e ogni scheda <strong>cominciano con poche righe in
+parole semplici</strong>. Chi vuole solo l’idea legge quelle e salta il
+resto.</li>
+<li>Sotto c’è la parte per i tecnici: numeri, passaggi e la
+<strong>fonte</strong> di ogni fatto, nella forma
+<code>file:riga (funzione)</code>.</li>
+<li>I fatti senza segno sono <strong>letti nel codice
+eseguibile</strong>. Gli altri hanno un segno:
+<ul>
+<li><strong>[commento]</strong>: lo dice solo un commento nel codice,
+non il codice stesso;</li>
+<li><strong>[calcolo]</strong>: un numero ricavato da noi dalle costanti
+del codice (per esempio 12000/1920 = 6,25 baud);</li>
+<li><strong>[misura]</strong>: una misura fatta da noi, con il documento
+dove è scritta;</li>
+<li><strong>[doc]</strong>: preso da un nostro documento (manuale,
+<code>docs/</code>), non ricontrollato nel codice.</li>
+</ul></li>
+<li>Niente qui è scritto a memoria. Dove il codice non dice una cosa,
+c’è scritto <strong>«non trovato»</strong>.</li>
+<li>Testi e figure degli articoli originali non sono copiati. Chi ha
+inventato i modi e i codici è nel capitolo 14 e in
+<code>docs/PROVENIENZA.md</code>.</li>
+</ul>
+<h2 id="modi-trattati-e-modi-lasciati-fuori">Modi trattati e modi
+lasciati fuori</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Gruppo</th>
+<th>Modi con una scheda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Veloci HF</td>
+<td>FT8 (con SuperFox), FT4, FT2</td>
+</tr>
+<tr>
+<td>Segnali deboli ed EME</td>
+<td>Q65, JT65</td>
+</tr>
+<tr>
+<td>Propagazione</td>
+<td>WSPR</td>
+</tr>
+<tr>
+<td>Meteor scatter</td>
+<td>MSK144, MSKMS, FSK441, FSK315, JTMS, ISCAT-A/B, JT6M</td>
+</tr>
+<tr>
+<td>Altri</td>
+<td>Echo; PI4 solo con una nota</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fuori:</strong> JTTY, FST4, FST4W, QRA64, JT4 e JT9 sono
+nascosti dal 29/11 (voce D6 di <code>docs/REQUISITI-IC8TEM.md</code>;
+codice a <code>widgets/mainwindow.cpp:1293-1299</code>). IC8TEM il
+14/12: JTTY, FST4, QRA64 e JS8Call «non mi interessano». Il loro codice
+arriva da WSJT-X e resta nei sorgenti, ma qui non si descrive.</p>
+<p><strong>Attenzione a tre modi:</strong> - <strong>Q65 e JT65</strong>
+sono <strong>spenti di serie</strong>, perché non sono mai stati
+collaudati in aria. L’operatore li sblocca con un avviso:
+<code>widgets/NbmExperimentalModes.hpp:36-40</code> (struttura
+<code>Unlocked</code>, tutti e due <code>false</code>). -
+<strong>FT2</strong> non si sceglie dalla barra dei modi: il pulsante è
+grigio (<code>widgets/mainwindow.cpp:2499</code>,
+<code>widgets/NbmStrips.cpp:190-196</code>). Si usa solo nell’ascolto a
+banda larga (<code>widgets/NbmWideWatch.cpp:64</code>).</p>
+<hr />
+<h1 id="dallantenna-al-testo">1. Dall’antenna al testo</h1>
+<p><strong>In parole semplici.</strong> La radio dà un suono. NBMODES lo
+registra per tutto il periodo (15 s in FT8), poi cerca dentro i segnali,
+li «ascolta» tono per tono, trasforma i toni in bit, corregge gli errori
+e controlla che il risultato sia giusto. Se è giusto, il messaggio
+compare sullo schermo. Poi toglie quel segnale dall’audio e ricomincia,
+per trovare i segnali più deboli che c’erano sotto.</p>
+<pre><code> audio della radio
+       |
+       v
+ [1] campioni a 12000 al secondo, in memoria  ---- tutto il periodo
+       |
+       v
+ [2] spettro: dove c&#39;è energia, a quale frequenza, quando
+       |
+       v
+ [3] sincronismo: cerco i toni fissi che ogni segnale porta con sé
+       |            -&gt; candidati (frequenza, istante di inizio)
+       v
+ [4] demodulazione: per ogni simbolo, quale tono? -&gt; «quanto sono sicuro» di ogni bit
+       |
+       v
+ [5] correzione d&#39;errore (LDPC, Reed-Solomon, ...) e controllo CRC
+       |
+       v
+ [6] messaggio a 77 bit -&gt; testo («CQ IC8TEM JN70»)
+       |
+       v
+ [7] sottraggo il segnale decodificato e rifaccio [2]-[6] (passate)</code></pre>
+<h2 id="laudio">1.1 L’audio</h2>
+<ul>
+<li>L’audio arriva ai decoder a <strong>12000 campioni al
+secondo</strong>, interi a 16 bit, in un’area condivisa che tiene fino a
+30 minuti: <code>commons.h:5-6, 19-31</code> (struttura
+<code>dec_data</code>, <code>RX_SAMPLE_RATE</code> 12000).</li>
+<li>La finestra accumula l’audio e lo passa al decoder:
+<code>widgets/mainwindow.cpp:3596</code>
+(<code>m_decoderBackend-&gt;acceptAudio</code>).</li>
+<li>Il decoder principale è un <strong>programma a parte</strong>,
+<code>nbmodes-decoder</code> (il <code>jt9</code> di WSJT-X rinominato,
+<code>CMakeLists.txt:2152</code>). Legge l’audio dalla memoria
+condivisa: <code>ShmemDecoderBackend.hpp:13-15</code> [commento].</li>
+<li>Non passano dal programma a parte: WSPR, JTTY, MSK144 e JT9 veloce
+(<code>widgets/mainwindow.cpp:8421-8425</code>,
+<code>usesJt9Process</code>). WSPR ha un suo programma (capitolo 7);
+MSK144 si decodifica dentro NBMODES.</li>
+<li>I decoder di MSHV (meteor scatter, FT2, PI4) girano
+<strong>dentro</strong> NBMODES
+(<code>widgets/NbmMshvEngine.cpp:77</code>, <code>new DecoderMs</code>).
+MSK144, MSKMS, FT8, FT4 e FT2 ricevono i 12000 campioni; gli altri modi
+di MSHV lavorano a 11025 e NBMODES ricampiona l’audio
+(<code>widgets/NbmMshvEngine.cpp:287-320</code>,
+<code>resample12kTo11025</code>, <code>decodePeriod</code>).</li>
+</ul>
+<h2 id="quando-parte-la-decodifica">1.2 Quando parte la decodifica</h2>
+<ul>
+<li>La finestra conta i «mezzi simboli» ricevuti e chiama il decoder a
+punti fissi: <code>widgets/mainwindow.cpp:3718-3722</code>. La chiamata
+vera è <code>MainWindow::decode()</code>
+(<code>widgets/mainwindow.cpp:7148</code>).</li>
+<li>Dentro il decoder, il modo sceglie il ramo:
+<code>lib/jt9a.f90:172-196</code> e <code>lib/decoder.f90:59-67</code>
+(<code>multimode_decoder_core</code>). I numeri dei modi sono in
+<code>lib/decoder_engine_types.f90:13-26</code> (FT8=8, FT4=5, JT65=65,
+Q65=66, WSPR=243).</li>
+</ul>
+<h2 id="spettro-e-sincronismo">1.3 Spettro e sincronismo</h2>
+<p><strong>In parole semplici.</strong> Ogni modo manda, in punti fissi
+del messaggio, alcuni toni sempre uguali: il
+<strong>sincronismo</strong>. Il decoder li cerca in tutto lo spettro.
+Dove li trova, c’è un segnale: sa a che frequenza è e quando è
+cominciato.</p>
+<p>Il sincronismo cambia molto da modo a modo:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Sincronismo</th>
+<th>Scheda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FT8</td>
+<td>3 gruppi di 7 toni (Costas 7×7)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>FT4, FT2</td>
+<td>4 gruppi di 4 toni (Costas 4×4)</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>Q65</td>
+<td>22 simboli sul tono più basso</td>
+<td>5</td>
+</tr>
+<tr>
+<td>JT65</td>
+<td>tono più basso, nei simboli scelti da una sequenza pseudocasuale di
+126 posti</td>
+<td>6</td>
+</tr>
+<tr>
+<td>WSPR</td>
+<td>un bit di sincronismo dentro ogni simbolo</td>
+<td>7</td>
+</tr>
+<tr>
+<td>MSK144</td>
+<td>8 bit fissi, due volte per trama</td>
+<td>8</td>
+</tr>
+<tr>
+<td>FSK441, JTMS, ISCAT, JT6M</td>
+<td>prima si cerca un <strong>ping</strong>, poi il sincronismo dentro
+il ping</td>
+<td>10, 11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="demodulazione">1.4 Demodulazione</h2>
+<p><strong>In parole semplici.</strong> Per ogni simbolo il decoder
+misura quanta energia c’è su ciascun tono possibile. Non decide subito
+«è un 1» o «è uno 0»: dà a ogni bit un numero che dice <strong>quanto è
+sicuro</strong>. Questi numeri (in inglese <em>soft bits</em>, o LLR)
+aiutano molto la correzione d’errore.</p>
+<h2 id="correzione-derrore-e-crc">1.5 Correzione d’errore e CRC</h2>
+<p><strong>In parole semplici.</strong> Il messaggio viaggia con molti
+bit in più, calcolati in modo che si possano ricostruire i bit
+sbagliati. Dopo la correzione, un piccolo controllo (il
+<strong>CRC</strong>) dice se il risultato è davvero un messaggio o solo
+rumore che «sembra» un messaggio.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Codice</th>
+<th>Modi</th>
+<th>Come si decodifica in NBMODES</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LDPC (174,91) + CRC-14</td>
+<td>FT8, FT4, FT2</td>
+<td>BP (propagazione delle probabilità) poi OSD; in FT8 multithread
+anche superldpc</td>
+</tr>
+<tr>
+<td>LDPC (128,90) + CRC-13</td>
+<td>MSK144</td>
+<td>solo BP, 10 iterazioni</td>
+</tr>
+<tr>
+<td>LDPC (32,16)</td>
+<td>MSK144 messaggi brevi (Sh)</td>
+<td>BP</td>
+</tr>
+<tr>
+<td>LDPC (128,80) + hash a 8 bit</td>
+<td>MSKMS</td>
+<td>BP di MSHV</td>
+</tr>
+<tr>
+<td>QRA (15,65) su GF(64), CRC-12 non trasmesso</td>
+<td>Q65</td>
+<td>scambio di messaggi, poi lista</td>
+</tr>
+<tr>
+<td>Reed-Solomon (63,12)</td>
+<td>JT65</td>
+<td>Franke-Taylor, a decisione morbida</td>
+</tr>
+<tr>
+<td>convoluzionale K=32, r=1/2</td>
+<td>WSPR, PI4</td>
+<td>Fano</td>
+</tr>
+<tr>
+<td>polare Q-ario (127,50) su GF(128)</td>
+<td>SuperFox</td>
+<td>decoder polare di IV3NWV</td>
+</tr>
+<tr>
+<td>nessuno</td>
+<td>FSK441, FSK315, JTMS, ISCAT, JT6M</td>
+<td>carattere per carattere, il tono più forte</td>
+</tr>
+</tbody>
+</table>
+<p>Le fonti sono nelle schede.</p>
+<h2 id="il-messaggio-a-77-bit">1.6 Il messaggio a 77 bit</h2>
+<p><strong>In parole semplici.</strong> FT8, FT4, FT2, Q65 e MSK144
+mandano sempre <strong>77 bit</strong>. Gli ultimi 3 bit (i3) e i 3
+prima (n3) dicono il tipo di messaggio. Un nominativo lungo o strano
+viaggia come un <strong>hash</strong>, un numero corto: il programma lo
+ritrova solo se ha già sentito quel nominativo.</p>
+<ul>
+<li>Spacchettamento: <code>lib/77bit/packjt77.f90:1032</code>
+(<code>unpack77</code>) e <code>:1920-1931</code>
+(<code>unpack77_core</code>, smista i3 da 0 a 5; i3 da 6 in su
+fallisce).</li>
+<li>Sottotipi con i3=0 [commento]: 0.0 testo libero
+(<code>:1959</code>), 0.1 DXpedition (<code>:1972</code>), 0.3 e 0.4
+Field Day (<code>:2003-2004</code>), 0.5 telemetria
+(<code>:2036</code>). Il tipo 3 è RTTY contest, il tipo 5 EU VHF
+(<code>:2196-2325</code>).</li>
+<li>Hash dei nominativi: <code>ihashcall</code> (<code>:491-545</code>);
+tabelle da 10, 12 e 22 bit (<code>save_hash_call_core</code>,
+<code>:562-598</code>).</li>
+<li>JT65 usa il formato vecchio a <strong>72 bit</strong>
+(<code>lib/extract.f90:222</code>, <code>unpackmsg</code>); WSPR un
+formato suo a <strong>50 bit</strong>
+(<code>lib/wsprd/wspr_decoder.c:1171-1192</code>); PI4 8 caratteri in
+<strong>42 bit</strong>
+(<code>mshv/HvDecoderMs/decoderpi4.cpp:723-744</code>).</li>
+</ul>
+<h2 id="a-priori-ap">1.7 A priori (AP)</h2>
+<p><strong>In parole semplici.</strong> Durante un QSO il programma
+<strong>sa già</strong> buona parte di quello che arriverà: il mio
+nominativo, quello del DX, forse «RR73». Allora fissa quei bit come
+certi e lascia al decoder solo il resto. Così si decodificano segnali
+più deboli. Il rischio: con quasi tutti i bit fissati, anche il rumore
+può «sembrare» il messaggio atteso. Per questo NBMODES ha il
+<strong>filtro a priori</strong> (capitolo 2.3, punto D).</p>
+<h2 id="sottrazione-e-passate">1.8 Sottrazione e passate</h2>
+<p><strong>In parole semplici.</strong> Un segnale forte copre quelli
+deboli vicini. Quando il decoder ha decodificato un segnale, lo
+<strong>ricostruisce</strong> e lo <strong>toglie</strong> dall’audio.
+Poi ricomincia sull’audio «pulito» (una nuova
+<strong>passata</strong>).</p>
+<hr />
+<h1 id="ft8">2. FT8</h1>
+<p><strong>In parole semplici.</strong> Un messaggio FT8 dura circa 12,6
+secondi, usa 8 toni a 6,25 Hz l’uno dall’altro e porta 3 gruppi di toni
+fissi (all’inizio, a metà e alla fine) per farsi trovare. NBMODES lo
+decodifica con più motori, uno dopo l’altro: il decoder multithread di
+JTDX, superldpc di Decodium, il motore sensibile e la fase tardiva
+(MSHV, Decodium, WSJT-X beta8). Ogni motore cerca quello che il
+precedente non ha trovato.</p>
+<h2 id="il-segnale">2.1 Il segnale</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simboli</td>
+<td>79 = 58 dati + 21 sincronismo (3 Costas 7×7)</td>
+<td><code>lib/ft8/ft8_params.f90:2-5</code></td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>8, con codice Gray <code>0,1,3,2,5,6,4,7</code></td>
+<td><code>lib/ft8/ft8b.f90:18, 56</code></td>
+</tr>
+<tr>
+<td>Campioni per simbolo</td>
+<td>1920 a 12000 Hz</td>
+<td><code>ft8_params.f90:6</code></td>
+</tr>
+<tr>
+<td>Velocità</td>
+<td>6,25 baud [calcolo]</td>
+<td><code>lib/ft8/ft8_downsample.f90:31</code></td>
+</tr>
+<tr>
+<td>Durata del segnale</td>
+<td>12,64 s [calcolo]</td>
+<td><code>ft8_params.f90:7</code> (NZ=151680)</td>
+</tr>
+<tr>
+<td>Periodo</td>
+<td>15 s (NMAX = 15·12000)</td>
+<td><code>ft8_params.f90:8</code></td>
+</tr>
+<tr>
+<td>Banda</td>
+<td>non c’è una costante; il filtro tiene da f0−1,5·baud a
+f0+8,5·baud</td>
+<td><code>ft8_downsample.f90:33-36</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>LDPC (174,91): 77 bit + CRC-14</td>
+<td><code>ft8_params.f90:2</code> [commento]; CRC
+<code>lib/crc.f90:7, 131</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="il-decoder-di-wsjt-x-passo-per-passo">2.2 Il decoder di WSJT-X,
+passo per passo</h2>
+<p>Funzioni: <code>lib/ft8_decode.f90</code> (<code>decode</code>),
+<code>lib/ft8/sync8.f90</code> (<code>sync8</code>),
+<code>lib/ft8/ft8b.f90</code> (<code>ft8b</code>).</p>
+<ol type="1">
+<li><strong>Spettri.</strong> FFT di 3840 punti ogni quarto di simbolo:
+risoluzione 3,125 Hz [calcolo] (<code>sync8.f90:31-46</code>). La linea
+di base del rumore: <code>get_spectrum_baseline</code>
+(<code>sync8.f90:47</code>).</li>
+<li><strong>Candidati.</strong> Correlazione con i tre gruppi Costas
+<code>3,1,4,0,6,5,2</code> ai simboli 0, 36 e 72; si prende il migliore
+fra «tutti e tre» e «gli ultimi due» (<code>sync8.f90:26, 65-86</code>).
+Tempo cercato: ±2,5 s intorno a 0,5 s [commento]
+(<code>sync8.f90:5-7, 92-101</code>). Normalizzazione al 40° percentile
+(<code>:104-119</code>).
+<ul>
+<li>Soglia: 1,3; con profondità 1 o 2 sale a 2,1
+(<code>ft8_decode.f90:288-289</code>).</li>
+<li>Al massimo 1000 candidati (<code>ft8_decode.f90:145</code>).
+Doppioni entro 4 Hz e 0,04 s: resta il migliore
+(<code>sync8.f90:152-164</code>). I candidati entro 10 Hz dalla
+frequenza RX vanno per primi (<code>:171-179</code>).</li>
+<li>Modifica NBMODES: si esaminano tutti i bin; oltre il millesimo
+candidato la soglia sale a 1,6 (<code>sync8.f90:120-133</code>).</li>
+</ul></li>
+<li><strong>Discesa di frequenza.</strong> Il segnale si sposta a banda
+base e si ricampiona a 200 Hz, cioè 32 campioni per simbolo
+(<code>ft8_downsample.f90:6, 27, 46</code>;
+<code>ft8b.f90:111</code>).</li>
+<li><strong>Ritocco di tempo e frequenza.</strong> Tempo ±10 campioni
+(<code>ft8b.f90:121-129</code>, <code>sync8d</code>), frequenza ±2,5 Hz
+a passi di 0,5 Hz (<code>:133-154</code>), poi tempo fine ±4 campioni
+(<code>:157-164</code>).</li>
+<li><strong>Controllo del sincronismo.</strong> Sui 21 toni di
+sincronismo ne servono più di 6 giusti (7 con la seconda metrica, 8 con
+profondità bassa), altrimenti il candidato si scarta
+(<code>ft8b.f90:177-196</code>).</li>
+<li><strong>Bit «morbidi».</strong> Il decoder guarda 1, 2 o 3 simboli
+insieme e ricava 5 serie di metriche (<code>ft8b.f90:198-269</code>).
+Sono le passate 1-5 senza a priori (<code>:271-307</code>).</li>
+<li><strong>LDPC.</strong> <code>decode174_91</code>
+(<code>lib/ft8/decode174_91.f90</code>): fino a 30 iterazioni di BP
+(<code>:27</code>), con arresto anticipato se non migliora
+(<code>:100-103</code>); il CRC-14 si controlla quando le parità tornano
+(<code>:74-88</code>). Se BP non basta, <strong>OSD</strong> (ricerca
+delle parole di codice più vicine) fino a 2 volte, ordine 2
+(<code>ft8b.f90:442-453</code>;
+<code>lib/ft8/osd174_91.f90:21-25</code>). Con profondità 1 solo BP
+(<code>ft8b.f90:443-444</code>).</li>
+<li><strong>Scarti contro i falsi.</strong> Si scarta se gli errori
+corretti sono più di 36, se la parola è tutta a zero, se i3/n3 non hanno
+senso, se il testo non si spacchetta, se ha /R o «TU;» fuori dai
+contest, o se il sincronismo è scarso e l’SNR sotto −25 dB
+(<code>ft8b.f90:459-501</code>).</li>
+<li><strong>A priori.</strong> Tipi da 1 a 6 secondo il punto del QSO
+(<code>ft8b.f90:80-94</code> [commento]). Bit fissati: tipo 1 e 2 i bit
+1-29 e 75-77; tipo 3 i bit 1-58 e 75-77; tipi 4-6 tutti i 77 (RRR, 73,
+RR73) (<code>:337-437</code>). Niente AP lontano dalla frequenza RX/TX
+per i tipi più forti, in Fox, in Hound sopra 950 Hz, o se manca il
+nominativo (<code>:330-335</code>).</li>
+<li><strong>Sottrazione e passate.</strong> 3 passate (2 con profondità
+1) (<code>ft8_decode.f90:283-285</code>). Ogni segnale decodificato si
+ricostruisce e si toglie: <code>subtractft8</code>
+(<code>lib/ft8/subtractft8.f90:11, 49-63</code>). Modifica NBMODES (voce
+1): la terza passata si salta se la seconda non ha tolto niente
+(<code>ft8_decode.f90:305-308</code>).</li>
+</ol>
+<p><strong>Decodifiche anticipate.</strong> Il decoder di WSJT-X può
+partire prima della fine del periodo, a 41 e 47 mezzi simboli (circa
+11,8 e 13,5 s [calcolo]) (<code>widgets/mainwindow.h:1332</code>;
+<code>widgets/mainwindow.cpp:3535-3537</code>). <strong>Ma con il
+multithread acceso e l’«Avvio del decoder» di serie (3) le anticipate
+non partono</strong>: la condizione è a
+<code>widgets/mainwindow.cpp:3719-3723</code>, il valore di serie a
+<code>widgets/mainwindow_settings.cpp:613</code>. In quel caso la
+decodifica finale è a 49 mezzi simboli, circa 14,1 s [calcolo]
+(<code>widgets/mainwindow.cpp:3533</code>).</p>
+<h2 id="i-motori-di-nbmodes-in-ordine">2.3 I motori di NBMODES, in
+ordine</h2>
+<pre><code> fine periodo (circa 14,1 s)
+   |
+   v
+ [A] FT8 multithread di JTDX (ft8var), acceso di serie
+   |   per ogni candidato:  BP -&gt; OSD -&gt; superldpc -&gt; (motore sensibile, solo ultima passata)
+   v
+ [B] a8, NB2, recupero drift, riparazione impulsi, prova SuperFox   (stesso programma)
+   |
+   v
+ righe sullo schermo
+   |
+   v
+ [C] fase tardiva, se il PC ha tempo:  MSHV  +  Decodium  +  WSJT-X beta8   -&gt; righe «(L)»
+   |
+   v
+ [D] filtro a priori: le righe AP deboli aspettano una conferma</code></pre>
+<p><strong>[A] Multithread di JTDX (ft8var).</strong> Acceso di serie
+(<code>widgets/mainwindow_settings.cpp:573</code>,
+<code>MultithreadedFT8decoder</code>). Fa 3, 6 o 9 passate secondo i
+cicli 1, 2 o 3 (<code>lib/ft8var/ft8_decodevar.f90:177-186</code>). -
+Thread: «Auto» secondo la RAM, 2 thread fino a 4,7 GB, 4 fino a 8,7 GB
+(<code>widgets/NbmHostDialogs.cpp:139-146</code>,
+<code>autoFt8Threads</code>); se resta 0 decide il decoder dai core
+(<code>lib/ft8_engine_kernel.f90:345-356</code>); con poca RAM libera,
+un thread solo (<code>widgets/mainwindow.cpp:7406</code>). - Per ogni
+candidato (<code>lib/ft8var/ft8bvar.f90:2212-2264</code>,
+<code>ft8bvar</code>): 1. <strong>BP</strong>, e se fallisce
+<strong>OSD</strong> con profondità 3, 4 vicino al QSO, 5 col
+«decodifica ancora» (<code>:2216-2235</code>); 2.
+<strong>superldpc</strong> (Decodium, IU8LMC) solo sui candidati
+falliti: modo 2, di serie (<code>:2237-2240</code>;
+<code>lib/superldpc/nbm_sldpc.cpp:30-33</code>). Versione AVX2+FMA o
+SSE2 scelta all’avvio (<code>nbm_sldpc.cpp:20-29</code>); su processori
+non x86 non decodifica (<code>:52-55</code>). <strong>Gira solo
+qui</strong>, nel FT8 multithread; 3. <strong>motore sensibile</strong>,
+solo se anche superldpc ha fallito, solo nell’ultima passata: superldpc
+più profondo, norder 6 invece di 2 (<code>ft8bvar.f90:2247-2252</code>;
+<code>nbm_sldpc.cpp:86-104</code>). Spento di serie
+(<code>widgets/mainwindow_nbmlayout.cpp:13498-13511</code>). La sua riga
+si usa solo se nessun altro motore ha trovato quel segnale
+(<code>ft8bvar.f90:2241-2246</code> [commento], <code>:2491</code>);
+sullo schermo porta un «?»
+(<code>lib/decoder_callbacks.f90:525-526</code>). - Doppioni fra i
+thread: stesso messaggio entro 45 Hz, vince il primo
+(<code>ft8_decodevar.f90:254-285</code>, <code>find_dupes</code>).</p>
+<p><strong>[B] Dopo il multithread</strong>, nello stesso programma
+(<code>lib/ft8_engine_kernel.f90</code>): passata a8
+(<code>:455</code>), NB2 se acceso (<code>:561-569</code>), recupero del
+drift da 144 MHz in su se il DX manca (<code>:570-587</code>),
+riparazione degli impulsi (<code>:599-608</code>), prova SuperFox
+(<code>:615-632</code>, scheda 2.5).</p>
+<p>Se il multithread è spento, al posto di [A] gira il decoder di WSJT-X
+del capitolo 2.2 (<code>ft8_engine_kernel.f90:508</code>).</p>
+<p><strong>[C] Fase tardiva</strong>
+(<code>widgets/mainwindow_late.cpp</code>). Parte solo dopo la finale
+(<code>widgets/mainwindow.cpp:9744</code>,
+<code>nbmLateMaybeStart</code>) sull’audio copiato
+(<code>mainwindow_late.cpp:102-122</code>). <strong>Si salta</strong> se
+il regolatore del carico chiede una pausa, se la tardiva precedente non
+ha finito, se la finale ha impiegato più di 3,5 s, o se il processore ha
+un solo thread (<code>:135-143</code>). Tre fonti: -
+<strong>MSHV</strong>, dentro NBMODES (<code>:155-186</code>); -
+<strong>Decodium</strong>, programma esterno
+<code>nbmodes-decodium</code> (<code>:202-293</code>). Non parte prima
+di Windows 10, perché è compilato con Qt6 (<code>:188-199</code>). Pausa
+di 4 periodi se impiega più di 12 s in FT8 (<code>:254-258</code>);
+spento per la sessione dopo 3 errori di fila (<code>:240-245</code>); -
+<strong>WSJT-X beta8</strong>, <code>nbmodes-decoder</code> con
+profondità 3 e senza multithread (<code>:309-337</code>). Pausa di 4
+periodi oltre 10 s (<code>:348-352</code>).</p>
+<p>Le righe nuove portano «(L)»
+(<code>Decoder/DecoderAnnotations.hpp:32</code>). Doppioni: confronto
+sulle prime 3 parole (<code>mainwindow_late.cpp:52-61</code>), memoria
+di 2 minuti (<code>:467-494</code>). Anti-falsi: ogni nominativo deve
+essere in ALLCALL7/CALL3, sentito nell’ultima ora, il mio o quello del
+DX (<code>:498-549</code>).</p>
+<p><strong>[D] Filtro a priori.</strong> Acceso di serie, trattiene le
+righe AP sotto −22 dB finché non arriva una conferma; di serie non vale
+da 50 MHz in su (<code>widgets/NbmApBenchmark.cpp:286-288</code>,
+<code>:89-91</code>). Conferma da PSK Reporter valida 5 minuti
+(<code>widgets/NbmApFilter.hpp:151</code>). Anche le righe tardive
+passano da qui (<code>mainwindow_late.cpp:414-419</code>).</p>
+<p><strong>Rete N2.</strong> Giudica le righe FT8/FT4 dubbie: le segna
+in grigio con ⚠, <strong>non le toglie mai</strong>
+(<code>widgets/displaytext.cpp:1790-1820</code>). Tutte le reti leggere
+hanno un tetto del 5% della CPU
+(<code>widgets/NbmNetLearn.hpp:32-35</code>).</p>
+<h2 id="pc-lenti">2.4 PC lenti</h2>
+<p><strong>In parole semplici.</strong> Se la decodifica impiega troppo,
+NBMODES alleggerisce il lavoro un gradino alla volta, e lo riprende
+quando il PC torna libero.</p>
+<ul>
+<li>Tempo disponibile per la finale: 4 s in FT8, 2 s in FT4
+(<code>widgets/NbmDecodeLoad.hpp:163-168</code>,
+<code>decode_budget_ms</code>).</li>
+<li>Si sale di un gradino oltre il tempo, di due oltre il 175%; si
+scende dopo 6-48 decodifiche sotto il 45%
+(<code>NbmDecodeLoad.hpp:129-150</code>, <code>observe</code>).</li>
+<li>Gradini del FT8 multithread
+(<code>NbmDecodeLoad.hpp:22, 31-43</code>, <code>ft8_work_at</code>):
+candidati al 60, 40 e 25%; sensibilità da 3 a 2; un ciclo in meno alla
+volta; sensibilità da 2 a 1.</li>
+<li>Con poca RAM libera: FT8 a un thread e G7VRD in pausa
+(<code>widgets/mainwindow.cpp:21004-21022</code>,
+<code>nbmRamWatchdog</code>).</li>
+</ul>
+<h2 id="superfox">2.5 SuperFox</h2>
+<p><strong>In parole semplici.</strong> Il SuperFox è una DXpedition che
+trasmette un solo segnale largo, con molti messaggi dentro, protetti da
+un codice diverso da quello di FT8.</p>
+<ul>
+<li>Codice polare Q-ario (127,50):
+<code>lib/superfox/sfrx_sub.f90:32</code>
+(<code>sfox_init(7,127,50,…)</code>), decodifica
+<code>qpc_decode2</code> (<code>:60</code>).</li>
+<li>In Hound: <code>sfrx_decode</code> nei periodi pari
+(<code>lib/ft8_engine_kernel.f90:250-254</code>).</li>
+<li>In FT8 normale: voce «Riconosci il SuperFox anche in FT8 normale»,
+accesa di serie se il PC ha almeno 4 CPU logiche
+(<code>widgets/mainwindow_superfox.cpp:41-45, 62-65</code>). Solo nei
+periodi pari, se la finale ha finito entro 16 s
+(<code>ft8_engine_kernel.f90:615-627</code>); ricerca a 750 ± 200 Hz
+(<code>lib/nbm_sfprobe.f90:1-11, 21-22</code>).</li>
+</ul>
+<h2 id="limiti-soglie-e-costo">2.6 Limiti, soglie e costo</h2>
+<ul>
+<li>[misura] Banco del 9/12 su WAV simulati, profondità 3: tutti
+decodificati fino a −19 dB, 12 su 20 a −21 dB, nessuno a −23 dB; 1,0-1,4
+s per WAV; nessuna decodifica falsa. Su WAV veri 3,4-4,2 s per WAV. PC
+carico di compilazioni, modello non scritto
+(<code>docs/BENCHMARK-FINE-PROGETTO.md:26-41, 101-107</code>).</li>
+<li>[misura] PC a 8 thread logici, carico: 1,36 s di CPU per WAV, picco
+di 31 MB, 4 thread (<code>docs/V89-RISORSE.md:54-59</code>).</li>
+<li>[misura] Candidati ridotti, su 40 WAV, PC non scritto: al 40% −13%
+di tempo; al 25% −26% di tempo e −0,9% di righe
+(<code>widgets/NbmDecodeLoad.hpp:18-20</code> [commento]).</li>
+<li>[misura] Fase tardiva su 350 periodi: beta8 +4-5% di righe, MSHV
++2,1% (<code>widgets/mainwindow_late.cpp:5-6, 153-154</code>
+[commento]).</li>
+<li>[doc] Motore sensibile: FT8 +3 righe su 50 periodi e circa +4% di
+CPU (<code>manual/manuale-it.md:1689</code>).</li>
+<li><strong>Non misurato</strong> su un PC vecchio vero (Windows 7, 2
+core, 4 GB) per la catena completa A-B-C.</li>
+</ul>
+<h2 id="in-prova-voce-439-non-nella-1.10.0">2.7 In prova: voce 439 (non
+nella 1.10.0)</h2>
+<p><strong>In parole semplici.</strong> Nel decoder FT8 multithread ci
+sono tre aggiunte nuove: pezzi del JTDX più recente (rc9), il decoder di
+WSJT-X b8 che cerca righe in più dopo il multithread, e la memoria FT8SD
+anche per i nominativi composti. Sono state misurate. <strong>rc9 e b8
+di serie sono spente</strong>: perdono decodifiche vere o ne aggiungono
+di false rispetto alla 1.10.0, e restano per le prove. <strong>La
+memoria FT8SD dei composti è accesa di serie</strong> (IC8TEM, 16/12:
+«Accendila»): su 15 minuti veri trova 76 righe in più e ne perde 6.</p>
+<p>Codice, al 16/12 (ramo della sessione della voce 439, commit
+<code>76d7cb61e</code>): - <strong>rc9</strong>
+(<code>lib/ft8var/ft8var_rc9.f90</code>, parti in
+<code>ft8_downsamplevar.f90</code> e <code>ft8bvar.f90</code>):
+ricostruita dal binario <code>jtdxjt9</code> di JTDX 2.2.160-rc9, che
+non ha un sorgente pubblico (vedi <code>docs/PROVENIENZA.md</code>). Tre
+parti, che si accendono con la maschera <code>NBM_RC9</code>: 1 tolta
+delle portanti, 2 ricerca fine in frequenza a passi di 0,5 Hz, 4 coda
+delle decodifiche anticipate. Dal menu Decodifica, «Parte JTDX rc9
+(sperimentale)», si accende tutta. - <strong>WSJT-X b8 in
+aggiunta</strong> (<code>run_b8_extra</code> in
+<code>lib/ft8_engine_kernel.f90</code>, modo extra in
+<code>lib/ft8_decode.f90</code>): dopo il multithread, prima sul residuo
+e poi sull’audio originale; aggiunge solo le righe nuove, passate dal
+filtro di plausibilità <code>lib/nbm_plaus.f90</code> (prefisso in
+<code>cty.dat</code>, locatore a non più di 4500 km dal paese, niente
+P5). Gira per ultimo nella finale, dopo NB2, la riparazione degli
+impulsi e la prova SuperFox. Modi (<code>NBM_B8ADD</code> o
+<code>nbm_b8add.cfg</code>): 0 spento (di serie), 1 anche in aria
+(ritarda la fine della finale fino a 16 s, solo per le prove), 2 solo
+quando si decodificano file. La voce del menu «WSJT-X b8 in aggiunta
+(sperimentale)» scrive 2. In aria il decoder della beta8 c’è già, nella
+fase tardiva (§ 2.3). - <strong>FT8SD dei nominativi composti</strong>
+(<code>lib/ft8var/ft8_decodevar.f90</code>, <code>tonesdvar.f90</code>,
+<code>genft8var.f90</code>): la memoria dei periodi prima tiene anche i
+messaggi con <code>&lt;nominativo&gt;</code> e con <code>/</code>. Di
+serie accesa (<code>NFT8SDC_DEFAULT=1</code>); con
+<code>NBM_FT8SDC=0</code> torna come nella 1.10.0. Non ha una voce di
+menu. - Correzioni della revisione avversaria della voce 439: tabelle
+dei modelli FT8SD una per thread (prima i thread potevano scriversi
+addosso; <code>!$omp threadprivate</code> con gfortran/MinGW non
+funziona e perdeva circa 200 righe su r15), residuo cooperativo che si
+rimette a posto dopo la sottrazione di rc9, tabelle a7 e degli hash
+rimesse com’erano dopo b8, b8 che non si spegne per sempre dopo
+un’interruzione.</p>
+<p>[misura] Prove da disco con <code>nbmodes-decoder</code>, 2 thread.
+C, DN e N sono sintetici (vere su 667 e su 488; N è solo rumore); r15
+sono 15 minuti veri del 15/12 (7154 righe con la 1.10.0).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Prova</th>
+<th>C</th>
+<th>DN</th>
+<th>N</th>
+<th>r15 rispetto alla 1.10.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.10.0</td>
+<td>415</td>
+<td>286</td>
+<td>1 falsa</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Di serie, voce 439</strong> (con i composti)</td>
+<td>415</td>
+<td>286</td>
+<td>la stessa 1 falsa</td>
+<td><strong>+76 / −6</strong></td>
+</tr>
+<tr>
+<td>Voce 439 senza i composti (<code>NBM_FT8SDC=0</code>)</td>
+<td>415</td>
+<td>286</td>
+<td>la stessa 1 falsa</td>
+<td>+0 / −0</td>
+</tr>
+<tr>
+<td>rc9 tutta (<code>NBM_RC9=7</code>)</td>
+<td>419</td>
+<td>285 e la falsa «CQ RP7LJR NP02»</td>
+<td>0</td>
+<td>−81 / +81</td>
+</tr>
+<tr>
+<td>rc9 solo parte 1</td>
+<td>420</td>
+<td>285 e la stessa falsa</td>
+<td>0</td>
+<td>−78 / +78</td>
+</tr>
+<tr>
+<td>rc9 solo parte 2</td>
+<td>414</td>
+<td>286</td>
+<td>1</td>
+<td>−13 / +2</td>
+</tr>
+<tr>
+<td>b8 in aggiunta, prima del filtro</td>
+<td>452</td>
+<td>343</td>
+<td>1</td>
+<td>+273, con almeno 10 false sicure</td>
+</tr>
+<tr>
+<td>b8 in aggiunta con il filtro</td>
+<td>424</td>
+<td>297</td>
+<td>1</td>
+<td>+330 / −4, false rimaste come «IC8TEM 4G1CYL R AL43», «IW1FWJ F1PBZ
+R+47»</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sui sintetici il filtro di b8 scarta anche righe vere: i nominativi
+e i locatori sono casuali. Conta r15.</li>
+<li>Le 4 righe perse con b8 vengono dalle sue righe messe nella storia
+FT8SD: «F4HSB 5Z4VJ KI88», trovata da b8, viene ritrovata dal
+multithread (a9) nei periodi dopo sopra «SQ9BSA VO1BE R-13», che era
+vera.</li>
+<li>Delle 6 perse con i composti, 5 sono collisioni: una riga composta
+vera (a9) si prende il posto di un segnale vicino. La sesta è «IW2DNI
+EP2AES -18», una a9 a −17 dB.</li>
+<li>Anche sugli 81 WAV del 15/12 (22:48-23:15) confrontati con l’ALL.TXT
+di NBMODES ufficiale la rc9 accesa ritrova l’1% in meno (sotto −20 dB
+dal 92 all’87%).</li>
+<li>[misura] CPU su 2 core (affinità 0-1), 1.10.0 e voce 439 alternate
+due volte. Senza i composti: C 125,4 / 124,9 s e 125,1 / 123,8 s; DN
+67,1 / 67,2 s e 65,5 / 67,1 s. Con i composti accesi (macchina più
+carica, quindi più rumore): C 142,1 / 138,3 s e 133,1 / 141,7 s; DN 82,1
+/ 73,5 s e 68,6 / 77,9 s; su r15, nello stesso giro, 755 s con i
+composti e 762 s senza. Uguale entro il rumore. In aria, di serie, nella
+decodifica finale non gira niente in più: finisce dove finisce con la
+1.10.0 (circa 14,1 s col multithread).</li>
+<li>b8 in aggiunta costa circa +45% di CPU da disco (r15: 1028 s contro
+707). Il tempo quasi doppio sui 5 WAV del commit <code>2457dad9c</code>
+(da 11,3 a 23,4 s) va con questo; in aria, col modo 1, finirebbe fino a
+16 s.</li>
+<li><strong>FT4</strong>: nessuna modifica.</li>
+</ul>
+<p><strong>Deciso</strong> da IC8TEM il 16/12: l’FT8SD dei composti è
+accesa di serie («Accendila»), con le 6 righe perse su r15 messe in
+conto.</p>
+<hr />
+<h1 id="ft4">3. FT4</h1>
+<p><strong>In parole semplici.</strong> FT4 è un FT8 più veloce per i
+contest: periodo di 7,5 s, 4 toni, segnale di circa 6 s. Stesso codice
+LDPC di FT8, ma serve un segnale più forte.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simboli</td>
+<td>103 = 87 dati + 16 sincronismo (4 Costas 4×4), 105 con le rampe</td>
+<td><code>lib/ft4/ft4_params.f90:5-8</code></td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>4, Gray <code>0,1,3,2</code></td>
+<td><code>lib/ft4/get_ft4_bitmetrics.f90:22, 40</code></td>
+</tr>
+<tr>
+<td>Campioni per simbolo</td>
+<td>576 a 12000 Hz, cioè 20,8 baud [calcolo]</td>
+<td><code>ft4_params.f90:9</code></td>
+</tr>
+<tr>
+<td>Audio decodificato</td>
+<td>72576 campioni, circa 6,05 s [calcolo]</td>
+<td><code>ft4_params.f90:12</code></td>
+</tr>
+</tbody>
+</table>
+<p>Passi (<code>lib/ft4_decode.f90</code>, <code>decode</code>): 1.
+<strong>Candidati dai picchi dello spettro</strong>, non dalla
+correlazione Costas come in FT8: finestra Nuttall, media su 15 bin,
+divisione per la linea di base
+(<code>lib/ft4/getcandidates4.f90:22-50</code>); soglia 1,18, banda
+200-4910 Hz, al massimo 200 candidati
+(<code>ft4_decode.f90:50, 213</code>;
+<code>getcandidates4.f90:44-47, 61</code>). 2. Discesa a circa 666,7 Hz
+(<code>ft4_decode.f90:113</code>); tempo in 3 tratti, frequenza ±12 Hz a
+passi di 3 poi ±4 a passi di 1 (<code>:265-308</code>). Scarto se il
+sincronismo è sotto 1,2 o i bit di sincronismo giusti sono meno di 20
+(<code>:311, 333-339</code>). 3. Metriche con 1, 2 e 4 simboli
+(<code>get_ft4_bitmetrics.f90:68-71</code>); bit rimescolati con un
+vettore fisso (<code>ft4_decode.f90:100-102, 474</code>). 4. LDPC
+(174,91) con <code>decode174_91</code> (30 iterazioni), OSD di ordine 2,
+3 entro 50 Hz dalla RX (<code>ft4_decode.f90:446-452</code>). 5. A
+priori tipi 1-6 (<code>:133-158</code>); niente AP in Fox/Hound
+(<code>:359</code>). 6. Fino a 3 giri di sottrazione
+(<code>:212-246</code>; <code>lib/ft4/subtractft4.f90:12</code>).</p>
+<p>Differenze da FT8: niente decodifiche anticipate; candidati dallo
+spettro; non c’è il limite di 36 errori corretti né lo scarto i3/n3 di
+FT8, solo quello del messaggio tutto a zero
+(<code>ft4_decode.f90:472</code>).</p>
+<p>In NBMODES: fase tardiva come FT8 (Decodium con
+<code>-5 -p 7.5</code>, pausa oltre 6 s,
+<code>mainwindow_late.cpp:202-258</code>); motore sensibile con un giro
+OSD in più fuori dalla finestra RX
+(<code>ft4_decode.f90:226-233, 455-466</code>). <strong>superldpc non
+gira in FT4</strong> (capitolo 13).</p>
+<p>[misura] Banco del 9/12: pieno fino a −15 dB, 14 su 20 a −17 dB, 6 su
+20 a −19 dB; 0,2-0,3 s per WAV
+(<code>docs/BENCHMARK-FINE-PROGETTO.md:26-41</code>). PC a 8 thread:
+0,37 s di CPU, 24 MB (<code>docs/V89-RISORSE.md:54-59</code>). [doc]
+Motore sensibile in FT4: circa +45% di CPU
+(<code>manual/manuale-it.md:1689</code>).</p>
+<hr />
+<h1 id="ft2">4. FT2</h1>
+<p><strong>In parole semplici.</strong> FT2 (IU8LMC, 2026) è ancora più
+veloce: periodo di 3,75 s. Stesso codice di FT8 e FT4. In NBMODES si usa
+solo nell’<strong>ascolto a banda larga</strong>, con il decoder di
+MSHV.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodo</td>
+<td>3,75 s</td>
+<td><code>widgets/NbmMshvEngine.cpp:66</code>;
+<code>widgets/NbmWideModes.hpp:225</code></td>
+</tr>
+<tr>
+<td>Simboli</td>
+<td>103, 288 campioni a 12000 Hz, circa 41,7 baud [calcolo]</td>
+<td><code>mshv/HvDecoderMs/decoderft2.cpp:141-145, 614, 724</code></td>
+</tr>
+<tr>
+<td>Sincronismo</td>
+<td>4 toni, 4 gruppi Costas da 4 (simboli 1-4, 34-37, 67-70,
+100-103)</td>
+<td><code>decoderft2.cpp:736-753</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>LDPC (174,91) [doc, <code>manual/manuale-it.md:4398</code>],
+decodificato da MSHV</td>
+<td><code>decoderft2.cpp:1914</code>
+(<code>pomFt.decode174_91</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>MSHV decodifica i periodi in coda, uno alla volta
+(<code>widgets/NbmWideWatch.cpp:534</code>, <code>decodeNext</code>). Un
+solo thread (<code>mshv/HvDecoderMs/decoderms.cpp:693-694</code>
+[commento]).</li>
+<li>La rete N6 salta i canali che probabilmente sono vuoti
+(<code>widgets/NbmWideWatch.cpp:490-545</code>).</li>
+<li>[misura] 5/12, i7-7700 limitato a 2 core logici: circa 4,4% della
+CPU per canale FT2, contro circa 2% per FT8 o FT4; a 20 canali FT2 si
+salta il 38% dei periodi
+(<code>docs/REQUISITI-IC8TEM.md:270-305</code>).</li>
+</ul>
+<hr />
+<h1 id="q65-spento-di-serie">5. Q65 (spento di serie)</h1>
+<p><strong>In parole semplici.</strong> Q65 è fatto per segnali molto
+deboli e distorti: EME, scatter, alte frequenze. Usa 65 toni e un codice
+di IV3NWV. Può fare la media di più periodi. In NBMODES è
+<strong>bloccato di serie</strong> perché non è mai stato provato in
+aria.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodi</td>
+<td>15, 30, 60, 120, 300 s</td>
+<td><code>lib/q65_decode.f90:421-432</code></td>
+</tr>
+<tr>
+<td>Velocità</td>
+<td>6,67 / 3,33 / 1,67 / 0,75 / 0,29 baud [calcolo]</td>
+<td>idem (nsps 1800…41472)</td>
+</tr>
+<tr>
+<td>Sottomodi</td>
+<td>A-E: spaziatura dei toni ×1, 2, 4, 8, 16</td>
+<td><code>q65_decode.f90:385</code>;
+<code>widgets/mainwindow.cpp:15622-15634</code></td>
+</tr>
+<tr>
+<td>Simboli</td>
+<td>85: 22 di sincronismo sul tono 0, 63 di dati sui toni 1-64 (65 toni
+in tutto)</td>
+<td><code>lib/qra/q65/genq65.f90:63-69</code>;
+<code>q65.f90:23-24</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>QRA (15,65) su GF(64); 2 simboli di CRC-12 non trasmessi, quindi 63
+in aria [calcolo]</td>
+<td><code>lib/qra/q65/qra15_65_64_irr_e23.c:2-31, 532</code>;
+<code>q65.c:153-179</code></td>
+</tr>
+</tbody>
+</table>
+<p>Passi: 1. Spettri a 8 passi per simbolo
+(<code>lib/qra/q65/q65.f90:695</code>, <code>q65_symspec</code>). 2.
+Prima prova con tutti gli 85 simboli (<code>q65_ccf_85</code>,
+<code>q65.f90:526, 844</code>); altrimenti correlazione sui 22 di
+sincronismo (<code>q65_ccf_22</code>, <code>:541, 919</code>). Tempo ±1
+s, fino a 5,5 s in EME (<code>:488-492</code>). 3. Decodifica a scambio
+di messaggi, 40, 60 o 100 iterazioni secondo la profondità, poi
+controllo del CRC (<code>q65.c:585-602</code>;
+<code>q65_decode.f90:362, 457-462</code>). 4. <strong>Decodifica a
+lista</strong>: confronto con i messaggi attesi
+(<code>q65_dec_fullaplist</code>, <code>q65.f90:1098-1099</code>) e a
+priori tipi 1-6 (<code>lib/qra/q65/q65_ap.f90:24-54</code>). 5.
+<strong>Media fra periodi</strong>, pari e dispari separati, solo con
+almeno 2 periodi (<code>q65_decode.f90:364, 413, 538</code>;
+<code>q65.f90:748-750</code>).</p>
+<p>Costo: <strong>non misurato</strong> in NBMODES. Il regolatore dei PC
+lenti non toglie niente in EME
+(<code>widgets/NbmDecodeLoad.hpp:71-74, 94</code>).</p>
+<hr />
+<h1 id="jt65-spento-di-serie">6. JT65 (spento di serie)</h1>
+<p><strong>In parole semplici.</strong> JT65 è il modo classico
+dell’EME, del 2003. Periodo di un minuto, 65 toni, un messaggio corto
+protetto da un codice Reed-Solomon. In NBMODES è <strong>bloccato di
+serie</strong> come Q65.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodo</td>
+<td>60 s</td>
+<td><code>widgets/mainwindow_modes.cpp:655</code></td>
+</tr>
+<tr>
+<td>Simboli</td>
+<td>126, lunghi 4096/11025 s</td>
+<td><code>lib/sync65.f90:37</code>;
+<code>widgets/mainwindow.cpp:15540-15545</code></td>
+</tr>
+<tr>
+<td>Spaziatura</td>
+<td>11025/4096 Hz, ×1, ×2, ×4 per A, B, C</td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Sincronismo</td>
+<td>tono 0 secondo una sequenza pseudocasuale di 126 posti</td>
+<td><code>lib/setup65.f90:7-23</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>Reed-Solomon (63,12), simboli da 6 bit</td>
+<td><code>lib/ftrsd/ftrsd2.c:4, 55</code></td>
+</tr>
+<tr>
+<td>Messaggio</td>
+<td>72 bit, formato vecchio</td>
+<td><code>lib/extract.f90:222</code></td>
+</tr>
+</tbody>
+</table>
+<p>Passi: correlazione con la sequenza ogni quarto di simbolo, ritardi
+da circa −3 a +7,6 s [calcolo] (<code>lib/sync65.f90:35-36, 83</code>;
+<code>lib/xcor.f90</code>); al massimo 50 candidati per passata
+(<code>lib/jt65_decode.f90:334</code>); stima fine di frequenza, deriva
+e tempo (<code>lib/decode65a.f90:31-62</code>); demodulazione con il
+primo e il secondo simbolo più probabile
+(<code>extract.f90:126-150</code>); <strong>Franke-Taylor</strong> a
+decisione morbida, 100 o 1000 prove (<code>extract.f90:170</code>;
+<code>jt65_decode.f90:268-277</code>). A priori tipi 1-7
+(<code>extract.f90:46-63</code>). Media fino a 64 periodi
+(<code>jt65_decode.f90:414-427</code>).</p>
+<p>Costo: <strong>non misurato</strong> in NBMODES.</p>
+<hr />
+<h1 id="wspr">7. WSPR</h1>
+<p><strong>In parole semplici.</strong> WSPR serve a vedere la
+propagazione con poca potenza. Ogni 2 minuti, un messaggio con
+nominativo, locatore e potenza, in 4 toni lentissimi. In NBMODES lo
+decodifica un programma a parte.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Periodo</td>
+<td>120 s</td>
+<td><code>widgets/mainwindow.cpp:3910</code></td>
+</tr>
+<tr>
+<td>Simboli</td>
+<td>162 da 8192 campioni a 12000 Hz</td>
+<td><code>widgets/mainwindow.cpp:15696-15703</code></td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>4, a 1,4648 Hz [calcolo]: tono = sincronismo + 2·bit</td>
+<td><code>lib/wsprd/wspr_decoder.c:88, 324</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>convoluzionale K=32, r=1/2, decodifica Fano</td>
+<td><code>lib/wsprd/fano.c:6, 19, 25</code></td>
+</tr>
+<tr>
+<td>Messaggio</td>
+<td>50 bit + 31 di coda = 81 [calcolo]</td>
+<td><code>wspr_decoder.c:760</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sincronismo: vettore fisso di 162 bit
+(<code>wspr_decoder.c:64</code>), ricerca in frequenza, tempo e deriva
+(<code>:955-962</code>), poi affinamento (<code>:1017-1066</code>).</li>
+<li>In alternativa a Fano il decoder a pila (<code>wsprd.c:100</code>);
+OSD con l’opzione <code>-o</code>
+(<code>wspr_decoder.c:1151-1156</code>). Sottrazione e più passate
+(<code>:793-801, 1237</code>). Media fra periodi: non trovata.</li>
+<li>In NBMODES: programma esterno <code>nbmodes-wsprd</code>
+(<code>CMakeLists.txt:148-154</code>), lanciato da
+<code>MainWindow::startP1</code>
+(<code>widgets/mainwindow.cpp:3950</code>). Profondità 1:
+<code>-qB</code>; 2: <code>-C 500 -o 4</code>; 3: in più <code>-d</code>
+(<code>widgets/mainwindow.cpp:3917-3933</code>).</li>
+</ul>
+<hr />
+<h1 id="msk144">8. MSK144</h1>
+<p><strong>In parole semplici.</strong> MSK144 è il modo del meteor
+scatter moderno. Il messaggio è una trama brevissima (72 ms) ripetuta di
+continuo: basta un <strong>ping</strong> di una meteora che ne porti una
+o due. NBMODES usa insieme il decoder di WSJT-X e quello di MSHV.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Valore</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trama</td>
+<td>144 bit in 864 campioni a 12000 Hz: 72 ms, 2000 bit/s [calcolo]</td>
+<td><code>lib/msk144decodeframe.f90:4, 26, 62-67</code></td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>1000 e 2000 Hz [calcolo]</td>
+<td><code>lib/msk144spd.f90:78-79</code></td>
+</tr>
+<tr>
+<td>Sincronismo</td>
+<td>8 bit <code>0,1,1,1,0,0,1,0</code>, ai bit 1-8 e 57-64</td>
+<td><code>msk144decodeframe.f90:19, 77-78</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>LDPC (128,90) + CRC-13</td>
+<td><code>lib/bpdecode128_90.f90:61</code></td>
+</tr>
+<tr>
+<td>Periodo T/R</td>
+<td>lo sceglie l’operatore (casella T/R)</td>
+<td><code>widgets/mainwindow_modes.cpp:902</code></td>
+</tr>
+</tbody>
+</table>
+<p>Passi nel decoder di WSJT-X: 1. <strong>Rivelatore di ping</strong>:
+finestre di una trama a passi di 18 ms; candidato se la metrica supera
+3,0 (o 12,0 sulla seconda metrica se i candidati sono pochi), al massimo
+5 (<code>msk144spd.f90:74, 92, 137-168</code>). 2. Sincronismo fine con
+la forma d’onda del sincronismo (<code>lib/msk144sync.f90</code>;
+<code>msk144spd.f90:186-206</code>). Si scarta la trama con più di 4 bit
+di sincronismo sbagliati (<code>msk144decodeframe.f90:80</code>). 3.
+<strong>Solo BP, 10 iterazioni</strong>; si accetta con meno di 18
+errori corretti, i3/n3 validi e testo spacchettato
+(<code>msk144decodeframe.f90:90-108</code>). 4. <strong>Somma di
+trame</strong>: nel ping 1, 2 o 3 trame
+(<code>msk144spd.f90:40-46</code>); se non basta, 4, 5 o 7 trame su 8
+(<code>lib/mskrtd.f90:55-59, 166-193</code>). 5. <strong>Messaggi brevi
+(Sh)</strong>: LDPC (32,16), 12 bit di hash + 4 di rapporto; solo se
+MSK144 non ha decodificato
+(<code>lib/msk40decodeframe.f90:25, 117-137</code>;
+<code>mskrtd.f90:150-153</code>).</p>
+<p>Il decoder di MSHV (<code>mshv/HvDecoderMs/decodermsk144.cpp</code>)
+fa lo stesso lavoro con soglie diverse: 2,6 in tempo reale
+(<code>:2160</code>, «tested» [commento]), 3,5 e fino a 16 candidati sul
+periodo (<code>:656, 816</code>), media di 7 trame sul clic
+(<code>:2869</code>).</p>
+<p><strong>In NBMODES:</strong> - «Automatico», di serie, vuol dire
+<strong>sempre tutti e due</strong> i decoder
+(<code>widgets/NbmMskDecoders.hpp:44-49</code>); menu Decodifica ›
+Decoder MSK144
+(<code>widgets/mainwindow_nbmlayout.cpp:5127-5151</code>). - «Somma
+delle trame nel ping» accesa di serie
+(<code>mainwindow_nbmlayout.cpp:5152-5171</code>). - MSK144 si
+decodifica dentro NBMODES, non nel programma esterno
+(<code>widgets/mainwindow.cpp:8421-8425</code>).</p>
+<p>[misura] Banco del codice su canale ideale
+(<code>docs/LDPC-128-90-vs-174-91.md:42, 61-65, 79</code>): soglia al
+50% con BP a Eb/N0 2,48 dB per il (128,90) contro 2,07 dB per il
+(174,91) di FT8; nessuna decodifica falsa con BP su 50000 parole di
+rumore; 375 µs per parola. Sono differenze fra codici, non soglie in
+aria.</p>
+<hr />
+<h1 id="mskms">9. MSKMS</h1>
+<p><strong>In parole semplici.</strong> La prima versione di MSK144, con
+i rapporti in dB del meteor scatter, ripresa da MSHV.</p>
+<ul>
+<li>Sincronismo diverso: <code>0,1,0,0,1,1,1,0</code>
+(<code>mshv/HvDecoderMs/decodermsk144.cpp:27-30, 78-79</code>).</li>
+<li>Codice LDPC (128,80): 72 bit di messaggio + 8 bit di hash; si
+accetta solo se l’hash torna
+(<code>mshv/HvMsPlayer/libsound/HvGenMsk/genmesage_msk.cpp:148-151, 316</code>;
+<code>decodermsk144.cpp:1545-1567, 1728-1742</code>).</li>
+<li>Costo: non misurato.</li>
+</ul>
+<hr />
+<h1 id="fsk441-e-fsk315">10. FSK441 e FSK315</h1>
+<p><strong>In parole semplici.</strong> I modi del meteor scatter
+«storico», senza correzione d’errore: ogni carattere è fatto di 3 toni,
+e il decoder sceglie, carattere per carattere, il tono più forte. Un
+ping corto dà un pezzo di messaggio; l’operatore mette insieme i
+pezzi.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>FSK441</th>
+<th>FSK315</th>
+<th>Fonte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velocità</td>
+<td>441 baud (25 campioni a 11025 Hz) [calcolo]</td>
+<td>315 baud (35 campioni) [calcolo]</td>
+<td><code>mshv/config_msg_all.h:36-47</code></td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>882, 1323, 1764, 2205 Hz [calcolo]</td>
+<td>945, 1260, 1575, 1890 Hz [calcolo]</td>
+<td><code>mshv/HvDecoderMs/decoderfsk441.cpp:413-416</code></td>
+</tr>
+<tr>
+<td>Carattere</td>
+<td>3 toni, alfabeto di 48 caratteri</td>
+<td>uguale</td>
+<td><code>decoderfsk441.cpp:537</code>;
+<code>config_msg_all.h:57-60</code></td>
+</tr>
+<tr>
+<td>Codice</td>
+<td>nessuno</td>
+<td>nessuno</td>
+<td><code>decoderfsk441.cpp:486-548</code></td>
+</tr>
+</tbody>
+</table>
+<p>Passi (<code>mshv/HvDecoderMs/decoderms.cpp</code>,
+<code>decoderfsk441.cpp</code>): 1. <strong>Ping</strong>: potenza su
+blocchi di circa 20 ms, divisa per il rumore; il ping comincia sopra la
+soglia e finisce sotto una soglia più bassa; almeno 40 ms (20 in FSK);
+al massimo 100 ping (<code>decoderms.cpp:888-932, 1316-1425</code>). 2.
+Frequenza dallo spettro del ping
+(<code>decoderfsk441.cpp:242-298, 362-404</code>); fase del simbolo
+dalla componente a 441 Hz (<code>:176-189</code>); inizio del carattere
+(<code>:482-505</code>). 3. Controllo: rapporto toni/fondo almeno 3,0
+(2,1 sul clic) e somiglianza con lo spazio almeno 0,75 (0,60 sul clic)
+(<code>decoderfsk441.cpp:675-680, 772-799</code>).</p>
+<p><strong>In NBMODES:</strong> - Soglia del ping da −2 a +6, di serie
+−1 (MSHV usa +1) (<code>widgets/NbmFsk441Rx.hpp:87-94</code>). -
+<strong>Somma dei ping deboli</strong> (★): fino a 24 ping per periodo
+(<code>decoderms.cpp:1566-1588, 1658-1688</code>). - <strong>Secondo
+decoder FSK441 (N)</strong>, scritto per NBMODES
+(<code>widgets/NbmFsk441N.hpp:35-50</code>): ping che comincia sopra 5
+volte il rumore e finisce sotto 2,5; fiducia media dei simboli almeno
+0,6; ±400 Hz. Le righe trovate solo da lui portano «(N)» e non fanno
+avanzare la sequenza automatica [doc]
+(<code>manual/manuale-it.md:2742-2753</code>). - <strong>FSK315</strong>
+è nel motore (<code>widgets/NbmMshvEngine.cpp:56</code>) ma non si
+sceglie dalla finestra principale [doc]
+(<code>manual/manuale-it.md:2701-2704</code>). - Periodo: 30 s in 2 m,
+15 s in 6 m e 4 m [doc] (<code>manual/manuale-it.md:2716</code>).</p>
+<hr />
+<h1 id="jtms-iscat-jt6m">11. JTMS, ISCAT, JT6M</h1>
+<p><strong>In parole semplici.</strong> Altri tre modi meteor scatter
+senza correzione d’errore, tutti dai decoder di MSHV. JTMS è velocissimo
+(2 toni); ISCAT e JT6M sono lenti e sommano più ripetizioni del
+messaggio.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>JTMS</th>
+<th>ISCAT-A / B</th>
+<th>JT6M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velocità</td>
+<td>1378 baud [calcolo]</td>
+<td>21,5 / 43,1 baud [calcolo]</td>
+<td>21,5 baud [calcolo]</td>
+</tr>
+<tr>
+<td>Toni</td>
+<td>2: 1155,47 e 1844,53 Hz</td>
+<td>4 di sincronismo + dati</td>
+<td>sincronismo a 1076,66 Hz + dati</td>
+</tr>
+<tr>
+<td>Carattere</td>
+<td>6 bit + 1 di parità (non controllata)</td>
+<td>blocco: 4 sync + 2 lunghezza + 18 dati</td>
+<td>un simbolo su 3 è di sincronismo</td>
+</tr>
+<tr>
+<td>Lunghezza del messaggio</td>
+<td>dall’autocorrelazione</td>
+<td>dai simboli di lunghezza</td>
+<td>dall’autocorrelazione</td>
+</tr>
+<tr>
+<td>Decisione</td>
+<td>carattere per carattere, somma per piegatura</td>
+<td>media piegata, bin più forte</td>
+<td>media piegata</td>
+</tr>
+<tr>
+<td>Fonte</td>
+<td><code>decoderjtms.cpp:24-64, 225-420, 576-611</code></td>
+<td><code>decoderiscat.cpp:20-85, 222-323, 427-656</code>;
+<code>config_msg_all.h:130-132</code></td>
+<td><code>decoder6m.cpp:37-122, 445-506, 539-883</code></td>
+</tr>
+</tbody>
+</table>
+<p>(Tutti in <code>mshv/HvDecoderMs/</code>.)</p>
+<p>In NBMODES la soglia «S Limit» si salva a parte per ognuno: JTMS da
+−3 a 10, ISCAT e JT6M da −30 a 10, di serie 1
+(<code>widgets/NbmMshvSettings.hpp:36-39</code>;
+<code>widgets/NbmMshvEngine.cpp:24-45</code>). In JTMS il valore usato
+non scende sotto −2 (<code>decoderms.cpp:1329-1330</code>). Periodo T/R
+di questi modi: non trovato nel codice letto.</p>
+<p><strong>Contro i falsi nei modi a testo</strong> (JTMS, FSK441,
+FSK315, ISCAT, JT6M): la riga è sospetta se ha meno di 2 nominativi, o
+nessuno ma una parola chiave o un rapporto da 26 a 39; RRR e 73 da soli
+no (<code>widgets/NbmFalseDecode.cpp:280-327</code>). Le righe si
+<strong>segnano, non si tolgono</strong>
+(<code>widgets/NbmFalseDecode.hpp:52-56</code> [commento]).</p>
+<p><strong>A priori MS</strong> (<code>widgets/NbmMsPriori.cpp</code>):
+regressione logistica con 8 ingressi, soglia 0,5
+(<code>:309-310, 600-604</code>; <code>NbmMsPriori.hpp:121</code>);
+completa i pezzi con un nominativo noto, peso 0,4 se da CALL3, 0,6 se
+dal QSO o da PSK Reporter (<code>:579-589</code>); impara dalle conferme
+entro 10 minuti (<code>:613-622</code>).</p>
+<p><strong>Decodifica a mano di un ping</strong>: clic sinistro circa
+1,2 s, clic destro circa 4,8 s
+(<code>widgets/NbmPingDisplay.cpp:397-401</code>); almeno 0,2 s
+(<code>widgets/NbmMshvEngine.cpp:388</code>).</p>
+<p>Costo: non misurato.</p>
+<hr />
+<h1 id="echo-e-pi4">12. Echo e PI4</h1>
+<h2 id="echo">Echo</h2>
+<p><strong>In parole semplici.</strong> Echo non decodifica messaggi:
+trasmette un tono, ascolta la propria eco dalla Luna e misura quanto è
+forte, quanto è spostata in frequenza e quanto è larga.</p>
+<ul>
+<li>Trasmissione: 6·4096 campioni a 1500 Hz, con un piccolo spostamento
+casuale di ±10 Hz se acceso
+(<code>widgets/mainwindow.cpp:15708-15722</code>).</li>
+<li>Analisi: FFT di 32768 punti (0,366 Hz [calcolo]), spettri sommati su
+più cicli (<code>lib/avecho.f90:4-5, 69, 96-103</code>); SNR in 2500 Hz,
+spostamento e larghezza (<code>lib/echo_snr.f90:11-30</code>); qualità
+da 0 a 10 (<code>avecho.f90:107-110</code>).</li>
+<li>Solo in «Echo Call» si ricostruisce un nominativo di 6 caratteri
+dalle eco (<code>lib/decode_echo.f90:27-61</code>).</li>
+</ul>
+<h2 id="pi4-non-selezionabile">PI4 (non selezionabile)</h2>
+<p>Il decoder PI4 di MSHV (radiofari, codice convoluzionale e Fano, 146
+simboli, messaggio di 8 caratteri,
+<code>mshv/HvDecoderMs/decoderpi4.cpp</code>) viene compilato, ma
+<strong>non si può scegliere</strong>: il pulsante non ha azione
+(<code>widgets/mainwindow.cpp:2513</code>), è grigio con «arriverà nelle
+prossime versioni» (<code>widgets/NbmStrips.cpp:190-198</code>), e PI4
+non è fra i modi del motore MSHV
+(<code>widgets/NbmMshvEngine.cpp:56-68</code>).</p>
+<hr />
+<h1 id="differenze-trovate-fra-manuale-e-codice">13. Differenze trovate
+fra manuale e codice</h1>
+<p>Trovate scrivendo questo documento. <strong>Da decidere</strong> se
+correggere il manuale o il codice.</p>
+<ol type="1">
+<li><strong>superldpc.</strong> Il manuale dice «FT8/FT4/FT2»
+(<code>manual/manuale-it.md:1540-1542</code>). Nel codice gira solo nel
+FT8 multithread (<code>lib/ft8var/ft8bvar.f90:2212-2240</code>); FT2 usa
+il LDPC di MSHV (<code>decoderft2.cpp:1914</code>).</li>
+<li><strong>Decodifiche anticipate.</strong> Il manuale dice 11,8 e 13,5
+s (<code>manual/manuale-it.md:1559</code>). Con il multithread e l’avvio
+di serie non partono, e la finale è a circa 14,1 s (capitolo 2.2).</li>
+<li><strong>Motore sensibile.</strong> Il manuale dice che non è nel
+menu Decodifica (<code>manual/manuale-it.md:1681</code>); un commento
+del codice dice «se scelto nel menu Decodifica»
+(<code>widgets/mainwindow_nbmlayout.cpp:13504</code>). Da guardare nel
+programma.</li>
+<li><strong>Commento sbagliato in FT8.</strong>
+<code>lib/ft8_decode.f90:277</code> dice «1 pass», ma il codice ne fa 2
+con profondità 1 (<code>:283-285</code>).</li>
+<li><strong>Parametri non usati.</strong> <code>max_iterations=30</code>
+in <code>ft8b.f90:109</code> e <code>=40</code> in
+<code>ft4_decode.f90:211</code> non arrivano a
+<code>decode174_91</code>, che usa sempre 30
+(<code>decode174_91.f90:27</code>).</li>
+<li><strong>WSPR.</strong> L’aiuto di <code>wsprd</code> dice che
+<code>-B</code> spegne la demodulazione a blocchi
+(<code>lib/wsprd/wsprd.c:44</code>); il codice imposta solo 2 passate
+(<code>wsprd.c:78-80</code>). NBMODES lo usa con la profondità 1
+(<code>widgets/mainwindow.cpp:3917-3933</code>).</li>
+</ol>
+<hr />
+<h1 id="chi-ha-fatto-cosa">14. Chi ha fatto cosa</h1>
+<p>Fonte: <code>docs/PROVENIENZA.md</code> e il capitolo «Chi ha fatto i
+modi digitali» del manuale, ricerca del 12/12/2026.</p>
+<ul>
+<li><strong>FT8, FT4</strong>: K9AN, G4WJS, K1JT; LDPC (174,91), CRC-14
+e BP+OSD degli stessi autori.</li>
+<li><strong>Decoder FT8 multithread (ft8var)</strong>: JTDX.
+<strong>superldpc</strong>: Decodium, IU8LMC (unità AVX2 e versione NEON
+con 9H1SR).</li>
+<li><strong>FT2</strong>: Martino Merola IU8LMC (ARI Caserta); decoder
+di MSHV, LZ2HV.</li>
+<li><strong>Q65</strong>: K1JT, G4WJS, K9AN, Nico Palermo IV3NWV (codici
+QRA e decoder di IV3NWV).</li>
+<li><strong>JT65</strong>: K1JT; Reed-Solomon di KA9Q; decoder
+Franke-Taylor di K9AN e K1JT.</li>
+<li><strong>WSPR</strong>: K1JT; Fano di KA9Q; <code>wsprd</code> in
+gran parte di K9AN.</li>
+<li><strong>MSK144</strong>: K9AN e K1JT. <strong>MSKMS</strong>: dal
+decoder di MSHV.</li>
+<li><strong>FSK441, JT6M, JTMS, ISCAT</strong>: K1JT (WSJT); in NBMODES
+i decoder C++ di MSHV, LZ2HV. <strong>FSK315</strong>: ND0B.</li>
+<li><strong>SuperFox</strong>: K1JT e K9AN; codice polare e decoder di
+IV3NWV.</li>
+<li><strong>Echo</strong>: K1JT, ampliato da KA1GT, DL3WDG e K1JT.</li>
+<li><strong>PI4</strong>: Bo Hansen OZ2M; decoder di MSHV.</li>
+<li><strong>Motori NBMODES</strong> (fase tardiva, motore sensibile,
+filtro a priori, reti leggere, secondo decoder FSK441, a priori MS):
+IC8TEM con Claude.</li>
+</ul>
+<p>Per approfondire i protocolli: gli articoli QEX e le guide di K1JT,
+K9AN e G4WJS elencati in <code>docs/PROVENIENZA.md</code>.</p>
+<hr />
+<h1 id="cosa-manca">15. Cosa manca</h1>
+<ul>
+<li><strong>Misure su un PC vecchio vero</strong> (Windows 7, 2 core, 4
+GB) per la catena FT8 completa, per Q65, JT65 e per i modi meteor
+scatter.</li>
+<li>Soglie in aria dei modi meteor scatter: non ci sono misure
+nostre.</li>
+<li>Periodo T/R di JTMS, ISCAT e JT6M: non trovato nel codice
+letto.</li>
+<li>Schemi a blocchi in grafica (qui sono in testo) e la versione
+HTML/PDF come il manuale.</li>
+<li>Traduzione inglese, dopo l’approvazione di questa versione.</li>
+</ul>
+</body>
+</html>

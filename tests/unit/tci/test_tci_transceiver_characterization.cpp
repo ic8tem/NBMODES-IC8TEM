@@ -157,6 +157,25 @@ namespace
         }, 7000);
     }
 
+    // voce 413: chiusura di NBMODES con lo spegnimento chiesto (power_off e subito stop, come Configuration)
+    bool power_off_and_stop ()
+    {
+      auto const completed = std::make_shared<bool> (false);
+      auto * rig = rig_.get ();
+      QTimer::singleShot (0, rig,
+                          [rig, completed]
+                          {
+                            rig->power_off ();
+                            rig->stop ();
+                            *completed = true;
+                          });
+      return server_.wait_for (
+        [this, completed]
+        {
+          return *completed && server_.client_disconnected ();
+        }, 7000);
+    }
+
     int set (State state, unsigned sequence_number)
     {
       auto const update_cursor = observations_.size ();
@@ -1008,6 +1027,49 @@ private slots:
     QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
   }
 
+  // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-6): accensione chiesta ma l'SDR non parte: il testo deve dire
+  // «non si e' potuto accendere», non «non e' acceso» (prima rig_power_ era gia' azzerato)
+  void startup_power_request_failure_says_could_not ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power)};
+    harness.set_startup_handler ([] (TciSimServer& server)
+      {
+        auto greeting = TciSimScript::greeting_messages (TciSimGreeting::Thetis);
+        greeting.removeAll (QStringLiteral ("start"));
+        server.send_text (greeting.join (';') + ';');
+      });
+    harness.set_command_handler ([] (QString const& verb, QStringList const&, int)
+      {
+        return verb == "start";                     // la richiesta arriva, l'SDR resta spento
+      });
+    QVERIFY (harness.listen ());
+    QVERIFY (!harness.start ());
+    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI SDR could not be switched on"),
+              qPrintable (harness.diagnostics ()));
+    QVERIFY (!harness.state ().online ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
+  }
+
+  // IC8TEM-Claude (16/12, voce 413): NBMODES non spegne mai l'SDR TCI (puo' servire altri client): ne' lo stop
+  // (riavvio del CAT, errore), nemmeno con il vecchio bit rig__power_off di JTDX, ne' power_off alla chiusura
+  void stop_never_powers_the_sdr_off ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power_off)};
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY (harness.stop ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "stop"), 0);
+  }
+
+  void power_off_at_close_leaves_the_sdr_on ()
+  {
+    RigHarness harness {legacy_rig_factory (rig__power_off)};
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY (harness.power_off_and_stop ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "stop"), 0);
+  }
+
   void startup_disconnect_before_power_remains_offline ()
   {
     RigHarness harness;
@@ -1501,6 +1563,65 @@ private slots:
     QCOMPARE (writes (), 1);
   }
 
+  // IC8TEM-Claude (17/12, voce 485, IW2DNI con ExpertSDR3): il collegamento resta aperto e il server risponde ai ping,
+  // ma l'audio RX smette di arrivare. Prima NBMODES restava sordo per sempre; ora dopo 10 s richiede «audio_start»,
+  // senza chiudere il collegamento e senza guasti. Il server muto (nemmeno i pong) non si puo' fare con
+  // QWebSocketServer, che risponde ai ping da solo: quel caso lo prova test_nbm_tci_link (TciLiveness).
+  void stopped_rx_audio_is_requested_again_without_reconnecting ()
+  {
+    // rig con «Audio RX via TCI» scelto (tci__audio), come IW2DNI
+    RigHarness harness {[] (Transceiver::logger_type * logger, QString const& address) {
+        return std::unique_ptr<Transceiver> {new TCITransceiver {logger, {}, QStringLiteral ("0"), address, true, tci__audio}};
+      }};
+    QVERIFY (harness.listen ());
+    auto& server = harness.server ();
+    harness.set_command_handler ([&server] (QString const& verb, QStringList const& args, int) {
+        if (verb != QStringLiteral ("audio_start")) return false;
+        server.send_text (QStringLiteral ("audio_start:%1").arg (args.value (0)));
+        return true;
+      });
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto const failure_cursor = harness.failure_count ();
+    auto const generation = server.connection_generation ();
+    auto const requests = [&server, generation] {
+        int n {0};
+        for (auto const& m : server.messages (Direction::ClientToServer, QStringLiteral ("audio_start")))
+          if (m.connection_generation == generation) ++n;
+        return n;
+      };
+    QCOMPARE (requests (), 1);   // quella dell'avvio
+    auto const audio_packet = [&server] {
+        QByteArray bytes;
+        if (!TciStream::prepare_float_frame (&bytes, 2 * 256)) return false;
+        auto * header = TciStream::header (&bytes);
+        header->receiver = 0;
+        header->sampleRate = 48000;
+        header->format = TciStream::Float32Format;
+        header->type = TciStream::RxAudioStream;
+        header->length = 2 * 256;
+        header->channels = 2;
+        return server.send_binary (bytes);
+      };
+    // revisione: 12 s di audio (piu' dei 10 s della soglia) senza nessuna richiesta, cosi' la prova fallisce se
+    // l'audio arrivato non venisse contato
+    QElapsedTimer streaming;
+    streaming.start ();
+    while (streaming.elapsed () < 12000)
+      {
+        QVERIFY (audio_packet ());
+        QTest::qWait (40);
+      }
+    QCOMPARE (requests (), 1);
+    QElapsedTimer quiet;
+    quiet.start ();
+    // poi l'audio si ferma: nessun messaggio dal server, solo i pong automatici ai ping di NBMODES
+    QVERIFY2 (server.wait_for ([&] {return requests () > 1;}, 14000), qPrintable (harness.diagnostics ()));
+    QVERIFY2 (quiet.elapsed () >= 9000, qPrintable (QString::number (quiet.elapsed ())));
+    QCOMPARE (server.connection_generation (), generation);   // il collegamento vivo non si chiude
+    QVERIFY (server.client_connected ());
+    QCOMPARE (harness.failure_count (), failure_cursor);
+  }
+
   void split_and_tx_vfo_settle_before_ptt ()
   {
     RigHarness harness;
@@ -1778,6 +1899,9 @@ private slots:
     QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
     auto const failure_cursor = harness.failure_count ();
     auto const first_generation = harness.server ().connection_generation ();
+    // IC8TEM-Claude (17/12, voce 485, IC8TEM: «Riconnette da solo»): la finestra sa che il collegamento e' giu' (avviso,
+    // niente TX) e quando torna
+    QSignalSpy link {&harness.rig (), &Transceiver::link_state_changed};
 
     QElapsedTimer elapsed;
     elapsed.start ();
@@ -1795,6 +1919,11 @@ private slots:
         return false;
       }, 4000));
     QCOMPARE (harness.failure_count (), failure_cursor);
+    QVERIFY2 (harness.server ().wait_for ([&link] {return link.size () >= 2;}, 4000), qPrintable (harness.diagnostics ()));
+    QCOMPARE (link.size (), 2);
+    QCOMPARE (link.at (0).at (0).toBool (), false);   // giu'
+    QCOMPARE (link.at (0).at (1).toBool (), false);   // chiuso dal server, non per silenzio
+    QCOMPARE (link.at (1).at (0).toBool (), true);    // tornato
 
     auto requested = state_from (harness);
     requested.frequency (14074125);

@@ -208,6 +208,7 @@ void MainWindow::nbmBandScheduleSetup ()
   QMenu * menu = m_nbmFt8Menu ? m_nbmFt8Menu : ui->menuTools;
   menu->addSeparator ();
   m_nbmBandSchedAct = new QAction {tr ("FT8 band schedule"), this};
+  m_nbmBandSchedAct->setObjectName (QStringLiteral ("nbmActBandSched"));
   m_nbmBandSchedAct->setCheckable (true);
   m_nbmBandSchedAct->setChecked (m_nbmBandSched.on);
   m_nbmBandSchedAct->setToolTip (tr ("At the start of each UTC hour moves to the FT8 band chosen for that hour, "
@@ -222,6 +223,7 @@ void MainWindow::nbmBandScheduleSetup ()
     });
   menu->addAction (m_nbmBandSchedAct);
   auto * opts = new QAction {tr ("FT8 band schedule…"), this};
+  opts->setObjectName (QStringLiteral ("nbmActBandSchedTable"));
   connect (opts, &QAction::triggered, this, [this] {
       // bande FT8 della mia regione, nell'ordine della tabella delle bande (dalla più bassa)
       auto const ft8 = m_config.frequencies ()->all_bands (m_config.region (), Modes::FT8);

@@ -1,17 +1,21 @@
 
-subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd)
+subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd,nthr)
+! IC8TEM-Claude (16/12, voce 439, revisione 1.0): nthr = thread del chiamante, quello che ha chiamato tonesdvar
 
   use ft8_mod1, only : itone76,idtone76,msgsd76,idtone76_valid
   real, intent(in) :: s8(0:7,79)
+  integer, intent(in) :: nthr
   real s8d(0:7,58)
-  character msgd*37,msg37*37,msggrid*37,c1*12,c2*12,grid*4
+  character msgd*37,msg37*37,msggrid*37,c1*14,c2*14,grid*4
   integer itone(79),mrs(58),mrs2(58)
   logical(1) lft8sd,lr73,lgrid,lreport,lrreport,lrrr
 
   lr73=.false.; lgrid=.false.; lreport=.false.; lrreport=.false.; lrrr=.false.
-  c1='            '; c2='            '
+! IC8TEM-Claude (16/12, voce 439, revisione 1.3): fino a 14 caratteri come in tonesdvar ('<' + 11 + '>' = 13),
+! altrimenti i modelli costruiti per i call composti lunghi non venivano mai confrontati
+  c1=' '; c2=' '
   ispc1=index(msgd,' '); ispc2=index(msgd((ispc1+1):),' ')+ispc1; ispc3=index(msgd((ispc2+1):),' ')+ispc2
-  if(len(msgd(1:ispc1-1)).le.12 .and. len(msgd(ispc1+1:ispc2-1)).le.12) then
+  if(len(msgd(1:ispc1-1)).le.14 .and. len(msgd(ispc1+1:ispc2-1)).le.14) then
     c1=msgd(1:ispc1-1); c2=msgd(ispc1+1:ispc2-1)
   else
     return
@@ -37,9 +41,9 @@ subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd)
 
   ipk=0; u1=0.0; u2=0.0
   do k=1,76
-    if(.not.idtone76_valid(k)) cycle
+    if(.not.idtone76_valid(k,nthr)) cycle
     psum=0.; ref=ref0
-    do j=1,58; i3=idtone76(k,j); psum=psum + s8d(i3,j); if(i3.eq.mrs(j)) ref=ref - s8d(i3,j) + s8d(mrs2(j),j); enddo
+    do j=1,58; i3=idtone76(k,j,nthr); psum=psum + s8d(i3,j); if(i3.eq.mrs(j)) ref=ref - s8d(i3,j) + s8d(mrs2(j),j); enddo
     p=psum/ref
     if(p.gt.u1) then; u2=u1; u1=p; ipk=k
     else; if(p.gt.u2) u2=p
@@ -56,7 +60,7 @@ subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd)
   if(ipk.ne.0) then
     if(lgrid) then
       if(ipk.eq.76) then
-        msggrid=msgsd76(76)
+        msggrid=msgsd76(76,nthr)
         ispc1=index(msggrid,' '); ispc2=index(msggrid((ispc1+1):),' ')+ispc1; ispc3=index(msggrid((ispc2+1):),' ')+ispc2
         grid=msggrid(ispc2+1:ispc3-1)
         if(grid.eq.'AA00') return
@@ -74,7 +78,7 @@ subroutine ft8mf1var(s8,itone,msgd,msg37,lft8sd)
 !print *,'matched',thresh
 !print *,msgsd76(ipk)
 !      if(trim(msgsd76(ipk)).eq.'CQ DE AA00') return ! triggered by memory corruption?
-      lft8sd=.true.; msg37=msgsd76(ipk); itone(1:79)=itone76(ipk,1:79); return
+      lft8sd=.true.; msg37=msgsd76(ipk,nthr); itone(1:79)=itone76(ipk,1:79,nthr); return
     endif
   endif
 

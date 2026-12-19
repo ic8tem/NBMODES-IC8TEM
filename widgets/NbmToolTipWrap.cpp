@@ -1,5 +1,6 @@
 // IC8TEM-Claude (9/12, voce 88): fumetti su piu' righe in tutto il programma (vedi NbmToolTipWrap.hpp)
 #include "NbmToolTipWrap.hpp"
+#include "NbmMenuTips.hpp"
 
 #include <QAction>
 #include <QApplication>
@@ -10,6 +11,7 @@
 #include <QGuiApplication>
 #include <QHelpEvent>
 #include <QLabel>
+#include <QMenu>
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
@@ -72,12 +74,18 @@ namespace
     : public QObject
   {
   public:
-    using QObject::QObject;
+    ToolTipWrapFilter (bool wrap, QObject * parent) : QObject {parent}, wrap_ {wrap} {}
 
     bool eventFilter (QObject * o, QEvent * e) override
     {
       auto const type = e->type ();
-      if ((type == QEvent::Show || type == QEvent::Resize) && !busy_ && isTipLabel (o))
+      // voce 412: i fumetti di tutti i menu passano da qui
+      if (type == QEvent::ToolTip)
+        {
+          auto * menu = qobject_cast<QMenu *> (o);
+          return menu && nbm::showMenuToolTip (menu, static_cast<QHelpEvent *> (e));
+        }
+      if (wrap_ && (type == QEvent::Show || type == QEvent::Resize) && !busy_ && isTipLabel (o))
         {
           auto * label = static_cast<QLabel *> (o);
           // Resize di un fumetto gia' visibile = Qt riusa il fumetto con un testo nuovo
@@ -95,6 +103,7 @@ namespace
     }
 
   private:
+    bool wrap_ {true};
     bool busy_ {false};
   };
 
@@ -302,14 +311,9 @@ namespace nbm
   void installToolTipWrap (QApplication * app)
   {
     if (!app) return;
-    if (qEnvironmentVariable ("NBM_TIP_WRAP") == QLatin1String {"0"})
-      {
-        LOG_INFO ("Fumetti: a capo automatico spento (NBM_TIP_WRAP=0)");
-      }
-    else
-      {
-        app->installEventFilter (new ToolTipWrapFilter {app});
-      }
+    bool const wrap = qEnvironmentVariable ("NBM_TIP_WRAP") != QLatin1String {"0"};
+    if (!wrap) LOG_INFO ("Fumetti: a capo automatico spento (NBM_TIP_WRAP=0)");
+    app->installEventFilter (new ToolTipWrapFilter {wrap, app});
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_TIP_SHOTS"))
       {
         new TipShots {app};

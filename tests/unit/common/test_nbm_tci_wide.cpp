@@ -38,14 +38,18 @@ private Q_SLOTS:
   void wideOnlyWithTciAudio_data ()
   {
     QTest::addColumn<int> ("rate");
-    QTest::newRow ("48000") << 48000;
-    QTest::newRow ("96000") << 96000;
+    QTest::addColumn<int> ("serverRate");
+    QTest::newRow ("48000") << 48000 << 48000;
+    QTest::newRow ("96000") << 96000 << 96000;
+    // voce 380, punto 3: il server manda a un'altra frequenza: canali rifatti, i blocchi in coda alla vecchia scartati
+    QTest::newRow ("96000, server a 48000") << 96000 << 48000;
   }
 
   void wideOnlyWithTciAudio ()
   {
     QFETCH (int, rate);
-    FakeTciServer server {quint32 (rate), 15500.0};   // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
+    QFETCH (int, serverRate);
+    FakeTciServer server {quint32 (serverRate), 15500.0};   // centro 14,060 MHz + 15,5 kHz = 14,0755 MHz: 1500 Hz nel canale 14,074
     QVERIFY (server.listen ());
     nbm::SdrAudioInput sdr;
     qint64 samples = 0;
@@ -82,6 +86,7 @@ private Q_SLOTS:
     QVERIFY (nbm::tciiq::startIqBeside (true, c["ch2Enabled"].toBool (), true));
     sdr.startSecondOnly ();
     QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 8000);           // oltre 1 s di audio a 12 kHz
+    QVERIFY (sdr.sideRunning ());                                // voce 380, punto 3: canali larghi nel thread loro
     QVERIFY (energy > 0);
     QVERIFY (server.commands.contains ("iq_start:0"));
     QVERIFY (server.commands.contains (QStringLiteral ("iq_samplerate:%1").arg (rate)));
@@ -109,6 +114,64 @@ private Q_SLOTS:
     c.remove ("wideDials");
     sdr.setConfig (c);
     QTRY_VERIFY_WITH_TIMEOUT (server.commands.contains ("iq_stop:0"), 3000);
+    QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
+    QVERIFY (!sdr.sideRunning ());                               // chiuso con l'SDR
+    QVERIFY (server.onlyReceiveCommands ());
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, punto 4): decimazione comune prima dei canali larghi. A 192 kHz con 5 canali entro
+  // +-30 kHz dal DDS si decima una volta (96 kHz, banda utile +-36,8 kHz) e il tono resta pulito; un canale vicino al
+  // limite non la riaccende (2 kHz di margine), uno oltre la spegne; con 3 canali non conviene
+  void wideCommonDecimation ()
+  {
+    FakeTciServer server {192000, 15500.0};      // dds 14,060 MHz: tono a 1500 Hz nel canale 14,074
+    QVERIFY (server.listen ());
+    nbm::SdrAudioInput sdr;
+    QVector<short> audio;
+    QObject::connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int ch, QVector<short> x, qint64) {
+        if (ch == 0) audio += x;
+      });
+    QVariantMap c;
+    c["enabled"] = false;
+    c["backend"] = "tci";
+    c["device"] = "";
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 192000;
+    c["centerHz"] = 14060000.0;
+    c["wideDials"] = QVariantList {14074000.0, 14040000.0, 14050000.0, 14060000.0, 14080000.0};
+    c["tciTickMs"] = 100;
+    sdr.setConfig (c);
+    QVERIFY (nbm::tciiq::startIqBeside (true, false, true));
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 36000, 10000);
+    QCOMPARE (sdr.wideDecimation (), 1);
+    QVector<short> const tail = audio.mid (audio.size () - 24000);
+    double const p1500 = dbAt (tail, 1500), p1000 = dbAt (tail, 1000), p4000 = dbAt (tail, 4000);
+    QVERIFY2 (p1500 > p1000 + 40 && p1500 > p4000 + 40, qPrintable (QString {"%1 %2 %3"}.arg (p1500).arg (p1000).arg (p4000)));
+    // bordo del canale 1000 Hz dentro la banda utile, ma senza i 2 kHz di margine: canali rifatti a piena frequenza
+    c["wideDials"] = QVariantList {14074000.0, 14040000.0, 14050000.0, 14060000.0, 14060000.0 + 36766.0 - 1000.0 - 4950.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (sdr.wideDecimation (), 0, 3000);
+    // oltre la banda utile: spenta
+    c["wideDials"] = QVariantList {14074000.0, 14040000.0, 14050000.0, 14060000.0, 14100000.0};
+    sdr.setConfig (c);
+    QTest::qWait (300);
+    QCOMPARE (sdr.wideDecimation (), 0);
+    // 3 canali: la decimazione comune costerebbe piu' di quanto fa risparmiare
+    c["wideDials"] = QVariantList {14074000.0, 14050000.0, 14060000.0};
+    sdr.setConfig (c);
+    QTest::qWait (300);
+    QCOMPARE (sdr.wideDecimation (), 0);
+    // di nuovo i 5 canali di prima: riaccesa e l'audio continua
+    c["wideDials"] = QVariantList {14074000.0, 14040000.0, 14050000.0, 14060000.0, 14080000.0};
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (sdr.wideDecimation (), 1, 3000);
+    audio.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 24000, 8000);
+    QVERIFY2 (dbAt (audio.mid (6000), 1500) > dbAt (audio.mid (6000), 1000) + 40, "tono pulito dopo la riaccensione");
+    c.remove ("wideDials");
+    sdr.setConfig (c);
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
     QVERIFY (server.onlyReceiveCommands ());
   }

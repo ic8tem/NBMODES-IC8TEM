@@ -290,6 +290,10 @@ void LogQSO::initLogQSO(QsoLogData const& data)
   ui->start_date_time->setDateTime (data.dateTimeOn);
   ui->end_date_time->setDateTime (data.dateTimeOff);
   ui->band->setText (m_config->bands ()->find (data.dialFreq));
+  // IC8TEM-Claude (16/12, voce 443, IC8TEM: «Tutte e tre», idea dal WSJT-X QO-100 di PA1HD): la frequenza di TX
+  // (il FREQ del log: dial + audio TX, la salita per i satelliti) si vede accanto a quella RX. Sola lettura: si
+  // cambia solo dalla radio, il log ADIF non cambia
+  ui->freqTx->setText (data.dialFreq ? QString::number (data.dialFreq / 1.e6, 'f', 6) : QString {});
   ui->loggedOperator->setText(data.operatorCall);
   ui->exchSent->setText (data.xSent);
   ui->exchRcvd->setText (data.xRcvd);

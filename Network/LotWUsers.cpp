@@ -21,8 +21,10 @@
 #include <QNetworkReply>
 #include <QDebug>
 #include <QFutureWatcher>
+#include <QStandardPaths>
 #include <QtConcurrent/QtConcurrentRun>
 #include "qt_helpers.hpp"
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 #include "Logger.hpp"
 #include "FileDownload.hpp"
 #include "pimpl_impl.hpp"
@@ -182,7 +184,13 @@ public:
   {
     auto csv_file_name = csv_file_.fileName ();
     auto exists = QFileInfo::exists (csv_file_name);
-    auto const downloading = fetch && (!exists || forced_fetch);
+    // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode l'elenco LoTW
+    // non si scarica mai (avvio, aggiornamento quotidiano, pulsante): si legge il file che c'e', se c'e'
+    auto const wanted = fetch && (!exists || forced_fetch);
+    auto const downloading = nbm::testnet::lotwFetch (wanted, QStandardPaths::isTestModeEnabled ());
+    if (wanted && !downloading)
+      LOG_INFO ("LotW: --test-mode, elenco degli utenti LoTW non scaricato (prove senza internet)"
+                << (exists ? ", si usa il file che c'e'" : ", nessun file"));
     auto const preserve_cache_load = downloading && exists && loading_ && active_file_ == csv_file_name
       && active_generation_ == load_generation_;
     if (!preserve_cache_load) ++load_generation_;
@@ -232,6 +240,13 @@ public:
         if (exists)
           {
             request_load (csv_file_name);
+          }
+        else if (wanted)
+          {
+            // voce 492 terzo punto: niente file e niente scaricamento in prova; il pulsante «Scarica» si riabilita
+            // (dopo il ritorno: chi lo ha premuto lo disabilita subito dopo questa chiamata)
+            QPointer<LotWUsers> owner {self_};
+            QMetaObject::invokeMethod (this, [owner] {if (owner) Q_EMIT owner->load_finished ();}, Qt::QueuedConnection);
           }
       }
   }

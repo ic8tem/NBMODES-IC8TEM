@@ -38,11 +38,14 @@
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "qt_helpers.hpp"
+#include "NbmCtyPrefix.hpp"
 #include "Transceiver/TransceiverFactory.hpp"
 #include "models/IARURegions.hpp"
 #include "Audio/AudioDevice.hpp"
 #include "NbmMshvImport.hpp"
 #include "NbmMshvFullImport.hpp"
+#include "NbmImportSpectrumStart.hpp"
 
 #ifdef Q_OS_WIN
 #ifndef NOMINMAX
@@ -331,6 +334,7 @@ namespace
     QString detail;          // elenco completo, nel fumetto della riga
     bool importable {true};
     bool safe {false};
+    int keys {1};            // IC8TEM-Claude (17/12, voce 465): chiavi del file di origine portate dalla riga (registro)
     bool same () const {return importable && oldText == newText;}
   };
 
@@ -338,18 +342,26 @@ namespace
   {
     QString program, label, file, copy, error;
     QList<Item> items;
+    int sourceKeys {0};      // IC8TEM-Claude (17/12, voce 465): chiavi del file di JTDX, per la riga del registro
   };
 
   QString warn (QString const& t) {return QString {"⚠ "} + t;}
 
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG; sessione generale: «se il file porta StartFreq sopra 0, importalo pure, ma
+  // scrivi nel riepilogo dell'import che lo spettro e la decodifica partono da quella frequenza»): la riga che porta
+  // WideGraph/StartFreq sopra 0 lo dice, e il registro verboso pure (non se NBMODES parte gia' da li')
+  void spectrumStartNote (Item & it, QSettings * settings)
+  {
+    int const hz = nbm::importSpectrum::startHz (it.pending);
+    if (!hz || settings->value (nbm::importSpectrum::key (), 0).toInt () == hz) return;
+    it.note = warn (nbm::SettingsImportDialog::tr ("the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window").arg (hz))
+      + QStringLiteral (" · ") + it.note;
+    LOG_INFO ("Importazione: " << it.label << " porta l'inizio dello spettro a " << hz << " Hz (anche la decodifica parte da li')");
+  }
+
   QRegularExpression const& callRe ()
   {
     static QRegularExpression const re {"^[A-Z0-9]{1,3}[0-9][A-Z0-9]{0,4}(/[A-Z0-9]{1,4})?$", QRegularExpression::CaseInsensitiveOption};
-    return re;
-  }
-  QRegularExpression const& gridRe ()
-  {
-    static QRegularExpression const re {"^[A-R]{2}[0-9]{2}([A-X]{2})?$", QRegularExpression::CaseInsensitiveOption};
     return re;
   }
 
@@ -403,7 +415,7 @@ namespace
       it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = text ("MyGrid").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
-      it.safe = gridRe ().match (it.newText).hasMatch ();
+      it.safe = nbm::importGridOk (it.newText);
       if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
@@ -685,8 +697,8 @@ namespace
     if (jtdx)
       {
         bool const dark = nbm::isDarkTheme (settings->value ("NBM/Theme").toString ());
-        int colours = 0, choices = 0;
-        auto const pack = nbm::jtdxNotify::payload (vals, dark, &colours, &choices);
+        int colours = 0, choices = 0, others = 0;
+        auto const pack = nbm::jtdxNotify::payload (vals, dark, &colours, &choices, &others);
         if (!pack.isEmpty ())
           {
             Item it;
@@ -694,6 +706,10 @@ namespace
             it.oldText = nbm::SettingsImportDialog::tr ("NBMODES ones");
             it.newText = nbm::SettingsImportDialog::tr ("%1 colours, %2 choices (%3 set)")
               .arg (colours).arg (choices).arg (dark ? nbm::SettingsImportDialog::tr ("dark") : nbm::SettingsImportDialog::tr ("light"));
+            // IC8TEM-Claude (17/12, voce 465): anche la serie dell'altro tema, che NBMODES tiene per il cambio di tema
+            if (others > 0)
+              it.newText += " + " + nbm::SettingsImportDialog::tr ("%1 colours of the other theme").arg (others);
+            it.keys = colours + others + choices;
             it.safe = true;
             it.prefillKey = "jtdx_notify";
             it.prefillValue = pack;
@@ -711,17 +727,41 @@ namespace
         for (auto const& k : nbm::jtdxFull::sourceKeys ()) wanted.insert (k);
         if (nbm::importPending::filterRaw (L.copy, wanted, fullPath, &allKeys, &err))
           {
+            L.sourceKeys = allKeys.size ();
             QVariantMap fullVals, current;
             {
               QSettings s {fullPath, QSettings::IniFormat};
               for (auto const& k : s.allKeys ()) fullVals[k] = s.value (k);
             }
             current["Common/NDepth"] = settings->value ("Common/NDepth", 3);
-            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current);
+            current["NBM/Wanted"] = settings->value ("NBM/Wanted");   // voce 465: le liste Wanted si aggiungono
+            // revisione 465: Filtri e Avvisi si accendono solo se non riaccendono altro di gia' impostato
+            for (auto const& k : nbm::jtdxFull::otherFilterKeys () + nbm::jtdxFull::otherAlertKeys ()
+                                 + QStringList {"NBM/Filter/On", "Configuration/alert_Enabled"})
+              if (settings->contains (k)) current[k] = settings->value (k);
+            // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM): l'elenco ignorati di adesso (niente doppioni) e il
+            // cty.dat che usa il programma (quello aggiornato nella cartella dei dati, se c'e'), per i paesi di JTDX
+            {
+              QFile ig {config.writeable_data_dir ().absoluteFilePath ("ignore.list")};
+              QStringList calls;
+              if (ig.open (QIODevice::ReadOnly | QIODevice::Text))
+                for (auto const& e : QString::fromUtf8 (ig.readAll ()).split (QRegularExpression {"[,;\\s]+"}, Qt::SkipEmptyParts))
+                  calls << e.toUpper ();
+              current[nbm::importPending::ignoreListKey ()] = calls;
+              current["Common/HideIgnored"] = settings->value ("Common/HideIgnored", false);
+            }
+            nbm::cty::Table ctyTable;
+            {
+              QFile ctyFile {writable_override_or_installed_file_path (config.writeable_data_dir (), config.data_dir (), "cty.dat")};
+              if (ctyFile.open (QIODevice::ReadOnly | QIODevice::Text)) ctyTable = nbm::cty::parse (QString::fromLatin1 (ctyFile.readAll ()));
+              LOG_INFO ("Importazione JTDX: cty.dat " << (ctyTable.isEmpty () ? "non letto" : "letto") << ", "
+                        << ctyTable.entities.size () << " paesi (per i paesi Wanted e il filtro paesi)");
+            }
+            auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current, &ctyTable);
             QString const groupName[] {
               nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
               nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
-              nbm::SettingsImportDialog::tr ("Filters by continent"), nbm::SettingsImportDialog::tr ("Log and network"),
+              nbm::SettingsImportDialog::tr ("Message filters"), nbm::SettingsImportDialog::tr ("Log and network"),
               nbm::SettingsImportDialog::tr ("Radio: DTR/RTS, audio source, power, calibration")};
             for (int g = 0; g < nbm::jtdxFull::GroupCount; ++g)
               {
@@ -736,13 +776,20 @@ namespace
                     for (auto i = c.nbm.constBegin (); i != c.nbm.constEnd (); ++i)
                       {
                         auto const now = settings->value (i.key ());
-                        if (!now.isValid () || now.toString () != i.value ().toString ()) changed = true;
+                        // voce 465: un elenco come testo e' sempre vuoto: le liste si confrontano come liste (solo
+                        // loro: un bool o un int in memoria contro il testo dell'ini sembrerebbero diversi)
+                        bool const list = now.userType () == QMetaType::QStringList
+                          || i.value ().userType () == QMetaType::QStringList;
+                        if (!now.isValid () || (list ? now.toStringList () != i.value ().toStringList ()
+                                                     : now.toString () != i.value ().toString ()))
+                          changed = true;
                         it.pending[i.key ()] = i.value ();
                       }
                     if (changed) ++different;
                     lines << QString {"%1%2 = %3"}.arg (changed ? QString {"• "} : QString {"   "}, c.jtdxKey, c.jtdxText);
                   }
                 if (!total) continue;
+                it.keys = total;
                 it.label = "JTDX: " + groupName[g];
                 it.newText = nbm::SettingsImportDialog::tr ("%n setting(s)", nullptr, total);
                 it.oldText = different ? nbm::SettingsImportDialog::tr ("%n different", nullptr, different) : it.newText;
@@ -751,6 +798,7 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }
             if (!res.skipped.isEmpty ())
@@ -842,7 +890,7 @@ namespace
       it.label = nbm::SettingsImportDialog::tr ("Locator");
       it.newText = value ("macr_my_loc").toUpper ();
       it.oldText = oldv ("MyGrid").toString ();
-      it.safe = gridRe ().match (it.newText).hasMatch ();
+      it.safe = nbm::importGridOk (it.newText);
       if (!it.safe) it.note = warn (nbm::SettingsImportDialog::tr ("not a valid locator"));
       it.prefillKey = "grid";
       it.prefillValue = it.newText;
@@ -1093,6 +1141,7 @@ namespace
           it.note = g == nbm::mshvFull::Uncertain
             ? warn (nbm::SettingsImportDialog::tr ("meaning not verified: tick it only if you are sure"))
             : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+          spectrumStartNote (it, settings);   // voce 483
           L.items << it;
         }
       auto const offsets = [&] {nbm::MshvSettings ms; ms.values = values; return ms.transverterOffsets ();} ();
@@ -1367,9 +1416,12 @@ namespace nbm
     QStringList proposed, savedNow, skipped, atRestart, pendingFailed;
     QVariantMap pendingAll;
     QString catPortType, catLine;
+    int importedKeys = 0, pendingKeys = 0;   // voce 465: per la riga di riepilogo nel registro
     for (int i : chosen)
       {
         auto const& it = current.items[i];
+        importedKeys += it.keys;
+        if (!it.pending.isEmpty ()) pendingKeys += it.keys;
         auto const line = QString {"%1 %2 -> %3"}.arg (it.label, it.oldText.isEmpty () ? QString {"-"} : it.oldText, it.newText);
         if (!it.prefillKey.isEmpty ())
           {
@@ -1430,6 +1482,17 @@ namespace nbm
               << "; salvate subito: " << (savedNow.isEmpty () ? QString {"-"} : savedNow.join ("; "))
               << "; non importate: " << (skipped.isEmpty () ? QString {"-"} : skipped.join ("; "))
               << "; non scelte: " << (notChosen.isEmpty () ? QString {"-"} : notChosen.join (", ")));
+    // IC8TEM-Claude (17/12, voce 465, IC8TEM: «studia i colori di jtdx, le impostazioni, così migliori l'import»):
+    // una riga sola coi numeri, senza valori (mai password o chiavi nel registro: qui ci sono solo conteggi)
+    if (current.sourceKeys > 0)
+      {
+        if (!pendingFailed.isEmpty ()) importedKeys -= pendingKeys;
+        if (!skipped.isEmpty ()) importedKeys -= skipped.size ();   // porta CAT: una chiave
+        importedKeys = qBound (0, importedKeys, current.sourceKeys);
+        LOG_INFO ("Importazione " << current.program << ": " << current.sourceKeys << " chiavi nel file, "
+                  << importedKeys << " importate, " << current.sourceKeys - importedKeys
+                  << " ignorate (senza equivalente, mai importate come password e finestre, fuori intervallo o non scelte)");
+      }
     if (!prefill.isEmpty ())
       {
         auto merged = pending;

@@ -105,6 +105,9 @@ namespace DecodedMessageReaction
     bool nominalQsyAllowed {false};
     bool enableVhfFeatures {false};
     bool holdTxFrequency {false};
+    // IC8TEM-Claude (17/12, voce 482, IK0NHT): «Permetti la TX sulla stessa frequenza del DX» (NBM/AllowTxOnDxFreq,
+    // accesa di serie in MainWindow). Qui falso, cosi' il piano puro resta quello di WSJT-X se nessuno lo accende.
+    bool allowTxOnDxFrequency {false};
     bool rxFrequencyEnabled {true};
     bool tx1Enabled {true};
 
@@ -217,6 +220,9 @@ namespace DecodedMessageReaction
     ReactionDisposition disposition {ReactionDisposition::NoReaction};
     QString reason;
     QVector<QsoReactionEffect> effects;
+    // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X «il DX risponde a un altro sulla mia frequenza TX, fermo la
+    // TX» sarebbe scattata ma la scelta dell'operatore la salta: MainWindow lo scrive nel registro verboso
+    bool txOnDxFrequencyKept {false};
   };
 
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73);

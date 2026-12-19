@@ -110,6 +110,7 @@ void MainWindow::nbmHoundAutoSetup ()
   m_nbmHoundAutoTimer->start ();
 
   nbmSuperFoxSetup ();   // voce 117: la casella SuperFox va subito sotto l'Hound automatico
+  nbmDxpedSetup ();      // IC8TEM-Claude (16/12, voce 402): sottomenu Fox/Hound, sopra l'Hound automatico
 
   if (houndDemoAllowed ())
     QTimer::singleShot (4000, this, [this] {nbmHoundAutoDemo ();});
@@ -259,7 +260,7 @@ void MainWindow::nbmHoundAutoShowQueue (qint64 period)
     }
   // stesso testo (e stessa traduzione) della nota di «Code e liste» in mainwindow_nbmlayout.cpp
   placeQueueLabel (this, m_nbmHoundAutoLabel, statusBar (),
-                   tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (Accessories › FT8/FT4) · Hound queue when you are Fox"));
+                   tr ("Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox"));
   auto text = tr ("Fox %1: %2 calling").arg (q.foxCall).arg (q.callers);
   if (q.myPosition > 0) text += tr (", me ~#%1").arg (q.myPosition);
   else text += tr (", me ~#%1 if I call now").arg (q.callers + 1);

@@ -3,6 +3,7 @@
 #define WIDEGRAPH_H_
 
 #include <QDialog>
+#include <QElapsedTimer>
 #include <QScopedPointer>
 #include <QDir>
 #include <QHash>
@@ -19,7 +20,9 @@ namespace Ui {
 
 class QSettings;
 class QSlider;
-class QHBoxLayout;
+class QCheckBox;
+class QLabel;
+namespace nbm {class FlowLayout;}
 class Configuration;
 
 class WideGraph : public QDialog
@@ -95,6 +98,8 @@ public slots:
 protected:
   void keyPressEvent (QKeyEvent *e) override;
   void closeEvent (QCloseEvent *) override;
+  void resizeEvent (QResizeEvent *) override;
+  void showEvent (QShowEvent *) override;
 
 private slots:
   void on_waterfallAvgSpinBox_valueChanged(int arg1);
@@ -118,8 +123,13 @@ private slots:
   void on_sbPercent2dPlot_valueChanged(int n);
 
 private:
-  QHBoxLayout * m_nbmPaletteHost {nullptr};
+  nbm::FlowLayout * m_nbmPaletteHost {nullptr};
   QSlider * m_nbmSpeed {nullptr};
+  // IC8TEM-Claude (16/12, voce 426, IK3JLT: «non si riesce a stringerlo»): testata che va a capo e `Scale' come in JTDX
+  void nbmFitHeader (int width);
+  QCheckBox * m_nbmScale {nullptr};
+  bool m_bScale {false};
+  bool m_nbmControlsReady {false};
   QWidget * m_nbmHost {nullptr};
   QWidget * m_nbmHint {nullptr};
   QWidget * m_nbmSub {nullptr};
@@ -128,6 +138,11 @@ private:
   QWidget * m_nbmMainBtn {nullptr};
   QByteArray m_nbmFreeGeometry;
   bool m_nbmWasVisible {false};
+  // IC8TEM-Claude (17/12, voce 483, IU8MHG): alla prima apertura Bins/Pixel per circa 0-3000 Hz
+  bool m_nbmAutoBpp {false};
+  bool m_nbmAutoSetting {false};       // la casella la cambia la scelta automatica, non l'operatore
+  QElapsedTimer m_nbmAutoSince;        // dalla prima scelta automatica (5 s per i ridimensionamenti delle viste)
+  void nbmAutoBinsPerPixel ();
   void readPalette ();
   void replot();
   void drawJttyAverage ();

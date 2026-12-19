@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>NBMODES-IC8TEM – voce 427, macro Tx1-Tx7 come MSHV (bozzetto)</title>
+<style>
+:root{--back:#F0F0F0;--panel:#FFFFFF;--head:#E6E8F0;--border:#C9CFDB;--fore:#000;--muted:#6D6D6D;--accent:#1F6FD1;--green:#139650;--red:#C62828;--warnbg:#FFF5DC;--new:#FFF0B3}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe3ea;font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;color:var(--fore);width:1440px;padding:16px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--muted);margin-bottom:12px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+.win{width:960px;background:var(--back);border:1px solid #8a93a6;box-shadow:0 2px 8px #0003}
+.title{background:#fff;padding:6px 10px;border-bottom:1px solid var(--border)}
+.tabs{display:flex;gap:2px;padding:6px 8px 0}
+.tab{border:1px solid var(--border);border-bottom:none;padding:4px 10px;background:#e8e8e8;border-radius:3px 3px 0 0;color:#333}
+.tab.on{background:var(--back);font-weight:600;position:relative;top:1px}
+.page{border-top:1px solid var(--border);padding:10px}
+fieldset{border:1px solid var(--border);border-radius:3px;margin:0 0 8px;padding:6px 10px;background:var(--back)}
+legend{padding:0 4px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.f{border:1px solid #aab;background:#fff;padding:2px 6px;font-family:Consolas,'Courier New',monospace;min-width:60px;display:inline-block}
+.combo:after{content:" ▾";color:#555}
+.new{background:var(--new);border-radius:3px;padding:0 3px}
+.leg{font-size:12px;line-height:1.5;text-align:center}
+.leg b{font-family:Consolas,monospace}
+.cols{display:flex;gap:8px}
+.col{flex:1}
+table{border-collapse:collapse;width:100%}
+td{padding:2px 3px;vertical-align:middle}
+td.n{width:28px;color:#333}
+td.m .f{width:100%}
+td.p{font-family:Consolas,monospace;font-size:12px;white-space:nowrap}
+.ok{color:var(--green);font-weight:700}
+.ko{color:var(--red);font-weight:700}
+tr.bad td.m .f{border:2px solid var(--red)}
+.warn{background:var(--warnbg);border:1px solid #e0b84d;border-radius:3px;padding:4px 6px;margin-top:4px;font-size:12px}
+.btn{display:inline-block;border:1px solid #889;border-radius:3px;background:linear-gradient(#fff,#e4e4e4);padding:3px 12px;text-align:center}
+.btn.w{display:block;margin-top:5px}
+.foot{display:flex;justify-content:flex-end;gap:8px;padding:8px 10px;border-top:1px solid var(--border)}
+.notes{width:430px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 14px;line-height:1.45}
+.notes h2{font-size:15px;margin:0 0 6px}
+.notes ol{padding-left:18px;margin:0}.notes li{margin-bottom:8px}
+.notes code{background:#eef;padding:0 3px;border-radius:2px}
+.tag{display:inline-block;background:var(--accent);color:#fff;border-radius:9px;width:18px;height:18px;text-align:center;font-size:11px;line-height:18px;font-weight:700;margin-right:4px}
+.free{font-family:Consolas,monospace;font-size:12px;color:#444}
+</style></head><body>
+<h1>Voce 427 – macro dei messaggi Tx1-Tx7 come MSHV</h1>
+<div class="sub"><b>APPROVATO ALLA LETTERA da IC8TEM il 15/12.</b> Bozzetto per IC8TEM, 15/12. Impostazioni › scheda «Macro». Esempio: io IC8TEM JN70CN, lui K1ABC, rapporto 26 (MS) e −10 (FT8), QRG 370. In giallo le cose nuove.</div>
+<div class="wrap">
+<div class="win">
+ <div class="title">Impostazioni</div>
+ <div class="tabs"><span class="tab">Generale</span><span class="tab">Radio</span><span class="tab">Audio</span><span class="tab on">Macro</span><span class="tab">Segnalazioni</span><span class="tab">Frequenze</span><span class="tab">Colori</span><span class="tab">Avanzate</span><span class="tab">Avvisi</span><span class="tab">Filtri</span></div>
+ <div class="page">
+  <div class="row" style="align-items:stretch">
+   <fieldset style="flex:1"><legend><span class="tag">1</span>Unità di distanza</legend>
+    <div class="row"><label>◉ Chilometri</label><label>○ Miglia</label><span class="muted" style="color:var(--muted)">(la stessa casella di Generale)</span></div></fieldset>
+   <fieldset style="flex:1"><legend><span class="tag">1</span>Macro per regione</legend>
+    <div class="row"><label>◉ Regione 1</label><label>○ Regione 2</label><label>○ Regione 3</label></div></fieldset>
+  </div>
+  <fieldset><legend>Opzione per JTMS, FSK441, ISCAT, JT6M</legend>
+   <div class="row" style="justify-content:center"><label>◉ Rapporto</label><label>○ Locatore</label><label>○ RSQ e numero progressivo</label>
+   <span>RSQ TX <span class="f">599</span></span><span>Numero <span class="f">001</span></span></div></fieldset>
+  <fieldset class="new"><legend><span class="tag">2</span>Opzione per MSK144, FT8, FT4, Q65, JT65</legend>
+   <div class="row" style="justify-content:center">Tipo di attività <span class="f combo" style="min-width:190px">Standard</span>
+   <span>Scambio Field Day <span class="f">1D NB</span></span><span>Scambio Roundup <span class="f">DX</span></span></div>
+   <div class="leg" style="color:var(--muted)">la stessa scelta di Avanzate › Attività speciale (un'impostazione sola, due posti). Fox e Hound restano al programma.</div></fieldset>
+  <fieldset><legend>Segnaposto</legend>
+   <div class="leg">Mio nominativo = <b>%M</b> &nbsp; Suo nominativo = <b>%T</b> &nbsp; Rapporto (RST o RSQ) = <b>%R</b> &nbsp; Locatore 4 caratteri = <b>%G4</b><br>
+   Locatore 6 caratteri = <b>%G6</b> &nbsp; Frequenza di ascolto (QRG) = <b>%QRG</b> &nbsp; Numero progressivo = <b>%N</b><br>
+   Mio suffisso = <b>%O</b> &nbsp; Suo suffisso = <b>%H</b> &nbsp; Cifra + mio suffisso = <b>%SO</b> &nbsp; Cifra + suo suffisso = <b>%SH</b></div></fieldset>
+  <div class="btn" style="display:block;margin-bottom:8px">Genera i messaggi</div>
+  <div class="cols">
+   <fieldset class="col"><legend>Macro per JTMS, FSK441, ISCAT, JT6M</legend>
+    <table>
+     <tr><td class="n">Tx1</td><td class="m"><span class="f">%T %M</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM</td></tr>
+     <tr><td class="n">Tx2</td><td class="m"><span class="f">%T %M %R %R</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM 26 26</td></tr>
+     <tr><td class="n">Tx3</td><td class="m"><span class="f">%T %M R%R R%R</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM R26 R26</td></tr>
+     <tr><td class="n">Tx4</td><td class="m"><span class="f">RRRR RRRR %M</span></td><td class="p"><span class="ok">✓</span> RRRR RRRR IC8TEM</td></tr>
+     <tr><td class="n">Tx5</td><td class="m"><span class="f">73 %M</span></td><td class="p"><span class="ok">✓</span> 73 IC8TEM</td></tr>
+     <tr><td class="n">Tx6</td><td class="m"><span class="f">CQ %M</span></td><td class="p"><span class="ok">✓</span> CQ IC8TEM</td></tr>
+     <tr><td class="n">Tx7</td><td class="m"><span class="f">CQ %QRG %M</span></td><td class="p"><span class="ok">✓</span> CQ 370 IC8TEM</td></tr>
+    </table>
+    <div class="btn w">Macro di serie</div>
+   </fieldset>
+   <fieldset class="col new"><legend><span class="tag">2</span>Macro per MSK144, FT8, FT4, Q65, JT65</legend>
+    <table>
+     <tr><td class="n">Tx1</td><td class="m"><span class="f">%T %M %G4</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM JN70</td></tr>
+     <tr><td class="n">Tx2</td><td class="m"><span class="f">%T %M %R</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM -10</td></tr>
+     <tr><td class="n">Tx3</td><td class="m"><span class="f">%T %M R%R</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM R-10</td></tr>
+     <tr><td class="n">Tx4</td><td class="m"><span class="f">%T %M RR73</span></td><td class="p"><span class="ok">✓</span> K1ABC IC8TEM RR73</td></tr>
+     <tr class="bad"><td class="n">Tx5</td><td class="m"><span class="f">%T %M 73 GL</span></td><td class="p"><span class="ko">⚠</span> K1ABC IC8TEM 73 GL</td></tr>
+     <tr><td class="n">Tx6</td><td class="m"><span class="f">CQ %M %G4</span></td><td class="p"><span class="ok">✓</span> CQ IC8TEM JN70</td></tr>
+     <tr><td class="n">Tx7</td><td class="m"><span class="f">CQ %QRG %M %G4</span></td><td class="p"><span class="ok">✓</span> CQ 370 IC8TEM JN70</td></tr>
+    </table>
+    <div class="warn"><span class="tag">3</span><b>Tx5 fuori formato in FT8:</b> diventa testo libero di 13 caratteri («K1ABC IC8TEM») e Auto Seq non lo riconosce come 73. Si può salvare, ma la riga Tx5 resta bordata di rosso e prima di trasmetterla compare l'avviso.</div>
+    <div class="btn w">Macro di serie</div>
+   </fieldset>
+  </div>
+  <fieldset><legend>Frasi libere (come oggi, menu delle righe Tx)</legend>
+   <div class="free">TNX 73 GL &nbsp;·&nbsp; QRZ? &nbsp;·&nbsp; PSE QSY ... &nbsp;(elenco attuale, non cambia)</div></fieldset>
+ </div>
+ <div class="foot"><span class="btn">OK</span><span class="btn">Annulla</span></div>
+</div>
+<div class="notes">
+ <h2>Come funziona</h2>
+ <ol>
+  <li><span class="tag">1</span><b>Dove.</b> Nella scheda «Macro» che c'è già (oggi ha solo le frasi libere). Le macro MS di Strumenti › Macro MS (voce 148) si spostano qui; il vecchio comando del menu apre questa scheda. Regione e km/miglia sono le stesse impostazioni di Generale, non doppioni.</li>
+  <li><span class="tag">2</span><b>Novità.</b> La serie di destra oggi vale solo per MSKMS: la si estende a MSK144, FT8, FT4, Q65 e JT65. <b>Le macro di serie danno esattamente i messaggi di oggi</b>, anche nelle attività (Field Day, Roundup, NA/EU VHF, WW Digi): lo provano i test unitari, messaggio per messaggio, contro il codice attuale. Tx7 serve quando è acceso «CQ su altra frequenza»: prende il posto di Tx6.</li>
+  <li><span class="tag">3</span><b>Fuori formato.</b> Accanto a ogni macro l'anteprima col modo attuale: ✓ se si codifica come messaggio standard, ⚠ se diventa testo libero, è troppo lunga o non è del tipo che la riga deve avere (Tx2 un rapporto, Tx3 R+rapporto, Tx4 RRR/RR73, Tx5 73). In finestra principale la riga resta bordata di rosso e, prima di trasmetterla, un avviso chiede conferma.</li>
+  <li><span class="tag">4</span><b>Auto Seq e Multi Answer.</b> Riconoscono le risposte dal <i>tipo</i> del messaggio ricevuto (rapporto, R+rapporto, RRR/RR73, 73), non dal testo delle mie macro: non cambiano. Per restare in passo, ogni riga Tx mantiene il suo ruolo (il controllo del punto 3); Multi Answer (<code>NbmMaLogic.hpp</code>) compone i suoi RR73 e rapporti come oggi. Una macro con ⚠ non blocca niente, ma Auto Seq non avanza su quella riga: lo dice l'avviso.</li>
+  <li><b>Restano al programma</b>, come in MSHV: i <code>&lt; &gt;</code> dei nominativi composti o non standard (anche due non standard, voce 261), i messaggi brevi MSK144, i codici EME (OOO, RO), RR73↔RRR secondo le impostazioni, Fox e Hound.</li>
+ </ol>
+ <h2 style="margin-top:10px">Da MSHV (GPL v3)</h2>
+ <div>Espansione: <code>HvTxW::DecodeMacros</code>, hvtxw.cpp 3906-4131. Macro di serie per regione e attività: hvmakros.cpp 492-600. Già portate in NBMODES con la voce 148 (<code>NbmFsk441Seq</code>).</div>
+ <h2 style="margin-top:10px">Decisione</h2>
+ <div><b>Approvato alla lettera il 15/12.</b> Codice dal 16/12, dopo «procedi».</div>
+</div>
+</div>
+</body></html>

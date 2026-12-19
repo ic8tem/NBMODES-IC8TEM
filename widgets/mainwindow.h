@@ -21,6 +21,7 @@
 #include <QRegExp>
 #include <QRegularExpression>
 #include <QList>
+#include <QSharedPointer>
 #include <QAudioDeviceInfo>
 #include <QStringList>
 #include <QScopedPointer>
@@ -31,6 +32,7 @@
 #include <QPointer>
 #include <QSpinBox>
 class QDialog;
+class QVBoxLayout;
 class QNetworkReply;
 class QTableWidget;
 class QListWidget;
@@ -62,6 +64,7 @@ namespace DecoderIpc {class Session;}
 namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class MshvCompanion; class HuntDialog; class Updater; class LiveTropoData;}
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
+#include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
 
 #include "DecodedGridHistory.hpp"
 #include "MultiGeometryWidget.hpp"
@@ -79,11 +82,18 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "ReferenceSpectrum.hpp"
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
+#include "widgets/NbmMemGuard.hpp"     // IC8TEM-Claude (18/12, voce 497): memoria della x86
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
+#include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
+#include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
+#include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
+#include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
+#include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
+#include "widgets/NbmPileup.hpp"   // IC8TEM-Claude (18/12, voce 499): misura del pile-up
 #include "OperatingFrequency.hpp"
 #include "OperatingBand.hpp"
 #include "ModeEntry.hpp"
@@ -125,6 +135,10 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmBandSchedule.hpp"
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
+#include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
+#include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
+#include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
 #include "DecodeOperatingContext.hpp"
 #include "DecodeOutputPlan.hpp"
 #include "BestSPController.hpp"
@@ -155,15 +169,17 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
+namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
-namespace nbm {class NtpCheck;}   // IC8TEM-Claude (9/12, voce 2)
+namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
+namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace Ui {
 class MainWindow;
 }
@@ -179,6 +195,7 @@ class QButtonGroup;
 class QProcessEnvironment;
 class QPaintEvent;
 class QSharedMemory;
+class QLockFile;   // IC8TEM-Claude (18/12, voce 495): porte UDP
 class JttyReceiveLine;
 class QSplashScreen;
 class QSettings;
@@ -240,23 +257,11 @@ class Cloudlog;
 class MMTTYIF;
 #endif
 
-// NBMODES-IC8TEM: "visibile" in senso logico. Alcuni controlli di WSJT-X stanno nella finestra
-// "Altri comandi", che puo' essere chiusa: la logica guarda se il controllo e' stato nascosto per
-// il modo in uso (setVisible(false)), non se la sua finestra e' aperta.
-namespace nbm
-{
-  inline bool shown (QWidget const * w)
-  {
-    for (auto const * p = w; p; p = p->parentWidget ())
-      {
-        if (p->testAttribute (Qt::WA_WState_ExplicitShowHide) && p->testAttribute (Qt::WA_WState_Hidden)
-            && !p->isWindow ())
-          return false;
-        if (p->isWindow ()) break;
-      }
-    return true;
-  }
-}
+#include "NbmShown.hpp"   // nbm::shown (voci 405 e 420)
+#include "NbmAlcGuard.hpp"   // voce 405
+#include "NbmGpuLeakGuard.hpp"   // voce 481
+#include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
+#include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -1008,6 +1013,7 @@ private:
   void set_rr73_tx4 (bool enabled);
   void scheduleLogQso (bool automatic = true, bool noDialog = false);   // noDialog: voce 5, log all'RR73
   void showNextLogQso ();
+  void nbmShowLogDlgHere ();   // voce 405: finestra Log QSO davanti e sullo schermo di NBMODES
   void processLogRequests ();
   void applyLogCompletionEffects (QsoLogRequest const&);
   bool ownsQsoContact (QsoLogRequest const&) const;
@@ -1392,30 +1398,51 @@ private:
   QAction * m_nbmOnlyCqEnds {nullptr};
   // NBMODES: rapporto delle decodifiche nella testata «Attivita' di banda»
   QPointer<QLabel> m_nbmStatLabel;
-  // IC8TEM-Claude (9/12, voce 2): avviso dell'orologio nella testata e correzione dell'ora del programma
-  QPointer<QWidget> m_nbmClockBox;
-  QPointer<QLabel> m_nbmClockText;
-  QPointer<QToolButton> m_nbmClockFixBtn;
-  QPointer<QToolButton> m_nbmClockUndoBtn;
-  QPointer<QToolButton> m_nbmClockHideBtn;
+  // IC8TEM-Claude (9/12, voce 2): correzione dell'ora del programma; dal 17/12 l'avviso e' un popup esterno
+  // (widgets/NbmClockPopup.hpp, widgets/mainwindow_orologio.cpp) e non piu' una riga dentro Attivita' di banda
+  QPointer<nbm::ClockPopup> m_nbmClockPopup;
+  bool m_nbmClockStarted {false};   // primo controllo 4 s dopo l'avvio
+  bool m_nbmClockPopupWarn {false};  // il popup mostra un avviso (non una correzione appena fatta)
   // IC8TEM-Claude (11/12, voce 350, IC8TEM: «un bottone per il rientro sulla frequenza di CQ»): dove si chiamava CQ
   nbm::cqret::Memo m_nbmCqMemo;
   QPointer<QToolButton> m_nbmCqReturnBtn;
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
+  bool nbmCqOnlyFilters () const;   // voce 460: «Solo CQ/73» attivo, anche nella vista SWL (nbm::listen::cqOnlyFilters)
   bool nbmCqTxActive () const;   // «Tx CQ nnn» acceso e visibile (casella e frequenza), IZ8DSX 12/12
   nbm::cqret::Now nbmCqReturnNow () const;
   void nbmCqReturnUpdate ();
   void nbmCqReturnMemorize (QString const& message);
   void nbmCqReturnClicked ();
   nbm::NtpCheck * m_nbmNtp {nullptr};
-  nbm::clockfix::DtTracker m_nbmDtTrack;
-  QString m_nbmDtTrackMode;
   double m_nbmClockHidden {1e9};       // proposta ignorata con la ✕ (riappare se cambia di oltre 0,2 s)
   double m_nbmClockSuggest {0.};
   void nbmClockFixRefresh ();
-  void nbmClockFixApply (double seconds, QString const& why);
+  // target: dove porta la correzione a passi (NaN = questo passo e' gia' l'arrivo)
+  void nbmClockFixApply (double seconds, QString const& why, bool showPopup = true, double target = std::nan (""));
+  void nbmClockQueue (double seconds, double target, QString const& why, bool automatic);   // solo in coda al periodo, mai in TX
+  void nbmClockDtLine (DecodedText const& d);   // voce 476: DT delle righe affidabili per l'orologio
+  void nbmClockDtDone ();
+  nbm::clockfix::DtPeriods m_nbmClockDt;
+  QString m_nbmClockDtMode;
+  bool m_nbmClockQueued {false};      // una correzione aspetta il momento buono
+  bool m_nbmClockQueuedAuto {false};
+  bool m_nbmClockTimerOn {false};
+  double m_nbmClockQueuedValue {0.};
+  double m_nbmClockQueuedTarget {0.};
+  QString m_nbmClockQueuedWhy;
+  qint64 m_nbmClockLastAutoMs {0};          // ora del PC dell'ultimo passo automatico (uno per periodo)
+  bool m_nbmClockShortLogged {false};
+  bool m_nbmClockUndoing {false};           // «Togli» in attesa dell'inizio del periodo
+  bool m_nbmClockUndoTurnedOffAuto {false};
+  QStringList nbmClockPeriodsNow () const;  // periodo appena finito e appena cominciato (hhmmss)
+  double m_nbmClockTotal {0.};   // scarto vero dell'orologio (anche oltre i ±3 s che si correggono)
+  QString nbmClockWindowsHowTo () const;   // come sistemare l'ora di Windows (IC8TEM: «Avvisa e corregge fino a 3 s»)
+  void nbmClockMenu (QWidget * at, QPoint const& pos);   // tasto destro sullo scarto NTP della barra di stato
+  void nbmClockStart ();   // popup e collegamenti con NTP, 4 s dopo la disposizione della finestra
+  void nbmClockUndo ();    // «Togli»: correzione a 0 e correzione automatica spenta
+  QString m_nbmClockSrcText;   // da dove viene la proposta in corso (per il testo del popup dopo la correzione)
   QPointer<QSpinBox> m_nbmWatchdogSpin;
   QPointer<nbm::GridWindow> m_nbmGridWin;
   void nbmGridWindow ();
@@ -1448,6 +1475,7 @@ private:
     bool qso {false};  // 6/12: mi ha mandato R+rapporto o RRR (QSO a meta'): passa davanti nella coda
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
     int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
+    bool answered {false};  // 18/12 (voce 499): rimesso in coda dalla tacca dopo avermi gia' risposto
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1476,6 +1504,27 @@ private:
   void nbmSuperFoxProbeRead ();
   bool nbmSuperFoxLineClicked (QString const& line);
   void nbmSuperFoxSetMode (bool superFox);
+  // IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound per menu, pulsante in alto e pulsante H
+  // (mainwindow_dxped.cpp, widgets/NbmDxped.hpp)
+  void nbmDxpedSetup ();
+  void nbmDxpedPlaceButtons (QWidget * header, QWidget * compactBar, QWidget * compactAfter);
+  void nbmDxpedSync ();
+  void nbmDxpedFitStack ();   // vista compatta: piu' alto il riquadro TX col Fox (mainwindow_nbmlayout.cpp)
+  void nbmDxpedRequest (nbm::dxped::Choice);
+  void nbmDxpedApply (nbm::dxped::Choice);
+  void nbmDxpedLeave (QString const& mode = {});   // voce 460: uscendo dall'FT8 Fox e Hound si spengono (senza set_mode)
+  void nbmDxpedDemo ();
+  nbm::dxped::Choice nbmDxpedCurrent () const;
+  bool nbmDxpedOtherActivity () const;
+  QMenu * m_nbmDxpedMenu {nullptr};
+  QPointer<QToolButton> m_nbmDxpedHeaderBtn;
+  QPointer<QToolButton> m_nbmDxpedBarBtn;
+  int m_nbmDxpedShown {-1};       // ultima scelta mostrata: un cambio spegne Abilita TX
+  bool m_nbmDxpedNoAsk {false};   // solo prova a vista (--test-mode): senza domande di conferma
+  // voce 445 (16/12, IC8TEM: «C: MA spenta col Fox»): Multi Answer spenta dal Fox/SuperFox, torna con l'FT8 normale
+  bool m_nbmMaOffByFox {false};
+  QString m_nbmDxpedMaNote;       // avviso sulla Multi Answer dell'ultimo nbmDxpedSync, per la barra di stato
+  bool nbmMaFoxBlocks () const;
   QAction * m_nbmSuperFoxAct {nullptr};
   QString m_nbmSuperFoxHinted;            // Fox gia' segnalato nella barra di stato
   void nbmMaSetup ();
@@ -1495,13 +1544,32 @@ private:
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call);
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
+  void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
   void nbmMaTxStarted (qint64 atMs = -1);
   void nbmMaRefresh ();
   bool m_nbmMaOn {false};
   // D9 fase tardiva FT8
   QAction * m_nbmLateAct {nullptr};
+  nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
+  QPointer<nbm::listen::Panel> m_nbmListenPanel;
+  QAction * m_nbmSensAct {nullptr};
+  QAction * m_nbmRc9Act {nullptr};      // voce 439
+  QAction * m_nbmB8Act {nullptr};
+  QAction * m_nbmDualAct {nullptr};
+  QAction * m_nbmZapAct {nullptr};
+  QAction * m_nbmMsNbAct {nullptr};
+  QAction * m_nbmFskNAct {nullptr};
+  QAction * m_nbmNoClicksAct {nullptr};
+  QAction * m_nbmOnlyNewAct {nullptr};
+  QAction * m_nbmApfAct {nullptr};
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
+  // IC8TEM-Claude (17/12, voce 484, revisione): banda audio (nfa, nfb in Hz) decodificata dal principale nei periodi
+  // tardivi (utc): la protezione dei lotti conta solo le righe che il principale poteva vedere (Hound 200-1000 Hz,
+  // cascata stretta)
+  QList<QPair<QString, QPair<int, int>>> m_nbmLateBand;
+  int m_nbmDecodeNfa {200};    // voce 483 seguito: banda dell'ultima decodifica del decoder principale
+  int m_nbmDecodeNfb {4000};
   QList<QPair<QString, qint64>> m_nbmLateFreq;   // IC8TEM-Claude (6/12, revisione): frequenza dei periodi tardivi (utc, Hz), in ordine di arrivo
   bool m_nbmLatePending {false};
   bool m_nbmLateLine {false};
@@ -1510,15 +1578,60 @@ private:
   void nbmSavePingWavs (QString const& baseName, QString const& utc, Frequency frequency, QString const& dgrd);
   bool m_nbmLateHideLeft {false};
   qint64 m_nbmLateTxPeriod {-1};    // periodo in cui si e' gia' avvisato della TX non avviata (troppo tardi)
+  qint64 m_nbmTxWindowPeriod {-1};  // voce 455: periodo in cui si e' gia' rifiutata la TX con la dial TX lontana dalla RX
+  bool nbmTxWindowOk (qint64 period);   // voce 455 (IZ1DNQ): false = dial TX fuori da RX ±3 kHz, TX non avviata
   bool nbmTxTooLate (double fTR) const;
   double nbmTxLateLimitS () const;   // IC8TEM-Claude (6/12): FT8 4,5 s, FT4 1,8 s (decodificabile)
   // IC8TEM-Claude (4/12): banda/frequenza non accettata via CAT: avviso non bloccante e cambio subito
   Frequency m_nbmLastGoodDial {0};          // ultima frequenza accettata o letta dalla radio
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
+  Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
+  void nbmApplyOfflineBand (char const * why);
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI giu' (ExpertSDR fermo o chiuso), il TCI riprova da solo ogni 5 s
+  nbm::TciLinkStatus m_nbmTciLink;
+  QTimer m_nbmTciLinkTimer;                 // rinnova l'avviso nella barra ogni 5 s finche' il collegamento e' giu'
+  void nbmTciLinkNote ();
+  bool nbmTciLinkBlocksTx ();
+  bool nbmListenOnlyBlocksTx ();            // voce 485: radio comandata da un altro NBMODES, niente TX
+  QString nbmListenOnlyWhy () const;
+  void nbmListenOnlyApplyLock ();           // voce 485: Abilita TX, Tune e CQ grigi col motivo
+  bool m_nbmListenOnlyLocked {false};
+  QList<QPair<bool, QString>> m_nbmListenOnlySaved;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT sparita (cavo USB staccato):
+  // niente tentativi d'apertura finche' manca, controllo ogni 5 s, CAT riaperto appena torna (mainwindow_v499.cpp)
+  nbm::catport::Watch m_nbmCatPort;
+  QTimer m_nbmCatPortPoll;                  // ogni 5 s, solo mentre la porta manca
+  QTimer m_nbmCatPortSettle;                // messaggio di Windows dei dispositivi cambiati: un controllo solo
+  void nbmCatPortSetup ();
+  bool nbmCatPortCheck (char const * why, bool failing = false);   // vero se la porta manca
+  bool nbmCatPortPresent (QString const& port) const;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola della radio con MA o
+  // Caccia accese (regola in nbm::ma::BandKnobGuard)
+  nbm::ma::BandKnobGuard m_nbmBandKnob;
+  QTimer m_nbmBandKnobTimer;                // conferma della banda nuova dopo kConfirmMs
+  qint64 m_nbmBandKnobAskedMs {0};          // ora dell'ultimo cambio di RX mandato davvero alla radio da NBMODES
+  void nbmBandKnobObserve (bool nbmodesRequest);
+  void nbmBandKnobConfirm ();
+  void nbmBandKnobStop (QString const& from, QString const& to);
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (nbm::inibackup)
+  nbm::inibackup::Watch m_nbmIniWatch;
+  void nbmIniBackupSetup ();
+  void nbmIniBackupTick ();
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Mostro prima le importanti»): misura del lavoro della finestra nel pile-up
+  nbm::pileup::Meter m_nbmPileup;
+  void nbmPileupPeriodEnd (QString const& mode);
+  void nbmPileupTestSetup ();               // solo --test-mode: NBM_PILEUP_WAV decodificato a ripetizione
+  bool nbmOfflineBandBlocksTx ();                 // voce 479: finestra e radio su bande diverse -> niente TX   // voce 479: la banda scelta a radio ferma, appena risponde
   bool m_nbmRecoverDispatch {false};        // dopo un rifiuto: invia la frequenza scelta anche a Monitor spento
   bool m_nbmFailedTxPath {false};           // la frequenza rifiutata era quella di trasmissione (split)
   Frequency m_nbmFailedDial {0};
   QPointer<QMessageBox> m_nbmRigBandBox;
+  // IC8TEM-Claude (16/12, voce 453, IK3BNO): clic su una pillola di banda, controllo a 5 s e a 20 s che la radio ci sia
+  // andata. Il contatore cresce a ogni richiesta di frequenza e a ogni rifiuto della radio: il controllo vale solo se
+  // dopo il clic non e' successo altro
+  quint64 m_nbmBandPillSeq {0};
+  void nbmBandPillCheck (quint64 seq, QString const& wantedBand, QString const& oldBand, Frequency wanted, bool sent,
+                         int attempt);
   void nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, bool txPath = false);
   bool nbmRecoverWithFrequency (Frequency frequency);   // riga tardiva per me nascosta dai filtri: solo finestra a destra
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
@@ -1547,6 +1660,18 @@ private:
   QHash<QString, qint64> m_nbmLateCalls;
   nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)
   bool m_nbmLateDbLoaded {false};
+  // IC8TEM-Claude (17/12, voce 487): il database si carica in sottofondo (prima fermava la finestra ~3 s all'avvio)
+  bool m_nbmLateDbLoading {false};
+  QFuture<std::shared_ptr<nbm::late::CallDb>> m_nbmLateDbFuture;
+  void nbmLateDbPrefetch ();
+  // IC8TEM-Claude (18/12, voce 486, sessione generale): CALL3 viene dall'indice dei locatori (G7Locator::call3Known); se
+  // la sua lettura non e' riuscita (o non c'e' G7) CALL3.TXT si legge come prima, in sottofondo, in questa riserva, che
+  // si libera appena l'indice torna buono
+  std::shared_ptr<nbm::late::CallDb> m_nbmLateCall3Db;
+  QFuture<std::shared_ptr<nbm::late::CallDb>> m_nbmLateCall3Future;
+  QElapsedTimer m_nbmLateCall3Retry;
+  bool m_nbmLateCall3Loading {false};   // un QFuture vuoto risulta gia' iniziato e finito (Qt 5): serve un segno a parte
+  void nbmLateCall3Fallback ();
   QFile m_allTxtFile;                 // IC8TEM-Claude (12/12, voce 390 C1): ALL.TXT aperto per la raffica del periodo
   QTimer * m_allTxtClose {nullptr};   // lo chiude 1 s dopo la prima riga
   nbm::MultiAnswerSettings m_nbmMa;
@@ -1556,6 +1681,8 @@ private:
   QString m_nbmMaPeriod;
   QString m_nbmMaTarget;
   int m_nbmMaTries {0};
+  QString m_nbmMaTargetSince;          // 18/12 (voce 499): periodo in cui il bersaglio seriale e' stato preso
+  bool m_nbmMaTargetAnswered {false};  // 18/12 (voce 499): il bersaglio seriale mi ha risposto (se no lo lascio dopo 3)
   QString m_nbmMaTriedPeriod;
   QString m_nbmMaTxTo;                       // IC8TEM-Claude (4/12, log IK0NHT): bersaglio dell'ultima TX partita, prova non ancora contata
   qint64 m_nbmMaTxFirstMs {0};               // prima TX verso m_nbmMaTxTo non ancora contata
@@ -1600,6 +1727,8 @@ private:
     QString rr73At;    // 4/12: periodo in cui e' stato messo l'RR73 (le passate successive lo rimettono nell'onda)
     bool rFirst {false};   // 4/12: mi ha chiamato col rapporto (senza locatore): rispondo R+rapporto
     bool tx1 {false};      // 6/12 (IC8TEM): cliccato dall'operatore, mando il Tx1 (nominativo e locatore) finche' risponde
+    QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
+    bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
   };
   QList<NbmMaSlot> m_nbmMaSlots;
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
@@ -1727,11 +1856,26 @@ private:
   QAction * m_nbmJtdxAct {nullptr};
   void nbmJtdxParallel (bool on, bool interactive);
   void nbmAddGeneralFilterActions (QMenu * menu, bool withOnlyNew = true);   // 9/12: opzioni generali dei filtri
+  // IC8TEM-Claude (16/12, voce 410): blocco di ascolto uguale in tutte le viste (mainwindow_nbmlisten.cpp)
+  void nbmListenSetup ();
+  void nbmListenRefresh ();
+  QString nbmListenMode () const;
+  QWidget * nbmListenNewBlock (QWidget * parent, bool captions);
+  void nbmListenFillSlots ();   // mainwindow_nbmlayout.cpp: i blocchi della scheda e della riga sopra Abilita TX
+  void nbmListenPlace ();
+  void nbmListenPlaceG19 (bool inCommands);
+  void nbmListenOpenPanel ();
   // IC8TEM-Claude (8/12, osservazione O9): MSHV in parallelo, gemella di JTDX in parallelo
   nbm::MshvCompanion * m_nbmMshvCmp {nullptr};
   QAction * m_nbmMshvAct {nullptr};
   void nbmMshvParallel (bool on, bool interactive);
   void nbmMshvSyncContent ();                      // O9: waterfall o display MS nella disposizione MSHV, secondo il modo
+  // voce 406: lo spettro nella finestra MSHV (altezze in pixel) e la sua riga secondo le quote (NbmPercentGrid.hpp)
+  struct NbmMshvSpectrum {int now {0}; int min {0}; int max {0}; int share {0};};
+  NbmMshvSpectrum nbmMshvSpectrum () const;
+  void nbmMshvSetSpectrum (NbmMshvSpectrum const&, int total, int bodyNeed);
+  void nbmMshvFreeSpectrum ();   // niente quota: la fascia dello spettro com'era
+  int m_nbmMshvSpectrumLogged {0};
   void nbmMshvTighten (QWidget * root, bool on);   // O9: margini e spaziature a zero nella disposizione MSHV
   void nbmMshvMsSide (bool on);                    // voce 95: comandi a destra di Tx1-Tx6 (vista MSHV, modi MS)
   double m_nbmStatDtSum {0.};
@@ -1753,6 +1897,11 @@ private:
   void nbmDailyUpdates ();
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
+  // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
+  // sui PC dove il decoder non finisce in tempo (widgets/NbmDecodeBand.hpp)
+  nbm::decodeband::BandGuard m_nbmBandGuard;
+  int nbmDecodeHighHz () const;   // limite alto della decodifica: almeno 4000 Hz, 3000 se ridotto
+  void nbmBandGuardReset (char const * why);
   bool nbmAdaptActive () const;
   bool nbmUsesFt8Mtd () const;
   void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
@@ -1761,17 +1910,25 @@ private:
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera
   int m_nbmLowRam {0};                        // 0 normale ... 3 massima riduzione
   qint64 m_nbmLowRamChanged {0};
+  // IC8TEM-Claude (17/12, voce 481): memoria che cresce senza fermarsi con la cascata su GPU (NbmGpuLeakGuard.hpp)
+  nbm::GpuLeakGuard m_nbmGpuLeak;
+  bool m_nbmGpuLeakSeen {false};             // scattata in questa sessione: cascata alla CPU fino alla chiusura
   void nbmApplyGpuWaterfall ();
   void nbmRamWatchdog ();
   struct NbmMockup;                           // NBMODES-IC8TEM: finestra principale del bozzetto Main.dc
   NbmMockup * m_nbmMock {nullptr};
   void nbmBuildMockupLayout (nbm::TopBars * bars);
   void nbmRefreshMockup ();
+  void nbmRefreshHiddenNote ();   // voce 445: «Attivi e non visibili qui» nelle viste compatta e JTDX
   void nbmShowMsDisplaySoon ();
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
+  // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
+  bool nbmGuiWatchTxHeld ();
+  bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto
   void nbmArrangeMenus ();
+  void nbmBuildMainMenu ();     // IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste
   void nbmMenuTree ();          // IC8TEM-Claude (5/12, menu ad albero): menu corti con sottomenu per argomento
   void nbmMenuTestHooks ();     // IC8TEM-Claude (5/12, menu ad albero): NBM_MENU_DUMP / NBM_MENU_GRAB (solo prove)
   // IC8TEM-Claude (9/12, voce 99): Wait and Pounce e Locatori e DXCC in ogni vista e nel menu ☰ (mainwindow_waitpounce.cpp)
@@ -1791,6 +1948,7 @@ private:
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): Attivita' di banda a tutta altezza, Tx1-Tx6 in colonna
   void nbmPlaceTxRows (bool column);                    // Tx1-Tx6 in colonna (true) o in griglia 2x3
   void nbmSetMainArrangement (bool right, bool column); // scheda dei comandi sotto Frequenza RX (right)
+  bool nbmApplyNormalFold ();                           // voce 407: colonna Stato e barre sulle finestre piccole
   void nbmFitMainArrangement ();                        // sceglie la disposizione che entra nella larghezza
   void nbmFitMainArrangementSoon ();                    // idem, al giro successivo del ciclo degli eventi
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): scheda dei comandi piu' stretta (0 come 1.3.11,
@@ -1832,20 +1990,45 @@ private:
   // 1.1.1 (bozzetto approvato 2/12 10:56): 5 nuove funzioni con interfaccia
   void nbmSetupNewFeatures ();
   bool nbmGridDistAz (QString const& hisGrid, int * km, int * az) const;
+  // voce 403 (widgets/mainwindow_nbmhot.cpp): HOT A/B al rotore nei modi MS, opzioni a parte in Strumenti
+  nbm::hot::Options nbmHotOptions () const;
+  bool nbmHotFor (QString const& hisGrid, nbm::hot::Result * r, nbm::hot::Options const* opt = nullptr) const;
+  int nbmRotorTarget (int directAz, QString const& hisGrid, QString * note) const;
+  void nbmSetupMsHot ();
+  void nbmShowHotOptions ();
+  QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
+  // IC8TEM 17/12 (verifica 451, R5-6): «No, solo a inizio sked»; HOT del DX in corso con il lato fissato all'inizio
+  bool nbmHotForDx (nbm::hot::Result * r) const;
+  mutable nbm::hot::SkedLatch m_nbmHotSked;
   void nbmWhoHearsMeWindow ();
   void nbmTropoObserve (QString const& call, QString const& grid, QString const& band, int snr);
   QPointer<nbm::WhoHearsMe> m_nbmWho;
   QPointer<QWidget> m_nbmWhoWin;
+  // IC8TEM-Claude (18/12, voce 503, IU1DOF): «Chi mi riceve», le stazioni che mi hanno ricevuto secondo PSK Reporter, nella
+  // scheda Multi Answer spenta della vista compatta e in una finestra a parte (dati gia' scaricati: nbm_heard_list.hpp)
+  void nbmHeardEnrich ();                       // banda e distanza delle ricezioni nuove (una volta per risposta)
+  QString nbmHeardWhere (QString const& call, int km) const;   // «1234 km» o il paese
+  void nbmHeardWindow ();
+  void nbmRefreshCompactHeard (bool want, bool force);
+  QPointer<QWidget> m_nbmHeardWin;
   nbm::TropoAlert * m_nbmTropo {nullptr};
   QPointer<nbm::Rotator> m_nbmRotator;
   QPointer<nbm::LogUpload> m_nbmLogUpload;
   QPointer<nbm::wavelog::Queue> m_nbmWavelogQueue;   // IC8TEM-Claude (10/12, voce 203): QSO a Wavelog in coda
   QPointer<nbm::LogBatchUpload> m_nbmBatchUpload;   // IC8TEM-Claude (7/12, voce 57)
   int m_nbmRotorAz {-1};
+  // IC8TEM-Claude (16/12, voce 428): finestra «Stazione» (rotore e wattmetro), creata alla prima apertura
+  QPointer<nbm::StationWindow> m_nbmStationWin;
+  unsigned m_nbmStationTicks {0};
+  void nbmStationOpen ();
+  void nbmStationRefresh ();
+  void nbmStationFeed (Transceiver::TransceiverState const& s);
   QPointer<QDialog> m_nbmClusterWin;
   QList<QVariantList> m_nbmSpots;   // UTC, kHz, DX, Loc, commento, spotter
   void nbmSetupCluster ();
   void nbmClusterWindow ();
+  void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
+  void nbmAirDataWindow ();    // voce 409: scambio dati con airplanes.live, VHF e Superiori, OpenSky
   void nbmClusterSettings ();
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
@@ -1894,7 +2077,6 @@ private:
   // perdano le decodifiche fatte», bozzetto A, tutte le viste; «la configurazione profilo di wsjtx io vorrei fosse
   // unica sempre»): i sottoprofili (nome, nominativo, locatore) stanno nel .ini, in NBM/SubProfiles. Cambiare
   // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
-  QPointer<QWidget> m_nbmProfRow;
   QString m_nbmProfGuardCall;            // nominativo a cui appartengono le guardie dei doppioni in uso
   QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
   QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
@@ -1913,6 +2095,15 @@ private:
   void nbmProfFollowSettings ();         // dalle Impostazioni: il profilo attivo segue il nuovo nominativo
   int nbmProfView () const;              // 0 normale, 1 compatta o MSHV, 2 JTDX o fasce in colonna
   void nbmProfPlaceCombos ();            // mette le due tendine nelle barre che ci sono gia' (niente riga nuova)
+  // voce 478 (IC8TEM 17/12): righe Modo e Banda mostrate o nascoste (NBM/Layout/ModeBandRows: auto = da 1100 px in su, show, hide); nascoste:
+  // le tendine Modo e Banda stanno nella barra blu (widgets/mainwindow_nbmrows.cpp)
+  bool nbmApplyModeBandRows ();   // vero se ha cambiato qualcosa
+  QPointer<QAction> m_nbmRowsAct;          // Vista › Mostra le righe Modo e Banda
+  bool nbmModeBandRowsOn () const;        // la scelta (auto: da 1100 px in su) ora
+  void nbmRowsDemo ();                    // prova a vista con clic veri (NBM_V478_DEMO, solo --test-mode)
+  bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
+  bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
+  void nbmModeBandRowsSetup ();
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
@@ -2055,6 +2246,7 @@ private:
   // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
+  void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
@@ -2090,6 +2282,32 @@ private:
   void nbmNoteRadioDecode (QString const& utc, QString const& message);  // popup 7: decodifiche della radio del periodo
   QHash<QString, QPair<qint64, int>> m_nbmRadioMsgs;  // chiave -> (ms, secondi del giorno del periodo) dalla radio (voce 396)
   int m_nbmSrBoth {0}, m_nbmSrSdrOnly {0};           // statistiche S+R e solo S
+  // IC8TEM-Claude (16/12, voce 450, IV3DXW; IC8TEM: «Strada 1 subito», «Solo per KiwiSDR/remoti»): contatori S+R / solo S /
+  // solo R per banda, periodo e blocchi di 15 minuti, segni e WAV a scelta, freno delle righe S lontane (mainwindow_v450.cpp)
+  nbm::diversity::Ledger m_nbmDiv;
+  nbm::diversity::RemoteGuard m_nbmDivGuard;   // risposte UDP alle righe «solo S» lontane
+  bool nbmDivRefuseUdpReply (QString const& hms, QString const& msg);
+  bool nbmDivRefuseUdpFreeText (QString const& text);
+  bool nbmDivRefuseUdpDxCall (QString const& call);
+  bool nbmDivOn () const;
+  QString nbmDivBand () const;
+  bool nbmDivRemoteSecond () const;
+  // IC8TEM-Claude (17/12, voce 457, R2-5): ricevitore lontano del doppio ascolto riletto al massimo ogni 2 s
+  bool nbmDivRemoteSecondNow () const;
+  void nbmDivRefreshCache () const;
+  mutable qint64 m_nbmDivCacheMs {0};
+  mutable bool m_nbmDivRemoteCached {false};
+  void nbmDivBrakeLog (DecodedText const& d);
+  void nbmDivSync ();
+  void nbmDivNoteRadio (DecodedText const& d);
+  void nbmDivBoth (QString const& utc, int sdrDb, QString const& msg);
+  void nbmDivSdrOnly (QString const& utc, int sdrDb, QString const& msg);
+  void nbmDivSdrPeriod (QString const& utc, QVector<short> const& samples);
+  void nbmDivReport (nbm::diversity::FlushResult const& r);
+  void nbmDivMark (QString const& hms, QString const& msg, QString const& mark);
+  QString nbmDivStatusText () const;
+  QString nbmDivStatusTip () const;
+  void nbmDivPopupOptions (QVBoxLayout * v, QDialog * d);
   // IC8TEM-Claude (13/12, voce 381, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: … come fa ad accorgersi che
   // sta realmente ricevendo la seconda fonte?»): spia del flusso I/Q nella riga «SDR» del riquadro Stato, errori
   // dell'SDR che non toccano la scheda audio, display MS del secondo canale riapribile dal menu Vista
@@ -2153,6 +2371,7 @@ private:
   int m_nbmSensState {-1};      // IU1DOF (12/12): -1 non scelto, 0 sospeso dall'adattamento, 1 attivo
   bool nbmSensWanted () const;  // IU1DOF (12/12): voce accesa e motore presente nel decoder in uso
   bool nbmSensOn () const;        // IC8TEM-Claude (12/12, voce 391): motore sensibile acceso per questa decodifica
+  bool nbmRc9On () const;         // IC8TEM-Claude (16/12): parte rc9 di JTDX accesa per questa decodifica
   void nbmShowPileup (QStringList const& rows);   // D3
   bool nbmTxLimitsOk ();   // G4 popup 8: true = trasmetti
   // IC8TEM-Claude (5/12, B2): coppia crossband RX/TX (QO-100, RS-44, 160 m Asia), vedi NbmCrossband.hpp
@@ -2177,6 +2396,8 @@ private:
   void nbmStationReferenceAtClose ();        // prima chiusura regolare: impronta di riferimento (mai password)
   // IC8TEM-Claude (10/12, voce 212): blocco della TX fra istanze (widgets/mainwindow_txlock.cpp)
   void nbmTxLockSetup ();
+  void nbmRigPowerSetup ();   // IC8TEM-Claude (16/12, voce 413): Strumenti › Accensione della radio
+  bool nbmRadioSharedWithOthers () const;   // voce 413: server Rigctl o TCI di NBMODES acceso
   bool nbmTxLockOk ();                       // false = TX impedita da un'altra istanza del gruppo (registro + avviso)
   void nbmTxLockTick ();                     // battito durante la TX, rilascio dopo
   void nbmTxLockShutdown ();
@@ -2223,6 +2444,8 @@ private:
   int m_nbmAlcCalLatest {-1};
   bool m_nbmAlcCalHaveNew {false};
   qint64 m_nbmRxPeriodEndMs {-1};
+  qint64 m_nbmRxClipLastMs {-1};
+  QDateTime m_nbmStatDecodedPeriod;   // voce 452: inizio del periodo della decodifica appena finita (conteggio delle righe)   // voce 452: fine dell'ultimo periodo di sola ricezione con l'ingresso saturo (spia AUDIO)
   nbm::weakrr73::Params m_nbmWeakRr73Params;
   nbm::weakrr73::State m_nbmWeakRr73;
   bool m_nbmWeakRr73LastHold {false};
@@ -2301,7 +2524,17 @@ private:
   void nbmUpdaterDialog ();
   unsigned m_nbmSwr {0};
   void nbmRefreshStatusCard ();
-  qint64 m_nbmAlcLastStep {0};
+  nbm::AlcGuard m_nbmAlcGuard;   // voce 405
+  // IC8TEM-Claude (17/12, voce 457): banda della guardia ALC e quanto ha abbassato (NBM/AlcDrop/<banda> nel .ini)
+  int m_nbmAlcDropSaved {-1};
+  void nbmAlcSyncBand ();
+  void nbmAlcSaveDrop ();
+  // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): QSY da uno spot con la TX armata (NbmSpotQsy.hpp)
+  void nbmSpotQsy (QString const& source, QString const& what, std::function<void()> apply);
+  std::function<void()> m_nbmSpotPending;
+  QString m_nbmSpotPendingWhat;
+  QTimer * m_nbmSpotTimer {nullptr};
+  qint64 m_nbmSpotPendingSinceMs {0};
   QString nbmWsprSpotLine (QStringList const& rxFields, QString const& rxLine, QColor * bg, QColor * fg, bool * strike, bool * bold);
   void nbmLevel (float db, float peakDb);   // barra di livello MS (0 dB = rumore giusto)
   // IC8TEM-Claude (9/12, voce 91, IZ0JNY): guadagno RX regolato via TCI dal livello della barretta
@@ -2309,6 +2542,7 @@ private:
   nbm::tciagc::State m_nbmTciAgc;
   int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
+  void nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi MS di MSHV
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)
@@ -2324,6 +2558,9 @@ private:
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche
   qint64 m_nbmLastRxAudioMs {0};              // ultimo blocco audio ricevuto (controllo "nessun audio")
+  // IC8TEM-Claude (18/12, voce 495, generale): lo stesso, in ms dall'avvio del PC (nbm::power::uptimeMs): l'ora di
+  // Windows la sposta la voce 476 e un salto avanti di 5 s sembrava audio fermo. Lo usa il controllo «nessun audio»
+  qint64 m_nbmLastRxAudioMono {0};
   // IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s, senza finestre, del CAT e della scheda audio
   nbm::Reconnect m_nbmCatReconnect;
   nbm::Reconnect m_nbmAudioReconnect;
@@ -2331,6 +2568,32 @@ private:
   void nbmReconnectTick ();                   // chiamata dal controllo del riquadro Stato (ogni 500 ms)
   void nbmCatReconnectStart (QString const& reason);
   void nbmCatReconnectDone ();
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): audio fermo da 5 s -> TX fermata e «Abilita TX»
+  // spento; restituisce la frase per il riquadro (vuota se la TX era gia' spenta)
+  QString nbmAudioStalled (qint64 silentMs);
+  qint64 m_nbmAudioCheckMs {0};               // ultimo controllo «nessun audio» (buco dello standby: non conta)
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Spegne Abilita TX e riconnette»): standby o ibernazione del PC
+  void nbmAnomalySetup ();                    // dal costruttore: avvisi di standby, timer del risveglio, porte UDP
+  void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
+  void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
+  void nbmReopenAfterResume ();
+  nbm::resume::Detector m_nbmResume;
+  qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
+  // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da
+  // un altro NBMODES aperto sullo stesso PC
+  QList<nbm::udpports::Use> nbmUdpPortsMine () const;
+  void nbmUdpPortsRegister ();                // scrive le porte di questa copia nel file comune
+  QList<nbm::udpports::Use> nbmUdpPortsOthers (QStringList * names) const;   // quelle delle altre copie aperte
+  void nbmUdpPortsCheck ();                   // all'avvio: popup se una porta e' gia' usata
+  QSharedPointer<QLockFile> m_nbmUdpPortsLock;   // tenuto finche' la copia e' aperta
+  QString m_nbmUdpPortsKey;
+  // IC8TEM-Claude (16/12, voce 448, IC8TEM: «ricorda sempre l'ultima qrg usata quando ti chiudi», IU1MJS): senza
+  // CAT si riparte dall'ultima QRG usata (widgets/mainwindow_v448.cpp, regola in NbmQrgNoCat.hpp)
+  bool m_nbmQrgNoCatStarted {false};          // la radio e' andata online in questa sessione
+  QString m_nbmQrgNoCatMode;                   // modo quando e' partita la ripresa
+  void nbmQrgNoCatStart ();
+  void nbmQrgNoCatApply (Frequency target, int attempt);
+  void nbmQrgNoCatSave ();
   // IC8TEM-Claude (9/12, voce 55, come JTDX): decodifica lo stesso il periodo FT8/FT4 a cui mancano
   // pochi blocchi audio (fino a 6 su 52), riempiendoli di silenzio. Dati del periodo in ricezione:
   bool m_nbmEpochAligned {false};             // cominciato al cambio di periodo dell'orologio
@@ -2343,6 +2606,7 @@ private:
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
+  bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
@@ -2835,6 +3099,19 @@ private:
   void genStdMsgsForSelection(QString const& rpt, bool unconditional = false);
   void selectTxNextMessage(int n);
   void genCQMsg();
+  // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV nelle righe Tx (mainwindow_txmacros.cpp)
+  int nbmTxMacroActivity () const;
+  QLineEdit * nbmTxLine (int line) const;
+  void nbmApplyTxMacros (QString const& rpt);   // Tx1..Tx5, alla fine di genStdMsgs
+  void nbmApplyCqMacros ();                     // Tx6, alla fine di genCQMsg
+  void nbmRefreshTxMacroMarks ();
+  QString nbmTxMacroWhy (int line) const;
+  bool nbmTxMacrosConfirm ();                   // prima di accendere la TX: righe fuori formato
+  QString nbmTxMacroGuard (int line, QString const& text);   // al momento della TX
+  QString m_nbmMacroStd[7];                     // 1..6: il messaggio di serie al posto di quello fuori formato
+  QString m_nbmMacroBad[7];                     // 1..6: messaggio fuori formato messo da una macro
+  int m_nbmMacroWhy[7] {};
+  QSet<QString> m_nbmMacroConfirmed;            // fuori formato gia' confermati dall'operatore
   void clearDX ();
   void lookup();
   QString expandTxMacros(QString const& message) const;
@@ -2960,6 +3237,19 @@ private:
   void updateHoundVerificationStyle ();
   void invalidate_frequencies_filter ();
   void on_the_minute ();
+  // IC8TEM-Claude (18/12, voce 497): comportamenti anomali, terzo giro (widgets/mainwindow_v497.cpp)
+  void nbmV497Minute ();                                           // ogni minuto, da on_the_minute
+  void nbmV497Tip (QString const& text, QWidget * anchor = nullptr); // avviso leggero: barra e fumetto
+  void nbmMemGuardCheck ();                                        // x86 oltre 1,5 GB: «Libera e avvisa»
+  nbm::memguard::Guard m_nbmMemGuard;
+  bool nbmRigModeFix ();                                           // modo sbagliato: «Rimetto io il modo giusto»
+  void nbmRigModeRestoreAfterTx (int tries);                       // modo rimandato a PTT abbassato
+  bool nbmRigBusy () const;                                        // TX in corso, in partenza o in chiusura
+  QVector<qint64> m_nbmRigModeAttempts;                            // tentativi (ms), al massimo 2 in 10 minuti
+  void nbmAllTxtMonthly (QDateTime const& lineUtc);                                        // ALL.TXT -> ALL-AAAA-MM.TXT a inizio mese
+  int m_nbmAllTxtMonth {0};                                        // mese (anno*12+mese, UTC) gia' controllato
+  qint64 m_nbmAllTxtRetryMs {0};                                   // ultimo tentativo (dopo un rifiuto: 60 s)
+  void nbmQsoDuplicateCheck (QString const& call, QString const& band, QString const& mode);   // QSO doppio
   void add_child_to_event_filter (QObject *);
   void remove_child_from_event_filter (QObject *);
   void setup_status_bar (bool vhf);
@@ -3069,6 +3359,30 @@ private:
   void logDecoderAbnormalClear(QString const& reason);
   void finishDecoderDiagnostic();
   void clearHungDecoderStatus(QString const& reason);
+  void nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): decoder uscito da solo (widgets/mainwindow_v496.cpp)
+  void nbmDecoderExited (DecoderBackend::Failure const& failure);
+  void nbmDecoderExitRestart (int tries);
+  void nbmDecoderExitWav ();
+  bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
+  // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): decoder che manca (antivirus)
+  bool nbmDecoderFileMissing (DecoderBackend::Failure const& failure);
+  bool nbmDecoderMissingPopup (QString const& file, bool retry);
+  bool nbmProcessFileMissing (QString const& program);
+  QStringList m_nbmMissingShown;
+  void nbmDecoderMissingBar (QString const& file);
+  QString m_nbmMissingFile;          // file del decoder che manca (vuoto: niente)
+  QLabel * m_nbmMissingLabel {nullptr};
+  bool m_nbmDecExitPending {false};
+  int m_nbmDecStartRetries {0};
+  nbm::decrestart::State m_nbmDecExit;
+  QElapsedTimer m_nbmDecExitClock;
+  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): log ADIF bloccato (logbook/NbmAdifReserve.hpp)
+  int nbmAdifLog (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                  QByteArray const& adif);
+  bool nbmAdifReserveFlush (QString const& why);
+  void nbmAdifReserveTimer ();
+  QTimer * m_nbmAdifReserveTimer {nullptr};
   bool is77BitMode () const;
   void cease_auto_Tx_after_QSO ();
   Q_SLOT void ARRL_Digi_Display();

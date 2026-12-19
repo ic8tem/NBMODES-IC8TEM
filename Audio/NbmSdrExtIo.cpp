@@ -3,9 +3,11 @@
 // quella dell'IC-7610 per l'uscita I/Q sulla porta USB 2 (DLL Icom, non inclusa nell'installer).
 // Formati I/Q gestiti: 16, 24 e 32 bit interi, 32 bit float.
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmPeMachine.hpp"
 
 #if defined (Q_OS_WIN)
 #include <QFile>
+#include <QCoreApplication>
 #include <QLibrary>
 #include <cstring>
 #include <QMutex>
@@ -29,7 +31,10 @@ namespace nbm
     using SetHWLO_t = int (__stdcall *) (long);
     using SetHWLO64_t = int64_t (__stdcall *) (int64_t);
     using GetHWSR_t = long (__stdcall *) ();
-    using Callback_t = int (__stdcall *) (int, int, float, void *);
+    // IC8TEM-Claude (17/12, voce 461): le funzioni della DLL sono __stdcall, ma la callback no: e' cdecl
+    // (pfnExtIOCallback senza convenzione). Verificato sulla ExtIO_SDRplay_RSP1A.dll a 32 bit: dopo ogni chiamata
+    // alla callback c'e' add esp,0x10. Con __stdcall la build a 32 bit toglieva due volte i 16 byte; a 64 bit e' uguale.
+    using Callback_t = int (*) (int, int, float, void *);
     using SetCallback_t = void (__stdcall *) (Callback_t);
     using ShowGUI_t = void (__stdcall *) ();
 
@@ -46,27 +51,30 @@ namespace nbm
 
       bool open (QVariantMap const& config, QString * error) override
       {
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {if (error) *error = e; lib_.unload (); return false;};
-        // le ExtIO per HDSDR sono quasi tutte a 32 bit: NBMODES (64 bit) non puo' caricarle
+        // le ExtIO per HDSDR sono quasi tutte a 32 bit: NBMODES a 64 bit non puo' caricarle, quello a 32 bit si'.
+        // IC8TEM-Claude (17/12, voce 461): si rifiuta solo la DLL di architettura diversa dall'eseguibile (prima si
+        // rifiutavano le DLL a 32 bit anche nella build a 32 bit)
         {
           QFile f {config.value ("device").toString ()};
           if (f.open (QIODevice::ReadOnly))
             {
-              auto const h = f.read (4096);
-              quint32 pe = 0;
-              if (h.size () > 0x40) std::memcpy (&pe, h.constData () + 0x3c, 4);
-              if (pe + 6 < quint32 (h.size ()) && h.mid (int (pe), 4) == QByteArray ("PE\0\0", 4))
+              quint16 const machine = peMachine (f.read (4096));
+              if (machine && machine != peMachineOfThisBuild ())
                 {
-                  quint16 machine = 0;
-                  std::memcpy (&machine, h.constData () + pe + 4, 2);
-                  if (machine == 0x14c)
-                    return fail ("questa DLL ExtIO e' a 32 bit e NBMODES e' a 64 bit: non si puo' caricare "
-                                 "(per l'IC-7610 usare \"IC-7610 diretto\"; per le altre e' previsto un ponte a 32 bit)");
+                  if (machine == PeMachineI386)
+                    return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose \"IC-7610 direct\"; a 32-bit bridge is planned for the others)"));
+                  if (machine == PeMachineAmd64)
+                    return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)"));
+                  return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded").arg (machine, 0, 16));
                 }
             }
         }
         lib_.setFileName (config.value ("device").toString ());
-        if (!lib_.load ()) return fail (QString {"DLL ExtIO non caricata: %1"}.arg (lib_.errorString ()));
+        if (!lib_.load ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO DLL not loaded: %1").arg (lib_.errorString ()));
         auto sym = [&] (char const * n) {return lib_.resolve (n);};
         initHW_ = reinterpret_cast<InitHW_t> (sym ("InitHW"));
         openHW_ = reinterpret_cast<OpenHW_t> (sym ("OpenHW"));
@@ -79,15 +87,15 @@ namespace nbm
         getHWSR_ = reinterpret_cast<GetHWSR_t> (sym ("GetHWSR"));
         auto const setCallback = reinterpret_cast<SetCallback_t> (sym ("SetCallback"));
         if (!initHW_ || !openHW_ || !(startHW_ || startHW64_) || !stopHW_ || !closeHW_ || !setCallback)
-          return fail ("la DLL non e' una ExtIO completa (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)");
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)"));
         char hwName[256] {}, hwModel[256] {};
         int type = 0;
-        if (!initHW_ (hwName, hwModel, type)) return fail ("InitHW: dispositivo non trovato");
+        if (!initHW_ (hwName, hwModel, type)) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "InitHW: device not found"));
         type_ = type;
         if (type_ != 3 && type_ != 5 && type_ != 6 && type_ != 7)
-          return fail (QString {"formato I/Q ExtIO %1 non gestito"}.arg (type_));
+          return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO I/Q format %1 not supported").arg (type_));
         setCallback (&ExtIoBackend::callback);
-        if (!openHW_ ()) return fail ("OpenHW: apertura non riuscita");
+        if (!openHW_ ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "OpenHW: opening failed"));
         center_ = config.value ("centerHz").toDouble ();
         g_active = this;
         int const n = startHW64_ ? startHW64_ (int64_t (center_)) : startHW_ (long (center_));
@@ -95,7 +103,7 @@ namespace nbm
           {
             g_active = nullptr;
             closeHW_ ();
-            return fail ("StartHW: flusso non avviato");
+            return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "StartHW: stream not started"));
           }
         blockPairs_ = n;
         rate_ = getHWSR_ ? double (getHWSR_ ()) : config.value ("rate", 192000).toDouble ();
@@ -126,7 +134,7 @@ namespace nbm
       }
 
     private:
-      static int __stdcall callback (int cnt, int status, float, void * data)
+      static int callback (int cnt, int status, float, void * data)   // cdecl, vedi Callback_t
       {
         auto * self = g_active.load ();
         if (!self) return 0;

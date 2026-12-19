@@ -28,6 +28,7 @@
 
 #include "commons.h"
 #include "widgets/NbmFalseDecode.hpp"
+#include "widgets/NbmPanelLines.hpp"
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
 #include "JttyReceiveLine.hpp"
@@ -245,6 +246,32 @@ private:
   }
 
 private slots:
+  // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): 2000 righe sui PC con 4 GB o meno
+  void panelLinesFollowRam ()
+  {
+    QCOMPARE (nbm::panelMaxLines (3263, false), 2000);    // 4 GB, Windows 7 a 32 bit
+    QCOMPARE (nbm::panelMaxLines (4007, false), 2000);    // 4 GB con scheda integrata
+    QCOMPARE (nbm::panelMaxLines (5978, false), 5000);    // 6 GB
+    QCOMPARE (nbm::panelMaxLines (16310, false), 5000);
+    QCOMPARE (nbm::panelMaxLines (0, false), 5000);       // RAM non nota
+    // IC8TEM (18/12): «Sì, sempre 2000 nella x86», qualunque sia la RAM
+    QCOMPARE (nbm::panelMaxLines (16310, true), 2000);
+    QCOMPARE (nbm::panelMaxLines (0, true), 2000);
+    QCOMPARE (nbm::panelMaxLines (16310), sizeof (void *) == 4 ? 2000 : 5000);   // questa compilazione
+    QCOMPARE (DisplayText::nbmMaxLines (), 5000);
+    DisplayText::setNbmMaxLines (nbm::panelMaxLines (4007, false));
+    {
+      DisplayText display;
+      QCOMPARE (display.document ()->maximumBlockCount (), 2000);
+      QTextCursor cursor {display.document ()};
+      for (int i = 0; i < 2500; ++i) cursor.insertText (QStringLiteral ("riga %1\n").arg (i));
+      QCOMPARE (display.document ()->blockCount (), 2000);
+      QVERIFY (display.document ()->lastBlock ().previous ().text ().startsWith (QStringLiteral ("riga 2499")));
+    }
+    DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);
+    DisplayText display;
+    QCOMPARE (display.document ()->maximumBlockCount (), 5000);
+  }
   void workedFactsRespectSharedMatchingOptions_data ()
   {
     QTest::addColumn<bool> ("byMode");
@@ -518,6 +545,42 @@ private slots:
     display.insertLineSpacer ("------ 2026-12-08 - 15:10:30 UTC - 20m - FT8 ------");
     QCOMPARE (display.document ()->blockCount (), 3);
     QVERIFY (display.document ()->firstBlock ().text ().contains ("15:10:15"));
+  }
+
+  // IC8TEM-Claude (16/12, IC8TEM: «tutti i chiamanti verso la stazione che opera devono uscire sempre in rosso!»)
+  void callersToMeAreAlwaysRed ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    nbm::workedStyle () = nbm::WorkedStyle {};
+    nbm::workedStyle ().n2Mode = 0;
+    nbm::workedStyle ().inverse = true;   // anche con «testo/sfondo invertiti»
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    QVERIFY (display.displayDecodedText (DecodedText {"060522 -10  0.3  815 ~  W1AAA K1ABC -10"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    QTextCursor c = lastBlockOf (display);
+    c.movePosition (QTextCursor::StartOfBlock);
+    c.movePosition (QTextCursor::NextCharacter, QTextCursor::KeepAnchor);
+    QBrush bg = c.charFormat ().background ();
+    if (bg.style () == Qt::NoBrush) bg = lastBlockOf (display).blockFormat ().background ();
+    QCOMPARE (bg.color (), (QColor {0xff, 0x66, 0x66}));
+
+    // mio nominativo senza /P, chi scrive col /P; e l'evidenza di un nominativo non copre il rosso
+    QVERIFY (display.displayDecodedText (DecodedText {"060537 -10  0.3  815 ~  W1AAA/P K1ABC -10"},
+                                         "W1AAA", "FT4", true, logbook, "20m"));
+    display.highlight_callsign ("K1ABC", QColor {Qt::green}, QColor {Qt::blue}, false);
+    c = lastBlockOf (display);
+    int const at = lastBlockOf (display).block ().text ().indexOf ("K1ABC");
+    QVERIFY (at >= 0);
+    c.setPosition (lastBlockOf (display).block ().position () + at);
+    c.movePosition (QTextCursor::NextCharacter, QTextCursor::KeepAnchor);
+    bg = c.charFormat ().background ();
+    if (bg.style () == Qt::NoBrush) bg = lastBlockOf (display).blockFormat ().background ();
+    QCOMPARE (bg.color (), (QColor {0xff, 0x66, 0x66}));
+    nbm::workedStyle () = nbm::WorkedStyle {};
   }
 
   void myCallMarkers ()

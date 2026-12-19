@@ -1,6 +1,7 @@
 module ft8_decode
   use packjt77, only: pack77_state
   use nbm_srcstat, only: nbm_src_note   ! IC8TEM-Claude (6/12): benchmark dei decoder (passate 1-3)
+  use nbm_plaus, only: nbm_plaus_ok     ! IC8TEM-Claude (16/12): righe false di b8 in aggiunta
   use nbm_blank, only: nbm_blank_real   ! voce 370: impulsi azzerati o riparati, comune a FT8, FT4 e Q65
   use decoder_engine_types, only: ft8_signal_evidence
 
@@ -33,6 +34,19 @@ module ft8_decode
      logical, allocatable :: lsubtracted(:)
      character(len=37), allocatable :: allmessages(:)
      integer, allocatable :: allsnrs(:)
+     ! IC8TEM-Claude (15/12, IC8TEM: «WSJT-X b8 in aggiunta», autoadattivo): quando il kernel fa girare b8 dopo
+     ! il multithread, known_extra sono le righe gia' emesse nel periodo (non si ripetono) ed extra_deadline e'
+     ! l'eta' del periodo (nbm_period_age, s) oltre la quale b8 smette; 0 = nessun limite (b8 normale).
+     integer :: nknown_extra=0
+     character(len=37), allocatable :: known_extra(:)
+     real*8 :: extra_deadline=0.d0
+     logical :: extra_stopped=.false.
+     logical :: extra_mode=.false.       ! b8 in aggiunta: decodifica finale senza le anticipate di b8
+     integer :: nall_extra=0             ! righe trovate da b8 nell'ultima decodifica (allmessages)
+     ! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6): periodo (hhmmss) delle righe nella tabella a7 corrente
+     ! (k=1) per pari/dispari, e se nel giro in corso si fa il blocco a7 (solo nel primo giro di b8)
+     integer :: a7_nutc1(0:1)=-1
+     logical :: extra_a7=.true.
    contains
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
@@ -40,6 +54,7 @@ module ft8_decode
      procedure :: decode_blanked
      procedure :: reset => reset_ft8_decoder
      procedure :: release_input => release_ft8_input
+     procedure :: extra_begin
   end type ft8_decoder
 
   private :: initialize_ft8_decoder
@@ -147,7 +162,7 @@ contains
     real sbase(NH1)
     real candidate(3,MAXCAND)
     logical, intent(in) :: lft8apon,lapcqonly,nagain
-    logical newdat,lsubtract,ldupe,lrefinedt,ltry_a8
+    logical newdat,lsubtract,ldupe,lrefinedt,ltry_a8,lplaus
     logical*1 ldiskdat
     logical la8
     character*12 mycall12,hiscall12,call_1,call_2
@@ -174,7 +189,7 @@ contains
 1001 format("000000_",i6.6)
 
     la8=.true.
-    if(nzhsym .eq. 41) jseq=mod(nutc/5,2)
+    if(nzhsym .eq. 41 .or. this%extra_mode) jseq=mod(nutc/5,2)   ! b8 in aggiunta: non c'e' la 41
     if(nutc0.eq.-1) then
        msg0=' '
        dt0=0.
@@ -183,7 +198,9 @@ contains
 
 ! Added 41==nzhsym to force a reset if the same wav file is processed twice or
 ! more in a row, in which case nutc.eq.nutc0 and ndec(jseq,1) doesn't get reset
-    if(nzhsym==41 .or. (nutc.ne.nutc0)) then
+! IC8TEM-Claude (16/12, voce 439, revisione 2.6): in b8 in aggiunta la rotazione la fa extra_begin, una volta per
+! periodo e solo se la tabella e' del periodo di 30 s prima
+    if(.not.this%extra_mode .and. (nzhsym==41 .or. (nutc.ne.nutc0))) then
 ! New UTC.  Move previously saved 'a7' data from k=1 to k=0
        iz=ndec(jseq,1)
        dt0(1:iz,jseq,0)  = dt0(1:iz,jseq,1)
@@ -344,26 +361,58 @@ contains
            if(.not.ldupe .and. associated(this%callback)) then
               qual=1.0-(nharderrors+dmin)/60.0 ! scale qual to [0.0,1.0]
               if(emedelay.ne.0) xdt=xdt+2.0
-              call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
-              call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
-              call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+              ! IC8TEM-Claude (15/12, b8 in aggiunta): una riga gia' emessa dal multithread non si ripete, ma entra
+              ! lo stesso nella tabella a7, che al periodo dopo serve a cercare il seguito del QSO.
+              ! IC8TEM-Claude (16/12, voce 439, revisione 2.7): le righe gia' note sono gia' nella tabella a7 (extra_begin
+              ! ci mette quelle del multithread, il giro 1 le sue): non si salvano due volte
+              ! IC8TEM-Claude (16/12, IC8TEM: «si aggiungi contro righe false»): in aggiunta al multithread una
+              ! riga nuova non plausibile (nominativo fuori da cty.dat, locatore a piu' di 4500 km dal paese, P5)
+              ! si scarta del tutto: niente uscita, niente tabella a7, quindi niente storia FT8SD (lib/nbm_plaus.f90)
+              ! IC8TEM-Claude (17/12, voce 460, verifica 451 R2-8): niente «cycle» per la riga non plausibile, che
+              ! saltava il controllo del tempo di b8 in aggiunta qui sotto
+              if(.not.extra_known(this,msg37)) then
+                 lplaus=.true.
+                 if(this%extra_mode) lplaus=nbm_plaus_ok(msg37)
+                 if(lplaus) then
+                    call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                    call nbm_src_note(min(ipass,3))   ! IC8TEM-Claude (6/12): passata 1, 2 o 3 di WSJT-X beta8
+                    call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+                 endif
+              else if(.not.this%extra_mode) then
+                 call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+              endif
            endif
         endif
         call timestamp(tsec,tseq,ctime)
         if(.not.ldiskdat .and. nzhsym.eq.41 .and.                        &
              tseq.ge.13.4d0) go to 800                 !Bail out before done
+        if(this%extra_deadline.gt.0.d0) then         ! b8 in aggiunta: tempo finito, si ferma qui
+           if(nbm_period_age().ge.this%extra_deadline) then
+              this%extra_stopped=.true.
+              go to 800
+           endif
+        endif
       enddo  ! icand
    enddo  ! ipass
 
 800 ndec_early=0
+   this%nall_extra=ndecodes
    if(nzhsym.lt.50) ndec_early=ndecodes
    
 900 continue
 
    if(lft8apon .and. ncontest.ne.6 .and. ncontest.ne.7 .and. nzhsym.eq.50 .and. &
-        ndec(jseq,0).ge.1) then
+        ndec(jseq,0).ge.1 .and. .not.this%extra_stopped .and.                        &
+        (.not.this%extra_mode .or. this%extra_a7)) then
       newdat=.true.
       do i=1,ndec(jseq,0)
+         ! IC8TEM-Claude (16/12, voce 439, revisione 2.3): anche qui il limite di tempo di b8 in aggiunta
+         if(this%extra_deadline.gt.0.d0) then
+            if(nbm_period_age().ge.this%extra_deadline) then
+               this%extra_stopped=.true.
+               exit
+            endif
+         endif
          if(f0(i,jseq,0).eq.-99.0) exit
          if(f0(i,jseq,0).eq.-98.0) cycle
          if(index(msg0(i,jseq,0),'<').ge.1) cycle      !### Temporary ###
@@ -390,8 +439,15 @@ contains
                iaptype=7
                qual=1.0
                if(index(msg37,trim(hiscall12)).gt.0) la8=.false.
-               call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
-               call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               if(.not.extra_known(this,msg37)) then
+                  if(this%extra_mode) then
+                     if(.not.nbm_plaus_ok(msg37)) cycle   ! IC8TEM-Claude (16/12): come sopra
+                  endif
+                  call this%callback(sync,nsnr,xdt,f1,msg37,iaptype,qual,evidence)
+                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               else if(.not.this%extra_mode) then
+                  call ft8_a7_save(jseq,xdt,f1,msg37)  !Enter decode in table
+               endif
             endif
          endif
       enddo
@@ -422,6 +478,86 @@ contains
    end associate
    return
 end subroutine decode
+
+! IC8TEM-Claude (16/12, voce 439, revisione 2.1/2.6/2.7): da chiamare prima dei giri di b8 in aggiunta, con le righe
+! gia' emesse nel periodo (multithread, NB2). Ruota la tabella a7 una volta per periodo e solo se la tabella corrente
+! e' del periodo di 30 s prima (altrimenti, dopo periodi senza b8, a7 cercava il seguito di QSO di minuti prima); con
+! lo stesso periodo di nuovo (riprova da disco) la tabella corrente si rifa' da capo invece di accumulare doppioni.
+! Poi ci mette le righe gia' emesse: cosi' ft8_a7_save segna -98 le voci del periodo prima il cui seguito e' gia'
+! decodificato, e il blocco a7 non lo cerca di nuovo sul residuo (come in WSJT-X).
+subroutine extra_begin(this,nutc,msgs,freqs,dts,n)
+  use ft8_a7, only: jseq,ndec,dt0,f0,msg0,ft8_a7_save
+  class(ft8_decoder), intent(inout) :: this
+  integer, intent(in) :: nutc,n
+  character(len=37), intent(in) :: msgs(n)
+  real, intent(in) :: freqs(n),dts(n)
+  integer :: i,j,iz,nprev,ns,nsprev
+  j=mod(nutc/5,2)
+  jseq=j
+  nprev=this%a7_nutc1(j)
+  if(nprev.ne.nutc) then
+     ns=3600*(nutc/10000)+60*mod(nutc/100,100)+mod(nutc,100)
+     nsprev=-1
+     if(nprev.ge.0) nsprev=3600*(nprev/10000)+60*mod(nprev/100,100)+mod(nprev,100)
+     if(nsprev.ge.0 .and. mod(ns-nsprev+86400,86400).eq.30) then
+        iz=ndec(j,1)
+        dt0(1:iz,j,0)=dt0(1:iz,j,1)
+        f0(1:iz,j,0)=f0(1:iz,j,1)
+        msg0(1:iz,j,0)=msg0(1:iz,j,1)
+        ndec(j,0)=iz
+     else
+        ndec(j,0)=0
+     endif
+  endif
+  ndec(j,1)=0
+  dt0(:,j,1)=0.
+  f0(:,j,1)=0.
+  this%a7_nutc1(j)=nutc
+  this%nutc0=nutc
+  do i=1,n
+     call ft8_a7_save(j,dts(i),freqs(i),msgs(i))
+  enddo
+end subroutine extra_begin
+
+! IC8TEM-Claude (15/12, b8 in aggiunta): vero se msg e' gia' fra le righe emesse nel periodo da un altro motore.
+! I nominativi tra parentesi angolari (<CALL> risolto, <...> no) contano come uguali.
+logical function extra_known(this,msg)
+  class(ft8_decoder), intent(in) :: this
+  character(len=37), intent(in) :: msg
+  character(len=37) :: a,b
+  integer :: i
+  extra_known=.false.
+  if(this%nknown_extra.le.0 .or. .not.allocated(this%known_extra)) return
+  a=nohash(msg)
+  do i=1,min(this%nknown_extra,size(this%known_extra))
+     if(this%known_extra(i).eq.msg) then
+        extra_known=.true.; return
+     endif
+     if(index(msg,'<').gt.0 .or. index(this%known_extra(i),'<').gt.0) then
+        b=nohash(this%known_extra(i))
+        if(a.eq.b) then
+           extra_known=.true.; return
+        endif
+     endif
+  enddo
+contains
+  function nohash(m) result(r)
+    character(len=37), intent(in) :: m
+    character(len=37) :: r
+    integer :: j,k,n
+    r=' '; n=0; j=1
+    do while(j.le.37)
+       if(m(j:j).eq.'<') then
+          k=index(m(j:),'>')
+          if(k.gt.0 .and. n.lt.35) then
+             n=n+1; r(n:n+1)='<>'; n=n+1; j=j+k; cycle
+          endif
+       endif
+       if(n.ge.36) exit
+       n=n+1; r(n:n)=m(j:j); j=j+1
+    enddo
+  end function nohash
+end function extra_known
 
 
 ! NBMODES-IC8TEM (D2): recupero dei segnali FT8 con drift lineare (VHF e oltre), come
@@ -514,6 +650,7 @@ end subroutine decode
     deallocate(ddr)
   end subroutine decode_drift
 
+! Provenienza di NB2 (WDSP, NR0V, solo idea) e di ZAP (WSJT, K1JT): voce 467, vedi lib/nbm_blank.f90 e docs/PROVENIENZA.md.
 ! NBMODES-IC8TEM (D4): noise blanker NB2 "con e senza" (idea di MSHV-IC8TEM). Gli impulsi
 ! (blocchi da 1,3 ms oltre 5 volte il valore mediano) vengono azzerati in una copia
 ! dell'audio, poi un passaggio di decodifica sulla copia aggiunge solo i messaggi nuovi

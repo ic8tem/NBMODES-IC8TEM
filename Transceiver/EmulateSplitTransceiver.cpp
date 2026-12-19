@@ -50,6 +50,7 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
     Q_EMIT failure (reason);
   });
   connect (wrapped_.get (), &Transceiver::rf_power_level, this, &Transceiver::rf_power_level);
+  connect (wrapped_.get (), &Transceiver::link_state_changed, this, &Transceiver::link_state_changed);   // voce 485
 }
 
 void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_number) noexcept
@@ -205,6 +206,12 @@ void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Eviden
 {
   if (report.path == RigFrequency::Path::Rx && report.basis == RigFrequency::Basis::Readback && !report.operation)
     check_rx_restored (report.value);
+  // IC8TEM-Claude (16/12, IC8TEM: "il programma va in trasmissione su sub-banda cw e non in su vfo giusto della
+  // ricezione", IZ1DNQ log 19:01:30, HRD 6.10): la radio avvolta lavora in simplex, quindi una sua lettura sul percorso
+  // TX senza comando (il VFO B, per IZ1DNQ 14,020 MHz rimasto dal CW) non e' la frequenza di trasmissione: col Fake It
+  // la TX la decide il programma (come in handle_update, che riporta sempre tx_frequency_). Prima la lettura passava e
+  // diventava la TX in cache: tutte le trasmissioni uscivano su 14,020, anche ascoltando sui 30 m
+  if (report.path == RigFrequency::Path::Tx && !report.operation) return;
   auto logical = report;
   if (!logical.operation && logical.path == RigFrequency::Path::Rx)
     {

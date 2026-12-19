@@ -158,6 +158,12 @@ QString MainWindow::checkQsoCompletionTest (QString const& requestedProfile)
   };
   auto prepare = [&] (QString const& mode, QString const& call, double period = 15.0) {
     endQsoRepeat (QsoRepeatEnd::Superseded);
+    // IC8TEM-Claude (19/12, build x64 della 1.11.0 su GitHub: 6 prove qso_completion fallite, «first RR73 logging
+    // changed the active repeat», logState None): ogni QSO finto qui ripete W1AW (o W2XYZ, W3OLD) nella stessa banda e
+    // modo entro pochi secondi, e il blocco V11 (9/12, IC8TEM: «lo stesso nominativo, banda e modo entro 10 minuti si
+    // registra una volta sola») giustamente salta la seconda registrazione automatica. Ogni prepare() e' un QSO nuovo:
+    // si svuota il blocco, che ha le sue prove in test_nbm_log_guard
+    m_nbmLogGuard.clear ();
     auto_tx_mode (false);
     m_mode = mode;
     m_specOp = SpecOp::NONE;

@@ -23,8 +23,14 @@
 #endif
 #include "HamlibVfoRoleState.hpp"
 #include "NbmCatHealth.hpp"
+#include "NbmFt847Meter.hpp"     // voce 504: potenza in TX dell'FT-847 dal misuratore PO
+#include "NbmRfPowerLevel.hpp"   // voce 504: scritta al posto del cursore Potenza
+#include "NbmHamlibError.hpp"
 #include "pimpl_impl.hpp"
 #include "moc_HamlibTransceiver.cpp"
+
+// voce 504: il numero del modello in NbmFt847Meter.hpp e' quello della Hamlib in uso
+static_assert (nbm::ft847::kModel == static_cast<unsigned> (RIG_MODEL_FT847), "RIG_MODEL_FT847 cambiato in Hamlib");
 
 #if HAVE_HAMLIB_OLD_CACHING
 #define HAMLIB_CACHE_ALL CACHE_ALL
@@ -218,6 +224,7 @@ public:
 
   void error_check (int ret_code, QString const& doing) const;
   void set_conf (char const * item, char const * value);
+  void set_conf_optional (char const * item, char const * value);
   QByteArray get_conf (char const * item);
   Transceiver::MODE map_mode (rmode_t) const;
   rmode_t map_mode (Transceiver::MODE mode) const;
@@ -323,8 +330,21 @@ void HamlibTransceiver::impl::error_check (int ret_code, QString const& doing) c
 {
   if (RIG_OK != ret_code)
     {
-      CAT_ERROR ("error: " << rigerror (ret_code));
-      throw error {tr ("Hamlib error: %1 while %2").arg (rigerror (ret_code)).arg (doing)};
+      // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): rigerror () di Hamlib >= 4.5 e' tutto il buffer di debug con
+      // la frase dell'errore in fondo; nel riquadro rosso (tagliato a 400 caratteri) restava solo il debug piu' vecchio
+      // («rig_set_conf: ptt_share='1'»), che sembrava la causa. All'operatore la sola frase; il debug nel registro e
+      // nei «Dettagli» (nbm::cat::lastHamlibDetails).
+      auto const text = nbm::cat::splitHamlibError (ret_code, QString::fromLocal8Bit (rigerror (ret_code)));
+      CAT_ERROR ("error: " << text.phrase.toStdString () << " while " << doing.toStdString ()
+                 << (text.details.isEmpty () ? std::string {} : " | debug di Hamlib: " + QString {text.details}.replace (QLatin1Char ('\n'), QStringLiteral (" | ")).toStdString ()));
+      nbm::cat::setLastHamlibDetails (text.details);
+      QString message = tr ("Hamlib error: %1 while %2").arg (text.phrase).arg (doing);
+      // registro di IK0LYL, 17/12 15:22:50 UTC: «serial port COM4 is already open» -> Access denied a ogni tentativo,
+      // con la porta ancora tenuta dalla copia di NBMODES rimasta appesa nel driver. Si dice cosa fare.
+      if (-RIG_EACCESS == ret_code || text.details.contains (QStringLiteral ("is already open")))
+        message += tr (". The radio's port is held by another program, or by a copy of NBMODES that did not close: "
+                       "unplug the radio's USB cable for a few seconds (or restart Windows).");
+      throw error {message};
     }
 }
 
@@ -374,6 +394,22 @@ void HamlibTransceiver::impl::set_conf (char const * item, char const * value)
   if (RIG_CONF_END != token)	// only set if valid for rig model
     {
       error_check (rig_set_conf (rig_.data (), token, value), tr ("setting a configuration item"));
+    }
+}
+
+// IC8TEM-Claude (17/12, voce 479, IK0LYL): impostazioni che migliorano ma non servono (ptt_share, no_xchg): se il
+// backend della radio le rifiuta si saltano con una riga nel registro, invece di un guasto che fa ripartire la
+// riconnessione automatica all'infinito (ogni tentativo ricostruisce la radio e ritrova lo stesso rifiuto)
+void HamlibTransceiver::impl::set_conf_optional (char const * item, char const * value)
+{
+  try
+    {
+      set_conf (item, value);
+    }
+  catch (std::exception const& e)
+    {
+      BOOST_LOG_SEV (*logger_, boost::log::trivial::warning)
+        << "Hamlib: impostazione " << item << "=" << value << " non accettata da questa radio, si salta: " << e.what ();
     }
 }
 
@@ -432,7 +468,7 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
         {
           m_->set_conf ("ptt_type", "RTS");
         }
-      m_->set_conf ("ptt_share", "1");
+      m_->set_conf_optional ("ptt_share", "1");   // voce 479: facoltativa
     }
 
   // do this late to allow any configuration option to be overriden
@@ -452,8 +488,31 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
     }
   if (!m_->is_dummy_)
     {
-      // printf("Hamlib open params: power_on=%d power_off=%d ptt_share=%d\n",(params.poll_interval & rig__power) == rig__power,(params.poll_interval & rig__power_off) == rig__power_off,(params.poll_interval & ptt__share) == ptt__share);
-      if (params.poll_interval & do__pwr) { do_pwr_ = true; do_swr_ = true;}
+      if (params.poll_interval & do__pwr) { do_pwr_ = true; do_swr_ = true; pwr_requested_ = true;}
+      // IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Accendi la radio all'avvio», come JTDX: Hamlib accende
+      // da se' in rig_open (con le attese e i byte di risveglio del modello). Configuration mette il bit solo
+      // alla prima apertura del CAT. auto_power_off invece mai: rig_close c'e' anche a ogni riavvio del CAT,
+      // lo spegnimento passa da power_off (solo alla chiusura di NBMODES).
+      if (params.poll_interval & rig__power)
+        {
+          if (rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_POWERSTAT))
+            {
+              // un rifiuto non deve impedire di aprire il CAT: solo un avviso nel log
+              try
+                {
+                  m_->set_conf ("auto_power_on", "1");
+                  LOG_LOG_LOCATION (this->logger (), info, "voce 413: accensione della radio chiesta all'apertura (Hamlib auto_power_on)");
+                }
+              catch (std::exception const& e)
+                {
+                  LOG_LOG_LOCATION (this->logger (), warning, "voce 413: Hamlib non accetta auto_power_on: " << e.what ());
+                }
+            }
+          else
+            {
+              LOG_LOG_LOCATION (this->logger (), warning, "voce 413: questa radio in Hamlib non sa accendersi via CAT (set_powerstat assente)");
+            }
+        }
 
       switch (rig_get_caps_int (m_->model_, RIG_CAPS_PORT_TYPE))
         {
@@ -551,19 +610,12 @@ HamlibTransceiver::HamlibTransceiver (logger_type * logger,
         {
           m_->set_conf ("ptt_type", "RTS");
         }
-      m_->set_conf ("ptt_share", "1");
+      m_->set_conf_optional ("ptt_share", "1");   // voce 479: facoltativa
     }
 
   // Make Icom CAT split commands less glitchy
   // (30/11) con l'Hamlib di Windows l'IC-7300 rifiuta no_xchg: non e' un errore che deve fermare il CAT
-  try
-    {
-      m_->set_conf ("no_xchg", "1");
-    }
-  catch (std::exception const& e)
-    {
-      LOG_INFO ("Hamlib: no_xchg non accettato dalla radio, si prosegue: " << e.what ());
-    }
+  m_->set_conf_optional ("no_xchg", "1");
 
   // do this late to allow any configuration option to be overriden
   load_user_settings ();
@@ -672,6 +724,21 @@ int HamlibTransceiver::do_start ()
   rf_power_ok_ = !m_->is_dummy_ && !m_->ptt_only_
     && rig_has_get_level (m_->rig_.data (), RIG_LEVEL_RFPOWER)
     && rig_has_set_level (m_->rig_.data (), RIG_LEVEL_RFPOWER);
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG: col FT-847 il cursore Potenza spariva senza spiegazione): radio aperta
+  // via CAT che non accetta RIG_LEVEL_RFPOWER = scritta al posto del cursore (Transceiver/NbmRfPowerLevel.hpp)
+  rf_power_fixed_ = !m_->is_dummy_ && !m_->ptt_only_ && !rf_power_ok_;
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG: «POWER: 0mWatts» anche in TX su 144,174 MHz; IC8TEM: in JTDX la
+  // potenza si legge): l'FT-847 non ha wattmetro in Hamlib, ha il misuratore PO/ALC dello stato TX (0xF7), che la
+  // Hamlib ufficiale da' come RIG_LEVEL_ALC. Come JTDX: in TX lo si legge e lo si passa in watt con la tabella
+  // del fork Hamlib di JTDX. Nessun comando in piu' in ricezione; 0xF7 e' solo una domanda, non accende la TX.
+  tx_wanted_ = false;
+  ft847_po_meter_ = !m_->is_dummy_ && !m_->ptt_only_
+    && nbm::ft847::usesPoMeter (static_cast<unsigned> (m_->model_), pwr_requested_, do_pwr_,
+                                rig_has_get_level (m_->rig_.data (), RIG_LEVEL_ALC));
+  if (ft847_po_meter_)
+    CAT_INFO ("voce 504: FT-847, potenza in TX letta dal misuratore PO/ALC (stato TX 0xF7, tasto METER della radio su PO)");
+  else if (nbm::ft847::kModel == static_cast<unsigned> (m_->model_) && !pwr_requested_)
+    CAT_INFO ("voce 504: FT-847, potenza in TX non letta: casella «Leggere e visualizzare PWR e SWR» non spuntata");
 
   // the Net rigctl back end promises all functions work but we must
   // test get_vfo as it determines our strategy for Icom rigs
@@ -897,6 +964,9 @@ int HamlibTransceiver::do_start ()
 void HamlibTransceiver::do_stop ()
 {
   rf_power_ok_ = false;
+  rf_power_fixed_ = false;   // voce 504
+  ft847_po_meter_ = false;   // voce 504
+  tx_wanted_ = false;        // voce 504
   if (m_->is_dummy_ && !m_->ptt_only_)
     {
       rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_frequency_);
@@ -907,6 +977,17 @@ void HamlibTransceiver::do_stop ()
           rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &impl::dummy_mode_, &width);
         }
     }
+  // voce 413: spegnimento armato da power_off (solo alla chiusura di NBMODES), dopo il ritorno in ricezione
+  // fatto da TransceiverBase::shutdown e prima di chiudere la porta
+  if (power_off_armed_ && m_->rig_ && !m_->is_dummy_ && !m_->ptt_only_)
+    {
+      auto const rc = rig_set_powerstat (m_->rig_.data (), RIG_POWER_OFF);
+      if (RIG_OK == rc)
+        CAT_INFO ("voce 413: comando di spegnimento mandato alla radio alla chiusura di NBMODES");
+      else
+        CAT_WARNING ("voce 413: spegnimento via CAT non riuscito: " << rigerror (rc));
+    }
+  power_off_armed_ = false;
   if (m_->rig_)
     {
       rig_close (m_->rig_.data ());
@@ -1210,7 +1291,8 @@ void HamlibTransceiver::query_rf_power ()
 {
   if (!rf_power_ok_ || !m_->rig_)
     {
-      Q_EMIT rf_power_level (false, 0);
+      // voce 504: radio aperta che non accetta la potenza via CAT -> scritta al posto del cursore
+      Q_EMIT rf_power_level (false, rf_power_fixed_ && m_->rig_ ? nbm::rfpower::kRfPowerFixedOnRig : 0);
       return;
     }
   value_t v;
@@ -1233,7 +1315,7 @@ void HamlibTransceiver::set_rf_power (int percent)
   if (!rf_power_ok_ || !m_->rig_)
     {
       CAT_WARNING ("Potenza RF: la radio non accetta il comando via CAT");
-      Q_EMIT rf_power_level (false, 0);
+      Q_EMIT rf_power_level (false, rf_power_fixed_ && m_->rig_ ? nbm::rfpower::kRfPowerFixedOnRig : 0);   // voce 504
       return;
     }
   percent = std::max (0, std::min (100, percent));
@@ -1245,6 +1327,30 @@ void HamlibTransceiver::set_rf_power (int percent)
   else
     CAT_WARNING ("Potenza RF via CAT non riuscita: " << rigerror (rc));
   query_rf_power ();   // il cursore mostra quello che la radio ha davvero preso
+}
+
+// IC8TEM-Claude (16/12, voce 413, IZ0BTV): «Spegni la radio alla chiusura». Solo radio collegata, in
+// ricezione e con il comando nel modello. Qui si arma soltanto: spegne do_stop (lo stop arriva subito dopo),
+// dopo il ritorno in ricezione e prima di rig_close. Un rifiuto resta nel log e non ferma la chiusura.
+void HamlibTransceiver::power_off ()
+{
+  if (!m_->rig_ || m_->is_dummy_ || m_->ptt_only_ || !state ().online ())
+    {
+      CAT_INFO ("voce 413: spegnimento saltato, radio non collegata");
+      return;
+    }
+  if (state ().ptt ())
+    {
+      CAT_WARNING ("voce 413: spegnimento saltato, la radio e' in trasmissione");
+      return;
+    }
+  if (!rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_POWERSTAT))
+    {
+      CAT_WARNING ("voce 413: questa radio in Hamlib non sa spegnersi via CAT (set_powerstat assente)");
+      return;
+    }
+  power_off_armed_ = true;
+  CAT_INFO ("voce 413: spegnimento della radio armato, lo fa lo stop");
 }
 
 void HamlibTransceiver::do_poll ()
@@ -1353,7 +1459,10 @@ void HamlibTransceiver::do_poll ()
      }
    }
 
-  if (ptt_on_) {
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG): l'FT-847 legge il misuratore PO anche col PTT VOX
+  // (ptt_on_ si accende solo se Hamlib tiene il PTT: CAT, RTS, DTR): basta che NBMODES abbia chiesto la TX. Le altre
+  // radio come prima.
+  if (ptt_on_ || (ft847_po_meter_ && tx_wanted_)) {
     // update PWR and SWR
     value_t strength;
     int rc;
@@ -1402,6 +1511,19 @@ void HamlibTransceiver::do_poll ()
           // l'ultimo valore buono (updateRigMeters ignora lo 0)
           update_power (0);
       }
+    } else if (ft847_po_meter_) {
+      // voce 504: FT-847, misuratore PO/ALC dello stato TX (Hamlib RIG_LEVEL_ALC, 0-1 = tacche 0-31) -> milliwatt
+      // revisione: la lettura PO non conta nelle «risposte CAT mancanti» (meterTried resta com'e'): un rifiuto
+      // di questa lettura nuova non deve far comparire l'avviso generico sul cavo CAT
+      rc = rig_get_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_ALC, &strength);
+      if (RIG_OK == rc) {
+          auto const mw = nbm::ft847::poLevelToMilliwatts (strength.f);
+          CAT_TRACE ("voce 504: FT-847 misuratore PO " << strength.f << " -> " << mw << " mW");
+          update_power (mw);
+      } else {
+          CAT_TRACE ("voce 504: FT-847 misuratore PO non letto, rc:" << rc);
+          update_power (0);
+      }
     } else  update_power (0);
     if (meterOk || !meterTried) nbm::cat::meterFailStreak () = 0;
     else ++nbm::cat::meterFailStreak ();
@@ -1416,6 +1538,7 @@ void HamlibTransceiver::do_poll ()
 void HamlibTransceiver::do_ptt (bool on)
 {
     CAT_TRACE ("PTT: " << on << " " << state () << " reversed=" << m_->vfo_roles_.reversed ());
+  tx_wanted_ = on;   // voce 504: TX chiesta da NBMODES, qualunque sia il PTT (lettura PO dell'FT-847)
   if (on)
     {
        if (ptt_port_configured (m_->rig_.data ()))

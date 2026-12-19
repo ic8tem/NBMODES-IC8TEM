@@ -374,6 +374,251 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>Program za uskopojasne digitalne načine rada za radioamatere.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Build: commit %1, grana %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>Temeljeno na WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>verzija koju je IC8TEM izmijenio od 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>Ovo nije službeni WSJT-X: probleme prijavite IC8TEM-u, ne WSJT Development Teamu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; je zaštitni znak WSJT Development Teama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>Protokoli FT8 i FT4, s kodom LDPC(174,91), CRC-14 i BP+OSD dekoderom: Steve Franke, K9AN, Bill Somerville, G4WJS, i Joe Taylor, K1JT (QEX, srpanj/kolovoz 2020.).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003.): Joe Taylor, K1JT (QEX, rujan/listopad 2005.), Reed-Solomon (63,12) kod; Franke-Taylor dekoder s mekim odlučivanjem, Steve Franke, K9AN, i K1JT (QEX, svibanj/lipanj 2016.), izgrađen na Berlekamp-Massey dekoderu Phila Karna, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007.), WSPR (2008.) i JT9 (2012.): K1JT; konvolucijski kod K=32, r=1/2 i Fanov sekvencijalni dekoder Phila Karna, KA9Q; WSPR dekoder (wsprd) većim dijelom od K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021., nakon QRA64 iz 2016.): K1JT, G4WJS, K9AN i Nico Palermo, IV3NWV; Q-arni repeat-accumulate (QRA) kodovi i njihov dekoder od IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 i FST4W (2020.): K9AN, G4WJS i K1JT; LDPC (240,101) i (240,74) kodovi i BP+OSD dekoder od K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016.): K9AN i K1JT (QEX, rujan/listopad 2017.); LDPC (128,90) kod od K9AN, LDPC (32,16) kod kratkih poruka (MSK40) od K9AN i K1JT, belief-propagation dekoder od K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024.): K1JT i K9AN; Q-arni polarni kod (127,50) i njegov dekoder od Nica Palerma, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (mjerenje vlastitih mjesečevih odjeka): K1JT (QEX, rujan/listopad 2016.); prošireno u WSJT-X 2.6 od KA1GT, DL3WDG i K1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001.), JT6M (2003.), JTMS i ISCAT (2010.) od K1JT (WSJT), bez FEC-a; FSK315 (2015.), FSK441 na 315 bauda za 10 m, od ND0B; MSKMS: prva verzija MSK144 (LDPC (128,80) kod od K9AN i K1JT) s meteor scatter izvještajima u dB, iz MSHV-a. Dekoderi ovih načina rada prepisani u C++ od Hrisimira Hristova, LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (beaconi): Bo Hansen, OZ2M (Next Generation Beacons), sinkronizacijski vektor od Klausa, DJ5HG; konvolucijski kod JT4 s Fanovim dekoderom od KA9Q; dekoder prepisan u C++ od LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026.): Martino Merola, IU8LMC (ARI Caserta), s kodom LDPC(174,91) iz FT8/FT4; dekoder prepisan u C++ od LZ2HV (MSHV).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>Kod i ideje iz drugih programa, s njihovim autorima i licencama</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA i JTDX tim, GPLv3: višenitni FT8 dekoder (ft8var), boje, filtri i pravila automatskog slijeda.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>Prijevodi sučelja (fr, pt, pt-BR, sv, tr, et, hr, lv i dio ostalih) od prevoditelja JTDX 2.2.160-rc9, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (mapa mshv/): meteor scatter načini rada JTMS, FSK441, FSK315, ISCAT, JT6M, MS prikaz, noise blanker, FT8/FT4 dekoder za SDR kanale, ideja i ograničenja Multi Answera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, i Salvatore Raccampo, 9H1SR, GPLv3: superldpc (dodatni LDPC prolaz koji je napisao IU8LMC, i u SSE2 verziji; zasebna AVX2 jedinica, NEON verzija i popravak za procesore bez AVX2 od 9H1SR) i program jt9 kasne faze FT8/FT4 (commit 94c6f44, pokreće se zasebno u mapi decodium, Qt6, Windows 10 ili noviji).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
+        <translation>Prilagodba za NBMODES (odabir AVX2/SSE2, priključak na višenitni dekoder, AP provjera, minimalna zakrpa za izgradnju): IC8TEM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
+        <translation>LDPC tablice provjerene prema ft8_lib od Karlisa Gobe, YL3JG (MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algoritam i DSP rutine oporavka drifta FT8/FT4; hvala IZ6NNH i na dijeljenju ideja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE i suradnici, GPLv3: ideje W&amp;amp;P+ lova (Pounce, red prioriteta, Auto CQ, Auto Answer, Auto Call Next), prepisane za NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Prijenosi od Manoja Kumara R, VU2CPL (mshv-macos-port i jtdx-vu, GPLv3): osnovne funkcije i ideje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protokol.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>Icom mrežni protokol kako ga dokumentiraju wfview (W6EL, M0VSE i suradnici, GPLv3) i kappanhang (HA2NON, MIT); kod nije kopiran.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>MSK144 alati za šum (MSHV-IC8TEM): blanker s linearnom predikcijom prenesen iz alt_noise_blanking() UHSDR firmvera od Michaela Wilda, DL2FW (GPLv3); impulsni blanker po uzoru na NB2 iz WDSP-a (Warren Pratt, NR0V, GPLv2 ili novija).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>Filtri signala (redak Signal), kod napisan za NBMODES: NB2 slijedi NB2 noise blanker iz WDSP-a (Warren Pratt, NR0V, GPLv2 ili novija), s drugim prolazom „sa i bez” iz MSHV-IC8TEM (IC8TEM, na temelju MSHV-a od LZ2HV) i neobaveznim popravkom linearnom predikcijom kao u UHSDR blankeru (Michael Wild, DL2FW, GPLv3); ZAP slijedi ZAP starog WSJT-a (Joe Taylor, K1JT, i WSJT Development Group).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>Ideje iz JTSkimmera (Alex Shovkoplyas, VE3NEA, GPLv3) prepisane u C++ bez kopiranja koda: pauza SDR dekodiranja tijekom TX-a, ppm korekcija, prag blankera, boje i upozorenja širokog pojasa, DX cluster/UDP izlazi, I/Q izlaz za QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>Ideje prepisane bez kopiranja koda: SDR noise blanker u duhu Linrada (Leif Asbrink, SM5BSZ); zbrajanje slabih FSK441 pingova iz FSK441-PLUS (GW4WND, MIT); pravila slanja na Club Log iz Club Log Universal Listenera (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>Biblioteke, podaci i servisi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 ili novija; FFTW &amp;mdash; M. Frigo i S. G. Johnson, GPLv2 ili novija; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (slike CC BY 4.0); fontovi Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt prijevodi (qtbase), LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q i ExtIO (ista arhitektura kao program: 64-bitni s 64-bitnom verzijom, 32-bitni s 32-bitnom) kojima upravlja NBMODES-IC8TEM; ostali SDR-ovi preko SDRangela (F4EXB, GPLv3), zasebnog programa koji nije uključen. SDRplay API, FTDI D3XX upravljački program i ExtIO DLL-ovi nisu uključeni: instaliraju se od proizvođača.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>Podaci: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT i state_data.bin &amp;mdash; JTDX; lokatori &amp;mdash; G7VRD; korisnici LoTW-a &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>Online servisi (koriste se, nisu uključeni): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster i drugi DX clusteri, ON4KST chat, LoTW (ARRL), eQSL, podaci o zrakoplovima s airplanes.live i OpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>Rad IC8TEM-a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>Sve ostalo je od IC8TEM-a (kod napisan uz pomoć Claudea, Anthropic): među ostalim Multi Answer s istodobnim slotovima, kasna faza, W&amp;amp;P+ lov, prikazi i rasporedi, filtri, TCI, teme, SDR prijem, FT8 Activity, automatski Hound, naoružavanje poziva. U izvornom kodu dijelovi IC8TEM-a označeni su NBMODES-IC8TEM ili IC8TEM; popis po datotekama je u docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>Hvala beta testerima</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>Posebno hvala:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>Testeri:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>Ideje za QO-100 (RX frekvencija u dnevniku, TX frekvencija u prozoru Upiši QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ lov: ideje i od</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer s istodobnim slotovima: ista ideja kao</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>i svim radioamaterima koji isprobavaju testne verzije i šalju svoje dnevnike.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM i WSJT-X distribuiraju se pod licencom</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License verzija 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -938,6 +1183,10 @@
     <message>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation>Pozivni znakovi čije je zadnje slanje na LoTW starije od ovog datuma ne broje se kao korisnici LoTW-a (polje dana se zanemaruje)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>izvorni CAT</translation>
     </message>
 </context>
 <context>
@@ -2448,6 +2697,178 @@ Primijeniti ih?</translation>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
         <translation>FT8/FT4/FT2 automatski slijed: nakon ovoliko odašiljanja iste poruke bez odgovora prestaje odašiljati ili se vraća na CQ ako je označeno „zatim CQ” (0 = nikad; watchdog i dalje vrijedi). Samo s uključenim Auto Seq; ne s Multi Answer i posebnim aktivnostima (Fox/Hound, natjecanja).</translation>
     </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>Isključivanje radija pri zatvaranju nije omogućeno.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT nije spojen.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES odašilje ili je TX omogućen: najprije zaustavite TX.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES dijeli radio s drugim programima (Rigctl ili TCI poslužitelj).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>Ovaj radio ili CAT veza ne može se isključiti iz NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>Isključiti radio kad se NBMODES zatvori?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>Kad potvrdite izlaz iz NBMODES-a, on će isključiti radio preko CAT-a.
+
+Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES dijeli radio (Rigctl ili TCI poslužitelj). Ne koristite ako drugi programi pristupaju radiju preko virtualnog COM priključka ili mrežnog mosta (ser2net). Neki se radiji ne mogu ponovno uključiti preko CAT-a: provjerite svoj prije nego što se oslonite na to.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>Načini rada još neisprobani u eteru</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>Još neisprobano u eteru s NBMODES-om: zadano isključeno. Označeno = način rada može se odabrati (eksperimentalno). Izvještaji na ic8tem@gmail.com su dobrodošli.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Omogući Q65 (eksperimentalno)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>Omogući JT65 (eksperimentalno)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>Koristi DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>Pogon: %1</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>Drugi FSK441 dekoder (N), neobavezan</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>Zaustavi TX kad SWR ostane iznad</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>Potrebno je „Očitaj i prikaži PWR i SWR” (Hamlib) ili TCI radio. Tijekom odašiljanja, ako SWR ostane iznad praga zadani broj sekundi, NBMODES zaustavlja TX, prikazuje upozorenje i zapisuje razlog u detaljni dnevnik. Isključeno na opsezima s transverterom. Zadano isključeno.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>Prag SWR-a (ista vrijednost kao Alati › TX snaga i SWR › Zaustavi TX iznad SWR-a)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2 očitanja</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>Koliko dugo SWR mora ostati iznad praga (0 = dva visoka očitanja zaredom, kao prije)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>tijekom</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>zadano u SDR-u</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>Vrijeme međuspremnika TCI TX zvuka koje se šalje SDR programu (tx_stream_audio_buffering). 0 = ne šalji, SDR program zadržava svoju vrijednost. Ne koristite za ispravljanje RX kašnjenja: DT vašeg TX signala postao bi pogrešan.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>Međuspremnik TX zvuka:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>FT8/FT4/FT2 automatski slijed: prestani odašiljati (Omogući TX isključen, DX znak ostaje) kad stanica koju zovete uopće nije dekodirana, čak ni prema drugim stanicama, toliko prijemnih razdoblja zaredom (0 = nikad). Razlikuje se od "Ponavljanja bez odgovora": ovo primjećuje DX koji je nestao ili otišao QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>Zaustavi TX ako DX nije dekodiran tijekom:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>zatim čekaj DX i ponovno ga pozovi kad se dekodira</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Označeno: kad DX nije dekodiran tijekom gornjih razdoblja, Tx se zaustavlja kao obično, a NBMODES zatim čeka taj DX (kao desni klik na Omogući TX, narančasti okvir): čim se ponovno dekodira, ponovno se zove do isteka Tx watchdoga, zatim NBMODES opet čeka, najviše 3 puta. Upisani QSO, Zaustavi TX, desni klik na Omogući TX, pozivanje druge stanice ili CQ završava čekanje. Neoznačeno (zadano): Tx se samo zaustavlja.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>Dopusti TX na istoj frekvenciji kao DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: kad zovete DX na njegovoj frekvenciji, a on odgovori drugoj stanici, Tx se ne zaustavlja (zadano). Neoznačeno: Tx se zaustavlja, kao u WSJT-X-u i JTDX-u, da se ne prekrije taj QSO. Fox/Hound, natjecanja, Hunt i Multi Answer zadržavaju zaustavljanje.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>Pauza dok DX radi drugu stanicu</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>Dok zovete DX (Tx1/Tx2), a on radi drugu stanicu, NBMODES ne odašilje (Omogući TX ostaje uključen) i sam nastavlja kad taj QSO završi (RR73/73/CQ) ili nakon 4 razdoblja bez slušanja.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>Usmjereni CQ samo ako je za mene</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>Automatski odgovori na CQ (Wait and Pounce, CQ: First/Max Dist...) preskaču usmjerene CQ-ove koji nisu za vas: drugi kontinent (CQ NA iz Europe), CQ DX s vašeg kontinenta, CQ s frekvencijom (CQ 145). Dvoklik je uvijek slobodan.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>Razno</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>Zvuk na 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Traži od SDR programa TCI zvuk na 12000 Hz umjesto 48000 Hz: četiri puta manje podataka i bez filtra za smanjenje uzorkovanja, korisno na sporim računalima. Ako SDR program to ne prihvati, NBMODES nastavlja raditi na 48000 Hz. Primjenjuje se sljedeći put kad se TCI zvuk pokrene.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>Radio je već u upotrebi</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>Drugi NBMODES upravlja ovim radiom: iz ove kopije, koja samo prima zvuk, CAT test nije moguć. Da biste radiom upravljali odavde, zatvorite drugi NBMODES i ponovno pokrenite ovaj, ili odaberite drugi radio ili port.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2951,6 +3372,16 @@ Pogreška: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stanice koje me zovu, uvijek vidljive dok se popis pomiče: klik za prikaz retka, dvoklik za odgovor</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ Sumnjivo dekodiranje: provjera lažnih dekodiranja (N2) smatra da je ovaj redak vjerojatno lažan (signal, vremenski pomak, pozivni znak, zemlja ili lokator se ne slažu). Samo je označen, nikad uklonjen: provjerite ga prije odgovora. Ako se stanica ponovno čuje, provjera nauči da je bila stvarna.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ Sumnjiv redak: u meteor scatter tekstualnim načinima rada (bez provjere pogrešaka) redak s manje od dva pozivna znaka često je šum. Samo je označen, nikad uklonjen: provjerite ga prije odgovora.</translation>
     </message>
 </context>
 <context>
@@ -4727,6 +5158,11 @@ Pogreška: %2 - %3</translation>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>dobivanje postavke konfiguracije</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. Priključak radija drži drugi program ili kopija NBMODES-a koja se nije zatvorila: iskopčajte USB kabel radija na nekoliko sekundi (ili ponovno pokrenite Windows).</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -6162,6 +6598,16 @@ Pogreška: %2 - %3</translation>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>Pogreška: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>TX frekvencija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>Frekvencija na kojoj ste odašiljali (MHz): polje FREQ u dnevniku. Za satelite je to uplink. Samo za čitanje.</translation>
     </message>
 </context>
 <context>
@@ -17602,6 +18048,2918 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertirajući transponder: uplink treba odašiljati u LSB-u (Postavke › Radio › Način na „Ništa” i TX VFO na uređaju u LSB/LSB-D), inače FT8 tonovi stižu obrnuto.</translation>
     </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>Priprema popisa pozivnih znakova…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / naredbe…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>Podaci o zrakoplovima (razmjena sa servisima)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>Izvor VHF e Superiori (.feed datoteka)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>Uključivanje radija</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>Uključi radio</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>Ponovno spaja CAT i traži od radija da se uključi (Hamlib, izvorni Kenwood/Yaesu CAT, TCI). Mnogi radiji gube USB priključak kad su isključeni: tada to ne može raditi.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>Isključi radio…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>Isključuje radio preko CAT-a i zatvara CAT. Nikad tijekom odašiljanja ili s omogućenim TX-om, nikad dok NBMODES dijeli radio. Hamlib i izvorni CAT na serijskom ili USB priključku.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>Ova CAT veza ne može uključiti radio iz NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>Uključivanje radija: CAT se ponovno spaja…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>Isključiti radio sada?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT će se zatvoriti. Za ponovnu upotrebu radija: Alati › Uključivanje radija › Uključi radio, ili ga uključite ručno i pritisnite OK u Postavkama ili gumb frekvencije.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>Naredba za isključivanje poslana radiju, CAT zatvoren</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>Radio je već spojen, odašilje ili je podijeljen s drugim programima.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>CAT se nije mogao ponovno otvoriti</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>Radio nije isključen</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: još nije isproban u eteru s NBMODES-om, pa je za sada isključen. Kliknite da pročitate više i ipak ga omogućite (eksperimentalno).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 još nije isproban u eteru i isključen je: možete ga omogućiti u izborniku Način rada ili u Postavke &gt; Općenito</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME prikaz isključen: Q65 i JT65 još nisu isprobani u eteru i isključeni su. Možete ih omogućiti u izborniku Način rada ili u Postavke &gt; Općenito.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 još nije isproban u eteru</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; još nije isproban u eteru s NBMODES-om, pa za sada ostaje isključen.&lt;/p&gt;&lt;p&gt;Molimo za strpljenje: bit će omogućen čim se isproba u eteru. Ako želite pomoći, isprobajte ga i pošaljite izvještaje (što radi, što ne radi, detaljni dnevnik) na &lt;a href="mailto:ic8tem@gmail.com"&gt;ic8tem@gmail.com&lt;/a&gt; te podržite projekt na &lt;a href="https://ko-fi.com/ic8tem"&gt;Ko-fi&lt;/a&gt;. Hvala!&lt;/p&gt;&lt;p&gt;Možete ga ipak omogućiti kao eksperimentalni način rada. Ostaje omogućen; ponovno ga možete isključiti u Postavke &amp;gt; Općenito.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>Ipak omogući (eksperimentalno)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 je ponovno isključen (Postavke &gt; Općenito): prebačeno na FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 još nije isproban u eteru i isključen je: pokrenuto u %2. Možete ga omogućiti u izborniku Način rada ili u Postavke &gt; Općenito.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY na %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>Sked završen nakon %1 min: Tx onemogućen</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: Tx razdoblje ostaje %1 dok sked ne završi (gumb Sked u MS prikazu)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>dugo</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>kratko</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS makronaredbe (kao MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>Makronaredbe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>Makronaredbe MS načina rada, kao u MSHV-u (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (Dekodiraj nakon EME kašnjenja): Tx4 ostaje RRR, RR73 se ne koristi na EME-u</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR i Tx do primitka 73 su uključeni. "Onemogući Tx nakon slanja 73" je uključeno: na EME-u 73 možda treba poslati više puta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>Natrag na CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>Natrag na CQ frekvenciju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>Natrag na frekvenciju na kojoj ste zvali CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ frekvencija: %1. Ne tijekom odašiljanja, ugađanja ili s uključenim Omogući TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ frekvencija: %1. Zvali ste CQ na drugom opsegu: najprije promijenite opseg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ frekvencija: %1. Zvali ste CQ u drugom načinu rada: najprije promijenite način rada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>Već ste na CQ frekvenciji: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>Natrag na frekvenciju na kojoj ste zvali CQ. Pamti se kad se odašilje CQ: još nijedan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>Natrag na CQ frekvenciju %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>Sakrij djelomično odaslane poruke</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Prefiks zemlje uz naziv</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>Prikaži kartice Stanje, Redovi i popisi te Opcije prijema u zasebnom prozoru koji možete premjestiti bilo kamo (i u kompaktnom, MSHV i JTDX prikazu)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: sa 100 Hz dekodiranje je brže</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: koristite 0 osim ako signal ne klizi (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>iscrtava CPU: s GPU-om je memorija stalno rasla (do zatvaranja programa)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>S GPU-om je vodopad stalno zauzimao memoriju (%1 MB više): sada ga iscrtava CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>Nema frekvencije za opseg %1 u %2: dodajte je u Datoteka › Postavke › Frekvencije.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>Radio nije potvrdio %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>Radio nije prešao na %1 MHz (%2): još je na %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN i SUB ne mogu biti na istom opsegu. Ako je %2 na SUB prijemniku, zamijenite MAIN/SUB na radiju (ili premjestite SUB na drugi opseg) i ponovno kliknite.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: za 23 cm potrebna je dodatna jedinica za 23 cm; MAIN i SUB također ne mogu biti na istom opsegu (zamijenite MAIN/SUB na radiju i ponovno kliknite).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>Provjerite ima li radio ovaj opseg i prihvaća li ga preko CAT-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nije pokrenut: Tx frekvencija %1 MHz udaljena je %2 kHz od Rx frekvencije %3 MHz (granica %4 kHz). Tx frekvencija je ponovno poslana; provjerite Split operaciju (Postavke › Radio) i VFO B na uređaju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx nije pokrenut: Tx frekvencija %1 MHz udaljena je %2 kHz od Rx frekvencije %3 MHz (granica %4 kHz). Provjerite Split operaciju (Postavke › Radio) i VFO B na uređaju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>Spot %1 nije preuzet: Ugađanje je uključeno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: Omogući TX isključen prije QSY-a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: Omogući TX isključen; poruka u eteru završava svoje razdoblje, zatim QSY</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>Zvuk izgubljen: posljednjih %1 s razdoblja stiglo je kasno i nije dekodirano. Uzroci: računalo prezauzeto, zvučna kartica ili USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>Radio ne odgovara: je li uključen? Jesu li kabel i priključak ispravni? Koristi li drugi program (Ham Radio Deluxe, Log4OM, N1MM...) priključak radija?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>Nakon prve minute pokušava svakih 30 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>Prijemni zvuk dolazi iz TCI zvuka radija (Postavke › Zvuk, „TCI audio RX”), pa „Prijem sa SDR-a” nema učinka. Za dekodiranje SDR I/Q odaberite „Omogući dvostruko slušanje”, ili otvorite Alati › HF široko slušanje (SDR), ili poništite oznaku „TCI audio RX”.</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>Std. poruke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>Provjera %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>Verzija %1 preuzeta i provjerena: čeka se vaš OK</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>Verzija %1 preuzeta i provjerena: uključite automatska ažuriranja da biste je instalirali</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>Verzija %1 spremna: bit ćete ponovno upitani pri sljedećem pokretanju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>Ažuriranje NBMODES-a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 je preuzet i provjeren (SHA-256).
+
+Instalirati sada? NBMODES se ponovno pokreće s istim radijem čim ne odašiljete i Omogući TX je isključen 2 minute.
+
+Kasnije: bit ćete ponovno upitani pri sljedećem pokretanju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>Instaliraj sada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>adresa nije dopuštena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>umjesto paketa stigla je web-stranica</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>veličina različita od one na GitHubu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>nema dovoljno memorije za %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>Verzija %1 nije pripremljena: %2 (novi pokušaj kasnije)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>Nema dovoljno prostora na disku %1 za sigurno ažuriranje: %2 MB slobodno, %3 MB potrebno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>nije moguće pročitati %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>datoteka je prevelika</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>previše preusmjeravanja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>nepotpuno preuzimanje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>nema podataka 60 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>prekinuto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>Drugi prozor NBMODES-a priprema verziju %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>Pripremljene datoteke verzije %1 su nepotpune: ponovno se preuzimaju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>Samostalno provjeri, preuzmi i potvrdi, zatim pitaj prije instalacije</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES gleda samo službena izdanja na GitHubu, pri pokretanju, najviše jednom dnevno, bez ikakvog tokena. Paket se provjerava njegovim SHA-256 otiskom; zatim NBMODES pita „Instalirati sada?” (nikad tijekom odašiljanja) i ponovno se pokreće kad stanica miruje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Razvojna verzija: NBMODES gleda samo razvojna izdanja na GitHubu (oznaka -dev), pri pokretanju, najviše jednom dnevno, bez ikakvog tokena. Paket se provjerava njegovim SHA-256 otiskom; zatim NBMODES pita „Instalirati sada?” (nikad tijekom odašiljanja) i ponovno se pokreće kad stanica miruje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR preko mreže, samo prijem; adresa u Datoteka ili DLL, npr. 192.168.1.20:5555 rate=48000 gain=10, prazno = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (HF prijemnik preko mreže, 0-30 MHz, samo prijem, prati radio; adresa u Datoteka ili DLL, npr. kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>S KiwiSDR-om korekcija se ne koristi: prijemnik drži točan sat pomoću GPS-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR audio (USB demodulira prijemnik, najlakše za mrežu, 0-30 MHz, samo prijem, prati radio; adresa u Datoteka ili DLL, npr. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>Frekvencija na skali — okrećite kotačić miša ovdje da je promijenite: iznad znamenke mijenja tu znamenku, drugdje ±1 kHz. Kliknite na gornju polovicu znamenke da je povećate za jedan, na donju da je smanjite (desni klik povećava). Kliknite pokraj znamenki da upišete frekvenciju.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>Frekvencija na skali</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>Frekvencija u MHz (npr. 14.074 ili 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>Frekvencija nije razumljiva: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>opcija „Dvoklik na znak omogućuje Tx” je isključena (Postavke › Općenito)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>nije predviđeno za ovu poruku</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>Ugađanje je uključeno</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>način rada radija još nije spreman</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>odbijeno (granice opsega ili radio)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>Dvoklik na %1: Omogući TX nije uključen, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Slobodni split: uplink %1 MHz izvan je transpondera. Pomaknite TX audio frekvenciju ili RX skalu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · slobodni split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Slobodni split: postavite Postavke › Radio › Uređaj na „None” s PTT DTR ili RTS na COM priključku uređaja (ili VOX), inače se odašiljanje odbija (s CAT-om bi program isključio split uređaja i odašiljao na RX frekvenciji).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Slobodni split: postavite Postavke › Radio › Split operacija na „None”, inače se odašiljanje odbija (program bi i dalje pomicao TX frekvenciju).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala uređaja = TX skala minus oscilator up-convertera)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>I FT4 i Q65 (ne s Q65 usrednjavanjem ni ručnim ponavljanjem).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>Opcije prijema</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · osjetljivi pogon pauziran</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Osjetljivi pogon (eksperimentalno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Ulazni dio JTDX rc9 (eksperimentalno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 višenitno · osnova JTDX 2.2.160-rc9 i uklanjanje nositelja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 dodatno (eksperimentalno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 višenitno · dodatni redci pri dekodiranju datoteka; u eteru kasna faza već pokreće b8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT8 višenitno/FT4 · ponovno pokušava ono što su drugi propustili, retci s „?”</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>Poništi ono što su neuronske mreže naučile…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>Mreže (N1 meteorski pingovi, N2 sumnjiva FT8/FT4 dekodiranja, N6 kanali širokog slušanja, C15 promijenjeni lokatori, MS a priori) uče od ove stanice dok radite. Ovo briše ono što su naučile i počinje ispočetka od ugrađenih težina</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>Neuronske mreže</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>Izbrisati ono što su neuronske mreže naučile na ovoj stanici i početi ispočetka od ugrađenih težina?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP odgovor: znak odabran, TX ostaje isključen (zaustavljen zbog visokog SWR-a), pritisnite Omogući TX za nastavak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>Pogreška SDR izvora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>Provjerite Datoteka › SDR izvor prijema. Zvučna kartica nije uključena.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q tok, osvježava se svake 2 s. Zeleno: uzorci stižu pravom brzinom, s pravog središta. Žuto: pokretanje, čeka se središte (dds) s poslužitelja, ili nepravilan tok. Crveno: SDR se ne prima.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>nije otvoreno: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>prijemni zvuk</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>dvostruko slušanje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>drugi kanal %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>široko slušanje ili I/Q izlaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, središte %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(središte prozora, čeka se dds s poslužitelja)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>nije spojeno, samo se ponovno spaja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>spojeno, ali nema I/Q uzoraka, tok se ponovno pokreće</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>poslužitelj šalje prijemnik %1, a ne odabrani</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>svi uzorci su nula (je li SDR prijemnik uključen?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>zaustavljeno nakon nekoliko pokušaja: ponovno otvorite Datoteka › SDR izvor prijema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>pokretanje…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>ne stižu I/Q uzorci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>prima se %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(nepravilan tok)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>odašiljanje: tok se ne provjerava</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>dvostruko slušanje pauzirano: drugi kanal dekodira se samo u MSK144, FT8 i FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · samo S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · samo S %2 · samo R %3 (%4, od %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>Dvostruko slušanje (S = SDR, R = radio): redci koje čuju oba (S+R), samo SDR (označeni „ S”) i samo radio, u blokovima od 15 minuta (00, 15, 30, 45), broje se kad razdoblje završi. Detaljni dnevnik ima jedan redak po razdoblju i sažetak svakih 15 minuta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · samo S %2 · samo R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>Prethodnih 15 minuta (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>Od pokretanja programa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>Udaljeni prijemnik: redci koje čuje samo SDR ne pokreću automatske odgovore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>Označi retke radija „S+R” (s „S +n dB” kad je SDR bolje čuo) i „R”</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>Spremi SDR audio svakog razdoblja uz WAV radija (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>Za kasniju usporedbu dvaju prijemnika. Samo uz Datoteka › Spremanje › Spremi sve, kao WAV radija. Oko 360 kB svakih 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP odgovor odbijen: redak je čuo samo udaljeni SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>QSO s %1 upisan (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>ulaz zvučne kartice zasićen: smanjite razinu snimanja na radiju ili u Windowsima, ne Vol RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>Glasnoća prijema: pojačava ili smanjuje zvuk nakon zvučne kartice. Ako je ulaz zvučne kartice zasićen, smanjite razinu snimanja na radiju ili u Windowsima: Vol RX to ne može ispraviti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP slobodni tekst odbijen: stanicu je čuo samo udaljeni SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP DX znak odbijen: stanicu je čuo samo udaljeni SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS prikaz, drugi kanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>Ponovno otvara meteor scatter prikaz drugog SDR kanala (Datoteka › SDR izvor prijema)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>S dvostrukim slušanjem na istoj frekvenciji SDR retci idu u Aktivnost na opsegu, označeni „ S”: nema drugog MS prikaza.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>Drugi kanal je isključen: uključite ga u Datoteka › SDR izvor prijema.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>Dvostruko slušanje: retci koje čuje samo SDR označeni su „ S” u Aktivnosti na opsegu; retci koje čuju i radio i SDR (S+R) zadržavaju redak radija i ovdje se samo broje (od pokretanja programa).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>ExtIO DLL, ista arhitektura kao program (64-bitni s 64-bitnom verzijom, 32-bitni s 32-bitnom)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>Sakrij retke pozivnih znakova, lokatora i zemalja iznad RX frekvencije da dekodiranja dobiju više mjesta. Filtri i dalje rade; poništite oznaku da ih ponovno uredite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>Popisi: Q65 Pile-up (izbornik Dekodiranje), Multi Answer (☰ › Automatizacija) · red Houndova kad ste Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>Adresa rotatora (host:port), prazno za isključivanje rotatora:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>Stanica (rotator, snaga, SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>Jedan prozor za rotator te snagu, SWR i ALC očitane s radija.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>Automatsko slanje na %1 zaustavljeno: %2.
+
+QSO-i ostaju u redu i šalju se kad se vjerodajnice promijene (isključite i ponovno uključite opciju slanja da ih unesete) ili pri sljedećem pokretanju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>Slanje dnevnika na %1 zaustavljeno: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>Slanje dnevnika</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>Tekst s FreeTypeom (manje CPU-a, nakon ponovnog pokretanja)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>Uključeno: tekst iscrtava FreeType, mnogo manje CPU-a na starim računalima (slova malo svjetlija i šira). Isključeno: Windows GDI kao prije. Primjenjuje se pri sljedećem pokretanju programa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>Promjena iscrtavanja teksta primjenjuje se pri sljedećem pokretanju programa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>Isključeno. Kad je uključeno, redom odgovara onima koji vas zovu nakon vašeg CQ-a. Opcije: ☰ › Automatizacija › Opcije Multi Answer….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>Jedan redak naredbi umjesto gornje trake i gumba, Aktivnost na opsegu u punoj visini i uski desni stupac: dva NBMODES-a jedan uz drugi na jednom zaslonu</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>Automatizacija</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ Izbornik</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX prikaz, dva stupca</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>Raspored kao u JTDX-u: Aktivnost na opsegu i RX frekvencija jedna uz drugu u punoj širini, naredbe u traci ispod. Ako je prozor premalen, koristi se uobičajeni JTDX prikaz</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>Istakni dekodiranja s ovim pozivnim znakovima (kurzivna velika slova, u boji odabranoj pod Boja). Odvojite zarezima ili razmacima; * = bilo koji znakovi, npr. 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>Istakni dekodiranja s ovim lokatorima u poruci (kurzivna velika slova, u boji odabranoj pod Boja), npr. JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Istakni dekodiranja iz ovih zemalja (kurzivna velika slova, u boji odabranoj pod Boja). Nazivi kao na DXCC popisu ili prefiksi, odvojeni zarezima, npr. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>Sakrij retke pozivnih znakova, lokatora i zemalja iznad RX frekvencije da dekodiranja dobiju više mjesta. Isticanje i dalje radi; poništite oznaku da ih ponovno uredite</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>Boja</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>Boja dekodiranja istaknutih prema recima pozivnih znakova, lokatora i zemalja</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Boja istaknutih dekodiranja</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>Istakni pozivne znakove, lokatore, zemlje…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: filtri prikaza više ništa ne skrivaju. Uključivanje isključuje Filtere i CQ/73; uključivanje jednog od njih isključuje Bypass.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>Ukloni korekciju</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>Korekcija napreduje u malim koracima, jedan po razdoblju, do %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>Korekcija sata uklonjena</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES koristi vrijeme računala kakvo jest. Automatska korekcija je isključena: ponovno je uključite ispod ili desnim klikom na NTP odstupanje.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES koristi vrijeme računala kakvo jest.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>Korekcija sata %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>Počinje na početku sljedećeg razdoblja (nikad tijekom odašiljanja).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>Korekcija sata uklonjena na početku sljedećeg razdoblja</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>Automatska korekcija je isključena: ponovno je uključite ispod ili desnim klikom na NTP odstupanje.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Sat računala žuri %1 s: NBMODES ispravlja 3 s, koliko najviše može</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ Sat računala kasni %1 s: NBMODES ispravlja 3 s, koliko najviše može</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES ispravlja najviše ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Ispravite vrijeme u Windowsima: Postavke › Datum i vrijeme › Sinkroniziraj sada (u Windowsima 7: Datum i vrijeme › Internetsko vrijeme › Ažuriraj sada).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>Sat računala žuri %1 s: ispravljeno %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>Sat računala kasni %1 s: ispravljeno %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>Zatvori: vraća se samo ako se mjerenje promijeni</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>Samostalno primijeni korekciju: prema NTP-u kad poslužitelj odgovara, inače prema prosječnom DT-u FT8/FT4 dekodiranja</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>Izmjereno s NTP poslužiteljem %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>Izmjereno prosječnim DT-om FT8/FT4 dekodiranja (NTP poslužitelj kaže da je sat računala točan).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>Nijedan NTP poslužitelj ne odgovara: izmjereno prosječnim DT-om FT8/FT4 dekodiranja.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP poslužitelj kaže da je sat računala točan: kašnjenje je vjerojatno u zvuku (zvučna kartica ili radio). Korekcija prema dekodiranjima pomiče i vaša odašiljanja.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 i FT4 trebaju sat unutar ±0,5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>Od sada NBMODES koristi vrijeme računala %1 s za prijem, odašiljanje i vremenske oznake dekodiranja; sat Windowsa se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>Ukloni korekciju (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP poslužitelj...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>UTC vrijeme ovog računala i njegovo odstupanje od NTP poslužitelja (desni klik: korekcija sata i poslužitelj)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>Korekcija pomiče samo razdoblja NBMODES-a (prijem, odašiljanje, UTC vrijeme dekodiranja); sat Windowsa se ne mijenja. Još bolje: držite Windowse sinkronizirane (npr. Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>Isključeno. Uključite ovdje ili u ☰ › Automatizacija › Multi Answer: ova kartica tada prikazuje slotove odašiljanja i red onih koji vas zovu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>Ovi odabiri vrijede za odgovore na &lt;b&gt;vaš&lt;/b&gt; CQ. Da biste pozvali stanicu čim se dekodira (i bez nadzora): upišite njezin znak u &lt;b&gt;DX znak&lt;/b&gt; i &lt;b&gt;desnom tipkom kliknite Omogući TX&lt;/b&gt;. Da biste nastavili čekati DX kad nije dekodiran: Postavke › Općenito, „zatim čekaj DX i ponovno ga pozovi kad se dekodira”.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>Odaberite u ☰ › Automatizacija › Odgovor na CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 nije dekodiran: Tx isključen, čeka se %1 (Tx ponovno počinje čim se dekodira)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>Nema QSO-a s %1 nakon %2 poziva: više se ne čeka</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Slušanje s rotacijom opsega (samo RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Mijenja opseg svakih N razdoblja, prema noći, danu i sivoj liniji na vašem lokatoru. Odašiljanje je blokirano dok je uključeno.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Slušanje s rotacijom opsega (samo RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Slušanje s rotacijom opsega</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Postavite svoj lokator u Postavke › Općenito: potreban je za izlazak i zalazak sunca.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Slušanje s rotacijom opsega uključeno: odašiljanje blokirano</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Slušanje s rotacijom opsega isključeno</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Slušanje s rotacijom opsega (samo RX): odašiljanje blokirano</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Slušanje s rotacijom opsega: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nije potvrđeno na LoTW-u</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO poslan, %1 još u redu</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: slanje nije uspjelo, %1 QSO u redu — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>blokirano: slušanje s rotacijom opsega (samo RX)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>Q65 predlošci po upotrebi</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s, podnačin %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. Frekvencija radija se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, Dekodiraj nakon EME kašnjenja</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65 predložak: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · usrednjavanje zahtijeva "Omogući VHF i podnačin funkcije" u Postavke &gt; Općenito</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65 predložak nije primijenjen: način rada zaključan ili odašiljanje u tijeku</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 za aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Provjera stanice…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Provjera samo za čitanje: COM priključci, zvučne kartice, drugi radijski programi, sat Windowsa, UDP prema dnevniku i što se promijenilo od sesije koja je radila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx blokiran: instanca „%1” grupe zaključavanja „%2” odašilje. Tx počinje kad ona završi, ako još ima vremena, inače u sljedećem Tx razdoblju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx zaustavljen: druga instanca grupe zaključavanja „%1” preuzela je dok je ova bila zapela.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Zaključavanje TX-a između instanci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Za dvije ili više instanci NBMODES-a (pokrenutih s --rig-name) koje dijele antenu, pojačalo ili opseg: instanca nikad ne počinje odašiljati dok druga instanca iste grupe zaključavanja odašilje. Uključite u svakoj instanci koja mora sudjelovati. Ako se instanca loše zatvori, zaključavanje se odmah otpušta; ako zapne, nakon %1 s. Samo na ovom računalu, bez mreže.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokiraj TX ako druga instanca odašilje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Samo se instance s istom grupom međusobno blokiraju (velika slova i razmaci na krajevima se ne računaju)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Grupa zaključavanja:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Sada: zaključavanje nije dostupno na ovom računalu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Sada: nijedna instanca grupe „%1” ne odašilje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Sada: ova instanca odašilje (grupa „%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Sada: „%1” odašilje (grupa „%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Zaključavanje TX-a između instanci…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Instance NBMODES-a iste grupe zaključavanja nikad ne odašilju istodobno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Upozorenje: zaključavanje Tx-a između instanci nije dostupno na ovom računalu: ova instanca ne provjerava ostale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx čeka: na redu je instanca %1 grupe zaključavanja „%2”, ova je posljednja odašiljala.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>Sakrij poruke s nepoznatim pozivnim znakom &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>Skriva poruke s pozivnim znakom koji se nije mogao razriješiti (&lt;...&gt;): na njih ne možete odgovoriti. Poruke s vašim pozivnim znakom uvijek ostaju vidljive.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>Sakrij nepoznate DXCC</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>Skriva poruke pozivnog znaka koji nije ni u jednom DXCC entitetu iz cty.dat (često lažno dekodiranje). Poruke s vašim pozivnim znakom i DX-om u tijeku uvijek ostaju vidljive.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>Prikaži samo CQ, RR73 i 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>Prikazuje samo CQ/QRZ i poruke koje završavaju QSO (RR73, 73): tko je slobodan sada ili uskoro. Poruke s vašim pozivnim znakom i DX-om u tijeku uvijek ostaju vidljive; „Bypass” prikazuje sve.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY poruka...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>Sastavi QSY poruku slobodnim tekstom (na primjer QSY 14080 FT4) i stavi je u Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY poruka</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(predugo)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>Nova frekvencija:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>Način rada:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: dekodiraj samo unutar RX filtra radija</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 traže signale samo unutar RX filtra koji javlja radio (TCI radiji: SunSDR, ExpertSDR...): nema kandidata tamo gdje radio ništa ne propušta, manje CPU-a na sporim računalima. Zadano isključeno: s uskim filtrom stanice izvan njega se ne dekodiraju. Bez filtra s radija (Hamlib CAT daje samo širinu, ne i položaj) dekodira kao prije.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>znakovi &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>nepoznati DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>samo CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>Kalibriraj ALC s Ugađanjem…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Odašilje nositelj (Ugađanje) najviše 25 s i pomiče Vol TX dok ALC radija ne pokaže cilj iz Postavke › Dodatno. Potreban je radio koji javlja ALC preko CAT-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>Povijest dekodiranja (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>Pretraži dekodiranja spremljena u ALL.TXT po pozivnom znaku, opsegu, načinu rada i UTC datumima</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>Ulaz zvučne kartice zasićen (%1 uzoraka na punoj skali): smanjite USB/AF razinu radija ili razinu snimanja u Windowsima</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>Kalibracija ALC-a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>Radio nije spojen preko CAT-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>Najprije zaustavite odašiljanje i isključite Omogući TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>Ne u WSPR, FST4W ili Echo: najprije odaberite FT8 (ili drugi način rada).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES će odašiljati nositelj (Ugađanje) na %1 Hz najviše 25 sekundi i pomicati Vol TX dok ALC radija ne pokaže %2 %.
+
+Antena ili umjetno opterećenje mora biti spojeno. Možete zaustaviti u bilo kojem trenutku s Ugađanje ili Zaustavi TX.
+
+ALC se očitava samo uz Postavke › Radio › Očitaj i prikaži PWR i SWR.
+
+Pokrenuti?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>Ugađanje se nije pokrenulo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>Kalibracija ALC-a u tijeku: Ugađanje uključeno, Vol TX se sam pomiče</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>Gotovo: ALC %1 % uz Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX je na maksimumu, ali ALC je još ispod cilja: povećajte USB/ACC ulaznu razinu radija ili smanjite cilj.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX je na minimumu, ali ALC je još iznad cilja: smanjite USB/ACC ulaznu razinu radija ili povećajte cilj.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>Nije završeno unutar 25 sekundi: Vol TX vraćen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>Nema očitanja ALC-a s radija: provjerite Postavke › Radio › Očitaj i prikaži PWR i SWR te javlja li radio ALC preko CAT-a. Vol TX vraćen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>Zaustavljeno: Vol TX vraćen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>Kalibracija ALC-a onemogućena je s --test-mode: uključila bi stvarni radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>Kalibracija ALC-a: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>Kalendar DXpedicija nije ažuriran: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>nema događaja u datoteci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>datoteka veća od 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>Kalendar DXpedicija: %1 operacija, %2 pozivnih znakova aktivno danas</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>DXpedicije aktivne danas (kalendar NG3K, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>Dodaj ih na popis DXpedicija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>Preuzimaj kalendar jednom dnevno (oko 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>Ažuriraj sada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>Nikad preuzeto.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>Ažurirano %1 UTC. Aktivno danas: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>Preuzimanje…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter karta</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>Otvori PSK Reporter kartu u pregledniku: tko je čuo moj pozivni znak u posljednjih 15 minuta, na trenutnom opsegu i načinu rada.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>Najprije unesite svoj pozivni znak u Postavkama.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>Koliko iznad razine šuma impuls mora biti da bi se uklonio. Niže = uklanja se više impulsa, ali i vrhovi jakih signala; 14 dB je zadano.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>prag</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>Pogreška frekvencije kristala SDR-a. Ne koristi se s QO-100 (beacon je ispravlja), s IC-7610 i TCI-jem (kalibrirajte radio) ni s rtl_tcp kad adresa već ima ppm=.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>Kalibriraj…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>Izračunava korekciju iz signala čiju stvarnu audio frekvenciju znate</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>Korekcija frekvencije</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>Kalibracija frekvencije SDR-a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>Ugodite signal čiju frekvenciju znate (beacon, nositelj, stanica koja se istodobno čuje na radiju).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>Audio frekvencija koju prikazuje SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>Stvarna audio frekvencija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>Pauziraj SDR kanale na opsegu radija tijekom odašiljanja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>S antenom koju dijeli s radijem, tijekom vašeg TX-a SDR čuje samo vaš signal: ta se razdoblja ne dekodiraju (manje CPU-a, bez lažnih redaka). Pauziraju samo široki kanali i drugi kanal na opsegu radija; ne s QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Traženi %1 čut na %2 MHz %3 (HF široko slušanje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>S ovim izvorom korekcija se ne koristi: kalibrirajte radio ili promijenite ppm= u rtl_tcp adresi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>Rezultat je %1 ppm, mnogo za SDR (%2 Hz na ovoj frekvenciji). Jesu li „prikazana” i „stvarna” možda zamijenjene? Ipak koristiti?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>Poslužitelj DX clustera nije pokrenut na portu %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>Široko slušanje na UDP: postavite UDP poslužitelj u Postavke › Izvještavanje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>I/Q izlaz za QMAP/MAP65, središte (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>Šalje 96 kHz I/Q-a oko ove frekvencije u Linradovom mrežnom formatu: u QMAP-u ili MAP65 odaberite mrežni ulaz (port 50004). Za Q65 i JT65 u EME-u bez Linrada. SDR mora pokrivati frekvenciju (s transverterom postavite njegov pomak u polju iznad i ostavite pomak frekvencije QMAP/MAP65 na 0; QMAP na 96000 Hz). Na 192 kS/s središnja linija SDR-a pada unutar izlaza. CPU: nekoliko posto na 2,4 MS/s, mnogo više na 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>IP adresa računala na kojem radi QMAP/MAP65 (127.0.0.1 = ovo)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>Središte 96 kHz poslanih u QMAP/MAP65 (npr. 144.125 ili 1296.065 s transverterom)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profiles</source>
+        <translation>Profili</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Zaustavite odašiljanje prije promjene profila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Isključite Omogući TX i Ugađanje prije promjene profila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO je u tijeku: završite ga ili obrišite DX znak prije promjene profila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Zatvorite prozor Upiši QSO prije promjene profila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Upišite završeni QSO prije promjene profila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Your changes were not saved.</source>
+        <translation>Vaše promjene nisu spremljene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile</source>
+        <translation>Novi profil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit profile</source>
+        <translation>Uredi profil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Grid locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>Unesite naziv.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>That name is already used.</source>
+        <translation>Taj se naziv već koristi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a valid callsign.</source>
+        <translation>Unesite valjani pozivni znak.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Unesite lokator poput JN35 ili JN35ab.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile</source>
+        <translation>Izbriši profil</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile %1?</source>
+        <translation>Izbrisati profil %1?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>Uredi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete…</source>
+        <translation>Izbriši…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Novi profil: naziv, pozivni znak i lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile…</source>
+        <translation>Novi profil…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit this profile…</source>
+        <translation>Uredi ovaj profil…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete this profile…</source>
+        <translation>Izbriši ovaj profil…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>Profil (pozivni znak i lokator); dekodiranja ostaju</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>Veličina teksta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>Ovako će dekodiranja izgledati u Aktivnosti na opsegu i RX frekvenciji</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>Dekodiranja: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>Prozori i gumbi: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>Font dekodiranog teksta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>Font prozora i gumba</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>Odaberi…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>Manje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>Veće</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>Kasnije ih možete ponovno promijeniti u Postavke › Općenito › Font.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Stvori paket za podršku…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip za IC8TEM s detaljnim dnevnikom, postavkama bez lozinki i opisom računala. Ništa se ne šalje.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Aktivatori Parks on the Air (api.pota.app), čitaju se svakih 90 s dok je ovaj prozor otvoren</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spotova, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>zeleni retci = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot od %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Propušteni CQ-ovi: taj CQ je čut u %1, sada je način rada %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Propušteni CQ-ovi: taj CQ je čut na %1, sada je opseg %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX u slobodnoj rupi: ne tijekom odašiljanja</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX u slobodnoj rupi: samo u FT8 i FT4 (ne kao Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX u slobodnoj rupi: još nema dekodiranja na ovom opsegu</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX u slobodnoj rupi: nema slobodne rupe od najmanje %1 Hz, Tx ostaje na %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: sredina slobodne rupe %2-%3 Hz (dekodiranja posljednjih %4 razdoblja)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX u najširoj slobodnoj rupi</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Premješta Tx frekvenciju na sredinu najšireg slobodnog dijela između 250 i 2950 Hz, gledajući dekodiranja posljednja 4 razdoblja (FT8, FT4). Samo kad vi zatražite: nikad samo.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx u najširoj slobodnoj rupi (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx u najširoj slobodnoj rupi</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Propušteni CQ-ovi…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Tko je zvao CQ, a nije u dnevniku na tom opsegu: znak, opseg, posljednji SNR, koliko puta čut, prije koliko vremena. Prikuplja samo dok je prozor otvoren.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Sakrij stalne nositelje (naučena maska)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Uči audio frekvencije sa stalnim nositeljem (ostaje kad promijenite frekvenciju radija) i iscrtava ih na razini šuma u vodopadu. Samo iscrtavanje: dekoderi dobivaju nepromijenjen zvuk. Maska se sama isključuje kad nositelj nestane i čuva se između pokretanja.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 se zaustavlja nakon ovoliko dekodiranja u jednom razdoblju (kao MSHV „Max decoded signals”): na sporim računalima dekoder završi na vrijeme. Sve = bez ograničenja</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: redak za razdoblja bez dekodiranja</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>U Aktivnosti na opsegu isprekidana linija „nema dekodiranja” označava svako prijemno razdoblje u kojem ništa nije dekodirano (kao MSHV). Ne za razdoblja odašiljanja ni razdoblja isključena iz prijema</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Upozori pri pozivanju već odrađene stanice (opseg i način rada)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Nakon dvoklika na dekodiranje traka stanja kaže je li znak već u dnevniku na ovom opsegu i načinu rada. Samo upozorenje: poziv se nastavlja kao obično</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Dnevna kopija dnevnika (posljednjih 14 dana)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Svaki dan, a zatim svaki sat, ADIF dnevnik i wsjtx.log kopiraju se u mapu log-copies (jedna mapa po danu, čuva se posljednjih 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Otvori mapu kopija dnevnika</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Otvori mapu izvješća o rušenju</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Izvezi NBMODES postavke u datoteku…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Zapisuje sve postavke u .ini datoteku, bez lozinki i ključeva servisa</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Uvezi NBMODES postavke iz datoteke…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Čita datoteku napravljenu s „Izvezi NBMODES postavke”: vrijednosti vrijede pri sljedećem pokretanju</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Upozori ako ALC ostane iznad pola skale</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Tijekom TX-a, ako ALC radija ostane iznad 50% tri sekunde, traka stanja upozori jednom po odašiljanju: smanjite Vol TX (digitalni načini rada ne bi trebali koristiti ALC). Potrebni su snaga i SWR preko CAT-a</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Upozori ako snaga padne ispod polovice</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Tijekom TX-a, ako snaga očitana s radija tri sekunde ostane ispod polovice prethodnog odašiljanja na ovom opsegu, traka stanja upozori jednom: provjerite antenu, pojačalo i kabele</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Pošalji 73 nakon RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Uključeno (uobičajeno): nakon mog R+izvještaja i DX-ova RR73 šalje se jedan 73. Isključeno (kao MSHV): QSO se upisuje kod RR73 i odašiljanje se zaustavlja bez 73. FT8, FT4, FT2 i Q65; ne s posebnim aktivnostima ni Multi Answerom</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES je prošli put zatvoren zbog rušenja: izvješće spremljeno (Datoteka › Dnevnik › Otvori mapu izvješća o rušenju)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nema dekodiranja</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Izvezi NBMODES postavke</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Postavke (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nije moguće zapisati %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Postavke izvezene: %1 vrijednosti (lozinke i ključevi izostavljeni)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Uvezi NBMODES postavke</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>U %1 nisu pronađene postavke</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vrijednosti primijenit će se pri sljedećem pokretanju NBMODES-a (lozinke, položaji prozora, druge konfiguracije, mape, priključci radija, zvučne kartice, pozivni znak i lokator se ne diraju). Nastaviti?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Zatvorite i ponovno pokrenite NBMODES da primijenite postavke.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>Spektar i dekodiranje počet će od %1 Hz (WideGraph/StartFreq u datoteci): promijenite to s „Početak” u prozoru Spektar.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC na %1%: smanjite Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Snaga %1 W, ispod polovice posljednjeg odašiljanja (%2 W): provjerite antenu i kabele</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 je već u dnevniku na %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Slobodni split: uređaj se koristi samo za PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Program uređaju ne šalje TX frekvenciju: odaberite Postavke › Radio › Uređaj „None” s PTT DTR ili RTS na COM priključku uređaja (ili VOX), Split operacija „None”, i ručno ugodite uređaj. Prikazana i upisana frekvencija je ona para, npr. QO-100: RX 10489.540, TX 2400.040 MHz (uređaj na 432.040 MHz s up-converterom od 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Slobodni split: uređaj je samo PTT. Postavke › Radio: Uređaj „None” i PTT DTR ili RTS na COM priključku uređaja (ili VOX), Split operacija „None”. Program ne šalje TX frekvenciju: ručno ugodite uređaj tako da odašilje na uplinku %1 MHz na skali (skala uređaja = uplink minus oscilator up-convertera, npr. 2400.040 − 1968 = 432.040 MHz). Prikazana frekvencija je downlink: „OK i idi na RX frekvenciju” postavlja je na %2 MHz. QSO se upisuje na uplinku (FREQ/BAND) s downlinkom u FREQ_RX/BAND_RX; odašiljanje se odbija samo ako uplink padne izvan transpondera.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>Podprofili pozivnog znaka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>Konfiguracije (radio, zvuk, sve)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>Zadrži Tx frek.  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC radi: Vol TX smanjen na %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC i dalje radi s Vol TX nižim za 6 dB: smanjite pobudu ili snagu na radiju</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>Upiši QSO: najprije potvrdite ili otkažite otvoreni prozor Upiši QSO za %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>Upiši QSO: ovaj QSO se već upisuje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 je prazan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 „%2” dolazi iz vaših makronaredbi i nije u formatu: šalje se kao slobodni tekst i Auto Seq ga ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 „%2” dolazi iz vaših makronaredbi i nije u formatu: kao slobodni tekst šalje se samo „%3” i Auto Seq ga ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 „%2” dolazi iz vaših makronaredbi i nije vrsta poruke koja treba ovom retku: Auto Seq ga ovdje ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>Poruka nije u formatu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>Postavke › Makronaredbe pokazuju kako ispraviti makronaredbu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 iz vaših makronaredbi nije u formatu: poslana je standardna poruka „%2” (pritisnite Omogući TX da potvrdite svoju)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>sjever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>istok</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>jug</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>zapad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>Rotator: HOT %1 %2° (izravno %3°, strana %4; DX usmjerava na HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteor scatter HOT A/B za rotator…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>U MSK144, FSK441, JT6M, JTMS i ISCAT usmjeri rotator na HOT A ili HOT B umjesto izravnog azimuta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Usmjeri rotator na HOT A ili HOT B umjesto izravnog azimuta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>Samo u MSK144, FSK441, JT6M, JTMS i ISCAT; ostali načini rada i aircraft scatter koriste izravni azimut.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatski (sada najbolja strana za sporadične meteore)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (lijevo od putanje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (desno od putanje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>HOT točka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tablica AMS Bulletin 203 (kao WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrijski: udaljenost od linije putanje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Udaljenost HOT točaka od sredine putanje, pod pravim kutom (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Srednja visina tragova meteora (E sloj): mijenja samo prikazanu elevaciju, ne azimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>Metoda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>Udaljenost od putanje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>Visina tragova</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>Tablica: AMS Bulletin 203 (stranica W8WN). Strana prema lokalnom vremenu: OZ1RH. Da gleda istu točku, vaš korespondent koristi drugo slovo: vaš A je njegov B.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>Unesite DX znak i lokator da vidite azimut.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, izravno %4°
+HOT A %5° · HOT B %6° · pomak %7° · elevacija %8°
+Sada najbolje za sporadične meteore: strana %9 = HOT %10. Poslano rotatoru: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>Strana određena na početku skeda: HOT %1 dok se DX ne promijeni.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>izvan latice antene (antena %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>Vrijedi za rotator kojim upravlja NBMODES (Alati › Rotator: rotctld ili PstRotator UDP, i prema YA-ROT-u). YA-ROT 1.0.4 čita HOT azimut iz nbmodes_status.txt; starije verzije dobivaju samo lokator i same izračunavaju HOT.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 je u %2: radio se ne pomiče u Fox/Hound načinu</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 je u %2: postavljena je samo frekvencija</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>Naredbe</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>Generiraj poruke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radio nije spojen (NBMODES se ponovno spaja): %1 je odabran i radio će se prebaciti onamo čim odgovori.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>Radio ne odgovara (priključak je blokiran): %1 je odabran i radio će se prebaciti onamo čim odgovori.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>Radio ne odgovara: veza je blokirana unutar upravljačkog programa priključka već %1 s, pa promjene opsega i frekvencije ne mogu do njega. Iskopčajte USB kabel radija na nekoliko sekundi (ili isključite i uključite radio): NBMODES se sam ponovno spaja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>Radio ponovno odgovara.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI veza izgubljena</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>Drugi NBMODES već upravlja radijem „%1” (%2). Ova kopija se u ovoj sesiji pokreće bez CAT-a: samo prima zvuk, ne upravlja radijem i ne odašilje. Vaše postavke se ne mijenjaju: da biste upravljali radijem odavde, zatvorite drugi NBMODES i ponovno pokrenite ovaj.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>Sa zvukom preko TCI-ja ova kopija ne prima ni zvuk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>Radio je već u upotrebi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>blokirano: radijem upravlja drugi NBMODES (samo slušanje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>Samo slušanje: radijem upravlja drugi NBMODES, nema odašiljanja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>Ovaj NBMODES ponovno upravlja radijem.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR program (ExpertSDR, Thetis...) prestao je odgovarati dok je TCI veza još otvorena.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR program (ExpertSDR, Thetis...) zatvorio je TCI vezu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES se sam ponovno spaja svakih 5 s; ništa se ne odašilje dok se veza ne vrati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: ponovno spojen sa SDR programom nakon %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: nema veze sa SDR programom već %1 s. NBMODES se sam ponovno spaja svakih 5 s; nema odašiljanja dok se ne vrati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX nije pokrenut: odabrani opseg još nije stigao do radija. Pričekajte da radio odgovori ili ponovno odaberite opseg.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>Pojedinosti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib nije dao dodatne pojedinosti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Posljednje poruke Hamliba (i u detaljnom dnevniku):</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedicija (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>Isključeno (normalni FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>Normalni FT8: ni Fox ni Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Zovem DXpediciju koja koristi Fox način</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>Zovem DXpediciju koja koristi SuperFox valni oblik</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>Ja sam DXpedicija: odgovaram nekolicini Houndova odjednom</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>Ja sam DXpedicija i odašiljem SuperFox valni oblik</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>Samo u FT8 (prebacuje na FT8). Isključuje Omogući TX.</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox i Hound: što je sada uključeno; kliknite za odabir</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>Fox i Hound ne mogu se mijenjati tijekom odašiljanja. Najprije zaustavite odašiljanje.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>Omogući TX je uključen ili je QSO u tijeku.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>U tijeku je QSO s %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox je stanica DXpedicije: odgovarate nekolicini Houndova odjednom, daleko od normalne FT8 frekvencije. Koristite ga samo ako ste vi DXpedicija.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox je stanica DXpedicije sa SuperFox valnim oblikom: Houndovi moraju koristiti SuperHound. Koristite ga samo ako ste vi DXpedicija, daleko od normalne FT8 frekvencije.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>U postavkama nije postavljen ključ za provjeru (OTP): Houndovi ne mogu provjeriti vaš signal.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>Omogući TX bit će isključen. Nastaviti?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox i Hound isključeni. Omogući TX je isključen.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 je samo za FT8: isključen u %2. Omogući TX je isključen.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 uključen. Omogući TX je isključen.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer ne radi s Foxom ili SuperFoxom: ponovno se uključuje s normalnim FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer isključen dok je Fox uključen: ponovno se uključuje s normalnim FT8.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer ponovno uključen (Fox isključen). Omogući TX je isključen.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>Aktivno, ovdje nije prikazano: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Podnačin %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>Ove naredbe normalnog prikaza skrivene su u ovom prikazu, ali i dalje rade s ovim vrijednostima. Promijenite ih u normalnom ili MSHV prikazu. Kliknite da sakrijete ovu napomenu.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer bit će isključen dok je Fox uključen; ponovno se uključuje s normalnim FT8.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>Prikaži retke Način rada i Opseg</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP nositelja (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>Stalni nositelji (birdiji, smetnje) unutar audio pojasa pronalaze se iz prosječnog spektra i uklanjaju uskim notch filtrima prije dekodera (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 koji štedi pingove (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>Potiskuju se samo kratki impulsi (do oko 8 ms) daleko iznad šuma; dulji porast poput pinga ostaje netaknut (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>Bez klikova (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pingovi kraći od oko 25 ms s istom energijom u cijelom pojasu i bez 4 FSK441 tona (širokopojasni klikovi, npr. termostat) odbacuju se prije dekodiranja, u MSHV-u i u „N”. Klik mišem uvijek dekodira. Svaki se zapisuje u detaljni dnevnik kao IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadrži slaba nepotvrđena AP dekodiranja</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>A-priori filtar; statistika i zadržani retci su u Alati › A-priori benchmark</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (samo CQ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: kratke poruke drugih (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dubina dekodiranja</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Kasna faza FT8/FT4</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP retci</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>Zadržavaju se samo a-priori dekodiranja slabija od ovoga</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>Oporavak drifta</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8, od 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Prilagodi dekoder računalu</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>uživo</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>Smanjenje kandidata (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>Koji MSK144 dekoderi rade</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: kratke poruke drugih</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>sa SDR-om</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>Samo unutar RX filtra radija</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 sa i bez</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc, kompenzacija AGC-a</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 koji štedi pingove</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP nositelja</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Bez klikova</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC, lokatori, kontinenti</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>Samo novi</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>s uključenim Filterima</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>isključuje Filtere</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>na ovom opsegu</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>Odrađeno = cijela skupina opsega</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF i više</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Čišćenje signala</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Retci za prikaz</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>Ponovno prikaži početni zaslon</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>Početni zaslon ponovno će se pojaviti pri sljedećem pokretanju programa.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>Početni zaslon već je uključen: pojavljuje se pri svakom pokretanju programa.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>Odašiljanje zaustavljeno</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES nije odgovarao više od 15 s tijekom odašiljanja: PTT i zvuk su otpušteni, a „Omogući TX” je isključen. Provjerite radio, zatim ručno ponovno uključite TX.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>Disk je gotovo pun (%1 MB slobodno): izbrisano je %2 spremljenih WAV datoteka starijih od jednog dana (%3 MB). WAV datoteke posljednjeg dana ostaju.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>Disk je gotovo pun (%1 MB slobodno). Nema spremljenih WAV datoteka starijih od jednog dana za brisanje: oslobodite malo prostora na disku.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>Odašiljanje zaustavljeno: ponovno ga uključite kad se zvuk vrati.</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>Slanje na N1MM Logger+</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>UDP poslužitelj, za JTAlert, GridTracker i programe za vođenje dnevnika</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP port je već u upotrebi</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>Port %1 (%2) već koristi drugi NBMODES otvoren na ovom računalu: „%3”.
+
+Dvije kopije na istom portu miješaju svoje podatke u programu koji ih prima. NBMODES predlaže port %4, koji nijedan drugi NBMODES ne koristi. Ako ga promijenite, postavite isti port u programu koji prima podatke.</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>Koristi port %1</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>Drugi port...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>Zadrži port %1</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>Novi port za: %1</translation>
+    </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>Dekoder ponovno pokrenut</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>Dekoder se sam zatvorio %1 put u posljednjih 10 minuta. NBMODES ga je svaki put ponovno pokrenuo i dekodiranje se nastavlja.
+
+Ako se to nastavi događati, izradite paket za podršku (izbornik Pomoć) i pošaljite ga IC8TEM-u zajedno s WAV datotekama „NBMODES-decoder-...wav” spremljenima u istoj mapi.</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>Dekoder se sam zatvorio: ponovno pokrenut</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>Datoteka dnevnika zaključana: QSO s %1 zadržan u pričuvnoj datoteci, ući će u dnevnik čim datoteka bude slobodna</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO-i iz pričuvne datoteke dodani u dnevnik: %1</translation>
+    </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES je koristio puno memorije (%1 MB): starije linije ploča dekodiranja i predmemorija kasnog dekodiranja su očišćene. Sve i dalje radi.</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>Radio ostaje u %1 i ne prihvaća %2: odašiljanje zaustavljeno. Provjerite vrstu rada na radiju, zatim pritisnite Omogući TX.</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>Radio je bio u %1: NBMODES ga je vratio u %2.</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>Radio je bio u vrsti rada koja nije prikladna za digitalne vrste rada: odašiljanje zaustavljeno, a radio vraćen u svoj digitalni način. Pritisnite Omogući TX za nastavak.</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>Duplikat: %1 je već u dnevniku na %2 %3 (prije %4 min). QSO je ipak zapisan.</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>Novosti u NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>10 novosti verzije %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>Sve je objašnjeno u priručniku: ☰ › Pomoć › Priručnik NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>Otvori priručnik</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>Nedostaje datoteka dekodera</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ne može pokrenuti dekoder jer ova datoteka nedostaje ili je blokirana:
+
+%1
+
+Često ju je antivirus premjestio u karantenu. Otvorite antivirus, pogledajte karantenu (ili povijest zaštite), vratite datoteku i dopustite je, na primjer dodavanjem mape NBMODES među izuzeća. Inače ponovno instalirajte NBMODES.
+
+Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL koji treba %1 (Windows kod %2). Na Windows 7 možda nedostaje Windows ažuriranje KB2999226 (Universal C Runtime).</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Pokušaj ponovno</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES će se sada zatvoriti.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija je nestao (USB kabel iskopčan ili radio isključen?). NBMODES provjerava svakih 5 s i sam se ponovno spaja čim se port vrati; odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>Port %1 radija je nestao.</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>Port %1 radija se vratio: ponovno spajanje. Odašiljanje ostaje isključeno dok ga ponovno ne uključite.</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>opseg promijenjen na radiju</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>Radio je prešao s %1 na %2: odašiljanje, Multi Answer i Hunt zaustavljeni, pozivi starog opsega obrisani. Ponovno ih uključite na novom opsegu.</translation>
+    </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>Dekoder nedostaje: dekodiranje je zaustavljeno. Kliknite ovdje da vidite što učiniti</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>Datoteka dekodera nedostaje ili je blokirana, često zbog antivirusa. Kliknite da vidite koja je to datoteka i kako je vratiti.</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>Dekodiranje je zaustavljeno dok se datoteka ne vrati. Prozor s porukom objašnjava koja datoteka nedostaje i što učiniti.</translation>
+    </message>
+    <message>
+        <source>farthest first</source>
+        <translation>najdalje</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>najnovije</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>Nema svježih podataka: PSK Reporter je zadnji put odgovorio u %1 UTC.</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>Tko me prima</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>Redoslijed: prvo najnovije ili prvo najdalje (kliknite za promjenu)</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>Otvori cijeli popis u zasebnom prozoru</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>Tko me prima · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>Postaje koje su vas primile na %1 u zadnjih %2 minuta, prema PSK Reporteru (ažurirano u %3 UTC).
+Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara cijeli popis.</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter se ne čita: žuto podcrtavanje „primio me je“ je isključeno.</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>Nema podataka PSK Reportera u probnom načinu.</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>Čekam PSK Reporter (čita se svakih 10 minuta)…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>Nijedna postaja vas još nije primila na %1 u zadnjih %2 minuta.</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>Postaje koje me primaju (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>Postaje koje me primaju (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta: znak postaje, pojas, dB, udaljenost, država, prije koliko minuta. Čita PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Pojas</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>Prije minuta</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>Nijedna postaja vas nije primila u zadnjih %1 minuta.</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>Žuto podcrtavanje „primio me je“ je isključeno: popis se čita iz PSK Reportera samo dok je ovaj prozor otvoren, svakih 5 minuta.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n postaja u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+            <numerusform>%n postaje u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+            <numerusform>%n postaja u zadnjih 30 minuta · ažurirano u %1 UTC</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17849,6 +21207,445 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertirajući transponder: uplink treba odašiljati u LSB-u (Postavke › Radio › Način na „Ništa” i TX VFO na uređaju u LSB/LSB-D), inače FT8 tonovi stižu obrnuto.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 široki prikaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>Široki prikaz treba prijem sa SDR-a: označite „Koristi QO-100” i „Prijem sa SDR-a” u Postavke › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split isključen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>Dekodiranje:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>samo FT8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>samo FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>TX pogon:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX ovdje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>samo slušanje · dvoklik za odašiljanje u %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · radio %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · beacon %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Slušanje s rotacijom opsega (samo RX)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>Mijenja opseg svakih N razdoblja, prema noći, danu i sivoj liniji na vašem lokatoru. Odašiljanje je blokirano dok je uključeno.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>Slušanje s rotacijom opsega (samo RX)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>Slušanje s rotacijom opsega</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Postavite svoj lokator u Postavke › Općenito: potreban je za izlazak i zalazak sunca.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>Slušanje s rotacijom opsega uključeno: odašiljanje blokirano</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>Slušanje s rotacijom opsega isključeno</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>Slušanje s rotacijom opsega (samo RX): odašiljanje blokirano</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>Slušanje s rotacijom opsega: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>nije potvrđeno na LoTW-u</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO poslan, %1 još u redu</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: slanje nije uspjelo, %1 QSO u redu — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>Provjera stanice…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>Provjera samo za čitanje: COM priključci, zvučne kartice, drugi radijski programi, sat Windowsa, UDP prema dnevniku i što se promijenilo od sesije koja je radila</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx blokiran: instanca „%1” grupe zaključavanja „%2” odašilje. Tx počinje kad ona završi, ako još ima vremena, inače u sljedećem Tx razdoblju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>Tx zaustavljen: druga instanca grupe zaključavanja „%1” preuzela je dok je ova bila zapela.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>Zaključavanje TX-a između instanci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>Za dvije ili više instanci NBMODES-a (pokrenutih s --rig-name) koje dijele antenu, pojačalo ili opseg: instanca nikad ne počinje odašiljati dok druga instanca iste grupe zaključavanja odašilje. Uključite u svakoj instanci koja mora sudjelovati. Ako se instanca loše zatvori, zaključavanje se odmah otpušta; ako zapne, nakon %1 s. Samo na ovom računalu, bez mreže.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokiraj TX ako druga instanca odašilje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Samo se instance s istom grupom međusobno blokiraju (velika slova i razmaci na krajevima se ne računaju)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>Grupa zaključavanja:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>Sada: zaključavanje nije dostupno na ovom računalu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>Sada: nijedna instanca grupe „%1” ne odašilje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>Sada: ova instanca odašilje (grupa „%1”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>Sada: „%1” odašilje (grupa „%2”).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>Zaključavanje TX-a između instanci…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>Instance NBMODES-a iste grupe zaključavanja nikad ne odašilju istodobno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>Upozorenje: zaključavanje Tx-a između instanci nije dostupno na ovom računalu: ova instanca ne provjerava ostale.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx čeka: na redu je instanca %1 grupe zaključavanja „%2”, ova je posljednja odašiljala.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>Stvori paket za podršku…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip za IC8TEM s detaljnim dnevnikom, postavkama bez lozinki i opisom računala. Ništa se ne šalje.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Aktivatori Parks on the Air (api.pota.app), čitaju se svakih 90 s dok je ovaj prozor otvoren</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spotova, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>zeleni retci = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot od %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>Propušteni CQ-ovi: taj CQ je čut u %1, sada je način rada %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>Propušteni CQ-ovi: taj CQ je čut na %1, sada je opseg %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX u slobodnoj rupi: ne tijekom odašiljanja</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX u slobodnoj rupi: samo u FT8 i FT4 (ne kao Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX u slobodnoj rupi: još nema dekodiranja na ovom opsegu</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX u slobodnoj rupi: nema slobodne rupe od najmanje %1 Hz, Tx ostaje na %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: sredina slobodne rupe %2-%3 Hz (dekodiranja posljednjih %4 razdoblja)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX u najširoj slobodnoj rupi</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>Premješta Tx frekvenciju na sredinu najšireg slobodnog dijela između 250 i 2950 Hz, gledajući dekodiranja posljednja 4 razdoblja (FT8, FT4). Samo kad vi zatražite: nikad samo.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx u najširoj slobodnoj rupi (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx u najširoj slobodnoj rupi</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>Propušteni CQ-ovi…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>Tko je zvao CQ, a nije u dnevniku na tom opsegu: znak, opseg, posljednji SNR, koliko puta čut, prije koliko vremena. Prikuplja samo dok je prozor otvoren.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Sakrij stalne nositelje (naučena maska)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>Uči audio frekvencije sa stalnim nositeljem (ostaje kad promijenite frekvenciju radija) i iscrtava ih na razini šuma u vodopadu. Samo iscrtavanje: dekoderi dobivaju nepromijenjen zvuk. Maska se sama isključuje kad nositelj nestane i čuva se između pokretanja.</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 se zaustavlja nakon ovoliko dekodiranja u jednom razdoblju (kao MSHV „Max decoded signals”): na sporim računalima dekoder završi na vrijeme. Sve = bez ograničenja</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: redak za razdoblja bez dekodiranja</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>U Aktivnosti na opsegu isprekidana linija „nema dekodiranja” označava svako prijemno razdoblje u kojem ništa nije dekodirano (kao MSHV). Ne za razdoblja odašiljanja ni razdoblja isključena iz prijema</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Upozori pri pozivanju već odrađene stanice (opseg i način rada)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Nakon dvoklika na dekodiranje traka stanja kaže je li znak već u dnevniku na ovom opsegu i načinu rada. Samo upozorenje: poziv se nastavlja kao obično</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Dnevna kopija dnevnika (posljednjih 14 dana)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Svaki dan, a zatim svaki sat, ADIF dnevnik i wsjtx.log kopiraju se u mapu log-copies (jedna mapa po danu, čuva se posljednjih 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>Otvori mapu kopija dnevnika</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>Otvori mapu izvješća o rušenju</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>Izvezi NBMODES postavke u datoteku…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>Zapisuje sve postavke u .ini datoteku, bez lozinki i ključeva servisa</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>Uvezi NBMODES postavke iz datoteke…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>Čita datoteku napravljenu s „Izvezi NBMODES postavke”: vrijednosti vrijede pri sljedećem pokretanju</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Upozori ako ALC ostane iznad pola skale</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Tijekom TX-a, ako ALC radija ostane iznad 50% tri sekunde, traka stanja upozori jednom po odašiljanju: smanjite Vol TX (digitalni načini rada ne bi trebali koristiti ALC). Potrebni su snaga i SWR preko CAT-a</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Upozori ako snaga padne ispod polovice</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Tijekom TX-a, ako snaga očitana s radija tri sekunde ostane ispod polovice prethodnog odašiljanja na ovom opsegu, traka stanja upozori jednom: provjerite antenu, pojačalo i kabele</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Pošalji 73 nakon RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>Uključeno (uobičajeno): nakon mog R+izvještaja i DX-ova RR73 šalje se jedan 73. Isključeno (kao MSHV): QSO se upisuje kod RR73 i odašiljanje se zaustavlja bez 73. FT8, FT4, FT2 i Q65; ne s posebnim aktivnostima ni Multi Answerom</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>NBMODES je prošli put zatvoren zbog rušenja: izvješće spremljeno (Datoteka › Dnevnik › Otvori mapu izvješća o rušenju)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>nema dekodiranja</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>Izvezi NBMODES postavke</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>Postavke (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>Nije moguće zapisati %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>Postavke izvezene: %1 vrijednosti (lozinke i ključevi izostavljeni)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>Uvezi NBMODES postavke</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>U %1 nisu pronađene postavke</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vrijednosti primijenit će se pri sljedećem pokretanju NBMODES-a (lozinke, položaji prozora, druge konfiguracije, mape, priključci radija, zvučne kartice, pozivni znak i lokator se ne diraju). Nastaviti?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>Zatvorite i ponovno pokrenite NBMODES da primijenite postavke.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC na %1%: smanjite Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>Snaga %1 W, ispod polovice posljednjeg odašiljanja (%2 W): provjerite antenu i kabele</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 je već u dnevniku na %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Slobodni split: uređaj se koristi samo za PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>Program uređaju ne šalje TX frekvenciju: odaberite Postavke › Radio › Uređaj „None” s PTT DTR ili RTS na COM priključku uređaja (ili VOX), Split operacija „None”, i ručno ugodite uređaj. Prikazana i upisana frekvencija je ona para, npr. QO-100: RX 10489.540, TX 2400.040 MHz (uređaj na 432.040 MHz s up-converterom od 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Slobodni split: uređaj je samo PTT. Postavke › Radio: Uređaj „None” i PTT DTR ili RTS na COM priključku uređaja (ili VOX), Split operacija „None”. Program ne šalje TX frekvenciju: ručno ugodite uređaj tako da odašilje na uplinku %1 MHz na skali (skala uređaja = uplink minus oscilator up-convertera, npr. 2400.040 − 1968 = 432.040 MHz). Prikazana frekvencija je downlink: „OK i idi na RX frekvenciju” postavlja je na %2 MHz. QSO se upisuje na uplinku (FREQ/BAND) s downlinkom u FREQ_RX/BAND_RX; odašiljanje se odbija samo ako uplink padne izvan transpondera.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17856,6 +21653,326 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>Vođeni test IC-7300 (HF)…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT preko USB-a</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>Spojite IC-7300 USB kabelom. Postavke › Radio: uređaj „Icom IC-7300” (Hamlib 3073), COM priključak radija, 115200 bauda; na radiju: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Pritisnite „Testiraj CAT”.</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>Gumb „Testiraj CAT” postaje zelen, a glavni prozor prikazuje frekvenciju radija.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>Čitanje frekvencije (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>Okrenite glavni kotač radija na 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>Frekvencija u glavnom prozoru prati kotač unutar otprilike jedne sekunde.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>Zapisivanje frekvencije (40 m i 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>Odaberite 40 m na popisu opsega glavnog prozora, zatim 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>Radio prelazi na 7.074.00, a zatim na 14.074.00, bez poruke o pogrešci.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>Način USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>Postavke › Radio › Način rada: „Data/Pkt”. Jednom promijenite opseg da se način rada pošalje.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>Zaslon radija prikazuje USB-D (USB s D od DATA), a ne običan USB.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT preko CAT-a</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>Spojite umjetno opterećenje ili ugođenu antenu i postavite nisku RF snagu radija (10 %). Postavke › Radio › PTT metoda: CAT. Sami pritisnite „Testiraj PTT”, zatim ga ponovno pritisnite za zaustavljanje.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>Radio prelazi u TX (crveno svjetlo TX) i vraća se u RX kad ponovno pritisnete gumb.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>Testiraj PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>RF snaga očitana i postavljena</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Pogledajte klizač „Snaga” uz Vol TX (pojavljuje se samo kad radio nudi svoju RF snagu). Pomaknite ga na 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>Klizač počinje na vrijednosti RF POWER radija; nakon pomicanja radio prikazuje 10 % (odašiljanje nije potrebno).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>RX razina zvuka</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>Postavke › Zvuk › Ulaz: „USB Audio CODEC” radija. Slušajte 14.074 MHz uz otvoren opseg.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>Mjerač razine dolje lijevo ostaje između 30 i 60 dB (zeleno); vodopad prikazuje FT8 signale.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>Ugađanje malom snagom na umjetno opterećenje</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>Umjetno opterećenje spojeno, RF snaga 10 %. Sami pritisnite „Ugađanje”; ponovno ga pritisnite za zaustavljanje.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>Radio šalje nositelj od oko 10 W tijekom odabranog vremena, a zatim staje; SWR blizu 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>Ugađanje</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC na nuli</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>Tijekom Ugađanja prikažite ALC mjerač na radiju (tipka METER). Smanjujte Vol TX (ili USB MOD Level radija) dok traka ALC-a ne nestane.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC na nuli uz još uvijek stabilnu snagu: odaslani signal je čist.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>FT8 dekodiranja na 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>Način rada FT8, opseg 20 m (14.074 MHz), F Tol na maksimumu. Pričekajte dva razdoblja.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>Retci se pojavljuju u Aktivnosti na opsegu unutar 30 sekundi.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT dekodiranja</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>Pogledajte stupac DT dekodiranih redaka.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>Većina stanica je između -0.5 i +0.5 s; ako nije, sinkronizirajte sat računala.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>Potpuni FT8 QSO s Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq uključen. Dvokliknite na CQ i sami pritisnite „Omogući TX”; odgovarajte kao obično.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>Slijed sam dolazi do RR73/73 i otvara se prozor Upiši QSO.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>Omogući TX</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>TX watchdog</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>Postavke › Općenito › Tx watchdog: kratko vrijeme za test (npr. 2 min). Sami zovite CQ s „Omogući TX” i čekajte ne dirajući ništa.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>Kad vrijeme istekne, TX se sam zaustavlja i prikazuje se poruka watchdoga.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>Desni klik na Omogući TX (zadržavanje znaka)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>S pozivnim znakom u okviru DX znak, desnom tipkom kliknite „Omogući TX”.</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>Pozivni znak je zadržan: zovete ga tijekom vremena watchdoga, zatim program ponovno čeka bez pozivanja.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>Postavke › Radio › Split operacija: „Rig”, zatim „Fake It”. Svaki put sami odašiljite s „Ugađanje” uz TX frekvenciju iznad 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>„Rig”: radio koristi VFO B za TX. „Fake It”: frekvencija radija se pomiče tijekom TX-a. U oba slučaja audio ton ostaje između 1500 i 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>Frekvencija nakon promjene opsega</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>Idite na 40 m, zatim 20 m, zatim natrag na 40 m s popisom opsega.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>Radio se svaki put vraća na 7.074.00 u USB-D; ni pogrešan opseg, ni pogrešan način rada.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>PROŠLO</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>NIJE PROŠLO</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>PRESKOČENO</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>NIJE NAPRAVLJENO</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>NBMODES-IC8TEM vođeni test IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>Verzija: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>Datum: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>Prošlo %1, nije prošlo %2, preskočeno %3, nije napravljeno %4 (od %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>Test nikad ne odašilje sam: svako odašiljanje pokrenuo je operator.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>Očekivano: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>Napomena: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>Vođeni test IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>Test ne upravlja radijem i nikad ne odašilje: svako odašiljanje pokrećete vi gumbom navedenim u koraku. Koristite umjetno opterećenje ili ugođenu antenu i malu snagu.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>Što napraviti</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Očekivani rezultat</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>Napomena (neobavezno)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>Što ste vidjeli: COM priključak, očitane vrijednosti, poruke…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>Prošlo</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Nije prošlo</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Preskoči</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>Spremi izvješće</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>Izvješće se nije moglo spremiti u %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>Izvješće spremljeno: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Korak %1 od %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>Ovaj korak zahtijeva odašiljanje. Sami ga pokrenite s „%1” u glavnom prozoru i sami ga zaustavite: test nikad ne odašilje.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>Ovisi o koraku koji nije prošao: %1. Možete ga ipak napraviti ili preskočiti.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>Prošlo %1 · nije prošlo %2 · preskočeno %3 · za napraviti %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>test završen</translation>
     </message>
 </context>
 <context>
@@ -18356,6 +22473,106 @@ U vrijeme kraja (ili pri zatvaranju programa) pita te se želiš li ADIF izvadak
         <location filename="../widgets/NbmPingDisplay.cpp" line="229"/>
         <source>no previous period yet</source>
         <translation>još nema prethodnog razdoblja</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>nije moguće pisati u %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>odaberite serijski priključak radija u Postavke &gt; Radio</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>nije moguće otvoriti %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>serijski priključak je zatvoren</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: nije moguće pročitati „%1” (primjer: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, mreža)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: nije moguće pročitati „%1” (primjer: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: upišite adresu prijemnika u Datoteka ili DLL (primjer: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR audio</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: previše korisnika, svi kanali su zauzeti; novi pokušaj za 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: lozinka odbijena ili nema slobodnog kanala bez lozinke (pwd= u Datoteka ili DLL); novi pokušaj za 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: prijemnik ne radi ili se ažurira; novi pokušaj za 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: prijemnik šalje na drugu adresu (%1): upišite je u Datoteka ili DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: dosegnuto vremensko ograničenje prijemnika (%1); novi pokušaj za 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: kašnjenje od %1 s preveliko je za FT8 (više od 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: prijemnik ne šalje GPS vrijeme, DT nije ispravljen (upišite ritardo= u Datoteka ili DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: mrežno kašnjenje od %1 s preveliko je za FT8 (više od 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz izvan je raspona prijemnika (0-30 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>iscrtava CPU: s ovom grafičkom karticom GPU vodopad je stalno zauzimao više memorije</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC nije potvrđen na LoTW-u</translation>
     </message>
 </context>
 <context>
@@ -19213,6 +23430,11 @@ Greška(%2): %3</translation>
         <location filename="../widgets/SplashScreen.cpp" line="38"/>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>Informacije o pokretanju NBMODES-IC8TEM. Esc za zatvaranje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>Ne prikazuj ovo ponovno</translation>
     </message>
 </context>
 <context>
@@ -20192,6 +24414,18 @@ Primjer: radio na 144 MHz za prikaz 10368 MHz -&gt; pomak -10224 MHz.</translati
         <location filename="../widgets/widegraph.cpp" line="212"/>
         <source>Zero</source>
         <translation>Nula</translation>
+    </message>
+    <message>
+        <source>Controls</source>
+        <translation>Naredbe</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>Skala</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>Skaliraj spektar prema srednjoj vrijednosti (medijanu).</translation>
     </message>
 </context>
 <context>
@@ -23363,6 +27597,37 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
         <source>History sources...</source>
         <translation>Izvori povijesti...</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>Uključi radio pri pokretanju</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri prvom CAT spajanju nakon pokretanja NBMODES-a uključuje radio preko CAT-a. Hamlib (radiji koji to podržavaju), izvorni Kenwood/Yaesu CAT i TCI. Mnogi radiji gube USB priključak kad su isključeni: tada ih može uključiti samo serijski priključak ili mrežna veza. Zadano isključeno.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>Isključi radio pri zatvaranju</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad zatvorite NBMODES i potvrdite izlaz, isključuje radio preko CAT-a. Nikad tijekom odašiljanja ili s omogućenim TX-om, nakon CAT pogreške ili rušenja, kad se CAT ponovno pokreće, pri promjeni konfiguracije ili ažuriranju, ili dok NBMODES dijeli radio (Rigctl ili TCI poslužitelj). Hamlib i izvorni CAT na serijskom ili USB priključku; ne TCI ni mrežni radiji. Zadano isključeno.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>Predstavi se kao WSJT-X preko UDP-a</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Šalji UDP poruke s nazivom klijenta WSJT-X umjesto NBMODES-IC8TEM, za programe za dnevnik koji prihvaćaju poruke samo od WSJT-X-a (pokušajte ako program za dnevnik ništa ne prima od ovog programa). Ne koristite dok WSJT-X šalje istom poslužitelju: dva programa izgledala bi kao jedan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>Fraze slobodnog teksta (kao danas, izbornik Tx redaka)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23477,6 +27742,68 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <translation>Ako na pošten način koristite bilo koji dio programa WSJT-X, MAP65, QMAP ili naših pratećih pomoćnih programa prema uvjetima licence GNU General Public License, u svom izvedenom djelu morate istaknuto prikazati sljedeću obavijest o autorskim pravima:
 
 &quot;Algoritmi, izvorni kod, izgled i dojam programa WSJT-X, MAP65, QMAP i srodnih programa te specifikacije protokola za načine rada FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65 i WSPR zaštićeni su autorskim pravima (Copyright (C) 2001-2026) jednog ili više sljedećih autora: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; i drugih članova WSJT™ Development Team.&quot;</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>Prethodni %1 još se zatvara: čeka se da završi...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>Ne čekaj</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 je već pokrenut, ali ta kopija ne odgovara (možda je zapela pri zatvaranju).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>„Zatvori zapelu kopiju i pokreni normalno” zatvara je kao Upravitelj zadataka i pokreće s vašim uobičajenim postavkama.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>Zatvori zapelu kopiju i pokreni normalno</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>Druga instanca za drugi radio...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windowsi ne mogu zatvoriti zapelu kopiju (%1): zadržana je unutar upravljačkog programa priključka radija.
+
+Iskopčajte USB kabel radija na nekoliko sekundi (ili isključite radio), ponovno ga ukopčajte i ponovno pokrenite %2. Ako i dalje zapinje, ponovno pokrenite Windowse.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 je već otvoren.
+
+Da biste istodobno koristili drugi radio, dajte ovoj instanci naziv (npr. IC9700). Pokreće se s kopijom vaših postavki, bez radija: odaberite njezin radio u Postavke › Radio. Sljedeći put možete je pokrenuti izravno s  -r &lt;naziv&gt;.</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>Datoteka postavki bila je oštećena (vjerojatno je računalo isključeno dok se spremala).</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES je sam vratio posljednju dobru kopiju vaših postavki. Provjerite postavke radija i zvuka; promjene napravljene nakon te kopije mogu nedostajati.
+
+Oštećena datoteka sačuvana je kao:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23895,6 +28222,100 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <source>Remove access</source>
         <translation>Ukloni pristup</translation>
     </message>
+    <message>
+        <source>new</source>
+        <translation>novo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>nikad odrađeno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>novo na %1</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>nije pronađeno u cty.dat</translation>
+    </message>
+    <message>
+        <source>Continent</source>
+        <translation>Kontinent</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>CQ zona</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>ITU zona</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Pozivni znak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>Udaljenost, azimut</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(od središta DXCC-a)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>QSO-i u dnevniku</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>Posljednji QSO</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>Opsezi</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>Načini rada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Ime (dnevnik)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>Nije pronađeno na QRZ.com</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-pošta</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23945,6 +28366,18 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <location filename="../widgets/NbmCluster.cpp" line="73"/>
         <source>no answer in %1 s</source>
         <translation>nema odgovora za %1 s</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(skriveno)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(nije poslano: nije spojeno)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(nije poslano: prijava nije dovršena)</translation>
     </message>
 </context>
 <context>
@@ -24064,32 +28497,36 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
         <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim superldpc (Decodium) ako BP i OSD ne uspiju, zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
     </message>
+    <message>
+        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
+        <translation>Retci osjetljivog pogona („?”) broje se u superldpc.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
         <source>unknown DXCC</source>
-        <translation type="vanished">Nepoznati DXCC</translation>
+        <translation>Nepoznati DXCC</translation>
     </message>
     <message>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: nikad održano (ATNO)</translation>
+        <translation>%1: nikad održano (ATNO)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: novo na %2 (održano na %3, potvrđeno na LoTW-u)</translation>
+        <translation>%1: novo na %2 (održano na %3, potvrđeno na LoTW-u)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: novo na %2 (održano na %3, nije potvrđeno)</translation>
+        <translation>%1: novo na %2 (održano na %3, nije potvrđeno)</translation>
     </message>
     <message>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: potvrđeno na LoTW-u na %2</translation>
+        <translation>%1: potvrđeno na LoTW-u na %2</translation>
     </message>
     <message>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: održano na %2, nije potvrđeno</translation>
+        <translation>%1: održano na %2, nije potvrđeno</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
@@ -24100,6 +28537,21 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: novi DXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: novo na %2 (odrađeno na %3, potvrđeno na Club Logu)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: potvrđeno na %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC odrađeno %1, potvrđeno %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24400,6 +28852,18 @@ Odaberite Pokušaj ponovno nakon zatvaranja druge instance.</translation>
     <message>
         <source>new on the band</source>
         <translation>novo na opsegu</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Isti broj bodova: najprije trenutno najotvoreniji put (UTC vrijeme, opseg, udaljenost, dan/noć na oba kraja)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>Samo DXCC-ovi nepotvrđeni na LoTW-u (potvrde očitane iz dnevnika ili LoTW izvješća)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>Mali bonus onome tko jača, malus onome tko slabi (trend SNR-a)</translation>
     </message>
 </context>
 <context>
@@ -25031,6 +29495,26 @@ PTT ide preko CAT-a.</translation>
         <source>To: %1 ✕</source>
         <translation>Za: %1 ✕</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>Zahtjev za sked pronađen u posljednjoj poruci ove stanice: jedan klik postavlja DX znak, frekvenciju, način rada, Tx razdoblje i pokreće sked u NBMODES-u (u chatu se ništa ne šalje)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>ja 1.</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>ja 2.</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>Spremno za slanje: pritisnite Pošalji (ili Enter) da pošaljete, ili obrišite</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -25152,6 +29636,41 @@ PTT ide preko CAT-a.</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>nedostaju podaci za prijavu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 QSO-a prihvaćeno (Club Log ih obrađuje unutar minute)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO odbijen, odložen u uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>nema odgovora (%1), red sam pokušava ponovno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>vjerodajnice odbijene (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>servis je zatražio zaustavljanje (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO-a zaredom odbijeno, provjerite pozivni znak i postavke (posljednji odgovor: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log je odbio QSO-e od %1: provjerite je li pozivni znak u vašem računu ili vjerodajnice (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25529,6 +30048,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC datum GGGGMMDD, po želji s hhmmss; razdjelnici se zanemaruju.
 Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>Izvadak za jednu stanicu (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>Izvadak za OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>Pozivni znak stanice (/P, /M i /QRP uključeni; s drugim prefiksom ili sufiksom samo taj pozivni znak):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>Nema QSO-a s %1 u dnevniku.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO-i s %1 (za OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO-a s %2. Kopirajte retke u OQRS obrazac stanice (ili njezina QSL managera) ili ih spremite u ADIF ili CSV za učitavanje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>Spremi ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>Spremi CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>Spremi ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>Spremi CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>Ovo je sama datoteka dnevnika: odaberite drugi naziv datoteke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>Dnevnik koristi drugi program: ništa nije promijenjeno, pokušajte ponovno.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>Sigurnosna kopija dnevnika nije se mogla zapisati (disk pun?): dnevnik nije promijenjen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25581,6 +30175,58 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF priručnik nije moguće otvoriti: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>Priručnik</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Traži u priručniku (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Upišite jednu ili više riječi, bilo kojim redoslijedom. Rezultati se otvaraju ispod ovog retka: Enter otvara prvi, strelice biraju, Esc zatvara. Pronalazi i stavke izbornika (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Prethodno mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Sljedeće mjesto na ovoj stranici gdje se pojavljuju tražene riječi</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Izbornik</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Ništa nije pronađeno za „%1“. Pokušajte s manje riječi ili s drugim riječima.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nema rezultata · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Priprema indeksa pretraživanja…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Gdje se nalazi: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n rezultat za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+            <numerusform>%n rezultata za „%1“ · Enter otvara, strelice biraju, Esc zatvara · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -25703,6 +30349,22 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>CQ u slobodnom slotu (kao MSHV): s manje QSO-a nego slotova slobodni slot zove CQ</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>Isti broj bodova: najprije trenutno najotvoreniji put (UTC vrijeme, opseg, udaljenost, dan/noć na oba kraja)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>Najprije DXCC-ovi nepotvrđeni na LoTW-u (potvrde očitane iz dnevnika ili LoTW izvješća)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>U redu čekanja mali bonus onome tko jača i malus onome tko slabi (trend SNR-a)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>Posljednja 4 prolaza svake stanice: +3 dB ili više raste, -3 dB ili manje slabi. Samo unutar iste skupine: „odgovori sada” i napola dovršeni QSO-i i dalje su prvi. Ne s „redoslijedom dolaska”.</translation>
     </message>
 </context>
 <context>
@@ -26046,6 +30708,10 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <source>server not found</source>
         <translation>poslužitelj nije pronađen</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>mrežna pogreška</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26374,6 +31040,97 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Could not save: %1</source>
         <translation>Spremanje nije uspjelo: %1</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1'</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: Tx razdoblje (1./2.) ostaje ono sada odabrano tijekom cijelog skeda, a nakon minuta s desne strane sked sam završava s onemogućenim Tx-om. Odustajanje od nasumičnih QSO-a ne primjenjuje se tijekom skeda</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>Trajanje skeda: Tx se onemogućuje kad završi</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>D</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>K</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>broj Dec odgovara crvenoj liniji na spektru; stupac ms je duljina pinga, K = kratki ping, D = dugi ping (1 s ili više); — = ping nije dekodiran</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>I MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>Pokreni i WSJT-X MSK144 dekoder na istom zvuku dok se prima ovaj način rada (MSK144 retci u Aktivnosti na opsegu). Isključeno: manje CPU-a, dekodira se samo ovaj način rada. Sprema se za svaki način rada; u JT6M nikad se ne pokreće</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>Drugi FSK441 dekoder (N), neobavezan, zadano isključen. Radi nakon MSHV-a na istom zvuku i traži pingove samo na 4 tona, sa šumom najtiše sekunde razdoblja; širokopojasni klikovi se odbacuju. CPU: oko 20 ms po razdoblju od 30 s na novijem računalu, nekoliko puta više na starom. Retci koje nađe samo on označeni su (N): prikazuju se i upisuju, ali ne pomiču automatski slijed i ne računaju se kao čuti DX.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>Bez klikova</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: pingovi kraći od oko 25 ms s istom energijom u cijelom pojasu i bez 4 FSK441 tona (širokopojasni klikovi, npr. termostat) odbacuju se prije dekodiranja, u MSHV-u i u „N”. Klik mišem uvijek dekodira. Svaki se zapisuje u detaljni dnevnik kao IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>Plava</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>Siva</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Klasična</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>Boje meteor scatter prikaza (samo iscrtavanje, dekodiranje se ne mijenja)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>Zelena linija Rx audio frekvencije (središte F Tol prozora) na prikazu</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>Minimalna jakost pinga za dekodiranje u ovom načinu rada (MSHV „S Limit”; ISCAT: „Sync”). Smanjite za slabe pingove (više dekodiranja i više lažnih redaka), povećajte ako šum daje previše redaka. Sprema se zasebno za JTMS, ISCAT i JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26851,6 +31608,14 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <source>Radio RF power</source>
         <translation>RF snaga radija</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>Snaga: na radiju</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>Ovaj radio ne prihvaća RF snagu preko CAT-a: namjestite je na radiju. Kad je u Postavke › Radio uključeno „Očitaj i prikaži PWR i SWR“, NBMODES prikazuje izlaznu snagu tijekom predaje, ako je radio šalje.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26873,6 +31638,146 @@ Crveno ako datum nije ispravan: tada se ništa ne filtrira</translation>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR izvor &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q datoteka nije pronađena: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q datoteka nije WAV datoteka</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q datoteka mora biti 16-bitni stereo WAV (I lijevo, Q desno)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q datoteka je prazna</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q zvučna kartica "%1" nije pronađena</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>zvučna kartica "%1" ne prihvaća 16-bitni stereo na %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q zvučna kartica nije se pokrenula</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>nevaljana TCI adresa (npr. localhost:40001 ili localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
+        <translation>ovaj ExtIO DLL je 32-bitni, a NBMODES je 64-bitni: ne može se učitati (za IC-7610 odaberite "IC-7610 direct"; za ostale je planiran 32-bitni most)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>ovaj ExtIO DLL je 64-bitni, a ovaj NBMODES je 32-bitni: ne može se učitati (koristite 64-bitni NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>ovaj ExtIO DLL je za drugi procesor (PE stroj 0x%1): ne može se učitati</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO DLL nije učitan: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL nije potpuni ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: uređaj nije pronađen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q format %1 nije podržan</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: otvaranje nije uspjelo</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: tok nije pokrenut</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX upravljački program nije pronađen (FTD3XX.dll / libftd3xx): instalirajte paket Icom USB I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>nema D3XX uređaja: je li IC-7610 spojen na priključak [USB 2] kabelom USB 3?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>priključak [USB 2] nije se mogao otvoriti</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>radio nije prihvatio uključivanje I/Q-a (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API nije pronađen: instalirajte ga s https://www.sdrplay.com/api/ (nije uključen u NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay servis nije pokrenut</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API verzija %1 je prestara (potrebna je 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>nijedan RSP nije spojen</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP zauzet drugim programom</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams nije uspio</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: tok nije pokrenut</translation>
     </message>
 </context>
 <context>
@@ -27529,6 +32434,24 @@ Radio se ponovno spaja kad pritisnete OK: provjerite PTT prije odašiljanja.</tr
         <source>Macros, log uploads, passwords</source>
         <translation type="vanished">Makronaredbe, slanje dnevnika, lozinke</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>spektar i dekodiranje počet će od %1 Hz: promijenite to s „Početak” u prozoru Spektar</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>isti radio pod drugim nazivom u NBMODES-u: provjerite model, zatim ga označite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 boja druge teme</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>Filtri poruka</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27615,6 +32538,22 @@ autor Costantino IC8TEM</translation>
         <location filename="../widgets/NbmStrips.cpp" line="101"/>
         <source>Open the meteor scatter display (pings and their decodes)</source>
         <translation>Otvori meteor scatter prikaz (pingovi i njihova dekodiranja)</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Način rada: odaberite ga s popisa (redak Način rada je skriven; ponovno ga prikažite u Prikaz › Prikaži retke Način rada i Opseg)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>Opseg: odaberite ga s popisa (redak Opseg je skriven; ponovno ga prikažite u Prikaz › Prikaži retke Način rada i Opseg)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Stanje</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>U malom prozoru kartice Stanje, Redovi i popisi te Opcije prijema su sklopljene da ostave mjesta dekodiranjima: ovaj ih gumb ponovno prikazuje.</translation>
     </message>
 </context>
 <context>
@@ -27798,6 +32737,183 @@ autor Costantino IC8TEM</translation>
         <source>not understood: %1</source>
         <translation>nije razumljivo: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q tok: nije spojen, sam se ponovno spaja…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q tok: spojen, ali nema uzoraka, tok se ponovno pokreće…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q tok: poslužitelj šalje prijemnik %1, a ne odabrani</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q tok: svi uzorci su nula (je li SDR prijemnik uključen?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q tok zaustavljen nakon nekoliko pokušaja: zatvorite i ponovno otvorite ovaj prozor ili SDR izvor prijema da pokušate ponovno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>kanal %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>i još %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>Izvan SDR pojasa (%1-%2 MHz), ne dekodira se: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>Pomaknite središte SDR-a ili povećajte njegovu brzinu uzorkovanja, ili ih uklonite s popisa.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>S TCI-jem središte je DDS radija i NBMODES ga ne može pomaknuti: pomaknite DDS na radiju ili povećajte TCI I/Q brzinu uzorkovanja, ili ih uklonite s popisa.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q nudi samo 48000, 96000, 192000 i 384000 S/s: zatražit će se %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>S TCI-jem središte je DDS radija (NBMODES ga ne može pomaknuti): na %1 S/s primaju se samo kanali s frekvencijom skale od %2 kHz ispod do %3 kHz iznad DDS-a.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>S TCI-jem središte je DDS radija i NBMODES ga ne može pomaknuti: pomaknite DDS na radiju ili ih uklonite s popisa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>Frekvencije skale u MHz odvojene zarezima; sve moraju biti unutar SDR pojasa. Iza frekvencije mogu slijediti njezini načini rada, npr. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; bez načina rada koristi se način odabran desno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>Dvoklik: ugađa radio onamo i stavlja znak u DX znak · desni klik: spot na DX cluster · crveno: poziv meni, narančasto: Wanted, ljubičasto: novi DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>Upozorenja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>Očisti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>Prazni oba popisa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>Novi DXCC (obavijesti na radnoj površini i na Telegramu, prema pravilima iz Postavke › Obavijesti: najviše jednom u 10 minuta po zemlji i opsegu, zajedno s Aktivnošću na opsegu) i Wanted stanice (traka stanja: jednom u 10 minuta po stanici i opsegu) i s ovih kanala</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>Šalji drugim programima:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>Šalje ova dekodiranja UDP poslužitelju iz Postavke › Izvještavanje (WSJT-X format, za GridTracker i programe za dnevnik), kao zaseban klijent „… - WIDE” s frekvencijom kanala, tako da se frekvencija radija ne čini promijenjenom. Klijent se pojavljuje s prvim širokim dekodiranjem; dodatna UDP odredišta ne dobivaju ove retke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>Datoteka ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>Zapisuje ova dekodiranja u ALL_WIDE_yyyymmdd.TXT (jedna datoteka dnevno) pokraj ALL.TXT. S mnogo kanala do 100 MB dnevno: datoteke starije od 30 dana se brišu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>Poslužitelj DX clustera, port</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet poslužitelj DX clustera: „DX de” spotovi stanica dekodiranih ovdje i na radiju, za N1MM+, DXLog, Log4OM… (spojite program za dnevnik na 127.0.0.1 i ovaj port). Ista stanica na istom opsegu spota se najviše svakih 5 minuta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>i s mreže</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Mogu se spojiti i druga računala lokalne mreže (Windowsi mogu zatražiti dopuštenje u vatrozidu)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>Zašto</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>Čuje se na</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX upozorenja</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>Samo DX-ovi vrijedni QSO-a, jedan redak po stanici sa svim opsezima i načinima rada na kojima se čuje, najvažniji prvi: novi DXCC, novi opseg, novi način rada, DXpedicija, Wanted. Redak nestaje nakon 15 minuta bez slušanja stanice ili kad se QSO upiše · dvoklik: ugađa radio onamo, u njezinom načinu rada (FT8/FT4) · desni klik: spotaj je (uvijek s prozorom za potvrdu)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>novi DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>novi opseg</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>novi način rada</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedicija</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>način rada</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27811,6 +32927,4614 @@ autor Costantino IC8TEM</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dvaput kliknite boju da biste je uredili.&lt;/p&gt;&lt;p&gt;Desnim klikom umetnite ili obrišite boje.&lt;/p&gt;&lt;p&gt;Boje na vrhu predstavljaju slabe signale&lt;/p&gt;&lt;p&gt;a boje na dnu predstavljaju jake&lt;/p&gt;&lt;p&gt;signale. Možete imati do 256 boja.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>izvorni CAT: PTT na RTS-u CAT priključka ne radi s Handshake Hardware, odaberite None</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>izvorni CAT: radio nije spojen</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>izvorni CAT: split na radiju nije podržan, odaberite Split operaciju "Fake It"</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS makronaredbe (kao MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>Makronaredbe po regiji:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regija %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>Opcija makronaredbi za JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Izvještaj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ i serijski broj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Moj znak = %M   Njegov znak = %T   Izvještaj (RST ili RSQ) = %R
+Lokator od 4 znaka = %G4   Lokator od 6 znakova = %G6
+Nasumična QRG = %QRG   Serijski broj = %N
+Moj sufiks = %O   Njegov sufiks = %H
+Razdjelni broj + moj sufiks = %SO   Razdjelni broj + njegov sufiks = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Postavi zadane makronaredbe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makronaredbe za JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>Makronaredbe za MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>Vrijednosti koje koriste makronaredbe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R s "RSQ i serijski broj": čitljivost 1-5, jakost i kvaliteta 1-9 (kao MSHV, zadano 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N, šalje se s 3 znamenke (001); povećava se za jedan pri svakom upisanom QSO-u s "RSQ i serijski broj".</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>Serijski broj:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>skala</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: 3 kHz znamenke na kojima slušate (npr. 370 za 144.370). Prazno: kHz znamenke trenutne frekvencije.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES ima šest Tx redaka: Tx7 (CQ s QRG-om, kao u MSHV-u) čuva se ovdje; za CQ s QRG-om stavite tu makronaredbu u Tx6. Automatski slijed NBMODES-a prati poruke ovih makronaredbi (izvještaj, RSQ ili lokator).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>Ovo nije valjani naziv računala ni IP adresa.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>Ova IPv4 adresa nije valjana: potrebna su četiri broja od 0 do 255, npr. 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>Ova IPv6 adresa nije valjana.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>IPv6 adresu napišite u uglatim zagradama: [adresa]:port.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>Napišite adresu bez uglatih zagrada.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>Port mora biti broj od 1 do 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>Ovdje napišite samo adresu; port ima svoje polje.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>Nedostaje naziv ili adresa poslužitelja.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>Ovdje je potrebna IP adresa: nazivi ne rade (ovo računalo: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>Ovo je multicast grupa: ovdje je potrebna adresa jednog računala.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>Ova multicast grupa nije podržana (dvosmislena Ethernet adresa). Odaberite drugu, npr. 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>Na ovu adresu ne može se ništa poslati.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>Nakon # napišite broj prijemnika, npr. #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>Stanica</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotator</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Sada</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimut</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>Okreni</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>Mjerač snage (s radija)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Snaga</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>Rotator isključen.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Postavke rotatora…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>Pojačalo i preklopnik antena: u sljedećoj fazi.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>Rotator ne odgovara: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>Prema DX-u (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>Dugi put (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>Nijedan DX nije odabran</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, bez lokatora</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>Očitanja isključena: Postavke › Radio › „Očitaj i prikaži PWR i SWR”.</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>Vrijednosti samo u TX-u. ALC ako ga radio šalje.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log je odbio vjerodajnice: provjerite ih</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>pričekajte nekoliko minuta prije ponovnog preuzimanja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>nema poslužitelja u testnom načinu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>moj pozivni znak nije postavljen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>nedostaju Club Log vjerodajnice</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>mrežna pogreška %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>odgovor nije razumljiv (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log je odbio (HTTP %1): provjerite vjerodajnice</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>Preuzimanje…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>Posljednje preuzimanje: %1 UTC — %2 DXCC odrađeno, %3 potvrđeno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>Nikad preuzeto</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>Posljednji pokušaj: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(spremljeno u sistemskom spremniku ključeva)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log DXCC stanje i Telegram upozorenja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log DXCC stanje i Telegram upozorenja…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>DXCC stanje s Club Loga</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Preuzmi DXCC stanje s Club Loga (pri pokretanju i svakih 6 sati)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>Odrađeni i potvrđeni DXCC-ovi po opsegu, uključujući papirnate QSL-ove i QSO-e održane drugim programima, spojeni s lokalnim dnevnikom za upozorenja ATNO i novi opseg. Koristi Club Log vjerodajnice za slanje dnevnika (e-pošta, lozinka aplikacije, API ključ) ili Club Log API token.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>Preuzmi sada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log vjerodajnice…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram upozorenja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>Šalji DXCC upozorenja na Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>Novi DXCC (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC nov na opsegu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (od @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>vaš korisnički broj ili @kanal</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Token bota:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>Stvorite bota s @BotFather i jednom mu pošaljite poruku; chat ID je vaš Telegram korisnički broj. Token se čuva samo u sistemskom spremniku ključeva, nikad u datoteci postavki ni u dnevniku.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>Zaboravi token</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>Nema sistemskog spremnika ključeva: vjerodajnice vrijede samo za ovu sesiju.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>Token uklonjen iz spremnika ključeva.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Token bota nije valjan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Chat ID nije valjan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>Nema Telegram poslužitelja u testnom načinu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>Slanje…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>Testna poruka: DXCC upozorenja stizat će ovdje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>Test: poruka poslana.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>Test nije uspio: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log vjerodajnice (sistemski spremnik ključeva)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-pošta:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>Lozinka aplikacije:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>API ključ aplikacije:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API token (cl_…, neobavezno):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>Iste vjerodajnice koriste se za slanje QSO-a na Club Log. Prazna polja zadržavaju spremljenu vrijednost.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>Sistemski spremnik ključeva nije prihvatio vjerodajnice.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>Sistemski spremnik ključeva nije prihvatio token bota.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram upozorenja trebaju valjani token bota i chat ID.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>nevaljani token bota ili chat ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>red je pun, pokušajte kasnije</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>poslano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>mrežna pogreška %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>nema poslužitelja u testnom načinu</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>Čekaj</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES ne odgovara</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES ne odgovara već %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>Pripremio sam paket za podršku u:
+%1
+Pošaljite ga IC8TEM-u s nekoliko riječi o tome što ste radili.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>Nisam mogao pripremiti paket za podršku (izbornik Pomoć, kad NBMODES ponovno proradi).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>UPOZORENJE: od radija je zatraženo odašiljanje. Prije zatvaranja NBMODES pokušava otpustiti PTT; ako radio ostane u odašiljanju, ručno ga prebacite na prijem.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>Zatvoriti program?
+
+Zatvori: NBMODES se sada zatvara (posljednje promjene prozora, opsega i načina rada možda neće biti spremljene).
+Čekaj: dajte mu više vremena; ova poruka sama nestaje ako se NBMODES oporavi.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>Nisam mogao potvrditi da je PTT otpušten: radio možda još odašilje.
+
+Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>Odašiljanje je zaustavljeno (PTT i zvuk otpušteni). Neće se samo ponovno pokrenuti: „Omogući TX” se isključuje kada se NBMODES oporavi.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>UPOZORENJE: pokušao sam zaustaviti odašiljanje, ali radio to nije potvrdio. Odmah ručno prebacite radio na prijem.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>Nije moguće zapisati %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>postavke, bez lozinki, API ključeva, tokena i adresa e-pošte</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>verzija programa, Windowsi, RAM, CPU, zasloni, zvučne kartice, radio i priključci</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>opcije detaljnog dnevnika</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>detaljni dnevnik</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1, samo posljednjih %2)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>Nije uključeno: ADIF dnevnik, WAV snimke, ALL.TXT, baza podataka, lozinke i ključevi. Vaša korisnička mapa Windowsa zapisana je kao %USERPROFILE%. Ništa se ne šalje: vi šaljete datoteku.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>Paket za podršku</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>.zip datoteka za slanje IC8TEM-u kad nešto ne radi. Sadržavat će:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>Datoteka: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>Promijeni mapu…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Odustani</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>Stvori paket</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>Mapa za paket za podršku</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>Gotovo. Pošaljite ovu datoteku IC8TEM-u (ništa nije poslano):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>Otvori mapu</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>Priprema paketa za podršku…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>nečitljiv odgovor</translation>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: non riuscito</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: nevaljana datoteka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 novih)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (%2 novih)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>izvori nedostupni ili premali: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>iz prethodnog CALL3.TXT: %1 (+%2 sa 6 znakova)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>lokatori naučeni u eteru: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>fiksni lokatori: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>zapisivanje CALL3.TXT nije uspjelo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 pozivnih znakova — %2. Prethodni je u CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>Slušanje s rotacijom opsega (samo RX)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>Za slušanje bez nadzora (na primjer noću, sa spotovima na PSK Reporteru): opseg se mijenja svakih N razdoblja, odabran prema noći, danu i sivoj liniji na vašem lokatoru. Ideja BANDHOPPER-a od SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>noć</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>siva linija izlaska sunca</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>dan</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>siva linija zalaska sunca</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>Lokator %1: sunce danas ne izlazi niti zalazi. Sada: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>Lokator %1: izlazak sunca %2 UTC, zalazak sunca %3 UTC. Sada: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>Postavite svoj lokator u Postavke › Općenito: potreban je za izlazak i zalazak sunca.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>Razdoblja na svakom opsegu</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>Siva linija oko izlaska i zalaska sunca</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Noć</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>Izlazak sunca</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dan</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>Zalazak sunca</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>Dok je slušanje s rotacijom opsega uključeno, odašiljanje je blokirano: Omogući TX, Ugađanje i CQ su isključeni. Opseg se mijenja tek nakon posljednjeg dekodiranja razdoblja, nikad tijekom odašiljanja.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO odbačen: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>Propušteni CQ-ovi</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>Tko je zvao CQ, a nije u dnevniku na tom opsegu (prikuplja se samo dok je ovaj prozor otvoren, najviše %1). Dvoklik: pozovite ga, kao dvoklikom na dekodirani redak.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>Znak</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Opseg</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>Čut</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>Posljednji put</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Očisti</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n stanica</numerusform>
+            <numerusform>%n stanice</numerusform>
+            <numerusform>%n stanica</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>Načini rada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>Ime (dnevnik)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>Nije pronađeno na %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>Ime</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>Adresa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-pošta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>Pristup QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>Korisnik i lozinka QRZ.com XML pretplate</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>Pristup QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ime, adresa i lokator dolaze iz QRZ.com XML servisa, za koji je potrebna QRZ.com XML pretplata. Lozinka se čuva u sistemskom spremniku ključeva, nikad u datoteci postavki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>vaš pozivni znak na QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>spremljeno – ostavite prazno da je zadržite</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com lozinka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>Korisnik:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>Lozinka:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>Prazan korisnik i Spremi: pristup QRZ.com se uklanja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>Sistemski spremnik ključeva nije dostupan: lozinka se ne može spremiti.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>Ukloni pristup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>Više u Prikaz › Podaci o pozivnom znaku</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>Pristup HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>Korisnik i lozinka HamQTH.com (besplatno), koriste se kad QRZ.com nije konfiguriran</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>Pristup HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>Ime, adresa i lokator dolaze s HamQTH.com (besplatan račun), koristi se kad QRZ.com nije konfiguriran. Lozinka se čuva u sistemskom spremniku ključeva, nikad u datoteci postavki.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>vaše korisničko ime na HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH lozinka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>Prazan korisnik i Spremi: pristup HamQTH se uklanja.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>nije konfigurirano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>nema odgovora</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>Pristup HamQTH odbijen: %1</translation>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: novo na %2 (odrađeno na %3, nije potvrđeno)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: potvrđeno na LoTW-u na %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: odrađeno na %2, nije potvrđeno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC odrađeno %1, potvrđeno na LoTW-u %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: novi DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>Putanje konfiguracije</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(još nije stvoreno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>Instanca: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration in use: %1</source>
+        <translation>Konfiguracija u upotrebi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Konfiguracija zatražena s --config: %1 (--view-cfg je ne primjenjuje)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>Mapa programa: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>Datoteka postavki (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>Mapa podataka (ALL.TXT, cty.dat, baza podataka): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF dnevnik: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Detaljni dnevnik: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>Dnevne kopije detaljnog dnevnika: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>Starije kopije detaljnog dnevnika: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>Izvješća o pogreškama (rušenja): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>Mapa za spremanje WAV-a: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>Privremena mapa (tijekom rada): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>Pozivni znak: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>Lokator: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>nije postavljeno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>Radio (CAT): nijedan, bez CAT upravljanja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>Radio (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI adresa: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT serijski priključak: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT mrežna adresa: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>Prvo postavljanje obavljeno: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>da</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>ne</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>Pronađeni serijski priključci: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>nijedan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>Ova instanca nikad nije pokrenuta: ništa nije stvoreno.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Configuration in use</source>
+        <translation>Konfiguracija u upotrebi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT serijski priključak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT brzina (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT podatkovni bitovi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT stop bitovi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT handshake</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT prisili DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT prisili RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT mrežna adresa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB uređaj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI adresa</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT metoda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT priključak</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>Split operacija</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>Izvor TX zvuka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>Interval CAT prozivanja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>Audio ulaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>Kanal audio ulaza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>Audio izlaz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>Kanal audio izlaza</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI audio (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI audio (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP poslužitelj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>Port UDP poslužitelja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP sučelja (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>Prihvaćaj UDP zahtjeve</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM poslužitelj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>Port N1MM poslužitelja</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>Slanje na N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>nijedan</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>Radio nije postavljen (CAT: None): frekvencija i PTT nisu upravljani.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>Ako želite CAT upravljanje: Postavke › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>Radio preko OmniRiga (%1): COM priključak otvara OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>Provjerite COM priključak u postavkama OmniRiga.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>Radio preko TCI-ja (%1): ne koristi se COM priključak.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>Radio preko mreže (%1, %2): ne koristi se COM priključak.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>Radio preko USB-a (%1): ne koristi se COM priključak.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>Radio %1: za CAT nije odabran COM priključak.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>Odaberite serijski priključak u Postavke › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT priključak %1: popis COM priključaka nije se mogao pročitati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT priključak %1 postoji (radio %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT priključak %1 ne postoji (prisutni priključci: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>Ponovno ukopčajte USB kabel i uključite radio ili odaberite pravi priključak u Postavke › Radio: na drugoj USB utičnici Windowsi mogu dati drugi broj.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT s VOX-om.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT preko CAT-a, ali radio nije postavljen.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>Odaberite radio u Postavke › Radio ili drugu PTT metodu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT preko CAT-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT s %1 na CAT priključku.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT priključak %1: popis COM priključaka nije se mogao pročitati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT priključak %1 (%2) postoji.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT priključak %1 (%2) ne postoji (prisutni priključci: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>Ponovno ukopčajte PTT sučelje ili odaberite pravi priključak u Postavke › Radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI audio (preko mreže).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: nije odabrana zvučna kartica.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>Odaberite zvučnu karticu radija u Postavke › Zvuk.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 „%2”: popis zvučnih kartica nije se mogao pročitati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 „%2” postoji.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 „%2” ne postoji.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>Ponovno ukopčajte USB zvučnu karticu (ili uključite radio) ili je ponovno odaberite u Postavke › Zvuk. Prisutno: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>Ova instanca je već otvorena: provjera čita njezine spremljene postavke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>Instanca NBMODES-a „%1” je otvorena i koristi isti priključak %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>COM priključak može otvoriti samo jedan program: dajte svakoj instanci vlastiti radio i priključak ili zatvorite jednu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>Instanca NBMODES-a „%1” je otvorena, s drugim priključcima.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 je otvoren: to je CAT veza odabrana za radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 je otvoren: ako koristi isti radio, drži COM priključak zauzetim.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>Zatvorite ga ili mu dajte drugi radio/priključak (ova provjera ništa ne zatvara).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>Popis pokrenutih programa nije se mogao pročitati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>Nijedan drugi poznati radijski program nije otvoren.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>Odstupanje sata računala izmjereno NTP-om: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>Sinkronizirajte sat (Windowsi: Datum i vrijeme › Internetsko vrijeme) ili koristite program za sinkronizaciju vremena; FT8 traži točnost unutar pola sekunde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Sinkronizacija vremena u Windowsima je isključena (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>Uključite internetsko vrijeme u Datum i vrijeme ili koristite program za sinkronizaciju vremena.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Servis Windows Time je pokrenut.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Servis Windows Time je zaustavljen (u Windowsima 7 sam se pokreće otprilike jednom tjedno).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>Za FT8 bolje je koristiti program koji često sinkronizira ili postaviti servis „Windows Time” na automatski (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Stanje servisa Windows Time nije se moglo pročitati.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>Posljednja sinkronizacija: Windowsi 7 je ne prikazuju bez administratorskih prava; odstupanje sata mjeri NBMODES dok je otvoren.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>Slanje programima za dnevnik preko UDP-a je isključeno.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>Za korištenje JTAlerta, GridTrackera ili Log4OM-a: Postavke › Izvještavanje › UDP poslužitelj (obično 127.0.0.1, port 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP port „%1” nije valjan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>Koristite broj između 1024 i 65535 (obično 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP poslužitelj „%1” nije valjana adresa.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>Napišite adresu poput 127.0.0.1 (ovo računalo) ili 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP port %1 je sistemski port (ispod 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>Koristite port programa za dnevnik, obično 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP prema %1 (ovo računalo).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast prema %1 bez mrežnog sučelja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>Odaberite sučelja (barem loopback) u Postavke › Izvještavanje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast prema %1: više programa može slušati zajedno.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP prema drugom računalu (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>Provjerite propušta li vatrozid tog računala port.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM i UDP poslužitelj koriste istu adresu i port %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>Dajte N1MM-u vlastiti port (obično 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>Postavke nisu pronađene: ova instanca nikad nije pokrenuta.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>Jednom pokrenite NBMODES s istim --rig-name i ispunite Postavke.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>Još nije spremljena referenca: sprema se kad se NBMODES prvi put normalno zatvori.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>Ili pritisnite „Koristi trenutne postavke kao referencu” kad sve radi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>Nema razlike u odnosu na referencu od %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: bilo je „%2”, sada je „%3” (referenca od %4).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>prazno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>Ako je stanica prije radila, ova je promjena prvi osumnjičenik.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>Radio i priključci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>Zvučne kartice</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>Drugi radijski programi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>Sat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP prema programima za dnevnik</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>Što se promijenilo?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>Provjera stanice</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>Provjera stanice — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>Ova provjera samo čita: ne mijenja nijednu postavku, ne otvara nijedan priključak, ne zatvara nijedan program.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>Provjeri ponovno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>Koristi trenutne postavke kao referencu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>Sprema postavke radija, priključaka, zvuka i UDP-a (nikad lozinke) kao referencu za „Što se promijenilo?”</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>Kopiraj izvješće</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 zelenih, %2 žutih, %3 crvenih.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>Radio %1: vrsta veze (COM priključak ili mreža) ne može se odrediti odavde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>Otvorite provjeru iz programa (izbornik Pomoć) za potpunu provjeru radija.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT s %1 preko programa radija.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT s %1: priključak se ne može odrediti odavde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT s %1, ali za to nema COM priključka.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>Odaberite PTT priključak u Postavke › Radio ili drugu PTT metodu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>Odašiljanje: provjera čeka kraj odašiljanja. Tada pritisnite „Provjeri ponovno”.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m i 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1,25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo i rain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>TX signal doseže %1 Hz: iznad ~%2 Hz SSB filtar radija reže gornje tonove, smanjite Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 s 15 s iznad 5 GHz: Doppler aircraft scattera zahtijeva Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>Razdoblja od 15 s ne preporučuju se na EME-u: koristite 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz je širok za ovo računalo: dekodiranje traje dulje, obično je dovoljno 100-200 Hz</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Main window</source>
+        <translation>Glavni prozor</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>Automatski (skriveno ispod 1100 px širine prozora)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Uvijek prikazano</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>Uvijek skriveno</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>Retci Način rada i Opseg:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Retci Način rada i Opseg ispod plave trake na vrhu (normalni prikaz).&lt;/p&gt;&lt;p&gt;Skriveno: dva retka nestaju, dekodiranja dobivaju visinu, a plava traka umjesto njih ima popise Način rada i Opseg. Koji se načini rada i opsezi nude i dalje se bira u Prikaz › Gumbi načina rada i opsega.&lt;/p&gt;&lt;p&gt;Automatski: skriveno kad je prozor uži od 1100 px, prikazano kad je širi. Izbor napravljen ovdje, ili ručno u izborniku Prikaz, vrijedi pri svakoj širini.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>Sporo računalo</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Viši prioritet za NBMODES i njegove dekodere</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES i dekoder rade s prioritetom „iznad normalnog”, kasna faza dekodiranja s „ispod normalnog”. Na starom računalu antivirusno skeniranje ili preglednik više ne uzrokuju kašnjenje dekodiranja.&lt;/p&gt;&lt;p&gt;Isključeno: sve s normalnim prioritetom, kao prije.&lt;/p&gt;&lt;p&gt;Na računalu s 2 ili manje jezgri raste samo NBMODES: dekoderi ostaju na normalnom prioritetu, da CAT programi ne ostanu bez procesora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>Razina prijema</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Automatski podešavaj Vol RX (mjerač razine blizu 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Samo tijekom prijema: najviše jedan korak od 3 dB klizača Vol RX svaka dva razdoblja, kad prosječna razina ostane izvan 24-36 dB. Razdoblja s odašiljanjem se zanemaruju. Ne s opcijom TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>Upozori kad je ulaz zvučne kartice zasićen</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Poruka u traci stanja (najviše svakih 5 minuta) kad mnogo uzoraka dosegne punu skalu prije Vol RX. Vol RX to ne može popraviti: smanjite USB/AF izlaz radija ili razinu snimanja u Windowsima.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>Kalibracija ALC-a s Ugađanjem</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>Željeno očitanje ALC-a na kraju kalibracije (Alati › Kalibriraj ALC s Ugađanjem). Ostanite ispod 30 %: iznad toga NBMODES sam smanjuje Vol TX tijekom odašiljanja.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>Cilj ALC-a:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>Pokrenite je iz Alati › Kalibriraj ALC s Ugađanjem: odašilje nositelj (Ugađanje) najviše 25 s i pomiče Vol TX. Potreban je radio koji javlja ALC preko CAT-a.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>Dodatna UDP odredišta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Do 3 dodatna programa koja primaju iste UDP poruke kao UDP poslužitelj s kartice Izvještavanje (npr. JTAlert, GridTracker i program za dnevnik zajedno, bez multicasta). Numerička adresa ili localhost, dvotočka i port.&lt;/p&gt;&lt;p&gt;Koriste se samo kad je postavljen glavni UDP poslužitelj.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>Slabe stanice (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>Ponovi moj RR73 kad je druga stanica slaba</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Nakon mog prvog RR73 (ili RRR) stanici kojoj sam poslao izvještaj jednak pragu ili ispod njega, Omogući TX ostaje uključen i RR73 se ponovno šalje, da izgubljeni RR73 ne ostavi QSO napola dovršen. Odmah se zaustavlja ako stanica pošalje 73 ili RR73, zove nekog drugog ili zove CQ. Ne s Multi Answerom, Foxom i Houndom.&lt;/p&gt;&lt;p&gt;QSO se upisuje samo jednom, kod prvog RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>Poslani izvještaj jednak ili ispod</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>dodatni RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>Ideje iz Decodium 4.0 Core Shannon od IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>Nijedno.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>Koristit će se: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>Koristit će se: %1 — zanemareno (nije numerička adresa:port ili više od 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>nijedan</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>Pretraži postavke (npr. PTT, serijski priključak, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>Upišite jednu ili više riječi: popis prikazuje odgovarajuće postavke; odaberite jednu da otvorite njezinu karticu i vidite kako polje treperi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(ništa nije pronađeno)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>Povijest dekodiranja (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>pozivni znak (cijela riječ) ili riječi poruke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>Pozivni znak ili tekst:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>Svi opsezi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>Opseg:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>Prazno = svi načini rada. „Q65” pronalazi i Q65-60A, Q65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>Način rada:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>Od (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>do:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>Samo primljeni retci</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>Traži</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>Izvezi CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>Čita ALL.TXT samo kad pritisnete Traži.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>Opseg</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>Način rada</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>Poruka</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>Nema ALL.TXT u %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>Traženje…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>%1 redaka pronađeno u %2 datoteka, %3 redaka pročitano</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — prikazano: posljednjih %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — od %1 do %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — najbolji signal %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (zaustavljeno)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>Izvezi CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV datoteke (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>Nije moguće zapisati %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 redaka zapisano u %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: DAX kanal koji SmartSDR dodjeljuje vašem sliceu mora biti onaj uređaja "DAX RX", a DAX uređaj ne smije biti zadani zvučni uređaj Windowsa.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>Pronađene SmartSDR DAX zvučne kartice: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX zvučne kartice nisu pronađene. Pokrenite SmartSDR i DAX, zatim pritisnite Osvježi.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>Jedinica udaljenosti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>Kilometri</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>Milje</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(isti okvir kao Općenito)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>Makronaredbe po regiji</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>Regija %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Opcija makronaredbi za JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>Izvještaj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ i serijski broj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ poslan s „RSQ i serijski broj” (%R), kao MSHV: R 1-5, S i Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>Broj</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>Serijski broj (%N); povećava se za jedan pri svakom QSO-u upisanom s „RSQ i serijski broj”</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Opcija makronaredbi za MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>Vrsta aktivnosti</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>Standardno</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Razmjena Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Razmjena Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>Isti izbor kao Napredno › Posebna operativna aktivnost (jedna postavka, dva mjesta). Fox i Hound ostaju programu.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>Rezervirana mjesta</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>Moj znak = %M   Njegov znak = %T   Izvještaj (RST ili RSQ) = %R   Lokator od 4 znaka = %G4
+Lokator od 6 znakova = %G6   Frekvencija slušanja (QRG) = %QRG   Serijski broj = %N
+Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdjelni broj + njegov sufiks = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>Generiraj poruke</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>Ponovno prikazuje poruke makronaredbi s K1ABC kao drugom stanicom</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>Makronaredbe za JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>Postavi zadane makronaredbe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>Makronaredbe za MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>S Foxom ili Houndom poruke sastavlja program.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>Redak ostaje prazan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>Neki se znakovi ne šalju u FSK441, JT6M, JTMS ili ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 je prazan: redak ostaje prazan.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 nije u formatu za FT8: postaje slobodni tekst i Auto Seq ga ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 nije u formatu za FT8: postaje slobodni tekst od 13 znakova („%2”) i Auto Seq ga ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 je standardna poruka, ali nije vrsta koja treba ovom retku (Tx2 izvještaj, Tx3 R + izvještaj, Tx4 RRR ili RR73, Tx5 73, Tx6 i Tx7 CQ): Auto Seq ga ovdje ne prepoznaje.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>Možete je spremiti, ali u glavnom prozoru Tx redak ostaje uokviren crveno i prije odašiljanja pojavljuje se upozorenje.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>Naredba:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>npr. sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>Pošalji</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>Zaustavi pomicanje</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>Dvoklik na redak „DX de”: QSY i DX znak, nikad TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Očisti</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(čeka se veza)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>spojeno</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>odspojeno</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>Odspoji</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Spoji</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(skriveno)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>Podaci o zrakoplovima</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>Podaci o zrakoplovima: razmjena s airplanes.live, VHF e Superiori i OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Servis</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>Zahtjev</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Vrijeme</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>Bajtovi</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>Preostalo ograničenje</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Pogreška</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>Kod</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>Let</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>Položaj</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>Visina ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>Brzina kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>Kurs</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Starost</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Rezultat</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>Kontrolna tablica</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>Primljeni tekst</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live i OpenSky koriste HTTPS: podaci putuju šifrirano, ali ih program čita u čitljivom obliku (obični JSON). VHF e Superiori koristi HTTP: ništa nije šifrirano. Jedina nečitljiva stavka je OpenSky pristupni token; tokeni, lozinke i tajne ovdje su uvijek skriveni.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>Samo korišteni</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>Zadrži prikazano; nove razmjene se ne dodaju</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiraj</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Očisti</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>Čeka se sljedeća razmjena (svakih 30 s dok je Aircraft scatter uključen).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(prazan odgovor)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… odrezano na 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>korišteno</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>korišteno: prozor u %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>odbačeno: bez položaja</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>odbačeno: na tlu</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>odbačeno: bez visine</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>odbačeno: ispod 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>odbačeno: ispod 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>Nema zrakoplova: prazan odgovor</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>Nema zrakoplova: odgovor se ne može pročitati (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 zrakoplova u odgovoru, %2 korišteno za prozore%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (prikazano prvih %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: izvor zrakoplova</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: izvor zrakoplova (.feed datoteka AirScouta)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>Nije uvezeno.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>Uvezeno: poslužitelj %1, korisnik %2, lozinka %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>nedostaje</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Koristi se samo kao rezerva: kad airplanes.live ne odgovara 2 minute, zatim OpenSky. Lozinka se čuva samo u sistemskom spremniku ključeva, nikad u postavkama ni u dnevniku.&lt;br&gt;&lt;b&gt;Upozorenje:&lt;/b&gt; ovaj poslužitelj koristi HTTP bez šifriranja, pa lozinka putuje mrežom čitljiva. Ne koristite lozinku koju koristite negdje drugdje.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>Uvezi .feed datoteku…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ukloni</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori feed datoteka</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;Sve datoteke (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>Datoteka se ne može pročitati.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Ovo nije valjana .feed datoteka Virtual Radar Servera (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>nedostaje korisnik</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>Uvezeno. NBMODES-u .feed datoteka više nije potrebna; čuvajte je privatnom.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>Uvezeno samo za ovu sesiju: nema sistemskog spremnika ključeva.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Aircraft scatter je isključen (Dodaci › Aircraft scatter): nema razmjene.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>Aircraft scatter radi od 50 MHz naviše: nema razmjene na ovom opsegu.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>Nedostaje moj lokator (Postavke): nema razmjene.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>Nedostaje DX lokator: nema razmjene dok se ne unese DX lokator.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>Razmjena svakih 30 s. Redoslijed: airplanes.live, zatim VHF e Superiori, zatim OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>Razmjena svakih 30 s. Redoslijed: airplanes.live, zatim OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>Istakni pozivne znakove, lokatore i zemlje</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>Dekodiranja koja odgovaraju pišu se kurzivnim velikim slovima, u boji odabranoj ispod, u svakom prikazu. Retci koji mene zovu ostaju crveni.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>Popis uključen</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>Pozivni znakovi</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>Odvojite zarezima ili razmacima; * = bilo koji znakovi, npr. 3Y*, */P. IC8TEM odgovara i IC8TEM/P i EA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>Lokatori</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>Lokator napisan u poruci, npr. JN*, KN05. Lokator od 6 znakova odgovara i svom kvadratu od 4 znaka, jer FT8 poruke nose samo 4 znaka</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>Zemlje</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>Nazivi kao na DXCC popisu ili prefiksi, odvojeni zarezima, npr. Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>Boja…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>Boja istaknutih dekodiranja</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>Kako izgleda istaknuto dekodiranje</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>Signal</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Retci</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>Filteri</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Više…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Dubina</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dubina dekodiranja</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>Više (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>Sve ostale opcije prijema; broj kaže koliko ih se razlikuje od zadanih</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>Opcije prijema</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>Dekodiranje</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>koliko se dekoder trudi</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Čišćenje signala</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>mijenja zvuk prije dekodera</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>Retci za prikaz</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>ne dira ni zvuk ni dekoder</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc i SD dekoder: uvijek uključeni</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>Nema učinka u %1: vrijedi u %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>Nema učinka u %1.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>Prikazuje ili skriva retke Način rada i Opseg; kad su skriveni, plava traka ima popise Način rada i Opseg.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Sam ispravlja vrijeme koje koristi NBMODES: prema NTP-u ili prema DT-u dekodiranja kad nijedan NTP poslužitelj ne odgovara. Sat Windowsa se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>Vraća se na vrijeme računala kakvo jest i isključuje automatsku korekciju.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>NTP poslužitelj s kojim se uspoređuje sat računala. Ako ne odgovara, pokušavaju se javni rezervni poslužitelji.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>Snimke, dnevnici, popisi, uvoz i Postavke.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>Što vidite na zaslonu: prozori, raspored, boje.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>Način rada i prijem: koliko duboko dekodirati i koje retke prikazati.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4 pomagala, EME, aircraft scatter, chat, cluster i zasebni prozori.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband, upravljanje stanicom, zaštite odašiljanja, poslužitelji, kalibracija i testovi.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>Priručnici, prečaci, ažuriranja i prijave problema.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>Prebacivanje između spremljenih skupova pozivnog znaka, radija i postavki.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>Što program smije raditi sam: odgovarati, zvati i stavljati stanice u red. Automatski slijedovi mogu odašiljati.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>Odgovara nekolicini stanica koje vas zovu, jednoj za drugom. Odašilje.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>Koliko stanica pratiti zajedno i koliko puta ponavljati.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>Traži željene stanice i sam ih zove. Odašilje.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>Što loviti i koliko dugo ustrajati.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>Čeka odabranu stanicu i zove je čim se čuje. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>Kojoj stanici odgovoriti nakon vašeg CQ-a i koju zove Wait and Pounce. Odašilje.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>Nakon vašeg CQ-a odgovara i stanicama koje su već u dnevniku. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>Prozor s odrađenim i nedostajućim lokatorima i DXCC-ovima.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>Raditi DXpediciju (Hound) ili biti DXpedicija (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>Normalni FT8, bez DXpedicijskog načina.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>Vi zovete Foxa DXpedicije.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>Zovete Foxa koji koristi SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>Vi ste DXpedicija i odgovarate nekolicini stanica zajedno. Odašilje.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>Vi ste DXpedicija sa SuperFox signalom. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Sam uključuje Hound kad se čuje Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>Traži i SuperFox signal dok ste u normalnom FT8.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>Otvara snimljenu WAV datoteku i dekodira je u trenutnom načinu rada.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>Otvara i dekodira WAV koji slijedi nakon posljednjeg, u istoj mapi.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>Dekodira jednu za drugom sve preostale WAV datoteke u mapi.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>Koje zvučne snimke i tekstualne datoteke čuvati na disku.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>Bez snimki: manje prostora na disku. Dekodiranja ostaju u ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>Čuva WAV samo za razdoblja u kojima je nešto dekodirano.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>Čuva WAV svakog razdoblja: dobro za proučavanje signala, ali brzo puni disk.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>Pri pokretanju briše SVE datoteke starije od 30 dana u mapi za spremanje, ne samo snimke.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>Nakon koliko dana se spremljene WAV datoteke brišu. Zauvijek ih čuva, osim ako je označena stavka 30 dana.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>Briše sve snimke iz mape za spremanje. Ne mogu se vratiti.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>Kako čuvati ALL.TXT, datoteku sa svim dekodiranjima: jedna datoteka, jedna po godini ili jedna po mjesecu.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>Jedan ALL.TXT: na početku svakog mjeseca (UTC) stari postaje ALL-gggg-mm.TXT i počinje novi. Ništa se ne briše.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>Svake godine počinje nova datoteka.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>Svakog mjeseca počinje nova datoteka: preporučeno ako puno dekodirate.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>Prestaje zapisivati dekodiranja na disk: nova ne ulaze u povijest dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>Briše ALL.TXT datoteku u upotrebi. Datoteke ranijih mjeseci ili godina ostaju.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>Koliko zapisivati u interni dnevnik programa.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>Zapisuje samo važne događaje.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>Zapisuje mnogo više pojedinosti: samo za proučavanje problema.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>Ne zapisuje događaje programa.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>Prijem sa SDR-a (i preko mreže) umjesto sa zvučne kartice.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>Sve o dnevniku: prozor, kopije, uvoz, slanje, Cabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>Prozor s QSO-ima iz dnevnika: traženje, ispravljanje, slanje.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>Upozorenje kad zovete stanicu već odrađenu na ovom opsegu i načinu rada.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>Jednom dnevno čuva kopiju dnevnika, za posljednjih 14 dana.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>Otvara mapu s dnevnim kopijama dnevnika.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>Otvara mapu s izvješćima zapisanima kad se program sam zatvori: korisno za prijavu kvara.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>Otvara mapu podataka NBMODES-a: wsjtx.log, ALL.TXT i ostale datoteke.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>Otvara mapu koja sadrži ADIF dnevnik.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>Kopira u dnevnik NBMODES-a QSO-e održane drugim programom.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>Sam šalje svaki QSO u online dnevnike. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>Čim spremite QSO, šalje se na QRZ.com. Potreban je ključ vašeg Logbooka.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>Čim spremite QSO, šalje se na Club Log. Potrebna je vaša Club Log prijava.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Zemlje odrađene i potvrđene prema Club Logu te Telegram upozorenja za one koje nedostaju.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>Zapisuje dnevnik trenutnog natjecanja u Cabrillo formatu, za slanje organizatorima.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>Zapisuje Cabrillo dnevnik za ARRL EME natjecanje.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>Prazni dnevnik natjecanja i počinje ispočetka. Najprije izvezite Cabrillo ako vam treba.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>Briše ADIF dnevnik: QSO-i i boje već odrađenih nestaju. Vratiti ga mogu samo dnevne kopije.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>Briše wsjtx.log, običan popis QSO-a. ADIF dnevnik se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>Popisi koje koristi program: zanemarene stanice, lokatori, pozivatelji.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>Dodajte ili uklonite pozivne znakove koje ne želite vidjeti ni zvati.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>Prazni popis: zanemarene stanice ponovno postaju vidljive.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>Sada preuzima popis pozivnih znakova i lokatora koji se koristi za udaljenost i azimut. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Jednom dnevno sam preuzima lokatore i popis korisnika LoTW-a.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>Traži preko G7VRD lokatore stanica koje ih ne šalju.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>Briše spremljene složene pozivne znakove: korisno ako WSPR ili FST4W prikazuju pogrešan pozivni znak.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>Prazni popis nedavno čutih Q65 stanica.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>Koliko detaljnog dnevnika čuvati, koristi se za razumijevanje problema.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>Dani koji se čuvaju u datoteci u upotrebi: manje dana, lakša datoteka.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>Nakon koliko dana se arhivirani dnevnici brišu.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>Otvara mapu u kojoj je NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>Otvara mapu s dnevnicima prošlih dana.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>Kopira pozivni znak, lokator, radio i zvuk iz programa već instaliranog na ovom računalu.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>Sprema vaše NBMODES postavke u datoteku, kao kopiju ili za drugo računalo.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>Učitava NBMODES postavke prethodno spremljene u datoteku.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>Ponovno vas vodi korak po korak kroz pozivni znak, radio i zvuk.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>Pozivni znak, radio, zvuk, frekvencije, boje i sve ostalo.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>Zatvara NBMODES. Odašiljanje u tijeku se zaustavlja.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>Traženje prošlih dekodiranja u ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>Otvara veliki prozor s vodopadom i spektrom.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>Prikazuje pingove meteor scatter načina rada (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>Drugi meteor scatter prikaz, za drugi kanal prijema.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>Prikazuje ili skriva kontrole pojačanja, nule i brzine spektra.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>Ploča s onim što je poznato o odabranom pozivnom znaku.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>Poruke za dogovor s DX-om o drugoj frekvenciji.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>Priprema poruku kojom se DX moli da prijeđe na drugu frekvenciju ili način rada.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>Popis primljenih QSY zahtjeva.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>Otvara obavijest kad netko zatraži da promijenite frekvenciju.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>Kako su raspoređene ploče glavnog prozora.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>Sam bira raspored koji najbolje odgovara prozoru.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>Popis dekodiranja zauzima cijelu visinu: vidljivo je više redaka.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>Dva popisa gore i kontrole dolje, kao u WSJT-X-u.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>Sve ploče, za veliki prozor.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>Mali prozor s osnovnim.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>Raspored kao MSHV, za meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>Raspored kao JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>Raspored kao JTDX, s dva popisa dekodiranja jedan uz drugi.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>Premješta gumbe opsega i načina rada na desnu stranu.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>Premješta kartice Stanje i opcije prijema u zaseban prozor.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>Boja za razlikovanje ove kopije programa od ostalih.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>Prikazuje gumbe za promjenu HF opsega jednim klikom.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>Prikazuje gumbe opsega od 50 MHz naviše.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>Odaberite koje načine rada i opsege imati kao gumbe.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>Prikazuje ispod TX okvira stanice koje vas zovu.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>Teme, boje i iscrtavanje vodopada. Dekodiranje se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>Boje cijelog programa. Mijenja se odmah, bez ponovnog pokretanja.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>Tamna pozadina: ugodnija očima noću.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>Boje dekodiranih redaka: CQ, nova zemlja, novi lokator, moj pozivni znak.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Tko iscrtava vodopad: grafička kartica ili procesor. Promijenite samo ako vodopad zastajkuje.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>Skriva stalne nositelje koje je program naučio.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>Kako označiti stanice koje su već u dnevniku i one koje su vas primile.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>Boji i izvještaje i pozdrave, ne samo CQ.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>Zelena pozadina na već odrađenim stanicama.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>Precrtani redak na već odrađenim stanicama, kao u JTDX-u. Isključuje Podcrtano.</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>Podcrtani redak na već odrađenim stanicama. Isključuje Precrtano.</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>Žutom označava one koji su primili vaš signal prema PSK Reporteru. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>Oblik oznake „primio me”: najmanje vidljiv.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>Oblik oznake „primio me”: vidljiv izdaleka.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>Oblik oznake „primio me”: romb umjesto crte.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>Oznaka na kraju retka za korisnike LoTW-a: veća je vjerojatnost da će QSO biti potvrđen.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>Samo slušanje: skriva donje kontrole radi povećanja prozora dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>Iscrtava tekst uz manje opterećenje procesora. Vrijedi od sljedećeg pokretanja.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>Mijenja način rada. Radio prelazi na frekvenciju novog načina rada.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>Vrlo slabi signali na dugim i srednjim valovima: spora razdoblja, od 15 sekundi do pola sata.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>Natjecanja i brzi QSO-i: razdoblja od 7,5 sekundi. Manje osjetljiv od FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>Najkorišteniji: razdoblja od 15 sekundi, QSO za otprilike minutu.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>Slabi signali na mikrovalovima i EME: razdoblja od 60 sekundi.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>Slabi signali na HF-u s vrlo uskom širinom pojasa: razdoblja od 60 sekundi.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME i slabi signali na VHF-u: razdoblja od 60 sekundi. Ako je zaključan, otključajte ga u Postavke › Općenito.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, ionoscatter i aircraft scatter: nosi se sa slabim nestabilnim signalima. Ako je zaključan, otključajte ga u Postavke › Općenito.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY.</source>
+        <translation>Slobodno tipkanje s tipkovnice, kao u RTTY-ju.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: hvata pingove koji traju djeliće sekunde. Od 28 MHz naviše.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>Kao WSPR, ali za duge i srednje valove: mjeri propagaciju, bez QSO-a. Može sam odašiljati.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>Mjeri propagaciju malom snagom, bez QSO-a. Može sam odašiljati.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>Sluša vaš odjek s Mjeseca. Odašilje u razmacima kad je TX omogućen.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Samo Q65 i JT65, aircraft scatter isključen; kliknite ponovno za povratak.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>Mjeri pogrešku frekvencije radija pomoću referentnih stanica. Ne odašilje.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>Najlakši: za spora računala. Propušta najslabije signale.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>Kompromis između brzine i slabih signala.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>Nalazi više slabih signala, ali više opterećuje procesor.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>Probni dekoder koji traži slabije signale: više posla za računalo.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>Probna priprema signala preuzeta iz JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>Pokreće i WSJT-X b8 dekoder: nekoliko stanica više, više posla za računalo.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>Treći, kasniji prolaz dekodiranja: nalazi još nekoliko stanica, više koristi procesor.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>Odbacuje malo vjerojatna FT8 dekodiranja: manje izmišljenih redaka, poneki slabi signal izgubljen.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>Oporavlja signale koji klize po frekvenciji, od 144 MHz naviše.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>Koliko daleko po frekvenciji signal smije kliziti dok se traži.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>Najprije uključite „Oporavak drifta”.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>Sluša istodobno sa SDR-om i s radijem: udvostručuje opterećenje računala.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>Dekodira samo ono što prolazi kroz prijemni filtar radija.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>Fine postavke FT8 dekodera. Na sporom računalu dovoljna je Snaga računala.</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>Koristi nekoliko jezgri procesora zajedno: dekodira ranije. Preporučeno s 2 ili više jezgri.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>Koliko jezgri koristiti za FT8. Auto je gotovo uvijek dobro.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>Koliko puta prolaziti isto razdoblje: više ciklusa, više signala i više posla za računalo.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>Ciklusi koji se koriste s isključenim TX-om: kad se samo sluša, ima više vremena za dekodiranje.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>Koliko ustrajati blizu vaše RX frekvencije, gdje DX odgovara.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>Koliko slabe signale tražiti: osjetljivije nalazi više, ali može više griješiti.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>Traži samo sigurne signale: najbrže.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>Prihvaća slabije signale.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>Niski pragovi i jedan prolaz više: najosjetljivije i najsporije.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>Kada početi dekodirati. Rano: više vremena za odgovor. Kasno: više signala.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>Dekodira dvaput: jednom rano, jednom kad razdoblje završi.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>Dekodira triput dok razdoblje završava: prvi retci ranije, više posla za računalo.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>Počinje prije kraja razdoblja: za spora računala. Može propustiti zakašnjele stanice.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>Počinje u uobičajenom trenutku.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>Čeka dulje: čuje i stanice čiji sat kasni.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>Traži pozivni znak iz DX znaka u cijelom audio pojasu, ne samo na RX frekvenciji.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>Pomoć za slabe signale: već poznate informacije (AP) i zbrajanje nekoliko razdoblja.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>Koristi prije čute stanice da ih ponovno dekodira kad su slabije.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>Prikazuje slabo AP dekodiranje samo kad ga drugo potvrdi: manje lažnih redaka.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>Koristi ono što je već poznato (vaš pozivni znak, DX) za dekodiranje slabijih signala.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>Koristi ono što je već poznato (vaš pozivni znak, DX) za dekodiranje slabijih JT65 signala.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>Namjerno traži pozivni znak upisan u DX znak.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>Uklanja oznake a1, a2… na kraju redaka dekodiranih uz AP pomoć.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>Zbraja nekoliko razdoblja iste poruke da bi izvukao vrlo slabe signale.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>Uspoređuje signal s poznatim pozivnim znakovima: pomaže u EME-u.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>Nakon uspješnog dekodiranja zbroj razdoblja ponovno počinje od nule.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>Meteor scatter dekoderi i pomagala.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>Koji dekoder koristiti za MSK144 pingove.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>Zbraja okvire jednog pinga: pomaže kod slabih pingova.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>Zapisuje redak i za razdoblja bez dekodiranja, da se vidi da prijem traje.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>Drugi FSK441 dekoder uz prvi.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>Prikazuje i kratke MSK144 poruke između drugih stanica.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>Za spora računala: kako rasteretiti dekoder.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>Ako računalo ne stigne završiti na vrijeme, samo smanjuje trud dekodera i kasnije ga ponovno povećava.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>Ispituje manje FT8 kandidata, da spora računala završe na vrijeme.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker i drugo čišćenje primljenog signala.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>Uklanja impulsni šum, dekodirajući i s njim i bez njega.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>Uklanja impulsni šum bez rezanja meteorskih pingova.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>Uklanja stalne nositelje prije dekodiranja MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>Kompenzira promjene pojačanja uzrokovane AGC-om radija.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>Uklanja klikove prije dekodiranja FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>Filtri na dekodiranim recima: skrivaju, ne mijenjaju dekodiranje.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>Uključuje ili isključuje odabrane filtre.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>Odaberite koje zemlje, lokatore i kontinente vidjeti. Rade s uključenim Filterima.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>Pozivni znakovi, lokatori i zemlje za prikaz kurzivnim velikim slovima, u boji koju odaberete. Ništa ne skrivaju.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>Na trenutak prikazuje sve, bez gubitka odabira filtara.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>Prikazuje samo CQ i 73 retke.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>Prikazuje samo zemlje ili lokatore nove na ovom opsegu.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>Skriva stanice koje su već u dnevniku.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>Prikazuje samo stanice koje koriste LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>Stanica odrađena na jednom opsegu računa se kao odrađena na cijeloj skupini (HF ili VHF i više).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>Ako se ista poruka dekodira dvaput u razdoblju, prikazuje je samo jednom.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>Poruka promijenjena unutar 2 s od početka odašiljanja: redak napuštene poruke se zamjenjuje, kao u JTDX-u.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Zapisuje prefiks zemlje ispred naziva zemlje u dekodiranim recima (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>Klik na vodopad više ne pomiče RX i TX frekvencije.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>Nastavlja prijem dok odašiljete: za satelite ili dvije antene.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>Za EME DXpediciju: stavlja u red Q65 stanice koje zovu.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>Postavlja Q65 jednim klikom za svaku upotrebu: EME, ionoscatter, tropo, zrakoplovi. Frekvencija radija se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>Najveći broj JT65 stanica po razdoblju: na sporim računalima dekoder završi na vrijeme.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>Aktivnost, višestruki odgovori, željene stanice i raspored opsega za FT8 i FT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>Već odrađeno samo od početka večeri, za FT8 Activity.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>Vremena, opsezi i pravila bodovanja.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>Pozivni znakovi koje tražite: program vas upozori kad ih čuje.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>Svakog UTC sata prelazi na FT8 opseg odabran za taj sat, nikad tijekom QSO-a.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>Odaberite FT8 opseg za svaki sat u danu (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>Mijenja opseg svakih nekoliko razdoblja, samo slušajući. Odašiljanje ostaje blokirano.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>Odaberite opsege i koliko razdoblja ostati na svakom.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>Nakon primanja RR73 šalje posljednji 73. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>Alati za veze preko Mjeseca.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>Položaj Mjeseca, Doppler i degradacija signala.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>Grafikon odjeka s Mjeseca u Echo načinu.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>Kad je Mjesec vidljiv i vama i DX-u.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>Otvara chat EME operatora. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>Šumna temperatura vašeg prijemnog sustava, opseg po opseg: koristi se za izračun Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>Ponovno instalira Microsoftovu komponentu potrebnu za EME chat.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>Veze na VHF-u i višim opsezima odbijanjem od zrakoplova.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>Prikazuje kad će zrakoplov biti na pola puta između vas i DX-a.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>Postavlja Q65-15B s Max Drift 50, prikladno za brze odraze od zrakoplova.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>Zapisuje za KST chat vremena kad će zrakoplov biti na pola puta: vi zalijepite i pošaljete.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>Udaljenost, visina i upozorenja za zrakoplove.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>Od kojih servisa dobivati podatke o zrakoplovima i što im slati.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>Učitava datoteku koja kaže gdje čitati položaje zrakoplova.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster i chat operatora. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX spotovi u stvarnom vremenu. Dvoklik: radio prelazi na frekvenciju.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>Adresa clustera, prijava i filtri.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>Cluster kao običan tekst, gdje možete upisivati naredbe.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>ON4KST chat za dogovaranje veza na VHF-u, UHF-u, mikrovalovima, 6 m i niskim opsezima.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>Pozivni znak, lozinka i soba KST chata.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>Zasebni prozori s popisima i grafikonima.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>Popis trenutno aktivnih stanica, s bodovima i prioritetom.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>Koja se razdoblja zbrajaju.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>Potreban je JT4 ili JT65 način rada s VHF funkcijama.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>QSO-i održani u tekućem natjecanju.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO-i održani kad ste vi Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>Tko je primio vaše WSPR odašiljanje, s udaljenošću i dB. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>Karta i popis onih koji vas primaju prema PSK Reporteru. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ-ovi čuti dok ste bili zauzeti, da ih pozovete kasnije.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>Odašiljanje na jednom opsegu i prijem na drugom: sateliti i split.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>Sa SDR-om sluša FT8 i FT4 na nekoliko HF opsega istodobno. Samo prijem.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>Rotator, snaga i SWR vaše stanice u jednom prozoru.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>Okreće antenu pomoću PstRotatora ili rotctld-a: kliknite na dekodiranje da je usmjerite onamo.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>Prikazuje kamo usmjeriti antenu za meteor scatter u ovom satu.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>Gotove poruke za FSK441, JTMS, ISCAT i JT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>Zaštite i upozorenja dok odašiljete.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>Zaustavlja TX ako SWR nekoliko sekundi ostane iznad ove vrijednosti. Potrebna je provjera SWR-a u Postavke › Radio.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>Ako ALC radija radi, sam smanjuje glasnoću odašiljanja: čišći signal.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>Upozorenje ako ALC tijekom odašiljanja ostane iznad pola skale.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>Upozorenje ako odaslana snaga padne ispod polovice.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>Koliko dugo Ugađanje ostaje uključeno. Ugađanje odašilje nositelj.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>Omogućuje dnevniku i drugim programima korištenje radija zajedno s NBMODES-om.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>Omogućuje drugim programima na ovom računalu upravljanje radijem preko NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>Omogućuje programima koji koriste TCI spajanje na NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>Uključivanje i isključivanje radija s računala, ako model to dopušta.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>Uključuje radio preko upravljačkog kabela.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>Isključuje radio, nakon potvrde.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>Precizna podešavanja prijema: rijetko potrebna.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>Briše mjerenje i vraća se na neispravljeni spektar.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>Mjeri filtar radija samo na šumu: tada spektar izgleda ravno.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>Mjeri fazu filtra radija: poboljšava MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>Prikazuje i primjenjuje izmjerenu korekciju faze.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>U FreqCal načinu redom sluša referentne stanice i mjeri pogrešku radija. Ne odašilje.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>Izračunava korekciju iz mjerenja i, ako potvrdite, primjenjuje je.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>Provjere programa i usporedbe s drugim dekoderima.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>Sam provjerava program i računalo te prikazuje sažetak. Ništa ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>Pokreće JTDX na istom zvuku radi usporedbe dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>Pokreće MSHV na istom zvuku radi usporedbe dekodiranja.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>Sam pokreće niz provjera i zapisuje izvješće.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>Mjeri što a-priori informacije dodaju na oglednim signalima.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>Vođeni test s IC-7300 na HF-u, korak po korak. Neki koraci odašilju.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>Karta onih koji primaju vas i koje vi primate prema PSK Reporteru.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>Priprema poruku za dogovor o drugoj frekvenciji.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>S nekoliko otvorenih kopija sprječava da odašilju zajedno.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>Podešava razinu zvuka pomoću Ugađanja i ALC-a radija. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Stvara drugi profil, na primjer portabl ili poseban pozivni znak.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Mijenja naziv i pozivni znak profila u upotrebi.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>Potpune konfiguracije stvaraju se u izborniku Konfiguracije.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>Priručnik NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>Vodič za WSJT-X na službenoj stranici, na engleskom. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>Vodič za WSJT-X instaliran na računalu: radi bez interneta.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>Bilješke o izdanju WSJT-X-a na službenoj stranici, na engleskom. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>Kratki vodiči za pojedine načine rada, na engleskom.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>Kako raditi DXpediciju: Fox i Hound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>Kako raditi DXpediciju koja koristi SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>Prvi koraci s FST4 i FST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Prvi koraci s Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>Za one koji koriste MAP65 u EME-u sa širokopojasnim prijemnikom.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>Za one koji koriste QMAP za pregled cijelog EME opsega.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>Korisne datoteke s interneta.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>Ogledne snimke za isprobavanje dekodera bez radija.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>Dobri i loši dani za EME tijekom godine.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>Sve kombinacije tipki.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Što rade klik, dvoklik i desni klik s Ctrl, Shift i Alt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>Prefiksi i sufiksi koji stanu u normalnu JT65 poruku.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>Predlaže najbolje postavke za procesor, memoriju i zaslon ovog računala.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>Koliko memorije i procesora NBMODES trenutno koristi.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>Provjerava novu verziju i omogućuje vam da odaberete kada je instalirati. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>Piše IC8TEM-u o kvaru ili ideji.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>Skuplja dnevnike i postavke u jednu datoteku za slanje radi pomoći, bez lozinki.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>Autori i licenca programa.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>Pravila korištenja naziva WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>Verzija, autori i zahvale.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>Briše ono što su neuronske mreže naučile iz vaših signala.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>Provjerava zvuk, radio, sat i postavke i kaže što ispraviti.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Prikazuje ova objašnjenja kad se pokazivač zadrži na stavci izbornika.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>Preporučeno: danas koristi oba dekodera.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>Uvijek koristi oba: uhvaćeno više pingova.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Samo jedan dekoder: manje posla za računalo, nekoliko pingova manje.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>Samo MSHV dekoder: manje posla za računalo, nekoliko pingova manje.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>Odabiri vrijede od sljedećeg pokretanja programa.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>Zaustavljanje zbog SWR-a ne radi na opsezima s transverterom.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>Ne odgovara sam: vi birate dvoklikom.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>Odgovara prvoj dekodiranoj stanici. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>Odgovara najudaljenijoj stanici. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>Odgovara najjačem signalu: sigurniji QSO. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>Odgovara najslabijem signalu. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>Pozivatelji nasumičnim redoslijedom.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>Pozivatelji po redoslijedu pozivnih znakova.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>Pozivatelji po redoslijedu lokatora.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>Najprije najjači signali.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>Najprije najudaljenije stanice.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>Najprije najnovije čute stanice.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>Pozivatelji grupirani po kontinentu.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>Najprije najveći broj bodova.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>Sa složenim pozivnim znakom puni znak ide u prvu poruku.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>Puni znak ide u poruku s izvještajem.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>Puni znak ide samo u završni 73.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>Drži DTR liniju visoko: nekim sučeljima treba za napajanje.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>Drži DTR liniju nisko.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>Drži RTS liniju visoko: nekim sučeljima treba za napajanje.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>Drži RTS liniju nisko.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>Prebacuje na ovaj profil: pozivni znak, lokator i postavke radija spremljene s njim.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Briše profil u upotrebi, nakon potvrde.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>Otvara Konfiguracije: stvaranje, kopiranje, preimenovanje i brisanje.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>Ponovno pokreće program s ovom konfiguracijom: radio, zvuk i sve ostalo.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>Ova je trenutno u upotrebi.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>Mijenja naziv, pozivni znak i lokator ovog profila.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>Briše ovaj profil, nakon potvrde.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>Što možete napraviti s ovom konfiguracijom.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>Ponovno pokreće program s ovom konfiguracijom.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>Stvara kopiju ove konfiguracije.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>Kopira postavke ove konfiguracije preko druge.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>Vraća ovu konfiguraciju na tvorničke postavke.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>Mijenja naziv ove konfiguracije.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>Briše ovu konfiguraciju.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>Prikazuje sirovi tekst koji šalje KST poslužitelj.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>Ponovno traži od poslužitelja popis korisnika.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>Pokreće prazan dnevnik, uz čuvanje kopije starog.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>Sprema kopiju dnevnika pokraj njega, s datumom i vremenom.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>Dodaje QSO-e iz ADIF datoteke, preskačući one koji već postoje.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>Dodaje QSO-e iz baze podataka drugog programa za dnevnik.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>Zapisuje samo odabrane QSO-e u ADIF datoteku.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>Zapisuje cijeli dnevnik u ADIF datoteku.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>Zapisuje dnevnik u Cabrillo formatu za natjecanje.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>Zapisuje dnevnik u EDI formatu za VHF i UHF natjecanja.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>Izdvaja QSO-e s jednom stanicom, za odgovor na QSL zahtjev.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>Šalje odabrane QSO-e (ili sve, nakon potvrde) ovom servisu. Potreban je internet.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>Ponovno dekodira samo ovaj ping, s uskim prozorom.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>Ponovno dekodira ovaj ping s dvostruko duljim prozorom.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>Šalje spot ove stanice na DX cluster: svi ga vide.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>Šalje spot ove stanice na DXSummit: svi ga vide.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>Prebacuje radio na frekvenciju ovog signala.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>Prazni ovaj popis dekodiranja. Spremljeni dnevnik se ne mijenja.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>Prestaje pratiti ovu stanicu.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>Ponovno zove ovu stanicu, brojeći pokušaje od nule. Odašilje.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>Vraća ovu stanicu u red.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>Dopušta programu da sam ispravlja ovu vrijednost.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>Za smanjenje snage Ugađanja pomaknite klizač Vol TX.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>Otvara prozor sa svim filtrima na dekodiranim recima.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>Dodaje frekvenciju u tablicu.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>Uklanja odabrane retke iz tablice.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>Dodaje predložene frekvencije koje nedostaju.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>Zamjenjuje tablicu onom iz datoteke.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>Sprema tablicu u datoteku.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>Dodaje u tablicu frekvencije iz datoteke.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>Vraća tablicu na tvorničke frekvencije.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>Dodaje opseg u tablicu stanice.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>Uklanja odabrane retke.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>Uklanja odabrane poruke.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>Odaberite boju teksta ove vrste retka.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>Ostavlja normalnu boju teksta.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>Odaberite boju pozadine ove vrste retka.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>Uklanja boju pozadine.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>Vraća ovu stavku na boje Zadano 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>Izvorne boje WSJT-X-a.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>Drugi skup boja WSJT-X-a.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>NBMODES boje prikladne za svijetle teme.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>NBMODES boje prikladne za tamne teme.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>Za one koji brkaju crvenu i zelenu.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>Za one koji brkaju plavu i žutu.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>Vrlo izražene boje, čitljive izdaleka.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>Blage boje za slabo osvijetljenu prostoriju.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Paleta Solarized.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>Bez boja, samo nijanse sive.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>Vraća se na boje Zadano 1. Vaši odabiri se gube.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>Vraća se na boje Zadano 2. Vaši odabiri se gube.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Opisi u izbornicima</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>Početni zaslon, isključen s „Ne prikazuj ovo ponovno”, ponovno se pojavljuje pri sljedećem pokretanju.</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>Svaka postaja koja vas je primila u zadnjih 30 minuta, s dB i udaljenošću, prema PSK Reporteru. Treba internet.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>Jednostavniji prozor: jedan jedini izbornik ☰, profil i padajući popisi Vrsta rada/Opseg u plavoj traci, JTDX prikaz u stupcima.</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>Spektar 0-3000 Hz prema zadanim postavkama kod novih instalacija, ali dekodiranje uvijek seže barem do 4000 Hz, i s MSHV dekoderima.</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>TX na istoj frekvenciji kao DX: sada je dopušten (okvir uključen za sve, može se isključiti u Postavkama). Uz W&amp;P+ Hunt i Multi Answer zaustavljanje ostaje.</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>Nema više zastoja s radiom: zaglavljeni CAT otkriva se upozorenjem nakon 45 s, TCI (ExpertSDR, SunSDR) se sam ponovno spaja, program se zatvara bez čekanja.</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>Ako NBMODES ne odgovara 60 s, pojavljuje se upozorenje s pripremljenim ZIP-om za podršku. Program se nikad ne zatvara sam.</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>Drugi NBMODES na istom radiju pokreće se samo u načinu slušanja: bez sukoba i bez odašiljanja.</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>Manje RAM-a: oko 80 MB manje, povijest ploča od 2000 redaka na računalima s 4 GB i u 32-bitnoj verziji, GPU slap prebačen na CPU ako upravljački program curi memoriju.</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>Brzi CALL3: popis pozivnih znakova učitava se za manje od pola sekunde umjesto za 7 i sprema se svakog sata. Kasna „(L)” dekodiranja iz dva otvorena NBMODES-a više se ne miješaju.</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>Bolji uvoz iz JTDX-a: svijetle i tamne boje, Wanted popisi, zvučna upozorenja i filtri.</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>Ažuriran priručnik na talijanskom, engleskom i još 19 jezika.</translation>
     </message>
 </context>
 </TS>

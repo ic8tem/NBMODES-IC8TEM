@@ -1,0 +1,87 @@
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): audio di ricezione fermo
+#include <QtTest>
+#include "widgets/NbmAudioStall.hpp"
+
+using namespace nbm::audiostall;
+
+class TestNbmAudioStall : public QObject
+{
+  Q_OBJECT
+private Q_SLOTS:
+  void fiveSecondsThreshold ()
+  {
+    QCOMPARE (kStallMs, qint64 {5000});
+    auto d = decide (10000, 5000, true, false);   // 5 s esatti: ancora no
+    QVERIFY (!d.stalled);
+    QVERIFY (!d.warnNow);
+    QVERIFY (!d.restartSoundcard);
+    d = decide (10001, 5000, true, false);        // oltre 5 s: riquadro e scheda riaperta
+    QVERIFY (d.stalled);
+    QVERIFY (d.warnNow);
+    QVERIFY (d.restartSoundcard);
+  }
+
+  void warnsOnlyOncePerGap ()
+  {
+    auto d = decide (20000, 1000, true, true);    // riquadro gia' mostrato: niente seconda riga, si riprova
+    QVERIFY (d.stalled);
+    QVERIFY (!d.warnNow);
+    QVERIFY (d.restartSoundcard);
+  }
+
+  void tciAndSdrAreNotReopenedHere ()
+  {
+    // TCI (voce 485) e SDR hanno le loro regole: riquadro e TX ferma si', riapertura della scheda no
+    auto const d = decide (20000, 1000, false, false);
+    QVERIFY (d.stalled);
+    QVERIFY (d.warnNow);
+    QVERIFY (!d.restartSoundcard);
+  }
+
+  void audioFlowingIsNeverStalled ()
+  {
+    QVERIFY (!decide (1000, 1000, true, true).stalled);
+    QVERIFY (!decide (1000, 2000, true, false).stalled);   // blocco piu' recente di «adesso» (orologi diversi)
+  }
+
+  void standbyGapIsNotLostAudio ()
+  {
+    QVERIFY (!checkGap (10000, 0));        // primo controllo
+    QVERIFY (!checkGap (12000, 10000));    // giro normale (2 s)
+    QVERIFY (!checkGap (15000, 10000));
+    QVERIFY (checkGap (3600000, 10000));   // un'ora di standby fra due controlli
+  }
+
+  // IC8TEM-Claude (18/12, voce 495, generale): la voce 476 sposta l'ora di Windows. I tempi del controllo vengono dal
+  // tempo dall'avvio del PC (nbm::power::uptimeMs): l'audio che arriva ogni 1 s resta «audio che arriva» anche se nel
+  // frattempo l'ora salta avanti di 30 s. Con l'ora di Windows (com'era) lo stesso giro dava audio fermo e TX spenta.
+  void clockJumpIsNotLostAudio ()
+  {
+    qint64 const uptimeAudio = 100000;           // ultimo blocco audio, tempo dall'avvio
+    qint64 const uptimeCheck = 101000;           // controllo 1 s dopo
+    qint64 const wallAudio = 1700000000000;      // gli stessi due momenti con l'ora di Windows...
+    qint64 const wallCheck = wallAudio + 1000 + 30000;   // ...corretta in avanti di 30 s nel mezzo
+    QVERIFY (decide (wallCheck, wallAudio, true, false).stalled);       // quello che succedeva prima
+    QVERIFY (!decide (uptimeCheck, uptimeAudio, true, false).stalled);  // ora
+    QVERIFY (!checkGap (uptimeCheck, uptimeCheck - 2000));              // e non e' nemmeno un buco da standby
+  }
+
+  void sameCardFoundByName ()
+  {
+    QStringList const now {QStringLiteral ("Microfono (Realtek)"), QStringLiteral ("Microfono (USB Audio CODEC)")};
+    // la scheda salvata c'e' ancora identica: quella
+    QCOMPARE (pickByName (now, QStringLiteral ("Microfono (USB Audio CODEC)"), 1), 1);
+    // cavo USB riattaccato: numero cambiato (non piu' identica), si ritrova per nome
+    QCOMPARE (pickByName (now, QStringLiteral ("Microfono (USB Audio CODEC)"), -1), 1);
+    // il numero vecchio ora e' di un'altra scheda: conta il nome
+    QCOMPARE (pickByName (now, QStringLiteral ("Microfono (USB Audio CODEC)"), 0), 1);
+    // grafia cambiata dal driver
+    QCOMPARE (pickByName (now, QStringLiteral ("microfono (usb audio codec)"), -1), 1);
+    // staccata: nessuna
+    QCOMPARE (pickByName ({QStringLiteral ("Microfono (Realtek)")}, QStringLiteral ("Microfono (USB Audio CODEC)"), -1), -1);
+    QCOMPARE (pickByName (now, QString {}, -1), -1);
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmAudioStall)
+#include "test_nbm_audio_stall.moc"

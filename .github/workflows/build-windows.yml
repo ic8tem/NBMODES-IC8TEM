@@ -32,6 +32,15 @@ on:
         required: false
         type: number
         default: 0
+      # IC8TEM-Claude (18/12, build x64 della 1.11.0): «report» fa girare tutte le prove e ne pubblica i risultati
+      # (artefatto ctest-results-windows) senza fermare pacchetto e installatore, come le build x86, macOS e Linux
+      # che le prove non le lanciano. Sul runner di GitHub alcune prove dipendono dall'ambiente e falliscono
+      # mentre in locale passano; «block» (di serie, collaudi) resta come prima
+      tests_gate:
+        description: "block: a failing test stops packaging; report: tests run and are published, packaging goes on"
+        required: false
+        type: string
+        default: block
     outputs:
       installer-artifact-id:
         description: "Installer artifact id, for the SignPath submit step"
@@ -250,8 +259,10 @@ jobs:
           msystem: UCRT64
           update: true
           cache: ${{ !inputs.cold_build }}
+          # IC8TEM-Claude (18/12, build x64 della 1.11.0): «Run tests» e «Publish test summary» usano python3 nella
+          # shell MSYS2; non arrivava piu' come dipendenza e il passo usciva con 127. Ora e' in elenco
           install: >-
-            git make tar curl zstd patch
+            git make tar curl zstd patch python
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-gcc-fortran
             mingw-w64-ucrt-x86_64-libgomp
@@ -440,6 +451,7 @@ jobs:
 
       - name: Run tests
         id: ctest
+        continue-on-error: ${{ inputs.tests_gate == 'report' }}
         run: |
           # Tests that link wsjt_qt (e.g. test_jtty_txstream) pull in the
           # rig-control code, so their exe imports libhamlib-4.dll. Hamlib is
@@ -623,20 +635,22 @@ jobs:
           fi
 
       # NBMODES-IC8TEM: pacchetto per gli aggiornamenti silenziosi, stessi file dell'installatore
-      - name: Package silent update (.nbmpkg)
+      # IC8TEM-Claude (16/12, voce 454, IC8TEM: «Nome nuovo del pacchetto»): .nbmpkg2, cosi' le 1.9.0 e 1.10.0 (che
+      # prendono qualsiasi .nbmpkg, anche a 32 bit) non lo vedono; chi le ha reinstalla a mano una volta
+      - name: Package update (.nbmpkg2)
         shell: pwsh
         run: |
           $exe = Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -File -Filter "nbmodes.exe" | Where-Object { $_.Directory.Name -eq "bin" } | Select-Object -First 1
           if (-not $exe) { Get-ChildItem -Path "wsjtx-build/_CPack_Packages" -Recurse -Depth 3 -Directory | ForEach-Object { $_.FullName }; throw "payload NSIS non trovato" }
           $payload = $exe.Directory.Parent
           Write-Host "payload: $($payload.FullName)"
-          python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg"
+          python .github/scripts/make-nbm-update-pkg.py $payload.FullName "wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg2"
 
       - name: Upload update package artifact
         uses: actions/upload-artifact@v7
         with:
           name: wsjtx-${{ inputs.version }}-windows-x86_64-update
-          path: wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg
+          path: wsjtx-build/NBMODES-IC8TEM-${{ inputs.version }}-windows-x64-update.nbmpkg2
           retention-days: ${{ inputs.artifact_retention_days }}
 
       - name: Upload NSIS failure diagnostics

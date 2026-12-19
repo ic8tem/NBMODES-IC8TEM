@@ -36,7 +36,8 @@ public:
   {
     if (Reference::CaptureAnchor != reference ())
       {
-        return arrival_utc_ms;
+        // IC8TEM-Claude (16/12, voce 44b S7): frames from a network receiver arrive late by a known amount
+        return arrival_utc_ms - descriptor_.arrival_latency_ms;
       }
 
     return descriptor_.capture_anchor_utc_ms

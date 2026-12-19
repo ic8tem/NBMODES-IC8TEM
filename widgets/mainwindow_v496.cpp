@@ -1,0 +1,495 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (18/12, voce 496): comportamenti anomali, secondo giro (decisioni di IC8TEM del 18/12 mattina).
+//  1. decoder che si chiude da solo: «Riavvio da solo» (regola in widgets/NbmDecoderRestart.hpp);
+//  2. log ADIF bloccato da un altro programma: «File di riserva e riprova» (logbook/NbmAdifReserve.hpp);
+//  3. finestra fuori dallo schermo all'avvio: «La riporto sullo schermo» (widgets/NbmScreenFit.hpp);
+//  4. decoder che manca all'avvio (antivirus): «Spiego cosa fare» (widgets/NbmDecoderMissing.hpp).
+// Le decisioni sono funzioni pure con i loro test; qui solo i collegamenti con la finestra.
+#include "mainwindow.h"
+#include "Configuration.hpp"
+#include "DecDataMutex.hpp"
+#include "Logger.hpp"
+#include "Audio/WavFile.hpp"
+#include "NbmDecoderRestart.hpp"
+#include "NbmDecoderMissing.hpp"
+#include "NbmLogWindow.hpp"
+#include "logbook/NbmAdifReserve.hpp"
+#include "NbmScreenFit.hpp"
+#include "NbmWideWatch.hpp"
+#include "NbmSupportBundle.hpp"
+#include <QApplication>
+#include <QEvent>
+#include <QGuiApplication>
+#include <QScreen>
+#include <QWidget>
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QPointer>
+#include <QPushButton>
+#include <QSplashScreen>
+#include <QStandardPaths>
+#include <QStatusBar>
+#include <QTimer>
+#include <QtConcurrent/QtConcurrentRun>
+
+#include <algorithm>
+#include <memory>
+#include <vector>
+
+extern dec_data_t& dec_data;   // widgets/mainwindow.cpp
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 1. Decoder che si chiude da solo
+// IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): prima un'uscita del decoder dopo l'avvio (codice diverso
+// da 0 o crash come 0xC0000005) mostrava «Subprocess failed» e chiudeva NBMODES. Ora si riavvia subito con la stessa
+// strada del decoder bloccato (requestDecoderRestart: abortJt9Transaction chiude la decodifica in corso, poi
+// Session::reset rimette la memoria condivisa allo stato iniziale prima di lanciare il decoder nuovo), una riga nel
+// registro verboso con codice e fine dello stderr, il WAV del periodo nella cartella per l'assistenza (quella dello zip
+// della voce 487: Desktop, o NBM_SUPPORT_BUNDLE_DIR) e l'avviso solo dalla terza uscita in 10 minuti.
+void MainWindow::nbmDecoderExited (DecoderBackend::Failure const& failure)
+{
+  if (!m_nbmDecExitClock.isValid ()) m_nbmDecExitClock.start ();
+  auto const d = nbm::decrestart::onExit (m_nbmDecExit, m_nbmDecExitClock.elapsed (), m_closing);
+  if (!d.restart) return;
+  auto const err = QString::fromLocal8Bit (m_decoderBackend->diagnosticsTail ()).simplified ().right (300);
+  LOG_WARN (QString {"DECODER: uscito da solo (codice %1 = 0x%2%3), %4 volte negli ultimi 10 minuti: lo riavvio. "
+                     "Modo %5, stderr: %6"}
+              .arg (failure.code).arg (quint32 (failure.code), 8, 16, QLatin1Char {'0'})
+              .arg (failure.crashed ? QStringLiteral (", crash") : QString {})
+              .arg (d.inWindow).arg (m_mode)
+              .arg (err.isEmpty () ? QStringLiteral ("(vuoto)") : err));
+  if (d.saveWav) nbmDecoderExitWav ();
+  m_nbmDecExitPending = true;   // fino a quando il decoder nuovo e' pronto (vedi nbmDecoderReplacementFailed)
+  m_nbmDecStartRetries = 0;
+  if (d.delayMs > 0)
+    {
+      // revisione: freno se esce di continuo. Durante l'attesa niente decodifiche (available () vuole il processo
+      // vivo); la decodifica FT8 rimasta in sospeso si scarta, potrebbe essere proprio quella che lo fa cadere
+      LOG_WARN ("DECODER: esce di continuo, riavvio fra " << d.delayMs / 1000 << " s");
+      QTimer::singleShot (d.delayMs, this, [this] {
+          cancelPendingFt8Decode ("decoder exited repeatedly (voce 496)");
+          nbmDecoderExitRestart (0);
+        });
+    }
+  else
+    // fuori dal segnale finished del processo morto: il decoder nuovo parte al giro successivo degli eventi
+    QTimer::singleShot (0, this, [this] {nbmDecoderExitRestart (0);});
+  if (d.warn)
+    {
+      // avviso leggero: non modale, la finestra resta libera e la decodifica e' gia' ripartita
+      auto * box = new QMessageBox {QMessageBox::Warning, tr ("Decoder restarted"),
+                                    tr ("The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it "
+                                        "each time and decoding goes on.\n\nIf it keeps happening, create the support "
+                                        "package (Help menu) and send it to IC8TEM together with the WAV files "
+                                        "\"NBMODES-decoder-...wav\" saved in the same folder.").arg (d.inWindow),
+                                    QMessageBox::Ok, this};
+      box->setAttribute (Qt::WA_DeleteOnClose);
+      box->setModal (false);
+      box->show ();
+    }
+  else
+    showStatusMessage (tr ("Decoder closed by itself: restarted"));
+}
+
+void MainWindow::nbmDecoderExitRestart (int tries)
+{
+  if (m_closing) return;
+  // gia' ripartito o in partenza. Non basta running (): dopo un avvio scaduto (StartTimeout) il processo e' vivo ma
+  // non pronto, e va fermato e rilanciato da restart ()
+  if (m_decoderBackend->restartInProgress () || m_decoderBackend->available ()) return;
+  // requestDecoderRestart non riavvia mentre WSPR (wsprd) ha la decodifica: si riprova ogni 2 s, per al massimo 5 minuti
+  if (DecodeOwner::Wsprd == m_decodeOwner)
+    {
+      if (tries < 150) QTimer::singleShot (2000, this, [this, tries] {nbmDecoderExitRestart (tries + 1);});
+      else LOG_WARN ("DECODER: non riavviato, WSPR occupa la decodifica da 5 minuti");
+      return;
+    }
+  requestDecoderRestart ("decoder exited by itself (voce 496)");
+}
+
+// IC8TEM-Claude (18/12, voce 496, revisione): il decoder nuovo non riesce a partire dopo un'uscita da solo (es. memoria
+// che manca su un PC da 4 GB). Prima: messaggio sull'avvio e chiusura di NBMODES; ora altri tentativi dopo 5, 15 e 60 s,
+// poi il comportamento di prima. Vero se il guasto e' stato preso qui
+bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure)
+{
+  using Kind = DecoderBackend::Failure::Kind;
+  bool const startup = Kind::StartError == failure.kind || Kind::StartExit == failure.kind
+    || Kind::StartTimeout == failure.kind || Kind::HandshakeInvalid == failure.kind
+    || Kind::HandshakeRefused == failure.kind || Kind::HandshakeMalformed == failure.kind;
+  if (!startup || !m_nbmDecExitPending || m_closing || m_automated_test) return false;
+  auto const delay = nbm::decrestart::startRetryDelayMs (++m_nbmDecStartRetries);
+  if (delay <= 0)
+    {
+      LOG_WARN ("DECODER: dopo l'uscita da solo non riparte neanche al tentativo " << m_nbmDecStartRetries
+                << " (tipo " << int (failure.kind) << ", codice " << failure.code << "): messaggio come prima");
+      m_nbmDecExitPending = false;
+      return false;
+    }
+  LOG_WARN ("DECODER: il decoder nuovo non e' partito (tipo " << int (failure.kind) << ", codice " << failure.code
+            << ", " << failure.reason.toStdString () << "), nuovo tentativo fra " << delay / 1000 << " s");
+  showStatusMessage (tr ("Decoder closed by itself: restarted"));
+  QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
+  return true;
+}
+
+// WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.
+// Nella cartella restano gli ultimi 5 (nbm::decrestart::wavsToDelete)
+void MainWindow::nbmDecoderExitWav ()
+{
+  int const capacity = static_cast<int> (sizeof (dec_data.d2) / sizeof (dec_data.d2[0]));
+  int const samples = std::min (capacity, int (m_TRperiod * 12000.0));
+  if (samples <= 0) return;
+  auto data = std::make_shared<std::vector<short>> (samples);
+  {
+    QMutexLocker lock {&dec_data_mutex ()};
+    std::copy (dec_data.d2, dec_data.d2 + samples, data->begin ());
+  }
+  // stessa cartella dello zip per l'assistenza (voce 487); in --test-mode la cartella temporanea dell'istanza
+  auto dir = qEnvironmentVariable ("NBM_SUPPORT_BUNDLE_DIR");
+  if (dir.isEmpty ())
+    dir = QStandardPaths::isTestModeEnabled () ? m_config.temp_dir ().absolutePath () : nbm::support::defaultFolder ();
+  auto const name = QDir {dir}.filePath (QStringLiteral ("NBMODES-decoder-%1Z")
+                                         .arg (QDateTime::currentDateTimeUtc ().toString ("yyyyMMdd-HHmmss")));
+  QString const my_callsign = m_config.my_callsign ();
+  QString const my_grid = m_config.my_grid ();
+  QString const mode = m_mode;
+  qint32 const sub_mode = m_nSubMode;
+  QString const his_call = m_hisCall;
+  QString const his_grid = m_hisGrid;
+  Frequency const frequency = m_freqNominalPeriod;
+  QtConcurrent::run ([=] {
+      auto const error = Radio::WavFile::save (name, data->data (), samples, my_callsign, my_grid, mode, sub_mode,
+                                               frequency, his_call, his_grid, QString {});
+      if (error.isEmpty ())
+        LOG_INFO ("DECODER: WAV del periodo per l'assistenza: " << QDir::toNativeSeparators (name).toStdString () << ".wav");
+      else
+        LOG_WARN ("DECODER: WAV per l'assistenza non scritto (" << error.toStdString () << ")");
+      // sessione generale (18/12): nella cartella restano solo gli ultimi 5 WAV del decoder (solo i nostri, dal nome)
+      QDir const folder {QFileInfo {name}.absolutePath ()};
+      for (auto const& old : nbm::decrestart::wavsToDelete (folder.entryList ({QStringLiteral ("NBMODES-decoder-*.wav")}, QDir::Files)))
+        if (QFile::remove (folder.filePath (old)))
+          LOG_INFO ("DECODER: tolto il WAV piu' vecchio per l'assistenza " << old.toStdString ());
+    });
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 2. Log ADIF bloccato da un altro programma
+// IC8TEM-Claude (18/12, voce 496, IC8TEM: «File di riserva e riprova»): regole e file in logbook/NbmAdifReserve.hpp.
+// Qui: prima i QSO di riserva (nell'ordine), poi il QSO nuovo; se il log non si scrive, il QSO va in riserva, con un
+// avviso leggero nella barra di stato (rossa per 8 s) e una riga nel registro. Ogni minuto si riprova.
+// Risultato: 0 = nel log, 1 = nel file di riserva, 2 = non scritto da nessuna parte (messaggio di prima).
+int MainWindow::nbmAdifLog (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                            QByteArray const& adif)
+{
+  if (nbmAdifReserveFlush (QStringLiteral ("QSO nuovo")) && m_logBook.add (call, grid, band, mode, adif)) return 0;
+  auto const reserve = nbm::adifreserve::reservePath (m_logBook.path ());
+  QString error;
+  qint64 dropped = 0;
+  if (!nbm::adifreserve::append (reserve, {call, grid, band, mode, adif}, &error, &dropped))
+    {
+      LOG_WARN ("LOG QSO " << call.toStdString () << ": non scritto ne' nel log ne' nel file di riserva \""
+                << QDir::toNativeSeparators (reserve).toStdString () << "\" (" << error.toStdString () << ")");
+      return 2;
+    }
+  if (dropped > 0)
+    LOG_WARN ("LOG QSO: nel file di riserva c'era un pezzo di QSO senza fine (" << dropped
+              << " byte, scrittura interrotta), tolto");
+  LOG_WARN ("LOG QSO " << call.toStdString () << ": log ADIF \"" << QDir::toNativeSeparators (m_logBook.path ()).toStdString ()
+            << "\" non scrivibile (bloccato da un altro programma?), QSO nel file di riserva \""
+            << QDir::toNativeSeparators (reserve).toStdString () << "\": va nel log appena si libera");
+  showStatusWarning (tr ("Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free")
+                       .arg (call));
+  nbmAdifReserveTimer ();
+  return 1;
+}
+
+// QSO di riserva nel log. Vero se il file di riserva non c'e' (piu'): allora il log si puo' usare direttamente
+bool MainWindow::nbmAdifReserveFlush (QString const& why)
+{
+  auto const reserve = nbm::adifreserve::reservePath (m_logBook.path ());
+  if (!QFileInfo::exists (reserve)) return true;
+  auto const r = nbm::adifreserve::flush (reserve, m_logBook.path (), [this] (nbm::adifreserve::Entry const& e) {
+      return m_logBook.add (e.call, e.grid, e.band, e.mode, e.record);
+    });
+  if (r.dropped > 0)
+    LOG_WARN ("LOG QSO: nel file di riserva c'era un pezzo di QSO senza fine (" << r.dropped
+              << " byte, scrittura interrotta), non aggiunto al log");
+  if (r.added > 0 || r.skipped > 0)
+    {
+      LOG_INFO ("LOG QSO: file di riserva (" << why.toStdString () << "): " << r.added << " QSO aggiunti al log"
+                << (r.skipped ? ", " + std::to_string (r.skipped) + " erano gia' nel log" : std::string {})
+                << (r.left ? ", " + std::to_string (r.left) + " ancora in riserva" : std::string {}));
+      if (r.added > 0)
+        {
+          showStatusMessage (tr ("QSOs from the reserve file added to the log: %1").arg (r.added));
+          if (m_nbmLogWindow) QTimer::singleShot (4000, m_nbmLogWindow.data (), [w = m_nbmLogWindow] {if (w) w->refreshIfIdle ();});
+          // revisione: ora i QSO sono nell'indice dei lavorati, la scheda Segnalazioni DX li ricontrolla
+          if (m_nbmWide) m_nbmWide->reclassifyDx ();
+        }
+    }
+  if (!r.error.isEmpty ())
+    LOG_WARN ("LOG QSO: file di riserva: " << r.error.toStdString ());
+  if (r.done && m_nbmAdifReserveTimer) m_nbmAdifReserveTimer->stop ();
+  return r.done;
+}
+
+// controllo di ogni minuto, acceso solo finche' c'e' un file di riserva (niente lavoro a vuoto sui PC lenti)
+void MainWindow::nbmAdifReserveTimer ()
+{
+  if (!m_nbmAdifReserveTimer)
+    {
+      m_nbmAdifReserveTimer = new QTimer {this};
+      m_nbmAdifReserveTimer->setInterval (60000);
+      connect (m_nbmAdifReserveTimer, &QTimer::timeout, this, [this] {nbmAdifReserveFlush (QStringLiteral ("controllo di ogni minuto"));});
+    }
+  if (!m_nbmAdifReserveTimer->isActive ()) m_nbmAdifReserveTimer->start ();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 3. Finestra fuori dallo schermo all'avvio
+// IC8TEM-Claude (18/12, voce 496, IC8TEM: «La riporto sullo schermo»): regola in widgets/NbmScreenFit.hpp. Le finestre
+// rimettono la posizione salvata in tanti punti diversi (readSettings, Astro, display MS, Log, cascata, finestre della
+// disposizione in mainwindow_nbmlayout.cpp, ...): invece di toccarli uno per uno, un filtro sull'applicazione guarda
+// ogni finestra quando si mostra e, solo se serve, la riporta sullo schermo principale. Il filtro guarda solo il tipo
+// dell'evento (costo trascurabile anche sui PC vecchi); il conto vero si fa solo quando una finestra si apre.
+namespace
+{
+  class ScreenFitFilter final
+    : public QObject
+  {
+  public:
+    using QObject::QObject;
+
+    bool eventFilter (QObject * o, QEvent * e) override
+    {
+      if (e->type () == QEvent::Show && o->isWidgetType ())
+        {
+          auto * w = static_cast<QWidget *> (o);
+          // revisione: solo la prima volta che ogni finestra si mostra (la posizione salvata); dopo e' l'operatore
+          // che la mette dove vuole, anche a meta' fuori, e il ripristino da icona non la deve spostare
+          if (w->isWindow () && !w->property ("nbm496Fit").toBool ())
+            {
+              w->setProperty ("nbm496Fit", true);
+              // dopo il giro degli eventi: la cornice (barra del titolo) e' nota solo con la finestra gia' creata
+              QPointer<QWidget> guard {w};
+              QTimer::singleShot (0, this, [guard] {if (guard) fitWindow (guard.data ());});
+            }
+        }
+      return false;
+    }
+
+    static void fitWindow (QWidget * w)
+    {
+      if (!w->isVisible () || w->testAttribute (Qt::WA_DontShowOnScreen)) return;
+      auto const type = w->windowType ();
+      if (type != Qt::Window && type != Qt::Dialog && type != Qt::Tool) return;   // niente menu, fumetti, schermata d'avvio
+      if (w->windowState () & (Qt::WindowMaximized | Qt::WindowFullScreen | Qt::WindowMinimized)) return;
+      auto * primary = QGuiApplication::primaryScreen ();
+      if (!primary) return;
+      QVector<QRect> screens;
+      for (auto * s : QGuiApplication::screens ()) screens << s->availableGeometry ();
+      auto const frame = w->frameGeometry ();
+      auto const f = nbm::screenfit::fit (frame, screens, primary->availableGeometry ());
+      if (!f.change) return;
+      if (f.resized)
+        {
+          // resize vuole la parte interna: la cornice e' piu' grande della barra del titolo e dei bordi
+          auto const margins = frame.size () - w->geometry ().size ();
+          w->resize (f.frame.size () - margins);
+        }
+      w->move (f.frame.topLeft ());   // per una finestra di primo livello move () sposta la cornice
+      auto const rect = [] (QRect const& r) {
+          return QStringLiteral ("%1x%2 in %3,%4").arg (r.width ()).arg (r.height ()).arg (r.left ()).arg (r.top ()).toStdString ();
+        };
+      LOG_INFO ("Finestra \"" << (w->objectName ().isEmpty () ? std::string {w->metaObject ()->className ()}
+                                                                 : w->objectName ().toStdString ())
+                << "\" fuori dallo schermo (" << rect (frame) << "): riportata sullo schermo principale ("
+                << rect (f.frame) << (f.resized ? ", rimpicciolita" : "") << ")");
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// 4. Decoder che manca all'avvio
+// IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): regole in widgets/NbmDecoderMissing.hpp. Se il
+// decoder non parte perche' il suo eseguibile o una DLL mancano (antivirus che li mette in quarantena) un popup dice
+// quale file e cosa fare, con una riga nel registro. Il programma resta aperto senza decodifica: niente riavvio
+// automatico (pezzo 1) ne' riprove, si riprova solo col pulsante «Riprova» dopo aver rimesso il file.
+// Vero se il guasto era questo (gestito qui)
+namespace
+{
+#ifdef Q_OS_WIN
+  constexpr bool nbmWindows = true;
+#else
+  constexpr bool nbmWindows = false;
+#endif
+}
+
+bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
+{
+  using Kind = DecoderBackend::Failure::Kind;
+  if (m_closing || !m_valid || m_automated_test) return false;
+  auto const exe = nbm::decmissing::exeFile (failure.program, nbmWindows);
+  bool const exists = !exe.isEmpty () && QFileInfo::exists (exe);
+  auto const cause = nbm::decmissing::cause (Kind::StartError == failure.kind, Kind::StartExit == failure.kind,
+                                             failure.code, exists);
+  if (nbm::decmissing::Cause::None == cause) return false;
+  m_nbmDecExitPending = false;   // niente riprove automatiche del pezzo 1: il file non torna da solo
+  m_nbmDecStartRetries = 0;
+  auto const program = QDir::toNativeSeparators (exe);
+  QString file;
+  QString why;
+  switch (cause)
+    {
+    case nbm::decmissing::Cause::Exe:
+      file = program;
+      why = QStringLiteral ("manca l'eseguibile");
+      break;
+    case nbm::decmissing::Cause::Blocked:
+      file = program;
+      why = QStringLiteral ("Windows non lo avvia (") + failure.reason + QStringLiteral (")");
+      break;
+    case nbm::decmissing::Cause::Dll:
+      {
+        QDir const dir {QFileInfo {exe}.absolutePath ()};
+        auto const missing = nbm::decmissing::missingDlls ([&dir] (QString const& n) {return dir.exists (n);});
+        auto const code = QStringLiteral ("0x") + QString::number (quint32 (failure.code), 16).toUpper ().rightJustified (8, QLatin1Char {'0'});
+        if (missing.isEmpty ())
+          file = tr ("a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 "
+                     "(Universal C Runtime) may be missing.").arg (program, code);
+        else
+          for (auto const& n : missing) file += (file.isEmpty () ? QString {} : QStringLiteral ("\n")) + QDir::toNativeSeparators (dir.filePath (n));
+        why = QStringLiteral ("manca una DLL, codice ") + code
+          + (missing.isEmpty () ? QString {} : QStringLiteral (": ") + missing.join (QStringLiteral (", ")));
+      }
+      break;
+    case nbm::decmissing::Cause::None:
+      return false;
+    }
+  LOG_WARN ("DECODER: non parte, " << why.toStdString () << " (" << program.toStdString ()
+            << "). Antivirus? Popup all'operatore, decodifica ferma finche' il file non torna");
+  m_nbmMissingFile = file;   // da subito: niente «Decoder is starting» nella barra
+  // scritta, riquadro e popup fuori dal segnale del processo (a volte arriva dentro QProcess::start, nel costruttore,
+  // prima che la vista NBMODES e il suo riquadro degli errori esistano)
+  QTimer::singleShot (0, this, [this, file] {
+      if (m_nbmMissingFile != file) return;   // decoder gia' tornato
+      nbmDecoderMissingBar (file);
+      nbmDecoderMissingPopup (file, true);
+    });
+  return true;
+}
+
+// popup del file mancante. retry: pulsante «Riprova» che rilancia il decoder (solo per il decoder principale); senza,
+// NBMODES poi si chiude come prima (wsprd: la decodifica WSPR resterebbe a meta')
+bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
+{
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  QMessageBox box {QMessageBox::Warning, tr ("Decoder file missing"),
+                   tr ("NBMODES cannot start the decoder because this file is missing or blocked:\n\n%1\n\n"
+                       "Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine "
+                       "(or protection history), restore the file and allow it, for example by adding the NBMODES folder "
+                       "to the exclusions. Otherwise reinstall NBMODES.\n\n"
+                       "Until the file is back, decoding does not start.").arg (file)
+                   + (retry ? QString {} : QStringLiteral ("\n\n") + tr ("NBMODES will now close.")),
+                   QMessageBox::NoButton, this};
+  QPushButton * again = retry ? box.addButton (tr ("Retry"), QMessageBox::AcceptRole) : nullptr;
+  box.addButton (QMessageBox::Close);
+  box.exec ();
+  if (again && box.clickedButton () == again)
+    {
+      LOG_INFO ("DECODER: nuovo tentativo chiesto dall'operatore dopo il file mancante");
+      QTimer::singleShot (0, this, [this] {
+          if (!m_closing && !m_decoderBackend->restartInProgress () && !m_decoderBackend->available ())
+            nbmDecoderExitRestart (0);   // gli stessi controlli, e aspetta se wsprd ha la decodifica
+        });
+      return true;
+    }
+  return false;
+}
+
+// processi lanciati a ogni decodifica (wsprd in WSPR): se l'eseguibile manca, al posto del messaggio di sistema lo stesso
+// popup che spiega cosa fare, poi il comportamento di prima (chiusura). Vero se il file manca
+bool MainWindow::nbmProcessFileMissing (QString const& program)
+{
+  auto const exe = nbm::decmissing::exeFile (program, nbmWindows);
+  if (m_automated_test || exe.isEmpty () || QFileInfo::exists (exe)) return false;
+  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (exe).toStdString () << " (antivirus?)");
+  if (!nbm::decmissing::firstTime (m_nbmMissingShown, exe)) return true;
+  nbmDecoderMissingPopup (QDir::toNativeSeparators (exe), false);
+  return true;
+}
+
+// IC8TEM-Claude (18/12, voce 496 pezzo 4, sessione generale: «correggi nella 496 il messaggio sbagliato»): con il
+// decoder fermo perche' manca un file la barra di stato ripeteva a ogni periodo «Decoder is starting; decode request
+// skipped.». Ora una scritta fissa in rosso nella barra, una volta sola, che rimanda al popup (un clic lo riapre),
+// e la stessa cosa nel riquadro rosso degli errori della finestra principale (nbmShowError: nella vista NBMODES la
+// barra di stato e' nascosta). File vuoto: decoder di nuovo pronto, scritta e riquadro spariscono
+void MainWindow::nbmDecoderMissingBar (QString const& file)
+{
+  bool const was = m_nbmMissingLabel && m_nbmMissingLabel->isVisible ();
+  m_nbmMissingFile = file;
+  if (file.isEmpty ())
+    {
+      if (m_nbmMissingLabel) m_nbmMissingLabel->hide ();
+      // il riquadro degli errori (widgets/mainwindow_nbmlayout.cpp, nbmErrorBanner) si chiude solo se dice ancora questo
+      auto * const banner = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"));
+      if (banner && banner->isVisible ()
+          && banner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("Decoder file missing").toHtmlEscaped ())))
+        banner->hide ();
+      return;
+    }
+  if (!was)
+    nbmShowError (tr ("Decoder file missing"),
+                  tr ("Decoding is stopped until the file is back. The message window explains which file is missing "
+                      "and what to do."));
+  if (!m_nbmMissingLabel)
+    {
+      m_nbmMissingLabel = new QLabel {this};
+      m_nbmMissingLabel->setObjectName (QStringLiteral ("nbmDecoderMissingLabel"));
+      m_nbmMissingLabel->setStyleSheet (QStringLiteral ("QLabel{background-color: #ff6666; color: #000000; padding: 0 6px;}"));
+      m_nbmMissingLabel->setTextFormat (Qt::RichText);
+      m_nbmMissingLabel->setText (QStringLiteral ("<a href=\"#\" style=\"color:#000000;\">")
+                                  + tr ("Decoder missing: decoding stopped. Click here for what to do").toHtmlEscaped ()
+                                  + QStringLiteral ("</a>"));
+      m_nbmMissingLabel->setToolTip (tr ("A decoder file is missing or blocked, often by the antivirus. "
+                                         "Click to see which file and how to restore it."));
+      connect (m_nbmMissingLabel, &QLabel::linkActivated, this, [this] {
+          if (!m_nbmMissingFile.isEmpty ()) nbmDecoderMissingPopup (m_nbmMissingFile, true);
+        });
+      statusBar ()->addPermanentWidget (m_nbmMissingLabel);
+    }
+  m_nbmMissingLabel->show ();
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// all'avvio (fine del costruttore)
+void MainWindow::nbmV496Setup ()
+{
+  // voce 496 (revisione): decoder di nuovo pronto, finite le riprove dopo un'uscita da solo
+  connect (m_decoderBackend.get (), &DecoderBackend::becameReady, this, [this] {
+      if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo");
+      m_nbmDecExitPending = false;
+      m_nbmDecStartRetries = 0;
+      if (!m_nbmMissingFile.isEmpty ())
+        {
+          LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");
+          nbmDecoderMissingBar ({});
+        }
+    });
+  // QSO rimasti in riserva dalla sessione prima (log bloccato fino alla chiusura, o crash): si aggiungono al log 15 s
+  // dopo l'avvio, fuori dal momento piu' carico, e poi ogni minuto finche' il file c'e'
+  if (QFileInfo::exists (nbm::adifreserve::reservePath (m_logBook.path ())))
+    {
+      LOG_INFO ("LOG QSO: all'avvio c'e' il file di riserva \""
+                << QDir::toNativeSeparators (nbm::adifreserve::reservePath (m_logBook.path ())).toStdString ()
+                << "\": i suoi QSO vanno nel log appena si puo'");
+      QTimer::singleShot (15000, this, [this] {
+          if (!nbmAdifReserveFlush (QStringLiteral ("avvio"))) nbmAdifReserveTimer ();
+        });
+    }
+  // finestre fuori dallo schermo: filtro per tutta la sessione (vale anche per le finestre aperte dopo)
+  qApp->installEventFilter (new ScreenFitFilter {this});
+}

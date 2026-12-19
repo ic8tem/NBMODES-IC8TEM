@@ -178,10 +178,7 @@ void MainWindow::setupFST4()
     ui->cbHoldTxFreq->setChecked (HoldTxFreqStatus);
   });
   m_mode="FST4";
-  if(m_specOp==SpecOp::HOUND) {
-  m_config.setSpecial_None();
-  m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionFST4->setChecked(true);
   m_bFast9=false;
   m_bFastMode=false;
@@ -234,10 +231,7 @@ void MainWindow::setupFST4W()
 {
   noteTxModeChange (QStringLiteral ("FST4W"));
   m_mode="FST4W";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionFST4W->setChecked(true);
   m_bFast9=false;
   m_bFastMode=false;
@@ -273,10 +267,7 @@ void MainWindow::setupFT4()
     ui->cbHoldTxFreq->setChecked (HoldTxFreqStatus);
   });
   m_mode="FT4";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   m_TRperiod=7.5;
   bool bVHF=m_config.enable_VHF_features();
   m_bFast9=false;
@@ -442,6 +433,7 @@ void MainWindow::setupFT8()
       m_wideGraph->setSuperHound(false);
       ui->RxFreqSpinBox->setValue(m_settings->value("RxFreq_old",1500).toInt());
     }
+    ui->cbRxAll->setText(tr("Rx All Freqs"));   // voce 402: passando da Fox restava «Show Already Worked»
     ui->labDXped->setText(specOpLabel());
     ui->txrb1->setChecked(true);
     setTxButtonsEnabled(false);
@@ -489,10 +481,7 @@ void MainWindow::setupJT4()
     ui->RxFreqSpinBox->setValue(m_settings->value("RxFreq_old",1500).toInt());
   });
   m_mode="JT4";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   bool bVHF=m_config.enable_VHF_features();
   WSPR_config(false);
   switch_mode (Modes::JT4);
@@ -551,10 +540,7 @@ void MainWindow::setupJT9()
 {
   noteTxModeChange (QStringLiteral ("JT9"));
   m_mode="JT9";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   bool bVHF=m_config.enable_VHF_features();
   // restore last used parameters
   if(bVHF && m_mode!="JT65" && !blocked) {
@@ -644,10 +630,7 @@ void MainWindow::setupJT65()
   setupJT9();
   m_mode="JT65";
   m_jt65ClearAveragesPending = true;
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   bool bVHF=m_config.enable_VHF_features();
   WSPR_config(false);
   switch_mode (Modes::JT65);
@@ -735,10 +718,7 @@ void MainWindow::setupQ65()
     ui->RxFreqSpinBox->setValue(m_settings->value("RxFreq_old",1500).toInt());
   });
   m_mode="Q65";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionQ65->setChecked(true);
   switch_mode(Modes::Q65);
   ui->cbAutoSeq->setChecked(true);
@@ -827,6 +807,7 @@ void MainWindow::setupJTTY()
   noteTxModeChange (QStringLiteral ("JTTY"));
   on_stopButton_clicked();
   m_mode = "JTTY";
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionJTTY->setChecked(true);
   switch_mode (Modes::JTTY);
   WSPR_config(false);
@@ -879,7 +860,9 @@ void MainWindow::setupJTTY()
 
 bool MainWindow::setupMSK144()
 {
-  if(SpecOp::EU_VHF < m_specOp) {
+  // IC8TEM-Claude (17/12, voce 460, revisione di R3-2): Fox e Hound non rifiutano piu' l'MSK144, si spengono
+  // (nbmDxpedLeave piu' sotto) come negli altri modi; Field Day, RTTY, WW Digi, ARRL Digi e Q65 pile-up lo rifiutano ancora
+  if(SpecOp::EU_VHF < m_specOp && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp) {
 // We are rejecting the requested mode change, so re-check the old mode
     if("FT8"==m_mode) ui->actionFT8->setChecked(true);
     if("JT4"==m_mode) ui->actionJT4->setChecked(true);
@@ -901,10 +884,7 @@ bool MainWindow::setupMSK144()
   m_TRperiod=ui->sbTR->value();
   noteTxModeChange (QStringLiteral ("MSK144"));
   m_mode="MSK144";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionMSK144->setChecked(true);
   switch_mode (Modes::MSK144);
   initializeFFT(6, 7 * 512);
@@ -979,10 +959,7 @@ void MainWindow::setupWSPR()
 {
   noteTxModeChange (QStringLiteral ("WSPR"));
   m_mode="WSPR";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   WSPR_config(true);
   switch_mode (Modes::WSPR);
   m_TRperiod=120.0;
@@ -1013,6 +990,7 @@ void MainWindow::setupEcho()
 {
   noteTxModeChange (QStringLiteral ("Echo"));
   int nd=int(m_ndepth&3);
+  nbmDxpedLeave (QStringLiteral ("Echo"));   // voce 460: prima di setupJT4, cosi' la barra dice Echo
   setupJT4();
   // Don't allow decoding depth to be changed just because Echo mode was entered:
   if(nd==1) ui->actionQuickDecode->setChecked (true);
@@ -1020,10 +998,6 @@ void MainWindow::setupEcho()
   if(nd==3) ui->actionDeepestDecode->setChecked (true);
 
   m_mode="Echo";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
   ui->actionEcho->setChecked(true);
   m_TRperiod=3.0;
   if (!m_tci_audio) {
@@ -1060,10 +1034,7 @@ void MainWindow::setupFreqCal()
   noteTxModeChange (QStringLiteral ("FreqCal"));
   setupJT9();
   m_mode="FreqCal";
-  if(m_specOp==SpecOp::HOUND) {
-    m_config.setSpecial_None();
-    m_specOp=m_config.special_op_id();
-  }
+  nbmDxpedLeave ();   // voce 460: Fox, Hound, SuperFox e SuperHound sono solo FT8
   ui->actionFreqCal->setChecked(true);
   switch_mode(Modes::FreqCal);
   m_wideGraph->setMode(m_mode);

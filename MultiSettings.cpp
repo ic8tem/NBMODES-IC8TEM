@@ -28,6 +28,7 @@
 #include <QMetaObject>
 
 #include "SettingsGroup.hpp"
+#include "widgets/NbmAppSettings.hpp"
 #include "PerformanceTrace.hpp"
 #include "qt_helpers.hpp"
 #include "widgets/MessageBox.hpp"
@@ -152,6 +153,7 @@ class MultiSettings::impl final
   Q_OBJECT
 
 public:
+  bool restarting () const {return !exit_flag_;}   // voce 413
   explicit impl (MultiSettings const * parent, QString const& config_name,
                  QString const& settings_file);
   bool reposition ();
@@ -285,6 +287,11 @@ bool MultiSettings::exit ()
   return m_->exit ();
 }
 
+bool MultiSettings::restarting () const
+{
+  return m_->restarting ();
+}
+
 MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_name,
                            QString const& settings_file)
   : settings_ {settings_file.isEmpty () ? settings_path () : settings_file, QSettings::IniFormat}
@@ -300,6 +307,8 @@ MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_n
       throw std::runtime_error {QString {"Cannot access \"%1\" for writing"}
         .arg (settings_.fileName ()).toStdString ()};
     }
+  // voce 461 (secondo giro): lo stesso .ini per il display MS e la banda larga (widgets/NbmAppSettings.hpp)
+  nbm::appSettingsFile () = settings_.fileName ();
 
   // deal with transient, now defunct, settings key
   if (settings_.contains (multi_settings_current_group_key))
@@ -482,6 +491,7 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
   auto sub_menu = parent_menu->addMenu (menu_title);
   if (action_group) action_group->addAction (sub_menu->menuAction ());
   sub_menu->menuAction ()->setCheckable (true);
+  sub_menu->setObjectName (QStringLiteral ("nbmMenuConfigEntry"));   // voce 412
 
   // populate sub-menu actions before showing
   connect (sub_menu, &QMenu::aboutToShow, [this, parent_menu, sub_menu] () {
@@ -498,6 +508,7 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
         {
           auto select_action = new QAction {tr ("&Switch To"), this};
           sub_menu->addAction (select_action);
+      select_action->setObjectName (QStringLiteral ("nbmActConfigSelect"));
           connect (select_action, &QAction::triggered, [this, sub_menu] (bool) {
               select_configuration (sub_menu->title ());
             });
@@ -506,6 +517,7 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
 
       auto clone_action = new QAction {tr ("&Clone"), this};
       sub_menu->addAction (clone_action);
+      clone_action->setObjectName (QStringLiteral ("nbmActConfigClone"));
       connect (clone_action, &QAction::triggered, [this, parent_menu, sub_menu] (bool) {
           clone_configuration (parent_menu, sub_menu);
         });
@@ -517,6 +529,7 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
         {
           auto clone_into_action = new QAction {tr ("Clone &Into ..."), this};
           sub_menu->addAction (clone_into_action);
+      clone_into_action->setObjectName (QStringLiteral ("nbmActConfigCloneInto"));
           connect (clone_into_action, &QAction::triggered, [this, sub_menu] (bool) {
               clone_into_configuration (sub_menu);
             });
@@ -524,12 +537,14 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
       if (current_group.size ()) settings_.beginGroup (current_group);
       auto reset_action = new QAction {tr ("R&eset"), this};
       sub_menu->addAction (reset_action);
+      reset_action->setObjectName (QStringLiteral ("nbmActConfigReset"));
       connect (reset_action, &QAction::triggered, [this, sub_menu] (bool) {
           reset_configuration (sub_menu);
         });
 
       auto rename_action = new QAction {tr ("&Rename ..."), this};
       sub_menu->addAction (rename_action);
+      rename_action->setObjectName (QStringLiteral ("nbmActConfigRename"));
       connect (rename_action, &QAction::triggered, [this, sub_menu] (bool) {
           rename_configuration (sub_menu);
         });
@@ -538,6 +553,7 @@ QMenu * MultiSettings::impl::create_sub_menu (QMenu * parent_menu,
         {
           auto delete_action = new QAction {tr ("&Delete"), this};
           sub_menu->addAction (delete_action);
+      delete_action->setObjectName (QStringLiteral ("nbmActConfigDelete"));
           connect (delete_action, &QAction::triggered, [this, sub_menu] (bool) {
               delete_configuration (sub_menu);
             });

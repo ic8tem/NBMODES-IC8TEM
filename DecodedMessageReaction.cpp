@@ -3,6 +3,7 @@
 #include "Decoder/decodedtext.h"
 #include "Decoder/DecoderAnnotations.hpp"
 #include "WaitFeaturePolicy.hpp"
+#include "widgets/NbmTxOnDxFreq.hpp"
 #include "qt_helpers.hpp"
 
 #include <QRegularExpression>
@@ -915,11 +916,20 @@ namespace DecodedMessageReaction
         && !messageWords.at(2).startsWith("CQ") && !messageWords.at(2).startsWith("QRZ")
         && !sameStation(messageWords.at(2), snapshot.baseCall)
         && sameStation(messageWords.at(3), snapshot.dxCall)) {
-      appendEffect(plan, QsoReactionEffect::Kind::ClickStopTx);
-      appendEffect(plan, QsoReactionEffect::Kind::LogStopped);
-      plan.disposition = ReactionDisposition::Reacted;
-      plan.reason = "reply from QSO partner appears directed to another caller";
-      return plan;
+      // IC8TEM-Claude (17/12, voce 482, IK0NHT Pierluigi via IC8TEM: «nbmodes si rifiuta di chiamare sulla stessa
+      // frequenza della stazione che si chiama ... Si potrebbe rimuovere?»): questa e' la regola di WSJT-X «auto stop
+      // to avoid accidental QRM». Con la scelta accesa (di serie) in FT8/FT4, fuori da Fox/Hound e contest, non
+      // scatta: la chiamata prosegue come da un'altra frequenza. Decisione in nbm::txondx (widgets/NbmTxOnDxFreq.hpp).
+      if (nbm::txondx::keepCallingOnDxFrequency(snapshot.allowTxOnDxFrequency, snapshot.mode,
+                                                snapshot.specOp != SpecialOperatingActivity::NONE, stopTolerance)) {
+        plan.txOnDxFrequencyKept = true;
+      } else {
+        appendEffect(plan, QsoReactionEffect::Kind::ClickStopTx);
+        appendEffect(plan, QsoReactionEffect::Kind::LogStopped);
+        plan.disposition = ReactionDisposition::Reacted;
+        plan.reason = "reply from QSO partner appears directed to another caller";
+        return plan;
+      }
     }
 
     if (hasUnresolvedQsoCall(message, messageWords)

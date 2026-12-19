@@ -113,9 +113,30 @@ namespace nbm
     // 12/12 (IZ8DSX, IC-9700: «MSK144 144360 va a 277»): «Tx CQ nnn» manda il CQ su MHz + nnn kHz. Vale solo se
     // l'operatore vede sia la casella sia la frequenza nnn: nella vista JTDX la casella era prestata da sola, senza
     // scritta, e la TX andava su 144,277 senza che la frequenza si vedesse da nessuna parte.
-    inline bool callingFrequencyActive (bool boxEnabled, bool boxShown, bool boxChecked, bool frequencyShown)
+    // IC8TEM-Claude (16/12, voce 416, IK5AEQ): nei modi MS di MSHV (FSK441, JTMS, ISCAT, JT6M, MSKMS, con la radio in
+    // MSK144) il CQ e' la macro Tx6 senza kHz («CQ IK5AEQ»): con la casella spuntata la TX andava sulla frequenza nnn
+    // senza annunciarla e le risposte arrivavano dove non si ascolta. Li' il CQ con la QRG e' la macro Tx7 di MSHV e il
+    // proprio CQ non sposta la radio (REQUISITI, FSK441 proposta 7)
+    inline bool callingFrequencyActive (bool boxEnabled, bool boxShown, bool boxChecked, bool frequencyShown,
+                                        bool mshvMacroMode = false)
     {
-      return boxEnabled && boxShown && boxChecked && frequencyShown;
+      return boxEnabled && boxShown && boxChecked && frequencyShown && !mshvMacroMode;
+    }
+
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R3-6 e richiesta della sessione generale): quando la casella «Tx CQ»
+    // e la frequenza nnn sono attive. La casella vale solo se il modo la mostra, il nominativo e' semplice o composto
+    // della lista corta, e non siamo in un modo MS di MSHV; la frequenza solo con la casella attiva e spuntata (come la
+    // da' on_cbCQTx_toggled). Va ricalcolata a ogni cambio di modo E alla chiusura delle Impostazioni: prima un
+    // nominativo diventato composto lasciava la casella attiva fino al cambio di modo successivo.
+    struct CqTxEnabled
+    {
+      bool box;
+      bool frequency;
+    };
+    inline CqTxEnabled cqTxEnabled (bool shownByMode, bool callOk, bool mshvMode, bool boxChecked)
+    {
+      bool const box = shownByMode && callOk && !mshvMode;
+      return {box, box && boxChecked};
     }
   }
 }

@@ -19,6 +19,7 @@
 
 #include <QtWebSockets/QWebSocket>
 #include <QTimer>
+#include <QElapsedTimer>
 #include <QEventLoop>
 #include <QVector>
 #include <mutex>
@@ -153,6 +154,7 @@ protected:
   void do_tx_frequency (Frequency, MODE, bool no_ignore) override;
   void do_mode (MODE) override;
   void do_ptt (bool on) override;
+  QString trx_command (bool on) const;   // voce 508: «trx:rx,true|false[,tci];»
 
   void do_poll () override;
   void do_audio (bool on) override;
@@ -266,6 +268,12 @@ private:
   QTimer * linkTimer_ {nullptr};
   bool ready_seen_ {false};
   bool link_polling_ {false};   // tci_link_poll gia' in corso (link_tick o do_poll): niente secondo ripristino
+  // IC8TEM-Claude (17/12, voce 485, IW2DNI con ExpertSDR3): collegamento aperto ma server fermo (NbmTciLink.hpp)
+  bool liveness_check ();         // true: collegamento appeso, appena chiuso
+  bool stale_close_ {false};      // voce 485: la prossima chiusura l'ha fatta liveness_check (server fermo)
+  int wait_depth_ {0};            // attese annidate in corso (mysleepN, attesa del PTT): niente controllo dentro
+  nbm::TciLiveness liveness_;
+  QElapsedTimer liveClock_;
   bool drive_known_ {false};        // voce 120: drive letto dall SDR
   bool frequency_refused_ {false};   // voce 120: l SDR ha rifiutato l ultima frequenza RX (niente TX)
   bool ESDR3;
@@ -323,6 +331,12 @@ private:
   bool busy_split_;
   bool busy_drive_;
   bool busy_PTT_; 
+  // IC8TEM-Claude (18/12, voce 508, TX bloccato di IW2DNI su SunSDR): PTT-off chiesto durante un PTT-on in attesa
+  // di conferma, ora del nostro ultimo PTT-on («true» tardivo della radio), OFF rimandati, avviso MOX gia' scritto
+  bool pending_ptt_off_ {false};
+  QElapsedTimer ptt_on_sent_;
+  int ptt_off_resends_ {0};
+  bool mox_warned_ {false};
   bool busy_rx2_;  
   QHash<QString,Tci_Cmd> mapCmd_;
   // Receive audio buffering

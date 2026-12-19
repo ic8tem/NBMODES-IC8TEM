@@ -7,6 +7,7 @@
 // I,Q sulla 0x84 a 1,92 MS/s centrato sulla frequenza della banda Main (1A 0B 01 acceso, 00 spento).
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QCoreApplication>
 #include <QLibrary>
 #include <QStringList>
 #include <atomic>
@@ -30,6 +31,21 @@ namespace nbm
       char Description[32];
       FtHandle ftHandle;
     };
+    // IC8TEM-Claude (17/12, voce 461): le funzioni del D3XX su Windows sono WINAPI (__stdcall), come nel D2XX: verificato
+    // sulla FTD3XX.dll a 32 bit (ret 4/8/0xc/0x18, cioe' la funzione toglie i suoi argomenti). Con i puntatori cdecl
+    // la build a 32 bit sbilanciava lo stack a ogni chiamata; a 64 bit la convenzione e' una sola e non cambia nulla.
+#if defined (_WIN32)
+#define NBM_D3XX_CALL __stdcall
+#else
+#define NBM_D3XX_CALL
+#endif
+    using CreateList_t = uint32_t (NBM_D3XX_CALL *) (uint32_t *);
+    using GetList_t = uint32_t (NBM_D3XX_CALL *) (FtNode *, uint32_t *);
+    using Create_t = uint32_t (NBM_D3XX_CALL *) (void *, uint32_t, FtHandle *);
+    using Close_t = uint32_t (NBM_D3XX_CALL *) (FtHandle);
+    using SetPipeTimeout_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char, uint32_t);
+    using AbortPipe_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char);
+    using Pipe_t = uint32_t (NBM_D3XX_CALL *) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t);
     unsigned char constexpr CmdOut = 0x02, CmdIn = 0x82, IqIn = 0x84;
     uint32_t constexpr OpenByIndex = 0x10;
 
@@ -45,10 +61,13 @@ namespace nbm
 
       bool open (QVariantMap const& config, QString * error) override
       {
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {if (error) *error = e; closeHandle (); lib_.unload (); return false;};
-        if (!load ()) return fail ("driver FTDI D3XX non trovato (FTD3XX.dll / libftd3xx): installare il pacchetto USB I/Q di Icom");
+        if (!load ()) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package"));
         uint32_t n = 0;
-        if (createList_ (&n) != 0 || !n) return fail ("nessun dispositivo D3XX: IC-7610 collegato alla porta [USB 2] con cavo USB 3?");
+        if (createList_ (&n) != 0 || !n) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?"));
         std::vector<FtNode> nodes (n);
         getList_ (nodes.data (), &n);
         long index = -1;
@@ -56,9 +75,9 @@ namespace nbm
           if (QString::fromLatin1 (nodes[i].Description).contains ("IC-7610") || QString::fromLatin1 (nodes[i].Description).contains ("IC-R8600"))
             {index = long (i); break;}
         if (index < 0) index = 0;
-        if (create_ (reinterpret_cast<void *> (index), OpenByIndex, &h_) != 0 || !h_) return fail ("apertura della porta [USB 2] non riuscita");
+        if (create_ (reinterpret_cast<void *> (index), OpenByIndex, &h_) != 0 || !h_) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the [USB 2] port could not be opened"));
         if (setPipeTimeout_) {setPipeTimeout_ (h_, CmdIn, 200); setPipeTimeout_ (h_, IqIn, 1000);}
-        if (!command ({0x1a, 0x0b, 0x01})) return fail ("la radio non ha accettato l'accensione dell'I/Q (1A 0B 01)");
+        if (!command ({0x1a, 0x0b, 0x01})) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "the radio did not accept switching the I/Q on (1A 0B 01)"));
         center_ = config.value ("centerHz").toDouble ();
         LOG_INFO ("IC-7610 diretto: " << nodes[size_t (index)].Description << " n. " << nodes[size_t (index)].SerialNumber << ", I/Q acceso");
         run_ = true;
@@ -95,15 +114,15 @@ namespace nbm
           }
         if (!lib_.isLoaded ()) return false;
         auto r = [&] (char const * s) {return lib_.resolve (s);};
-        createList_ = reinterpret_cast<uint32_t (*) (uint32_t *)> (r ("FT_CreateDeviceInfoList"));
-        getList_ = reinterpret_cast<uint32_t (*) (FtNode *, uint32_t *)> (r ("FT_GetDeviceInfoList"));
-        create_ = reinterpret_cast<uint32_t (*) (void *, uint32_t, FtHandle *)> (r ("FT_Create"));
-        close_ = reinterpret_cast<uint32_t (*) (FtHandle)> (r ("FT_Close"));
-        setPipeTimeout_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, uint32_t)> (r ("FT_SetPipeTimeout"));
-        abortPipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char)> (r ("FT_AbortPipe"));
+        createList_ = reinterpret_cast<CreateList_t> (r ("FT_CreateDeviceInfoList"));
+        getList_ = reinterpret_cast<GetList_t> (r ("FT_GetDeviceInfoList"));
+        create_ = reinterpret_cast<Create_t> (r ("FT_Create"));
+        close_ = reinterpret_cast<Close_t> (r ("FT_Close"));
+        setPipeTimeout_ = reinterpret_cast<SetPipeTimeout_t> (r ("FT_SetPipeTimeout"));
+        abortPipe_ = reinterpret_cast<AbortPipe_t> (r ("FT_AbortPipe"));
         // Windows: ultimo argomento LPOVERLAPPED (nullptr); Linux/macOS: timeout in ms
-        writePipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t)> (r ("FT_WritePipe"));
-        readPipe_ = reinterpret_cast<uint32_t (*) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t)> (r ("FT_ReadPipe"));
+        writePipe_ = reinterpret_cast<Pipe_t> (r ("FT_WritePipe"));
+        readPipe_ = reinterpret_cast<Pipe_t> (r ("FT_ReadPipe"));
         return createList_ && getList_ && create_ && close_ && writePipe_ && readPipe_;
       }
 
@@ -164,14 +183,14 @@ namespace nbm
       }
 
       QLibrary lib_;
-      uint32_t (*createList_) (uint32_t *) {};
-      uint32_t (*getList_) (FtNode *, uint32_t *) {};
-      uint32_t (*create_) (void *, uint32_t, FtHandle *) {};
-      uint32_t (*close_) (FtHandle) {};
-      uint32_t (*setPipeTimeout_) (FtHandle, unsigned char, uint32_t) {};
-      uint32_t (*abortPipe_) (FtHandle, unsigned char) {};
-      uint32_t (*writePipe_) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t) {};
-      uint32_t (*readPipe_) (FtHandle, unsigned char, unsigned char *, uint32_t, uint32_t *, uintptr_t) {};
+      CreateList_t createList_ {};
+      GetList_t getList_ {};
+      Create_t create_ {};
+      Close_t close_ {};
+      SetPipeTimeout_t setPipeTimeout_ {};
+      AbortPipe_t abortPipe_ {};
+      Pipe_t writePipe_ {};
+      Pipe_t readPipe_ {};
       FtHandle h_ {nullptr};
       double center_ {0};
       std::atomic<bool> run_ {false};

@@ -1,0 +1,112 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Voce 428: finestra «Stazione» (rotori, amplificatore, wattmetro, antenne) — proposta</title><style>
+/* Colori dei temi «Chiaro» e «Notte» (widgets/NbmTheme.cpp), come gli altri bozzetti */
+*{box-sizing:border-box}
+body{margin:0;background:#e5e7eb;font:13px Inter,"Segoe UI",Arial,sans-serif;color:#000;padding:16px}
+.note{background:#fff5dc;color:#3b2f10;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:12px;max-width:1100px;line-height:1.45}
+.note ol,.note ul{margin:4px 0 0 18px;padding:0}
+h2{font-size:14px;margin:18px 0 6px}
+.chiaro{--back:#F0F0F0;--panel:#FFFFFF;--head:#E6E8F0;--border:#D5DCEA;--fore:#000;--muted:#6D6D6D;--accent:#1F6FD1;--accentfore:#fff;--pill:#fff;--pillborder:#D5DCEA}
+.notte{--back:#0B1220;--panel:#121B2E;--head:#1A2640;--border:#24314F;--fore:#DBE4F5;--muted:#7F8DB0;--accent:#5FA8FF;--accentfore:#0B1220;--pill:#1C2842;--pillborder:#24314F}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.win{width:540px;background:var(--back);color:var(--fore);border:1px solid #2c384f;border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.title{background:#fff;color:#000;padding:6px 10px;font-size:12px;border-bottom:1px solid #ccc;display:flex}
+.title .sp{flex:1}
+.notte .title{background:#060B16;color:#DBE4F5;border-color:#24314F}
+.body{padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.box .h{background:var(--head);padding:4px 8px;font-weight:600;display:flex;align-items:center;gap:6px}
+.box .h .sp{flex:1}.box .h .src{font-weight:400;font-size:11px;color:var(--muted)}
+.box .c{padding:6px 8px}
+.wide{grid-column:1/3}
+.b{display:inline-block;background:var(--pill);color:var(--fore);border:1px solid var(--pillborder);border-radius:6px;padding:3px 10px;margin:2px 2px 2px 0;white-space:nowrap;font-size:12px}
+.b.on{background:var(--accent);color:var(--accentfore);border-color:var(--accent);font-weight:600}
+.b.red{background:#c0262d;color:#fff;border-color:#c0262d}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.big{font-size:22px}
+.muted{color:var(--muted);font-size:11px}
+.bar{height:10px;border-radius:5px;background:var(--head);overflow:hidden;margin:3px 0 6px}
+.bar i{display:block;height:100%}
+.grid2{display:grid;grid-template-columns:70px 1fr 54px;gap:2px 6px;align-items:center}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.g{background:#16a34a}.y{background:#e0a100}.r{background:#c0262d}.k{background:#9ca3af}
+input.f{width:56px;font:inherit;border:1px solid var(--border);border-radius:4px;padding:1px 4px;background:var(--panel);color:var(--fore)}
+.call{background:#fde68a;color:#3b2f10;border-radius:4px;padding:2px 6px;font-size:11px;line-height:1.3;max-width:300px}
+</style></head><body>
+
+<div class="note"><b>Voce 428 (15/12), richiesta di IZ0JNY: rotori, amplificatore, wattmetro e antenne in una finestra.</b> Proposta da far approvare a IC8TEM; nessun codice prima del 16/12 e del «procedi».
+<ol>
+<li><b>Dove:</b> menu Strumenti → «Stazione…» (F7 libero da verificare). Finestra separata, non modale, che si ricorda posizione e grandezza. Nessun cambiamento alla finestra principale.</li>
+<li><b>Solo i riquadri che servono:</b> un riquadro compare solo se il suo apparato è configurato (Impostazioni → Radio → «Stazione»). Chi non ha nulla vede solo «Wattmetro (dalla radio)».</li>
+<li><b>Niente CPU in più a finestra chiusa:</b> la finestra si crea alla prima apertura; i timer e le connessioni di rotore, amplificatore e commutatore partono quando la si apre e si fermano quando la si chiude. Il wattmetro usa le letture che la radio già manda (CAT o TCI <code>tx_sensors</code>): nessuna lettura in più. La protezione ROS (voce 184) resta com'è e lavora anche a finestra chiusa.</li>
+<li><b>Fase 1</b> (con quello che NBMODES ha già): rotore (rotctld o PstRotator, R12), wattmetro dalla radio, scelta d'antenna della radio via CAT (Hamlib <code>set_ant</code>, dove la radio la offre). <b>Fase 2</b> (dopo la risposta di IZ0JNY sui modelli): amplificatore con <code>ampctld</code> di Hamlib, commutatore esterno in rete o seriale, secondo rotore per l'elevazione o per un'altra antenna.</li>
+<li>JTDX e MSHV non hanno niente di simile (solo l'etichetta ROS nella barra di stato, già in NBMODES). I programmi diffusi sono separati: PstRotator per i rotori, programmi dei costruttori per amplificatori (SPE, ACOM, Elecraft KPA) e commutatori (4O3A Antenna Genius, microHAM). NBMODES non li sostituisce: parla con loro.</li>
+</ol></div>
+
+<div class="row">
+<div class="chiaro"><h2>Tema Chiaro, con tutti i riquadri</h2>
+<div class="win">
+ <div class="title"><span>Stazione — NBMODES-IC8TEM</span><span class="sp"></span><span>— ☐ ✕</span></div>
+ <div class="body">
+  <div class="box"><div class="h">Rotore 1 <span class="sp"></span><span class="src">PstRotator UDP</span></div><div class="c">
+   <div><span class="muted">Ora</span> <span class="num big">47°</span> <span class="muted">→ verso</span> <span class="num">52°</span></div>
+   <div style="margin:4px 0">Azimut <input class="f" value="52"> <span class="b">Gira</span> <span class="b red">Stop</span></div>
+   <div><span class="b on">Al DX (52°)</span><span class="b">Lungo (232°)</span></div>
+   <div class="muted">DX: IK7FPV JN80 · 412 km</div>
+  </div></div>
+  <div class="box"><div class="h">Wattmetro <span class="sp"></span><span class="src">dalla radio (TCI)</span></div><div class="c">
+   <div class="grid2">
+    <span>Potenza</span><div class="bar"><i style="width:62%;background:#1F6FD1"></i></div><span class="num">62 W</span>
+    <span>ROS</span><div class="bar"><i style="width:18%;background:#16a34a"></i></div><span class="num">1,3</span>
+    <span>ALC</span><div class="bar"><i style="width:8%;background:#16a34a"></i></div><span class="num">ok</span>
+   </div>
+   <div class="muted">Valori solo in TX. ALC se la radio lo dà.</div>
+  </div></div>
+  <div class="box"><div class="h">Amplificatore <span class="sp"></span><span class="src">ampctld 127.0.0.1:4531</span></div><div class="c">
+   <div><span class="dot g"></span><b>Operate</b> <span class="b">Standby</span></div>
+   <div class="grid2" style="margin-top:4px">
+    <span>Uscita</span><div class="bar"><i style="width:55%;background:#1F6FD1"></i></div><span class="num">550 W</span>
+    <span>ROS</span><div class="bar"><i style="width:15%;background:#16a34a"></i></div><span class="num">1,2</span>
+   </div>
+   <div class="muted">Temperatura 41 °C · Banda 50 MHz</div>
+  </div></div>
+  <div class="box"><div class="h">Antenne <span class="sp"></span><span class="src">commutatore in rete</span></div><div class="c">
+   <div><span class="b">1 Dipolo HF</span><span class="b on">2 Yagi 6 m</span></div>
+   <div><span class="b">3 Yagi 2 m</span><span class="b">4 Verticale</span></div>
+   <div style="margin-top:4px"><span class="dot g"></span>Cambia da sola col cambio di banda</div>
+   <div class="muted">Mai durante la TX: il cambio aspetta la fine.</div>
+  </div></div>
+  <div class="box wide"><div class="h">Stato <span class="sp"></span></div><div class="c">
+   <span class="dot g"></span>Rotore collegato &nbsp; <span class="dot g"></span>Amplificatore collegato &nbsp; <span class="dot y"></span>Commutatore: nessuna risposta da 5 s &nbsp; <span class="b">Impostazioni…</span>
+  </div></div>
+ </div>
+</div></div>
+
+<div class="notte"><h2>Tema Notte, stazione con solo TCI e rotore</h2>
+<div class="win">
+ <div class="title"><span>Stazione — NBMODES-IC8TEM</span><span class="sp"></span><span>— ☐ ✕</span></div>
+ <div class="body">
+  <div class="box"><div class="h">Rotore 1 <span class="sp"></span><span class="src">rotctld</span></div><div class="c">
+   <div><span class="muted">Ora</span> <span class="num big">310°</span></div>
+   <div style="margin:4px 0">Azimut <input class="f" value="310"> <span class="b">Gira</span> <span class="b red">Stop</span></div>
+   <div><span class="b">Al DX (—)</span><span class="b">Lungo</span></div>
+  </div></div>
+  <div class="box"><div class="h">Wattmetro <span class="sp"></span><span class="src">dalla radio (TCI)</span></div><div class="c">
+   <div class="grid2">
+    <span>Potenza</span><div class="bar"><i style="width:0"></i></div><span class="num">—</span>
+    <span>ROS</span><div class="bar"><i style="width:0"></i></div><span class="num">—</span>
+   </div>
+   <div class="muted">In ricezione: nessun valore.</div>
+  </div></div>
+ </div>
+</div>
+<div class="call" style="margin-top:10px">Amplificatore e Antenne non compaiono: non sono configurati. La finestra si stringe da sola.</div>
+</div>
+</div>
+
+<h2>Domande ancora aperte (per IZ0JNY e IC8TEM)</h2>
+<div class="note"><ul>
+<li>Modelli e collegamenti di IZ0JNY: rotore/i e centralina, amplificatore, wattmetro, commutatore (seriale, rete, programma del costruttore). Da qui si decide cosa entra in fase 2.</li>
+<li>L'ExpertSDR comanda già amplificatore e antenne dalla sua finestra? Se sì, NBMODES può solo mostrarli, senza comandarli due volte.</li>
+<li>Cambio d'antenna automatico con la banda: acceso o spento di serie? Proposta: spento.</li>
+</ul></div>
+</body></html>

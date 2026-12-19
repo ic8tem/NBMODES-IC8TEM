@@ -2,6 +2,7 @@
 #include <QDialog>
 #include <QComboBox>
 #include <QDialogButtonBox>
+#include <QFontDatabase>
 #include <QFrame>
 #include <QGroupBox>
 #include <QLabel>
@@ -23,6 +24,7 @@
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/SettingsDialogLayout.hpp"
 #include "widgets/NbmWheelGuard.hpp"
+#include "widgets/NbmTheme.hpp"
 
 #include "ui_Configuration.h"
 
@@ -182,6 +184,8 @@ private Q_SLOTS:
   void wheelEventsScrollThePageWithAppGuard ();
   void wheelChangesFieldsOnlyAfterClick ();
   void colorsPageOwnsVerticalScrolling ();
+  void selectedTabKeepsItsWidth_data ();
+  void selectedTabKeepsItsWidth ();
 };
 
 void TestConfigurationDialogLayout::languageControlHasLabelAndRemainsReachable_data ()
@@ -798,6 +802,63 @@ void TestConfigurationDialogLayout::preferredSizeCoversRuntimeScrollTabs ()
   QCOMPARE (ui.configuration_tabs->currentWidget (), selected_page);
   QCOMPARE (SettingsDialogLayout::pageScrollArea (ui.tx_macros_tab), nullptr);
   QCOMPARE (SettingsDialogLayout::pageScrollArea (ui.frequencies_tab), nullptr);
+}
+
+// Voce 429 (IZ0JNY, «requencie»): la scheda scelta e' in semigrassetto; cambiando scheda il suo nome deve
+// entrare per intero fra i margini.
+void TestConfigurationDialogLayout::selectedTabKeepsItsWidth_data ()
+{
+  QTest::addColumn<QString> ("family");
+  QTest::addColumn<bool> ("pills");
+  for (auto const * family : {"Inter", "Tahoma"})
+    {
+      QTest::newRow (qPrintable (QString {"%1, stile del tema"}.arg (family))) << QString {family} << false;
+      QTest::newRow (qPrintable (QString {"%1, pillole"}.arg (family))) << QString {family} << true;
+    }
+}
+
+void TestConfigurationDialogLayout::selectedTabKeepsItsWidth ()
+{
+  QFETCH (QString, family);
+  QFETCH (bool, pills);
+  for (auto const * file : {"Inter-Regular.ttf", "Inter-SemiBold.ttf"})
+    QVERIFY (QFontDatabase::addApplicationFont (QStringLiteral (NBM_FONTS_DIR "/") + file) >= 0);
+  auto const old_font = qApp->font ();
+  auto const old_sheet = qApp->styleSheet ();
+  struct Restore
+  {
+    QFont font; QString sheet;
+    ~Restore () {qApp->setStyleSheet (sheet); qApp->setFont (font);}
+  } const restore {old_font, old_sheet};
+  QFont font {family};
+  font.setPointSizeF (9.75);
+  qApp->setFont (font);
+  qApp->setStyleSheet (nbm::themeStyleSheet (QStringLiteral ("Chiaro")));
+
+  QDialog dialog;
+  Ui::configuration_dialog ui;
+  ui.setupUi (&dialog);
+  SettingsDialogLayout::install (ui);
+  if (pills) SettingsDialogLayout::applyStyle (dialog, ui, QStringLiteral ("Chiaro"));
+  showDialog (dialog, {1200, 700});
+
+  auto * const bar = ui.configuration_tabs->tabBar ();
+  for (int index = 0; index < bar->count (); ++index)
+    {
+      ui.configuration_tabs->setCurrentIndex (index);
+      settleLayouts ();
+      // margini interni, bordo e margine esterno della scheda (stile del tema, oppure pillole)
+      int const chrome = pills ? 11 + 11 + 2 + 5 : 14 + 14 + 2;
+      auto selected_font = bar->font ();
+      // voce 461 (secondo giro): il peso col quale si disegna la scheda scelta e' quello del foglio di stile
+      // («font-weight: 600»), che Qt 5 converte in 600 / 8 = 75 = QFont::Bold. Con DemiBold (63) Tahoma su Windows
+      // usciva in semigrassetto sintetico, 2 pixel piu' largo di come si disegna davvero: falso allarme
+      selected_font.setWeight (qMin (600 / 8, 99));
+      auto const needed = QFontMetrics {selected_font}.size (Qt::TextShowMnemonic, bar->tabText (index)).width ();
+      auto const available = bar->tabRect (index).width () - chrome;
+      QVERIFY2 (needed <= available,
+                qPrintable (QString {"%1: serve %2, c'e' %3"}.arg (bar->tabText (index)).arg (needed).arg (available)));
+    }
 }
 
 QTEST_MAIN (TestConfigurationDialogLayout)

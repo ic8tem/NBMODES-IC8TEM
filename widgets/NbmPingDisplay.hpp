@@ -6,16 +6,22 @@
 #ifndef NBM_PING_DISPLAY_HPP
 #define NBM_PING_DISPLAY_HPP
 
+#include "NbmPingDisplayKeys.hpp"   // IC8TEM-Claude (18/12, voce 491)
 #include <functional>
+#include <QByteArray>
+#include <QElapsedTimer>
 #include <QImage>
 #include <QList>
 #include <QPointer>
 #include <QVector>
+#include <QSize>
 #include <QWidget>
+#include "widgets/NbmPingSize.hpp"   // IC8TEM-Claude (17/12, voce 464)
 #include "widgets/NbmPingStats.hpp"   // IC8TEM-Claude (6/12, voce 9d)
 #include "lib/nbm_pingcolumn.hpp"   // voce 160: PingColumn
 
 class QLabel;
+class QTimer;
 class QListWidget;
 class QListWidgetItem;
 class QPushButton;
@@ -37,6 +43,7 @@ namespace nbm
     int durationMs {0};
     QString message;
     bool picked {false};  // trovata con il clic
+    bool realTime {false};  // IC8TEM-Claude (17/12, voce 473): riga di mskrtd in tempo reale (fastSink)
   };
 
   struct PingPeriod
@@ -69,7 +76,14 @@ namespace nbm
   {
     Q_OBJECT
   public:
-    explicit PingDisplay (QWidget * parent = nullptr);
+    // IC8TEM-Claude (18/12, voce 491): il display del secondo canale SDR salva le sue scelte in NBM/PingDisplay2
+    using Channel = pingkeys::Channel;
+    explicit PingDisplay (QWidget * parent = nullptr, Channel channel = Channel::First);
+    Channel channel () const {return channel_;}
+    // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+    // grandezza delle scritte»): misura di partenza della finestra a parte (820x570, era 1240x880), per chi non ha una
+    // misura salvata in NBM/PingDisplayGeometry
+    static QSize defaultWindowSize () {return {pingsize::kDefaultWidth, pingsize::kDefaultHeight};}
     // IC8TEM-Claude (11/12, voce 11): la zona chiesta da runAuto non e' stata decodificata (non conta per la N1)
     void pickRefused (double t0, double t1);
     // dal fastSink: campioni del periodo in corso fino a k
@@ -78,8 +92,11 @@ namespace nbm
     // senza aspettare il periodo dopo, che da un file non arriva; il display resta com'e'
     void finishPeriod ();
     // riga di mskrtd "(i6,i4,f5.1,i5,a4,a37)"
-    void addDecodeLine (QString const& line, bool picked = false);
+    void addDecodeLine (QString const& line, bool picked = false, bool realTime = false);   // realTime: voce 473
     void addDecode (PingDecode d);
+    // IC8TEM-Claude (16/12, voce 447 A3): libera i due periodi (display del secondo canale chiuso). Mai sul display
+    // principale: i suoi campioni vanno a MSHV con periodCompleted anche quando non si vede
+    void releasePeriods ();
     // IC8TEM-Claude (11/12, voce 210): il periodo e' ancora nel display (corrente o precedente)
     bool holdsPeriod (QString const& utc) const {return current_.utc == utc || previous_.utc == utc;}
     QString msMode () const {return msMode_;}   // MSK144 o un modo di MSHV
@@ -96,6 +113,8 @@ namespace nbm
     void applyFskEngineN (bool on);   // voce 210: come un clic (emette fskEngineNChanged se cambia)
     bool fskEngineN () const;
     void setFskNoClicks (bool on);
+    void applyFskNoClicks (bool on);   // voce 410: come un clic (emette fskNoClicksChanged se cambia)
+    void setCleaningShown (bool on);   // voce 410: nella vista MSHV ZAP e NB2 stanno nel blocco di ascolto
     Q_SIGNAL void fskEngineNChanged (bool on);
     // IC8TEM-Claude (11/12, voce 178, proposta 8): pulsante «Sked» (1st/2nd fisso, fine dopo N minuti) e minuti che restano
     void setSked (bool on, int minutes, int minutesLeft);
@@ -132,9 +151,19 @@ namespace nbm
     // IC8TEM-Claude (9/12, voce 95): altezza di ciascuno dei due pannelli dentro la finestra (2D; 1D = il doppio).
     // La sceglie la finestra principale dalla sua altezza (nbm::mshvMsPanelHeight)
     void setEmbeddedPanelHeight (int h);
+    // IC8TEM-Claude (16/12, voce 406): il pannello piu' basso possibile dentro la finestra, e l'altezza che il display
+    // chiede con quel pannello (la colonna Tono/Contrasto a destra ha una sua altezza minima). Non cambia niente
+    static constexpr int minEmbeddedPanelHeight = 60;
+    int embeddedHeightFor (int panelH) const;
     void setStatusInfo (QString const& txMessage, QString const& levelHtml, QString const& levelTip);
     // file WAV per Salva 1 (periodo corrente) e Salva 2 (precedente): percorso completo, vuoto = niente
     std::function<QString (PingPeriod const&)> savePath;
+    std::function<QString ()> myCall;   // voce 442: i ping indirizzati a me in rosso
+    // IC8TEM-Claude (17/12, voce 464): la finestra a parte chiama questa con saveGeometry () dopo che l'operatore l'ha spostata
+    // o ridimensionata e alla chiusura; la finestra principale la scrive in NBM/PingDisplayGeometry. Vuota = non si salva
+    // (secondo canale: lo salva la finestra principale a modo suo)
+    std::function<void (QByteArray const&)> persistGeometry;
+    void flushGeometry ();   // salva subito se l'operatore ha cambiato misura o posizione (uscita dal programma)
     Q_SIGNAL void saved (QString const& path, bool ok);
     Q_SIGNAL void liveChanged (bool on);
 
@@ -142,7 +171,19 @@ namespace nbm
     Q_SIGNAL void mainWindowRequested ();
     Q_SIGNAL void periodCompleted (nbm::PingPeriod const& period);
 
+  protected:
+    void resizeEvent (QResizeEvent * e) override;   // voce 464: altezza minima della finestra a parte secondo la larghezza
+    bool event (QEvent * e) override;
+    void moveEvent (QMoveEvent * e) override;
+    void showEvent (QShowEvent * e) override;
+    void closeEvent (QCloseEvent * e) override;
+
   private:
+    void followLayoutMinimum ();   // voce 464
+    void userMovedOrResized (bool spontaneous);
+    QTimer * geomTimer_ {nullptr};
+    QElapsedTimer shownAt_;
+    bool geometryTouched_ {false};
     void compute (PingPeriod & p, int upTo);
     void select (double t0, double t1, bool wide);
     void refreshList ();
@@ -181,6 +222,8 @@ namespace nbm
     QCheckBox * nb_;
     QCheckBox * auto_;
     QString msMode_ {"MSK144"};
+    Channel channel_ {Channel::First};   // voce 491: gruppo delle chiavi salvate (primo o secondo canale)
+    QString pkey (QString const& name) const {return pingkeys::key (channel_, name);}
     void runAuto (PingPeriod & p);
     // IC8TEM-Claude (7/12, IC8TEM: «i ping che rilevi … li voglio vedere subito»): ping del periodo in corso
     // decodificati appena finiti (finestra stretta), poi con la finestra doppia appena c'e' l'audio, senza clic
@@ -194,6 +237,8 @@ namespace nbm
     // ---- voce 67 (disposizione MSHV)
     bool embedded_ {false};
     int embeddedPanelH_ {112};
+    QWidget * display_ {nullptr};   // voce 406: colonna dei periodi e colonna di destra
+    QWidget * panelsW_ {nullptr};
     QVBoxLayout * v_ {nullptr};
     QWidget * head_ {nullptr};
     QWidget * levelW_ {nullptr};

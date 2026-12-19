@@ -15,6 +15,7 @@
 #include <QtMath>
 #include "MessageBox.hpp"
 #include "JttyMacroEditor.hpp"
+#include "NbmDxped.hpp"
 #include "WaitFeaturePolicy.hpp"
 #include "Logger.hpp"
 #include "commons.h"
@@ -22,6 +23,7 @@
 #include "widegraph.h"
 #include "messageaveraging.h"
 #include "widgets/NbmWaitPounce.hpp"   // IC8TEM-Claude (10/12, voce 101): nbm::wp::selfShown
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 
 using SpecOp = Configuration::SpecialOperatingActivity;
 
@@ -133,6 +135,8 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
   // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
+  // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): da nessuna origine
+  if (m_config.rig_listen_only ()) return false;
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
@@ -149,6 +153,10 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (!canEnableAutoTx (origin, intent)) return false;
   // NBMODES (G4 popup 8): avviso se la TX cade fuori dai limiti impostati per la banda
   if (origin == TxControlOrigin::Local && !nbmTxLimitsOk ()) return false;
+  // IC8TEM-Claude (16/12, voce 427): una riga Tx fuori formato messa da una macro si conferma prima di trasmettere
+  // (operatore: pulsante, tasti). Revisione: nei percorsi automatici niente finestra (le righe non sono ancora rifatte
+  // per il nuovo corrispondente): li' una riga fuori formato non confermata parte col messaggio di serie (nbmTxMacroGuard)
+  if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
   if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
@@ -311,7 +319,8 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
       if (usesJt9Process () && !m_decoderBackend->available ())
         {
           ui->DecodeButton->setChecked (false);
-          showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+          // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
+          if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;
@@ -596,6 +605,13 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
       showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
       return;
     }
+  // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): Tune non si accende
+  if (checked && m_config.rig_listen_only ())
+    {
+      ui->tuneButton->setChecked (false);
+      showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
+      return;
+    }
   if (checked) endQsoRepeat (QsoRepeatEnd::Superseded);
   cancelRigTune ();
   bool const recovering_mode = checked && !m_config.radio_mode_ready ();
@@ -645,6 +661,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
       m_pwrBandTxMemory[curBand] = ui->outAttenuation->value(); // remember our Tx pwr
       m_PwrBandSetOK = false;
       if (m_pwrBandTuneMemory.contains(curBand)) {
+        nbm::VolumeCauseScope const why {"memoria potenza Tune"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
         ui->outAttenuation->setValue(m_pwrBandTuneMemory[curBand].toInt()); // set to Tune pwr
       }
       m_PwrBandSetOK = true;
@@ -768,6 +785,7 @@ void MainWindow::on_pbT2R_2_clicked()
 void MainWindow::on_readFreq_clicked()
 {
   if (m_transmitting) return;
+  m_config.transceiver_allow_reopen ();   // IC8TEM-Claude (16/12, voce 413): dopo «Spegni la radio» a mano
 
   if (m_operatingFrequency.recoveryRequired ())
     {
@@ -974,7 +992,10 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 
 void MainWindow::on_houndButton_clicked (bool checked)
 {
-  configureHound (checked, checked ? ModeEntry::RetunePolicy::Working : ModeEntry::RetunePolicy::Preserve);
+  // IC8TEM-Claude (16/12, voce 402): stessa strada del menu (mai durante la TX, domanda con un QSO in corso);
+  // acceso = Hound o SuperHound secondo la casella SuperFox, come prima
+  nbmDxpedRequest (!checked ? nbm::dxped::Choice::Off
+                   : m_config.superFox () ? nbm::dxped::Choice::SuperHound : nbm::dxped::Choice::Hound);
 }
 
 void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)

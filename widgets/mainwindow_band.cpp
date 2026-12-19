@@ -8,6 +8,8 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include "Logger.hpp"
+#include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): esito del clic su una pillola di banda
 #include <limits>
 
 extern bool programStart;
@@ -102,6 +104,8 @@ void MainWindow::synchronizeOperatingBandState (FrequencyChangeIntent intent)
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, event);
   applyOperatingBandPlan (plan, state, context);
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola con MA o Caccia accese
+  nbmBandKnobObserve (intent != FrequencyChangeIntent::Observation);
 }
 
 void MainWindow::completeBandReportingTransition (quint64 identity)
@@ -191,6 +195,7 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
   if (plan.restorePower)
     {
       auto const key = state.band.isEmpty () ? m_config.bands ()->oob () : state.band;
+      nbm::VolumeCauseScope const why {"memoria potenza per banda"};   // IC8TEM-Claude (16/12, voce 446): causa nel registro
       if (m_pwrBandTxMemory.contains (key)) ui->outAttenuation->setValue (m_pwrBandTxMemory[key].toInt ());
       else m_pwrBandTxMemory[key] = ui->outAttenuation->value ();
     }
@@ -285,6 +290,7 @@ bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
   LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
   if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
   m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda
+  m_nbmBandKnobAskedMs = QDateTime::currentMSecsSinceEpoch ();   // voce 499: banda scelta dall'operatore
   m_frequencyRetryRequested = true;
   rigOpen ();
   m_pendingModeRetune.cancel ();
@@ -360,6 +366,78 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
            });
   box->show ();
   box->raise ();
+}
+
+// IC8TEM-Claude (16/12, voce 453, IC8TEM: «COMMIT IK3BNO - NON CHIAMA LA BANDA 1296», IK3BNO con IC-9700): 5 s dopo il
+// clic su una pillola di banda. Hamlib mette subito la frequenza chiesta come frequenza della radio; se la radio risponde
+// «OK» ma resta dov'era (IC-9700 con la banda chiesta sul ricevitore SUB), la lettura successiva riportava la finestra
+// sulla frequenza della radio senza una parola: alla vista un clic che non chiama la banda. Ora riga nel registro e
+// messaggio nella barra di stato. Gli errori CAT hanno gia' il loro avviso (nbmRigBandWarning) e qui non si ripetono.
+// Revisione: due controlli, a 5 s e a 20 s (la radio puo' essere letta ogni pochi secondi, e la lettura che riporta
+// indietro la finestra arriva solo dopo); «raggiunta» si scrive solo all'ultimo.
+void MainWindow::nbmBandPillCheck (quint64 seq, QString const& wantedBand, QString const& oldBand, Frequency wanted,
+                                   bool sent, int attempt)
+{
+  // dopo il clic un'altra richiesta di frequenza o un rifiuto della radio (con il suo avviso): vale quello
+  if (m_closing || seq != m_nbmBandPillSeq) return;
+  if (!sent)
+    {
+      LOG_INFO ("BANDA: " << wantedBand.toStdString () << " non ancora inviata alla radio (Monitor spento), controllo saltato");
+      return;
+    }
+  // m_rigState, non transceiver_online (): quella prova ad aprire il CAT e puo' mostrare un errore
+  if (!m_rigState.online ())
+    {
+      LOG_INFO ("BANDA: controllo di " << wantedBand.toStdString () << " saltato: radio non collegata");
+      return;
+    }
+  if (m_nbmRigBandBox && m_nbmRigBandBox->isVisible ()) return;   // c'e' gia' «Banda non accettata dalla radio»
+  Frequency const now = m_operatingFrequency.rx ();
+  Frequency const rig = m_rigState.frequency ();
+  QString const nowBand = m_config.bands ()->find (now);
+  bool const recovery = m_operatingFrequency.recoveryRequired ();
+  auto const outcome = nbm::bandpill::outcome (wantedBand, oldBand, nowBand);
+  if (outcome == nbm::bandpill::Outcome::Reached && !recovery)
+    {
+      if (attempt < 2)
+        {
+          QTimer::singleShot (15000, this, [this, seq, wantedBand, oldBand, wanted] {
+              nbmBandPillCheck (seq, wantedBand, oldBand, wanted, true, 2);
+            });
+          return;
+        }
+      LOG_INFO ("BANDA: " << wantedBand.toStdString () << " raggiunta, finestra su " << now << " Hz (radio " << rig << " Hz)");
+      return;
+    }
+  if (outcome == nbm::bandpill::Outcome::ElsewhereBand && !recovery)
+    {
+      // nel frattempo l'operatore ha scelto un'altra banda (tendina, manopola, altro clic): niente avviso
+      LOG_INFO ("BANDA: dopo il clic su " << wantedBand.toStdString () << " la finestra e' su " << nowBand.toStdString ()
+                << " (" << now << " Hz): banda cambiata nel frattempo");
+      return;
+    }
+  auto const mhz = [] (Frequency f) {return QString::number (f / 1.e6, 'f', 3);};
+  QString text = outcome == nbm::bandpill::Outcome::Reached
+    ? tr ("The radio has not confirmed %1 MHz (%2).").arg (mhz (wanted), wantedBand)
+    : tr ("The radio did not go to %1 MHz (%2): it is still on %3 MHz.").arg (mhz (wanted), wantedBand, mhz (now));
+  QString const rigName = m_config.rig_name ();
+  switch (nbm::bandpill::hint (rigName, wantedBand))
+    {
+    case nbm::bandpill::Hint::SubReceiver:
+      text += ' ' + tr ("%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.")
+        .arg (rigName, wantedBand);
+      break;
+    case nbm::bandpill::Hint::SubReceiverOrModule:
+      text += ' ' + tr ("%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).")
+        .arg (rigName);
+      break;
+    case nbm::bandpill::Hint::None:
+      text += ' ' + tr ("Check that the radio has this band and accepts it via CAT.");
+      break;
+    }
+  LOG_WARN ("BANDA: " << text.toStdString () << " [radio " << rigName.toStdString () << " su " << rig << " Hz, finestra "
+            << now << " Hz, frequenza da rileggere: " << (recovery ? "si'" : "no") << "]");
+  statusBar ()->showMessage (text, 30000);
 }
 
 void MainWindow::on_freqcal_range_check_box_toggled (bool checked)

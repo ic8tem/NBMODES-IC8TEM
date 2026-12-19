@@ -99,6 +99,10 @@ public:
   // again.
   bool exit ();
 
+  // IC8TEM-Claude (16/12, voce 413): true fra la richiesta di cambio di configurazione e la nuova finestra
+  // (la finestra si chiude per riaprirsi): li' non si spegne la radio. Solo lettura, non tocca exit ().
+  bool restarting () const;
+
   // emitted when the name of the current configuration changes
   Q_SIGNAL void configurationNameChanged (QString name) const;
 

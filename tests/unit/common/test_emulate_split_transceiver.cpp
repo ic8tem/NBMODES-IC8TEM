@@ -463,6 +463,46 @@ private:
   }
 
   // revisione: una frequenza «scritta in anticipo» (base BackendOperation o con un'operazione in attesa) non conta
+  // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30, HRD 6.10): la radio avvolta lavora in simplex; la sua lettura
+  // del VFO B (14,020 MHz, rimasto dal CW) non e' la TX e non deve uscire come osservazione del percorso TX. Prima
+  // passava, diventava la TX in cache e il PTT portava la radio su 14,020 ascoltando su 14,074 (anche sui 30 m)
+  Q_SLOT void fakeItDropsWrappedVfoBReading ()
+  {
+    using namespace RigFrequency;
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    QVector<Evidence> observations;
+    connect (&transceiver, &Transceiver::frequency_observation, this,
+             [&] (Evidence const& report) { observations.append (report); });
+    Transceiver::TransceiverState state;
+    state.online (true);
+    state.frequency (14074000);
+    state.tx_frequency (14074000);
+    state.split (true);
+    transceiver.set (state, 1);
+    fake->send_observation ({1, 1, Path::Tx, 14020000, Basis::Readback, {}});   // VFO B letto da HRD
+    QVERIFY (observations.isEmpty ());
+    fake->send_observation ({1, 2, Path::Rx, 14074000, Basis::Readback, {}});   // la dial RX passa ancora
+    QCOMPARE (observations.size (), 1);
+    QCOMPARE (observations.last ().path, Path::Rx);
+    QCOMPARE (observations.last ().value, Radio::Frequency {14074000});
+    // anche in TX (la dial e' sulla TX del programma) il VFO B non arriva
+    state.ptt (true);
+    transceiver.set (state, 2);
+    fake->send_observation ({1, 3, Path::Tx, 14020000, Basis::Readback, {}});
+    QCOMPARE (observations.size (), 1);
+    // l'update riporta sempre la TX chiesta dal programma, non quella della radio
+    QVector<Transceiver::TransceiverState> updates;
+    connect (&transceiver, &Transceiver::update, this,
+             [&] (Transceiver::TransceiverState const& s, unsigned) { updates.append (s); });
+    auto read = state;
+    read.split (false);
+    read.tx_frequency (14020000);
+    fake->send_update (read, 2);
+    QCOMPARE (updates.size (), 1);
+    QCOMPARE (updates.last ().tx_frequency (), Radio::Frequency {14074000});
+  }
+
   Q_SLOT void fakeItIgnoresNonReadbackEvidence ()
   {
     auto * fake = new FakeTransceiver;

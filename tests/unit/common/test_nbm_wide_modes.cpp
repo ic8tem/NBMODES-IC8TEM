@@ -5,6 +5,7 @@
 #include "lib/nbm_iqchan.hpp"
 #include <QElapsedTimer>
 #include <complex>
+#include <memory>
 #include <vector>
 
 using namespace nbm::wide;
@@ -431,6 +432,97 @@ private Q_SLOTS:
         qint64 const first = (p.first - 30) * 12;          // campione dell'inizio del periodo
         QCOMPARE (int (p.second.first ()), int (first % 20000));
       }
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, IC8TEM: «decimazione comune prima dei canali larghi»): toni complessi a fs, poi
+  // canali a 12 kHz letti a piena frequenza (prima) o dopo IqDecimator (ora), come fa sideLoop con i canali larghi
+  static std::vector<std::vector<short>> wideRun (double fs, double center, QList<double> const& dials, std::vector<double> const& offs,
+                                                  int stages, double seconds, qint64 * ns = nullptr)
+  {
+    std::vector<std::unique_ptr<nbm::IqChannel>> ch;
+    for (double d : dials) ch.emplace_back (new nbm::IqChannel {fs / double (1 << stages), center, d, nbm::IqChannel::OutRate12});
+    std::unique_ptr<nbm::IqDecimator> dec {stages > 0 ? new nbm::IqDecimator {stages} : nullptr};
+    std::vector<std::vector<short>> out (static_cast<size_t> (dials.size ()));
+    int const block = int (fs / 50);
+    std::vector<std::complex<float>> x (static_cast<size_t> (block)), y;
+    std::vector<double> ph (offs.size (), 0.0);
+    qint64 spent = 0;
+    for (qint64 done = 0; done < qint64 (fs * seconds); done += block)
+      {
+        for (int i = 0; i < block; ++i)
+          {
+            std::complex<double> v {0, 0};
+            for (size_t k = 0; k < offs.size (); ++k)
+              {
+                v += std::polar (0.3, ph[k]);
+                ph[k] = std::fmod (ph[k] + 2 * kPi * offs[k] / fs, 2 * kPi);
+              }
+            x[size_t (i)] = std::complex<float> (v);
+          }
+        QElapsedTimer t;
+        t.start ();
+        std::complex<float> const * p = x.data ();
+        int n = block;
+        if (dec)
+          {
+            dec->process (x.data (), block, y);
+            p = y.data ();
+            n = int (y.size ());
+          }
+        for (size_t c = 0; c < ch.size (); ++c) ch[c]->process (p, n, out[c]);
+        spent += t.nsecsElapsed ();
+      }
+    if (ns) *ns = spent;
+    return out;
+  }
+
+  void commonDecimationSameAudio ()
+  {
+    double const c = 14.050e6;
+    QCOMPARE (qRound (nbm::IqDecimator::usableHalf (192000, 1)), 36766);
+    QCOMPARE (qRound (nbm::IqDecimator::usableHalf (384000, 2)), 36766);
+    QCOMPARE (qRound (nbm::IqDecimator::usableHalf (192000, 0)), 96000);
+    // canale a +27,5 kHz con un tono a 1500 Hz di audio: stesso livello con e senza decimazione (anche a due passi)
+    QList<double> const d {c + 27500.0, c - 32500.0};
+    auto const full = wideRun (192000, c, d, {29000.0}, 0, 2.0);
+    auto const dec1 = wideRun (192000, c, d, {29000.0}, 1, 2.0);
+    auto const dec2 = wideRun (384000, c, d, {29000.0}, 2, 2.0);
+    double const p0 = dbAt (full[0], 1500, 12000, 1200);
+    double const e1 = dbAt (dec1[0], 1500, 12000, 1200) - p0, e2 = dbAt (dec2[0], 1500, 12000, 1200) - p0;
+    QVERIFY2 (std::abs (e1) < 0.2 && std::abs (e2) < 0.2, qPrintable (QString {"%1 %2"}.arg (e1).arg (e2)));
+    QVERIFY2 (dbAt (dec1[0], 1000, 12000, 1200) < p0 - 60, "tono pulito dopo la decimazione");
+    QVERIFY2 (std::abs (int (dec1[0].size ()) - int (full[0].size ())) < 100,
+              qPrintable (QString {"%1 %2"}.arg (dec1[0].size ()).arg (full[0].size ())));
+    // un segnale forte a +65 kHz si ripiegherebbe a -31 kHz, cioe' a 1500 Hz di audio sul secondo canale
+    auto const alias = wideRun (192000, c, d, {65000.0, 29000.0}, 1, 2.0);
+    double const leak = dbAt (alias[1], 1500, 12000, 1200) - p0;
+    qInfo ("decimazione comune: segnale a +65 kHz ripiegato sul canale a -31 kHz: %.1f dB", leak);
+    QVERIFY2 (leak < -70, qPrintable (QString::number (leak)));
+  }
+
+  // CPU dei canali larghi a 192 kHz: 12 canali entro +-30 kHz, senza e con la decimazione comune
+  void commonDecimationCpu ()
+  {
+    double const c = 14.050e6;
+    QList<double> d;
+    for (int i = 0; i < 12; ++i) d << c - 30000.0 + i * 5000.0;
+    qint64 best0 = -1, best1 = -1, best4a = -1, best4b = -1;
+    for (int round = 0; round < 3; ++round)
+      {
+        qint64 a = 0, b = 0, e = 0, f = 0;
+        wideRun (192000, c, d, {1234.0}, 0, 10.0, &a);
+        wideRun (192000, c, d, {1234.0}, 1, 10.0, &b);
+        wideRun (192000, c, d.mid (0, 4), {1234.0}, 0, 10.0, &e);
+        wideRun (192000, c, d.mid (0, 4), {1234.0}, 1, 10.0, &f);
+        if (best0 < 0 || a < best0) best0 = a;
+        if (best1 < 0 || b < best1) best1 = b;
+        if (best4a < 0 || e < best4a) best4a = e;
+        if (best4b < 0 || f < best4b) best4b = f;
+      }
+    qInfo ("canali larghi a 192000 S/s, 10 s di I/Q: 12 canali %.1f -> %.1f ms (%.0f%%), 4 canali %.1f -> %.1f ms (%.0f%%)",
+           best0 / 1e6, best1 / 1e6, 100.0 * double (best1) / double (best0),
+           best4a / 1e6, best4b / 1e6, 100.0 * double (best4b) / double (best4a));
+    QVERIFY2 (best1 < best0, "con 12 canali la decimazione comune costa meno dei primi stadi ripetuti");
   }
 
   // CPU per canale, prima (48 kHz e 1 su 4) e dopo (12 kHz diretti): meglio di tre giri, 20 s di I/Q

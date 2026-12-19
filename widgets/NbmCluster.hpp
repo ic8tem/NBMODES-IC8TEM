@@ -7,6 +7,7 @@
 #define NBM_CLUSTER_HPP
 
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -57,7 +58,9 @@ namespace nbm
     void disconnectFromCluster ();
     bool isConnected () const;
     QString currentServer () const {return current_;}
-    void sendCommand (QString const& command);   // riga di comando (es. "sh/dx 20")
+    // riga di comando (es. "sh/dx 20"); secret = riga che risponde a un «password:» (voce 409: mai a schermo ne' in coda)
+    void sendCommand (QString const& command, bool secret = false);
+    bool expectsSecret () const {return secretNext_;}   // voce 409: il server ha appena chiesto una password
     void sendSpot (double kHz, QString const& call, QString const& comment);
 
     Q_SIGNAL void spot (nbm::ClusterSpot const&);
@@ -66,6 +69,13 @@ namespace nbm
     // IC8TEM-Claude (7/12, voce 30 seconda parte): per la riga Rete del riquadro Stato (senza leggere i testi tradotti)
     Q_SIGNAL void problem (QString const& error);
     Q_SIGNAL void healthy ();
+    // IC8TEM-Claude (16/12, voce 409): per la finestra «Telnet cluster». fragment = testo arrivato senza a capo e
+    // mostrato subito (testo prima dell'accesso, inviti «login:», «password:», «>»); sent = riga inviata come va
+    // mostrata (la password e' gia' sostituita da «hidden»); queued = il comando aspetta il collegamento
+    Q_SIGNAL void fragment (QString const& text);
+    Q_SIGNAL void sent (QString const& shown, bool queued);
+    // voce 460: la password salvata e' partita da sola (la finestra Telnet torna al testo normale)
+    Q_SIGNAL void savedPasswordSent ();
 
   private:
     void onReadyRead ();
@@ -86,6 +96,12 @@ namespace nbm
     qint64 bannedUntilMs_ {0};  // 1/12: «banned for N seconds» / «login delayed for N secs» del server
     int quickDrops_ {0};        // chiusure entro 20 s dal collegamento (altro programma con lo stesso nominativo?)
     void checkServerNotice (QString const& text);
+    bool secretNext_ {false};   // voce 409: il server ha chiesto una password, la prossima riga e' segreta
+    int promptShown_ {0};       // voce 409: byte dell'invito gia' mostrati con fragment (non si ripetono)
+    bool passwordSent_ {false}; // voce 409: password salvata gia' mandata su questo collegamento
+    QElapsedTimer loginTimer_;  // voce 460: dal nominativo (la password salvata risponde solo entro 60 s)
+    bool savedPasswordPossible () const;
+    void sendSavedPassword ();
   };
 }
 

@@ -179,6 +179,14 @@ namespace nbm
           return r.size () >= 3 && 0 != quint8 (r.at (2));
         }
 
+        // voce 413: 18 00 all'indirizzo trovato. La radio puo' spegnersi prima del FB: il silenzio non e' un errore
+        void powerOff () override
+        {
+          bool ok {true};
+          try {command (QByteArray::fromHex ("1800"), &ok, nullptr, 500);} catch (Error const&) {return;}
+          if (!ok) throw Error {QStringLiteral ("Icom CI-V: the radio refused to switch off")};
+        }
+
         int civ () const {return civ_;}
 
       private:
@@ -279,6 +287,26 @@ namespace nbm
           link_->clear ();
           link_->write (cmd.toLatin1 ());
         }
+
+      public:
+        // voce 413: Kenwood, Elecraft e Yaesu NEWCAT usano PS1;/PS0;. Una radio spenta prende il primo
+        // carattere come risveglio (Yaesu: «dummy data» e PS1; entro 1 s): PS1; due volte a 300 ms.
+        bool powerOn () override
+        {
+          send (QStringLiteral ("PS1;"));
+          link_->read (300);
+          send (QStringLiteral ("PS1;"));
+          return true;
+        }
+
+        // nessuna risposta ai comandi d'impostazione, e a radio spenta non si puo' rileggere
+        void powerOff () override
+        {
+          send (QStringLiteral ("PS0;"));
+          link_->read (200);
+        }
+
+      protected:
 
         QString familyName () const
         {

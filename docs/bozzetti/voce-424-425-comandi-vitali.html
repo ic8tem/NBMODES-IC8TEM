@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bozzetto voci 424 e 425</title><style>
+*{box-sizing:border-box}body{margin:0;background:#d9dde5;font:13px/1.3 Inter,"Segoe UI",sans-serif;color:#151a22;padding:20px}
+main{max-width:1120px;margin:auto}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}p{margin:0 0 8px;color:#3d4655;max-width:80ch}
+.win{background:#f0f0f0;border:5px solid #28344d;border-radius:4px;padding:10px;display:grid;gap:8px}
+.b{background:#fff;border:1px solid #cfd6e2;border-bottom-color:#8d96a5;border-radius:4px;padding:6px 10px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{background:#0f0;border-color:#0a0;font-weight:700}.blu{background:#1f6fe0;color:#fff;border-color:#1f6fe0}.y{background:#ff0}
+.list{background:#fff;border:1px solid #cfd6e2;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}.list b{background:#e3e7ef;padding:7px 10px}
+.list pre{margin:0;padding:4px 10px;font:12px/1.45 Consolas,monospace;flex:1;overflow:hidden}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row>*{flex:1 1 auto}.freq{font:600 22px Consolas,monospace;padding:3px 10px}
+/* il blocco nuovo */
+.vit{background:#fff;border:2px solid #1f6fe0;border-radius:6px;padding:7px 12px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.vol{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;flex:1 1 150px;min-width:150px}.vol span{width:58px;line-height:1.2}.vol i{font-style:normal;font-weight:700;display:block;white-space:nowrap}
+input[type=range]{width:100%;min-width:80px;accent-color:#0b6fd0;margin:0}
+.sw{display:flex;align-items:center;gap:9px;cursor:pointer;white-space:nowrap;font-weight:600;flex:0 0 auto;border-radius:5px;padding:4px 8px}
+.sw input{position:absolute;opacity:0}.sw u{width:38px;height:20px;border-radius:10px;background:#a9b1be;position:relative;flex:none}.sw u:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:2px;top:2px;transition:left .12s}
+.sw:has(:checked){background:#ffe08a}.sw :checked+u{background:#c25a00}.sw :checked+u:after{left:20px}.sw input:focus-visible+u{outline:2px solid #1f6fe0;outline-offset:2px}.sw em{font-style:normal;font-family:Consolas,monospace}
+.jt{grid-template-columns:34% 1fr 108px}.co{grid-template-columns:1fr 378px}.col{display:grid;gap:7px;align-content:start}.tx{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px}
+.dx{display:flex;gap:26px;border:2px solid #1f6fe0;border-radius:6px;background:#fff;padding:5px 12px;font-size:14px}
+.half{width:683px;max-width:100%}
+</style></head><body><main>
+<h1>Voci 424 e 425: Vol RX, Vol TX e Blocca Freq TX in ogni vista</h1>
+<p>I riquadri col bordo blu sono le novità. Il bordo blu serve solo qui per farlo vedere: nel programma non c'è. I cursori e l'interruttore si possono provare, e si muovono insieme in tutte le viste.</p>
+
+<h2>1. Vista JTDX</h2><p>Nuova riga sotto Frequenza RX. Spariscono il Vol TX verticale e il pulsante «Tx/Rx Split», che fa la stessa cosa dell'interruttore. Sotto Nominativo DX e Locatore tornano azimut e distanza.</p>
+<div class="win jt"><div class="list"><b>Attività di banda</b><pre>230845  -5  0.2  815 ~ CQ DX1AAA LO74
+230845 -16  0.1 2993 ~ CQ DX2BBB PM95
+230845 -10  0.3  384 ~ CQ DX3CCC KM71</pre></div>
+<div class="col"><div class="row"><div class="b freq">7,074 000</div><div class="b freq" style="background:#2d2f0c;color:#9fd8f5">23:08:45</div><div class="b" style="background:#c9d8c1;font-weight:700">TX 15/45</div></div>
+<div class="row"><div class="b">40m</div><div class="b">Nominativo DX</div><div class="b">Locatore</div><div class="b">Ricerca</div><div class="b">Aggiungi</div><div class="b blu">AutoTX</div></div>
+<div class="dx"><span>Az <b>54°</b></span><span>Distanza <b>1140 km</b></span></div>
+<div class="list" style="height:110px"><b>Frequenza RX</b><pre></pre></div>
+<div class="vit"></div>
+<div class="row"><div class="b">Abilita TX</div><div class="b">Ferma TX</div><div class="b">Genera messaggi standard</div><div class="b">Log QSO</div><div class="b">Cancella</div></div>
+<div class="tx"><div class="b">Tx1</div><div class="b">&nbsp;</div><div class="b">Tx2</div><div class="b">&nbsp;</div><div class="b">Tx3</div><div class="b">&nbsp;</div><div class="b">Tx4</div><div class="b">&nbsp;</div></div></div>
+<div class="col" style="align-content:end"><div class="b">Accorda</div><div class="b g">Monitor</div><div class="b">Bypass</div><div class="b blu">1 QSO</div><div class="b blu">Risp. B4</div><div class="b">Stop</div></div></div>
+
+<h2>2. Vista compatta</h2><p>Sotto i pulsanti, sopra la Multi Answer. Resta anche con la Multi Answer accesa. La colonna è stretta, quindi l'interruttore va sulla seconda riga.</p>
+<div class="win co"><div class="list"><b>Attività di banda</b><pre>230845  -5  0.2  815 ~ CQ DX1AAA LO74
+230845 -16  0.1 2993 ~ CQ DX2BBB PM95
+230845 -10  0.3  384 ~ CQ DX3CCC KM71</pre></div>
+<div class="col"><div class="list" style="height:70px"><b>Frequenza RX</b><pre></pre></div><div class="row"><div class="b">Nominativo DX</div><div class="b">Locatore</div></div>
+<div class="row"><div class="b">Abilita TX</div><div class="b">Ferma TX</div><div class="b g">Monitor</div><div class="b">Accorda</div></div><div class="row"><div class="b">Log QSO</div><div class="b">Decodifica</div><div class="b">Auto</div><div class="b">Cancella</div></div>
+<div class="vit"></div><div class="list" style="height:74px"><b>Multi Answer</b><pre></pre></div></div></div>
+
+<h2>3. Viste normale e MSHV</h2><p>I due volumi restano dove sono, in basso. L'interruttore va accanto, con lo stesso nome, al posto della casella di oggi.</p>
+<div class="win"><div class="row"><div class="b y">Abilita TX</div><div class="b">Ferma TX</div><div class="b g">Monitor</div><div class="b">Decodifica</div><div class="b">Accorda</div><div class="b">Stop</div></div><div class="vit"></div></div>
+
+<h2>4. Finestra a mezzo schermo (PC da 1366)</h2><p>Nessuno dei tre sparisce: i cursori si stringono, fino a 80 punti, e l'interruttore resta intero.</p>
+<div class="win half"><div class="vit"></div></div>
+</main><script>
+const st={rx:-22,tx:2,hold:true};
+document.querySelectorAll('.vit').forEach(v=>v.innerHTML=`<label class="vol"><span>Vol RX<i data-o="rx"></i></span><input type="range" data-k="rx" min="-60" max="20" aria-label="Vol RX"></label><label class="vol"><span>Vol TX<i data-o="tx"></i></span><input type="range" data-k="tx" min="0" max="45" step=".5" aria-label="Vol TX" style="direction:rtl"></label><label class="sw"><input type="checkbox" data-k="hold"><u></u>Blocca Freq TX <em>1500 Hz</em></label>`);
+const draw=()=>{document.querySelectorAll('[data-k]').forEach(e=>e.type=='checkbox'?e.checked=st.hold:e.value=st[e.dataset.k]);document.querySelectorAll('[data-o]').forEach(e=>e.textContent=(e.dataset.o=='tx'?st.tx.toFixed(1).replace('.',','):st.rx)+' dB')};
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;st[k]=k=='hold'?e.target.checked:+e.target.value;draw()});draw();
+</script></body></html>

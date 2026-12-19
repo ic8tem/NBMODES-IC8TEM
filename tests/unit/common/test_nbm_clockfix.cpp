@@ -2,6 +2,7 @@
 // (widgets/NbmClockFix.hpp): soglie, DT medio (mediana dei periodi), scelta fra NTP e DT, correzione.
 #include <QtTest>
 #include "widgets/NbmClockFix.hpp"
+#include "widgets/NbmNtp.hpp"
 
 using namespace nbm::clockfix;
 
@@ -133,6 +134,157 @@ private Q_SLOTS:
     auto const a = advise (m);
     QVERIFY (a.warn);                   // l'avviso resta
     QVERIFY (!a.canFix);                // ma non c'e' niente da correggere oltre ±3 s
+  }
+
+  // 17/12: correzione automatica da NTP; dal DT medio solo senza NTP
+  void autoFromNtp ()
+  {
+    Measures m;
+    m.ntpValid = true; m.ntpOffset = 0.9; m.ntpDelay = 0.05;
+    auto const a = advise (m);
+    QVERIFY (autoApplies (m, a));
+    QCOMPARE (a.suggested, 0.9);
+  }
+
+  void autoFromDtOnlyWithoutNtp ()
+  {
+    Measures m;
+    m.dtReady = true; m.dtMedian = -0.8;
+    auto a = advise (m);                // NTP mai arrivato
+    QCOMPARE (a.source, Source::Dt);
+    QVERIFY (autoApplies (m, a));
+    m.ntpValid = true; m.ntpOffset = 0.2; m.ntpDelay = 0.9;   // NTP lento: risponde, quindi il DT avvisa e basta
+    a = advise (m);
+    QVERIFY (a.warn);
+    QVERIFY (!autoApplies (m, a));
+    m.ntpDelay = 0.05;                  // NTP buono e orologio a posto: il DT fuori e' l'audio, niente da solo
+    a = advise (m);
+    QVERIFY (a.warn);
+    QCOMPARE (a.source, Source::Dt);
+    QVERIFY (!autoApplies (m, a));
+  }
+
+  void autoNeverAtLimit ()
+  {
+    Measures m;
+    m.correction = -3.0;
+    m.ntpValid = true; m.ntpOffset = -4.5; m.ntpDelay = 0.05;
+    auto const a = advise (m);
+    QVERIFY (a.warn && !a.canFix);
+    QVERIFY (!autoApplies (m, a));
+    // IC8TEM: «Avvisa e corregge fino a 3 s»: lo scarto vero (-4,5 s) e l'avviso di sistemare Windows
+    QVERIFY (atLimit (m, a));
+    QCOMPARE (totalOffset (m, a), -4.5);
+    // prima del limite: si corregge (a passi), niente avviso di limite
+    m.correction = -2.0;
+    auto const b = advise (m);
+    QVERIFY (b.canFix && autoApplies (m, b));
+    QVERIFY (!atLimit (m, b));
+    QCOMPARE (stepToward (m.correction, b.suggested), -2.5);   // scendendo al massimo 0,5 s
+    // dal DT, senza NTP: stessa cosa
+    Measures d;
+    d.correction = 3.0;
+    d.dtReady = true; d.dtMedian = 0.9;
+    auto const c = advise (d);
+    QVERIFY (atLimit (d, c));
+    QCOMPARE (totalOffset (d, c), 3.9);
+  }
+
+  void popupChoice ()
+  {
+    Advice none;
+    QCOMPARE (popupFor (none, false, 1e9), Popup::None);
+    QCOMPARE (popupFor (none, true, 1e9), Popup::Applied);
+    Advice w;
+    w.warn = true; w.suggested = 0.7;
+    QCOMPARE (popupFor (w, false, 1e9), Popup::Warn);
+    QCOMPARE (popupFor (w, false, 0.6), Popup::None);    // chiusa con la ✕: resta chiusa
+    QCOMPARE (popupFor (w, false, 0.4), Popup::Warn);    // la proposta e' cambiata: torna
+  }
+
+  // voce 476: passi limitati, 1 s salendo (l'ora torna indietro) e 0,5 s scendendo (l'ora salta avanti)
+  void stepIsLimited ()
+  {
+    QCOMPARE (stepToward (0., 2.4), 1.0);
+    QCOMPARE (stepToward (1.0, 2.4), 2.0);
+    QCOMPARE (stepToward (2.0, 2.4), 2.4);
+    QCOMPARE (stepToward (0., -0.72), -0.5);
+    QCOMPARE (stepToward (-0.5, -0.72), -0.72);
+    QCOMPARE (stepToward (0., -0.3), -0.3);
+    QCOMPARE (stepToward (2.5, 5.0), 3.0);      // mai oltre ±3 s
+  }
+
+  // voce 476: mai in TX, mai a meta' periodo: subito dopo il confine
+  void safeMomentOnlyAtPeriodStart ()
+  {
+    QVERIFY (!safeMoment (7000, 15000, false));     // meta' periodo
+    QVERIFY (!safeMoment (13500, 15000, false));    // fine periodo: la passata finale non e' ancora fatta
+    QVERIFY (!safeMoment (20, 15000, false));       // troppo vicino al confine
+    QVERIFY (safeMoment (100, 15000, false));
+    QVERIFY (safeMoment (400, 15000, false));
+    QVERIFY (!safeMoment (500, 15000, false));      // i segnali cominciano a 0,5 s
+    QVERIFY (!safeMoment (100, 15000, true));       // in TX mai
+    QVERIFY (safeMoment (200, 7500, false));        // FT4
+    QVERIFY (safeMoment (200, 3000, false));        // Echo
+    QVERIFY (!safeMoment (100, 1000, false));       // periodo troppo corto
+    QVERIFY (!safeMoment (100, 0, false));          // periodo sconosciuto
+    QCOMPARE (msToSafe (1000, 15000), qint64 (14150));
+    QCOMPARE (msToSafe (100, 15000), qint64 (50));
+    QVERIFY (safeMoment ((1000 + msToSafe (1000, 15000)) % 15000, 15000, false));
+    QVERIFY (safeMoment ((14990 + msToSafe (14990, 15000)) % 15000, 15000, false));
+  }
+
+  // voce 476: DT dalle sole righe affidabili, una per stazione, mediana per periodo e fra i periodi
+  void dtPeriodsFilters ()
+  {
+    DtPeriods d;
+    QVERIFY (d.addLine ("120000", "IK0AAA", 0.8, -10, true));
+    QVERIFY (!d.addLine ("120000", "IK0AAA", 0.9, -5, true));     // stessa stazione
+    QVERIFY (!d.addLine ("120000", "IK0BBB", 0.8, -21, true));    // SNR troppo basso
+    QVERIFY (!d.addLine ("120000", "IK0CCC", 0.8, 0, false));     // incerta / a priori
+    QVERIFY (!d.addLine ("120000", "IK0DDD", 2.7, 0, true));      // EME o ritardo, non l'orologio
+    QVERIFY (!d.addLine ("120000", QString {}, 0.8, 0, true));
+    QVERIFY (d.addLine ("120000", "IK0EEE", 0.7, -15, true));
+    d.periodDone ("120000");
+    QCOMPARE (d.periods (), 0);                                     // solo 2 stazioni
+    QVERIFY (d.addLine ("120000", "IK0FFF", 2.4, -3, true));      // passata dopo: terza stazione
+    d.periodDone ("120000");
+    QCOMPARE (d.periods (), 1);                                     // lo stesso periodo, non due
+    QCOMPARE (d.median (), 0.8);                                    // mediana, non media (1,3)
+  }
+
+  void dtPeriodsMedianAndKeep ()
+  {
+    DtPeriods d;
+    auto period = [&d] (QString const& k, double dt) {
+      for (auto const& c : {"A1", "B2", "C3"}) d.addLine (k, c, dt, -5, true);
+      d.periodDone (k);
+    };
+    period ("235930", 0.6);
+    period ("235945", 0.7);
+    QVERIFY (!d.ready ());
+    period ("000000", 2.2);                 // un periodo strano non sposta la mediana
+    QVERIFY (d.ready ());
+    QCOMPARE (d.median (), 0.7);
+    for (int i = 0; i < 8; ++i) period (QStringLiteral ("0001%1").arg (i * 15 % 60, 2, 10, QChar ('0')) + QString::number (i), -0.1);
+    QCOMPARE (d.periods (), kKeepPeriods);  // dopo mezzanotte restano gli ultimi 8 arrivati
+    QCOMPARE (d.median (), -0.1);
+    d.clear ();
+    QCOMPARE (d.periods (), 0);
+    // dopo un cambio della correzione: i periodi misurati con la correzione di prima non contano
+    d.restart ({"120000", "120015"});
+    QVERIFY (!d.addLine ("120000", "A1", 0.1, -5, true));
+    QVERIFY (!d.addLine ("120015", "A1", 0.1, -5, true));
+    QVERIFY (d.addLine ("120030", "A1", 0.1, -5, true));
+  }
+
+  void ntpServerList ()
+  {
+    QCOMPARE (nbm::NtpCheck::serverList (QStringLiteral ("pool.ntp.org")),
+              (QStringList {"pool.ntp.org", "time.google.com", "time.cloudflare.com", "time.windows.com"}));
+    QCOMPARE (nbm::NtpCheck::serverList (QStringLiteral (" ntp1.inrim.it ")).first (), QStringLiteral ("ntp1.inrim.it"));
+    QCOMPARE (nbm::NtpCheck::serverList (QStringLiteral ("TIME.GOOGLE.COM")).size (), 4);   // niente doppioni
+    QCOMPARE (nbm::NtpCheck::serverList (QString {}).first (), QStringLiteral ("pool.ntp.org"));
   }
 
   void correctedClock ()

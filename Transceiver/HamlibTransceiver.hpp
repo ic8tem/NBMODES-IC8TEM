@@ -37,13 +37,20 @@ private:
   void set_agc_off () override;
   void query_rf_power () override;
   void set_rf_power (int percent) override;
+  void power_off () override;   // voce 413
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   bool mode_readback_expected () const override;
 
   bool ptt_on_ = false;
   bool do_pwr_ = false;
   bool do_swr_ = false;
+  bool power_off_armed_ = false;   // voce 413: power_off chiesto, lo esegue do_stop
   bool rf_power_ok_ = false;   // NBMODES (voce 47): radio aperta che legge e scrive RIG_LEVEL_RFPOWER
+  // IC8TEM-Claude (18/12, voce 504, IU8MHG): FT-847, potenza in TX dal misuratore PO (Transceiver/NbmFt847Meter.hpp)
+  bool pwr_requested_ = false;      // casella «Leggere e visualizzare PWR e SWR» (do_pwr_ si spegne in do_start senza wattmetro)
+  bool ft847_po_meter_ = false;     // FT-847 aperto: in TX si legge RIG_LEVEL_ALC (stato TX 0xF7) come potenza
+  bool tx_wanted_ = false;          // NBMODES ha chiesto la TX (anche con PTT VOX, dove ptt_on_ resta spento)
+  bool rf_power_fixed_ = false;     // radio aperta via CAT che non accetta RIG_LEVEL_RFPOWER: scritta al posto del cursore
 
   class impl;
   pimpl<impl> m_;

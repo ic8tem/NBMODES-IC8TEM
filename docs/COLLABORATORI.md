@@ -1,0 +1,59 @@
+# Chi partecipa allo sviluppo di NBMODES-IC8TEM
+
+Voce 417 (IC8TEM, 14/12/2026: «compilare la lista di call che partecipano allo sviluppo»).
+
+Qui ci sono i radioamatori che provano il programma, segnalano difetti o chiedono funzioni. Gli autori dei programmi da cui vengono codice o idee (WSJT-X, JTDX, MSHV, JTSkimmer e gli altri) stanno in [PROVENIENZA.md](PROVENIENZA.md); qui sotto c'è solo un breve richiamo.
+
+Regole: il nome di persona compare solo se è già pubblico nel README o nella finestra Informazioni; niente email, telefoni, indirizzi o percorsi del PC. Ogni nominativo di tester citato nelle sessioni va aggiunto qui, in `widgets/about.cpp` (Aiuto › Informazioni), nel README (it/en) e nel capitolo dei ringraziamenti del manuale (it/en).
+
+## Tester con un grazie speciale
+
+| Nominativo | Nome | Ruolo | Voci |
+|---|---|---|---|
+| IK0NHT | Pierluigi (ex IU0DHV) | prove in aria, richieste sulla vista e sul doppio clic, segnalazioni del divisore | 156, 405 |
+| IK7FPV | Giuseppe | prove delle versioni di collaudo | — |
+| IW2DNI | Johan | prove con SunSDR e TCI, sorgente SDR TCI | 381 |
+| IZ7NLJ | Fabio | vista JTDX su schermi piccoli, grafica, colori delle decodifiche | 98, 335 |
+
+## Tester
+
+| Nominativo | Nome | Ruolo | Voci |
+|---|---|---|---|
+| IU2SLB | Davide | prove delle versioni di collaudo | — |
+| DK5EW | Erwin | richieste per MSHV, prove | — |
+| IW1DQS | Davide | righe dei pannelli, invio UDP al log (EasyLog), cambio profilo in compatta, evidenziazione di nominativi e locatori, chiamanti in rosso | 109, 300, 440-442 |
+| IU1TKT | Tamara | righe dei pannelli | 109 |
+| IZ0JNY | Ivan | guadagno di ricezione col TCI, ExpertSDR in TCI, rotori e amplificatore in una finestra, schede delle Impostazioni tagliate | 91, 428, 429 |
+| IU6PPX | Cristian | prove delle versioni di collaudo; registro con l'FTDX-10 e il CAT muto, col nominativo del suo club IQ6TC (4/12, «Cerca CAT») | — |
+| IT9FTP | Giuseppe | QO-100 con up-converter, split libero, log del satellite | 300, 432 |
+| IZ8DSX | Luigi | registro con l'IC-9700 in split (12/12) | — |
+| IU5HIU | Simona | **prove e programmi su Linux**, parametri da riga di comando | 147 |
+| IC8FAX | Giacobbe | registri MSK144, vista MSHV che non torna a MSK144 (registro del 15/12) | 415 |
+| IU8RYQ | Claudio | QO-100 a 13 cm, offset con il segno sbagliato | 92 |
+| IU1DOF | Mario | registro sul motore sensibile e sul doppio NB | — |
+| IK0CHU | Mauro | dimensione dei caratteri nelle finestre | — |
+| IK3BNO | Ermanno | divisore bloccato nella vista JTDX, Auto Seq in compatta | 405 |
+| IK5AEQ | Luca | MSK144 contro MSHV, chiamata split e TX CQ | 416, 420 |
+| IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
+| IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
+| IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
+| IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio | 437 |
+| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
+| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
+| IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
+| IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
+| IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande | 479, 481 |
+| IU8MHG | Gianni | prove delle versioni di collaudo; segnalazione e registro verboso: spettro e decodifica fermi sotto 500 Hz dopo l'import da WSJT-X | 483 |
+
+## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
+
+Non sono tester: sono citati per il codice o per le idee prese dai loro programmi.
+
+- Base e modi digitali: K1JT, K9AN, G4WJS e il WSJT Development Group (WSJT-X); IU8LMC e 9H1SR (superldpc); IV3NWV (SuperFox).
+- Programmi da cui vengono codice o idee: JTDX (UA3DJY e collaboratori), MSHV (LZ2HV), JTSkimmer (VE3NEA), WSJT-Z (SQ9FVE), F5UKW (idee della Caccia W&P+), JTDX-VU e mshv-macos-port (VU2CPL), DG2YCB, IZ6NNH, FSK441-PLUS (GW4WND), Club Log Universal Listener (IK2JUB), Linrad (SM5BSZ).
+- Filtri «ZAP» e «NB2» della riga Segnale (voce 467, solo idee, codice scritto per NBMODES): NB2 da WDSP (Warren Pratt, NR0V), con il «con e senza» di MSHV-IC8TEM (IC8TEM, su MSHV di LZ2HV) e la riparazione a predizione lineare come in UHSDR (Michael Wild, DL2FW); ZAP dallo ZAP del vecchio WSJT (K1JT e WSJT Development Group).
+- Idee per singole voci, codice scritto da capo: PA1HD (QO-100, voci 443 e 404), VU3EXH (voci 181, 185), F4NJU (voci 200-201), SQ5WBW (202), JK1VUZ (204), KF0OZX (211), WA1HCO (212), KK7GWY (153-154), F5VKV (T4).
+
+## Non sono in questo elenco
+
+Nominativi di esempio dei documenti e delle prove (K1ABC, W9XYZ…), stazioni sentite in aria o comparse nei registri (IK8IUQ, DM5KM, IV3KKW, ON4YA, BG0FQU, JQ7GAD, OZ1IIL, JA4TKY, OM6KDD, VA7QI…) e chi ha fatto richieste su gruppi pubblici ad altri programmi senza collaborare con IC8TEM (SM7FWZ, F2CT; decisione di IC8TEM del 15/12: «loro non hanno collaborato con me, DK5EW invece sì»).

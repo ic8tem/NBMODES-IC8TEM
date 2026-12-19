@@ -17,7 +17,7 @@ void MainWindow::showSoundInError(const QString& errorMsg)
   LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\": riavvio automatico ogni 5 s");
   nbmShowError (tr ("Error in Sound Input"),
                 errorMsg + QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s."));
-  m_nbmAudioReconnect.failed (QDateTime::currentMSecsSinceEpoch ());
+  m_nbmAudioReconnect.failed (nbm::power::uptimeMs ());   // voce 495: stesso tempo di nbmReconnectTick
 }
 
 void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
@@ -111,6 +111,14 @@ void MainWindow::subProcessError (QString const& program, QStringList const& pro
 {
   if (m_valid)
     {
+      // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): se l'eseguibile (es. wsprd) manca, per
+      // esempio in quarantena dall'antivirus, il popup spiega quale file e cosa fare invece del messaggio di sistema
+      if (nbmProcessFileMissing (program))
+        {
+          m_valid = false;              // ensures exit if still constructing
+          QTimer::singleShot (0, this, SLOT (close ()));
+          return;
+        }
       QStringList arguments;
       for (auto argument: processArguments)
         {

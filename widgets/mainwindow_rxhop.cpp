@@ -37,12 +37,14 @@ void MainWindow::nbmRxHopSetup ()
   m_nbmRxHop.load (m_settings);
   QMenu * menu = m_nbmFt8Menu ? m_nbmFt8Menu : ui->menuTools;
   m_nbmRxHopAct = new QAction {tr ("Band rotation listening (RX only)"), this};
+  m_nbmRxHopAct->setObjectName (QStringLiteral ("nbmActRxHop"));
   m_nbmRxHopAct->setCheckable (true);
   m_nbmRxHopAct->setToolTip (tr ("Changes band every N periods, by night, day and grey line at your locator. "
                                  "Transmission stays blocked while it is on."));
   connect (m_nbmRxHopAct, &QAction::toggled, this, [this] (bool on) {nbmRxHopSet (on);});
   menu->addAction (m_nbmRxHopAct);
   auto * opts = new QAction {tr ("Band rotation listening (RX only)…"), this};
+  opts->setObjectName (QStringLiteral ("nbmActRxHopOptions"));
   connect (opts, &QAction::triggered, this, [this] {
       auto const ft = m_config.frequencies ()->all_bands (m_config.region (), m_mode == "FT4" ? Modes::FT4 : Modes::FT8);
       QStringList bands;

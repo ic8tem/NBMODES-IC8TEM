@@ -84,6 +84,13 @@ QWidget#nbmHeader QLabel#nbmHeaderTitleSmall { font-weight: 700; }
 QLabel#lh_decodes_headings_label, QLabel#rh_decodes_headings_label { background-color: @head@; color: @fore2@; }
 QWidget#nbmHeader QPushButton { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 5px 12px; }
 QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
+/* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
+QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
+QWidget#nbmHeader QPushButton::menu-indicator { image: none; width: 0px; }
+QWidget#nbmHeader QComboBox { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 1px 6px 1px 8px; min-height: 0px; max-height: 19px; }
+QWidget#nbmHeader QComboBox:hover { background: @barbtn@; }
+QWidget#nbmHeader QComboBox::drop-down { border: 0; width: 16px; }
+QWidget#nbmHeader QComboBox QAbstractItemView { background: @panel@; color: @fore@; selection-background-color: @accent@; selection-color: @accentfore@; }
 QWidget#nbmModeStrip, QWidget#nbmBandStrip { border-bottom: 1px solid @border@; }
 QWidget#nbmModeStrip QLabel, QWidget#nbmBandStrip QLabel { color: @muted@; }
 QPushButton[nbmPill="true"] { background: @pill@; color: @pillfore@; border: 1px solid @pillborder@; border-radius: 10px; padding: 3px 11px; min-height: 18px; }
@@ -108,6 +115,9 @@ QMenuBar::item:selected { background: @barbtn@; }
 QLabel[nbmSectionHead="true"] { background-color: @head@; color: @fore2@; font-weight: 600; padding: 6px 12px; }
 QFrame#nbmCard { background-color: @card@; border: 1px solid @border@; border-radius: 8px; }
 QFrame#nbmCard QLabel { background: transparent; }
+/* IC8TEM-Claude (18/12, voce 498): tendina dei risultati della ricerca nel manuale (NbmManualWindow.cpp) */
+QFrame#nbmManualResults { background-color: @panel@; border: 1px solid @border@; }
+QFrame#nbmManualResults QLabel { background: transparent; color: @muted@; }
 QLabel#nbmCardTitle { font-weight: 600; color: @fore@; }
 /* IC8TEM-Claude (6/12): Display meteor scatter, finestra QWidget a se' con il fondo e i controlli del tema */
 QWidget#nbmPingDisplay { background-color: @back@; color: @fore@; }
@@ -186,6 +196,11 @@ QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { i
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
 QDialog QTabWidget::pane { border: 1px solid @border@; border-radius: 8px; top: -1px; background: @card@; }
 QDialog QTabBar::tab { background: transparent; color: @muted@; border: 0; border-bottom: 2px solid transparent; padding: 6px 14px; margin-right: 2px; }
+/* IC8TEM-Claude (16/12, voce 429, IZ0JNY «requencie»): Qt misura la scheda col carattere della barra e disegna
+   la scelta in semigrassetto, piu' larga: il nome usciva dai lati ed era tagliato. La barra ha il carattere 600
+   (misura giusta per tutte), le schede non scelte si disegnano normali: aspetto uguale a prima. */
+QDialog QTabBar, QDialog QGroupBox QTabBar { font-weight: 600; }
+QDialog QTabBar::tab:!selected { font-weight: normal; }
 QDialog QTabBar::tab:hover { color: @fore@; }
 QDialog QTabBar::tab:selected { color: @fore@; border-bottom: 2px solid @accent@; font-weight: 600; }
 QDialog QListView, QMainWindow QListView, QDialog QListWidget, QMainWindow QListWidget, QDialog QTreeView, QMainWindow QTreeView, QDialog QTableView, QMainWindow QTableView { border: 1px solid @border@; border-radius: 6px; }
@@ -272,6 +287,8 @@ QMainWindow QPushButton[nbmBig="true"][nbmLow="true"], QMainWindow QToolButton#n
 /* IC8TEM-Claude (12/12, voce 322, revisione): scheda stretta anche sugli schermi piccoli, senza margine verticale */
 QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 0px 4px; }
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
+/* voce 407: nella scheda stretta la risposta al CQ sta sotto Auto Seq: senza un minimo la riga la riduceva a un filo */
+QMainWindow QComboBox#respondComboBox { min-height: 16px; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }

@@ -146,6 +146,9 @@ namespace nbm
   std::unique_ptr<IqBackend> makeIcomD3xxBackend ();
   std::unique_ptr<IqBackend> makeSoundIqBackend ();
   std::unique_ptr<IqBackend> makeRtlTcpBackend ();      // IC8TEM-Claude (5/12, S4)
+  std::unique_ptr<IqBackend> makeSpyServerBackend ();   // IC8TEM-Claude (16/12, voce 44b S7)
+  std::unique_ptr<IqBackend> makeKiwiIqBackend ();      // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR I/Q)
+  std::unique_ptr<IqBackend> makeKiwiAudioBackend ();   // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR audio USB)
 
   QStringList iqBackendNames ()
   {
@@ -153,7 +156,7 @@ namespace nbm
 #if defined (Q_OS_WIN)
     names << "extio";
 #endif
-    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp";
+    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp" << "spyserver" << "kiwisdr" << "kiwisdr-audio";
     return names;
   }
 
@@ -169,6 +172,9 @@ namespace nbm
     if (name == "soundiq") return makeSoundIqBackend ();
     if (name == "sdrangel") return makeSdrAngelBackend ();
     if (name == "rtl_tcp") return makeRtlTcpBackend ();
+    if (name == "spyserver") return makeSpyServerBackend ();
+    if (name == "kiwisdr") return makeKiwiIqBackend ();
+    if (name == "kiwisdr-audio") return makeKiwiAudioBackend ();
     return {};
   }
 
@@ -286,6 +292,7 @@ namespace nbm
   {
     if (!backend_) return;
     double const ifHz = ifOf (dialRf_);
+    QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: prima di mutex_ (vedi l'ordine nel .hpp)
     QMutexLocker lock {&mutex_};
     if (backend_->name () == "ic7610" && dialRf_ > 0)
       {
@@ -293,11 +300,27 @@ namespace nbm
         backend_->setCenterHz (ifHz);
         if (channel_) channel_->setCenter (ifHz);
       }
+    // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR audio, il ricevitore demodula USB sulla frequenza chiesta: la portante
+    // va sempre sulla sintonia (a 12 kHz il canale con 1 kHz di spostamento starebbe ancora «in banda», ma il KiwiSDR
+    // taglia sopra 4900 Hz). Fuori dalla gamma del KiwiSDR setCenterHz da' false e il canale resta com'era
+    else if (backend_->tracksDial () && channel_ && dialRf_ > 0 && backend_->setCenterHz (ifHz))
+      channel_->setCenter (backend_->centerHz ());
     if (channel_) channel_->setDial (ifHz);
     bool const two = config_.value ("ch2Enabled").toBool () && config_.value ("ch2DialHz").toDouble () > 0;
     double const if2pre = ifOf (config_.value ("ch2DialHz").toDouble ());
-    // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali
-    if (channel_ && !channel_->inBand () && backend_->setCenterHz (two ? (ifHz + if2pre) / 2.0 - 30000.0 : ifHz - 50000.0))
+    // centro fuori: lo si sposta 50 kHz sotto la sintonia (fuori dalla riga dello zero) o a meta' dei due canali.
+    // IC8TEM-Claude (16/12, voce 44b S7, revisione): al massimo un quarto del campionamento: SpyServer a 48 kS/s ha
+    // solo +-24 kHz e 50 kHz lasciavano il canale fuori banda per sempre (nessun audio). Da 200 kS/s in su non cambia.
+    double const fsNow = backend_->sampleRate ();
+    double const off1 = std::min (50000.0, 0.25 * fsNow), off2 = std::min (30000.0, 0.25 * fsNow);
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): sotto i 22 kS/s (KiwiSDR a 12 kS/s) nemmeno fs/4 basta: l'audio
+    // 100-4900 Hz del canale (centro 2500 Hz, +-2450) sta nella banda solo col centro sull'audio stesso, e un secondo
+    // canale lontano non ci sta comunque. Il KiwiSDR non ha la riga dello zero (I/Q digitale). Revisione: solo a
+    // campionamento basso e con la sintonia nota (prima anche rtl_tcp con due canali lontani finiva con lo zero a 2500 Hz
+    // audio, e senza sintonia il KiwiSDR andava a 2,5 kHz); un solo comando di sintonia per spostamento.
+    bool const lowRate = fsNow > 0 && fsNow < 22000.0;
+    if (channel_ && !channel_->inBand () && (!lowRate || dialRf_ > 0)
+        && backend_->setCenterHz (lowRate ? ifHz + 2500.0 : two ? (ifHz + if2pre) / 2.0 - off2 : ifHz - off1))
       channel_->setCenter (backend_->centerHz ());
     // IC8TEM-Claude (9/12, QO-100): se il campionamento basta, il centro va tra il dial e il beacon PSK, cosi' lo
     // spettro li vede tutti e due e la correzione dell'LNB si misura mentre si ascolta il segmento digitale
@@ -324,26 +347,60 @@ namespace nbm
         channel2_->setCenter (backend_->centerHz ());
         channel2_->setDial (if2);
         // popup 7 (solo secondo canale, ricezione principale dalla radio): il centro segue il secondo canale
-        if (!channel_ && !channel2_->inBand () && backend_->setCenterHz (if2 - 30000.0))
+        // voce 44b: il KiwiSDR audio (tracksDial) va sempre sulla frequenza del secondo canale
+        bool const track2 = backend_->tracksDial ();
+        if (!channel_ && (track2 || !channel2_->inBand ())
+            && backend_->setCenterHz (track2 ? if2 : lowRate ? if2 + 2500.0 : if2 - off2))
           channel2_->setCenter (backend_->centerHz ());
         channel2_->setGain (std::pow (10.0, config_.value ("gainDb", 0.0).toDouble () / 20.0));
-        if (!channel2_->inBand ()) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
+        // IC8TEM-Claude (17/12, voce 457, verifica 451 R1-8): gli avvisi una volta per frequenza, non a ogni QSY
+        bool const warnNew = qint64 (if2) != ch2WarnedHz_;
+        if (!channel2_->inBand ())
+          {
+            if (warnNew) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz fuori dalla banda dell'SDR");
+            ch2WarnedHz_ = qint64 (if2);
+          }
+        // IC8TEM-Claude (16/12, voce 44b, revisione): col KiwiSDR audio il flusso e' solo la banda USB sopra la portante
+        // del canale principale: un secondo canale su un'altra frequenza sembrava «in banda» a 12 kHz ma prendeva
+        // l'immagine rovesciata (sotto) o la banda tagliata a 4900 Hz (sopra), senza avviso. Si spegne e si dice
+        else if (track2 && std::abs (if2 - backend_->centerHz ()) >= 1.0)
+          {
+            if (warnNew) LOG_WARN ("SDR: secondo canale " << qint64 (if2) << " Hz non disponibile col KiwiSDR audio (solo la frequenza della radio)");
+            ch2WarnedHz_ = qint64 (if2);
+            channel2_.reset ();
+            QMutexLocker o {&outMutex_};   // voce 44b su rel1100: pending2_ lo usano anche il thread secondario e pump
+            pending2_.clear ();
+          }
+        else ch2WarnedHz_ = -1;   // canale buono: un problema che torna si dice di nuovo
       }
     else
       {
         channel2_.reset ();
+        ch2WarnedHz_ = -1;   // IC8TEM-Claude (17/12, voce 457, revisione): riacceso, l'avviso torna
+        QMutexLocker o {&outMutex_};
         pending2_.clear ();
       }
     // T2: canali a banda larga (frequenze RF fisse, es. le frequenze delle spedizioni in HF)
     auto const wd = config_.value ("wideDials").toList ();
+    // IC8TEM-Claude (16/12, voce 44b, revisione): col KiwiSDR audio (solo la banda USB sulla sintonia) i canali a banda
+    // larga darebbero immagini: restano tutti «fuori banda» (avviso gia' esistente) e il centro non si sposta per loro
+    wideBlocked_ = backend_->tracksDial ();
     // voce 392: anche quando cambia la correzione in ppm (i canali si rifanno con la FI nuova)
     if (wd != wideDials_ || wide_.size () != size_t (wd.size ()) || widePpm_ != ppmEff ())
       {
         wideDials_ = wd;
         widePpm_ = ppmEff ();
+        ++wideVer_;                    // voce 380: il thread secondario non mescola blocchi dei canali vecchi e nuovi
         wide_.clear ();
         wideOutSent_ = QList<int> {-1};
-        pendingWide_.assign (wd.size (), {});
+        {
+          QMutexLocker o {&outMutex_};
+          pendingWide_.assign (wd.size (), {});
+        }
+        // voce 380, punto 4: a piena frequenza (cosi' il conto dei «fuori banda» e' quello dell'SDR); la decimazione
+        // comune la rimette applyWideDecimation qui sotto, se i canali nuovi ci stanno
+        wideDec_.reset ();
+        wideDecK_ = 0;
         for (auto const& v : wd)
           wide_.emplace_back (new IqChannel {backend_->sampleRate (), backend_->centerHz (),
                                              ifOf (v.toDouble ()), IqChannel::OutRate12});   // voce 380, punto 1
@@ -354,7 +411,7 @@ namespace nbm
     // IC8TEM-Claude (10/12, voce 115): SDR solo per i canali a banda larga (nessun canale principale ne' secondo):
     // il centro va dove ci stanno tutti, se la loro distesa ci sta (prima restava quello delle impostazioni e i canali
     // fuori si saltavano senza dirlo). L'IC-7610 no: il suo I/Q e' centrato sul Main della radio.
-    if (!channel_ && !channel2_ && !wide_.empty () && backend_->name () != "ic7610")
+    if (!channel_ && !channel2_ && !wide_.empty () && backend_->name () != "ic7610" && !wideBlocked_)
       {
         QList<double> ifs;
         for (auto const& v : wideDials_) ifs << ifOf (v.toDouble ());
@@ -370,6 +427,14 @@ namespace nbm
           LOG_INFO ("SDR: centro " << qint64 (backend_->centerHz ()) << " Hz per i canali a banda larga");
       }
     for (auto& w : wide_) w->setCenter (backend_->centerHz ());
+    applyWideDecimation ();            // voce 380, punto 4: dopo il centro (decide su dove stanno ora i canali)
+    // voce 380, revisione: i blocchi gia' in coda col centro di prima non si canalizzano col centro nuovo (audio di
+    // un'altra frequenza RF): diventano silenzio (i tempi del periodo restano giusti)
+    if (backend_->centerHz () != sideCenterHz_)
+      {
+        sideCenterHz_ = backend_->centerHz ();
+        ++sideCenterGen_;
+      }
     // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q a 96 kHz per
     // QMAP/MAP65. I filtri si rifanno solo quando cambia la frequenza di campionamento; FI (centro, LO del transverter,
     // ppm, deriva del QO-100) e centro dell'SDR ritoccano solo l'NCO (revisione: col QO-100 ogni Hz di deriva rifaceva
@@ -385,7 +450,10 @@ namespace nbm
           iqOutKey_ = key;
           iqOutRf_ = rf;
           iqOutWarnAt_ = -1;
-          pendingIq_.clear ();
+          {
+            QMutexLocker o {&outMutex_};
+            pendingIq_.clear ();
+          }
           iqRest_.clear ();
           // revisione: il canalizzatore costa circa 0,1 G cicli/s a 2,4 MS/s e quasi mezzo core a 10 MS/s
           if (iqOut_ && backend_->sampleRate () > 3.0e6)
@@ -426,7 +494,7 @@ namespace nbm
     }
     {
       QList<int> out;
-      for (size_t i = 0; i < wide_.size (); ++i) if (!wide_[i]->inBand ()) out << int (i);
+      for (size_t i = 0; i < wide_.size (); ++i) if (wideBlocked_ || !wide_[i]->inBand ()) out << int (i);   // voce 44b
       double const half = 0.5 * backend_->sampleRate ();
       double const c = backend_->centerHz () + lo ();
       if (!wide_.empty () && (out != wideOutSent_ || (!out.isEmpty () && std::abs (c - wideBandSent_) > 1.0)))
@@ -500,7 +568,6 @@ namespace nbm
         qint64 const arrived = QDateTime::currentMSecsSinceEpoch ();   // voce 380: prima del mutex e della canalizzazione
         QMutexLocker lock {&mutex_};
         iqIn_ += n;                                // voce 13: si contano anche senza canale principale
-        if (n > 0) iqArrivalMs_ = std::max (iqArrivalMs_, arrived);   // revisione: mai all'indietro (piu' thread)
         iqTotal_ += n;                             // voce 381: per la riga SDR del riquadro Stato
         if (qoOn_ && !suspended_ && n > 0)        // IC8TEM-Claude (9/12, QO-100): I/Q per lo spettro e il beacon
           {
@@ -521,27 +588,12 @@ namespace nbm
             n = int (nbOut_.size ());
             if (n <= 0) return;
           }
-        for (size_t w = 0; w < wide_.size (); ++w)
-          if (wide_[w]->inBand ())
-            {
-              wide_[w]->process (x, n, pendingWide_[w]);
-              // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
-              if (pendingWide_[w].size () > 12000 * 2) pendingWide_[w].erase (pendingWide_[w].begin (), pendingWide_[w].end () - 12000);
-            }
-        if (iqOut_ && iqOut_->inBand ())         // voce 394: uscita I/Q per QMAP/MAP65 (dopo il noise blanker)
-          {
-            iqOut_->process (x, n, pendingIq_);
-            if (pendingIq_.size () > 96000 * 2) pendingIq_.erase (pendingIq_.begin (), pendingIq_.end () - 96000);
-          }
+        // voce 380, punto 3: secondo canale, canali larghi e uscita I/Q nel thread a priorita' normale (dopo il blanker:
+        // stessi campioni di prima). Qui resta solo il canale principale.
+        if (channel2_ || !wide_.empty () || iqOut_) pushSide (x, n, arrived, backend_ ? backend_->sampleRate () : 0.0);
         if (channel_) channel_->process (x, n, pending_);
         static int slow = 0;
         if (pt.elapsed () > 15 && ++slow % 50 == 1) LOG_WARN ("SDR: canalizzazione lenta, " << pt.elapsed () << " ms per " << n << " campioni");
-        if (channel2_)
-          {
-            channel2_->process (x, n, pending2_);
-            // voce 380: a 12 kHz (oltre 2 s non consumati si tiene l'ultimo secondo, come prima)
-            if (pending2_.size () > 12000 * 2) pending2_.erase (pending2_.begin (), pending2_.end () - 12000);
-          }
         if (pending_.size () > 48000 * 2)          // oltre 2 s non consumati: si perde il piu' vecchio
           {
             pending_.erase (pending_.begin (), pending_.end () - 48000);
@@ -550,9 +602,15 @@ namespace nbm
       };
     backend_->onCenterChanged = [this] (double hz) {
         {
+          QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: prima di mutex_
           QMutexLocker lock {&mutex_};
           if (channel_) channel_->setCenter (hz);
           if (channel2_) channel2_->setCenter (hz);
+          if (hz != sideCenterHz_)
+            {
+              sideCenterHz_ = hz;
+              ++sideCenterGen_;
+            }
         }
         applyDial ();
         // IC8TEM-Claude (13/12, voce 381): la riga «SDR TCI I/Q …: centro … MHz» esce all'apertura, prima del dds,
@@ -577,10 +635,14 @@ namespace nbm
         healthDetail_ = detail;
         Q_EMIT streamHealth (code, detail);
       };
+    // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password, ritardo) nella barra di stato
+    backend_->onWarning = [this] (QString const& text) {Q_EMIT sdrWarning (text);};
     backend_->setTransmitting (tx_);
+    startSide ();                                  // voce 380, punto 3: prima di open (i motori a thread mandano subito)
     QString err;
     if (!backend_->open (config_, &err))
       {
+        stopSide ();
         backend_.reset ();
         sink_ = nullptr;
         failMs_ = QDateTime::currentMSecsSinceEpoch ();
@@ -617,6 +679,12 @@ namespace nbm
     d.channel_layout = AudioStreamDescriptor::ChannelLayout::Mono;
     d.clock_domain = AudioStreamDescriptor::ClockDomain::SystemClock;
     d.timing_evidence = AudioStreamDescriptor::TimingEvidence::CaptureTimeAnchored;
+    // IC8TEM-Claude (16/12, voce 44b S7): ritardo noto subito (ritardo= a mano); quello misurato arriva in pump
+    descriptor_ = d;
+    latencyApplied_ = backend_->latencyMs ();
+    latencyChangedMs_ = 0;
+    d.arrival_latency_ms = latencyApplied_;
+    if (latencyApplied_) LOG_INFO ("SDR: ritardo della sorgente " << latencyApplied_ << " ms tolto dall'ora dei campioni");
     if (main) setStreamDescriptor (d);
     statsTimer_->start ();           // voce 381
     timer_->start ();
@@ -627,6 +695,242 @@ namespace nbm
     Q_EMIT sdrStatus (text);
     Q_EMIT status (text);
     reportStats ();                  // voce 381: la riga SDR compare subito («in avvio»)
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, punto 3, IC8TEM: «per trattare il discorso di tci a 96khz»): prima tutti i canali
+  // si canalizzavano nel thread che riceve l'I/Q. Col TCI e' m_audioThread (HighPriority), lo stesso del Modulator e
+  // dell'uscita TX: con «Riempi» (11-15 canali larghi) a 192 kHz su un PC a 2 core l'audio di trasmissione poteva
+  // aspettare la canalizzazione. Ora secondo canale, canali larghi e uscita I/Q vanno in un thread solo, a priorita'
+  // normale (std::thread su Windows: THREAD_PRIORITY_NORMAL), con una coda corta (mezzo secondo di I/Q, al massimo 1M
+  // campioni = 8 MB): se il PC non sta al passo si scartano i blocchi piu' vecchi e lo si dice nel registro (JTSkimmer
+  // butta via tutta la coda; qui solo il necessario, i canali larghi tengono quasi tutto il periodo). Il canale
+  // principale resta nel thread del motore: verso il Detector niente cambia.
+  void SdrAudioInput::startSide ()
+  {
+    if (side_.joinable ()) return;
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      sideStop_ = false;
+      sideQueue_.clear ();
+      sideQueued_ = 0;
+    }
+    sideDropped_ = 0;
+    sideBusyNs_ = 0;
+    sideAudioNs_ = 0;
+    sideLogMs_ = QDateTime::currentMSecsSinceEpoch ();
+    side_ = std::thread {[this] {sideLoop ();}};
+  }
+
+  void SdrAudioInput::stopSide ()
+  {
+    if (!side_.joinable ()) return;
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      sideStop_ = true;
+    }
+    sideCv_.notify_all ();
+    side_.join ();
+    std::lock_guard<std::mutex> l {sideMutex_};
+    sideQueue_.clear ();
+    sideQueued_ = 0;
+    sidePool_.clear ();
+    if (qint64 const d = sideDropped_.exchange (0))
+      LOG_WARN ("SDR: canali secondari, " << d << " campioni I/Q scartati dall'ultima riga (PC indietro)");
+  }
+
+  // dal thread del motore, con mutex_ preso (ordine: mutex_ e poi sideMutex_)
+  void SdrAudioInput::pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs)
+  {
+    if (n <= 0 || !side_.joinable ()) return;
+    size_t const limit = std::min (size_t (std::max (fs, 48000.0) / 2), size_t (1) << 20);
+    {
+      std::lock_guard<std::mutex> l {sideMutex_};
+      SideBlock b;
+      if (!sidePool_.empty ())
+        {
+          b.iq = std::move (sidePool_.back ());
+          sidePool_.pop_back ();
+        }
+      b.iq.assign (x, x + n);
+      b.ms = arrivedMs;
+      b.fs = fs;
+      b.gen = sideGen_.load ();
+      b.cgen = sideCenterGen_.load ();
+      b.gap = 0;
+      sideQueued_ += size_t (n);
+      sideQueue_.push_back (std::move (b));
+      while (sideQueued_ > limit && sideQueue_.size () > 1)   // coda piena: via i blocchi piu' vecchi
+        {
+          auto& old = sideQueue_.front ();
+          sideQueued_ -= old.iq.size ();
+          sideDropped_ += qint64 (old.iq.size ());
+          // voce 380, revisione: quanto si scarta diventa silenzio prima del blocco dopo, non audio attaccato a quello
+          // di prima (DT falso, come la pausa in TX della voce 392)
+          size_t const gone = old.gap + old.iq.size ();
+          if (sidePool_.size () < 8) sidePool_.push_back (std::move (old.iq));
+          sideQueue_.pop_front ();
+          sideQueue_.front ().gap += gone;
+        }
+    }
+    sideCv_.notify_one ();
+  }
+
+  void SdrAudioInput::sideLoop ()
+  {
+    // buffer del solo thread secondario: si canalizza qui, poi si aggiunge ai campioni pronti con un giro breve
+    std::vector<short> loc2;
+    std::vector<std::vector<short>> locWide;
+    std::vector<std::complex<float>> locIq;
+    double carry12 = 0, carry96 = 0;                   // frazioni di campione del silenzio (blocchi scartati)
+    auto put = [] (auto& dst, auto const& src, size_t zeros, size_t keep) {
+      typename std::decay_t<decltype (dst)>::value_type const z {};
+      dst.insert (dst.end (), std::min (zeros, keep * 2), z);   // mai piu' di 2 s di silenzio in un colpo
+      dst.insert (dst.end (), src.begin (), src.end ());
+      if (dst.size () > keep * 2) dst.erase (dst.begin (), dst.end () - keep);   // oltre 2 s: l'ultimo secondo
+    };
+    for (;;)
+      {
+        SideBlock b;
+        {
+          std::unique_lock<std::mutex> l {sideMutex_};
+          sideCv_.wait (l, [this] {return sideStop_ || !sideQueue_.empty ();});
+          if (sideStop_) return;
+          b = std::move (sideQueue_.front ());
+          sideQueue_.pop_front ();
+          sideQueued_ -= b.iq.size ();
+        }
+        // voce 380, revisione: mai mutex_ (onSamples), e chanMutex_ solo un canale alla volta; la spia conta il
+        // lavoro, non l'attesa dei lucchetti
+        if (b.gen == sideGen_.load () && !b.iq.empty () && b.fs > 0)
+          {
+            qint64 busy = 0;
+            auto const * x = b.iq.data ();
+            int const n = int (b.iq.size ());
+            bool const live = b.cgen == sideCenterGen_.load ();   // se no: centro cambiato, il blocco diventa silenzio
+            auto const * xw = x;
+            int nw = n;
+            quint64 wver = 0;
+            size_t nWide = 0;
+            {
+              QMutexLocker chan {&chanMutex_};
+              QElapsedTimer t;
+              t.start ();
+              wver = wideVer_;
+              nWide = wide_.size ();
+              // voce 380, punto 4: i canali larghi leggono l'I/Q gia' decimato una volta sola per tutti
+              if (live && wideDec_ && nWide > 0)
+                {
+                  wideDec_->process (x, n, wideDecOut_);
+                  xw = wideDecOut_.data ();
+                  nw = int (wideDecOut_.size ());
+                }
+              busy += t.nsecsElapsed ();
+            }
+            loc2.clear ();
+            locIq.clear ();
+            locWide.resize (nWide);
+            for (auto& v : locWide) v.clear ();
+            if (live)
+              {
+                for (size_t w = 0; w < nWide; ++w)
+                  {
+                    QMutexLocker chan {&chanMutex_};
+                    if (wideVer_ != wver) break;     // canali rifatti nel frattempo: questo blocco non va ai nuovi
+                    QElapsedTimer t;
+                    t.start ();
+                    if (wide_[w]->inBand () && !wideBlocked_ && nw > 0) wide_[w]->process (xw, nw, locWide[w]);   // voce 44b: non col KiwiSDR audio
+                    busy += t.nsecsElapsed ();
+                  }
+                {
+                  QMutexLocker chan {&chanMutex_};
+                  QElapsedTimer t;
+                  t.start ();
+                  if (iqOut_ && iqOut_->inBand ()) iqOut_->process (x, n, locIq);   // voce 394 (dopo il blanker)
+                  busy += t.nsecsElapsed ();
+                }
+                {
+                  QMutexLocker chan {&chanMutex_};
+                  QElapsedTimer t;
+                  t.start ();
+                  if (channel2_) channel2_->process (x, n, loc2);
+                  busy += t.nsecsElapsed ();
+                }
+              }
+            // silenzio al posto dei campioni scartati (coda piena) e dei blocchi del centro di prima
+            double const quiet = double (b.gap) + (live ? 0.0 : double (n));
+            carry12 += quiet * 12000.0 / b.fs;
+            carry96 += quiet * 96000.0 / b.fs;
+            size_t const z12 = size_t (carry12), z96 = size_t (carry96);
+            carry12 -= double (z12);
+            carry96 -= double (z96);
+            {
+              QMutexLocker chan {&chanMutex_};
+              QMutexLocker out {&outMutex_};
+              if (wideVer_ == wver)
+                for (size_t w = 0; w < nWide && w < wide_.size () && w < pendingWide_.size (); ++w)
+                  if (wide_[w]->inBand () && !wideBlocked_) put (pendingWide_[w], locWide[w], z12, 12000);
+              if (iqOut_ && iqOut_->inBand ()) put (pendingIq_, locIq, z96, 96000);
+              if (channel2_) put (pending2_, loc2, z12, 12000);
+              // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
+              iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
+            }
+            sideBusyNs_ += busy;
+          }
+        if (b.fs > 0) sideAudioNs_ += qint64 (double (b.iq.size ()) * 1e9 / b.fs);
+        std::lock_guard<std::mutex> l {sideMutex_};
+        if (sidePool_.size () < 8) sidePool_.push_back (std::move (b.iq));
+      }
+  }
+
+  // IC8TEM-Claude (16/12, voce 380, punto 4, IC8TEM: «per trattare il discorso di tci a 96khz»): decimazione comune
+  // prima dei canali larghi. Si accende solo se conviene (almeno WideDecMin canali: sotto, il filtro comune costa piu'
+  // di quello che fa risparmiare) e solo se tutti i canali stanno nella banda utile dopo la decimazione (il centro non
+  // si sposta: col TCI e' il DDS). Fino a 48 kHz. Isteresi di 2 kHz per salire di un passo: un centro che si muove di
+  // poco (deriva del QO-100, DDS ritoccato) non rifa' i canali a ogni giro.
+  namespace
+  {
+    int constexpr WideDecMin = 4;
+    double constexpr WideDecMarginHz = 2000.0;
+  }
+
+  int SdrAudioInput::wideDecSteps (double fs, double center) const
+  {
+    if (wideDials_.size () < WideDecMin || fs <= 0) return 0;
+    int k = 0;
+    for (int t = 1; fs / double (1 << t) >= 48000.0 && t <= 8; ++t)
+      {
+        double const half = IqDecimator::usableHalf (fs, t) - (t > wideDecK_ ? WideDecMarginHz : 0.0);
+        bool fits = true;
+        for (auto const& v : wideDials_)
+          if (std::abs (ifOf (v.toDouble ()) + 2500.0 - center) + 2450.0 > half) {fits = false; break;}
+        if (!fits) break;
+        k = t;
+      }
+    return k;
+  }
+
+  void SdrAudioInput::applyWideDecimation ()
+  {
+    if (!backend_) return;
+    double const fs = backend_->sampleRate ();
+    int const k = wide_.empty () ? 0 : wideDecSteps (fs, backend_->centerHz ());
+    if (k == wideDecK_) return;
+    wideDecK_ = k;
+    ++wideVer_;
+    wideDec_.reset (k > 0 ? new IqDecimator {k} : nullptr);
+    double const fsW = fs / double (1 << k);
+    wide_.clear ();
+    for (auto const& v : wideDials_)
+      wide_.emplace_back (new IqChannel {fsW, backend_->centerHz (), ifOf (v.toDouble ()), IqChannel::OutRate12});
+    {
+      QMutexLocker o {&outMutex_};
+      pendingWide_.assign (size_t (wideDials_.size ()), {});
+    }
+    if (k > 0)
+      LOG_INFO ("SDR: " << wideDials_.size () << " canali a banda larga dopo una decimazione comune " << qint64 (fs) << " -> "
+                << qint64 (fsW) << " S/s (banda utile +-" << qint64 (IqDecimator::usableHalf (fs, k)) << " Hz dal centro)");
+    else
+      LOG_INFO ("SDR: canali a banda larga a piena frequenza (" << qint64 (fs) << " S/s), decimazione comune spenta");
   }
 
   // IC8TEM-Claude (13/12, voce 381): riga del registro con motore, campionamento e centro. Col TCI, finche' il server
@@ -684,15 +988,21 @@ namespace nbm
         LOG_INFO ("SDR: chiuso");
         Q_EMIT streamHealth (0, -1);   // voce 13: la finestra non resta con l'avviso del flusso di prima
       }
+    stopSide ();                       // voce 380, punto 3: dopo il motore (niente piu' blocchi), senza lucchetti presi
+    QMutexLocker chanLock {&chanMutex_};
     QMutexLocker lock {&mutex_};
+    QMutexLocker outLock {&outMutex_};
     channel_.reset ();
     pending_.clear ();
     channel2_.reset ();
     pending2_.clear ();
     wide_.clear ();
+    ++wideVer_;
     wideOutSent_ = QList<int> {-1};   // voce 115: al prossimo avvio si dice di nuovo
     pendingWide_.clear ();
     wideDials_.clear ();
+    wideDec_.reset ();                // voce 380, punto 4
+    wideDecK_ = 0;
     iqOut_.reset ();                  // voce 394
     pendingIq_.clear ();
     iqOutKey_.clear ();
@@ -706,16 +1016,22 @@ namespace nbm
   void SdrAudioInput::rebuildForRate ()
   {
     if (!backend_) return;
+    ++sideGen_;                        // voce 380, punto 3: i blocchi in coda alla frequenza vecchia si scartano
     double const fs = backend_->sampleRate ();
     {
+      QMutexLocker chanLock {&chanMutex_};   // voce 380, revisione: ordine chanMutex_, mutex_, outMutex_
       QMutexLocker lock {&mutex_};
+      QMutexLocker outLock {&outMutex_};
       if (channel_) channel_.reset (new IqChannel {fs, backend_->centerHz (), ifOf (dialRf_)});
       pending_.clear ();
       channel2_.reset ();
       pending2_.clear ();
       wide_.clear ();
+      ++wideVer_;
       pendingWide_.clear ();
       wideDials_.clear ();
+      wideDec_.reset ();              // voce 380, punto 4: si rifa' in applyDial con la frequenza nuova
+      wideDecK_ = 0;
       wideOutSent_ = QList<int> {-1};
       qoPos_ = qoFill_ = 0;
       iqOut_.reset ();                // voce 394: si rifa' in applyDial con la frequenza nuova
@@ -791,6 +1107,7 @@ namespace nbm
     if (p == 0.0 || qoOn_) return 0.0;
     auto const b = config_.value ("backend").toString ();
     if (b == "ic7610" || b == "tci") return 0.0;
+    if (b.startsWith ("kiwisdr")) return 0.0;  // voce 44b: il KiwiSDR e' tenuto in passo dal GPS (si corregge da se')
     if (b == "rtl_tcp" && config_.value ("device").toString ().contains ("ppm=", Qt::CaseInsensitive)) return 0.0;
     return qBound (-500.0, p, 500.0);
   }
@@ -875,11 +1192,14 @@ namespace nbm
     qint64 blockMs = 0;
     {
       QMutexLocker lock {&mutex_};
-      blockMs = iqArrivalMs_;
       out.swap (pending_);
+    }
+    {
+      QMutexLocker lock {&outMutex_};             // voce 380, revisione: non mutex_ (giro breve, niente attese)
+      blockMs = iqArrivalMs_;
       // voce 380, punto 1: secondo canale e canali larghi escono gia' a 12 kHz dal canalizzatore (filtrati), niente
       // piu' 1 campione su 4
-      if (channel2_) out2.swap (pending2_);
+      out2.swap (pending2_);
       for (auto& p : pendingWide_)
         {
           wideOut.emplace_back (int (p.size ()));
@@ -895,7 +1215,25 @@ namespace nbm
     // righe false). Niente pausa col QO-100 (si riceve in full duplex). JTSkimmer ha una pausa simile (spenta di serie,
     // ferma tutto); qui la si spegne nella finestra Sorgente SDR.
     qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
-    qint64 const stampMs = blockMs > 0 && blockMs <= nowMs ? blockMs : nowMs;   // voce 380, punto 5
+    // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): il ritardo di rete del motore si toglie dall'ora dei campioni.
+    // Canale principale: nel descrittore del Detector, che lo toglie dall'ora d'arrivo; secondo canale e canali larghi:
+    // dalla loro ora. Un solo valore per tutti, cambiato solo se si sposta di almeno 300 ms e, dopo il primo, al massimo
+    // ogni 5 minuti: a ogni cambio il Detector ricomincia il periodo (revisione: con 100 ms e una volta al minuto la
+    // mediana di Internet faceva perdere fino a un periodo FT8 su quattro; 300 ms di DT l'FT8 li regge).
+    qint64 const latency = backend_ ? backend_->latencyMs () : 0;
+    if (qAbs (latency - latencyApplied_) >= 300 && (latencyChangedMs_ == 0 || nowMs - latencyChangedMs_ >= 300000))
+      {
+        LOG_INFO ("SDR: ritardo della sorgente " << latency << " ms (prima " << latencyApplied_ << ") tolto dall'ora dei campioni");
+        latencyApplied_ = latency;
+        latencyChangedMs_ = nowMs;
+        if (sdrMain_)
+          {
+            AudioStreamDescriptor d = descriptor_;
+            d.arrival_latency_ms = latency;
+            setStreamDescriptor (d);
+          }
+      }
+    qint64 const stampMs = (blockMs > 0 && blockMs <= nowMs ? blockMs : nowMs) - latencyApplied_;   // voce 380, punto 5
     bool const txMute = !qoOn_ && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
     if (txMute != txMuted_)
       {
@@ -918,10 +1256,22 @@ namespace nbm
         for (int i = 0; i < v.size (); ++i) v[i] = mute2 ? short (0) : out2[size_t (i)];
         Q_EMIT secondChannel (v, stampMs);
       }
+    // IC8TEM-Claude (16/12, voce 380, punto 3): spia del thread dei canali secondari ogni 30 s (prima la spia
+    // «canalizzazione lenta» guardava un blocco alla volta e non contava il secondo canale)
+    if (nowMs - sideLogMs_ >= 30000)
+      {
+        sideLogMs_ = nowMs;
+        qint64 const busy = sideBusyNs_.exchange (0), audio = sideAudioNs_.exchange (0), drop = sideDropped_.exchange (0);
+        if (audio > 0 && busy * 10 > audio * 7)
+          LOG_WARN ("SDR: canali secondari lenti, " << busy * 100 / audio << "% del tempo reale (" << wideOut.size ()
+                    << " canali larghi" << (channel2_ ? ", secondo canale" : "") << (iqOut_ ? ", uscita I/Q" : "") << ")");
+        if (drop > 0)
+          LOG_WARN ("SDR: canali secondari indietro, " << drop << " campioni I/Q scartati in 30 s (PC lento o troppi canali)");
+      }
     {
       std::vector<std::complex<float>> iq;
       {
-        QMutexLocker lock {&mutex_};
+        QMutexLocker lock {&outMutex_};
         iq.swap (pendingIq_);
       }
       if (!iq.empty () && !suspended_) sendIqOut (iq, txMute && nbm::sdrcal::sameBand (iqOutRf_, dialRf_));

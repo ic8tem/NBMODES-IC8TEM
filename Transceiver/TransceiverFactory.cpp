@@ -4,6 +4,7 @@
 #include <QMetaType>
 
 #include "HamlibTransceiver.hpp"
+#include <hamlib/rig.h>   // voce 413: rig_get_function_ptr in can_switch_power
 #include "TCITransceiver.hpp"
 #include "DXLabSuiteCommanderTransceiver.hpp"
 #include "HRDTransceiver.hpp"
@@ -274,9 +275,7 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
     }
 
   // IC8TEM-Claude (11/12, voce 41): le radio native non fanno lo split sulla radio: «Rig» diventa «Fake It»
-  auto const native = supported_transceivers ()[params.rig_name].model_number_ >= NativeIcomId
-    && supported_transceivers ()[params.rig_name].model_number_ <= NativeYaesuId;
-  if (split_mode_emulate == params.split_mode || (native && split_mode_rig == params.split_mode))
+  if (emulates_split (params.rig_name, params.split_mode))
     {
       // wrap the Transceiver object instance with a decorator that emulates split mode
       result.reset (new EmulateSplitTransceiver {&logger_, std::move (result)});
@@ -311,3 +310,25 @@ ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, Handshake);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, PTTMethod);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, TXAudioSource);
 ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, SplitMode);
+
+// IC8TEM-Claude (16/12, IC8TEM: «il programma va in trasmissione su sub-banda cw», IZ1DNQ log 19:01:30): una sola regola
+// per create() e per Configuration, che col Fake It non deve prendere il VFO B letto come TX (anche native con «Rig», voce 41)
+bool TransceiverFactory::emulates_split (QString const& name, SplitMode split_mode) const
+{
+  auto const model = supported_transceivers ()[name].model_number_;
+  auto const native = model >= NativeIcomId && model <= NativeYaesuId;
+  return split_mode_emulate == split_mode || (native && split_mode_rig == split_mode);
+}
+
+bool TransceiverFactory::can_switch_power (QString const& name, bool on) const
+{
+  if (!supported_transceivers ().contains (name)) return false;
+  auto const caps = supported_transceivers ().value (name);
+  if (Capabilities::tci == caps.port_type_) return on;   // l'SDR puo' servire altri client: mai «stop;»
+  auto const model = caps.model_number_;
+  if (model >= NativeIcomId && model <= NativeYaesuId)
+    return on ? NativeIcomId != model : true;   // Icom nativo: l'indirizzo CI-V si scopre solo a radio accesa
+  if (model && model < NonHamlibBaseId)
+    return nullptr != rig_get_function_ptr (model, RIG_FUNCTION_SET_POWERSTAT);
+  return false;
+}

@@ -57,11 +57,13 @@ wsjtx.github.io/wsjtx/about.html.
 | File o cartella | Origine | Autore | Licenza | Cosa ha fatto IC8TEM |
 |---|---|---|---|---|
 | `mshv/` (decoder e generatori JTMS, FSK441, FSK315, ISCAT, JT6M, Q65, FT8/FT4 dei canali SDR, pack/unpack, display MS) | MSHV 2.76.7, attraverso MSHV-IC8TEM 34 | Hrisimir Hristov LZ2HV; MSHV-IC8TEM di IC8TEM | GPLv3 (`mshv/COPYING-MSHV.txt`, `mshv/LEGGIMI.md`) | correzioni per compilare (clang, ARM64), libreria a parte `mshvms`, `hvmsknoise.h` (strumenti contro il rumore MSK144 di MSHV-IC8TEM: blanker a predizione lineare portato da `alt_noise_blanking()` del firmware UHSDR di Michael Wild DL2FW, GPLv3; blanker d'impulsi con l'idea del NB2 di WDSP di NR0V); `nhash.cpp` contiene lookup3 di Bob Jenkins (pubblico dominio), `nbm_mshv_astro.cpp` e `nbm_ms_txgen.*` estratti da MSHV senza finestre |
+| `widgets/NbmTxMacros.*`, `widgets/NbmTxMacrosPanel.*`, `widgets/mainwindow_txmacros.cpp` (voce 427, macro Tx1-Tx7 come MSHV) | MSHV 2.76 (copia pubblica GPL github.com/pengowray/MSHV, commit 6021836): segnaposto di `HvTxW::DecodeMacros` (`src/HvTxW/hvtxw.cpp` 3906-4131, suffissi `DetectSufix` 3534), macro di serie e scheda Macros di `HvMakros` (`src/HvTxW/HvMakros/hvmakros.cpp` 492-600) | Hrisimir Hristov LZ2HV | GPLv3 | riscritto senza copiare il codice: stesse regole e stessi segnaposto; le macro di serie delle attività sono scritte perché diano i messaggi che NBMODES compone già (dove MSHV fa diverso, per esempio la Tx7 «%M QSOB4» dei contest, vale NBMODES); controllo dei messaggi fuori formato nuovo |
 | `mshv/HvMsPlayer/libsound/boost/` | sottoinsieme di Boost arrivato con MSHV | Boost | Boost Software License 1.0 | nessuna |
 | `mshv/mac_complex_shim.h`, `mshv/mshv_thread_helper.h` | adattamento di MSHV per macOS, probabilmente da mshv-macos-port | probabilmente Manoj Kumar R VU2CPL | GPLv3 (da confermare) | nessuna |
 | `lib/superldpc/` (`*.hpp`, `decodium_bridge*.cpp`, `README.md`) | Decodium 4.0 Core Shannon, cartella `Detector/superldpc`, commit 94c6f44 | decoder di Martino Merola IU8LMC (anche la versione SSE2); di Salvatore Raccampo 9H1SR l'unità AVX2 separata con ricaduta, `minsum_neon.hpp` e la correzione per le CPU senza AVX2 in testa a `decodium_bridge.cpp`; codice LDPC(174,91), CRC-14 e BP+OSD di partenza di K9AN, G4WJS e K1JT (WSJT-X); tabelle verificate su ft8_lib di Karlis Goba YL3JG (MIT) | GPL-3.0 (verificato sul repository il 10/12: file `COPYING`) | file copiati senza modifiche (solo due righe di provenienza in testa); `ldpc_tables.cpp` estratto da Decodium; `nbm_sldpc.cpp` di IC8TEM (scelta AVX2/SSE2, innesto nel decoder multithread, controllo AP). Dettagli: `lib/superldpc/ORIGINE.txt` |
 | programma `jt9` della fase tardiva (`decodium/nbmodes-decodium.exe`, compilato dalla CI, non nel sorgente) | Decodium 4.0 Core Shannon, commit 94c6f44 | Martino Merola IU8LMC e Salvatore Raccampo 9H1SR (manutentori di Decodium) | GPL-3.0 (la CI copia il suo `COPYING`) | piccola modifica per compilarlo (`tools/decodium-jt9-patch.py`), eseguito come processo a parte |
 | `lib/nbm_ftdrift.hpp`, `lib/nbm_ft8drift.cpp` (recupero del drift FT8/FT4) | MadModem (`Ft8RxDecoder.cpp`, `FtSyncCompute.cpp`), via MSHV-IC8TEM-2 | Lucian-Ioan Papadopol IZ6NNH | GPL-3.0 (verificato sul repository il 10/12: file `COPYING`) | riscritto in C++ per la sola CPU, usato da 144 MHz in su, ±2…±6 Hz/s, righe segnate «d» |
+| `lib/ft8var/ft8var_rc9.f90` e le parti rc9 in `lib/ft8var/ft8_downsamplevar.f90` e `lib/ft8var/ft8bvar.f90` (tolta delle portanti, segmento e ricerca in frequenza a passi di 0,5 Hz, coda delle decodifiche anticipate) | JTDX 2.2.160-rc9: la rc9 non ha un sorgente pubblico, il codice è ricostruito dal binario `jtdxjt9` (`ft8_remove_tone` 0x55b8b0, `ft8_downsample` 0x531190, `ft8b` 0x430d20) | UA3DJY, ES1JA e team JTDX | GPLv3 (come JTDX) | ricostruzione e porting nel motore multithread il 15/12; correzioni della revisione della voce 439 il 16/12; di serie spento (`NBM_RC9`, solo per le prove) perché sulle prove perde decodifiche vere e ne aggiunge una falsa |
 | `translations/wsjtx_*.ts` (voci con il commento «JTDX 2.2.160-rc9») | traduzioni di JTDX 2.2.160-rc9 | traduttori di JTDX | GPLv3 | importate con `tools/import-jtdx-translations.py`; le altre voci sono di IC8TEM |
 | `translations/qtbase/*.qm` | qttranslations di Qt 5.15 | The Qt Company e traduttori | LGPLv3 / GPLv2+ (`translations/qtbase/LEGGIMI.md`) | nessuna |
 | `state_data.bin` | stati USA per locatore | team JTDX | GPLv3 | nessuna |
@@ -85,9 +87,25 @@ Qui non c'è codice copiato: IC8TEM ha preso l'idea o il comportamento e l'ha sc
 | Noise blanker «smart» sull'I/Q dell'SDR (`Audio/NbmSmartBlanker.hpp`) | blanker di Linrad | Leif Åsbrink SM5BSZ | — |
 | Funzioni della banda larga e dell'SDR, voci 392-394 (`Audio/NbmSdrCal.hpp`, `Audio/NbmIqOut.hpp`, `widgets/NbmWideWatch.*`, `widgets/NbmWideFeeds.hpp`, `widgets/NbmSpotFormat.hpp`, `widgets/NbmWideModes.hpp`): pausa delle decodifiche SDR in TX, correzione ppm, soglia del blanker, colori e avvisi, uscite cluster DX/UDP/ALL_WIDE, uscita I/Q per QMAP/MAP65; solo idee, nessuna riga copiata | JTSkimmer | Alex Shovkoplyas VE3NEA | GPLv3 |
 | Blanker d'impulsi MSK144 (`mshv/HvDecoderMs/hvmsknoise.h`, punto 1; il punto 2 è codice portato da UHSDR di DL2FW, vedi tabella 2) | NB2 di WDSP | Warren Pratt NR0V | GPLv2 o successiva |
+| Pulsante NB2 della riga «Segnale» (voce 467; `lib/nbm_blank.f90`, `lib/ft8_decode.f90`, `lib/nbm_mscleaner.cpp`): nome e rilevamento degli impulsi; solo idea, codice scritto per NBMODES. Il secondo passaggio «con e senza» è un'idea di MSHV-IC8TEM (IC8TEM su MSHV di LZ2HV, commento in `lib/ft8_decode.f90`); la riparazione a predizione lineare facoltativa segue `hvmsknoise.h` (da UHSDR di DL2FW) | NB2 di WDSP | Warren Pratt NR0V | GPLv2 o successiva |
+| Pulsante ZAP della riga «Segnale» (voce 467; `lib/nbm_mscleaner.cpp`): toglie le portanti fisse con notch stretti; solo idea («come lo ZAP del vecchio WSJT», `hvmsknoise.h`), codice scritto per NBMODES | ZAP di WSJT | Joe Taylor K1JT e WSJT Development Group | GPLv3 |
 | Dove stanno i file degli altri programmi (`widgets/NbmSettingsImport.*`) | YA-GT, `UdpDoctor.cs` | da confermare (probabilmente IC8TEM) | — |
 | Voce 150, ramo `v150-fsk441-accum` (non ancora unito): somma dei ping deboli FSK441 e vincolo del QSO (`widgets/NbmFsk441Accum.hpp`) | FSK441-PLUS, `accumulator.rs`, `demod.rs` | Nythbran23 / GW4WND | MIT |
 | Voce 152, ramo `v152-clublog` (non ancora unito): invio a Club Log più accorto (`widgets/NbmLogUpload*`) | Club Log Universal Listener | IK2JUB | MIT |
+
+Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di ogni voce è in `COMMIT-MANCANTI.md`, i tester in `COLLABORATORI.md`):
+
+| Voce | Idea da | Autore |
+|---|---|---|
+| 153-154: pacchetto per l'assistenza, spot POTA nel cluster | AetherSDR | KK7GWY |
+| 181: TX nel buco libero; 185: maschera delle portanti fisse nella cascata | firmware sBITX («txbest», «BMASK») | VU3EXH |
+| 200-201: tratta aperta come spareggio, solo DXCC non confermati su LoTW | FT8-Autopilot | F4NJU |
+| 202: ascolto a rotazione delle bande | BANDHOPPER | SQ5WBW |
+| 204: Yaesu FTX-1 MAIN e SUB (solo manuale) | ftx1_rigwrap | JK1VUZ |
+| 211: controllo della stazione | Shack-Doctor | KF0OZX |
+| 212: blocco della TX fra istanze | WS-Hub | WA1HCO |
+| T4: controlli dei nominativi | VKVSkimmer | F5VKV |
+| 443 (16/12): FREQ_RX del log con l'audio RX, frequenza TX nella finestra Log QSO (le etichette RX/TX nel waterfall c'erano già); 404 (da fare): il resto | WSJT-X modificato per il QO-100 (GPLv3) | PA1HD; se un giorno si copia codice, citare PA1HD e DG2YCB anche nel sorgente, in Informazioni e nel README |
 
 ## 4. Librerie e programmi esterni
 
@@ -100,12 +118,15 @@ Qui non c'è codice copiato: IC8TEM ha preso l'idea o il comportamento e l'ha sc
 | SDRangel | Edouard Griffiths F4EXB | GPLv3 | programma a parte, non incluso |
 | API SDRplay, driver FTDI D3XX, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | programma a parte, non incluso |
+| Quote del terreno Copernicus GLO-30 (`COP30/*.q16`, `widgets/NbmLiveTropo.*`, `widgets/NbmAircraft.hpp`) | DLR e Airbus Defence and Space, programma Copernicus (UE, ESA) | licenza Copernicus DEM, con l'avviso «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» (testo della pagina Copernicus Data Space; da riscontrare col PDF della licenza prima di metterlo in Informazioni) | dati letti dai file di LIVETROPOVHF, non inclusi |
+| Profili GFS dei punti (`cache-gfs/`, `widgets/NbmLiveTropo.*`) | NOAA (GFS), nel formato di Open-Meteo | GFS pubblico dominio; Open-Meteo CC BY 4.0, avviso «Weather data by Open-Meteo.com» | dati letti dai file di LIVETROPOVHF, non inclusi |
 
 ## 5. Servizi in rete usati (non inclusi)
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML e Logbook), HamQTH, DX Summit, cluster DM4X e altri DX
 cluster (DXSpider, AR-Cluster, CC Cluster), chat ON4KST, LoTW (ARRL), eQSL, locatori G7VRD, dati degli aerei di
-airplanes.live (con OpenSky di riserva). Ognuno ha le sue condizioni d'uso; le credenziali le mette l'operatore.
+airplanes.live (con OpenSky di riserva), calendario delle DXpedition DXCAL di KK7DS (danplanet.com, dagli annunci NG3K ADXO;
+`widgets/mainwindow_decodium.cpp`, voce 235). Ognuno ha le sue condizioni d'uso; le credenziali le mette l'operatore.
 
 ## 6. Lavoro originale di IC8TEM
 

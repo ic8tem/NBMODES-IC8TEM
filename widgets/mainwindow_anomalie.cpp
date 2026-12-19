@@ -1,0 +1,321 @@
+// NBMODES-IC8TEM - comportamenti anomali (GPLv3)
+// IC8TEM-Claude (18/12, voce 495): decisioni di IC8TEM del 18/12 mattina per la 1.11.0 (docs/REQUISITI-IC8TEM.md,
+// «Comportamenti anomali»). Le decisioni stanno in funzioni pure: NbmAudioStall.hpp (test_nbm_audio_stall),
+// NbmResume.hpp (test_nbm_resume), NbmUdpPorts.hpp (test_nbm_udp_ports).
+#include "Logger.hpp"
+#include "mainwindow.h"
+#include "NbmPowerEvents.hpp"
+#include "Audio/NbmSdrInput.hpp"
+
+#include <QApplication>
+#include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QInputDialog>
+#include <QLockFile>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QSaveFile>
+#include <QStandardPaths>
+#include <QMetaObject>
+#include <QPointer>
+#include <QString>
+#include <QTimer>
+
+extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
+
+// Audio di ricezione fermo da 5 s (cavo USB staccato, driver bloccato): la chiama il controllo «nessun audio» del
+// riquadro Stato, una volta per buco. IC8TEM: «Avviso dopo 5 s e riprova». La TX si ferma e «Abilita TX» si spegne:
+// senza audio NBMODES non sente il corrispondente e trasmetterebbe alla cieca (o, col cavo USB della radio staccato,
+// non trasmetterebbe affatto con la radio in TX). Quando l'audio torna la TX resta spenta: la riaccende l'operatore.
+QString MainWindow::nbmAudioStalled (qint64 silentMs)
+{
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+  LOG_WARN ("Audio fermo da " << silentMs / 1000 << " s: "
+            << (txOn ? "TX fermata e «Abilita TX» spento (lo riaccende l'operatore)" : "TX gia' spenta"));
+  // revisione: anche con la TX gia' spenta Multi Answer e Caccia non la riaccendono da sole quando tornano le
+  // decodifiche (come dopo uno stop: la riaccende l'operatore)
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  if (!txOn) return {};
+  requestTxStop (TxEvidence::TxStopReason::Error);
+  return tr ("Transmission stopped: enable it again when the audio is back.");
+}
+
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «Spegne Abilita TX e riconnette»): standby o ibernazione del PC. Al risveglio
+// porte USB/seriali, scheda audio USB e collegamento TCI sono spesso ripartiti da capo; NBMODES non lo sapeva e con
+// «Abilita TX» acceso al periodo dopo partiva una TX con CAT e audio morti. Due segni del risveglio: il messaggio di
+// Windows (nbm::power) e il buco nel giro di 1 s di questo timer (riserva, e fuori da Windows); nbm::resume::Detector
+// ne tiene uno solo. Per il TCI la guardia della voce 485 (TciLiveness, kGapMs) non da' il server per fermo dopo il buco:
+// qui lo si riapre e basta, come la radio seriale.
+void MainWindow::nbmAnomalySetup ()
+{
+  QPointer<MainWindow> self {this};
+  nbm::power::install ([self] (nbm::power::Event e) {
+      if (!self) return;
+      // revisione: lo stop prima dello standby subito (siamo nel thread della finestra): accodato poteva arrivare
+      // dopo che Windows aveva gia' sospeso il PC, con la radio in TX. Il risveglio invece nel giro normale degli eventi
+      if (e == nbm::power::Event::Suspend)
+        self->nbmPcSuspending ();
+      else if (self->m_nbmResume.event (nbm::power::uptimeMs ()))
+        QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed ("avviso di Windows");},
+                                   Qt::QueuedConnection);
+    });
+  auto * t = new QTimer {this};
+  connect (t, &QTimer::timeout, this, [this] {
+      // voce 495, generale: decide il tempo dall'avvio del PC (standby compreso); l'ora di Windows, che la voce 476
+      // corregge da sola, finisce solo nel registro
+      if (m_nbmResume.tick (nbm::power::uptimeMs (), QDateTime::currentMSecsSinceEpoch ()))
+        nbmPcResumed ("buco di oltre 60 s nel tempo dall'avvio del PC");
+      else if (qint64 const jump = m_nbmResume.clockJumpMs ())
+        LOG_INFO ("Ora del PC spostata di " << jump / 1000.0 << " s (correzione dell'orologio): non e' uno standby, "
+                  << "radio, audio e TX restano come sono");
+    });
+  t->start (1000);
+  // porte UDP: dopo l'apertura della finestra (il popup non deve stare dietro lo splash). Dopo l'OK delle
+  // Impostazioni il file si riscrive (on_actionSettings_triggered), per le copie che partono dopo
+  QTimer::singleShot (4000, this, [this] {nbmUdpPortsCheck ();});
+}
+
+void MainWindow::nbmPcSuspending ()
+{
+  qint64 const now = nbm::power::uptimeMs ();
+  // lo stesso avviso arriva a ogni finestra di primo livello: uno solo in 10 s
+  if (m_nbmSuspendNoticeMs && now - m_nbmSuspendNoticeMs >= 0 && now - m_nbmSuspendNoticeMs < 10000) return;
+  m_nbmSuspendNoticeMs = now;
+  m_nbmResume.suspending ();
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // revisione: Multi Answer e Caccia non riaccendono la TX da sole
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+  LOG_WARN ("PC in standby o ibernazione (avviso di Windows): "
+            << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
+  if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
+  // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): stopTx lascia il PTT spento a ptt0Timer (200 ms) e
+  // Windows puo' sospendere prima: qui il PTT si toglie subito, con lo stesso giro di stopTx2
+  if (ptt0Timer.isActive ()) {ptt0Timer.stop (); stopTx2 ();}
+}
+
+void MainWindow::nbmPcResumed (char const * how)
+{
+  if (m_closing) return;
+  m_nbmSuspendNoticeMs = 0;   // il prossimo avviso di standby conta
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // revisione: Multi Answer e Caccia non riaccendono la TX da sole
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+  LOG_WARN ("Ripresa dopo standby o ibernazione (" << how << "): "
+            << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta")
+            << "; radio e audio si riaprono fra " << nbm::resume::kReopenDelayMs / 1000 << " s");
+  if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
+  // il controllo «nessun audio» conta da adesso: il buco dello standby non e' audio perso
+  m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
+  QTimer::singleShot (nbm::resume::kReopenDelayMs, this, [this] {nbmReopenAfterResume ();});
+}
+
+void MainWindow::nbmReopenAfterResume ()
+{
+  if (m_closing) return;
+  bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+  if (txNow)
+    {
+      // l'operatore ha gia' riacceso la TX ed e' in aria: non si strappa la radio
+      LOG_INFO ("Ripresa dopo standby: TX in corso, radio e audio non riaperti");
+      return;
+    }
+  QString const rig = m_config.rig_name ();
+  bool const haveRig = !rig.isEmpty () && rig != QLatin1String ("None");
+  if (haveRig && !inSettings && !m_nbmCatReconnect.retrying ())
+    {
+      // radio (CAT seriale, rete o TCI): chiusa e riaperta. Se non risponde ancora ci pensano i tentativi ogni 5 s
+      // della voce 31 (rigFailure)
+      m_config.transceiver_offline ();
+      m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+      rigOpen ();
+    }
+  // audio: la scheda di ricezione (cercata per nome, la USB puo' aver cambiato numero) e quella di trasmissione. Il
+  // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre (chiuderebbe l'I/Q del doppio ascolto)
+  bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  bool const rxCard = !m_tci_audio && !sdr && !m_config.audio_input_device ().isNull ();
+  if (rxCard)
+    {
+      startSoundcardInputStream ();
+      if (!m_monitoring) Q_EMIT suspendAudioInputStream ();
+    }
+  bool const txCard = !m_tci_tx_audio && !m_config.audio_output_device ().isNull ();
+  if (txCard)
+    Q_EMIT initializeAudioOutputStream (m_config.audio_output_device ()
+                                        , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
+                                        , m_tx_audio_buffer_frames);
+  LOG_INFO ("Ripresa dopo standby: " << (haveRig && !inSettings ? "radio \"" + rig.toStdString () + "\" riaperta"
+                                         : std::string {"radio non riaperta (nessuna radio o Impostazioni aperte)"})
+            << ", audio RX " << (rxCard ? "riaperto" : m_tci_audio ? "dal TCI" : sdr ? "SDR, non riaperto" : "nessuna scheda")
+            << ", audio TX " << (txCard ? "riaperto" : m_tci_tx_audio ? "dal TCI" : "nessuna scheda"));
+}
+
+// IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo
+// stesso PC (seconda istanza con -r, copia in solo ascolto della 485, ognuna con la sua configurazione) che mandano
+// allo stesso destinatario e alla stessa porta UDP mescolano i loro dati nel programma che li riceve. Ogni copia scrive
+// le sue porte in <temp>/NBMODES-IC8TEM-udp/<nome>.ports e tiene <nome>.lock finche' e' aperta (QLockFile: quello di
+// una copia chiusa o morta si libera da solo e il suo file non conta). Le regole sono in nbm::udpports.
+namespace
+{
+  QString udpPortsDir ()
+  {
+    return QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
+      .absoluteFilePath (QStringLiteral ("NBMODES-IC8TEM-udp"));
+  }
+
+  QString udpRoleText (nbm::udpports::Role role)
+  {
+    return role == nbm::udpports::Role::N1mm
+      ? MainWindow::tr ("N1MM Logger+ broadcast")
+      : MainWindow::tr ("UDP server, for JTAlert, GridTracker and the logging programs");
+  }
+}
+
+QList<nbm::udpports::Use> MainWindow::nbmUdpPortsMine () const
+{
+  using namespace nbm::udpports;
+  QList<Use> mine;
+  // revisione: server vuoto = invio spento (Impostazioni: «lascia vuoto per disattivare»), niente da proteggere
+  if (!m_config.udp_server_name ().trimmed ().isEmpty ())
+    mine << Use {Role::Server, m_config.udp_server_name (), quint16 (m_config.udp_server_port ())};
+  if (m_config.broadcast_to_n1mm () && !m_config.n1mm_server_name ().trimmed ().isEmpty ())
+    mine << Use {Role::N1mm, m_config.n1mm_server_name (), quint16 (m_config.n1mm_server_port ())};
+  return mine;
+}
+
+void MainWindow::nbmUdpPortsRegister ()
+{
+  QDir const dir {udpPortsDir ()};
+  if (!dir.exists () && !QDir {}.mkpath (dir.absolutePath ())) return;
+  if (!m_nbmUdpPortsLock)
+    {
+      auto key = nbm::udpports::fileKey (QApplication::applicationName ());
+      QSharedPointer<QLockFile> lock {new QLockFile {dir.absoluteFilePath (key + QStringLiteral (".lock"))}};
+      lock->setStaleLockTime (0);
+      if (!lock->tryLock (200))
+        {
+          // nome uguale dopo la pulizia dei caratteri (caso raro): un file a parte per questa copia
+          key += QStringLiteral ("_%1").arg (QCoreApplication::applicationPid ());
+          lock.reset (new QLockFile {dir.absoluteFilePath (key + QStringLiteral (".lock"))});
+          lock->setStaleLockTime (0);
+          if (!lock->tryLock (200)) return;
+        }
+      m_nbmUdpPortsLock = lock;
+      m_nbmUdpPortsKey = key;
+    }
+  QSaveFile f {dir.absoluteFilePath (m_nbmUdpPortsKey + QStringLiteral (".ports"))};
+  if (f.open (QIODevice::WriteOnly | QIODevice::Text))
+    {
+      f.write (nbm::udpports::serialize (QApplication::applicationName (), nbmUdpPortsMine ()).toUtf8 ());
+      f.commit ();
+    }
+}
+
+QList<nbm::udpports::Use> MainWindow::nbmUdpPortsOthers (QStringList * names) const
+{
+  QList<nbm::udpports::Use> out;
+  QDir const dir {udpPortsDir ()};
+  for (auto const& file : dir.entryList ({QStringLiteral ("*.ports")}, QDir::Files))
+    {
+      QString const key = file.left (file.size () - 6);
+      if (key == m_nbmUdpPortsKey) continue;
+      QLockFile lock {dir.absoluteFilePath (key + QStringLiteral (".lock"))};
+      lock.setStaleLockTime (0);
+      if (lock.tryLock (0))
+        {
+          // nessuno la tiene: copia chiusa o morta, il suo file non conta piu'
+          lock.unlock ();
+          QFile::remove (dir.absoluteFilePath (file));
+          continue;
+        }
+      if (lock.error () != QLockFile::LockFailedError) continue;   // non si sa: meglio nessun popup
+      QFile f {dir.absoluteFilePath (file)};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
+      QString name;
+      auto const uses = nbm::udpports::parse (QString::fromUtf8 (f.readAll ()), &name);
+      for (auto const& u : uses)
+        {
+          out << u;
+          if (names) *names << name;
+        }
+    }
+  return out;
+}
+
+void MainWindow::nbmUdpPortsCheck ()
+{
+  using namespace nbm::udpports;
+  if (m_closing || m_automated_test) return;
+  // revisione: niente popup modale nelle prove (--test-mode, foto NBM_TEST_GUI): sessioni diverse ne avviano piu'
+  // insieme sulla stessa porta e la finestra bloccherebbe clic e foto. NBM_UDP_PORTS_TEST=1 la prova apposta
+  if ((QStandardPaths::isTestModeEnabled () || qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+      && !qEnvironmentVariableIsSet ("NBM_UDP_PORTS_TEST"))
+    return;
+  nbmUdpPortsRegister ();
+  if (!m_nbmUdpPortsLock) return;
+  QStringList names;
+  auto const others = nbmUdpPortsOthers (&names);
+  if (others.isEmpty ()) return;
+  auto mine = nbmUdpPortsMine ();
+  for (int i = 0; i < mine.size (); ++i)
+    {
+      Use use = mine.at (i);
+      quint16 const was = use.port;
+      // al piu' qualche giro: porta scritta a mano ma anche quella gia' usata
+      for (int round = 0; round < 5; ++round)
+        {
+          int const at = firstClash (use, others);
+          if (at < 0) break;
+          QList<quint16> taken;
+          for (int j = 0; j < mine.size (); ++j)
+            if (j != i) taken << mine.at (j).port;
+          quint16 const proposed = suggest (use, others, taken);
+          LOG_WARN ("Porte UDP: la porta " << use.port << " (" << (use.role == Role::N1mm ? "N1MM" : "server UDP")
+                    << " verso " << use.host.toStdString () << ") e' gia' usata da un altro NBMODES aperto: \""
+                    << names.value (at).toStdString () << "\"; proposta la " << proposed);
+          QMessageBox box {QMessageBox::Warning, tr ("UDP port already in use"),
+                           tr ("Port %1 (%2) is already used by another NBMODES open on this PC: «%3».\n\n"
+                               "Two copies on the same port mix their data in the program that receives them. "
+                               "NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same "
+                               "port in the program that receives the data.")
+                           .arg (use.port).arg (udpRoleText (use.role)).arg (names.value (at)).arg (proposed),
+                           QMessageBox::NoButton, this};
+          QPushButton * take = proposed ? box.addButton (tr ("Use port %1").arg (proposed), QMessageBox::AcceptRole) : nullptr;
+          QPushButton * other = box.addButton (tr ("Another port..."), QMessageBox::ActionRole);
+          QPushButton * keep = box.addButton (tr ("Keep port %1").arg (use.port), QMessageBox::RejectRole);
+          box.setDefaultButton (take ? take : keep);
+          box.setEscapeButton (keep);
+          box.exec ();
+          if (m_closing) return;
+          if (take && box.clickedButton () == take)
+            use.port = proposed;
+          else if (box.clickedButton () == other)
+            {
+              bool ok = false;
+              int const p = QInputDialog::getInt (this, tr ("UDP port already in use"),
+                                                  tr ("New port for: %1").arg (udpRoleText (use.role)),
+                                                  proposed ? proposed : use.port, 1024, 65535, 1, &ok);
+              if (!ok) break;
+              use.port = quint16 (p);
+              continue;   // si ricontrolla la porta scritta
+            }
+          else break;   // tiene la porta: niente salvato
+        }
+      // revisione: due copie partite insieme possono aver proposto la stessa porta: prima di salvare si rileggono le
+      // altre copie (chi ha confermato per primo ha gia' riscritto il suo file)
+      if (use.port != was && firstClash (use, nbmUdpPortsOthers (nullptr)) < 0)
+        {
+          LOG_INFO ("Porte UDP: " << (use.role == Role::N1mm ? "N1MM" : "server UDP") << " dalla porta " << was
+                    << " alla " << use.port << " (confermata dall'operatore, salvata)");
+          if (use.role == Role::N1mm) m_config.set_n1mm_server_port (use.port);
+          else m_config.set_udp_server_port (use.port);
+          mine[i] = use;
+          nbmUdpPortsRegister ();   // subito, per l'altra copia che sta per salvare
+        }
+      else if (use.port != was)
+        LOG_INFO ("Porte UDP: la porta " << use.port << " scritta dall'operatore e' ancora usata da un'altra copia: "
+                  "niente salvato, resta la " << was);
+      else
+        LOG_INFO ("Porte UDP: l'operatore tiene la porta " << was);
+    }
+  nbmUdpPortsRegister ();
+}

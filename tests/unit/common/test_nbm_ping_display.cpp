@@ -4,8 +4,13 @@
 // che resta dopo un ridisegno completo dello stesso stato (repaint ()), anche con QT_SCALE_FACTOR 1,25, 1,5 e 2: display in finestra e incorporato, 2D e 1D, T/R 15 e 30 s, Velocita'
 // 9 e 4 (pannello aggiornato ogni blocco o ogni 6), con velo «RX escluso» acceso e spento a meta' periodo, una decodifica e la riga bianca spostata.
 #include <QtTest>
+#include <QAbstractButton>
 #include <QApplication>
 #include <QBackingStore>
+#include <QComboBox>
+#include <QSlider>
+#include <QLabel>
+#include <QLayout>
 #include <QPushButton>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -185,6 +190,58 @@ private Q_SLOTS:
     QSettings::setPath (QSettings::IniFormat, QSettings::UserScope, dir_.path ());
   }
 
+  // IC8TEM-Claude (18/12, voce 491, nota della 461 secondo giro): il display del secondo canale ha le sue chiavi
+  // (NBM/PingDisplay2); al primo avvio copia una volta i valori del primo; poi le sue scelte non toccano il primo
+  void second_channel_has_own_keys ()
+  {
+    namespace pk = nbm::pingkeys;
+    // regole pure
+    QCOMPARE (pk::key (pk::Channel::First, "Tone"), QStringLiteral ("NBM/PingDisplay/Tone"));
+    QCOMPARE (pk::key (pk::Channel::Second, "Tone"), QStringLiteral ("NBM/PingDisplay2/Tone"));
+    QCOMPARE (pk::keysToCopy ({"Tone", "Speed"}, {}), (QStringList {"Tone", "Speed"}));
+    QCOMPARE (pk::keysToCopy ({"Tone", "Speed"}, {"Speed"}), (QStringList {"Tone"}));      // il secondo vince
+    QVERIFY (pk::keysToCopy ({"Tone", "Speed"}, {pk::copiedMarker ()}).isEmpty ());         // una volta sola
+    QVERIFY (pk::keysToCopy ({}, {}).isEmpty ());                                           // primo mai regolato
+    {
+      QSettings st;
+      st.clear ();
+      st.setValue ("NBM/PingDisplay/Live", false);
+      st.setValue ("NBM/PingDisplay/Palette", 2);
+      st.setValue ("NBM/PingDisplay/CurveLevelDb", 6);
+      st.setValue ("NBM/PingDisplay/Msk144Also/FSK", true);
+    }
+    {
+      nbm::PingDisplay second {nullptr, nbm::PingDisplay::Channel::Second};
+      QCOMPARE (second.channel (), nbm::PingDisplay::Channel::Second);
+      auto * pal = second.findChild<QComboBox *> ("nbmPingPalette");
+      QVERIFY (pal);
+      QCOMPARE (pal->currentIndex (), 2);                 // valore copiato dal primo
+      auto * level = second.findChild<QSlider *> ("nbmPingCurveLevel");
+      QVERIFY (level);
+      QCOMPARE (level->value (), 6);
+      pal->setCurrentIndex (1);
+      level->setValue (-4);
+    }
+    {
+      QSettings st;
+      QCOMPARE (st.value ("NBM/PingDisplay/Palette").toInt (), 2);        // il primo non cambia
+      QCOMPARE (st.value ("NBM/PingDisplay/CurveLevelDb").toInt (), 6);
+      QCOMPARE (st.value ("NBM/PingDisplay2/Palette").toInt (), 1);
+      QCOMPARE (st.value ("NBM/PingDisplay2/CurveLevelDb").toInt (), -4);
+      QVERIFY (st.value ("NBM/PingDisplay2/Msk144Also/FSK").toBool ());
+      QVERIFY (st.value ("NBM/PingDisplay2/" + pk::copiedMarker ()).toBool ());
+      st.setValue ("NBM/PingDisplay/Palette", 0);                         // cambio del primo dopo la copia
+    }
+    {
+      nbm::PingDisplay second {nullptr, nbm::PingDisplay::Channel::Second};   // nessuna nuova copia
+      QCOMPARE (second.findChild<QComboBox *> ("nbmPingPalette")->currentIndex (), 1);
+      nbm::PingDisplay first;
+      QCOMPARE (first.findChild<QComboBox *> ("nbmPingPalette")->currentIndex (), 0);
+      QCOMPARE (first.findChild<QSlider *> ("nbmPingCurveLevel")->value (), 6);
+    }
+    QSettings {}.clear ();
+  }
+
   // voce 160: un periodo azzerato non tiene le zone della rete N1 del periodo prima (ne' le toglie al periodo copiato)
   void clear_drops_auto_zones ()
   {
@@ -196,11 +253,128 @@ private Q_SLOTS:
     QCOMPARE (previous.autoZones.size (), 1);
   }
 
+  // IC8TEM-Claude (17/12, voce 464, IC8TEM: «rimpicciolire questa schermata almeno del 33% mantenendo inalterata la
+  // grandezza delle scritte»): la finestra a parte parte piu' piccola di almeno il 33%, il layout non la fa crescere, puo'
+  // scendere ancora (restringendo la cascata, non i caratteri), la frase dei clic si accorcia con «…» e niente esce
+  void window_33_percent_smaller_same_fonts ()
+  {
+    {
+      QSettings st;
+      st.clear ();
+      st.setValue ("NBM/PingDisplay/Live", false);
+    }
+    nbm::PingDisplay d;
+    QCOMPARE (d.size (), nbm::PingDisplay::defaultWindowSize ());
+    QVERIFY (nbm::pingsize::shrinkPercent (nbm::pingsize::kOldWidth, d.width ()) >= 33);
+    QVERIFY (nbm::pingsize::shrinkPercent (nbm::pingsize::kOldHeight, d.height ()) >= 33);
+    d.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&d));
+    QCoreApplication::processEvents ();
+    // il minimo del layout sta sotto il 67% della vecchia misura (la riga in alto fissava la finestra a oltre 1450 px)
+    QVERIFY2 (d.minimumSizeHint ().width () <= nbm::pingsize::kOldWidth * 67 / 100, qPrintable (QString::number (d.minimumSizeHint ().width ())));
+    QVERIFY2 (d.minimumSizeHint ().height () <= nbm::pingsize::kOldHeight * 67 / 100, qPrintable (QString::number (d.minimumSizeHint ().height ())));
+    QVERIFY2 (d.size () == nbm::PingDisplay::defaultWindowSize (), qPrintable (QString ("la finestra e' cresciuta: %1x%2").arg (d.width ()).arg (d.height ())));
+    auto fonts = [&d] {
+        QStringList l;
+        for (auto * w : d.findChildren<QWidget *> ())
+          if (qobject_cast<QLabel *> (w) || qobject_cast<QAbstractButton *> (w)) l << w->objectName () + '|' + w->font ().toString ();
+        return l;
+      };
+    auto const before = fonts ();
+    QVERIFY (before.size () > 10);
+    // finestra stretta: la piu' piccola che il layout permette (chiesta molto piu' piccola)
+    d.resize (200, 200);
+    QTest::qWait (150);
+    QVERIFY2 (d.width () <= nbm::pingsize::kOldWidth * 67 / 100 && d.height () <= nbm::pingsize::kOldHeight * 67 / 100,
+              qPrintable (QString ("minimo %1x%2").arg (d.width ()).arg (d.height ())));
+    QVERIFY (d.width () < nbm::PingDisplay::defaultWindowSize ().width () && d.height () < nbm::PingDisplay::defaultWindowSize ().height ());
+    QCOMPARE (fonts (), before);   // le scritte hanno gli stessi caratteri
+    // a tutte le larghezze (la piu' stretta possibile, una intermedia, quella di partenza) niente esce dalla finestra e il
+    // minimo in altezza segue la larghezza (la riga in alto va a capo)
+    for (int width : {200, 640, nbm::PingDisplay::defaultWindowSize ().width ()})
+      {
+        d.resize (width, 200);
+        QTest::qWait (150);
+        QRect const win {QPoint {0, 0}, d.size ()};
+        QVERIFY2 (d.height () >= d.layout ()->minimumHeightForWidth (d.width ()), qPrintable (QString ("altezza %1 sotto il minimo %2 a larghezza %3")
+                                                                                          .arg (d.height ()).arg (d.layout ()->minimumHeightForWidth (d.width ())).arg (d.width ())));
+        for (auto * w : d.findChildren<QWidget *> ())
+          if (w->isVisible () && !w->objectName ().startsWith ("qt_"))
+            {
+              QRect const r {w->mapTo (&d, QPoint {0, 0}), w->size ()};
+              QString const name = w->objectName ().isEmpty () ? QString::fromLatin1 (w->metaObject ()->className ()) : w->objectName ();
+              QVERIFY2 (win.contains (r), qPrintable (QString ("%1 esce dalla finestra: %2,%3 %4x%5 in %6x%7").arg (name)
+                                                       .arg (r.x ()).arg (r.y ()).arg (r.width ()).arg (r.height ()).arg (win.width ()).arg (win.height ())));
+            }
+      }
+    // la larghezza minima segue il layout (non resta quella vecchia) e dentro la finestra principale non resta il minimo della finestra a parte
+    QCOMPARE (d.minimumWidth (), d.minimumSizeHint ().width ());
+    d.setEmbedded (true);
+    QTest::qWait (100);
+    // incorporata: nessun minimo restato della finestra a parte, valgono quelli del layout
+    QCOMPARE (d.minimumWidth (), d.minimumSizeHint ().width ());
+    QCOMPARE (d.minimumHeight (), d.minimumSizeHint ().height ());
+    d.setEmbedded (false);
+    d.resize (200, 200);   // di nuovo al minimo per la frase dei clic
+    QTest::qWait (150);
+    QCOMPARE (d.minimumWidth (), d.minimumSizeHint ().width ());
+    // la frase dei clic ha il fumetto con tutto il testo quando e' accorciata: qui la finestra e' al minimo
+    QLabel * hint = nullptr;
+    for (auto * l : d.findChildren<QLabel *> ())
+      if (l->accessibleName ().contains ("▭") && l->isVisible ()) {hint = l; break;}
+    QVERIFY (hint);
+    QVERIFY2 (hint->width () < hint->sizeHint ().width (), qPrintable (QString ("frase non accorciata: %1 su %2").arg (hint->width ()).arg (hint->sizeHint ().width ())));
+    QVERIFY (hint->accessibleName ().contains ("▭") && hint->accessibleName ().contains ("⬚"));   // la frase intera resta disponibile
+    // con posto la frase sta tutta (i caratteri del banco di prova sono piu' larghi di quelli del programma: non si prova a 820 px)
+    d.resize (1500, 700);
+    QTest::qWait (150);
+    // «Periodo precedente» e «Finestra principale» stanno a destra, come prima, a qualunque larghezza (ultima riga)
+    QPushButton * mainBtn = nullptr;
+    for (auto * b : d.findChildren<QPushButton *> ())
+      if (b->text () == "Main window") mainBtn = b;
+    QVERIFY (mainBtn);
+    for (int width : {1500, 820, 640, 560})
+      {
+        d.resize (width, 700);
+        QTest::qWait (150);
+        int const right = mainBtn->mapTo (&d, QPoint {mainBtn->width (), 0}).x ();
+        QVERIFY2 (right >= d.width () - 12 && right <= d.width (), qPrintable (QString ("Finestra principale non a destra: bordo %1 su %2 (larghezza %3)").arg (right).arg (d.width ()).arg (width)));
+      }
+    d.resize (1500, 700);
+    QTest::qWait (150);
+    QVERIFY (hint->width () >= hint->sizeHint ().width ());
+  }
+
   void window_2d_30s () {run (false, false, 30, 9);}
   void window_2d_15s_speed4 () {run (false, false, 15, 4);}
   void embedded_2d_30s () {run (true, false, 30, 9);}
   void embedded_1d_15s () {run (true, true, 15, 9);}
   void embedded_1d_30s_speed4 () {run (true, true, 30, 4);}
+
+  // IC8TEM-Claude (16/12, voce 447 A2/A3): misura, solo con NBM_MISURE=1. Display chiuso come in MSK144 (non si vede ma
+  // calcola): 4 periodi da 30 s a blocchi di 3584 campioni; tempo di feed per secondo d'audio = % di un core
+  void misura447 ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_MISURE")) QSKIP ("solo con NBM_MISURE");
+    nbm::PingDisplay d;
+    double const T = 30;
+    int const per = int (T * 12000);
+    auto const x = audio (4 * T + 1, 447u);
+    QElapsedTimer t;
+    t.start ();
+    for (int period = 0; period < 4; ++period)
+      {
+        QString const utc = QString::asprintf ("12%02d00", period);
+        for (int k = 3584; ; k += 3584)
+          {
+            int const kk = std::min (k, per);
+            d.feed (x.data () + period * per, kk, utc, T);
+            if (kk == per) break;
+          }
+      }
+    double const ms = t.nsecsElapsed () / 1e6;
+    qInfo ("misura447 ping: %.0f ms per 120 s d'audio = %.2f%% di un core", ms, ms / 1200.0);
+  }
 };
 
 QTEST_MAIN (TestNbmPingDisplay)

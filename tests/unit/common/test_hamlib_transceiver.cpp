@@ -18,6 +18,7 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
 
 // The transceiver factory links TCI's references to application-owned DSP data.
@@ -114,6 +115,12 @@ namespace
             }
           return active->original.set_ptt (rig, vfo, ptt);
         };
+      // voce 413: ogni accensione o spegnimento chiesto alla radio finta
+      caps.set_powerstat = [] (RIG * rig, powerstat_t status)
+        {
+          active->power_writes.push_back (status);
+          return active->original.set_powerstat ? active->original.set_powerstat (rig, status) : RIG_OK;
+        };
       registered = RIG_OK == rig_register (&caps);
     }
 
@@ -126,12 +133,13 @@ namespace
       active = nullptr;
     }
 
-    void start (bool read_meters = false)
+    void start (bool read_meters = false, int extra_bits = 0)
     {
       TransceiverFactory::ParameterPack parameters {};
       parameters.ptt_type = TransceiverFactory::PTT_method_CAT;
       parameters.split_mode = TransceiverFactory::split_mode_rig;
       if (read_meters) parameters.poll_interval |= do__pwr;
+      parameters.poll_interval |= extra_bits;   // voce 413: rig__power
       transceiver.reset (new HamlibTransceiver {&logger, model, parameters});
       QObject::connect (transceiver.get (), &Transceiver::failure,
                         [&] (QString const& message) { failure = message; });
@@ -179,6 +187,7 @@ namespace
     int wattmeter_result = RIG_OK;
     float rf_power = 0.75f;               // voce 47: RIG_LEVEL_RFPOWER della radio finta
     std::vector<float> rf_power_writes;   // voce 47: ogni rig_set_level RFPOWER ricevuto
+    std::vector<powerstat_t> power_writes;   // voce 413: ogni rig_set_powerstat ricevuto
     int vfo_queries = 0;
     int ptt_on_count = 0;
     int mode_at_ptt_result = -RIG_EIO;
@@ -337,7 +346,8 @@ private:
     static_cast<Transceiver *> (fixture.transceiver.get ())->query_rf_power ();
     QCOMPARE (levels.size (), 1);
     QCOMPARE (levels.last ().first, settable);
-    QCOMPARE (levels.last ().second, settable ? 75 : 0);
+    // IC8TEM-Claude (18/12, voce 504): radio aperta senza set RFPOWER = scritta «Potenza: dalla radio» (non 0)
+    QCOMPARE (levels.last ().second, settable ? 75 : nbm::rfpower::kRfPowerFixedOnRig);
     QVERIFY (fixture.rf_power_writes.empty ());
 
     static_cast<Transceiver *> (fixture.transceiver.get ())->set_rf_power (40);
@@ -660,6 +670,68 @@ private:
     pbwidth_t width;
     QCOMPARE (fixture.original.get_mode (fixture.rig, fixture.tx_vfo, &mode, &width), RIG_OK);
     QCOMPARE (width, pbwidth_t {1800});
+  }
+
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione e spegnimento via Hamlib, radio finta
+  void powerOnAtStartupOnlyWhenAsked ()
+  {
+    {
+      RigFixture fixture {RIG_VFO_A};
+      QVERIFY (fixture.registered);
+      fixture.start ();
+      QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+      QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 0);
+    }
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start (false, rig__power);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 1);
+    QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_off, 0);   // mai: rig_close c'e' a ogni riavvio
+  }
+
+  void powerOffNeverOnStopOrError ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start (false, rig__power);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.establish_split ();
+    fixture.transceiver->stop ();                // riavvio del CAT, errore, chiusura senza la casella
+    QVERIFY (std::find (fixture.power_writes.begin (), fixture.power_writes.end (), RIG_POWER_OFF)
+             == fixture.power_writes.end ());
+    static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();   // dopo lo stop: radio scollegata
+    QVERIFY (std::find (fixture.power_writes.begin (), fixture.power_writes.end (), RIG_POWER_OFF)
+             == fixture.power_writes.end ());
+  }
+
+  void powerOffWhenAskedAndReceiving ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.establish_split ();
+    static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();
+    QVERIFY (fixture.power_writes.empty ());     // power_off arma soltanto
+    fixture.transceiver->stop ();                // la chiusura: prima il ritorno in ricezione, poi lo spegnimento
+    QCOMPARE (fixture.power_writes.size (), std::size_t {1});
+    QCOMPARE (fixture.power_writes.front (), RIG_POWER_OFF);
+  }
+
+  void powerOffNeverDuringTransmit ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.establish_split ();
+    fixture.state.ptt (true);
+    fixture.transceiver->set (fixture.state, 4);
+    QCOMPARE (fixture.ptt_on_count, 1);
+    static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();
+    fixture.transceiver->stop ();
+    QVERIFY (fixture.power_writes.empty ());
   }
 };
 

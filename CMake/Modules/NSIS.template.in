@@ -911,6 +911,15 @@ Section "-Core installation"
   ; del 30/11: permesso di modifica a tutti gli utenti autenticati, SID S-1-5-11)
   nsExec::Exec 'icacls "$INSTDIR" /grant *S-1-5-11:(OI)(CI)M /T /C /Q'
   Pop $R9
+  ; IC8TEM-Claude (16/12, voce 454, revisione avversaria): Uninstall.exe lo esegue come amministratore la
+  ; disinstallazione dal Pannello di controllo; con il permesso di modifica ereditato qui sopra un utente normale
+  ; del PC poteva sostituirlo e farsi eseguire da amministratore. Senza ereditarieta': SYSTEM e Administrators
+  ; controllo completo, utenti autenticati solo lettura ed esecuzione. Il pacchetto di aggiornamento non lo contiene.
+  ; Proprietario Administrators: chi lo aveva sostituito prima resterebbe proprietario e potrebbe ridarsi i permessi.
+  nsExec::Exec 'icacls "$INSTDIR\Uninstall.exe" /setowner *S-1-5-32-544 /C /Q'
+  Pop $R9
+  nsExec::Exec 'icacls "$INSTDIR\Uninstall.exe" /inheritance:r /grant:r *S-1-5-18:F *S-1-5-32-544:F *S-1-5-11:RX /C /Q'
+  Pop $R9
 
   Goto install_done
 install_failed:
@@ -1078,6 +1087,28 @@ Section "Uninstall"
   ;Remove the uninstaller itself.
   Delete "$INSTDIR\Uninstall.exe"
   DeleteRegKey SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\@CPACK_PACKAGE_INSTALL_REGISTRY_KEY@"
+
+  ; IC8TEM-Claude (17/12, voce 454): la copia di riserva dell'aggiornatore (resta fino al primo avvio riuscito), il suo
+  ; segno e i resti di una sua cancellazione a meta' non sono file installati: senza questo la cartella restava.
+  ; Revisione avversaria, provato: RMDir /r di NSIS entra nelle giunzioni e cancella il contenuto del bersaglio; qui
+  ; gira da amministratore in una cartella dove tutti gli utenti possono scrivere (icacls sopra). rmdir /s /q di cmd
+  ; non le segue (provato). A cmd vanno solo nomi fissi o fatti di sole cifre: un % nel nome lo farebbe espandere.
+  nsExec::Exec '"$SYSDIR\cmd.exe" /c rmdir /s /q "$INSTDIR\.nbm-old"'
+  Pop $R9
+  Delete "$INSTDIR\.nbm-old.ok"
+  FindFirst $0 $1 "$INSTDIR\.nbm-old.cancella-*"
+  nbm_old_loop:
+    StrCmp $1 "" nbm_old_done
+    StrCpy $2 $1 "" 18
+    IntOp $3 $2 + 0
+    StrCmp $3 $2 0 nbm_old_next
+    nsExec::Exec '"$SYSDIR\cmd.exe" /c rmdir /s /q "$INSTDIR\.nbm-old.cancella-$3"'
+    Pop $R9
+  nbm_old_next:
+    FindNext $0 $1
+    Goto nbm_old_loop
+  nbm_old_done:
+  FindClose $0
 
   ;Remove the installation directory if it is empty.
   RMDir "$INSTDIR"

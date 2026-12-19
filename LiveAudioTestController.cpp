@@ -4,6 +4,7 @@
 #include "Audio/BWFFile.hpp"
 #include "DecoderIpc.hpp"
 #include "Decoder/decodedtext.h"
+#include "widgets/NbmDecodeBand.hpp"   // voce 483 (seguito)
 #include "widgets/JttyMessages.hpp"
 #include "widgets/mainwindow.h"
 
@@ -261,7 +262,8 @@ LiveAudioTestController::LiveAudioTestController (
                  && halfSymbols == 49
                  && sampleCount == DecoderIpc::Ft8SampleCount
                  && lowFrequency == MainWindow::liveAudioTestDecodeLowFrequency ()
-                 && highFrequency == MainWindow::liveAudioTestDecodeHighFrequency ())
+                 // voce 483 (seguito): lo spettro va fino a 3000 Hz, la decodifica almeno fino a 4000
+                 && nbm::decodeband::isHighHz (highFrequency, MainWindow::liveAudioTestDecodeHighFrequency ()))   // voce 490: anche ridotta
                {
                  m_sawConfiguredMultithreadedDecode = true;
                }
@@ -538,7 +540,7 @@ void LiveAudioTestController::observeFt8SchedulingRequest (
     && !params.lft8subpass && !params.lft8lowth
     && params.ndecoderstart == expectedFt8Stages () - 2
     && params.nfa == MainWindow::liveAudioTestDecodeLowFrequency ()
-    && params.nfb == MainWindow::liveAudioTestDecodeHighFrequency ();
+    && nbm::decodeband::isHighHz (params.nfb, MainWindow::liveAudioTestDecodeHighFrequency ());   // voce 483 (seguito); voce 490: anche ridotta a 3000 Hz
   auto const atTrigger = !point->captured;
   bool const schedulingMatches = !point->published
     && (pending ? final && !point->available && atTrigger

@@ -69,7 +69,7 @@ void MainWindow::nbmWaitPounceClick ()
         {
           // voce 101: nelle viste compatta, MSHV e JTDX la tendina non si vede: avviso sul pulsante W&P e nella barra,
           // con la strada del menu
-          auto const where = message + QLatin1Char ('\n') + tr ("Choose it in ☰ › Answer to CQ (CQ:).");
+          auto const where = message + QLatin1Char ('\n') + tr ("Choose it in ☰ › Automation › Answer to CQ (CQ:).");
           QPointer<QWidget> at = ui->autoButton;
           for (auto const& b : s_wpButtons)
             if (b && b->isVisible ()) {at = b.data (); break;}
@@ -258,6 +258,7 @@ void MainWindow::nbmWaitPounceSetup ()
               a->setCheckable (true);
               a->setChecked (combo->currentIndex () == i);
               a->setEnabled (combo->isEnabled ());
+              a->setToolTip (combo->itemData (i, Qt::ToolTipRole).toString ());   // voce 412
               grp->addAction (a);
               QObject::connect (a, &QAction::triggered, combo, [combo, i] {if (combo->currentIndex () != i) combo->setCurrentIndex (i);});
             }
@@ -362,14 +363,14 @@ void MainWindow::nbmWaitPounceTestHook ()
         put (!was, QString {"spenta di serie (impostazione %1)"}.arg (was));
         put (m_nbmFt8Menu && m_nbmFt8Menu->actions ().contains (all), "voce in Accessori › FT8/FT4");
         QMenu * burger = nullptr;
-        if (auto * b = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"))) burger = b->menu ();
+        burger = findChild<QMenu *> (QStringLiteral ("nbmMenuAutomation"));   // voce 400: in ☰ › Automatismi
         if (burger)
           {
             Q_EMIT burger->aboutToShow ();
-            put (burger->actions ().contains (all), "voce nel menu ☰ (In aria)");
+            put (burger->actions ().contains (all), "voce nel menu ☰ › Automatismi");
             if (!png.isEmpty ()) {burger->adjustSize (); burger->grab ().save (png + QStringLiteral ("-menu.png"));}
           }
-        else put (false, "menu ☰ non trovato");
+        else put (false, "menu ☰ › Automatismi non trovato");
         if (auto * gear = findChild<QPushButton *> (QStringLiteral ("nbmHuntGear"))) gear->click ();
         QCheckBox * box = m_nbmHuntDlg ? m_nbmHuntDlg->findChild<QCheckBox *> (QStringLiteral ("nbmHuntAnswerAll")) : nullptr;
         put (box, QString {"spunta nella finestra ⚙ di Caccia W&P+: «%1»"}.arg (box ? box->text () : QString {}));
@@ -486,22 +487,28 @@ void MainWindow::nbmWaitPounceTestHook ()
                  .arg (v).arg (width ()).arg (height ()).arg (m_mode).arg (wpOn));
             put (gridOn + gridLegacy > 0, QString {"vista %1: pulsanti Locatori e DXCC visibili %2 (+%3 di prima)"}
                  .arg (v).arg (gridOn).arg (gridLegacy));
-            // menu ☰ (fascia della vista compatta/MSHV) o barra dei menu (normale/JTDX)
-            if (auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger")); ham && ham->isVisible () && ham->menu ())
+            // voce 400: lo stesso ☰ in ogni vista, dal pulsante della fascia (compatta/MSHV) o dalla barra (normale/JTDX)
+            auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+            auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
+            bool const fromButton = ham && ham->isVisible () && ham->menu () == root;
+            bool const fromBar = menuBar ()->isVisible () && menuBar ()->actions ().size () == 1
+                                 && root && menuBar ()->actions ().first () == root->menuAction ();
+            put (root && (fromButton || fromBar), QString {"vista %1: ☰ %2"}.arg (v)
+                 .arg (fromButton ? "sul pulsante della fascia" : fromBar ? "nella barra in alto" : "NON raggiungibile"));
+            if (root)
               {
-                Q_EMIT ham->menu ()->aboutToShow ();
-                auto const acts = ham->menu ()->actions ();
-                put (acts.contains (nbmWaitPounceAction ()) && acts.contains (nbmGridAction ()),
-                     QString {"vista %1: menu ☰ con «Wait and Pounce» e «Locatori e DXCC…»"}.arg (v));
+                Q_EMIT root->aboutToShow ();
+                auto * autom = findChild<QMenu *> (QStringLiteral ("nbmMenuAutomation"));
+                auto const acts = autom ? autom->actions () : QList<QAction *> {};
+                put (autom && root->actions ().value (0) == autom->menuAction () && acts.contains (nbmWaitPounceAction ())
+                     && acts.contains (nbmGridAction ()),
+                     QString {"vista %1: ☰ › Automatismi per primo, con «Wait and Pounce» e «Locatori e DXCC…» (%2 voci)"}
+                     .arg (v).arg (acts.size ()));
                 auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
                 put (cqm && acts.contains (cqm->menuAction ()) && cqm->menuAction ()->isVisible (),
-                     QString {"vista %1: menu ☰ con «Risposta ai CQ (CQ:)», tendina %2"}.arg (v)
+                     QString {"vista %1: ☰ › Automatismi con «Risposta ai CQ (CQ:)», tendina %2"}.arg (v)
                      .arg (ui->respondComboBox->isVisible () ? "visibile" : "nascosta dalla vista"));
               }
-            else
-              put (m_nbmFt8Menu && m_nbmFt8Menu->actions ().contains (nbmWaitPounceAction ())
-                   && m_nbmWinMenu && m_nbmWinMenu->actions ().contains (nbmGridAction ()),
-                   QString {"vista %1: barra dei menu, Accessori › FT8/FT4 › Wait and Pounce e Accessori › Finestre › Locatori"}.arg (v));
             // tasto destro vero su Abilita TX (pressione + menu contestuale al widget sotto il cursore, che li passa ai
             // genitori come Windows): arma e disarma l'aggancio (voce 90) e non tocca Wait and Pounce
             if (ui->autoButton->isVisible ())

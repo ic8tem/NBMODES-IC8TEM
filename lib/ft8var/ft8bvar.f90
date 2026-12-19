@@ -14,7 +14,8 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use ft8var_work_types
   use decoder_engine_types, only: ft8_signal_evidence,engine_payload_decoded
   use ft8_mtd_residual, only : mtd_commit_subtraction,mtd_mark_spectrum_current, &
-       mtd_refresh_candidate
+       mtd_refresh_candidate,mtd_invalidate_spectrum
+  use ft8var_rc9, only : rc9_freq   ! IC8TEM-Claude (15/12): porting rc9 (16/12: solo la parte 2 della maschera)
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
@@ -30,7 +31,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
        idtone25,idtone25_valid,lapmyc,idtonemyc,mycall,hiscall,lhound,apsymsp, &
        ndxnsaptypes,apsymdxns1,apsymdxnsrrr,lenabledxcsearch,lwidedxcsearch,      &
        apcqsym,apsymdxnsrr73,apsymdxns73,mybcall,hisbcall,lskiptx1,nft8cycles,    &
-       ctwkw,ctwkn,nincallthr,msgincall,xdtincall,maskincallthr,ctwk256,numcqsig, &
+       ctwkw,ctwkn,ctwk05,nincallthr,msgincall,xdtincall,maskincallthr,ctwk256,numcqsig, &
        numdeccq,evencq,oddcq,nummycsig,numdecmyc,evenmyc,oddmyc,idtone56,         &
        idtone56_valid,                                                            &
        idtonecqdxcns,evenqso,oddqso,nmycnsaptypes,apsymmyns1,apsymmyns2,          &
@@ -74,6 +75,8 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
        progress_generation
   logical newdat1,lsubtract,lFreeText,nagainfil,lspecial,unpk77_successvar
   logical rebuild_spectrum
+  logical ltonesub          ! IC8TEM-Claude (15/12): remove_tone ha cambiato il residuo
+  integer ifrbest
   logical(1), intent(in) :: stophint,lft8subpass,lmycallstd,lhiscallstd,          &
        lqsothread,lft8lowth,lhighsens,lcqcand,levenint,loddint,lnohiscall,        &
        lnomycall,lnohisgrid
@@ -189,8 +192,14 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
   call mtd_refresh_candidate(nthr,f1,newdat1,rebuild_spectrum)
   call ft8_downsamplevar(residual,spectrum,newdat1,f1,nqso,cd0,cd2,cd3, &
-       lhighsens)   !Mix f1 to baseband and downsample
+       lhighsens,nfqso,lqsothread,xdt0,ltonesub)   !Mix f1 to baseband and downsample
   if(rebuild_spectrum) call mtd_mark_spectrum_current(nthr)
+! IC8TEM-Claude (15/12, porting rc9): se remove_tone ha tolto una portante dal residuo, lo spettro
+! del worker non corrisponde piu': il prossimo candidato lo ricalcola.
+  if(ltonesub) then
+     call mtd_invalidate_spectrum(nthr)
+     newdat1=.true.
+  endif
 
   call get_ft8_period_hint(logical(levenint),logical(loddint),f1,xdt,period_hint)
   lsd=period_hint%valid
@@ -235,7 +244,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         cd0=cd3
      endif
      if(iqso.eq.4) then
-        call tonesdvar(msgd,lcq,codec)
+        call tonesdvar(msgd,lcq,nthr,codec)
         if(.not.ldeepsync) go to 32
         cd0=cd1
      endif
@@ -244,7 +253,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      smax=0.0
      ctwk=cmplx(1.0,0.0)
      do idt=i0-8,i0+8                         !Search over +/- one quarter symbol
-        call sync8dvar(cd0,idt,ctwk,0,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+        call sync8dvar(cd0,idt,ctwk,0,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
         if(sync.gt.smax) then
            smax=sync
            ibest=idt
@@ -255,6 +264,44 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      ! Now peak up in frequency
      i0=nint(xdt2*fs2)
      smax=0.0
+     if(rc9_freq) then
+! IC8TEM-Claude (15/12, porting rc9): ricerca in frequenza della JTDX 2.2.160-rc9 (ft8b, 0x430d20).
+! Candidati normali: 5 punti a passi di 0.5 Hz (+/-1 Hz) invece di 11 a 0.25 Hz.
+! iqso 1 e 4: grossolana a passi di 1 Hz su +/-3 Hz, poi fine a +/-0.5 Hz attorno al migliore
+! (aggiorna solo se strettamente meglio). Tabella ctwk05(-7:7,32): passo k*0.5 Hz.
+! La correzione con twkfreq1var si fa solo se lo scarto supera 0.2 Hz.
+        delfbest=0.
+        if(iqso.eq.1 .or. iqso.eq.4) then
+           ifrbest=0
+           do ifr=-3,3
+              ctwk=ctwk05(2*ifr,:)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
+              if(sync.gt.smax) then
+                 smax=sync
+                 ifrbest=2*ifr
+              endif
+           enddo
+           do ifr=ifrbest-1,ifrbest+1,2
+              ctwk=ctwk05(ifr,:)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
+              if(sync.gt.smax) then
+                 smax=sync
+                 ifrbest=ifr
+              endif
+           enddo
+           delfbest=ifrbest*0.5
+        else
+           do ifr=-2,2
+              ctwk=ctwk05(ifr,:)
+              call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
+              if(sync.gt.smax) then
+                 smax=sync
+                 delfbest=ifr*0.5
+              endif
+           enddo
+        endif
+        ctwk=ctwk05(nint(delfbest*2.0),:)   ! per la sync8dvar finale (itwk=2 non lo usa, ma resta coerente)
+     else
      kstep=1
      do ifr=-5,5
         if(iqso.eq.1 .or. iqso.eq.4) then
@@ -264,21 +311,23 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            ctwk=ctwkn(kstep,:)
            delf=ifr*0.25 ! Search over +/- 1.25 Hz
         endif
-        call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+        call sync8dvar(cd0,i0,ctwk,1,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
         if(sync.gt.smax) then
            smax=sync
            delfbest=delf
         endif
         kstep=kstep+1
      enddo
+     endif
      a=0.0
      a(1)=-delfbest
-     call twkfreq1var(cd0,-800,3199,4000,fs2,a,cd0)
+     if(.not.rc9_freq .or. abs(delfbest).gt.0.2) &
+          call twkfreq1var(cd0,-800,3199,4000,fs2,a,cd0)
      xdt=xdt2
      f1=f10+delfbest                           !Improved estimate of DF
      dfqso=abs(nfqso-f1)
      lastsync=.true.
-     call sync8dvar(cd0,i0,ctwk,2,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+     call sync8dvar(cd0,i0,ctwk,2,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
 
 16   if(iqso.eq.3) ibest=ibest+1
 
@@ -721,7 +770,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
 64      if(iqso.eq.4) then
            if(.not.lcq) then
-              call ft8mf1var(s8,itone,msgd,msg37,lft8sd)
+              call ft8mf1var(s8,itone,msgd,msg37,lft8sd,nthr)
               if(lft8sd) then
                  call retire_ft8_period_hint(period_hint)
                  i3=1

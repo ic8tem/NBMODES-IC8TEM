@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmCluster.hpp"
 #include "../NbmAddressCheck.hpp"
+#include "NbmTelnet.hpp"
 
 #include <QRegularExpression>
 #include <QTcpSocket>
@@ -107,6 +108,9 @@ namespace nbm
     socket_->abort ();
     buffer_.clear ();
     loggedIn_ = false;
+    secretNext_ = false;
+    passwordSent_ = false;
+    promptShown_ = 0;
     current_ = hostPort.trimmed ();
     QString host;
     quint16 port {0};
@@ -171,13 +175,27 @@ namespace nbm
       }
   }
 
-  void ClusterClient::sendCommand (QString const& command)
+  void ClusterClient::sendCommand (QString const& command, bool secret)
   {
+    // voce 409: nel registro e nella finestra Telnet mai la password (comando «set/password ...» o riga scritta dopo
+    // un «password:» del server: secret lo dice chi scrive, cioe' la finestra Telnet)
+    auto const shown = telnet::shown (command, secret, tr ("(hidden)"));
     if (!isConnected () || !loggedIn_)
       {
-        // non ancora collegato: il comando aspetta il login (lo spot non si perde)
+        // non ancora collegato: il comando aspetta il login (lo spot non si perde); una riga segreta non si tiene
+        // in coda: dopo un nuovo accesso arriverebbe al server come comando
+        // IC8TEM-Claude (17/12, voce 460, verifica 451 R5-11): la riga segreta e' buttata, non in attesa: la finestra
+        // diceva «(waiting for the connection)». Revisione: testo giusto anche a collegamento aperto ma accesso non
+        // finito, e nessuna riconnessione per una riga che comunque non partirebbe
+        if (secret)
+          {
+            LOG_INFO ("DX cluster: riga segreta non inviata, collegamento non pronto");
+            Q_EMIT sent (shown + ' ' + (isConnected () ? tr ("(not sent: not logged in)") : tr ("(not sent: not connected)")), false);
+            return;
+          }
         pending_ << command;
-        LOG_INFO ("DX cluster: comando in attesa del collegamento: " << command);
+        LOG_INFO ("DX cluster: comando in attesa del collegamento: " << shown);
+        Q_EMIT sent (shown, true);
         if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
           {
             wanted_ = true;
@@ -186,7 +204,9 @@ namespace nbm
           }
         return;
       }
-    LOG_INFO ("DX cluster: comando " << command);
+    if (secret) secretNext_ = false;
+    LOG_INFO ("DX cluster: comando " << shown);
+    Q_EMIT sent (shown, false);
     socket_->write (command.toLatin1 () + "\r\n");
   }
 
@@ -203,8 +223,13 @@ namespace nbm
     checkServerNotice (pending);
     if (!loggedIn_ && (pending.contains ("login:") || pending.contains ("your call") || pending.contains ("call:")))
       {
+        // voce 409: il testo prima dell'accesso (benvenuto e invito) si mostra prima di buttarlo
+        Q_EMIT fragment (telnet::clean (QString::fromLatin1 (buffer_.mid (promptShown_)).remove (QLatin1Char {'\r'})));
+        promptShown_ = 0;
+        Q_EMIT sent (settings_.callsign, false);
         socket_->write (settings_.callsign.toLatin1 () + "\r\n");
         loggedIn_ = true;
+        loginTimer_.start ();
         buffer_.clear ();
         QTimer::singleShot (1500, this, [this] {
             for (auto const& c : settings_.startup) if (!c.trimmed ().isEmpty ()) sendCommand (c.trimmed ());
@@ -216,22 +241,71 @@ namespace nbm
         Q_EMIT healthy ();
         return;
       }
-    if (pending.contains ("password:") && !settings_.password.isEmpty ())
-      {
-        socket_->write (settings_.password.toLatin1 () + "\r\n");
-        buffer_.clear ();
-        return;
-      }
+    // voce 409 (revisione): la password salvata risponde solo al primo «password:» dopo il nominativo; dopo (set/password,
+    // annunci che contengono «password:») risponde chi scrive nella finestra Telnet.
+    // IC8TEM-Claude (17/12, voce 460, verifica 451 R5-12): prima bastava «password:» in un punto qualsiasi del buffer
+    // (anche un annuncio o un talk su un nodo che non la chiede: la password partiva come comando e il nodo poteva
+    // rimandarla in chiaro), e il buffer_.clear () buttava gli spot arrivati nello stesso pezzo. Ora risponde solo a un
+    // invito vero, entro 60 s dal nominativo e dopo aver letto le righe intere: la coda senza a capo che finisce con
+    // «password:» (telnet::asksPassword, come mandano DXSpider, AR-Cluster e CC Cluster) oppure una riga intera corta
+    // che e' solo l'invito («Password:», «Enter your password:»), non un MOTD o un talk che la nomina
     int nl;
     while ((nl = buffer_.indexOf ('\n')) >= 0)
       {
         auto const text = QString::fromLatin1 (buffer_.left (nl)).remove ('\r').remove (QChar {7});
         buffer_.remove (0, nl + 1);
+        promptShown_ = 0;
         checkServerNotice (text);
+        bool const asks = telnet::asksPassword (telnet::clean (text));
+        if (asks) secretNext_ = true;
         Q_EMIT line (text);
         ClusterSpot s;
         if (ClusterSpot::parse (text, s)) Q_EMIT spot (s);
+        if (asks && savedPasswordPossible ())
+          {
+            static QRegularExpression const prompt {R"(^(?:please\s+)?(?:enter\s+)?(?:your\s+)?pass(?:word|wd)\s*[:?]$)",
+                                                    QRegularExpression::CaseInsensitiveOption};
+            if (prompt.match (telnet::clean (text).trimmed ()).hasMatch ()) sendSavedPassword ();
+          }
       }
+    if (!buffer_.isEmpty () && savedPasswordPossible ()
+        && telnet::asksPassword (telnet::clean (QString::fromLatin1 (buffer_).remove ('\r'))))
+      {
+        Q_EMIT fragment (telnet::clean (QString::fromLatin1 (buffer_.mid (promptShown_)).remove (QLatin1Char {'\r'})));
+        promptShown_ = 0;
+        buffer_.clear ();
+        sendSavedPassword ();
+        return;
+      }
+    // voce 409: un invito senza a capo («IC8TEM de DB0ABC >», «Enter old password:») si mostra subito nella finestra
+    // Telnet; se poi arriva l'a capo, la riga intera lo sostituisce. Un buffer senza a capo per sempre non cresce oltre 64 KB.
+    if (buffer_.size () > 65536) {buffer_.clear (); promptShown_ = 0;}
+    if (!buffer_.isEmpty () && buffer_.size () != promptShown_)
+      {
+        auto const text = telnet::clean (QString::fromLatin1 (buffer_).remove ('\r'));   // anche colori e IAC dopo l'invito
+        if (telnet::looksLikePrompt (text))
+          {
+            if (telnet::asksPassword (text)) secretNext_ = true;
+            Q_EMIT fragment (text);
+            promptShown_ = buffer_.size ();
+          }
+      }
+  }
+
+  bool ClusterClient::savedPasswordPossible () const
+  {
+    // orologio monotono: l'ora del PC si corregge spesso a salti (FT8)
+    return loggedIn_ && !passwordSent_ && !settings_.password.isEmpty () && loginTimer_.isValid ()
+      && loginTimer_.elapsed () <= 60000;
+  }
+
+  void ClusterClient::sendSavedPassword ()
+  {
+    passwordSent_ = true;
+    secretNext_ = false;                          // ha risposto la password salvata, non chi scrive
+    Q_EMIT sent (tr ("(hidden)"), false);   // voce 409: la password mai a schermo
+    socket_->write (settings_.password.toLatin1 () + "\r\n");
+    Q_EMIT savedPasswordSent ();
   }
 
   // 1/12: avvisi del server (DXSpider/CC Cluster): blocco per accessi troppo rapidi

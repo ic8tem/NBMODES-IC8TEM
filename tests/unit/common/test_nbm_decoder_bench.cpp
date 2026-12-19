@@ -65,6 +65,9 @@ private Q_SLOTS:
     QVERIFY (notInDecoder (LdpcCol, "beta8"));
     QVERIFY (!notInDecoder (OtherCol, "beta8"));
     QVERIFY (!notInDecoder (B8P2, "-"));
+    // IC8TEM-Claude (16/12): multithread con b8 in aggiunta: tutte le colonne hanno un numero
+    QVERIFY (!notInDecoder (B8P1, "multithread+b8"));
+    QVERIFY (!notInDecoder (SdCol, "multithread+b8"));
     QCOMPARE (origin (LdpcCol, false), QStringLiteral ("1° JTDX"));
     QCOMPARE (origin (SdCol, false), QStringLiteral ("3° MSHV"));
     QCOMPARE (origin (B8P3, true), QStringLiteral ("3° WSJT-X b8"));
@@ -80,6 +83,9 @@ private Q_SLOTS:
     Sources s;
     QVERIFY (parse (QStringLiteral ("101500  50     0     0     0     0     0     0     0     0     0"), &s));
     QCOMPARE (s.decoder (), QStringLiteral ("-"));
+    Sources both;
+    QVERIFY (parse (QStringLiteral ("101515  49    30     2     1     0    20     3     2     1     1"), &both));
+    QCOMPARE (both.decoder (), QStringLiteral ("multithread+b8"));
     QCOMPARE (csvHeader ().size (), csvLine ("2026-12-06", "2m", 144.174, "FT8", s).split (';').size ());
   }
 };

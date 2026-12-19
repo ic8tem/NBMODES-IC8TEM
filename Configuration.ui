@@ -1841,6 +1841,26 @@ other hardware interface for PTT.</string>
            </widget>
           </item>
           <item row="1" column="0">
+           <widget class="QCheckBox" name="rig_power_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Switch on the radio at startup</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="3">
+           <widget class="QCheckBox" name="rig_power_off_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Switch off the radio when closing</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
            <spacer name="verticalSpacer">
             <property name="orientation">
              <enum>Qt::Vertical</enum>
@@ -2321,7 +2341,24 @@ color: rgb(0, 0, 0);</string>
       <attribute name="toolTip">
        <string>Canned free text messages setup</string>
       </attribute>
-      <layout class="QGridLayout" name="gridLayout">
+      <layout class="QVBoxLayout" name="tx_macros_vlayout" stretch="3,1">
+       <item>
+        <widget class="QScrollArea" name="nbm_tx_macros_scroll">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="nbm_tx_macros_host"/>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="free_macros_group_box">
+         <property name="title">
+          <string>Free text phrases (as today, menu of the Tx lines)</string>
+         </property>
+         <layout class="QGridLayout" name="gridLayout">
        <item row="0" column="0">
         <widget class="QLabel" name="add_macro_label">
          <property name="text">
@@ -2462,6 +2499,9 @@ QListView::item:hover {
          <property name="uniformItemSizes">
           <bool>true</bool>
          </property>
+        </widget>
+       </item>
+      </layout>
         </widget>
        </item>
       </layout>

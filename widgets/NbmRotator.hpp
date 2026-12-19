@@ -25,6 +25,7 @@ namespace nbm
     Protocol protocol () const {return proto_;}
     void turnTo (int azimuth, int elevation = 0);   // gradi; az 0-359, el 0-90
     void poll ();                       // solo rotctld: chiede la posizione; risponde con position()
+    void stop ();                       // IC8TEM-Claude (16/12, voce 428): ferma il rotore (rotctld "S", PstRotator <STOP>)
     int lastAzimuth () const {return az_;}
     // true se l'azimut dato e' fuori dal lobo (antenna +/- halfWidth gradi)
     static bool outsideLobe (int antennaAz, int targetAz, int halfWidth);
@@ -40,6 +41,7 @@ namespace nbm
     quint16 port_ {4533};
     QByteArray buf_;
     int az_ {-1};
+    QString lastError_;   // ultimo errore scritto nel registro (voce 428)
   };
 }
 

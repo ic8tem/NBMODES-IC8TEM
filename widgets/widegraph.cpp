@@ -5,6 +5,14 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QSpinBox>
+#include <QCheckBox>
+#include <QGridLayout>
+#include <QAction>
+#include <QResizeEvent>
+#include <QShowEvent>
+#include <QTimer>
+#include <QScopedValueRollback>
+#include <vector>
 
 #include <algorithm>
 #include <QApplication>
@@ -19,6 +27,8 @@
 #include "MessageBox.hpp"
 #include "SettingsGroup.hpp"
 #include "PerformanceTrace.hpp"
+#include "widgets/NbmFlowLayout.hpp"
+#include "Logger.hpp"
 #include "moc_widegraph.cpp"
 
 namespace
@@ -67,9 +77,10 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     auto * head = new QWidget {this};
     head->setObjectName ("nbmHeader");
     head->setAttribute (Qt::WA_StyledBackground);
-    auto * hl = new QHBoxLayout {head};
+    auto * hl = new nbm::FlowLayout {head, 8, 2};   // voce 426: a capo, non piu' una riga sola
+    // spaziature gia' strette: nbmMshvTighten (spettro dentro la finestra) non le puo' ridurre in questo layout
     hl->setContentsMargins (16, 8, 16, 8);
-    hl->setSpacing (10);
+    head->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Maximum);
     auto * title = new QLabel {tr ("Spectrum"), head};
     title->setObjectName ("nbmHeaderTitleSmall");
     auto * sub = new QLabel {tr ("separate window · moves to a second monitor · position saved"), head};
@@ -78,17 +89,13 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     m_nbmTitle = title;
     hl->addWidget (sub);
     m_nbmSub = sub;
-    hl->addStretch (1);
-    hl->addWidget (new QLabel {tr ("Palette"), head});
     m_nbmPaletteHost = hl;
-    hl->addWidget (new QLabel {tr ("Speed"), head});
     m_nbmSpeed = new QSlider {Qt::Horizontal, head};
     m_nbmSpeed->setRange (1, 10);
     m_nbmSpeed->setFixedWidth (130);
-    hl->addWidget (m_nbmSpeed);
     auto * main = new QPushButton {tr ("Main window"), head};
+    main->hide ();   // entra nella testata dopo tavolozza e cursori
     connect (main, &QPushButton::clicked, this, &WideGraph::nbmShowMain);
-    hl->addWidget (main);
     m_nbmMainBtn = main;
     ui->verticalLayout->insertWidget (0, head);
     ui->verticalLayout->setContentsMargins (0, 0, 0, 0);
@@ -137,8 +144,12 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     m_freq=m_settings->value("Freq",true).toBool();
     ui->cbFreq->setChecked(m_freq);
     ui->widePlot->showFreq(m_freq);
-    int n = m_settings->value("BinsPerPixel",5).toInt();
+    // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): di serie la casella
+    // diceva 5 Bins/Pixel e la cascata ne usava 4 (piu' sotto): con la casella sbagliata il conto dei pixel per
+    // 3000 Hz non tornava. Ora 4 in tutti e due
+    int n = m_settings->value("BinsPerPixel",4).toInt();
     m_bFlatten=false;   // NBMODES-IC8TEM (richiesta IC8TEM 29/11): mai lo spettro appiattito
+    m_bScale=m_settings->value("Scale",false).toBool();   // voce 426: spenta di serie
     m_bRef=m_settings->value("UseRef",false).toBool();
     ui->cbFlatten->setChecked(m_bFlatten);
     ui->widePlot->setFlatten(m_bFlatten,m_bRef);
@@ -163,6 +174,9 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     if(ui->widePlot->Reference()) ui->spec2dComboBox->setCurrentIndex(3);
     if(ui->widePlot->Q65_Sync()) ui->spec2dComboBox->setCurrentIndex(4);
     if(ui->widePlot->TotalPower()) ui->spec2dComboBox->setCurrentIndex(5);
+    // IC8TEM-Claude (17/12, voce 483, IU8MHG; IC8TEM: «dobbiamo avere di base la partenza di uno spettro audio che sia
+    // 0-3000hz»): alla prima apertura in assoluto (Bins/Pixel mai salvati) si sceglie la scala per 0-3000 Hz
+    m_nbmAutoBpp = !m_settings->contains ("BinsPerPixel");
     int nbpp=m_settings->value("BinsPerPixel",4).toInt();
     ui->widePlot->setBinsPerPixel(nbpp);
     ui->sbPercent2dPlot->setValue(m_Percent2DScreen);
@@ -201,7 +215,21 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     {
       // tavolozza e velocita' nella testata del bozzetto; i comandi di WSJT-X restano nascosti
       // (si riaprono da Vista › Comandi dello spettro nella finestra principale)
-      m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 3, ui->paletteComboBox);
+      // ogni scritta resta col suo comando anche quando si va a capo
+      auto * head = m_nbmSpeed->parentWidget ();
+      auto group = [this, head] (QString const& text, QWidget * control) {
+          auto * box = new QWidget {head};
+          auto * row = new QHBoxLayout {box};
+          row->setContentsMargins (0, 0, 0, 0);
+          row->setSpacing (6);
+          auto * label = new QLabel {text, box};
+          row->addWidget (label);
+          row->addWidget (control);
+          m_nbmPaletteHost->addWidget (box);
+          return label;
+        };
+      group (tr ("Palette"), ui->paletteComboBox);
+      group (tr ("Speed"), m_nbmSpeed);
       m_nbmSpeed->setValue (11 - std::max (1, std::min (10, ui->waterfallAvgSpinBox->value ())));
       connect (m_nbmSpeed, &QSlider::valueChanged, this, [this] (int v) {ui->waterfallAvgSpinBox->setValue (11 - v);});
       connect (ui->waterfallAvgSpinBox, QOverload<int>::of (&QSpinBox::valueChanged), m_nbmSpeed, [this] (int v) {
@@ -209,21 +237,150 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
           m_nbmSpeed->setValue (11 - std::max (1, std::min (10, v)));
         });
       // colorazione del waterfall sempre a portata di mano: guadagno e zero nella testata
+      // voce 426: il numero accanto alla scritta, come in JTDX («Gain 12»)
+      auto numbered = [] (QLabel * label, QString const& name, QSlider * slider) {
+          auto show = [label, name] (int v) {label->setText (name + QLatin1Char {' '} + QString::number (v));};
+          label->setMinimumWidth (label->fontMetrics ().horizontalAdvance (name + QStringLiteral (" -50")));
+          show (slider->value ());
+          QObject::connect (slider, &QSlider::valueChanged, label, show);
+        };
       for (auto pair : {std::make_pair (tr ("Gain"), ui->gainSlider), std::make_pair (tr ("Zero"), ui->zeroSlider)})
         {
           auto * slider = pair.second;
-          slider->setParent (m_nbmSpeed->parentWidget ());
           slider->setOrientation (Qt::Horizontal);
           slider->setFixedWidth (110);
-          m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 1, new QLabel {pair.first, m_nbmSpeed->parentWidget ()});
-          m_nbmPaletteHost->insertWidget (m_nbmPaletteHost->count () - 1, slider);
+          numbered (group (pair.first, slider), pair.first, slider);
+        }
+      // IC8TEM-Claude (17/12, voce 483, IC8TEM: «iu8mhg gianni non riesce a scendere di frequenza audio sotto i 500hz»):
+      // Gianni aveva importato StartFreq=500 dal suo WSJT-X.ini (verboso, 16/12 19:40) e la casella «Inizio» stava
+      // fra i comandi nascosti. Ora e' nella testata, sempre in vista: si scende fino a 0 Hz
+      {
+        ui->verticalLayout_4->removeWidget (ui->fStartSpinBox);
+        auto * box = new QWidget {head};
+        box->setObjectName (QStringLiteral ("nbmStartBox"));
+        auto * row = new QHBoxLayout {box};
+        row->setContentsMargins (0, 0, 0, 0);
+        ui->fStartSpinBox->setMinimum (0);
+        row->addWidget (ui->fStartSpinBox);   // la scritta «Inizio» e' gia' dentro la casella, come in WSJT-X
+        m_nbmPaletteHost->addWidget (box);
+      }
+      // i cursori dello spettro restano nei comandi, col loro numero
+      for (auto pair : {std::make_pair (ui->verticalLayout_8, std::make_pair (tr ("Gain"), ui->gain2dSlider)),
+                        std::make_pair (ui->verticalLayout_9, std::make_pair (tr ("Zero"), ui->zero2dSlider))})
+        {
+          auto * slider = pair.second.second;
+          auto * label = new QLabel;
+          pair.first->insertWidget (0, label);
+          slider->setMinimumWidth (60);
+          slider->setMaximumWidth (130);
+          numbered (label, pair.second.first, slider);
         }
       ui->cbFlatten->setChecked (false);
       ui->cbFlatten->hide ();
+      // voce 426: `Scale' al posto di Flatten, dove l'ha JTDX
+      m_nbmScale = new QCheckBox {tr ("Scale")};
+      m_nbmScale->setToolTip (tr ("Scale spectrum by median value."));
+      m_nbmScale->setChecked (m_bScale);
+      connect (m_nbmScale, &QCheckBox::toggled, this, [this] (bool b) {m_bScale = b;});
+      ui->horizontalLayout_3->insertWidget (0, m_nbmScale);
+
+      // voce 426: le colonne della griglia di WSJT-X diventano blocchi che vanno a capo
+      ui->adjust_palette_push_button->setMaximumWidth (QWIDGETSIZE_MAX);   // «Regola...» intera
+      auto * grid = ui->controls_widget->layout ();
+      QList<QLayout *> const blocks {ui->verticalLayout_2, ui->verticalLayout_3, ui->verticalLayout_4,
+          ui->verticalLayout_6, ui->verticalLayout_7, ui->verticalLayout_8, ui->verticalLayout_9, ui->verticalLayout_10};
+      QList<QWidget *> boxes;
+      for (auto * block : blocks)
+        {
+          grid->removeItem (block);
+          auto * box = new QWidget {ui->controls_widget};
+          block->setContentsMargins (0, 0, 0, 0);
+          box->setLayout (block);
+          boxes << box;
+        }
+      ui->line->hide ();
+      ui->line_2->hide ();
+      delete grid;
+      auto * flow = new nbm::FlowLayout {ui->controls_widget, 10, 2};
+      flow->setContentsMargins (8, 2, 8, 2);
+      for (auto * box : boxes) flow->addWidget (box);
+
+      // voce 426: la casella «Comandi» sta sempre nella testata, come «Controls» di JTDX
       bool const controls = m_settings->value ("NBM/SpectrumControls", false).toBool ();
+      ui->cbControls->setParent (head);
+      ui->cbControls->setMaximumWidth (QWIDGETSIZE_MAX);
+      ui->cbControls->setChecked (controls);
+      // la scritta e' un'etichetta: prende il colore della barra scura come le altre
+      group (tr ("Controls"), ui->cbControls);
+      ui->cbControls->show ();
       ui->controls_widget->setVisible (controls);
-      ui->cbControls->setVisible (controls);
+      m_nbmPaletteHost->addWidget (m_nbmMainBtn);
+      m_nbmMainBtn->show ();
+      m_nbmControlsReady = true;
+      nbmFitHeader (width ());
     }
+}
+
+// voce 426: cursori fra 60 e 130 px secondo la larghezza; il sottotitolo c'e' solo se tutto sta in una riga
+void WideGraph::nbmFitHeader (int width)
+{
+  if (!m_nbmControlsReady) return;
+  m_nbmSpeed->setFixedWidth (qBound (60, width / 10, 130));
+  ui->gainSlider->setFixedWidth (qBound (60, width / 12, 110));
+  ui->zeroSlider->setFixedWidth (qBound (60, width / 12, 110));
+  // il layout tiene in memoria le misure dei riquadri: dopo il cambio dei cursori si rileggono, se no conta righe in piu'
+  for (int i = 0; i < m_nbmPaletteHost->count (); ++i)
+    if (auto * box = m_nbmPaletteHost->itemAt (i)->widget ()) box->updateGeometry ();
+  bool fits = false;
+  if (!m_nbmHost)
+    {
+      m_nbmSub->hide ();
+      fits = m_nbmPaletteHost->sizeHint ().width () + m_nbmSub->sizeHint ().width () + 10 <= width;
+    }
+  m_nbmSub->setVisible (fits);
+  // la finestra non da' da sola l'altezza delle righe andate a capo (restavano tagliate): la si dice qui
+  m_nbmPaletteHost->parentWidget ()->setMinimumHeight (m_nbmPaletteHost->heightForWidth (width));
+  ui->controls_widget->setMinimumHeight (ui->controls_widget->layout ()->heightForWidth (width));
+}
+
+void WideGraph::resizeEvent (QResizeEvent * e)
+{
+  nbmFitHeader (e->size ().width ());
+  QDialog::resizeEvent (e);
+  // voce 483 (revisione): la vista compatta e la vista MSHV ridimensionano lo Spettro dopo la prima apertura
+  if (m_nbmAutoBpp && isVisible ()) QTimer::singleShot (0, this, [this] {nbmAutoBinsPerPixel ();});
+}
+
+// alla prima apertura il resizeEvent arriva prima che i comandi della testata siano mostrati: il conto si rifa' qui
+void WideGraph::showEvent (QShowEvent * e)
+{
+  QDialog::showEvent (e);
+  nbmFitHeader (width ());
+  if (m_nbmAutoBpp) QTimer::singleShot (0, this, [this] {nbmAutoBinsPerPixel ();});
+}
+
+// IC8TEM-Claude (17/12, voce 483, IU8MHG; IC8TEM: «di base ... uno spettro audio che sia 0-3000hz»): Bins/Pixel per vedere circa
+// 0-3000 Hz con la larghezza che la cascata ha davvero (si sa solo dopo la prima apertura, e la vista compatta o MSHV
+// la cambiano subito dopo: per 5 s dalla prima scelta si rifa' a ogni ridimensionamento). Poi valgono quelli salvati,
+// e l'operatore li cambia nei comandi dello spettro (se li tocca prima, vale la sua scelta)
+void WideGraph::nbmAutoBinsPerPixel ()
+{
+  if (!m_nbmAutoBpp) return;
+  if (m_nbmAutoSince.isValid () && m_nbmAutoSince.elapsed () > 5000) {m_nbmAutoBpp = false; return;}
+  int const w = ui->widePlot->plotWidth ();
+  if (w < 200) return;   // non ancora disposta: si riprova alla prossima apertura o al prossimo ridimensionamento
+  // risoluzione di FT8/FT4 e dei modi brevi (CPlotter::setNsps), non quella del modo di adesso: la chiave
+  // BinsPerPixel vale per tutti i modi, e con un modo lento (Q65-300) verrebbe 12-48 e gli altri mostrerebbero 5000 Hz
+  int const n = WaterfallScale::binsPerPixelForSpanHz (3000., w, 1500. / 2048.);
+  if (n < 1) return;
+  if (!m_nbmAutoSince.isValid ()) m_nbmAutoSince.start ();
+  if (n == ui->bppSpinBox->value ()) return;
+  {
+    QScopedValueRollback<bool> guard {m_nbmAutoSetting, true};
+    ui->bppSpinBox->setValue (n);
+  }
+  LOG_INFO ("Spettro alla prima apertura: " << w << " px, " << n << " Bins/Pixel, da "
+            << ui->widePlot->startFreq () << " a " << int (ui->widePlot->startFreq () + ui->widePlot->fSpan ()) << " Hz");
 }
 
 WideGraph::~WideGraph ()
@@ -245,7 +402,10 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Plot2dGain", ui->widePlot->plot2dGain());
   m_settings->setValue ("Plot2dZero", ui->widePlot->plot2dZero());
   m_settings->setValue ("PlotWidth", ui->widePlot->plotWidth ());
-  m_settings->setValue ("BinsPerPixel", ui->bppSpinBox->value ());
+  // voce 483 (revisione): finche' la scelta automatica (circa 0-3000 Hz) non e' avvenuta non si salva, se no al
+  // prossimo avvio la chiave c'e' e la scelta non si fa piu' (Spettro mai aperto, o ancora troppo stretto)
+  bool const keepBpp = !(m_nbmAutoBpp && !m_nbmAutoSince.isValid ());
+  if (keepBpp) m_settings->setValue ("BinsPerPixel", ui->bppSpinBox->value ());
   m_settings->setValue ("SmoothYellow", ui->smoSpinBox->value ());
   m_settings->setValue ("Percent2D",m_Percent2DScreen);
   m_settings->setValue ("WaterfallAvg", ui->waterfallAvgSpinBox->value ());
@@ -255,11 +415,12 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Reference", ui->widePlot->Reference());
   m_settings->setValue ("Q65_Sync", ui->widePlot->Q65_Sync());
   m_settings->setValue ("TotalPower", ui->widePlot->TotalPower());
-  m_settings->setValue ("BinsPerPixel", ui->widePlot->binsPerPixel ());
+  if (keepBpp) m_settings->setValue ("BinsPerPixel", ui->widePlot->binsPerPixel ());
   m_settings->setValue ("StartFreq", ui->widePlot->startFreq ());
   m_settings->setValue ("WaterfallPalette", m_waterfallPalette);
   m_settings->setValue ("UserPalette", QVariant::fromValue (m_userPalette.colours ()));
   m_settings->setValue("Flatten",m_bFlatten);
+  m_settings->setValue("Scale",m_bScale);
   m_settings->setValue("UseRef",m_bRef);
   m_settings->setValue ("HideControls", ui->controls_widget->isHidden ());
   m_settings->setValue ("Timestamp",m_timestamp);
@@ -324,12 +485,24 @@ void WideGraph::dataSink2(float s[], float df3, int ihsym, int ndiskdata, float 
       m_bHaveTransmitted=false;
     }
     m_tr0=tr;
+    // voce 426, `Scale' di JTDX: la riga si divide per la mediana della banda fino a 5000 Hz, cosi' il rumore sta
+    // sempre allo stesso colore. Solo il disegno: audio e decoder non passano di qui. Spenta: nessun conto in piu'
+    int const used = std::min (jz, int ((5000.0f - ui->widePlot->startFreq ()) / (nbpp * df3)));
+    if (m_bScale && used > 0 && m_swide[0] < 1.e29f)
+      {
+        static std::vector<float> sorted;
+        sorted.assign (m_swide, m_swide + used);
+        std::nth_element (sorted.begin (), sorted.begin () + used / 2, sorted.end ());
+        float const median = sorted[used / 2] + 0.01f;
+        if (median > 0.f) for (int j = 0; j < jz; ++j) m_swide[j] /= median;
+      }
     ui->widePlot->draw(m_swide,true,false);
   }
 }
 
 void WideGraph::on_bppSpinBox_valueChanged(int n)                            //bpp
 {
+  if (!m_nbmAutoSetting) m_nbmAutoBpp = false;   // voce 483: l'operatore ha scelto, niente piu' scelta automatica
   ui->widePlot->setBinsPerPixel(n);
 }
 
@@ -617,6 +790,11 @@ void WideGraph::on_cbRef_toggled(bool b)
 void WideGraph::on_cbControls_toggled(bool b)
 {
   ui->controls_widget->setVisible(b);
+  if (!m_nbmControlsReady) return;
+  m_settings->setValue ("NBM/SpectrumControls", b);
+  // voce 426: la voce Vista › Comandi dello spettro della finestra principale segue la casella
+  for (auto * w : QApplication::topLevelWidgets ())
+    if (auto * a = w->findChild<QAction *> (QStringLiteral ("nbmActSpectrumControls"))) a->setChecked (b);
 }
 
 void WideGraph::on_timestampComboBox_currentIndexChanged(int n)
@@ -840,6 +1018,7 @@ void WideGraph::nbmSetHost (QWidget * host, bool reopen)
       if (in) {m_nbmHeadMargins = hl->contentsMargins (); hl->setContentsMargins (4, 0, 4, 0);}
       else hl->setContentsMargins (m_nbmHeadMargins);
     }
+  nbmFitHeader (this->width ());   // voce 426: il sottotitolo torna solo se ci sta
   if (in) show ();
   else if (m_nbmWasVisible && reopen) showNormal ();
 }
@@ -851,6 +1030,5 @@ void WideGraph::nbmSetControlsVisible (bool on)
 {
   m_settings->setValue ("NBM/SpectrumControls", on);
   ui->controls_widget->setVisible (on);
-  ui->cbControls->setVisible (on);
   ui->cbControls->setChecked (on);
 }

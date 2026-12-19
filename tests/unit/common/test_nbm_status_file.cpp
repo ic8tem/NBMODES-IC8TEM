@@ -27,6 +27,7 @@ private slots:
   void italian_locale_keeps_dot ();
   void file_names ();
   void write_replaces_whole_file ();
+  void hot_fields ();
 };
 
 void TestNbmStatusFile::empty_dx ()
@@ -109,6 +110,36 @@ void TestNbmStatusFile::write_replaces_whole_file ()
   // cartella che non esiste: false e un motivo
   QVERIFY (!writeAtomic (dir.filePath ("manca/nbmodes_status.txt"), "x\n", &error));
   QVERIFY (!error.isEmpty ());
+}
+
+// Voce 403 (IC8TEM 16/12: «Azimut HOT nel file di stato»): tre campi in coda, i primi sei invariati
+void TestNbmStatusFile::hot_fields ()
+{
+  QCOMPARE (hotFields (262, 'A', 'S'), QStringLiteral ("262;A;S"));
+  QCOMPARE (hotFields (0, 'B', 'N'), QStringLiteral ("0;B;N"));
+  QCOMPARE (line (144360000u, "MSK144", "IK0ABC", 26, "MSK144", "JN61", hotFields (262, 'A', 'S')),
+            QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S\n"));
+  // senza HOT la riga e' quella di prima, sei campi
+  QCOMPARE (line (144360000u, "MSK144", "IK0ABC", 26, "MSK144", "JN61", QString {}),
+            QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61\n"));
+  // valori non validi: nessun campo in piu'
+  QVERIFY (hotFields (360, 'A', 'S').isEmpty ());
+  QVERIFY (hotFields (-1, 'A', 'S').isEmpty ());
+  QVERIFY (hotFields (10, 'C', 'S').isEmpty ());
+  QVERIFY (hotFields (10, 'A', 'X').isEmpty ());
+  // un lettore come YA-ROT 1.0.1 (split su «;», locatore nel campo 5) trova ancora il locatore
+  auto const p = line (144360000u, "MSK144", "IK0ABC", 26, "MSK144", "JN61", hotFields (262, 'A', 'S')).trimmed ().split (';');
+  QCOMPARE (p.size (), 9);
+  QCOMPARE (p.at (5), QStringLiteral ("JN61"));
+  QCOMPARE (p.at (6), QStringLiteral ("262"));
+
+  // verifica 451, R5-5: i campi HOT solo nella riga di nbmodes_status.txt; wsjtx_status.txt sempre di sei campi
+  auto const two = lines (144360000u, "MSK144", "IK0ABC", 26, "MSK144", "JN61", hotFields (262, 'A', 'S'));
+  QCOMPARE (two.wsjtx, QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61\n"));
+  QCOMPARE (two.nbmodes, QStringLiteral ("144.36;MSK144;IK0ABC;26;MSK144;JN61;262;A;S\n"));
+  auto const off = lines (144174000u, "FT8", "IK0ABC", -15, "FT8", "", QString {});
+  QCOMPARE (off.wsjtx, off.nbmodes);   // HOT spento o altro modo: le due righe sono uguali, come prima
+  QCOMPARE (off.wsjtx, QStringLiteral ("144.174;FT8;IK0ABC;-15;FT8;n/a\n"));
 }
 
 QTEST_GUILESS_MAIN (TestNbmStatusFile)

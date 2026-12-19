@@ -410,6 +410,251 @@
         <source>OK</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>アマチュア無線家のための狭帯域デジタルモード プログラム。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>ビルド: コミット %1、ブランチ %2、%3、ビルド %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>WSJT-X 3.3.0-beta8 ベース</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>2026/11/26 から IC8TEM が改変したバージョン。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>これは公式の WSJT-X ではありません: 問題は WSJT Development Team ではなく IC8TEM に報告してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; は WSJT Development Team の商標です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>FT8 と FT4 のプロトコル、LDPC(174,91) 符号、CRC-14、BP+OSD デコーダ: Steve Franke, K9AN、Bill Somerville, G4WJS、Joe Taylor, K1JT(QEX、2020年7/8月号)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65(2003): Joe Taylor, K1JT(QEX、2005年9/10月号)、リード・ソロモン (63,12) 符号。Steve Franke, K9AN と K1JT による Franke-Taylor 軟判定デコーダ(QEX、2016年5/6月号)、Phil Karn, KA9Q の Berlekamp-Massey デコーダがベース。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4(2007)、WSPR(2008)、JT9(2012): K1JT。Phil Karn, KA9Q の畳み込み符号 K=32、r=1/2 と Fano 逐次デコーダ。WSPR デコーダ(wsprd)は主に K9AN による。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65(2021、2016年の QRA64 の後継): K1JT、G4WJS、K9AN、Nico Palermo, IV3NWV。Q 元リピート・アキュムレート(QRA)符号とそのデコーダは IV3NWV による。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 と FST4W(2020): K9AN、G4WJS、K1JT。LDPC (240,101) と (240,74) 符号、BP+OSD デコーダは K9AN による。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144(2016): K9AN と K1JT(QEX、2017年9/10月号)。LDPC (128,90) 符号は K9AN、短いメッセージ(MSK40)の LDPC (32,16) 符号は K9AN と K1JT、確率伝搬デコーダは K9AN による。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox(2024): K1JT と K9AN。Q 元ポーラー符号 (127,50) とそのデコーダは Nico Palermo, IV3NWV による。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo(自局の月面エコーの測定): K1JT(QEX、2016年9/10月号)。WSJT-X 2.6 で KA1GT、DL3WDG、K1JT が拡張。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>メテオスキャッタ: FSK441(2001)、JT6M(2003)、JTMS と ISCAT(2010)は K1JT(WSJT)による、FEC なし。FSK315(2015)、10 m 用の 315 ボーの FSK441、ND0B による。MSKMS: MSK144 の最初の版(K9AN と K1JT の LDPC (128,80) 符号)、dB のメテオスキャッタ レポート付き、MSHV 由来。これらのモードのデコーダは Hrisimir Hristov, LZ2HV(MSHV)が C++ で書き直しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4(ビーコン): Bo Hansen, OZ2M(Next Generation Beacons)、同期ベクトルは Klaus, DJ5HG。JT4 の畳み込み符号と KA9Q の Fano デコーダ。デコーダは LZ2HV(MSHV)が C++ で書き直しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2(2026): Martino Merola, IU8LMC(ARI Caserta)、FT8/FT4 の LDPC(174,91) 符号を使用。デコーダは LZ2HV(MSHV)が C++ で書き直しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>他のプログラムからのコードとアイデア、その作者とライセンス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY、ES1JA と JTDX チーム、GPLv3: マルチスレッド FT8 デコーダ(ft8var)、色、フィルタ、自動シーケンスのルール。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>インターフェースの翻訳(fr、pt、pt-BR、sv、tr、et、hr、lv と他言語の一部)は JTDX 2.2.160-rc9 の翻訳者による、GPLv3。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV、GPLv3(mshv/ フォルダ): メテオスキャッタ モード JTMS、FSK441、FSK315、ISCAT、JT6M、MS 表示、ノイズブランカ、SDR チャンネル用 FT8/FT4 デコーダ、Multi Answer のアイデアと制限。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC と Salvatore Raccampo, 9H1SR、GPLv3: superldpc(IU8LMC が書いた追加の LDPC パス、SSE2 版も。独立した AVX2 ユニット、NEON 版、AVX2 非対応 CPU 向け修正は 9H1SR)と、FT8/FT4 後半フェーズの jt9 プログラム(コミット 94c6f44、decodium フォルダで別に実行、Qt6、Windows 10 以降)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
+        <translation>NBMODES への適合(AVX2/SSE2 の選択、マルチスレッド デコーダのフック、AP チェック、最小限のビルドパッチ): IC8TEM。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
+        <translation>LDPC テーブルは Karlis Goba, YL3JG の ft8_lib(MIT)と照合済み。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH、GPLv3: FT8/FT4 ドリフト回復のアルゴリズムと DSP ルーチン。アイデアを共有してくれた IZ6NNH にも感謝します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE と貢献者、GPLv3: W&amp;amp;P+ ハントのアイデア(Pounce、優先キュー、Auto CQ、Auto Answer、Auto Call Next)、NBMODES 用に書き直し。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>Manoj Kumar R, VU2CPL による移植(mshv-macos-port と jtdx-vu、GPLv3): 基本機能とアイデア。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi(IC-7610 I/Q)&amp;mdash; Christoph Berg, DF7CB、MIT: プロトコル。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>wfview(W6EL、M0VSE と貢献者、GPLv3)と kappanhang(HA2NON、MIT)が文書化した Icom ネットワークプロトコル。コードのコピーなし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>MSK144 ノイズツール(MSHV-IC8TEM): Michael Wild, DL2FW の UHSDR ファームウェアの alt_noise_blanking() から移植した線形予測ブランカ(GPLv3)。WDSP(Warren Pratt, NR0V、GPLv2 以降)の NB2 に倣ったパルスブランカ。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>信号フィルタ(「信号」行)、NBMODES用に書かれたコード: NB2 は WDSP の NB2 ノイズブランカ(Warren Pratt, NR0V, GPLv2 以降)に従い、MSHV-IC8TEM(IC8TEM、LZ2HV の MSHV がベース)の「あり・なし」2回目のパスと、UHSDR のブランカ(Michael Wild, DL2FW, GPLv3)と同様のオプションの線形予測修復を備えます。ZAP は旧 WSJT の ZAP(Joe Taylor, K1JT, および WSJT Development Group)に従います。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>JTSkimmer(Alex Shovkoplyas, VE3NEA、GPLv3)のアイデアをコードをコピーせず C++ で書き直し: 送信中の SDR デコードの一時停止、ppm 補正、ブランカのしきい値、広帯域の色とアラート、DX クラスタ/UDP 出力、QMAP/MAP65 用 I/Q 出力。</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>コードをコピーせずに書き直したアイデア: Linrad(Leif Asbrink, SM5BSZ)の精神による SDR ノイズブランカ。FSK441-PLUS(GW4WND、MIT)由来の FSK441 弱いピングの加算。Club Log Universal Listener(IK2JUB、MIT)由来の Club Log 送信ルール。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>ライブラリ、データ、サービス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company、LGPLv3。Hamlib &amp;mdash; The Hamlib Group、LGPL 2.1 以降。FFTW &amp;mdash; M. Frigo と S. G. Johnson、GPLv2 以降。Boost &amp;mdash; Boost Software License 1.0。QCustomPlot &amp;mdash; Emanuel Eichhammer、GPLv3。QDarkStyleSheet &amp;mdash; Colin Duquesnoy、MIT(画像 CC BY 4.0)。Inter フォント &amp;mdash; The Inter Project Authors(Rasmus Andersson)、SIL Open Font License 1.1。Qt の翻訳(qtbase)、LGPLv3。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay、IC-7610、TCI I/Q、ExtIO(プログラムと同じアーキテクチャ: 64ビット版では64ビット、32ビット版では32ビット)は NBMODES-IC8TEM が制御します。その他の SDR は SDRangel(F4EXB, GPLv3、同梱されない別プログラム)経由。SDRplay API、FTDI D3XX ドライバ、ExtIO DLL は同梱されません: 各メーカーからインストールしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>データ: cty.dat &amp;mdash; AD1C。CALL3.TXT &amp;mdash; WSJT-X Improved(DG2YCB)、W7GJ、JTDX。ALLCALL7.TXT と state_data.bin &amp;mdash; JTDX。グリッドロケーター &amp;mdash; G7VRD。LoTW ユーザー &amp;mdash; ARRL。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>オンラインサービス(利用、同梱なし): PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X クラスタと他の DX クラスタ、ON4KST チャット、LoTW(ARRL)、eQSL、airplanes.live と OpenSky の航空機データ。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>IC8TEM の作業</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>その他はすべて IC8TEM によるもの(Anthropic の Claude の助けを借りて書いたコード): 同時スロットの Multi Answer、後半フェーズ、W&amp;amp;P+ ハント、表示とレイアウト、フィルタ、TCI、テーマ、SDR 受信、FT8 アクティビティ、自動 Hound、コールのアーミングなど。ソースでは IC8TEM の部分に NBMODES-IC8TEM または IC8TEM の印があり、ファイルごとのリストは docs/PROVENIENZA.md にあります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>ベータテスターの皆さんに感謝</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>特別な感謝を:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>テスター:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>QO-100 のアイデア(ログには受信周波数、QSOをログ ウィンドウには送信周波数):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ ハント: アイデア提供</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>同時スロットの Multi Answer: 同じアイデアの提供元</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>そしてテスト版を試してログを送ってくれるすべてのアマチュア無線家の皆さんに。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM と WSJT-X は次のライセンスで配布されています:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License バージョン 3(GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -977,6 +1222,10 @@
     <message>
         <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
         <translation>最後の LoTW アップロードがこの日付より古いコールサインは LoTW ユーザーとして数えません(日数の欄は無視されます)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>ネイティブ CAT</translation>
     </message>
 </context>
 <context>
@@ -2486,6 +2735,178 @@ Reverted Hamlib will be used after restart</source>
         <source>FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if &quot;then CQ&quot; is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests).</source>
         <translation>FT8/FT4/FT2 自動シーケンス: 同じメッセージを応答なしでこの回数送信したら送信を停止するか、「その後CQ」がチェックされていれば CQ に戻ります(0 = しない。ウォッチドッグは常に有効)。Auto Seq がオンのときのみ。Multi Answer と特別な運用(Fox/Hound、コンテスト)では使われません。</translation>
     </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>終了時の無線機の電源オフは有効になっていません。</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT が接続されていません。</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES が送信中か、送信が許可されています: 先に送信を止めてください。</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES は無線機を他のプログラム(Rigctl または TCI サーバー)と共有しています。</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>この無線機または CAT 接続は NBMODES から電源オフできません。</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>NBMODES の終了時に無線機の電源を切りますか?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>NBMODES の終了を確認すると、CAT で無線機の電源を切ります。
+
+送信中、CAT エラーやクラッシュの後、NBMODES が無線機を共有している間(Rigctl または TCI サーバー)は実行しません。他のプログラムが仮想 COM ポートやネットワークブリッジ(ser2net)経由で無線機にアクセスしている場合は使わないでください。CAT で再び電源を入れられない無線機もあります: 頼る前にお使いの無線機で確認してください。</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>まだオンエアでテストされていないモード</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>NBMODES でまだオンエアのテストがされていません: 既定はオフ。チェック = そのモードを選択可能(実験的)。ic8tem@gmail.com へのレポートを歓迎します。</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>Q65 を有効化(実験的)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>JT65 を有効化(実験的)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>DAX を使う</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>エンジン: %1</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>第2の FSK441 デコーダ(N)、オプション</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>SWR がこれを超え続けたら送信停止</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>「リグのPWRとSWRを表示」(Hamlib)または TCI 無線機が必要です。送信中に SWR が指定秒数しきい値を超え続けると、NBMODES は送信を止め、警告を表示し、理由を詳細ログに書きます。トランスバーターのバンドではオフ。既定はオフ。</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>SWR しきい値(ツール › 送信出力と SWR › SWR 超過で送信停止 と同じ値)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>2回の読み取り</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>SWR がしきい値を超え続ける必要がある時間(0 = 従来どおり連続2回の高い読み取り)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>継続</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>SDR の既定値</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>SDR プログラムに送る TCI 送信音声のバッファ時間(tx_stream_audio_buffering)。0 = 送らず、SDR プログラム自身の値を使います。受信遅延の補正には使わないでください: 送信信号の DT がずれます。</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>送信音声バッファ:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>FT8/FT4/FT2 自動シーケンス: 呼んでいる局が、他局宛ても含めて、この回数の連続した受信周期でまったくデコードされないとき、送信を止めます(送信許可オフ、DX コールは残る)(0 = しない)。「応答なしの繰り返し」とは異なり、こちらはフェードアウトや QRT した DX を検知します。</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>DX がデコードされないとき送信停止:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>その後 DX を待ち、デコードされたら再び呼ぶ</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>チェック: DX が上記の周期数デコードされないと通常どおり送信が止まり、その後 NBMODES はその DX を待ちます(送信許可の右クリックと同様、オレンジ枠): 再びデコードされるとすぐに送信ウォッチドッグの時間まで呼び、その後また待ちます、最大3回。QSO のログ、送信停止、送信許可の右クリック、別の局や CQ を呼ぶと待機は終わります。チェックなし(既定): 送信は単に止まります。</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>DX と同じ周波数での送信を許可</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: DX をその周波数で呼んでいて DX が別の局に応答しても、送信は止まりません(既定)。チェックなし: WSJT-X や JTDX と同様に送信が止まり、その QSO を妨害しません。Fox/Hound、コンテスト、ハント、Multi Answer では常に停止します。</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>DX が別の局と交信中は一時停止</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>DX を呼んでいて(Tx1/Tx2)DX が別の局と交信しているとき、NBMODES は送信せず(送信許可はオンのまま)、その QSO が終わる(RR73/73/CQ)か、4周期聞こえなくなると自動で再開します。</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>指向性 CQ は自分宛てのみ</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>CQ への自動応答(Wait and Pounce、CQ: First/Max Dist...)は、自分宛てでない指向性 CQ を飛ばします: 他の大陸(ヨーロッパからの CQ NA)、自分の大陸からの CQ DX、周波数付きの CQ(CQ 145)。ダブルクリックは常に自由です。</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>12 kHz の音声</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;SDR プログラムに 48000 Hz ではなく 12000 Hz の TCI 音声を要求します: データが4分の1になりダウンサンプリング フィルタも不要で、遅い PC に有効です。SDR プログラムが受け付けない場合、NBMODES は 48000 Hz のまま動作します。次に TCI 音声が開始されたときから有効です。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>無線機は使用中です</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>別の NBMODES がこの無線機を制御しています：音声を受信するだけのこのコピーからは CAT テストはできません。ここから無線機を制御するには、もう一方の NBMODES を閉じてこちらを再起動するか、別の無線機またはポートを選んでください。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2967,6 +3388,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>自局を呼んでいる局 (リストがスクロールしても表示したまま): クリックで行を表示、ダブルクリックで応答</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ 疑わしいデコード: 誤デコード チェック(N2)はこの行がおそらく誤りだと判断しました(信号、時間オフセット、コールサイン、国、ロケーターがつじつまが合わない)。印が付くだけで削除はされません: 応答する前に確認してください。その局が再び受信されると、チェックは本物だったことを学習します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ 疑わしい行: メテオスキャッタのテキストモード(エラーチェックなし)では、コールサインが2つ未満の行はしばしば雑音です。印が付くだけで削除はされません: 応答する前に確認してください。</translation>
     </message>
 </context>
 <context>
@@ -4726,6 +5157,11 @@ Error: %2 - %3</source>
         <source>getting a configuration item</source>
         <translation>コンフィグレーション項目を取得</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>。無線機のポートが他のプログラム、または終了しなかった NBMODES に占有されています: 無線機の USB ケーブルを数秒抜いてください(または Windows を再起動)。</translation>
+    </message>
 </context>
 <context>
     <name>HelpTextWindow</name>
@@ -6168,6 +6604,16 @@ Error: %2 - %3</source>
         <source>Error: %1</source>
         <translation>エラー: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>送信周波数</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>送信した周波数(MHz): ログの FREQ フィールド。衛星ではアップリンク。読み取り専用。</translation>
+    </message>
 </context>
 <context>
     <name>LotWUsers::impl</name>
@@ -6589,7 +7035,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="1839"/>
         <location filename="../widgets/mainwindow.ui" line="3880"/>
         <source>▲</source>
-        <translation></translation>
+        <translation>▲</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1852"/>
@@ -6617,7 +7063,7 @@ Yellow when too low</source>
         <location filename="../widgets/mainwindow.ui" line="1898"/>
         <location filename="../widgets/mainwindow.ui" line="3942"/>
         <source>▼</source>
-        <translation></translation>
+        <translation>▼</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2242"/>
@@ -6911,7 +7357,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2490"/>
         <source>Ctrl+2</source>
-        <translation></translation>
+        <translation>Ctrl+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2396"/>
@@ -6973,7 +7419,7 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
     <message>
         <location filename="../widgets/mainwindow.ui" line="2409"/>
         <source>Ctrl+1</source>
-        <translation></translation>
+        <translation>Ctrl+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2445"/>
@@ -6987,12 +7433,12 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
     <message>
         <location filename="../widgets/mainwindow.ui" line="2448"/>
         <source>Tx &amp;2</source>
-        <translation></translation>
+        <translation>Tx &amp;2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2451"/>
         <source>Alt+2</source>
-        <translation></translation>
+        <translation>Alt+2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2558"/>
@@ -7009,17 +7455,17 @@ Double click to toggle the use of the Tx1 message to start a QSO with a station 
     <message>
         <location filename="../widgets/mainwindow.ui" line="2568"/>
         <source>Tx &amp;1</source>
-        <translation></translation>
+        <translation>Tx &amp;1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2571"/>
         <source>Alt+1</source>
-        <translation></translation>
+        <translation>Alt+1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2342"/>
         <source>Ctrl+6</source>
-        <translation></translation>
+        <translation>Ctrl+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2623"/>
@@ -7036,22 +7482,22 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2636"/>
         <source>Ctrl+5</source>
-        <translation></translation>
+        <translation>Ctrl+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2600"/>
         <source>Ctrl+3</source>
-        <translation></translation>
+        <translation>Ctrl+3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2530"/>
         <source>Tx &amp;3</source>
-        <translation></translation>
+        <translation>Tx &amp;3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2533"/>
         <source>Alt+3</source>
-        <translation></translation>
+        <translation>Alt+3</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send this message in next Tx interval&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 (not allowed for type 2 compound call holders)&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -7068,7 +7514,7 @@ RR73 メッセージは、相手が確実にコピーしたと考えられると
     <message>
         <location filename="../widgets/mainwindow.ui" line="2389"/>
         <source>Ctrl+4</source>
-        <translation></translation>
+        <translation>Ctrl+4</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to toggle between RRR and RR73 messages in Tx4 (not allowed for type2 compound call holders)&lt;/p&gt;&lt;p&gt;RR73 messages should only be used when you are reasonably confident that no message repetitions will be required&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -7085,12 +7531,12 @@ RR73 メッセージは、相手が確実にコピーしたと考えられると
     <message>
         <location filename="../widgets/mainwindow.ui" line="2548"/>
         <source>Tx &amp;4</source>
-        <translation></translation>
+        <translation>Tx &amp;4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2551"/>
         <source>Alt+4</source>
-        <translation></translation>
+        <translation>Alt+4</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to this Tx message NOW&lt;/p&gt;&lt;p&gt;Double-click to reset to the standard 73 message&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -7104,12 +7550,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2435"/>
         <source>Tx &amp;5</source>
-        <translation></translation>
+        <translation>Tx &amp;5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2438"/>
         <source>Alt+5</source>
-        <translation></translation>
+        <translation>Alt+5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2471"/>
@@ -7129,12 +7575,12 @@ Double-click to reset to the standard 73 message</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2581"/>
         <source>Tx &amp;6</source>
-        <translation></translation>
+        <translation>Tx &amp;6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2584"/>
         <source>Alt+6</source>
-        <translation></translation>
+        <translation>Alt+6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2607"/>
@@ -7166,7 +7612,7 @@ ENTERを押してテキストを登録リストに追加.
         <location filename="../widgets/mainwindow.ui" line="6413"/>
         <location filename="../widgets/mainwindow.ui" line="6557"/>
         <source>2</source>
-        <translation></translation>
+        <translation>2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5992"/>
@@ -7294,7 +7740,7 @@ ENTERを押してテキストを登録リストに追加.
     <message>
         <location filename="../widgets/mainwindow.ui" line="2890"/>
         <source>S/N (dB)</source>
-        <translation></translation>
+        <translation>S/N (dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2895"/>
@@ -7717,17 +8163,17 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3082"/>
         <source>70cm FT8</source>
-        <translation></translation>
+        <translation>70cm FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3085"/>
         <source>70cm</source>
-        <translation></translation>
+        <translation>70cm</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3092"/>
         <source>30m FT8</source>
-        <translation></translation>
+        <translation>30m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3095"/>
@@ -7747,7 +8193,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3134"/>
         <source>12m FT8</source>
-        <translation></translation>
+        <translation>12m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3137"/>
@@ -7757,7 +8203,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3144"/>
         <source>40m FT8</source>
-        <translation></translation>
+        <translation>40m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3147"/>
@@ -7767,17 +8213,17 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3154"/>
         <source>2m MSK144</source>
-        <translation></translation>
+        <translation>2m MSK144</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3160"/>
         <source>2m MSK</source>
-        <translation></translation>
+        <translation>2m MSK</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3167"/>
         <source>10m FT8</source>
-        <translation></translation>
+        <translation>10m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3170"/>
@@ -7787,7 +8233,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3177"/>
         <source>6m FT8</source>
-        <translation></translation>
+        <translation>6m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3180"/>
@@ -7797,7 +8243,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3187"/>
         <source>60m FT8</source>
-        <translation></translation>
+        <translation>60m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3190"/>
@@ -7807,7 +8253,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3203"/>
         <source>160m FT8</source>
-        <translation></translation>
+        <translation>160m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3206"/>
@@ -7817,7 +8263,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3213"/>
         <source>80m FT8</source>
-        <translation></translation>
+        <translation>80m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3216"/>
@@ -7827,7 +8273,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3223"/>
         <source>20m FT8</source>
-        <translation></translation>
+        <translation>20m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3226"/>
@@ -7837,7 +8283,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3233"/>
         <source>17m FT8</source>
-        <translation></translation>
+        <translation>17m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3236"/>
@@ -7847,7 +8293,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3243"/>
         <source>4m FT8</source>
-        <translation></translation>
+        <translation>4m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3246"/>
@@ -7857,7 +8303,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3253"/>
         <source>15m FT8</source>
-        <translation></translation>
+        <translation>15m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3256"/>
@@ -7867,7 +8313,7 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3263"/>
         <source>2m FT8</source>
-        <translation></translation>
+        <translation>2m FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3266"/>
@@ -7878,69 +8324,69 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
         <location filename="../widgets/mainwindow.ui" line="3273"/>
         <location filename="../widgets/mainwindow.ui" line="3276"/>
         <source>10m FT4</source>
-        <translation></translation>
+        <translation>10m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3283"/>
         <location filename="../widgets/mainwindow.ui" line="3286"/>
         <source>12m FT4</source>
-        <translation></translation>
+        <translation>12m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3293"/>
         <location filename="../widgets/mainwindow.ui" line="3296"/>
         <source>15m FT4</source>
-        <translation></translation>
+        <translation>15m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3303"/>
         <location filename="../widgets/mainwindow.ui" line="3306"/>
         <source>17m FT4</source>
-        <translation></translation>
+        <translation>17m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3313"/>
         <location filename="../widgets/mainwindow.ui" line="3316"/>
         <source>20m FT4</source>
-        <translation></translation>
+        <translation>20m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3323"/>
         <location filename="../widgets/mainwindow.ui" line="3326"/>
         <source>30m FT4</source>
-        <translation></translation>
+        <translation>30m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3333"/>
         <location filename="../widgets/mainwindow.ui" line="3336"/>
         <source>40m FT4</source>
-        <translation></translation>
+        <translation>40m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3343"/>
         <location filename="../widgets/mainwindow.ui" line="3346"/>
         <source>80m FT4</source>
-        <translation></translation>
+        <translation>80m FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3373"/>
         <source>FT8 QRG6</source>
-        <translation></translation>
+        <translation>FT8 QRG6</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3395"/>
         <source>FT8 QRG1</source>
-        <translation></translation>
+        <translation>FT8 QRG1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3411"/>
         <source>FT8 QRG2</source>
-        <translation></translation>
+        <translation>FT8 QRG2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3421"/>
         <source>FT8 QRG7</source>
-        <translation></translation>
+        <translation>FT8 QRG7</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3449"/>
@@ -7950,22 +8396,22 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     <message>
         <location filename="../widgets/mainwindow.ui" line="3474"/>
         <source>FT8 QRG5</source>
-        <translation></translation>
+        <translation>FT8 QRG5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3490"/>
         <source>FT8 QRG3</source>
-        <translation></translation>
+        <translation>FT8 QRG3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3506"/>
         <source>FT8 QRG4</source>
-        <translation></translation>
+        <translation>FT8 QRG4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3522"/>
         <source>FT8 QRG8</source>
-        <translation></translation>
+        <translation>FT8 QRG8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="3550"/>
@@ -12968,7 +13414,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5878"/>
         <source>FreqCal</source>
-        <translation></translation>
+        <translation>FreqCal</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5883"/>
@@ -13007,7 +13453,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="4955"/>
         <location filename="../widgets/mainwindow.ui" line="5917"/>
         <source>FT8</source>
-        <translation></translation>
+        <translation>FT8</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5925"/>
@@ -13029,7 +13475,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="3960"/>
         <location filename="../widgets/mainwindow.ui" line="5946"/>
         <source>Shift+F1</source>
-        <translation></translation>
+        <translation>Shift+F1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="5959"/>
@@ -13078,7 +13524,7 @@ Log extract: the Wednesday QSOs in your ADIF log and in ALL.TXT.</source>
         <location filename="../widgets/mainwindow.ui" line="4977"/>
         <location filename="../widgets/mainwindow.ui" line="6010"/>
         <source>FT4</source>
-        <translation></translation>
+        <translation>FT4</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="604"/>
@@ -13385,7 +13831,11 @@ to ensure the signal is clean and not distorted.</source>
 
 %7%L8
 %9%L10 Hz&lt;/pre&gt;</source>
-        <translation></translation>
+        <translation>&lt;pre&gt;%1%L2 ±%L3 ppm
+%4%L5 ±%L6 Hz
+
+%7%L8
+%9%L10 Hz&lt;/pre&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="6066"/>
@@ -14784,7 +15234,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14843"/>
         <source>%1 W</source>
-        <translation></translation>
+        <translation>%1 W</translation>
     </message>
     <message>
         <source>SWR &gt; 2.5 !!!
@@ -14843,7 +15293,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16217"/>
         <source> WD:0m </source>
-        <translation></translation>
+        <translation> WD:0m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16220"/>
@@ -14853,7 +15303,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16241"/>
         <source> WD:%1m </source>
-        <translation></translation>
+        <translation> WD:%1m </translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_slots.cpp" line="833"/>
@@ -15539,12 +15989,12 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="10"/>
         <source>Super Fox</source>
-        <translation></translation>
+        <translation>Super Fox</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="14"/>
         <source>Super Hound</source>
-        <translation></translation>
+        <translation>Super Hound</translation>
     </message>
     <message>
         <location filename="../widgets/SpecOpLabel.cpp" line="15"/>
@@ -18633,6 +19083,2916 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>反転トランスポンダー: アップリンクは LSB で送信する必要があります(設定 › 無線機 › モード を「なし」にし、無線機の送信 VFO を LSB/LSB-D に)。そうしないと FT8 のトーンが上下逆に届きます。</translation>
     </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>コールサインリストを準備中…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet クラスタ…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / コマンド…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>航空機データ(サービスとの交換)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>VHF e Superiori ソース(.feed ファイル)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>無線機の電源</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>無線機の電源を入れる</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>CAT を再接続し、無線機に電源オンを要求します(Hamlib、Kenwood/Yaesu ネイティブ CAT、TCI)。多くの無線機は電源オフで USB ポートを失います: その場合は動作しません。</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>無線機の電源を切る…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>CAT で無線機の電源を切り、CAT を閉じます。送信中や送信許可中、NBMODES が無線機を共有している間は実行しません。シリアルまたは USB ポートの Hamlib とネイティブ CAT。</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>この CAT 接続では NBMODES から無線機の電源を入れられません。</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>無線機の電源オン: CAT を再接続中…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>今すぐ無線機の電源を切りますか?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT は閉じられます。無線機を再び使うには: ツール › 無線機の電源 › 無線機の電源を入れる、または手動で電源を入れて設定の OK か周波数ボタンを押してください。</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>電源オフのコマンドを無線機に送信し、CAT を閉じました</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>無線機はすでに接続済み、送信中、または他のプログラムと共有中です。</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>CAT を再び開けませんでした</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>無線機の電源は切られませんでした</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: NBMODES でまだオンエアのテストがされていないため、現在はオフです。クリックで詳細を読み、それでも有効にできます(実験的)。</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 はまだオンエアでテストされておらずオフです: モード メニューまたは 設定 &gt; 一般 で有効にできます</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>EME 表示オフ: Q65 と JT65 はまだオンエアでテストされておらずオフです。モード メニューまたは 設定 &gt; 一般 で有効にできます。</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 はまだオンエアでテストされていません</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; は NBMODES でまだオンエアのテストがされていないため、現在はオフのままです。&lt;/p&gt;&lt;p&gt;しばらくお待ちください: オンエアでテストされ次第、有効になります。協力していただける場合は、試してレポート(動くこと、動かないこと、詳細ログ)を &lt;a href="mailto:ic8tem@gmail.com"&gt;ic8tem@gmail.com&lt;/a&gt; に送り、&lt;a href="https://ko-fi.com/ic8tem"&gt;Ko-fi&lt;/a&gt; でプロジェクトを支援してください。ありがとうございます!&lt;/p&gt;&lt;p&gt;それでも実験的モードとして有効にできます。有効のままになり、設定 &amp;gt; 一般 で再びオフにできます。&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>それでも有効にする(実験的)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 は再びオフです(設定 &gt; 一般): FT8 に切り替えました</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 はまだオンエアでテストされておらずオフです: %2 で起動しました。モード メニューまたは 設定 &gt; 一般 で有効にできます。</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: %1 MHz へ QSY(%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>スケジュールは %1 分後に終了: 送信無効</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>スケジュール: スケジュールが終わるまで送信周期は %1 のまま(MS 表示の Sked ボタン)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>長</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>短</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>MS マクロ(MSHV と同じ)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>マクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>MS モードのマクロ、MSHV と同じ(JTMS、FSK441、ISCAT、JT6M、MSKMS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME(EME 遅延後にデコード): Tx4 は RRR のまま、EME では RR73 は使われません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR と 73 受信まで送信がオン。「73 送信後に送信を無効化」がオン: EME では 73 を複数回送る必要がある場合があります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>CQ に戻る</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>CQ 周波数に戻る</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz、%2、TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>CQ を出した周波数に戻る: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>CQ 周波数: %1。送信中、チューン中、送信許可オン時は不可</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>CQ 周波数: %1。別のバンドで CQ を出しました: 先にバンドを変えてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>CQ 周波数: %1。別のモードで CQ を出しました: 先にモードを変えてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>すでに CQ 周波数です: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>CQ を出した周波数に戻ります。CQ を送信したときに記憶されます: まだありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>CQ 周波数 %1 MHz に戻る</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>途中で中断された送信メッセージを隠す</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>国名の横にプリフィックス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>ステータス、キューとリスト、受信オプションのカードを、どこにでも移動できる独立ウィンドウに表示します(コンパクト、MSHV、JTDX 表示でも)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: 100 Hz の方がデコードが速くなります</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: 信号がドリフトしない限り 0 を使ってください(航空機散乱)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>CPU で描画: GPU ではメモリが増え続けていました(プログラム終了まで)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>GPU ではウォーターフォールがメモリを使い続けていました(%1 MB 増加): 現在は CPU で描画</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>%2 に %1 バンドの周波数がありません: ファイル › 設定 › 周波数 で追加してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>無線機が %1 MHz を確認していません(%2)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>無線機が %1 MHz に移動しませんでした(%2): まだ %3 MHz です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN と SUB を同じバンドにはできません。%2 が SUB 受信機にある場合は、無線機で MAIN/SUB を入れ替える(または SUB を別のバンドに移す)してから、もう一度クリックしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm にはオプションの 23 cm ユニットが必要です。MAIN と SUB を同じバンドにもできません(無線機で MAIN/SUB を入れ替えて、もう一度クリック)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>無線機がこのバンドを持ち、CAT で受け付けるか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>送信開始せず: 送信ダイヤル %1 MHz が受信ダイヤル %3 MHz から %2 kHz 離れています(上限 %4 kHz)。送信周波数を再送しました。スプリット(設定 › 無線機)と無線機の VFO B を確認してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>送信開始せず: 送信ダイヤル %1 MHz が受信ダイヤル %3 MHz から %2 kHz 離れています(上限 %4 kHz)。スプリット(設定 › 無線機)と無線機の VFO B を確認してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>スポット %1 は取得されません: チューンがオン</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>スポット %1: QSY の前に送信許可をオフにしました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>スポット %1: 送信許可をオフにしました。送信中のメッセージがその周期を終えてから QSY</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>音声欠落: 周期の最後の %1 秒が遅れて届き、デコードされませんでした。原因: PC の負荷が高い、サウンドカードまたは USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>無線機が応答しません: 電源は入っていますか? ケーブルとポートは正しいですか? 他のプログラム(Ham Radio Deluxe、Log4OM、N1MM...)が無線機のポートを使っていませんか?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>最初の1分を過ぎると 30 秒ごとに再試行します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>受信音声は無線機の TCI 音声から来ています(設定 › 音声、「TCI audio RX」)ので、「SDR から受信」は効果がありません。SDR の I/Q をデコードするには「デュアル受信を有効化」を選ぶか、ツール › HF 広帯域受信(SDR)を開くか、「TCI audio RX」のチェックを外してください。</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>標準メッセージ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>%1 を確認中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>バージョン %1 をダウンロードし検証しました: OK を待っています</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>バージョン %1 をダウンロードし検証しました: インストールするには自動更新をオンにしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>バージョン %1 の準備完了: 次回の起動時に再度確認します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>NBMODES の更新</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>NBMODES %1 はダウンロードされ検証されました(SHA-256)。
+
+今すぐインストールしますか? 送信しておらず送信許可が2分間オフになったら、NBMODES は同じ無線機で再起動します。
+
+後で: 次回の起動時に再度確認します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>今すぐインストール</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>許可されていないアドレス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>パッケージの代わりにウェブページが届きました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>GitHub とサイズが異なります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>%1 のためのメモリが不足しています</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>バージョン %1 を準備できません: %2(後で再試行)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>%1 のディスク空き容量が安全な更新に足りません: 空き %2 MB、必要 %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>%1 を読み込めません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>ファイルが大きすぎます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>リダイレクトが多すぎます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>ダウンロードが不完全です</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>60 秒間データなし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>中断されました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>別の NBMODES ウィンドウがバージョン %1 を準備中です</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>バージョン %1 の準備済みファイルが不完全です: 再ダウンロードします</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>自動で確認・ダウンロード・検証し、インストール前に確認する</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES は GitHub の公式リリースだけを、起動時に1日1回まで、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>開発ビルド: NBMODES は GitHub の開発リリース(-dev タグ)だけを、起動時に1日1回まで、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer(Airspy、HF+、ネットワーク経由の RTL-SDR、受信専用。アドレスは「ファイルまたは DLL」に、例 192.168.1.20:5555 rate=48000 gain=10、空 = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q(ネットワーク経由の HF 受信機、0-30 MHz、受信専用、無線機に追従。アドレスは「ファイルまたは DLL」に、例 kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>KiwiSDR では補正は使われません: 受信機は GPS で時計を正確に保っています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>KiwiSDR 音声(受信機で USB 復調、ネットワーク負荷が最も軽い、0-30 MHz、受信専用、無線機に追従。アドレスは「ファイルまたは DLL」に、例 kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>ダイヤル周波数 — ここでマウスホイールを回して変更: 数字の上ではその桁が、それ以外では ±1 kHz 変わります。数字の上半分をクリックで1上げ、下半分で1下げます(右クリックで上げる)。数字の横をクリックすると周波数を入力できます。</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>ダイヤル周波数</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>周波数(MHz)(例 14.074 または 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>周波数を解釈できません: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>オプション「コールのダブルクリックで送信許可」がオフです(設定 › 一般)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>このメッセージでは要求されていません</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>チューンがオン</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>無線機のモードがまだ準備できていません</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>拒否されました(バンド制限または無線機)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>%1 をダブルクリック: 送信許可はオンになりません、%2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>フリースプリット: アップリンク %1 MHz がトランスポンダの範囲外です。送信音声周波数か受信ダイヤルを動かしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · フリースプリット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>フリースプリット: 設定 › 無線機 › リグ を「None」にし、PTT は無線機の COM ポートの DTR か RTS(または VOX)にしてください。そうしないと送信は拒否されます(CAT ではプログラムが無線機のスプリットをオフにして受信周波数で送信してしまいます)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>フリースプリット: 設定 › 無線機 › スプリット を「None」にしてください。そうしないと送信は拒否されます(プログラムが送信周波数を動かしてしまいます)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+フリースプリット: 無線機には送信周波数を送りません。手動で合わせてください(無線機のダイヤル = 送信ダイヤル − アップコンバーターの局発)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>FT4 と Q65 も(Q65 の平均化や手動リピートでは不可)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>受信オプション</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · 高感度エンジン一時停止</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>高感度エンジン(実験的)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 フロントエンド(実験的)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 マルチスレッド · JTDX 2.2.160-rc9 ベースラインとキャリア除去</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 を追加(実験的)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 マルチスレッド · ファイルのデコード時に追加の行。オンエアでは後半フェーズですでに b8 が動作</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT8 マルチスレッド/FT4 · 他が逃したものを再試行、「?」付きの行</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>ニューラルネットワークの学習内容をリセット…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>ネットワーク(N1 流星ピング、N2 疑わしい FT8/FT4 デコード、N6 広帯域受信チャンネル、C15 変更されたロケーター、MS アプリオリ)は、運用中にこの局から学習します。これは学習内容を削除し、組み込みの重みからやり直します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>ニューラルネットワーク</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>この局でニューラルネットワークが学習した内容を削除し、組み込みの重みからやり直しますか?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>UDP 応答: コールを選択、送信はオフのまま(高 SWR で停止)、再開するには送信許可を押してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>SDR ソースのエラー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>ファイル › SDR 受信ソース を確認してください。サウンドカードは関係ありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>SDR I/Q ストリーム、2秒ごとに更新。緑: サンプルが正しいレートで、正しい中心から届いています。黄: 開始中、サーバーからの中心(dds)待ち、または不規則なストリーム。赤: SDR を受信していません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>開かれていません: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>受信音声</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>デュアル受信</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>第2チャンネル %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>広帯域受信または I/Q 出力</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s、中心 %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(ウィンドウ中心、サーバーからの dds 待ち)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>未接続、自動で再接続中</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>接続済みだが I/Q サンプルなし、ストリームを再起動中</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>サーバーが選択したものではない受信機 %1 を送っています</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>すべてのサンプルがゼロです(SDR 受信機はオンですか?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>数回試行後に停止: ファイル › SDR 受信ソース を開き直してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>開始中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>I/Q サンプルが届いていません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>%1 kS/s を受信中</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(不規則なストリーム)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>送信中: ストリームはチェックされません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>デュアル受信一時停止: 第2チャンネルは MSK144、FT8、FT4 でのみデコードされます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · S のみ %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · S のみ %2 · R のみ %3(%4、%5 UTC から)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>デュアル受信(S = SDR、R = 無線機): 両方で受信した行(S+R)、SDR のみ(« S» 印)、無線機のみの行を、15分単位(00、15、30、45)で、周期の終了時に集計します。詳細ログには周期ごとに1行と15分ごとの集計が記録されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · S のみ %2 · R のみ %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>直前の15分(%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>プログラム起動以降</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>リモート受信機: SDR だけで受信した行では自動応答を開始しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>無線機の行に「S+R」(SDR の方が良く受信した場合は「S +n dB」)と「R」の印を付ける</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>各周期の SDR 音声を無線機の WAV の隣に保存(…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>後で2つの受信機を比較するため。無線機の WAV と同様、ファイル › 保存 › すべて保存 の場合のみ。15秒ごとに約 360 kB。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>UDP の応答を拒否: その行はリモート SDR だけで受信されました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>%1 との QSO をログしました(%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>サウンドカード入力が飽和しています: Vol RX ではなく、無線機または Windows の録音レベルを下げてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>受信音量: サウンドカード後の音声を上げ下げします。サウンドカード入力が飽和している場合は、無線機または Windows の録音レベルを下げてください: Vol RX では元に戻せません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>UDP フリーテキストを拒否: その局はリモート SDR だけで受信されました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>UDP の DX コールを拒否: その局はリモート SDR だけで受信されました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>MS 表示、第2チャンネル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>SDR 第2チャンネルのメテオスキャッタ表示を再び開きます(ファイル › SDR 受信ソース)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>同じ周波数でのデュアル受信では、SDR の行は « S» 印付きでバンドアクティビティに入ります: 2つ目の MS 表示はありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>第2チャンネルはオフです: ファイル › SDR 受信ソース でオンにしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>デュアル受信: SDR だけで受信した行はバンドアクティビティで « S» 印が付きます。無線機と SDR の両方で受信した行(S+R)は無線機の行が残り、ここでカウントされるだけです(プログラム起動以降)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
+        <translation>ExtIO DLL、プログラムと同じアーキテクチャ(64ビット版では64ビット、32ビット版では32ビット)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>受信周波数の上のコールサイン・グリッド・国の行を隠して、デコードの表示領域を広げます。フィルタは引き続き動作します。編集するにはチェックを外してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>リスト: Q65 パイルアップ(デコード メニュー)、Multi Answer(☰ › 自動化)· Fox のときの Hound キュー</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>プロトコル:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>ローテーターのアドレス(host:port)、空でローテーターをオフ:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>局(ローテーター、出力、SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>ローテーターと、無線機から読み取った出力・SWR・ALC を表示する1つのウィンドウ。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>%1 への自動アップロードが停止しました: %2。
+
+QSO はキューに残り、認証情報が変わったとき(入力するにはアップロードのオプションをオフにして再度オン)または次回起動時に送信されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>ログのアップロード %1 が停止: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>ログのアップロード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>FreeType で文字描画(CPU 軽減、再起動後)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>オン: FreeType で文字を描画、古い PC で CPU が大幅に減ります(文字が少し細く幅広に)。オフ: 従来どおり Windows GDI。プログラムの次回起動時から有効</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>文字描画の変更はプログラムの次回起動時から有効です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>オフ。オンにすると、あなたの CQ の後に呼んできた局に順番に応答します。オプション: ☰ › 自動化 › Multi Answer のオプション…。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>トップバーとピルの代わりに1行のコマンド行、全高のバンドアクティビティ、細い右列: 1つの画面に2つの NBMODES を並べられます</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>自動化</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ メニュー</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>JTDX 表示、2列</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>JTDX と同じレイアウト: バンドアクティビティと受信周波数を全幅で横に並べ、コマンドはその下の帯に。ウィンドウが小さすぎる場合は通常の JTDX 表示になります</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>これらのコールサインのデコードを強調表示(斜体の大文字、「色」で選んだ色)。カンマまたはスペースで区切り、* = 任意の文字、例 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>メッセージ内にこれらのグリッドがあるデコードを強調表示(斜体の大文字、「色」で選んだ色)、例 JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>これらの国からのデコードを強調表示(斜体の大文字、「色」で選んだ色)。DXCC リストの名前またはプリフィックスをカンマで区切って、例 Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>受信周波数の上のコールサイン・グリッド・国の行を隠して、デコードの表示領域を広げます。強調表示は引き続き動作します。編集するにはチェックを外してください</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>色</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>コールサイン・グリッド・国の行で強調表示されるデコードの色</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>強調表示するデコードの色</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>コールサイン・グリッド・国を強調表示…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>バイパス: 表示フィルタは何も隠さなくなります。オンにするとフィルタと CQ/73 がオフになり、そのどちらかをオンにするとバイパスがオフになります。</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>補正を解除</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>補正は1周期に1段ずつ、最大 %1 秒まで少しずつ適用されます。</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>時計の補正を解除しました</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES は PC の時刻をそのまま使います。自動補正はオフです: 下で、または NTP オフセットの右クリックで再びオンにしてください。</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES は PC の時刻をそのまま使います。</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>時計の補正 %1 秒</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>次の周期の始めから開始します(送信中は開始しません)。</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>次の周期の始めに時計の補正を解除します</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>自動補正はオフです: 下で、または NTP オフセットの右クリックで再びオンにしてください。</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC の時計が %1 秒進んでいます: NBMODES は上限の 3 秒を補正します</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ PC の時計が %1 秒遅れています: NBMODES は上限の 3 秒を補正します</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES の補正は最大 ±3 秒です。</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>Windows の時刻を修正してください: 設定 › 時刻と言語 › 今すぐ同期(Windows 7 では: 日付と時刻 › インターネット時刻 › 今すぐ更新)。</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>PC の時計が %1 秒進み: %2 秒補正</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>PC の時計が %1 秒遅れ: %2 秒補正</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>閉じる: 測定値が変わったときだけ再表示されます</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>補正を自動で適用: NTP サーバーが応答すれば NTP から、そうでなければ FT8/FT4 デコードの平均 DT から</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>NTP サーバー %1 で測定。</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>FT8/FT4 デコードの平均 DT で測定(NTP サーバーによれば PC の時計は正確です)。</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>応答する NTP サーバーがありません: FT8/FT4 デコードの平均 DT で測定。</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>NTP サーバーによれば PC の時計は正確です: 遅延はおそらく音声側(サウンドカードまたは無線機)です。デコードから補正すると、あなたの送信もずれます。</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 と FT4 では時計が ±0.5 秒以内である必要があります。</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>これ以降 NBMODES は受信・送信・デコードのタイムスタンプに PC の時刻 %1 秒を使います。Windows の時計は変更されません。</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>補正を解除(%1 秒)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>NTP サーバー...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>この PC の UTC 時刻と NTP サーバーとのオフセット(右クリック: 時計の補正とサーバー)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>補正は NBMODES の周期(受信、送信、デコードの UTC 時刻)だけをずらします。Windows の時計は変更されません。さらに良いのは Windows を同期させておくことです(例 Meinberg NTP)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>オフ。ここで、または ☰ › 自動化 › Multi Answer からオンにしてください: このカードに送信スロットと、あなたを呼ぶ局のキューが表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>これらの選択は&lt;b&gt;あなたの&lt;/b&gt; CQ への応答用です。1つの局をデコードされ次第呼ぶには(無人でも): &lt;b&gt;DX コール&lt;/b&gt;にそのコールを書き、&lt;b&gt;送信許可を右クリック&lt;/b&gt;してください。DX がデコードされないとき待ち続けるには: 設定 › 一般、「その後 DX を待ち、デコードされたら再び呼ぶ」。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>☰ › 自動化 › CQ への応答(CQ:)で選択してください。</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 がデコードされません: 送信オフ、%1 を待機中(デコードされ次第送信を再開)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>%2 回呼んでも %1 との QSO なし: 待機を終了</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>バンド巡回受信(受信のみ)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>あなたのロケーターでの夜・昼・グレイラインに応じて、N 周期ごとにバンドを変えます。オンの間は送信がブロックされます。</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>バンド巡回受信(受信のみ)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>バンド巡回受信</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>設定 › 一般 でロケーターを設定してください: 日の出と日の入りに必要です。</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>バンド巡回受信オン: 送信ブロック</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>バンド巡回受信オフ</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>バンド巡回受信(受信のみ): 送信ブロック</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>バンド巡回受信: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>LoTW で未確認</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO を送信、残り %1 件がキュー中</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: アップロード失敗、%1 件の QSO がキュー中 — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>ブロック: バンド巡回受信(受信のみ)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>用途別 Q65 プリセット</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 秒、サブモード %2、F Tol %3 Hz、Max Drift %4、Tx %5 Hz%6。無線機の周波数は変更されません。</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>、EME 遅延後にデコード</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>Q65 プリセット: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · 平均化には 設定 &gt; 一般 の "VHF とサブモード機能を有効化" が必要です</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>Q65 プリセットは適用されません: モードがロック中または送信中</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>航空機散乱用 Q65(15B、Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>局のチェック…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>読み取り専用のチェック: COM ポート、サウンドカード、他の無線機プログラム、Windows の時計、ログへの UDP、正常に動いたセッション以降の変更点</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>送信ブロック: ロックグループ「%2」のインスタンス「%1」が送信中です。それが終わったら、間に合えば送信を開始し、そうでなければ次の送信周期で開始します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>送信停止: このインスタンスが止まっている間に、ロックグループ「%1」の別のインスタンスが引き継ぎました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>インスタンス間の送信ロック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>アンテナ、アンプ、またはバンドを共有する2つ以上の NBMODES インスタンス(--rig-name で起動)用: 同じロックグループの別のインスタンスが送信している間、インスタンスは送信を開始しません。参加させるすべてのインスタンスでオンにしてください。インスタンスが異常終了するとロックはすぐに解放され、ハングした場合は %1 秒後に解放されます。この PC 内のみ、ネットワークなし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>別のインスタンスが送信中なら送信をブロック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>同じグループのインスタンスどうしだけが互いにブロックします(大文字小文字と両端のスペースは区別しません)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>ロックグループ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>現在: この PC ではロックを使用できません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>現在: グループ「%1」のインスタンスは送信していません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>現在: このインスタンスが送信中です(グループ「%1」)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>現在: 「%1」が送信中です(グループ「%2」)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>インスタンス間の送信ロック…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>同じロックグループの NBMODES インスタンスは同時に送信しません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>警告: この PC ではインスタンス間の送信ロックを使用できません: このインスタンスは他をチェックしません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>送信待ち: ロックグループ「%2」のインスタンス %1 の番です。このインスタンスが最後に送信しました。</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>不明なコールサイン &lt;...&gt; のメッセージを隠す</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>解決できなかったコールサイン(&lt;...&gt;)のメッセージを隠します: これらには応答できません。自局のコールサインを含むメッセージは常に表示されます。</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>不明な DXCC を隠す</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>cty.dat のどの DXCC エンティティにも属さないコールサインのメッセージを隠します(多くは誤デコード)。自局のコールサインと進行中の DX のメッセージは常に表示されます。</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>CQ、RR73、73 のみ表示</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>CQ/QRZ と QSO を終えるメッセージ(RR73、73)だけを表示します: 今または間もなく空く局です。自局のコールサインと進行中の DX のメッセージは常に表示されます。「バイパス」ですべて表示します。</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>QSY メッセージ...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>QSY のフリーテキストメッセージ(例 QSY 14080 FT4)を作成して Tx5 に入れます。</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>QSY メッセージ</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(長すぎます)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>新しい周波数:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>モード:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: 無線機の受信フィルタ内のみデコード</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 は無線機が報告する受信フィルタ(TCI 無線機: SunSDR、ExpertSDR...)の中だけで信号を探します: 無線機が何も通さない所には候補がなく、遅い PC で CPU が減ります。既定はオフ: 狭いフィルタではその外の局はデコードされません。無線機からフィルタ情報がない場合(Hamlib CAT は幅だけで位置はわかりません)は従来どおりデコードします。</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>&lt;...&gt; コール</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>不明な DXCC</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>CQ/RR73/73 のみ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>チューンで ALC を校正…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
+        <translation>最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が 設定 › その他 の目標値になるまで Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>デコード履歴(ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>ALL.TXT に保存されたデコードを、コールサイン、バンド、モード、UTC 日付で検索</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>サウンドカード入力が飽和しています(フルスケールのサンプル %1 個): 無線機の USB/AF レベルか Windows の録音レベルを下げてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>ALC 校正</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>無線機が CAT で接続されていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>先に送信を止めて送信許可をオフにしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>WSPR、FST4W、Echo では不可: 先に FT8(または他のモード)を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES は %1 Hz で最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が %2 % になるまで Vol TX を動かします。
+
+アンテナまたはダミーロードを接続しておく必要があります。チューンまたは送信停止でいつでも止められます。
+
+ALC は 設定 › 無線機 › リグのPWRとSWRを表示 の場合のみ読み取られます。
+
+開始しますか?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>チューンが開始されませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>ALC 校正中: チューン オン、Vol TX が自動で動きます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>完了: Vol TX %2 dB で ALC %1 %。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX が最大ですが ALC はまだ目標未満です: 無線機の USB/ACC 入力レベルを上げるか、目標を下げてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX が最小ですが ALC はまだ目標を超えています: 無線機の USB/ACC 入力レベルを下げるか、目標を上げてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>25 秒以内に終わりませんでした: Vol TX を元に戻しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>無線機から ALC の読み取りがありません: 設定 › 無線機 › リグのPWRとSWRを表示 と、無線機が CAT で ALC を報告するかを確認してください。Vol TX を元に戻しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>停止: Vol TX を元に戻しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>--test-mode では ALC 校正は無効です: 実際の無線機を送信させてしまうためです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>ALC 校正: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>DXペディション カレンダーが更新されていません: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>ファイルにイベントがありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>ファイルが 2 MB を超えています</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>DXペディション カレンダー: %1 件の運用、本日アクティブなコールサイン %2 件</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>本日アクティブな DXペディション(NG3K カレンダー、DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>DXペディション リストに追加</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>カレンダーを1日1回ダウンロード(約 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>今すぐ更新</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>未ダウンロード。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>%1 UTC に更新。本日アクティブ: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>ダウンロード中…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>PSK Reporter マップ</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>ブラウザで PSK Reporter のマップを開きます: 現在のバンドとモードで、過去15分間に自局のコールサインを受信した局。</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>先に設定でコールサインを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>パルスを除去する、ノイズフロアからの高さ。低い = より多くのパルスを除去しますが、強い信号のピークも削ります。既定は 14 dB です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>しきい値</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>SDR の水晶の周波数誤差。QO-100(ビーコンが補正)、IC-7610 と TCI(無線機を校正してください)、アドレスにすでに ppm= がある rtl_tcp では使われません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>校正…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>真の音声周波数がわかっている信号から補正を計算します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>周波数補正</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>SDR の周波数校正</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>周波数がわかっている信号(ビーコン、キャリア、同時に無線機で受信している局)に合わせてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>SDR が表示する音声周波数</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>真の音声周波数</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>送信中は無線機のバンドの SDR チャンネルを一時停止</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>アンテナを無線機と共有している場合、自局の送信中は SDR には自局の信号しか聞こえません: その周期はデコードされません(CPU 軽減、誤った行なし)。一時停止するのは無線機のバンドにある広帯域チャンネルと第2チャンネルだけです。QO-100 では無効。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1 を %2 MHz %3 で受信(HF 広帯域受信)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>このソースでは補正は使われません: 無線機を校正するか、rtl_tcp のアドレスの ppm= を変更してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>結果は %1 ppm で、SDR としては大きい値です(この周波数で %2 Hz)。「表示」と「真」が入れ替わっていませんか? それでも使いますか?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>DX クラスタ サーバーがポート %1 で起動していません: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>広帯域受信を UDP へ: 設定 › レポート で UDP サーバーを設定してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>QMAP/MAP65 用 I/Q 出力、中心(MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>この周波数を中心に 96 kHz の I/Q を Linrad ネットワーク形式で送ります: QMAP または MAP65 でネットワーク入力(ポート 50004)を選んでください。Linrad なしの EME での Q65 と JT65 用。SDR がその周波数をカバーしている必要があります(トランスバーター使用時は上の欄にオフセットを設定し、QMAP/MAP65 の周波数オフセットは 0 のままに。QMAP は 96000 Hz)。192 kS/s では SDR の中心線が出力内に入ります。CPU: 2.4 MS/s で数パーセント、10 MS/s ではずっと多くなります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>QMAP/MAP65 を実行しているコンピュータの IP アドレス(127.0.0.1 = この PC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>QMAP/MAP65 に送る 96 kHz の中心(例 144.125、トランスバーター使用時は 1296.065)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profiles</source>
+        <translation>プロファイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Stop transmitting before changing profile</source>
+        <translation>プロファイルを変更する前に送信を止めてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile: %1</source>
+        <translation>プロファイル: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>プロファイルを変更する前に送信許可とチューンをオフにしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO が進行中です: プロファイルを変更する前に終えるか、DX コールをクリアしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>プロファイルを変更する前に QSOをログ ウィンドウを閉じてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>プロファイルを変更する前に、終わった QSO をログしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Your changes were not saved.</source>
+        <translation>変更は保存されませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile</source>
+        <translation>新しいプロファイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit profile</source>
+        <translation>プロファイルを編集</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Grid locator</source>
+        <translation>グリッドロケーター</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a name.</source>
+        <translation>名前を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>That name is already used.</source>
+        <translation>その名前はすでに使われています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a valid callsign.</source>
+        <translation>有効なコールサインを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>JN35 や JN35ab のようなグリッドロケーターを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile</source>
+        <translation>プロファイルを削除</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete profile %1?</source>
+        <translation>プロファイル %1 を削除しますか?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>編集…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete…</source>
+        <translation>削除…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>新しいプロファイル: 名前、コールサイン、グリッドロケーター</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>New profile…</source>
+        <translation>新しいプロファイル…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit this profile…</source>
+        <translation>このプロファイルを編集…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Delete this profile…</source>
+        <translation>このプロファイルを削除…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile 1</source>
+        <translation>プロファイル 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>プロファイル(コールサインとグリッドロケーター)。デコードは残ります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>文字サイズ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>バンドアクティビティと受信周波数でのデコードの見え方です</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>デコード: %1、%2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>ウィンドウとボタン: %1、%2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>デコード文字のフォント</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>ウィンドウとボタンのフォント</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>選択…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>小さく</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>大きく</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>後で 設定 › 一般 › フォント で再び変更できます。</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>サポートパッケージを作成…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>詳細ログ、パスワードを除いた設定、PC の説明を含む IC8TEM 向けの .zip。何も送信しません。</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air のアクティベーター(api.pota.app)、このウィンドウが開いている間 90 秒ごとに読み込み</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 件のスポット、%2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>緑の行 = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>%1 による POTA スポット</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>逃した CQ: その CQ は %1 で受信、現在のモードは %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>逃した CQ: その CQ は %1 で受信、現在のバンドは %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>空き間隔で送信: 送信中は不可</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>空き間隔で送信: FT8 と FT4 のみ(Fox では不可)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>空き間隔で送信: このバンドではまだデコードがありません</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>空き間隔で送信: %1 Hz 以上の空き間隔がありません。送信は %2 Hz のまま</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: 空き間隔 %2-%3 Hz の中央(直近 %4 周期のデコード)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>最も広い空き間隔で送信</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>直近4周期(FT8、FT4)のデコードを見て、250 から 2950 Hz の間で最も広い空き区間の中央に送信周波数を移します。要求したときだけで、自動では行いません。</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>最も広い空き間隔で送信(Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>最も広い空き間隔で送信</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>逃した CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>CQ を出していて、そのバンドでログにない局: コール、バンド、最新の SNR、受信回数、経過時間。ウィンドウが開いている間だけ収集します。</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>固定キャリアを隠す(学習マスク)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>固定キャリアのある音声周波数を学習し(無線機の周波数を変えても残ります)、ウォーターフォールではノイズレベルで描画します。描画だけで、デコーダには音声がそのまま渡されます。キャリアがなくなるとマスクは自動でオフになり、起動をまたいで保持されます。</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 は1周期でこの数だけデコードすると停止します(MSHV の「Max decoded signals」と同様): 遅いコンピュータでもデコーダが時間内に終わります。すべて = 制限なし</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>メテオスキャッタ: デコードのない周期の行</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>バンドアクティビティで、何もデコードされなかった受信周期ごとに「デコードなし」の破線を表示します(MSHV と同様)。送信周期や受信から除外された周期は対象外</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>交信済みの局(バンドとモード)を呼ぶときに警告</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>デコードをダブルクリックした後、そのコールがこのバンドとモードですでにログにあればステータスバーに表示します。警告のみ: 呼び出しは通常どおり続きます</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>ログの日次コピー(直近14日)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>毎日、その後は1時間ごとに、ADIF ログと wsjtx.log を log-copies フォルダにコピーします(1日1フォルダ、直近14日分を保持)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>ログのコピーフォルダを開く</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>クラッシュレポートのフォルダを開く</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>NBMODES の設定をファイルにエクスポート…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>すべての設定をパスワードとサービスキーを除いて .ini ファイルに書き出します</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>ファイルから NBMODES の設定をインポート…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>「NBMODES の設定をエクスポート」で作ったファイルを読み込みます: 値は次回起動時に適用されます</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC がスケールの半分を超え続けたら警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>送信中に無線機の ALC が 3 秒間 50% を超え続けると、送信ごとに1回ステータスバーで警告します: Vol TX を下げてください(デジタルモードでは ALC を使うべきではありません)。CAT からの出力と SWR が必要です</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>出力が半分以下に下がったら警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>送信中、無線機から読んだ出力がこのバンドの前回の送信の半分以下で 3 秒間続くと、ステータスバーで1回警告します: アンテナ、アンプ、ケーブルを確認してください</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 の後に 73 を送る</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>オン(通常): 自局の R+レポートと DX の RR73 の後、73 を1回送ります。オフ(MSHV と同様): RR73 で QSO をログし、73 なしで送信を止めます。FT8、FT4、FT2、Q65。スペシャル運用や Multi Answer では無効</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>前回 NBMODES はクラッシュで終了しました: レポートを保存しました(ファイル › ログ › クラッシュレポートのフォルダを開く)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>デコードなし</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>NBMODES の設定をエクスポート</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>設定 (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 を書き込めませんでした</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>設定をエクスポートしました: %1 個の値(パスワードとキーは除外)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>NBMODES の設定をインポート</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 に設定が見つかりません</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 個の値が NBMODES の次回起動時に適用されます(パスワード、ウィンドウ位置、他のコンフィグレーション、フォルダ、無線機のポート、サウンドカード、コールとロケーターは変更されません)。続行しますか?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>設定を適用するには NBMODES を閉じて再起動してください。</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>スペクトラムとデコードは %1 Hz から始まります(ファイル内の WideGraph/StartFreq): スペクトラム ウィンドウの「開始」で変更してください。</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: Vol TX を下げてください</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>出力 %1 W、前回の送信(%2 W)の半分以下: アンテナとケーブルを確認してください</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 はすでに %2 %3 でログにあります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>フリースプリット: 無線機は PTT にのみ使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>プログラムは無線機に送信周波数を送りません: 設定 › 無線機 › リグ を「None」にし、PTT は無線機の COM ポートの DTR か RTS(または VOX)、スプリット は「None」にして、無線機を手動で合わせてください。表示・ログされる周波数はペアの周波数です。例 QO-100: RX 10489.540、TX 2400.040 MHz(1968 MHz のアップコンバーターで無線機は 432.040 MHz)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>フリースプリット: 無線機は PTT のみ。設定 › 無線機: リグ「None」、PTT は無線機の COM ポートの DTR か RTS(または VOX)、スプリット「None」。プログラムは送信周波数を送りません: ダイヤル上でアップリンク %1 MHz で送信するよう無線機を手動で合わせてください(無線機のダイヤル = アップリンク − アップコンバーターの局発、例 2400.040 − 1968 = 432.040 MHz)。表示される周波数はダウンリンクです: 「OK して受信周波数へ」で %2 MHz に合わせます。QSO はアップリンク(FREQ/BAND)で、ダウンリンクを FREQ_RX/BAND_RX としてログされます。送信が拒否されるのはアップリンクがトランスポンダの範囲外の場合だけです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>コールサインのサブプロファイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>コンフィグレーション(無線機、音声、すべて)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>送信周波数固定  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC が動作中: Vol TX を %1 dB に下げました</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>Vol TX を 6 dB 下げても ALC が動作中: 無線機のドライブまたは出力を下げてください</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>QSOをログ: 先に、開いている %1 の QSOをログ ウィンドウを確定またはキャンセルしてください</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>QSOをログ: この QSO はすでにログ中です</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 は空です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1「%2」はあなたのマクロ由来で形式外です: フリーテキストとして送信され、自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1「%2」はあなたのマクロ由来で形式外です: フリーテキストとして「%3」だけが送信され、自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1「%2」はあなたのマクロ由来で、この行に必要な種類のメッセージではありません: ここでは自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>形式外のメッセージ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>設定 › マクロ でマクロの修正方法が表示されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>マクロ由来の Tx%1 が形式外です: 標準メッセージ「%2」を送信しました(自分のメッセージを確定するには送信許可を押してください)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>北</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>東</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>南</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>西</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>ローテーター: HOT %1 %2°(直接 %3°、%4 側。DX は HOT %5 に向けています)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>ローテーター用のメテオスキャッタ HOT A/B…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144、FSK441、JT6M、JTMS、ISCAT では直接方位の代わりにローテーターを HOT A または HOT B に向けます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>メテオスキャッタ HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>直接方位の代わりにローテーターを HOT A または HOT B に向ける</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>MSK144、FSK441、JT6M、JTMS、ISCAT のみ。他のモードと航空機散乱では直接方位を使います。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>自動(現在の散在流星に最適な側)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A(パスの左側)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B(パスの右側)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>ホットスポット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 の表(WSJT-X と同じ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>幾何学的: パスの線からの距離</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>パスの中点から直角方向のホットスポットまでの距離(W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>流星痕の平均高度(E層): 表示される仰角だけが変わり、方位角は変わりません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>方法</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>パスからの距離</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>流星痕の高度</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>表: AMS Bulletin 203(W8WN のページ)。地方時による側: OZ1RH。相手局と同じ点を向くには反対の文字を使います: あなたの A は相手の B です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>方位角を見るには DX のコールとロケーターを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km、直接 %4°
+HOT A %5° · HOT B %6° · オフセット %7° · 仰角 %8°
+現在の散在流星に最適: %9 側 = HOT %10。ローテーターへ送信: %11°。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>スケジュール開始時に側を固定: DX が変わるまで HOT %1。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>アンテナのローブ外(アンテナ %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>NBMODES が制御するローテーターに有効(ツール › ローテーター: rotctld または PstRotator UDP、YA-ROT 向けも)。YA-ROT 1.0.4 は nbmodes_status.txt から HOT 方位を読み取ります。古いバージョンはロケーターだけを受け取り、HOT を自分で計算します。</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 は %2 にあります: Fox/Hound モードでは無線機は移動しません</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 は %2 にあります: 周波数のみ設定しました</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>コマンド</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>メッセージ生成</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>無線機が接続されていません(NBMODES が再接続中): %1 が選択され、無線機が応答し次第そこへ移動します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>無線機が応答しません(ポートがブロックされています): %1 が選択され、無線機が応答し次第そこへ移動します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>無線機が応答しません: 接続がポートのドライバ内で %1 秒間ブロックされているため、バンドや周波数の変更が届きません。無線機の USB ケーブルを数秒抜いてください(または無線機の電源を入れ直してください): NBMODES は自動で再接続します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>無線機が再び応答しています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>TCI 接続が切れました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>別の NBMODES がすでに無線機「%1」(%2)を制御しています。このコピーはこのセッションでは CAT なしで起動します: 音声を受信するだけで、無線機を制御せず送信もしません。設定は変更されません: ここから無線機を制御するには、もう一方の NBMODES を閉じてこちらを再起動してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>TCI 経由の音声では、このコピーは音声も受信しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>無線機は使用中です</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>ブロック: 無線機は別の NBMODES が制御中(受信のみ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>受信のみ: 無線機は別の NBMODES が制御中、送信なし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>この NBMODES が再び無線機を制御しています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>SDR プログラム(ExpertSDR、Thetis...)が TCI 接続を開いたまま応答しなくなりました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>SDR プログラム(ExpertSDR、Thetis...)が TCI 接続を閉じました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES は 5 秒ごとに自動で再接続します。接続が戻るまで何も送信しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: %1 秒後に SDR プログラムに再接続しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: SDR プログラムとの接続が %1 秒間ありません。NBMODES は 5 秒ごとに自動で再接続します。復旧するまで送信しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>送信開始せず: 選択したバンドがまだ無線機に届いていません。無線機の応答を待つか、もう一度バンドを選択してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>詳細</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib からはこれ以上の詳細はありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>Hamlib からの最後のメッセージ(詳細ログにもあり):</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXペディション(Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>オフ(通常の FT8)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>通常の FT8: Fox も Hound もなし</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>Fox モードを使う DXペディションを呼ぶ</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>SuperFox 波形を使う DXペディションを呼ぶ</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>自分が DXペディション: 複数の Hound に同時に応答する</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>自分が DXペディションで SuperFox 波形を送信する</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>FT8 のみ(FT8 に切り替えます)。送信許可をオフにします。</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox と Hound: 現在の状態。クリックで選択</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>送信中は Fox と Hound を変更できません。先に送信を止めてください。</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>送信許可がオンか、QSO が進行中です。</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>%1 との QSO が進行中です。</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox は DXペディション局です: 通常の FT8 周波数から離れて、複数の Hound に同時に応答します。自分が DXペディションの場合だけ使ってください。</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox は SuperFox 波形を使う DXペディション局です: Hound は SuperHound を使う必要があります。自分が DXペディションの場合だけ、通常の FT8 周波数から離れて使ってください。</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>設定に検証キー(OTP)が設定されていません: Hound はあなたの信号を検証できません。</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>送信許可がオフになります。続行しますか?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox と Hound はオフ。送信許可はオフです。</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 は FT8 専用です: %2 ではオフ。送信許可はオフです。</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 オン。送信許可はオフです。</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer は Fox や SuperFox では動作しません: 通常の FT8 に戻るとオンに戻ります。</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Fox がオンの間 Multi Answer はオフ: 通常の FT8 に戻るとオンに戻ります。</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer がオンに戻りました(Fox オフ)。送信許可はオフです。</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>有効だがここには表示されていない: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>サブモード %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>通常表示のこれらのコマンドはこの表示では隠れていますが、これらの値で動作し続けます。通常表示または MSHV 表示で変更してください。クリックでこの注記を隠します。</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Fox がオンの間 Multi Answer はオフになります。通常の FT8 に戻るとオンに戻ります。</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>モードとバンドの行を表示</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>キャリアを ZAP(MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>音声帯域内の固定キャリア(バーディー、スプリアス)を平均スペクトラムから見つけ、デコーダの前に狭いノッチで除去します(MSK144)。</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>ピングを残す NB2(MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>ノイズより大きく上回る短いパルス(約 8 ms まで)だけをブランキングします。ピングのような長い立ち上がりはそのまま残します(MSK144)。</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 第2デコーダ(N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>クリックなし(FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: 約 25 ms より短く、帯域全体で同じエネルギーを持ち、FSK441 の4トーンを含まないピング(広帯域のクリック、例えばサーモスタット)は、MSHV と「N」でデコード前に捨てられます。マウスでクリックすると常にデコードします。それぞれ詳細ログに IMPULSO SCARTATO として記録されます</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>弱い未確認の AP デコードを保留</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>アプリオリ フィルタ。統計と保留された行は ツール › アプリオリのベンチマーク にあります</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73(CQ のみ)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: 他局の短いメッセージ(SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>デコードの深さ</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 後半フェーズ</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>AP 行</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>これより弱いアプリオリ デコードだけを保留します</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>ドリフト回復</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8、144 MHz 以上</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>デコーダを PC に合わせる</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>ライブ</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>候補の間引き(CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>第2デコーダ(N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>動作させる MSK144 デコーダ</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: 他局の短いメッセージ</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>SDR あり</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>無線機の受信フィルタ内のみ</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8、FT4、TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 あり・なし</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc、AGC 補償</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>ピングを残す NB2</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>キャリアを ZAP</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>クリックなし</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC、グリッド、大陸</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>新規のみ</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>フィルタ オン時</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>フィルタをオフにする</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>このバンドで</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>交信済み = バンドグループ全体</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF、VHF 以上</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>メテオスキャッタ</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>信号のクリーニング</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>表示する行</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>起動画面を再表示</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>起動画面は次回のプログラム起動時に再び表示されます。</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>起動画面はすでにオンです：プログラムを起動するたびに表示されます。</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>送信停止</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>送信中に NBMODES が 15 s 以上応答しませんでした：PTT と音声を解除し、「送信許可」をオフにしました。無線機を確認してから、手動で送信を再び許可してください。</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>ディスクの空きがほとんどありません（空き %1 MB）：1 日より古い保存済み WAV ファイル %2 個を削除しました（%3 MB）。直近 1 日の WAV ファイルは残します。</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>ディスクの空きがほとんどありません（空き %1 MB）。削除できる 1 日より古い保存済み WAV ファイルはありません：ディスクの空き容量を増やしてください。</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>送信を停止しました：音声が戻ったら、もう一度有効にしてください。</translation>
+    </message>
+    <message>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>N1MM Logger+ への送信</translation>
+    </message>
+    <message>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>JTAlert、GridTracker、ログ用プログラムのための UDP サーバー</translation>
+    </message>
+    <message>
+        <source>UDP port already in use</source>
+        <translation>UDP ポートはすでに使用中です</translation>
+    </message>
+    <message>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>ポート %1（%2）は、この PC で開いている別の NBMODES がすでに使用しています：「%3」。
+
+同じポートに 2 つのコピーがあると、受信するプログラムでデータが混ざります。NBMODES は、ほかの NBMODES が使っていないポート %4 を提案します。変更した場合は、データを受信するプログラムにも同じポートを設定してください。</translation>
+    </message>
+    <message>
+        <source>Use port %1</source>
+        <translation>ポート %1 を使う</translation>
+    </message>
+    <message>
+        <source>Another port...</source>
+        <translation>別のポート...</translation>
+    </message>
+    <message>
+        <source>Keep port %1</source>
+        <translation>ポート %1 のままにする</translation>
+    </message>
+    <message>
+        <source>New port for: %1</source>
+        <translation>新しいポート：%1</translation>
+    </message>
+    <message>
+        <source>Decoder restarted</source>
+        <translation>デコーダを再起動しました</translation>
+    </message>
+    <message>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>デコーダが過去 10 分間に %1 回、自動的に終了しました。NBMODES はそのたびに再起動し、デコードは続いています。
+
+それでも続く場合は、サポートパッケージ（ヘルプメニュー）を作成し、同じフォルダに保存された WAV ファイル「NBMODES-decoder-...wav」と一緒に IC8TEM に送ってください。</translation>
+    </message>
+    <message>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>デコーダが自動的に終了しました：再起動しました</translation>
+    </message>
+    <message>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>ログファイルがロック中：%1 との QSO は予備ファイルに保管され、ファイルが空き次第ログに入ります</translation>
+    </message>
+    <message>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>予備ファイルの QSO をログに追加しました：%1</translation>
+    </message>
+    <message>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES が多くのメモリを使っていました（%1 MB）：デコード欄の古い行と遅延デコードのキャッシュを消去しました。すべて動作を続けます。</translation>
+    </message>
+    <message>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>無線機は %1 のままで、%2 を受け付けません：送信を停止しました。無線機のモードを確認してから、「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>無線機は %1 でした：NBMODES が %2 に戻しました。</translation>
+    </message>
+    <message>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>無線機がデジタルモードに適さないモードでした：送信を停止し、無線機をデジタルモードに戻しました。続けるには「送信許可」を押してください。</translation>
+    </message>
+    <message>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>重複：%1 はすでにログにあります（%2 %3、%4 分前）。QSO はそのまま記録しました。</translation>
+    </message>
+    <message>
+        <source>What's new in NBMODES-IC8TEM %1</source>
+        <translation>NBMODES-IC8TEM %1 の新機能</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>バージョン %1 の 10 の新機能：</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>すべてマニュアルで説明されています：☰ › ヘルプ › NBMODES マニュアル。</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>マニュアルを開く</translation>
+    </message>
+    <message>
+        <source>Decoder file missing</source>
+        <translation>デコーダのファイルがありません</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES はデコーダを起動できません。次のファイルが見つからないか、ブロックされています：
+
+%1
+
+ウイルス対策ソフトが隔離している場合がよくあります。ウイルス対策ソフトを開き、隔離（または保護履歴）を確認して、ファイルを復元して許可してください。たとえば NBMODES のフォルダを除外に追加します。それでもだめな場合は NBMODES を再インストールしてください。
+
+ファイルが戻るまで、デコードは開始されません。</translation>
+    </message>
+    <message>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>%1 に必要な DLL（Windows コード %2）。Windows 7 では Windows 更新プログラム KB2999226（Universal C Runtime）が不足している可能性があります。</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES はこれから終了します。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が消えました（USB ケーブルが外れたか、無線機の電源が切れていませんか？）。NBMODES は 5 s ごとに確認し、ポートが戻ったらすぐに自動で再接続します。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>無線機のポート %1 が消えました。</translation>
+    </message>
+    <message>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>無線機のポート %1 が戻りました：再接続しています。送信は、もう一度有効にするまでオフのままです。</translation>
+    </message>
+    <message>
+        <source>band changed on the radio</source>
+        <translation>無線機でバンドが変更されました</translation>
+    </message>
+    <message>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>無線機が %1 から %2 に移りました：送信、Multi Answer、Hunt を停止し、古いバンドのコールを消去しました。新しいバンドでもう一度オンにしてください。</translation>
+    </message>
+    <message>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>デコーダがありません：デコードが停止しています。対処方法はここをクリック</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>デコーダのファイルが見つからないか、ブロックされています（ウイルス対策ソフトが原因のことが多い）。クリックすると、どのファイルか、どう復元するかが表示されます。</translation>
+    </message>
+    <message>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>ファイルが戻るまでデコードは停止します。メッセージのウィンドウに、どのファイルがなく、何をすればよいかが説明されています。</translation>
+    </message>
+    <message>
+        <source>farthest first</source>
+        <translation>遠い順</translation>
+    </message>
+    <message>
+        <source>latest first</source>
+        <translation>新しい順</translation>
+    </message>
+    <message>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>最近のデータなし：PSK Reporter が最後に応答したのは %1 UTC です。</translation>
+    </message>
+    <message>
+        <source>Who receives me</source>
+        <translation>誰が受信しているか</translation>
+    </message>
+    <message>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>順序：新しい順または遠い順（クリックで切り替え）</translation>
+    </message>
+    <message>
+        <source>Open the full list in a separate window</source>
+        <translation>完全なリストを別ウィンドウで開く</translation>
+    </message>
+    <message>
+        <source>Who receives me · %1</source>
+        <translation>誰が受信しているか · %1</translation>
+    </message>
+    <message>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>PSK Reporter によると、過去 %2 分間に %1 で自局を受信した局（%3 UTC 更新）。
+コールサイン、dB 単位の SNR、距離または国、何分前か。⧉ で完全なリストを開きます。</translation>
+    </message>
+    <message>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>PSK Reporter は読み込まれません：黄色の下線「自局を受信済み」がオフです。</translation>
+    </message>
+    <message>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>テストモードでは PSK Reporter のデータはありません。</translation>
+    </message>
+    <message>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>PSK Reporter を待っています（10 分ごとに読み込み）…</translation>
+    </message>
+    <message>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>過去 %2 分間に %1 で自局を受信した局はまだありません。</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>自局を受信している局 (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>自局を受信している局 (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>過去 30 分間に自局を受信したすべての局：コールサイン、バンド、dB、距離、国、何分前か。PSK Reporter を読み込みます。</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <source>Minutes ago</source>
+        <translation>何分前</translation>
+    </message>
+    <message>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>過去 %1 分間に自局を受信した局はありません。</translation>
+    </message>
+    <message>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>黄色の下線「自局を受信済み」がオフです：リストはこのウィンドウが開いている間だけ、5 分ごとに PSK Reporter から読み込まれます。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>過去 30 分間に %n 局 · %1 UTC 更新</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -18879,6 +22239,445 @@ At the end time (or when you close the program) you are asked whether you want t
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>反転トランスポンダー: アップリンクは LSB で送信する必要があります(設定 › 無線機 › モード を「なし」にし、無線機の送信 VFO を LSB/LSB-D に)。そうしないと FT8 のトーンが上下逆に届きます。</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>QO-100 ワイド表示</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>ワイド表示には SDR からの受信が必要です: 設定 › QO-100 で「QO-100 を使う」と「SDR から受信」をチェックしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>スプリット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>スプリット オフ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>デコード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>FT8 のみ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>FT4 のみ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>送信エンジン:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>ここで送信</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>受信のみ · ダブルクリックで %1 で送信</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · 無線機 %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · ビーコン %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>バンド巡回受信(受信のみ)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>あなたのロケーターでの夜・昼・グレイラインに応じて、N 周期ごとにバンドを変えます。オンの間は送信がブロックされます。</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>バンド巡回受信(受信のみ)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>バンド巡回受信</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>設定 › 一般 でロケーターを設定してください: 日の出と日の入りに必要です。</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>バンド巡回受信オン: 送信ブロック</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>バンド巡回受信オフ</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>バンド巡回受信(受信のみ): 送信ブロック</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>バンド巡回受信: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>LoTW で未確認</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: QSO を送信、残り %1 件がキュー中</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: アップロード失敗、%1 件の QSO がキュー中 — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>局のチェック…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>読み取り専用のチェック: COM ポート、サウンドカード、他の無線機プログラム、Windows の時計、ログへの UDP、正常に動いたセッション以降の変更点</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>送信ブロック: ロックグループ「%2」のインスタンス「%1」が送信中です。それが終わったら、間に合えば送信を開始し、そうでなければ次の送信周期で開始します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>送信停止: このインスタンスが止まっている間に、ロックグループ「%1」の別のインスタンスが引き継ぎました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>インスタンス間の送信ロック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>アンテナ、アンプ、またはバンドを共有する2つ以上の NBMODES インスタンス(--rig-name で起動)用: 同じロックグループの別のインスタンスが送信している間、インスタンスは送信を開始しません。参加させるすべてのインスタンスでオンにしてください。インスタンスが異常終了するとロックはすぐに解放され、ハングした場合は %1 秒後に解放されます。この PC 内のみ、ネットワークなし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>別のインスタンスが送信中なら送信をブロック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>同じグループのインスタンスどうしだけが互いにブロックします(大文字小文字と両端のスペースは区別しません)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>ロックグループ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>現在: この PC ではロックを使用できません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>現在: グループ「%1」のインスタンスは送信していません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>現在: このインスタンスが送信中です(グループ「%1」)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>現在: 「%1」が送信中です(グループ「%2」)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>インスタンス間の送信ロック…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>同じロックグループの NBMODES インスタンスは同時に送信しません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>警告: この PC ではインスタンス間の送信ロックを使用できません: このインスタンスは他をチェックしません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>送信待ち: ロックグループ「%2」のインスタンス %1 の番です。このインスタンスが最後に送信しました。</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>サポートパッケージを作成…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>詳細ログ、パスワードを除いた設定、PC の説明を含む IC8TEM 向けの .zip。何も送信しません。</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>Parks on the Air のアクティベーター(api.pota.app)、このウィンドウが開いている間 90 秒ごとに読み込み</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 件のスポット、%2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>緑の行 = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>%1 による POTA スポット</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>逃した CQ: その CQ は %1 で受信、現在のモードは %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>逃した CQ: その CQ は %1 で受信、現在のバンドは %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>空き間隔で送信: 送信中は不可</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>空き間隔で送信: FT8 と FT4 のみ(Fox では不可)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>空き間隔で送信: このバンドではまだデコードがありません</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>空き間隔で送信: %1 Hz 以上の空き間隔がありません。送信は %2 Hz のまま</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: 空き間隔 %2-%3 Hz の中央(直近 %4 周期のデコード)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>最も広い空き間隔で送信</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>直近4周期(FT8、FT4)のデコードを見て、250 から 2950 Hz の間で最も広い空き区間の中央に送信周波数を移します。要求したときだけで、自動では行いません。</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>最も広い空き間隔で送信(Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>最も広い空き間隔で送信</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>逃した CQ…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>CQ を出していて、そのバンドでログにない局: コール、バンド、最新の SNR、受信回数、経過時間。ウィンドウが開いている間だけ収集します。</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>固定キャリアを隠す(学習マスク)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>固定キャリアのある音声周波数を学習し(無線機の周波数を変えても残ります)、ウォーターフォールではノイズレベルで描画します。描画だけで、デコーダには音声がそのまま渡されます。キャリアがなくなるとマスクは自動でオフになり、起動をまたいで保持されます。</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 は1周期でこの数だけデコードすると停止します(MSHV の「Max decoded signals」と同様): 遅いコンピュータでもデコーダが時間内に終わります。すべて = 制限なし</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>メテオスキャッタ: デコードのない周期の行</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>バンドアクティビティで、何もデコードされなかった受信周期ごとに「デコードなし」の破線を表示します(MSHV と同様)。送信周期や受信から除外された周期は対象外</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>交信済みの局(バンドとモード)を呼ぶときに警告</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>デコードをダブルクリックした後、そのコールがこのバンドとモードですでにログにあればステータスバーに表示します。警告のみ: 呼び出しは通常どおり続きます</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>ログの日次コピー(直近14日)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>毎日、その後は1時間ごとに、ADIF ログと wsjtx.log を log-copies フォルダにコピーします(1日1フォルダ、直近14日分を保持)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>ログのコピーフォルダを開く</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>クラッシュレポートのフォルダを開く</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>NBMODES の設定をファイルにエクスポート…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>すべての設定をパスワードとサービスキーを除いて .ini ファイルに書き出します</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>ファイルから NBMODES の設定をインポート…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>「NBMODES の設定をエクスポート」で作ったファイルを読み込みます: 値は次回起動時に適用されます</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC がスケールの半分を超え続けたら警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>送信中に無線機の ALC が 3 秒間 50% を超え続けると、送信ごとに1回ステータスバーで警告します: Vol TX を下げてください(デジタルモードでは ALC を使うべきではありません)。CAT からの出力と SWR が必要です</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>出力が半分以下に下がったら警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>送信中、無線機から読んだ出力がこのバンドの前回の送信の半分以下で 3 秒間続くと、ステータスバーで1回警告します: アンテナ、アンプ、ケーブルを確認してください</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 の後に 73 を送る</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>オン(通常): 自局の R+レポートと DX の RR73 の後、73 を1回送ります。オフ(MSHV と同様): RR73 で QSO をログし、73 なしで送信を止めます。FT8、FT4、FT2、Q65。スペシャル運用や Multi Answer では無効</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>前回 NBMODES はクラッシュで終了しました: レポートを保存しました(ファイル › ログ › クラッシュレポートのフォルダを開く)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>デコードなし</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>NBMODES の設定をエクスポート</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>設定 (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>%1 を書き込めませんでした</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>設定をエクスポートしました: %1 個の値(パスワードとキーは除外)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>NBMODES の設定をインポート</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>%1 に設定が見つかりません</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 個の値が NBMODES の次回起動時に適用されます(パスワード、ウィンドウ位置、他のコンフィグレーション、フォルダ、無線機のポート、サウンドカード、コールとロケーターは変更されません)。続行しますか?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>設定を適用するには NBMODES を閉じて再起動してください。</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC %1%: Vol TX を下げてください</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>出力 %1 W、前回の送信(%2 W)の半分以下: アンテナとケーブルを確認してください</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 はすでに %2 %3 でログにあります</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>フリースプリット: 無線機は PTT にのみ使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>プログラムは無線機に送信周波数を送りません: 設定 › 無線機 › リグ を「None」にし、PTT は無線機の COM ポートの DTR か RTS(または VOX)、スプリット は「None」にして、無線機を手動で合わせてください。表示・ログされる周波数はペアの周波数です。例 QO-100: RX 10489.540、TX 2400.040 MHz(1968 MHz のアップコンバーターで無線機は 432.040 MHz)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>フリースプリット: 無線機は PTT のみ。設定 › 無線機: リグ「None」、PTT は無線機の COM ポートの DTR か RTS(または VOX)、スプリット「None」。プログラムは送信周波数を送りません: ダイヤル上でアップリンク %1 MHz で送信するよう無線機を手動で合わせてください(無線機のダイヤル = アップリンク − アップコンバーターの局発、例 2400.040 − 1968 = 432.040 MHz)。表示される周波数はダウンリンクです: 「OK して受信周波数へ」で %2 MHz に合わせます。QSO はアップリンク(FREQ/BAND)で、ダウンリンクを FREQ_RX/BAND_RX としてログされます。送信が拒否されるのはアップリンクがトランスポンダの範囲外の場合だけです。</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -18886,6 +22685,326 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>IC-7300 (HF) のガイド付きテスト…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>USB 経由の CAT</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>USB ケーブルで IC-7300 を接続します。設定 › 無線機: リグ「Icom IC-7300」(Hamlib 3073)、無線機の COM ポート、115200 ボー。無線機側: Menu › Set › Connectors › CI-V USB Baud Rate 115200、CI-V USB Echo Back OFF。「Test CAT」を押してください。</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>「Test CAT」ボタンが緑になり、メインウィンドウに無線機の周波数が表示されます。</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>周波数の読み取り(20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>無線機のメインダイヤルを 14.074 MHz に回してください。</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>メインウィンドウの周波数が約1秒以内にダイヤルに追従します。</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>周波数の書き込み(40 m と 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>メインウィンドウのバンドリストで 40 m を選び、次に 20 m を選んでください。</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>無線機が 7.074.00、次に 14.074.00 に移動し、エラーメッセージは出ません。</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>モード USB-D(DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>設定 › 無線機 › モード: 「Data/Pkt」。モードが送られるようにバンドを一度変えてください。</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>無線機の表示が単なる USB ではなく USB-D(DATA の D 付き USB)になります。</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>CAT による PTT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>ダミーロードか調整済みのアンテナを接続し、無線機の RF 出力を低く(10 %)してください。設定 › 無線機 › PTT 方式: CAT。「Test PTT」を自分で押し、止めるにはもう一度押してください。</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>無線機が送信になり(赤い TX ランプ)、もう一度ボタンを押すと受信に戻ります。</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>PTT テスト</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>RF 出力の読み取りと設定</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>Vol TX の隣の「出力」スライダーを見てください(無線機が RF 出力を提供する場合だけ表示されます)。10 % に動かしてください。</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>スライダーは無線機の RF POWER の値から始まり、動かすと無線機は 10 % を表示します(送信は不要)。</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>受信音声レベル</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>設定 › 音声 › 入力: 無線機の「USB Audio CODEC」。バンドが開いているときに 14.074 MHz を受信してください。</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>左下のレベルメーターが 30 から 60 dB(緑)に収まり、ウォーターフォールに FT8 の信号が表示されます。</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>ダミーロードに低出力でチューン</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>ダミーロード接続、RF 出力 10 %。「チューン」を自分で押し、止めるにはもう一度押してください。</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>無線機は約 10 W のキャリアを選んだ時間だけ送信して止まります。SWR は 1 に近い値。</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>チューン</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC ゼロ</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>チューン中に無線機で ALC メーターを表示します(METER キー)。ALC のバーが消えるまで Vol TX(または無線機の USB MOD Level)を下げてください。</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>出力が安定したまま ALC がゼロ: 送信信号はきれいです。</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>14.074 での FT8 デコード</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>モード FT8、バンド 20 m(14.074 MHz)、F Tol は最大。2周期待ってください。</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>30 秒以内にバンドアクティビティに行が表示されます。</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>デコードの DT</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>デコードされた行の DT 列を見てください。</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>ほとんどの局が -0.5 から +0.5 秒の間にあります。そうでなければ PC の時計を同期してください。</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>自動シーケンスでの FT8 QSO 完了</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>自動シーケンス オン。CQ をダブルクリックして「送信許可」を自分で押し、通常どおり応答してください。</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>シーケンスが自動で RR73/73 まで進み、QSOをログ ウィンドウが開きます。</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>送信許可</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>送信ウォッチドッグ</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>設定 › 一般 › 送信ウォッチドッグ: テスト用に短い時間(例 2 分)。「送信許可」を自分で押して CQ を出し、何も触らずに待ってください。</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>時間が過ぎると送信が自動で止まり、ウォッチドッグのメッセージが表示されます。</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>送信許可を右クリック(コールを保持)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>DX コール欄にコールサインがある状態で、「送信許可」を右クリックしてください。</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>コールサインが保持されます: ウォッチドッグの時間だけ呼び、その後プログラムは呼ばずに再び待ちます。</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>スプリット / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>設定 › 無線機 › スプリット: 「Rig」、次に「Fake It」。それぞれ、送信周波数を 2000 Hz より上にして「チューン」で自分で送信してください。</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>「Rig」: 無線機は送信に VFO B を使います。「Fake It」: 送信中に無線機の周波数が動きます。どちらの場合も音声トーンは 1500 から 2000 Hz の間に収まります。</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>バンド変更後の周波数</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>バンドリストで 40 m、次に 20 m、そして再び 40 m に移動してください。</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>無線機は毎回 USB-D で 7.074.00 に戻ります。バンドもモードも誤りなし。</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>合格</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>不合格</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>スキップ</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>未実施</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>NBMODES-IC8TEM による IC-7300(HF)のガイド付きテスト</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>バージョン: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>日付: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>合格 %1、不合格 %2、スキップ %3、未実施 %4(全 %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>テストが自動で送信することはありません: すべての送信は運用者が開始しました。</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>期待値: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>メモ: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>IC-7300(HF)のガイド付きテスト</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>テストは無線機を制御せず、送信もしません: すべての送信は、各ステップで示されたボタンであなたが開始します。ダミーロードか調整済みのアンテナと低出力を使ってください。</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>やること</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>期待される結果</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>メモ(任意)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>確認した内容: COM ポート、読み取った値、メッセージ…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>合格</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>不合格</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>スキップ</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>レポートを保存</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>%1 にレポートを保存できませんでした</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>レポートを保存しました: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>ステップ %1 / %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>このステップには送信が必要です。メインウィンドウの「%1」で自分で開始し、自分で止めてください: テストは送信しません。</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>合格しなかったステップに依存しています: %1。それでも実施するか、スキップできます。</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>合格 %1 · 不合格 %2 · スキップ %3 · 残り %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>テスト完了</translation>
     </message>
 </context>
 <context>
@@ -19396,6 +23515,106 @@ At the end time (or when you close the program) you are asked whether you want t
         <location filename="../widgets/NbmPingDisplay.cpp" line="229"/>
         <source>no previous period yet</source>
         <translation>前の周期はまだありません</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>%1 に書き込めません: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>設定 &gt; 無線機 で無線機のシリアルポートを選んでください</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>%1 を開けません: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>シリアルポートが閉じています</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: 「%1」を読み取れません(例: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer(Airspy、ネットワーク)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: 「%1」を読み取れません(例: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: 「ファイルまたは DLL」に受信機のアドレスを書いてください(例: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>KiwiSDR 音声</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: ユーザーが多すぎて全チャンネルが使用中です。30 秒後に再試行</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: パスワードが拒否されたか、パスワードなしの空きチャンネルがありません(「ファイルまたは DLL」に pwd=)。30 秒後に再試行</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: 受信機が停止中または更新中です。30 秒後に再試行</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: 受信機は別のアドレス(%1)に送信しています: 「ファイルまたは DLL」に書いてください</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: 受信機の時間制限に達しました(%1)。30 秒後に再試行</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: 遅延 %1 秒は FT8 には大きすぎます(2 秒超)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: 受信機が GPS 時刻を送っていないため DT は補正されません(「ファイルまたは DLL」に ritardo= を書いてください)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ネットワーク遅延 %1 秒は FT8 には大きすぎます(2 秒超)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz は受信機の範囲外です(0-30 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>CPU で描画: このグラフィックカードでは GPU のウォーターフォールがメモリを使い続けていました</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>LoTW で未確認の DXCC</translation>
     </message>
 </context>
 <context>
@@ -20218,6 +24437,11 @@ Error(%2): %3</source>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>NBMODES-IC8TEM 起動時の情報。Escで閉じます。</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>今後表示しない</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -20868,7 +25092,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <source>Controls</source>
-        <translation type="vanished">操作パネル</translation>
+        <translation>操作パネル</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="525"/>
@@ -21087,7 +25311,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/widegraph.ui" line="162"/>
         <source>N Avg </source>
-        <translation></translation>
+        <translation>N 平均 </translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="569"/>
@@ -21156,6 +25380,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>パレット読み込み</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>スケール</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>スペクトラムを中央値でスケーリングします。</translation>
     </message>
 </context>
 <context>
@@ -22073,12 +26305,12 @@ a few, particularly some Kenwood rigs, require it).</source>
     <message>
         <location filename="../Configuration.ui" line="1327"/>
         <source>DTR:</source>
-        <translation></translation>
+        <translation>DTR:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1341"/>
         <source>RTS:</source>
-        <translation></translation>
+        <translation>RTS:</translation>
     </message>
     <message>
         <source>How this program activates the PTT on your radio?</source>
@@ -22107,7 +26339,7 @@ a few, particularly some Kenwood rigs, require it).</source>
     <message>
         <location filename="../Configuration.ui" line="1576"/>
         <source>&amp;DTR</source>
-        <translation></translation>
+        <translation>DTR(&amp;D)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1589"/>
@@ -22121,7 +26353,7 @@ other hardware interface for PTT.</source>
     <message>
         <location filename="../Configuration.ui" line="1594"/>
         <source>C&amp;AT</source>
-        <translation></translation>
+        <translation>CAT(&amp;A)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1604"/>
@@ -22131,7 +26363,7 @@ other hardware interface for PTT.</source>
     <message>
         <location filename="../Configuration.ui" line="1607"/>
         <source>R&amp;TS</source>
-        <translation></translation>
+        <translation>RTS(&amp;T)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1638"/>
@@ -22181,7 +26413,7 @@ or bandwidth is selected).</source>
     <message>
         <location filename="../Configuration.ui" line="948"/>
         <source>Data/P&amp;kt</source>
-        <translation></translation>
+        <translation>Data/Pkt(&amp;K)</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
@@ -22225,7 +26457,7 @@ this setting allows you to select which audio input will be used
     <message>
         <location filename="../Configuration.ui" line="1787"/>
         <source> s</source>
-        <translation></translation>
+        <translation> s</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1392"/>
@@ -22394,7 +26626,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1668"/>
         <source>32-bit</source>
-        <translation></translation>
+        <translation>32ビット</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1675"/>
@@ -22423,7 +26655,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1739"/>
         <source>64-bit</source>
-        <translation></translation>
+        <translation>64ビット</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1830"/>
@@ -22496,7 +26728,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="2098"/>
         <source>Rx </source>
-        <translation></translation>
+        <translation>Rx </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2130"/>
@@ -22898,7 +27130,7 @@ for assessing propagation and system performance.</source>
     <message>
         <location filename="../Configuration.ui" line="3009"/>
         <source> ppm</source>
-        <translation></translation>
+        <translation> ppm</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3035"/>
@@ -22908,7 +27140,7 @@ for assessing propagation and system performance.</source>
     <message>
         <location filename="../Configuration.ui" line="3048"/>
         <source> Hz</source>
-        <translation></translation>
+        <translation> Hz</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3085"/>
@@ -23153,7 +27385,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4394"/>
         <location filename="../Configuration.ui" line="4397"/>
         <source>Hound</source>
-        <translation></translation>
+        <translation>Hound</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4644"/>
@@ -23174,7 +27406,7 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="4363"/>
         <location filename="../Configuration.ui" line="4366"/>
         <source>Fox</source>
-        <translation></translation>
+        <translation>Fox</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4748"/>
@@ -23206,7 +27438,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4822"/>
         <source>NJ</source>
-        <translation></translation>
+        <translation>NJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4672"/>
@@ -23238,7 +27470,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4728"/>
         <source>6A SNJ</source>
-        <translation></translation>
+        <translation>6A SNJ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4842"/>
@@ -23328,7 +27560,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3614"/>
         <source>http://lotw.arrl.org/lotw-user-activity.csv</source>
-        <translation></translation>
+        <translation>http://lotw.arrl.org/lotw-user-activity.csv</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3711"/>
@@ -23402,12 +27634,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3859"/>
         <source>API URL: </source>
-        <translation></translation>
+        <translation>API URL: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3872"/>
         <source>API Key: </source>
-        <translation></translation>
+        <translation>API キー: </translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Test the Cloudlog API key.&lt;/p&gt;&lt;p&gt;The button will turn green if the API key is writable. It will turn orange if the API key is read-only. If the API key is invalid it will turn red.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -23440,7 +27672,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4663"/>
         <source>NCCC Sprint</source>
-        <translation></translation>
+        <translation>NCCC Sprint</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4766"/>
@@ -23482,7 +27714,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4591"/>
         <source>OTP URL:</source>
-        <translation></translation>
+        <translation>OTP URL:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4626"/>
@@ -23492,12 +27724,12 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4629"/>
         <source>https://www.9dx.cc</source>
-        <translation></translation>
+        <translation>https://www.9dx.cc</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4650"/>
         <source>NA VHF</source>
-        <translation></translation>
+        <translation>NA VHF</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4430"/>
@@ -23507,7 +27739,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4436"/>
         <source>OTP</source>
-        <translation></translation>
+        <translation>OTP</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4465"/>
@@ -23522,7 +27754,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4487"/>
         <source>M2ZUU5CW6EVOY2HU</source>
-        <translation></translation>
+        <translation>M2ZUU5CW6EVOY2HU</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4513"/>
@@ -23559,7 +27791,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4880"/>
         <source>Q65 Pileup</source>
-        <translation></translation>
+        <translation>Q65 Pileup</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4026"/>
@@ -24446,6 +28678,37 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Worked-before matching follows &apos;Highlight by Mode&apos; and &apos;Include extra WAE entities&apos; on Colors.</source>
         <translation>交信済みの照合は [色] タブの「モードハイライト」と「WAEの特別エンティティを含む」に従います。</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>起動時に無線機の電源を入れる</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES 起動後の最初の CAT 接続時に、CAT で無線機の電源を入れます。Hamlib(対応する無線機)、Kenwood/Yaesu ネイティブ CAT、TCI。多くの無線機は電源オフで USB ポートを失います: その場合はシリアルポートかネットワーク接続でしか電源を入れられません。既定はオフ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>終了時に無線機の電源を切る</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES を閉じて終了を確認したとき、CAT で無線機の電源を切ります。送信中や送信許可中、CAT エラーやクラッシュの後、CAT の再起動時、コンフィグレーションの切り替えや更新時、NBMODES が無線機を共有している間(Rigctl または TCI サーバー)は実行しません。シリアルまたは USB ポートの Hamlib とネイティブ CAT。TCI やネットワーク無線機は対象外。既定はオフ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>UDP で WSJT-X として名乗る</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;UDP メッセージを NBMODES-IC8TEM ではなくクライアント名 WSJT-X で送ります。WSJT-X からのメッセージしか受け付けないログソフト用です(ログソフトがこのプログラムから何も受信しない場合に試してください)。WSJT-X が同じサーバーに送信している間は使わないでください: 2つのプログラムが1つに見えてしまいます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>フリーテキストのフレーズ(従来どおり、Tx 行のメニュー)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -24624,6 +28887,68 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <translation>WSJT-X、MAP65、QMAP、または関連ユーティリティプログラムの一部を GNU General Public License の条件の下でフェアユースする場合は、派生物に次の著作権表示を目立つように表示しなければなりません:
 
 &quot;The algorithms, source code, look-and-feel of WSJT-X, MAP65, QMAP, and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, ISCAT, JT4, JT6M, JT9, JT65, JTMS, JTTY, MSK144, QRA64, Q65, and WSPR are Copyright (C) 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; Uwe Risse, DG2YCB; Brian Moran, N9ADG; Roger Rehr, W3SZ; John Nelson, G4KLA; Charlie Suckling, DL3WDG; Terrell Deppe, KJ5HST; David Christle, KD0BTO; and other members of the WSJT™ Development Team.&quot;</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>前の %1 がまだ終了処理中です: 終わるのを待っています...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>待たない</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 はすでに実行中ですが、そのコピーが応答しません(終了中に止まった可能性があります)。</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>「止まったコピーを閉じて通常起動」は、タスクマネージャーと同じようにそれを閉じ、いつもの設定で起動します。</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>止まったコピーを閉じて通常起動</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>別の無線機用の2つ目のインスタンス...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows は止まったコピー(%1)を閉じられません: 無線機のポートのドライバ内で保持されています。
+
+無線機の USB ケーブルを数秒抜く(または無線機の電源を切る)、再び接続して %2 をもう一度起動してください。まだ止まっている場合は Windows を再起動してください。</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 はすでに開いています。
+
+同時に別の無線機を使うには、このインスタンスに名前を付けてください(例 IC9700)。設定のコピーで、無線機なしで起動します: 設定 › 無線機 でその無線機を選んでください。次回からは  -r &lt;name&gt; で直接起動できます。</translation>
+    </message>
+    <message>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>設定ファイルが壊れていました（保存中に PC の電源が切れた可能性があります）。</translation>
+    </message>
+    <message>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES は設定の最後の正常なコピーを自動で戻しました。無線機とオーディオの設定を確認してください。そのコピー以降の変更は失われている可能性があります。
+
+壊れたファイルは次の名前で保管されています：
+%1</translation>
     </message>
 </context>
 <context>
@@ -25042,6 +29367,100 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>Remove access</source>
         <translation>アクセスを削除</translation>
     </message>
+    <message>
+        <source>new</source>
+        <translation>新規</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>never worked</source>
+        <translation>未交信</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>new on %1</source>
+        <translation>%1 で新規</translation>
+    </message>
+    <message>
+        <source>DXCC</source>
+        <translation>DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>not found in cty.dat</source>
+        <translation>cty.dat に見つかりません</translation>
+    </message>
+    <message>
+        <source>Continent</source>
+        <translation>大陸</translation>
+    </message>
+    <message>
+        <source>CQ zone</source>
+        <translation>CQ ゾーン</translation>
+    </message>
+    <message>
+        <source>ITU zone</source>
+        <translation>ITU ゾーン</translation>
+    </message>
+    <message>
+        <source>Locator</source>
+        <translation>ロケーター</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Distance, azimuth</source>
+        <translation>距離、方位角</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>(from the DXCC centre)</source>
+        <translation>(DXCC の中心から)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>QSOs in the log</source>
+        <translation>ログ内の QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Last QSO</source>
+        <translation>最後の QSO</translation>
+    </message>
+    <message>
+        <source>Bands</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <source>Modes</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>名前(ログ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>QRZ.com に見つかりません</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>住所</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -25092,6 +29511,18 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <location filename="../widgets/NbmCluster.cpp" line="73"/>
         <source>no answer in %1 s</source>
         <translation>%1 秒以内に応答なし</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(非表示)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(未送信: 接続されていません)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(未送信: ログインしていません)</translation>
     </message>
 </context>
 <context>
@@ -25211,32 +29642,36 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
         <translation>列はデコーダが働く順番に並びます(1°、2°…):マルチスレッド = BP+OSD(JTDX)、BP と OSD が失敗したら superldpc(Decodium)、次に SD(MSHV)、次に FT8S(JTDX、QSO 中のみ)。QSO 中は SD と FT8S が DX の信号を最初に素早く確認もします。使っていないデコーダの列は右側に「—」で表示されます。</translation>
     </message>
+    <message>
+        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
+        <translation>高感度エンジンの行(「?」)は superldpc に数えられます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::DxccAlert</name>
     <message>
         <source>unknown DXCC</source>
-        <translation type="vanished">不明なDXCC</translation>
+        <translation>不明なDXCC</translation>
     </message>
     <message>
         <source>%1: never worked (ATNO)</source>
-        <translation type="vanished">%1: 未交信 (ATNO)</translation>
+        <translation>%1: 未交信 (ATNO)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
-        <translation type="vanished">%1: %2で新規 (%3で交信済み、LoTWで確認済み)</translation>
+        <translation>%1: %2で新規 (%3で交信済み、LoTWで確認済み)</translation>
     </message>
     <message>
         <source>%1: new on %2 (worked on %3, not confirmed)</source>
-        <translation type="vanished">%1: %2で新規 (%3で交信済み、未確認)</translation>
+        <translation>%1: %2で新規 (%3で交信済み、未確認)</translation>
     </message>
     <message>
         <source>%1: confirmed on LoTW on %2</source>
-        <translation type="vanished">%1: %2でLoTW確認済み</translation>
+        <translation>%1: %2でLoTW確認済み</translation>
     </message>
     <message>
         <source>%1: worked on %2, not confirmed</source>
-        <translation type="vanished">%1: %2で交信済み、未確認</translation>
+        <translation>%1: %2で交信済み、未確認</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDxccAlert.cpp" line="148"/>
@@ -25247,6 +29682,21 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: 新しいDXCC</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: %2 で新規(%3 で交信済み、Club Log で確認済み)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: %2 で確認済み(Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC 交信済み %1、確認済み %2(Club Log)</translation>
     </message>
 </context>
 <context>
@@ -25547,6 +29997,18 @@ WSJT-X がクラッシュした、または再起動できない場合は「ロ�
     <message>
         <source>new on the band</source>
         <translation>このバンドで新規</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>同点の場合: 現在最も開いているパスを優先(UTC 時刻、バンド、距離、両端の昼夜)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>LoTW で未確認の DXCC のみ(確認はログまたは LoTW レポートから読み取り)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>強くなっている局に小さなボーナス、弱くなっている局にペナルティ(SNR の傾向)</translation>
     </message>
 </context>
 <context>
@@ -26178,6 +30640,26 @@ PTT は CAT 経由です。</translation>
         <source>To: %1 ✕</source>
         <translation>宛先: %1 ✕</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>この局の最後のメッセージにスケジュール要求があります: ワンクリックで DX コール、周波数、モード、送信周期を設定し、NBMODES でスケジュールを開始します(チャットには何も送りません)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>自局 1st</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>自局 2nd</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>スケジュール: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>送信準備完了: 送信(または Enter)を押して送るか、クリアしてください</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -26299,6 +30781,41 @@ PTT は CAT 経由です。</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>認証情報がありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>%1 件の QSO が受け付けられました(Club Log は1分以内に処理します)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO が拒否され、uploads-rifiutati.adi に退避しました: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>応答なし(%1)、キューが自動で再試行します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>認証情報が拒否されました(HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>サービスが停止を要求しました(HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 件の QSO が連続で拒否されました。コールサインと設定を確認してください(最後の応答: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log が %1 の QSO を拒否しました: コールサインがアカウントにあるか、または認証情報を確認してください(HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -26676,6 +31193,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>UTC日付 YYYYMMDD、必要なら続けて hhmmss。区切り文字は無視されます。
 有効な日付でない場合は赤色で表示され、何もフィルターされません</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>1局分の抽出(OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>OQRS 用の抽出</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>局のコールサイン(/P、/M、/QRP を含む。他のプリフィックスやサフィックス付きならそのコールサインのみ):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>ログに %1 との QSO はありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>%1 との QSO(OQRS 用)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%2 との QSO %1 件。行をその局(または QSL マネージャー)の OQRS フォームにコピーするか、ADIF または CSV で保存してアップロードしてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>ADIF を保存…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>CSV を保存…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>ADIF を保存</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>CSV を保存</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>これはログファイルそのものです: 別のファイル名を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>ログは別のプログラムが使用中です: 何も変更されていません。もう一度試してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>ログの安全コピーを書き込めませんでした(ディスクがいっぱい?): ログは変更されていません。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -26728,6 +31320,56 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>PDF マニュアルを開けませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>マニュアル</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce</source>
+        <translation>Wait and Pounce</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>マニュアル内を検索 (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>1 つ以上の単語を、順序を問わず入力してください。結果はこの行の下に開きます。Enter で先頭を開き、矢印キーで選択し、Esc で閉じます。メニュー項目 (☰ › …) も検索されます。</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる前の位置</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>このページで検索した語が現れる次の位置</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>メニュー</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>「%1」は見つかりませんでした。単語を減らすか、別の単語でお試しください。</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>結果なし · %1 ms</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>検索インデックスを準備しています…</translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>場所: ☰ › %1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>「%1」の結果 %n 件 · Enter で開く、矢印キーで選択、Esc で閉じる · %2 ms</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -26850,6 +31492,22 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="94"/>
         <source>CQ in a free slot (like MSHV): with fewer QSOs than slots, one free slot calls CQ</source>
         <translation>空きスロットで CQ(MSHV と同様): QSO 数がスロット数より少ないとき、空きスロットで CQ を出します</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>同点の場合: 現在最も開いているパスを優先(UTC 時刻、バンド、距離、両端の昼夜)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>LoTW で未確認の DXCC を優先(確認はログまたは LoTW レポートから読み取り)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>キュー内で、強くなっている局に小さなボーナス、弱くなっている局にペナルティ(SNR の傾向)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>各局の直近4回: +3 dB 以上は上昇、-3 dB 以下は減衰。同じグループ内のみ: 「今すぐ応答」と途中の QSO が引き続き優先されます。「到着順」では無効。</translation>
     </message>
 </context>
 <context>
@@ -27193,6 +31851,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>サーバーが見つかりません</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>ネットワークエラー</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -27521,6 +32183,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1042"/>
         <source>Could not save: %1</source>
         <translation>保存できませんでした: %1</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>スケジュール</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>スケジュール %1'</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>スケジュール: 送信周期(1st/2nd)はスケジュール全体を通じて今選んだものに固定され、右の分数が経つとスケジュールは自動で終了し送信は無効になります。スケジュール中はランダム QSO の打ち切りは適用されません</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>スケジュールの長さ: 終了時に送信が無効になります</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>Dec の番号はスペクトラム上の赤線に対応します。ms 列はピングの長さ、S = 短いピング、L = 長いピング(1 秒以上)、— = デコードされなかったピング</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>MSK144 も</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>このモードの受信中、同じ音声で WSJT-X の MSK144 デコーダも動かします(バンドアクティビティに MSK144 の行)。オフ: CPU 軽減、このモードだけをデコード。モードごとに保存。JT6M では動作しません</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>第2デコーダ(N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>第2の FSK441 デコーダ(N)、オプション、既定はオフ。同じ音声で MSHV の後に動作し、周期中で最も静かな1秒の雑音を基準に、4つのトーンだけでピングを探します。広帯域のクリックは捨てられます。CPU: 最近の PC で 30 秒周期あたり約 20 ms、古い PC ではその数倍。これだけが見つけた行には (N) の印が付きます: 表示とログはされますが、自動シーケンスを進めず、DX を受信したとはみなされません。</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>クリックなし</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: 約 25 ms より短く、帯域全体で同じエネルギーを持ち、FSK441 の4トーンを含まないピング(広帯域のクリック、例えばサーモスタット)は、MSHV と「N」でデコード前に捨てられます。マウスでクリックすると常にデコードします。それぞれ詳細ログに IMPULSO SCARTATO として記録されます</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>青</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>グレー</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>クラシック</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>メテオスキャッタ表示の色(描画のみ、デコードは変わりません)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>表示上の受信音声周波数(F Tol ウィンドウの中心)の緑線</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>このモードでデコードするピングの最小強度(MSHV の「S Limit」、ISCAT は「Sync」)。弱いピングには下げ(デコードも誤った行も増える)、雑音で行が多すぎる場合は上げてください。JTMS、ISCAT、JT6M で別々に保存</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -27998,6 +32751,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>無線機のRF出力</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>出力：無線機で</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>この無線機は CAT 経由で RF 出力を受け付けません。無線機で設定してください。設定 › 無線機 で「リグのPWRとSWRを表示」にチェックを入れると、無線機が送ってくる場合、NBMODES は送信中に出力を表示します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -28020,6 +32781,146 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>SDR ソース &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>I/Q ファイルが見つかりません: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>I/Q ファイルが WAV ファイルではありません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>I/Q ファイルは 16ビットステレオの WAV(左 I、右 Q)である必要があります</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>I/Q ファイルが空です</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>I/Q サウンドカード "%1" が見つかりません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>サウンドカード "%1" は %2 Hz の 16ビットステレオを受け付けません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>I/Q サウンドカードが開始しませんでした</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>無効な TCI アドレス(例 localhost:40001 または localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
+        <translation>この ExtIO DLL は 32ビットで NBMODES は 64ビットです: 読み込めません(IC-7610 では "IC-7610 direct" を選択。他の機種向けには 32ビットブリッジを予定)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>この ExtIO DLL は 64ビットでこの NBMODES は 32ビットです: 読み込めません(64ビット版 NBMODES を使ってください)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>この ExtIO DLL は別のプロセッサ用です(PE machine 0x%1): 読み込めません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ExtIO DLL が読み込まれていません: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>この DLL は完全な ExtIO ではありません(InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: デバイスが見つかりません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ExtIO I/Q フォーマット %1 はサポートされていません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: オープンに失敗しました</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: ストリームが開始されません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>FTDI D3XX ドライバが見つかりません(FTD3XX.dll / libftd3xx): Icom USB I/Q パッケージをインストールしてください</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>D3XX デバイスがありません: IC-7610 は USB 3 ケーブルで [USB 2] ポートに接続されていますか?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>[USB 2] ポートを開けませんでした</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>無線機が I/Q のオン(1A 0B 01)を受け付けませんでした</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API が見つかりません: https://www.sdrplay.com/api/ からインストールしてください(NBMODES には含まれていません)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: SDRplay サービスが実行されていません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API バージョン %1 は古すぎます(3.x が必要)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>RSP が接続されていません</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP は別のプログラムが使用中です</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams に失敗しました</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: ストリームが開始されません</translation>
     </message>
 </context>
 <context>
@@ -28672,6 +33573,24 @@ OK を押すと無線機が再接続されます: 送信前に PTT を確認し�
         <source>Macros, log uploads, passwords</source>
         <translation type="vanished">マクロ、ログのアップロード、パスワード</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>スペクトラムとデコードは %1 Hz から始まります: スペクトラム ウィンドウの「開始」で変更してください</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>NBMODES では別名の同じ無線機: 機種を確認してからチェックしてください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>もう一方のテーマの色 %1 個</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>メッセージフィルタ</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -28758,6 +33677,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Choose modes and bands</source>
         <translation>モードとバンドを選択</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>モード: リストから選択してください(モード行は非表示です。表示 › モードとバンドの行を表示 で再表示)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>バンド: リストから選択してください(バンド行は非表示です。表示 › モードとバンドの行を表示 で再表示)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>ステータス</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>小さいウィンドウでは、デコードの場所を空けるためにステータス、キューとリスト、受信オプションのカードが折りたたまれます: このボタンで再表示します。</translation>
     </message>
 </context>
 <context>
@@ -28941,6 +33876,183 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>not understood: %1</source>
         <translation>解釈できません: %1</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>I/Q ストリーム: 未接続、自動で再接続中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>I/Q ストリーム: 接続済みだがサンプルなし、ストリームを再起動中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>I/Q ストリーム: サーバーが選択したものではない受信機 %1 を送っています</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>I/Q ストリーム: すべてのサンプルがゼロです(SDR 受信機はオンですか?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>I/Q ストリームは数回試行後に停止しました: 再試行するには、このウィンドウか SDR 受信ソースを閉じて開き直してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>チャンネル %1(%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>他 %1 件</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>SDR の帯域(%1-%2 MHz)外のためデコードされません: %3。</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>SDR の中心を動かすかサンプルレートを上げる、またはリストから削除してください。</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>TCI では中心は無線機の DDS で、NBMODES は動かせません: 無線機で DDS を動かすか TCI I/Q のサンプルレートを上げる、またはリストから削除してください。</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>TCI I/Q は 48000、96000、192000、384000 S/s のみ対応: %1 S/s を要求します。</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>TCI では中心は無線機の DDS です(NBMODES は動かせません): %1 S/s では、ダイヤル周波数が DDS の %2 kHz 下から %3 kHz 上までのチャンネルだけが受信されます。</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>TCI では中心は無線機の DDS で、NBMODES は動かせません: 無線機で DDS を動かすか、リストから削除してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>カンマ区切りのダイヤル周波数(MHz)。すべて SDR の帯域内である必要があります。周波数の後にモードを付けられます。例 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144。モードがなければ右で選んだモードを使います</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>ダブルクリック: 無線機をそこに合わせ、コールを DX コールに入れる · 右クリック: DX クラスタにスポット · 赤: 自分宛てのコール、オレンジ: Wanted、紫: 新 DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>アラート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>両方のリストを空にします</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>これらのチャンネルからも、新 DXCC(デスクトップと Telegram の通知、設定 › 通知 のルールに従い、国とバンドごとに最大10分に1回、バンドアクティビティと共通)と Wanted 局(ステータスバー: 局とバンドごとに10分に1回)を通知</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>他のプログラムへ送信:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>これらのデコードを 設定 › レポート の UDP サーバーに送ります(WSJT-X 形式、GridTracker やログソフト用)。チャンネル周波数付きの別クライアント「… - WIDE」として送るため、無線機の周波数が変わったようには見えません。クライアントは最初の広帯域デコードで現れます。追加の UDP 送信先にはこれらの行は送られません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ALL_WIDE ファイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>これらのデコードを ALL.TXT の隣の ALL_WIDE_yyyymmdd.TXT(1日1ファイル)に書き込みます。チャンネルが多いと1日最大 100 MB: 30日より古いファイルは削除されます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>DX クラスタ サーバー、ポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX クラスタ サーバー: ここと無線機でデコードした局の「DX de」スポットを、N1MM+、DXLog、Log4OM… に提供します(ログソフトを 127.0.0.1 とこのポートに接続)。同じバンドの同じ局は最大5分に1回スポットされます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>ネットワークからも</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>ローカルネットワークの他のコンピュータも接続できます(Windows がファイアウォールでの許可を求めることがあります)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>理由</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>受信バンド</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>DX アラート</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>QSO する価値のある DX だけを、局ごとに1行で、受信しているすべてのバンドとモードとともに、重要なものから表示します: 新 DXCC、新バンド、新モード、DXペディション、Wanted。その局が15分間聞こえないか QSO がログされると行は消えます · ダブルクリック: 無線機をそこに、そのモード(FT8/FT4)で合わせる · 右クリック: スポットする(常に確認ウィンドウあり)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>新 DXCC</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>新バンド</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>新モード</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXペディション</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>モード</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -28953,6 +34065,4612 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;色をダブルクリックすると編集できます。&lt;/p&gt;&lt;p&gt;右クリックで色を挿入または削除します。&lt;/p&gt;&lt;p&gt;上の方の色は弱い信号を、&lt;/p&gt;&lt;p&gt;下の方の色は強い信号を&lt;/p&gt;&lt;p&gt;表します。最大 256 色まで使用できます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>ネイティブ CAT: CAT ポートの RTS による PTT はハンドシェイク Hardware では動作しません。None を選んでください</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>ネイティブ CAT: 無線機が接続されていません</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>ネイティブ CAT: 無線機でのスプリットはサポートされていません。スプリットで "Fake It" を選んでください</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>MS マクロ(MSHV と同じ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>地域別マクロ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>地域 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>JTMS、FSK441、ISCAT、JT6M 用のマクロオプション:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>レポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ とシリアル番号</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>自局コール = %M   相手コール = %T   レポート(RST または RSQ)= %R
+4文字ロケーター = %G4   6文字ロケーター = %G6
+ランダム QRG = %QRG   シリアル番号 = %N
+自局サフィックス = %O   相手サフィックス = %H
+区切り数字 + 自局サフィックス = %SO   区切り数字 + 相手サフィックス = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>既定のマクロを設定</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS、FSK441、ISCAT、JT6M 用のマクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>MSKMS 用のマクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>マクロで使う値</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>「RSQ とシリアル番号」での %R: 了解度 1-5、強さと品質 1-9(MSHV と同様、既定 599)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>送信 RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N、3桁(001)で送信。「RSQ とシリアル番号」で QSO をログするたびに1ずつ増えます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>シリアル番号:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>ダイヤル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: 受信している kHz の3桁(例 144.370 なら 370)。空: 現在の周波数の kHz の桁。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES の Tx 行は6本です: Tx7(MSHV と同様の QRG 付き CQ)はここに保持されます。QRG 付きで CQ を出すにはそのマクロを Tx6 に入れてください。NBMODES の自動シーケンスはこれらのマクロのメッセージ(レポート、RSQ、ロケーター)に従います。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>有効なコンピュータ名または IP アドレスではありません。</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>この IPv4 アドレスは無効です: 0 から 255 の4つの数字が必要です。例 192.168.1.10。</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>この IPv6 アドレスは無効です。</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>IPv6 アドレスは角括弧で囲んで書いてください: [アドレス]:ポート。</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>アドレスは角括弧なしで書いてください。</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>ポートは 1 から 65535 の数字でなければなりません。</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>ここにはアドレスだけを書いてください。ポートには専用の欄があります。</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>サーバー名またはアドレスがありません。</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>ここには IP アドレスが必要です: 名前は使えません(この PC: 127.0.0.1)。</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>これはマルチキャストグループです: ここには1台のコンピュータのアドレスが必要です。</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>このマルチキャストグループはサポートされていません(Ethernet アドレスがあいまい)。別のものを選んでください。例 239.255.0.1。</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>このアドレスには何も送信できません。</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation># の後に受信機番号を書いてください。例 #2。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>局</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>ローテーター</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>現在</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>方位角</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>回転</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>パワーメーター(無線機から)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>出力</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>ローテーターはオフです。</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>ローテーターの設定…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>アンプとアンテナ切替器: 次の段階で対応。</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>ローテーターが応答しません: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>DX へ(%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>ロングパス(%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>DX が選択されていません</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1、ロケーターなし</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>読み取りはオフ: 設定 › 無線機 › 「リグのPWRとSWRを表示」。</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>値は送信中のみ。ALC は無線機が送る場合のみ。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log が認証情報を拒否しました: 確認してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>再ダウンロードの前に数分待ってください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>テストモードではサーバーなし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>自局のコールが設定されていません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>Club Log の認証情報がありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>ネットワークエラー %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>応答を解釈できません(%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log が拒否しました(HTTP %1): 認証情報を確認してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>ダウンロード中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>最終ダウンロード: %1 UTC — DXCC 交信済み %2、確認済み %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>未ダウンロード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>最終試行: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(システムのキーチェーンに保存)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>Club Log の DXCC 状況と Telegram 通知</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>Club Log の DXCC 状況と Telegram 通知…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>Club Log からの DXCC 状況</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>Club Log から DXCC 状況をダウンロード(起動時と6時間ごと)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>バンドごとの交信済み・確認済み DXCC(紙の QSL や他のプログラムで行った QSO も含む)を、ATNO と新バンドの通知のためにローカルログと統合します。ログのアップロード用の Club Log 認証情報(e-mail、アプリケーションパスワード、API キー)または Club Log API トークンを使います。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>今すぐダウンロード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>Club Log の認証情報…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>Telegram 通知</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>DXCC 通知を Telegram に送る</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>新 DXCC(ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>バンドで新規の DXCC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA…(@BotFather から)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>あなたのユーザー番号、または @チャンネル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>ボットトークン:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>チャット ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>@BotFather でボットを作成し、一度メッセージを送ってください。チャット ID はあなたの Telegram ユーザー番号です。トークンはシステムのキーチェーンだけに保存され、設定ファイルやログには残りません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>テスト</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>トークンを削除</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>システムのキーチェーンがありません: 認証情報はこのセッションの間だけ有効です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>トークンをキーチェーンから削除しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>ボットトークンが無効です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>チャット ID が無効です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>テストモードでは Telegram サーバーなし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>送信中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>テストメッセージ: DXCC 通知はここに届きます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>テスト: メッセージを送信しました。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>テスト失敗: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>Club Log の認証情報(システムのキーチェーン)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>E-mail:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>アプリケーションパスワード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>アプリケーション API キー:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API トークン(cl_…、任意):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>同じ認証情報が Club Log への QSO アップロードにも使われます。空欄は保存済みの値を保持します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>システムのキーチェーンが認証情報を受け付けませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>システムのキーチェーンがボットトークンを受け付けませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>Telegram 通知には有効なボットトークンとチャット ID が必要です。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>無効なボットトークンまたはチャット ID</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>キューがいっぱいです。後で再試行してください</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>送信済み</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>ネットワークエラー %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>テストモードではサーバーなし</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>待つ</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES が応答していません</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES が %1 秒間応答していません。</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>サポートパッケージを次の場所に準備しました:
+%1
+何をしていたかを一言添えて IC8TEM に送ってください。</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>サポートパッケージを準備できませんでした(NBMODES が再び動作したら ヘルプ メニューから)。</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>警告: 無線機に送信が要求されていました。終了前に NBMODES は PTT の解除を試みます。無線機が送信状態のままなら、手動で受信に切り替えてください。</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>プログラムを閉じますか?
+
+閉じる: NBMODES を今すぐ閉じます(ウィンドウ、バンド、モードの最新の変更は保存されないことがあります)。
+待つ: もう少し時間を与えます。NBMODES が回復すればこのメッセージは自動で消えます。</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>PTT が解除されたことを確認できませんでした: 無線機がまだ送信している可能性があります。
+
+今すぐ無線機を手動で受信に切り替えて(または電源を切って)ください。</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>送信を停止しました（PTT と音声を解除）。自動では再開しません：NBMODES が復帰すると「送信許可」はオフになります。</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>警告：送信を停止しようとしましたが、無線機が確認しませんでした。今すぐ手動で無線機を受信に切り替えてください。</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>%1 を書き込めません</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>設定(パスワード、API キー、トークン、e-mail アドレスを除く)</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>プログラムのバージョン、Windows、RAM、CPU、画面、サウンドカード、無線機とポート</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>詳細ログのオプション</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>詳細ログ</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1、最後の %2 のみ)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>含まれないもの: ADIF ログ、WAV 録音、ALL.TXT、データベース、パスワードとキー。Windows のユーザーフォルダは %USERPROFILE% と書かれます。何も送信されません: ファイルはあなたが送ります。</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>サポートパッケージ</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>何かが動かないときに IC8TEM に送る .zip ファイル。含まれるもの:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>ファイル: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>フォルダを変更…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>パッケージを作成</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>サポートパッケージのフォルダ</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>準備完了。このファイルを IC8TEM に送ってください(まだ何も送信していません):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>フォルダを開く</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>サポートパッケージを準備中…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>読み取れない応答</translation>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: non riuscito</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: 無効なファイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2(新規 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES の CALL3.TXT: %1(新規 %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>到達できない、または小さすぎるソース: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>以前の CALL3.TXT から: %1(6文字のもの +%2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>オンエアで学習したロケーター: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>固定ロケーター: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>CALL3.TXT の書き込みに失敗しました</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 個のコールサイン — %2。以前のものは CALL3.bak にあります。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>バンド巡回受信(受信のみ)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>無人受信用(例えば夜間、PSK Reporter へのスポット付き): あなたのロケーターでの夜・昼・グレイラインに応じて選んだバンドに、N 周期ごとに切り替えます。SQ5WBW の BANDHOPPER のアイデア。</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>夜</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>日の出のグレイライン</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>昼</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>日の入りのグレイライン</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>ロケーター %1: 今日は日が昇らない、または沈みません。現在: %2。</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>ロケーター %1: 日の出 %2 UTC、日の入り %3 UTC。現在: %4。</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>設定 › 一般 でロケーターを設定してください: 日の出と日の入りに必要です。</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>各バンドの周期数</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>日の出と日の入り前後のグレイライン</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> 分</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>夜</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>日の出</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>昼</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>日の入り</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>バンド巡回受信がオンの間は送信がブロックされます: 送信許可、チューン、CQ はオフです。バンドは周期の最後のデコードの後にだけ変わり、送信中には変わりません。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>QSO を破棄: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>逃した CQ</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>CQ を出していて、そのバンドでログにない局(このウィンドウが開いている間だけ、最大 %1 件収集)。ダブルクリック: デコード行のダブルクリックと同様にその局を呼びます。</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>コール</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>受信回数</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>最終受信</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n 局</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>名前(ログ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>%1 に見つかりません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>住所</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>E-mail</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>QRZ.com へのアクセス…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>QRZ.com XML サブスクリプションのユーザーとパスワード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>QRZ.com へのアクセス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>名前、住所、ロケーターは QRZ.com の XML サービスから取得します(QRZ.com XML サブスクリプションが必要)。パスワードはシステムのキーチェーンに保存され、設定ファイルには残りません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>QRZ.com でのあなたのコールサイン</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>保存済み – 保持するには空のままに</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>QRZ.com のパスワード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>ユーザー:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>パスワード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>ユーザーを空にして保存: QRZ.com へのアクセスが削除されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>システムのキーチェーンが使えません: パスワードを保存できません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>アクセスを削除</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>詳しくは 表示 › コールサイン情報</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>HamQTH へのアクセス…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>HamQTH.com(無料)のユーザーとパスワード。QRZ.com が設定されていない場合に使用</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>HamQTH へのアクセス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>名前、住所、ロケーターは HamQTH.com(無料アカウント)から取得し、QRZ.com が設定されていない場合に使います。パスワードはシステムのキーチェーンに保存され、設定ファイルには残りません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>HamQTH でのあなたのユーザー名</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>HamQTH のパスワード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ユーザーを空にして保存: HamQTH へのアクセスが削除されます。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>未設定</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>応答なし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH へのアクセスが拒否されました: %1</translation>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: %2 で新規(%3 で交信済み、未確認)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: %2 で LoTW 確認済み</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: %2 で交信済み、未確認</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC 交信済み %1、LoTW 確認済み %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: 新 DXCC</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>コンフィグレーションのパス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(まだ作成されていません)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>インスタンス: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration in use: %1</source>
+        <translation>使用中のコンフィグレーション: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config で指定されたコンフィグレーション: %1(--view-cfg では適用されません)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>プログラムフォルダ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>設定ファイル(.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>データフォルダ(ALL.TXT、cty.dat、データベース): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>ADIF ログ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>詳細ログ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>詳細ログの日次コピー: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>詳細ログの古いコピー: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>エラーレポート(クラッシュ): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>WAV 保存フォルダ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>一時フォルダ(実行中): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>コールサイン: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>ロケーター: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>未設定</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>無線機(CAT): なし、CAT 制御なし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>無線機(CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>TCI アドレス: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>CAT シリアルポート: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>CAT ネットワークアドレス: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>初回セットアップ済み: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>見つかったシリアルポート: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>このインスタンスは一度も起動されていません: 何も作成されていません。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Configuration in use</source>
+        <translation>使用中のコンフィグレーション</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>無線機</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>CAT シリアルポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>CAT 速度(ボー)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>CAT データビット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>CAT ストップビット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT ハンドシェイク</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT DTR 強制</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT RTS 強制</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>CAT ネットワークアドレス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>CAT USB デバイス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>TCI アドレス</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>PTT 方式</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>PTT ポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>スプリット</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>送信音声ソース</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>CAT ポーリング間隔</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>音声入力</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>音声入力チャンネル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>音声出力</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>音声出力チャンネル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>TCI 音声(RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>TCI 音声(TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>UDP サーバー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>UDP サーバーポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>UDP インターフェース(マルチキャスト)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL(マルチキャスト)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>UDP リクエストを受け付ける</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>N1MM サーバー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>N1MM サーバーポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>N1MM へ送信</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>無線機が設定されていません(CAT: None): 周波数と PTT は制御されません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>CAT 制御を使う場合: 設定 › 無線機。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>OmniRig 経由の無線機(%1): COM ポートは OmniRig が開きます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>OmniRig の設定で COM ポートを確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>TCI 経由の無線機(%1): COM ポートは使いません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>ネットワーク経由の無線機(%1、%2): COM ポートは使いません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>USB 経由の無線機(%1): COM ポートは使いません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>無線機 %1: CAT 用の COM ポートが選択されていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>設定 › 無線機 でシリアルポートを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>CAT ポート %1: COM ポートのリストを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>CAT ポート %1 があります(無線機 %2)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>CAT ポート %1 が存在しません(存在するポート: %2)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>USB ケーブルを接続し直して無線機の電源を入れるか、設定 › 無線機 で正しいポートを選んでください: 別の USB 端子では Windows が別の番号を割り当てることがあります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>VOX による PTT。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>CAT による PTT ですが、無線機が設定されていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>設定 › 無線機 で無線機を選ぶか、別の PTT 方式を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>CAT による PTT。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>CAT ポートの %1 による PTT。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>PTT ポート %1: COM ポートのリストを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>PTT ポート %1(%2)があります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>PTT ポート %1(%2)が存在しません(存在するポート: %3)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>PTT インターフェースを接続し直すか、設定 › 無線機 で正しいポートを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: TCI 音声(ネットワーク経由)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: サウンドカードが選択されていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>設定 › 音声 で無線機のサウンドカードを選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1「%2」: サウンドカードのリストを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1「%2」があります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1「%2」がありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>USB サウンドカードを接続し直す(または無線機の電源を入れる)か、設定 › 音声 で選び直してください。存在するもの: %1。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>このインスタンスはすでに開いています: チェックは保存された設定を読み取ります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>NBMODES インスタンス「%1」が開いていて、同じポート %2 を使っています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>COM ポートを開けるのは1つのプログラムだけです: 各インスタンスに別々の無線機とポートを割り当てるか、どちらかを閉じてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>NBMODES インスタンス「%1」が別のポートで開いています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 が開いています: 無線機用に選択された CAT リンクです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 が開いています: 同じ無線機を使っている場合、COM ポートを占有します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>それを閉じるか、別の無線機/ポートを割り当ててください(このチェックは何も閉じません)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>実行中のプログラムのリストを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>他の既知の無線プログラムは開いていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>NTP で測定した PC の時計のずれ: %1 秒。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>時計を同期してください(Windows: 日付と時刻 › インターネット時刻)、または時刻同期プログラムを使ってください。FT8 では誤差 0.5 秒以内が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>Windows の時刻同期がオフになっています(NoSync)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>日付と時刻 でインターネット時刻をオンにするか、時刻同期プログラムを使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>Windows Time サービスは実行中です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>Windows Time サービスは停止しています(Windows 7 では週に1回ほど自動で起動します)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>FT8 には頻繁に同期するプログラムが適しています。または「Windows Time」サービスを自動に設定してください(services.msc)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>Windows Time サービスの状態を読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>最終同期: Windows 7 では管理者権限がないと表示されません。時計のずれは NBMODES が開いている間に測定します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>ログプログラムへの UDP 送信はオフです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>JTAlert、GridTracker、Log4OM を使うには: 設定 › レポート › UDP サーバー(通常 127.0.0.1、ポート 2237)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>UDP ポート「%1」は無効です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>1024 から 65535 の数字を使ってください(通常 2237)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>UDP サーバー「%1」は有効なアドレスではありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>127.0.0.1(この PC)や 224.0.0.1(マルチキャスト)のようなアドレスを書いてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>UDP ポート %1 はシステムポート(1024 未満)です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>ログプログラムのポート(通常 2237)を使ってください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>%1(この PC)への UDP。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>ネットワークインターフェースなしで %1 への UDP マルチキャスト。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>設定 › レポート でインターフェース(少なくともループバック)を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>%1 への UDP マルチキャスト: 複数のプログラムが同時に受信できます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>別の PC(%1)への UDP。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>その PC のファイアウォールがポートを通すか確認してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM と UDP サーバーが同じアドレスとポート %1 を使っています。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>N1MM には専用のポート(通常 2333)を割り当ててください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>設定が見つかりません: このインスタンスは一度も起動されていません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>同じ --rig-name で NBMODES を一度起動し、設定を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>基準がまだ保存されていません: 初めて NBMODES が正常に終了したときに保存されます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>または、すべてが動作しているときに「現在の設定を基準にする」を押してください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>%1 の基準との違いはありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: 以前は「%2」、現在は「%3」(%4 の基準)。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>以前は局が動作していたなら、この変更が最初の容疑者です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>無線機とポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>サウンドカード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>他の無線プログラム</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>時計</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>ログプログラムへの UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>何が変わった?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>局のチェック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>局のチェック — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>このチェックは読み取るだけです: 設定を変えず、ポートを開かず、プログラムを閉じません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>再チェック</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>現在の設定を基準にする</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>無線機、ポート、音声、UDP の設定(パスワードは除く)を「何が変わった?」の基準として保存します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>レポートをコピー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>緑 %1、黄 %2、赤 %3。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>無線機 %1: 接続の種類(COM ポートかネットワークか)はここからはわかりません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>無線機の完全なチェックには、プログラムから(ヘルプ メニュー)チェックを開いてください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>無線機プログラム経由の %1 による PTT。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>%1 による PTT: ポートはここからはわかりません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>%1 による PTT ですが、そのための COM ポートがありません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>設定 › 無線機 で PTT ポートを選ぶか、別の PTT 方式を選んでください。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>送信中: チェックは送信の終了を待ちます。その後「再チェック」を押してください。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m 電離層散乱(30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP(30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP 電離層散乱(120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m 電離層散乱(60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m と 2 m(60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm(60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm(60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm(60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1.25 cm(60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz トロポと降雨散乱(60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>航空機散乱(15B、Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>送信信号が %1 Hz に達しています: 約 %2 Hz を超えると無線機の SSB フィルタが上側のトーンを削ります。Tx Hz を下げてください</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>5 GHz 超で 15 秒、Max Drift 0: 航空機散乱のドップラーには Max Drift 50 が必要です</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>EME では 15 秒周期は推奨されません: 60 秒を使ってください</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz はこの PC には広すぎます: デコードに時間がかかります。通常 100-200 Hz で十分です</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Main window</source>
+        <translation>メインウィンドウ</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>自動(ウィンドウ幅 1100 px 未満で非表示)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>常に表示</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>常に非表示</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>モードとバンドの行:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;上部の青いバーの下にあるモードとバンドの行(通常表示)。&lt;/p&gt;&lt;p&gt;非表示: 2つの行がなくなってデコードの表示が高くなり、青いバーにモードとバンドのリストが入ります。表示するモードとバンドは引き続き 表示 › モードとバンドのボタン で選びます。&lt;/p&gt;&lt;p&gt;自動: ウィンドウ幅が 1100 px 未満なら非表示、それ以上なら表示。ここで、または 表示 メニューで手動で選んだ設定は、どの幅でも維持されます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>遅い PC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>NBMODES とそのデコーダの優先度を上げる</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES とデコーダは「通常以上」、後半のデコードフェーズは「通常以下」の優先度で動作します。古い PC でもウイルススキャンやブラウザでデコードが遅れなくなります。&lt;/p&gt;&lt;p&gt;オフ: 従来どおりすべて通常の優先度。&lt;/p&gt;&lt;p&gt;2コア以下の PC では NBMODES だけを上げます: デコーダは通常の優先度のままなので、CAT プログラムが動けなくなることはありません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>受信レベル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>Vol RX を自動調整(レベルメーター 30 dB 付近)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;受信中のみ: 平均レベルが 24-36 dB の外にあるとき、2周期ごとに最大1段(3 dB)Vol RX スライダーを動かします。送信のある周期は無視されます。TCI AGC オプションとは併用しません。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>サウンドカード入力が飽和したら警告</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vol RX の手前で多くのサンプルがフルスケールに達すると、ステータスバーにメッセージを表示します(最大5分に1回)。Vol RX では直せません: 無線機の USB/AF 出力か Windows の録音レベルを下げてください。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>チューンによる ALC 校正</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>校正終了時に目標とする ALC の読み(ツール › チューンで ALC を校正)。30 % 未満にしてください: それを超えると送信中に NBMODES が自動で Vol TX を下げます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>ALC 目標:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>ツール › チューンで ALC を校正 から開始します: 最大 25 秒間キャリア(チューン)を送信して Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>追加の UDP 送信先</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;レポート タブの UDP サーバーと同じ UDP メッセージを受け取るプログラムを最大3つ追加できます(例: JTAlert、GridTracker、ログソフトをマルチキャストなしで同時に)。数値アドレスまたは localhost、コロン、ポート。&lt;/p&gt;&lt;p&gt;メインの UDP サーバーが設定されている場合だけ使われます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>弱い局(FT8、FT4、FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>相手が弱いときは RR73 を繰り返す</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;しきい値以下のレポートを送った局への最初の RR73(または RRR)の後、送信許可はオンのままで RR73 を再送し、RR73 が失われて QSO が中途半端にならないようにします。相手が 73 か RR73 を送る、別の局を呼ぶ、CQ を出すとすぐに止まります。Multi Answer、Fox、Hound では無効。&lt;/p&gt;&lt;p&gt;QSO は最初の RR73 で1回だけログされます。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>送ったレポートがこれ以下</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>追加の RR73:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>IU8LMC の Decodium 4.0 Core Shannon(GPLv3)からのアイデア。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>なし。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>使用されるもの: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>使用されるもの: %1 — 無視(数値の address:port ではない、または3つ超): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>なし</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>設定を検索(例 PTT、シリアルポート、UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>1つ以上の語を入力してください: 一致する設定がリストに表示され、選ぶとそのタブが開いて欄が点滅します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(見つかりません)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>デコード履歴(ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>コールサイン(単語全体)またはメッセージの語</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>コールサインまたはテキスト:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>すべてのバンド</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>バンド:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>空 = すべてのモード。「Q65」は Q65-60A、Q65-30B... も見つけます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>モード:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>開始(UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>終了:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>受信行のみ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>CSV をエクスポート…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>検索を押したときだけ ALL.TXT を読み込みます。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>バンド</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>%1 に ALL.TXT がありません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>検索中…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>%2 個のファイルで %1 行が見つかりました、%3 行を読み込み</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — 表示: 最新 %1 行</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — %1 から %2 まで</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — 最良の信号 %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (停止)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>CSV をエクスポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>CSV ファイル (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>%1 を書き込めません</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>%1 行を %2 に書き込みました</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: SmartSDR がスライスに割り当てる DAX チャンネルは「DAX RX」デバイスのものでなければならず、DAX デバイスを Windows の既定のサウンドデバイスにしてはいけません。</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>見つかった SmartSDR の DAX サウンドカード: %1。</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: DAX サウンドカードが見つかりません。SmartSDR と DAX を起動してから「更新」を押してください。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>距離の単位</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>キロメートル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>マイル</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(一般 と同じボックス)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>地域別マクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>地域 %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS、FSK441、ISCAT、JT6M 用のマクロオプション</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>レポート</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ とシリアル番号</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>送信 RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>「RSQ とシリアル番号」(%R)で送る RSQ、MSHV と同じ: R 1-5、S と Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>番号</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>シリアル番号(%N)。「RSQ とシリアル番号」で QSO をログするたびに1ずつ増えます</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>MSK144、FT8、FT4、Q65、JT65 用のマクロオプション</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>運用の種類</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>標準</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>Field Day の交換</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>Roundup の交換</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>詳細 › スペシャル運用 と同じ選択です(1つの設定、2か所)。Fox と Hound はプログラム側で扱います。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>プレースホルダー</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>自局コール = %M   相手コール = %T   レポート(RST または RSQ)= %R   4文字ロケーター = %G4
+6文字ロケーター = %G6   受信周波数(QRG)= %QRG   シリアル番号 = %N
+自局サフィックス = %O   相手サフィックス = %H   区切り数字 + 自局サフィックス = %SO   区切り数字 + 相手サフィックス = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>メッセージを生成</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>相手局を K1ABC としてマクロのメッセージを再表示します</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>JTMS、FSK441、ISCAT、JT6M 用のマクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>既定のマクロを設定</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>MSK144、FT8、FT4、Q65、JT65 用のマクロ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>Fox または Hound では、メッセージはプログラムが作成します。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>行は空のままです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>FSK441、JT6M、JTMS、ISCAT では送信されない文字があります。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 は空です: 行は空のままです。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 は FT8 の形式外です: フリーテキストになり、自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 は FT8 の形式外です: 13文字のフリーテキスト(「%2」)になり、自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 は標準メッセージですが、この行に必要な種類ではありません(Tx2 はレポート、Tx3 は R + レポート、Tx4 は RRR または RR73、Tx5 は 73、Tx6 と Tx7 は CQ): ここでは自動シーケンスは認識しません。</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>保存はできますが、メインウィンドウでその Tx 行は赤枠で表示され、送信前に警告が出ます。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet クラスタ</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>コマンド:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>例 sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>送信</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>スクロール停止</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>「DX de」行をダブルクリック: QSY と DX コール、送信はしません</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(接続待ち)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>接続済み</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>切断</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>切断する</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>接続</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(非表示)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>航空機データ</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>航空機データ: airplanes.live、VHF e Superiori、OpenSky との交換</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>サービス</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>リクエスト</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>時刻</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>バイト</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>残り制限</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>コード</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>便名</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>型式</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>高度 ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>速度 kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>針路</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>経過時間</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>結果</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>制御テーブル</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>受信テキスト</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live と OpenSky は HTTPS を使います: データは暗号化されて届きますが、プログラムは平文(プレーン JSON)で読みます。VHF e Superiori は HTTP を使います: 何も暗号化されません。読めない項目は OpenSky のアクセストークンだけです。トークン、パスワード、シークレットはここでは常に隠されます。</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>使用分のみ</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>表示中の内容を保持し、新しい交換は追加しません</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>コピー</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>クリア</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>次の交換を待っています(航空機散乱がオンの間 30 秒ごと)。</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(空の応答)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… 256 KB で切り捨て</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>使用</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>使用: ウィンドウ %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>破棄: 位置なし</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>破棄: 地上</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>破棄: 高度なし</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>破棄: 5000 ft 未満</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>破棄: 60 kt 未満</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>航空機なし: 空の応答</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>航空機なし: 応答を読み取れません(%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>応答に航空機 %1 機、ウィンドウに使用 %2 機%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (最初の %1 機を表示)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: 航空機ソース</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: 航空機ソース(AirScout の .feed ファイル)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>インポートされていません。</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>インポート済み: サーバー %1、ユーザー %2、パスワード %3。</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>予備としてのみ使用: airplanes.live が2分間応答しないとき、その次に OpenSky。パスワードはシステムのキーチェーンだけに保存され、設定やログには残りません。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt; このサーバーは暗号化なしの HTTP を使うため、パスワードはネットワーク上を読める状態で流れます。他で使っているパスワードは使わないでください。</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>.feed ファイルをインポート…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>VHF e Superiori の feed ファイル</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;すべてのファイル (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>ファイルを読み取れません。</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>Virtual Radar Server の有効な .feed ファイルではありません(%1)。</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>ユーザーなし</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>インポートしました。.feed ファイルはもう NBMODES には不要です。非公開にしておいてください。</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>このセッションのみインポート: システムのキーチェーンがありません。</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>航空機散乱はオフです(アクセサリ › 航空機散乱): 交換なし。</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
+        <translation>航空機散乱は 50 MHz 以上で動作します: このバンドでは交換なし。</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>自局のロケーターがありません(設定): 交換なし。</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>DX のロケーターがありません: DX のロケーターを入力するまで交換なし。</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: airplanes.live、次に VHF e Superiori、次に OpenSky。</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: airplanes.live、次に OpenSky。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>コールサイン、グリッド、国を強調表示</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>一致したデコードは、すべての表示で、下で選んだ色の斜体の大文字で書かれます。自分を呼んでいる行は赤のままです。</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>リスト オン</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>カンマまたはスペースで区切り、* = 任意の文字、例 3Y*, */P。IC8TEM は IC8TEM/P や EA8/IC8TEM にも一致します</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>グリッド</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>メッセージに書かれたグリッド、例 JN*, KN05。FT8 のメッセージは4文字しか運ばないため、6文字のグリッドはその4文字の区画にも一致します</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>国</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>DXCC リストの名前またはプリフィックスをカンマで区切って、例 Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>色…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>強調表示するデコードの色</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>強調表示されたデコードの見え方</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>信号</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>フィルタ</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>バイパス</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>その他…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>深さ</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>デコードの深さ</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>その他(%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>その他すべての受信オプション。数字は既定値と異なる項目の数です</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Reception options</source>
+        <translation>受信オプション</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>デコード</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>デコーダの処理の強さ</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>信号のクリーニング</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>デコーダの前で音声を変更します</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>表示する行</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>音声にもデコーダにも影響しません</translation>
+    </message>
+    <message>
+        <source>superldpc and SD decoder: always on</source>
+        <translation>superldpc と SD デコーダ: 常にオン</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>%1 では効果なし: %2 で有効です。</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>%1 では効果なし。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>モードとバンドの行を表示・非表示にします。非表示のときは青いバーにモードとバンドのリストが入ります。</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>NBMODES が使う時刻を自動で補正します: NTP から、または応答する NTP サーバーがないときはデコードの DT から。Windows の時計は変わりません。</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>PC の時刻をそのまま使う状態に戻し、自動補正をオフにします。</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>PC の時計と比較する NTP サーバー。応答しない場合は公開の予備サーバーを試します。</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>録音、ログ、リスト、インポートと設定。</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>画面の表示: ウィンドウ、配置、色。</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>モードと受信: デコードの深さと表示する行。</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>FT8/FT4 補助、EME、航空機散乱、チャット、クラスタ、独立ウィンドウ。</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>クロスバンド、局の制御、送信保護、サーバー、校正とテスト。</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>マニュアル、ショートカット、更新、問題の報告。</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>保存したコールサイン・無線機・設定の組を切り替えます。</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>プログラムが自動で行えること: 応答、呼び出し、局のキュー。自動シーケンスは送信することがあります。</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>あなたを呼ぶ複数の局に順番に応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>同時に追う局の数と繰り返し回数。</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>目的の局を探して自動で呼びます。送信します。</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>何をハントし、どれだけ粘るか。</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>選んだ局を待ち、聞こえたらすぐに呼びます。送信します。</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>CQ の後にどの局に応答するか、また Wait and Pounce でどの局を呼ぶか。送信します。</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>CQ の後、すでにログにある局にも応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>交信済みと未交信のロケーターと DXCC のウィンドウ。</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>DXペディションと交信(Hound)、または DXペディションになる(Fox)。</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>通常の FT8、DXペディション モードなし。</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>あなたが DXペディションの Fox を呼びます。</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>SuperFox を使う Fox を呼びます。</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>あなたが DXペディションで、複数の局に同時に応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>あなたが SuperFox 信号の DXペディションです。送信します。</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>Fox が聞こえたら自動で Hound をオンにします。</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>通常の FT8 の間も SuperFox 信号を探します。</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>録音した WAV ファイルを開き、現在のモードでデコードします。</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>同じフォルダで、前回のファイルの次の WAV を開いてデコードします。</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>フォルダに残っているすべての WAV ファイルを順にデコードします。</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>ディスクに残す音声録音とテキストファイル。</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>録音なし: ディスク使用量が少なくなります。デコードは ALL.TXT に残ります。</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>何かがデコードされた周期の WAV だけを保存します。</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>すべての周期の WAV を保存します: 信号の研究に便利ですが、ディスクがすぐにいっぱいになります。</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>起動時に保存フォルダ内の30日より古いファイルをすべて削除します(録音だけではありません)。</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>保存した WAV ファイルを何日後に削除するか。「永久」は保存し続けます(30日の項目がチェックされていない場合)。</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>保存フォルダのすべての録音を削除します。元に戻せません。</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>全デコードを記録する ALL.TXT の保存方法: 1ファイル、年ごと、月ごと。</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>ALL.TXT は 1 つだけ：毎月の初め（UTC）に古いファイルは ALL-yyyy-mm.TXT になり、新しいファイルが始まります。何も削除されません。</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>毎年新しいファイルを開始します。</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>毎月新しいファイルを開始します: 大量にデコードする場合に推奨。</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>デコードのディスクへの書き込みを止めます: 新しいデコードはデコード履歴に入りません。</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>使用中の ALL.TXT ファイルを削除します。以前の月や年のファイルは残ります。</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>プログラム内部ログに書き込む量。</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>重要なイベントだけを書き込みます。</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>はるかに多くの詳細を書き込みます: 問題を調べるときだけ。</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>プログラムのイベントを書き込みません。</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>サウンドカードの代わりに SDR(ネットワーク経由も)から受信します。</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>ログに関するすべて: ウィンドウ、コピー、インポート、アップロード、Cabrillo。</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>ログ内の QSO のウィンドウ: 検索、修正、送信。</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>このバンドとモードで交信済みの局を呼ぶときの警告。</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>1日1回ログのコピーを保存し、直近14日分を保持します。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>ログの日次コピーがあるフォルダを開きます。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>プログラムが自ら終了したときに書かれたレポートのフォルダを開きます: 不具合の報告に役立ちます。</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>NBMODES のデータフォルダを開きます: wsjtx.log、ALL.TXT などのファイル。</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>ADIF ログを含むフォルダを開きます。</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>別のプログラムで行った QSO を NBMODES のログにコピーします。</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>各 QSO を自動でオンラインログに送ります。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>QSO を保存するとすぐに QRZ.com に送ります。Logbook のキーが必要です。</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>QSO を保存するとすぐに Club Log に送ります。Club Log のログイン情報が必要です。</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>Club Log による交信済み・確認済みの国と、未交信の国の Telegram 通知。</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>現在のコンテストのログを Cabrillo 形式で書き出し、主催者に送れるようにします。</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>ARRL EME コンテストの Cabrillo ログを書き出します。</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>コンテストログを空にしてやり直します。必要なら先に Cabrillo をエクスポートしてください。</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>ADIF ログを削除します: QSO と交信済みの色が消えます。元に戻せるのは日次コピーだけです。</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>QSO の単純なリストである wsjtx.log を削除します。ADIF ログは変わりません。</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>プログラムが使うリスト: 無視する局、ロケーター、呼んできた局。</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>表示や呼び出しをしたくないコールサインを追加・削除します。</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>リストを空にします: 無視していた局が再び表示されます。</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>距離と方位に使うコールサインとロケーターのリストを今すぐダウンロードします。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>1日1回、ロケーターと LoTW ユーザーのリストを自動でダウンロードします。</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>ロケーターを送らない局のロケーターを G7VRD で調べます。</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>保存された複合コールサインを削除します: WSPR や FST4W で誤ったコールサインが表示される場合に有効です。</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>最近受信した Q65 局のリストを空にします。</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>問題の把握に使う詳細ログをどれだけ保持するか。</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>使用中のファイルに残す日数: 日数が少ないほどファイルは軽くなります。</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>アーカイブされたログを何日後に削除するか。</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>NBMODES-verbose.log があるフォルダを開きます。</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>過去の日のログがあるフォルダを開きます。</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>この PC にインストール済みのプログラムからコールサイン、ロケーター、無線機、音声をコピーします。</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>NBMODES の設定をファイルに保存します。バックアップや別の PC 用に。</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>以前ファイルに保存した NBMODES の設定を読み込みます。</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>コールサイン、無線機、音声を、もう一度順を追って設定します。</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>コールサイン、無線機、音声、周波数、色、その他すべて。</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>NBMODES を閉じます。進行中の送信は止まります。</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>ALL.TXT の過去のデコードを検索します。</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>ウォーターフォールとスペクトラムの大きなウィンドウを開きます。</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>メテオスキャッタ モード(MSK144、FSK441…)のピングを表示します。</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>2つ目の受信チャンネル用の、2つ目のメテオスキャッタ表示。</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>スペクトラムのゲイン、ゼロ、速度のコントロールを表示・非表示にします。</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>選択したコールサインについての既知情報のパネル。</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>別の周波数について DX と打ち合わせるためのメッセージ。</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>DX に別の周波数やモードへの移動を求めるメッセージを準備します。</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>受信した QSY リクエストのリスト。</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>誰かが周波数の変更を求めてきたら通知を開きます。</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>メインウィンドウのパネルの配置方法。</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>ウィンドウに最も合うレイアウトを自動で選びます。</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>デコードリストを全高で表示: より多くの行が見えます。</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>WSJT-X と同様に、上に2つのリスト、下にコントロール。</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>すべてのパネル、大きなウィンドウ向け。</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>必要なものだけの小さなウィンドウ。</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>MSHV 風のレイアウト、メテオスキャッタ向け。</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>JTDX 風のレイアウト。</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>2つのデコードリストを横に並べた JTDX 風のレイアウト。</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>バンドとモードのボタンを右側に移動します。</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>ステータスと受信オプションのカードを独立したウィンドウに移します。</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>このプログラムのコピーを他と区別するための色。</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>ワンクリックで HF バンドを変えるボタンを表示します。</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>50 MHz 以上のバンドのボタンを表示します。</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>ボタンにするモードとバンドを選びます。</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>送信ボックスの下に、あなたを呼んでいる局を表示します。</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>テーマ、色、ウォーターフォールの描画。デコードは変わりません。</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>プログラム全体の色。再起動なしですぐに変わります。</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>暗い背景: 夜に目にやさしい。</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>デコード行の色: CQ、新しい国、新しいグリッド、自局のコールサイン。</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>ウォーターフォールを描画するのはグラフィックカードかプロセッサか。ウォーターフォールがカクつく場合だけ変更してください。</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>プログラムが学習した定常キャリアを隠します。</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>ログ済みの局と、あなたを受信した局の表示方法。</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>CQ だけでなく、レポートや挨拶にも色を付けます。</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>交信済みの局に緑の背景。</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>JTDX と同様、交信済みの局の行に取り消し線。下線とは同時に使えません。</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>交信済みの局の行に下線。取り消し線とは同時に使えません。</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter によりあなたの信号を受信した局を黄色で示します。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>「受信された」印の形: 最も目立たない。</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>「受信された」印の形: 遠くからでも見える。</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>「受信された」印の形: 線の代わりにひし形。</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>LoTW ユーザーの行末に印: QSO が確認される可能性が高くなります。</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>受信専用: 下部のコントロールを隠してデコードウィンドウを広げます。</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>プロセッサ負荷の少ない方法で文字を描画します。次回起動時から有効。</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>モードを変更します。無線機は新しいモードの周波数に移動します。</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>長波・中波のごく弱い信号: 15秒から30分までの遅い周期。</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>コンテストと素早い QSO: 7.5秒周期。FT8 より感度は低め。</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>最もよく使われる: 15秒周期、約1分で1 QSO。</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>マイクロ波と EME の弱い信号: 60秒周期。</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>非常に狭い帯域幅の HF の弱い信号: 60秒周期。</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME と VHF の弱い信号: 60秒周期。ロックされている場合は 設定 › 一般 で解除してください。</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME、トロポ、電離層散乱、航空機散乱: 弱く不安定な信号に対応。ロックされている場合は 設定 › 一般 で解除してください。</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY.</source>
+        <translation>RTTY のようにキーボードから自由入力。</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>メテオスキャッタ: 1秒未満のピングを捉えます。28 MHz 以上。</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>WSPR と同様だが長波・中波用: 伝搬を測定し、QSO はしません。自動で送信することがあります。</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>低出力で伝搬を測定し、QSO はしません。自動で送信することがあります。</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>月からの自分のエコーを聞きます。送信が許可されていると一定間隔で送信します。</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Q65 と JT65 のみ、航空機散乱はオフ。もう一度クリックで戻ります。</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>基準局を使って無線機の周波数誤差を測定します。送信はしません。</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>最も軽い: 遅い PC 向け。最も弱い信号は取り逃がします。</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>速度と弱い信号の間の妥協点。</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>より多くの弱い信号を見つけますが、プロセッサの負荷が増えます。</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>より弱い信号を探す試験的デコーダ: PC の負荷が増えます。</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>JTDX rc9 由来の試験的な信号前処理。</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>WSJT-X b8 デコーダも動かします: 少し多くの局、PC の負荷増。</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>3回目の、より遅いデコードパス: いくつかの局が増え、プロセッサをより使います。</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>ありそうにない FT8 デコードを捨てます: 誤った行が減りますが、弱い信号の一部も失われます。</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>周波数がずれていく信号を回復します。144 MHz 以上。</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>探索中に信号が周波数方向にずれてよい範囲。</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>先に「ドリフト回復」をオンにしてください。</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>SDR と無線機で同時に受信します: PC の負荷が2倍になります。</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>無線機の受信フィルタを通るものだけをデコードします。</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>FT8 デコーダの詳細設定。遅い PC では「PC 性能」で十分です。</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>複数のプロセッサコアを同時に使います: デコードが早くなります。2コア以上で推奨。</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>FT8 に使うコア数。ほとんどの場合「自動」で問題ありません。</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>同じ周期を何回処理するか: サイクルが多いほど信号が増え、PC の負荷も増えます。</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>送信オフ時に使うサイクル数: 受信だけのときはデコードの時間が多くあります。</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>DX が応答してくる、受信周波数付近をどれだけ念入りに探すか。</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>どれだけ弱い信号を探すか: 感度を上げると多く見つかりますが、誤りも増えることがあります。</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>確実な信号だけを探します: 最も高速。</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>より弱い信号も受け入れます。</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>低いしきい値と追加のパス: 最も高感度で最も遅い。</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>デコードを始めるタイミング。早い: 応答の時間が増える。遅い: 信号が増える。</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>2回デコードします: 早めに1回、周期の終了後に1回。</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>周期の終わりに3回デコードします: 最初の行が早く出ますが、PC の負荷が増えます。</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>周期の終わる前に開始します: 遅い PC 向け。遅れて来る局を逃すことがあります。</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>通常のタイミングで開始します。</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>長めに待ちます: 時計が遅れている局も受信できます。</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>受信周波数だけでなく音声帯域全体で DX コールのコールサインを探します。</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>弱い信号の補助: 既知の情報(AP)と複数周期の加算。</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>以前に受信した局を使って、弱くなっても再びデコードします。</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>弱い AP デコードは2つ目で確認されたときだけ表示します: 誤った行が減ります。</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>既知の情報(自局のコールサイン、DX)を使って、より弱い信号をデコードします。</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>既知の情報(自局のコールサイン、DX)を使って、より弱い JT65 信号をデコードします。</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>DX コールに書かれたコールサインを意図的に探します。</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>AP の助けでデコードされた行の末尾にある a1、a2… の印を取り除きます。</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>同じメッセージの複数の周期を加算して、ごく弱い信号を浮かび上がらせます。</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>既知のコールサインと信号を比較します: EME で有効です。</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>デコードに成功すると、周期の加算はゼロからやり直します。</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>メテオスキャッタのデコーダと補助。</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>MSK144 のピングに使うデコーダ。</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>1つのピングのフレームを加算します: 弱いピングに有効です。</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>デコードのない周期にも1行書き、受信が続いていることがわかるようにします。</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>1つ目の隣で動く2つ目の FSK441 デコーダ。</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>他局同士の MSK144 の短いメッセージも表示します。</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>遅い PC 向け: デコーダを軽くする方法。</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>PC が時間内に終えられないときは自動でデコーダの処理量を下げ、後で再び上げます。</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>調べる FT8 候補を減らし、遅い PC でも時間内に終わるようにします。</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>ノイズブランカとその他の受信信号のクリーニング。</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>パルス性ノイズを除去し、除去あり・なしの両方でデコードします。</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>流星のピングを削らずにパルス性ノイズを除去します。</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>MSK144 のデコード前に定常キャリアを除去します。</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>無線機の AGC による利得変化を補償します。</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>FSK441 のデコード前にクリックを除去します。</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>デコード行のフィルタ: 隠すだけで、デコードは変わりません。</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>選んだフィルタをオン・オフします。</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>表示する国、グリッド、大陸を選びます。フィルタ オン時に有効です。</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>選んだ色の斜体大文字で表示するコールサイン、グリッド、国。何も隠しません。</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>フィルタの選択を失わずに、一時的にすべてを表示します。</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>CQ と 73 の行だけを表示します。</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>このバンドで新しい国やグリッドだけを表示します。</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>ログ済みの局を隠します。</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>LoTW を使う局だけを表示します。</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>1つのバンドで交信した局は、グループ全体(HF または VHF 以上)で交信済みとみなします。</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>同じメッセージが1周期に2回デコードされたら、1回だけ表示します。</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>送信開始から2秒以内にメッセージを変更した場合: JTDX と同様に、取りやめたメッセージの行を置き換えます。</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>デコード行の国名の前に国のプリフィックスを書きます(IT9 Sicily)。</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>ウォーターフォールをクリックしても受信・送信周波数が動かなくなります。</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>送信中も受信を続けます: 衛星や2本のアンテナ用。</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>EME DXペディション用: 呼んでくる Q65 局をキューに入れます。</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>用途ごとにワンクリックで Q65 を設定します: EME、電離層散乱、トロポ、航空機。無線機の周波数は変わりません。</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>1周期あたりの JT65 局の最大数: 遅い PC でもデコーダが時間内に終わります。</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>FT8 と FT4 のアクティビティ、複数応答、目的の局、バンドスケジュール。</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>FT8 アクティビティ用に、夜の開始以降だけの交信済み。</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>時間、バンド、得点のルール。</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>探しているコールサイン: 受信するとプログラムが知らせます。</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>UTC の毎正時に、その時間に選んだ FT8 バンドへ移動します。QSO 中は移動しません。</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>1日の各時間(UTC)の FT8 バンドを選びます。</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>数周期ごとにバンドを変えて受信だけを行います。送信はブロックされたままです。</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>バンドと、それぞれに留まる周期数を選びます。</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>RR73 を受信した後、最後の 73 を送ります。送信します。</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>月面反射交信のためのツール。</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>月の位置、ドップラー、信号の劣化。</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>エコーモードでの月からのエコーのグラフ。</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>月があなたと DX の両方から見えるとき。</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>EME 運用者のチャットを開きます。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>受信システムの雑音温度(バンドごと): Dgrd の計算に使います。</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>EME チャットに必要な Microsoft コンポーネントを再インストールします。</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>航空機での反射による VHF 以上の交信。</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>航空機があなたと DX の中間に来るときを表示します。</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>航空機からの速い反射に適した、Max Drift 50 の Q65-15B を設定します。</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>航空機が中間に来る時刻を KST チャット用に書きます: 貼り付けて送信してください。</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>航空機の距離、高度、アラート。</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>航空機データを取得するサービスと、送信する内容。</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>航空機の位置をどこから読むかを示すファイルを読み込みます。</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX クラスタと運用者チャット。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>リアルタイムの DX スポット。ダブルクリック: 無線機がその周波数に移動します。</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>クラスタのアドレス、ログイン、フィルタ。</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>コマンドを入力できるプレーンテキストのクラスタ。</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>VHF、UHF、マイクロ波、6 m、ローバンドの交信を調整する ON4KST チャット。</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>KST チャットのコールサイン、パスワード、ルーム。</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>リストやグラフの独立ウィンドウ。</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>現在アクティブな局のリスト、得点と優先度付き。</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>加算中の周期。</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>VHF 機能付きの JT4 または JT65 モードが必要です。</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>現在のコンテストで行った QSO。</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>あなたが Fox のときに行った QSO。</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>あなたの WSPR 送信を受信した局、距離と dB 付き。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter によるあなたを受信している局の地図とリスト。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>忙しい間に聞こえた CQ、後で呼び返すために。</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>あるバンドで送信し別のバンドで受信: 衛星とスプリット。</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>SDR で複数の HF バンドの FT8 と FT4 を同時に受信します。受信専用。</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>局のローテーター、出力、SWR を1つのウィンドウに。</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>PstRotator または rotctld でアンテナを回します: デコードをクリックするとそちらに向けます。</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>この時間のメテオスキャッタでアンテナを向ける方向を表示します。</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>FSK441、JTMS、ISCAT、JT6M 用の定型メッセージ。</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>送信中の保護と警告。</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>SWR が数秒間この値を超えると送信を止めます。設定 › 無線機 の SWR チェックが必要です。</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>無線機の ALC が動作すると、自動で送信音量を下げます: よりきれいな信号。</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>送信中に ALC がスケールの半分を超え続けると警告します。</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>送信出力が半分以下に下がると警告します。</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>チューンがオンのままの時間。チューンはキャリアを送信します。</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>ログや他のプログラムが NBMODES と一緒に無線機を使えるようにします。</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>この PC の他のプログラムが NBMODES 経由で無線機を制御できるようにします。</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>TCI を使うプログラムが NBMODES に接続できるようにします。</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>機種が対応していれば、PC から無線機の電源をオン・オフします。</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>制御ケーブル経由で無線機の電源を入れます。</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>確認の後、無線機の電源を切ります。</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>受信の精密調整: めったに必要ありません。</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>測定値を削除して、補正なしのスペクトラムに戻します。</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>雑音だけで無線機のフィルタを測定します: その後スペクトラムが平坦に見えます。</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>無線機のフィルタの位相を測定します: MSK144 が改善します。</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>測定した位相補正を表示して適用します。</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>FreqCal モードで基準局を順に受信し、無線機の誤差を測定します。送信はしません。</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>測定値から補正を計算し、確認すれば適用します。</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>プログラムのチェックと他のデコーダとの比較。</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>プログラムと PC を自動でチェックして概要を表示します。何も変更しません。</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>同じ音声で JTDX を動かしてデコードを比較します。</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>同じ音声で MSHV を動かしてデコードを比較します。</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>一連のチェックを自動で実行し、レポートを書きます。</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>サンプル信号でアプリオリ情報がどれだけ寄与するかを測定します。</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>HF での IC-7300 を使ったステップごとのガイド付きテスト。送信する段階があります。</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>PSK Reporter による、あなたを受信している局とあなたが受信している局の地図。</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>別の周波数を打ち合わせるメッセージを準備します。</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>複数のコピーを開いているとき、同時に送信しないようにします。</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>チューンと無線機の ALC を使って音声レベルを設定します。送信します。</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>別のプロファイルを作成します。例えば移動運用や特別コールサイン用。</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>使用中のプロファイルの名前とコールサインを変更します。</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>完全なコンフィグレーションは コンフィグレーション メニューで作成します。</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>NBMODES のマニュアル。</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>公式サイトの WSJT-X ガイド(英語)。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>PC にインストールされた WSJT-X ガイド: インターネットなしで使えます。</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>公式サイトの WSJT-X リリースノート(英語)。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>各モードの短いガイド(英語)。</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>DXペディションとの交信方法: Fox と Hound。</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>SuperFox を使う DXペディションとの交信方法。</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>FST4 と FST4W の始め方。</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>Q65 の始め方。</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>広帯域受信機で MAP65 を使って EME をする方向け。</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>QMAP で EME バンド全体を見る方向け。</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>インターネットの便利なファイル。</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>無線機なしでデコーダを試せるサンプル録音。</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>1年の中で EME に良い日と悪い日。</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>すべてのキーの組み合わせ。</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>Ctrl、Shift、Alt と組み合わせたクリック、ダブルクリック、右クリックの動作。</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>通常の JT65 メッセージに収まるプリフィックスとサフィックス。</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>この PC のプロセッサ、メモリ、画面に最適な設定を提案します。</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>NBMODES が現在使っているメモリとプロセッサの量。</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>新しいバージョンを確認し、インストールのタイミングを選べます。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>IC8TEM に不具合やアイデアを書き送ります。</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>ヘルプ依頼用に、ログと設定をパスワードなしで1つのファイルにまとめます。</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>プログラムの作者とライセンス。</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>WSJT-X の名称の使用に関する規則。</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>バージョン、作者、謝辞。</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>ニューラルネットワークがあなたの信号から学習した内容を削除します。</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>音声、無線機、時計、設定をチェックし、直すべき点を示します。</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>ポインタがメニュー項目の上にあるとき、これらの説明を表示します。</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>推奨: 現在は両方のデコーダを使います。</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>常に両方を使います: より多くのピングを捉えます。</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>デコーダ1つのみ: PC の負荷が減り、ピングは少し減ります。</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>MSHV デコーダのみ: PC の負荷が減り、ピングは少し減ります。</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>選択は次回のプログラム起動時から有効です。</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>トランスバーターを使うバンドでは SWR による停止は動作しません。</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>自動では応答しません: ダブルクリックで選びます。</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>最初にデコードされた局に応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>最も遠い局に応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>最も強い信号に応答します: より確実な QSO。送信します。</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>最も弱い信号に応答します。送信します。</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>呼んできた局をランダムな順に。</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>呼んできた局をコールサイン順に。</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>呼んできた局をロケーター順に。</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>強い信号から。</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>遠い局から。</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>最近受信した局から。</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>呼んできた局を大陸ごとにまとめて。</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>得点の高い順。</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>複合コールサインでは、完全なコールを最初のメッセージに入れます。</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>完全なコールをレポートのメッセージに入れます。</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>完全なコールを最後の 73 だけに入れます。</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>DTR ラインを High に保ちます: 電源供給にこれを必要とするインターフェースがあります。</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>DTR ラインを Low に保ちます。</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>RTS ラインを High に保ちます: 電源供給にこれを必要とするインターフェースがあります。</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>RTS ラインを Low に保ちます。</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>このプロファイルに切り替えます: 一緒に保存されたコールサイン、ロケーター、無線機の設定。</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>確認の後、使用中のプロファイルを削除します。</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>コンフィグレーションを開きます: 作成、コピー、名前変更、削除。</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>このコンフィグレーションでプログラムを再起動します: 無線機、音声、その他すべて。</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>現在使用中のものです。</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>このプロファイルの名前、コールサイン、ロケーターを変更します。</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>確認の後、このプロファイルを削除します。</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>このコンフィグレーションでできること。</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>このコンフィグレーションでプログラムを再起動します。</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>このコンフィグレーションのコピーを作成します。</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>このコンフィグレーションの設定を別のものに上書きコピーします。</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>このコンフィグレーションを工場出荷時の設定に戻します。</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>このコンフィグレーションの名前を変更します。</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>このコンフィグレーションを削除します。</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>KST サーバーから届いた生のテキストを表示します。</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>サーバーにユーザーリストを再要求します。</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>古いログのコピーを残して、空のログを開始します。</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>ログのコピーを日付と時刻付きで隣に保存します。</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>ADIF ファイルの QSO を、既存のものを除いて追加します。</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>別のログソフトのデータベースから QSO を追加します。</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>選択した QSO だけを ADIF ファイルに書き出します。</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>ログ全体を ADIF ファイルに書き出します。</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>コンテスト用に Cabrillo 形式でログを書き出します。</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>VHF・UHF コンテスト用に EDI 形式でログを書き出します。</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>QSL リクエストに応えるため、1つの局との QSO を抽出します。</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>選択した QSO(または確認後にすべて)をこのサービスに送ります。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>狭いウィンドウでこのピングだけを再デコードします。</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>2倍の長さのウィンドウでこのピングを再デコードします。</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>この局のスポットを DX クラスタに送ります: 全員に見えます。</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>この局のスポットを DXSummit に送ります: 全員に見えます。</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>無線機をこの信号の周波数に移動します。</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>このデコードリストを空にします。保存されたログは変わりません。</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>この局の追跡をやめます。</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>試行回数をゼロからにして、この局を再び呼びます。送信します。</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>この局をキューに戻します。</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>この値をプログラムが自動で補正するようにします。</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>チューンの出力を下げるには Vol TX スライダーを動かしてください。</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>デコード行のすべてのフィルタのウィンドウを開きます。</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>テーブルに周波数を追加します。</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>選択した行をテーブルから削除します。</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>不足している推奨周波数を追加します。</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>テーブルをファイルのものに置き換えます。</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>テーブルをファイルに保存します。</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>ファイルの周波数をテーブルに追加します。</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>テーブルを工場出荷時の周波数に戻します。</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>局のテーブルにバンドを追加します。</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>選択した行を削除します。</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>選択したメッセージを削除します。</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>この種類の行の文字色を選びます。</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>通常の文字色のままにします。</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>この種類の行の背景色を選びます。</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>背景色を取り除きます。</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>この項目を「既定 1」の色に戻します。</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>WSJT-X の元の色。</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>WSJT-X の2つ目の色セット。</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>明るいテーマに合う NBMODES の色。</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>暗いテーマに合う NBMODES の色。</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>赤と緑が区別しにくい方向け。</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>青と黄が区別しにくい方向け。</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>非常にはっきりした色、遠くからでも読めます。</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>薄暗い部屋向けの柔らかい色。</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>Solarized パレット。</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>色なし、グレーの濃淡のみ。</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>「既定 1」の色に戻します。あなたの選択は失われます。</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>「既定 2」の色に戻します。あなたの選択は失われます。</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>メニューのツールチップ</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>「今後表示しない」でオフにした起動画面が、次回の起動時に再び表示されます。</translation>
+    </message>
+    <message>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>PSK Reporter によると、過去 30 分間に自局を受信したすべての局を dB と距離つきで表示します。インターネットが必要です。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
+        <translation>よりシンプルなウィンドウ：☰ メニュー 1 つ、青いバーにプロファイルとモード/バンドのドロップダウン、JTDX ビューは列表示。</translation>
+    </message>
+    <message>
+        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
+        <translation>新規インストールではスペクトルは既定で 0-3000 Hz ですが、デコードは MSHV デコーダでも常に少なくとも 4000 Hz まで届きます。</translation>
+    </message>
+    <message>
+        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
+        <translation>DX と同じ周波数での送信：許可されるようになりました（チェックは全員オン、設定でオフにできます）。W&amp;P+ Hunt と Multi Answer では停止は維持されます。</translation>
+    </message>
+    <message>
+        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
+        <translation>無線機でのフリーズはなくなりました：固まった CAT は 45 s 後に警告で検出、TCI（ExpertSDR、SunSDR）は自動で再接続、プログラムは待たずに終了します。</translation>
+    </message>
+    <message>
+        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
+        <translation>NBMODES が 60 s 応答しないと、サポート用 ZIP を用意した警告が表示されます。プログラムが勝手に終了することはありません。</translation>
+    </message>
+    <message>
+        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
+        <translation>同じ無線機で 2 つ目の NBMODES は受信専用モードで起動します：競合も送信もありません。</translation>
+    </message>
+    <message>
+        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
+        <translation>RAM を削減：約 80 MB 減、4 GB の PC と 32 ビット版ではパネル履歴を 2000 行に、ドライバがメモリリークする場合は GPU ウォーターフォールを CPU に切り替えます。</translation>
+    </message>
+    <message>
+        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
+        <translation>高速 CALL3：コールサイン一覧は 7 秒ではなく 0.5 秒未満で読み込まれ、1 時間ごとに保存されます。開いている 2 つの NBMODES の遅延「(L)」デコードは混ざらなくなりました。</translation>
+    </message>
+    <message>
+        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
+        <translation>JTDX インポートの改善：明るい色と暗い色、Wanted リスト、サウンドアラート、フィルタ。</translation>
+    </message>
+    <message>
+        <source>Updated manual in Italian, English and 19 more languages.</source>
+        <translation>マニュアルを更新：イタリア語、英語、さらに 19 言語。</translation>
     </message>
 </context>
 </TS>

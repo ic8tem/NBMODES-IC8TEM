@@ -1,0 +1,66 @@
+{
+  "nota": "Voce 468 (17/12): zone di tools/dividi-nbmlayout.mjs. Ogni funzione MainWindow:: va nel file della prima regola il cui nome la descrive per intero (espressione regolare); le altre restano in mainwindow_nbmlayout.cpp. Funzioni nuove: aggiungerle qui prima di dividere.",
+  "zone": [
+    {
+      "file": "mainwindow_nbmlayout_barre.cpp",
+      "descrizione": "barre e fasce della vista normale (bozzetto Main.dc): costruzione, pillole Modo/Banda, cifre della frequenza, fumetti.",
+      "funzioni": [
+        "nbmBuildMockupLayout", "nbmRefreshMockup", "nbmApplyTooltips",
+        "nbmFreqDigitWeightAt", "nbmDialLabelUnderMouse", "nbmDialDigitClick", "nbmWheelApply",
+        "nbmFitBandPill", "nbmApplyHiddenBands", "nbmModeButtonsDialog", "nbmApplyLogFilter"
+      ]
+    },
+    {
+      "file": "mainwindow_nbmlayout_viste.cpp",
+      "descrizione": "viste compatta, JTDX, MSHV e normale: disposizione, adattamento alla finestra, menu delle viste.",
+      "funzioni": [
+        "nbmBuildCompact", "nbmSyncViewActions", "nbmApplyMshvLayout", "nbmMshv(Tighten|Spectrum|FreeSpectrum|SetSpectrum|MsSide)",
+        "nbmProf\\w*", "nbmApplyCompactSide", "nbmG19BuildCommands", "nbmRefreshCompact\\w*", "nbmApplyInstance\\w*",
+        "nbmSetEmeView", "nbmFillCompactCombos", "nbmShownAudioDb", "nbmTxSecsText", "nbmFitCompactDigits",
+        "nbmFitMain\\w*", "nbmApplyNormalFold", "nbmPlaceSideExtra", "nbmSetCardCompact", "nbmSetMainArrangement",
+        "nbmPlaceTxRows", "nbmDxpedFitStack", "nbmArrangeMenus", "nbmBuildMainMenu", "nbmArrangeTxGrid",
+        "nbmSyncLowerPanel", "nbmSetAsideWindow"
+      ]
+    },
+    {
+      "file": "mainwindow_nbmlayout_ascolto.cpp",
+      "descrizione": "ascolto largo, filtri, DX cluster e spot, statistiche delle decodifiche.",
+      "funzioni": [
+        "nbmListen\\w*", "nbmLoadFilter", "nbmFilterAccepts", "nbmAddGeneralFilterActions", "nbmFilterDialog",
+        "nbmApplyClusterSettings", "nbmDm4xApply", "nbmSetupCluster", "nbmCluster\\w*", "nbmSpotDialog",
+        "nbmWideWatch", "nbmApplyFeeds", "nbmDecodeStats\\w*"
+      ]
+    },
+    {
+      "file": "mainwindow_nbmlayout_sdr.cpp",
+      "descrizione": "CAT e rete (riconnessioni), SDR e secondo canale, display dei ping.",
+      "funzioni": [
+        "nbmCatReconnect\\w*", "nbmReconnectTick", "nbmNet\\w*", "nbmEnsurePingDisplay", "nbmPingPick",
+        "nbmSdr\\w*", "nbmSr\\w*", "nbmShowSdrError", "nbmRefreshSdrStatusRow", "nbmApplySdrConfig",
+        "nbmSecondChannel", "nbmEnsurePing2", "nbmOpenPing2", "nbmNoteRadioDecode", "nbmDualSameFreqPopup",
+        "nbmTciAgcFeed", "nbmShowMsDisplaySoon"
+      ]
+    },
+    {
+      "file": "mainwindow_nbmlayout_ms.cpp",
+      "descrizione": "meteor scatter e VHF: FSK441, JT65 VHF, onda TX dei modi MS, pillole MS.",
+      "funzioni": [
+        "nbmFsk441\\w*", "nbmMsTxModeId", "nbmGenMsTxWave", "nbmJt65Vhf", "nbmSelectMsMode", "nbmSyncMsPills",
+        "nbmIsMsMode"
+      ]
+    },
+    {
+      "file": "mainwindow_nbmlayout_stato.cpp",
+      "descrizione": "stato e servizi: scheda Stato, WSPR, attivita' FT8, aerei, KST, EME, caccia, aggiornamenti, risorse.",
+      "funzioni": [
+        "nbmRefreshStatusCard", "nbmSetupUpdater", "nbmUpdaterDialog", "nbmNotifyBeep", "nbmLiveTropoOffer",
+        "nbmSetupKst", "nbmKst\\w*", "nbmSetupEme", "nbmEme\\w*", "nbmMoonData", "nbmRepairEdge",
+        "nbmSetupAircraft", "nbmAircraft\\w*", "nbmActivity\\w*", "nbmWantedQsoLogged", "nbmFt8Activity\\w*",
+        "nbmSetFt8Activity", "nbmWspr\\w*", "nbmBuildWsprPanels", "nbmRefreshWspr", "nbmShowWsprHeard",
+        "nbmHunt\\w*", "nbmResourcesWindow", "nbmLogResources", "nbmClockFix\\w*", "nbmGridWindow",
+        "nbmJtdxParallel", "nbmMshvParallel", "nbmModeFamily", "nbmSaveFamilyWindows", "nbmRestoreFamilyWindows",
+        "nbmPruneSavedWav"
+      ]
+    }
+  ]
+}

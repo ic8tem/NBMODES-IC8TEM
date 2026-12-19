@@ -12,9 +12,11 @@ module ft8_engine_kernel
   use ft8_decodevar, only: ltry_a8
   use ft8_decode_ranges, only: max_ft8_decode_ranges, partition_ft8_decode_range
   use ft8_mtd_residual, only: mtd_prepare,mtd_finish,mtd_worker_residual,mtd_worker_spectrum
+  use ft8var_rc9, only: rc9_prepare   ! IC8TEM-Claude (15/12): porting rc9 in ft8var
   use decoder_callbacks, only: decoder_callback_context,counting_ft8_decoder, &
        counting_ft8_decodervar,ft8_decoded,ft8_decodedvar, &
-       nbm_period_utc,nbm_period_n,nbm_period_msgs,nbm_period_freqs
+       nbm_period_utc,nbm_period_n,nbm_period_msgs,nbm_period_freqs,nbm_period_dts, &
+       nbm_period_ap
   use decode_completion_module, only: decode_completion_result,reset_decode_completion, &
        set_decode_completion,write_decode_progress
   use sfrx_engine, only: sfrx_decode
@@ -428,6 +430,10 @@ contains
            call partition_ft8_decode_range(nfa,nfb,numthreads,ft8_range_low, &
                 ft8_range_high,ft8_range_count)
            numthreads=ft8_range_count
+           ! IC8TEM-Claude (15/12, porting rc9 in ft8var): fondo spettrale e stato del periodo per
+           ! remove_tone e per la coda delle decodifiche anticipate (lib/ft8var/ft8var_rc9.f90).
+           call rc9_prepare(dd8,nfa,nfb,params%kin, &
+                .not.logical(params%ndiskdat) .and. .not.logical(params%nagainfil))
            call mtd_prepare(dd8,numthreads,cooperative=.true.)
            call fillhashvar(numthreads,.false.,knowledge)
            call ft8apsetvar(params%lmycallstd,params%lhiscallstd,numthreads,knowledge)
@@ -631,6 +637,13 @@ contains
         call timer('sfprobe ',1)
      endif
 
+     ! IC8TEM-Claude (15/12, IC8TEM: «WSJT-X b8 in aggiunta»): dopo il multithread gira anche il decoder di WSJT-X
+     ! 3.3.0-beta8 e aggiunge solo le righe nuove (run_b8_extra). IC8TEM-Claude (16/12, voce 439, revisione 2.2):
+     ! per ultimo, dopo NB2, la riparazione degli impulsi e la prova SuperFox, cosi' non toglie loro tempo.
+     if(params%lmultift8 .and. params%nmode.eq.8 .and. params%nzhsym.ge.48 .and.          &
+          .not.params%b_superfox .and. ncontest.ne.6 .and. ncontest.ne.7 .and.          &
+          .not.logical(params%nagainfil)) call run_b8_extra()
+
      j=0
      if(ncontest.eq.6) then
         ! Fox mode: save decoded Hound calls for possible selection by FoxOp
@@ -709,6 +722,223 @@ contains
 
 
   contains
+  subroutine run_b8_extra()
+! IC8TEM-Claude (15/12, IC8TEM: «WSJT-X b8 in aggiunta», «mi serve autoadattivita'»): il decoder FT8 di
+! WSJT-X 3.3.0-beta8 gira dopo il multithread e aggiunge solo le righe nuove. Due giri:
+!   1. sul residuo del multithread (i segnali gia' decodificati sono sottratti): costa meno e trova di piu';
+!   2. sull'audio originale del periodo, se resta tempo: trova righe in parte diverse dal giro 1.
+! IC8TEM-Claude (16/12, voce 439, revisione avversaria): rifatto.
+!  - Gira per ultimo nella finale, dopo NB2, la riparazione degli impulsi e la prova SuperFox: non toglie loro
+!    tempo (revisione 2.2).
+!  - Modo (NBM_B8ADD, oppure <temp_dir>/nbm_b8add.cfg, che prevale):
+!      0 spento: e' il modo di serie (misure del 16/12 qui sotto);
+!      1 anche in aria: ritarda la fine della finale (fino a 16 s dall'inizio del periodo), quindi la scelta della
+!        Multi Answer/W2 e la fase tardiva (revisione 2.5); solo per chi lo vuole provare;
+!      2 solo da disco (file aperti, riprove da disco, prove). In aria la decodifica finale finisce dove
+!        finiva: il decoder della beta8 sullo stesso audio c'e' gia', fuori dalla finale, nella fase tardiva della
+!        GUI (widgets/mainwindow_late.cpp, accesa di serie).
+!    Misure del 16/12 (voce 439), da disco, rc9 spento: C 415 -> 452/667 vere, DN 286 -> 343/488, nessuna falsa
+!    in piu' sui sintetici; ma su r15 (15 file veri del 15/12) +273 righe con almeno 10 false sicure (AP con il
+!    mio call come «IC8TEM 4G1CYL R AL43» a2, «IW1FWJ F1PBZ R+47» a7, «I52ELD/P M37JSF CO83») e CPU +45%.
+!    Regola della voce 439: di serie nessuna falsa in piu' della 1.10.0, quindi di serie spento; resta per le prove.
+!    NBM_B8ADD_SRC (prove): 0 solo audio originale, 1 solo residuo, 2 residuo e poi originale (di serie).
+!  - Riprova dell'operatore in aria: niente b8 (revisione 2.4).
+!  - In aria (modo 1) ogni giro parte solo se la sua durata media ci sta prima di 16 s; la stima scende del 20% a
+!    ogni periodo in cui il giro salta, cosi' dopo un'interruzione b8 riprova (revisione 2.0); un'interruzione
+!    registra la durata misurata; le corse da disco non toccano la stima. Con 1 solo core non parte; se nelle
+!    ultime 4 volte e' stato interrotto 3 volte salta 4 periodi.
+!  - Tabella a7: prima dei giri extra_begin la ruota (solo se e' del periodo di 30 s prima) e ci mette le righe
+!    gia' emesse, cosi' a7 non cerca il seguito delle stazioni gia' decodificate (revisione 2.1, 2.6, 2.7); il
+!    blocco a7 si fa solo nel primo giro e rispetta il limite di tempo (revisione 2.3).
+!  - Tabella degli hash: b8 ridecodifica anche le stazioni gia' decodificate e, a ogni unpack, riscrive i loro
+!    nominativi negli hash a 12 bit (una sola voce per hash): sulle registrazioni del 15/12 «<HA7TM> EG40RKV RR73»
+!    usciva «<SQ9OZJ> ...». Si salva la tabella prima di b8, la si rimette dopo e ci si aggiungono solo i
+!    nominativi delle righe nuove di b8.
+    use prog_args, only: temp_dir
+    use packjt77, only: pack77_for_state
+    implicit none
+    integer, save :: nmode=-1
+    integer, save :: nsrc=-1
+    real*8, save :: est(2)=0.d0          ! durata media dei due giri in aria (s)
+    integer, save :: nstop_hist=0        ! bit delle ultime 4 volte: 1 = interrotto dal limite
+    integer, save :: nskip=0
+    real*8, parameter :: DEADLINE=16.d0
+    integer(2), allocatable :: iwres(:)
+    type(pack77_state) :: kn_save
+    real*8 :: age,dur
+    integer :: lu,ios,mcfg,st,ncores,igiro,i,i3,n3,nbefore,nsecp,ispc
+    character(len=37) :: m37
+    integer(8) :: c0,c1,crate
+    logical :: ex,lnew,ltry,ldisk,lstopped,lran
+    character(len=8) :: ev
+    character(len=77) :: c77
+
+    if(nmode.lt.0) then
+       nmode=0
+       call get_environment_variable('NBM_B8ADD',ev,status=st)
+       if(st.eq.0) then
+          read(ev,*,iostat=ios) mcfg
+          if(ios.eq.0) nmode=mcfg
+       endif
+       nsrc=2
+       call get_environment_variable('NBM_B8ADD_SRC',ev,status=st)
+       if(st.eq.0) then
+          read(ev,*,iostat=ios) mcfg
+          if(ios.eq.0) nsrc=mcfg
+       endif
+    endif
+    mcfg=nmode
+    inquire(file=trim(temp_dir)//'/nbm_b8add.cfg',exist=ex)
+    if(ex) then
+       open(newunit=lu,file=trim(temp_dir)//'/nbm_b8add.cfg',status='old',action='read',iostat=ios)
+       if(ios.eq.0) then
+          read(lu,*,iostat=ios) mcfg
+          if(ios.ne.0) mcfg=nmode
+          close(lu)
+       endif
+    endif
+    if(mcfg.le.0) return
+    ldisk=logical(params%ndiskdat)
+    if(.not.ldisk) then
+       if(mcfg.ne.1) return                 ! di serie (2): in aria niente, vedi sopra
+       if(logical(params%nagain)) return    ! riprova dell'operatore in aria
+       ncores=1
+!$     ncores=omp_get_num_procs()
+       if(ncores.lt.2) return
+       if(nskip.gt.0) then
+          nskip=nskip-1
+          return
+       endif
+       if(popcnt(iand(nstop_hist,15)).ge.3) then
+          nskip=4
+          nstop_hist=0
+          return
+       endif
+    endif
+
+    nbefore=0
+    if(nbm_period_utc.eq.params%nutc) nbefore=nbm_period_n
+    kn_save=knowledge
+    ! tabella a7: rotazione e righe gia' emesse nel periodo, prima dei giri
+    call state%my_ft8%extra_begin(params%nutc,nbm_period_msgs(1:nbefore),nbm_period_freqs(1:nbefore), &
+         nbm_period_dts(1:nbefore),nbefore)
+    lstopped=.false.
+    lran=.false.
+    do igiro=1,2
+       if(igiro.eq.1 .and. nsrc.eq.0) cycle
+       if(igiro.eq.2 .and. nsrc.eq.1) cycle
+       if(igiro.eq.1 .and. .not.state%mtd_residual_ready) cycle
+       if(ldisk) then
+          state%my_ft8%extra_deadline=0.d0
+       else
+          age=nbm_period_age()
+          if(age.ge.DEADLINE) exit
+          if(age+est(igiro).ge.DEADLINE) then
+             est(igiro)=0.8d0*est(igiro)       ! revisione 2.0: la prossima volta forse ci sta
+             cycle
+          endif
+          state%my_ft8%extra_deadline=DEADLINE
+       endif
+       ! righe gia' emesse nel periodo (multithread, NB2 e giro 1): non si ripetono
+       if(allocated(state%my_ft8%known_extra)) deallocate(state%my_ft8%known_extra)
+       state%my_ft8%nknown_extra=0
+       if(nbm_period_utc.eq.params%nutc .and. nbm_period_n.gt.0) then
+          allocate(state%my_ft8%known_extra(nbm_period_n))
+          state%my_ft8%known_extra=nbm_period_msgs(1:nbm_period_n)
+          state%my_ft8%nknown_extra=nbm_period_n
+       endif
+       state%my_ft8%extra_stopped=.false.
+       state%my_ft8%extra_mode=.true.
+       state%my_ft8%extra_a7=.not.lran       ! blocco a7 solo nel primo giro che gira
+       state%my_ft8%ndec_early=0         ! niente decodifiche anticipate di b8: parte dall'audio intero
+       state%my_ft8%audio_ready=.false.
+       lnew=.true.
+       ltry=.false.                      ! a8 l'ha gia' provato il multithread
+       call system_clock(c0,crate)
+       call timer('ft8b8add',0)
+       if(igiro.eq.1) then
+          allocate(iwres(180000))
+          iwres=int(nint(max(-32767.0,min(32767.0,dd8(1:180000)))),2)
+          call state%my_ft8%decode(ft8_decoded,iwres,params%nQSOProgress,params%nfqso, &
+               params%nftx,lnew,params%nutc,params%nfa,params%nfb,50,params%ndepth,     &
+               0.0,ncontest,.false.,logical(params%lft8apon),ltry,                      &
+               logical(params%lapcqonly),params%napwid,mycall,hiscall,hisgrid,          &
+               params%ndiskdat)
+          deallocate(iwres)
+       else
+          call state%my_ft8%decode(ft8_decoded,id2,params%nQSOProgress,params%nfqso,   &
+               params%nftx,lnew,params%nutc,params%nfa,params%nfb,50,params%ndepth,     &
+               0.0,ncontest,.false.,logical(params%lft8apon),ltry,                      &
+               logical(params%lapcqonly),params%napwid,mycall,hiscall,hisgrid,          &
+               params%ndiskdat)
+       endif
+       call timer('ft8b8add',1)
+       call system_clock(c1)
+       dur=dble(c1-c0)/dble(max(1_8,crate))
+       lran=.true.
+       if(ldisk) cycle                       ! da disco la stima non cambia
+       if(state%my_ft8%extra_stopped) then
+          lstopped=.true.
+          est(igiro)=max(est(igiro),dur)     ! interrotto: almeno la durata misurata
+          exit
+       endif
+       if(est(igiro).le.0.d0) then
+          est(igiro)=dur
+       else
+          est(igiro)=0.7d0*est(igiro)+0.3d0*dur
+       endif
+    enddo
+
+    ! tabella degli hash: quella di prima piu' i nominativi delle righe nuove di b8
+    knowledge=kn_save
+    if(nbm_period_utc.eq.params%nutc) then
+       do i=nbefore+1,nbm_period_n
+          if(index(nbm_period_msgs(i),'<...>').gt.0) cycle
+          i3=-1; n3=-1
+          call pack77_for_state(knowledge,nbm_period_msgs(i),i3,n3,c77)
+       enddo
+    endif
+    ! IC8TEM-Claude (16/12): le righe nuove di b8 entrano anche nella storia del multithread (even/odd di
+    ! ft8_mod1), che al periodo dopo dello stesso turno le cerca con FT8SD come fa con le sue. Filtri come quelli
+    ! del multithread (ft8_decodevar): niente hash, niente '/', non le righe che cominciano col proprio call.
+    ! IC8TEM-Claude (17/12, voce 460, verifica 451 R2-4): il multithread controlla anche i3 (i3=0/3 e testo libero
+    ! restano fuori da soli: genft8sdvar li rifiuta) ma non ha righe a7. Le a7 di b8 (iaptype 7, ft8_decode) sono le
+    ! piu' a rischio di falsi (es. «IW1FWJ F1PBZ R+47»): non entrano nella storia, altrimenti FT8SD le cercherebbe
+    ! al periodo dopo.
+    nsecp=mod(params%nutc,100)
+    if(lran .and. nbm_period_utc.eq.params%nutc .and. mod(nsecp,15).eq.0) then
+       do i=nbefore+1,nbm_period_n
+          m37=nbm_period_msgs(i)
+          if(nbm_period_ap(i).eq.7) cycle         ! voce 460: righe a7 di b8
+          if(index(m37,'<').gt.0) cycle
+          if(index(m37,'/').gt.0 .and. m37(1:3).ne.'CQ ') cycle
+          ispc=index(m37,' ')
+          if(ispc.le.1) cycle
+          if(m37(1:ispc-1).eq.trim(mycall)) cycle
+          if(nmsg.ge.size(even)) exit
+          nmsg=nmsg+1
+          if(nsecp.eq.0 .or. nsecp.eq.30) then
+             even(nmsg)%msg=m37; even(nmsg)%freq=nbm_period_freqs(i)
+             even(nmsg)%dt=nbm_period_dts(i); even(nmsg)%lstate=.true.
+          else
+             odd(nmsg)%msg=m37; odd(nmsg)%freq=nbm_period_freqs(i)
+             odd(nmsg)%dt=nbm_period_dts(i); odd(nmsg)%lstate=.true.
+          endif
+       enddo
+    endif
+    ! IC8TEM-Claude (16/12, voce 439): scritto dopo la regione parallela, da un thread solo: nessuna corsa con
+    ! i thread del multithread (le tabelle dei modelli FT8SD sono comunque una per thread).
+    if(lran .and. .not.ldisk) then
+       nstop_hist=iand(ishft(nstop_hist,1),15)
+       if(lstopped) nstop_hist=ior(nstop_hist,1)
+    endif
+    state%my_ft8%extra_deadline=0.d0
+    state%my_ft8%nknown_extra=0
+    state%my_ft8%extra_stopped=.false.
+    state%my_ft8%extra_mode=.false.
+    state%my_ft8%extra_a7=.true.
+  end subroutine run_b8_extra
+
   subroutine run_ft8_mtd_a8_decode()
     implicit none
 

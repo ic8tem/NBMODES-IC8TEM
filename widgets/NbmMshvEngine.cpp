@@ -378,6 +378,9 @@ namespace nbm
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
     runUtc_ = utc;
     applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
+    // IC8TEM-Claude (17/12, voce 483 seguito): limite alto di FT8/FT4/FT2/Q65; frequenza RX (1270.46) e inizio (200 Hz)
+    // restano i valori di serie di DecoderMs, che NBMODES non ha mai cambiato. A thread fermo, come applyFskRx
+    if (decodeHighHz_ > 0) dec_->SetRxFreqF0F1 (1270.46, 200.0, double (decodeHighHz_));
     dec_->SetDecode (buf_.data (), int (buf_.size ()), utc, istart, side, false, false, false);
   }
 

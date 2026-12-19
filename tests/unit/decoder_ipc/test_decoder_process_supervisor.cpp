@@ -47,6 +47,9 @@ namespace
 #else
     if ("stubborn" == behaviour) std::signal (SIGTERM, noteTerm);
 #endif
+    // IC8TEM-Claude (18/12, voce 496 pezzo 4): "loader" = uscita del caricatore di Windows per una DLL che manca
+    // (STATUS_DLL_NOT_FOUND), che Qt conta come crash
+    if ("loader" == behaviour) return static_cast<int> (0xC0000135u);
     if ("exit" == behaviour)
       {
         std::fputs ("fatal: no handshake\n", stderr);
@@ -170,6 +173,7 @@ private Q_SLOTS:
   void silentDecoderFailsAtTheStartLimit ();
   void launchFailureFailsStartup ();
   void exitBeforeHandshakeDrainsOutputThenFailsStartup ();
+  void loaderExitBeforeHandshakeIsOneStartExit ();
   void unexpectedExitReportsCodeAndStderrTail ();
   void restartTerminatesThenKillsThenRelaunches ();
   void restartOfAnExitedDecoderRelaunchesAtOnce ();
@@ -283,6 +287,25 @@ void TestDecoderProcessSupervisor::exitBeforeHandshakeDrainsOutputThenFailsStart
   QCOMPARE (harness.events.last (), QByteArrayLiteral ("failed"));
   QCOMPARE (harness.events.at (harness.events.size () - 2), QByteArrayLiteral ("output"));
   QVERIFY (harness.supervisor.failureDetail ("reason").endsWith ("fatal: no handshake\n"));
+}
+
+// IC8TEM-Claude (18/12, voce 496 pezzo 4, revisione): la DLL mancante arriva come StartExit con il codice del
+// caricatore, una volta sola (prima: StartError «Process crashed» senza codice), cosi' la finestra spiega quale DLL
+void TestDecoderProcessSupervisor::loaderExitBeforeHandshakeIsOneStartExit ()
+{
+#ifndef Q_OS_WIN
+  QSKIP ("codice del caricatore di Windows");
+#endif
+  Harness harness {"loader"};
+  harness.supervisor.start ();
+
+  QTRY_COMPARE_WITH_TIMEOUT (harness.failures.count (), 1, 20000);
+  QTest::qWait (300);
+  QCOMPARE (harness.failures.count (), 1);
+  auto const failure = harness.failure ();
+  QCOMPARE (failure.kind, Kind::StartExit);
+  QCOMPARE (quint32 (failure.code), 0xC0000135u);
+  QCOMPARE (harness.supervisor.phase (), DecoderProcessSupervisor::Phase::Failed);
 }
 
 void TestDecoderProcessSupervisor::unexpectedExitReportsCodeAndStderrTail ()

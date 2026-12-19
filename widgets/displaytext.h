@@ -98,6 +98,10 @@ public:
   void setNbmCallMenuHook (std::function<void (QMenu *, QString const&)> hook) {nbm_call_menu_hook_ = std::move (hook);}
 
   explicit DisplayText(QWidget *parent = nullptr);
+  // IC8TEM-Claude (17/12, voce 481 A14): righe tenute dai pannelli, da nbm::panelMaxLines (RAM del PC); main () la
+  // fissa prima di creare la finestra, vale per i pannelli creati dopo
+  static void setNbmMaxLines (int lines) {s_nbmMaxLines = lines;}
+  static int nbmMaxLines () {return s_nbmMaxLines;}
   void set_configuration (Configuration const * configuration, bool high_volume = false);
   void setContentFont (QFont const&);
   QFont contentFont () const {return char_font_;}
@@ -137,6 +141,8 @@ public:
                                 Qt::KeyboardModifiers, QString const& clicked_token);
   Q_SIGNAL void erased ();
 
+  void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
+  void nbmHighlightNextRow (QColor const& c) {m_nbmHlColor = c;}   // voce 441: righe scritte senza displayDecodedText (SuperFox)
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
                           , QString const& call1 = QString {}, QString const& call2 = QString {}, QTextCursor::MoveOperation location=QTextCursor::End);
   Q_SLOT void clear ();
@@ -169,19 +175,31 @@ private:
 
   Configuration const * m_config;
   bool m_bPrincipalPrefix;
+  // IC8TEM-Claude (17/12, voce 465): ultima scrittura di displayTransmittedText, per «Nascondi le TX interrotte»
+  // (righe scritte, in fondo al pannello, quando e su che frequenza)
+  QStringList m_nbmLastTxLines;
+  qint64 m_nbmLastTxMs {-1};
+  qint32 m_nbmLastTxFreq {-1};
+  QStringList nbmLastBlockTexts (int n) const;
+  void nbmRemoveLastBlocks (int n);
   // stile della prossima riga inserita (NBMODES): consumato da insertText
   bool m_nbmStrike {false};
   bool m_nbmPskUnderline {false};
   bool m_nbmUnderline {false};
   bool m_nbmBold {false};
+  // liste della vista JTDX (nominativi, locatori, paesi): riga in corsivo maiuscolo in questo colore; non valido = no
+  QColor m_nbmHlColor;
   int m_nbmBlockMark {0};
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};
+  static inline int s_nbmMaxLines {5000};   // voce 481 A14
   static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};
   int m_nbmShowDxEnd {-1};   // fine del paese da colorare (Show DX)
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
+  static constexpr int kNbmToMeProperty = QTextFormat::UserProperty + 73;   // voce 442: riga indirizzata a me
+  bool m_nbmToMeRow {false};
   static constexpr int kNbmMarkerProperty = QTextFormat::UserProperty + 72;   // voce 109: posizione del pallino nella riga
 public:
   static QString nbmLineText (QTextBlock const& block);
@@ -192,6 +210,8 @@ public:
   void nbmAnswerCallsMe (nbm::CallsMeEntry const& e, Qt::KeyboardModifiers modifiers);
   // IC8TEM-Claude (7/12): doppia passata MSK144, la riga (W) gia' mostrata diventa (WM) quando MSHV conferma il ping
   bool nbmUpgradeSourceMark (QString const& hms, QString const& msg);
+  // IC8TEM-Claude (16/12, voce 450): segno del doppio ascolto «[S+R]», «[R]» in fondo a una riga della radio gia' scritta
+  bool nbmAppendLineMark (QString const& hms, QString const& msg, QString const& mark);
 private:
   QColor m_nbmMarkColor;   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32)
   // stesso mittente, stesso periodo, stessa frequenza: resta solo l'ultima decodifica (30/11)

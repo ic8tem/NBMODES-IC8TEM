@@ -1,6 +1,8 @@
 #include "NbmGpu.hpp"
 #include "NbmHostDialogs.hpp"
+#include "NbmGpuLeakGuard.hpp"   // voce 481: gpuLeakMemoActive
 
+#include <QDate>
 #include <QFile>
 #include <QFileInfo>
 #include <QCoreApplication>
@@ -178,6 +180,24 @@ namespace nbm
     return info;
   }
 
+  // IC8TEM-Claude (17/12, voce 462, IC8TEM: «valutare nuove ottimizzazioni cpu gpu ram»): HostProfile::key chiede solo
+  // il nome della scheda, a ogni avvio (1,5 s dopo la finestra). Passando da detectGpu () lanciava ogni volta un secondo
+  // nbmodes.exe (--nbm-gpu-probe) e lo aspettava nel thread grafico: misurato 0,7-0,9 s di finestra ferma e 0,3-0,4 s di
+  // CPU su i7 con 2 core, picco di 75 MB del processo figlio; sui PC vecchi circa 2-3 s. Sotto i 6 GB di RAM la sonda
+  // non serve a nient'altro (gpuWaterfallWanted risponde prima). Il nome viene da DXGI come in detectGpu (); solo se
+  // DXGI non lo dà si ripiega su detectGpu (), che usa il renderer OpenGL: la chiave resta identica in tutti i casi.
+  QString gpuName ()
+  {
+    static QString const dxgiName = [] {
+      GpuInfo g;
+#ifdef _WIN32
+      dxgiInfo (g);
+#endif
+      return g.name;
+    } ();
+    return dxgiName.isEmpty () ? detectGpu ().name : dxgiName;
+  }
+
   int gpuLoadPercent ()
   {
 #ifdef _WIN32
@@ -233,12 +253,20 @@ namespace nbm
     // si disegna con la GPU solo da 6 GB di RAM in su (prima 3 GB). Il driver OpenGL dentro il processo costa da 30 a
     // 75 MB di RAM e circa 100 MB di memoria impegnata (75 misurati col driver Intel di IC8TEM); con Qt 5 anche tutta la
     // finestra passa da OpenGL. Sui PC da 4 GB conviene il disegno raster di WSJT-X. Il controllo viene prima di
-    // detectGpu (), che qui non serve (la sonda gira comunque all'avvio per HostProfile::key, di solito in un processo
-    // a parte). La scelta esplicita «GPU» non cambia.
+    // detectGpu (), che qui non serve (dalla voce 462 HostProfile::key prende il nome della scheda da gpuName (), senza
+    // sonda: sotto i 6 GB la sonda non gira piu'). La scelta esplicita «GPU» non cambia.
     if (set == GpuWaterfall::Auto)
       {
         auto const ram = totalRamMB ();
         if (ram > 0 && ram < 6000) {say (QObject::tr ("drawn by the CPU: less than 6 GB of RAM")); return false;}
+        // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): con questa scheda la guardia
+        // (NbmGpuLeakGuard.hpp) ha gia' visto la memoria crescere senza fermarsi con la cascata su GPU: in «Auto» resta
+        // alla CPU anche nelle sessioni dopo, per 7 giorni (18/12, IC8TEM; poi si riprova: un driver nuovo puo' averla
+        // corretta). nbm::gpuLeakMemoActive in NbmGpuLeakGuard.hpp.
+        // Valore «scheda|aaaa-mm-gg». La scelta esplicita «GPU» lo toglie (MainWindow) e la guardia resta accesa
+        auto const leak = s ? s->value ("NBM/GpuLeakCard").toString () : QString {};
+        if (gpuLeakMemoActive (leak, gpuName (), QDate::currentDate ()))
+          {say (QObject::tr ("drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory")); return false;}
       }
     auto const& g = detectGpu ();
     if (!g.glOk) {say (QObject::tr ("drawn by the CPU: OpenGL not available")); return false;}

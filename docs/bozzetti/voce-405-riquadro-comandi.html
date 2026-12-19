@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Bozzetto voce 405: riquadro Comandi della vista compatta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#d9dde5;font:13px/1.3 "Segoe UI",sans-serif;color:#151a22;padding:20px}
+main{max-width:1100px;margin:auto}h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 6px}p{margin:0 0 8px;color:#3d4655;max-width:85ch}
+.duo{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.col{width:316px;background:#f0f0f0;border:5px solid #28344d;border-radius:4px;padding:8px;display:grid;gap:6px}
+.b{background:#fff;border:1px solid #cfd6e2;border-bottom-color:#8d96a5;border-radius:4px;padding:4px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.g{background:#dff3e4;border-color:#7cc58f;color:#0f5d2a;font-weight:700}.y{background:#ffe08a;border-color:#c25a00;font-weight:700}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.list{background:#fff;border:1px solid #cfd6e2;border-radius:6px;padding:4px 8px;font:12px/1.4 Consolas,monospace;height:70px;overflow:hidden}
+.vit{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 6px;align-items:center}.vit small{display:block;color:#56606f}
+input[type=range]{width:100%;min-width:50px;margin:0}
+.box{background:#fff;border:2px solid #1f6fe0;border-radius:6px;padding:6px;display:grid;gap:5px}
+.box b{font-size:12px;color:#1f3f75}.row{display:flex;gap:4px;align-items:center}.row>*{flex:1 1 auto}
+.sw{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:12px}
+.ma{background:#fff;border:1px solid #cfd6e2;border-radius:6px;padding:6px;font-size:12px;height:150px}
+.note{font-size:12px;color:#56606f;max-width:316px}
+.scroll{max-height:220px;overflow:auto}
+</style></head><body><main>
+<h1>Voce 405, punto 5: riquadro «Comandi» nella vista compatta</h1>
+<p>Richiesta di IC8TEM (13/12): «se io non attivo il multi answer mi fai vedere tutte le opzioni della vista classica che servono per l'operatività». Elenco dei comandi approvato il 13/12. Il bordo blu indica solo la parte nuova e nel programma non ci sarà.</p>
+<p>La riga Vol RX, Vol TX e Blocca Freq TX (voce 424) c'è già sotto i pulsanti, con la Multi Answer accesa e spenta, quindi il riquadro non la ripete.</p>
+
+<div class="duo">
+<div>
+<h2>Multi Answer spenta: riquadro Comandi</h2>
+<div class="col">
+  <div class="list">Frequenza RX<br>230845 -12 0.2 1523 ~ IK3BNO VA7QI -10</div>
+  <div class="grid4"><span class="b">Abilita TX</span><span class="b">Ferma TX</span><span class="b">Monitor</span><span class="b">Accorda</span><span class="b">Log QSO</span><span class="b">Decodifica</span><span class="b g">Auto</span><span class="b">Cancella</span></div>
+  <div class="vit"><span>Vol RX<small>-22 dB</small></span><input type="range" value="40"><span>Vol TX<small>2,0 dB</small></span><input type="range" value="70"></div>
+  <span class="b y">Blocca Freq TX  1500 Hz</span>
+  <div class="sw">Multi Answer <span class="b">spenta</span></div>
+  <div class="box scroll">
+    <b>Comandi</b>
+    <div class="row"><span>TX</span><span class="b">◀</span><span class="b">1500</span><span class="b">▶</span><span class="b">Tx←Rx</span></div>
+    <div class="row"><span>RX</span><span class="b">◀</span><span class="b">1523</span><span class="b">▶</span><span class="b">Rx←Tx</span></div>
+    <div class="row"><span>Rapporto</span><span class="b">-10</span><span class="b">Genera messaggi</span></div>
+    <div class="grid2"><span class="b">Chiama: CQ / primo</span><span class="b">Macro</span><span class="b">Stop</span><span class="b">Ignora</span><span class="b">Caccia W&amp;P</span><span class="b">Bypass</span></div>
+    <div class="row"><span>Watchdog TX</span><span class="b">6 min</span><span>AGC</span><span class="b">0 dB</span></div>
+    <div class="row"><span>F Tol</span><span class="b">500</span><span>T/R</span><span class="b">30 s</span><span>Sottomodo</span><span class="b">A</span></div>
+  </div>
+</div>
+<p class="note">Riga per riga in ordine d'importanza. Se la finestra è bassa, il riquadro scorre e nessun pulsante resta tagliato. F Tol, T/R e Sottomodo compaiono solo nei modi che li usano (MSK144, Q65, JT65...). Sono i comandi veri della vista classica, presi in prestito e restituiti all'uscita.</p>
+</div>
+
+<div>
+<h2>Multi Answer accesa: come oggi</h2>
+<div class="col">
+  <div class="list">Frequenza RX<br>230845 -12 0.2 1523 ~ IK3BNO VA7QI -10</div>
+  <div class="grid4"><span class="b">Abilita TX</span><span class="b">Ferma TX</span><span class="b">Monitor</span><span class="b">Accorda</span><span class="b">Log QSO</span><span class="b">Decodifica</span><span class="b g">Auto</span><span class="b">Cancella</span></div>
+  <div class="vit"><span>Vol RX<small>-22 dB</small></span><input type="range" value="40"><span>Vol TX<small>2,0 dB</small></span><input type="range" value="70"></div>
+  <span class="b y">Blocca Freq TX  1500 Hz</span>
+  <div class="sw">Multi Answer <span class="b g">accesa</span></div>
+  <div class="ma">Slot 1: VA7QI R-14<br>Slot 2: N7QT -08<br>Slot 3: libero</div>
+</div>
+<p class="note">Fuori da FT8 e FT4 la Multi Answer non c'è: allora il riquadro Comandi si vede sempre.</p>
+</div>
+</div>
+</main></body></html>

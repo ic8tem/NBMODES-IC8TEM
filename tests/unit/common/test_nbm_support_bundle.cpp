@@ -253,7 +253,7 @@ private Q_SLOTS:
     items[0].limit = 4096;   // registro troppo grande: solo la coda, da un inizio di riga
 
     auto const zipPath = d.filePath (nbm::support::fileName (QDateTime {{2026, 12, 10}, {22, 30, 5}, Qt::UTC}));
-    QCOMPARE (QFileInfo {zipPath}.fileName (), QString {"NBMODES-assistenza-20261210-223005Z.zip"});
+    QCOMPARE (QFileInfo {zipPath}.fileName (), QString {"NBMODES-support-20261210-223005Z.zip"});
     QString error;
     QVERIFY2 (nbm::support::create (zipPath, in, items, &error), qPrintable (error));
     QVERIFY (!QFileInfo::exists (zipPath + ".part"));

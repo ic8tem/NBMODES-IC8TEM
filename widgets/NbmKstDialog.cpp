@@ -2,6 +2,7 @@
 // IC8TEM-Claude (8/12, bozzetto KST approvato con le correzioni di IC8TEM: arancione per i messaggi verso di me, righe
 // strette): vedi NbmKstDialog.hpp.
 #include "NbmKstDialog.hpp"
+#include "NbmMenuTips.hpp"
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): sked da KST
 #include "NbmKstChat.hpp"   // per nbm::KstMessage
 #include <QAction>
@@ -130,10 +131,10 @@ namespace nbm
     more->setText (QStringLiteral ("⋯"));
     more->setPopupMode (QToolButton::InstantPopup);
     auto * menu = new QMenu {more};
-    auto * rawAct = menu->addAction (tr ("Show the server text"));
+    auto * rawAct = nbm::named (menu->addAction (tr ("Show the server text")), "nbmActKstRaw");
     rawAct->setCheckable (true);
-    connect (menu->addAction (tr ("Refresh the user list")), &QAction::triggered, this, [this] {Q_EMIT refreshUsers ();});
-    connect (menu->addAction (tr ("KST chat settings…")), &QAction::triggered, this, [this] {Q_EMIT openSettings ();});
+    connect (nbm::named (menu->addAction (tr ("Refresh the user list")), "nbmActKstRefresh"), &QAction::triggered, this, [this] {Q_EMIT refreshUsers ();});
+    connect (nbm::named (menu->addAction (tr ("KST chat settings…")), "nbmActKstDlgSettings"), &QAction::triggered, this, [this] {Q_EMIT openSettings ();});
     more->setMenu (menu);
 
     auto * top = new QHBoxLayout;
@@ -210,7 +211,7 @@ namespace nbm
       });
     connect (bRot, &QPushButton::clicked, this, [this] {
         auto const* s = station (selected_);
-        if (s && s->distanceKm > 0) Q_EMIT pointRotator (int (s->azimuthDeg + 0.5));
+        if (s && s->distanceKm > 0) Q_EMIT pointRotator (int (s->azimuthDeg + 0.5), s->grid);
       });
     connect (bAs, &QPushButton::clicked, this, [this] {
         auto const* s = station (selected_);

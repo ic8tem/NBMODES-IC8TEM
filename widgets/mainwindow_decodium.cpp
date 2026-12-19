@@ -36,6 +36,8 @@
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmDecodeHistory.hpp"
 #include "widgets/NbmDecodiumIdeas.hpp"
+#include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
+#include "widgets/NbmWheelGuard.hpp"   // voce 446: VolumeCauseScope
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp (PTT acceso)
 extern bool blocked;   // widgets/mainwindow.cpp (log appena accettato: 50 ms)
@@ -217,6 +219,10 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
       int const clipped = fresh ? counted : 0;
       bool const transmitted = m_nbmRxPeriodTx;
       m_nbmRxPeriodTx = tx;
+      // IC8TEM-Claude (16/12, voce 452, IK3BNO: spia AUDIO «OK» con la scheda audio al fondo scala): la spia misura dopo
+      // il Vol RX, il conto dei campioni saturi viene prima. Con la stessa soglia dell'avviso (40 campioni, solo
+      // ricezione) la spia passa a «ingresso saturo» per due periodi (nbm::spie::clippedRecently)
+      if (!transmitted && !m_diskData && clipped >= nbm::rxclip::Params {}.minClipped) m_nbmRxClipLastMs = now;
       if (m_nbmRxClipOn && !m_diskData && nbm::rxclip::endPeriod (m_nbmRxClip, nbm::rxclip::Params {}, clipped, transmitted, now))
         {
           showStatusMessage (tr ("Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the "
@@ -241,6 +247,7 @@ void MainWindow::nbmRxAutoFeed (float db, float peakDb)
           int const v = nbm::tciagc::applyStep (cur, step, slider->minimum (), slider->maximum ());
           if (v != cur)
             {
+              nbm::VolumeCauseScope const cause {"Vol RX automatico"};   // voce 446: la causa nella riga del registro
               slider->setValue (v);   // stesso percorso del cursore: guadagno e NBM/RxGainDb
               LOG_INFO ("Vol RX automatico (voce 231): livello medio fuori fascia, " << cur << " -> " << v << " dB");
             }
@@ -339,6 +346,7 @@ void MainWindow::nbmAlcCalProcess ()
       // IC8TEM-Claude (11/12, revisione 1.9.0): i passi intermedi non vanno nelle memorie di potenza per banda
       // (on_outAttenuation_valueChanged le scrive solo con m_PwrBandSetOK)
       QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
       ui->outAttenuation->setValue (next);
     }
   if (r != nbm::alccal::Result::Running) nbmAlcCalFinish (int (r));
@@ -359,6 +367,7 @@ void MainWindow::nbmAlcCalFinish (int result)
   if (m_tune)
     {
       QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+      nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
       ui->outAttenuation->setValue (m_nbmAlcCalTuneAtt);
     }
   nbmAlcCalRestoreTuneMemory ();
@@ -412,7 +421,13 @@ void MainWindow::nbmAlcCalSettle (int finalAtt, int tries)
       return;
     }
   nbmAlcCalRestoreTuneMemory ();
+  nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
   ui->outAttenuation->setValue (finalAtt);
+  // IC8TEM-Claude (17/12, voce 457, revisione): la taratura la chiede l'operatore, il Vol TX tarato e' la sua scelta:
+  // di nuovo 6 dB a disposizione della regolazione automatica
+  nbmAlcSyncBand ();
+  m_nbmAlcGuard.operatorMoved ();
+  nbmAlcSaveDrop ();
 }
 
 // chiusura del programma con la taratura in corso (closeEvent, prima di writeSettings): senza timer e senza finestre.
@@ -426,6 +441,7 @@ void MainWindow::nbmAlcCalAbortNow ()
   nbmAlcCalRestoreTuneMemory ();
   {
     QScopedValueRollback<bool> noMemory {m_PwrBandSetOK, false};
+    nbm::VolumeCauseScope const why {"taratura ALC"};   // voce 446: la causa nella riga del registro
     ui->outAttenuation->setValue (m_nbmAlcCalTxAtt);
   }
   LOG_INFO ("TARATURA ALC: interrotta dalla chiusura del programma, Vol TX " << m_nbmAlcCalTxAtt / 10.
@@ -555,6 +571,15 @@ void MainWindow::nbmDxcalApply ()
 void MainWindow::nbmDxcalDownload (bool manual)
 {
   if (m_nbmDxcalReply) return;
+  // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode nemmeno
+  // «Aggiorna ora» scarica il calendario. Riga nel registro e segnale di fine, cosi' il dialogo riabilita il pulsante
+  // e rimette la riga com'era (il messaggio non lo legge); nessuna scritta nuova a video. L'automatico e' gia' fermo
+  if (nbm::testnet::fileDownload (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
+    {
+      LOG_INFO ("Calendario DXpedition (voce 235): --test-mode, niente scaricamento (prove senza internet)");
+      Q_EMIT nbmDxcalUpdated (QString {});
+      return;
+    }
   QNetworkRequest req {QUrl {kDxcalUrl}};
   req.setHeader (QNetworkRequest::UserAgentHeader, QStringLiteral ("NBMODES-IC8TEM"));
   req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);

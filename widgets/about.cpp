@@ -116,6 +116,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " recovery; thanks to IZ6NNH also for sharing ideas.") + br
     + QCoreApplication::translate ("CAboutDlg", "WSJT-Z &mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;P+ Hunt (Pounce, priority queue, Auto CQ,"
          " Auto Answer, Auto Call Next), rewritten for NBMODES.") + br
+    // IC8TEM-Claude (17/12, IC8TEM: «w&p preso da idee di wsjt-z e f5ukw»)
+    + QCoreApplication::translate ("CAboutDlg", "W&amp;P+ Hunt: ideas also from") + " F5UKW." + br
     + QCoreApplication::translate ("CAboutDlg", "Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.") + br
     + QCoreApplication::translate ("CAboutDlg", "ic7610ftdi (IC-7610 I/Q) &mdash; Christoph Berg, DF7CB, MIT: protocol.") + br
     + QCoreApplication::translate ("CAboutDlg", "Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang"
@@ -123,6 +125,10 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + QCoreApplication::translate ("CAboutDlg", "MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR"
          " firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).")
     + br
+    + QCoreApplication::translate ("CAboutDlg", "Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP"
+         " (Warren Pratt, NR0V, GPLv2 or later), with the \"with and without\" second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV)"
+         " and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT"
+         " (Joe Taylor, K1JT, and the WSJT Development Group).") + br
     + QCoreApplication::translate ("CAboutDlg", "Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from"
          " FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).") + br
     + QCoreApplication::translate ("CAboutDlg", "Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.") + br + br
@@ -132,7 +138,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " FFTW &mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &mdash; Boost Software License 1.0;"
          " QCustomPlot &mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &mdash; Colin Duquesnoy, MIT (images CC BY 4.0);"
          " Inter fonts &mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.") + br
-    + QCoreApplication::translate ("CAboutDlg", "SDR: SDRplay, IC-7610, TCI I/Q and 64-bit ExtIO controlled by NBMODES-IC8TEM; the other SDRs through"
+    + QCoreApplication::translate ("CAboutDlg", "SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit"
+         " with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through"
          " SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs"
          " are not included: they are installed from their makers.") + br
     + QCoreApplication::translate ("CAboutDlg", "Data: cty.dat &mdash; AD1C; CALL3.TXT &mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and"
@@ -152,12 +159,28 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // IC8TEM-Claude (12/12, IC8TEM: «tutti i nominativi radioamatoriali che cito in queste sessioni vanno iscritti come tester,
     // e ringraziare. in modo speciale ik0nht ik7fpv iw2dni iz7nlj»; «il call dk5ewq va corretto in dk5ew»): elenco raccolto
     // dai messaggi di IC8TEM e dai documenti, con verifica (esclusi autori, nominativi di esempio e stazioni sentite in aria)
+    // IC8TEM-Claude (voce 417, 14-15/12): IK0CHU, IK3BNO, IK5AEQ, IZ0BTV, IK3JLT; elenco con ruoli e voci in docs/COLLABORATORI.md
+    // IC8TEM-Claude (16/12, IC8TEM: «aggiorna l'elenco dei ringraziamenti»): IZ7AUH (voce 431), IT9RWB (voce 437)
+    // IC8TEM-Claude (16/12, voce 448, IC8TEM: «poi va nei ringraziamenti»): Maurizio, IU1MJS (QRG senza CAT)
+    // IC8TEM-Claude (16/12, voce 450, IC8TEM: «ricerca»): IV3DXW, proposta di combinare più ricevitori (studio)
+    // IC8TEM-Claude (16/12, voce 449): Paolo, IW1ACL (tendina delle schede audio su Linux Mint)
+    // IC8TEM-Claude (16/12, voce 455, IC8TEM: «a prescindere da possibili errori, inserisci nei ringraziamenti anche fabrizio
+    // iz1dnq»): Fabrizio, IZ1DNQ (TX nella sotto-banda CW con HRD e «Fake It»)
+    // IC8TEM-Claude (17/12, IC8TEM: «IK0LYL GAETANO, IU6PPX CRISTIAN, IW2DNI JOHAN», «iu2slb davide», «lui è pierluigi, ex iu0dhv»):
+    // nomi aggiunti ai nominativi già presenti; Gaetano, IK0LYL nuovo (voci 479 e 481); poi «carmelo it9rwb, claudio iu8ryq,
+    // gianni iu8mhg, ermanno ik3bno, mauro ik0chu, simona iu5hiu (anche per i programmi su linux), erwin dk5ew, davide iw1dqs,
+    // tamata iu1tkt (poi «iu1tkt tamara»), giuseppe it9ftp, luca ik5aeq, simone iz0btv, francesco iz7auh, angelo ik3jlt»: Gianni, IU8MHG nuovo
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
-    + "Pierluigi, IK0NHT &mdash; Giuseppe, IK7FPV &mdash; IW2DNI &mdash; Fabio, IZ7NLJ" + br
+    + "Pierluigi, IK0NHT (ex IU0DHV) &mdash; Giuseppe, IK7FPV &mdash; Johan, IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
-    + "Davide, IU2SLB &middot; DK5EW &middot; IW1DQS &middot; IU1TKT &middot; Ivan, IZ0JNY &middot; IU6PPX &middot; IT9FTP &middot; "
-      "IZ8DSX &middot; Simona, IU5HIU &middot; IQ6TC &middot; IC8FAX &middot; IU8RYQ &middot; IU1DOF" + br
+    + "Davide, IU2SLB &middot; Erwin, DK5EW &middot; Davide, IW1DQS &middot; Tamara, IU1TKT &middot; Ivan, IZ0JNY &middot; Cristian, IU6PPX &middot; Giuseppe, IT9FTP &middot; "
+      "Luigi, IZ8DSX &middot; Simona, IU5HIU &middot; Giacobbe, IC8FAX &middot; Claudio, IU8RYQ &middot; Mario, IU1DOF &middot; Mauro, IK0CHU &middot; "
+      "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG" + br
+    // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
+    + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
+    // IC8TEM-Claude (17/12, IC8TEM: «multi answer slot è una idea uguale a quella di hristo lz2hv, scrivilo nei ringraziamenti e sul manuale»)
+    + QCoreApplication::translate ("CAboutDlg", "Multi Answer with simultaneous slots: the same idea as") + " Hristo, LZ2HV (MSHV)" + br
     + QCoreApplication::translate ("CAboutDlg", "and to all the radio amateurs who try the test versions and send their logs.") + br + br
     + QCoreApplication::translate ("CAboutDlg", "NBMODES-IC8TEM and WSJT-X are distributed under the") + br
     + QCoreApplication::translate ("CAboutDlg", "GNU General Public License version 3 (GPL)") + br + br

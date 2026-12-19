@@ -110,6 +110,22 @@ private Q_SLOTS:
     QVERIFY (f.accept ("JN47", "EU", "Switzerland", "HB", true));
   }
 
+  // 17/12 (IC8TEM: «correggi anche i Filtri DXCC per Germany»): vale anche il nome abbreviato che si vede sullo schermo
+  void countryByShortName ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.dxccYes = nbm::DecodeFilter::parseList ("Germany");
+    QVERIFY (f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true, false, "Germany"));
+    QVERIFY (!f.accept ("JN47", "EU", "Switzerland", "HB", true, false, "Switzerland"));
+    QVERIFY (!f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true));   // senza nome breve: come prima
+    f.dxccYes.clear ();
+    f.dxccNo = nbm::DecodeFilter::parseList ("germany");
+    QVERIFY (!f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true, false, "Germany"));
+    QVERIFY (!f.accept ("JO62", "EU", "Fed. Rep. of Germany", "DL", true, true, "Germany"));   // anche nei modi MS
+    QVERIFY (f.accept ("JN47", "EU", "Switzerland", "HB", true, false, "Switzerland"));
+  }
+
   // voce 145 (modi MS): solo i paesi; continenti, mio continente, quadrati e «solo nuovi» non tolgono righe
   void countriesOnlyInMsModes ()
   {

@@ -7,6 +7,8 @@
 #include <QStringList>
 #include <QTimer>
 
+#include "widgets/NbmGuiWatch.hpp"   // IC8TEM-Claude (18/12, voce 494): TX fermata dal cane da guardia
+
 #include "moc_TxInhibitTransceiver.cpp"
 
 namespace
@@ -54,6 +56,7 @@ TxInhibitTransceiver::TxInhibitTransceiver (logger_type * logger,
   connect (wrapped_.get (), &Transceiver::jtty_enqueue_failed, this, &Transceiver::jtty_enqueue_failed);
   connect (wrapped_.get (), &Transceiver::update, this, &Transceiver::update);
   connect (wrapped_.get (), &Transceiver::rf_power_level, this, &Transceiver::rf_power_level);
+  connect (wrapped_.get (), &Transceiver::link_state_changed, this, &Transceiver::link_state_changed);   // voce 485
   connect (wrapped_.get (), &Transceiver::frequency_result, this, &Transceiver::frequency_result);
   connect (wrapped_.get (), &Transceiver::frequency_observation,
            this, &Transceiver::frequency_observation);
@@ -66,6 +69,15 @@ void TxInhibitTransceiver::set (TransceiverState const& state,
                                 unsigned sequence_number) noexcept
 {
   requested_ = state;
+  // IC8TEM-Claude (18/12, voce 494, prova di test_tx_inhibit_transceiver): finche' la TX e' fermata dal cane da guardia
+  // qui si ricorda solo la ricezione. Se no un set con il Tune arrivato durante il blocco (la base lo spegne) restava in
+  // last_effective_, e il primo set dopo la ripresa mandava alla radio lo stato «unkey» con il Tune acceso per un istante
+  if (nbm::guiwatch::txHeld ())
+    {
+      requested_.ptt (false);
+      requested_.tune (false);
+      requested_.tx_audio (false);
+    }
   sequence_number_ = sequence_number;
   have_requested_state_ = true;
   apply_requested_state ();
@@ -92,6 +104,20 @@ void TxInhibitTransceiver::stop () noexcept
   wrapped_->stop ();
   have_requested_state_ = false;
   have_effective_state_ = false;
+}
+
+// IC8TEM-Claude (18/12, voce 494): PTT tolto dal cane da guardia (finestra ferma in TX). Anche lo stato voluto di qui
+// torna in ricezione: se no la fine di un blocco della TX (apply_requested_state, dal timer di questo thread, con la
+// finestra ancora ferma) rimanderebbe alla radio l'ultimo stato della finestra, cioe' PTT su
+void TxInhibitTransceiver::release_ptt () noexcept
+{
+  for (auto * s : {&requested_, &last_effective_})
+    {
+      s->ptt (false);
+      s->tune (false);
+      s->tx_audio (false);
+    }
+  wrapped_->release_ptt ();
 }
 
 void TxInhibitTransceiver::enqueue_jtty_pcm (QByteArray const& samples,

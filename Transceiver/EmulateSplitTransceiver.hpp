@@ -55,6 +55,9 @@ public:
   void rx_gain_restore () override { wrapped_->rx_gain_restore (); }
   void query_rf_power () override { wrapped_->query_rf_power (); }
   void set_rf_power (int percent) override { wrapped_->set_rf_power (percent); }
+  void power_off () override { restore_armed_ = false; wrapped_->power_off (); }   // voce 413
+  // voce 494: PTT tolto dal cane da guardia; la frequenza RX si rimette al prossimo set della finestra (PTT spento)
+  void release_ptt () noexcept override { wrapped_->release_ptt (); }
   void requestContinuousReceiveDrain (quint64 requestId) override
   { wrapped_->requestContinuousReceiveDrain (requestId); }
 

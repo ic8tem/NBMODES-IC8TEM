@@ -322,8 +322,8 @@ jobs:
           for f in out/*.exe; do mv "$f" "out/NBMODES-IC8TEM-${NBM_VERSION}-windows-x64-setup.exe"; done
           # NBMODES-IC8TEM: firma SHA-256 di ogni file, per verificare che il download non sia stato alterato.
           # Si pubblica il file .sha256 accanto a ciascun file e si riportano le firme nelle note.
-          ( cd out && sha256sum NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg > NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt
-            for f in NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg; do sha256sum "$f" > "$f.sha256"; done )
+          ( cd out && sha256sum NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg2 > NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt
+            for f in NBMODES-IC8TEM-*.exe NBMODES-IC8TEM-*.nbmpkg2; do sha256sum "$f" > "$f.sha256"; done )
           {
             echo ''
             echo 'Firme SHA-256 (per verificare che il file scaricato non sia stato alterato; su Windows: `certutil -hashfile <file> SHA256`):'
@@ -335,7 +335,7 @@ jobs:
           gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
             --target "$GITHUB_SHA" --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" \
             --notes-file notes.md \
-            out/*.exe out/*.nbmpkg out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt $(ls out/*.pkg.tar.zst out/*-portatile.tar.gz 2>/dev/null) \
+            out/*.exe out/*.nbmpkg2 out/*.sha256 out/NBMODES-IC8TEM-${NBM_VERSION}-SHA256.txt $(ls out/*.pkg.tar.zst out/*-portatile.tar.gz 2>/dev/null) \
           || gh release create "v${NBM_VERSION}" --repo "$GITHUB_REPOSITORY" --draft --prerelease \
-            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg out/*.sha256 \
+            --title "NBMODES-IC8TEM ${NBM_VERSION} (collaudo)" --notes-file notes.md out/*.exe out/*.nbmpkg2 out/*.sha256 \
           || echo "::warning::Bozza non creata (GitHub ha rifiutato): l'installatore resta negli Artifacts di questa compilazione"

@@ -103,6 +103,62 @@ namespace nbm
     ncoStep_ = std::polar (1.0, -2 * Pi * off / fsIn_);
   }
 
+  IqDecimator::IqDecimator (int stages)
+  {
+    int const c = (Taps - 1) / 2;              // 23, dispari: i coefficienti agli estremi non sono zero
+    double sum = 0.5;
+    for (int j = 1; j <= c; j += 2)
+      {
+        double const v = 0.5 * sinc (0.5 * j) * blackman (double (j) / (c + 1));
+        g_.push_back (float (v));
+        sum += 2 * v;
+      }
+    hc_ = float (0.5 / sum);
+    for (auto& v : g_) v = float (v / sum);
+    stages_.resize (size_t (std::max (0, stages)));
+    for (auto& s : stages_) s.d.assign (size_t (2 * Taps), {0.f, 0.f});
+  }
+
+  double IqDecimator::usableHalf (double fsIn, int k)
+  {
+    if (k <= 0) return 0.5 * fsIn;
+    // dopo l'ultimo passo (uscita fsOut): transizione 5,5*fsIn_ultimo/Taps centrata su fsOut/2; si tiene la parte piatta
+    double const fsOut = fsIn / std::pow (2.0, k);
+    double const trans = 5.5 * (2 * fsOut) / Taps;
+    return 0.5 * fsOut - 0.5 * trans;
+  }
+
+  void IqDecimator::process (std::complex<float> const * x, int n, std::vector<std::complex<float>>& out)
+  {
+    std::complex<float> const * in = x;
+    int len = n;
+    int const c = (Taps - 1) / 2;
+    int const ng = int (g_.size ());
+    for (auto& s : stages_)
+      {
+        s.out.clear ();
+        for (int i = 0; i < len; ++i)
+          {
+            s.d[size_t (s.pos)] = s.d[size_t (s.pos + Taps)] = in[i];
+            s.pos = (s.pos + 1) % Taps;
+            s.odd = !s.odd;
+            if (s.odd) continue;               // un'uscita ogni due ingressi
+            std::complex<float> const * w = &s.d[size_t (s.pos)];   // dal piu' vecchio al piu' recente
+            float ar = hc_ * w[c].real (), ai = hc_ * w[c].imag ();
+            for (int q = 0; q < ng; ++q)
+              {
+                int const j = 2 * q + 1;
+                ar += g_[size_t (q)] * (w[c - j].real () + w[c + j].real ());
+                ai += g_[size_t (q)] * (w[c - j].imag () + w[c + j].imag ());
+              }
+            s.out.emplace_back (ar, ai);
+          }
+        in = s.out.data ();
+        len = int (s.out.size ());
+      }
+    out.assign (in, in + len);
+  }
+
   void IqChannel::process (std::complex<float> const * x, int n, std::vector<short>& out)
   {
     int const taps = int (h1_.size ());

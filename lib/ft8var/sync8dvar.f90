@@ -1,4 +1,5 @@
-subroutine sync8dvar(cd0,i0,ctwk,itwk,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand)
+subroutine sync8dvar(cd0,i0,ctwk,itwk,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcqcand,nthr)
+! IC8TEM-Claude (16/12, voce 439, revisione 1.0): nthr = thread del chiamante (modelli FT8SD di tonesdvar)
 
 ! Compute sync power for a complex, downsampled FT8 signal.
   use ft8_mod1, only : csync,csynce,csyncsd,csyncsdcq,csynccq, &
@@ -8,7 +9,7 @@ subroutine sync8dvar(cd0,i0,ctwk,itwk,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcq
   complex csync1(0:18,32),csync2(32),z1,z2,z3,z4,zt1(0:6),zt2(0:6),zt3(0:6),zt4(0:7),zt5(0:18), &
           z11(224),z22(224),z33(224)
   real sync1(0:20)!,sync2(0:20)
-  integer, intent(in) :: i0,ipass,iqso
+  integer, intent(in) :: i0,ipass,iqso,nthr
   logical(1), intent(in) :: lcq,lcallsstd,lcqcand
   logical(1) lastsync,lsync1_valid
 
@@ -88,8 +89,8 @@ subroutine sync8dvar(cd0,i0,ctwk,itwk,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcq
     if(iqso.gt.1 .and. iqso.lt.4 .and. lcallsstd) then
       csync1=csynce
       lsync1_valid=.true.
-    else if(iqso.eq.4 .and. .not.lcq .and. csyncsd_valid) then
-      csync1=csyncsd
+    else if(iqso.eq.4 .and. .not.lcq .and. csyncsd_valid(nthr)) then
+      csync1=csyncsd(:,:,nthr)
       lsync1_valid=.true.
     endif
 
@@ -113,9 +114,9 @@ subroutine sync8dvar(cd0,i0,ctwk,itwk,sync,ipass,lastsync,iqso,lcq,lcallsstd,lcq
       enddo
     endif
 
-    if(iqso.eq.4 .and. lcq .and. csyncsdcq_valid) then
+    if(iqso.eq.4 .and. lcq .and. csyncsdcq_valid(nthr)) then
       do i=0,57
-        csync2=csyncsdcq(i,1:32)
+        csync2=csyncsdcq(i,1:32,nthr)
         if(itwk.eq.1) csync2=ctwk*csync2      !Tweak the frequency
         z4=0.; if(i.lt.29) then; k=i+7; else; k=i+14; endif
         i4=i0+k*32; z4=sum(cd0(i4:i4+31)*conjg(csync2))

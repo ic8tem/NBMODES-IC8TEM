@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Lietotāja rokasgrāmata"
-subtitle: "Versija 1.5.0 · 2026. gada decembris"
+subtitle: "Versija 1.11.0 · 2026. gada decembris"
 lang: lv
 toc-title: "Saturs"
 ---
@@ -15,16 +15,170 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 
 - pārveidotu galveno logu ar komandu kolonnu labajā pusē un automātiskiem izkārtojumiem maziem ekrāniem;
 - FT8/FT4 **vēlo fāzi**, kas katru periodu nolasa vēlreiz ar citiem dekoderiem un atgūst vājākos signālus;
-- MSHV **Multi Answer** (vairāki QSO vienlaikus, saliktie ziņojumi) un **Medības WP+**;
+- MSHV **Multi Answer** (vairāki QSO vienlaikus, saliktie ziņojumi) un **Medības W&P+**;
 - MSHV meteoru izkliedes režīmus (FSK441, JTMS, ISCAT, JT6M) un **MS displeju** pingiem;
 - KST čatu, DX cluster, aircraft scatter, EME logu, rotatoru, tropo/Es atvēršanās brīdinājumus;
-- SDR avotus (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel) un **platjoslas klausīšanos** HF;
+- SDR avotus (SDRplay, TCI I/Q, ExtIO, rtl_tcp, SDRangel, KiwiSDR, SpyServer) un **platjoslas klausīšanos** HF;
 - **a priori filtru**, kas aiztur apšaubāmās AP dekodēšanas, līdz tās ir apstiprinātas;
-- klusus atjauninājumus, detalizētu žurnālu un pogu problēmu ziņošanai.
+- automātiskus atjauninājumus ar apstiprinājumu, detalizētu žurnālu un pogu problēmu ziņošanai.
 
 Šī rokasgrāmata atveras arī programmā: **Palīdzība › NBMODES rokasgrāmata…** parāda logu ar noklikšķināmu saturu, meklēšanu (Ctrl+F) un pogu **Atvērt PDF** drukāšanai.
 
-> **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati.
+> **Par nosaukumiem.** Šajā rokasgrāmatā komandas ir rakstītas tā, kā tās izskatās latviski: *Izvēlne › Apakšizvēlne › Vienums*. Citā valodā nosaukumi mainās, bet atrašanās vieta paliek tā pati. Kopš versijas 1.11.0 katrā skatā ir viena izvēlne, **☰** (arī **Ctrl+Shift+M**): *Fails › …* nozīmē *☰ › Fails › …*.
+
+# Kas jauns versijā 1.11.0
+
+Versija 1.11.0 sakārto saskarni (viena ☰ izvēlne katrā skatā, katrā skatā tās pašas komandas, rīka padomi izvēlnēs), pārņem no JTDX izcelšanu un daudz pilnīgāku iestatījumu importu, padara drošus automātiskos atjauninājumus un saglabāto failu tīrīšanu un pievieno rotatoru uz karstajiem punktiem, KiwiSDR un SpyServer, kā arī teksta logus cluster un lidmašīnām. Ja jaunā funkcija ir izslēgta, dekodēšanas, faili un ekrāns paliek tādi paši kā iepriekš.
+
+## Kā pāriet uz 1.11.0 (izlasi vispirms)
+
+- **Ja tev ir 1.9.0 vai 1.10.0, versija 1.11.0 vienreiz jāinstalē ar roku.** Šīs versijas neredz jauno atjauninājuma pakotni (`.nbmpkg2`). Lejupielādē instalētāju no NBMODES-IC8TEM laidienu lapas GitHub: **x64** (`NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe`) 64 bitu Windows, **x86** (`NBMODES-IC8TEM-1.11.0-windows-x86-setup.exe`) 32 bitu Windows, tā paša veida, kāds tev bija. Instalē to pāri vecajai versijai: iestatījumi un žurnāls paliek.
+- **Pēc tam atjauninājumi ir automātiski ar apstiprinājumu**: NBMODES pats lejupielādē un pārbauda jauno versiju, tad jautā «**Install now?**» (instalēt tagad?) un instalē tikai tad, kad stacija ir dīkstāvē (skat. «Automātiskie atjauninājumi» nodaļā **Pārbaudes rīki**).
+- Jaunais pakotnes nosaukums aizsargā tos, kas lieto 32 bitu versiju: agrāk viņi varēja saņemt 64 bitu pakotni, un NBMODES vairs nestartēja.
+
+## Viena ☰ izvēlne un rīka padomi izvēlnēs
+
+- **Viena izvēlne katrā skatā.** Parastajā un JTDX skatā augšējā zilajā joslā ir tikai **☰ Izvēlne** (vārdu Fails, Skats, Dekodēšana… tur vairs nav); kompaktajā un MSHV skatā ir ierastā poga **☰**. **Ctrl+Shift+M** to atver katrā skatā. Pašā augšā ir **Automation** (automatizācija): Multi Answer, Medības W&P+, Wait and Pounce, Atbilde uz CQ, DXpedition (Fox/Hound), Lokatori un DXCC; zem tās, kā līdz šim, Fails, Skats, Dekodēšana, Piederumi, Rīki, Profili un Palīdzība. Automation vienumi paliek arī izvēlnē Piederumi. Šajā rokasgrāmatā «Fails › …» nozīmē «☰ › Fails › …». Īsinājumtaustiņi paliek tie paši.
+- **Menu tooltips** (rīka padomi izvēlnēs): ja apturi peli virs izvēlnes vienuma, redzi, ko tas dara, vai tas liek tev raidīt un kāpēc tas ir pelēks. Tos izslēdz ar **☰ › Skats › Menu tooltips** (pēc noklusējuma ieslēgti).
+- Logos ar cilnēm cilņu nosaukumi vairs netiek apgriezti.
+
+## Skati: visur tās pašas komandas
+
+- **Komanda ir viena un tā pati katrā skatā**: Auto Seq, Tikai CQ, F pielaide, «Tx CQ» un Fiksēt Tx frekv. (JTDX skatā saukta **Tx/Rx Split**) katrā skatā darbojas vienādi, un kopijas ir pelēkas, kad īstā komanda ir pelēka. Ja skats nerāda ieslēgtu komandu, tas to pasaka: «**⚠ Active, not shown here: …**» (aktīvs, šeit netiek rādīts).
+- **Profils, Režīms un Josla zilajā joslā**: **profila pārslēgs** (profila nosaukums, ar «+» jauna profila izveidei) ir augšējā zilajā joslā, tūlīt aiz virsraksta un pirms ☰ Izvēlne. Ja zilā josla ir par šauru (logs šaurāks par aptuveni 900 pikseļiem), profila pārslēga vietā apakšā parādās poga ar profila nosaukumu; kompaktajā un MSHV skatā šī poga ir apakšējā joslā. Režīmu un joslu rindas var paslēpt ar **Skats › Show the Mode and Band rows** (rādīt režīmu un joslu rindas) vai ar **Iestatījumi › Dažādi › Mode and Band rows:** (režīmu un joslu rindas): Automātisks / **Always shown** (vienmēr redzamas) / **Always hidden** (vienmēr paslēptas). Ar **Automātisks** (pēc noklusējuma) tās ir paslēptas, kad logs ir šaurāks par 1100 pikseļiem; tad zilajā joslā parādās nolaižamie saraksti **Režīms** un **Josla** ar tiem pašiem režīmiem un joslām kā pogas.
+- **Parastais skats mazā logā**: zem aptuveni 1440×900 kolonna Statuss saliecas pogā **Statuss**; zem 1100 pikseļiem dekodēšanas logi kļūst platāki.
+- **Kompaktais skats**: ar izslēgtu Multi Answer ir lodziņš **Commands** (komandas) ar kartītes komandām, un zem pogām vienmēr ir **Vol RX**, **Vol TX** un **Fiksēt Tx frekv.**
+- **JTDX skats**: atdalītāju starp dekodēšanām un labo daļu var pārvietot, un tā vieta tiek saglabāta; Fox kartīte ir redzama pilnībā pie 1024×768.
+- **JTDX skats ar trim kolonnām**: 15 collu ekrānos (1366×768, 1280×720) Joslas aktivitāte, Rx frekvence un komandas ir blakus. **JTDX view, two columns** (JTDX skats, divas kolonnas) ir otrā izvēle izvēlnē **☰ › Skats › Galvenā loga izkārtojums**: dekodēšanas blakus pilnā platumā un komandas joslā zem tām. Līdz 1366 pikseļiem Multi Answer kartīte ir kompaktāka.
+- **Maksimizēts logs pirmajā palaišanā**: pirmo reizi galvenais logs atveras maksimizēts; pēc tam tas atveras tāds, kāds bija aizverot.
+- **MSHV skats**: kad vietas ir maz, pirmais piekāpjas spektrs, tāpēc dekodēšanas un komandas paliek veselas; pārslēdzoties uz MSK144, komandas vairs nepārlec no savas vietas.
+- **Šaurāks spektrs**: 4:3 monitoros ūdenskritums 1024 pikseļos var aptvert tikai 0–3000 Hz, galvene pārnesas vairākās rindās, un ir lodziņš **Scale** (mērogs) kā JTDX.
+- **Audio spektrs no 0 līdz 3000 Hz** pēc noklusējuma: pirmo reizi atverot, spektrs rāda 0–3000 Hz, un **Sākums** galvenē vienmēr paliek redzams. Taču **dekodēšana** vienmēr aptver vismaz 4000 Hz: signāli virs 3000 Hz tiek dekodēti arī tad, ja tu tos spektrā neredzi.
+- **MS displejs atsevišķā logā**, par trešdaļu mazāks, ar to pašu teksta izmēru.
+- **Ritenītis tikai pēc klikšķa**: Vol RX, Vol TX, AGC un jauda mainās ar peles ritenīti tikai pēc klikšķa uz slīdņa, tāpēc tu tos nejauši nemaini, kad pele pārvietojas tiem pāri.
+
+Skat. nodaļu **Galvenais logs**.
+
+## Fox, Hound, SuperFox un SuperHound katrā skatā
+
+Apakšizvēlne **DXpedition (Fox/Hound)** (DX ekspedīcija) ir izvēlnēs **☰ › Automation** un **☰ › Dekodēšana › Režīms**, ar vienu atzīmētu izvēli (Izslēgts, Hound, SuperHound, Fox, SuperFox), kā arī «Automātisks Hound, kad dzirdams Fox» un «Atpazīt SuperFox arī parastajā FT8»; sarkana poga rāda stāvokli. Ar Fox vai SuperFox Multi Answer izslēdzas un atgriežas ar parasto FT8. Izejot no FT8, Fox un Hound izslēdzas paši, kopā ar Iespējot Tx.
+
+## Filtri, Bypass, izcelšana un sarkanās rindas
+
+- **Poga Bypass** Joslas aktivitātes galvenē, katrā skatā: uz brīdi parāda visu; tā nekad nav ieslēgta kopā ar Filtri un CQ/73.
+- **Tas pats klausīšanās bloks katrā skatā**: Dziļums, NB2, ZAP, AGCc, Filtri, Bypass, CQ/73 un **More…** (vairāk…), un izvēlne **☰ › Dekodēšana** sakārtota tajās pašās grupās: **Signal cleaning** (signāla tīrīšana), **Lines to show** (rādāmās rindas), Meteoru izkliede. Neviena opcija nav noņemta.
+- **Highlight callsigns, grids and countries** (izcelt izsaukuma signālus, lokatorus un valstis) kā JTDX: meklētās rindas slīprakstā ar lielajiem burtiem tevis izvēlētajā krāsā, neko neslēpjot. JTDX skatā trīs rindas «izsaukuma signāli / lokatori / valstis» tagad izceļ, nevis slēpj.
+- **Tas, kas tevi sauc, vienmēr ir sarkans**: sarkans fons un melns teksts katrā skatā un logā.
+- **Filtru lodziņi bez garuma ierobežojuma**, un DXCC filtros darbojas arī īsais valsts nosaukums («Germany»).
+- «Tikai CQ/73» filtrē arī SWL skatā un apstiprinātajās AP rindās.
+
+Skat. nodaļu **Krāsas, paziņojumi un filtri**.
+
+## Pilnīgāks imports no JTDX
+
+**☰ › Fails › Importēt iestatījumus no WSJT-X / JTDX / MSHV…** tagad no JTDX pārņem abus krāsu komplektus (gaišo un tumšo), ziņojumu filtrus, meklēto sarakstus, brīdinājumus un lokatoru līdz 8 rakstzīmēm; ar TCI audio tas ieslēdz arī TX audio caur TCI. Tas pārņem arī meklētās valstis (ieskaitot WAE vienības), JTDX filtrus, kas slēpj izsaukuma signālus vai valstis (ja tie JTDX bija ieslēgti), **Hide partially transmitted messages** (slēpt daļēji noraidītus ziņojumus) un FT8 pāreju skaitu. Paroles un žetoni nekad netiek pārņemti. Skat. nodaļu **Instalēšana un pirmā palaišana**.
+
+## Dekodēšana
+
+- **Saliktie izsaukuma signāli**: papildu atmiņa daudzpavedienu FT8 dekoderā, pēc noklusējuma ieslēgta, atrod vairāk rindu ar saliktiem izsaukuma signāliem vai «< >».
+- **JTDX rc9 front end** un **WSJT-X b8 in addition**: divas eksperimentālas FT8 dekodera opcijas, pēc noklusējuma izslēgtas.
+- **MSK144**: pings tiek dekodēts tikai vienreiz, bez dubultām rindām.
+- **Lokatora meklēšana** (poga Meklēt, Ctrl+L, dubultklikšķis) arī aiz CALL3.TXT miljonās rindas: agrāk izsaukuma signāli pēc OM6KDD netika atrasti.
+- **Dekodēšana vismaz līdz 4000 Hz**: arī vēlā fāze un otrais SDR kanāls, kas agrāk apstājās pie 3200 Hz.
+- **Tx CQ uzreiz pelēks**, kad izsaukuma signāls kļūst salikts, arī aizverot iestatījumus un mainot apakšprofilu; CQ frekvenci var ierakstīt tikai ar ieslēgtu **Tx CQ**.
+- **Divi atvērti NBMODES**: vēlās fāzes dekodēšanas vairs nesajaucas starp abām kopijām.
+
+## Iekārta un CAT
+
+- **TX tajā pašā frekvencē, kur DX**: jaunais lodziņš **Allow TX on the same frequency as the DX** (atļaut raidīt tajā pašā frekvencē, kur DX; *Iestatījumi › Vispārīgi*, lodziņš **Uzvedība**) ir **pēc noklusējuma ieslēgts**, arī tiem, kas atjaunina. FT8 un FT4 režīmā WSJT-X apstāšanās pret QRM ir noņemta: ja tu sauc DX viņa paša frekvencē un viņš atbild kādam citam, TX turpinās. Apstāšanās paliek Fox/Hound, sacensībās, ar Medības W&P+ un ar Multi Answer. Ja vēlies WSJT-X un JTDX uzvedību, noņem atzīmi. Pēc IK0NHT lūguma.
+- **Iekārtas ieslēgšana un izslēgšana** no programmas, kā JTDX: **☰ › Rīki › Radio power** (iekārtas barošana) un divi lodziņi izvēlnē **Iestatījumi › Iekārta**.
+- **Split «Imitēt»**: no citas lietošanas palicis VFO B vairs nekļūst par raidīšanas frekvenci; raidīšanas frekvence tiek pārbaudīta pirms PTT.
+- **Bez CAT** programma atsāk no pēdējās izmantotās frekvences.
+- **ALC**: Vol TX ierobežojums paliek fiksēts un vairs nekrīt ar iekārtām, kas sūta ALC tikai kā 0 vai 100 %.
+- **Dubultklikšķis uz spota ar ieslēgtu Iespējot Tx**: josla mainās un Iespējot Tx izslēdzas, lai vecais ziņojums neaizietu ēterā jaunajā joslā.
+- Linux vidē skaņas kartes nolaižamais saraksts ir parasts saraksts ar ritjoslu.
+- **Iekārtas ar TCI**: ja SDR programma (ExpertSDR, Thetis…) pārstāj atbildēt, kamēr savienojums vēl ir atvērts, vai RX audio vairs nepienāk, NBMODES to pamana, paziņo statusa joslā un ik pēc 5 sekundēm pats savienojas no jauna; kamēr savienojums nav atjaunots, tas neraida.
+- **Otrs NBMODES tajā pašā iekārtā**: ja cits NBMODES jau vada to pašu iekārtu (tas pats COM ports vai tas pats TCI), otrā kopija startē **bez CAT, tikai klausīšanās režīmā**: tā uztver audio, nevada iekārtu un neraida. Iestatījumi nemainās.
+- **Draiverī iestrēdzis CAT**: ja iekārta neatbild 45 sekundes, brīdinājums pasaka, ko darīt (uz dažām sekundēm atvieno USB kabeli); NBMODES pats savienojas no jauna. Saite **Detaļas** sarkanajā lodziņā rāda pēdējos Hamlib ziņojumus, un Hamlib kļūda tiek uzrakstīta vienā teikumā.
+- **Startējot iestrēgusi kopija**: ja kāda NBMODES kopija iestrēga aizverot, startējot to var aizvērt un palaist normāli.
+- **Pulkstenis tiek labots pats**: ja datora pulkstenis steidzas vai atpaliek, NBMODES to mēra ar NTP serveri (vai, ja neviens serveris neatbild, ar dekodēšanu vidējo DT) un labo līdz 3 sekundēm uztveršanai un raidīšanai, neaizskarot Windows pulksteni. Skat. «Pulkstenis un periods» nodaļā **Galvenais logs**.
+
+## Žurnāls
+
+- Pēc katra ierakstīta QSO statusa josla paziņo, ka QSO ir ierakstīts žurnālā (izsaukuma signāls, josla un režīms).
+- Žurnāla RX frekvence tiek aprēķināta ar RX audio, un QSO ierakstīšanas logā ir lauks **TX Frequency**: PA1HD idejas QO-100.
+- Žurnāla logs tiek atjaunināts pēc katra QSO.
+
+## SDR, platjoslas klausīšanās, cluster un lidmašīnas
+
+- **KiwiSDR** (I/Q un audio) un **SpyServer**: tīkla uztvērēji, tikai uztveršanai.
+- Cilne **DX alerts** (DX brīdinājumi) HF platjoslas klausīšanās logā: viena rinda katram izsaucamajam DX, ar joslām un režīmiem, kuros tas dzirdams.
+- **Dubultā klausīšanās SDR + iekārta** ar pareiziem skaitītājiem un bremzi tāliem uztvērējiem.
+- **ExtIO ar tādu pašu arhitektūru kā programmai**: 64 bitu NBMODES (x64) ielādē 64 bitu ExtIO DLL, 32 bitu NBMODES (x86) ielādē 32 bitu ExtIO DLL (gandrīz visas, kas izveidotas HDSDR). Nepareizas arhitektūras DLL dod skaidru ziņojumu: instalē NBMODES ar tādu pašu arhitektūru kā DLL.
+- Logs **Telnet cluster** ar servera tekstu un logs **Aircraft data** (lidmašīnu dati) ar katru datu apmaiņu ar airplanes.live, VHF e Superiori un OpenSky.
+- Otrais kanāls un platie kanāli atsevišķā pavedienā: ar četriem vai vairāk kanāliem par aptuveni ceturtdaļu mazāk CPU.
+
+## Rotators un logs «Station»
+
+- **☰ › Rīki › Station (rotator, power, SWR)…** (stacija: rotators, jauda, SWR): rotators (Turn, Stop, To DX, Long path) un iekārtas jaudas mērītājs vienā logā.
+- **Rotators uz karstajiem punktiem A/B** meteoru izkliedes režīmos, ar pusi, kas izvēlēta skeda sākumā.
+
+## Makro kā MSHV
+
+Tx1–Tx7 makro kā MSHV, arī MSK144, FT8, FT4, Q65 un JT65, ir iestatījumu cilnē **Tx makro**; **☰ › Rīki › MS macros (as MSHV)…** (MS makro kā MSHV) atver šo cilni. Noklusējuma makro dod tos pašus ziņojumus kā iepriekš.
+
+## Atmiņa datoros ar mazu RAM
+
+- **Ūdenskritums un grafiskā karte**: ar dažām grafiskajām kartēm GPU zīmētais ūdenskritums aizņēma arvien vairāk atmiņas. Tagad NBMODES to pamana, pārceļ zīmēšanu uz procesoru un paziņo par to statusa joslā. Ar **☰ › Skats › Izskats › Ūdenskrituma un spektra zīmēšana › Automātiski (GPU, ja piemērots)** tas pēc 7 dienām atkal mēģina GPU; ar **Vienmēr ar GPU** tas paliek uz GPU.
+- **Paneļu vēsture**: datoros ar 4 GB RAM vai mazāk dekodēšanas paneļi glabā pēdējās 2000 rindas (32 bitu versijā vienmēr), tāpēc garās sesijās atmiņa neaug.
+- **Ātrāks CALL3.TXT**: tas tiek nolasīts sekundes daļā, vēlā fāze netur atmiņā tā otru kopiju, un fails tiek saglabāts ne biežāk kā reizi stundā un aizverot.
+
+## Aizvēršana, sastingšana un žurnāli
+
+- **Vairs nesastingst aizverot**: iekārtu gaida ne ilgāk par 10 sekundēm, un CALL3.TXT tiek rakstīts fonā; NBMODES aizveras arī tad, ja iekārta vai kāds savienojums neatbild.
+- **Brīdinājums par sastingšanu**: ja NBMODES 60 sekundes paliek sastindzis, logs «NBMODES is not responding» (NBMODES neatbild) to pasaka un sagatavo uz darbvirsmas atbalsta zip failu, ko nosūtīt IC8TEM. Vari izvēlēties **Wait** (gaidīt) vai **Aizvērt**.
+- **«Preparing the callsign list…»** (sagatavo izsaukuma signālu sarakstu…): šī rinda parādās statusa joslā, kamēr NBMODES no jauna nolasa izsaukuma signālu sarakstu, lai neizskatītos, ka tas ir sastindzis.
+- **Detalizētie žurnāli**: tiek glabātas pēdējās 30 dienas, vecākie tiek izdzēsti paši.
+
+## Drošāki atjauninājumi un saglabātie faili
+
+- **Atjauninājumi ar apstiprinājumu**: tikai oficiālās versijas, nav jāveido žetons, nekad raidīšanas laikā, viena lejupielādēta kopija, rezerves kopija pirms instalēšanas un atgriešanās pie iepriekšējās versijas, ja kaut kas noiet greizi.
+- **Saglabāto failu tīrīšana**: «Dzēst saglabātos failus pēc 30 dienām» un «Paturēt saglabātos WAV failus» dzēš tikai failus ar nosaukumiem, ko tiem devusi programma; agrāk pirmā opcija dzēsa visus vecos failus mapē.
+- **Atjauninājumu pārbaude ne biežāk kā reizi dienā**: NBMODES nejautā GitHub katrā palaišanā; **Pārbaudīt tagad** vienmēr pārbauda uzreiz.
+- **Sākuma ekrāns**: ja atzīmēji **Do not show this again** (vairs nerādīt), tas parādās vēlreiz vienu reizi ar katru jaunu versiju; lodziņš tagad vienmēr pieņem klikšķi.
+
+## Pēdējie papildinājumi versijā 1.11.0
+
+- **Datoros, kas netiek galā** (490. punkts): pirmā dekodēšana iet līdz 3000 Hz, nevis 4000, pēc tam tiek samazināti cikli un jutība; kad datoram atkal ir rezerve, tā pati atgriežas pie 4000 Hz. Skat. nodaļas **Dekodēšana** sadaļu «Lēni datori».
+- **JTDX skats** (500. punkts): pie pogām **Meklēt** un **Pievienot** tu vari nolasīt DX azimutu un attālumu (**Az** un **km**; MS režīmos arī **HOT** un **El**), kā JTDX. Pogas Tx1–Tx6 var nolasīt arī ar šauru logu, un atsevišķais logs **Statuss un dekodēšana** atveras blakus galvenajam.
+- **Kompaktais skats: «Kas mani uztver»** (503. punkts): ar izslēgtu Multi Answer tā kartīte rāda **Kas mani uztver**, pēdējās stacijas, kas tevi uztvēra pēc PSK Reporter (izsaukuma signāls, dB, attālums, pirms cik minūtēm); «recent/far» (nesenās/tālākās) maina secību, bet ⧉ atver pilnu sarakstu, kas ir arī izvēlnē **Logi › Stacijas, kas mani uztver (PSK Reporter)**.
+- **Nav sarkanā un zilā izcēluma** (502. punkts): sarkanais (DX izsaukuma signāls) un zilais (DX lokators) izcēlums, kas mantots no WSJT-X Improved, ir noņemts visos skatos; abi lodziņi no Iestatījumiem ir pazuduši.
+- **Multi Answer** (499. punkts): no rindas paņemta stacija, kas nekad neatbild, tiek atstāta pēc 3 izsaukumiem; tā, kas jau ir atbildējusi, seko iestatījumam «Mēģinājumi slotā pirms tā atstāšanas». Ja tā sauc atkal, tā atgriežas rindā. Ja joslu nomaina ar iekārtas pogu, Multi Answer un Medības W&P+ apstājas.
+- **FT-847** (504. punkts): atzīmē **Nolasīt un rādīt PWR un SWR** (Iestatījumi › Iekārta) un iestatī iekārtas METER taustiņu uz PO: raidīšanā NBMODES rāda jaudu kā JTDX (orientējoši vati). FT-847 jaudu nevar iestatīt caur CAT: **Jauda** slīdņa vietā ir teksts «Jauda: radio».
+- **CAT ports** (499. punkts): ja CAT COM ports pazūd, programma pati savienojas no jauna, kad tas atgriežas (TX paliek izslēgts). Nepareizu iekārtas režīmu NBMODES izlabo pats (497. punkts). **Pārbaudīt CAT** kopijā, kas tikai klausās, paliek sarkans («Radio jau tiek izmantots») (491. punkts).
+- **Palīdzība un pirmā palaišana** (491. punkts): **Palīdzība › Rādīt sākuma ekrānu vēlreiz**; jaunas versijas pirmajā palaišanā parādās neliels logs ar jaunumiem un **Atvērt rokasgrāmatu**, tikai vienu reizi; otrajam MS displejam ir savi iestatījumi; JTDX imports atnes arī iekārtas ieslēgšanu un izslēgšanu (RigPower); atbalsta zip failam ir nosaukums `NBMODES-support-…zip`.
+- **Iestrēgšana raidīšanas laikā** (494. punkts): ja NBMODES raidīšanas laikā iestrēgst ilgāk par 15 sekundēm, tas pats atlaiž PTT un audio un izslēdz Iespējot Tx: raidīšana neatsākas, kamēr tu to atkal neieslēdz.
+- **Disks** (494. punkts): detalizētie žurnāli kopā nepārsniedz 200 MB; ja diskā ir mazāk par 500 MB brīvas vietas, NBMODES izdzēš saglabātos WAV failus, kas vecāki par vienu dienu (nekad pēdējās dienas failus).
+- **Audio un gaidstāve** (495. punkts): apstājies audio: brīdinājums pēc 5 s un jauns mēģinājums; pēc gaidstāves izslēdz Iespējot Tx un no jauna savieno iekārtu un audio (pulksteņa labojums nav gaidstāve); UDP ports jau aizņemts: logs piedāvā jaunus portus vai meklē citus.
+- **Pašlabošanās** (496. punkts): dekoderis, kas aizveras, pats startē no jauna; bloķēts ADIF žurnāls: rezerves fails un jauns mēģinājums; logi ārpus ekrāna atgriežas ekrānā. Ja antivīruss ievieto karantīnā dekoderi vai kādu no tā DLL, NBMODES neaizveras: brīdinājums pasaka, kāds fails trūkst un kā to atjaunot (vai pārinstalēt), ar **Mēģināt vēlreiz**; kamēr fails trūkst, to atgādina nemainīgs sarkans teksts, un klikšķis uz tā atkal atver brīdinājumu.
+- **Atmiņa, ALL.TXT, dublikāti, .ini** (497. un 499. punkts): 32 bitu versija ar maz atmiņas atbrīvo daļu un brīdina vienreiz; ALL.TXT ir viens fails mēnesī; dublikāta QSO tomēr tiek ierakstīts, ar brīdinājumu; bojāts iestatījumu .ini tiek pats nomainīts ar rezerves kopiju.
+- **Testi (`--test-mode`)** (492. punkts): NBMODES neko nelejupielādē no interneta (CALL3, LoTW, cty.dat, Hamlib, paraugi, DX ekspedīciju kalendārs). Iemācītie lokatori iet uz `CALL3-in-attesa.txt` un aizverot uz CALL3.TXT; CALL3.TXT ar dubultiem blokiem beigās pats sevi iztīra, nezaudējot ierakstus; manuālie, fiksētie un cluster ieraksti vairs nemainās līdz ar spotiem.
+
+### JTAlert lietošana ar NBMODES-IC8TEM
+
+JTAlert vēl nepazīst NBMODES-IC8TEM pēc nosaukuma: startējot tas meklē WSJT-X (`wsjtx.exe`) un UDP portu ņem no tā iestatījumiem. Tāpēc vienreiz palaid WSJT-X pirms NBMODES.
+
+1. WSJT-X programmā, Settings › Reporting, pieraksti «UDP Server» adresi un portu (parasti `127.0.0.1` un `2237`); atstāj «Accept UDP requests» ieslēgtu.
+2. NBMODES tajā pašā cilnē (Iestatījumi › Ziņošana): **tā pati adrese un tas pats ports**, «Pieņemt UDP pieprasījumus» ieslēgts un «Identificēties kā WSJT-X caur UDP» ieslēgts. Aizver NBMODES.
+3. Palaid WSJT-X, tad JTAlert; pagaidi, kamēr tas pieslēdzas.
+4. Aizver WSJT-X; **JTAlert atstāj darbojamies**.
+5. Atver NBMODES: pēc dažām sekundēm JTAlert saņem dekodēšanas, brīdinājumus un ierakstītos QSO, un dubultklikšķis uz izsaukuma signāla JTAlert logā atbild tam NBMODES.
+
+Nekad nedarbini WSJT-X un NBMODES vienlaikus ar vienu un to pašu UDP portu vai vienu un to pašu iekārtu. Portam jābūt vienādam abās programmās, un JTAlert to nolasa tikai startējot: ja to maini, aizver visu un sāc no jauna. Ja pārstartē JTAlert, atkārto 3.–5. soli. Atstāj «Identificēties kā WSJT-X caur UDP» ieslēgtu. Ar `--rig-name` abiem lieto vienu un to pašu nosaukumu. JTAlert 2.100 un jaunāki nedarbojas operētājsistēmās Windows 7 un 8.
+
+## Paldies
+
+Paldies **NB2** filtru (NR0V, LZ2HV, DL2FW) un **ZAP** (K1JT un WSJT Development Group) ideju autoriem, PA1HD par QO-100 idejām un testētājiem, kas izmēģināja šo versiju: IK0LYL, IZ1DNQ, IU1MJS, IW1ACL, IV3DXW, IK3BNO, IZ0BTV, IK5AEQ, IK3JLT, IC8FAX, IZ7AUH, IT9RWB, IW1DQS, IZ0JNY un citiem. Testētāji ir minēti arī nodaļā **Pateicības**.
 
 # Kas jauns versijā 1.5.0
 
@@ -58,15 +212,19 @@ Programma ir paredzēta **arī veciem datoriem**: pietiek ar Windows 7, 4 GB RAM
 
 ## Instalēšana
 
-1. Palaid instalētāju `NBMODES-IC8TEM-…-win64.exe` un seko soļiem. NBMODES instalējas blakus WSJT-X un JTDX, tos neaizskarot: mapes, iestatījumi un žurnāli ir atsevišķi.
+1. Palaid instalētāju `NBMODES-IC8TEM-1.11.0-windows-x64-setup.exe` (64 bitu Windows) vai `…-windows-x86-setup.exe` (32 bitu Windows) un seko soļiem. NBMODES instalējas blakus WSJT-X un JTDX, tos neaizskarot: mapes, iestatījumi un žurnāli ir atsevišķi. Ja tev ir 1.9.0 vai 1.10.0, izlasi «Kā pāriet uz 1.11.0».
 2. Instalētājs nesatur SDRplay API un Icom DLL priekš ExtIO: ja tie vajadzīgi, lejupielādē tos no ražotāju vietnēm.
 3. Pirmajā palaišanā darbojas **automātiskais pieņemšanas tests**: tas pārbauda audio, CAT, dekoderu ar testa WAV failiem, mapes un tīklu un ieraksta rezultātu detalizētajā žurnālā (rindas `COLLAUDO`). Tas nekad neraida.
+
+## Sākuma ekrāns un galvenais logs pirmajā palaišanā
+
+Kamēr NBMODES startē, parādās **sākuma ekrāns**. Ja atzīmē **Do not show this again** (vairs nerādīt), tu to vairs neredzi, bet kopš versijas 1.11.0 tas parādās vēlreiz **vienu reizi ar katru jaunu versiju**. Pirmajā palaišanā galvenais logs atveras **maksimizēts**; pēc tam tas atveras tāds, kāds bija aizverot.
 
 ## Vadīta pirmā palaišana
 
 Pirmajā palaišanā logs soli pa solim piedāvā:
 
-- **importēt iestatījumus** no WSJT-X, JTDX vai MSHV (**Fails › Importēt iestatījumus no WSJT-X / JTDX / MSHV…**). Citu programmu faili tiek tikai lasīti: tu redzi priekšskatījumu, un iestatījumi stājas spēkā, kad nospied OK;
+- **importēt iestatījumus** no WSJT-X, JTDX vai MSHV (**Fails › Importēt iestatījumus no WSJT-X / JTDX / MSHV…**). Citu programmu faili tiek tikai lasīti: tu redzi priekšskatījumu, un iestatījumi stājas spēkā, kad nospied OK. No JTDX tiek pārņemtas arī krāsas (gaišās un tumšās), ziņojumu filtri, meklēto saraksti, brīdinājumi un lokators līdz 8 rakstzīmēm, meklētās valstis (arī WAE vienības, piemēram, IT9 Sicīlija), JTDX filtri, kas slēpj izsaukuma signālus vai valstis (tikai ja tie JTDX bija ieslēgti: izsaukuma signāli nonāk Ignore List, valstis DXCC filtros), **Hide partially transmitted messages** (slēpt daļēji noraidītus ziņojumus) un FT8 pāreju skaits; paroles un žetoni nekad netiek pārņemti;
 - **importēt žurnālu** no QLog, Log4OM, CQRLOG vai no ADIF faila (**Fails › Žurnāls › Importēt QSO**). Sākotnējais žurnāls nekad netiek mainīts;
 - pārbaudīt **izsaukuma signālu, lokatoru un skaņas karti**. Ja skaņas kartes nav, brīdinājums to pasaka uzreiz.
 
@@ -74,7 +232,9 @@ Lai visu izdarītu no jauna, izmanto **Fails › Vadīta pārkonfigurēšana…*
 
 ## Stacijas profili
 
-Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **profils**. Izvēlņu joslas izvēlne **Profili** tos uzskaita: aktīvais ir atzīmēts, pārējos aktivizē ar vienu klikšķi (iekārta, audio un visi profila iestatījumi mainās kopā).
+Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **profils**. Izvēlne **☰ › Profili** tos uzskaita: aktīvais ir atzīmēts, pārējos aktivizē ar vienu klikšķi (iekārta, audio un visi profila iestatījumi mainās kopā).
+
+**Apakšprofili katram izsaukuma signālam** ir kas cits: tie maina tikai izsaukuma signālu un lokatoru (piemēram, IC8TEM mājās un IC8TEM/P pārnēsājamā stacijā), un dekodēšanas paliek. Parastajā un JTDX skatā tos izvēlas augšējās zilās joslas **profila pārslēgā**, tūlīt aiz virsraksta: tā izvēlne uzskaita profilus (aktīvais ir atzīmēts) ar vienumiem **New profile…** (jauns profils), **Edit this profile…** (rediģēt šo profilu) un **Delete this profile…** (dzēst šo profilu), un **«+»** blakus tam izveido jaunu. Ja zilā josla ir par šauru (logs šaurāks par aptuveni 900 pikseļiem), profila pārslēga vietā apakšā parādās poga ar profila nosaukumu; kompaktajā un MSHV skatā šī poga ir apakšējā joslā. Pārslēgšana tiek atteikta, kamēr tu raidi vai QSO ir pusē.
 
 # Galvenais logs
 
@@ -84,7 +244,8 @@ Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **pr
 - **Rx frekvence**: rindas tavā uztveršanas frekvencē un notiekošā QSO rindas.
 - **Komandu kartīte**: ziņojumi Tx1–Tx6, frekvence, pulkstenis, lielās pogas (Iespējot Tx, Apturēt Tx, Uztveršana, Skaņot), RX un TX skaļums.
 - **Labā kolonna**: sakļaujamās kartītes **Statuss**, **Rindas un saraksti**, **Dekodēšana**, FT8 Activity un Filtri. Velc joslu malā, lai to paplašinātu vai sašaurinātu; dubultklikšķis atjauno automātisko platumu.
-- **Režīmu un joslu pogas**: augšā vai labajā pusē kolonnā (**Skats › Joslas un režīmi labajā pusē**). Ar **Skats › Režīmu un joslu pogas…** izvēlies, kuras pogas rādīt.
+- **Režīmu un joslu pogas**: augšā vai labajā pusē kolonnā (**Skats › Joslas un režīmi labajā pusē**). Ar **Skats › Režīmu un joslu pogas…** izvēlies, kuras pogas rādīt. Ja rindas neietilpst vai ja **Skats › Show the Mode and Band rows** (rādīt režīmu un joslu rindas) ir izslēgts, **Režīms** un **Josla** kļūst par nolaižamajiem sarakstiem augšējā zilajā joslā (*Iestatījumi › Dažādi › Mode and Band rows:* Automātisks / Always shown / Always hidden; Automātisks paslēpj rindas, kad loga platums ir zem 1100 pikseļiem).
+- **Spektrs**: pēc noklusējuma rāda 0–3000 Hz; dekodēšana joprojām aptver vismaz 4000 Hz (arī vēlā fāze un otrais SDR kanāls; apakšējā robeža seko laukam **Sākums**).
 
 ## Automātiskais izkārtojums un mazi ekrāni
 
@@ -94,17 +255,21 @@ Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **pr
 - **Joslas aktivitāte pilnā augstumā**: dekodēšanas pa kreisi pilnā augstumā, komandas pa labi;
 - **Klasisks**: WSJT-X izkārtojums.
 
+Tajā pašā izvēlnē, sadaļā «Skats», izvēlies skatu: **Parastais skats**, **Kompaktais skats**, **MSHV skats** vai **JTDX skats**. Kopš versijas 1.11.0 komandas ir vienādas katrā skatā; ieslēgta komanda, ko skats nerāda, ir uzskaitīta kā «**⚠ Active, not shown here: …**» (aktīvs, šeit netiek rādīts).
+
+**JTDX skats** izmanto **trīs kolonnas** (Joslas aktivitāte, Rx frekvence un komandas blakus), ja logs to atļauj, piemēram, 15 collu ekrānos ar 1366×768 vai 1280×720. **JTDX view, two columns** (JTDX skats, divas kolonnas) novieto dekodēšanas blakus pilnā platumā un komandas joslā zem tām.
+
 Ja izvēlētais izkārtojums logā neietilpst, NBMODES izmanto tuvāko, kas ietilpst, un ieraksta to žurnālā (rinda «Disposizione finestra»).
 
 ### Kompaktais skats (divi NBMODES blakus)
 
 **Skats › Kompaktais skats** (Ctrl+Shift+P) ir paredzēts, lai turētu divus NBMODES blakus 1920×1080 ekrānā, piemēram, vienu katrai iekārtai. Izvēlņu joslas un pogu vietā ir viena rinda:
 
-- **☰** atver visas izvēlnes (arī ar Ctrl+Shift+M);
+- **☰** atver izvēlni, to pašu kā katrā skatā (arī ar Ctrl+Shift+M), ar **Automation** (automatizācija) pašā augšā;
 - **instances nosaukums** (norādīts ar `-r`, piemēram, `nbmodes.exe -r "IC-9700"`) tās krāsā; krāsa ir arī rindas augšējā mala, un to maina ar **Skats › Instances krāsa…**;
 - nolaižamie saraksti **Josla** un **Režīms**, tad frekvence, UTC laiks, TX periods, audio līmenis un CAT statuss.
 
-Joslas aktivitāte aizņem visu augstumu pa kreisi; pa labi paliek Rx frekvence, komandu kartīte un zem tās **Multi Answer** (izslēgts: maza kartīte ar pogu **Ieslēgt**). Kartītes Statuss, Rindas un saraksti un Dekodēšana, leģenda un pogas pazūd. WSPR režīmā kartīšu kolonna paliek. Nospied vēlreiz Ctrl+Shift+P, lai atgrieztos pie pilnā loga.
+Joslas aktivitāte aizņem visu augstumu pa kreisi; pa labi paliek Rx frekvence, komandu kartīte un zem tās **Multi Answer** (izslēgts: maza kartīte ar pogu **Ieslēgt**); ar izslēgtu Multi Answer ir lodziņš **Commands** (komandas) ar kartītes komandām, un zem pogām vienmēr ir **Vol RX**, **Vol TX** un **Fiksēt Tx frekv.** Kartītes Statuss, Rindas un saraksti un Dekodēšana, leģenda un pogas pazūd. WSPR režīmā kartīšu kolonna paliek. Nospied vēlreiz Ctrl+Shift+P, lai atgrieztos pie pilnā loga.
 
 Ekrānos, kas mazāki par 1600×900, izvēlnē **Iestatījumi › Vispārīgi › Ekrāns** ir vienums **Mazs ekrāns**: plānākas pogas un lauki un fonts MS Shell Dlg 2 8 punktu lielumā. Ar **Automātisks** programma izlemj startējot.
 
@@ -114,7 +279,9 @@ Kartīte **Statuss** režģī rāda: iekārtu un CAT, TX, jaudu un SWR, pašreiz
 
 ## Pulkstenis un periods
 
-- Lielais **UTC pulkstenis** rāda arī nobīdi no NTP servera (pēc noklusējuma `pool.ntp.org`, maina ar labo pogu). Virs ±0,5 s tas kļūst sarkans.
+- Lielais **UTC pulkstenis** rāda datora laiku. Nobīde no NTP servera («NTP +0.03 s», pēc noklusējuma `pool.ntp.org`, maina ar labo pogu) ir joslā apakšā pa labi un virs ±0,5 s kļūst sarkana.
+- **Automātiska pulksteņa korekcija** (kopš versijas 1.11.0): NBMODES mēra pulksteni ar NTP serveri (vai, ja neviens serveris nav atbildējis ilgāk par 30 minūtēm, ar FT8/FT4 dekodēšanu vidējo DT) un **labo to pats** līdz ±3 s, vienu soli katrā periodā, nekad raidīšanas vai skaņošanas laikā. Tas nobīda tikai savus periodus (uztveršana, raidīšana, dekodēšanu UTC laiks); Windows pulkstenis netiek aizskarts. Korekcija netiek saglabāta. Mazs logs galvenā loga augšējā labajā stūrī brīdina, neko nebloķējot, piemēram, «⚠ Clock ahead 0.72 s (NTP)», ar pogām **Correct … s** (labot … s) un **Remove correction** (noņemt korekciju) un lodziņu **Labot automātiski**. Ja pulkstenis atšķiras vairāk nekā par 3 s, tas aicina salabot Windows laiku (*Iestatījumi › Datums un laiks › Sinhronizēt tūlīt*).
+- **Labais klikšķis uz NTP nobīdes** apakšējā joslā: **Labot automātiski** (pēc noklusējuma ieslēgts; izslēgts NBMODES tikai brīdina), **Remove correction (… s)** (noņemt korekciju) un **NTP serveris...**, lai izvēlētos citu serveri.
 - **Perioda josla** ir zaļa tavā periodā, pelēka uztveršanas laikā un sarkana raidīšanas laikā.
 - Lodziņš **TX 15/45** (vai 00/30) pasaka, kurā minūtes pusē tu raidi.
 
@@ -139,19 +306,27 @@ Atver tos ar **Fails › Iestatījumi...** vai **F2**. Ja atver tos uztveršanas
 - **Transvertera nobīdes**: izvēlnē **Iestatījumi › Frekvences**, katrai joslai, ar atsevišķām RX un TX nobīdēm (kolonna *Offset TX*; tukšs = kā RX).
 - Ja **iekārta atteic joslu** (piemēram, 144 MHz tikai HF iekārtai), uzreiz parādās brīdinājums, un frekvence paliek rediģējama.
 - **Atsevišķas CI-V kļūdas** (IC-7300 un līdzīgas): Hamlib mēģina trīs reizes, pirms aizver vadību. Ieteikums: *CI-V Transceive* izslēgts un neviena cita programma tajā pašā CI-V portā.
+- **Radio power** (iekārtas barošana): **☰ › Rīki › Radio power** ieslēdz un izslēdz iekārtu, kā JTDX (divi lodziņi izvēlnē *Iestatījumi › Iekārta*).
+- Ar **«Imitēt»** split no citas lietošanas palicis VFO B vairs netiek ņemts par raidīšanas frekvenci.
+- **Iekārta neatbild** (kopš versijas 1.11.0): sarkanajā lodziņā «Raidītāja vadības kļūda» ir saites **Iestatījumi**, **Atrast CAT iestatījumus…** un **Detaļas** (pēdējie Hamlib ziņojumi). Ja iekārta nav atbildējusi 45 sekundes (savienojums ir iestrēdzis porta draiverī), brīdinājums aicina uz dažām sekundēm atvienot iekārtas USB kabeli (vai izslēgt un ieslēgt iekārtu); NBMODES pats savienojas no jauna ik pēc 5 s, pēc pirmās minūtes ik pēc 30 s, un raidīšana paliek izslēgta, līdz tu to atkal ieslēdz.
+- **TCI** (kopš versijas 1.11.0): ja SDR programma pārstāj atbildēt, kamēr savienojums vēl ir atvērts, NBMODES pēc 10 sekundēm vēlreiz pieprasa RX audio un pēc 20 sekundēm bez dzīvības pazīmēm aizver savienojumu un ik pēc 5 sekundēm pats savienojas no jauna, nekad raidīšanas laikā. Lodziņš «TCI connection lost» (TCI savienojums zaudēts) to pasaka; kamēr savienojums nav atjaunots, nekas netiek raidīts.
+- **Aizvēršana un iestrēgusi kopija**: aizverot NBMODES gaida iekārtu ne ilgāk par 10 sekundēm. Ja nākamajā palaišanā iepriekšējā kopija joprojām ir iestrēgusi, poga **Close the stuck copy and start normally** (aizvērt iestrēgušo kopiju un palaist normāli) to aizver.
 
 ### Vairākas programmas vienā iekārtā
 
 NBMODES piedāvā citām programmām **rigctld serveri** (127.0.0.1:4532) un **TCI serveri** (ws://127.0.0.1:41001): **Rīki › Serveri citām programmām**. Tas ir labāk nekā porta sadalītājs: ja NBMODES savā CAT portā redz citai programmai domātas atbildes, tas to pasaka kartītē Statuss («CAT: missing replies»).
 
+**Divi NBMODES vienā iekārtā: tikai klausīšanās** (kopš versijas 1.11.0). Ja atver otru NBMODES ar to pašu iekārtu (tas pats COM ports vai tā pati TCI adrese, ports un uztvērējs), parādās lodziņš «Radio already in use» (iekārta jau tiek izmantota), un otrā kopija startē **bez CAT, tikai klausīšanās režīmā**: tā uztver audio (ar TCI audio pat ne to), nevada iekārtu un neraida; Iespējot Tx, Skaņot un CQ ir pelēki. Tavi iestatījumi netiek mainīti: lai vadītu iekārtu no turienes, aizver otru NBMODES un palaid šo no jauna. Tas neattiecas uz rigctld, Omni-Rig, DX Lab, HRD un FLRig, kas jau koplieto iekārtu; vienas TCI iekārtas RX1 un RX2 viens otru nebloķē.
+
 ## Audio
 
-Kā WSJT-X. Turklāt kartītē Statuss ir ieejas līmeņa indikators, un tā ziņo par audio trūkumu. Skaļumi **Vol RX** un **Vol TX** ir lielo pogu rindā; dB vērtību var ierakstīt ar roku.
+Kā WSJT-X. Turklāt kartītē Statuss ir ieejas līmeņa indikators, un tā ziņo par audio trūkumu. Skaļumi **Vol RX** un **Vol TX** ir lielo pogu rindā; dB vērtību var ierakstīt ar roku. **Vol RX**, **Vol TX**, AGC un jauda mainās ar peles ritenīti tikai pēc klikšķa uz slīdņa.
 
 ## Vispārīgi: automātiskā secība
 
 - **TX sargs**: raidīšanas minūtes bez iejaukšanās, pēc kurām TX apstājas. Tā pati vērtība ir arī galvenajā logā.
 - **Atkārtojumi bez atbildes** un **tad CQ**: pēc cik viena un tā paša ziņojuma raidījumiem bez atbildes automātiskā secība padodas (pēc noklusējuma 4, 0 = nekad). Ar izslēgtu *tad CQ* (pēc noklusējuma) raidīšana apstājas (Iespējot Tx izslēgts, DX izsaukums paliek); ar ieslēgtu *tad CQ* DX tiek notīrīts un programma atgriežas pie CQ. Darbojas ar ieslēgtu *Auto Seq*, ne ar Multi Answer, Fox/Hound un sacensībās.
+- **Allow TX on the same frequency as the DX** (atļaut raidīt tajā pašā frekvencē, kur DX; lodziņš **Uzvedība**, pēc noklusējuma ieslēgts): FT8/FT4 režīmā, ja tu sauc DX viņa frekvencē un viņš atbild kādam citam, TX turpinās. Izslēgts: TX apstājas, kā WSJT-X un JTDX. Fox/Hound, sacensības, Medības W&P+ un Multi Answer apstāšanos saglabā.
 - **MS: atteikties pēc**: meteoru izkliedes nejaušajos QSO (MSK144, FSK441, JTMS, ISCAT, JT6M), ar ieslēgtu Auto, pēc cik minūtēm bez sauktās stacijas pinga programma atgriežas pie CQ (pēc noklusējuma 10, 0 = nekad).
 - **Žurnāla filtrēšana** (zem stacijas datiem): «Izmantot pašreizējo izsaukuma signālu» un «Filtrēt žurnālu no datuma/laika». Tās nodrošina, ka par «jau nostrādātiem» uzskata tikai pareizos QSO.
 
@@ -245,6 +420,10 @@ Kartītē Filtri **«Nostrādāts = visa joslu grupa»**: izsaukuma signāls, ka
 - **Ziņojumu filtri** (kā JTDX): slēpj brīvo tekstu, sacensību un telemetrijas ziņojumus.
 - **Tikai LoTW stacijas** un **Slēpt stacijas, kas neizmanto LoTW**.
 - **UDP filtri**: uz JTAlert, GridTracker un līdzīgiem iet tikai CQ un ziņojumi tev, nekad nedrošas dekodēšanas.
+- **Bypass** (Joslas aktivitātes galvenē): uz brīdi parāda visu; nekad nav ieslēgts kopā ar Filtri un CQ/73.
+- **Highlight callsigns, grids and countries** (izcelt izsaukuma signālus, lokatorus un valstis) kā JTDX: meklētās rindas slīprakstā ar lielajiem burtiem tavā krāsā, neko neslēpjot.
+- Tas, kas tevi sauc, katrā skatā vienmēr ir **sarkans** (sarkans fons, melns teksts).
+- **☰ › Dekodēšana › Lines to show › Hide partially transmitted messages** (rādāmās rindas › slēpt daļēji noraidītus ziņojumus; kopš versijas 1.11.0, kā JTDX): ja maini ziņojumu 2 sekunžu laikā no raidījuma sākuma, pusē noraidītā ziņojuma rindu aizstāj jaunā.
 
 # QSO veikšana
 
@@ -259,14 +438,15 @@ Ar saliktiem vai nestandarta izsaukuma signāliem Tx1 ir obligāts. Fox/Hound re
 - Darbojas kā WSJT-X, plus JTDX noteikums: ja sauktā stacija neatbild, bet atbild stacija, ko sauci pēdējo 2 minūšu laikā, automātiskā secība **seko tai** (rindas `W2` žurnālā). Neattiecas uz Multi Answer ar laika logiem.
 - TX nesākas, ja ir par vēlu: FT8 režīmā 4,5 s laikā no perioda sākuma, FT4 režīmā 1,8 s laikā. Pēc tam saīsināto ziņojumu vairs nevarētu dekodēt.
 - QSO tiek ierakstīts kā WSJT-X. Ar Multi Answer to pašu izsaukuma signālu 10 minūšu laikā neieraksta divreiz.
+- **Tx CQ**: CQ frekvenci blakus tam var ierakstīt tikai ar ieslēgtu **Tx CQ**. Ar saliktu izsaukuma signālu, kas nav īsajā sarakstā, **Tx CQ** ir pelēks; kopš versijas 1.11.0 tas kļūst pelēks uzreiz, arī aizverot iestatījumus vai mainot apakšprofilu.
 
 ## Meklētie un DX ekspedīcijas
 
-**Piederumi › FT8/FT4 › Meklēto (WP) un DX ekspedīciju saraksti…**: izsaukuma signāli, prefiksi (ar `*`), DXCC vienības un lokatori. Atbilstošās rindas iegūst savu krāsu. Kad ieraksti QSO ar meklētu staciju, tā pati pazūd no saraksta.
+**Piederumi › FT8/FT4 › Meklēto (W&P) un DX ekspedīciju saraksti…**: izsaukuma signāli, prefiksi (ar `*`), DXCC vienības un lokatori. Atbilstošās rindas iegūst savu krāsu. Kad ieraksti QSO ar meklētu staciju, tā pati pazūd no saraksta. Fox, Hound, SuperFox un SuperHound izvēlas izvēlnē **☰ › Automation › DXpedition (Fox/Hound)** (arī *Dekodēšana › Režīms*); sarkana poga rāda stāvokli. Izejot no FT8, Fox un Hound izslēdzas kopā ar Iespējot Tx.
 
 # Multi Answer
 
-**Multi Answer** (no LZ2HV MSHV) atbild vairākām stacijām: vienai pēc otras vai kopā **vienlaicīgos laika logos**, kā WSJT-X Fox. Ieslēdz to ar **Piederumi › FT8/FT4 › Multi Answer**; opcijas ir **Multi Answer opcijas…**.
+**Multi Answer** (no LZ2HV MSHV) atbild vairākām stacijām: vienai pēc otras vai kopā **vienlaicīgos laika logos**, kā WSJT-X Fox. Ieslēdz to ar **Piederumi › FT8/FT4 › Multi Answer** vai **☰ › Automation › Multi Answer**; opcijas ir **Multi Answer opcijas…**.
 
 ## Rinda
 
@@ -295,9 +475,9 @@ Bez atbloķēšanas vairāki laika logi ir atļauti tikai HF, tālāk par 4 kHz 
 - Pagājušo periodu lēnās dekodēšanas **vienmēr nonāk rindā** nākamajam periodam.
 - Multi Answer apstājas tikai ar Apturēt Tx, sargu vai kļūdu. Katra izvēle ir žurnālā (rindas `MULTI ANSWER`).
 
-# Medības WP+
+# Medības W&P+
 
-**Medības WP+** (no WSJT-Z atzariem) meklē interesantas stacijas un pats tās sauc. Ieslēdz ar pogu **Medības WP+** QSO kartītē; poga ⚙ atver opcijas.
+**Medības W&P+** (no WSJT-Z atzariem) meklē interesantas stacijas un pats tās sauc. Ieslēdz ar pogu **Medības W&P+** QSO kartītē (arī izvēlnē **☰ › Automation**); poga ⚙ atver opcijas.
 
 - **Prioritāšu rinda**: Ctrl+dubultklikšķis uz rindas (▶ n rindas beigās).
 - **Nākamās izvēle**: jauns DXCC, kvadrāts vai josla, ar SNR, LoTW, kontinentu («ārpus mana kontinenta») vai «tālākā»; vispirms tie, kas tevi dzird PSK Reporter (📶).
@@ -338,6 +518,8 @@ Meteoru izkliedes režīmos atveras **MS displejs** (WSJT-X Fast Graph vietā):
 - **kreisais klikšķis** uz pinga = šaura dekodēšana, **labais klikšķis** = platāka dekodēšana, vienmēr ar maksimālo dziļumu;
 - lodziņš **Auto (neironu tīkls)**: mazs tīkls atpazīst meteorus, lidmašīnas, dzirksteles un nesējus un pats izvēlas zonas atkārtotai dekodēšanai, izmantojot daļu CPU.
 
+Kopš versijas 1.11.0 MS displeja logs ir par trešdaļu mazāks, ar to pašu teksta izmēru.
+
 ## FSK441, JTMS, ISCAT, JT6M, FSK315 un MSKMS
 
 Šie režīmi izmanto **MSHV dekoderus un ģeneratorus** NBMODES iekšienē, uztverot un raidot. Režīmu izvēlas MS displejā. Rindas nonāk Joslas aktivitātē un ALL.TXT ar režīma nosaukumu. MSHV dekoders jau rāda visus pingus.
@@ -345,6 +527,10 @@ Meteoru izkliedes režīmos atveras **MS displejs** (WSJT-X Fast Graph vietā):
 ## Karstie punkti
 
 MS režīmu rindās parādās **karsto punktu leņķi** A un B (tiešais azimuts ± δ, AMS tabula), kā MSHV.
+
+## Makro kā MSHV
+
+Tx1–Tx7 makro kā MSHV (arī MSK144, FT8, FT4, Q65 un JT65) ir iestatījumu cilnē **Tx makro**; **☰ › Rīki › MS macros (as MSHV)…** (MS makro kā MSHV) to atver. Noklusējuma makro dod tos pašus ziņojumus kā iepriekš.
 
 # EME
 
@@ -357,7 +543,7 @@ MS režīmu rindās parādās **karsto punktu leņķi** A un B (tiešais azimuts
 
 ## Aircraft scatter
 
-**Piederumi › Aircraft scatter**: no 144 MHz uz augšu, ar DX lokatoru, NBMODES nolasa lidmašīnu pozīcijas (airplanes.live, rezervē OpenSky) un brīdina, kad lidmašīna šķērso kopējo tilpumu. Uznirstošais logs rāda lidmašīnu, augstumu (FL un metri), loga sākumu un ilgumu un Doplera nobīdi. Opcijas izslēdz lidmašīnas zem tava horizonta un tās ar pārāk lielu ienākšanas leņķi; logus var nosūtīt DX caur KST.
+**Piederumi › Aircraft scatter**: no 144 MHz uz augšu, ar DX lokatoru, NBMODES nolasa lidmašīnu pozīcijas (airplanes.live, rezervē OpenSky) un brīdina, kad lidmašīna šķērso kopējo tilpumu. Uznirstošais logs rāda lidmašīnu, augstumu (FL un metri), loga sākumu un ilgumu un Doplera nobīdi. Opcijas izslēdz lidmašīnas zem tava horizonta un tās ar pārāk lielu ienākšanas leņķi; logus var nosūtīt DX caur KST. Logs **☰ › Rīki › Aircraft data (exchange with the services)…** (lidmašīnu dati: apmaiņa ar pakalpojumiem) rāda katru datu apmaiņu ar airplanes.live, VHF e Superiori un OpenSky.
 
 ## KST čats
 
@@ -365,7 +551,7 @@ MS režīmu rindās parādās **karsto punktu leņķi** A un B (tiešais azimuts
 
 ## DX cluster
 
-**Piederumi › Chat & Cluster › DX cluster…**: logs ar joslu un režīmu filtriem; klikšķis = QSY un DX izsaukums, dubultklikšķis = izsaukt. Ar labo klikšķi uz dekodēšanas vari nosūtīt spotu uz cluster vai DXSummit (vienmēr ar apstiprinājumu).
+**Piederumi › Chat & Cluster › DX cluster…**: logs ar joslu un režīmu filtriem; klikšķis = QSY un DX izsaukums, dubultklikšķis = izsaukt. Ar labo klikšķi uz dekodēšanas vari nosūtīt spotu uz cluster vai DXSummit (vienmēr ar apstiprinājumu). Logs **Telnet cluster** rāda servera tekstu.
 
 **DM4X cluster** (dm4x.ddns.net:8500, PSK Reporter spoti): tas pieslēdzas pats, kad ir ieslēgta PSK Reporter pasvītrošana, ar tavu izsaukuma signālu un «-7». Kas tevi spoto, tas uzreiz tiek pasvītrots dzeltenā krāsā uz 30 minūtēm; spototāja norādītais 6 rakstzīmju lokators labo CALL3.TXT. Savienojumu gaida līdz 60 s, jauni mēģinājumi no 60 s uz augšu.
 
@@ -376,7 +562,7 @@ MS režīmu rindās parādās **karsto punktu leņķi** A un B (tiešais azimuts
 
 ## Rotators
 
-**Rīki › Rotators (rotctld)…**: ar Hamlib rotctld serveri dubultklikšķis uz dekodēšanas pagriež antenu pret DX; brīdinājums pasaka, kad DX ir ārpus staru kūļa. Aircraft scatter ir arī PstRotator caur UDP (ports 12040).
+**Rīki › Rotators (rotctld)…**: ar Hamlib rotctld serveri dubultklikšķis uz dekodēšanas pagriež antenu pret DX; brīdinājums pasaka, kad DX ir ārpus staru kūļa. Aircraft scatter ir arī PstRotator caur UDP (ports 12040). **☰ › Rīki › Station (rotator, power, SWR)…** (stacija: rotators, jauda, SWR) apvieno vienā logā rotatoru (Turn, Stop, To DX, Long path) un iekārtas jaudas mērītāju. Meteoru izkliedes režīmos rotators var pagriezties uz karstajiem punktiem A/B.
 
 # Pavadoņi un crossband
 
@@ -405,7 +591,9 @@ Kā tas darbojas:
 
 - **SDRplay** (RSP1 un saime) ar atsevišķi instalētu SDRplay API;
 - **TCI I/Q** (ExpertSDR, SunSDR);
-- **ExtIO** priekš HDSDR, ieskaitot IC-7610 I/Q izeju ar Icom DLL;
+- **ExtIO** priekš HDSDR, ieskaitot IC-7610 I/Q izeju ar Icom DLL; DLL jābūt ar tādu pašu arhitektūru kā NBMODES (64 bitu DLL ar x64 versiju, 32 bitu ar x86 versiju);
+- **KiwiSDR** (I/Q vai audio) caur tīklu, tikai uztveršanai;
+- **SpyServer** (Airspy, HF+, RTL-SDR) caur tīklu, tikai uztveršanai;
 - **RTL-SDR caur tīklu (rtl_tcp)**: adrese un opcijas laukā «Fails vai DLL», piemēram, `192.168.1.20:1234 gain=30 ppm=-2`; tukšs = 127.0.0.1:1234;
 - **SDRangel** caur REST API.
 
@@ -422,6 +610,7 @@ No tās pašas I/Q plūsmas NBMODES var klausīties **divas frekvences kopā** (
 - ieraksti frekvences, atdalot ar komatiem, arī ar režīmu (`14.074, 14.080 FT4, 14.090 FT8+FT4`), vai izmanto **Aizpildīt**, lai iegūtu kanālu ik pēc 2,8 kHz visā digitālajā segmentā;
 - režīmi var būt FT8, FT4, FT2 vai jaukti (FT8+FT4, FT8+FT4+FT2);
 - cilne **Dzirdētie DX** izceļ jaunus DXCC; spoti uz cluster vai DXSummit vienmēr prasa apstiprinājumu; PSK Reporter ir neobligāts un izslēgts;
+- cilnē **DX alerts** (DX brīdinājumi) ir viena rinda katram izsaucamajam DX, ar joslām un režīmiem, kuros tas dzirdams;
 - mazs neironu tīkls skatās katra kanāla spektru un dod priekšroku tiem, kuros ir signāls.
 
 **Cik kanālu?** Vecā datorā (2 kodoli, 4 GB): ne vairāk kā aptuveni **8 FT8 vai FT4 kanāli, vai 4 FT2, vai 4 FT8+FT4**. Jaunā datorā: līdz 20 FT8 vai FT4 kanāliem. Ja dators netiek līdzi, statusa rinda saka «N periodi izlaisti».
@@ -432,7 +621,7 @@ No tās pašas I/Q plūsmas NBMODES var klausīties **divas frekvences kopā** (
 - **QRZ Logbook un Club Log**: *Fails › Žurnāls › Žurnāla augšupielāde (QRZ, Club Log)*. QSO beigās tas tiek augšupielādēts; akreditācijas dati paliek atslēgu glabātuvē; ja augšupielāde neizdodas, tā paliek rindā.
 - **Opcijas no JTDX** (pēc noklusējuma izslēgtas): attālums QSO komentārā, dubultklikšķis, kas kopē izsaukuma signālu, tukši DX Call un Grid izejot.
 - **FT8 joslu grafiks**: 24 stundu UTC tabula ar joslu katrai stundai; maiņa nekad nenotiek TX vai QSO laikā.
-- **CALL3.TXT un LoTW**: *Fails › Saraksti un datubāzes* atjaunina CALL3.TXT un LoTW sarakstu, arī katru dienu, un aizpilda trūkstošos lokatorus no G7VRD. Ar programmu instalētais CALL3.TXT jau satur fiksētos lokatorus no IC8TEM žurnāliem (bloks `// [NBMODES-FISSI]`), vhf.csv un JTDX call3; pirmajā jaunas versijas palaišanā tavs CALL3.TXT tiek vienreiz pārrakstīts (iepriekšējais paliek CALL3.bak). Tavi manuālie ieraksti paliek pāri visam.
+- **CALL3.TXT un LoTW**: *Fails › Saraksti un datubāzes* atjaunina CALL3.TXT un LoTW sarakstu, arī katru dienu, un aizpilda trūkstošos lokatorus no G7VRD. Ar programmu instalētais CALL3.TXT jau satur fiksētos lokatorus no IC8TEM žurnāliem (bloks `// [NBMODES-FISSI]`), vhf.csv un JTDX call3; pirmajā jaunas versijas palaišanā tavs CALL3.TXT tiek vienreiz pārrakstīts (iepriekšējais paliek CALL3.bak). Tavi manuālie ieraksti paliek pāri visam. Kopš versijas 1.11.0 CALL3.TXT tiek nolasīts sekundes daļā; apgūtie lokatori tiek rakstīti ne biežāk kā reizi stundā un aizverot, un, kamēr saraksts tiek nolasīts no jauna, statusa joslā redzams «Preparing the callsign list…» (sagatavo izsaukuma signālu sarakstu…).
 - **Mainīti lokatori**: kad stacija vismaz 3 periodos 2 dažādās minūtēs raida lokatoru, kas atšķiras no CALL3, NBMODES to atjaunina. Mazs tīkls mācās no reāliem rezultātiem un var kļūt tikai stingrāks.
 
 # Pārbaudes rīki
@@ -441,9 +630,15 @@ No tās pašas I/Q plūsmas NBMODES var klausīties **divas frekvences kopā** (
 
 Katra testa versija raksta detalizēto žurnālu `NBMODES-verbose.log` datu mapē (`%LOCALAPPDATA%\NBMODES-IC8TEM`), ar laikiem **UTC**. Tas satur datora raksturlielumus, katru dekodēšanu, katru automātiskās secības, Multi Answer, Medību un vēlās fāzes izvēli, katru mainīto opciju (pirms → pēc) un resursu mērījumus. Tas ir pirmais, kas jāsūta, kad kaut kas noiet greizi.
 
+Vecās rindas nonāk mapē `verbose-archive`, viens fails dienā; kopš versijas 1.11.0 faili, kas vecāki par **Glabāt arhīvā** (pēc noklusējuma 30 dienas), tiek izdzēsti paši. Pašreizējais fails nekad netiek dzēsts.
+
 ## Ziņot par problēmu
 
 **Palīdzība › Ziņot par problēmu…** sagatavo zip ar detalizēto žurnālu, ALL.TXT un ekrānuzņēmumiem, ko nosūtīt IC8TEM.
+
+## Kad NBMODES neatbild
+
+Kopš versijas 1.11.0 NBMODES uzrauga savu logu. Ja tas **60 sekundes** paliek sastindzis (ilgāk tūlīt pēc palaišanas, ar atvērtu dialoga logu vai garu darbību laikā), tas pats sagatavo atbalsta paketi un saglabā to uz **darbvirsmas** (vai mapē Dokumenti), tad atver logu **«NBMODES is not responding»** (NBMODES neatbild), kurā redzams, kur pakete ir saglabāta; nosūti to IC8TEM ar dažiem vārdiem par to, ko tu darīji. Izvēlies **Wait** (gaidīt; ja NBMODES atkopjas, logs pazūd pats) vai **Aizvērt** (NBMODES aizveras uzreiz). NBMODES nekad neaizveras pats.
 
 ## Resursi
 
@@ -451,7 +646,11 @@ Katra testa versija raksta detalizēto žurnālu `NBMODES-verbose.log` datu map�
 
 ## Automātiskie atjauninājumi
 
-**Palīdzība › Automātiskie atjauninājumi…**: NBMODES pārbauda GitHub ik pēc 30 minūtēm (pēc tīkla kļūdas mēģina vēlreiz pēc stundas) un klusi lejupielādē jauno versiju. Tā instalējas tikai tad, kad stacija ir dīkstāvē: nav TX, Iespējot Tx izslēgts un neviens logs nav atvērts vismaz 2 minūtes. Tad NBMODES restartējas ar to pašu iekārtu.
+**Palīdzība › Automātiskie atjauninājumi…**: NBMODES pārbauda GitHub aptuveni 90 sekundes pēc palaišanas, **ne biežāk kā reizi dienā** (ja pēdējā pārbaude bija mazāk nekā pirms 20 stundām, tas nepārbauda; **Pārbaudīt tagad** darbojas vienmēr), skatoties tikai oficiālās versijas. Tas pats lejupielādē jauno versiju, pārbauda to (SHA-256) un jautā «**Install now?**» (instalēt tagad?). Ar **Install now** (instalēt tagad) tas instalē, tiklīdz stacija vismaz 2 minūtes ir dīkstāvē (nav TX, Iespējot Tx un Skaņot izslēgti, nav atvērts neviens dialoga logs), un tad restartējas ar to pašu iekārtu; ar **Vēlāk** tas jautā vēlreiz nākamajā palaišanā. Pirms instalēšanas tas saglabā rezerves kopiju un atgriežas pie iepriekšējās versijas, ja kaut kas noiet greizi. Rezerves kopija (mape `.nbm-old`) tiek izdzēsta pirmajā veiksmīgajā jaunās versijas palaišanā; ja jaunā versija nestartē, instalē iepriekšējo vēlreiz no laidienu lapas. Tas nekad nepārtrauc raidījumu. GitHub žetons nav vajadzīgs. No 1.9.0 vai 1.10.0 instalē 1.11.0 vienreiz ar roku (skat. «Kā pāriet uz 1.11.0»). Opcijas nosaukums ir **Check, download and verify by itself, then ask before installing** (pārbaudīt, lejupielādēt un verificēt pašam, tad jautāt pirms instalēšanas; pēc noklusējuma ieslēgta).
+
+## Saglabātie faili
+
+«Dzēst saglabātos failus pēc 30 dienām» un «Paturēt saglabātos WAV failus» dzēš tikai failus ar nosaukumiem, ko tiem devusi programma, nekad citus failus mapē.
 
 ## FT8 dekoderu salīdzinājums
 
@@ -485,8 +684,11 @@ beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, superldpc, BP+OSD un FT8S
 | TX nesākas | Sargs beidzies? Par vēlu periodā (virs 4,5 s FT8)? Crossband aktīvs bez split? |
 | Iekārta atteica joslu | Iekārtai nav šīs joslas: izvēlies citu frekvenci vai transverteru |
 | AP rindas parādās vēlu | Tas ir a priori filtrs: gaidi apstiprinājumu vai samazini slieksni salīdzinājumā |
-| Logs neietilpst ekrānā | *Skats › Galvenā loga izkārtojums › Automātisks* un zem 1600×900 *Mazs ekrāns* |
-| Programma aizveras vai sastingst | *Palīdzība › Ziņot par problēmu…* un nosūti zip |
+| Logs neietilpst ekrānā | *Skats › Galvenā loga izkārtojums › Automātisks* un zem 1600×900 *Mazs ekrāns*; vai kompaktais vai JTDX skats |
+| Otrs NBMODES nevar raidīt («tikai klausīšanās») | Cits NBMODES vada to pašu iekārtu: aizver to un palaid šo no jauna |
+| Iekārta neatbild, sarkans lodziņš pēc 45 s | Uz dažām sekundēm atvieno iekārtas USB kabeli (vai izslēdz un ieslēdz iekārtu): NBMODES pats savienojas no jauna |
+| Programma aizveras vai sastingst | Ja tā sastingst uz 60 s, logs «NBMODES is not responding» (NBMODES neatbild) sagatavo zip uz darbvirsmas: nosūti to IC8TEM. Citādi *Palīdzība › Ziņot par problēmu…* un nosūti zip |
+| Atjauninājumi nepienāk (1.9.0 vai 1.10.0) | Instalē 1.11.0 vienreiz ar roku ar x64 vai x86 instalētāju no GitHub |
 
 # Noderīgi īsinājumtaustiņi
 
@@ -495,6 +697,7 @@ beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, superldpc, BP+OSD un FT8S
 | F1 | WSJT-X tiešsaistes lietotāja rokasgrāmata |
 | F2 | Iestatījumi |
 | F3 | Īsinājumtaustiņi |
+| Ctrl+Shift+M | ☰ izvēlne (katrā skatā) |
 | Esc | Apturēt TX |
 | Alt+F1…F6 | Iespējot TX un raidīt Tx1…Tx6 |
 | Ctrl+Shift+P | Kompaktais skats |
@@ -515,8 +718,10 @@ NBMODES-IC8TEM ir **IC8TEM** brīvā programmatūra (GPL-3.0), kas balstās uz:
 
 Īpaša pateicība **beta testētājiem**:
 
-- **Pierluigi, IK0NHT**
+- **Pierluigi, IK0NHT (ex IU0DHV)**
+- **Giuseppe, IK7FPV**
+- **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- **Davide, IU2SLB**
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
 
 un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus žurnālus.

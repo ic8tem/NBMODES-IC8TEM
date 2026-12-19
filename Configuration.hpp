@@ -105,6 +105,7 @@ public:
   Q_SIGNAL void ui_language_preference_changed (QString const&) const;
 
   void select_tab (int);
+  void select_macros_tab ();   // IC8TEM-Claude (16/12, voce 427): scheda Macro (Strumenti › Macro MS ci arriva)
   void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
   // IC8TEM-Claude (4/12): alla prossima apertura delle Impostazioni parte la ricerca automatica del CAT
   void request_cat_auto_detect ();
@@ -289,6 +290,9 @@ public:
   void opCall (QString const&);
   QString udp_server_name () const;
   port_type udp_server_port () const;
+  // IC8TEM-Claude (18/12, voce 495): porta cambiata dal popup «porta UDP gia' usata da un altro NBMODES» (salvata subito)
+  void set_udp_server_port (port_type);
+  void set_n1mm_server_port (port_type);
   QStringList udp_interface_names () const;
   int udp_TTL () const;
   QString n1mm_server_name () const;
@@ -448,6 +452,10 @@ public:
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;
 
+  // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
+  // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)
+  void outgoing_dials (Frequency * rx, Frequency * tx) const;
+
   // Start the rig connection, safe and normal to call when rig is
   // already open.
   bool transceiver_online ();
@@ -467,6 +475,22 @@ public:
 
   // Close down connection to rig.
   void transceiver_offline ();
+  // IC8TEM-Claude (16/12, voce 413, IZ0BTV): come transceiver_offline, ma alla chiusura normale di NBMODES,
+  // con «Spegni la radio alla chiusura» spuntata, prima spegne la radio via CAT. Mai se tx_busy (TX, Tune o
+  // TX abilitata), se shared (NBMODES fa da server Rigctl/TCI per altri programmi), con la radio scollegata
+  // o con un motore che non lo fa da NBMODES. Aspetta al massimo 5 s che il motore abbia finito.
+  // Rende true se lo spegnimento e' stato chiesto alla radio.
+  bool transceiver_power_off_and_offline (bool tx_busy, bool shared);
+  // Voce 413, comandi a mano (Strumenti › Accensione della radio), anche senza le caselle spuntate.
+  // transceiver_power_off_now: stesse regole della chiusura; rende il motivo se rifiuta (vuoto = spenta e
+  // CAT chiuso). transceiver_power_on_now: riapre il CAT chiedendo l'accensione (Hamlib, CAT nativo
+  // Kenwood/Yaesu, TCI). *_available: il motore delle Impostazioni accettate sa farlo.
+  QString transceiver_power_off_now (bool tx_busy, bool shared);
+  bool transceiver_power_on_now ();
+  // dopo lo spegnimento a mano il CAT non si riapre da solo; questo lo permette di nuovo (pulsante della frequenza)
+  void transceiver_allow_reopen ();
+  bool rig_power_on_available () const;
+  bool rig_power_off_available () const;
 
   void set_CTY_DAT_version(QString const& version);
   void read_CALL3_version ();
@@ -502,6 +526,10 @@ public:
   // IC8TEM-Claude (5/12, B2): Impostazioni › Radio › Modo diverso da «Nessuno» (la radio riceve il modo via CAT,
   // anche sul VFO di TX dello split: per la salita in LSB del trasponder invertente serve «Nessuno»)
   bool rig_mode_controlled () const;
+  // IC8TEM-Claude (18/12, voce 497): ultimo modo letto dal CAT (UNK se non noto o non disponibile), per «Rimetto io il
+  // modo giusto» (MainWindow::nbmRigModeFix)
+  Transceiver::MODE radio_mode_observed () const;
+  Transceiver::MODE radio_mode_configured () const;   // USB, DIG_U (DATA) o UNK (Mode = None)
   Q_SIGNAL void radio_mode_control_changed (bool yielded, bool ready) const;
 
   // Set transceiver mode.
@@ -617,6 +645,8 @@ public:
   Q_SIGNAL void transceiver_update (Transceiver::TransceiverState const&) const;
   // NBMODES (voce 47): potenza RF letta dalla radio; available = false se la radio non la offre via CAT
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
+  // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
+  Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;
@@ -650,6 +680,19 @@ public:
   // re-established with a call to transceiver_online(true) assuming
   // the fault condition has been rectified or is transient.
   Q_SIGNAL void transceiver_failure (QString const& reason) const;
+
+  // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): il thread della radio non risponde da 45 s (chiamata ferma nel
+  // driver della porta): vero finche' non torna a rispondere. Il segnale dice i cambi (nbm::cat::ThreadWatch)
+  bool cat_thread_stuck () const;
+  // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta seriale del CAT da guardare (vuota se il CAT
+  // non e' seriale, se la radio e' TCI o se questa copia e' in solo ascolto) e chiusura del CAT perche' la porta e'
+  // sparita (stessa strada di un guasto di Hamlib: handle_transceiver_failure)
+  QString cat_serial_port () const;
+  void cat_port_lost (QString const& reason);
+  // IC8TEM-Claude (17/12, voce 485): la radio e' comandata da un altro NBMODES, questa copia e' in solo ascolto (niente TX)
+  bool rig_listen_only () const;
+  Q_SIGNAL void rig_listen_only_changed (bool listenOnly, QString const& rigName, QString const& where, bool tci) const;
+  Q_SIGNAL void cat_thread_stuck_changed (bool stuck, qint64 waitingMs) const;
 
   // signal announces audio devices are being enumerated
   //

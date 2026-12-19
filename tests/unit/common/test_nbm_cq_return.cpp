@@ -2,6 +2,7 @@
 // decisioni pure del pulsante «Rientro CQ» (widgets/NbmCqReturn.hpp). Caso reale della schermata: CQ in MSK144 su
 // 2 m, sked con PD4DX su 144,325 dalla chat KST, poi ritorno al dial del CQ.
 #include <QtTest>
+#include <QFile>
 #include "widgets/NbmCqReturn.hpp"
 
 using namespace nbm::cqret;
@@ -137,6 +138,45 @@ private slots:
     QVERIFY (!callingFrequencyActive (true, false, true, true));   // casella nascosta (vista compatta)
     QVERIFY (!callingFrequencyActive (true, true, false, true));   // non spuntata
     QVERIFY (!callingFrequencyActive (false, true, true, true));   // nominativo composto
+    // voce 416 (IK5AEQ): nei modi MS di MSHV il CQ e' la macro senza kHz: la radio non si sposta
+    QVERIFY (callingFrequencyActive (true, true, true, true, false));
+    QVERIFY (!callingFrequencyActive (true, true, true, true, true));
+  }
+
+  // IC8TEM-Claude (17/12, voce 460): casella «Tx CQ» e frequenza nnn attive o in grigio
+  void cqTxEnabledBoxAndFrequency ()
+  {
+    auto const on = cqTxEnabled (true, true, false, true);
+    QVERIFY (on.box && on.frequency);
+    auto const unchecked = cqTxEnabled (true, true, false, false);   // R3-6: casella spenta, frequenza in grigio
+    QVERIFY (unchecked.box && !unchecked.frequency);
+    auto const compound = cqTxEnabled (true, false, false, true);    // nominativo composto fuori dalla lista corta
+    QVERIFY (!compound.box && !compound.frequency);
+    auto const mshv = cqTxEnabled (true, true, true, true);          // modo MS di MSHV
+    QVERIFY (!mshv.box && !mshv.frequency);
+    auto const hidden = cqTxEnabled (false, true, false, true);      // modo che non la mostra
+    QVERIFY (!hidden.box && !hidden.frequency);
+  }
+
+  // IC8TEM-Claude (17/12, voce 460): alla chiusura delle Impostazioni con il nominativo cambiato la casella si ricalcola
+  // subito (prima solo al cambio di modo successivo)
+  void settingsCallsignChangeResyncsCqTx ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    QString const src = QString::fromUtf8 (f.readAll ());
+    int const start = src.indexOf (QStringLiteral ("if (m_config.my_callsign () != callsign) {"));
+    QVERIFY (start > 0);
+    int const end = src.indexOf (QStringLiteral ("\n    }"), start);
+    QVERIFY (end > start);
+    QString const block = src.mid (start, end - start);
+    QVERIFY (block.contains (QStringLiteral ("m_baseCall = Radio::base_callsign")));
+    QVERIFY2 (block.contains (QStringLiteral ("nbmCqTxSyncEnabled ();")), qPrintable (block));
+    // anche il cambio di sottoprofilo cambia il nominativo
+    int const prof = src.indexOf (QStringLiteral ("void MainWindow::nbmProfApplyStation ()"));
+    QVERIFY (prof > 0);
+    QString const profBody = src.mid (prof, src.indexOf (QStringLiteral ("\n}"), prof) - prof);
+    QVERIFY2 (profBody.contains (QStringLiteral ("nbmCqTxSyncEnabled ();")), qPrintable (profBody));
   }
 };
 

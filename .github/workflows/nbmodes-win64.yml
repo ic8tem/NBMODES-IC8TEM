@@ -1,0 +1,26 @@
+# NBMODES-IC8TEM - Windows 64 bit per la release, col push sul ramo win64-pacchetti.
+# IC8TEM-Claude (18/12, pubblicazione della 1.11.0, IC8TEM: «gli installatori finali si compilano solo online»):
+# build-windows.yml si lancia solo a mano dalla pagina di GitHub («Run workflow»); questo flusso lo richiama col push,
+# come gia' fanno win32-pacchetti, macos-pacchetti e linux-pacchetti. Gli artefatti «wsjtx-<v>-windows-x86_64-update»
+# e «wsjtx-<v>-windows-x86_64-installer» li prende nbmodes-carica-release.yml (RUNS in .github/carica-release.env).
+# Hamlib 4.7.2: la stessa della 32 bit (HAMLIB_REF in nbmodes-win32.yml) e delle prove sul PC.
+name: NBMODES-IC8TEM Windows 64 bit
+
+on:
+  push:
+    branches: [win64-pacchetti]
+
+permissions:
+  contents: read
+  packages: read
+  actions: read
+
+jobs:
+  windows:
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: "1.11.0"
+      hamlib_branch: "4.7.2"
+      artifact_retention_days: 30
+      # prove pubblicate ma non bloccanti per il pacchetto (vedi build-windows.yml, tests_gate)
+      tests_gate: report

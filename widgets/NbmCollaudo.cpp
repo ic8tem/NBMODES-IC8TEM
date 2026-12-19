@@ -5,6 +5,7 @@
 
 #include <QApplication>
 #include <QDateTime>
+#include <QRegularExpression>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -418,9 +419,15 @@ namespace nbm
         for (auto const& fi : rot.entryInfoList ({"NBMODES-verbose*.log"}, QDir::Files, QDir::Time | QDir::Reversed))
           addFile (fi.absoluteFilePath (), "verbose-logs/" + fi.fileName ());
         // 2) ALL.TXT completo (e gli eventuali ALL_*.TXT)
+        // IC8TEM-Claude (18/12, voce 497, revisione): dei mesi passati di ALL.TXT (ALL-AAAA-MM.TXT) solo l'ultimo: prima
+        // era un file solo (al massimo 150 MB nello zip), dodici file sarebbero fino a 1,8 GB letti nel thread della finestra
         QDir const all {allTxtDir_};
+        QRegularExpression const monthly {"^ALL-\\d{4}-\\d{2}(-\\d)?\\.TXT$", QRegularExpression::CaseInsensitiveOption};
+        QFileInfo lastMonthly;
         for (auto const& fi : all.entryInfoList ({"ALL*.TXT"}, QDir::Files, QDir::Name))
-          addFile (fi.absoluteFilePath (), fi.fileName ());
+          if (monthly.match (fi.fileName ()).hasMatch ()) lastMonthly = fi;
+          else addFile (fi.absoluteFilePath (), fi.fileName ());
+        if (lastMonthly.exists ()) addFile (lastMonthly.absoluteFilePath (), lastMonthly.fileName ());
         // 3) risultati (per ultimi: includono l'elenco di cio' che e' nello zip)
         auto text = resultsText ();
         text += "\nFile nello zip: " + added.join (", ") + "\n";

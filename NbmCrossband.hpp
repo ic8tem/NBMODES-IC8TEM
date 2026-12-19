@@ -172,10 +172,14 @@ namespace nbm
     // discesa QO-100 (10489,500-10490,000) andava nel log come 3cm senza salita ne' SAT, e uno sul dial di
     // salita (2400,000-2400,500, offset TX del transverter) come 13cm senza discesa. Quei due tratti esistono
     // solo via QO-100 (il 13cm terrestre a banda stretta e' a 2320), quindi la coppia si ricava da sola.
-    // engagedProfile: la coppia attiva (nullptr se spenta o fuori finestra); audio = audio TX (si ascolta
-    // dove si trasmette, come nel log di sempre).
-    inline LogFrequencies logFrequencies (Profile const * engagedProfile, qint64 rxDial, int audio)
+    // engagedProfile: la coppia attiva (nullptr se spenta o fuori finestra); audio = audio TX.
+    // IC8TEM-Claude (16/12, voce 443, IC8TEM: «Tutte e tre», idea dal WSJT-X QO-100 di PA1HD): audioRx = audio di
+    // ricezione (cursore RX). FREQ_RX e' dove ho ricevuto: prima era dial + audio TX, sbagliato fino a 2-3 kHz quando
+    // TX e RX sono separati (Hold Tx Freq, TX su un buco libero). FREQ resta dial + audio TX. audioRx < 0 = come
+    // prima (audio TX), per chi non sa l'audio RX (slot della Multi Answer).
+    inline LogFrequencies logFrequencies (Profile const * engagedProfile, qint64 rxDial, int audio, int audioRx = -1)
     {
+      if (audioRx < 0) audioRx = audio;
       LogFrequencies r;
       r.freq = rxDial + audio;
       if (rxDial <= 0) return r;
@@ -184,7 +188,7 @@ namespace nbm
           auto const up = uplink (*engagedProfile, rxDial, audio);
           if (up > 0)
             {
-              r.freqRx = r.freq;
+              r.freqRx = downlink (rxDial, audioRx);
               r.freq = up;
               r.satName = engagedProfile->satName;
             }
@@ -195,13 +199,13 @@ namespace nbm
           if (q.id != QLatin1String {"qo100-ft8"}) continue;
           if (engaged (q, rxDial))                                  // dial sulla discesa (RX)
             {
-              r.freqRx = r.freq;
+              r.freqRx = downlink (rxDial, audioRx);
               r.freq = uplink (q, rxDial, audio);
               r.satName = q.satName;
             }
           else if (rxDial >= q.txLow && rxDial <= q.txHigh)         // dial sulla salita (TX)
             {
-              r.freqRx = r.freq - q.value;                          // non invertente: discesa = salita - valore
+              r.freqRx = rxDial + audioRx - q.value;                // non invertente: discesa = salita - valore
               r.satName = q.satName;
             }
           break;

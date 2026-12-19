@@ -26,6 +26,7 @@
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
+#include "widgets/NbmFirstStartWindow.hpp"      // IC8TEM-Claude (17/12, voce 456): ingrandita al primo avvio
 #include <QStatusBar>
 
 extern dec_data_t& dec_data;
@@ -48,6 +49,8 @@ void MainWindow::writeSettings()
   nbmCarrierMaskSave (true);   // IC8TEM-Claude (10/12, voce 185): la maschera imparata resta fra un avvio e l'altro
   // IC8TEM-Claude (13/12, voce 381): posizione del display MS del secondo canale anche se resta aperto all'uscita
   if (m_nbmPing2 && m_nbmPing2->isVisible ()) m_settings->setValue ("NBM/PingDisplay2Geometry", m_nbmPing2->saveGeometry ());
+  // IC8TEM-Claude (17/12, voce 464): misura e posizione del display MS a parte, se l'operatore le ha cambiate da quando e' aperto
+  if (m_nbmPing) m_nbmPing->flushGeometry ();
   m_settings->beginGroup("MainWindow");
   if (ui->actionSWL_Mode->isChecked ())
     {
@@ -308,6 +311,7 @@ void MainWindow::writeSettings()
   m_settings->setValue ("HideAN", ui->actionHideAN->isChecked() );
   m_settings->setValue ("HighlightWhitelistEntries", ui->actionHighlight_Whitelist_entries->isChecked() );
   m_settings->endGroup();
+  nbmQrgNoCatSave ();   // IC8TEM-Claude (16/12, voce 448, IU1MJS): ultima QRG usata, per ripartire senza CAT
 }
 
 void MainWindow::readSettings()
@@ -316,6 +320,11 @@ void MainWindow::readSettings()
   ui->respondComboBox->setVisible(false);
 
   m_settings->beginGroup("MainWindow");
+  // IC8TEM-Claude (17/12, voce 456, IK0NHT/IC8TEM): senza geometria salvata (primo avvio) la finestra parte ingrandita,
+  // cosi' sui portatili da 15" la vista JTDX ha tutto lo schermo; dopo resta come l'ha lasciata l'operatore
+  bool const nbmFirstStartMax = nbm::firststart::maximizeOnFirstStart (
+      m_settings->contains ("geometry") && !m_settings->value ("geometry").toByteArray ().isEmpty (),
+      qEnvironmentVariable ("NBM_NO_FIRSTMAX") == QLatin1String ("1"));
   std::array<QByteArray, 3> the_geometries;
   the_geometries[0] = m_settings->value ("geometry", saveGeometry ()).toByteArray ();
   the_geometries[1] = m_settings->value ("SWLModeGeometry", saveGeometry ()).toByteArray ();
@@ -328,6 +337,11 @@ void MainWindow::readSettings()
   auto current_view_mode = SWL_mode ? 1 : show_menus ? 0 : 2;
   change_layout (current_view_mode);
   geometries (current_view_mode, the_geometries);
+  if (nbmFirstStartMax)
+    {
+      setWindowState (windowState () | Qt::WindowMaximized);
+      LOG_INFO ("Primo avvio senza geometria salvata: finestra principale ingrandita");
+    }
   restoreState (m_settings->value ("state", saveState ()).toByteArray ());
   setDXInfo(m_settings->value ("DXcall", QString {}).toString (),
            m_settings->value ("DXgrid", QString {}).toString ());

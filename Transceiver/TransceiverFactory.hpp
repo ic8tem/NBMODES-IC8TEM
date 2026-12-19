@@ -106,6 +106,11 @@ public:
 
   // supported model queries
   Capabilities::PortType CAT_port_type (QString const& name) const; // how to talk to CAT
+  // IC8TEM-Claude (16/12, voce 413): il motore sa accendere (on) o spegnere (!on) la radio? Hamlib se il modello ha
+  // set_powerstat; CAT nativo Kenwood/Yaesu entrambi, Icom solo spegnere; TCI solo accendere; gli altri no
+  bool can_switch_power (QString const& name, bool on) const;
+  // IC8TEM-Claude (16/12, voce 455): vero se create() avvolge la radio nel «Fake It» (EmulateSplitTransceiver)
+  bool emulates_split (QString const& name, SplitMode) const;
   bool has_CAT_PTT (QString const& name) const;	// can be keyed via CAT
   bool has_CAT_PTT_mic_data (QString const& name) const; // Tx audio port is switchable via CAT
   bool has_CAT_indirect_serial_PTT (QString const& name) const; // Can PTT via CAT port use DTR or RTS (OmniRig for example)

@@ -3062,16 +3062,19 @@ void MainWindow::lookup()                                       //lookup()
     msgBox("Cannot open " + call3File);
     return;
   }
-  char c[132];
-  qint64 n=0;
-  for(int i=0; i<999999; i++) {
-    n=f.readLine(c,sizeof(c));
-    if(n <= 0) {
+  // IC8TEM-Claude (16/12, voce 419): come nella finestra principale, niente limite di 999.999 righe (il CALL3.TXT di
+  // IC8TEM ne ha 1.270.993, i nominativi dopo OM6KDD non si trovavano) e solo il nominativo intero prima della virgola
+  // (prima «K1AB» trovava la riga di «K1ABC»); a capo tolto dal locatore di 4 caratteri senza altre virgole
+  if(hiscall.isEmpty()) return;
+  QByteArray const want=(hiscall + ",").toLatin1();
+  while(true) {
+    QByteArray const line=f.readLine();
+    if(line.isEmpty()) {
       ui->dxGridEntry->setText("");
       break;
      }
-    QString t=QString(c);
-    if(t.indexOf(hiscall)==0) {
+    if(line.startsWith(want)) {
+      QString const t=QString::fromLatin1(line).trimmed();
       int i1=t.indexOf(",");
       QString hisgrid=t.mid(i1+1,6);
       i1=hisgrid.indexOf(",");
