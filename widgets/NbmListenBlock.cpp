@@ -110,14 +110,20 @@ namespace nbm
     Block::Block (Hub * hub, QList<QAction *> const& depth, bool captions, QWidget * parent)
       : QWidget {parent}
       , hub_ {hub}
-      , top_ {new QHBoxLayout}
-      , bottom_ {new QHBoxLayout}
+      , inner_ {new QWidget {this}}
+      , lines_ {new QVBoxLayout {inner_}}
     {
       setObjectName (QStringLiteral ("nbmListenBlock"));
-      auto * lines = new QVBoxLayout {this};
-      lines->setContentsMargins (0, 0, 0, 0);
-      lines->setSpacing (3);
-      for (auto * l : {top_, bottom_}) {l->setSpacing (3); lines->addLayout (l);}
+      inner_->setObjectName (QStringLiteral ("nbmListenInner"));
+      lines_->setContentsMargins (0, 0, 0, 0);
+      lines_->setSpacing (3);
+      for (auto& l : line_)
+        {
+          l = new QHBoxLayout;
+          l->setSpacing (3);
+          lines_->addLayout (l);   // vuote non contano (ne' altezza ne' spaziatura)
+        }
+      lines_->addStretch (1);   // se il blocco riceve piu' altezza del necessario, le righe restano in alto
       // spento: l'aspetto del tema; acceso: verde come «Filtri»; grigio: in questo modo non fa niente
       // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni»): niente margine verticale e minimo 15 px
       // (Qt aggiunge 3 px ai QToolButton dopo il minimo): 20 px con MS Shell Dlg (erano 30-33); 3 px fra i pulsanti
@@ -193,8 +199,9 @@ namespace nbm
     // larghezza di una riga: la scritta e i pulsanti da 'first' a 'last'
     int Block::rowWidth (int first, int last, QLabel * caption) const
     {
-      int w = caption ? caption->sizeHint ().width () + top_->spacing () : 0;
-      for (int i = first; i <= last; ++i) w += button_[i]->sizeHint ().width () + (i > first ? top_->spacing () : 0);
+      int const sp = line_[0]->spacing ();
+      int w = caption ? caption->sizeHint ().width () + sp : 0;
+      for (int i = first; i <= last; ++i) w += button_[i]->sizeHint ().width () + (i > first ? sp : 0);
       return w;
     }
 
@@ -203,64 +210,184 @@ namespace nbm
       return rowWidth (BDepth, BAgcc, captions ? signal_ : nullptr) + 12 + rowWidth (BFilters, BMore, captions ? rows_ : nullptr);
     }
 
+    // IC8TEM-Claude (19/12, voce 536, IK0NHT): le due scritte sono larghe uguale (la piu' larga): prima la misura delle due righe
+    // contava ognuna con la sua e, con «Righe» piu' larga di «Segnale», la riga di «Altro (1)» restava qualche px sotto il vero
     int Block::twoRowsWidth () const
     {
-      return qMax (rowWidth (BDepth, BAgcc, signal_), rowWidth (BFilters, BMore, rows_));
+      int const caps = signal_ ? captionWidth () + line_[0]->spacing () : 0;
+      return caps + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
+    }
+
+    int Block::captionWidth () const
+    {
+      int cw = 0;
+      for (auto * c : {signal_, rows_}) if (c) cw = qMax (cw, c->sizeHint ().width ());
+      return cw;
+    }
+
+    // due pulsanti per riga, larghi uguale (fattore 1): ognuno quanto il piu' largo della coppia
+    int Block::widestPair () const
+    {
+      int w = 0;
+      for (int i = BDepth; i <= BMore; i += 2)
+        w = qMax (w, 2 * qMax (button_[i]->sizeHint ().width (), button_[i + 1]->sizeHint ().width ()) + line_[0]->spacing ());
+      return w;
+    }
+
+    int Block::formWidth (Form form) const
+    {
+      int const cw = captionWidth ();
+      switch (form)
+        {
+        case OneRow: return oneRowWidth (true);
+        case OneRowBare: return oneRowWidth (false);
+        case TwoRows: return twoRowsWidth ();
+        case WrapPairs: return (signal_ ? cw + line_[0]->spacing () : 0) + widestPair ();
+        case WrapPairsAbove: return qMax (cw, widestPair ());
+        case WrapSingle:
+          {
+            int w = cw;
+            for (auto * b : button_) w = qMax (w, b->sizeHint ().width ());
+            return w;
+          }
+        }
+      return twoRowsWidth ();
+    }
+
+    int Block::linesOf (Form form) const
+    {
+      int const caps = signal_ ? 2 : 0;   // righe delle sole scritte (forme con le scritte sopra)
+      switch (form)
+        {
+        case OneRow: case OneRowBare: return 1;
+        case TwoRows: return 2;
+        case WrapPairs: return 4;
+        case WrapPairsAbove: return 4 + caps;
+        case WrapSingle: return 8 + caps;
+        }
+      return 2;
+    }
+
+    int Block::formHeight (Form form) const
+    {
+      int bh = 0;
+      for (auto * b : button_) bh = qMax (bh, b->sizeHint ().height ());
+      int const ch = signal_ ? signal_->sizeHint ().height () : 0;
+      int const n = linesOf (form);
+      int const capLines = (form == WrapPairsAbove || form == WrapSingle) && signal_ ? 2 : 0;
+      return (n - capLines) * qMax (bh, capLines ? 0 : ch) + capLines * ch + (n - 1) * lines_->spacing ();
     }
 
     Block::Form Block::fitting (int width) const
     {
-      if (width >= oneRowWidth (true)) return OneRow;
-      return width >= oneRowWidth (false) ? OneRowBare : TwoRows;
+      Form const last = wrap_ ? WrapSingle : TwoRows;
+      for (int f = OneRow; f < last; ++f)
+        if (width >= formWidth (Form (f))) return Form (f);
+      return last;
     }
 
     void Block::arrange (Form form)
     {
       form_ = form;
-      for (auto * l : {top_, bottom_})
+      for (auto * l : line_)
         while (auto * item = l->takeAt (0)) delete item;   // i pulsanti restano: si tolgono solo le voci del layout
       // le due scritte larghe uguale, cosi' in due righe i pulsanti cominciano allineati
-      int cw = 0;
-      for (auto * c : {signal_, rows_}) if (c) cw = qMax (cw, c->sizeHint ().width ());
+      int const cw = captionWidth ();
+      bool const capsLeft = form == TwoRows || form == WrapPairs;
       for (auto * c : {signal_, rows_})
         if (c)
           {
-            c->setMinimumWidth (form == TwoRows ? cw : 0);
+            c->setMinimumWidth (capsLeft ? cw : 0);
             c->setVisible (form != OneRowBare);
           }
-      if (signal_) top_->addWidget (signal_);
-      for (int i = BDepth; i <= BAgcc; ++i) top_->addWidget (button_[i]);
-      auto * l = form == TwoRows ? bottom_ : top_;
-      if (form != TwoRows) l->addSpacing (8);
-      if (rows_) l->addWidget (rows_);
-      for (int i = BFilters; i <= BMore; ++i) l->addWidget (button_[i]);
+      int const sp = line_[0]->spacing ();
+      if (form == OneRow || form == OneRowBare)
+        {
+          auto * l = line_[0];
+          if (signal_) l->addWidget (signal_);
+          for (int i = BDepth; i <= BAgcc; ++i) l->addWidget (button_[i]);
+          l->addSpacing (8);
+          if (rows_) l->addWidget (rows_);
+          for (int i = BFilters; i <= BMore; ++i) l->addWidget (button_[i]);
+        }
+      else
+        {
+          // un gruppo (la scritta e i suoi quattro pulsanti) dalla riga 'at': torna la prima riga libera
+          auto group = [&] (int at, QLabel * cap, int first) {
+              if (form == TwoRows)
+                {
+                  if (cap) line_[at]->addWidget (cap);
+                  for (int i = first; i < first + 4; ++i) line_[at]->addWidget (button_[i]);
+                  return at + 1;
+                }
+              if (form == WrapPairs)
+                {
+                  for (int r = 0; r < 2; ++r)
+                    {
+                      if (cap && r == 0) line_[at]->addWidget (cap);
+                      else if (cap) line_[at + r]->addSpacing (cw + sp);   // sotto la scritta: i pulsanti restano in colonna
+                      for (int i = first + 2 * r; i < first + 2 * r + 2; ++i) line_[at + r]->addWidget (button_[i], 1);
+                    }
+                  return at + 2;
+                }
+              if (cap) line_[at++]->addWidget (cap);
+              int const per = form == WrapPairsAbove ? 2 : 1;
+              for (int i = first; i < first + 4; ++i) line_[at + (i - first) / per]->addWidget (button_[i], 1);
+              return at + 4 / per;
+            };
+          group (group (0, signal_, BDepth), rows_, BFilters);
+        }
       updateGeometry ();
+    }
+
+    void Block::setWrap (bool on)
+    {
+      if (wrap_ == on) return;
+      wrap_ = on;
+      auto pol = sizePolicy ();
+      pol.setHeightForWidth (on);
+      setSizePolicy (pol);
+      if (testAttribute (Qt::WA_Resized) && fitting (width ()) != form_) arrange (fitting (width ()));
+      updateGeometry ();
+    }
+
+    int Block::heightForWidth (int width) const
+    {
+      return formHeight (fitting (width));
     }
 
     QSize Block::sizeHint () const
     {
-      int const h = button_[BNb2]->sizeHint ().height ();
-      if (form_ == TwoRows) return {twoRowsWidth (), 2 * h + 4};
-      return {oneRowWidth (form_ == OneRow), h};
+      return {formWidth (form_), formHeight (form_)};
     }
 
     QSize Block::minimumSizeHint () const
     {
-      // la larghezza minima e' quella delle due righe: il blocco non allarga mai la finestra
+      // la larghezza minima e' quella della forma piu' stretta (due righe; a capo, un pulsante per riga): il blocco non
+      // allarga mai la colonna che lo ospita. A capo l'altezza la da' heightForWidth: qui basta una riga
+      if (wrap_) return {formWidth (WrapSingle), formHeight (OneRow)};
       return {twoRowsWidth (), sizeHint ().height ()};
     }
 
     void Block::resizeEvent (QResizeEvent * e)
     {
       QWidget::resizeEvent (e);
+      // revisione (voce 536): prima la forma nuova, poi la misura del contenitore e subito il layout: altrimenti i
+      // pulsanti restavano per un giro nella forma vecchia, schiacciati sotto la loro scritta
       auto const form = fitting (e->size ().width ());
       if (form != form_) arrange (form);
+      inner_->setGeometry (rect ());
+      lines_->activate ();
     }
 
     void Block::changeEvent (QEvent * e)
     {
       QWidget::changeEvent (e);
-      if (e->type () == QEvent::FontChange || e->type () == QEvent::LanguageChange) updateGeometry ();
+      if (e->type () == QEvent::FontChange || e->type () == QEvent::LanguageChange)
+        {
+          if (testAttribute (Qt::WA_Resized) && fitting (width ()) != form_) arrange (fitting (width ()));
+          updateGeometry ();
+        }
     }
 
     bool Block::event (QEvent * e)
@@ -326,6 +453,11 @@ namespace nbm
       button_[BMore]->setToolTip (tr ("All the other reception options; the number says how many differ from the default"));
       // una scritta piu' lunga (la spunta, «Altro (3)») puo' non stare piu' su una riga senza che la larghezza cambi
       if (testAttribute (Qt::WA_Resized) && fitting (width ()) != form_) arrange (fitting (width ()));
+      // IC8TEM-Claude (19/12, voce 536, IK0NHT): misure nuove anche quando la forma resta (chi ospita il blocco tiene in memoria
+      // l'altezza per larghezza e il minimo); solo se le scritte hanno cambiato misura
+      quint32 hints = 0;   // revisione: senza segno, il conto puo' traboccare
+      for (auto * b : button_) hints = hints * 31u + quint32 (b->sizeHint ().width ());
+      if (hints != hints_) {hints_ = hints; updateGeometry ();}
     }
 
     Panel::Panel (Hub * hub, QList<Row> const& rows, QList<QAbstractButton *> const& footers, QWidget * parent)

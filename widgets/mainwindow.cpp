@@ -11019,6 +11019,10 @@ void MainWindow::guiUpdate()
       else
         {
           if (!repeatRr73) cease_auto_Tx_after_QSO ();
+          // IC8TEM-Claude (19/12, voce 538): 73/RR73 in aria con «Chiedi di registrare» e «Registra in automatico» spenti:
+          // nessuna richiesta di log, ma per la MA a uno slot il QSO e' finito lo stesso (prima restava ferma sul bersaglio)
+          if (!endState.calling && !endState.tune && endState.hasDxCall)
+            nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
         }
     }
 
@@ -11531,16 +11535,21 @@ void MainWindow::guiUpdate()
           nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #ff0000;}"));
           progressBar.setFormat ("%v/%m");
           } else {
+            // IC8TEM-Claude (19/12, voce 534, revisione): coi temi di NBMODES la barra sta su fondo scuro (NbmTheme, QStatusBar
+            // QProgressBar): scritta bianca; nera solo col tema nativo «WSJT-X classico» (nel foglio di stile dell'applicazione
+            // manca il blocco del tema, marcato da nbm::applyThemeTo con «/*NBM-THEME-BEGIN*/»)
+            QString const nbmTxText = qApp->styleSheet ().contains (QLatin1String ("/*NBM-THEME-BEGIN*/"))
+                ? QStringLiteral ("#ffffff") : QStringLiteral ("#000000");
 #ifdef WIN32
             if(m_TRperiod > 99) {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m ");
             } else {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m  ");
             }
 #else
-            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}"));
+            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}").arg (nbmTxText));
             progressBar.setFormat ("%v/%m");
 #endif
           }
@@ -13027,6 +13036,9 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     break;
   case Effect::Kind::CeaseAutoTx:
     cease_auto_Tx_after_QSO();
+    // IC8TEM-Claude (19/12, voce 538, revisione avversaria): questo effetto e' la fine del QSO con la registrazione spenta
+    // (73 ricevuto dopo il mio RRR, DecodedMessageReaction): niente richiesta di log, ma per la MA il QSO e' finito
+    nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
     break;
   case Effect::Kind::StopTx:
     on_stopTxButton_clicked();
@@ -14230,7 +14242,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
         }
     }
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
-  nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
+  // voce 538: col segno del QSO (chiuso in aria dalla MA) dalla richiesta di log aperta, non dal nominativo
+  nbmMaQsoLogged (call, m_openLogQso && m_openLogQso->context && m_openLogQso->context->nbmMaClosed); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
   nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;

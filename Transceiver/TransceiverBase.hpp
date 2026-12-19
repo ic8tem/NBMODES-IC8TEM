@@ -71,6 +71,10 @@ protected:
   // IC8TEM-Claude (12/12): volte in piu' che si rimanda una frequenza non confermata dalle letture prima di darla
   // per rifiutata (frequency_poll_complete)
   static constexpr unsigned frequency_resends = 2;
+  // IC8TEM-Claude (19/12, voce 538, DK5EW): attese in piu' (di polls_to_stabilize letture ciascuna) per una frequenza
+  // non confermata quando la TX e' gia' finita (PTT spento chiesto) ma la radio legge ancora il PTT acceso
+  // (frequency_poll_complete). A ogni attesa si ripete il PTT spento, mai un comando di frequenza
+  static constexpr unsigned frequency_ptt_tail_waits = 2;
   TransceiverBase (logger_type * logger, QObject * parent)
     : Transceiver {logger, parent}
     , last_sequence_number_ {0}
@@ -209,6 +213,7 @@ private:
   RigFrequency::Basis frequency_basis_[2] {RigFrequency::Basis::Retained, RigFrequency::Basis::Retained};
   unsigned frequency_polls_remaining_[2] {0, 0};
   unsigned frequency_resends_remaining_[2] {0, 0};
+  unsigned frequency_ptt_tail_waits_remaining_[2] {0, 0};   // IC8TEM-Claude (19/12, voce 538, DK5EW)
   MODE frequency_modes_[2] {UNK, UNK};   // modo dell'operazione, per il rinvio
   // v360 (seconda revisione, 12/12): ultima frequenza voluta per percorso (comandata o chiesta da un set senza
   // richiesta). Una richiesta in attesa con un'altra frequenza e' superata e non si rimanda

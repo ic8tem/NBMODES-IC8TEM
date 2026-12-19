@@ -934,6 +934,14 @@ target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
 add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
 set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (19/12, voce 537, IK0NHT): ricerca della FTD3XX.dll per l'IC-7610 diretto (intestazione PE a 32/64 bit,
+# elenco dei percorsi, messaggi), senza radio e senza DLL vere
+add_executable (test_nbm_d3xx_find test_nbm_d3xx_find.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmD3xxFind.hpp)
+target_include_directories (test_nbm_d3xx_find PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_d3xx_find Qt5::Test)
+add_test (NAME test_nbm_d3xx_find COMMAND test_nbm_d3xx_find)
+set_tests_properties (test_nbm_d3xx_find PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV, macro di serie = messaggi di oggi
 add_executable (test_nbm_tx_macros test_nbm_tx_macros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxMacros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
 target_include_directories (test_nbm_tx_macros PRIVATE ${CMAKE_SOURCE_DIR})

@@ -14188,9 +14188,9 @@ A forrás csak olvasásra lett megnyitva.</translation>
         <translation>ExtIO DLL, csak 64 bites (a legtöbb HDSDR-es ExtIO 32 bites)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 közvetlenül, [USB 2] I/Q port (FTDI D3XX meghajtó az Icom csomagból)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 közvetlenül, [USB 2] I/Q port (FTDI D3XX meghajtó: a programmal azonos bitszámú FTD3XX.dll; a fájlja vagy mappája a Fájl vagy DLL mezőben, üres = automatikus keresés)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -31926,9 +31926,39 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <translation>Az FTDI D3XX meghajtó nem található (FTD3XX.dll / libftd3xx): telepítse az Icom USB I/Q csomagot</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>A(z) %1 helyen lévő FTD3XX.dll nem tartalmazza a D3XX függvényeket (régi vagy eltérő verzió): telepítse az aktuális FTD3XX.dll-t az FTDI oldaláról (D3XX Drivers oldal) ide: %2, vagy adja meg az útvonalát az SDR vételi forrás Fájl vagy DLL mezőjében.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>A(z) %2 helyen lévő FTD3XX.dll (%1 bites) nem tölthető be: másolja a %1 bites FTD3XX.dll-t az FTDI oldaláról (D3XX Drivers oldal) ide: %3, vagy adja meg az útvonalát az SDR vételi forrás Fájl vagy DLL mezőjében.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1 bites) található itt: %2. Ez az NBMODES %3 bites, és a %3 bites FTD3XX.dll kell neki (FTDI oldal, D3XX Drivers oldal). Másolja ide: %4, vagy adja meg az útvonalát az SDR vételi forrás Fájl vagy DLL mezőjében.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>Az FTDI D3XX meghajtó nem található (FTD3XX.dll). 1) Telepítse az FTDI D3XX meghajtót (Icom USB I/Q csomag vagy az FTDI oldala, D3XX Drivers oldal); 2) másolja a %1 bites FTD3XX.dll-t ide: %2, vagy adja meg az útvonalát az SDR vételi forrás Fájl vagy DLL mezőjében; 3) csatlakoztassa az IC-7610 [USB 2] portját USB 3 kábellel.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>nincs D3XX eszköz: az IC-7610 USB 3 kábellel csatlakozik az [USB 2] porthoz?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Az NBMODES-hoz mellékelt FTD3XXWU.dll (az FTDI WinUSB meghajtója) sem látja a rádiót: az Icom csomag meghajtójával az FTD3XX.dll kell.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Linuxon egy átlagos felhasználónak az USB 0c26:0029 udev-szabálya is kell (99-icom-ic7610-d3xx.rules fájl, lásd a kézikönyvet, «IC-7610 közvetlenül»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>

@@ -671,9 +671,9 @@ NBMODES installs **next to** WSJT-X and JTDX without touching them. The program 
 `nbmodes-decoder`, `nbmodes-wsprd`) and folders, settings and logs are separate: you can keep all three programs on the
 same PC and use them in turn.
 
-> **What is not in the installer.** The manufacturers' libraries are not included: the SDRplay API, the FTDI D3XX driver
-> of the Icom USB I/Q package and the ExtIO DLLs. If you need them to receive from an SDR, install them from the
-> manufacturers' sites; NBMODES uses them only if it finds them.
+> **What is not in the installer.** The SDRplay API and the ExtIO DLLs are not included: if you need them to receive
+> from an SDR, install them from the manufacturers' sites; NBMODES uses them only if it finds them. Since 1.12.0 there
+> are instead, for the IC-7610, FTDI's FTD3XXWU.dll and, in the `drivers` folder, Icom's packages (see «IC-7610 direct»).
 
 ## Linux and macOS (packages to be tested)
 
@@ -1275,20 +1275,12 @@ the command card.
 ### JTDX view
 
 **What it is for:** for people coming from JTDX who want the commands in the same places. Band activity on the left at
-full height, the commands above and below the RX Frequency window, a narrow column on the right with power, Tune,
-Monitor and Halt. The status bar at the bottom is there, as in JTDX.
+full height, on the right the commands above and below the RX Frequency window: the paired buttons (Enable TX, Halt TX,
+Log QSO, Tune, Monitor, Stop...) are narrow as in JTDX, as wide as their label, and the room left goes to the Tx1–Tx6
+messages. Power (Vol TX) is vertical next to the S meter. The status bar at the bottom is there, as in JTDX.
 
-**Two arrangements** (since 1.11.0), in **☰ › View › Main window arrangement**:
-
-- **JTDX view** (default): with **three columns** when the window allows it, that is Band activity, RX Frequency and
-  the column of commands side by side. Made for 15" screens: it fits at 1366×768 and at 1280×720 (also 1920×1080 with
-  text at 150%). The three columns are not used when the mode turns RX Frequency off (Echo, WSPR, QO-100) or when the
-  Multi Answer or «Queues and lists» is open under the commands: then the previous arrangement stays.
-- **JTDX view, two columns**: Band activity and RX Frequency side by side at full width and the commands in a strip
-  below. If the window is too small (at least 8 lines of decodes are needed above the strip) the normal JTDX view is
-  used.
-
-There is no fixed threshold in pixels: NBMODES works out whether the columns fit from the width of the decode lines.
+Since 1.12.0 there is one JTDX view, always in this form: the three-column form and the «JTDX view, two columns» entry
+are gone (they had RX Frequency as tall as the window, unlike JTDX).
 
 Things to know:
 
@@ -2176,6 +2168,45 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays).
+
+### What each code means
+
+The code tells you **what the decoder took for granted**: it did not read that part of the message from the signal, it assumed it. The rest (the «???») it really read. The more parts are taken for granted, the more weak signals come out, but the easier it is for the line to be wrong.
+
+In FT8 there are two decoders: the **multithread** one (the default, it comes from JTDX) and the **WSJT-X** one (with multithread off). They look for the same things, with a few differences written in the table. In the examples you are IC8TEM and the DX Call box holds K1ABC (grid FN42).
+
+| Code | What it takes for granted | When it appears | How far to trust it, example |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: only that it is a CQ (in contests «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | when you call CQ or are not in a QSO, and after your 73; with multithread also when you call a DX or send them the report | fairly: callsign and grid are read from the signal; check a callsign you have never heard. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: your callsign first | with multithread only in the 2 minutes after one of your transmissions; with WSJT-X when you call CQ, call a DX, send the report or the 73 | fairly: someone is calling you, but their callsign is read from a weak signal: check it. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: your callsign and the DX callsign | during the QSO, with a normal callsign (no odd `/`) in the DX Call box, only close to your RX or TX frequency: within 5 Hz on HF, 15 Hz on 6 and 4 m, 50 Hz from 144 MHz up (with WSJT-X always 50 Hz) | good: only the report, the R or the grid are left to read. `IC8TEM K1ABC R-15 a3` |
+| **a4** | the whole message «IC8TEM K1ABC RRR» | after you sent the R and report (Tx3) or RRR/RR73 (Tx4), at the same distance from RX or TX as a3 | the decoder only checks that this message is there: usually right, but on a very weak signal it can be false. `IC8TEM K1ABC RRR a4` |
+| **a5** | the whole message «IC8TEM K1ABC 73» | as a4 | as a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | the whole message «IC8TEM K1ABC RR73» | as a4 | as a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | the two callsigns of a line decoded 30 s earlier (same period, even or odd), at the same frequency and the same DT. The decoder tries every possible follow-up (report, R and report, RRR, RR73, 73, grid) and keeps the clearest; if the earlier line was a CQ it only tries the same CQ. It works for every station, not only for your QSO | FT8 only. Usually from the late phase (MSHV decoder), as «a7 (L)», even with AP off; in the main decoder only with multithread off, with AP on and not in Fox/Hound | medium: if the station stopped or changed frequency it can be a «ghost» of the earlier line. For the a-priori filter an a7 does not confirm another a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | a list of complete messages between you and the DX: «IC8TEM K1ABC» alone or with a report (−30 to +30), R and report, RRR, RR73, 73 or grid, and «CQ K1ABC FN42» | FT8 only, only on your RX frequency (±5 Hz), with DX callsign **and** grid in the boxes, AP on, not in Fox/Hound, and only if in that period no line came out within 3 Hz of your RX frequency | the decoder picks the message of the list that best matches the signal. It helps to finish a hard QSO; with the «?» it is not very safe. `IC8TEM K1ABC R-18 a8` |
+| **a9** | the other aids of the multithread decoder: the CQ of the DX you follow with their grid («CQ K1ABC FN42»), their RR73 and 73 to anybody («??? K1ABC RR73»), also with a compound callsign; the messages of your QSO expected close to your RX frequency; the Hound aids. Also the wideband (MSHV) lines with an AP type of 9 or more | FT8, multithread decoder | the least safe: always check it before answering. `W1XYZ K1ABC RR73 a9` |
+
+In Q65 the code starts with **q**:
+
+| Code | What it takes for granted | How far to trust it, example |
+|---|---|---|
+| **q0** | nothing: normal decode, not a priori | like a line with no code. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | as a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | as a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», or a list of complete messages between you and the DX, as a8 | as a3 or a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», after you sent the R and report | as a4 (rare) |
+| **q5** | the q3 list, also searching for the signal drift | as a8 (rare) |
+
+The digit after the Q65 code counts the periods summed by averaging («q32» = q3 over 2 periods). The «#» at the end means that the station (in Q65 pile-up mode) says it copied the last transmission of its partner. The a-priori filter treats q1…q5 like a1…a9; q0 not.
+
+Other marks in the same column:
+
+- **?** after the message, grey text: AP decode of low quality (or found by the sensitive engine). An a8 gets it when the match with the chosen message is poor. An a7 never has it.
+- **(L)**: the line comes from the late phase; it can follow a code («a7 (L)»). On its own it is not an a-priori aid.
+- **d**: line recovered with the drift (see «Drift (from 144 MHz)»). It may also have been found with an a-priori aid, but the «d» does not say so and the a-priori filter does not hold it back.
+
+In the other modes: **FT4** has only a1, a2, a3 and a6 (a3 and a6 only within 50 Hz of your RX frequency, no AP in Fox/Hound); **FST4** has a1, a2, a3 and a6; **JT65** with AP has «aN», with one more digit when it uses averaging. In Hound and in contests the content of a1…a6 changes a little (for example a1 = «CQ TEST ???»), and in Hound the multithread decoder marks most of its AP decodes a9.
 
 ### The a-priori filter
 
@@ -3635,7 +3666,7 @@ In the **Source** drop-down list you find:
 | **ExtIO DLL** | the ExtIO DLL | Windows only; the DLL must have the same architecture as NBMODES (64 or 32 bit, see below) |
 | **SDRplay RSP (SDRplay API 3.x)** | nothing | needs the SDRplay API, installed separately; below it there are **LNA state**, **gain reduction** and **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | the address, for example `localhost:40001` | empty = the same TCI server as the radio |
-| **IC-7610 direct, [USB 2] I/Q port** | nothing | needs the FTDI D3XX driver from Icom's USB I/Q package |
+| **IC-7610 direct, [USB 2] I/Q port** | nothing (automatic search), or the FTD3XX.dll or its folder | needs the FTDI D3XX driver and an **FTD3XX.dll with the same bits as NBMODES** (64 or 32 bit, see below) |
 | **I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR)** | the name of the sound card | |
 | **SDRangel (all other SDRs)** | the SDRangel program or its start script | API on 127.0.0.1:8091, I/Q on UDP 9998 |
 | **RTL-SDR via network (rtl_tcp)** | address and options, for example `192.168.1.20:1234 gain=30` | empty = 127.0.0.1:1234 |
@@ -3644,8 +3675,8 @@ In the **Source** drop-down list you find:
 | **KiwiSDR audio (USB demodulated by the receiver…)** (1.11.0) | as above, for example `kiwi.example.org:8073 ritardo=1 comp=0` | the lightest on the network; the second channel only on the radio's frequency, no wideband |
 
 NBMODES controls the SDRs in this list directly. **All other SDRs are controlled through SDRangel**, which is a separate
-program and is not included. The SDRplay API, the FTDI D3XX driver and the ExtIO DLLs are not included either: you install
-them from the makers' websites.
+program and is not included. The SDRplay API and the ExtIO DLLs are not included either: you install them from the makers'
+websites. For the IC-7610 see below what is in the installer (1.12.0).
 
 **Who made what.** Direct reading of the IC-7610 from the [USB 2] port comes from **ic7610ftdi** by Christoph Berg
 DF7CB (MIT licence). **SDRangel** is by Edouard Griffiths F4EXB (GPLv3): it is a separate program, and NBMODES controls it
@@ -3663,6 +3694,54 @@ IC8TEM how it goes.
 NBMODES loads **32-bit ExtIO DLLs** (almost all the ones made for HDSDR), and the IC-7610 direct also works in 32 bit. A
 DLL of the wrong architecture gives a clear message («this ExtIO DLL is 64-bit and this NBMODES is 32-bit…»). If you
 only have 32-bit ExtIO DLLs, install 32-bit NBMODES. The 32-bit version has not yet been tested with a real SDR.
+
+**IC-7610 direct: the FTD3XX.dll must have the same bits as NBMODES (1.12.0).** Icom's USB I/Q package is made for
+HDSDR, which is 32-bit: it puts a **32-bit** FTD3XX.dll in the HDSDR folder. 64-bit NBMODES cannot use it. What to do
+with 64-bit NBMODES:
+
+1. install the FTDI D3XX driver (Icom package or FTDI site, **D3XX Drivers** page) and connect the IC-7610 [USB 2] port
+   with a USB 3 cable;
+2. from the FTDI site, **D3XX Drivers** page, download the Windows package and take the **64-bit FTD3XX.dll** (x64 or
+   amd64 folder of the package);
+3. copy it into the NBMODES `bin` folder, the one with `nbmodes.exe` (the NBMODES message gives it in full); or leave
+   it where you like and type in **File or DLL** of the **SDR receive source** its path (**Browse…** button) or its
+   folder. A DLL with another name (for example an ExtIO left from before) is ignored.
+
+With 32-bit NBMODES the 32-bit FTD3XX.dll of HDSDR is fine: it finds it by itself. NBMODES looks for the DLL in this
+order: the path typed in **File or DLL**, the folder of `nbmodes.exe`, `System32`, the HDSDR and FTDI folders in
+Program Files (64 and 32 bit), the Icom and FTDI folders, the D3XX driver folder in Windows (DriverStore), and last the
+Windows search (PATH). Before loading a DLL it checks whether it is 32 or 64 bit. If it finds only one of the other
+width it says so, with the path: for example «Found FTD3XX.dll (32-bit) in C:\Program Files (x86)\HDSDR\FTD3XX.dll:
+this NBMODES is 64-bit and needs the 64-bit FTD3XX.dll…». The verbose log (`NBMODES-verbose.log`) has one line for each
+path tried, with the result (in Italian): not found, 32 bit, 64 bit, loaded, not loaded (with the Windows error),
+functions missing.
+
+**What is in the installer (1.12.0).** Next to `nbmodes.exe` there is FTDI's **FTD3XXWU.dll** (D3XX 1.4.0.6 for the
+Windows **WinUSB** driver) with the same bits as NBMODES; in the NBMODES `drivers` folder there are Icom's **USB I/Q
+package** for the IC-7610 (`icom-ic7610-usb-iq\setup64.exe` and `setup32.exe`), the **CP210x** driver for the serial
+(CAT) port of Icom radios (`icom-cp210x\Win7_81_10` for Windows 7 and 8.1, `icom-cp210x\Win10` for Windows 10 and 11)
+and the licences. NBMODES does not install them by itself: run the installer you need. Note:
+
+- with the driver of the Icom package (the normal case) the classic FTD3XX.dll is needed, as explained above: the
+  FTD3XXWU.dll is made for FTDI's WinUSB driver, which by default does not recognise the IC-7610; it has not been tested
+  with the IC-7610. NBMODES tries the FTD3XX.dll first, then the FTD3XXWU.dll;
+- the FTD3XXWU.dll does not work on Windows 7 (it needs Windows 8.1 or later).
+
+On **Linux** the .deb package, the Arch package, the AppImage and the tar.gz archive have FTDI's **libftd3xx.so** (1.1.8)
+in the `lib` folder; NBMODES uses a libftd3xx already installed in the system first, then this one. To use the radio
+without being root a udev rule is needed: with the .deb package it is in
+`/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules`; otherwise create the file
+`/etc/udev/rules.d/99-icom-ic7610-d3xx.rules` by hand with this line:
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"
+```
+
+then `sudo udevadm control --reload-rules` and plug the cable in again. Without the rule NBMODES says «no D3XX device»
+and reminds you of the udev rule.
+
+The FTDI and Silicon Labs licences reserve redistribution to whoever sells the device: IC8TEM chose to include them
+anyway for the convenience of IC-7610 users (`contrib/drivers/LEGGIMI.md` in the source code).
 
 For **rtl_tcp** the «File or DLL» field accepts, besides the address, these words: `gain=` (from 0 to 60 dB, or `auto`),
 `ppm=` (crystal correction), `agc=0` or `agc=1`, `direct=0`, `1` or `2` (direct sampling, for HF with the dongles that
@@ -5248,8 +5327,10 @@ licence written in them (this is an open question).
 
 **Author:** Christoph Berg DF7CB. **Licence:** MIT. **Address:** <https://github.com/df7cb/ic7610ftdi>.
 
-**What was taken:** **the protocol** (CI-V commands on the USB pipe), rewritten in `Audio/NbmSdrIcomD3xx.cpp`. The FTDI
-D3XX driver is **not** included: it is installed with Icom's USB I/Q package.
+**What was taken:** **the protocol** (CI-V commands on the USB pipe), rewritten in `Audio/NbmSdrIcomD3xx.cpp`. Since
+1.12.0 the installer contains FTDI's FTD3XXWU.dll, Icom's USB I/Q package and, on Linux, libftd3xx.so; with Icom's
+driver and 64-bit NBMODES the 64-bit FTD3XX.dll is still needed (see «IC-7610 direct: the FTD3XX.dll must have the same
+bits as NBMODES»).
 
 **Study of the IC-7610 on 6 m (12/12):** double listening (50.313 and 50.323 FT8) and triple listening (also 50.280
 MSK144) from a single I/Q stream. It can already be done with wideband listening and the second channel; it still has to
@@ -5321,7 +5402,8 @@ it selects the slice's DAX RX and the DAX TX. By itself the program changes noth
 |---|---|---|---|
 | SDRangel | Edouard Griffiths F4EXB (<https://github.com/f4exb/sdrangel>) | GPLv3 | separate program, controlled through its API |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | separate program, NBMODES receives the stream over the network |
-| SDRplay API, FTDI D3XX driver, ExtIO DLLs | the manufacturers | their own | not included, loaded only if installed |
+| SDRplay API, ExtIO DLLs | the manufacturers | their own | not included, loaded only if installed |
+| FTD3XXWU.dll and libftd3xx.so (FTDI D3XX), Icom USB I/Q and CP210x packages | FTDI, Icom, Silicon Labs | their own (proprietary) | included since 1.12.0 next to the program, see «IC-7610 direct» |
 
 ## Log and network
 
@@ -5567,7 +5649,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

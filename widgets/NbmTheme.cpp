@@ -240,6 +240,13 @@ QToolButton#nbmTuneMenu[nbmLow="true"] { min-height: 15px; padding: 0px 6px 0px 
 /* IC8TEM-Claude (12/12, voce 322): scheda stretta, margini dei pulsanti grandi piu' piccoli (tedesco a 1024x768) */
 QPushButton[nbmBig="true"][nbmTight="true"] { padding: 1px 4px; }
 QPushButton[nbmBig="true"][nbmLow="true"][nbmTight="true"] { padding: 1px 4px; }
+/* IC8TEM-Claude (19/12, voce 535, IC8TEM: bottoni meno larghi): vista JTDX, pulsanti a coppie stretti
+   come in JTDX (margini di 3 px ai lati del testo; vale anche sugli schermi piccoli: la regola ha l'identificativo) */
+QMainWindow QWidget#nbmJtdxButtons QPushButton { padding-left: 3px; padding-right: 3px; }
+/* IC8TEM-Claude (19/12, voce 534, IK0NHT: finestre bianche in basso a destra): la barra di avanzamento della decodifica nella barra
+   di stato (vista JTDX) restava quella nativa di Windows, un rettangolo chiaro sulla barra scura. Ora nei colori della barra */
+QStatusBar QProgressBar { background-color: @barbtn@; color: @barfore@; border: 1px solid @barborder@; border-radius: 3px; text-align: center; }
+QStatusBar QProgressBar::chunk { background-color: @green@; border-radius: 2px; }
 )QSS";
 
   // IC8TEM-Claude (5/12, tema scuro): regole aggiunte SOLO ai temi scuri, cosi' i temi chiari restano come
@@ -259,6 +266,9 @@ QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; border: 0; bac
 QScrollBar::up-arrow, QScrollBar::down-arrow, QScrollBar::left-arrow, QScrollBar::right-arrow { width: 0; height: 0; background: none; }
 QScrollBar::add-page, QScrollBar::sub-page { background: none; }
 QAbstractScrollArea::corner { background: @back@; border: 0; }
+/* IC8TEM-Claude (19/12, voce 534, IK0NHT): sui temi scuri la barra di avanzamento della barra di stato ha il verde scuro, cosi' la
+   scritta chiara (5/15) si legge anche sopra la parte piena */
+QStatusBar QProgressBar::chunk { background-color: #1E7A4A; }
 )QSS";
 }
 

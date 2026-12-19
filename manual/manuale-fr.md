@@ -257,7 +257,7 @@ Les **sous-profils par indicatif** sont autre chose : ils ne changent que l'indi
 
 Dans le même menu, partie des vues, vous choisissez la vue : **Vue normale**, **Vue compacte**, **Vue MSHV** ou **Vue JTDX**. Depuis la 1.11.0 les commandes sont les mêmes dans toutes les vues ; une commande activée mais absente de la vue est signalée par «⚠ Active, not shown here: …» (actif, non affiché ici).
 
-La **Vue JTDX** utilise **trois colonnes** (Activité de la bande, Fréquence Rx et commandes côte à côte) quand la fenêtre le permet, par exemple sur les écrans de 15" en 1366×768 ou 1280×720. **JTDX view, two columns** (vue JTDX, deux colonnes) met les décodages côte à côte sur toute la largeur et les commandes dans une bande en dessous.
+La **Vue JTDX** est comme dans JTDX : Activité de la bande à gauche sur toute la hauteur, les commandes au-dessus et au-dessous de Fréquence Rx, avec des boutons étroits. Depuis la 1.12.0, les formes à trois et à deux colonnes n'existent plus.
 
 Si la disposition choisie n'entre pas dans la fenêtre, NBMODES utilise la plus proche qui entre et l'écrit dans le journal (ligne «Disposizione finestra»).
 
@@ -372,6 +372,45 @@ Les décodages a priori (marqués a1…a9, q1…q3) sont les plus faibles mais a
 - **montre toujours tout de suite** les messages pour vous de la station avec laquelle vous êtes en QSO.
 
 À partir de 50 MHz le filtre est désactivé par défaut (case «Aussi à partir de 50 MHz»). La fenêtre du benchmark montre les statistiques et permet d'afficher à la main les lignes retenues (marque **[MAN]**, jamais passée à la séquence automatique) ou de faire confiance à un émetteur pour la session.
+
+### Ce que veut dire chaque code
+
+Le code dit **ce que le décodeur a supposé connu** : cette partie du message, il ne l'a pas lue dans le signal, il l'a supposée. Le reste (les «???»), il l'a vraiment lu. Plus il y a de parties supposées connues, plus il sort de signaux faibles, mais plus la ligne risque d'être fausse.
+
+En FT8 deux décodeurs travaillent : le **multithread** (par défaut, il vient de JTDX) et celui de **WSJT-X** (avec le multithread désactivé). Ils cherchent les mêmes choses, avec quelques différences écrites dans le tableau. Dans les exemples vous êtes IC8TEM et la case DX Call contient K1ABC (locator FN42).
+
+| Code | Ce qu'il suppose connu | Quand il apparaît | Confiance, exemple |
+|---|---|---|---|
+| **a1** | «CQ ??? ???» : seulement que c'est un CQ (en contest «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | quand vous appelez CQ ou n'êtes pas en QSO, et après votre 73 ; avec le multithread aussi quand vous appelez un DX ou lui envoyez le report | assez : indicatif et locator sont lus dans le signal ; vérifiez un indicatif jamais entendu. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???» : votre indicatif en premier | avec le multithread seulement dans les 2 minutes après une de vos émissions ; avec WSJT-X quand vous appelez CQ, appelez un DX, envoyez le report ou le 73 | assez : quelqu'un vous appelle, mais l'indicatif de cette station est lu dans un signal faible : vérifiez-le. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???» : votre indicatif et celui du DX | pendant le QSO, avec un indicatif normal (sans `/` bizarres) dans la case DX Call, seulement près de votre fréquence RX ou TX : à 5 Hz près en HF, 15 Hz sur 6 et 4 m, 50 Hz à partir de 144 MHz (avec WSJT-X toujours 50 Hz) | bonne : il ne reste à lire que le report, le R ou le locator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | tout le message «IC8TEM K1ABC RRR» | après que vous avez envoyé le R et report (Tx3) ou RRR/RR73 (Tx4), à la même distance de la RX ou TX que a3 | le décodeur vérifie seulement que ce message est là : en général juste, mais sur un signal très faible ce peut être un faux. `IC8TEM K1ABC RRR a4` |
+| **a5** | tout le message «IC8TEM K1ABC 73» | comme a4 | comme a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | tout le message «IC8TEM K1ABC RR73» | comme a4 | comme a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | les deux indicatifs d'une ligne décodée 30 s plus tôt (même période, paire ou impaire), à la même fréquence et au même DT. Le décodeur essaie toutes les suites possibles (report, R et report, RRR, RR73, 73, locator) et garde la plus claire ; si la ligne d'avant était un CQ, il n'essaie que le même CQ. Valable pour toutes les stations, pas seulement pour votre QSO | FT8 seulement. En général depuis la phase tardive (décodeur MSHV), comme «a7 (L)», même avec l'AP désactivé ; dans le décodeur principal seulement avec le multithread désactivé, l'AP activé et hors Fox/Hound | moyenne : si la station s'est arrêtée ou a changé de fréquence, ce peut être un «fantôme» de la ligne d'avant. Pour le filtre a priori un a7 ne confirme pas un autre a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | une liste de messages complets entre vous et le DX : «IC8TEM K1ABC» seul ou avec report (de −30 à +30), R et report, RRR, RR73, 73 ou locator, et «CQ K1ABC FN42» | FT8 seulement, seulement sur votre fréquence RX (±5 Hz), avec indicatif **et** locator du DX dans les cases, AP activé, hors Fox/Hound, et seulement si dans cette période aucune ligne n'est sortie à moins de 3 Hz de votre fréquence RX | le décodeur choisit le message de la liste le plus proche du signal. Il sert à finir un QSO difficile ; avec le «?» il est peu sûr. `IC8TEM K1ABC R-18 a8` |
+| **a9** | les autres aides du multithread : le CQ du DX que vous suivez, avec son locator («CQ K1ABC FN42»), ses RR73 et 73 vers n'importe qui («??? K1ABC RR73»), aussi avec un indicatif composé ; les messages de votre QSO attendus près de votre fréquence RX ; les aides en Hound. Aussi les lignes du décodage large bande (MSHV) avec un type d'AP de 9 ou plus | FT8, décodeur multithread | le moins sûr : vérifiez-le toujours avant de répondre. `W1XYZ K1ABC RR73 a9` |
+
+En Q65 le code commence par **q** :
+
+| Code | Ce qu'il suppose connu | Confiance, exemple |
+|---|---|---|
+| **q0** | rien : décodage normal, pas a priori | comme une ligne sans code. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | comme a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | comme a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», ou une liste de messages complets entre vous et le DX, comme a8 | comme a3 ou a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», après que vous avez envoyé le R et report | comme a4 (rare) |
+| **q5** | la liste de q3, en cherchant aussi la dérive du signal | comme a8 (rare) |
+
+Le chiffre après le code Q65 compte les périodes additionnées par la moyenne («q32» = q3 sur 2 périodes). Le «#» final veut dire que la station (en mode pile-up Q65) signale qu'elle a copié la dernière émission de son correspondant. Le filtre a priori traite q1…q5 comme a1…a9 ; q0 non.
+
+Autres signes dans la même colonne :
+
+- **?** après le message, texte gris : décodage AP de faible qualité (ou trouvé par le moteur sensible). Un a8 le reçoit quand la ressemblance avec le message choisi est faible. Un a7 ne l'a jamais.
+- **(L)** : la ligne vient de la phase tardive ; il peut suivre un code («a7 (L)»). Seul, ce n'est pas une aide a priori.
+- **d** : ligne récupérée avec la dérive (voir «Dérive (à partir de 144 MHz)»). Elle a pu être trouvée aussi avec une aide a priori, mais le «d» ne le dit pas et le filtre a priori ne la retient pas.
+
+Dans les autres modes : **FT4** n'a que a1, a2, a3 et a6 (a3 et a6 seulement à moins de 50 Hz de votre fréquence RX, pas d'AP en Fox/Hound) ; **FST4** a a1, a2, a3 et a6 ; **JT65** avec AP a «aN», avec un chiffre de plus s'il utilise la moyenne. En Hound et en contest le contenu de a1…a6 change un peu (par exemple a1 = «CQ TEST ???»), et en Hound le multithread marque a9 une grande partie de ses décodages AP.
 
 ## Bruit et perturbations
 
@@ -722,6 +761,6 @@ Un merci particulier aux **bêta-testeurs** :
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ
 
 et à tous les radioamateurs qui essaient les versions de test et envoient leurs journaux.

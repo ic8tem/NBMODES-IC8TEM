@@ -2459,11 +2459,12 @@ toccarli. I nomi dei programmi sono diversi (<code>nbmodes</code>,
 impostazioni e log sono separati: puoi tenere tutti e tre i programmi
 sullo stesso PC e usarli a turno.</p>
 <blockquote>
-<p><strong>Cosa non c’è nell’installatore.</strong> Le librerie dei
-costruttori non sono incluse: l’API SDRplay, il driver FTDI D3XX del
-pacchetto USB I/Q di Icom e le DLL ExtIO. Se ti servono per ricevere da
-un SDR, installale dai siti dei produttori; NBMODES le usa solo se le
-trova.</p>
+<p><strong>Cosa non c’è nell’installatore.</strong> L’API SDRplay e le
+DLL ExtIO non sono incluse: se ti servono per ricevere da un SDR,
+installale dai siti dei produttori; NBMODES le usa solo se le trova.
+Dalla 1.12.0 per l’IC-7610 ci sono invece la FTD3XXWU.dll di FTDI e,
+nella cartella <code>drivers</code>, i pacchetti di Icom (vedi «IC-7610
+diretto»).</p>
 </blockquote>
 <h2 id="linux-e-macos-pacchetti-da-provare"><a name="linux-e-macos-pacchetti-da-provare"></a><span
 class="header-section-number">10.3</span> Linux e macOS (pacchetti da
@@ -3613,28 +3614,15 @@ destra di Tx1–Tx6 quando lì non ci stanno.</li>
 <h3 id="vista-jtdx"><a name="vista-jtdx"></a><span class="header-section-number">11.2.4</span>
 Vista JTDX</h3>
 <p><strong>A cosa serve:</strong> a chi arriva da JTDX e vuole i comandi
-negli stessi posti. Attività di banda a sinistra a tutta altezza, i
-comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a
-destra con potenza, Accorda, Monitor e Ferma. La barra di stato in basso
-c’è, come in JTDX.</p>
-<p><strong>Due disposizioni</strong> (dalla 1.11.0), in <strong>☰ ›
-Vista › Disposizione finestra</strong>:</p>
-<ul>
-<li><strong>Vista JTDX</strong> (di serie): a <strong>tre
-colonne</strong> quando la finestra lo permette, cioè Attività di banda,
-Frequenza RX e la colonna dei comandi affiancate. Pensata per gli
-schermi da 15”: ci sta a 1366×768 e a 1280×720 (anche 1920×1080 col
-testo al 150%). Le tre colonne non si usano quando il modo spegne
-Frequenza RX (Echo, WSPR, QO-100) o quando sotto i comandi sono aperte
-la Multi Answer o «Code e liste»: allora resta la disposizione di
-prima.</li>
-<li><strong>Vista JTDX a due colonne</strong>: Attività di banda e
-Frequenza RX affiancate a tutta larghezza e i comandi in una fascia
-sotto. Se la finestra è troppo piccola (servono almeno 8 righe di
-decodifiche sopra la fascia) si usa la vista JTDX normale.</li>
-</ul>
-<p>Non c’è una soglia fissa in pixel: NBMODES calcola se le colonne ci
-stanno con la larghezza delle righe di decodifica.</p>
+negli stessi posti. Attività di banda a sinistra a tutta altezza, a
+destra i comandi sopra e sotto la finestra Frequenza RX: i pulsanti a
+coppie (Abilita TX, Ferma TX, Log QSO, Accorda, Monitor, Stop…) sono
+stretti come in JTDX, larghi quanto la loro scritta, e lo spazio che
+resta va ai messaggi Tx1–Tx6. Potenza (Vol TX) in verticale accanto allo
+strumento S. La barra di stato in basso c’è, come in JTDX.</p>
+<p>Dalla 1.12.0 la vista JTDX è una sola, sempre in questa forma: non ci
+sono più la forma a tre colonne e la voce «Vista JTDX a due colonne»
+(avevano Frequenza RX alta quanto la finestra, diversa da JTDX).</p>
 <p>Cose da sapere:</p>
 <ul>
 <li>sopra Frequenza RX, accanto a <strong>Ricercati</strong>, la casella
@@ -5698,8 +5686,195 @@ DX</strong>, <strong>Nascondi informazioni AP</strong>. In
 <strong>Impostazioni › Notifiche › Segni</strong> la casella
 <strong>Nascondi la sigla di aiuto</strong> toglie la sigla a1…a9 dalla
 riga (il «?» resta).</p>
+<h3 id="che-cosa-vuol-dire-ogni-sigla"><a name="che-cosa-vuol-dire-ogni-sigla"></a><span
+class="header-section-number">13.8.2</span> Che cosa vuol dire ogni
+sigla</h3>
+<p>La sigla dice <strong>che cosa il decoder ha dato per noto</strong>:
+quella parte del messaggio non l’ha letta dal segnale, l’ha supposta. Il
+resto (i «???») l’ha letto davvero. Più parti date per note, più segnali
+deboli escono, ma più facile è che la riga sia sbagliata.</p>
+<p>In FT8 lavorano due decoder: il <strong>multithread</strong> (di
+serie, viene da JTDX) e quello di <strong>WSJT-X</strong> (con il
+multithread spento). Cercano le stesse cose, con qualche differenza
+scritta nella tabella. Negli esempi tu sei IC8TEM e nella casella del DX
+c’è K1ABC (locatore FN42).</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Cosa dà per noto</th>
+<th>Quando compare</th>
+<th>Quanto fidarsi, esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a1</strong></td>
+<td>«CQ ??? ???»: solo che è un CQ (nei contest «CQ TEST», «CQ FD», «CQ
+RU», «CQ WW»)</td>
+<td>quando chiami CQ o non sei in QSO, e dopo il tuo 73; con il
+multithread anche quando chiami un DX o gli mandi il rapporto</td>
+<td>abbastanza: nominativo e locatore sono letti dal segnale; un
+nominativo mai sentito controllalo. <code>CQ K1ABC FN42 a1</code></td>
+</tr>
+<tr>
+<td><strong>a2</strong></td>
+<td>«IC8TEM ??? ???»: il tuo nominativo all’inizio</td>
+<td>con il multithread solo nei 2 minuti dopo una tua trasmissione; con
+WSJT-X quando chiami CQ, chiami un DX, mandi il rapporto o il 73</td>
+<td>abbastanza: qualcuno chiama te, ma il suo nominativo è letto da un
+segnale debole: controllalo. <code>IC8TEM K1ABC FN42 a2</code></td>
+</tr>
+<tr>
+<td><strong>a3</strong></td>
+<td>«IC8TEM K1ABC ???»: il tuo nominativo e quello del DX</td>
+<td>durante il QSO, con un nominativo normale (senza <code>/</code>
+strani) nella casella del DX, solo vicino alla tua frequenza RX o TX:
+entro 5 Hz in HF, 15 Hz su 6 e 4 m, 50 Hz da 144 MHz in su (con WSJT-X
+sempre 50 Hz)</td>
+<td>buona: resta da leggere solo il rapporto, l’R o il locatore.
+<code>IC8TEM K1ABC R-15 a3</code></td>
+</tr>
+<tr>
+<td><strong>a4</strong></td>
+<td>tutto il messaggio «IC8TEM K1ABC RRR»</td>
+<td>dopo che hai mandato l’R e rapporto (Tx3) o RRR/RR73 (Tx4), alla
+stessa distanza dalla RX o TX di a3</td>
+<td>il decoder controlla solo che quel messaggio ci sia: di solito
+giusta, ma su un segnale debolissimo può essere un falso.
+<code>IC8TEM K1ABC RRR a4</code></td>
+</tr>
+<tr>
+<td><strong>a5</strong></td>
+<td>tutto il messaggio «IC8TEM K1ABC 73»</td>
+<td>come a4</td>
+<td>come a4. <code>IC8TEM K1ABC 73 a5</code></td>
+</tr>
+<tr>
+<td><strong>a6</strong></td>
+<td>tutto il messaggio «IC8TEM K1ABC RR73»</td>
+<td>come a4</td>
+<td>come a4. <code>IC8TEM K1ABC RR73 a6</code></td>
+</tr>
+<tr>
+<td><strong>a7</strong></td>
+<td>i due nominativi di una riga decodificata 30 s prima (stesso
+periodo, pari o dispari), alla stessa frequenza e allo stesso DT. Il
+decoder prova tutti i seguiti possibili (rapporto, R e rapporto, RRR,
+RR73, 73, locatore) e tiene il più chiaro; se la riga di prima era un CQ
+prova solo lo stesso CQ. Vale per tutte le stazioni, non solo per il tuo
+QSO</td>
+<td>solo FT8. Di solito dalla fase tardiva (decoder MSHV), come «a7
+(L)», anche con AP spento; nel decoder principale solo con il
+multithread spento, con AP acceso e non in Fox/Hound</td>
+<td>media: se la stazione ha smesso o ha cambiato frequenza può essere
+un «fantasma» della riga di prima. Per il filtro a priori una a7 non
+conferma un’altra a7. <code>IK0NHT K1ABC RR73 a7</code></td>
+</tr>
+<tr>
+<td><strong>a8</strong></td>
+<td>un elenco di messaggi completi fra te e il DX: «IC8TEM K1ABC» da
+solo o con rapporto (da −30 a +30), R e rapporto, RRR, RR73, 73 o
+locatore, e «CQ K1ABC FN42»</td>
+<td>solo FT8, solo sulla tua frequenza RX (±5 Hz), con nominativo
+<strong>e</strong> locatore del DX nelle caselle, AP acceso, non in
+Fox/Hound, e solo se in quel periodo non è uscita nessuna riga entro 3
+Hz dalla tua frequenza RX</td>
+<td>il decoder sceglie il messaggio dell’elenco più simile al segnale.
+Serve a chiudere un QSO difficile; con il «?» è poco sicura.
+<code>IC8TEM K1ABC R-18 a8</code></td>
+</tr>
+<tr>
+<td><strong>a9</strong></td>
+<td>gli altri aiuti del multithread: il CQ del DX che segui con il suo
+locatore («CQ K1ABC FN42»), i suoi RR73 e 73 verso chiunque («??? K1ABC
+RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi
+vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della
+banda larga (MSHV) con un tipo di AP da 9 in su</td>
+<td>FT8, decoder multithread</td>
+<td>la meno sicura: controllala sempre prima di rispondere.
+<code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+</tbody>
+</table>
+<p>In Q65 la sigla comincia con <strong>q</strong>:</p>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Cosa dà per noto</th>
+<th>Quanto fidarsi, esempio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>q0</strong></td>
+<td>niente: decodifica normale, non a priori</td>
+<td>come una riga senza sigla. <code>CQ K1ABC FN42 q0</code></td>
+</tr>
+<tr>
+<td><strong>q1</strong></td>
+<td>«CQ ??? ???»</td>
+<td>come a1. <code>CQ K1ABC FN42 q1</code></td>
+</tr>
+<tr>
+<td><strong>q2</strong></td>
+<td>«IC8TEM ??? ???»</td>
+<td>come a2. <code>IC8TEM K1ABC FN42 q2</code></td>
+</tr>
+<tr>
+<td><strong>q3</strong></td>
+<td>«IC8TEM K1ABC ???», oppure un elenco di messaggi completi fra te e
+il DX, come a8</td>
+<td>come a3 o a8. <code>IC8TEM K1ABC -21 q3</code></td>
+</tr>
+<tr>
+<td><strong>q4</strong></td>
+<td>«IC8TEM K1ABC RRR», dopo che hai mandato l’R e rapporto</td>
+<td>come a4 (rara)</td>
+</tr>
+<tr>
+<td><strong>q5</strong></td>
+<td>l’elenco di q3, cercando anche il drift del segnale</td>
+<td>come a8 (rara)</td>
+</tr>
+</tbody>
+</table>
+<p>La cifra dopo la sigla Q65 conta i periodi sommati con la media
+(«q32» = q3 su 2 periodi). Il «#» finale vuol dire che la stazione (in
+modo pile-up Q65) segnala di aver copiato l’ultima trasmissione del suo
+corrispondente. Il filtro a priori tratta q1…q5 come a1…a9; q0 no.</p>
+<p>Altri segni nella stessa colonna:</p>
+<ul>
+<li><strong>?</strong> dopo il messaggio, testo grigio: decodifica AP di
+qualità bassa (o trovata dal motore sensibile). Una a8 lo prende quando
+la somiglianza con il messaggio scelto è scarsa. Una a7 non lo ha
+mai.</li>
+<li><strong>(L)</strong>: la riga viene dalla fase tardiva; può seguire
+una sigla («a7 (L)»). Da sola non è un aiuto a priori.</li>
+<li><strong>d</strong>: riga recuperata col drift (vedi «Drift (da 144
+MHz)»). Può essere stata trovata anche con un aiuto a priori, ma la «d»
+non lo dice e il filtro a priori non la trattiene.</li>
+</ul>
+<p>Negli altri modi: <strong>FT4</strong> ha solo a1, a2, a3 e a6 (a3 e
+a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound);
+<strong>FST4</strong> ha a1, a2, a3 e a6; <strong>JT65</strong> con AP
+ha «aN», con una cifra in più se usa la media. In Hound e nei contest il
+contenuto di a1…a6 cambia un po’ (per esempio a1 = «CQ TEST ???»), e il
+multithread in Hound segna a9 gran parte delle sue AP.</p>
 <h3 id="il-filtro-a-priori"><a name="il-filtro-a-priori"></a><span
-class="header-section-number">13.8.2</span> Il filtro a priori</h3>
+class="header-section-number">13.8.3</span> Il filtro a priori</h3>
 <p>Il filtro trattiene le decodifiche AP più deboli finché non sono
 confermate. Si regola nella finestra <strong>Strumenti › Prove e
 confronti › Benchmark a priori</strong>:</p>
@@ -5715,7 +5890,7 @@ spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come
 senza filtro.</li>
 </ul>
 <h3 id="cosa-succede-a-una-decodifica-trattenuta"><a name="cosa-succede-a-una-decodifica-trattenuta"></a><span
-class="header-section-number">13.8.3</span> Cosa succede a una
+class="header-section-number">13.8.4</span> Cosa succede a una
 decodifica trattenuta</h3>
 <ol style="list-style-type: decimal">
 <li>Va solo in ALL.TXT: non arriva ad Attività di banda, Frequenza RX,
@@ -5737,7 +5912,7 @@ della fase tardiva. È sempre e solo una conferma: un mittente assente
 non viene mai scartato per questo. Con <code>--test-mode</code> il
 programma non invia spot a PSK Reporter.</p>
 <h3 id="la-finestra-benchmark-a-priori"><a name="la-finestra-benchmark-a-priori"></a><span
-class="header-section-number">13.8.4</span> La finestra Benchmark a
+class="header-section-number">13.8.5</span> La finestra Benchmark a
 priori</h3>
 <ul>
 <li><strong>Statistiche dall’avvio</strong>: per modo e sigla, quante AP
@@ -5763,7 +5938,7 @@ trattenute.</li>
 attivo su PSK Reporter e la riga compare in Attività di banda con
 <strong>[PSK]</strong>.</p>
 <h3 id="errori-comuni-3"><a name="errori-comuni-3"></a><span
-class="header-section-number">13.8.5</span> Errori comuni</h3>
+class="header-section-number">13.8.6</span> Errori comuni</h3>
 <ul>
 <li>«Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio
 alza la soglia (per esempio −24 dB) invece di spegnerlo.</li>
@@ -8954,8 +9129,10 @@ Le sorgenti</h3>
 </tr>
 <tr>
 <td><strong>IC-7610 diretto, porta I/Q [USB 2]</strong></td>
-<td>niente</td>
-<td>serve il driver FTDI D3XX del pacchetto USB I/Q di Icom</td>
+<td>niente (ricerca automatica), oppure la FTD3XX.dll o la sua
+cartella</td>
+<td>serve il driver FTDI D3XX e una <strong>FTD3XX.dll della stessa
+larghezza di NBMODES</strong> (64 o 32 bit, vedi sotto)</td>
 </tr>
 <tr>
 <td><strong>I/Q da scheda audio stereo (FUNcube, Softrock,
@@ -9002,8 +9179,9 @@ della radio, niente banda larga</td>
 </table>
 <p>Gli SDR dell’elenco li comanda direttamente NBMODES. <strong>Tutti
 gli altri SDR si comandano con SDRangel</strong>, che è un programma a
-parte e non è incluso. Anche l’API SDRplay, il driver FTDI D3XX e le DLL
-ExtIO non sono inclusi: si installano dai siti dei costruttori.</p>
+parte e non è incluso. Anche l’API SDRplay e le DLL ExtIO non sono
+incluse: si installano dai siti dei costruttori. Per l’IC-7610 vedi più
+sotto quello che c’è nell’installatore (1.12.0).</p>
 <p><strong>Chi ha fatto cosa.</strong> La lettura diretta dell’IC-7610
 dalla porta [USB 2] viene da <strong>ic7610ftdi</strong> di Christoph
 Berg DF7CB (licenza MIT). <strong>SDRangel</strong> è di Edouard
@@ -9028,6 +9206,75 @@ dell’architettura sbagliata dà un messaggio chiaro («questa DLL ExtIO è
 a 64 bit e questo NBMODES è a 32 bit…»). Se hai solo ExtIO a 32 bit,
 installa NBMODES a 32 bit. La versione a 32 bit non è ancora stata
 provata con un SDR vero.</p>
+<p><strong>IC-7610 diretto: la FTD3XX.dll deve avere la stessa larghezza
+di NBMODES (1.12.0).</strong> Il pacchetto USB I/Q di Icom è fatto per
+HDSDR, che è a 32 bit: mette una FTD3XX.dll <strong>a 32 bit</strong>
+nella cartella di HDSDR. NBMODES a 64 bit non può usarla. Cosa fare con
+NBMODES a 64 bit:</p>
+<ol style="list-style-type: decimal">
+<li>installa il driver FTDI D3XX (pacchetto Icom oppure sito FTDI,
+pagina <strong>D3XX Drivers</strong>) e collega la porta [USB 2]
+dell’IC-7610 con un cavo USB 3;</li>
+<li>dal sito FTDI, pagina <strong>D3XX Drivers</strong>, scarica il
+pacchetto per Windows e prendi la <strong>FTD3XX.dll a 64 bit</strong>
+(cartella x64 o amd64 del pacchetto);</li>
+<li>copiala nella cartella <code>bin</code> di NBMODES, quella di
+<code>nbmodes.exe</code> (il messaggio di NBMODES la scrive per intero);
+oppure lasciala dove vuoi e scrivi in <strong>File o DLL</strong> della
+<strong>Sorgente SDR in ricezione</strong> il suo percorso (pulsante
+<strong>Sfoglia…</strong>) o la sua cartella. Una DLL con un altro nome
+(per esempio una ExtIO rimasta da prima) viene ignorata.</li>
+</ol>
+<p>Con NBMODES a 32 bit va bene la FTD3XX.dll a 32 bit di HDSDR: la
+trova da solo. NBMODES cerca la DLL in quest’ordine: il percorso scritto
+in <strong>File o DLL</strong>, la cartella di <code>nbmodes.exe</code>,
+<code>System32</code>, le cartelle HDSDR e FTDI in Program Files (64 e
+32 bit), le cartelle Icom e FTDI, la cartella del driver D3XX in Windows
+(DriverStore), e per ultimo la ricerca di Windows (PATH). Prima di
+caricare una DLL guarda se è a 32 o a 64 bit. Se trova solo quella
+dell’altra larghezza lo dice, con il percorso: per esempio «Trovata
+FTD3XX.dll a 32 bit in C:Files (x86)3XX.dll: questo NBMODES è a 64 bit e
+ha bisogno della FTD3XX.dll a 64 bit…». Nel registro verboso
+(<code>NBMODES-verbose.log</code>) c’è una riga per ogni percorso
+provato, con l’esito: non trovata, 32 bit, 64 bit, caricata, non
+caricata (con l’errore di Windows), funzioni mancanti.</p>
+<p><strong>Cosa c’è nell’installatore (1.12.0).</strong> Accanto a
+<code>nbmodes.exe</code> c’è la <strong>FTD3XXWU.dll</strong> di FTDI
+(D3XX 1.4.0.6 per il driver <strong>WinUSB</strong> di Windows) della
+stessa larghezza di NBMODES; nella cartella <code>drivers</code> di
+NBMODES ci sono il pacchetto <strong>USB I/Q di Icom</strong> per
+l’IC-7610 (<code>icom-ic7610-usb-iq\setup64.exe</code> e
+<code>setup32.exe</code>), il driver <strong>CP210x</strong> della porta
+seriale (CAT) delle radio Icom (<code>icom-cp210x\Win7_81_10</code> per
+Windows 7 e 8.1, <code>icom-cp210x\Win10</code> per Windows 10 e 11) e
+le licenze. NBMODES non li installa da solo: avvia tu il programma di
+installazione che ti serve. Attenzione:</p>
+<ul>
+<li>con il driver del pacchetto Icom (il caso normale) serve la
+FTD3XX.dll classica, come spiegato sopra: la FTD3XXWU.dll è fatta per il
+driver WinUSB di FTDI, che di serie non riconosce l’IC-7610; con
+l’IC-7610 non è stata provata. NBMODES prova prima la FTD3XX.dll e poi
+la FTD3XXWU.dll;</li>
+<li>la FTD3XXWU.dll non funziona su Windows 7 (le serve Windows 8.1 o
+successivo).</li>
+</ul>
+<p>Su <strong>Linux</strong> il pacchetto .deb, quello per Arch,
+l’AppImage e l’archivio tar.gz hanno la <strong>libftd3xx.so</strong> di
+FTDI (1.1.8) nella cartella <code>lib</code>; NBMODES usa prima una
+libftd3xx già installata nel sistema, poi questa. Per usare la radio
+senza essere root serve una regola udev: con il pacchetto .deb è in
+<code>/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules</code>;
+altrimenti crea a mano il file
+<code>/etc/udev/rules.d/99-icom-ic7610-d3xx.rules</code> con questa
+riga:</p>
+<pre><code>SUBSYSTEM==&quot;usb&quot;, ATTRS{idVendor}==&quot;0c26&quot;, ATTRS{idProduct}==&quot;0029&quot;, MODE=&quot;0666&quot;</code></pre>
+<p>poi <code>sudo udevadm control --reload-rules</code> e ricollega il
+cavo. Senza la regola NBMODES dice «nessun dispositivo D3XX» e ricorda
+la regola udev.</p>
+<p>Le licenze di FTDI e di Silicon Labs riservano la ridistribuzione a
+chi vende il dispositivo: IC8TEM ha scelto di includerli lo stesso per
+comodità di chi usa l’IC-7610 (<code>contrib/drivers/LEGGIMI.md</code>
+nel codice sorgente).</p>
 <p>Per <strong>rtl_tcp</strong> il campo «File o DLL» accetta, oltre
 all’indirizzo, queste parole: <code>gain=</code> (da 0 a 60 dB, oppure
 <code>auto</code>), <code>ppm=</code> (correzione del quarzo),
@@ -12130,9 +12377,11 @@ href="https://github.com/df7cb/ic7610ftdi"
 class="uri">https://github.com/df7cb/ic7610ftdi</a>.</p>
 <p><strong>Che cosa è stato preso:</strong> <strong>il
 protocollo</strong> (comandi CI-V sulla pipe USB), riscritto in
-<code>Audio/NbmSdrIcomD3xx.cpp</code>. Il driver FTDI D3XX
-<strong>non</strong> è incluso: si installa col pacchetto USB I/Q di
-Icom.</p>
+<code>Audio/NbmSdrIcomD3xx.cpp</code>. Dalla 1.12.0 l’installatore
+contiene la FTD3XXWU.dll di FTDI, il pacchetto USB I/Q di Icom e, su
+Linux, la libftd3xx.so; con il driver di Icom e NBMODES a 64 bit serve
+comunque la FTD3XX.dll a 64 bit (vedi «IC-7610 diretto: la FTD3XX.dll
+deve avere la stessa larghezza di NBMODES»).</p>
 <p><strong>Studio dell’IC-7610 sui 6 m (12/12):</strong> ascolto doppio
 (50,313 e 50,323 FT8) e triplo (anche 50,280 MSK144) da un solo flusso
 I/Q. Si può già fare con la banda larga e il secondo canale; resta da
@@ -12287,10 +12536,18 @@ class="uri">https://github.com/f4exb/sdrangel</a>)</td>
 <td>programma a parte, NBMODES riceve il flusso in rete</td>
 </tr>
 <tr>
-<td>API SDRplay, driver FTDI D3XX, DLL ExtIO</td>
+<td>API SDRplay, DLL ExtIO</td>
 <td>i costruttori</td>
 <td>le loro</td>
 <td>non inclusi, caricati solo se installati</td>
+</tr>
+<tr>
+<td>FTD3XXWU.dll e libftd3xx.so (FTDI D3XX), pacchetti Icom USB I/Q e
+CP210x</td>
+<td>FTDI, Icom, Silicon Labs</td>
+<td>le loro (proprietarie)</td>
+<td>inclusi dalla 1.12.0 accanto al programma, vedi «IC-7610
+diretto»</td>
 </tr>
 </tbody>
 </table>
@@ -12951,7 +13208,8 @@ Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su
 Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU;
 Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT;
 Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW;
-Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG.</p>
+Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG;
+Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ.</p>
 <p><strong>Idee per il QO-100</strong>: PA1HD (frequenza RX nel log
 calcolata con l’audio RX, frequenza TX nella finestra Log QSO; idee
 riscritte per NBMODES).</p>
