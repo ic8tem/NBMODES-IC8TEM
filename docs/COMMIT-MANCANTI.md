@@ -6,6 +6,8 @@
 
 - **513** FATTA il 19/12 (commit f3f5e94ec su rel1100), IC8TEM: «Tienila per la 1.12.0». Il Tx5 in attesa (73 chiesto col doppio clic dopo «Invia 73 dopo RR73» spento) non torna al Tx1 per l'RR73 del DX a un'altra stazione (IW2DNI 19/12 07:15 UTC); riga «PER ME» del registro corretta. Da provare in aria.
 
+- **538** FATTA il 19/12 (ramo `claude/v538-dk5ew-4fbce5`, da unire per la 1.12.0), DK5EW (1.11.0, IC-9700 «Fake It», FT8 2 m): la MA a uno slot torna alla coda o al CQ al 73/RR73 senza aspettare l'OK della finestra Log QSO (prima 8 minuti di attesa, 19:27:15 → 19:35:30); ridimensionamento della finestra con la disposizione rifatta a bordo fermo; «RIG failure» per il PTT che l'IC-9700 legge acceso ~1,2 s dopo il PTT spento (PTT spento ripetuto e 3 letture in più invece di chiudere la radio). Il punto 1 (un chiamante non in coda) era l'opzione «Salta chi è già lavorato sulla banda». Da provare in aria con un IC-9700 e «Chiedi di registrare» acceso.
+
 - **507**: prova di RNNoise (Xiph, C, licenza BSD) sulle decodifiche. IC8TEM: «segna la prova rnnoise come commit per 1.12». Solo misura, nessuna modifica al programma finché i numeri non danno ragione: RNNoise è addestrato sulla voce, lavora a 48 kHz (NBMODES a 12 kHz, servono due ricampionamenti) e un filtro non lineare può deformare i segnali sotto il rumore. Banco a parte (fuori dall'installatore): stessi WAV del banco del decoder (FT8, FT4, Q65 e quelli a -20/-24 dB), decodifiche contate con e senza RNNoise, più CPU e RAM sul PC lento. Se in qualche caso aiuta, proporre a IC8TEM una casella spenta di serie. DA FARE.
 
 - **Zone oscure decise da IC8TEM il 18/12 sera** (3 giri di 4 domande, «per la 1.12 fammi 3 giri di 4 domande per zone oscure»):

@@ -104,6 +104,41 @@ namespace nbm
     {
       return (q65Eme ? std::max (2, tries) : 1) * periodMs + 500;
     }
+
+    // IC8TEM-Claude (19/12, voce 538, DK5EW: «dopo il QSO la Multi Answer non e' tornata al CQ, si e' fermata»; log
+    // 19:27:15 «TX: messaggio "DL3DCW DK5EW 73"», 19:35:30 «LOG QSO DL3DCW ... automatico no» e «MULTI ANSWER QSO 1»,
+    // 19:36:02 «coda vuota: torno al CQ»; prima, 18:40:44 col 73 di OK1DTC e nessun LOG QSO, la MA non era ripartita
+    // affatto): la MA a uno slot avanzava solo con la registrazione vera (OK nella finestra Log QSO). Con «Chiedi di
+    // registrare» la finestra puo' restare aperta minuti (DK5EW ha 5 schermi) o essere annullata: la MA restava ferma.
+    // Ora il QSO si chiude in aria, alla richiesta di log automatica dell'auto-sequenza (73/RR73), e la MA va avanti;
+    // l'OK dopo nella finestra Log QSO lo trova fra i chiusi e non tocca piu' bersaglio, coda e attesa.
+    // La chiusura si lega al QSO (QsoCompletion::nbmMaClosed), non al nominativo: un secondo QSO con la stesso nominativo
+    // (altra banda) o una finestra Log QSO confermata dopo molti QSO non devono confondersi (revisione avversaria 538).
+    // La richiesta di log chiude il QSO per la MA solo a uno slot (gli slot simultanei registrano gia' all'RR73), solo se
+    // viene dall'auto-sequenza (il pulsante Log QSO a meta' QSO non chiude niente: vale l'OK, come prima) e una volta sola
+    // per QSO (il mio RR73 registrato subito, voce 5, e poi il 73 dell'altro)
+    inline bool closeOnLogRequest (bool maOn, int slotsEffective, bool automatic, QString const& call, bool closedAlready)
+    {
+      return maOn && slotsEffective <= 1 && automatic && !closedAlready && !call.trimmed ().isEmpty ();
+    }
+
+    // registrazione vera di un QSO (OK nella finestra Log QSO, o registrazione automatica)
+    enum class LoggedStep
+    {
+      AlreadyClosed,   // la MA l'aveva gia' chiuso in aria: solo la riga nel registro
+      Advance,         // QSO in corso (bersaglio o campo DX): la MA va avanti adesso, come prima della voce 538
+      Other            // un altro nominativo (finestra di un QSO vecchio, nominativo corretto a mano): non tocca la MA
+    };
+    inline LoggedStep loggedStep (bool closedBefore, QString const& loggedCall, QString const& target, QString const& hisCall)
+    {
+      if (closedBefore) return LoggedStep::AlreadyClosed;
+      if (target.isEmpty () && hisCall.isEmpty ()) return LoggedStep::Advance;   // come prima: niente da confrontare
+      auto const b = Radio::base_callsign (loggedCall);
+      if ((!target.isEmpty () && Radio::base_callsign (target) == b) || (!hisCall.isEmpty () && Radio::base_callsign (hisCall) == b))
+        return LoggedStep::Advance;
+      return LoggedStep::Other;
+    }
+
     // gruppo nella coda: «rispondi subito» (punteggio massimo), poi chi e' a meta' QSO con me, poi tutti gli altri
     template <class Entry>
     int queueRank (Entry const& e)

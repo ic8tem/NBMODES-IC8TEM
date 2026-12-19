@@ -1025,8 +1025,23 @@ namespace
   public:
     // IC8TEM-Claude (4/12, layout 1.3.13): heightToo = anche i cambi di altezza (la scelta della
     // disposizione ora guarda anche l'altezza della colonna)
-    NbmArrangeWatch (std::function<void ()> f, QObject * parent, bool heightToo = false)
-      : QObject {parent}, f_ {std::move (f)}, heightToo_ {heightToo} {}
+    // IC8TEM-Claude (19/12, voce 538, DK5EW: «ridimensionare la finestra e' molto lento, anche su una CPU veloce»; log
+    // 19:35:45-19:36:02, 5 schermi, finestra fino a 2560 px: thread principale fermo per secondi, decodifica delle 19:35:59
+    // mostrata alle 19:36:02.38, FASE TARDIVA 193530 (Decodium) «6473 ms»): ogni passo del trascinamento del bordo rifaceva
+    // subito tutta la disposizione (nbmFitMainArrangement: misure della scheda, righe Modo e Banda, spettro MSHV).
+    // resizeDelayMs > 0: i cambi di misura si raccolgono e la funzione gira una volta, quando il bordo si ferma per quei ms.
+    // Mostra/nascondi e le altre richieste restano immediate
+    NbmArrangeWatch (std::function<void ()> f, QObject * parent, bool heightToo = false, int resizeDelayMs = 0)
+      : QObject {parent}, f_ {std::move (f)}, heightToo_ {heightToo}
+    {
+      if (resizeDelayMs > 0)
+        {
+          timer_ = new QTimer {this};
+          timer_->setSingleShot (true);
+          timer_->setInterval (resizeDelayMs);
+          connect (timer_, &QTimer::timeout, this, [this] {f_ ();});
+        }
+    }
   protected:
     bool eventFilter (QObject * o, QEvent * e) override
     {
@@ -1036,7 +1051,11 @@ namespace
           {
             auto const * re = static_cast<QResizeEvent *> (e);
             if (re->oldSize ().width () != re->size ().width ()
-                || (heightToo_ && re->oldSize ().height () != re->size ().height ())) f_ ();
+                || (heightToo_ && re->oldSize ().height () != re->size ().height ()))
+              {
+                // voce 538: la prima misura (finestra appena mostrata, oldSize non valida) resta immediata
+                if (timer_ && re->oldSize ().isValid ()) timer_->start (); else f_ ();
+              }
           }
           break;
         case QEvent::ShowToParent:
@@ -1054,6 +1073,7 @@ namespace
   private:
     std::function<void ()> f_;
     bool heightToo_;
+    QTimer * timer_ {nullptr};   // voce 538: rinvio dei cambi di misura durante il trascinamento
   };
 
   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): colonna sinistra del corpo. In 1.3.12 il suo minimo
@@ -2555,7 +2575,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     mk.rightLayout = rl;
     sp->setProperty ("nbmRightCol", false);
     // ricontrolla la disposizione quando cambia la larghezza o compare/sparisce Frequenza RX
-    auto * watch = new NbmArrangeWatch {[this] {nbmFitMainArrangementSoon ();}, left, true};
+    auto * watch = new NbmArrangeWatch {[this] {nbmFitMainArrangementSoon ();}, left, true, 150};   // voce 538: 150 ms
     left->installEventFilter (watch);
     ui->rh_decodes_widget->installEventFilter (watch);
     // IC8TEM-Claude (4/12, layout 1.3.13): il riquadro degli errori toglie altezza alla colonna
@@ -4240,7 +4260,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (m_nbmMock && (m_nbmMock->volsAside || m_nbmMock->heardAside
                           || (m_nbmMock->asideLayout && m_nbmMock->asideGap >= 0 && m_nbmMock->asideLayout->spacing () != m_nbmMock->asideGap)))
           nbmFitMainArrangementSoon ();
-      }, aside, true});
+      }, aside, true, 150});   // voce 538: una volta a bordo fermo
   }
   {
     // IC8TEM-Claude (19/12, voce 523, IC8TEM: «togli anche i 140 px vuoti a finestra massimizzata», scelto «Chi mi riceve»):
@@ -11825,6 +11845,15 @@ void MainWindow::nbmFitMainArrangement ()
       || !m_nbmMock->rightLayout || !m_nbmMock->leftLayout) return;
   auto& mk = *m_nbmMock;
   if (mk.fitBusy) return;
+  // IC8TEM-Claude (19/12, voce 538, DK5EW): una passata lenta si scrive nel registro verboso, con la misura della finestra:
+  // nel log del 19/12 il thread principale restava fermo secondi durante il ridimensionamento e non si sapeva dove
+  QElapsedTimer fitClock;
+  fitClock.start ();
+  auto const fitTimeGuard = qScopeGuard ([this, &fitClock] {
+      auto const ms = fitClock.elapsed ();
+      if (ms >= 250)
+        LOG_INFO ("Disposizione finestra: passata lenta, " << ms << " ms (finestra " << width () << "x" << height () << ")");
+    });
   QScopedValueRollback<bool> busy {mk.fitBusy, true};
   auto * left = mk.leftCol.data ();
   auto * qso = mk.qsoCard.data ();
