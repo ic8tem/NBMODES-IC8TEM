@@ -3276,6 +3276,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               });
             mb->setEnabled (m_mode == "MSK144");
             row2->addWidget (mb);
+            // IC8TEM-Claude (19/12, voce 529, IC8TEM: «però le chiamate selettive ft8/ft4 dobbiamo portarle in tutte le
+            // gui»): il CQ selettivo (CQ DX, CQ NA...) dopo «Macro», solo in FT8/FT4 (nbmCqDirRefresh). Stessa riga in
+            // normale e MSHV; JTDX e compatta lo prendono con «Genera messaggi»
+            row2->addWidget (nbmCqDirCreate (more));
           }
       }
     row2->addStretch (1);
@@ -8993,7 +8997,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       // voce 148: il pulsante Macro accanto a «Genera messaggi std» anche nella vista JTDX
       if (borrow (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton"))))
         gen->addWidget (findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")));
-      if (borrow (ui->comboBoxCQ)) gen->addWidget (ui->comboBoxCQ);
+      // IC8TEM-Claude (19/12, voce 529, IZ8EDJ): qui c'era la tendina del Fox (ui->comboBoxCQ), che fuori dal Fox dava il
+      // popup SuperFox e non cambiava il Tx6; ora il CQ selettivo (la tendina del Fox resta nella pagina Coda Fox)
+      if (borrow (m_nbmCqDirCombo.data ())) gen->addWidget (m_nbmCqDirCombo);
       // 12/12 (IZ8DSX): anche la frequenza «Tx CQ nnn», prima della casella come nella vista normale: la casella da sola
       // non ha scritta e la TX andava su MHz + nnn kHz senza che nnn si vedesse (vedi nbmCqTxActive)
       if (borrow (ui->sbCQTxFreq)) gen->addWidget (ui->sbCQTxFreq);
@@ -9210,7 +9216,8 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
             fg->setVerticalSpacing (2);
             for (auto * w : filt->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) w->setMaximumHeight (rowH);
           }
-        for (QWidget * w : std::initializer_list<QWidget *> {ui->genStdMsgsPushButton, ui->comboBoxCQ}) w->setMaximumHeight (rowH);
+        for (QWidget * w : std::initializer_list<QWidget *> {ui->genStdMsgsPushButton, static_cast<QWidget *> (m_nbmCqDirCombo.data ())})
+          if (w) w->setMaximumHeight (rowH);   // voce 529: il CQ selettivo al posto della tendina del Fox
         // filtri su una riga con la finestra bassa: subito e a ogni riallineamento (dopo la vista compatta
         // nbmFitMainArrangement puo' uscire prima, finche' la colonna sinistra non e' mostrata)
         // 13/12 (foto 1024x768): appena entrati vale l'altezza di prima, non quella gonfiata mentre si spostano i comandi
@@ -10914,6 +10921,15 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
         g->addWidget (b, r, c);
       };
     mirror (m_nbmHuntBtn, m_nbmHuntBtn ? m_nbmHuntBtn->text () : QString {}, "nbmG19CmdHunt", 2, 0, false);
+    // IC8TEM-Claude (19/12, voce 529, IC8TEM: «però le chiamate selettive ft8/ft4 dobbiamo portarle in tutte le gui»): il
+    // CQ selettivo nella cella libera accanto a Caccia, sotto «CQ: nessuno». Foto a 1024x768: una riga in piu' sotto
+    // Tx1-Tx6 schiacciava i pulsanti della colonna; accodato a «Genera messaggi» la riga usciva di lato (revisione).
+    // Con la Multi Answer accesa il riquadro si nasconde, come «CQ: nessuno»: le risposte le guida la MA
+    if (take (m_nbmCqDirCombo.data ()))
+      {
+        m_nbmCqDirCombo->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
+        g->addWidget (m_nbmCqDirCombo, 2, 1);
+      }
     g->setColumnStretch (0, 1);
     g->setColumnStretch (1, 1);
   }
@@ -13232,7 +13248,9 @@ void MainWindow::nbmSetCardCompact (int level)
   // anche per gli altri livelli: rimette tutto com'era (e l'ordine dei pulsanti, se una vista li aveva prestati)
   bool const narrow = level >= 4;
   nbm::card::splitRow (mk.cmdRow2, mk.cmdRow2b, ui->genStdMsgsPushButton,
-                       {mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")), ui->logQSOButton, ui->EraseButton,
+                       {mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")),
+                        m_nbmCqDirCombo.data (),   // voce 529: il CQ selettivo segue «Macro»
+                        ui->logQSOButton, ui->EraseButton,
                         ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg}, narrow);
   nbm::card::regridForm (mk.modeForm, narrow, 5);   // (scheda stretta della vista normale: l'ultima parola e' di placeVolRows)
   // voce 321: Tx CQ / Rientro CQ / SWL su una riga propria (in MSK144 la riga 1 era la piu' larga della scheda)

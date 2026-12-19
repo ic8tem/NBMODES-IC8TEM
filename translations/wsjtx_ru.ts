@@ -21185,6 +21185,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Направленный CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Направленный CQ в FT8 и FT4 (CQ DX, CQ NA, CQ POTA...): идёт в Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Карточка Multi Answer</translation>
     </message>

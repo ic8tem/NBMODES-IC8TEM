@@ -20970,6 +20970,14 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Suunatud CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Suunatud CQ FT8 ja FT4 jaoks (CQ DX, CQ NA, CQ POTA...): läheb Tx6-sse</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answeri kaart</translation>
     </message>

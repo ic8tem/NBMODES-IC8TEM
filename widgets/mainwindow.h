@@ -1406,6 +1406,8 @@ private:
   // IC8TEM-Claude (11/12, voce 350, IC8TEM: «un bottone per il rientro sulla frequenza di CQ»): dove si chiamava CQ
   nbm::cqret::Memo m_nbmCqMemo;
   QPointer<QToolButton> m_nbmCqReturnBtn;
+  QPointer<QComboBox> m_nbmCqDirCombo;   // voce 529: CQ selettivo (objectName nbmCqDirCombo)
+  QString m_nbmCqDirChosen;              // voce 529: il CQ messo dalla tendina (si toglie dove la tendina non c'e')
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
@@ -2556,6 +2558,11 @@ private:
   int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
   void nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi MS di MSHV
+  // IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo (CQ DX, CQ NA...) in FT8/FT4 fuori dal Fox, tutte le viste
+  QComboBox * nbmCqDirCreate (QWidget * parent);   // la tendina, accanto a «Macro» (mainwindow_v529.cpp)
+  void nbmCqDirRefresh ();      // visibile solo in FT8/FT4 senza Fox, gare, Hound
+  void nbmCqDirSync ();         // la tendina mostra il CQ del Tx6 (m_CQtype)
+  void nbmCqDirChosen ();       // scelta dell'operatore: m_CQtype e Tx6
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)

@@ -124,6 +124,7 @@
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
+#include "widgets/NbmCqDirected.hpp"      // IC8TEM-Claude (19/12, voce 529): CQ selettivo, blocco SuperFox solo nel Fox
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmWideWatch.hpp"        // IC8TEM-Claude (16/12, voce 62 / T3): Segnalazioni DX dopo il QSO
 #include "widgets/NbmLogUpload.hpp"
@@ -6049,6 +6050,7 @@ void MainWindow::statusChanged()
   if (m_specOp==SpecOp::FOX) {
     if (m_config.superFox()) ui->comboBoxCQ->setCurrentIndex(0);    // No directional calls supported yet for SuperFox mode
   }
+  nbmCqDirRefresh ();   // IC8TEM-Claude (19/12, voce 529): Fox, gare, Hound nascondono il CQ selettivo
   if (nbmJt65Vhf () && (m_mode=="JT4" or m_mode=="Q65" or m_mode=="JT65")) {   // voce 148
     ui->actionInclude_averaging->setVisible(true);
     ui->actionAuto_Clear_Avg->setVisible(true);
@@ -13215,10 +13217,10 @@ void MainWindow::genCQMsg ()
     } else {
       if (stdCall (my_callsign)
           || is_type_two) {
-        msgtype (QString {"%1 %2 %3"}.arg(m_CQtype).arg(my_callsign)
-                 .arg(grid.left(4)),ui->tx6);
+        // IC8TEM-Claude (19/12, voce 529): stesso testo di prima, da nbm::cqdir::message (provata in test_nbm_cq_directed)
+        msgtype (nbm::cqdir::message (m_CQtype, my_callsign, grid, true), ui->tx6);
       } else {
-        msgtype (QString {"%1 %2"}.arg(m_CQtype).arg(my_callsign),ui->tx6);
+        msgtype (nbm::cqdir::message (m_CQtype, my_callsign, grid, false), ui->tx6);
       }
     }
     if ((m_mode=="JT4" or m_mode=="Q65") and  ui->cbShMsgs->isChecked()) {
@@ -13754,13 +13756,16 @@ void MainWindow::on_tx5_currentTextChanged (QString const& text) //tx5 edited
 void MainWindow::on_tx6_editingFinished()                       //tx6 edited
 {
   QString t=ui->tx6->text().toUpper();
-  if(t.indexOf(" ")>0) {
+  // IC8TEM-Claude (19/12, voce 529, revisione): solo un Tx6 che comincia con «CQ » cambia il tipo di CQ; prima un testo
+  // libero come «TNX 73 GL» dava «CQ 73», ora visibile nella tendina del CQ selettivo
+  if(t.startsWith("CQ ") && t.indexOf(" ")>0) {
     QString t1=t.split(" ").at(1);
     QRegExp AZ4("^[A-Z]{1,4}$");
     QRegExp NN3("^[0-9]{1,3}$");
     m_CQtype="CQ";
     if(t1.size()<=4 and t1.contains(AZ4)) m_CQtype="CQ " + t1;
     if(t1.size()<=3 and t1.contains(NN3)) m_CQtype="CQ " + t1;
+    nbmCqDirSync ();   // IC8TEM-Claude (19/12, voce 529): la tendina del CQ selettivo mostra il CQ scritto a mano
   }
   msgtype(t, ui->tx6);
   if (m_ntx==6) clear_generated_message_error ();
@@ -14435,6 +14440,7 @@ void MainWindow::applyModeUiState(ModeUiState state)
   if (visible(ModeUiControl::FoxQueueTab)) ui->tabWidget->setCurrentIndex(fox_queue_tab_index);
 
   ui->pbBestSP->setVisible(m_mode=="FT4");
+  nbmCqDirRefresh ();   // IC8TEM-Claude (19/12, voce 529): CQ selettivo solo in FT8/FT4
   bool b=false;
   if(m_mode=="FT4" or m_mode=="FT8" || "Q65" == m_mode) {
   b=SpecOp::EU_VHF==m_specOp or
@@ -18505,7 +18511,11 @@ void MainWindow::on_comboBoxHoundSort_activated(int index)
 
 void MainWindow::on_comboBoxCQ_activated()
 {
-  if(m_config.superFox()) {
+  // IC8TEM-Claude (19/12, voce 529, IZ8EDJ: «nella GUI JTDX le chiamate selettive CQ NA (esempio) in ft8 non si
+  // abilitano ed esce popup afferente ad errore per uso del superfox. l'utente segnala che non è in modalità superfox»):
+  // guardava solo la casella SuperFox delle Impostazioni, accesa di serie (Configuration.cpp, «SuperFox», true), anche
+  // fuori dal Fox, e la vista JTDX prestava questa tendina anche fuori dal Fox. Ora il blocco vale solo nel Fox
+  if (nbm::cqdir::superFoxBlocks (m_specOp == SpecOp::FOX, m_config.superFox ())) {
     ui->comboBoxCQ->setCurrentIndex(0);    // No directional calls supported yet for SuperFox mode
     QTimer::singleShot (0, this, [=] {           // don't block guiUpdate
       MessageBox::information_message(this, tr ("Directional calls not yet supported in SuperFox mode"));

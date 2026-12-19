@@ -21602,6 +21602,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>定向 CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>FT8 和 FT4 的定向 CQ（CQ DX、CQ NA、CQ POTA...）：寫入 Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer 卡片</translation>
     </message>

@@ -20972,6 +20972,14 @@ Indicativo, SNR em dB, distância ou país, minutos atrás. ⧉ abre a lista com
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>CQ dirigido</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ dirigido em FT8 e FT4 (CQ DX, CQ NA, CQ POTA...): vai para o Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Cartão Multi Answer</translation>
     </message>

@@ -20973,6 +20973,14 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Usmjereni CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Usmjereni CQ u FT8 i FT4 (CQ DX, CQ NA, CQ POTA...): ide u Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Kartica Multi Answer</translation>
     </message>

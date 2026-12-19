@@ -21347,6 +21347,14 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>CQ dirigit</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ dirigit en FT8 i FT4 (CQ DX, CQ NA, CQ POTA...): va al Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Targeta Multi Answer</translation>
     </message>

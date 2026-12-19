@@ -22006,6 +22006,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>指定CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>FT8・FT4の指定CQ（CQ DX、CQ NA、CQ POTA…）：Tx6に入ります</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer カード</translation>
     </message>
