@@ -1275,20 +1275,12 @@ the command card.
 ### JTDX view
 
 **What it is for:** for people coming from JTDX who want the commands in the same places. Band activity on the left at
-full height, the commands above and below the RX Frequency window, a narrow column on the right with power, Tune,
-Monitor and Halt. The status bar at the bottom is there, as in JTDX.
+full height, on the right the commands above and below the RX Frequency window: the paired buttons (Enable TX, Halt TX,
+Log QSO, Tune, Monitor, Stop...) are narrow as in JTDX, as wide as their label, and the room left goes to the Tx1–Tx6
+messages. Power (Vol TX) is vertical next to the S meter. The status bar at the bottom is there, as in JTDX.
 
-**Two arrangements** (since 1.11.0), in **☰ › View › Main window arrangement**:
-
-- **JTDX view** (default): with **three columns** when the window allows it, that is Band activity, RX Frequency and
-  the column of commands side by side. Made for 15" screens: it fits at 1366×768 and at 1280×720 (also 1920×1080 with
-  text at 150%). The three columns are not used when the mode turns RX Frequency off (Echo, WSPR, QO-100) or when the
-  Multi Answer or «Queues and lists» is open under the commands: then the previous arrangement stays.
-- **JTDX view, two columns**: Band activity and RX Frequency side by side at full width and the commands in a strip
-  below. If the window is too small (at least 8 lines of decodes are needed above the strip) the normal JTDX view is
-  used.
-
-There is no fixed threshold in pixels: NBMODES works out whether the columns fit from the width of the decode lines.
+Since 1.12.0 there is one JTDX view, always in this form: the three-column form and the «JTDX view, two columns» entry
+are gone (they had RX Frequency as tall as the window, unlike JTDX).
 
 Things to know:
 

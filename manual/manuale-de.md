@@ -257,7 +257,7 @@ Wenn du mehrere Funkgeräte oder Stationen benutzt, ist jede WSJT-X-Konfiguratio
 
 Im selben Menü wählst du im Abschnitt «Ansicht» die Ansicht: **Normale Ansicht**, **Kompaktansicht**, **MSHV-Ansicht** oder **JTDX-Ansicht**. Seit 1.11.0 sind die Befehle in jeder Ansicht dieselben; ein eingeschalteter Befehl, den die Ansicht nicht zeigt, wird als **⚠ Active, not shown here: …** (Aktiv, hier nicht angezeigt: …) aufgeführt.
 
-Die **JTDX-Ansicht** benutzt **drei Spalten** (Bandaktivität, Rx-Frequenz und Befehle nebeneinander), wenn das Fenster es erlaubt, zum Beispiel auf 15"-Bildschirmen mit 1366×768 oder 1280×720. **JTDX view, two columns** (JTDX-Ansicht, zwei Spalten) stellt die Dekodierungen nebeneinander in voller Breite und die Befehle in einen Streifen darunter.
+Die **JTDX-Ansicht** ist wie in JTDX: Bandaktivität links in voller Höhe, die Befehle über und unter der Rx-Frequenz, mit schmalen Schaltflächen. Seit 1.12.0 gibt es die Formen mit drei und mit zwei Spalten nicht mehr.
 
 Passt die gewählte Anordnung nicht ins Fenster, nimmt NBMODES die nächstliegende, die passt, und schreibt das ins Protokoll (Zeile «Disposizione finestra»).
 

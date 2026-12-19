@@ -257,7 +257,7 @@ Les **sous-profils par indicatif** sont autre chose : ils ne changent que l'indi
 
 Dans le même menu, partie des vues, vous choisissez la vue : **Vue normale**, **Vue compacte**, **Vue MSHV** ou **Vue JTDX**. Depuis la 1.11.0 les commandes sont les mêmes dans toutes les vues ; une commande activée mais absente de la vue est signalée par «⚠ Active, not shown here: …» (actif, non affiché ici).
 
-La **Vue JTDX** utilise **trois colonnes** (Activité de la bande, Fréquence Rx et commandes côte à côte) quand la fenêtre le permet, par exemple sur les écrans de 15" en 1366×768 ou 1280×720. **JTDX view, two columns** (vue JTDX, deux colonnes) met les décodages côte à côte sur toute la largeur et les commandes dans une bande en dessous.
+La **Vue JTDX** est comme dans JTDX : Activité de la bande à gauche sur toute la hauteur, les commandes au-dessus et au-dessous de Fréquence Rx, avec des boutons étroits. Depuis la 1.12.0, les formes à trois et à deux colonnes n'existent plus.
 
 Si la disposition choisie n'entre pas dans la fenêtre, NBMODES utilise la plus proche qui entre et l'écrit dans le journal (ligne «Disposizione finestra»).
 

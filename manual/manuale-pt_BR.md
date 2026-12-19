@@ -257,7 +257,7 @@ Os **subperfis por indicativo** são outra coisa: mudam só o indicativo e o loc
 
 No mesmo menu, na parte das visões, você escolhe a visão: **Visão normal**, **Visualização compacta**, **Visão MSHV** ou **Visão JTDX**. Desde a 1.11.0 os comandos são os mesmos em todas as visões; um comando que está ligado mas que a visão não mostra aparece na lista «⚠ Active, not shown here: …» (ativo, não exibido aqui).
 
-A **Visão JTDX** usa **três colunas** (Atividade da banda, Frequência de RX e comandos lado a lado) quando a janela permite, por exemplo nas telas de 15" em 1366×768 ou 1280×720. **JTDX view, two columns** (visão JTDX, duas colunas) coloca as decodificações lado a lado em toda a largura e os comandos em uma faixa embaixo.
+A **Visão JTDX** é como no JTDX: Atividade da banda à esquerda em toda a altura, os comandos acima e abaixo da Frequência de RX, com botões estreitos. Desde a 1.12.0 não existem mais as formas de três e de duas colunas.
 
 Se a disposição escolhida não couber na janela, o NBMODES usa a mais próxima que cabe e o escreve no registro (linha «Disposizione finestra»).
 

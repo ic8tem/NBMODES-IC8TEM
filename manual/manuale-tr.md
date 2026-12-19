@@ -257,7 +257,7 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 
 Aynı menünün «Görünüm» bölümünde görünümü seçersiniz: **Normal görünüm**, **Kompakt görünüm**, **MSHV görünümü** veya **JTDX görünümü**. 1.11.0'dan itibaren komutlar her görünümde aynıdır; açık olup görünümde gösterilmeyen bir komut «⚠ Active, not shown here: …» («açık, burada gösterilmiyor») olarak listelenir.
 
-**JTDX görünümü**, pencere izin verdiğinde **üç sütun** kullanır (Bant Aktivitesi, RX Frekansı ve komutlar yan yana), örneğin 1366×768 veya 1280×720 çözünürlüklü 15" ekranlarda. **JTDX view, two columns** (JTDX görünümü, iki sütun) çözümleri tam genişlikte yan yana, komutları ise altta bir şeride koyar.
+**JTDX görünümü** JTDX'teki gibidir: Bant Aktivitesi solda tam yükseklikte, komutlar RX Frekansı'nın üstünde ve altında, dar düğmelerle. 1.12.0'dan beri üç ve iki sütunlu biçimler yoktur.
 
 Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni kullanır ve bunu loga yazar («Disposizione finestra» satırı).
 

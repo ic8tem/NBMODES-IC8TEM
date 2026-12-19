@@ -257,7 +257,7 @@ A **Nézet › A főablak elrendezése** három lehetőséget kínál:
 
 Ugyanebben a menüben, a «Nézet» részben választod ki a nézetet: **Normál nézet**, **Kompakt nézet**, **MSHV nézet** vagy **JTDX nézet**. Az 1.11.0 óta a parancsok minden nézetben ugyanazok; egy bekapcsolt, de a nézetben nem látható parancsot a «**⚠ Active, not shown here: …**» (aktív, de itt nem látható) felirat jelez.
 
-A **JTDX nézet** **három oszlopot** használ (Sávaktivitás, RX frekvencia és parancsok egymás mellett), ha az ablak engedi, például 15 hüvelykes képernyőkön 1366×768-on vagy 1280×720-on. A **JTDX view, two columns** (JTDX nézet, két oszlop) a dekódolásokat teljes szélességben egymás mellé teszi, a parancsokat pedig alattuk egy sávba.
+A **JTDX nézet** olyan, mint a JTDX-ben: a Sávaktivitás balra, teljes magasságban, a parancsok az RX frekvencia felett és alatt, keskeny gombokkal. Az 1.12.0 óta nincs többé három- és kétoszlopos forma.
 
 Ha a választott elrendezés nem fér el az ablakban, az NBMODES a legközelebbi elférőt használja, és ezt a naplóba írja («Disposizione finestra» sor).
 
