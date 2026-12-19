@@ -22132,6 +22132,30 @@ Indicativo, SNR en dB, distancia o país, minutos atrás. ⧉ abre la lista comp
             <numerusform>%n estaciones en los últimos 30 minutos · actualizado a las %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Tarjeta Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Muestra u oculta la tarjeta Multi Answer en todas las vistas. Ocultarla no apaga Multi Answer: si está activo, arriba aparece la píldora verde «MA activo»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Desmarque para ocultar la tarjeta Multi Answer: Multi Answer sigue activo o apagado. Para volver a verla: Ver › Tarjeta Multi Answer, o la píldora verde «MA activo» arriba</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA activo</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer está activo y su tarjeta oculta. Haga clic para volver a ver la tarjeta</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38823,6 +38847,10 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Todas las estaciones que te han recibido en los últimos 30 minutos, con dB y distancia, según PSK Reporter. Necesita Internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Muestra u oculta la tarjeta Multi Answer. Multi Answer sigue activo o apagado.</translation>
     </message>
 </context>
 <context>

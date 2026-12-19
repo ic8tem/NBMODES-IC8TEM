@@ -21997,6 +21997,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
             <numerusform>過去 30 分間に %n 局 · %1 UTC 更新</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer カード</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>すべての表示で Multi Answer カードを表示または非表示にします。非表示にしても Multi Answer はオフになりません。オンのときは上部に緑の「MA オン」が表示されます</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>チェックを外すと Multi Answer カードを隠します（Multi Answer のオン/オフはそのまま）。再表示: 表示 › Multi Answer カード、または上部の緑の「MA オン」</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA オン</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer はオンで、カードは非表示です。クリックでカードを再表示します</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38632,6 +38656,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>PSK Reporter によると、過去 30 分間に自局を受信したすべての局を dB と距離つきで表示します。インターネットが必要です。</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Multi Answer カードを表示または非表示にします。Multi Answer のオン/オフはそのままです。</translation>
     </message>
 </context>
 <context>

@@ -21155,6 +21155,30 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
             <numerusform>%n állomás az elmúlt 30 percben · frissítve %1 UTC-kor</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer kártya</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Megjeleníti vagy elrejti a Multi Answer kártyát minden nézetben. Az elrejtés nem kapcsolja ki a Multi Answert: ha be van kapcsolva, felül megjelenik a zöld «MA be» jelzés</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mutat</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Vedd ki a pipát a Multi Answer kártya elrejtéséhez: a Multi Answer be- vagy kikapcsolva marad. Újra megjelenítés: Nézet › Multi Answer kártya, vagy a zöld «MA be» jelzés felül</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA be</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>A Multi Answer be van kapcsolva, a kártyája rejtve. Kattints a kártya újbóli megjelenítéséhez</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37633,6 +37657,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Minden állomás, amely az elmúlt 30 percben vette Önt, dB-lel és távolsággal, a PSK Reporter szerint. Internetet igényel.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Megjeleníti vagy elrejti a Multi Answer kártyát. A Multi Answer be- vagy kikapcsolva marad.</translation>
     </message>
 </context>
 <context>

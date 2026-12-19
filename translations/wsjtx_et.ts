@@ -20961,6 +20961,30 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
             <numerusform>%n jaama viimase 30 minuti jooksul · uuendatud kell %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answeri kaart</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Näitab või peidab Multi Answeri kaarti kõigis vaadetes. Peitmine ei lülita Multi Answerit välja: kui see on sees, ilmub üles roheline märk «MA sees»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Näita</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Eemalda linnuke, et Multi Answeri kaart peita: Multi Answer jääb sisse või välja. Kaardi uuesti näitamiseks: Vaade › Multi Answeri kaart või roheline märk «MA sees» üleval</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA sees</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer on sees ja selle kaart peidetud. Klõpsa, et kaarti uuesti näidata</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37501,6 +37525,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis, dB ja kaugusega, PSK Reporteri järgi. Vajab internetti.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Näitab või peidab Multi Answeri kaarti. Multi Answer jääb sisse või välja.</translation>
     </message>
 </context>
 <context>

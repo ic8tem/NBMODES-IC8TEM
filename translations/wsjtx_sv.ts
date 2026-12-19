@@ -20947,6 +20947,30 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
             <numerusform>%n stationer de senaste 30 minuterna · uppdaterad kl. %1 UTC</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer-kort</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Visar eller döljer Multi Answer-kortet i alla vyer. Att dölja det stänger inte av Multi Answer: när det är på syns det gröna pillret «MA på» överst</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Visa</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Avmarkera för att dölja Multi Answer-kortet: Multi Answer förblir på eller av. Visa kortet igen: Visa › Multi Answer-kort, eller det gröna pillret «MA på» överst</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA på</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer är på och kortet är dolt. Klicka för att visa kortet igen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37451,6 +37475,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Varje station som tog emot dig de senaste 30 minuterna, med dB och avstånd, enligt PSK Reporter. Kräver internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Visar eller döljer Multi Answer-kortet. Multi Answer förblir på eller av.</translation>
     </message>
 </context>
 <context>

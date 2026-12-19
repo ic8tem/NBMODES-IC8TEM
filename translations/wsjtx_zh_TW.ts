@@ -21593,6 +21593,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
             <numerusform>過去 30 分鐘內 %n 個電台 · %1 UTC 更新</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer 卡片</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>在所有檢視中顯示或隱藏 Multi Answer 卡片。隱藏不會關閉 Multi Answer：開啟時頂部會出現綠色的「MA 開啟」標記</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>顯示</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>取消勾選可隱藏 Multi Answer 卡片：Multi Answer 保持原本的開啟或關閉狀態。再次顯示：檢視 › Multi Answer 卡片，或頂部綠色的「MA 開啟」標記</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA 開啟</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer 已開啟，卡片已隱藏。點擊可再次顯示卡片</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38216,6 +38240,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>根據 PSK Reporter，過去 30 分鐘內接收到您的每個電台，附 dB 和距離。需要連網。</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>顯示或隱藏 Multi Answer 卡片。Multi Answer 保持原本的開啟或關閉狀態。</translation>
     </message>
 </context>
 <context>

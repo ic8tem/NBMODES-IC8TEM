@@ -114,6 +114,7 @@ namespace nbm
         {"nbmActViewJtdx2", QT_TRANSLATE_NOOP ("NbmMenuTips", "Layout like JTDX, with the two decode lists side by side."), nullptr, false, false},
         {"nbmActLayoutSide", QT_TRANSLATE_NOOP ("NbmMenuTips", "Moves band and mode buttons to the right side."), nullptr, false, false},
         {"nbmActAsideWindow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Moves the Status and receive options cards to a separate window."), nullptr, false, false},
+        {"nbmActMaCard", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Multi Answer card. Multi Answer stays on or off as it is."), nullptr, false, false},
         {"nbmActCompact", QT_TRANSLATE_NOOP ("NbmMenuTips", "Small window with the essentials."), nullptr, false, false},
         {"nbmActInstanceColor", QT_TRANSLATE_NOOP ("NbmMenuTips", "A colour to tell this copy of the program from the others."), nullptr, false, false},
         {"actionBand_Buttons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the buttons to change HF band with one click."), nullptr, false, false},

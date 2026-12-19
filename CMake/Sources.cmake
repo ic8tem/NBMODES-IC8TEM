@@ -362,6 +362,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v497.cpp   # IC8TEM-Claude (18/12, voce 497): memoria della x86, modo della radio, ALL.TXT mensile, QSO doppi
   widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
   widgets/mainwindow_v499.cpp   # IC8TEM-Claude (18/12, voce 499): comportamenti anomali, quarto giro
+  widgets/mainwindow_v524.cpp   # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascondibile, pillola «MA accesa»
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu

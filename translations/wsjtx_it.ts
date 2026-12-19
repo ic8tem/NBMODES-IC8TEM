@@ -22527,6 +22527,30 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
         <translation>Il sottolineato giallo «mi ha ricevuto» è spento: l&apos;elenco si legge da PSK Reporter solo mentre questa finestra è aperta, ogni 5 minuti.</translation>
     </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Scheda Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Mostra o nasconde la scheda Multi Answer in tutte le viste. Nasconderla non spegne la Multi Answer: se è accesa, in alto compare la pillola verde «MA accesa»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostra</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Togli la spunta per nascondere la scheda Multi Answer: la Multi Answer resta accesa o spenta com&apos;è. Per rivedere la scheda: Vista › Scheda Multi Answer, oppure la pillola verde «MA accesa» in alto</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA accesa</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer accesa e scheda nascosta. Clic per rivedere la scheda</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39570,6 +39594,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Ogni stazione che ti ha ricevuto negli ultimi 30 minuti, con dB e distanza, secondo PSK Reporter. Serve Internet.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Mostra o nasconde la scheda Multi Answer. La Multi Answer resta accesa o spenta com&apos;è.</translation>
     </message>
 </context>
 <context>
