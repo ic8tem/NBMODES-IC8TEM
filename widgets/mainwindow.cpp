@@ -1020,6 +1020,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // hook up the detector signals, slots and disposal
   connect (this, &MainWindow::FFTSize, m_detector, &Detector::setBlockSize);
   auto const live_data_sink = [this] (ReceiveAudio audio) {
+    // IC8TEM-Claude (19/12, voce 525, IC8TEM: «deve transitare sia audio sia comandi cat»): l'audio ricevuto (scheda
+    // audio o TCI della radio, 12000 Hz) va anche ai programmi collegati al server TCI che hanno chiesto audio_start
+    if (audio && m_nbmTciServer && m_nbmTciServer->running ())
+      m_nbmTciServer->feedRxBlock (audio->epoch, audio->start, audio->samples.data (), int (audio->samples.size ()));
     m_receiveQueue.enqueue (std::move (audio));
     // decode() may dispatch GUI events. Queue nested deliveries until the
     // current DSP invocation has finished using its consumer-owned samples.
