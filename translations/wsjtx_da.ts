@@ -19751,6 +19751,10 @@ Fri split: der sendes ingen TX-frekvens til radioen, indstil den manuelt (radioe
         <translation>Modtageindstillinger</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Lydstyrke og TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · følsom motor sat på pause</translation>
     </message>

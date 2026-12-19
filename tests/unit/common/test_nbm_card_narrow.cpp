@@ -494,6 +494,18 @@ private Q_SLOTS:
 
   // voce 322: un minimo fisso piu' piccolo di quello delle scritte (DX_controls_widget, 154 px nel .ui) fa schiacciare i
   // pulsanti quando la colonna si stringe; senza il minimo fisso conta quello vero e nulla si taglia
+  // IC8TEM-Claude (19/12, voce 523): volumi nella colonna Stato solo se ci stanno, con 12 px di margine per entrare
+  void volumesInAsideWithMargin ()
+  {
+    QVERIFY (nbm::card::volumesInAside (true, false, 265, 245));    // IW2DNI 1346x975: ~265 px liberi, scheda ~245
+    QVERIFY (!nbm::card::volumesInAside (true, false, 271, 260));   // ci starebbe, ma senza margine non entra
+    QVERIFY (nbm::card::volumesInAside (true, true, 270, 260));     // gia' dentro: resta
+    QVERIFY (nbm::card::volumesInAside (true, true, 260, 260));
+    QVERIFY (!nbm::card::volumesInAside (true, true, 259, 260));    // non ci sta piu': tornano nella scheda dei comandi
+    QVERIFY (!nbm::card::volumesInAside (false, true, 900, 260));   // colonna piegata, staccata, altre viste
+    QVERIFY (!nbm::card::volumesInAside (true, false, 900, 0));     // misura non ancora fatta
+  }
+
   void fixedMinimumSqueezesButtons ()
   {
     QWidget w;

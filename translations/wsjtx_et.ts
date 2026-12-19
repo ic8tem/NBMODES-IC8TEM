@@ -18588,6 +18588,10 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
         <translation>Vastuvõtu valikud</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Helitugevus ja TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · tundlik mootor peatatud</translation>
     </message>

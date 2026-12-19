@@ -206,6 +206,18 @@ namespace nbm
       return autoArrangement && normalView && (lowScreen || windowHeight < 820);
     }
 
+    // IC8TEM-Claude (19/12, voce 523, IC8TEM: «ci sono ancora vuoti, assegna sessione per risolverli», schermata di IW2DNI a
+    // 1346x975: sotto «Opzioni ascolto» circa 260 px vuoti, Frequenza RX a 3 righe). Nella vista normale con la colonna Stato
+    // aperta, i volumi (con W&P, Caccia W&P+, Locatori e Watchdog TX) passano nella scheda «Volumi e TX» della colonna se li'
+    // c'e' posto: la scheda dei comandi si accorcia e l'altezza va a Frequenza RX. freeH = altezza libera della colonna
+    // senza la scheda dei volumi, blockH = altezza della scheda con i volumi dentro. Per entrare servono 12 px in piu'
+    // (niente avanti e indietro quando la finestra cambia di poco), per restare basta che ci stia.
+    inline bool volumesInAside (bool eligible, bool now, int freeH, int blockH)
+    {
+      if (!eligible || blockH <= 0) return false;
+      return freeH >= blockH + (now ? 0 : 12);
+    }
+
     // Testi e pulsanti visibili dentro root che sono piu' stretti del loro minimo (scritta tagliata, Qt li ha
     // schiacciati) o che escono dalla parte visibile di un riquadro che scorre (pulsante fuori vista). Per il
     // registro (LAYOUTDBG) e per la prova: alla larghezza minima della finestra deve restare vuoto.

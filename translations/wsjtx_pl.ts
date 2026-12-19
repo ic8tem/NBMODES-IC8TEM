@@ -19118,6 +19118,10 @@ Wolny split: do radia nie jest wysyłana żadna częstotliwość TX, ustaw ją r
         <translation>Opcje odbioru</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Głośność i TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · czuły silnik wstrzymany</translation>
     </message>

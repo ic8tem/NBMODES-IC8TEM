@@ -18783,6 +18783,10 @@ Szabad split: a rádió nem kap TX frekvenciát, hangolja kézzel (rádióskála
         <translation>Vételi beállítások</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Hangerő és TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · érzékeny motor szüneteltetve</translation>
     </message>

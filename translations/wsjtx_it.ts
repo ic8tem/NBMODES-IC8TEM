@@ -17165,6 +17165,10 @@ Controlla l&apos;antenna</translation>
         <translation>Opzioni ascolto</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volumi e TX</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3091"/>
         <source>Depth (only one)</source>
         <translation>Profondità (una sola)</translation>

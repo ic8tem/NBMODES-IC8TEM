@@ -19531,6 +19531,10 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
         <translation>接收选项</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>音量与 TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · 灵敏引擎已暂停</translation>
     </message>

@@ -19759,6 +19759,10 @@ Split libre: no se envía ninguna frecuencia de TX al equipo, sintonízalo a man
         <translation>Opciones de recepción</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volúmenes y TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · motor sensible en pausa</translation>
     </message>

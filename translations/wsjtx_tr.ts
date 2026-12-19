@@ -18583,6 +18583,10 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
         <translation>Alış seçenekleri</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Ses düzeyi ve TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · hassas motor duraklatıldı</translation>
     </message>
