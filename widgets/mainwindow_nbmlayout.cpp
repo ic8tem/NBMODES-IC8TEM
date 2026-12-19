@@ -6474,6 +6474,7 @@ void MainWindow::nbmApplyTooltips ()
                       : id == QLatin1String ("compact") ? m_nbmMock->viewCompactAct.data ()
                       : id == QLatin1String ("jtdx") ? m_nbmMock->viewJtdxAct.data ()
                       : id == QLatin1String ("jtdx2") ? m_nbmMock->viewJtdx2Act.data ()   // voce 466
+                      : id == QLatin1String ("1024") ? findChild<QAction *> (QStringLiteral ("nbmActView1024"))   // voce 528
                       : id == QLatin1String ("normal") ? m_nbmMock->viewNormalAct.data ()
                       // O9: anche il modo, per vedere lo spettro o il display MS nella disposizione MSHV
                       : id == QLatin1String ("ft8") ? ui->actionFT8
@@ -8296,6 +8297,7 @@ void MainWindow::nbmBuildCompact ()
           nbmSyncViewActions ();
         });
       nbmSyncViewActions ();
+      nbm1024Setup ();   // IC8TEM-Claude (19/12, voce 528): Vista 1024, sotto «Vista compatta» (mainwindow_v528.cpp)
     }
 
   if (m_settings->value ("NBM/Layout/Compact", false).toBool ())
@@ -8326,11 +8328,12 @@ void MainWindow::nbmSyncViewActions ()
   auto& mk = *m_nbmMock;
   auto set = [] (QAction * a, bool on) {if (a && a->isChecked () != on) {QSignalBlocker b {a}; a->setChecked (on);}};
   set (mk.viewNormalAct, !mk.compactView && !mk.mshvView && !mk.jtdxView);
-  set (mk.viewCompactAct, mk.compactView);
+  set (mk.viewCompactAct, mk.compactView && !nbm1024On ());   // voce 528: nella 1024 e' spuntata solo «Vista 1024»
   set (mk.viewMshvAct, mk.mshvView && !mk.compactView);
   bool const jtdxTwo = m_settings->value ("NBM/Jtdx/Style").toString () == QLatin1String ("two");   // voce 466
   set (mk.viewJtdxAct, mk.jtdxView && !mk.compactView && !mk.mshvView && !jtdxTwo);
   set (mk.viewJtdx2Act, mk.jtdxView && !mk.compactView && !mk.mshvView && jtdxTwo);
+  nbm1024SyncAction ();   // voce 528: nella vista 1024 e' spuntata lei, non la compatta
 }
 
 // IC8TEM-Claude (8/12, voce 67, bozzetto docs/bozzetti/MSHV-approvato.*, IC8TEM: «si va bene, inizia a compilare»).
@@ -9715,6 +9718,9 @@ void MainWindow::nbmProfPlaceCombos ()
 
 void MainWindow::nbmApplyCompact (bool on)
 {
+  // voce 528: la vista 1024 rimette a posto i widget prima della compatta. Si dimentica (View1024=false) solo uscendo davvero
+  // dalla compatta: passando da MSHV/JTDX alla 1024 la MSHV chiama nbmApplyCompact (false) a compatta gia' spenta (revisione)
+  if (!on) nbm1024BeforeCompactOff (m_nbmMock && m_nbmMock->compactView);
   QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410
   QTimer::singleShot (0, this, &MainWindow::nbmProfRefresh);   // IC8TEM-Claude (12/12): tendina dei profili nelle viste piccole
   if (!m_nbmMock || !m_nbmMock->compactBar) return;
@@ -9818,6 +9824,7 @@ void MainWindow::nbmApplyCompact (bool on)
   if (mk.mshvView) nbmMshvTighten (ui->centralWidget, true);
   if (mk.mshvView)
     QTimer::singleShot (400, this, [this] {if (m_nbmMock && m_nbmMock->mshvView) nbmMshvTighten (ui->centralWidget, true);});
+  if (on) nbm1024AfterCompact ();   // voce 528: vista 1024 sopra la compatta (anche all'avvio)
 }
 
 // IC8TEM-Claude (8/12, osservazione O9 di IC8TEM: «tutti i bordi vari devono essere azzerati come spessori, di modo da
@@ -10088,6 +10095,7 @@ void MainWindow::nbmMshvMsSide (bool on)
 //    uscendo, con layout, posizione, stretch e misure. In WSPR non si applica (la colonna delle schede resta).
 void MainWindow::nbmApplyCompactSide (bool on)
 {
+  if (!on) nbm1024BeforeCompactOff (false);   // voce 528 (es. WSPR: la colonna G19 se ne va)
   if (!m_nbmMock || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard || !m_nbmMock->rightCol) return;
   auto& mk = *m_nbmMock;
 
@@ -10772,7 +10780,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
           bool const ftx = m_mode == "FT8" || m_mode == "FT4";
           // voce 524: con la scheda Multi Answer nascosta il riquadro torna anche a Multi Answer accesa
-          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown);
+          // voce 528 (revisione): nella vista 1024 il riquadro resta nascosto (se no lampeggiava ogni 500 ms con nbm1024Enforce)
+          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown)
+              && !nbm1024On ();
           if (m.g19Cmd->isHidden () == want)
             {
               m.g19Cmd->setVisible (want);
@@ -11002,6 +11012,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
 // km ed etichette delle novita'; spenta, una riga di spiegazione. La testata di Frequenza RX dice «slot Multi Answer».
 void MainWindow::nbmRefreshCompactMa ()
 {
+  // IC8TEM-Claude (19/12, voce 528): a fine aggiornamento (qualunque uscita) la vista 1024 rinasconde quello che la compatta
+  // rimette (Multi Answer, riquadro Comandi, fascia in basso, W&P): solo confronti, niente lavoro se e' gia' a posto
+  struct Nbm1024Guard {MainWindow * w; ~Nbm1024Guard () {w->nbm1024Enforce ();}} const nbm1024Guard {this};
   // IC8TEM-Claude (19/12, voce 523): anche «Chi mi riceve» della colonna Stato (vista normale) vede i dati nuovi messi
   // senza segnale (ricezioni finte delle prove); esce subito se nulla e' cambiato o se la scheda non si vede
   if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (false);
@@ -11488,6 +11501,9 @@ QString MainWindow::nbmTxSecsText () const
 
 void MainWindow::nbmRefreshCompactBar ()
 {
+  // IC8TEM-Claude (19/12, voce 528): a fine aggiornamento (qualunque uscita) la vista 1024 rinasconde quello che la compatta
+  // rimette (Multi Answer, riquadro Comandi, fascia in basso, W&P): solo confronti, niente lavoro se e' gia' a posto
+  struct Nbm1024Guard {MainWindow * w; ~Nbm1024Guard () {w->nbm1024Enforce ();}} const nbm1024Guard {this};
   if (!m_nbmMock || (!m_nbmMock->compactView && !m_nbmMock->mshvView) || !m_nbmMock->compactBar) return;
   auto& mk = *m_nbmMock;
   auto set = [] (QLabel * lab, QString const& t) {if (lab && lab->text () != t) lab->setText (t);};
@@ -13438,7 +13454,10 @@ void MainWindow::nbmDxpedFitStack ()
   if (!m_nbmMock || !m_nbmMock->compactView || !m_nbmMock->compactTxH) return;
   auto * page = ui->tabWidget->widget (1);   // la pagina «Coda Fox»
   int h = m_nbmMock->compactTxH;
-  if (page && nbm::dxped::isFox (nbmDxpedCurrent ())) h = std::max (h, page->sizeHint ().height () + 8);
+  bool const fox = page && nbm::dxped::isFox (nbmDxpedCurrent ());
+  // voce 528 (revisione): nella vista 1024 l'altezza di Tx1-Tx6 la decide la vista (sei righe in colonna); prima qui tornava a tre
+  if (nbm1024On () && !fox) {nbm1024Arrange (true); return;}
+  if (fox) h = std::max (h, page->sizeHint ().height () + 8);
   auto * stack = ui->controls_stack_widget;
   if (stack->minimumHeight () == h) return;
   stack->setMaximumHeight (h + 6);
@@ -15123,6 +15142,7 @@ void MainWindow::nbmRefreshWspr ()
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)
       if (mk.compactView || mk.mshvView) nbmApplyCompact (mk.compactView);   // voce 67: anche nella disposizione MSHV
       ui->DecodeButton->setVisible (!wspr);
+      nbm1024Enforce ();   // voce 528 (revisione): nella 1024 «Decodifica» sta nel menu «Altro…», non sopra i pulsanti
       if (mk.rxGainValue) mk.rxGainValue->setVisible (true);   // O4 (9/12): il valore sta sotto l'etichetta, visibile in tutti i modi
       ui->label->setText (wspr ? tr ("Pwr TX") : tr ("Vol TX"));
       // IC8TEM-Claude (4/12, layout banda a tutta altezza): il secondo pannello del divisore ora e' la

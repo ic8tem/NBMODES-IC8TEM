@@ -374,6 +374,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_rxperiod.cpp
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
+  widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp

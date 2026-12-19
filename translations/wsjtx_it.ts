@@ -39780,4 +39780,31 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Manuale aggiornato in italiano, inglese e altre 19 lingue.</translation>
     </message>
 </context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vista 1024 (essenziale FT8)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>Per gli schermi 1024x768: Attività di banda a tutta altezza con almeno 39 righe, a destra Frequenza RX, Nominativo DX e Locatore, Tx1-Tx6 e i pulsanti essenziali. Spettro, Multi Answer e gli altri comandi stanno nel menu ☰ o nelle loro finestre</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Accorda, Decodifica, Cancella, Blocca Freq TX e Genera messaggi standard</translation>
+    </message>
+    <message>
+        <source>Seconds of the T/R period: red = transmitting, green = my transmit period, grey = receive</source>
+        <translation>Secondi del periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ascolto</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Altro…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+</context>
 </TS>
