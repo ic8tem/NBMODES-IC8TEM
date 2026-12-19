@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Voce 528 — vista 1024x768 essenziale FT8 (bozzetti A, B, C)</title>
+<!--
+  IC8TEM-Claude (19/12, voce 528, IC8TEM: «voglio un bozzetto grafico preciso per 1024x768 con almeno 30 righe di
+  decodifica e l'essenziale per ft8», per il tester IK5AEQ).
+  Bozzetto a misura vera: 1 px qui = 1 px sullo schermo a 1024x768, scala di Windows 100%.
+  - Barra del titolo di Windows 22 px, area del programma 1024x706, barra delle applicazioni 40 px (area utile 1024x728).
+  - Decodifiche in Courier New 10 punti (13,33 px), passo di riga 15,86 px: misurato sulle foto della vista compatta
+    di oggi (foto-v528-oggi/compatta-1024x768.png, 38 righe da y=111 a y=699).
+  - Pulsanti e caselle come il tema «schermi piccoli» (NbmTheme.cpp, kSmallTemplate): carattere 8 punti, alti 17-20 px.
+  Uso: V528-1024-proposta.html?v=A (oppure B, C); &misure=1 aggiunge a destra la colonna con le misure.
+-->
+<style>
+  :root { --row: 15.86px; --back: #f0f0f0; --frame: #2c384f; --pill: #fbfbfd; --pillb: #b9c2d3; --head: #e6e8f0;
+          --line: #d5dcea; --cq: #c06060; --cqtx: #000; --oth: #a7aa9c; --me: #ff6666; --sel: #ffff00; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #555; }
+  body { font-family: "Segoe UI", Tahoma, sans-serif; font-size: 12px; color: #111; }
+  #wrap { display: flex; align-items: flex-start; }
+  #screen { position: relative; width: 1024px; height: 768px; overflow: hidden; background: #3a6ea5; }
+  .abs { position: absolute; }
+  /* barra del titolo di Windows (finestra massimizzata) */
+  #title { left: 0; top: 0; width: 1024px; height: 22px; background: linear-gradient(#dbe6f4, #c4d5ea); border-bottom: 1px solid #8ea6c6;
+           font-size: 12px; line-height: 21px; padding-left: 26px; color: #000; }
+  #title .ico { position: absolute; left: 5px; top: 3px; width: 16px; height: 16px; background: #1f6fd0; border-radius: 3px; }
+  #title .btns { position: absolute; right: 0; top: 0; height: 20px; display: flex; }
+  #title .btns span { width: 27px; height: 20px; text-align: center; font-size: 11px; line-height: 19px; color: #222; }
+  #title .btns span.x { width: 45px; background: #c75050; color: #fff; }
+  /* barra delle applicazioni */
+  #task { left: 0; top: 728px; width: 1024px; height: 40px; background: linear-gradient(#2a3d55, #1b2a3d); border-top: 1px solid #5b7393; }
+  #task .start { position: absolute; left: 6px; top: 4px; width: 52px; height: 32px; border-radius: 16px; background: radial-gradient(#7fb6ff, #1f5fb3); }
+  #task .app { position: absolute; left: 66px; top: 3px; width: 56px; height: 34px; border: 1px solid #8fb0d8; background: rgba(255,255,255,.18); border-radius: 3px; }
+  #task .clk { position: absolute; right: 10px; top: 4px; color: #fff; font-size: 12px; text-align: center; line-height: 16px; }
+  /* area del programma */
+  #client { left: 0; top: 22px; width: 1024px; height: 706px; background: var(--back); }
+  .btn { position: absolute; height: 20px; border: 1px solid var(--pillb); border-radius: 4px; background: var(--pill);
+         font-size: 10.67px; line-height: 18px; text-align: center; white-space: nowrap; overflow: hidden; }
+  .btn.big { height: 20px; font-weight: 600; }
+  .btn.on-y { background: var(--sel); border-color: #b5b500; }
+  .btn.on-g { background: #00ff00; border-color: #20a020; }
+  .btn.red { background: #ffd2d2; border-color: #d08080; }
+  .combo::after { content: " ▾"; font-size: 9px; }
+  .edit { position: absolute; height: 18px; border: 1px solid #9aa8c0; background: #fff; border-radius: 3px; font-size: 10.67px;
+          line-height: 16px; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+  .edit.cur { border: 2px solid #1f6fd0; line-height: 14px; background: #eef5ff; }
+  .lab { position: absolute; font-size: 10.67px; line-height: 18px; white-space: nowrap; }
+  .lab.b { font-weight: 700; }
+  .freq { position: absolute; height: 26px; border: 1px solid #555; background: #fff; border-radius: 4px; font-family: "Courier New", monospace;
+          font-weight: 700; font-size: 21.33px; line-height: 24px; text-align: center; }
+  .clock { position: absolute; height: 26px; border: 1px solid #555; background: #2e300c; color: #7fe0ff; border-radius: 4px;
+           font-family: "Courier New", monospace; font-weight: 700; font-size: 20px; line-height: 24px; text-align: center; }
+  .slot { position: absolute; height: 26px; border: 1px solid #7a9a7a; background: #d8e8d0; border-radius: 4px; font-weight: 700;
+          font-size: 13.33px; line-height: 24px; text-align: center; }
+  .meter { position: absolute; height: 10px; border: 1px solid #8a98b0; background: #e8ecf2; }
+  .meter i { display: block; height: 8px; background: linear-gradient(90deg, #22b14c 0 70%, #e8c000 70% 88%, #e03030 88%); }
+  .slider { position: absolute; height: 18px; }
+  .slider::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 3px; background: #c8d0dc; border-radius: 2px; }
+  .slider b { position: absolute; top: 2px; width: 9px; height: 14px; background: #1f6fd0; border-radius: 2px; }
+  /* barra dei secondi (voce 527) */
+  .secbar { position: absolute; height: 6px; background: #dde3ee; border-top: 1px solid #c8d0dc; }
+  .secbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #f08a00; }
+  .secbar u { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.25); }
+  /* pannelli delle decodifiche */
+  .panel { position: absolute; border: 1px solid var(--line); background: var(--head); border-radius: 4px; overflow: hidden; }
+  .panel .ph { position: absolute; left: 0; right: 0; top: 0; height: 20px; font-weight: 700; font-size: 12px; line-height: 20px; padding-left: 7px; }
+  .panel .ph .btn { top: 1px; height: 18px; line-height: 16px; font-weight: 400; color: #888; }
+  .panel .txt { position: absolute; left: 0; right: 0; top: 20px; bottom: 0; background: #fff; border-top: 1px solid var(--line); overflow: hidden; }
+  .panel .sb { position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: #eceff4; border-left: 1px solid #dde2ea; }
+  .panel .sb i { position: absolute; left: 3px; right: 3px; bottom: 4px; height: 60px; background: #b8c2d2; border-radius: 3px; }
+  .doc { position: absolute; left: 4px; top: 4px; right: 18px; font-family: "Courier New", monospace; font-size: 13.333px; line-height: var(--row);
+         white-space: pre; }
+  .doc div { height: var(--row); overflow: hidden; }
+  .doc .cq { background: var(--cq); }
+  .doc .oth { background: var(--oth); }
+  .doc .me { background: var(--me); font-weight: 700; }
+  .doc .tx { background: var(--sel); }
+  .doc .sep { color: #555; }
+  .doc span.w { display: inline-block; }
+  /* misure */
+  #side { width: 360px; height: 768px; background: #fffbea; border-left: 3px solid #e0c060; padding: 12px 14px; font-size: 13px; line-height: 18px; }
+  #side h1 { font-size: 16px; margin: 0 0 6px; }
+  #side table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+  #side td { border-bottom: 1px solid #eadfb8; padding: 2px 4px; vertical-align: top; }
+  #side td.n { text-align: right; white-space: nowrap; font-weight: 700; }
+  #side .big { font-size: 20px; font-weight: 800; color: #b03000; }
+  .zone { position: absolute; border: 2px dashed rgba(200,40,0,.75); pointer-events: none; }
+  .zone span { position: absolute; right: 2px; top: 1px; background: rgba(200,40,0,.85); color: #fff; font-size: 10px; padding: 0 3px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="screen">
+    <div id="title" class="abs"><span class="ico"></span><span id="ttext">NBMODES-IC8TEM 1.12.0 — vista 1024</span>
+      <div class="btns"><span>—</span><span>❐</span><span class="x">✕</span></div></div>
+    <div id="client" class="abs"></div>
+    <div id="task" class="abs"><span class="start"></span><span class="app"></span><div class="clk">18:42<br>19/12/2026</div></div>
+  </div>
+  <div id="side"></div>
+</div>
+<script>
+// ---------------------------------------------------------------------------------------------------------------
+// Righe di decodifica: le stesse della prova del programma (NBM_BAND_DEMO, mainwindow_nbmlayout.cpp), ora 12:06:xx,
+// con annotazioni come nel programma (paese a destra).
+// ---------------------------------------------------------------------------------------------------------------
+const ROW = 15.86;
+const ME = 'IC8TEM';
+const msgs = [
+  ['CQ W1AW FN31', 'cq', 'U.S.A.'], ['CQ DX UA0ABC PO02', 'cq', 'Asiatic Russia'], ['CQ NA VE3/DL1ABCD/P', 'oth', 'Canada'],
+  ['<PJ4/K1ABC> W9XYZ R-12', '', 'U.S.A.'], ['CQ ZS6ABC KG33', 'cq', 'South Africa'], ['LU1ABC PY2XYZ/P GG66', '', 'Brazil'],
+  ['CQ 3D2AG RH91', 'cq', 'Fiji'], ['<VP2V/W9ABC> OH2BH RR73', 'oth', 'Finland'], ['CQ POTA KH6/KL7ABC/P', 'oth', 'Hawaii   ▲ POTA'],
+  ['JA1AAA VK3UM QF22', '', 'Australia'], [ME + ' HB9JOE -15', 'me', 'Switzerland'] ];
+function bandLines (n, withTx) {
+  // FT8: io trasmetto a :00/:30, le decodifiche arrivano nei periodi :15/:45 (nessuna riga di separazione, come nel programma)
+  const per = ['120345', '120415', '120445', '120515', '120545'];
+  const nxt = ['120400', '120430', '120500', '120530', '120600'];
+  const call = ['IC8TEM HB9JOE -15', 'IC8TEM HB9JOE RR73', 'IC8TEM SP9HWY JO90', 'IC8TEM DL1ABC JO62', 'IC8TEM HB9JOE -15'];
+  const tx = ['HB9JOE IC8TEM JN70', 'HB9JOE IC8TEM R-12', 'HB9JOE IC8TEM 73', 'CQ IC8TEM JN70', 'HB9JOE IC8TEM R-12'];
+  const out = [];
+  for (let p = per.length - 1; p >= 0 && out.length < n + 12; --p) {
+    const t = per[p], blk = [];
+    msgs.forEach((m, i) => {
+      const db = String(-(8 + i)).padStart(3, ' ');
+      const df = m[1] === 'me' ? (call[p].includes('HB9JOE') ? '1500' : String(1497 + 7 * p)) : String(300 + 230 * i).padStart(4, ' ');
+      const head = t + ' ' + db + '  0.1 ' + df + ' ~  ';
+      const txt = m[1] === 'me' ? call[p] : m[0];
+      const land = m[1] !== 'me' ? m[2] : txt.includes('HB9JOE') ? 'Switzerland' : txt.includes('SP9HWY') ? 'Poland' : 'Fed. Rep. of Germany';
+      blk.push({cls: m[1], text: (head + txt).padEnd(50, ' ') + ' ' + land});
+    });
+    if (withTx) blk.push({cls: 'tx', text: nxt[p] + '  Tx      1500 ~  ' + tx[p]});
+    out.unshift(...blk);
+  }
+  return out.slice(out.length - n);
+}
+function rxLines (n) {
+  const qso = [
+    {text: '120345 -14  0.1 1500 ~  CQ HB9JOE JN47', cls: 'cq'},
+    {text: '120400  Tx      1500 ~  HB9JOE IC8TEM JN70', cls: 'tx'},
+    {text: '120415 -15  0.1 1500 ~  IC8TEM HB9JOE -15', cls: 'me'},
+    {text: '120430  Tx      1500 ~  HB9JOE IC8TEM R-12', cls: 'tx'},
+    {text: '120445 -13  0.1 1502 ~  IC8TEM HB9JOE RR73', cls: 'me'},
+    {text: '120500  Tx      1500 ~  HB9JOE IC8TEM 73', cls: 'tx'},
+    {text: '120515 -18  0.1 1497 ~  IC8TEM SP9HWY JO90', cls: 'me'},
+    {text: '120530  Tx      1500 ~  CQ IC8TEM JN70', cls: 'tx'},
+    {text: '120545 -15  0.1 1500 ~  IC8TEM HB9JOE -15', cls: 'me'}];
+  const older = [
+    {text: '115815 -18  0.0 1497 ~  CQ EA3XYZ JN11', cls: 'cq'}, {text: '115830  Tx      1500 ~  EA3XYZ IC8TEM JN70', cls: 'tx'},
+    {text: '115845 -16  0.0 1497 ~  IC8TEM EA3XYZ -16', cls: 'me'}, {text: '115900  Tx      1500 ~  EA3XYZ IC8TEM R-10', cls: 'tx'},
+    {text: '115915 -16  0.0 1497 ~  IC8TEM EA3XYZ RR73', cls: 'me'}, {text: '115930  Tx      1500 ~  EA3XYZ IC8TEM 73', cls: 'tx'},
+    {text: '120015 -20  0.1 1511 ~  SP9HWY OK1ABC JO60', cls: ''}, {text: '120045 -12  0.1 1489 ~  CQ F5ABC JN18', cls: 'cq'},
+    {text: '120115 -17  0.1 1492 ~  F5ABC DL1ABC JO62', cls: ''}, {text: '120145 -19  0.1 1508 ~  CQ OE3ABC JN88', cls: 'cq'}];
+  const out = [];
+  // periodi piu' vecchi: lo stesso gruppo, ogni volta 10 minuti prima (ordine dell'ora sempre crescente)
+  const back = (hms, k) => { let x = +hms.slice(0, 2) * 3600 + +hms.slice(2, 4) * 60 + +hms.slice(4) - 600 * k;
+    return [x / 3600 | 0, (x % 3600) / 60 | 0, x % 60].map(v => String(v).padStart(2, '0')).join(''); };
+  for (let k = 0; out.length + qso.length < n; ++k) out.unshift(...older.map(o => ({cls: o.cls, text: back(o.text.slice(0, 6), k) + o.text.slice(6)})));
+  return out.concat(qso).slice(-n);
+}
+function panel (x, y, w, h, title, lines, opts = {}) {
+  const p = document.createElement('div');
+  p.className = 'panel'; p.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const right = opts.right || '';
+  p.innerHTML = `<div class="ph">${title}${right}<span class="btn" style="right:4px;width:62px">Cancella</span></div>
+    <div class="txt"><div class="sb"><i></i></div><div class="doc"></div></div>`;
+  const doc = p.querySelector('.doc');
+  const rows = Math.floor((h - 20 - 2 - 8) / ROW); // testata 20 px, cornice 1+1 px, margine del documento 4+4 px
+  const L = lines(rows);
+  L.forEach(l => { const d = document.createElement('div'); d.textContent = l.text; d.className = l.sep ? 'sep' : (l.cls || ''); doc.appendChild(d); });
+  const cw = (w - 2 - 8 - 14) / 8.0;               // Courier New 10 pt: 8 px a carattere
+  p.dataset.rows = rows; p.dataset.cols = Math.floor(cw);
+  // righe colorate solo fino al testo, come nel programma
+  doc.querySelectorAll('div').forEach(d => { if (d.className && d.className !== 'sep') { const s = document.createElement('span'); s.className = 'w ' + d.className; s.textContent = d.textContent; d.textContent = ''; d.className = ''; d.appendChild(s); } });
+  return p;
+}
+function add (html) { document.getElementById('client').insertAdjacentHTML('beforeend', html); }
+function addEl (el) { document.getElementById('client').appendChild(el); return el; }
+const zones = [];
+function zone (x, y, w, h, label) { zones.push({x, y, w, h, label}); }
+
+// ---------------------------------------------------------------------------------------------------------------
+// Barra in alto, uguale in A, B e C (y 0-30 dell'area del programma) e barra dei secondi (y 30-36)
+// ---------------------------------------------------------------------------------------------------------------
+function topBar () {
+  add(`<span class="btn combo" style="left:4px;top:5px;width:34px">☰</span>
+    <span class="btn combo" style="left:42px;top:5px;width:54px">20 m</span>
+    <span class="btn combo" style="left:100px;top:5px;width:52px">FT8</span>
+    <div class="freq" style="left:158px;top:2px;width:142px">14,074 000</div>
+    <div class="clock" style="left:304px;top:2px;width:104px">12:06:07</div>
+    <div class="slot" style="left:412px;top:2px;width:72px">TX 00/30</div>
+    <span class="lab" style="left:492px;top:6px">Audio</span>
+    <div class="meter" style="left:524px;top:10px;width:70px"><i style="width:62%"></i></div>
+    <span class="lab" style="left:598px;top:6px">42 dB</span>
+    <span class="lab" style="left:638px;top:6px">Vol TX</span>
+    <div class="slider" style="left:676px;top:6px;width:96px"><b style="left:76px"></b></div>
+    <span class="lab" style="left:776px;top:6px">−2,0 dB</span>
+    <span class="lab" style="left:842px;top:6px;color:#2a7a2a">● radio ok · CAT</span>
+    <span class="lab" style="left:942px;top:6px;color:#555">CPU 9%</span>
+    <div class="secbar" style="left:4px;top:30px;width:1016px"><i style="width:${Math.round(1016 * 7 / 15)}px"></i>
+      ${Array.from({length: 14}, (_, i) => `<u style="left:${Math.round(1016 * (i + 1) / 15)}px"></u>`).join('')}</div>`);
+  zone(0, 0, 1024, 30, 'barra 30');
+  zone(0, 30, 1024, 6, 'secondi 6');
+}
+function txRows (x, y, w, pitch) {
+  const m = ['HB9JOE IC8TEM JN70', 'HB9JOE IC8TEM -12', 'HB9JOE IC8TEM R-12', 'HB9JOE IC8TEM RR73', 'HB9JOE IC8TEM 73', 'CQ IC8TEM JN70'];
+  let h = '';
+  m.forEach((s, i) => {
+    const top = y + i * pitch;
+    h += `<span class="btn" style="left:${x}px;top:${top}px;width:32px">Tx${i + 1}</span>
+      <span class="edit${i === 2 ? ' cur' : ''}" style="left:${x + 36}px;top:${top + 1}px;width:${w - 36 - 22}px">${s}</span>
+      <span class="lab" style="left:${x + w - 17}px;top:${top}px;font-size:13px">${i === 2 ? '◉' : '○'}</span>`;
+  });
+  add(h);
+}
+function dxRow (x, y) {
+  add(`<span class="lab" style="left:${x}px;top:${y}px;background:var(--sel);padding:0 4px;border-radius:3px">Nominativo DX</span>
+    <span class="edit" style="left:${x + 84}px;top:${y}px;width:96px;font-weight:700">HB9JOE</span>
+    <span class="lab" style="left:${x + 186}px;top:${y}px">Locatore</span>
+    <span class="edit" style="left:${x + 232}px;top:${y}px;width:64px">JN47EG</span>
+    <span class="lab" style="left:${x + 302}px;top:${y}px;color:#444">335° · 870 km</span>`);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Varianti
+// ---------------------------------------------------------------------------------------------------------------
+const V = {
+  A: {
+    name: 'A — due colonne (consigliata)',
+    draw () {
+      topBar();
+      const band = addEl(panel(4, 38, 618, 664, 'Attività di banda', n => bandLines(n, false)));
+      zone(4, 38, 618, 664, 'Attività di banda 664');
+      const rx = addEl(panel(628, 38, 392, 456, 'Frequenza RX · 1500 Hz', rxLines));
+      zone(628, 38, 392, 456, 'Frequenza RX 456');
+      dxRow(628, 502);
+      zone(628, 498, 392, 26, 'DX 26');
+      txRows(628, 528, 392, 21);
+      zone(628, 526, 392, 128, 'Tx1-Tx6 128');
+      add(`<span class="btn big on-y" style="left:628px;top:657px;width:126px">Abilita TX</span>
+        <span class="btn big" style="left:761px;top:657px;width:126px">Ferma TX</span>
+        <span class="btn big on-g" style="left:894px;top:657px;width:126px">Monitor</span>
+        <span class="btn" style="left:628px;top:681px;width:126px">☑ Auto Seq</span>
+        <span class="btn" style="left:761px;top:681px;width:126px">Log QSO</span>
+        <span class="btn combo" style="left:894px;top:681px;width:126px">Altro… (Accorda, Tx…)</span>`);
+      zone(628, 655, 392, 48, 'pulsanti 48');
+      return {band, rx};
+    }
+  },
+  B: {
+    name: 'B — due colonne, messaggio attuale e prossimo',
+    draw () {
+      topBar();
+      const band = addEl(panel(4, 38, 618, 664, 'Attività di banda', n => bandLines(n, false)));
+      zone(4, 38, 618, 664, 'Attività di banda 664');
+      const rx = addEl(panel(628, 38, 392, 540, 'Frequenza RX · 1500 Hz', rxLines));
+      zone(628, 38, 392, 540, 'Frequenza RX 540');
+      dxRow(628, 586);
+      zone(628, 582, 392, 26, 'DX 26');
+      add(`<span class="lab b" style="left:628px;top:612px;width:28px">Ora</span>
+        <span class="edit cur" style="left:660px;top:612px;width:266px">HB9JOE IC8TEM R-12</span>
+        <span class="lab" style="left:930px;top:612px;color:#666">Tx3</span>
+        <span class="lab b" style="left:628px;top:633px;width:28px">Poi</span>
+        <span class="edit" style="left:660px;top:633px;width:266px">HB9JOE IC8TEM RR73</span>
+        <span class="lab" style="left:930px;top:633px;color:#666">Tx4</span>
+        <span class="btn combo" style="left:956px;top:621px;width:64px">Tx1-6</span>`);
+      zone(628, 610, 392, 43, 'Ora e Poi 43');
+      add(`<span class="btn big on-y" style="left:628px;top:657px;width:126px">Abilita TX</span>
+        <span class="btn big" style="left:761px;top:657px;width:126px">Ferma TX</span>
+        <span class="btn big on-g" style="left:894px;top:657px;width:126px">Monitor</span>
+        <span class="btn" style="left:628px;top:681px;width:126px">☑ Auto Seq</span>
+        <span class="btn" style="left:761px;top:681px;width:126px">Log QSO</span>
+        <span class="btn combo" style="left:894px;top:681px;width:126px">Altro… (Accorda, Tx…)</span>`);
+      zone(628, 655, 392, 48, 'pulsanti 48');
+      return {band, rx};
+    }
+  },
+  C: {
+    name: 'C — due pannelli alti e comandi in una striscia',
+    draw () {
+      topBar();
+      const band = addEl(panel(4, 38, 600, 608, 'Attività di banda', n => bandLines(n, false)));
+      zone(4, 38, 600, 608, 'Attività di banda 608');
+      const rx = addEl(panel(610, 38, 410, 608, 'Frequenza RX · 1500 Hz', rxLines));
+      zone(610, 38, 410, 608, 'Frequenza RX 608');
+      dxRow(4, 654);
+      add(`<span class="btn big on-y" style="left:4px;top:679px;width:82px">Abilita TX</span>
+        <span class="btn big" style="left:90px;top:679px;width:70px">Ferma TX</span>
+        <span class="btn big on-g" style="left:164px;top:679px;width:66px">Monitor</span>
+        <span class="btn" style="left:234px;top:679px;width:76px">☑ Auto Seq</span>
+        <span class="btn" style="left:314px;top:679px;width:58px">Log QSO</span>
+        <span class="btn combo" style="left:376px;top:679px;width:46px">Altro</span>`);
+      const m = ['HB9JOE IC8TEM JN70', 'HB9JOE IC8TEM -12', 'HB9JOE IC8TEM R-12', 'HB9JOE IC8TEM RR73', 'HB9JOE IC8TEM 73', 'CQ IC8TEM JN70'];
+      let h = '';
+      m.forEach((s, i) => {
+        const col = i % 3, row = i >> 1 >> 0;
+        const x = 430 + (i % 3) * 197, y = i < 3 ? 653 : 679;
+        h += `<span class="btn" style="left:${x}px;top:${y}px;width:30px">Tx${i + 1}</span>
+          <span class="edit${i === 2 ? ' cur' : ''}" style="left:${x + 33}px;top:${y + 1}px;width:146px">${s}</span>
+          <span class="lab" style="left:${x + 181}px;top:${y}px;font-size:13px">${i === 2 ? '◉' : '○'}</span>`;
+      });
+      add(h);
+      zone(0, 650, 1024, 52, 'comandi 52');
+      return {band, rx};
+    }
+  }
+};
+
+const q = new URLSearchParams(location.search);
+const key = (q.get('v') || 'A').toUpperCase();
+const v = V[key] || V.A;
+const res = v.draw();
+const misure = q.get('misure') === '1';
+const bandRows = +res.band.dataset.rows, bandCols = +res.band.dataset.cols;
+const rxRows = res.rx ? +res.rx.dataset.rows : 0, rxCols = res.rx ? +res.rx.dataset.cols : 0;
+document.title = 'Voce 528, bozzetto ' + key + ': ' + bandRows + ' righe in Attività di banda' + (rxRows ? ' + ' + rxRows + ' in Frequenza RX' : '');
+if (misure) {
+  zones.forEach(z => add(`<div class="zone" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px">${z.h >= 12 ? `<span>${z.label}</span>` : ''}</div>`));
+  const rowsZ = zones.map(z => `<tr><td>${z.label.replace(/ \d+$/, '')}</td><td class="n">${z.h} px</td></tr>`).join('');
+  document.getElementById('side').innerHTML = `<h1>Bozzetto ${v.name}</h1>
+    <div>Schermo 1024x768 a scala 1:1 · titolo di Windows 22 px · area del programma 1024x706 · barra delle applicazioni 40 px</div>
+    <p><span class="big">${bandRows + rxRows}</span> righe di decodifica in vista<br>
+    Attività di banda: <b>${bandRows}</b> righe, ${bandCols} caratteri<br>
+    ${rxRows ? `Frequenza RX: <b>${rxRows}</b> righe, ${rxCols} caratteri` : 'Frequenza RX: in una finestra a parte'}</p>
+    <table><tr><td><b>Zona</b> (y dell'area del programma)</td><td class="n">altezza</td></tr>${rowsZ}</table>
+    <div>Courier New 10 punti, passo di riga 15,86 px (misurato sulla vista compatta di oggi). Pulsanti e caselle 8 punti, alti 18-20 px.</div>
+    <p><b>In menu o finestre a parte:</b> spettro, schede Stato, Multi Answer, Opzioni ascolto (Profondo, NB2, ZAP, AGCc), Filtri, Bypass, cluster, Tx/Rx Hz, Rapporto, Genera messaggi, Accorda, Decodifica, Cancella, W&amp;P, DXCC.</p>`;
+} else {
+  document.getElementById('side').style.display = 'none';
+}
+</script>
+</body>
+</html>
