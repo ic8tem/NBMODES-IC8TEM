@@ -1393,6 +1393,14 @@ klausīšanās (MSHV) rindas ar AP tipu 9 vai vairāk</td>
 <td>vismazāk droša: vienmēr pārbaudi pirms atbildes.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>kā aN (piemēram «a3 d»): ar dreifa labošanu atgūta rinda, atrasta ar
+šo a priori palīdzību</td>
+<td>FT8, dreifa atgūšana (no 144 MHz), ar ieslēgtu AP</td>
+<td>kā apzīmējums aN; a priori filtrs to aiztur kā citas AP rindas.
+<code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>Q65 režīmā zīme sākas ar <strong>q</strong>:</p>
@@ -1455,8 +1463,9 @@ izvēlēto ziņojumu ir vāja. a7 tās nekad nav.</li>
 <li><strong>(L)</strong>: rinda nāk no vēlās fāzes; tā var sekot zīmei
 («a7 (L)»). Viena pati tā nav a priori palīdzība.</li>
 <li><strong>d</strong>: rinda, kas atgūta ar dreifa labošanu (skat.
-«Dreifs (no 144 MHz)»). Tā var būt atrasta arī ar a priori palīdzību,
-bet «d» to nepasaka, un a priori filtrs to neaiztur.</li>
+«Dreifs (no 144 MHz)»). Ja tā atrasta ar a priori palīdzību, apzīmējums
+ir pirms «d» («a3 d», skat. tabulu), un a priori filtrs to aiztur kā
+citas AP rindas.</li>
 </ul>
 <p>Citos režīmos: <strong>FT4</strong> ir tikai a1, a2, a3 un a6 (a3 un
 a6 tikai 50 Hz robežās no tavas RX frekvences, Fox/Hound režīmā bez AP);

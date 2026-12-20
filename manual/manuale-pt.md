@@ -390,6 +390,7 @@ Em FT8 trabalham dois descodificadores: o **multithread** (por omissão, vem do 
 | **a7** | os dois indicativos de uma linha descodificada 30 s antes (mesmo período, par ou ímpar), na mesma frequência e com o mesmo DT. O descodificador experimenta todas as continuações possíveis (relatório, R e relatório, RRR, RR73, 73, locator) e fica com a mais clara; se a linha anterior era um CQ, experimenta só o mesmo CQ. Vale para todas as estações, não só para o seu QSO | só FT8. Normalmente da fase tardia (descodificador MSHV), como «a7 (L)», mesmo com o AP desligado; no descodificador principal só com o multithread desligado, com o AP ligado e fora de Fox/Hound | média: se a estação parou ou mudou de frequência, pode ser um «fantasma» da linha anterior. Para o filtro a priori uma a7 não confirma outra a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | uma lista de mensagens completas entre si e o DX: «IC8TEM K1ABC» sozinho ou com relatório (de −30 a +30), R e relatório, RRR, RR73, 73 ou locator, e «CQ K1ABC FN42» | só FT8, só na sua frequência RX (±5 Hz), com indicativo **e** locator do DX nas caixas, AP ligado, fora de Fox/Hound, e só se nesse período não saiu nenhuma linha a menos de 3 Hz da sua frequência RX | o descodificador escolhe a mensagem da lista mais parecida com o sinal. Serve para fechar um QSO difícil; com o «?» é pouco segura. `IC8TEM K1ABC R-18 a8` |
 | **a9** | as outras ajudas do multithread: o CQ do DX que está a seguir, com o respetivo locator («CQ K1ABC FN42»), os RR73 e 73 desse DX para qualquer estação («??? K1ABC RR73»), também com um indicativo composto; as mensagens do seu QSO esperadas perto da sua frequência RX; as ajudas em Hound. Também as linhas da descodificação de banda larga (MSHV) com um tipo de AP de 9 ou mais | FT8, descodificador multithread | a menos segura: verifique-a sempre antes de responder. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | como aN (por exemplo «a3 d»): linha recuperada com a deriva e encontrada com essa ajuda a priori | FT8, recuperação da deriva (a partir de 144 MHz), com AP ligado | como a sigla aN; o filtro a priori retém-na como as outras linhas AP. `IC8TEM K1ABC -15 a3 d` |
 
 Em Q65 a sigla começa por **q**:
 
@@ -408,7 +409,7 @@ Outros sinais na mesma coluna:
 
 - **?** depois da mensagem, texto cinzento: descodificação AP de baixa qualidade (ou encontrada pelo motor sensível). Uma a8 recebe-o quando a semelhança com a mensagem escolhida é fraca. Uma a7 nunca o tem.
 - **(L)**: a linha vem da fase tardia; pode seguir uma sigla («a7 (L)»). Sozinha não é uma ajuda a priori.
-- **d**: linha recuperada com a deriva (veja «Deriva (a partir de 144 MHz)»). Pode ter sido encontrada também com uma ajuda a priori, mas o «d» não o diz e o filtro a priori não a retém.
+- **d**: linha recuperada com a deriva (veja «Deriva (a partir de 144 MHz)»). Se foi encontrada com uma ajuda a priori, a sigla vem antes do «d» («a3 d», veja a tabela) e o filtro a priori retém-na como as outras linhas AP.
 
 Nos outros modos: o **FT4** tem só a1, a2, a3 e a6 (a3 e a6 só a menos de 50 Hz da sua frequência RX, sem AP em Fox/Hound); o **FST4** tem a1, a2, a3 e a6; o **JT65** com AP tem «aN», com mais um algarismo quando usa a média. Em Hound e nos concursos o conteúdo de a1…a6 muda um pouco (por exemplo a1 = «CQ TEST ???»), e em Hound o multithread marca a9 grande parte das suas descodificações AP.
 

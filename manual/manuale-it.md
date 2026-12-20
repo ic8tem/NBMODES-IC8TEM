@@ -2326,7 +2326,7 @@ Un drift massimo più ampio recupera drift più veloci e costa un po' più di te
 
 Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori segnali molto deboli. Sono segnate a fine riga con una sigla: **a1…a9** in FT8/FT4, **q1…q3** in Q65. Sono le decodifiche più sensibili, ma anche quelle che sbagliano più spesso.
 
-Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta).
+Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
 ### Che cosa vuol dire ogni sigla
 
@@ -2344,7 +2344,8 @@ In FT8 lavorano due decoder: il **multithread** (di serie, viene da JTDX) e quel
 | **a6** | tutto il messaggio «IC8TEM K1ABC RR73» | come a4 | come a4. `IC8TEM K1ABC RR73 a6` |
 | **a7** | i due nominativi di una riga decodificata 30 s prima (stesso periodo, pari o dispari), alla stessa frequenza e allo stesso DT. Il decoder prova tutti i seguiti possibili (rapporto, R e rapporto, RRR, RR73, 73, locatore) e tiene il più chiaro; se la riga di prima era un CQ prova solo lo stesso CQ. Vale per tutte le stazioni, non solo per il tuo QSO | solo FT8. Di solito dalla fase tardiva (decoder MSHV), come «a7 (L)», anche con AP spento; nel decoder principale solo con il multithread spento, con AP acceso e non in Fox/Hound | media: se la stazione ha smesso o ha cambiato frequenza può essere un «fantasma» della riga di prima. Per il filtro a priori una a7 non conferma un'altra a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | un elenco di messaggi completi fra te e il DX: «IC8TEM K1ABC» da solo o con rapporto (da −30 a +30), R e rapporto, RRR, RR73, 73 o locatore, e «CQ K1ABC FN42» | solo FT8, solo sulla tua frequenza RX (±5 Hz), con nominativo **e** locatore del DX nelle caselle, AP acceso, non in Fox/Hound, e solo se in quel periodo non è uscita nessuna riga entro 3 Hz dalla tua frequenza RX | il decoder sceglie il messaggio dell'elenco più simile al segnale. Serve a chiudere un QSO difficile; con il «?» è poco sicura. `IC8TEM K1ABC R-18 a8` |
-| **a9** | gli altri aiuti del multithread: il CQ del DX che segui con il suo locatore («CQ K1ABC FN42»), i suoi RR73 e 73 verso chiunque («??? K1ABC RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della banda larga (MSHV) con un tipo di AP da 9 in su | FT8, decoder multithread | la meno sicura: controllala sempre prima di rispondere. `W1XYZ K1ABC RR73 a9` |
+| **a9** | gli altri aiuti del multithread: il CQ del DX che segui con il suo locatore («CQ K1ABC FN42»), i suoi RR73 e 73 verso chiunque («??? K1ABC RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della banda larga (MSHV) con un tipo di AP da 9 in su | FT8, decoder multithread | la meno sicura: controllala sempre prima di rispondere. Fino alla 1.11.0 il multithread segnava a9 per sbaglio anche qualche decodifica normale. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | come aN (per esempio «a3 d»): riga recuperata col drift e trovata con quell'aiuto a priori | FT8, recupero del drift (da 144 MHz), con AP acceso | come la sigla aN; il filtro a priori la trattiene come le altre AP. `IC8TEM K1ABC -15 a3 d` |
 
 In Q65 la sigla comincia con **q**:
 
@@ -2363,7 +2364,7 @@ Altri segni nella stessa colonna:
 
 - **?** dopo il messaggio, testo grigio: decodifica AP di qualità bassa (o trovata dal motore sensibile). Una a8 lo prende quando la somiglianza con il messaggio scelto è scarsa. Una a7 non lo ha mai.
 - **(L)**: la riga viene dalla fase tardiva; può seguire una sigla («a7 (L)»). Da sola non è un aiuto a priori.
-- **d**: riga recuperata col drift (vedi «Drift (da 144 MHz)»). Può essere stata trovata anche con un aiuto a priori, ma la «d» non lo dice e il filtro a priori non la trattiene.
+- **d**: riga recuperata col drift (vedi «Drift (da 144 MHz)»). Se è stata trovata con un aiuto a priori la sigla sta prima della «d» («a3 d», vedi la tabella) e il filtro a priori la trattiene come le altre righe AP.
 
 Negli altri modi: **FT4** ha solo a1, a2, a3 e a6 (a3 e a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound); **FST4** ha a1, a2, a3 e a6; **JT65** con AP ha «aN», con una cifra in più se usa la media. In Hound e nei contest il contenuto di a1…a6 cambia un po' (per esempio a1 = «CQ TEST ???»), e il multithread in Hound segna a9 gran parte delle sue AP.
 

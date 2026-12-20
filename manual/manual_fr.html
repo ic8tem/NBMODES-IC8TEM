@@ -1485,6 +1485,14 @@ plus</td>
 <td>le moins sûr : vérifiez-le toujours avant de répondre.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>comme aN (par exemple «a3 d») : ligne récupérée avec la dérive et
+trouvée avec cette aide a priori</td>
+<td>FT8, récupération de la dérive (à partir de 144 MHz), AP activé</td>
+<td>comme le sigle aN ; le filtre a priori la retient comme les autres
+lignes AP. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>En Q65 le code commence par <strong>q</strong> :</p>
@@ -1549,9 +1557,9 @@ jamais.</li>
 <li><strong>(L)</strong> : la ligne vient de la phase tardive ; il peut
 suivre un code («a7 (L)»). Seul, ce n’est pas une aide a priori.</li>
 <li><strong>d</strong> : ligne récupérée avec la dérive (voir «Dérive (à
-partir de 144 MHz)»). Elle a pu être trouvée aussi avec une aide a
-priori, mais le «d» ne le dit pas et le filtre a priori ne la retient
-pas.</li>
+partir de 144 MHz)»). Si elle a été trouvée avec une aide a priori, le
+sigle précède le «d» («a3 d», voir le tableau) et le filtre a priori la
+retient comme les autres lignes AP.</li>
 </ul>
 <p>Dans les autres modes : <strong>FT4</strong> n’a que a1, a2, a3 et a6
 (a3 et a6 seulement à moins de 50 Hz de votre fréquence RX, pas d’AP en

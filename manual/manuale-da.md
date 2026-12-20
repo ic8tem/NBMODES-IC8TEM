@@ -390,6 +390,7 @@ I FT8 arbejder to dekodere: den **flertrådede** (standard, kommer fra JTDX) og 
 | **a7** | de to kaldesignaler fra en linje dekodet 30 s før (samme periode, lige eller ulige), på samme frekvens og med samme DT. Dekoderen prøver alle mulige fortsættelser (rapport, R og rapport, RRR, RR73, 73, locator) og beholder den tydeligste; var linjen før et CQ, prøver den kun det samme CQ. Gælder alle stationer, ikke kun din QSO | kun FT8. Som regel fra den sene fase (MSHV-dekoderen), som «a7 (L)», også med AP slået fra; i hoveddekoderen kun med den flertrådede slået fra, med AP slået til og ikke i Fox/Hound | middel: er stationen holdt op eller har den skiftet frekvens, kan det være et «spøgelse» af linjen før. For a priori-filteret bekræfter en a7 ikke en anden a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | en liste over hele beskeder mellem dig og DX'en: «IC8TEM K1ABC» alene eller med rapport (fra −30 til +30), R og rapport, RRR, RR73, 73 eller locator, og «CQ K1ABC FN42» | kun FT8, kun på din RX-frekvens (±5 Hz), med DX'ens kaldesignal **og** locator i felterne, AP slået til, ikke i Fox/Hound, og kun hvis der i den periode ikke er kommet nogen linje inden for 3 Hz fra din RX-frekvens | dekoderen vælger den besked på listen, der ligner signalet mest. Hjælper med at afslutte en svær QSO; med «?» er den ikke ret sikker. `IC8TEM K1ABC R-18 a8` |
 | **a9** | de andre hjælpemidler i den flertrådede dekoder: CQ fra den DX, du følger, med locator («CQ K1ABC FN42»), DX'ens RR73 og 73 til hvem som helst («??? K1ABC RR73»), også med et sammensat kaldesignal; de forventede beskeder i din QSO tæt på din RX-frekvens; hjælpemidlerne i Hound. Også linjerne fra bredbåndslytning (MSHV) med en AP-type fra 9 og op | FT8, flertrådet dekoder | den mindst sikre: tjek den altid, før du svarer. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | som aN (for eksempel «a3 d»): linje reddet med drift og fundet med den a priori-hjælp | FT8, drift-redning (fra 144 MHz), med AP slået til | som koden aN; a priori-filteret holder den tilbage som de andre AP-linjer. `IC8TEM K1ABC -15 a3 d` |
 
 I Q65 begynder mærket med **q**:
 
@@ -408,7 +409,7 @@ Andre tegn i samme kolonne:
 
 - **?** efter beskeden, grå tekst: AP-dekodning af lav kvalitet (eller fundet af den følsomme motor). En a8 får det, når ligheden med den valgte besked er ringe. En a7 har det aldrig.
 - **(L)**: linjen kommer fra den sene fase; det kan stå efter et mærke («a7 (L)»). Alene er det ikke en a priori-hjælp.
-- **d**: linje reddet med drift (se «Drift (fra 144 MHz)»). Den kan også være fundet med en a priori-hjælp, men «d» siger det ikke, og a priori-filteret holder den ikke tilbage.
+- **d**: linje reddet med drift (se «Drift (fra 144 MHz)»). Er den fundet med en a priori-hjælp, står koden foran «d» («a3 d», se tabellen), og a priori-filteret holder den tilbage som de andre AP-linjer.
 
 I de andre modes: **FT4** har kun a1, a2, a3 og a6 (a3 og a6 kun inden for 50 Hz fra din RX-frekvens, ingen AP i Fox/Hound); **FST4** har a1, a2, a3 og a6; **JT65** med AP har «aN», med et ciffer mere, når den bruger gennemsnit. I Hound og i contests ændres indholdet af a1…a6 lidt (for eksempel a1 = «CQ TEST ???»), og den flertrådede dekoder markerer i Hound de fleste af sine AP-dekodninger med a9.
 

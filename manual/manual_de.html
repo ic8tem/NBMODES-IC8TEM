@@ -1467,6 +1467,14 @@ RX-Frequenz; die Hilfen in Hound. Auch die Zeilen des Breitbandempfangs
 <td>am wenigsten sicher: immer prüfen, bevor du antwortest.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>wie aN (zum Beispiel «a3 d»): mit der Drift zurückgeholte Zeile,
+gefunden mit dieser A-priori-Hilfe</td>
+<td>FT8, Drift-Rückholung (ab 144 MHz), mit AP an</td>
+<td>wie das Kürzel aN; der A-priori-Filter hält sie wie die anderen
+AP-Zeilen zurück. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>In Q65 beginnt das Kennzeichen mit <strong>q</strong>:</p>
@@ -1532,9 +1540,9 @@ Ein a7 hat es nie.</li>
 einem Kennzeichen folgen («a7 (L)»). Allein ist es keine
 A-priori-Hilfe.</li>
 <li><strong>d</strong>: mit der Drift zurückgeholte Zeile (siehe «Drift
-(ab 144 MHz)»). Sie kann auch mit einer A-priori-Hilfe gefunden worden
-sein, aber das «d» sagt das nicht, und der A-priori-Filter hält sie
-nicht zurück.</li>
+(ab 144 MHz)»). Wurde sie mit einer A-priori-Hilfe gefunden, steht das
+Kürzel vor dem «d» («a3 d», siehe Tabelle), und der A-priori-Filter hält
+sie wie die anderen AP-Zeilen zurück.</li>
 </ul>
 <p>In den anderen Modi: <strong>FT4</strong> hat nur a1, a2, a3 und a6
 (a3 und a6 nur innerhalb 50 Hz von deiner RX-Frequenz, kein AP in

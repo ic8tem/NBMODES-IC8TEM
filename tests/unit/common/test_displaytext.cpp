@@ -984,6 +984,25 @@ private slots:
     auto const text = lastBlockOf (display).block ().text ();
     QVERIFY (!text.contains ("a2"));
     QVERIFY (text.contains ("?"));
+    // voce 541: drift trovato con un aiuto a priori («a3 d»): la sigla sparisce, la «d» resta, il messaggio e' pulito
+    QVERIFY (display.displayDecodedText (DecodedText {"060607 -24  0.3  815 ~  K1ABC VK2XYZ -12                      a3 d"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    {
+      auto const t = lastBlockOf (display).block ().text ();
+      QVERIFY (!t.contains ("a3"));
+      QVERIFY (t.contains ("K1ABC VK2XYZ -12"));
+      QVERIFY (t.indexOf (QChar::Nbsp) > 0);
+      QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains (QRegularExpression {QStringLiteral ("[\\s\\x{00A0}]d(\\s|$)")}));
+    }
+    style.hideHint = false;
+    QVERIFY (display.displayDecodedText (DecodedText {"060622 -24  0.3  815 ~  K1ABC VK2XYZ -12                      a3 d"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    {
+      auto const t = lastBlockOf (display).block ().text ();
+      QVERIFY (t.indexOf (QChar::Nbsp) > 0);
+      QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains (QStringLiteral ("a3 d")));   // nelle aggiunte, non nel messaggio
+      QVERIFY (!t.left (t.indexOf (QChar::Nbsp)).contains ("a3"));
+    }
     style = nbm::WorkedStyle {};
   }
 

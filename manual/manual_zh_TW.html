@@ -1157,6 +1157,13 @@ RR73」),複合呼號也可以;您的 QSO 中預計出現在您 RX 頻率附近�
 <td>FT8,多執行緒解碼器</td>
 <td>最不可靠:回應之前務必核對。<code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>同 aN(例如「a3 d」):用漂移找回、並藉助該先驗輔助找到的行</td>
+<td>FT8,漂移找回(144 MHz 起),AP 開啟</td>
+<td>同 aN 標記;先驗過濾器會像其他 AP 行一樣保留它。
+<code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>Q65 中標記以 <strong>q</strong> 開頭:</p>
@@ -1218,7 +1225,8 @@ q3)。末尾的「#」表示該電台(在 Q65 Pile-up
 <li><strong>(L)</strong>:這一行來自延遲階段;可以跟在標記後面(「a7
 (L)」)。單獨出現時不是先驗輔助。</li>
 <li><strong>d</strong>:用漂移找回的行(見「漂移(144 MHz
-起)」)。它也可能是藉助先驗輔助找到的,但「d」不會說明,先驗過濾器也不會保留它。</li>
+起)」)。如果是藉助先驗輔助找到的,標記寫在「d」前面(「a3
+d」,見表格),先驗過濾器會像其他 AP 行一樣保留它。</li>
 </ul>
 <p>在其他模式中:<strong>FT4</strong> 只有 a1、a2、a3 與 a6(a3 與 a6
 僅在您的 RX 頻率 50 Hz 以內,Fox/Hound 中沒有 AP);<strong>FST4</strong>

@@ -1388,6 +1388,14 @@ szerokopasmowego (MSHV) z typem AP 9 lub wyższym</td>
 <td>najmniej pewna: zawsze ją sprawdź, zanim odpowiesz.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>jak aN (na przykład «a3 d»): linia odzyskana dzięki korekcji dryftu
+i znaleziona z tą pomocą a priori</td>
+<td>FT8, odzyskiwanie dryftu (od 144 MHz), z włączonym AP</td>
+<td>jak oznaczenie aN; filtr a priori wstrzymuje ją jak inne linie AP.
+<code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>W Q65 znacznik zaczyna się od <strong>q</strong>:</p>
@@ -1450,8 +1458,9 @@ podobieństwo do wybranej wiadomości jest słabe. a7 nigdy go nie ma.</li>
 <li><strong>(L)</strong>: linia pochodzi z późnej fazy; może stać po
 znaczniku («a7 (L)»). Samo nie jest pomocą a priori.</li>
 <li><strong>d</strong>: linia odzyskana dzięki korekcji dryftu (zob.
-«Dryft (od 144 MHz)»). Mogła zostać znaleziona także z pomocą a priori,
-ale «d» tego nie mówi, a filtr a priori jej nie wstrzymuje.</li>
+«Dryft (od 144 MHz)»). Jeśli została znaleziona z pomocą a priori,
+oznaczenie stoi przed «d» («a3 d», zob. tabelę), a filtr a priori
+wstrzymuje ją jak inne linie AP.</li>
 </ul>
 <p>W innych trybach: <strong>FT4</strong> ma tylko a1, a2, a3 i a6 (a3 i
 a6 tylko do 50 Hz od Twojej częstotliwości RX, bez AP w Fox/Hound);

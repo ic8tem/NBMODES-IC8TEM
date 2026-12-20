@@ -25,7 +25,7 @@ module ft8_engine_kernel
   use nbm_srcstat, only: nbm_src_write, nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; voce 391
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
-       begin_ft8_qso_attempt,suppress_ft8_qso_hints,mycalllen1,msgroot,msgrootlen,lapmyc,sumxdtt,avexdt,          &
+       begin_ft8_qso_attempt,suppress_ft8_qso_hints,mycalllen1,msgroot,msgrootlen,lapmyc,lapon,sumxdtt,avexdt,          &
        nfawide,nfbwide,mycall,hiscall,lhound,mybcall,hisbcall,lenabledxcsearch, &
        lwidedxcsearch,hisgrid4,lmultinst,dd8,nft8cycles,lskiptx1,ncandallthr,   &
        nincallthr,incall,msgincall,xdtincall,maskincallthr,ltxing,hisgrid,      &
@@ -414,6 +414,9 @@ contains
 
            nlasttx=params%nlasttx
            lapmyc=params%lapmyc
+           ! voce 541 («Scelta A»): «Abilita AP» comanda anche il multithread. In Fox e Hound la casella e' nascosta
+           ! e la GUI manda falso: li' AP resta sempre accesa, come prima (in WSJT-X ft8b: lapon.or.ncontest.eq.7)
+           lapon=params%lft8apon .or. ncontest.eq.6 .or. ncontest.eq.7
            nFT8decd=0
            sumxdt=0.0
            if(params%nmode.eq.4) sumxdtt=0.0

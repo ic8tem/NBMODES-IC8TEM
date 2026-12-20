@@ -3031,7 +3031,8 @@ void MainWindow::on_the_minute ()
   nbmV497Minute ();   // IC8TEM-Claude (18/12, voce 497): memoria della x86
   updateHoundVerificationStyle ();
   m_houndVerified = false;
-  if(!m_transmitting && m_mode=="FT8" && (QDateTime::currentMSecsSinceEpoch()-m_mslastTX) > 120000) m_lapmyc=0;
+  // voce 541: l'ultima trasmissione FT8 (m_nbmLapmycTxMs, aggiornato anche a fine TX), non m_mslastTX che resta a 0
+  if(nbm::apMyCallExpired (m_transmitting, QDateTime::currentMSecsSinceEpoch (), m_nbmLapmycTxMs)) m_lapmyc=0;
 }
 
 
@@ -11397,6 +11398,15 @@ void MainWindow::guiUpdate()
       default: break;             // determined elsewhere
     }
     m_transmitting = true;
+    // IC8TEM-Claude (19/12, voce 541): m_lapmyc non andava mai a 1, quindi il decoder FT8 multithread non provava
+    // mai le AP col tuo nominativo (a2 «IC8TEM ??? ???», tipi 11-14, 23/24, 40-44). Come in JTDX: acceso a ogni
+    // trasmissione FT8 (non col Tune), spento dal timer del minuto 2-3 minuti dopo l'ultima trasmissione.
+    // Orologio a parte: m_mslastTX resta com'era (comanda ltxing, mai acceso finora).
+    if (nbm::apMyCallStarts (m_tune, m_mode))
+      {
+        m_lapmyc = 1;
+        m_nbmLapmycTxMs = QDateTime::currentMSecsSinceEpoch ();
+      }
     nbmSdrTxNotify ();   // IC8TEM-Claude (12/12, voce 392, revisione della sera punto 9): pausa SDR subito, non al giro del timer
     transmitDisplay (true);
     statusUpdate ();
@@ -12095,6 +12105,8 @@ void MainWindow::stopTx()
     m_pendingJttyMessages.clear ();
   }
   m_btxok = false;
+  // voce 541: i 2 minuti contano dalla fine della TX FT8 (Tune e altri modi non rinnovano la finestra)
+  if (m_transmitting && m_lapmyc && nbm::apMyCallStarts (m_tune, m_mode)) m_nbmLapmycTxMs = QDateTime::currentMSecsSinceEpoch ();
   m_transmitting = false;
   nbmSdrTxNotify ();   // IC8TEM-Claude (12/12, voce 392, revisione della sera punto 9): fine vera della TX alla sorgente SDR
   g_iptt=0;

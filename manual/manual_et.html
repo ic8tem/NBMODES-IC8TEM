@@ -1363,6 +1363,14 @@ mille AP tüüp on 9 või suurem</td>
 <td>kõige vähem kindel: kontrolli alati enne vastamist.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>nagu aN (näiteks «a3 d»): triivi parandamisega taastatud rida, mis
+leiti selle a priori abiga</td>
+<td>FT8, triivi taastamine (alates 144 MHz), AP sees</td>
+<td>nagu tähis aN; a priori filter hoiab selle kinni nagu teised
+AP-read. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>Q65-s algab märgis tähega <strong>q</strong>:</p>
@@ -1425,8 +1433,9 @@ valitud sõnumiga on nõrk. a7-l seda kunagi pole.</li>
 <li><strong>(L)</strong>: rida tuleb hilisest faasist; võib olla märgise
 järel («a7 (L)»). Üksi pole see a priori abi.</li>
 <li><strong>d</strong>: triivi parandamisega taastatud rida (vaata
-«Triiv (alates 144 MHz)»). See võib olla leitud ka a priori abiga, aga
-«d» seda ei ütle ja a priori filter seda kinni ei hoia.</li>
+«Triiv (alates 144 MHz)»). Kui see leiti a priori abiga, on tähis enne
+«d»-d («a3 d», vaata tabelit) ja a priori filter hoiab selle kinni nagu
+teised AP-read.</li>
 </ul>
 <p>Teistes režiimides: <strong>FT4</strong>-l on ainult a1, a2, a3 ja a6
 (a3 ja a6 ainult sinu RX-sagedusest 50 Hz piires, Fox/Houndis AP-d

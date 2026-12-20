@@ -1267,6 +1267,7 @@ private:
   quint64  m_mslastTX;   //ft8md
   qint32  m_nlasttx;     //ft8md
   qint32  m_lapmyc;      //ft8md
+  qint64  m_nbmLapmycTxMs {0};   // IC8TEM-Claude (19/12, voce 541): ultima TX FT8, per spegnere m_lapmyc dopo 2-3 minuti
   bool m_reverse_Doppler;
 
   double  m_tRemaining;

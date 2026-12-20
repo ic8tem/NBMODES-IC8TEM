@@ -390,6 +390,7 @@ U FT8 rade dva dekodera: **višedretveni** (zadani, dolazi iz JTDX-a) i dekoder 
 | **a7** | dva pozivna znaka iz reda dekodiranog 30 s ranije (isto razdoblje, parno ili neparno), na istoj frekvenciji i s istim DT-om. Dekoder isprobava sve moguće nastavke (raport, R i raport, RRR, RR73, 73, lokator) i zadržava najjasniji; ako je prethodni red bio CQ, isprobava samo isti CQ. Vrijedi za sve stanice, ne samo za vaš QSO | samo FT8. Obično iz kasne faze (dekoder MSHV), kao «a7 (L)», i s isključenim AP-om; u glavnom dekoderu samo s isključenim višedretvenim, s uključenim AP-om i ne u Fox/Houndu | srednje: ako je stanica prestala ili promijenila frekvenciju, može biti «duh» prethodnog reda. Za a priori filtar jedna a7 ne potvrđuje drugu a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | popis cijelih poruka između vas i DX-a: «IC8TEM K1ABC» samo ili s raportom (od −30 do +30), R i raport, RRR, RR73, 73 ili lokator, te «CQ K1ABC FN42» | samo FT8, samo na vašoj RX frekvenciji (±5 Hz), s pozivnim znakom **i** lokatorom DX-a u poljima, s uključenim AP-om, ne u Fox/Houndu, i samo ako u tom razdoblju nije izašao nijedan red unutar 3 Hz od vaše RX frekvencije | dekoder s popisa bira poruku najsličniju signalu. Služi za završetak teškog QSO-a; s «?» nije baš sigurna. `IC8TEM K1ABC R-18 a8` |
 | **a9** | ostale pomoći višedretvenog dekodera: CQ DX stanice koju pratite, s njezinim lokatorom («CQ K1ABC FN42»), njezini RR73 i 73 bilo kome («??? K1ABC RR73»), i sa složenim pozivnim znakom; poruke vašeg QSO-a očekivane blizu vaše RX frekvencije; pomoći u Houndu. Također redovi širokopojasnog slušanja (MSHV) s AP tipom 9 ili većim | FT8, višedretveni dekoder | najmanje sigurna: uvijek je provjerite prije odgovora. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | kao aN (na primjer «a3 d»): red vraćen ispravljanjem drifta i pronađen uz tu a priori pomoć | FT8, vraćanje drifta (od 144 MHz), s uključenim AP | kao oznaka aN; a priori filtar ga zadržava kao i ostale AP retke. `IC8TEM K1ABC -15 a3 d` |
 
 U Q65 oznaka počinje s **q**:
 
@@ -408,7 +409,7 @@ Ostali znakovi u istom stupcu:
 
 - **?** nakon poruke, sivi tekst: AP dekodiranje niske kvalitete (ili pronađeno osjetljivim motorom). a8 ga dobiva kad je sličnost s odabranom porukom slaba. a7 ga nikad nema.
 - **(L)**: red dolazi iz kasne faze; može stajati iza oznake («a7 (L)»). Sama nije a priori pomoć.
-- **d**: red vraćen ispravljanjem drifta (vidite «Drift (od 144 MHz)»). Mogao je biti pronađen i uz a priori pomoć, ali «d» to ne govori i a priori filtar ga ne zadržava.
+- **d**: red vraćen ispravljanjem drifta (vidite «Drift (od 144 MHz)»). Ako je pronađen uz a priori pomoć, oznaka stoji prije «d» («a3 d», vidite tablicu) i a priori filtar ga zadržava kao i ostale AP retke.
 
 U ostalim vrstama rada: **FT4** ima samo a1, a2, a3 i a6 (a3 i a6 samo unutar 50 Hz od vaše RX frekvencije, bez AP-a u Fox/Houndu); **FST4** ima a1, a2, a3 i a6; **JT65** s AP-om ima «aN», s jednom znamenkom više kad koristi usrednjavanje. U Houndu i u natjecanjima sadržaj a1…a6 malo se mijenja (na primjer a1 = «CQ TEST ???»), a višedretveni dekoder u Houndu većinu svojih AP dekodiranja označava s a9.
 

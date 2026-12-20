@@ -1394,6 +1394,14 @@ frekansınıza yakın beklenen mesajları; Hound yardımları. Ayrıca AP türü
 <td>en az güvenilir: yanıt vermeden önce her zaman kontrol edin.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>aN gibi (örneğin «a3 d»): kayma düzeltmesiyle kurtarılan ve o a
+priori yardımıyla bulunan satır</td>
+<td>FT8, kayma kurtarma (144 MHz’den itibaren), AP açık</td>
+<td>aN kodu gibi; a priori filtresi onu diğer AP satırları gibi
+bekletir. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>Q65’te etiket <strong>q</strong> ile başlar:</p>
@@ -1457,8 +1465,9 @@ olduğunda bir a8 bunu alır. Bir a7’de asla olmaz.</li>
 ardından gelebilir («a7 (L)»). Tek başına bir a priori yardımı
 değildir.</li>
 <li><strong>d</strong>: kayma düzeltmesiyle kurtarılan satır (bkz.
-«Kayma (144 MHz’den itibaren)»). Bir a priori yardımıyla da bulunmuş
-olabilir, ama «d» bunu söylemez ve a priori filtresi onu bekletmez.</li>
+«Kayma (144 MHz’den itibaren)»). Bir a priori yardımıyla bulunduysa kod
+«d»’den önce gelir («a3 d», tabloya bakın) ve a priori filtresi onu
+diğer AP satırları gibi bekletir.</li>
 </ul>
 <p>Diğer modlarda: <strong>FT4</strong>’te yalnızca a1, a2, a3 ve a6
 vardır (a3 ve a6 yalnızca RX frekansınızın 50 Hz yakınında, Fox/Hound’da

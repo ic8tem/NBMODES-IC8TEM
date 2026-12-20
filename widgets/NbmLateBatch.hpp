@@ -72,6 +72,23 @@ inline bool foreignBatch (BatchCount const& c)
   return c.lines >= kForeignMinLines && c.known * 100 < kForeignKnownPct * c.lines;
 }
 
+// IC8TEM-Claude (19/12, voce 541): argomenti del decoder beta8 della fase tardiva. Senza «-f» jt9 usa
+// nrxfreq=1500 (lib/jt9.f90) e la a8 (e in FT4 le a3/a6 entro 50 Hz) cercava il QSO a 1500 Hz invece che alla
+// frequenza RX: una «a8 (L)» poteva uscire sulla frequenza sbagliata. Fuori da 200..5000 Hz si lascia 1500.
+inline QStringList beta8Args (bool ft4, QString const& myCall, QString const& myGrid, QString const& dxCall,
+                              QString const& dxGrid, int rxFreq, QString const& dataDir, QString const& tmpDir,
+                              QString const& wav)
+{
+  QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", "-c", myCall, "-G", myGrid.left (4)};
+  auto const dx = dxCall.trimmed ();
+  auto const dxg = dxGrid.trimmed ();
+  if (dx.size () >= 3) args << "-x" << dx;
+  if (dxg.size () >= 4) args << "-g" << dxg.left (4);
+  if (rxFreq >= 200 && rxFreq <= 5000) args << "-f" << QString::number (rxFreq);
+  args << "-r" << dataDir << "-a" << tmpDir << "-t" << tmpDir << wav;
+  return args;
+}
+
 }}
 
 #endif
