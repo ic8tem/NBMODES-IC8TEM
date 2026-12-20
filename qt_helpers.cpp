@@ -11,6 +11,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QStringList>
+#include <QRegularExpression>
 
 #include <limits>
 
@@ -200,6 +201,18 @@ QDir resolve_installed_data_directory (QString const& application_directory,
       return QDir {QDir::cleanPath (configured_data_destination)};
     }
 
+  // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS 10.15): CMake installa i dati in «wsjtx.app/Contents/Resources/
+  // wsjtx», ma il workflow del Mac rinomina il bundle in NBMODES-IC8TEM.app. Risalendo di tre cartelle e riscendendo in
+  // «wsjtx.app» si cercava un bundle che non c'e' (o quello di WSJT-X, se installato): niente ALLCALL7.TXT («ALLCALL7.TXT
+  // is too short or broken?» in Attivita' di banda), cty.dat e suoni. Dentro un bundle si parte dal bundle vero, qualunque
+  // sia il suo nome: Contents/MacOS/.. + il resto dopo «Contents/».
+  {
+    static QRegularExpression const in_bundle {QStringLiteral (R"(^[^/]+\.app/Contents/(.+)$)")};
+    auto const clean_application = QDir::cleanPath (QDir::fromNativeSeparators (application_directory));
+    auto const m = in_bundle.match (QDir::fromNativeSeparators (configured_data_destination));
+    if (m.hasMatch () && clean_application.endsWith (QStringLiteral ("/Contents/MacOS")))
+      return QDir {QDir::cleanPath (clean_application + QStringLiteral ("/../") + m.captured (1))};
+  }
   QDir application {application_directory};
   auto const destination = QDir::cleanPath (
     application.absoluteFilePath (relative_application_root + QChar {'/'} + configured_data_destination));

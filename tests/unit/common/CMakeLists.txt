@@ -2032,3 +2032,11 @@ target_include_directories (test_nbm_view1024 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_view1024 Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_view1024 COMMAND test_nbm_view1024)
 set_tests_properties (test_nbm_view1024 PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS): «Segnala problema» con il registro in UTC, la fine della sessione
+# precedente e i rapporti di crash (widgets/NbmReportLog.hpp)
+add_executable (test_nbm_report_log test_nbm_report_log.cpp)
+target_include_directories (test_nbm_report_log PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_report_log Qt5::Test)
+add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
+set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)

@@ -27,6 +27,25 @@
 #ifdef Q_OS_WIN
 #include <windows.h>
 #include <dbghelp.h>
+#else
+// IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS 10.15: «il programma è terminato all'improvviso», nessuna traccia):
+// gestore dei segnali per macOS e Linux. Nel gestore solo chiamate sicure nei segnali (open, write, fsync, close, time)
+// piu' backtrace/backtrace_symbols_fd (execinfo, macOS 10.5+ e glibc; preparata a install perche' non allochi al crash).
+// Pila di riserva (sigaltstack) per il thread principale: con la pila esaurita il gestore ha ancora dove girare. Dopo
+// il testo si rimette il gestore di prima (di solito quello di serie) e si ritorna: l'istruzione che e' caduta ricade e
+// macOS scrive il suo rapporto in ~/Library/Logs/DiagnosticReports come sempre (con abort, abort stesso rilancia).
+#include <atomic>
+#include <cstdint>
+#include <ctime>
+#include <fcntl.h>
+#include <signal.h>
+#include <unistd.h>
+#if defined (__has_include)
+#  if __has_include (<execinfo.h>)
+#    include <execinfo.h>
+#    define NBM_CRASH_BACKTRACE 1
+#  endif
+#endif
 #endif
 #ifndef MAX_PATH
 #define MAX_PATH 260
@@ -167,6 +186,162 @@ namespace nbm
         std::signal (SIGABRT, SIG_DFL);
         std::raise (SIGABRT);
       }
+#else
+      char g_dirUtf8[1024] {};
+      char g_path[1100] {};
+      std::atomic<int> g_posixOnce {0};
+      int const g_signals[] {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT};
+      struct sigaction g_old[sizeof g_signals / sizeof g_signals[0]];
+#ifndef __APPLE__
+      alignas (16) char g_altStack[128 * 1024];
+#endif
+#ifdef NBM_CRASH_BACKTRACE
+      void * g_frames[64];
+#endif
+
+      void putStr (int fd, char const * s)
+      {
+        auto const n = std::strlen (s);
+        if (n) {auto const w = ::write (fd, s, n); (void) w;}
+      }
+
+      // intero senza segno in decimale, con zeri davanti fino a width (niente snprintf nel gestore)
+      void putUInt (int fd, unsigned long long v, int width = 0)
+      {
+        char b[24];
+        int n = 0;
+        do {b[n++] = char ('0' + v % 10); v /= 10;} while (v && n < 23);
+        while (n < width && n < 23) b[n++] = '0';
+        char r[24];
+        for (int i = 0; i < n; ++i) r[i] = b[n - 1 - i];
+        r[n] = 0;
+        putStr (fd, r);
+      }
+
+      void putHex (int fd, std::uintptr_t v)
+      {
+        char r[2 + 2 * sizeof v + 1];
+        int n = 0;
+        r[n++] = '0';
+        r[n++] = 'x';
+        bool started = false;
+        for (int s = int (sizeof v * 8) - 4; s >= 0; s -= 4)
+          {
+            unsigned const d = unsigned ((v >> s) & 0xF);
+            if (!d && !started && s) continue;
+            started = true;
+            r[n++] = "0123456789abcdef"[d];
+          }
+        r[n] = 0;
+        putStr (fd, r);
+      }
+
+      // giorno civile da giorni dal 1970-01-01 (algoritmo di H. Hinnant, solo aritmetica)
+      void civil (long long z, long long& y, unsigned& m, unsigned& d)
+      {
+        z += 719468;
+        long long const era = (z >= 0 ? z : z - 146096) / 146097;
+        unsigned const doe = unsigned (z - era * 146097);
+        unsigned const yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+        unsigned const doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        unsigned const mp = (5 * doy + 2) / 153;
+        d = doy - (153 * mp + 2) / 5 + 1;
+        m = mp < 10 ? mp + 3 : mp - 9;
+        y = (long long) yoe + era * 400 + (m <= 2 ? 1 : 0);
+      }
+
+      char const * signalName (int sig)
+      {
+        switch (sig)
+          {
+          case SIGSEGV: return "SIGSEGV (accesso a memoria non valida)";
+          case SIGBUS: return "SIGBUS (accesso a memoria non valido o non allineato)";
+          case SIGILL: return "SIGILL (istruzione non valida)";
+          case SIGFPE: return "SIGFPE (errore aritmetico)";
+          case SIGABRT: return "SIGABRT (abort: std::terminate, eccezione C++ non gestita o assert)";
+          default: return "segnale";
+          }
+      }
+
+      // percorso «<dir>/crash-AAAAMMGG-hhmmss.txt» in g_path, carattere per carattere
+      void buildPath (long long y, unsigned mo, unsigned d, unsigned h, unsigned mi, unsigned s)
+      {
+        std::size_t n = 0;
+        auto add = [&n] (char c) {if (n + 1 < sizeof g_path) g_path[n++] = c;};
+        for (char const * p = g_dirUtf8; *p; ++p) add (*p);
+        for (char const * p = "/crash-"; *p; ++p) add (*p);
+        auto num = [&add] (unsigned long long v, int w) {
+            char b[24];
+            int k = 0;
+            do {b[k++] = char ('0' + v % 10); v /= 10;} while (v && k < 23);
+            while (k < w) b[k++] = '0';
+            while (k) add (b[--k]);
+          };
+        num ((unsigned long long) (y < 0 ? 0 : y), 4); num (mo, 2); num (d, 2);
+        add ('-');
+        num (h, 2); num (mi, 2); num (s, 2);
+        for (char const * p = ".txt"; *p; ++p) add (*p);
+        g_path[n] = 0;
+      }
+
+      void onSignal (int sig, siginfo_t * info, void *)
+      {
+        if (g_posixOnce.exchange (1))
+          {
+            for (;;) pause ();   // un altro thread sta gia' scrivendo il rapporto: non chiudere il processo a meta'
+          }
+        long long const t = (long long) std::time (nullptr);
+        long long const days = t >= 0 ? t / 86400 : (t - 86399) / 86400;
+        long long const secs = t - days * 86400;
+        long long y; unsigned mo, d;
+        civil (days, y, mo, d);
+        unsigned const h = unsigned (secs / 3600), mi = unsigned (secs % 3600 / 60), s = unsigned (secs % 60);
+        buildPath (y, mo, d, h, mi, s);
+        int const fd = ::open (g_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+        if (fd >= 0)
+          {
+            putStr (fd, "NBMODES-IC8TEM "); putStr (fd, g_version); putStr (fd, " - rapporto di crash\n");
+            putStr (fd, "ora UTC: ");
+            putUInt (fd, (unsigned long long) (y < 0 ? 0 : y), 4); putStr (fd, "-"); putUInt (fd, mo, 2); putStr (fd, "-");
+            putUInt (fd, d, 2); putStr (fd, " "); putUInt (fd, h, 2); putStr (fd, ":"); putUInt (fd, mi, 2);
+            putStr (fd, ":"); putUInt (fd, s, 2); putStr (fd, "\n");
+            putStr (fd, "segnale: "); putStr (fd, signalName (sig)); putStr (fd, " n. "); putUInt (fd, unsigned (sig));
+            putStr (fd, "\n");
+            if (info && sig != SIGABRT)
+              {
+                putStr (fd, "indirizzo: "); putHex (fd, reinterpret_cast<std::uintptr_t> (info->si_addr));
+                putStr (fd, " codice "); putUInt (fd, (unsigned long long) (info->si_code < 0 ? 0 : info->si_code));
+                putStr (fd, "\n");
+              }
+#ifdef NBM_CRASH_BACKTRACE
+            putStr (fd, "pila del thread caduto (i nomi sono quelli esportati: gli indirizzi si leggono con atos/addr2line):\n");
+            int const frames = backtrace (g_frames, int (sizeof g_frames / sizeof g_frames[0]));
+            backtrace_symbols_fd (g_frames, frames, fd);
+#endif
+            ::fsync (fd);
+            ::close (fd);
+          }
+        // il gestore di prima (di serie: chiusura con il rapporto di macOS); un «ignora» diventerebbe un giro infinito
+        for (std::size_t i = 0; i < sizeof g_signals / sizeof g_signals[0]; ++i)
+          if (g_signals[i] == sig)
+            {
+              struct sigaction a = g_old[i];
+              if (!(a.sa_flags & SA_SIGINFO) && a.sa_handler == SIG_IGN) a.sa_handler = SIG_DFL;
+              sigaction (sig, &a, nullptr);
+            }
+        // segnale mandato da fuori (kill) invece che dal processore: si rilancia, altrimenti il processo andrebbe avanti
+        // (revisione: kill, tgkill/pthread_kill, sigqueue; su macOS SI_USER..SI_MESGQ o 0; i guasti veri hanno codici > 0)
+        if (info)
+          {
+            int const code = info->si_code;
+#ifdef __APPLE__
+            bool const external = code == 0 || (code >= SI_USER && code <= SI_MESGQ);
+#else
+            bool const external = code <= 0;
+#endif
+            if (external) raise (sig);
+          }
+      }
 #endif
     }
 
@@ -184,6 +359,43 @@ namespace nbm
       g_previous = SetUnhandledExceptionFilter (onException);
       if (g_previous == onException) g_previous = nullptr;
       std::signal (SIGABRT, onAbort);
+#else
+      {
+        auto const utf8 = QFile::encodeName (QDir {dir}.absolutePath ());
+        auto const n = std::min (int (utf8.size ()), int (sizeof g_dirUtf8) - 1);
+        std::memcpy (g_dirUtf8, utf8.constData (), size_t (n));
+        g_dirUtf8[n] = 0;
+      }
+#ifdef NBM_CRASH_BACKTRACE
+      {
+        void * warm[2];
+        backtrace (warm, 2);   // la prima chiamata carica cio' che serve (su glibc puo' allocare): qui, non al crash
+      }
+#endif
+#ifndef __APPLE__
+      // pila di riserva solo fuori dal Mac (revisione): su macOS backtrace si ferma se il frame non sta nella pila del
+      // thread, e dalla pila di riserva non stamperebbe niente; il .crash di macOS ha comunque la pila intera
+      stack_t ss {};
+      ss.ss_sp = g_altStack;
+      ss.ss_size = sizeof g_altStack;
+      ss.ss_flags = 0;
+      sigaltstack (&ss, nullptr);
+#endif
+      for (std::size_t i = 0; i < sizeof g_signals / sizeof g_signals[0]; ++i)
+        {
+          struct sigaction a {};
+          a.sa_sigaction = onSignal;
+          // revisione: gli altri segnali di crash bloccati durante il gestore; un guasto dentro il gestore stesso chiude il
+          // processo con l'azione di serie invece di aspettare per sempre in pause ()
+          sigemptyset (&a.sa_mask);
+          for (auto const other : g_signals) sigaddset (&a.sa_mask, other);
+#ifdef __APPLE__
+          a.sa_flags = SA_SIGINFO;
+#else
+          a.sa_flags = SA_SIGINFO | SA_ONSTACK;
+#endif
+          sigaction (g_signals[i], &a, &g_old[i]);
+        }
 #endif
     }
 

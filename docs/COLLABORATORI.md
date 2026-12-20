@@ -42,7 +42,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
-| IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande | 479, 481 |
+| IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande; chiusure improvvise su macOS 10.15 con l'FTDX-3000 (registro vuoto nella segnalazione, ALLCALL7 non trovato) | 479, 481, 543 |
 | IU8MHG | Gianni | prove delle versioni di collaudo; segnalazione e registro verboso: spettro e decodifica fermi sotto 500 Hz dopo l'import da WSJT-X | 483 |
 | IK2JUG | Stefano | server TCI per gli altri programmi con parametri cambiabili (porta, indirizzo, audio, CAT) | 525 |
 | IT9SVJ | Salvo | audio TX che cala in FT8 (guardia ALC); barra dei secondi con conto alla rovescia in tutte le viste; pulsanti più stretti; linguetta CPU LOAD | 527, 530, 531 |

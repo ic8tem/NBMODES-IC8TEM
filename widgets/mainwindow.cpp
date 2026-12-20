@@ -1250,7 +1250,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   connect (m_messageClient, &MessageClient::reply, this, &MainWindow::replyToCQ);
-  connect (m_messageClient, &MessageClient::close, this, [this] { m_nbmExitConfirmed = true; close (); }); // chiusura via UDP: nessun popup
+  // chiusura via UDP: nessun popup. IC8TEM-Claude (20/12, voce 543, IK0LYL su macOS «si chiude ripetutamente» con RUMlog
+  // aperto): prima non restava nessuna traccia; ora una riga nel registro dice che la chiusura e' venuta da fuori
+  connect (m_messageClient, &MessageClient::close, this, [this] {
+      LOG_WARN ("UDP: chiusura chiesta da fuori (messaggio Close di un programma collegato, es. un logger, oppure server UDP "
+                "senza indirizzo nelle Impostazioni): NBMODES si chiude");
+      m_nbmExitConfirmed = true;
+      close ();
+    });
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
   connect (m_messageClient, &MessageClient::location, this, &MainWindow::locationChange);
   connect (m_messageClient, &MessageClient::halt_tx, [this] (bool auto_only) {
@@ -8505,13 +8512,25 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       }
       return;
     case Kind::StopFailed:
+      LOG_ERROR ("DECODER: il decoder non si e' fermato per il riavvio: chiusura del programma");
       MessageBox::critical_message (this, tr ("Decoder Error"),
                                     tr ("The decoder subprocess could not be stopped."));
       m_valid = false;
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::StateUnavailable:
-      m_valid = false;
+      // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS: «il programma è terminato all'improvviso»): qui la finestra si
+      // chiudeva senza una parola e senza una riga nel registro. Ora la riga c'e' e, a programma aperto, anche il perche'
+      LOG_ERROR ("DECODER: lo stato condiviso del decoder non si puo' preparare per il riavvio: chiusura del programma");
+      {
+        // m_valid spento prima della finestra modale (revisione): il suo ciclo di eventi non deve rientrare qui
+        bool const tell = !m_closing && m_valid && isVisible ();
+        m_valid = false;
+        if (tell)
+          MessageBox::critical_message (this, tr ("Decoder Error"),
+                                      tr ("The decoder could not be restarted (its shared memory could not be prepared). "
+                                          "NBMODES will close: start it again and use Report a problem."));
+      }
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::Unresponsive:
@@ -9652,6 +9671,21 @@ void MainWindow::readFromStdout()                             //readFromStdout
     ignored = false;
     m_muted = false;
     auto const raw_line = output.text;
+    // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS): l'avviso del decoder FT8 multithread sull'elenco dei nominativi
+    // (lib/ft8var/cwfilter.f90) non e' una decodifica: niente Attivita' di banda, una riga nel registro con il percorso
+    // cercato e una volta sola nella barra di stato. Il decoder funziona lo stesso, senza il filtro dei nominativi.
+    if (raw_line.startsWith ("ALLCALL7.TXT is too short or broken?"))
+      {
+        if (!m_nbmAllcall7Warned)
+          {
+            m_nbmAllcall7Warned = true;
+            auto const path = QDir::toNativeSeparators (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"));
+            LOG_WARN ("ALLCALL7.TXT mancante o rovinato, filtro dei nominativi FT8 spento: " << path.toStdString ()
+                      << (QFileInfo::exists (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT")) ? " (c'e')" : " (non c'e')"));
+            showStatusMessage (tr ("ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES."));
+          }
+        return;
+      }
     // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
     // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
     // IC8TEM-Claude (5/12, filtro a priori, revisione): una riga a priori si segna solo se non viene trattenuta

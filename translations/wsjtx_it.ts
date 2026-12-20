@@ -18644,6 +18644,16 @@ Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandal
         <translation>Il decoder si è chiuso da solo: riavviato</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT mancante o rovinato: FT8 decodifica senza il filtro dei nominativi. Reinstalla NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Il decoder non si può riavviare (non si riesce a preparare la sua memoria condivisa). NBMODES si chiude: riaprilo e usa «Segnala problema».</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
         <translation>Log bloccato: QSO con %1 nel file di riserva, va nel log appena il file si libera</translation>
@@ -24117,6 +24127,11 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>disegnato dalla CPU: meno di 6 GB di RAM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>disegnato dalla CPU (Auto su macOS)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGpu.cpp"/>
