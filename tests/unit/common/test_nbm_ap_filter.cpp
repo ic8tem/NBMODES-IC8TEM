@@ -78,6 +78,10 @@ private slots:
     QTest::newRow ("ft8 a3 con ?") << "120015 -24  0.1 1500 ~  IC8TEM JA1XYZ R-15                  ? a3" << "a3";
     QTest::newRow ("ft4 a2") << "120007 -15  0.1 1500 +  IC8TEM K1ABC FN42                     a2" << "a2";
     QTest::newRow ("drift d") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        d" << "";
+    // voce 541: riga del drift trovata con un aiuto a priori («aN d»): il filtro deve vedere la sigla AP
+    QTest::newRow ("drift con AP") << "120015 -24  0.2 1500 ~  IC8TEM K1ABC -15                      a3 d" << "a3";
+    QTest::newRow ("drift con AP e ?") << "120015 -25  0.2 1500 ~  IC8TEM K1ABC -15                    ? a3 d" << "a3";
+    QTest::newRow ("drift con AP tardiva") << "120015 -24  0.2 1500 ~  IC8TEM K1ABC -15                      a1 d (L)" << "a1";
     QTest::newRow ("tardiva L") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        a1 L" << "a1";
     QTest::newRow ("q65 q0") << "120000 -21  0.2  640 :  CQ VK9ZZZ QH70                        q0" << "";
     QTest::newRow ("q65 q3") << "120000 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q3" << "q3";
@@ -93,6 +97,27 @@ private slots:
     QFETCH (QString, line);
     QFETCH (QString, tag);
     QCOMPARE (apTagOf (line), tag);
+  }
+
+  // voce 541: la sigla «d» non entra nella chiave del messaggio (la ripetizione senza drift conferma)
+  void driftApMessageKey ()
+  {
+    QCOMPARE (apMessageKey ("IC8TEM K1ABC -15 a3 d"), QString {"IC8TEM K1ABC -15"});
+    QCOMPARE (apMessageKey ("IC8TEM K1ABC -15 ? a3 d"), QString {"IC8TEM K1ABC -15"});
+  }
+
+  // voce 541: AP col tuo nominativo del multithread (lapmyc) accese dalla TX FT8, spente 2 minuti dopo l ultima
+  void apMyCallWindow ()
+  {
+    QVERIFY (apMyCallStarts (false, "FT8"));
+    QVERIFY (!apMyCallStarts (true, "FT8"));      // Tune
+    QVERIFY (!apMyCallStarts (false, "FT4"));
+    qint64 const end = 1000000;
+    QVERIFY (!apMyCallExpired (false, end + 60000, end));
+    QVERIFY (!apMyCallExpired (false, end + 120000, end));
+    QVERIFY (apMyCallExpired (false, end + 120001, end));
+    QVERIFY (!apMyCallExpired (true, end + 600000, end));   // mentre trasmetti resta accesa
+    QVERIFY (apMyCallExpired (false, end - 1000, end));     // orologio portato indietro
   }
 
   void tagKey ()

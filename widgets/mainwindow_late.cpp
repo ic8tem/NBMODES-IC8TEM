@@ -313,12 +313,10 @@ void MainWindow::nbmLateMaybeStart ()
   lateDecName += ".exe";
 #endif
   auto const exe = QDir {QCoreApplication::applicationDirPath ()}.filePath (lateDecName);
-  QStringList args {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", "-c", m_config.my_callsign (), "-G", m_config.my_grid ().left (4)};
-  auto const dx = ui->dxCallEntry->text ().trimmed ();
-  auto const dxg = ui->dxGridEntry->text ().trimmed ();
-  if (dx.size () >= 3) args << "-x" << dx;
-  if (dxg.size () >= 4) args << "-g" << dxg.left (4);
-  args << "-r" << m_decoderDataDir.absolutePath () << "-a" << tmp.absolutePath () << "-t" << tmp.absolutePath () << wav;
+  // voce 541: con «-f» la a8 tardiva cerca alla frequenza RX, non a 1500 Hz
+  auto const args = nbm::late::beta8Args (ft4, m_config.my_callsign (), m_config.my_grid (), ui->dxCallEntry->text (),
+                                          ui->dxGridEntry->text (), ui->RxFreqSpinBox->value (),
+                                          m_decoderDataDir.absolutePath (), tmp.absolutePath (), wav);
   if (!m_nbmLateProc)
     {
       m_nbmLateProc = new QProcess {this};

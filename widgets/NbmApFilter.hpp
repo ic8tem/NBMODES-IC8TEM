@@ -248,6 +248,17 @@ namespace nbm
 
   // marca a priori della colonna di MSHV ("AP7", "? AP1", "AP3s") nella forma di jt9 ("a7"); vuota se non e' a priori
   QString apTagFromMshv (QString const& column);
+
+  // IC8TEM-Claude (19/12, voce 541): AP col tuo nominativo del decoder FT8 multithread (lapmyc, come JTDX).
+  // Si accende a ogni trasmissione FT8 (non col Tune); il timer del minuto la spegne quando non trasmetti e
+  // l'ultima trasmissione e' finita da piu' di 2 minuti (quindi resta accesa 2-3 minuti).
+  constexpr qint64 kApMyCallHoldMs = 120000;
+  inline bool apMyCallStarts (bool tune, QString const& mode) {return !tune && mode == QLatin1String ("FT8");}
+  inline bool apMyCallExpired (bool transmitting, qint64 nowMs, qint64 lastTxMs)
+  {
+    // orologio del PC portato indietro (nowMs < lastTxMs): si spegne, non resta acceso per ore
+    return !transmitting && (nowMs - lastTxMs > kApMyCallHoldMs || nowMs < lastTxMs);
+  }
 }
 
 #endif

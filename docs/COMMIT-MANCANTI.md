@@ -17,6 +17,13 @@
   - **398** log per profilo: «già lavorato» e QSO doppio solo sul log del profilo attivo.
   - **507** RNNoise entra (casella spenta di serie) solo se: ogni stazione decodificata senza esce anche con, qualcuna in più, nessuna falsa in più, meno del 10% di CPU in più su un PC a 2 core.
 
+- **541** (19-20/12, ramo `claude/sleepy-meitner-b0830e`): difetti AP trovati dalla 540. Corretti l'1 (`m_lapmyc` acceso dalla TX FT8), il 3 (falsi «a9» per `iaptype2` ereditato), il 4 (`-f` alla fase tardiva) e il 5 («aN d» per il drift con AP).
+  - **Resta da decidere il 2**: «Abilita AP» non comanda il multithread. È spenta di serie mentre il multithread è acceso, quindi collegarla toglierebbe le AP a chi non l'ha mai spuntata. Proposte: A) collegarla e accenderla di serie per chi non ha ancora la chiave FT8AP; B) collegarla e basta; C) lasciarla com'è e scriverlo nel manuale.
+  - **Altro difetto trovato**: `m_mslastTX` non si aggiorna mai, quindi `ltxing` del multithread non si è mai acceso. `ltxing` è la regola di JTDX che alza la soglia di sync lontano dalla frequenza QSO mentre trasmetti. Accenderlo cambia la sensibilità: da decidere.
+  - **Manuale della 540** da aggiornare per «aN d» e per i falsi «a9».
+  - **Da valutare**: le decodifiche normali della sottopassata 2 del multithread (quelle che prima uscivano «a9» false) non passano dal controllo di coerenza (`ft8bvar.f90`, `iaptype.gt.0 .or. iaptype2.eq.99`). Sul banco una era falsa («EN35UARL <...> 73»): prima la tratteneva il filtro a priori per la «a9» sbagliata, ora esce come riga normale.
+  - **Minori lasciati**: nello streaming di jt9 una riga «aN d» esce come «aN» (la «d» si perde, `DecodeEventLine.cpp`); le regex delle righe incerte dell'ascolto largo (`\sa[0-9]+$`) non riconoscono «a3 d».
+
 ## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
 
 1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.

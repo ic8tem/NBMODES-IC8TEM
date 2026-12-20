@@ -1490,7 +1490,10 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
            if(isubp2.lt.5) then
               apmask=0
-              iaptype2=iaptype
+              ! IC8TEM-Claude (19/12, voce 541): era iaptype2=iaptype. Nella sottopassata 2 la prima decodifica normale
+              ! ereditava l'ultimo tipo AP della sottopassata 1 (35, ultimo di naptypes) e usciva «a9» senza aiuto a
+              ! priori (e il controllo di coerenza non la guardava). Una decodifica normale non ha sigla.
+              iaptype2=0
               iaptype=0
               if(isubp2.eq.1) then
                  if(ipass.eq.1) then
