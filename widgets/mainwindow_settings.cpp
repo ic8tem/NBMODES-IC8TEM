@@ -674,9 +674,10 @@ void MainWindow::readSettings()
   ui->cbBypass->setChecked (m_settings->value ("BypassFilters", false).toBool ());
   m_pwrBandTxMemory=m_settings->value("pwrBandTxMemory").toHash();
   m_pwrBandTuneMemory=m_settings->value("pwrBandTuneMemory").toHash();
-  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): «Abilita AP» comanda anche il decoder FT8 multithread, che
-  // prima faceva le AP sempre. Accesa di serie solo per chi non ha ancora la chiave: chi l'ha salvata tiene la sua scelta
-  ui->actionEnable_AP_FT8->setChecked (m_settings->value ("FT8AP", nbm::kFt8ApDefault).toBool());
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A» e «Sì, accendila»): «Abilita AP» comanda anche il decoder FT8
+  // multithread, che prima faceva le AP sempre. Alla 1.12.0 si accende una volta sola per tutti (marca FT8APMigrated1120),
+  // poi vale la scelta salvata
+  ui->actionEnable_AP_FT8->setChecked (nbm::loadFt8ApSetting (*m_settings));
   ui->actionEnable_AP_JT65->setChecked (m_settings->value ("JT65AP", false).toBool());
   ui->actionAuto_Clear_Avg->setChecked (m_settings->value ("AutoClearAvg", false).toBool());
   ui->actionDisable_clicks_on_waterfall->setChecked (m_settings->value ("DisableClicksOnWaterfall", false).toBool());
