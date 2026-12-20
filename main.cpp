@@ -634,6 +634,10 @@ int main(int argc, char *argv[])
       }
   }
 #endif
+  // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): fuori da Windows
+  // SIGPIPE ignorato prima di tutto (una scrittura su un socket o una pipe chiusa da' EPIPE invece di chiudere il
+  // programma senza traccia). Su Windows non fa niente.
+  nbm::crash::ignoreBrokenPipe ();
   ExceptionCatchingApplication a(argc, argv);
 #ifdef Q_OS_WIN
   if (nbm_freetype) qunsetenv ("QT_QPA_PLATFORM");

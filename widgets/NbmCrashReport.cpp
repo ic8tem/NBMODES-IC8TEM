@@ -62,6 +62,8 @@ namespace nbm
       wchar_t g_dir[MAX_PATH] {};
       char g_version[64] {};
       volatile long g_once {0};
+      // voce 551: testo dell'eccezione C++ che sta per chiudere il programma (noteException), riportato nel rapporto
+      char g_exception[512] {};
 
 #ifdef Q_OS_WIN
       wchar_t g_base[MAX_PATH + 64];
@@ -114,6 +116,11 @@ namespace nbm
         if (g_what)
           {
             std::snprintf (g_line, sizeof g_line, "segnale: %s\r\n", g_what);
+            writeAll (f, g_line);
+          }
+        if (g_exception[0])   // voce 551
+          {
+            std::snprintf (g_line, sizeof g_line, "eccezione C++ nel ciclo degli eventi: %s\r\n", g_exception);
             writeAll (f, g_line);
           }
         FlushFileBuffers (f);
@@ -190,7 +197,10 @@ namespace nbm
       char g_dirUtf8[1024] {};
       char g_path[1100] {};
       std::atomic<int> g_posixOnce {0};
-      int const g_signals[] {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT};
+      // IC8TEM-Claude (20/12, voce 551): anche SIGTRAP e SIGSYS. Sui Mac Apple Silicon le trappole di libdispatch,
+      // CoreFoundation e libc++ (__builtin_trap = brk) arrivano come SIGTRAP: macOS mostra «chiusura inattesa» ma
+      // crash-*.txt non c'era. Per questi due il gestore rilancia sempre il segnale (vedi onSignal).
+      int const g_signals[] {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT, SIGTRAP, SIGSYS};
       struct sigaction g_old[sizeof g_signals / sizeof g_signals[0]];
 #ifndef __APPLE__
       alignas (16) char g_altStack[128 * 1024];
@@ -259,6 +269,8 @@ namespace nbm
           case SIGILL: return "SIGILL (istruzione non valida)";
           case SIGFPE: return "SIGFPE (errore aritmetico)";
           case SIGABRT: return "SIGABRT (abort: std::terminate, eccezione C++ non gestita o assert)";
+          case SIGTRAP: return "SIGTRAP (trappola: controllo interno di una libreria di sistema o __builtin_trap)";
+          case SIGSYS: return "SIGSYS (chiamata di sistema non valida)";
           default: return "segnale";
           }
       }
@@ -307,6 +319,10 @@ namespace nbm
             putStr (fd, ":"); putUInt (fd, s, 2); putStr (fd, "\n");
             putStr (fd, "segnale: "); putStr (fd, signalName (sig)); putStr (fd, " n. "); putUInt (fd, unsigned (sig));
             putStr (fd, "\n");
+            if (g_exception[0])   // voce 551: l'eccezione che ha portato ad abort
+              {
+                putStr (fd, "eccezione C++ nel ciclo degli eventi: "); putStr (fd, g_exception); putStr (fd, "\n");
+              }
             if (info && sig != SIGABRT)
               {
                 putStr (fd, "indirizzo: "); putHex (fd, reinterpret_cast<std::uintptr_t> (info->si_addr));
@@ -340,8 +356,40 @@ namespace nbm
             bool const external = code <= 0;
 #endif
             if (external) raise (sig);
+            // IC8TEM-Claude (20/12, voce 551, revisione avversaria): SIGTRAP e SIGSYS non si ripetono da soli
+            // ritornando (int3 su Intel lascia il PC dopo l'istruzione, SIGSYS fa solo fallire la chiamata con
+            // ENOSYS): si rilanciano sempre, cosi' il processo si chiude come senza gestore
+            else if (sig == SIGTRAP || sig == SIGSYS) raise (sig);
           }
+        else if (sig == SIGTRAP || sig == SIGSYS) raise (sig);
       }
+#endif
+    }
+
+    void noteException (char const * what)
+    {
+      // copia limitata senza allocazioni (si chiama mentre il programma sta per chiudersi)
+      std::size_t n = 0;
+      if (what)
+        for (; what[n] && n + 1 < sizeof g_exception; ++n) g_exception[n] = what[n];
+      g_exception[n] = 0;
+#ifndef Q_OS_WIN
+      // anche su stderr (visibile se NBMODES e' avviato dal Terminale); write e' sicuro anche qui
+      putStr (2, "NBMODES: eccezione C++ nel ciclo degli eventi: ");
+      putStr (2, g_exception);
+      putStr (2, "\n");
+#endif
+    }
+
+    char const * notedException ()
+    {
+      return g_exception;
+    }
+
+    void ignoreBrokenPipe ()
+    {
+#ifndef Q_OS_WIN
+      ::signal (SIGPIPE, SIG_IGN);
 #endif
     }
 

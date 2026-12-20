@@ -1980,6 +1980,13 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_thread_stack COMMAND test_nbm_thread_stack)
 set_tests_properties (test_nbm_thread_stack PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (20/12, voce 551, processi del Mac): SIGPIPE ignorato, SIGTRAP nel rapporto di crash, testo
+# dell'eccezione nel rapporto di SIGABRT (widgets/NbmCrashReport.cpp). Le prove col segnale vero girano in un figlio.
+add_executable (test_nbm_posix_signals test_nbm_posix_signals.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCrashReport.cpp)
+target_include_directories (test_nbm_posix_signals PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_posix_signals Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_posix_signals COMMAND test_nbm_posix_signals)
+set_tests_properties (test_nbm_posix_signals PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (20/12, voce 548, IK0LYL sul Mac): maniglia di Attivita' di banda spinta contro il limite (widgets/NbmBandDrag.hpp)
 add_executable (test_nbm_band_drag test_nbm_band_drag.cpp)
 target_include_directories (test_nbm_band_drag PRIVATE ${CMAKE_SOURCE_DIR})
