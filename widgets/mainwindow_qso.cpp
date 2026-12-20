@@ -377,6 +377,9 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
           else cease_auto_Tx_after_QSO ();
         });
     }
+    // IC8TEM-Claude (19/12, voce 538, DK5EW): la richiesta di log automatica (73/RR73) chiude il QSO per la MA a uno slot,
+    // anche se la finestra Log QSO resta aperta (o si annulla): prima la MA aspettava l'OK (8 minuti nel log di DK5EW)
+    nbmMaQsoClosed (request.data.call, context.get (), request.automatic);
     m_inQSOwith.clear ();
     if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ()) && autoRespondPolicy () != AutoRespondPolicy::None)
       m_autoRespondScores.reset ();
@@ -423,6 +426,17 @@ void MainWindow::showNextLogQso ()
   // voce 405: riportata sullo schermo di NBMODES solo se e' finita fuori da tutti gli schermi (chi la tiene su un altro
   // monitor apposta se la lascia li'); col pulsante Log QSO invece viene sempre qui (nbmShowLogDlgHere)
   if (m_logDlg->isVisible () && !QGuiApplication::screenAt (m_logDlg->frameGeometry ().center ())) nbmShowLogDlgHere ();
+  // IC8TEM-Claude (19/12, voce 538, DK5EW, 5 schermi: OK premuto 8 minuti dopo il 73): si scrive su quale schermo si apre
+  // la finestra Log QSO, cosi' un'attesa lunga si capisce dal registro verboso
+  if (m_openLogQso && m_logDlg->isVisible ())
+    {
+      auto const screens = QGuiApplication::screens ();
+      auto * const dlgScreen = QGuiApplication::screenAt (m_logDlg->frameGeometry ().center ());
+      auto * const mainScreen = window ()->windowHandle () ? window ()->windowHandle ()->screen () : nullptr;
+      LOG_INFO ("Finestra Log QSO aperta per " << m_openLogQso->data.call.toStdString () << " sullo schermo "
+                << (screens.indexOf (dlgScreen) + 1) << " (NBMODES sullo schermo " << (screens.indexOf (mainScreen) + 1)
+                << ", " << screens.size () << " schermi)");
+    }
   if (context == m_qsoCompletion && pounce
       && (!m_pounceSelectionTimer.isActive () || m_pounceSelectionTimer.remainingTime () > 2000))
     m_pounceSelectionTimer.start (2000);

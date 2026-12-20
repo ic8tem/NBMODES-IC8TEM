@@ -257,7 +257,7 @@ Jeśli używasz kilku radiostacji lub stanowisk, każda konfiguracja WSJT-X jest
 
 W tym samym menu, w części «Widok», wybierasz widok: **Widok normalny**, **Widok kompaktowy**, **Widok MSHV** lub **Widok JTDX**. Od wersji 1.11.0 polecenia są takie same w każdym widoku; włączone polecenie, którego widok nie pokazuje, jest wymienione jako «**⚠ Active, not shown here: …**» (aktywne, tu niewidoczne).
 
-**Widok JTDX** używa **trzech kolumn** (Aktywność pasma, Częstotliwość RX i polecenia obok siebie), gdy okno na to pozwala, na przykład na ekranach 15" przy 1366×768 lub 1280×720. **JTDX view, two columns** (widok JTDX, dwie kolumny) ustawia dekodowania obok siebie na całą szerokość, a polecenia w pasku pod nimi.
+**Widok JTDX** wygląda jak w JTDX: Aktywność pasma po lewej na całą wysokość, polecenia nad i pod Częstotliwością RX, z wąskimi przyciskami. Od 1.12.0 nie ma już układów z trzema i z dwiema kolumnami.
 
 Jeśli wybrany układ nie mieści się w oknie, NBMODES używa najbliższego, który się mieści, i zapisuje to w logu (linia «Disposizione finestra»).
 
@@ -372,6 +372,46 @@ Dekodowania a priori (oznaczone a1…a9, q1…q3) są najsłabsze, ale też najb
 - **zawsze od razu pokazuje** wiadomości do Ciebie od stacji, z którą prowadzisz QSO.
 
 Od 50 MHz w górę filtr jest domyślnie wyłączony (pole «Także od 50 MHz (6 m, 4 m, 2 m i wyżej)»). Okno testu pokazuje statystyki i pozwala ręcznie pokazać wstrzymane linie (znacznik **[MAN]**, nigdy nie przekazywane do auto sekwencji) albo zaufać nadawcy na czas sesji.
+
+### Co oznacza każdy znacznik
+
+Znacznik mówi, **co dekoder przyjął za znane**: tej części wiadomości nie odczytał z sygnału, tylko ją założył. Resztę («???») naprawdę odczytał. Im więcej części przyjętych za znane, tym więcej słabych sygnałów wychodzi, ale tym łatwiej o błędną linię.
+
+W FT8 pracują dwa dekodery: **wielowątkowy** (domyślny, pochodzi z JTDX) i dekoder **WSJT-X** (przy wyłączonym wielowątkowym). Szukają tych samych rzeczy, z kilkoma różnicami opisanymi w tabeli. W przykładach Ty jesteś IC8TEM, a w polu znaku DX jest K1ABC (lokator FN42).
+
+| Znacznik | Co przyjmuje za znane | Kiedy się pojawia | Na ile ufać, przykład |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: tylko to, że to CQ (w zawodach «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | gdy wołasz CQ albo nie jesteś w QSO, i po Twoim 73; przy wielowątkowym także gdy wołasz DX-a albo wysyłasz raport do DX-a | dość: znak i lokator są odczytane z sygnału; sprawdź znak, którego nie znasz. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: Twój znak na początku | przy wielowątkowym tylko przez 2 minuty po Twoim nadawaniu; przy WSJT-X gdy wołasz CQ, wołasz DX-a, wysyłasz raport albo 73 | dość: ktoś woła Ciebie, ale znak tej stacji jest odczytany ze słabego sygnału: sprawdź go. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: Twój znak i znak DX-a | w trakcie QSO, ze zwykłym znakiem (bez dziwnych `/`) w polu znaku DX, tylko blisko Twojej częstotliwości RX lub TX: do 5 Hz na KF, 15 Hz na 6 i 4 m, 50 Hz od 144 MHz w górę (przy WSJT-X zawsze 50 Hz) | dobrze: do odczytania zostaje tylko raport, R albo lokator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | cała wiadomość «IC8TEM K1ABC RRR» | po wysłaniu R i raportu (Tx3) albo RRR/RR73 (Tx4), w tej samej odległości od RX lub TX co a3 | dekoder sprawdza tylko, czy ta wiadomość tam jest: zwykle trafnie, ale na bardzo słabym sygnale może to być fałszywka. `IC8TEM K1ABC RRR a4` |
+| **a5** | cała wiadomość «IC8TEM K1ABC 73» | jak a4 | jak a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | cała wiadomość «IC8TEM K1ABC RR73» | jak a4 | jak a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | dwa znaki z linii zdekodowanej 30 s wcześniej (ten sam okres, parzysty lub nieparzysty), na tej samej częstotliwości i z tym samym DT. Dekoder próbuje wszystkich możliwych dalszych ciągów (raport, R i raport, RRR, RR73, 73, lokator) i zostawia najczytelniejszy; jeśli wcześniejsza linia była CQ, próbuje tylko tego samego CQ. Działa dla wszystkich stacji, nie tylko dla Twojego QSO | tylko FT8. Zwykle z późnej fazy (dekoder MSHV), jako «a7 (L)», także przy wyłączonym AP; w głównym dekoderze tylko przy wyłączonym wielowątkowym, przy włączonym AP i nie w Fox/Hound | średnio: jeśli stacja przestała nadawać albo zmieniła częstotliwość, może to być «duch» wcześniejszej linii. Dla filtra a priori jedna a7 nie potwierdza innej a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | lista pełnych wiadomości między Tobą a DX-em: «IC8TEM K1ABC» samo albo z raportem (od −30 do +30), R i raport, RRR, RR73, 73 albo lokator, oraz «CQ K1ABC FN42» | tylko FT8, tylko na Twojej częstotliwości RX (±5 Hz), ze znakiem **i** lokatorem DX-a w polach, przy włączonym AP, nie w Fox/Hound, i tylko jeśli w tym okresie nie wyszła żadna linia w odległości do 3 Hz od Twojej częstotliwości RX | dekoder wybiera z listy wiadomość najbardziej podobną do sygnału. Pomaga zamknąć trudne QSO; ze znakiem «?» jest mało pewna. `IC8TEM K1ABC R-18 a8` |
+| **a9** | inne pomoce dekodera wielowątkowego: CQ śledzonej stacji DX z jej lokatorem («CQ K1ABC FN42»), jej RR73 i 73 do kogokolwiek («??? K1ABC RR73»), także ze znakiem złożonym; wiadomości Twojego QSO oczekiwane blisko Twojej częstotliwości RX; pomoce w Hound. Także linie nasłuchu szerokopasmowego (MSHV) z typem AP 9 lub wyższym | FT8, dekoder wielowątkowy | najmniej pewna: zawsze ją sprawdź, zanim odpowiesz. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | jak aN (na przykład «a3 d»): linia odzyskana dzięki korekcji dryftu i znaleziona z tą pomocą a priori | FT8, odzyskiwanie dryftu (od 144 MHz), z włączonym AP | jak oznaczenie aN; filtr a priori wstrzymuje ją jak inne linie AP. `IC8TEM K1ABC -15 a3 d` |
+
+W Q65 znacznik zaczyna się od **q**:
+
+| Znacznik | Co przyjmuje za znane | Na ile ufać, przykład |
+|---|---|---|
+| **q0** | nic: zwykłe dekodowanie, nie a priori | jak linia bez znacznika. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | jak a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | jak a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???» albo lista pełnych wiadomości między Tobą a DX-em, jak a8 | jak a3 albo a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», po wysłaniu R i raportu | jak a4 (rzadka) |
+| **q5** | lista z q3, z szukaniem także dryftu sygnału | jak a8 (rzadka) |
+
+Cyfra po znaczniku Q65 liczy okresy zsumowane przez uśrednianie («q32» = q3 z 2 okresów). «#» na końcu oznacza, że stacja (w trybie Q65 pile-up) sygnalizuje, że odebrała ostatnie nadawanie swojego korespondenta. Filtr a priori traktuje q1…q5 jak a1…a9; q0 nie.
+
+Inne znaki w tej samej kolumnie:
+
+- **?** po wiadomości, szary tekst: dekodowanie AP niskiej jakości (albo znalezione przez czuły silnik). a8 dostaje go, gdy podobieństwo do wybranej wiadomości jest słabe. a7 nigdy go nie ma.
+- **(L)**: linia pochodzi z późnej fazy; może stać po znaczniku («a7 (L)»). Samo nie jest pomocą a priori.
+- **d**: linia odzyskana dzięki korekcji dryftu (zob. «Dryft (od 144 MHz)»). Jeśli została znaleziona z pomocą a priori, oznaczenie stoi przed «d» («a3 d», zob. tabelę), a filtr a priori wstrzymuje ją jak inne linie AP.
+
+W innych trybach: **FT4** ma tylko a1, a2, a3 i a6 (a3 i a6 tylko do 50 Hz od Twojej częstotliwości RX, bez AP w Fox/Hound); **FST4** ma a1, a2, a3 i a6; **JT65** z AP ma «aN», z jedną cyfrą więcej, gdy używa uśredniania. W Hound i w zawodach zawartość a1…a6 trochę się zmienia (na przykład a1 = «CQ TEST ???»), a dekoder wielowątkowy w Hound oznacza jako a9 większość swoich dekodowań AP.
 
 ## Szumy i zakłócenia
 
@@ -722,6 +762,6 @@ Szczególne podziękowania dla **beta testerów**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · IZ5MMT · I2SVA
 
 oraz dla wszystkich krótkofalowców, którzy próbują wersji testowych i przysyłają swoje logi.

@@ -14,6 +14,7 @@
 #include "widgets/NbmLiveTropo.hpp"
 #include "widgets/NbmUpdater.hpp"
 #include "widgets/NbmVersionCompare.hpp"
+#include "widgets/NbmReportLog.hpp"
 
 #include <QApplication>
 #include <QCoreApplication>
@@ -476,33 +477,40 @@ void MainWindow::nbmReportProblem ()
         .arg (QString {t}.replace (QRegularExpression {"[^A-Za-z0-9._-]+"}, "_").left (40));
       w->grab ().save (out.filePath (fn));
     }
-  // 2) registro dettagliato: righe degli ultimi 15 minuti, dal file attuale e dai ruotati recenti
+  // 2) registro dettagliato: righe degli ultimi 15 minuti, dal file attuale e dalle copie recenti.
+  // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS: «Righe del registro dettagliato: 0»): il registro scrive l'ora in UTC,
+  // il filtro la confrontava con l'ora locale (in Italia tutto «vecchio» di un'ora: 0 righe su ogni sistema); le copie dei
+  // giorni passati stanno in verbose-archive; dopo una chiusura improvvisa si aggiunge la fine della sessione precedente
+  // e i rapporti di crash (i nostri e, su macOS, quelli di DiagnosticReports). Vedi widgets/NbmReportLog.hpp
   auto const data = QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
   auto const cutoff = now.addSecs (-15 * 60);
-  QStringList sources;
-  QDir rot {data.filePath ("verbose-logs")};
-  for (auto const& fi : rot.entryInfoList ({"NBMODES-verbose_*.log"}, QDir::Files, QDir::Time | QDir::Reversed))
-    if (fi.lastModified () >= cutoff) sources << fi.absoluteFilePath ();
-  if (QFileInfo::exists (data.filePath ("NBMODES-verbose.log"))) sources << data.filePath ("NBMODES-verbose.log");
-  qint64 lines = 0;
+  auto const extract = nbm::reportlog::extract (nbm::reportlog::verboseSources (data, cutoff), cutoff.toUTC ());
+  qint64 const lines = extract.recentLines;
   {
     QFile dst {out.filePath ("NBMODES-verbose-ultimi-15-minuti.log")};
-    if (dst.open (QIODevice::WriteOnly | QIODevice::Text))
+    if (dst.open (QIODevice::WriteOnly)) dst.write (extract.recent);
+  }
+  bool const previousAdded = extract.previousTailLines > 0 && !extract.previousInRecent;
+  if (previousAdded)
+    {
+      QFile dst {out.filePath (extract.previousEndedClean ? QStringLiteral ("NBMODES-verbose-fine-sessione-precedente.log")
+                                                         : QStringLiteral ("NBMODES-verbose-fine-sessione-precedente-INTERROTTA.log"))};
+      if (dst.open (QIODevice::WriteOnly)) dst.write (extract.previousTail);
+    }
+  QStringList crashNames;
+  {
+    QDir diagnostic;
+#ifdef Q_OS_MAC
+    diagnostic = QDir {QDir::home ().filePath (QStringLiteral ("Library/Logs/DiagnosticReports"))};
+#else
+    diagnostic = QDir {data.filePath (QStringLiteral ("CrashReports/nessuna"))};   // solo i nostri
+#endif
+    for (auto const& fi : nbm::reportlog::crashReports (QDir {data.filePath (QStringLiteral ("CrashReports"))}, diagnostic,
+                                                       now.addDays (-3)))
       {
-        QRegularExpression const ts {R"(^\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d))"};
-        for (auto const& s : sources)
-          {
-            QFile f {s};
-            if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) continue;
-            bool keep = false;
-            while (!f.atEnd ())
-              {
-                auto const l = f.readLine ();
-                auto const m = ts.match (QString::fromLatin1 (l.left (24)));
-                if (m.hasMatch ()) keep = QDateTime::fromString (m.captured (1), "yyyy-MM-dd hh:mm:ss") >= cutoff;
-                if (keep) {dst.write (l); ++lines;}
-              }
-          }
+        if (fi.size () > 4 * 1024 * 1024) continue;
+        if (QFile::copy (fi.absoluteFilePath (), out.filePath (QStringLiteral ("crash_") + fi.fileName ())))
+          crashNames << fi.fileName ();
       }
   }
   // 3) ALL.TXT piu' recente: ultime 400 righe
@@ -538,7 +546,15 @@ void MainWindow::nbmReportProblem ()
           << "Abilita TX: " << (ui->autoButton->isChecked () ? "si" : "no")
           << " · Caccia W&P+: " << (m_nbmHuntOn ? "si" : "no")
           << " · Multi Answer: " << (m_nbmMaOn ? "si" : "no") << "\n"
-          << "Righe del registro dettagliato: " << lines << " (dalle " << cutoff.toString ("hh:mm:ss") << ")\n"
+          << "Righe del registro dettagliato: " << lines << " (dalle " << cutoff.toString ("hh:mm:ss") << " ora locale, "
+          << cutoff.toUTC ().toString ("hh:mm:ss") << " UTC)\n"
+          << "Fine della sessione precedente: "
+          << (extract.previousTailLines == 0 ? QStringLiteral ("nessuna")
+              : previousAdded ? QStringLiteral ("%1 righe, %2").arg (extract.previousTailLines)
+                                  .arg (extract.previousEndedClean ? QStringLiteral ("chiusa normalmente")
+                                                                   : QStringLiteral ("INTERROTTA (chiusura improvvisa)"))
+              : QStringLiteral ("gia' nelle righe recenti")) << "\n"
+          << "Rapporti di crash: " << (crashNames.isEmpty () ? QStringLiteral ("nessuno negli ultimi 3 giorni") : crashNames.join (", ")) << "\n"
           << "Schermate: " << shot << "\n\n"
           << "Cosa e' successo:\n" << (note.trimmed ().isEmpty () ? QStringLiteral ("(non scritto)") : note.trimmed ()) << "\n";
       }

@@ -4,6 +4,8 @@
 #include "widgets/NbmApFilter.hpp"
 #include "widgets/NbmPskConfirm.hpp"
 
+#include <QSettings>
+#include <QTemporaryDir>
 #include <QtTest>
 
 using namespace nbm;
@@ -78,6 +80,10 @@ private slots:
     QTest::newRow ("ft8 a3 con ?") << "120015 -24  0.1 1500 ~  IC8TEM JA1XYZ R-15                  ? a3" << "a3";
     QTest::newRow ("ft4 a2") << "120007 -15  0.1 1500 +  IC8TEM K1ABC FN42                     a2" << "a2";
     QTest::newRow ("drift d") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        d" << "";
+    // voce 541: riga del drift trovata con un aiuto a priori («aN d»): il filtro deve vedere la sigla AP
+    QTest::newRow ("drift con AP") << "120015 -24  0.2 1500 ~  IC8TEM K1ABC -15                      a3 d" << "a3";
+    QTest::newRow ("drift con AP e ?") << "120015 -25  0.2 1500 ~  IC8TEM K1ABC -15                    ? a3 d" << "a3";
+    QTest::newRow ("drift con AP tardiva") << "120015 -24  0.2 1500 ~  IC8TEM K1ABC -15                      a1 d (L)" << "a1";
     QTest::newRow ("tardiva L") << "120015 -21  0.2  640 ~  CQ VK9ZZZ QH70                        a1 L" << "a1";
     QTest::newRow ("q65 q0") << "120000 -21  0.2  640 :  CQ VK9ZZZ QH70                        q0" << "";
     QTest::newRow ("q65 q3") << "120000 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q3" << "q3";
@@ -93,6 +99,85 @@ private slots:
     QFETCH (QString, line);
     QFETCH (QString, tag);
     QCOMPARE (apTagOf (line), tag);
+  }
+
+  // voce 541: la sigla «d» non entra nella chiave del messaggio (la ripetizione senza drift conferma)
+  void driftApMessageKey ()
+  {
+    QCOMPARE (apMessageKey ("IC8TEM K1ABC -15 a3 d"), QString {"IC8TEM K1ABC -15"});
+    QCOMPARE (apMessageKey ("IC8TEM K1ABC -15 ? a3 d"), QString {"IC8TEM K1ABC -15"});
+  }
+
+  // voce 541: AP col tuo nominativo del multithread (lapmyc) accese dalla TX FT8, spente 2 minuti dopo l ultima
+  void apMyCallWindow ()
+  {
+    QVERIFY (apMyCallStarts (false, "FT8"));
+    QVERIFY (!apMyCallStarts (true, "FT8"));      // Tune
+    QVERIFY (!apMyCallStarts (false, "FT4"));
+    qint64 const end = 1000000;
+    QVERIFY (!apMyCallExpired (false, end + 60000, end));
+    QVERIFY (!apMyCallExpired (false, end + 120000, end));
+    QVERIFY (apMyCallExpired (false, end + 120001, end));
+    QVERIFY (!apMyCallExpired (true, end + 600000, end));   // mentre trasmetti resta accesa
+    QVERIFY (apMyCallExpired (false, end - 1000, end));     // orologio portato indietro
+    // voce 541, «Scelta A»: «Abilita AP» accesa di serie (chi non ha la chiave FT8AP non perde le AP del multithread)
+    QVERIFY (kFt8ApDefault);
+  }
+
+  // voce 541, IC8TEM «Sì, accendila»: alla 1.12.0 FT8AP si accende una volta sola, poi vale la scelta salvata
+  void ft8ApMigration ()
+  {
+    using namespace nbm;
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QString const ini = dir.filePath (QStringLiteral ("nbmodes.ini"));
+    QString const marca = ft8ApMigrationKey ();
+    QCOMPARE (marca, QStringLiteral ("FT8APMigrated1120"));
+
+    {   // 1) chiave assente (prima installazione): accesa, e la marca si scrive
+      QSettings s {ini, QSettings::IniFormat};
+      s.clear ();
+      QVERIFY (loadFt8ApSetting (s));
+      QVERIFY (s.value (marca).toBool ());
+      QVERIFY (s.value (QStringLiteral ("FT8AP")).toBool ());
+    }
+    {   // 2) salvata spenta senza la marca (chi aggiorna): accesa una volta, scritta subito nel file
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.clear ();
+        s.setValue (QStringLiteral ("FT8AP"), false);
+      }
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        QVERIFY (loadFt8ApSetting (s));
+      }
+      QSettings rilettura {ini, QSettings::IniFormat};
+      QVERIFY (rilettura.value (QStringLiteral ("FT8AP")).toBool ());
+      QVERIFY (rilettura.value (marca).toBool ());
+    }
+    {   // 3) salvata spenta con la marca (l'operatore l'ha rispenta dopo la 1.12.0): resta spenta, anche ai riavvii
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.setValue (QStringLiteral ("FT8AP"), false);
+        s.setValue (marca, true);
+      }
+      for (int avvio = 0; avvio < 2; ++avvio)
+        {
+          QSettings s {ini, QSettings::IniFormat};
+          QVERIFY (!loadFt8ApSetting (s));
+          QVERIFY (!s.value (QStringLiteral ("FT8AP")).toBool ());
+        }
+    }
+    {   // dentro un gruppo del .ini le chiavi restano nel gruppo
+      QSettings s {ini, QSettings::IniFormat};
+      s.clear ();
+      s.beginGroup (QStringLiteral ("Common"));
+      s.setValue (QStringLiteral ("FT8AP"), false);
+      QVERIFY (loadFt8ApSetting (s));
+      s.endGroup ();
+      QVERIFY (s.value (QStringLiteral ("Common/") + marca).toBool ());
+      QVERIFY (!s.contains (marca));
+    }
   }
 
   void tagKey ()

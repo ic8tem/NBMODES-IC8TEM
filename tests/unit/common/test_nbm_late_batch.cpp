@@ -280,6 +280,26 @@ private slots:
     QFETCH (int, known);
     QVERIFY (!nbm::late::foreignBatch ({lines, known}));
   }
+
+  // voce 541: la fase tardiva passava a jt9 -x/-g ma non -f, quindi la a8 cercava il QSO a 1500 Hz
+  void beta8ArgsCarryRxFrequency ()
+  {
+    auto const a = nbm::late::beta8Args (false, "IC8TEM", "JN70ab", " K1ABC ", "FN42xx", 1234, "D", "T", "w.wav");
+    auto const f = a.indexOf ("-f");
+    QVERIFY (f >= 0);
+    QCOMPARE (a.at (f + 1), QStringLiteral ("1234"));
+    QCOMPARE (a.at (a.indexOf ("-x") + 1), QStringLiteral ("K1ABC"));
+    QCOMPARE (a.at (a.indexOf ("-g") + 1), QStringLiteral ("FN42"));
+    QCOMPARE (a.at (a.indexOf ("-G") + 1), QStringLiteral ("JN70"));
+    QCOMPARE (a.mid (0, 5), (QStringList {"-8", "-p", "15", "-d", "3"}));
+    QCOMPARE (a.last (), QStringLiteral ("w.wav"));   // il file resta l'ultimo argomento
+    auto const ft4 = nbm::late::beta8Args (true, "IC8TEM", "JN70", "", "", 800, "D", "T", "w.wav");
+    QCOMPARE (ft4.mid (0, 3), (QStringList {"-5", "-p", "7.5"}));
+    QCOMPARE (ft4.at (ft4.indexOf ("-f") + 1), QStringLiteral ("800"));
+    QVERIFY (!ft4.contains ("-x"));
+    // frequenza fuori scala: niente -f, jt9 tiene i suoi 1500 Hz
+    QVERIFY (!nbm::late::beta8Args (false, "IC8TEM", "JN70", "", "", 0, "D", "T", "w.wav").contains ("-f"));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmLateBatch)

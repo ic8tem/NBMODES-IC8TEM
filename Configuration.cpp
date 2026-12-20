@@ -3,6 +3,7 @@
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/NbmMenuTips.hpp"
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
+#include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
 #include "widgets/NbmTxMacrosPanel.hpp"   // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV
@@ -270,6 +271,8 @@
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
+#include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
+#include "widgets/NbmTciServerParams.hpp"  // voce 525 seguito: tutti i parametri, gli stessi della finestrina del menu
 #include <QLockFile>
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
@@ -1227,11 +1230,15 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   nbm::ExtrasPage * extras_page_ {nullptr};          // voci 230-237: scheda «Varie»
+  nbm::CpuLoadPage * cpu_load_page_ {nullptr};       // voce 531: linguetta «CPU LOAD»
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
   QList<QCheckBox *> nbm_band_shown_;   // IC8TEM-Claude (9/12, voce 18): bande mostrate (NBM/HiddenBands), una per banda
   QDoubleSpinBox * nbm_swr_limit_ {nullptr};   // IC8TEM-Claude (10/12, voce 184): soglia SWR (NBM/SwrLimit x100, anche in Strumenti)
+  // IC8TEM-Claude (19/12, voce 525 e seguito): parametri del server TCI (NBM/TciServerPort, NBM/TciServerLan...)
+  nbm::TciServerParamsEditor * nbm_tci_params_ {nullptr};
+  bool nbm_tci_server_port_ok (bool show);
   QSpinBox * nbm_swr_hold_ {nullptr};          // IC8TEM-Claude (10/12, voce 184): secondi sopra soglia (NBM/SwrHoldS)
   QCheckBox * nbm_fsk441_n_ {nullptr};   // IC8TEM-Claude (11/12, voce 210): secondo decoder FSK441 «N» (NBM/Fsk441MotoreN)
   QSpinBox * nbm_ms_giveup_ {nullptr};   // IC8TEM-Claude (6/12, voce 9b): QSO random MS, minuti senza ping poi CQ (NBM/MsGiveUpMin)
@@ -1246,6 +1253,7 @@ private:
   // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (MultiSettings/NbmModoSperimentaleQ65 e JT65), spenti di serie
   QCheckBox * nbm_exp_q65_ {nullptr};
   QCheckBox * nbm_exp_jt65_ {nullptr};
+  QCheckBox * nbm_exp_jtty_ {nullptr};   // voce 544: JTTY sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
   int nbm_lotw_days (int spinDays) const
@@ -1257,6 +1265,7 @@ private:
   QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
+  void nbm_cpu_load_bind_own ();   // voce 531: righe della linguetta «CPU LOAD» agganciate alle caselle di qui
   void nbm_load_group (QString const& group);
   std::map<QString, std::unique_ptr<DecodeHighlightingModel>> group_models_;
   void nbm_rebuild_group_models ()
@@ -1752,6 +1761,10 @@ bool Configuration::footswitch_port_clash () const
   return impl::footswitch_port_clashes (m_->footswitch_port_,
                                         serial_CAT ? m_->rig_params_.serial_port : QString {},
                                         m_->rig_params_.ptt_type, m_->rig_params_.ptt_port);
+}
+int Configuration::nbm_radio_tci_port () const
+{
+  return nbm::tcirelay::localRadioTciPort (m_->rig_share_key (m_->rig_params_));
 }
 int Configuration::nbm_cat_port_type () const
 {
@@ -2277,6 +2290,9 @@ void Configuration::transceiver_receive_discontinuity (JttyReceiveReason reason)
 
 void Configuration::transceiver_receive_context (quint64 context)
 {
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X f638f42 (fix(cat): skip unchanged JTTY receive context updates):
+  // con la scheda audio JTTY manda contesto 0 a ogni giro di RX; uguale a prima = niente stato completo alla radio
+  if (context == m_->cached_rig_state_.receive_context ()) return;
   m_->cached_rig_state_.receive_context (context);
   if (m_->cached_rig_state_.online () && m_->can_control_rig ("transceiver_receive_context"))
     m_->send_transceiver ();
@@ -2939,7 +2955,12 @@ namespace
 #if CMAKE_BUILD
     if (QDir::isRelativePath (CMAKE_INSTALL_DOCDIR))
       {
-	return QApplication::applicationDirPath () + app_root + CMAKE_INSTALL_DOCDIR;
+	// IC8TEM-Claude (19/12, voce 543): anche nel bundle rinominato (NBMODES-IC8TEM.app), vedi qt_helpers.cpp
+	QString root {app_root};   // "/../../../" -> "../../.."
+	root.chop (1);
+	root.remove (0, 1);
+	return resolve_installed_data_directory (QApplication::applicationDirPath (),
+	                                         QString::fromUtf8 (CMAKE_INSTALL_DOCDIR), root).absolutePath ();
       }
     return CMAKE_INSTALL_DOCDIR;
 #else
@@ -4423,8 +4444,12 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_exp_q65_->setToolTip (tip);
     nbm_exp_jt65_ = new QCheckBox {tr ("Enable JT65 (experimental)")};
     nbm_exp_jt65_->setToolTip (tip);
+    // voce 544 (20/12, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): JTTY tornato come modo sperimentale
+    nbm_exp_jtty_ = new QCheckBox {tr ("Enable JTTY (experimental)")};
+    nbm_exp_jtty_->setToolTip (tip);
     lay->addWidget (nbm_exp_q65_);
     lay->addWidget (nbm_exp_jt65_);
+    lay->addWidget (nbm_exp_jtty_);
     ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
   }
   // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
@@ -4493,6 +4518,28 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       };
     connect (ui_->check_SWR_check_box, &QCheckBox::toggled, this, follow);
     connect (ui_->PWR_and_SWR_check_box, &QCheckBox::toggled, this, follow);
+  }
+
+  // IC8TEM-Claude (19/12, voce 525, IC8TEM: «il server tci per altre applicazioni deve avere la porta modificabile»):
+  // in Segnalazioni, sotto le connessioni UDP. Si accende sempre da Strumenti; all'OK si controlla la porta (fuori
+  // intervallo, uguale alla radio TCI o al server rigctld, occupata) e il server acceso riparte sulla porta nuova
+  {
+    auto * box = new QGroupBox {tr ("TCI server for other programs")};
+    box->setObjectName (QStringLiteral ("nbmTciServerGroup"));
+    auto * v = new QVBoxLayout {box};
+    // voce 525 seguito: i campi sono gli stessi della finestrina Strumenti › Server per gli altri programmi › Parametri
+    auto * about = new QLabel {tr ("Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and "
+                                   "the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. "
+                                   "Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these "
+                                   "parameters too.")};
+    about->setWordWrap (true);
+    v->addWidget (about);
+    nbm_tci_params_ = new nbm::TciServerParamsEditor;
+    v->addWidget (nbm_tci_params_);
+    if (auto * parent = qobject_cast<QBoxLayout *> (ui_->groupBox_4->parentWidget () ? ui_->groupBox_4->parentWidget ()->layout () : nullptr))
+      parent->insertWidget (parent->indexOf (ui_->groupBox_4) + 1, box);
+    else
+      ui_->gridLayout_16->addWidget (box, ui_->gridLayout_16->rowCount (), 0, 1, -1);   // riserva: dentro il gruppo UDP
   }
 
   // IC8TEM-Claude (11/12, voce 210, IC8TEM: «mettimi un tickbox per secondo decoder opzionale per FSK441»): stessa
@@ -4673,6 +4720,19 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       xs->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
       xs->setWidget (extras_page_);
       ui_->configuration_tabs->addTab (xs, tr ("Extras"));
+    }
+    // IC8TEM-Claude (19/12, voce 531, IT9SVJ: «inserisci nelle impostazioni generali una linguetta o pillola che si chiami
+    // CPU LOAD»): il titolo resta «CPU LOAD» in tutte le lingue, come ha chiesto IC8TEM; il resto si traduce
+    {
+      cpu_load_page_ = new nbm::CpuLoadPage;
+      auto * cs = new QScrollArea;
+      cs->setWidgetResizable (true);
+      cs->setFrameShape (QFrame::NoFrame);
+      cs->setObjectName ("cpu_load_tab_scroll_area");
+      cs->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+      cs->setWidget (cpu_load_page_);
+      ui_->configuration_tabs->addTab (cs, QStringLiteral ("CPU LOAD"));
+      nbm_cpu_load_bind_own ();
     }
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
@@ -5135,6 +5195,7 @@ void Configuration::impl::initialize_models ()
   if (extras_page_) extras_page_->load ();             // voci 230-237
   if (settings_search_) settings_search_->invalidate ();   // voce 233: caselle mostrate/nascoste cambiate
   if (qo100_page_) qo100_page_->load ();
+  if (cpu_load_page_) cpu_load_page_->load ();         // voce 531: stato vero dei posti originali (dopo il QO-100: NB-smart)
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
   {
@@ -5166,6 +5227,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_ms_giveup_) nbm_ms_giveup_->setValue (qBound (0, settings_->value ("NBM/MsGiveUpMin", 10).toInt (), 60));
   if (nbm_swr_limit_) nbm_swr_limit_->setValue (qBound (120u, settings_->value ("NBM/SwrLimit", 250).toUInt (), 500u) / 100.);   // voce 184
   if (nbm_swr_hold_) nbm_swr_hold_->setValue (qBound (0, settings_->value ("NBM/SwrHoldS", 2).toInt (), 10));
+  if (nbm_tci_params_) nbm_tci_params_->setParams (nbm::tcirelay::loadParams (*settings_));   // voce 525 e seguito
   if (nbm_swr_limit_) {bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked (); nbm_swr_limit_->setEnabled (on); nbm_swr_hold_->setEnabled (on);}
   if (nbm_fsk441_n_) nbm_fsk441_n_->setChecked (settings_->value ("NBM/Fsk441MotoreN", false).toBool ());
   if (nbm_dx_not_decoded_) nbm_dx_not_decoded_->setValue (qBound (0, settings_->value ("NBM/DxNotDecodedPeriods", 0).toInt (), 20));
@@ -5182,6 +5244,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
   if (nbm_exp_jt65_) nbm_exp_jt65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JT65"), false).toBool ());
+  if (nbm_exp_jtty_) nbm_exp_jtty_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JTTY"), false).toBool ());   // voce 544
   if (lotw_since_on_)
     {
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
@@ -5527,6 +5590,18 @@ void Configuration::impl::read_settings ()
       frequencies_.frequency_list_merge (add);
       settings_->setValue ("NbmBands40_70", true);
       LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci degli 8 m (40 MHz) e dei 4 m (70 MHz)");
+    }
+  // IC8TEM-Claude (20/12, voce 544): JTTY riacceso. Gli elenchi salvati dal 1/12 in poi non hanno le sue frequenze
+  // (le toglieva nbmRemovedMode): si aggiungono una volta sola quelle di serie, uguali a WSJT-X 3.3.0-beta13
+  // (14,090 MHz e le altre bande)
+  if (!settings_->value ("NbmJttyFreqs", false).toBool ())
+    {
+      FrequencyList_v2_101::FrequencyItems add;
+      for (auto const& item : FrequencyList_v2_101::default_items ())
+        if (item.mode_ == Modes::JTTY) add << item;
+      frequencies_.frequency_list_merge (add);
+      settings_->setValue ("NbmJttyFreqs", true);
+      LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci JTTY");
     }
 
   stations_.station_list (settings_->value ("stations").value<StationList::Stations> ());
@@ -6367,6 +6442,32 @@ void Configuration::impl::update_footswitch_controls ()
   ui_->footswitch_pin_combo_box->setEnabled (enabled);
 }
 
+// IC8TEM-Claude (19/12, voce 525): la porta scelta per il server TCI degli altri programmi va bene? Uguale alla porta
+// della radio TCI su questo PC (dall'indirizzo in Impostazioni › Radio) o del server rigctld, oppure occupata da un
+// altro programma: no. La prova di apertura solo se la porta e' cambiata (quella in uso la tiene il nostro server).
+bool Configuration::impl::nbm_tci_server_port_ok (bool show)
+{
+  if (!nbm_tci_params_) return true;
+  int const port = nbm_tci_params_->params ().port;
+  int const saved = settings_->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt ();
+  int const radio = nbm::tcirelay::localRadioTciPort (rig_share_key (gather_rig_data ()));
+  int const rigctld = settings_->value ("NBM/RigctldPort", 4532).toInt ();
+  // voce 525 seguito: il controllo (e la scritta rossa) e' quello dei campi condivisi con la finestrina del menu
+  auto const why = nbm_tci_params_->check (radio, rigctld, saved, settings_->value ("NBM/TciServerLan", false).toBool (),
+                                          settings_->value ("NBM/TciServer", false).toBool ());
+  if (why.isEmpty ()) return true;
+  // revisione: a server spento e porta invariata solo la scritta rossa (OK non si blocca per un server che non si usa,
+  // per esempio un secondo NBMODES che ha come radio TCI proprio il server del primo)
+  if (port == saved && !settings_->value ("NBM/TciServer", false).toBool ()) return true;
+  LOG_INFO ("Impostazioni: porta del server TCI " << port << " rifiutata: " << why.toStdString ());
+  if (show)
+    {
+      find_tab (nbm_tci_params_->portField ());
+      MessageBox::critical_message (this, tr ("TCI server for other programs"), why);
+    }
+  return false;
+}
+
 bool Configuration::impl::validate ()
 {
   auto const primary_invalid = update_udp_destination_error (ui_->udp_server_line_edit, ui_->udp_server_error_label);
@@ -6383,6 +6484,9 @@ bool Configuration::impl::validate ()
         });
       return false;
     }
+
+  // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
+  if (!nbm_tci_server_port_ok (true)) return false;
 
   auto const radio_error = validate_radio_settings ();
 
@@ -6790,6 +6894,33 @@ void Configuration::impl::cat_auto_detect ()
 void Configuration::nbm_qo100_status (QVariantMap const& status)
 {
   if (m_->qo100_page_) m_->qo100_page_->setStatus (status);
+}
+
+nbm::CpuLoadPage * Configuration::nbm_cpu_load_page () const
+{
+  return m_->cpu_load_page_;
+}
+
+// IC8TEM-Claude (19/12, voce 531, IT9SVJ): righe della linguetta «CPU LOAD» agganciate alle caselle di questa stessa finestra
+// (live): cambiano subito la casella originale e la seguono quando la cambia l'operatore; l'OK le salva come sempre
+void Configuration::impl::nbm_cpu_load_bind_own ()
+{
+  auto own = [this] (char const * id, QCheckBox * box) {
+      if (!box || !cpu_load_page_) return;
+      QString const key = QLatin1String {id};
+      cpu_load_page_->bind (key, nbm::CpuLoadPage::Binding {
+          [box] {return int (box->isChecked ());},
+          [box] (int v) {if (box->isChecked () != (v != 0)) box->setChecked (v != 0);},
+          true});
+      connect (box, &QCheckBox::toggled, cpu_load_page_, [this, key] {cpu_load_page_->sourceChanged (key);});
+    };
+  own ("psk_spot", ui_->psk_reporter_check_box);
+  own ("cloudlog", ui_->cbCloudlogRadio);
+  own ("fsk441_n", nbm_fsk441_n_);
+  if (extras_page_) own ("priority", extras_page_->findChild<QCheckBox *> (QStringLiteral ("nbmProcPriority")));
+  // IC8TEM-Claude (19/12, voce 531, IT9SVJ, revisione): NB-smart si aggancia alla casella della linguetta QO-100, non alla
+  // chiave: il save del QO-100 (dopo quello di CPU LOAD) riscriveva la chiave col valore della sua casella
+  if (qo100_page_) own ("nb_smart", qo100_page_->findChild<QCheckBox *> (QStringLiteral ("nbmQo100NbSmart")));
 }
 
 void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
@@ -7346,6 +7477,7 @@ void Configuration::impl::accept ()
     }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   if (extras_page_ && extras_page_->save ()) Q_EMIT self_->extras_changed ();   // voci 230-237
+  if (cpu_load_page_) cpu_load_page_->save ();   // voce 531: le scelte cambiate tornano ai posti originali
   if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
@@ -7371,6 +7503,16 @@ void Configuration::impl::accept ()
   if (nbm_ms_giveup_) settings_->setValue ("NBM/MsGiveUpMin", nbm_ms_giveup_->value ());
   if (nbm_swr_limit_) settings_->setValue ("NBM/SwrLimit", unsigned (nbm_swr_limit_->value () * 100. + 0.5));   // voce 184
   if (nbm_swr_hold_) settings_->setValue ("NBM/SwrHoldS", nbm_swr_hold_->value ());
+  if (nbm_tci_params_)   // voce 525 e seguito: il server acceso riparte o cambia subito (MainWindow)
+    {
+      auto const before = nbm::tcirelay::loadParams (*settings_);
+      auto const after = nbm_tci_params_->params ();
+      if (after != before)
+        {
+          nbm::tcirelay::saveParams (*settings_, after);
+          Q_EMIT self_->nbm_tci_server_params_changed ();
+        }
+    }
   if (nbm_fsk441_n_) settings_->setValue ("NBM/Fsk441MotoreN", nbm_fsk441_n_->isChecked ());
   if (nbm_dx_not_decoded_) settings_->setValue ("NBM/DxNotDecodedPeriods", nbm_dx_not_decoded_->value ());
   if (nbm_dx_not_decoded_wait_) settings_->setValue ("NBM/DxNotDecodedWait", nbm_dx_not_decoded_wait_->isChecked ());
@@ -7380,6 +7522,7 @@ void Configuration::impl::accept ()
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
   if (nbm_exp_jt65_) settings_->setValue (nbm::expmodes::settingsKey ("JT65"), nbm_exp_jt65_->isChecked ());
+  if (nbm_exp_jtty_) settings_->setValue (nbm::expmodes::settingsKey ("JTTY"), nbm_exp_jtty_->isChecked ());   // voce 544
   if (lotw_since_on_)
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());
@@ -8842,7 +8985,11 @@ void Configuration::impl::check_cat_address ()
 bool Configuration::impl::update_udp_destination_error (QLineEdit * edit, QLabel * error)
 {
   auto const invalid = is_psk_reporter_destination (edit->text ());
+  bool const changed = error->isHidden () == invalid;
   error->setVisible (invalid);
+  // IC8TEM-Claude (20/12, voce 525 seguito): la pagina Segnalazione ricalcola subito l'altezza, altrimenti con il
+  // riquadro del server TCI l'errore restava schiacciato (test_configuration_udp_destinations)
+  if (changed) SettingsDialogLayout::refreshPageHeight (error);
   edit->setAccessibleDescription (invalid ? error->text () : QString {});
   return invalid;
 }

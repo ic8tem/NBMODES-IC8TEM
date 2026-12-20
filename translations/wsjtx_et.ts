@@ -2870,6 +2870,14 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Teine NBMODES juhib seda raadiot: sellest koopiast, mis võtab vastu ainult heli, ei ole CAT-test võimalik. Raadio juhtimiseks siit sulgege teine NBMODES ja taaskäivitage see, või valige teine raadio või port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>TCI-d rääkivad programmid (logiprogrammid, paneelid, skimmerid) ühenduvad siia: nad saavad RX-heli ja CAT-oleku (sagedus, režiim, split, TX) ning, kui lubatud, seavad sagedust. Saatmine ja režiim jäävad NBMODES-i juurde. Serveri lülitad sisse menüüs Tööriistad, kus on ka need parameetrid.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -15574,9 +15582,9 @@ Kontrolli antenni</translation>
         <translation>ExtIO DLL, ainult 64-bitine (enamik HDSDR-i ExtIO-sid on 32-bitised)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 otse, [USB 2] I/Q port (FTDI D3XX draiver Icomi paketist)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 otse, [USB 2] I/Q port (FTDI D3XX draiver: FTD3XX.dll programmiga sama bitisusega; selle fail või kaust väljal Fail või DLL, tühi = automaatne otsing)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -18588,6 +18596,10 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
         <translation>Vastuvõtu valikud</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Helitugevus ja TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · tundlik mootor peatatud</translation>
     </message>
@@ -20956,6 +20968,54 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
             <numerusform>%n jaam viimase 30 minuti jooksul · uuendatud kell %1 UTC</numerusform>
             <numerusform>%n jaama viimase 30 minuti jooksul · uuendatud kell %1 UTC</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Suunatud CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Suunatud CQ FT8 ja FT4 jaoks (CQ DX, CQ NA, CQ POTA...): läheb Tx6-sse</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answeri kaart</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Näitab või peidab Multi Answeri kaarti kõigis vaadetes. Peitmine ei lülita Multi Answerit välja: kui see on sees, ilmub üles roheline märk «MA sees»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Näita</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Eemalda linnuke, et Multi Answeri kaart peita: Multi Answer jääb sisse või välja. Kaardi uuesti näitamiseks: Vaade › Multi Answeri kaart või roheline märk «MA sees» üleval</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA sees</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer on sees ja selle kaart peidetud. Klõpsa, et kaarti uuesti näidata</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Ainult TCI-d rääkivad programmid ühenduvad siia: nad loevad CAT-olekut ja RX-heli ning, kui lubatud, seavad NBMODES-i sagedust. Saatmine jääb NBMODES-i juurde. Parameetrid: Tööriistad › Serverid teistele programmidele.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>TCI serveri parameetrid…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveri lülitad sisse ja välja menüüs Tööriistad › Serverid teistele programmidele. Samad parameetrid on menüüs Seaded › Raporteerimine.</translation>
     </message>
 </context>
 <context>
@@ -31738,9 +31798,39 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <translation>FTDI D3XX draiverit ei leitud (FTD3XX.dll / libftd3xx): paigalda Icomi USB I/Q pakett</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll kaustas %1 ei sisalda D3XX funktsioone (vana või teine versioon): paigalda FTDI veebilehelt (leht D3XX Drivers) praegune FTD3XX.dll kausta %2 või vali selle tee väljal Fail või DLL SDR vastuvõtuallika all.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1-bitine) kaustas %2 ei laadinud: kopeeri FTDI veebilehelt (leht D3XX Drivers) %1-bitine FTD3XX.dll kausta %3 või vali selle tee väljal Fail või DLL SDR vastuvõtuallika all.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Leiti FTD3XX.dll (%1-bitine) kaustas %2: see NBMODES on %3-bitine ja vajab %3-bitist FTD3XX.dll-i (FTDI veebileht, leht D3XX Drivers). Kopeeri see kausta %4 või vali selle tee väljal Fail või DLL SDR vastuvõtuallika all.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX draiverit ei leitud (FTD3XX.dll). 1) Paigalda FTDI D3XX draiver (Icomi USB I/Q pakett või FTDI veebileht, leht D3XX Drivers); 2) kopeeri %1-bitine FTD3XX.dll kausta %2 või vali selle tee väljal Fail või DLL SDR vastuvõtuallika all; 3) ühenda IC-7610 [USB 2] port USB 3 kaabliga.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>D3XX seadet pole: kas IC-7610 on ühendatud porti [USB 2] USB 3 kaabliga?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Ka NBMODES-iga kaasas olev FTD3XXWU.dll (FTDI WinUSB draiver) ei näe raadiot: Icomi paketi draiveriga on vaja FTD3XX.dll-i.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>Linuxis vajab tavakasutaja ka udev-reeglit USB 0c26:0029 jaoks (fail 99-icom-ic7610-d3xx.rules, vt juhendit, «IC-7610 otse»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
@@ -37498,6 +37588,14 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Iga jaam, mis sind viimase 30 minuti jooksul vastu võttis, dB ja kaugusega, PSK Reporteri järgi. Vajab internetti.</translation>
     </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Näitab või peidab Multi Answeri kaarti. Multi Answer jääb sisse või välja.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>TCI serveri port, aadress, heli ja CAT. Kui server töötab, käivitub see ise uuesti.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37540,6 +37638,1144 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Uuendatud käsiraamat itaalia, inglise ja veel 19 keeles.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Kui server töötab, käivitub see uute parameetritega ise uuesti. Saatmine ja teiste programmide TX-heli jäävad blokeerituks.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Saada RX-heli programmidele, mis seda küsivad</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Vaikimisi 41001. Mitte raadio TCI serveri port (ExpertSDR 40001, Thetis 50001) ega rigctld serveri port.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Ainult see arvuti (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Kohtvõrk (koduvõrgu arvutid)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Ainult see arvuti on turvaline valik. Kohtvõrk laseb ühenduda ka logiprogrammil või skimmeril mõnes teises kodu arvutis.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Kuulab:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Hoiatus: iga kohtvõrgu arvuti saab ühenduda ilma paroolita, saada RX-heli ja, kui allpool lubatud, muuta sagedust. Avalikud aadressid lükatakse tagasi, kuid ära kunagi ava seda porti ruuteris. Windows võib küsida, kas lasta NBMODES tulemüürist läbi: luba seda ainult privaatvõrkudes.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programmid, mis küsivad audio_start, saavad heli, mida NBMODES parajasti vastu võtab, enda valitud vormingus.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Ainult lugemine (sagedus, režiim, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Lugemine ja sageduse muutmine</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Saatmine, TX-heli, režiim ja split jäävad mõlemal juhul NBMODES-i juurde.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bitine täisarv</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bitine ujukoma</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Vaikimisi heli:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Vorming, mida programm saab, kuni küsib teist. Enamik TCI programme valib oma; 48000 Hz, 32-bitine ujukoma, stereo on ExpertSDR-i oma.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 ei ole vahemikus %2 kuni %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 on raadio TCI serveri port: vali mõni teine (vaikimisi 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Porti %1 kasutab juba NBMODES-i rigctld server.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Porti %1 kasutab juba teine programm selles arvutis.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI server teistele programmidele (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI server teistele programmidele (ws://%1:%2, kohtvõrk)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>kerge</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>keskmine</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>raske</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>väga raske</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>sobib</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>ettevaatlikult</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>ei soovitata</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Kõik valikud, mis koormavad CPU-d ja mälu (RAM), ühes kohas. Iga kast on sama mis oma tavalises kohas: siin tehtud muudatus läheb sinna, kui vajutad OK. Koormus = keskmine osa ÜHEST vana arvuti tuumast (vana arvuti tuum on umbes kolmandik tänapäevase i7 tuumast) ja RAM-i MB, mis lisanduvad, kui valik on sees.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mõõdetud praegu, iga 3 sekundi järel, kui see vahekaart on avatud: NBMODES ja selle dekooderid koos, samad numbrid mis Abi › Ressursid (RAM ja CPU).&lt;/p&gt;&lt;p&gt;Kasutusel RAM = füüsiline mälu; eraldatud = programmi jaoks reserveeritud mälu (ka see, mida Windows hoiab kettal).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Kerge profiil vanadele arvutitele…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lülitab välja rasked valikud, mida QSO-de tegemiseks vaja pole (pärast kinnitust, kus need on loetletud). Valikud lähevad oma tavalistesse kohtadesse, kui vajutad OK; Loobu jätab kõik nii, nagu oli.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Valik</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Koormus</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>kerge: alla 3% vanast tuumast ja alla 20 MB; keskmine: 3-15% või 20-60 MB; raske: 15-40% või 60-150 MB; väga raske: üle 40%, üle 150 MB või üks dekooderi protsess rohkem igal perioodil</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Keskmine protsent ÜHEST vana arvuti tuumast, lisandub, kui valik on sees</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>RAM-i MB, mis lisanduvad, kui valik on sees</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Vana arvuti</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Hinnang vanale arvutile: 2 tuuma, 4 GB RAM-i, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>See arvuti</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Hinnang arvutile, millel NBMODES praegu töötab</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Tavaline koht: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Millal koormab: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Mõõdetud numbrid (uuringud 390-490, i7-l, ümber arvutatud vanale tuumale).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Koodi põhjal hinnatud numbrid.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>See arvuti: %1 tuuma, %2 GB RAM-i: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>vana või väike arvuti, hoia rasked valikud väljas</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>piisavalt tugev enamiku valikute jaoks</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>See arvuti: teadmata.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Hinnang nende valikutega vanas 2 tuumaga arvutis: umbes %1% kogu arvutist (%2% ühest tuumast) ja %3 MB RAM-i, FT8-s dekodeerimise ajal.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Liiga palju: dekodeeringud jõuavad hilja. Kasuta kerget profiili.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Kõrge: lülita mõni raske valik välja.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Arvestamata valikud (olek teadmata): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mõõdetud praegu (nagu Abi › Ressursid): pole veel saadaval.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mõõdetud praegu (nagu Abi › Ressursid): RAM kasutusel %1 MB (%2% arvutist), eraldatud %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% arvutist</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Kerge profiil on juba kasutusel: pole ühtegi rasket valikut, mida välja lülitada.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Kerge profiil vanadele arvutitele</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Need valikud muutuvad:
+
+• %1
+
+Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu oli.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signaali puhastus</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekooder</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Lisadekooderid ja hiline faas</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Vastuvõtjad ja serverid</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Kuva</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Võrk, logi ja failid</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Mürasummuti NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Signaali rida › NB2; ☰ › Dekodeerimine › Signaali puhastus</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>igal perioodil, kuid ainult siis, kui helis on impulsse; FT4-s ja Q65-s teine täielik dekodeerimine</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Lülita sisse ainult tõelise impulssmüra korral. Q65-s 2 tuumaga arvutis võib see dekooderi töö kahekordistada.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC kompenseerimine (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Signaali rida › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>ainult FT8, lõplik dekodeerimine, ainult kui tase muutub 2 dB või rohkem</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP kandevsagedused (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekodeerimine › Signaali puhastus</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>ainult MSK144, iga helibloki juures</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, mis jätab pingid puutumata (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Peida püsivad kandevsagedused (õpitud mask)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Vaade › Välimus › Joa ja spektri joonistamine</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>iga joa rea juures</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart SDR-i I/Q-l</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fail › SDR vastuvõtuallikas…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>alati, kui SDR võtab vastu; rohkem kõrge diskreetimissageduse korral</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Tundlik mootor (katseline)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekodeerimine</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 mitmelõimeline lõplik dekodeerimine ja FT4; peatub ise, kui arvuti on piiril</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: umbes 4% rohkem dekooderi tööd; FT4: umbes 45% rohkem.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 eesosa (katseline)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>iga FT8 mitmelõimelise dekodeerimise juures; peatub ise, kui arvuti on piiril</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodeerimise sügavus</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Signaali rida › Sügavus; ☰ › Dekodeerimine</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>iga dekodeerimise juures: FT8 mitmelõimelises peaaegu mitte midagi, rohkem FT4-s, Q65-s, JT65-s ja MSK144-s</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Kiire</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Tavaline</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Sügav</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8-s jäta Sügav: seal ei maksa see peaaegu midagi.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 dekodeerimistsüklid</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekodeerimine › Parameetrid › Dekodeerimistsüklid</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>iga FT8 mitmelõimelise dekodeerimise juures (1, 2, 3 tsüklit = 3, 6, 9 läbimist); koormuse regulaator eemaldab ühe, kui arvuti jääb maha</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 tsükkel</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 tsüklit</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 tsüklit</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8 dekodeerimistsüklid ainult kuulamisel</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekodeerimine › Parameetrid › Dekodeerimistsüklid › Ainult kuulamine (TX väljas)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>ainult siis, kui TX on väljas: asendab ülemist rida</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Nagu ülal</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 dekooderi tundlikkus</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekodeerimine › Parameetrid › Dekooderi tundlikkus</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>iga FT8 mitmelõimelise dekodeerimise juures; koormuse regulaator vähendab seda esimesena</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimaalne</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Madalad läved</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Madalad läved + alamläbimine</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 dekooderi käivitus</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekodeerimine › Parameetrid › Dekooderi käivitus</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>igal FT8 perioodil: 2-Stage ja 3-Stage lisavad ühe või kaks varajast dekodeerimist</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Varajane</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Hiline</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 kandidaatide vähendamine</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekodeerimine › Arvuti jõudlus › FT8 kandidaatide vähendamine</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>iga FT8 mitmelõimelise dekodeerimise juures</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automaatne</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Väljas: kõik kandidaadid</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 testperioodil: 40% = 13% vähem aega, hinnaks 0,2% vähem dekodeeringuid.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Kohanda dekooder arvutiga</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekodeerimine › Arvuti jõudlus</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>alati: kui arvuti jääb maha, vähendab see kandidaate, tundlikkust ja tsükleid ning dekodeerib kuni 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Sees</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Hoia sees: aeglases arvutis just see kergendab tööd.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP ajalugu</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekodeerimine › AP ja keskmistamine</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Kasulik ja odav: sobib ka vanale arvutile.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hoia kinni nõrgad kinnitamata AP dekodeeringud</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>iga nõrga AP rea kohta; mõned päringud PSK Reporterile</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Luba AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>iga FT8 dekodeerimise juures</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Lairiba DX Kutsungi otsing</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekodeerimine › Parameetrid</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>iga FT8 mitmelõimelise dekodeerimise juures, kui DX-kutsung on kirjutatud</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Triivi taastamine (alates 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekodeerimine › Triivi taastamine</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 alates 144 MHz, ainult perioodidel, kui DX-i ei dekodeerita</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Tuvasta SuperFox tavalises FT8-s</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekodeerimine › Tööliik</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>üks SuperFoxi dekodeerimine rohkem iga 30 s järel</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Vähem kui 4 lõimega arvutites juba vaikimisi väljas.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Keskmistamine (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>ainult Q65 ja JT65, igal perioodil</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Hiline faas (3. dekodeerimine)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekodeerimine › FT8/FT4 hiline faas</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>igal FT8/FT4 perioodil pärast lõplikku dekodeerimist; jääb ise vahele, kui lõplik dekodeerimine hilineb</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Tiheda liiklusega sagedusalal alla 1% rohkem ridu (operaatori 6 tunni logi).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Hiline faas: MSHV mootor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>ainult seadete failis (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>igal perioodil, ainult kui hiline faas on sees</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Välja lülitades jääb juba laaditud mootor mällu kuni taaskäivituseni.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Hiline faas: Decodiumi mootor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>ainult seadete failis (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>igal perioodil, ainult kui hiline faas on sees ja Windows 10 või uuem</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Windows 7-s see kunagi ei tööta.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX paralleelselt (võrdlus)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Tööriistad › Testid ja võrdlused</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>alati, kui JTDX on avatud: terve programm, mis dekodeerib igal perioodil</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Ainult testideks.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV paralleelselt (võrdlus)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>alati, kui MSHV on avatud: terve programm, mis dekodeerib igal perioodil</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekooderid</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekodeerimine › Meteoorhajumine › MSK144 dekooderid</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>ainult MSK144, iga pingi juures; tihedate pingide korral palju rohkem</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automaatne (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Ainult WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Ainult MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Ainult MSHV on kõige kergem, kuid siis ei dekodeeri WSJT-X enam iga pingi reaalajas.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Liida kaadrid ühe pingi sees (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>ainult MSK144, pingidel</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Hoia sees: väljas olles lähevad nõrgad pingid kaduma.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS kuva: Auto (närvivõrk)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS kuva › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>iga MS perioodi lõpus: kuni 4 tsooni dekodeeritakse nagu klõpsuga</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS kuva: Reaalajas</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS kuva › Reaalajas</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 pingidega: kuni 12 pingi perioodis, igaühele 2 katset</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Perioodi lõpu dekodeerimine ja klõpsuga dekodeerimine jäävad alles.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS kuva: ka MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS kuva › Ka MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>iga helibloki juures, FSK441-s, JTMS-is ja ISCAT-is MS kuvaga</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Üksi võtab see rohkem kui ühe vana tuuma.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekooder (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Seaded › Üldine; ☰ › Dekodeerimine › Meteoorhajumine</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>ainult FSK441, igal perioodil</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Topeltkuulamine SDR + raadiojaam</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>alati, kui SDR on sees: teine kanal dekodeeritakse igal perioodil</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR-i teine kanal</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>teise kanali igal perioodil</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441-s kergem, MSK144-s raskem.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF lairiba kuulamine (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Tööriistad › HF lairiba kuulamine</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>iga kanali igal perioodil; valikuga «Täida» kuni terve vana tuum</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Vanas arvutis kõige rohkem 2-4 FT8 kanalit; iga täiendav tööliik kanalil (FT4, FT2) maksab umbes sama palju juurde.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q väljund QMAP/MAP65 jaoks</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>alati, kui SDR võtab vastu</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Tööriistad › Serverid teistele programmidele</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>ainult siis, kui mõni programm on ühendatud</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld server teistele programmidele</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>ainult siis, kui mõni teine programm küsib</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Joa ja spektri joonistamine</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>alati; GPU-ga võtab videodraiver 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automaatne (GPU, kui sobib)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Alati GPU-ga</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Alati CPU-ga</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Alla 6 GB RAM-i joonistab Automaatne juba CPU-ga.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Teksti joonistamine</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Vaade › Tekst FreeType-iga</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>alati, iga joonistatud teksti juures; muudatus kehtib järgmisest käivitusest</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Akna vaade</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Vaade › Põhiakna paigutus</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>alati, kui dekodeeringud saabuvad</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompaktne</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 vaade (FT8 põhiline)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Mind kutsuvad jaamad TX-kasti all</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Vaade</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>alati, 4 korda sekundis</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Lisad › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>iga 30 s järel, ainult alates 50 MHz</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Uuenda CALL3.TXT ja LoTW iga päev</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fail › Loendid ja andmebaasid</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>kord päevas: allalaadimine, ühendamine ja ülekirjutamine, lühikese mälutipuga</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Päeva ainus suur tipp 4 GB arvutis: selle saab välja lülitada ja aeg-ajalt käsitsi uuendada.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Täida puuduvad lokaatorid G7VRD-st</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>kõige rohkem üks päring minutis</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Kollane allajoonimine: on mind vastu võtnud (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Vaade › Välimus › Varem töötatud</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>päring iga 10 minuti järel ja DM4X klaster</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporteri klaster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>ainult seadete failis (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>alati, kui on ühendatud, ainult kui kollane allajoonimine on sees</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporteri spottimine</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Seaded › Raporteerimine</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>iga dekodeeritud rida läheb vahemällu, pakett iga 2 minuti järel</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Saada sagedus ja režiim Cloudlogi või Wavelogi</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>üks päring sekundis, kui sagedus või režiim muutub, muidu üks minutis</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: kes sind kuulis (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Lisad › Aknad</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>ainult WSPR: päring 5 minutit pärast iga saatmist</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV-failide salvestamine</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fail › Salvesta</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>igal perioodil: heli koopia kirjutatakse eraldi lõimes</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Puudub</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Salvesta dekodeeritud</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Salvesta kõik</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>CPU-le kerge; väikesel kettal salvesta ainult dekodeeritud.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Logi igapäevane koopia (viimased 14 päeva)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fail › Logi</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>iga tunni järel, ainult kui logi muutus</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Raadio CAT täpsemalt üksikasjalikus logis</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fail › Üksikasjalik logi</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>alati, pärast taaskäivitust: üks rida iga CAT-päringu kohta</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Ainult raadio probleemi uurimiseks.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Kõrgem prioriteet NBMODES-ile ja selle dekooderitele</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Seaded › Muud › Aeglane arvuti</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>pilk protsessidele iga 10 s järel</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Soovitatav vanas arvutis: viirusetõrje või brauser ei pane enam dekodeeringuid hilinema.</translation>
     </message>
 </context>
 </TS>

@@ -39,6 +39,8 @@ module ft8_mod1
   logical, private :: result_overflow=.false.
   logical(1) lapmyc,lagcc,lagccbail,lhound,lenabledxcsearch,              &
        lwidedxcsearch,lmultinst,lskiptx1,ltxing
+  ! IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): casella «Abilita AP» (params%lft8apon) anche nel multithread
+  logical(1) :: lapon=.true.
   logical(1) idtone25_valid(25),idtone56_valid(56),idtone76_valid(76,nmaxthreads)
   logical(1) csyncsd_valid(nmaxthreads),csyncsdcq_valid(nmaxthreads)
 ! IC8TEM-Claude (16/12, voce 439, revisione 1.0): i modelli FT8SD li scrive tonesdvar e li leggono sync8dvar e
@@ -616,6 +618,7 @@ contains
     csyncsdcq_valid=.false.
     first_osd=.true.
     lapmyc=.false.
+    lapon=.true.
     mycall12_0='dummy'
     mycall12_00='dummy'
     hiscall12_0='dummy'

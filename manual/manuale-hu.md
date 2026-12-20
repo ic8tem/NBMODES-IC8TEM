@@ -257,7 +257,7 @@ A **Nézet › A főablak elrendezése** három lehetőséget kínál:
 
 Ugyanebben a menüben, a «Nézet» részben választod ki a nézetet: **Normál nézet**, **Kompakt nézet**, **MSHV nézet** vagy **JTDX nézet**. Az 1.11.0 óta a parancsok minden nézetben ugyanazok; egy bekapcsolt, de a nézetben nem látható parancsot a «**⚠ Active, not shown here: …**» (aktív, de itt nem látható) felirat jelez.
 
-A **JTDX nézet** **három oszlopot** használ (Sávaktivitás, RX frekvencia és parancsok egymás mellett), ha az ablak engedi, például 15 hüvelykes képernyőkön 1366×768-on vagy 1280×720-on. A **JTDX view, two columns** (JTDX nézet, két oszlop) a dekódolásokat teljes szélességben egymás mellé teszi, a parancsokat pedig alattuk egy sávba.
+A **JTDX nézet** olyan, mint a JTDX-ben: a Sávaktivitás balra, teljes magasságban, a parancsok az RX frekvencia felett és alatt, keskeny gombokkal. Az 1.12.0 óta nincs többé három- és kétoszlopos forma.
 
 Ha a választott elrendezés nem fér el az ablakban, az NBMODES a legközelebbi elférőt használja, és ezt a naplóba írja («Disposizione finestra» sor).
 
@@ -372,6 +372,46 @@ Az a priori dekódolások (a1…a9, q1…q3 jelöléssel) a leggyengébbek, de a
 - **mindig azonnal mutatja** a neked szóló üzeneteket attól az állomástól, akivel QSO-ban vagy.
 
 50 MHz-től felfelé a szűrő alapértelmezésben ki van kapcsolva («50 MHz-től felfelé is» jelölőnégyzet). A teszt ablak statisztikát mutat, és lehetővé teszi a visszatartott sorok kézi megjelenítését (**[MAN]** jel, soha nem kerül az automatikus sorrendbe), vagy egy küldő megbízhatónak jelölését a munkamenet idejére.
+
+### Mit jelentenek a jelölések
+
+A jelölés megmondja, **mit vett adottnak a dekóder**: az üzenetnek azt a részét nem a jelből olvasta ki, hanem feltételezte. A többit (a «???» részeket) valóban kiolvasta. Minél több részt vesz adottnak, annál több gyenge jel jön elő, de annál könnyebben lesz hibás a sor.
+
+FT8-ban két dekóder dolgozik: a **többszálú** (alapértelmezett, a JTDX-ből származik) és a **WSJT-X** dekódere (kikapcsolt többszálú dekóderrel). Ugyanazokat keresik, néhány eltéréssel, amelyek a táblázatban szerepelnek. A példákban te vagy az IC8TEM, és a DX Call mezőben K1ABC áll (lokátor FN42).
+
+| Jelölés | Mit vesz adottnak | Mikor jelenik meg | Mennyire megbízható, példa |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: csak azt, hogy CQ (versenyekben «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | amikor CQ-t hívsz vagy nem vagy QSO-ban, és a 73-ad után; a többszálúval akkor is, amikor egy DX-et hívsz vagy riportot küldesz a DX-nek | eléggé: a hívójel és a lokátor a jelből van kiolvasva; egy sosem hallott hívójelet ellenőrizz. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: a te hívójeled elöl | a többszálúval csak egy adásod utáni 2 percben; a WSJT-X-szel amikor CQ-t hívsz, DX-et hívsz, riportot vagy 73-at küldesz | eléggé: valaki téged hív, de a hívó állomás hívójele gyenge jelből van kiolvasva: ellenőrizd. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: a te hívójeled és a DX-é | QSO közben, normál hívójellel (furcsa `/` nélkül) a DX Call mezőben, csak az RX vagy TX frekvenciád közelében: HF-en 5 Hz-en, 6 és 4 m-en 15 Hz-en, 144 MHz-től felfelé 50 Hz-en belül (a WSJT-X-szel mindig 50 Hz) | jó: csak a riport, az R vagy a lokátor marad kiolvasandó. `IC8TEM K1ABC R-15 a3` |
+| **a4** | a teljes «IC8TEM K1ABC RRR» üzenet | miután elküldted az R-t és a riportot (Tx3) vagy az RRR/RR73-at (Tx4), az RX-től vagy TX-től ugyanakkora távolságon belül, mint az a3 | a dekóder csak azt ellenőrzi, hogy ez az üzenet ott van-e: általában helyes, de nagyon gyenge jelen lehet téves. `IC8TEM K1ABC RRR a4` |
+| **a5** | a teljes «IC8TEM K1ABC 73» üzenet | mint az a4 | mint az a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | a teljes «IC8TEM K1ABC RR73» üzenet | mint az a4 | mint az a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | egy 30 s-mal korábban dekódolt sor két hívójele (ugyanaz a periódus, páros vagy páratlan), ugyanazon a frekvencián és ugyanazzal a DT-vel. A dekóder minden lehetséges folytatást kipróbál (riport, R és riport, RRR, RR73, 73, lokátor), és a legtisztábbat tartja meg; ha a korábbi sor CQ volt, csak ugyanazt a CQ-t próbálja. Minden állomásra érvényes, nem csak a te QSO-dra | csak FT8. Általában a késői fázisból (MSHV dekóder), «a7 (L)» formában, kikapcsolt AP mellett is; a fő dekóderben csak kikapcsolt többszálú dekóderrel, bekapcsolt AP-vel és nem Fox/Hound módban | közepes: ha az állomás abbahagyta vagy frekvenciát váltott, lehet a korábbi sor «szelleme». Az a priori szűrő számára egy a7 nem erősít meg egy másik a7-et. `IK0NHT K1ABC RR73 a7` |
+| **a8** | teljes üzenetek listája közted és a DX között: «IC8TEM K1ABC» magában vagy riporttal (−30-tól +30-ig), R és riport, RRR, RR73, 73 vagy lokátor, valamint «CQ K1ABC FN42» | csak FT8, csak az RX frekvenciádon (±5 Hz), ha a DX hívójele **és** lokátora a mezőkben van, az AP be van kapcsolva, nem Fox/Hound módban, és csak ha abban a periódusban nem jött ki sor az RX frekvenciádtól 3 Hz-en belül | a dekóder a lista azon üzenetét választja, amely a leginkább hasonlít a jelre. Segít lezárni egy nehéz QSO-t; «?» jellel kevéssé biztos. `IC8TEM K1ABC R-18 a8` |
+| **a9** | a többszálú dekóder egyéb segítségei: a követett DX CQ-ja a lokátorral («CQ K1ABC FN42»), a DX RR73-ai és 73-ai bárkinek («??? K1ABC RR73»), összetett hívójellel is; a QSO-d várt üzenetei az RX frekvenciád közelében; a Hound segítségek. Továbbá a szélessávú vétel (MSHV) sorai 9-es vagy magasabb AP típussal | FT8, többszálú dekóder | a legkevésbé biztos: válasz előtt mindig ellenőrizd. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | mint aN (például «a3 d»): elcsúszással visszanyert sor, amelyet ezzel az a priori segítséggel találtak | FT8, elcsúszás-visszanyerés (144 MHz-től), bekapcsolt AP-vel | mint az aN jelzés; az a priori szűrő a többi AP-sorhoz hasonlóan visszatartja. `IC8TEM K1ABC -15 a3 d` |
+
+Q65-ben a jelölés **q**-val kezdődik:
+
+| Jelölés | Mit vesz adottnak | Mennyire megbízható, példa |
+|---|---|---|
+| **q0** | semmit: normál dekódolás, nem a priori | mint egy jelölés nélküli sor. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | mint az a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | mint az a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», vagy teljes üzenetek listája közted és a DX között, mint az a8 | mint az a3 vagy az a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», miután elküldted az R-t és a riportot | mint az a4 (ritka) |
+| **q5** | a q3 listája, a jel elcsúszását is keresve | mint az a8 (ritka) |
+
+A Q65 jelölés utáni számjegy az átlagolással összegzett periódusokat számolja («q32» = q3 2 perióduson át). A végén álló «#» azt jelenti, hogy az állomás (Q65 pile-up módban) jelzi: vette a partnere utolsó adását. Az a priori szűrő a q1…q5 jelöléseket úgy kezeli, mint az a1…a9-et; a q0-t nem.
+
+Ugyanebben az oszlopban lévő egyéb jelek:
+
+- **?** az üzenet után, szürke szöveg: gyenge minőségű AP dekódolás (vagy az érzékeny motor találta). Egy a8 akkor kapja meg, ha gyenge a hasonlóság a választott üzenettel. Egy a7-nél soha nincs.
+- **(L)**: a sor a késői fázisból jön; állhat egy jelölés után («a7 (L)»). Magában nem a priori segítség.
+- **d**: elcsúszással visszanyert sor (lásd «Elcsúszás (144 MHz-től)»). Ha a priori segítséggel találták, a jelzés a «d» előtt áll («a3 d», lásd a táblázatot), és az a priori szűrő a többi AP-sorhoz hasonlóan visszatartja.
+
+A többi üzemmódban: az **FT4**-nek csak a1, a2, a3 és a6 jelölése van (az a3 és az a6 csak az RX frekvenciádtól 50 Hz-en belül, Fox/Hound módban nincs AP); az **FST4**-nek a1, a2, a3 és a6; a **JT65** AP-vel «aN» jelölést ad, egy további számjeggyel, ha átlagolást használ. Hound módban és versenyekben az a1…a6 tartalma kicsit változik (például a1 = «CQ TEST ???»), és Hound módban a többszálú dekóder az AP dekódolásai nagy részét a9-cel jelöli.
 
 ## Zaj és zavarok
 
@@ -722,6 +762,6 @@ Külön köszönet a **béta tesztelőknek**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · IZ5MMT · I2SVA
 
 és minden rádióamatőrnek, aki kipróbálja a tesztverziókat és elküldi a naplóit.

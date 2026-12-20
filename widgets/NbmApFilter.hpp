@@ -17,6 +17,7 @@
 #include <QMap>
 #include <QMultiHash>
 #include <QSet>
+#include <QSettings>
 #include <QString>
 #include <QStringList>
 #include <QXmlStreamReader>
@@ -248,6 +249,33 @@ namespace nbm
 
   // marca a priori della colonna di MSHV ("AP7", "? AP1", "AP3s") nella forma di jt9 ("a7"); vuota se non e' a priori
   QString apTagFromMshv (QString const& column);
+
+  // IC8TEM-Claude (19/12, voce 541): AP col tuo nominativo del decoder FT8 multithread (lapmyc, come JTDX).
+  // Si accende a ogni trasmissione FT8 (non col Tune); il timer del minuto la spegne quando non trasmetti e
+  // l'ultima trasmissione e' finita da piu' di 2 minuti (quindi resta accesa 2-3 minuti).
+  constexpr qint64 kApMyCallHoldMs = 120000;
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): «Abilita AP» FT8 (chiave FT8AP) comanda anche il multithread;
+  // accesa di serie per chi non ha ancora la chiave salvata (prima il multithread faceva le AP sempre)
+  constexpr bool kFt8ApDefault = true;
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Sì, accendila»): all'aggiornamento alla 1.12.0 «Abilita AP» FT8 si accende
+  // una volta sola per tutti, anche per chi l'aveva salvata spenta (prima era spenta di serie e si salvava all'uscita,
+  // quindi quasi tutti l'hanno spenta senza averla mai toccata). La marca FT8APMigrated1120 dice che il passaggio e'
+  // fatto: dopo, se l'operatore la rispegne, vale la sua scelta. FT8AP e la marca si scrivono subito, insieme.
+  inline QString const& ft8ApMigrationKey () {static QString const key {QStringLiteral ("FT8APMigrated1120")}; return key;}
+  inline bool loadFt8ApSetting (QSettings& settings)
+  {
+    if (settings.value (ft8ApMigrationKey (), false).toBool ())
+      return settings.value (QStringLiteral ("FT8AP"), kFt8ApDefault).toBool ();
+    settings.setValue (QStringLiteral ("FT8AP"), true);
+    settings.setValue (ft8ApMigrationKey (), true);
+    return true;
+  }
+  inline bool apMyCallStarts (bool tune, QString const& mode) {return !tune && mode == QLatin1String ("FT8");}
+  inline bool apMyCallExpired (bool transmitting, qint64 nowMs, qint64 lastTxMs)
+  {
+    // orologio del PC portato indietro (nowMs < lastTxMs): si spegne, non resta acceso per ore
+    return !transmitting && (nowMs - lastTxMs > kApMyCallHoldMs || nowMs < lastTxMs);
+  }
 }
 
 #endif

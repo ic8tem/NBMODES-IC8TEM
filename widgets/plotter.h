@@ -12,12 +12,14 @@
 #include <QSize>
 #include <QImage>
 #include <QPainter>
+#include <QRegion>
 #include <QVector>
 #include <QColor>
 #include <QToolTip>
 
 #include "WaterfallScale.hpp"
 #include "JttySpectrum.hpp"
+#include "WaterfallCalls.hpp"   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
 #include "widgets/NbmCarrierMask.hpp"   // IC8TEM-Claude (10/12, voce 185)
 
 #define VERT_DIVS 7	//specify grid screen divisions
@@ -37,6 +39,10 @@ public:
   bool gpuRendering () const {return m_glView;}
   void paintTo (QPainter&);
   void refresh ();
+  // IC8TEM-Claude (19/12, voce 542): al movimento del mouse ridisegna solo le strisce delle linee bianche (senza GPU)
+  void refreshHover ();
+  QRegion hoverDirtyRegion ();   // le strisce da ridisegnare: linee vecchie e nuove
+  QRegion hoverLastRegion () const {return m_hoverLastRegion;}   // l'ultima chiesta da refreshHover (per le prove)
   explicit CPlotter(QWidget *parent = 0);
   ~CPlotter();
 
@@ -124,11 +130,28 @@ public:
   void setJttySpectrum (std::array<float, JttySpectrumFrame::BinCount> const& cumulative,
                         std::array<float, JttySpectrumFrame::BinCount> const& linearAverage);
 
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels), 7d57da0 (striscia sopra lo spettro),
+  // 2dfa1ec (revisione delle etichette). In NBMODES la scala delle frequenze e' in basso (bozzetto Spettro): la
+  // cascata parte da y = 0 e lo spettro da m_h1 - 30, quindi waterfallTop () e' 0 e la striscia sta sopra lo spettro.
+  // JTTY: the callsign strip above the spectrum.
+  static constexpr int callStripHeight = 32;
+  void setCallLabels (QVector<WaterfallCalls::Label> const& labels);
+  QStringList shownCallLabels () const;               // placed, in priority order
+  QRect callLabelRect (QString const& call) const;    // in widget coordinates
+  bool isOnCallLabel (QPoint const& pos) const;       // on a label's dark box
+  int  waterfallTop () const;                         // y of the first waterfall row
+  // y of the top of the label rows: on the lower edge of the waterfall, just
+  // above the spectrum (or above the frequency scale when the spectrum is 0 %).
+  // The waterfall keeps its place; only a label's own box covers it.
+  int  callStripTop () const;
+
 signals:
   void freezeDecode1(int n);
   void setFreq1(int rxFreq, int txFreq);
   void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta -> DX Call)
+  void jttyCallClicked (QString const& call, int frequency);   // a click on a call label
 
 protected:
   //re-implemented widget event handlers
@@ -156,6 +179,17 @@ private:
   bool m_nbmFullRebuild {false};     // drawSavedWaterfall rimandato (ridimensionamento, guadagno...): tutta la cascata
   QFont m_nbmFont12;                 // Arial 12 normale, costruito una volta sola invece che a ogni riga
   void drawJttyLabels (QPainter& painter, bool newestOnly);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 / 2dfa1ec / 15de7da (etichette dei nominativi, JTTY)
+  bool hasCallStrip () const {return m_mode == "JTTY";}
+  struct PlacedCall {
+    WaterfallCalls::Label label;
+    QRect rect;                 // widget coordinates
+  };
+  static QFont callLabelFont ();
+  QVector<PlacedCall> layoutCallLabels () const;
+  static QRect callLabelBox (QRect const& textRect);
+  void drawCallStrip (QPainter& painter);
+  QVector<WaterfallCalls::Label> m_callLabels;
 
   QAction * m_set_freq_action;
 
@@ -199,6 +233,18 @@ private:
   // plotter con due linee bianche, fuso a ogni ridisegno col mouse sopra) bastano la distanza e il fondo delle linee
   int m_hoverWidthPx {-1};      // -1 = niente linee (barre spente o non ancora calcolate)
   int m_hoverBottomPx {0};
+  // IC8TEM-Claude (19/12, voce 542): dove paintTo ha tracciato davvero le linee bianche l'ultima volta (x = -1: nessuna).
+  // Non e' m_lastPaintedX, che leaveEvent azzera senza ridisegnare: le linee vecchie restano a video fino al prossimo
+  // disegno e vanno cancellate lo stesso
+  int m_hoverPaintedX {-1};
+  int m_hoverPaintedW {0};
+  int m_hoverPaintedBottom {0};
+  // voce 542, revisione: dove refreshHover ha chiesto le linee l'ultima volta. Serve se un grab () o render () ridisegna
+  // fuori schermo dopo leaveEvent: paintTo azzera m_hoverPaintedX ma a video le linee vecchie ci sono ancora
+  int m_hoverShownX {-1};
+  int m_hoverShownW {0};
+  int m_hoverShownBottom {0};
+  QRegion m_hoverLastRegion;
   QPixmap m_WaterfallPixmap;
   bool m_nbmMaskOn {false};          // voce 185
   nbm::CarrierMask m_nbmMask;

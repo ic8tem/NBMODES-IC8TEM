@@ -157,7 +157,8 @@ contains
     ! engine refuses every FT8 decode, single-threaded too, while ft8_threads is
     ! outside [0,24] (decoder_engine.f90); the kernel runs 13 to 24 on one
     ! thread (ft8_engine_kernel.f90). ft8_ap_on and ap_width_hz reach both FT8
-    ! decoders; in the multithreaded one ft8_ap_on gates only the a8 pass.
+    ! decoders; in the multithreaded one ft8_ap_on gates its AP passes, the
+    ! ft8s hint pass and the a8 pass, and Fox and Hound keep AP on (voce 541).
     ! ap_cq_only reaches the single-threaded FT8 decoder, FT4, FST4 and Q65.
     ! ft8_decoder_start sets the multithreaded pass schedule (streaming_io.f90);
     ! superfox_mode and even_sequence drive SuperFox decoding

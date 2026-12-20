@@ -468,7 +468,7 @@ bool MainWindow::nbmMaRecentlyLogged (QString const& call) const
   return nbm::ma::recentlyLogged (m_nbmMaLogged, call, QDateTime::currentMSecsSinceEpoch ());
 }
 
-void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
+void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
 {
   // revisione 4/12: si ricorda il nominativo davvero registrato (m_hisCall puo' essere gia' lo slot dopo),
   // uno per stazione, per non registrare due volte lo stesso QSO
@@ -483,10 +483,40 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall)
       nbmMaRefresh ();
       return;
     }
+  // voce 538: QSO gia' chiuso in aria al 73/RR73 (nbmMaQsoClosed, segno nel suo QsoCompletion): la MA e' gia' andata avanti
+  // (magari con un altro QSO), l'OK nella finestra Log QSO arrivato dopo non tocca bersaglio, coda e attesa. E una
+  // registrazione di un altro nominativo (finestra vecchia, nominativo corretto a mano) non fa avanzare il QSO in corso
+  switch (nbm::ma::loggedStep (closedBefore, loggedCall, m_nbmMaTarget, m_hisCall))
+    {
+    case nbm::ma::LoggedStep::AlreadyClosed:
+      LOG_INFO ("MULTI ANSWER QSO con " << loggedCall.toStdString () << " registrato (chiuso in aria prima: la MA era gia' andata avanti)");
+      return;
+    case nbm::ma::LoggedStep::Other:
+      LOG_INFO ("MULTI ANSWER QSO con " << loggedCall.toStdString () << " registrato: non e' il QSO in corso ("
+                << (m_nbmMaTarget.isEmpty () ? m_hisCall : m_nbmMaTarget).toStdString () << "), la MA non cambia");
+      return;
+    case nbm::ma::LoggedStep::Advance:
+      break;
+    }
+  nbmMaQsoAdvance (m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall);
+}
+
+// IC8TEM-Claude (19/12, voce 538, DK5EW): richiesta di log automatica (73/RR73 dell'auto-sequenza) con la MA a uno slot:
+// il QSO e' finito in aria e la MA va avanti subito, senza aspettare l'OK della finestra Log QSO (vedi NbmMaLogic.hpp)
+void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic)
+{
+  if (!context || !nbm::ma::closeOnLogRequest (m_nbmMaOn, nbmMaSlotsEffective (), automatic, call, context->nbmMaClosed)) return;
+  context->nbmMaClosed = true;
+  LOG_INFO ("MULTI ANSWER QSO con " << call.toStdString () << " chiuso in aria (73/RR73): vado avanti senza aspettare"
+            " la finestra Log QSO");
+  nbmMaQsoAdvance (call);
+}
+
+void MainWindow::nbmMaQsoAdvance (QString const& call)
+{
   ++m_nbmMaQsos;
-  auto const call = m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall;
   for (int i = m_nbmMaQueue.size () - 1; i >= 0; --i)
-    if (m_nbmMaQueue[i].call == call) m_nbmMaQueue.removeAt (i);
+    if (Radio::base_callsign (m_nbmMaQueue[i].call) == Radio::base_callsign (call)) m_nbmMaQueue.removeAt (i);
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
   m_nbmMaTxTo.clear ();   // IC8TEM-Claude (4/12, log IK0NHT): la TX al QSO chiuso non e' una prova

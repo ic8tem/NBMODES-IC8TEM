@@ -25,6 +25,7 @@
 #include <QDebug>
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
+#include "widgets/NbmApFilter.hpp"   // voce 541: valore di serie di «Abilita AP»
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
 #include "widgets/NbmFirstStartWindow.hpp"      // IC8TEM-Claude (17/12, voce 456): ingrandita al primo avvio
 #include <QStatusBar>
@@ -101,18 +102,16 @@ void MainWindow::writeSettings()
   m_settings->setValue("FoxNlist",ui->sbNlist->value());
   m_settings->setValue("FoxNslots",m_Nslots0);
   m_settings->setValue("SerialNumber",ui->sbSerialNumber->value ());
-  // IC8TEM-Claude (7/12, IC8TEM: «se lo hai tolto dai modi, va tolto pure nell'ini»): JTTY non e' fra i modi di
-  // NBMODES (29/11): le sue chiavi non si scrivono piu' e quelle vecchie si tolgono; restano solo per le prove
-  // automatiche (modo test), che usano ancora JTTY
-  bool const nbmJtty = QStandardPaths::isTestModeEnabled ();
-  if (nbmJtty) {
+  // IC8TEM-Claude (7/12, IC8TEM: «se lo hai tolto dai modi, va tolto pure nell'ini»): JTTY non era fra i modi di
+  // NBMODES (29/11) e le sue chiavi si toglievano. Voce 544 (20/12, «Sì, riaccendilo»): JTTY e' tornato, le chiavi
+  // (macro, numero di serie, Invio, prefisso MyCall, zoom, minuscole, F Tol) si scrivono sempre
+  {
     m_settings->setValue("SerialNumberJTTY",ui->sbSerialNumber_2->value ());
     m_settings->setValue ("JTTY_EnterSendsMessage", ui->cbJttyEnterSends->isChecked ());
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X db0c7be (casella «MyCall: prefix» dello stile Chat)
+    m_settings->setValue ("JTTY_MyCallPrefix", ui->cbJttyMyCallPrefix->isChecked ());
     m_settings->setValue ("JTTY_FontZoom", m_jttyFontZoom);
     m_jttyMacros.save (*m_settings);
-  } else {
-    for (auto const* k : {"SerialNumberJTTY", "JTTY_EnterSendsMessage", "JTTY_FontZoom", "JTTY_LowerCase", "JttyMacroSets"})
-      m_settings->remove (QLatin1String (k));
   }
   // Superseded by the macro sets above.
   m_settings->remove ("JTTY_MessageStyle");
@@ -123,7 +122,7 @@ void MainWindow::writeSettings()
   }
   m_settings->setValue("FoxTextMsg", m_freeTextMsg0);
   m_settings->setValue("WorkDupes", ui->cbWorkDupes->isChecked());
-  if (nbmJtty) m_settings->setValue("JTTY_LowerCase",ui->cbLowerCase->isChecked());
+  m_settings->setValue("JTTY_LowerCase",ui->cbLowerCase->isChecked());   // voce 544: sempre
   m_settings->remove ("JTTY_IncludeTime");
   m_settings->endGroup();
 
@@ -174,8 +173,7 @@ void MainWindow::writeSettings()
   m_settings->setValue("WSPRfreq",ui->WSPRfreqSpinBox->value());
   m_settings->setValue("FST4W_RxFreq",ui->sbFST4W_RxFreq->value());
   m_settings->setValue("FST4W_FTol",ui->sbFST4W_FTol->value());
-  if (QStandardPaths::isTestModeEnabled ()) m_settings->setValue("JTTY_FTol",ui->sbFtol_2->value());
-  else m_settings->remove ("JTTY_FTol");   // IC8TEM-Claude (7/12): JTTY non e' fra i modi
+  m_settings->setValue("JTTY_FTol",ui->sbFtol_2->value());   // voce 544: JTTY di nuovo fra i modi, si salva sempre
   m_settings->setValue("FST4_FLow",ui->sbF_Low->value());
   m_settings->setValue("FST4_FHigh",ui->sbF_High->value());
   m_settings->setValue("EchoToneSpacing",ui->sbToneSpacing->value());
@@ -368,6 +366,8 @@ void MainWindow::readSettings()
   ui->sbSerialNumber_2->setValue (m_settings->value ("SerialNumberJTTY", 1).toInt ());
   m_jttyMacros.load (*m_settings);
   ui->cbJttyEnterSends->setChecked (m_settings->value ("JTTY_EnterSendsMessage", true).toBool ());
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X db0c7be (casella «MyCall: prefix», accesa di serie)
+  ui->cbJttyMyCallPrefix->setChecked (m_settings->value ("JTTY_MyCallPrefix", true).toBool ());
   m_jttyFontZoom = m_settings->value ("JTTY_FontZoom", 0).toInt ();
   refreshJttyMacroControls ();
   m_freeTextMsg0=m_settings->value("FoxTextMsg","").toString();
@@ -377,8 +377,9 @@ void MainWindow::readSettings()
 
   m_settings->beginGroup("Common");
   m_mode=m_settings->value("Mode","FT8").toString();
-  // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 (tolto il 29/11) non sono tra i modi del programma
-  if (!QStandardPaths::isTestModeEnabled () && (m_mode == "FST4" || m_mode == "FST4W" || m_mode == "JTTY" || m_mode == "JT4" || m_mode == "JT9")) m_mode = "FT8";
+  // NBMODES-IC8TEM: FST4, FST4W, JT4 e JT9 (tolto il 29/11) non sono tra i modi del programma. JTTY di nuovo si'
+  // (voce 544, 20/12): se non e' sbloccato si torna a FT8 qui sotto, come per Q65 e JT65 (voce 270)
+  if (!QStandardPaths::isTestModeEnabled () && (m_mode == "FST4" || m_mode == "FST4W" || m_mode == "JT4" || m_mode == "JT9")) m_mode = "FT8";
   m_settings->endGroup();
   // IC8TEM-Claude (11/12, voce 270, IC8TEM: «q65 jt65, questi modi restano spenti»): Q65 o JT65 salvati come modo
   // corrente ma non sbloccati (MultiSettings/NbmModoSperimentale*) -> si parte in FT8, niente popup all'avvio, solo una riga nel
@@ -388,6 +389,7 @@ void MainWindow::readSettings()
     nbm::expmodes::Unlocked u;
     u.q65 = m_nbmExpQ65;
     u.jt65 = m_nbmExpJT65;
+    u.jtty = m_nbmExpJTTY;   // voce 544
     auto const start = nbm::expmodes::startupMode (m_mode, u);
     if (start != m_mode && !m_automated_test)   // prove automatiche (WAV di ctest): come prima
       {
@@ -672,7 +674,10 @@ void MainWindow::readSettings()
   ui->cbBypass->setChecked (m_settings->value ("BypassFilters", false).toBool ());
   m_pwrBandTxMemory=m_settings->value("pwrBandTxMemory").toHash();
   m_pwrBandTuneMemory=m_settings->value("pwrBandTuneMemory").toHash();
-  ui->actionEnable_AP_FT8->setChecked (m_settings->value ("FT8AP", false).toBool());
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A» e «Sì, accendila»): «Abilita AP» comanda anche il decoder FT8
+  // multithread, che prima faceva le AP sempre. Alla 1.12.0 si accende una volta sola per tutti (marca FT8APMigrated1120),
+  // poi vale la scelta salvata
+  ui->actionEnable_AP_FT8->setChecked (nbm::loadFt8ApSetting (*m_settings));
   ui->actionEnable_AP_JT65->setChecked (m_settings->value ("JT65AP", false).toBool());
   ui->actionAuto_Clear_Avg->setChecked (m_settings->value ("AutoClearAvg", false).toBool());
   ui->actionDisable_clicks_on_waterfall->setChecked (m_settings->value ("DisableClicksOnWaterfall", false).toBool());

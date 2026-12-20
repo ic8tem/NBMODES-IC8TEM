@@ -257,7 +257,7 @@ Om du använder flera radioapparater eller stationer är varje WSJT-X-konfigurat
 
 I samma meny, avsnittet «Visa», väljer du vy: **Normal vy**, **Kompakt vy**, **MSHV-vy** eller **JTDX-vy**. Sedan 1.11.0 är kommandona desamma i alla vyer; ett kommando som är på men inte visas i vyn listas som **⚠ Active, not shown here: …** (aktivt, visas inte här: …).
 
-**JTDX-vyn** använder **tre kolumner** (Bandaktivitet, Rx-frekvens och kommandon sida vid sida) när fönstret tillåter det, till exempel på 15"-skärmar med 1366×768 eller 1280×720. **JTDX view, two columns** (JTDX-vy, två kolumner) lägger avkodningarna sida vid sida i full bredd och kommandona i en remsa under dem.
+**JTDX-vyn** är som i JTDX: Bandaktivitet till vänster i full höjd, kommandona över och under Rx-frekvens, med smala knappar. Från 1.12.0 finns formerna med tre och med två kolumner inte längre.
 
 Om den valda layouten inte får plats använder NBMODES den närmaste som får plats och skriver det i loggen (raden «Disposizione finestra»).
 
@@ -372,6 +372,46 @@ A priori-avkodningar (märkta a1…a9, q1…q3) är de svagaste men också de me
 - **visar alltid direkt** meddelanden till dig från stationen du har QSO med.
 
 Från 50 MHz och uppåt är filtret avstängt som standard (rutan «Även från 50 MHz»). Benchmark-fönstret visar statistik och låter dig visa tillbakahållna rader för hand (märket **[MAN]**, skickas aldrig till den automatiska sekvensen) eller lita på en avsändare under sessionen.
+
+### Vad varje märke betyder
+
+Märket säger **vad avkodaren har tagit för givet**: den delen av meddelandet har den inte läst ur signalen, den har antagit den. Resten (de «???») har den verkligen läst. Ju fler delar som tas för givna, desto fler svaga signaler kommer fram, men desto lättare blir raden fel.
+
+I FT8 arbetar två avkodare: den **flertrådiga** (standard, kommer från JTDX) och den från **WSJT-X** (med den flertrådiga avstängd). De letar efter samma saker, med några skillnader som står i tabellen. I exemplen är du IC8TEM och i rutan DX Call står K1ABC (lokator FN42).
+
+| Märke | Vad det tar för givet | När det visas | Hur mycket du kan lita på det, exempel |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: bara att det är ett CQ (i tester «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | när du ropar CQ eller inte är i QSO, och efter din 73; med den flertrådiga också när du anropar en DX-station eller skickar rapporten till den | ganska mycket: anropssignal och lokator läses ur signalen; kontrollera en anropssignal du aldrig hört. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: din anropssignal först | med den flertrådiga bara de 2 minuterna efter en av dina sändningar; med WSJT-X när du ropar CQ, anropar en DX-station, skickar rapporten eller 73 | ganska mycket: någon anropar dig, men den anropande stationens anropssignal läses ur en svag signal: kontrollera den. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: din anropssignal och DX-stationens | under QSO:t, med en normal anropssignal (utan konstiga `/`) i rutan DX Call, bara nära din RX- eller TX-frekvens: inom 5 Hz på HF, 15 Hz på 6 och 4 m, 50 Hz från 144 MHz och uppåt (med WSJT-X alltid 50 Hz) | bra: bara rapporten, R:et eller lokatorn återstår att läsa. `IC8TEM K1ABC R-15 a3` |
+| **a4** | hela meddelandet «IC8TEM K1ABC RRR» | efter att du skickat R och rapport (Tx3) eller RRR/RR73 (Tx4), på samma avstånd från RX eller TX som a3 | avkodaren kontrollerar bara att meddelandet finns där: oftast rätt, men på en mycket svag signal kan det vara falskt. `IC8TEM K1ABC RRR a4` |
+| **a5** | hela meddelandet «IC8TEM K1ABC 73» | som a4 | som a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | hela meddelandet «IC8TEM K1ABC RR73» | som a4 | som a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | de två anropssignalerna från en rad avkodad 30 s tidigare (samma period, jämn eller udda), på samma frekvens och med samma DT. Avkodaren provar alla möjliga fortsättningar (rapport, R och rapport, RRR, RR73, 73, lokator) och behåller den tydligaste; var raden innan ett CQ provar den bara samma CQ. Gäller alla stationer, inte bara ditt QSO | bara FT8. Oftast från den sena fasen (MSHV-avkodaren), som «a7 (L)», även med AP av; i huvudavkodaren bara med den flertrådiga avstängd, med AP på och inte i Fox/Hound | medel: har stationen slutat eller bytt frekvens kan det vara ett «spöke» av raden innan. För a priori-filtret bekräftar en a7 inte en annan a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | en lista med hela meddelanden mellan dig och DX-stationen: «IC8TEM K1ABC» ensamt eller med rapport (från −30 till +30), R och rapport, RRR, RR73, 73 eller lokator, och «CQ K1ABC FN42» | bara FT8, bara på din RX-frekvens (±5 Hz), med DX-stationens anropssignal **och** lokator i rutorna, AP på, inte i Fox/Hound, och bara om ingen rad har kommit fram inom 3 Hz från din RX-frekvens under den perioden | avkodaren väljer det meddelande i listan som liknar signalen mest. Hjälper att avsluta ett svårt QSO; med «?» är den inte särskilt säker. `IC8TEM K1ABC R-18 a8` |
+| **a9** | den flertrådiga avkodarens andra hjälpmedel: CQ från DX-stationen du följer, med lokator («CQ K1ABC FN42»), DX-stationens RR73 och 73 till vem som helst («??? K1ABC RR73»), även med en sammansatt anropssignal; de väntade meddelandena i ditt QSO nära din RX-frekvens; hjälpmedlen i Hound. Även raderna från bredbandsavlyssningen (MSHV) med en AP-typ från 9 och uppåt | FT8, flertrådig avkodare | minst säker: kontrollera den alltid innan du svarar. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | som aN (till exempel «a3 d»): rad räddad med drift och hittad med den a priori-hjälpen | FT8, driftsräddning (från 144 MHz), med AP på | som koden aN; a priori-filtret håller tillbaka den som de andra AP-raderna. `IC8TEM K1ABC -15 a3 d` |
+
+I Q65 börjar märket med **q**:
+
+| Märke | Vad det tar för givet | Hur mycket du kan lita på det, exempel |
+|---|---|---|
+| **q0** | inget: vanlig avkodning, inte a priori | som en rad utan märke. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | som a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | som a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», eller en lista med hela meddelanden mellan dig och DX-stationen, som a8 | som a3 eller a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», efter att du skickat R och rapport | som a4 (sällsynt) |
+| **q5** | listan från q3, där även signalens drift söks | som a8 (sällsynt) |
+
+Siffran efter Q65-märket räknar perioderna som summerats med medelvärdet («q32» = q3 över 2 perioder). «#» i slutet betyder att stationen (i läget Q65 Pile-up) meddelar att den tagit emot motstationens senaste sändning. A priori-filtret behandlar q1…q5 som a1…a9; q0 inte.
+
+Övriga tecken i samma kolumn:
+
+- **?** efter meddelandet, grå text: AP-avkodning av låg kvalitet (eller hittad av den känsliga motorn). En a8 får det när likheten med det valda meddelandet är dålig. En a7 har det aldrig.
+- **(L)**: raden kommer från den sena fasen; det kan stå efter ett märke («a7 (L)»). Ensamt är det ingen a priori-hjälp.
+- **d**: rad räddad med drift (se «Drift (från 144 MHz)»). Har den hittats med en a priori-hjälp står koden före «d» («a3 d», se tabellen), och a priori-filtret håller tillbaka den som de andra AP-raderna.
+
+I de andra trafiksätten: **FT4** har bara a1, a2, a3 och a6 (a3 och a6 bara inom 50 Hz från din RX-frekvens, ingen AP i Fox/Hound); **FST4** har a1, a2, a3 och a6; **JT65** med AP har «aN», med en siffra till när den använder medelvärde. I Hound och i tester ändras innehållet i a1…a6 lite (till exempel a1 = «CQ TEST ???»), och den flertrådiga avkodaren märker i Hound de flesta av sina AP-avkodningar med a9.
 
 ## Brus och störningar
 
@@ -726,6 +766,6 @@ Ett särskilt tack till **betatestarna**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · IZ5MMT · I2SVA
 
 och till alla radioamatörer som provar testversionerna och skickar sina loggar.

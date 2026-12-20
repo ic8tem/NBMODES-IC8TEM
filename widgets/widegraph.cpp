@@ -121,6 +121,17 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
 
   connect (ui->widePlot, &CPlotter::jttyDecodeAgainAtSample,
            this, &WideGraph::jttyDecodeAgainAtSample);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta -> DX Call, casella «Tx on call»)
+  connect (ui->widePlot, &CPlotter::jttyCallClicked, this, [this] (QString const& call, int frequency) {
+      emit jttyCallClicked (call, frequency, ui->cbCallTx->isChecked ());
+    });
+
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
+  // labels expire on their own, whether or not anything new is decoded
+  auto * callTimer = new QTimer {this};
+  callTimer->setInterval (1000);
+  connect (callTimer, &QTimer::timeout, this, &WideGraph::refreshJttyCalls);
+  callTimer->start ();
 
   {
     //Restore user's settings
@@ -143,6 +154,8 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     ui->widePlot->setBars(m_bars);
     m_freq=m_settings->value("Freq",true).toBool();
     ui->cbFreq->setChecked(m_freq);
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (casella «Tx on call», spenta di serie)
+    ui->cbCallTx->setChecked (m_settings->value ("CallClickSetsTx", false).toBool ());
     ui->widePlot->showFreq(m_freq);
     // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): di serie la casella
     // diceva 5 Bins/Pixel e la cascata ne usava 4 (piu' sotto): con la casella sbagliata il conto dei pixel per
@@ -426,6 +439,7 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("Timestamp",m_timestamp);
   m_settings->setValue ("Bars", m_bars);
   m_settings->setValue ("Freq", m_freq);
+  m_settings->setValue ("CallClickSetsTx", ui->cbCallTx->isChecked ());   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09
   m_settings->setValue ("FminPerBand", m_fMinPerBand);
 }
 
@@ -543,13 +557,14 @@ void WideGraph::drawJttyAverage ()
   m_jttySpectrumSum.fill (0);
 }
 
-void WideGraph::jttyReceptionEnded ()
+void WideGraph::jttyReceptionEnded (bool endOfFile)
 {
   drawJttyAverage ();
   if (m_jttyLastRow.reception) {
     auto gap = m_jttyLastRow;
     gap.beginSample = gap.endSample;
     gap.gap = true;
+    gap.endOfFile = endOfFile;   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0c95e89 (niente «Input interrupted» a fine WAV)
     std::fill (std::begin (m_swide), std::end (m_swide), 1.0e30f);
     ui->widePlot->setJttyRow (gap);
     ui->widePlot->draw (m_swide, true, false);
@@ -649,10 +664,54 @@ void WideGraph::setTxFreq(int n)                                   //setTxFreq
   ui->widePlot->setTxFreq(n);
 }
 
+// IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph) e 049f021 (etichette anche
+// dalle decodifiche dei file WAV, che restano fino al file successivo o alla ricezione dal vivo)
+void WideGraph::jttyCallUpdate (qint64 messageId, QString const& text, float frequency,
+                                bool growing, QString const& myCall, bool fromFile)
+{
+  if (m_mode != "JTTY") return;
+  setJttyCallsFromFile (fromFile);
+  if (m_jttyCalls.update (messageId, text, frequency, growing, myCall,
+                          QDateTime::currentMSecsSinceEpoch ())) {
+    refreshJttyCalls ();
+  }
+}
+
+void WideGraph::clearJttyCalls ()
+{
+  m_jttyCalls.clear ();
+  ui->widePlot->setCallLabels ({});
+}
+
+void WideGraph::setJttyCallsFromFile (bool fromFile)
+{
+  if (fromFile == m_jttyCalls.fromFile ()) return;
+  m_jttyCalls.setFromFile (fromFile);
+  refreshJttyCalls ();
+}
+
+void WideGraph::refreshJttyCalls ()
+{
+  // NBMODES: fuori da JTTY (il caso comune) niente da fare, nemmeno l'ora, a ogni scatto del timer di 1 s
+  if (m_mode != "JTTY" && m_jttyCalls.isEmpty ()) {
+    ui->widePlot->setCallLabels ({});
+    return;
+  }
+  ui->widePlot->setCallLabels (m_mode == "JTTY"
+                               ? m_jttyCalls.labels (QDateTime::currentMSecsSinceEpoch ())
+                               : QVector<WaterfallCalls::Label> {});
+}
+
 void WideGraph::setMode(QString mode)                              //setMode
 {
-  if (m_mode == "JTTY" && mode != m_mode) jttyReceptionEnded ();
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (via le etichette uscendo da JTTY) e 2dfa1ec («Tx on call»
+  // solo in JTTY)
+  if (m_mode == "JTTY" && mode != m_mode) {
+    jttyReceptionEnded ();
+    clearJttyCalls ();
+  }
   m_mode=mode;
+  ui->cbCallTx->setVisible(m_mode == "JTTY");    // only used by the JTTY call labels
   ui->fSplitSpinBox->setVisible(m_mode.startsWith("FST4"));
   ui->fSplitSpinBox->setEnabled(m_mode.startsWith("FST4"));
   ui->labTime->setVisible(!m_mode.startsWith("FST4"));
@@ -721,6 +780,8 @@ void WideGraph::setDialFreq(double d)                             //setDialFreq
 
 void WideGraph::setRxBand (QString const& band)
 {
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (le etichette di un'altra banda non valgono piu')
+  if (band != m_rxBand) clearJttyCalls ();
   m_rxBand = band;
   if ("60m" == m_rxBand)
     {

@@ -465,6 +465,14 @@ set_tests_properties (test_configuration_dialog_layout_scaled PROPERTIES
   ENVIRONMENT "QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.5"
 )
 
+# IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» (classi di carico, profilo leggero, aggancio delle righe)
+# MessageBox e la ricerca delle Impostazioni (in wsjt_qt) scrivono nel registro: serve Logger.cpp come negli altri test
+add_executable (test_nbm_cpu_load test_nbm_cpu_load.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_link_libraries (test_nbm_cpu_load wsjt_qt Boost::log_setup Qt5::Test Qt5::Widgets)
+target_compile_definitions (test_nbm_cpu_load PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
+add_test (NAME test_nbm_cpu_load COMMAND test_nbm_cpu_load)
+set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
@@ -606,6 +614,18 @@ target_include_directories (test_nbm_colors PRIVATE ${CMAKE_SOURCE_DIR}/lib)
 target_link_libraries (test_nbm_colors wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Boost::log_setup)
 add_test (NAME test_nbm_colors COMMAND test_nbm_colors)
 
+# IC8TEM-Claude (19/12, voce 525): server TCI per gli altri programmi: porta, audio RX, comandi CAT (WebSocket locale)
+add_executable (test_nbm_tci_relay
+  test_nbm_tci_relay.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmRigServer.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp
+)
+target_include_directories (test_nbm_tci_relay PRIVATE ${CMAKE_SOURCE_DIR}/lib)
+# voce 525 seguito: anche i campi dei parametri (NbmTciServerParams in wsjt_qt), finestre senza schermo
+target_link_libraries (test_nbm_tci_relay wsjt_qt wsjt_cxx Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Widgets Boost::log_setup)
+add_test (NAME test_nbm_tci_relay COMMAND test_nbm_tci_relay)
+set_tests_properties (test_nbm_tci_relay PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 # IC8TEM-Claude (9/12, voce 19): prefiltro di aircraft::windows(), stesse finestre del calcolo completo (dati finti)
 add_executable (test_nbm_aircraft_prefilter
   test_nbm_aircraft_prefilter.cpp
@@ -645,6 +665,23 @@ endif ()
 set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+
+# IC8TEM-Claude (19/12, voce 530, IT9SVJ): pulsanti e campi della finestra principale alti quanto il testo piu' poco
+# (non un minimo fisso), mai sotto 20 px, anche a scala 125% e 150%
+add_executable (test_nbm_button_height test_nbm_button_height.cpp)
+target_include_directories (test_nbm_button_height PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_button_height PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
+target_link_libraries (test_nbm_button_height wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_button_height PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_button_height COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_125 COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_150 COMMAND test_nbm_button_height)
+add_test (NAME test_nbm_button_height_dpi120 COMMAND test_nbm_button_height)
+set_tests_properties (test_nbm_button_height PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+set_tests_properties (test_nbm_button_height_125 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.25" TIMEOUT 60)
+set_tests_properties (test_nbm_button_height_150 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.5" TIMEOUT 60)
+# Windows a 125% con Qt 5.15 (fattore arrotondato a 1): caratteri piu' grandi in px, valori del foglio di stile invariati
+set_tests_properties (test_nbm_button_height_dpi120 PROPERTIES ENVIRONMENT "${_nbm_jtdx_env};QT_FONT_DPI=120" TIMEOUT 60)
 
 # IC8TEM-Claude (10/12, voce 104): fascia in alto della vista compatta G19 a 750/960/1366 px, italiano e tedesco
 add_executable (test_nbm_compact_bar_fit test_nbm_compact_bar_fit.cpp)
@@ -905,6 +942,14 @@ target_include_directories (test_nbm_fsk441_seq PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_fsk441_seq Qt5::Test)
 add_test (NAME test_nbm_fsk441_seq COMMAND test_nbm_fsk441_seq)
 set_tests_properties (test_nbm_fsk441_seq PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (19/12, voce 537, IK0NHT): ricerca della FTD3XX.dll per l'IC-7610 diretto (intestazione PE a 32/64 bit,
+# elenco dei percorsi, messaggi), senza radio e senza DLL vere
+add_executable (test_nbm_d3xx_find test_nbm_d3xx_find.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmD3xxFind.hpp)
+target_include_directories (test_nbm_d3xx_find PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_d3xx_find Qt5::Test)
+add_test (NAME test_nbm_d3xx_find COMMAND test_nbm_d3xx_find)
+set_tests_properties (test_nbm_d3xx_find PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV, macro di serie = messaggi di oggi
 add_executable (test_nbm_tx_macros test_nbm_tx_macros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmTxMacros.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmFsk441Seq.cpp)
 target_include_directories (test_nbm_tx_macros PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1181,6 +1226,15 @@ target_compile_definitions (test_nbm_cq_return PRIVATE NBM_SOURCE_DIR="${CMAKE_S
 target_link_libraries (test_nbm_cq_return Qt5::Test)
 add_test (NAME test_nbm_cq_return COMMAND test_nbm_cq_return)
 set_tests_properties (test_nbm_cq_return PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo (CQ NA...) fuori dal Fox con la casella SuperFox accesa, in
+# tutte le viste (NbmCqDirected.hpp; le prove sui sorgenti leggono mainwindow.cpp e mainwindow_nbmlayout.cpp)
+add_executable (test_nbm_cq_directed test_nbm_cq_directed.cpp)
+target_include_directories (test_nbm_cq_directed PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_cq_directed PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_cq_directed Qt5::Test)
+add_test (NAME test_nbm_cq_directed COMMAND test_nbm_cq_directed)
+set_tests_properties (test_nbm_cq_directed PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (16/12, voce 455, IZ1DNQ): dial TX vicina alla RX prima del PTT
 add_executable (test_nbm_tx_window test_nbm_tx_window.cpp)
@@ -1994,3 +2048,44 @@ target_include_directories (test_nbm_ini_backup PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_ini_backup Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_ini_backup COMMAND test_nbm_ini_backup)
 set_tests_properties (test_nbm_ini_backup PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore (NbmMaCardShow.hpp)
+add_executable (test_nbm_ma_card_show test_nbm_ma_card_show.cpp)
+target_include_directories (test_nbm_ma_card_show PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ma_card_show Qt5::Test)
+add_test (NAME test_nbm_ma_card_show COMMAND test_nbm_ma_card_show)
+set_tests_properties (test_nbm_ma_card_show PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (19/12, voce 527, IT9SVJ): barra dei secondi in tutte le viste, conti in NbmPeriodBar.hpp (FT4, FT8, Q65, MSK144)
+add_executable (test_nbm_period_bar test_nbm_period_bar.cpp)
+target_include_directories (test_nbm_period_bar PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_period_bar Qt5::Test)
+add_test (NAME test_nbm_period_bar COMMAND test_nbm_period_bar)
+set_tests_properties (test_nbm_period_bar PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (19/12, voce 528, IC8TEM per IK5AEQ: «Variante A»): vista «1024» essenziale FT8 (NbmView1024.hpp)
+add_executable (test_nbm_view1024 test_nbm_view1024.cpp)
+target_include_directories (test_nbm_view1024 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_view1024 Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_view1024 COMMAND test_nbm_view1024)
+set_tests_properties (test_nbm_view1024 PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (19/12, voce 542): file nbm_*.cfg per il decoder riscritti solo se cambiano (widgets/NbmCfgWrite.hpp)
+add_executable (test_nbm_cfg_write test_nbm_cfg_write.cpp)
+target_include_directories (test_nbm_cfg_write PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_cfg_write Qt5::Test)
+add_test (NAME test_nbm_cfg_write COMMAND test_nbm_cfg_write)
+set_tests_properties (test_nbm_cfg_write PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (19/12, voce 542): cascata, al movimento del mouse si ridisegnano solo le strisce delle linee bianche
+add_executable (test_plotter_hover
+  test_plotter_hover.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/plotter.cpp)
+target_link_libraries (test_plotter_hover PRIVATE wsjt_qt Qt5::Test)
+wsjt_link_common_fortran (test_plotter_hover)
+add_test (NAME test_plotter_hover COMMAND test_plotter_hover)
+set_tests_properties (test_plotter_hover PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+# IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS): «Segnala problema» con il registro in UTC, la fine della sessione
+# precedente e i rapporti di crash (widgets/NbmReportLog.hpp)
+add_executable (test_nbm_report_log test_nbm_report_log.cpp)
+target_include_directories (test_nbm_report_log PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_report_log Qt5::Test)
+add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
+set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)

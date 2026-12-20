@@ -257,7 +257,7 @@ Els **subperfils per indicatiu** són una altra cosa: canvien només l'indicatiu
 
 Al mateix menú, a la part de les vistes, tries la vista: **Vista normal**, **Vista compacta**, **Vista MSHV** o **Vista JTDX**. Des de la 1.11.0 les ordres són les mateixes a totes les vistes; una ordre activada que la vista no mostra apareix a «⚠ Active, not shown here: …» (activa, no es mostra aquí).
 
-La **Vista JTDX** fa servir **tres columnes** (Activitat de banda, Freqüència RX i ordres una al costat de l'altra) quan la finestra ho permet, per exemple a les pantalles de 15" a 1366×768 o 1280×720. **JTDX view, two columns** (vista JTDX, dues columnes) posa les descodificacions una al costat de l'altra a tota l'amplada i les ordres en una franja a sota.
+La **Vista JTDX** és com a JTDX: Activitat de banda a l'esquerra a tota l'alçada, les ordres a sobre i a sota de Freqüència RX, amb botons estrets. Des de la 1.12.0 ja no hi ha les formes de tres i de dues columnes.
 
 Si la disposició triada no hi cap, NBMODES fa servir la més propera que hi cap i ho escriu al registre (línia «Disposizione finestra»).
 
@@ -372,6 +372,46 @@ Les descodificacions a priori (marcades a1…a9, q1…q3) són les més febles p
 - **mostra sempre de seguida** els missatges per a tu de l'estació amb qui fas el QSO.
 
 Des de 50 MHz el filtre està apagat per defecte (casella «També des de 50 MHz»). La finestra del banc de proves mostra estadístiques i permet mostrar a mà les línies retingudes (marca **[MAN]**, mai passada a la seqüència automàtica) o fiar-se d'un emissor durant la sessió.
+
+### Què vol dir cada sigla
+
+La sigla diu **què ha donat per conegut el descodificador**: aquella part del missatge no l'ha llegida del senyal, l'ha suposada. La resta (els «???») sí que l'ha llegida. Com més parts dona per conegudes, més senyals febles surten, però més fàcil és que la línia sigui errònia.
+
+A l'FT8 treballen dos descodificadors: el **multifil** (per defecte, ve de JTDX) i el de **WSJT-X** (amb el multifil apagat). Busquen les mateixes coses, amb alguna diferència escrita a la taula. Als exemples tu ets IC8TEM i a la casella DX Call hi ha K1ABC (locator FN42).
+
+| Sigla | Què dona per conegut | Quan apareix | Quant te'n pots fiar, exemple |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: només que és un CQ (en concursos «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | quan crides CQ o no ets en QSO, i després del teu 73; amb el multifil també quan crides un DX o li envies el report | bastant: indicatiu i locator es llegeixen del senyal; comprova un indicatiu que no has sentit mai. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: el teu indicatiu al principi | amb el multifil només els 2 minuts després d'una transmissió teva; amb WSJT-X quan crides CQ, crides un DX, envies el report o el 73 | bastant: algú et crida, però l'indicatiu d'aquella estació es llegeix d'un senyal feble: comprova'l. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: el teu indicatiu i el del DX | durant el QSO, amb un indicatiu normal (sense `/` estranyes) a la casella DX Call, només prop de la teva freqüència RX o TX: dins de 5 Hz en HF, 15 Hz a 6 i 4 m, 50 Hz des de 144 MHz (amb WSJT-X sempre 50 Hz) | bona: només queda per llegir el report, la R o el locator. `IC8TEM K1ABC R-15 a3` |
+| **a4** | tot el missatge «IC8TEM K1ABC RRR» | després d'enviar la R i report (Tx3) o RRR/RR73 (Tx4), a la mateixa distància de la RX o TX que a3 | el descodificador només comprova que aquell missatge hi sigui: normalment és correcta, però en un senyal feblíssim pot ser falsa. `IC8TEM K1ABC RRR a4` |
+| **a5** | tot el missatge «IC8TEM K1ABC 73» | com a4 | com a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | tot el missatge «IC8TEM K1ABC RR73» | com a4 | com a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | els dos indicatius d'una línia descodificada 30 s abans (mateix període, parell o senar), a la mateixa freqüència i amb el mateix DT. El descodificador prova totes les continuacions possibles (report, R i report, RRR, RR73, 73, locator) i es queda la més clara; si la línia d'abans era un CQ només prova el mateix CQ. Val per a totes les estacions, no només per al teu QSO | només FT8. Normalment de la fase tardana (descodificador MSHV), com a «a7 (L)», fins i tot amb AP apagat; al descodificador principal només amb el multifil apagat, amb AP encès i fora de Fox/Hound | mitjana: si l'estació ha parat o ha canviat de freqüència, pot ser un «fantasma» de la línia d'abans. Per al filtre a priori una a7 no confirma una altra a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | una llista de missatges complets entre tu i el DX: «IC8TEM K1ABC» sol o amb report (de −30 a +30), R i report, RRR, RR73, 73 o locator, i «CQ K1ABC FN42» | només FT8, només a la teva freqüència RX (±5 Hz), amb indicatiu **i** locator del DX a les caselles, AP encès, fora de Fox/Hound, i només si en aquell període no ha sortit cap línia a menys de 3 Hz de la teva freqüència RX | el descodificador tria el missatge de la llista més semblant al senyal. Serveix per tancar un QSO difícil; amb el «?» és poc segura. `IC8TEM K1ABC R-18 a8` |
+| **a9** | les altres ajudes del multifil: el CQ del DX que segueixes, amb el seu locator («CQ K1ABC FN42»), els RR73 i 73 d'aquest DX cap a qualsevol («??? K1ABC RR73»), també amb un indicatiu compost; els missatges del teu QSO esperats prop de la teva freqüència RX; les ajudes en Hound. També les línies de la descodificació de banda ampla (MSHV) amb un tipus d'AP de 9 o més | FT8, descodificador multifil | la menys segura: comprova-la sempre abans de respondre. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | com aN (per exemple «a3 d»): línia recuperada amb la deriva i trobada amb aquella ajuda a priori | FT8, recuperació de la deriva (des de 144 MHz), amb AP activat | com la sigla aN; el filtre a priori la reté com les altres línies AP. `IC8TEM K1ABC -15 a3 d` |
+
+A Q65 la sigla comença per **q**:
+
+| Sigla | Què dona per conegut | Quant te'n pots fiar, exemple |
+|---|---|---|
+| **q0** | res: descodificació normal, no a priori | com una línia sense sigla. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | com a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | com a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», o bé una llista de missatges complets entre tu i el DX, com a8 | com a3 o a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», després d'enviar la R i report | com a4 (rara) |
+| **q5** | la llista de q3, buscant també la deriva del senyal | com a8 (rara) |
+
+La xifra després de la sigla Q65 compta els períodes sumats amb la mitjana («q32» = q3 en 2 períodes). El «#» final vol dir que l'estació (en mode pile-up Q65) indica que ha copiat l'última transmissió del seu corresponsal. El filtre a priori tracta q1…q5 com a1…a9; q0 no.
+
+Altres signes a la mateixa columna:
+
+- **?** després del missatge, text gris: descodificació AP de qualitat baixa (o trobada pel motor sensible). Una a8 el porta quan la semblança amb el missatge triat és escassa. Una a7 no el porta mai.
+- **(L)**: la línia ve de la fase tardana; pot seguir una sigla («a7 (L)»). Tota sola no és una ajuda a priori.
+- **d**: línia recuperada amb la deriva (mira «Deriva (des de 144 MHz)»). Si s'ha trobat amb una ajuda a priori, la sigla va abans de la «d» («a3 d», mira la taula) i el filtre a priori la reté com les altres línies AP.
+
+En els altres modes: **FT4** només té a1, a2, a3 i a6 (a3 i a6 només a menys de 50 Hz de la teva freqüència RX, sense AP en Fox/Hound); **FST4** té a1, a2, a3 i a6; **JT65** amb AP té «aN», amb una xifra més si fa servir la mitjana. En Hound i en els concursos el contingut d'a1…a6 canvia una mica (per exemple a1 = «CQ TEST ???»), i en Hound el multifil marca a9 gran part de les seves descodificacions AP.
 
 ## Soroll i interferències
 
@@ -722,6 +762,6 @@ Un agraïment especial als **beta testers**:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ · IZ5MMT · I2SVA
 
 i a tots els radioaficionats que proven les versions de prova i envien els seus registres.

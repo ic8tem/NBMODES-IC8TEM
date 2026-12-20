@@ -2844,6 +2844,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Цим трансивером керує інший NBMODES: з цієї копії, яка лише приймає звук, перевірка CAT неможлива. Щоб керувати трансивером звідси, закрийте інший NBMODES і перезапустіть цей або виберіть інший трансивер чи порт.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Сервер TCI для інших програм</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Програми, що працюють за TCI (логери, панелі, скімери), підключаються сюди: вони отримують RX-аудіо і стан CAT (частота, режим, split, TX) і, якщо дозволено, встановлюють частоту. Передача і режим залишаються за NBMODES. Сервер вмикається в меню Інструменти, там же є ці параметри.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -13922,9 +13930,9 @@ The source was opened read-only.</source>
         <translation>ExtIO DLL, лише 64-бітні (більшість ExtIO для HDSDR 32-бітні)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 напряму, порт I/Q [USB 2] (драйвер FTDI D3XX з пакета Icom)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 напряму, порт I/Q [USB 2] (драйвер FTDI D3XX: FTD3XX.dll тієї ж розрядності, що й програма; її файл або тека в полі «Файл або DLL», порожньо = автоматичний пошук)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -18535,6 +18543,10 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
         <translation>Параметри прийому</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Гучність і TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · чутливий рушій призупинено</translation>
     </message>
@@ -20904,6 +20916,54 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
             <numerusform>%n станції за останні 30 хвилин · оновлено о %1 UTC</numerusform>
             <numerusform>%n станцій за останні 30 хвилин · оновлено о %1 UTC</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Спрямований CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Спрямований CQ у FT8 і FT4 (CQ DX, CQ NA, CQ POTA...): іде в Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Картка Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Показує або ховає картку Multi Answer в усіх виглядах. Приховування не вимикає Multi Answer: якщо він увімкнений, угорі з&apos;являється зелена мітка «MA увімк.»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Показати</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Зніміть позначку, щоб сховати картку Multi Answer: Multi Answer лишається увімкненим або вимкненим. Щоб знову її побачити: Вигляд › Картка Multi Answer або зелена мітка «MA увімк.» угорі</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA увімк.</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer увімкнений, його картку сховано. Натисніть, щоб знову показати картку</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Програми, які підтримують лише TCI, підключаються сюди: вони читають стан CAT і RX-аудіо і, якщо дозволено, встановлюють частоту NBMODES. Передача залишається за NBMODES. Параметри: Інструменти › Сервери для інших програм.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Параметри сервера TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Сервер TCI для інших програм</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Сервер вмикається і вимикається в Інструменти › Сервери для інших програм. Ті самі параметри є в Налаштування › Звітування.</translation>
     </message>
 </context>
 <context>
@@ -31609,9 +31669,39 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>Драйвер FTDI D3XX не знайдено (FTD3XX.dll / libftd3xx): встановіть пакет Icom USB I/Q</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll у %1 не містить функцій D3XX (стара або інша версія): встановіть актуальну FTD3XX.dll із сайту FTDI (сторінка D3XX Drivers) у %2 або вкажіть шлях до неї в полі «Файл або DLL» джерела прийому SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Не вдалося завантажити FTD3XX.dll (%1 біт) з %2: скопіюйте %1-бітну FTD3XX.dll із сайту FTDI (сторінка D3XX Drivers) у %3 або вкажіть шлях до неї в полі «Файл або DLL» джерела прийому SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Знайдено FTD3XX.dll (%1 біт) у %2: цей NBMODES %3-бітний і потребує %3-бітної FTD3XX.dll (сайт FTDI, сторінка D3XX Drivers). Скопіюйте її в %4 або вкажіть шлях до неї в полі «Файл або DLL» джерела прийому SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>Драйвер FTDI D3XX не знайдено (FTD3XX.dll). 1) Встановіть драйвер FTDI D3XX (пакет Icom USB I/Q або сайт FTDI, сторінка D3XX Drivers); 2) скопіюйте %1-бітну FTD3XX.dll у %2 або вкажіть шлях до неї в полі «Файл або DLL» джерела прийому SDR; 3) під'єднайте порт [USB 2] IC-7610 кабелем USB 3.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>немає пристрою D3XX: чи під'єднано IC-7610 до порту [USB 2] кабелем USB 3?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Вбудована в NBMODES FTD3XXWU.dll (драйвер WinUSB від FTDI) теж не бачить радіостанцію: з драйвером із пакета Icom потрібна FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>У Linux звичайному користувачеві потрібне ще правило udev для USB 0c26:0029 (файл 99-icom-ic7610-d3xx.rules, див. посібник, «IC-7610 напряму»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
@@ -37371,6 +37461,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Усі станції, що прийняли вас за останні 30 хвилин, із дБ і відстанню, за даними PSK Reporter. Потрібен інтернет.</translation>
     </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Показує або ховає картку Multi Answer. Multi Answer лишається увімкненим або вимкненим.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Порт, адреса, аудіо і CAT сервера TCI. Якщо сервер увімкнено, він сам перезапускається.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37413,6 +37511,1144 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Оновлений посібник італійською, англійською та ще 19 мовами.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Якщо сервер увімкнено, він сам перезапускається з новими параметрами. Передача та TX-аудіо від інших програм залишаються заблокованими.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Надсилати RX-аудіо програмам, які його запитують</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Типово 41001. Не порт сервера TCI радіостанції (ExpertSDR 40001, Thetis 50001) і не порт сервера rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Лише цей ПК (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Локальна мережа (ПК вашої домашньої мережі)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Лише цей ПК — безпечний вибір. Локальна мережа дозволяє підключитися також логеру чи скімеру на іншому ПК у домі.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Слухати на:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Увага: будь-який ПК локальної мережі може підключитися без пароля, отримувати RX-аудіо і, якщо дозволено нижче, змінювати частоту. Публічні адреси відхиляються, але ніколи не відкривайте цей порт на роутері. Windows може запитати, чи пропускати NBMODES через брандмауер: дозвольте лише для приватних мереж.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Програми, які запитують audio_start, отримують аудіо, яке приймає NBMODES, у вибраному ними форматі.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Лише читання (частота, режим, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Читання і зміна частоти</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Передача, TX-аудіо, режим і split в обох випадках залишаються за NBMODES.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-бітне ціле</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-бітне ціле</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-бітне ціле</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-бітне з рухомою комою</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Моно</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Стерео</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Типове аудіо:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Формат, який програма отримує, доки не запитає інший. Більшість програм TCI вибирають свій; 48000 Hz, 32-бітне з рухомою комою, стерео — формат ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Порт %1 не між %2 і %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Порт %1 — це порт сервера TCI радіостанції: виберіть інший (типово 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Порт %1 уже використовує сервер rigctld NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Порт %1 уже використовує інша програма на цьому комп&apos;ютері.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Сервер TCI для інших програм (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Сервер TCI для інших програм (ws://%1:%2, локальна мережа)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>легке</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>середнє</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>важке</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>дуже важке</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>добре</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>обережно</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>не рекомендовано</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Усі опції, що навантажують CPU і пам'ять (RAM), в одному місці. Кожне поле — те саме, що й на його звичному місці: те, що ви змінюєте тут, переходить туди, коли натискаєте OK. Навантаження = середня частка ОДНОГО ядра старого ПК (ядро старого ПК дорівнює приблизно третині ядра сучасного i7) і MB RAM, що додаються, коли опція ввімкнена.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Виміряно зараз, кожні 3 секунди, поки відкрита ця вкладка: NBMODES і його декодери разом, ті самі числа, що й у Довідка › Ресурси (RAM і CPU).&lt;/p&gt;&lt;p&gt;RAM у використанні = фізична пам'ять; виділено = пам'ять, зарезервована програмою (також та, яку Windows тримає на диску).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Легкий профіль для старих ПК…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Вимикає важкі опції, які не потрібні для QSO (після підтвердження, у якому їх перелічено). Вибрані значення переходять на свої звичні місця, коли натискаєте OK; Скасувати залишає все як було.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Опція</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Навантаження</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>легке: менше 3% старого ядра і менше 20 MB; середнє: 3-15% або 20-60 MB; важке: 15-40% або 60-150 MB; дуже важке: понад 40%, понад 150 MB або ще один процес декодера в кожному періоді</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Середній відсоток ОДНОГО ядра старого ПК, що додається, коли опція ввімкнена</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM, що додаються, коли опція ввімкнена</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Старий ПК</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Оцінка для старого ПК: 2 ядра, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Цей ПК</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Оцінка для ПК, на якому зараз працює NBMODES</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Звичне місце: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Коли навантажує: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Числа виміряно (дослідження 390-490, на i7, перераховано на старе ядро).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Числа оцінено за кодом.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Цей ПК (ядер — %1, RAM — %2 GB): %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>старий або слабкий ПК, тримайте важкі опції вимкненими</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>достатньо потужний для більшості опцій</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Цей ПК: невідомо.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Оцінка з цим вибором на старому ПК з 2 ядрами: близько %1% усього ПК (%2% одного ядра) і %3 MB RAM, у FT8 під час декодування.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Забагато: декодування надходитимуть із запізненням. Використайте легкий профіль.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Високе: вимкніть якусь важку опцію.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Опції не враховано (стан невідомий): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Виміряно зараз (як у Довідка › Ресурси): ще недоступно.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Виміряно зараз (як у Довідка › Ресурси): RAM у використанні %1 MB (%2% ПК), виділено %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% ПК</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Легкий профіль уже використовується: немає важких опцій, які треба вимкнути.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Легкий профіль для старих ПК</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Зміняться ці опції:
+
+• %1
+
+Зміну буде збережено, коли натиснете OK у Налаштуваннях; Скасувати залишає все як було.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Очищення сигналу</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Декодер</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Додаткові декодери й пізня фаза</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Приймачі й сервери</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Графіка</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Мережа, журнал і файли</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Подавлювач імпульсних завад NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Рядок «Сигнал» › NB2; ☰ › Декодування › Очищення сигналу</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>у кожному періоді, але лише коли в аудіо є імпульси; у FT4 і Q65 — друге повне декодування</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Вмикайте лише при справжніх імпульсних завадах. У Q65 на ПК з 2 ядрами може подвоїти роботу декодера.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>Компенсація АРП FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Рядок «Сигнал» › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>лише FT8, фінальне декодування, лише коли рівень змінюється на 2 дБ або більше</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP несучих (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Декодування › Очищення сигналу</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>лише MSK144, на кожному аудіоблоці</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2, що зберігає пінги (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Приховувати постійні несучі (вивчена маска)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Вигляд › Оформлення › Малювання водоспаду і спектра</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>на кожному рядку водоспаду</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart на I/Q від SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Файл › Джерело прийому SDR…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>завжди, поки SDR приймає; більше при високій частоті дискретизації</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Чутливий рушій (експериментально)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Декодування</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>фінальне багатопотокове декодування FT8 і FT4; сам призупиняється, коли ПК на межі</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: близько 4% більше роботи для декодера; FT4: близько 45% більше.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Вхідна частина JTDX rc9 (експериментально)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>кожне багатопотокове декодування FT8; сама призупиняється, коли ПК на межі</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Глибина декодування</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Рядок «Сигнал» › Глибина; ☰ › Декодування</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>кожне декодування: у багатопотоковому FT8 майже нічого, більше у FT4, Q65, JT65 і MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Швидкий</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Звичайний</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Глибокий</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>У FT8 залиште Глибокий: там він майже нічого не коштує.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>Цикли декодування FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Декодування › Параметри › Цикли декодування</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>кожне багатопотокове декодування FT8 (1, 2, 3 цикли = 3, 6, 9 проходів); регулятор навантаження прибирає один, коли ПК запізнюється</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 цикл</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 цикли</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 цикли</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>Цикли декодування FT8 лише під час прийому</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Декодування › Параметри › Цикли декодування › Лише прийом (TX вимкнено)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>лише з вимкненим TX: замінює рядок вище</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Як вище</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>Чутливість декодера FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Декодування › Параметри › Чутливість декодера</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>кожне багатопотокове декодування FT8; регулятор навантаження знижує її першою</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Найменший</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Низькі пороги</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Низькі пороги + підпрохід</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Початок декодування FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Декодування › Параметри › Початок декодування</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>кожен період FT8: 2-Stage і 3-Stage додають одне або два ранні декодування</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Рано</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Пізно</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Проріджування кандидатів FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Декодування › Потужність ПК › Проріджування кандидатів FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>кожне багатопотокове декодування FT8</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Автоматично</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Вимкнено: усі кандидати</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>На 40 тестових періодах: 40% = на 13% менше часу ціною на 0,2% менше декодувань.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Пристосувати декодер до ПК</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Декодування › Потужність ПК</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>завжди: коли ПК запізнюється, прибирає кандидатів, чутливість і цикли та декодує до 3000 Гц</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Увімкнено</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Вимкнено</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Тримайте ввімкненим: на повільному ПК саме воно полегшує роботу.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>Історія AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Декодування › AP і усереднення</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Корисно й дешево: добре навіть на старому ПК.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Утримувати слабкі непідтверджені AP-декодування</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>для кожного слабкого рядка AP; кілька запитів до PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Увімкнути AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>кожне декодування FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Широкосмуговий пошук позивного DX</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Декодування › Параметри</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>кожне багатопотокове декодування FT8 із введеним позивним DX</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Відновлення дрейфу (від 144 МГц)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Декодування › Відновлення дрейфу</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 від 144 МГц і вище, лише в періодах, коли DX не декодовано</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Розпізнавати SuperFox у звичайному FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Декодування › Режим</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>одне додаткове декодування SuperFox кожні 30 с</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>На ПК з менш ніж 4 потоками вже вимкнено за замовчуванням.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Усереднення (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>лише Q65 і JT65, кожен період</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Пізня фаза (3-тє декодування)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Декодування › Пізня фаза FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>кожен період FT8/FT4 після фінального декодування; автоматично пропускається, коли фінальне декодування запізнюється</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Менше 1% додаткових рядків на завантаженому діапазоні (6 годин журналу оператора).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Пізня фаза: рушій MSHV</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>лише у файлі налаштувань (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>кожен період, лише з увімкненою пізньою фазою</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Якщо вимкнути, уже завантажений рушій залишається в пам'яті до перезапуску.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Пізня фаза: рушій Decodium</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>лише у файлі налаштувань (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>кожен період, лише з увімкненою пізньою фазою і Windows 10 або новішою</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>На Windows 7 ніколи не працює.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX паралельно (порівняння)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Інструменти › Тести й порівняння</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>завжди, поки JTDX відкрито: ціла програма, що декодує кожен період</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Лише для тестів.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV паралельно (порівняння)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>завжди, поки MSHV відкрито: ціла програма, що декодує кожен період</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>Декодери MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Декодування › Метеорне розсіювання › Декодери MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>лише MSK144, на кожному пінгу; набагато більше при частих пінгах</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Автоматично (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Лише WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Лише MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Лише MSHV — найлегший варіант, але тоді WSJT-X більше не декодує кожен пінг у реальному часі.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Сумувати кадри всередині пінгу (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>лише MSK144, на пінгах</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Тримайте ввімкненим: якщо вимкнути, слабкі пінги втрачаються.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>Дисплей MS: Авто (нейромережа)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>Дисплей MS › Авто</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>наприкінці кожного періоду MS: до 4 ділянок декодуються, як при клацанні</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>Дисплей MS: Реальний час</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>Дисплей MS › Реальний час</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 з пінгами: до 12 пінгів за період, по 2 спроби на кожен</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Залишаються декодування наприкінці періоду і декодування після клацання.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>Дисплей MS: також MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>Дисплей MS › Також MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>на кожному аудіоблоці, у FSK441, JTMS і ISCAT з дисплеєм MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Сама по собі займає більше ніж одне старе ядро.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-й декодер (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Налаштування › Загальні; ☰ › Декодування › Метеорне розсіювання</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>лише FSK441, кожен період</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Подвійний прийом SDR + радіо</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>завжди з увімкненим SDR: другий канал декодується кожен період</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Другий канал SDR</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>кожен період другого каналу</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Легше у FSK441, важче у MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>Широкосмугове прослуховування HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Інструменти › Широкосмугове прослуховування HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>кожен період кожного каналу; з «Заповнити» — аж до цілого старого ядра</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>На старому ПК щонайбільше 2-4 канали FT8; кожен додатковий режим на каналі (FT4, FT2) коштує приблизно стільки ж.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>Вихід I/Q для QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>завжди, поки SDR приймає</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Сервер TCI для інших програм</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Інструменти › Сервери для інших програм</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>лише поки підключена якась програма</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>Сервер rigctld для інших програм</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>лише коли інша програма запитує</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Малювання водоспаду і спектра</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>завжди; з GPU відеодрайвер займає 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Автоматично (GPU, якщо придатний)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Завжди з GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Завжди з CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Якщо RAM менше 6 GB, режим Автоматично вже малює через CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Малювання тексту</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Вигляд › Текст через FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>завжди, на кожному намальованому тексті; зміна діє з наступного запуску</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Вигляд вікна</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Вигляд › Розташування головного вікна</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>завжди, поки надходять декодування</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Компактний</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Вигляд 1024 (основне для FT8)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Станції, що мене викликають, під полем TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Вигляд</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>завжди, 4 рази на секунду</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Аксесуари › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>кожні 30 с, лише від 50 МГц і вище</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Оновлювати CALL3.TXT і LoTW щодня</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Файл › Списки й бази даних</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>раз на день: завантаження, об'єднання й перезапис, з коротким піком пам'яті</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Єдиний великий пік за день на ПК з 4 GB: можна вимкнути й час від часу оновлювати вручну.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Доповнювати відсутні локатори з G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>щонайбільше один запит на хвилину</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Жовте підкреслення: мене прийняли (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Вигляд › Оформлення › Вже працювали</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>запит кожні 10 хвилин і кластер DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>Кластер PSK Reporter DM4X</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>лише у файлі налаштувань (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>завжди, поки підключено, лише з увімкненим жовтим підкресленням</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Спотинг у PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Налаштування › Звітування</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>кожен декодований рядок іде в кеш, пакет кожні 2 хвилини</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Надсилати частоту й режим у Cloudlog або Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>запит щосекунди, поки змінюються частота чи режим, інакше один на хвилину</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: хто вас прийняв (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Аксесуари › Вікна</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>лише WSPR: запит через 5 хвилин після кожної передачі</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Збереження файлів WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Файл › Зберегти</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>кожен період: копія аудіо, записана в окремому потоці</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Немає</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Зберегти декодовані</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Зберегти все</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Легке навантаження на CPU; на малому диску зберігайте лише декодовані.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Щоденна копія журналу (останні 14 днів)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Файл › Журнал</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>щогодини, лише якщо журнал змінився</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT трансивера детально в докладному журналі</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Файл › Докладний журнал</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>завжди, після перезапуску: рядок на кожне опитування CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Лише для пошуку проблеми з трансивером.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Вищий пріоритет для NBMODES і його декодерів</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Налаштування › Різне › Повільний ПК</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>перевірка процесів кожні 10 с</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Рекомендовано на старому ПК: антивірус чи браузер більше не затримують декодування.</translation>
     </message>
 </context>
 </TS>

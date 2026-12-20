@@ -626,6 +626,7 @@ contains
     real, intent(in) :: qual
     real fdiff
     character*2 annot
+    character*1 annotd               ! voce 541: «d» dopo la sigla AP (drift con aiuto a priori)
     character*37 decoded0
     logical isgrid4,first,b0,b1,b2
     integer context_nutc, context_nfqso, context_ncontest, context_ios13
@@ -670,8 +671,15 @@ contains
     call nbm_period_note(context_nutc,decoded,freq,dt,nap)
 
     annot='  '
+    annotd=' '
     if(nap.eq.10) then
        annot=' d'                        ! NBMODES: recuperato col drift
+    else if(nap.gt.10 .and. nap.lt.20) then
+       ! IC8TEM-Claude (19/12, voce 541): drift trovato con un aiuto a priori, «aN d»: la sigla AP resta visibile
+       ! (filtro a priori, statistiche, «?») e la «d» la segue nella stessa colonna
+       write(annot,'(a1,i1)') 'a',nap-10
+       annotd='d'
+       if(qual.lt.0.17) decoded0(37:37)='?'
     else if(nap.ne.0) then
        write(annot,'(a1,i1)') 'a',nap
        if(qual.lt.0.17) decoded0(37:37)='?'
@@ -680,16 +688,19 @@ contains
     i0=1
     if(context%render_legacy) then
     if (streaming_emit_enabled()) then
+       ! voce 541: nap 11-19 (drift con AP) va nello streaming come la sua sigla AP
        if (i0.le.0) call streaming_emit_decode("FT8", context_nutc, snr, dt, nint(freq), decoded0(1:22), &
-            ap=nap)
+            ap=merge(nap-10,nap,nap.gt.10 .and. nap.lt.20))
        if (i0.gt.0) call streaming_emit_decode("FT8", context_nutc, snr, dt, nint(freq), decoded0, &
-            ap=nap)
+            ap=merge(nap-10,nap,nap.gt.10 .and. nap.lt.20))
     else
        if(i0.le.0) write(*,1000) context_nutc,snr,dt,nint(freq),decoded0(1:22),annot
-       if(i0.gt.0) write(*,1001) context_nutc,snr,dt,nint(freq),decoded0,annot
+       if(i0.gt.0 .and. annotd.eq.' ') write(*,1001) context_nutc,snr,dt,nint(freq),decoded0,annot
+       if(i0.gt.0 .and. annotd.ne.' ') write(*,1003) context_nutc,snr,dt,nint(freq),decoded0,annot,annotd
     end if
 1000 format(i6.6,i4,f5.1,i5,' ~ ',1x,a22,1x,a2)
 1001 format(i6.6,i4,f5.1,i5,' ~ ',1x,a37,1x,a2)
+1003 format(i6.6,i4,f5.1,i5,' ~ ',1x,a37,1x,a2,1x,a1)
     if(context_ios13.eq.0) write(13,1002) context_nutc,nint(sync),snr,dt,freq,0,decoded0
 1002 format(i6.6,i4,i5,f6.1,f8.0,i4,3x,a37,' FT8')
 

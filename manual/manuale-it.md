@@ -794,9 +794,9 @@ NBMODES si installa **accanto** a WSJT-X e JTDX senza toccarli. I nomi dei progr
 `nbmodes-decoder`, `nbmodes-wsprd`) e cartelle, impostazioni e log sono separati: puoi tenere tutti e tre i programmi
 sullo stesso PC e usarli a turno.
 
-> **Cosa non c'è nell'installatore.** Le librerie dei costruttori non sono incluse: l'API SDRplay, il driver FTDI D3XX
-> del pacchetto USB I/Q di Icom e le DLL ExtIO. Se ti servono per ricevere da un SDR, installale dai siti dei
-> produttori; NBMODES le usa solo se le trova.
+> **Cosa non c'è nell'installatore.** L'API SDRplay e le DLL ExtIO non sono incluse: se ti servono per ricevere da un
+> SDR, installale dai siti dei produttori; NBMODES le usa solo se le trova. Dalla 1.12.0 per l'IC-7610 ci sono invece
+> la FTD3XXWU.dll di FTDI e, nella cartella `drivers`, i pacchetti di Icom (vedi «IC-7610 diretto»).
 
 ## Linux e macOS (pacchetti da provare)
 
@@ -1407,20 +1407,12 @@ dei comandi.
 ### Vista JTDX
 
 **A cosa serve:** a chi arriva da JTDX e vuole i comandi negli stessi posti. Attività di banda a sinistra a tutta
-altezza, i comandi sopra e sotto la finestra Frequenza RX, una colonna stretta a destra con potenza, Accorda, Monitor e
-Ferma. La barra di stato in basso c'è, come in JTDX.
+altezza, a destra i comandi sopra e sotto la finestra Frequenza RX: i pulsanti a coppie (Abilita TX, Ferma TX, Log QSO,
+Accorda, Monitor, Stop...) sono stretti come in JTDX, larghi quanto la loro scritta, e lo spazio che resta va ai
+messaggi Tx1–Tx6. Potenza (Vol TX) in verticale accanto allo strumento S. La barra di stato in basso c'è, come in JTDX.
 
-**Due disposizioni** (dalla 1.11.0), in **☰ › Vista › Disposizione finestra**:
-
-- **Vista JTDX** (di serie): a **tre colonne** quando la finestra lo permette, cioè Attività di banda, Frequenza RX e la
-  colonna dei comandi affiancate. Pensata per gli schermi da 15": ci sta a 1366×768 e a 1280×720 (anche 1920×1080 col
-  testo al 150%). Le tre colonne non si usano quando il modo spegne Frequenza RX (Echo, WSPR, QO-100) o quando sotto i
-  comandi sono aperte la Multi Answer o «Code e liste»: allora resta la disposizione di prima.
-- **Vista JTDX a due colonne**: Attività di banda e Frequenza RX affiancate a tutta larghezza e i comandi in una fascia
-  sotto. Se la finestra è troppo piccola (servono almeno 8 righe di decodifiche sopra la fascia) si usa la vista JTDX
-  normale.
-
-Non c'è una soglia fissa in pixel: NBMODES calcola se le colonne ci stanno con la larghezza delle righe di decodifica.
+Dalla 1.12.0 la vista JTDX è una sola, sempre in questa forma: non ci sono più la forma a tre colonne e la voce
+«Vista JTDX a due colonne» (avevano Frequenza RX alta quanto la finestra, diversa da JTDX).
 
 Cose da sapere:
 
@@ -1864,13 +1856,36 @@ Il riquadro **Pedale T/R** (casella **Usa il pedale**, **Porta:** e **Ingresso:*
 Spesso il log (Log4OM, N1MM, un programma per il rotore…) vuole leggere la frequenza della radio mentre NBMODES la usa. Una porta seriale però la può aprire un solo programma. Invece di un ripartitore di porte (com0com e simili) usa i server di NBMODES:
 
 - **Strumenti › Server per altri programmi › Server rigctld per altri programmi (127.0.0.1:4532)**: gli altri programmi scelgono la radio Hamlib «NET rigctl» (modello 2) con indirizzo `127.0.0.1:4532`. Leggono e impostano la frequenza di NBMODES senza aprire la porta CAT della radio. Il PTT resta a NBMODES.
-- **Strumenti › Server per altri programmi › Server TCI per gli altri programmi (ws://127.0.0.1:41001)**: per i programmi che parlano solo TCI. Leggono e impostano la frequenza; la trasmissione resta a NBMODES.
+- **Strumenti › Server per altri programmi › Server TCI per gli altri programmi (ws://127.0.0.1:41001)**: per i programmi che parlano TCI (log, pannelli, skimmer). Ricevono l'audio RX e lo stato CAT; la trasmissione resta a NBMODES. I dettagli sono in «Il server TCI per gli altri programmi», qui sotto.
 
 Le due voci sono spente di serie; una spunta le accende e la scelta resta al prossimo avvio. Se la porta è già occupata la voce si spegne e compare un avviso: per il server rigctld «La porta 4532 è già in uso (c'è un altro rigctld avviato?)», per il server TCI «La porta 41001 è già in uso».
 
 **Esempio.** IZ7NLJ usa NBMODES e un programma di log sullo stesso PC. In NBMODES accende il server rigctld. Nel programma di log sceglie la radio Hamlib «NET rigctl», indirizzo `127.0.0.1:4532`. Ora il log segue la frequenza di NBMODES e nessuno dei due litiga per la porta COM.
 
 **Perché è meglio di un ripartitore.** Con un ripartitore sulla porta CAT arrivano anche le risposte destinate all'altro programma. NBMODES le scarta, ma se per 8 volte di fila non riceve la risposta alla lettura di potenza e ROS mostra il riquadro **«CAT: risposte mancanti»**: frequenza e PTT continuano a funzionare, e l'avviso ti dice di collegare gli altri programmi al server rigctld.
+
+#### Il server TCI per gli altri programmi
+
+Il server TCI fa passare l'audio e il CAT di NBMODES ai programmi che parlano TCI, per esempio uno skimmer, un pannello o un log su questo PC o su un altro PC di casa.
+
+**Come si accende.** Spunta **Strumenti › Server per altri programmi › Server TCI per gli altri programmi**. Il testo della voce dice l'indirizzo vero a cui collegarsi, per esempio `ws://127.0.0.1:41001`, oppure `ws://192.168.1.10:41001` con la rete locale. Nel programma esterno scegli una radio TCI con quell'indirizzo.
+
+**I parametri.** Si cambiano da **Strumenti › Server per altri programmi › Parametri del server TCI…**. Gli stessi campi sono anche in **Impostazioni › Segnalazione**, nel riquadro **Server TCI per gli altri programmi**. I due posti restano sempre allineati e la scelta si salva nel file di configurazione.
+
+- **Porta**: di serie 41001. Non può essere quella del server TCI della radio (ExpertSDR 40001, Thetis 50001), né quella del server rigctld, né una già occupata. All'OK compare il motivo in rosso.
+- **In ascolto su**: **Solo questo PC (127.0.0.1)**, la scelta di serie e la più sicura, oppure **Rete locale**. Con la rete locale può collegarsi ogni PC di casa, senza password. NBMODES rifiuta gli indirizzi pubblici e le pagine web aperte nel browser, ma non aprire mai questa porta sul router. Windows può chiedere di far passare NBMODES dal firewall: permettilo solo per le reti private.
+- **Audio RX**: se è spuntato, i programmi che lo chiedono ricevono l'audio che NBMODES sta ricevendo, dalla scheda audio o dal TCI della radio. **Audio di serie** è il formato per chi non ne chiede uno: frequenza di campionamento (12000, 24000 o 48000 Hz), tipo di campioni e mono o stereo. Quasi tutti i programmi TCI scelgono da soli il loro formato.
+- **CAT**: **Solo lettura** oppure **Lettura e cambio di frequenza**. In sola lettura i programmi vedono frequenza, modo, split e stato di trasmissione, ma non cambiano niente.
+
+**Riparte da solo.** Se il server è acceso, all'OK riparte da solo con i parametri nuovi. Con porta, indirizzo o formato di serie nuovi i programmi collegati si scollegano e si ricollegano. Audio sì/no e CAT valgono subito, senza scollegare nessuno.
+
+**Cosa passa:**
+
+- l'audio RX, nel formato che il programma chiede;
+- la frequenza, il modo reale della radio, il VFO di TX, lo split e lo stato di trasmissione, aggiornati appena cambiano;
+- se scelto nei parametri, il cambio di frequenza dal programma esterno (non durante la trasmissione).
+
+**Cosa resta bloccato:** trasmissione, audio TX, split e modo. Il PTT resta di NBMODES, con le sue protezioni sulla TX. Un altro programma non può mandare in aria NBMODES. Il modo e lo split li tiene NBMODES perché vanno con il modo digitale in uso. Se un log cambiasse il modo, NBMODES fermerebbe la TX e rifiuterebbe i cambi di frequenza. Con il modo non controllato, un segnale FT8 potrebbe uscire in CW o in AM.
 
 #### Blocco della TX fra istanze
 
@@ -1953,7 +1968,7 @@ La scheda **Generale** contiene i dati della stazione e il comportamento dell'au
 - **Schermo piccolo (es. 1440x900, 1366x768)**: pulsanti e campi più sottili, carattere di serie MS Shell Dlg 2 a 10 punti;
 - **Schermo normale**.
 
-**Modi non ancora collaudati in aria.** Le caselle **Abilita Q65 (sperimentale)** e **Abilita JT65 (sperimentale)** sono spente di serie: Q65 e JT65 non sono ancora stati provati in aria con NBMODES. Spuntandole il modo si può scegliere; togliendo la spunta torna il blocco (e se stavi usando quel modo si torna a FT8 dopo OK).
+**Modi non ancora collaudati in aria.** Le caselle **Abilita Q65 (sperimentale)**, **Abilita JT65 (sperimentale)** e **Abilita JTTY (sperimentale)** (dalla 1.12.0) sono spente di serie: Q65, JT65 e JTTY non sono ancora stati provati in aria con NBMODES. Spuntandole il modo si può scegliere; togliendo la spunta torna il blocco (e se stavi usando quel modo si torna a FT8 dopo OK).
 
 ### Comportamento: quando NBMODES smette di chiamare
 
@@ -2311,7 +2326,47 @@ Un drift massimo più ampio recupera drift più veloci e costa un po' più di te
 
 Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori segnali molto deboli. Sono segnate a fine riga con una sigla: **a1…a9** in FT8/FT4, **q1…q3** in Q65. Sono le decodifiche più sensibili, ma anche quelle che sbagliano più spesso.
 
-Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta).
+Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
+
+### Che cosa vuol dire ogni sigla
+
+La sigla dice **che cosa il decoder ha dato per noto**: quella parte del messaggio non l'ha letta dal segnale, l'ha supposta. Il resto (i «???») l'ha letto davvero. Più parti date per note, più segnali deboli escono, ma più facile è che la riga sia sbagliata.
+
+In FT8 lavorano due decoder: il **multithread** (di serie, viene da JTDX) e quello di **WSJT-X** (con il multithread spento). Cercano le stesse cose, con qualche differenza scritta nella tabella. Negli esempi tu sei IC8TEM e nella casella del DX c'è K1ABC (locatore FN42).
+
+| Sigla | Cosa dà per noto | Quando compare | Quanto fidarsi, esempio |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: solo che è un CQ (nei contest «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | quando chiami CQ o non sei in QSO, e dopo il tuo 73; con il multithread anche quando chiami un DX o gli mandi il rapporto | abbastanza: nominativo e locatore sono letti dal segnale; un nominativo mai sentito controllalo. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: il tuo nominativo all'inizio | con il multithread solo nei 2 minuti dopo una tua trasmissione; con WSJT-X quando chiami CQ, chiami un DX, mandi il rapporto o il 73 | abbastanza: qualcuno chiama te, ma il suo nominativo è letto da un segnale debole: controllalo. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: il tuo nominativo e quello del DX | durante il QSO, con un nominativo normale (senza `/` strani) nella casella del DX, solo vicino alla tua frequenza RX o TX: entro 5 Hz in HF, 15 Hz su 6 e 4 m, 50 Hz da 144 MHz in su (con WSJT-X sempre 50 Hz) | buona: resta da leggere solo il rapporto, l'R o il locatore. `IC8TEM K1ABC R-15 a3` |
+| **a4** | tutto il messaggio «IC8TEM K1ABC RRR» | dopo che hai mandato l'R e rapporto (Tx3) o RRR/RR73 (Tx4), alla stessa distanza dalla RX o TX di a3 | il decoder controlla solo che quel messaggio ci sia: di solito giusta, ma su un segnale debolissimo può essere un falso. `IC8TEM K1ABC RRR a4` |
+| **a5** | tutto il messaggio «IC8TEM K1ABC 73» | come a4 | come a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | tutto il messaggio «IC8TEM K1ABC RR73» | come a4 | come a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | i due nominativi di una riga decodificata 30 s prima (stesso periodo, pari o dispari), alla stessa frequenza e allo stesso DT. Il decoder prova tutti i seguiti possibili (rapporto, R e rapporto, RRR, RR73, 73, locatore) e tiene il più chiaro; se la riga di prima era un CQ prova solo lo stesso CQ. Vale per tutte le stazioni, non solo per il tuo QSO | solo FT8. Di solito dalla fase tardiva (decoder MSHV), come «a7 (L)», anche con AP spento; nel decoder principale solo con il multithread spento, con AP acceso e non in Fox/Hound | media: se la stazione ha smesso o ha cambiato frequenza può essere un «fantasma» della riga di prima. Per il filtro a priori una a7 non conferma un'altra a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | un elenco di messaggi completi fra te e il DX: «IC8TEM K1ABC» da solo o con rapporto (da −30 a +30), R e rapporto, RRR, RR73, 73 o locatore, e «CQ K1ABC FN42» | solo FT8, solo sulla tua frequenza RX (±5 Hz), con nominativo **e** locatore del DX nelle caselle, AP acceso, non in Fox/Hound, e solo se in quel periodo non è uscita nessuna riga entro 3 Hz dalla tua frequenza RX | il decoder sceglie il messaggio dell'elenco più simile al segnale. Serve a chiudere un QSO difficile; con il «?» è poco sicura. `IC8TEM K1ABC R-18 a8` |
+| **a9** | gli altri aiuti del multithread: il CQ del DX che segui con il suo locatore («CQ K1ABC FN42»), i suoi RR73 e 73 verso chiunque («??? K1ABC RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della banda larga (MSHV) con un tipo di AP da 9 in su | FT8, decoder multithread | la meno sicura: controllala sempre prima di rispondere. Fino alla 1.11.0 il multithread segnava a9 per sbaglio anche qualche decodifica normale. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | come aN (per esempio «a3 d»): riga recuperata col drift e trovata con quell'aiuto a priori | FT8, recupero del drift (da 144 MHz), con AP acceso | come la sigla aN; il filtro a priori la trattiene come le altre AP. `IC8TEM K1ABC -15 a3 d` |
+
+In Q65 la sigla comincia con **q**:
+
+| Sigla | Cosa dà per noto | Quanto fidarsi, esempio |
+|---|---|---|
+| **q0** | niente: decodifica normale, non a priori | come una riga senza sigla. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | come a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | come a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???», oppure un elenco di messaggi completi fra te e il DX, come a8 | come a3 o a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», dopo che hai mandato l'R e rapporto | come a4 (rara) |
+| **q5** | l'elenco di q3, cercando anche il drift del segnale | come a8 (rara) |
+
+La cifra dopo la sigla Q65 conta i periodi sommati con la media («q32» = q3 su 2 periodi). Il «#» finale vuol dire che la stazione (in modo pile-up Q65) segnala di aver copiato l'ultima trasmissione del suo corrispondente. Il filtro a priori tratta q1…q5 come a1…a9; q0 no.
+
+Altri segni nella stessa colonna:
+
+- **?** dopo il messaggio, testo grigio: decodifica AP di qualità bassa (o trovata dal motore sensibile). Una a8 lo prende quando la somiglianza con il messaggio scelto è scarsa. Una a7 non lo ha mai.
+- **(L)**: la riga viene dalla fase tardiva; può seguire una sigla («a7 (L)»). Da sola non è un aiuto a priori.
+- **d**: riga recuperata col drift (vedi «Drift (da 144 MHz)»). Se è stata trovata con un aiuto a priori la sigla sta prima della «d» («a3 d», vedi la tabella) e il filtro a priori la trattiene come le altre righe AP.
+
+Negli altri modi: **FT4** ha solo a1, a2, a3 e a6 (a3 e a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound); **FST4** ha a1, a2, a3 e a6; **JT65** con AP ha «aN», con una cifra in più se usa la media. In Hound e nei contest il contenuto di a1…a6 cambia un po' (per esempio a1 = «CQ TEST ???»), e il multithread in Hound segna a9 gran parte delle sue AP.
 
 ### Il filtro a priori
 
@@ -3486,6 +3541,59 @@ nei messaggi con locatore»**.
 prima uno dei due lati e guarda la statistica dei ping. Dalla 1.11.0 il rotore può andare da solo sul punto HOT: vedi
 «Rotore sui punti HOT A/B (meteor scatter)» nel capitolo **VHF: tropo, aerei, chat e rotore**.
 
+# JTTY: tastiera libera come in RTTY (sperimentale)
+
+> **JTTY è spento di serie** (dalla 1.12.0, come Q65 e JT65): non è ancora stato collaudato in aria con NBMODES. Il
+> pulsante **JTTY** (riga dei modi, pillole della barra blu, tendina Modo, menu Modo) si vede grigio e con un lucchetto;
+> al clic una finestra offre **Abilita comunque (sperimentale)**. Lo sblocco resta salvato e si toglie o rimette in
+> **Impostazioni › Generale › Modi non ancora collaudati in aria**. Le prove in aria sono benvenute: scrivi a
+> ic8tem@gmail.com.
+
+JTTY è un modo nuovo del WSJT Development Team (K1JT e altri), uscito con WSJT-X 3.2.0-rc1 il 23/9/2026. In NBMODES
+c'era già dalla prima versione, nascosto; dalla 1.12.0 torna su richiesta di IZ5MMT e I2SVA. Si usa come l'RTTY: **non
+ci sono periodi a tempo**, si trasmette quando si vuole e si scrive dalla tastiera. Ogni trasmissione è fatta di
+«frame» di 1,9 secondi; quando non trasmetti NBMODES resta in ascolto.
+
+**Il segnale.** Quattro toni smussati (4-GFSK) a 31,25 baud, largo circa 127 Hz, con correzione degli errori e controllo
+(CRC): copia segnali molto più deboli dell'RTTY a 45,45 baud. Un frame porta 5 caratteri di testo libero (circa 30
+parole al minuto); CQ, nominativi e scambi da contest hanno forme compatte (un frame per «CQ IC8TEM CQ», circa 60 parole
+al minuto).
+
+**Frequenze.** Il punto d'incontro principale è **14,090 MHz USB** (dial). Le altre, preliminari come in WSJT-X:
+1,839 · 3,572 · 7,078 · 10,140 · 18,104 · 21,090 · 24,920 · 28,090 · 50,160 · 144,160 MHz. Al primo avvio della 1.12.0
+NBMODES le aggiunge una volta sola anche all'elenco delle frequenze già salvato. Audio Rx e Tx intorno a 1500 Hz.
+
+**Ricevere.** Ogni messaggio va su una riga nuova con l'ora UTC e cresce un frame alla volta mentre arriva. A sinistra
+ci sono tutti i segnali della banda, a destra quelli entro **F Tol** dalla frequenza Rx e le tue trasmissioni. Un clic
+sul waterfall sposta la frequenza Rx; **F11** e **F12** la spostano di 1 Hz. Sopra lo spettro compaiono i **nominativi**
+delle stazioni ascoltate: un clic su un nominativo lo mette nel DX Call. Con la casella **Tx sul nominativo** sposta
+anche la frequenza Tx; la casella sta fra i comandi dello spettro (casella **Comandi** nella testata dello spettro, o
+**☰ › Vista › Comandi dello spettro**). Rosso: chi chiama te; giallo: il tuo segnale; verde: chi fa CQ.
+
+**Trasmettere.** Quello che scrivi va nella casella del messaggio Tx in basso a destra, anche senza cliccarci sopra.
+- **F9** accende il PTT: il testo parte subito, un frame alla volta, e puoi continuare a scrivere; se la casella si
+  svuota, frame di riempimento («diddle») tengono viva la trasmissione. **F9** di nuovo: finisce il testo e poi il PTT
+  si spegne.
+- **Invia messaggio** manda quello che c'è e torna in ricezione. **Esc** ferma subito la trasmissione.
+- Il riquadro grande sopra **Invia messaggio** dice lo stato: **Tx** (rosso), **Diddle** (arancio), **Tx -> Rx**
+  (rosa), **Rx** (verde).
+- **F1-F8** e **Maiusc+F1-F8** mandano le macro, uguali alla griglia di pulsanti 4x4. Tre gruppi: **Run** e **S&P** per
+  i contest, **Chat** per i QSO a chiacchiera; si sceglie con i pulsanti Run / S&P / Chat, e **Modifica macro...** le
+  cambia. Con **Chat** e la casella **Prefisso MyCall** spuntata, davanti a un messaggio che non contiene il tuo
+  nominativo NBMODES mette «TUONOMINATIVO: », una volta per ogni passaggio, così chi legge sa chi trasmette. Nelle macro: %M il mio nominativo, %H il suo, %E lo scambio, %N il numero, %G il locatore, %R il rapporto,
+  %[ accende il PTT, %] manda tutto e spegne, %L scrive il QSO nel log.
+
+**N1MM Logger+.** JTTY parla con N1MM Logger+ 1.0.11449 o successivo con un'interfaccia come MMTTY: scrivendo JTTY nel
+campo nominativo di N1MM si apre NBMODES in JTTY (se JTTY è sbloccato).
+
+**Cosa non c'è in JTTY.** Multi Answer, Caccia e Auto Seq lavorano per periodi e in JTTY non si usano. Il registro
+ALL.TXT riceve una riga per ogni messaggio ricevuto o trasmesso.
+
+**PC vecchi.** In JTTY il decoder lavora sempre, non a fine periodo. Misura del 20/12: 48 secondi di audio costano
+circa 7 secondi di CPU, anche con un core solo, e tutti i messaggi arrivano. Su un PC con 2 core lenti tieni stretta
+la larghezza del waterfall (meno Hz da cercare). Se la finestra scatta o compare «JTTY receive audio was lost», manda
+il registro verboso a ic8tem@gmail.com.
+
 # EME
 
 > **Q65 e JT65 sono spenti di serie** (dalla 1.9.0): non sono ancora stati collaudati in aria con NBMODES. Le voci si
@@ -3942,7 +4050,7 @@ Nella tendina **Sorgente** trovi:
 | **DLL ExtIO** | la DLL ExtIO | solo Windows; la DLL deve avere la stessa architettura di NBMODES (64 o 32 bit, vedi sotto) |
 | **SDRplay RSP (API SDRplay 3.x)** | niente | serve l'API di SDRplay, da installare a parte; sotto ci sono **Stato LNA**, **riduzione di guadagno** e **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | l'indirizzo, per esempio `localhost:40001` | vuoto = lo stesso server TCI della radio |
-| **IC-7610 diretto, porta I/Q [USB 2]** | niente | serve il driver FTDI D3XX del pacchetto USB I/Q di Icom |
+| **IC-7610 diretto, porta I/Q [USB 2]** | niente (ricerca automatica), oppure la FTD3XX.dll o la sua cartella | serve il driver FTDI D3XX e una **FTD3XX.dll della stessa larghezza di NBMODES** (64 o 32 bit, vedi sotto) |
 | **I/Q da scheda audio stereo (FUNcube, Softrock, FiFi-SDR)** | il nome della scheda audio | |
 | **SDRangel (tutti gli altri SDR)** | il programma SDRangel o il suo script di avvio | API su 127.0.0.1:8091, I/Q su UDP 9998 |
 | **RTL-SDR via rete (rtl_tcp)** | indirizzo e opzioni, per esempio `192.168.1.20:1234 gain=30` | vuoto = 127.0.0.1:1234 |
@@ -3951,8 +4059,8 @@ Nella tendina **Sorgente** trovi:
 | **KiwiSDR audio (USB demodulata dal ricevitore…)** (1.11.0) | come sopra, per esempio `kiwi.example.org:8073 ritardo=1 comp=0` | la più leggera per la rete; il secondo canale solo sulla frequenza della radio, niente banda larga |
 
 Gli SDR dell'elenco li comanda direttamente NBMODES. **Tutti gli altri SDR si comandano con SDRangel**, che è un programma
-a parte e non è incluso. Anche l'API SDRplay, il driver FTDI D3XX e le DLL ExtIO non sono inclusi: si installano dai siti
-dei costruttori.
+a parte e non è incluso. Anche l'API SDRplay e le DLL ExtIO non sono incluse: si installano dai siti dei costruttori. Per l'IC-7610
+vedi più sotto quello che c'è nell'installatore (1.12.0).
 
 **Chi ha fatto cosa.** La lettura diretta dell'IC-7610 dalla porta [USB 2] viene da **ic7610ftdi** di Christoph Berg
 DF7CB (licenza MIT). **SDRangel** è di Edouard Griffiths F4EXB (GPLv3): è un programma a parte, NBMODES lo comanda da
@@ -3970,6 +4078,54 @@ NBMODES a 32 bit carica le **DLL ExtIO a 32 bit** (quasi tutte quelle fatte per 
 funziona a 32 bit. Una DLL dell'architettura sbagliata dà un messaggio chiaro («questa DLL ExtIO è a 64 bit e questo
 NBMODES è a 32 bit…»). Se hai solo ExtIO a 32 bit, installa NBMODES a 32 bit. La versione a 32 bit non è ancora stata
 provata con un SDR vero.
+
+**IC-7610 diretto: la FTD3XX.dll deve avere la stessa larghezza di NBMODES (1.12.0).** Il pacchetto USB I/Q di Icom è
+fatto per HDSDR, che è a 32 bit: mette una FTD3XX.dll **a 32 bit** nella cartella di HDSDR. NBMODES a 64 bit non può
+usarla. Cosa fare con NBMODES a 64 bit:
+
+1. installa il driver FTDI D3XX (pacchetto Icom oppure sito FTDI, pagina **D3XX Drivers**) e collega la porta [USB 2]
+   dell'IC-7610 con un cavo USB 3;
+2. dal sito FTDI, pagina **D3XX Drivers**, scarica il pacchetto per Windows e prendi la **FTD3XX.dll a 64 bit**
+   (cartella x64 o amd64 del pacchetto);
+3. copiala nella cartella `bin` di NBMODES, quella di `nbmodes.exe` (il messaggio di NBMODES la scrive per intero);
+   oppure lasciala dove vuoi e scrivi in **File o DLL** della **Sorgente SDR in ricezione** il suo percorso (pulsante
+   **Sfoglia…**) o la sua cartella. Una DLL con un altro nome (per esempio una ExtIO rimasta da prima) viene ignorata.
+
+Con NBMODES a 32 bit va bene la FTD3XX.dll a 32 bit di HDSDR: la trova da solo. NBMODES cerca la DLL in quest'ordine:
+il percorso scritto in **File o DLL**, la cartella di `nbmodes.exe`, `System32`, le cartelle HDSDR e FTDI in Program
+Files (64 e 32 bit), le cartelle Icom e FTDI, la cartella del driver D3XX in Windows (DriverStore), e per ultimo la
+ricerca di Windows (PATH). Prima di caricare una DLL guarda se è a 32 o a 64 bit. Se trova solo quella dell'altra
+larghezza lo dice, con il percorso: per esempio «Trovata FTD3XX.dll a 32 bit in C:\Program Files (x86)\HDSDR\FTD3XX.dll:
+questo NBMODES è a 64 bit e ha bisogno della FTD3XX.dll a 64 bit…». Nel registro verboso (`NBMODES-verbose.log`) c'è
+una riga per ogni percorso provato, con l'esito: non trovata, 32 bit, 64 bit, caricata, non caricata (con l'errore di
+Windows), funzioni mancanti.
+
+**Cosa c'è nell'installatore (1.12.0).** Accanto a `nbmodes.exe` c'è la **FTD3XXWU.dll** di FTDI (D3XX 1.4.0.6 per il
+driver **WinUSB** di Windows) della stessa larghezza di NBMODES; nella cartella `drivers` di NBMODES ci sono il
+pacchetto **USB I/Q di Icom** per l'IC-7610 (`icom-ic7610-usb-iq\setup64.exe` e `setup32.exe`), il driver **CP210x** della
+porta seriale (CAT) delle radio Icom (`icom-cp210x\Win7_81_10` per Windows 7 e 8.1, `icom-cp210x\Win10` per Windows
+10 e 11) e le licenze. NBMODES non li installa da solo: avvia tu il programma di installazione che ti serve. Attenzione:
+
+- con il driver del pacchetto Icom (il caso normale) serve la FTD3XX.dll classica, come spiegato sopra: la FTD3XXWU.dll
+  è fatta per il driver WinUSB di FTDI, che di serie non riconosce l'IC-7610; con l'IC-7610 non è stata provata.
+  NBMODES prova prima la FTD3XX.dll e poi la FTD3XXWU.dll;
+- la FTD3XXWU.dll non funziona su Windows 7 (le serve Windows 8.1 o successivo).
+
+Su **Linux** il pacchetto .deb, quello per Arch, l'AppImage e l'archivio tar.gz hanno la **libftd3xx.so** di FTDI (1.1.8)
+nella cartella `lib`; NBMODES usa prima una libftd3xx già installata nel sistema, poi questa. Per usare la radio senza
+essere root serve una regola udev: con il pacchetto .deb è in
+`/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules`; altrimenti crea a mano il file
+`/etc/udev/rules.d/99-icom-ic7610-d3xx.rules` con questa riga:
+
+```
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"
+```
+
+poi `sudo udevadm control --reload-rules` e ricollega il cavo. Senza la regola NBMODES dice «nessun dispositivo D3XX» e
+ricorda la regola udev.
+
+Le licenze di FTDI e di Silicon Labs riservano la ridistribuzione a chi vende il dispositivo: IC8TEM ha scelto di
+includerli lo stesso per comodità di chi usa l'IC-7610 (`contrib/drivers/LEGGIMI.md` nel codice sorgente).
 
 Per **rtl_tcp** il campo «File o DLL» accetta, oltre all'indirizzo, queste parole: `gain=` (da 0 a 60 dB, oppure `auto`),
 `ppm=` (correzione del quarzo), `agc=0` o `agc=1`, `direct=0`, `1` o `2` (campionamento diretto, per l'HF con le chiavette
@@ -5096,7 +5252,7 @@ Controlla queste cause, dalla più frequente:
 | **Dopo un errore del CAT** | radio ricollegata, TX spenta | riaccendi Abilita TX (vedi sopra) |
 | **Crossband o QO-100** | riquadro «Crossband: trasmissione rifiutata» | il testo dice cosa manca: per esempio «Operazione in Split» spenta con una coppia crossband, oppure «Split libero» con una radio via CAT invece di Rig «None» |
 | **Blocco fra istanze** | riga `TX BLOCCATA DA ISTANZA` nel registro (nella Vista JTDX anche la barra di stato) | con **Strumenti › Blocco della TX fra istanze…** acceso, un altro NBMODES dello stesso gruppo sta trasmettendo: la TX parte appena l'altro finisce |
-| **Q65 o JT65** | pulsante grigio col lucchetto | modi non ancora collaudati in aria, spenti di serie: al clic scegli «Abilita comunque (sperimentale)», oppure Impostazioni › Generale › «Modi non ancora collaudati in aria» |
+| **Q65, JT65 o JTTY** | pulsante grigio col lucchetto | modi non ancora collaudati in aria, spenti di serie: al clic scegli «Abilita comunque (sperimentale)», oppure Impostazioni › Generale › «Modi non ancora collaudati in aria» |
 
 > **Errore comune.** Pensare che la TX sia «bloccata» quando è solo in attesa dell'aggancio: col tasto destro su **Abilita TX** (cornice arancione) NBMODES aspetta che il DX venga decodificato e solo allora chiama. Il **Manuale Wait and Pounce** spiega bene la differenza.
 
@@ -5583,7 +5739,9 @@ macOS: non hanno né autore né licenza scritti (è un dubbio aperto).
 **Autore:** Christoph Berg DF7CB. **Licenza:** MIT. **Indirizzo:** <https://github.com/df7cb/ic7610ftdi>.
 
 **Che cosa è stato preso:** **il protocollo** (comandi CI-V sulla pipe USB), riscritto in `Audio/NbmSdrIcomD3xx.cpp`.
-Il driver FTDI D3XX **non** è incluso: si installa col pacchetto USB I/Q di Icom.
+Dalla 1.12.0 l'installatore contiene la FTD3XXWU.dll di FTDI, il pacchetto USB I/Q di Icom e, su Linux, la
+libftd3xx.so; con il driver di Icom e NBMODES a 64 bit serve comunque la FTD3XX.dll a 64 bit (vedi «IC-7610 diretto: la
+FTD3XX.dll deve avere la stessa larghezza di NBMODES»).
 
 **Studio dell'IC-7610 sui 6 m (12/12):** ascolto doppio (50,313 e 50,323 FT8) e triplo (anche 50,280 MSK144) da un solo
 flusso I/Q. Si può già fare con la banda larga e il secondo canale; resta da provarlo con la radio vera e da alleggerire la CPU sui
@@ -5656,7 +5814,8 @@ un Flex vero.
 |---|---|---|---|
 | SDRangel | Edouard Griffiths F4EXB (<https://github.com/f4exb/sdrangel>) | GPLv3 | programma a parte, comandato con la sua API |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | programma a parte, NBMODES riceve il flusso in rete |
-| API SDRplay, driver FTDI D3XX, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
+| API SDRplay, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
+| FTD3XXWU.dll e libftd3xx.so (FTDI D3XX), pacchetti Icom USB I/Q e CP210x | FTDI, Icom, Silicon Labs | le loro (proprietarie) | inclusi dalla 1.12.0 accanto al programma, vedi «IC-7610 diretto» |
 
 ## Log e rete
 
@@ -5903,7 +6062,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

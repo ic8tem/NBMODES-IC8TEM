@@ -244,6 +244,7 @@ namespace nbm
     sg->addWidget (new QLabel {tr ("SDRplay LNA / GR:"), sdr}, 1, 2);
     sg->addLayout (rsp, 1, 3);
     nbs_ = new QCheckBox {tr ("NB-smart (short pulses on the I/Q)"), sdr};
+    nbs_->setObjectName (QStringLiteral ("nbmQo100NbSmart"));   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): riga NB-smart di CPU LOAD
     sg->addWidget (new QLabel {tr ("Noise blanker:"), sdr}, 2, 2);
     sg->addWidget (nbs_, 2, 3);
     center_ = new QLabel {sdr};

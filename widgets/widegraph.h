@@ -11,6 +11,7 @@
 #include "WFPalette.hpp"
 #include "JttySpectrum.hpp"
 #include "widgets/plotter.h"
+#include "WaterfallCalls.hpp"   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
 
 #define MAX_SCREENSIZE 2048
 
@@ -45,7 +46,14 @@ public:
 
   void   dataSink2(float s[], float df3, int ihsym, int ndiskdata, float pdB);
   void   jttyDataSink (JttySpectrumFrame const& frame);
-  void   jttyReceptionEnded ();
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0c95e89 (endOfFile: niente «Input interrupted» a fine WAV)
+  void   jttyReceptionEnded (bool endOfFile = false);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels) e 049f021 (anche dai file WAV)
+  // JTTY: a decoded message update, for the callsign labels
+  void   jttyCallUpdate (qint64 messageId, QString const& text, float frequency,
+                         bool growing, QString const& myCall, bool fromFile = false);
+  void   clearJttyCalls ();
+  void   setJttyCallsFromFile (bool fromFile);   // live and file labels do not mix
   void   setRxFreq(int n);
   int    rxFreq();
   int    nStartFreq();
@@ -89,6 +97,8 @@ signals:
   void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void setFreq3(int rxFreq, int txFreq);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta; setTx = casella «Tx on call»)
+  void jttyCallClicked (QString const& call, int frequency, bool setTx);
 
 public slots:
   void wideFreezeDecode(int n);
@@ -146,6 +156,7 @@ private:
   void readPalette ();
   void replot();
   void drawJttyAverage ();
+  void refreshJttyCalls ();   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3
 
   QScopedPointer<Ui::WideGraph> ui;
 
@@ -181,6 +192,7 @@ private:
   JttyWaterfallRow m_jttyAverageRow;
   JttyWaterfallRow m_jttyLastRow;
   int m_jttySpectrumCount = 0;
+  WaterfallCalls::Board m_jttyCalls;   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3
 };
 
 #endif // WIDEGRAPH_H

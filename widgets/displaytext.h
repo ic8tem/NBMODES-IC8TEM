@@ -134,6 +134,9 @@ public:
   void displayHoundToBeCalled(QString t, bool bAtTop=false, QColor bg = QColor {}, QColor fg = QColor {});
   void setHighlightedHoundText(QString text);
   void new_period ();
+  // IC8TEM-Claude (19/12, voce 533): controllo di Attivita' di banda (ogni 15 s dal timer; pubblico per le prove)
+  void nbmCheckBandActivity ();
+  void setNbmBandActivityChecks (bool on, bool timer = true);
   qint32 m_points;
   bool m_bDisplayPoints;
 
@@ -249,6 +252,21 @@ private:
   // IC8TEM-Claude (9/12, voce 8): «chi mi chiama» sempre visibile
   nbm::CallsMeList m_nbmCallsMe;
   int m_nbmPeriodCount {0};
+  // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche»): controllo periodico
+  // (ogni 15 s) e righe nel registro (solo Attivita' di banda). Il registro di IK0NHT non diceva se la vista era ferma, spostata o
+  // non ridisegnata: ora si
+  void nbmNoteFollowing (bool before, char const * why);
+  int m_nbmParkedSince {-1};        // controllo (m_nbmCheckTicks) in cui la vista ha smesso di seguire (-1 = segue)
+  bool m_nbmParkedLogged {false};   // «ferma da 5 minuti» scritto una volta per fermata
+  bool m_nbmParkedNoted {false};    // «vista ferma» scritta (dal controllo dopo la fermata)
+  char const * m_nbmParkedWhy {""};
+  bool m_nbmBandChecks {false};     // solo Attivita' di banda della finestra principale
+  int m_nbmRepairs {0};             // volte che la vista in diretta e' stata riportata in fondo
+  int m_nbmRepaints {0};            // volte che il ridisegno e' stato riacceso
+  int m_nbmOutOfViewLogs {0};       // ultima riga fuori vista: al massimo 5 righe nel registro per sessione
+  int m_nbmRepaintLogs {0};         // ridisegno spento: al massimo 5 righe nel registro per sessione
+  int m_nbmCheckTicks {0};          // controlli fatti (uno ogni 15 s)
+  QTimer m_nbmCheckTimer;           // il controllo non dipende da «Inserisci riga vuota»: new_period non sempre arriva
   QLabel * nbm_calls_me_strip_;
   QList<nbm::CallsMeEntry> m_nbmCallsMeShown;   // righe nella striscia, nell'ordine (clic -> riga)
   QTimer m_nbmCallsMeClick;                     // clic singolo dopo l'intervallo del doppio clic

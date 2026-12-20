@@ -563,7 +563,8 @@ end function extra_known
 ! NBMODES-IC8TEM (D2): recupero dei segnali FT8 con drift lineare (VHF e oltre), come
 ! MadModem di IZ6NNH: ricerca delle ipotesi (inizio, frequenza, drift) sui soli simboli
 ! di sincronismo attorno a nfqso, de-chirp dell'audio e decodifica normale (LDPC + CRC).
-! La decodifica trovata esce con il segno "d" (nap=10). Gira solo se chiamata dal motore.
+! La decodifica trovata esce con il segno "d" (nap=10; "aN d", nap=10+N, se trovata con un aiuto a priori, voce 541).
+! Gira solo se chiamata dal motore.
   subroutine decode_drift(this,callback,iwave,nQSOProgress,nfqso,nftx,ndepth,ncontest, &
        lft8apon,lapcqonly,napwid,mycall12,hiscall12,maxrate,nfound)
     use iso_c_binding, only: c_int,c_short,c_float
@@ -602,6 +603,7 @@ end function extra_known
     logical newdat,lsub,lagain
     type(ft8_signal_evidence) :: evidence
     type(pack77_state), pointer :: codec
+    integer napd
     integer n,ih,iaptype,nharderrors,nbadcrc,iappass,ncand,maxc,ifa,ifb,nsnr,ncont,nprog,nfq,nft,ndep,napw
     real f1,xdt,xbase,dmin,xsnr,qual,syncmin
 
@@ -636,13 +638,18 @@ end function extra_known
        ndep=ndepth
        napw=napwid
        msg37=' '
+       iaptype=0
        call ft8b(ddr,newdat,nprog,nfq,nft,ndep,50,lft8apon,lapcqonly,napw,lsub,lagain, &
             ncont,1,iaptype,my12,his12,f1,xdt,xbase,apsym2,aph10,nharderrors,dmin,  &
             nbadcrc,iappass,msg37,xsnr,itone,codec,evidence)
        if(nbadcrc.eq.0 .and. msg37(1:1).ne.' ') then
           nsnr=nint(xsnr)
           qual=1.0-(nharderrors+dmin)/60.0
-          call this%callback(10.0,nsnr,xdt-0.5,f1,msg37,10,qual,evidence)
+          ! IC8TEM-Claude (19/12, voce 541): trovata con un aiuto a priori (iaptype 1-9 da ft8b) esce «aN d»
+          ! (nap 11-19): prima usciva solo «d», che nascondeva la sigla AP al filtro a priori
+          napd=10
+          if(iaptype.ge.1 .and. iaptype.le.9) napd=10+iaptype
+          call this%callback(10.0,nsnr,xdt-0.5,f1,msg37,napd,qual,evidence)
           nfound=1
           exit
        endif

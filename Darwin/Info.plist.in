@@ -41,6 +41,9 @@
     <string>True</string>
     <key>NSRequiresAquaSystemAppearance</key>
     <true/>
+    <!-- NBMODES-IC8TEM (voce 543): niente App Nap, che in secondo piano rallenta timer, audio e decoder -->
+    <key>LSAppNapIsDisabled</key>
+    <true/>
     <key>NSMicrophoneUsageDescription</key>
     <string>This app requires microphone access to receive signals.</string>
     <key>UIDesignRequiresCompatibility</key>

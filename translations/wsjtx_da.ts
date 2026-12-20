@@ -2904,6 +2904,14 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>En anden NBMODES styrer denne radio: CAT-testen er ikke mulig fra denne kopi, som kun modtager lyden. For at styre radioen herfra skal du lukke den anden NBMODES og genstarte denne, eller vælge en anden radio eller port.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server til andre programmer</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Programmer, der taler TCI (logbøger, paneler, skimmere), forbinder her: de modtager RX-lyden og CAT-status (frekvens, mode, split, TX) og indstiller, hvis det er tilladt, frekvensen. Udsendelse og mode forbliver hos NBMODES. Serveren tændes under Værktøjer, hvor du også finder disse parametre.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -12115,9 +12123,9 @@ Kilden blev åbnet skrivebeskyttet.</translation>
         <translation>ExtIO DLL, kun 64-bit (de fleste ExtIO til HDSDR er 32-bit)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 direkte, [USB 2] I/Q-port (FTDI D3XX-driver fra Icom-pakken)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 direkte, [USB 2] I/Q-port (FTDI D3XX-driver: FTD3XX.dll med samme antal bit som programmet; dens fil eller mappe i Fil eller DLL, tom = automatisk søgning)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -19751,6 +19759,10 @@ Fri split: der sendes ingen TX-frekvens til radioen, indstil den manuelt (radioe
         <translation>Modtageindstillinger</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Lydstyrke og TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · følsom motor sat på pause</translation>
     </message>
@@ -22119,6 +22131,54 @@ Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde lis
             <numerusform>%n station inden for de seneste 30 minutter · opdateret kl. %1 UTC</numerusform>
             <numerusform>%n stationer inden for de seneste 30 minutter · opdateret kl. %1 UTC</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>Rettet CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Rettet CQ i FT8 og FT4 (CQ DX, CQ NA, CQ POTA...): går til Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Multi Answer-kort</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Viser eller skjuler Multi Answer-kortet i alle visninger. At skjule det slukker ikke Multi Answer: når det er tændt, vises den grønne pille «MA til» øverst</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Vis</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Fjern fluebenet for at skjule Multi Answer-kortet: Multi Answer forbliver tændt eller slukket. Vis kortet igen: Vis › Multi Answer-kort, eller den grønne pille «MA til» øverst</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA til</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer er tændt og kortet er skjult. Klik for at vise kortet igen</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Programmer, der kun taler TCI, forbinder her: de læser CAT-status og RX-lyden og indstiller, hvis det er tilladt, NBMODES&apos; frekvens. Udsendelsen forbliver hos NBMODES. Parametre: Værktøjer › Servere til andre programmer.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Parametre for TCI-server…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server til andre programmer</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>Serveren tændes og slukkes under Værktøjer › Servere til andre programmer. De samme parametre findes i Indstillinger › Rapportering.</translation>
     </message>
 </context>
 <context>
@@ -33005,9 +33065,39 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <translation>FTDI D3XX-driver ikke fundet (FTD3XX.dll / libftd3xx): installer Icoms USB I/Q-pakke</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll i %1 indeholder ikke D3XX-funktionerne (gammel eller anden version): installer den aktuelle FTD3XX.dll fra FTDI's websted (siden D3XX Drivers) i %2, eller vælg dens sti i Fil eller DLL under SDR-modtagekilde.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll (%1-bit) i %2 kunne ikke indlæses: kopier %1-bit FTD3XX.dll fra FTDI's websted (siden D3XX Drivers) til %3, eller vælg dens sti i Fil eller DLL under SDR-modtagekilde.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Fandt FTD3XX.dll (%1-bit) i %2: denne NBMODES er %3-bit og skal bruge %3-bit FTD3XX.dll (FTDI's websted, siden D3XX Drivers). Kopier den til %4, eller vælg dens sti i Fil eller DLL under SDR-modtagekilde.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>FTDI D3XX-driver ikke fundet (FTD3XX.dll). 1) Installer FTDI D3XX-driveren (Icoms USB I/Q-pakke eller FTDI's websted, siden D3XX Drivers); 2) kopier %1-bit FTD3XX.dll til %2, eller vælg dens sti i Fil eller DLL under SDR-modtagekilde; 3) tilslut IC-7610's [USB 2]-port med et USB 3-kabel.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>ingen D3XX-enhed: er IC-7610 forbundet til porten [USB 2] med et USB 3-kabel?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Heller ikke den FTD3XXWU.dll, der følger med NBMODES (FTDI's WinUSB-driver), kan se radioen: med driveren fra Icom-pakken skal der bruges FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>På Linux skal en almindelig bruger også have udev-reglen for USB 0c26:0029 (filen 99-icom-ic7610-d3xx.rules, se manualen, «IC-7610 direkte»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
@@ -38764,6 +38854,14 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Hver station, der har hørt dig inden for de seneste 30 minutter, med dB og afstand, ifølge PSK Reporter. Kræver internet.</translation>
     </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Viser eller skjuler Multi Answer-kortet. Multi Answer forbliver tændt eller slukket.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Port, adresse, lyd og CAT for TCI-serveren. Hvis serveren kører, genstarter den af sig selv.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -38806,6 +38904,1144 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Opdateret manual på italiensk, engelsk og 19 andre sprog.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Hvis serveren kører, genstarter den af sig selv med de nye parametre. Udsendelse og TX-lyd fra de andre programmer forbliver blokeret.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Send RX-lyden til de programmer, der beder om den</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Standard 41001. Ikke porten på radioens TCI-server (ExpertSDR 40001, Thetis 50001) og heller ikke rigctld-serverens.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Kun denne pc (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Lokalt netværk (pc&apos;erne på dit hjemmenetværk)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Kun denne pc er det sikre valg. Lokalt netværk lader også en logbog eller en skimmer på en anden pc i huset forbinde.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Lytter på:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Advarsel: alle pc&apos;er på det lokale netværk kan forbinde uden adgangskode, modtage RX-lyden og, hvis det er tilladt herunder, ændre frekvensen. Offentlige adresser afvises, men åbn aldrig denne port i routeren. Windows kan spørge, om NBMODES må komme gennem firewallen: tillad det kun for private netværk.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Programmer, der beder om audio_start, modtager den lyd, NBMODES modtager, i det format de vælger.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Kun læsning (frekvens, mode, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Læs og skift frekvens</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>Udsendelse, TX-lyd, mode og split forbliver hos NBMODES i begge tilfælde.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>16-bit heltal</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>24-bit heltal</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>32-bit heltal</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>32-bit flydende komma</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Standardlyd:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>Det format, et program modtager, indtil det beder om et andet. De fleste TCI-programmer vælger deres eget; 48000 Hz, 32-bit flydende komma, stereo er ExpertSDR&apos;s.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>Port %1 er ikke mellem %2 og %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>Port %1 er porten på radioens TCI-server: vælg en anden (standard 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>Port %1 bruges allerede af NBMODES&apos; rigctld-server.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>Port %1 bruges allerede af et andet program på denne computer.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>TCI-server til andre programmer (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>TCI-server til andre programmer (ws://%1:%2, lokalt netværk)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>let</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>middel</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>tung</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>meget tung</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>fint</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>med forsigtighed</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>frarådes</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Alle de indstillinger, der belaster CPU'en og hukommelsen (RAM), samlet ét sted. Hvert felt er det samme som på dets sædvanlige plads: det, du ændrer her, gemmes dér, når du trykker OK. Belastning = gennemsnitlig andel af ÉN kerne i en gammel pc (en kerne i en gammel pc svarer til cirka en tredjedel af en kerne i en moderne i7) og MB RAM, som kommer oveni, når indstillingen er slået til.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Målt nu, hvert 3. sekund mens denne fane er åben: NBMODES og dets dekodere tilsammen, de samme tal som i Hjælp › Ressourcer (RAM og CPU).&lt;/p&gt;&lt;p&gt;RAM i brug = fysisk hukommelse; reserveret = hukommelse, som programmet har reserveret (også den, Windows holder på disken).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Let profil til gamle pc'er…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Slår de tunge indstillinger fra, som ikke er nødvendige for at køre QSO'er (efter en bekræftelse, der viser dem). Valgene gemmes på deres sædvanlige pladser, når du trykker OK; Annuller lader alt være, som det var.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Indstilling</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Belastning</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>let: under 3% af en gammel kerne og under 20 MB; middel: 3-15% eller 20-60 MB; tung: 15-40% eller 60-150 MB; meget tung: over 40%, over 150 MB eller én dekoderproces mere i hver periode</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Gennemsnitlig procentdel af ÉN kerne i en gammel pc, som kommer oveni, når indstillingen er slået til</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB RAM, som kommer oveni, når indstillingen er slået til</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Gammel pc</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Vurdering for en gammel pc: 2 kerner, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Denne pc</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Vurdering for den pc, NBMODES kører på nu</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Sædvanlig plads: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Hvornår den belaster: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Målte tal (undersøgelserne 390-490, på en i7, omregnet til en gammel kerne).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Tal anslået ud fra koden.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Denne pc: %1 kerner, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>en gammel eller lille pc, hold de tunge indstillinger slået fra</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>stærk nok til de fleste indstillinger</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Denne pc: ukendt.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Skøn med disse valg på en gammel pc med 2 kerner: cirka %1% af hele pc'en (%2% af én kerne) og %3 MB RAM, i FT8 under dekodning.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>For meget: dekodningerne kommer for sent. Brug den lette profil.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Højt: slå nogle tunge indstillinger fra.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Indstillinger, der ikke er talt med (ukendt tilstand): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Målt nu (som i Hjælp › Ressourcer): endnu ikke tilgængelig.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Målt nu (som i Hjælp › Ressourcer): RAM i brug %1 MB (%2% af pc'en), reserveret %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% af pc'en</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>Den lette profil er allerede i brug: ingen tunge indstillinger at slå fra.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Let profil til gamle pc'er</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Disse indstillinger ændres:
+
+• %1
+
+Ændringen gemmes, når du trykker OK i Indstillinger; Annuller lader alt være, som det var.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Signalrensning</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekoder</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Ekstra dekodere og sen fase</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Modtagere og servere</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Visning</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Netværk, log og filer</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Signal-rækken › NB2; ☰ › Dekodning › Signalrensning</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>hver periode, men kun når lyden har impulser; i FT4 og Q65 en ekstra fuld dekodning</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Slå den kun til ved ægte impulsstøj. I Q65 på en pc med 2 kerner kan den fordoble dekoderens arbejde.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC-kompensation (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Signal-rækken › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>kun FT8, endelig dekodning, kun når niveauet ændrer sig med 2 dB eller mere</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP bærebølger (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekodning › Signalrensning</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>kun MSK144, ved hver lydblok</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 der skåner pings (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Skjul faste bærebølger (lært maske)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Vis › Udseende › Tegning af vandfald og spektrum</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>ved hver linje i vandfaldet</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart på SDR'ens I/Q</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fil › SDR-modtagekilde…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>altid mens SDR'en modtager; mere ved høj samplingsrate</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Følsom motor (eksperimentel)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekodning</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>endelig FT8 multithread-dekodning og FT4; den holder selv pause, når pc'en er ved sin grænse</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: cirka 4% mere arbejde for dekoderen; FT4: cirka 45% mere.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9-forende (eksperimentel)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>hver FT8 multithread-dekodning; den holder selv pause, når pc'en er ved sin grænse</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekodningsdybde</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Signal-rækken › Dybde; ☰ › Dekodning</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>hver dekodning: i FT8 multithread næsten intet, mere i FT4, Q65, JT65 og MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Hurtig</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Dybt</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>I FT8 bør du beholde Dybt: der koster det næsten intet.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8-dekodningscyklusser</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekodning › Parametre › Dekodningscyklusser</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>hver FT8 multithread-dekodning (1, 2, 3 cyklusser = 3, 6, 9 gennemløb); belastningsregulatoren fjerner én, når pc'en er bagud</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 cyklus</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 cyklusser</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 cyklusser</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8-dekodningscyklusser, når der kun lyttes</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekodning › Parametre › Dekodningscyklusser › Kun lytning (TX slukket)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>kun med TX slukket: den erstatter rækken ovenfor</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Som ovenfor</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8-dekoderens følsomhed</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekodning › Parametre › Dekoder følsomhed</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>hver FT8 multithread-dekodning; belastningsregulatoren sænker den først</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Lave tærskler</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Lave tærskler + delgennemløb</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Start af FT8-dekoderen</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekodning › Parametre › Dekoder start</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>hver FT8-periode: 2-Stage og 3-Stage tilføjer en eller to tidlige dekodninger</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Tidlig</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Sent</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Udtynding af FT8-kandidater</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekodning › PC'ens ydeevne › Udtynding af FT8-kandidater</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>hver FT8 multithread-dekodning</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatisk</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Fra: alle kandidater</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>På 40 testperioder: 40% = 13% mindre tid for 0,2% færre dekodninger.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Tilpas dekoderen til pc'en</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekodning › PC'ens ydeevne</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>altid: når pc'en er bagud, fjerner den kandidater, følsomhed og cyklusser og dekoder op til 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Til</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fra</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Hold den slået til: på en langsom pc er det den, der letter arbejdet.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP-historik</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekodning › AP og gennemsnit</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Nyttig og billig: også fin på en gammel pc.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold svage ubekræftede AP-dekodninger tilbage</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>for hver svag AP-linje; nogle få forespørgsler til PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Aktiver AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>hver FT8-dekodning</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Bredbåndssøgning efter DX-kaldesignal</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekodning › Parametre</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>hver FT8 multithread-dekodning, når der er indtastet et DX-kaldesignal</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Gendannelse af drift (fra 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekodning › Drift-genopretning</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 fra 144 MHz og op, kun i de perioder, hvor DX'en ikke dekodes</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Genkend SuperFox i normal FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekodning › Mode</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>én ekstra SuperFox-dekodning hvert 30. s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Allerede slået fra som standard på pc'er med færre end 4 tråde.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Gennemsnit (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>kun Q65 og JT65, hver periode</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Sen fase (3. dekodning)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekodning › FT8/FT4 sen fase</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>hver FT8/FT4-periode efter den endelige dekodning; den springer selv over, når den endelige dekodning er forsinket</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Under 1% flere linjer på et travlt bånd (6 timer af operatørens log).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Sen fase: MSHV-motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>kun i indstillingsfilen (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>hver periode, kun med den sene fase slået til</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Når den slås fra, bliver den allerede indlæste motor i hukommelsen indtil genstart.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Sen fase: Decodium-motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>kun i indstillingsfilen (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>hver periode, kun med den sene fase slået til og Windows 10 eller nyere</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Den kører aldrig på Windows 7.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Værktøjer › Test og sammenligninger</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>altid mens JTDX er åben: et helt program, der dekoder hver periode</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Kun til test.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV parallelt (sammenligning)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>altid mens MSHV er åben: et helt program, der dekoder hver periode</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144-dekodere</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekodning › Meteor scatter › MSK144-dekodere</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>kun MSK144, ved hvert ping; meget mere ved tætte pings</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatisk (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Kun WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Kun MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Kun MSHV er det letteste, men så dekoder WSJT-X ikke længere hvert ping i realtid.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Summér rammer inden for et ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>kun MSK144, på pings</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Hold den slået til: uden den går de svage pings tabt.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS-display: Auto (neuralt netværk)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS-display › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>ved slutningen af hver MS-periode: op til 4 zoner dekodes som ved et klik</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS-display: Realtid</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS-display › Realtid</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 med pings: op til 12 pings pr. periode, 2 forsøg hver</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Dekodningen ved periodens slutning og den ved klik bevares.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS-display: også MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS-display › Også MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>ved hver lydblok, i FSK441, JTMS og ISCAT med MS-displayet</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Alene bruger den mere end én gammel kerne.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Indstillinger › Generel; ☰ › Dekodning › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>kun FSK441, hver periode</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Dobbelt lytning SDR + radio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>altid med SDR'en tændt: en anden kanal, der dekodes hver periode</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR'ens anden kanal</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>hver periode på den anden kanal</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Lettere i FSK441, tungere i MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF-bredbåndslytning (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Værktøjer › HF-bredbåndslytning</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>hver periode på hver kanal; med «Udfyld» op til en hel gammel kerne</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>På en gammel pc højst 2-4 FT8-kanaler; hver ekstra mode på en kanal (FT4, FT2) koster omtrent det samme en gang til.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q-udgang til QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>altid mens SDR'en modtager</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI-server til andre programmer</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Værktøjer › Servere til andre programmer</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>kun mens et program er forbundet</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld-server til andre programmer</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>kun når et andet program spørger</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Tegning af vandfald og spektrum</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>altid; med GPU'en bruger videodriveren 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatisk (GPU hvis egnet)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Altid med GPU'en</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Altid med CPU'en</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Under 6 GB RAM tegner Automatisk allerede med CPU'en.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Tegning af tekst</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Vis › Tekst med FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>altid, ved hver tekst der tegnes; ændringen gælder fra næste start</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Vinduesvisning</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Vis › Hovedvinduets layout</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>altid, mens dekodningerne kommer ind</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakt</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-visning (FT8, det vigtigste)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Stationer, der kalder mig, under TX-feltet</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Vis</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>altid, 4 gange i sekundet</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Tilbehør › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>hvert 30. s, kun fra 50 MHz og op</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Opdater CALL3.TXT og LoTW hver dag</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fil › Lister og databaser</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>én gang om dagen: download, sammenfletning og omskrivning, med en kort top i hukommelsen</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>Dagens eneste store top på en pc med 4 GB: den kan slås fra og opdateres manuelt en gang imellem.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Udfyld manglende lokatorer fra G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>højst én forespørgsel i minuttet</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Gul understregning: har hørt mig (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Vis › Udseende › Kørt før</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>en forespørgsel hvert 10. minut og DM4X-clusteret</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter-cluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>kun i indstillingsfilen (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>altid mens den er forbundet, kun med gul understregning slået til</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter-spotting</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Indstillinger › Rapportering</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>hver dekodet linje lægges i en cache, en pakke hvert 2. minut</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Send frekvens og mode til Cloudlog eller Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>en forespørgsel i sekundet, mens frekvens eller mode ændres, ellers én i minuttet</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: hvem har hørt dig (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Tilbehør › Vinduer</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>kun WSPR: en forespørgsel 5 minutter efter hver sending</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Gem WAV-filer</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fil › Gem</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>hver periode: en kopi af lyden, der skrives i en separat tråd</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Gem dekodet</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Gem alt</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Let for CPU'en; på en lille disk bør du kun gemme de dekodede.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopi af loggen (sidste 14 dage)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fil › Log</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>hver time, kun hvis loggen er ændret</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>Radioens CAT udførligt i den detaljerede log</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fil › Detaljeret log</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>altid, efter genstart: en linje for hver CAT-forespørgsel</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Kun til at undersøge et problem med radioen.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Højere prioritet for NBMODES og dets dekodere</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Indstillinger › Diverse › Langsom pc</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>et kig på processerne hvert 10. s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Anbefales på en gammel pc: et antivirusprogram eller en browser får ikke længere dekodningerne til at komme for sent.</translation>
     </message>
 </context>
 </TS>

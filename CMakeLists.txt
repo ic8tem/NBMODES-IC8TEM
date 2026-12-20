@@ -1413,6 +1413,19 @@ if (WSJT_ENABLE_TESTS)
     LABELS "gui;integration"
     PROCESSORS 1
     TIMEOUT 60)
+  # IC8TEM-Claude (19/12, voce 539): il rapporto delle decodifiche (numero, consegna, DT medio) visibile e intero nella
+  # testata di Attivita' di banda in ogni vista, a 1024x768 e 1366x768 (schermo piccolo) e a 1920x1080
+  foreach (_nbm_stat IN ITEMS "1024x768;1" "1366x768;1" "1920x1080;0")
+    list (GET _nbm_stat 0 _nbm_stat_size)
+    list (GET _nbm_stat 1 _nbm_stat_small)
+    add_test (NAME test_wsjtx_stat_label_${_nbm_stat_size}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-STAT-LABEL-${_nbm_stat_size})
+    set_tests_properties (test_wsjtx_stat_label_${_nbm_stat_size} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_stat_small};NBM_STAT_CHECK_SIZE=${_nbm_stat_size};NBM_STAT_CHECK=${CMAKE_BINARY_DIR}/stat-label-${_nbm_stat_size}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_stat_label_${_nbm_stat_size}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 90)
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES

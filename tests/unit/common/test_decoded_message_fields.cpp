@@ -143,6 +143,13 @@ void TestDecodedMessageFields::lateMarkerInAnnotationColumn ()
   auto const short4 = DecoderAnnotations::late_marked ("0605 -10  0.3 1500 +  CQ K1ABC FN42");
   QCOMPARE (short4.indexOf ("(L)"), 22 + 38);
   QVERIFY (DecodedText {short4}.isStandardMessage ());
+  // voce 541: riga del drift trovata con un aiuto a priori («a3 d»): messaggio standard, sigle tolte tutte e due
+  QString const driftAp {"074315 -24  0.2 1500 ~  IC8TEM K1ABC -15                      a3 d"};
+  DecodedText const dd {driftAp};
+  QVERIFY (dd.isStandardMessage ());
+  QCOMPARE (dd.message (), QString {"IC8TEM K1ABC -15"});
+  QCOMPARE (DecoderAnnotations::normalized_message ("IC8TEM K1ABC -15 a3 d"), QString {"IC8TEM K1ABC -15"});
+  QCOMPARE (DecoderAnnotations::late_marked (driftAp), driftAp + " (L)");
 }
 
 // IC8TEM-Claude (11/12, voce 210): riga FSK441 del secondo motore con «(N)» nella stessa colonna di «(L)»; il testo resta

@@ -31,6 +31,7 @@ using TxRawPlayoutSnapshot = TxEvidence::TxRawPlayoutSnapshot;
 
 class QSettings;
 namespace nbm {struct KeywordFilters;}
+namespace nbm {class CpuLoadPage;}   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD»
 class QWidget;
 class QAudioDeviceInfo;
 class QDir;
@@ -259,6 +260,8 @@ public:
   QString footswitch_port () const;
   int footswitch_pin () const;  // 0=CTS 1=DSR 2=DCD 3=RI
   bool footswitch_port_clash () const; // footswitch port is also the CAT or PTT port
+  // IC8TEM-Claude (19/12, voce 525 seguito): porta del server TCI della radio scelta se e' su questo PC (0 = no)
+  int nbm_radio_tci_port () const;
   int nbm_cat_port_type () const;   // IC8TEM-Claude (10/12, voce 211): TransceiverFactory::Capabilities::PortType della radio scelta
   bool TX_messages () const;
   bool split_mode () const;
@@ -630,12 +633,18 @@ public:
   Q_SIGNAL void hidden_bands_changed () const;
   // IC8TEM-Claude (9/12, QO-100): linguetta QO-100 salvata (NBM/Qo100/*, NBM/Sdr/*), pulsanti della linguetta
   Q_SIGNAL void qo100_changed () const;
+  // IC8TEM-Claude (19/12, voce 525 e seguito): parametri del server TCI per gli altri programmi cambiati in Impostazioni
+  // (porta, indirizzo, audio, CAT, formato: tcirelay::loadParams)
+  Q_SIGNAL void nbm_tci_server_params_changed () const;
   // IC8TEM-Claude (11/12, voci 230-237): cambiata un'opzione della scheda «Varie» (priorita', UDP in piu', ...)
   Q_SIGNAL void extras_changed () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)
   void nbm_qo100_status (QVariantMap const&);
+  // IC8TEM-Claude (19/12, voce 531, IT9SVJ: «una linguetta o pillola che si chiami CPU LOAD»): la finestra principale ci
+  // aggancia le sue opzioni (bind) e la misura di Aiuto › Risorse (setProbe)
+  nbm::CpuLoadPage * nbm_cpu_load_page () const;
 
   //
   // These signals are emitted and reflect transceiver state changes

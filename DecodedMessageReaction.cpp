@@ -798,6 +798,17 @@ namespace DecodedMessageReaction
         selectMessageWithProgressBetween(plan, progress, 2, QsoProgress::Report);
       }
       reacted = true;
+    } else if (!isExplicitStationSelection(snapshot.selectionOrigin) && snapshot.autoEnabled
+               && analysis.is73 && progress >= QsoProgress::RogerReport
+               && (snapshot.selectedTxMessage == 4 || snapshot.selectedTxMessage == 5)
+               && !analysis.hisBaseCall.isEmpty()
+               && analysis.hisBaseCall == analysis.qsoPartnerBaseCall) {
+      // IC8TEM-Claude (19/12, voce 513, IC8TEM: «in ft8 non manda tx5», pacchetto di IW2DNI 07:15 UTC): il DX
+      // chiude con un altro ("PE1NPS EA5JXP RR73") mentre il mio Tx4/Tx5 aspetta di partire. «Segue il DX» porta la
+      // RX su quella riga e la voce 225 (73 saltato) lascia m_sentFirst73 falso: la riga arrivava qui come 73
+      // sintetico e rimetteva il Tx1 ("EA5JXP IW2DNI JN45" alle 07:15:30) a un QSO gia' registrato. Come per il Tx3
+      // qui sotto, il messaggio scelto resta com'e'.
+      reacted = true;
     } else if (isExplicitStationSelection(snapshot.selectionOrigin)
                || !(snapshot.autoEnabled && snapshot.selectedTxMessage == 3
                  && analysis.is73)) {

@@ -12,6 +12,8 @@ struct JttyWaterfallRow
   qint64 endSample = 0;
   qint64 utcEndMs = 0;
   bool gap = false;
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0c95e89 (niente «Input interrupted» a fine WAV)
+  bool endOfFile = false;     // a gap that marks the end of a WAV file, not lost input
 
   bool hasAudio () const { return reception != 0 && !gap && endSample > beginSample; }
 };
