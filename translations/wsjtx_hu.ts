@@ -37883,4 +37883,1023 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>TCI szerver más programok számára (ws://%1:%2, helyi hálózat)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>könnyű</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>közepes</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>nehéz</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>nagyon nehéz</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>rendben</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>óvatosan</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>nem ajánlott</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Minden opció, amely a CPU-t és a memóriát (RAM) terheli, egy helyen. Mindegyik mező ugyanaz, mint a szokásos helyén: amit itt módosít, az OK megnyomásakor oda kerül. Terhelés = egy régi PC EGY magjának átlagos része (egy régi PC magja kb. egyharmadát éri egy modern i7 magjának) és a RAM MB-ban, amennyivel több kell, ha az opció be van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mostani mérés, 3 másodpercenként, amíg ez a lap nyitva van: az NBMODES és dekóderei együtt, ugyanazok a számok, mint a Súgó › Erőforrások menüben (RAM és CPU).&lt;/p&gt;&lt;p&gt;Használt RAM = fizikai memória; lefoglalt = a program által lefoglalt memória (az is, amit a Windows a lemezen tart).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Könnyű profil régi PC-khez…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kikapcsolja azokat a nehéz opciókat, amelyek nem kellenek a QSO-khoz (egy megerősítés után, amely felsorolja őket). A választások az OK megnyomásakor kerülnek a szokásos helyükre; a Mégse mindent úgy hagy, ahogy volt.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Opció</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Terhelés</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>könnyű: egy régi mag 3%-a alatt és 20 MB alatt; közepes: 3-15% vagy 20-60 MB; nehéz: 15-40% vagy 60-150 MB; nagyon nehéz: 40% felett, 150 MB felett, vagy minden periódusban eggyel több dekóderfolyamat</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Ennyivel nagyobb terhelés, ha az opció be van kapcsolva, egy régi PC EGY magjának átlagos százalékában</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>Ennyi MB RAM-mal több kell, ha az opció be van kapcsolva</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>Régi PC</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Értékelés régi PC-re: 2 mag, 4 GB RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Ez a PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Értékelés arra a PC-re, amelyen az NBMODES most fut</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Szokásos hely: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Mikor terhel: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Mért számok (390-490. vizsgálat, i7-en, régi magra átszámítva).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>A kódból becsült számok.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Ez a PC: %1 mag, %2 GB RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>régi vagy kis PC, tartsa kikapcsolva a nehéz opciókat</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>elég erős a legtöbb opcióhoz</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Ez a PC: nem ismert.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Becslés ezekkel a választásokkal egy 2 magos régi PC-n: kb. az egész PC %1%-a (egy mag %2%-a) és %3 MB RAM, FT8-ban dekódolás közben.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Túl sok: a dekódolások késve érkeznek. Használja a könnyű profilt.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Magas: kapcsoljon ki néhány nehéz opciót.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Nem számolt opciók (állapotuk nem ismert): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mostani mérés (mint a Súgó › Erőforrások menüben): még nem érhető el.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mostani mérés (mint a Súgó › Erőforrások menüben): használt RAM %1 MB (a PC %2%-a), lefoglalt %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>a PC %1%-a</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>A könnyű profil már használatban van: nincs kikapcsolandó nehéz opció.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Könnyű profil régi PC-khez</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>A következő opciók változnak meg:
+
+• %1
+
+A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban; a Mégse mindent úgy hagy, ahogy volt.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Jeltisztítás</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Dekóder</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>További dekóderek és késői fázis</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Vevők és kiszolgálók</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Megjelenítés</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Hálózat, napló és fájlok</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>NB2 zajkioltó</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Jel sor › NB2; ☰ › Dekódolás › Jeltisztítás</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>minden periódusban, de csak ha a hangban impulzusok vannak; FT4-ben és Q65-ben egy második teljes dekódolás</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Csak valódi impulzuszavarnál kapcsolja be. Q65-ben 2 magos PC-n megduplázhatja a dekóder munkáját.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC-kompenzáció (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Jel sor › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>csak FT8, végső dekódolás, csak ha a szint 2 dB-lel vagy többel változik</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP vivők (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Dekódolás › Jeltisztítás</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>csak MSK144, minden hangblokknál</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>A pingeket kímélő NB2 (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Állandó vivők elrejtése (megtanult maszk)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Nézet › Megjelenés › Vízesés és spektrum rajzolása</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>a vízesés minden sorában</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart az SDR I/Q jelén</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fájl › SDR vételi forrás…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>mindig, amíg az SDR vesz; nagy mintavételi frekvenciánál többet</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Érzékeny motor (kísérleti)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Dekódolás</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 többszálú végső dekódolás és FT4; magától szünetel, ha a PC a határán van</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: kb. 4%-kal több dekódermunka; FT4: kb. 45%-kal több.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 előfeldolgozás (kísérleti)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>minden FT8 többszálú dekódolásnál; magától szünetel, ha a PC a határán van</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Dekódolási mélység</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Jel sor › Mélység; ☰ › Dekódolás</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>minden dekódolásnál: FT8 többszálúban szinte semmi, több FT4-ben, Q65-ben, JT65-ben és MSK144-ben</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Gyors</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Mély</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8-ban hagyja a Mély beállítást: ott szinte semmibe sem kerül.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 dekódolási ciklusok</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Dekódolás › Paraméterek › Dekódolási ciklusok</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>minden FT8 többszálú dekódolásnál (1, 2, 3 ciklus = 3, 6, 9 menet); a terhelésszabályozó elvesz egyet, ha a PC késik</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 ciklus</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 ciklus</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 ciklus</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>FT8 dekódolási ciklusok csak vételkor</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Dekódolás › Paraméterek › Dekódolási ciklusok › Csak vétel (TX ki)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>csak kikapcsolt TX mellett: a fenti sort helyettesíti</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Mint fent</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 dekóder érzékenysége</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Dekódolás › Paraméterek › Dekóder érzékenysége</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>minden FT8 többszálú dekódolásnál; a terhelésszabályozó először ezt csökkenti</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimális</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Alacsony küszöbök</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Alacsony küszöbök + részmenet</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 dekóder indítása</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Dekódolás › Paraméterek › Dekóder indítása</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>minden FT8 periódusban: a 2-Stage és a 3-Stage egy vagy két korai dekódolást ad hozzá</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Korai</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Késői</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 jelöltek ritkítása</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Dekódolás › A PC teljesítménye › FT8 jelöltek ritkítása</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>minden FT8 többszálú dekódolásnál</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatikus</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Ki: minden jelölt</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>40 tesztperióduson: 40% = 13%-kal kevesebb idő 0,2%-kal kevesebb dekódolásért.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>A dekóder igazítása a PC-hez</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Dekódolás › A PC teljesítménye</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>mindig: ha a PC késik, csökkenti a jelölteket, az érzékenységet és a ciklusokat, és 3000 Hz-ig dekódol</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Be</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ki</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Hagyja bekapcsolva: lassú PC-n éppen ez könnyíti a munkát.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP előzmények</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Dekódolás › AP és átlagolás</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Hasznos és olcsó: régi PC-n is rendben van.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Gyenge, meg nem erősített AP dekódolások visszatartása</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>minden gyenge AP sornál; néhány lekérdezés a PSK Reporter felé</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>AP engedélyezése (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>minden FT8 dekódolásnál</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Széles sávú DX hívójel-keresés</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Dekódolás › Paraméterek</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>minden FT8 többszálú dekódolásnál, ha be van írva DX hívójel</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Drift helyreállítás (144 MHz-től)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Dekódolás › Drift helyreállítás</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 144 MHz-től felfelé, csak azokban a periódusokban, amikor a DX nincs dekódolva</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>SuperFox felismerése normál FT8-ban</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Dekódolás › Mód</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>30 s-onként egy további SuperFox dekódolás</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>4-nél kevesebb szálas PC-ken alapból már ki van kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Átlagolás (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>csak Q65 és JT65, minden periódusban</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Késői fázis (3. dekódolás)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Dekódolás › FT8/FT4 késői fázis</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>minden FT8/FT4 periódusban a végső dekódolás után; magától kimarad, ha a végső dekódolás késik</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Zsúfolt sávon kevesebb mint 1%-kal több sor (az operátor 6 órás naplója alapján).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Késői fázis: MSHV motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>csak a beállításfájlban (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>minden periódusban, csak bekapcsolt késői fázissal</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Kikapcsolás után a már betöltött motor az újraindításig a memóriában marad.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Késői fázis: Decodium motor</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>csak a beállításfájlban (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>minden periódusban, csak bekapcsolt késői fázissal és Windows 10 vagy újabb rendszeren</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Windows 7-en soha nem fut.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX párhuzamosan (összehasonlítás)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Eszközök › Tesztek és összehasonlítások</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>mindig, amíg a JTDX nyitva van: egy teljes program, amely minden periódusban dekódol</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Csak tesztekhez.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV párhuzamosan (összehasonlítás)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>mindig, amíg az MSHV nyitva van: egy teljes program, amely minden periódusban dekódol</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 dekóderek</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Dekódolás › Meteor scatter › MSK144 dekóderek</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>csak MSK144, minden pingnél; sűrű pingeknél sokkal több</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automatikus (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Csak WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Csak MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>A Csak MSHV a legkönnyebb, de akkor a WSJT-X már nem dekódol minden pinget valós időben.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Keretek összegzése egy pingen belül (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>csak MSK144, a pingeken</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Hagyja bekapcsolva: kikapcsolva a gyenge pingek elvesznek.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS kijelző: Auto (neurális háló)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS kijelző › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>minden MS periódus végén: legfeljebb 4 zóna dekódolva, mint egy kattintással</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS kijelző: Valós idő</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS kijelző › Valós idő</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 pingekkel: periódusonként legfeljebb 12 ping, mindegyik 2 próbálkozással</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>A periódus végi és a kattintásos dekódolás megmarad.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS kijelző: MSK144 is</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS kijelző › MSK144 is (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>minden hangblokknál, FSK441-ben, JTMS-ben és ISCAT-ban az MS kijelzővel</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Önmagában több mint egy régi magot lefoglal.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekóder (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Beállítások › Általános; ☰ › Dekódolás › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>csak FSK441, minden periódusban</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Kettős vétel SDR + rádió</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>mindig bekapcsolt SDR-rel: egy második csatorna, minden periódusban dekódolva</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Az SDR második csatornája</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>a második csatorna minden periódusában</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441-ben könnyebb, MSK144-ben nehezebb.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF széles sávú vétel (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Eszközök › HF széles sávú vétel</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>minden csatorna minden periódusában; a «Kitöltés» mellett akár egy teljes régi mag</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Régi PC-n legfeljebb 2-4 FT8 csatorna; minden további mód egy csatornán (FT4, FT2) nagyjából még egyszer ennyibe kerül.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>I/Q kimenet QMAP/MAP65-höz</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>mindig, amíg az SDR vesz</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>TCI szerver más programok számára</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Eszközök › Kiszolgálók más programoknak</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>csak amíg egy program csatlakozik</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>rigctld szerver más programok számára</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>csak ha egy másik program kérdez</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Vízesés és spektrum rajzolása</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>mindig; GPU-val a videó-illesztőprogram 30-75 MB-ot foglal</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatikus (GPU, ha alkalmas)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Mindig GPU-val</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Mindig CPU-val</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>6 GB RAM alatt az Automatikus már CPU-val rajzol.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Szöveg rajzolása</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Nézet › Szöveg FreeType-pal</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>mindig, minden kirajzolt szövegnél; a változás a következő indításkor lép életbe</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Ablaknézet</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Nézet › A főablak elrendezése</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>mindig, amíg a dekódolások érkeznek</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Kompakt</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, két oszlop</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Engem hívók a TX mező alatt</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Nézet</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>mindig, másodpercenként 4-szer</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Kiegészítők › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>30 s-onként, csak 50 MHz-től felfelé</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT és LoTW frissítése naponta</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fájl › Listák és adatbázisok</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>naponta egyszer: letöltés, egyesítés és újraírás, rövid memóriacsúccsal</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>A nap egyetlen nagy csúcsa egy 4 GB-os PC-n: kikapcsolható, és időnként kézzel frissíthető.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Hiányzó lokátorok kitöltése a G7VRD-ből</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>legfeljebb percenként egy lekérdezés</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Sárga aláhúzás: vett engem (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Nézet › Megjelenés › Már összeköttetésben volt</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>10 percenként egy lekérdezés és a DM4X cluster</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter cluster</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>csak a beállításfájlban (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>mindig, amíg csatlakozik, csak bekapcsolt sárga aláhúzással</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Spotok küldése a PSK Reporternek</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Beállítások › Jelentés</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>minden dekódolt sor egy gyorsítótárba kerül, 2 percenként egy csomag</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Frekvencia és mód küldése a Cloudlognak vagy a Wavelognak</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>másodpercenként egy lekérdezés, amíg a frekvencia vagy a mód változik, egyébként percenként egy</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: ki vette Önt (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Kiegészítők › Ablakok</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>csak WSPR: egy lekérdezés minden adás után 5 perccel</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>WAV fájlok mentése</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fájl › Mentés</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>minden periódusban: a hang egy másolata, külön szálon írva</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nincs</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Dekódoltak mentése</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Összes mentése</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Könnyű a CPU-nak; kis lemezen csak a dekódoltakat mentse.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>A napló napi másolata (utolsó 14 nap)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fájl › Napló</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>óránként, csak ha a napló megváltozott</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>A rádió CAT részletesen a részletes naplóban</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fájl › Részletes napló</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>mindig, újraindítás után: minden CAT lekérdezésnél egy sor</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Csak egy rádióprobléma vizsgálatához.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Magasabb prioritás az NBMODES-nak és dekódereinek</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Beállítások › Egyebek › Lassú PC</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>10 s-onként egy pillantás a folyamatokra</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Régi PC-n ajánlott: egy vírusirtó vagy böngésző már nem késlelteti a dekódolásokat.</translation>
+    </message>
+</context>
 </TS>

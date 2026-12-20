@@ -31,6 +31,7 @@ using TxRawPlayoutSnapshot = TxEvidence::TxRawPlayoutSnapshot;
 
 class QSettings;
 namespace nbm {struct KeywordFilters;}
+namespace nbm {class CpuLoadPage;}   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD»
 class QWidget;
 class QAudioDeviceInfo;
 class QDir;
@@ -641,6 +642,9 @@ public:
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)
   void nbm_qo100_status (QVariantMap const&);
+  // IC8TEM-Claude (19/12, voce 531, IT9SVJ: «una linguetta o pillola che si chiami CPU LOAD»): la finestra principale ci
+  // aggancia le sue opzioni (bind) e la misura di Aiuto › Risorse (setProbe)
+  nbm::CpuLoadPage * nbm_cpu_load_page () const;
 
   //
   // These signals are emitted and reflect transceiver state changes

@@ -38466,4 +38466,1023 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>供其他程式使用的 TCI 伺服器（ws://%1:%2，區域網路）</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>輕</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>重</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>很重</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>沒問題</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>小心使用</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>不建議</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>所有會加重 CPU 與記憶體 (RAM) 負擔的選項,集中在同一處。每個欄位都和它平常位置的那個相同:在這裡的變更,按「確定」後就會套用到那裡。負載 = 舊電腦「一個」核心的平均占用比例(舊電腦的一個核心約等於現代 i7 一個核心的三分之一)以及 RAM 的 MB 數,都是選項開啟時增加的量。</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;目前的量測,此分頁開啟時每 3 秒一次:NBMODES 與其解碼器合計,數字與 說明 › 資源 (RAM 與 CPU) 相同。&lt;/p&gt;&lt;p&gt;使用中的 RAM = 實體記憶體;已認可 = 程式保留的記憶體(也包括 Windows 存放在磁碟上的部分)。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>舊電腦輕量設定…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;關閉做 QSO 時用不到的重負載選項(會先列出並請您確認)。按「確定」後,這些選擇會套用到各自平常的位置;按「取消」則一切維持原狀。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>選項</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>負載</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>輕:低於舊核心的 3% 且低於 20 MB;中:3-15% 或 20-60 MB;重:15-40% 或 60-150 MB;很重:超過 40%、超過 150 MB,或每個週期多一個解碼程序</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>舊電腦「一個」核心的平均百分比,選項開啟時增加的量</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>選項開啟時增加的 RAM MB 數</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>舊電腦</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>對舊電腦的評估:2 核心、4 GB RAM、Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>本電腦</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>對目前執行 NBMODES 的這台電腦的評估</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>平常位置:%1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>何時有負載:%1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>實測數字(研究 390-490,在 i7 上量測,換算為舊核心)。</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>依程式碼估算的數字。</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>本電腦:%1 核心,%2 GB RAM:%3。</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>舊型或小型電腦,請關閉重負載選項</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>效能足以使用大多數選項</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>本電腦:未知。</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>以這些選擇在 2 核心舊電腦上的估計:約整台電腦的 %1%(一個核心的 %2%)及 %3 MB RAM,以 FT8 解碼時計。</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>負載太高:解碼會延遲出現。請使用輕量設定。</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>偏高:請關閉一些重負載選項。</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>未計入的選項(狀態未知):%1。</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>目前的量測(如 說明 › 資源):尚無資料。</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>目前的量測(如 說明 › 資源):使用中 RAM %1 MB(電腦的 %2%),已認可 %3 MB,CPU %4。</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>電腦的 %1%</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>已在使用輕量設定:沒有需要關閉的重負載選項。</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>舊電腦輕量設定</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>以下選項將會變更:
+
+• %1
+
+在設定中按「確定」後才會儲存;按「取消」則一切維持原狀。</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>訊號清理</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>解碼器</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>額外解碼器與後段</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>接收機與伺服器</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>顯示</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>網路、日誌與檔案</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>雜訊消除器 NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>「訊號」列 › NB2;☰ › 解碼 › 訊號清理</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>每個週期,但只在音訊中有脈衝時;在 FT4 與 Q65 中會再做一次完整解碼</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>只有真的有脈衝雜訊時才開啟。在 2 核心電腦上使用 Q65 時,可能使解碼器工作量加倍。</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>FT8 AGC 補償 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>「訊號」列 › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>僅 FT8,最終解碼,僅在電平變化 2 dB 以上時</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP 載波(MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › 解碼 › 訊號清理</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>僅 MSK144,每個音訊區塊</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>保留 ping 的 NB2(MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>隱藏固定載波(學習遮罩)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › 檢視 › 外觀 › 瀑布圖與頻譜繪製</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>每畫一行瀑布圖時</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>SDR I/Q 上的 NB-smart</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › 檔案 › SDR 接收來源…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>SDR 接收時一直運作;取樣率越高負載越大</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>靈敏引擎(實驗性)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › 解碼</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT8 多執行緒最終解碼與 FT4;電腦達到極限時會自動暫停</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8:解碼器工作量約增加 4%;FT4:約增加 45%。</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>JTDX rc9 前端(實驗性)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>每次 FT8 多執行緒解碼;電腦達到極限時會自動暫停</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>解碼深度</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>「訊號」列 › 深度;☰ › 解碼</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>每次解碼:FT8 多執行緒幾乎沒有負擔,FT4、Q65、JT65 與 MSK144 較多</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>快速</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>正常</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>深度</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>FT8 請保持「深度」:在 FT8 中幾乎不耗資源。</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>FT8 解碼週期</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › 解碼 › 參數 › 解碼週期</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>每次 FT8 多執行緒解碼(1、2、3 個週期 = 3、6、9 輪);電腦來不及時,負載調節器會減少一個</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 個週期</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 個週期</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 個週期</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>僅收聽時的 FT8 解碼週期</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › 解碼 › 參數 › 解碼週期 › 僅收聽(發射關閉)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>僅在 TX 關閉時:取代上面一列</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>同上</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>FT8 解碼器靈敏度</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › 解碼 › 參數 › 解碼器靈敏度</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>每次 FT8 多執行緒解碼;負載調節器會最先降低它</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>最低</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>低門檻</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>低門檻 + 子處理程序</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>FT8 解碼器啟動</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › 解碼 › 參數 › 解碼器啟動</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>每個 FT8 週期:2-Stage 與 3-Stage 會多做一或兩次提早解碼</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>提早</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>延後</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>FT8 候選精簡</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › 解碼 › 電腦效能 › FT8 候選精簡</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>每次 FT8 多執行緒解碼</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>關閉:全部候選</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>在 40 個測試週期中:40% = 時間減少 13%,解碼只少 0.2%。</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>讓解碼器配合電腦</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › 解碼 › 電腦效能</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>一直運作:電腦來不及時會減少候選、靈敏度與週期,並只解碼到 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>請保持開啟:在慢速電腦上就是靠它減輕工作。</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>AP 歷史</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › 解碼 › AP 與平均</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>有用又省資源:舊電腦也沒問題。</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>保留微弱未確認的 AP 解碼</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>每一行微弱的 AP 解碼;向 PSK Reporter 發出少量查詢</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>啟用 AP(FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>每次 FT8 解碼</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>寬頻 DX 呼號搜尋</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › 解碼 › 參數</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>填有 DX 呼號時的每次 FT8 多執行緒解碼</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>漂移恢復(144 MHz 起)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › 解碼 › 漂移恢復</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>144 MHz 以上的 FT8,僅在沒解出 DX 的週期</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>在一般 FT8 中識別 SuperFox</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › 解碼 › 模式</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>每 30 秒多做一次 SuperFox 解碼</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>在少於 4 個執行緒的電腦上預設已關閉。</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>平均(Q65、JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>僅 Q65 與 JT65,每個週期</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>後段(第三次解碼)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › 解碼 › FT8/FT4 後段</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>每個 FT8/FT4 週期的最終解碼之後;最終解碼延遲時會自動跳過</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>在擁擠的頻段上,多出的行數不到 1%(操作員 6 小時的日誌)。</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>後段:MSHV 引擎</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>僅在設定檔中(NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>每個週期,僅在後段開啟時</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>關閉後,已載入的引擎仍會留在記憶體中,直到重新啟動。</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>後段:Decodium 引擎</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>僅在設定檔中(NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>每個週期,僅在後段開啟且為 Windows 10 或更新版本時</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>在 Windows 7 上永遠不會執行。</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX 並行(比較)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › 工具 › 測試與比較</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>JTDX 開啟期間一直運作:一整個程式,每個週期都在解碼</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>僅供測試。</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV 並行(比較)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>MSHV 開啟期間一直運作:一整個程式,每個週期都在解碼</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>MSK144 解碼器</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › 解碼 › 流星散射 › MSK144 解碼器</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>僅 MSK144,每個 ping;ping 密集時負載大很多</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>自動(WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>僅 WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>僅 MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>「僅 MSHV」負載最輕,但這樣 WSJT-X 就不再即時解碼每個 ping。</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>在一個 ping 內疊加訊框(MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>僅 MSK144,在 ping 上</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>請保持開啟:關閉的話,微弱的 ping 會遺失。</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>MS 顯示:自動(神經網路)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>MS 顯示 › 自動</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>每個 MS 週期結束時:最多 4 個區域,像按一下那樣解碼</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>MS 顯示:即時</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>MS 顯示 › 即時</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>有 ping 的 MSK144:每週期最多 12 個 ping,每個嘗試 2 次</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>週期結束時的解碼和按一下的解碼仍會保留。</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>MS 顯示:同時 MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>MS 顯示 › 同時 MSK144(FSK441、JTMS、ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>每個音訊區塊,在 FSK441、JTMS 與 ISCAT 中搭配 MS 顯示時</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>單單它就占用超過一個舊核心。</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441:第二解碼器(N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 一般;☰ › 解碼 › 流星散射</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>僅 FSK441,每個週期</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>SDR + 電台雙重接收</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>SDR 開啟時一直運作:每個週期多解碼一個第二通道</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>SDR 第二通道</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>第二通道的每個週期</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>FSK441 較輕,MSK144 較重。</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>HF 寬頻監聽(SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › 工具 › HF 寬頻監聽</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>每個通道的每個週期;使用「填入」時最多可達一整個舊核心</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>舊電腦上最多 2-4 個 FT8 通道;一個通道上每多一個模式(FT4、FT2),負載大約再增加同樣多。</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>供 QMAP/MAP65 使用的 I/Q 輸出</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>SDR 接收時一直運作</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>供其他程式使用的 TCI 伺服器</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › 工具 › 供其他程式使用的伺服器</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>僅在有程式連線時</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>供其他程式使用的 rigctld 伺服器</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>僅在其他程式要求時</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>瀑布圖與頻譜繪製</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>一直運作;使用 GPU 時顯示卡驅動程式占用 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>自動(GPU 合適時使用)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>一律使用 GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>一律使用 CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>RAM 低於 6 GB 時,「自動」已經用 CPU 繪製。</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>文字繪製</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › 檢視 › 以 FreeType 繪製文字</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>一直運作,每次繪製文字時;變更在下次啟動時生效</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>視窗檢視</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › 檢視 › 主視窗配置</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>一直運作,在解碼陸續出現時</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>精簡</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX,兩欄</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>在 TX 方塊下方顯示呼叫我的電台</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › 檢視</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>一直運作,每秒 4 次</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>飛機散射</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › 附件 › 飛機散射</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>每 30 秒,僅 50 MHz 以上</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>每天更新 CALL3.TXT 與 LoTW</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › 檔案 › 清單與資料庫</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>每天一次:下載、合併並重寫,會有短暫的記憶體高峰</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>在 4 GB 電腦上一天中唯一的大高峰:可以關閉,偶爾手動更新即可。</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>從 G7VRD 補齊缺少的網格</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>每分鐘最多一次查詢</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>黃色底線:已收到我(PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › 檢視 › 外觀 › 已通聯</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>每 10 分鐘一次查詢,加上 DM4X 叢集</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>DM4X PSK Reporter 叢集</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>僅在設定檔中(NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>連線期間一直運作,僅在黃色底線開啟時</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>PSK Reporter 回報</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>設定 › 報告</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>每一行解碼都存入快取,每 2 分鐘送出一個封包</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>將頻率與模式傳送到 Cloudlog 或 Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>頻率或模式變動時每秒一次查詢,否則每分鐘一次</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR:誰收到了您(WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › 附件 › 視窗</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>僅 WSPR:每次發射後 5 分鐘一次查詢</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>儲存 WAV 檔案</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › 檔案 › 儲存</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>每個週期:在一個執行緒中寫入音訊副本</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>不儲存</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>儲存解碼檔案</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>儲存全部檔案</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>對 CPU 負擔很輕;磁碟小的話只儲存解碼檔案。</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>日誌每日備份(最近 14 天)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › 檔案 › 日誌</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>每小時一次,僅在日誌有變更時</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>在詳細日誌中記錄電台 CAT 細節</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › 檔案 › 詳細日誌</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>一直運作,重新啟動後生效:每次 CAT 輪詢記一行</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>僅用於研究電台問題。</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>提高 NBMODES 及其解碼器的優先順序</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>設定 › 其他 › 慢速電腦</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>每 10 秒檢查一次程序</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>建議在舊電腦上開啟:防毒軟體或瀏覽器不會再讓解碼延遲。</translation>
+    </message>
+</context>
 </TS>

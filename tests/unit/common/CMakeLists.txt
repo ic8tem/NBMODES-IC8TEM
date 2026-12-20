@@ -465,6 +465,14 @@ set_tests_properties (test_configuration_dialog_layout_scaled PROPERTIES
   ENVIRONMENT "QT_ENABLE_HIGHDPI_SCALING=1;QT_SCALE_FACTOR=1.5"
 )
 
+# IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» (classi di carico, profilo leggero, aggancio delle righe)
+# MessageBox e la ricerca delle Impostazioni (in wsjt_qt) scrivono nel registro: serve Logger.cpp come negli altri test
+add_executable (test_nbm_cpu_load test_nbm_cpu_load.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_link_libraries (test_nbm_cpu_load wsjt_qt Boost::log_setup Qt5::Test Qt5::Widgets)
+target_compile_definitions (test_nbm_cpu_load PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts")
+add_test (NAME test_nbm_cpu_load COMMAND test_nbm_cpu_load)
+set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp

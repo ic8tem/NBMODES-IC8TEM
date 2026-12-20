@@ -67,6 +67,8 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmTheme.cpp   # IC8TEM-Claude (9/12, 1.7.0): nella libreria, la usano Configuration e SettingsDialogLayout (voce 39)
   widgets/NbmExtrasPage.cpp      # IC8TEM-Claude (11/12, 1.9.0): nella libreria, li usa Configuration (scheda Varie e
   widgets/NbmSettingsSearch.cpp  # ricerca, voci 232-233): altrimenti i test che collegano wsjt_qt non si collegano
+  widgets/NbmCpuLoadPage.cpp     # IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» di Configuration, nella libreria
+  widgets/NbmCpuLoadCatalog.cpp  # come la scheda Varie; catalogo delle opzioni e dei carichi (provato da test_nbm_cpu_load)
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -367,6 +369,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu
+  widgets/mainwindow_cpuload.cpp   # IC8TEM-Claude (19/12, voce 531, IT9SVJ): righe della linguetta «CPU LOAD» agganciate ai menu
   widgets/mainwindow_cqreturn.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp

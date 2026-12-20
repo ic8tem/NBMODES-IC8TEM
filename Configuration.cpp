@@ -3,6 +3,7 @@
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/NbmMenuTips.hpp"
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
+#include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
 #include "widgets/NbmTxMacrosPanel.hpp"   // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV
@@ -1229,6 +1230,7 @@ private:
   QComboBox * group_combo_ {nullptr};
   nbm::NotifyPage * notify_page_ {nullptr};
   nbm::ExtrasPage * extras_page_ {nullptr};          // voci 230-237: scheda «Varie»
+  nbm::CpuLoadPage * cpu_load_page_ {nullptr};       // voce 531: linguetta «CPU LOAD»
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
@@ -1262,6 +1264,7 @@ private:
   QLineEdit * log_filter_from_ {nullptr};
   QCheckBox * group_separate_ {nullptr};
   void nbm_stash_group ();
+  void nbm_cpu_load_bind_own ();   // voce 531: righe della linguetta «CPU LOAD» agganciate alle caselle di qui
   void nbm_load_group (QString const& group);
   std::map<QString, std::unique_ptr<DecodeHighlightingModel>> group_models_;
   void nbm_rebuild_group_models ()
@@ -4705,6 +4708,19 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       xs->setWidget (extras_page_);
       ui_->configuration_tabs->addTab (xs, tr ("Extras"));
     }
+    // IC8TEM-Claude (19/12, voce 531, IT9SVJ: «inserisci nelle impostazioni generali una linguetta o pillola che si chiami
+    // CPU LOAD»): il titolo resta «CPU LOAD» in tutte le lingue, come ha chiesto IC8TEM; il resto si traduce
+    {
+      cpu_load_page_ = new nbm::CpuLoadPage;
+      auto * cs = new QScrollArea;
+      cs->setWidgetResizable (true);
+      cs->setFrameShape (QFrame::NoFrame);
+      cs->setObjectName ("cpu_load_tab_scroll_area");
+      cs->setSizeAdjustPolicy (QAbstractScrollArea::AdjustIgnored);
+      cs->setWidget (cpu_load_page_);
+      ui_->configuration_tabs->addTab (cs, QStringLiteral ("CPU LOAD"));
+      nbm_cpu_load_bind_own ();
+    }
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
     // IC8TEM-Claude (16/12, voce 413): solo prove a vista (--test-mode e NBM_TEST_GUI): NBM_SETTINGS_FOCUS=<nome del
@@ -5166,6 +5182,7 @@ void Configuration::impl::initialize_models ()
   if (extras_page_) extras_page_->load ();             // voci 230-237
   if (settings_search_) settings_search_->invalidate ();   // voce 233: caselle mostrate/nascoste cambiate
   if (qo100_page_) qo100_page_->load ();
+  if (cpu_load_page_) cpu_load_page_->load ();         // voce 531: stato vero dei posti originali (dopo il QO-100: NB-smart)
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
   {
@@ -6853,6 +6870,33 @@ void Configuration::nbm_qo100_status (QVariantMap const& status)
   if (m_->qo100_page_) m_->qo100_page_->setStatus (status);
 }
 
+nbm::CpuLoadPage * Configuration::nbm_cpu_load_page () const
+{
+  return m_->cpu_load_page_;
+}
+
+// IC8TEM-Claude (19/12, voce 531, IT9SVJ): righe della linguetta «CPU LOAD» agganciate alle caselle di questa stessa finestra
+// (live): cambiano subito la casella originale e la seguono quando la cambia l'operatore; l'OK le salva come sempre
+void Configuration::impl::nbm_cpu_load_bind_own ()
+{
+  auto own = [this] (char const * id, QCheckBox * box) {
+      if (!box || !cpu_load_page_) return;
+      QString const key = QLatin1String {id};
+      cpu_load_page_->bind (key, nbm::CpuLoadPage::Binding {
+          [box] {return int (box->isChecked ());},
+          [box] (int v) {if (box->isChecked () != (v != 0)) box->setChecked (v != 0);},
+          true});
+      connect (box, &QCheckBox::toggled, cpu_load_page_, [this, key] {cpu_load_page_->sourceChanged (key);});
+    };
+  own ("psk_spot", ui_->psk_reporter_check_box);
+  own ("cloudlog", ui_->cbCloudlogRadio);
+  own ("fsk441_n", nbm_fsk441_n_);
+  if (extras_page_) own ("priority", extras_page_->findChild<QCheckBox *> (QStringLiteral ("nbmProcPriority")));
+  // IC8TEM-Claude (19/12, voce 531, IT9SVJ, revisione): NB-smart si aggancia alla casella della linguetta QO-100, non alla
+  // chiave: il save del QO-100 (dopo quello di CPU LOAD) riscriveva la chiave col valore della sua casella
+  if (qo100_page_) own ("nb_smart", qo100_page_->findChild<QCheckBox *> (QStringLiteral ("nbmQo100NbSmart")));
+}
+
 void Configuration::nbm_set_prefill (QVariantMap const& values) {m_->nbm_prefill_ = values;}
 QVariantMap Configuration::nbm_prefill () const {return m_->nbm_prefill_;}
 
@@ -7407,6 +7451,7 @@ void Configuration::impl::accept ()
     }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   if (extras_page_ && extras_page_->save ()) Q_EMIT self_->extras_changed ();   // voci 230-237
+  if (cpu_load_page_) cpu_load_page_->save ();   // voce 531: le scelte cambiate tornano ai posti originali
   if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)

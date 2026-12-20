@@ -38167,4 +38167,1023 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>Servidor TCI per a altres programes (ws://%1:%2, xarxa local)</translation>
     </message>
 </context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>lleuger</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>mitjà</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>pesant</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>molt pesant</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>bé</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>amb compte</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>desaconsellat</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Totes les opcions que pesen sobre la CPU i sobre la memòria (RAM), en un sol lloc. Cada casella és la mateixa que la del seu lloc habitual: el que canvies aquí hi va quan prems D'acord. Càrrega = part mitjana d'UN nucli d'un PC antic (un nucli d'un PC antic val més o menys un terç d'un nucli d'un i7 modern) i MB de RAM, afegits quan l'opció està activada.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mesura d'ara, cada 3 segons mentre aquesta pestanya està oberta: NBMODES i els seus descodificadors junts, els mateixos números que Ajuda › Recursos (RAM i CPU).&lt;/p&gt;&lt;p&gt;RAM en ús = memòria física; confirmada = memòria reservada pel programa (també la que Windows guarda al disc).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Perfil lleuger per a PC antics…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desactiva les opcions pesants que no calen per fer QSO (després d'una confirmació que les llista). Les tries van als seus llocs habituals quan prems D'acord; Cancel·la ho deixa tot com estava.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Opció</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Càrrega</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>lleuger: menys del 3% d'un nucli antic i menys de 20 MB; mitjà: 3-15% o 20-60 MB; pesant: 15-40% o 60-150 MB; molt pesant: més del 40%, més de 150 MB, o un procés de descodificació més a cada període</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Percentatge mitjà d'UN nucli d'un PC antic, afegit quan l'opció està activada</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB de RAM afegits quan l'opció està activada</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>PC antic</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Valoració per a un PC antic: 2 nuclis, 4 GB de RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Aquest PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Valoració per al PC on funciona ara NBMODES</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Lloc habitual: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Quan pesa: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Números mesurats (estudis 390-490, en un i7, convertits a un nucli antic).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Números estimats a partir del codi.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Aquest PC: %1 nuclis, %2 GB de RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>un PC antic o petit, mantén desactivades les opcions pesants</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>prou potent per a gairebé totes les opcions</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Aquest PC: desconegut.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Estimació amb aquestes tries en un PC antic de 2 nuclis: més o menys el %1% de tot el PC (%2% d'un nucli) i %3 MB de RAM, en FT8 mentre descodifica.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Massa: les descodificacions arribaran tard. Usa el perfil lleuger.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Alt: desactiva alguna opció pesant.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Opcions no comptades (estat desconegut): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Mesura d'ara (com a Ajuda › Recursos): encara no disponible.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Mesura d'ara (com a Ajuda › Recursos): RAM en ús %1 MB (%2% del PC), confirmada %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% del PC</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>El perfil lleuger ja està en ús: cap opció pesant per desactivar.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Perfil lleuger per a PC antics</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Canviaran aquestes opcions:
+
+• %1
+
+El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa tot com estava.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Neteja del senyal</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Descodificador</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Descodificadors addicionals i fase tardana</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Receptors i servidors</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Visualització</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Xarxa, log i fitxers</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Fila «Senyal» › NB2; ☰ › Descodificació › Neteja del senyal</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>a cada període, però només quan l'àudio té impulsos; en FT4 i Q65 una segona descodificació completa</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Activa'l només amb soroll impulsiu real. En Q65 en un PC de 2 nuclis pot doblar la feina del descodificador.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>Compensació de l'AGC FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Fila «Senyal» › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>només FT8, descodificació final, només quan el nivell canvia 2 dB o més</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP portadores (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Descodificació › Neteja del senyal</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>només MSK144, a cada bloc d'àudio</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 que respecta els pings (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Amaga les portadores fixes (màscara apresa)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Visualitza › Aparença › Dibuix de la cascada i l'espectre</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>a cada línia de la cascada</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart a l'I/Q de l'SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Fitxer › Font de recepció SDR…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>sempre mentre l'SDR rep; més amb freqüències de mostreig altes</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Motor sensible (experimental)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Descodificació</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>descodificació final FT8 multifil i FT4; es posa en pausa tot sol quan el PC és al límit</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: més o menys un 4% més de feina per al descodificador; FT4: més o menys un 45% més.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Part frontal JTDX rc9 (experimental)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>a cada descodificació FT8 multifil; es posa en pausa tota sola quan el PC és al límit</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profunditat de descodificació</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Fila «Senyal» › Profunditat; ☰ › Descodificació</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>a cada descodificació: en FT8 multifil gairebé res, més en FT4, Q65, JT65 i MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Ràpid</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Profunda</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>En FT8 deixa Profunda: allà no costa gairebé res.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>Cicles de descodificació FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Descodificació › Paràmetres › Cicles de descodificació</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>a cada descodificació FT8 multifil (1, 2, 3 cicles = 3, 6, 9 passades); el regulador de càrrega en treu un quan el PC va endarrerit</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 cicle</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 cicles</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 cicles</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>Cicles de descodificació FT8 només escoltant</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Descodificació › Paràmetres › Cicles de descodificació › Només escoltant (TX desactivada)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>només amb la TX desactivada: substitueix la fila de dalt</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Com a dalt</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>Sensibilitat del descodificador FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Descodificació › Paràmetres › Sensibilitat del descodificador</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>a cada descodificació FT8 multifil; el regulador de càrrega l'abaixa abans que res</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Mínima</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Llindars baixos</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Llindars baixos + subpassada</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Inici del descodificador FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Descodificació › Paràmetres › Inici del descodificador</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>a cada període FT8: 2-Stage i 3-Stage afegeixen una o dues descodificacions anticipades</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>D'hora</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Tard</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Aclariment de candidats FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Descodificació › Potència del PC › Aclariment de candidats FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>a cada descodificació FT8 multifil</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automàtic</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Desactivat: tots els candidats</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>En 40 períodes de prova: 40% = 13% menys de temps per un 0,2% menys de descodificacions.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Adapta el descodificador al PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Descodificació › Potència del PC</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>sempre: quan el PC va endarrerit treu candidats, sensibilitat i cicles, i descodifica fins a 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desactivat</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Mantén-lo activat: en un PC lent és el que alleugereix la feina.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>Historial AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Descodificació › AP i mitjana</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Útil i poc costós: va bé també en un PC antic.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Retén les descodificacions AP febles no confirmades</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>per a cada línia AP feble; algunes peticions a PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Activa AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>a cada descodificació FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Cerca d'indicatiu DX en banda ampla</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Descodificació › Paràmetres</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>a cada descodificació FT8 multifil amb un indicatiu DX escrit</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Recuperació de la deriva (des de 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Descodificació › Recuperació de la deriva</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 des de 144 MHz amunt, només en els períodes en què el DX no es descodifica</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Reconeix el SuperFox també en FT8 normal</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Descodificació › Mode</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>una descodificació SuperFox més cada 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Ja desactivada per defecte als PC amb menys de 4 fils.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Mitjana (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>només Q65 i JT65, a cada període</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Fase tardana (3a descodificació)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Descodificació › Fase tardana FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>a cada període FT8/FT4 després de la descodificació final; se salta tota sola quan la final va endarrerida</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Menys d'un 1% més de línies en una banda plena (6 hores del registre de l'operador).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Fase tardana: motor MSHV</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>només al fitxer de configuració (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>a cada període, només amb la fase tardana activada</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Un cop desactivat, el motor ja carregat es queda a la memòria fins que es reinicia.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Fase tardana: motor Decodium</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>només al fitxer de configuració (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>a cada període, només amb la fase tardana activada i Windows 10 o posterior</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>A Windows 7 no funciona mai.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX en paral·lel (comparació)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Eines › Proves i comparacions</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>sempre mentre JTDX està obert: un programa sencer que descodifica a cada període</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Només per a proves.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV en paral·lel (comparació)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>sempre mentre MSHV està obert: un programa sencer que descodifica a cada període</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>Descodificadors MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Descodificació › Meteor scatter › Descodificadors MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>només MSK144, a cada ping; molt més amb pings seguits</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automàtic (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Només WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Només MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Només MSHV és el més lleuger, però llavors WSJT-X ja no descodifica cada ping en temps real.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Suma de trames dins d'un ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>només MSK144, als pings</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Mantén-la activada: si està desactivada, es perden els pings febles.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>Pantalla MS: Auto (xarxa neuronal)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>Pantalla MS › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>al final de cada període MS: fins a 4 zones descodificades com amb un clic</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>Pantalla MS: Temps real</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>Pantalla MS › Temps real</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 amb pings: fins a 12 pings per període, 2 intents cadascun</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Es mantenen la descodificació al final del període i la del clic.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>Pantalla MS: també MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>Pantalla MS › També MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>a cada bloc d'àudio, en FSK441, JTMS i ISCAT amb la pantalla MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Tota sola ocupa més d'un nucli antic.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2n descodificador (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Configuració › General; ☰ › Descodificació › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>només FSK441, a cada període</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Doble escolta SDR + ràdio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>sempre amb l'SDR activat: un segon canal descodificat a cada període</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Segon canal de l'SDR</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>a cada període del segon canal</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Més lleuger en FSK441, més pesant en MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>Escolta de banda ampla HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Eines › Escolta de banda ampla HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>a cada període de cada canal; amb «Omple» fins a un nucli antic sencer</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>En un PC antic com a màxim 2-4 canals FT8; cada mode addicional en un canal (FT4, FT2) costa més o menys el mateix una altra vegada.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>Sortida I/Q per a QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>sempre mentre l'SDR rep</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI per a altres programes</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Eines › Servidors per a altres programes</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>només mentre hi ha un programa connectat</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>Servidor rigctld per a altres programes</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>només quan un altre programa ho demana</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Dibuix de la cascada i l'espectre</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>sempre; amb la GPU el controlador de vídeo ocupa 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automàtic (GPU si és adequada)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Sempre amb la GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Sempre amb la CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Per sota de 6 GB de RAM, Automàtic ja dibuixa amb la CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Dibuix del text</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Visualitza › Text amb FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>sempre, a cada text dibuixat; el canvi s'aplica al proper inici</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>GDI de Windows</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Vista de la finestra</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Visualitza › Disposició de la finestra principal</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>sempre, mentre arriben les descodificacions</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Compacta</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, dues columnes</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Estacions que em criden sota el quadre TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Visualitza</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>sempre, 4 vegades per segon</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Accessoris › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>cada 30 s, només des de 50 MHz amunt</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Actualitza CALL3.TXT i LoTW cada dia</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Fitxer › Llistes i bases de dades</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>un cop al dia: baixada, unió i reescriptura, amb un pic breu de memòria</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>L'únic pic gran del dia en un PC de 4 GB: es pot desactivar i actualitzar a mà de tant en tant.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Completa els locators que falten amb G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>com a màxim una petició per minut</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Subratllat groc: m'ha rebut (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Visualitza › Aparença › Treballat abans</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>una petició cada 10 minuts i el clúster DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>Clúster PSK Reporter DM4X</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>només al fitxer de configuració (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>sempre mentre està connectat, només amb el subratllat groc activat</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Spots a PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Configuració › Informes</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>cada línia descodificada va a una memòria cau, un paquet cada 2 minuts</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Envia la freqüència i el mode a Cloudlog o Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>una petició per segon mentre canvien la freqüència o el mode, si no una per minut</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: qui t'ha rebut (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Accessoris › Finestres</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>només WSPR: una petició 5 minuts després de cada transmissió</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Guardar els fitxers WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Fitxer › Guardar</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>a cada període: una còpia de l'àudio escrita en un fil</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Cap</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Guarda el descodificat</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Guardar-ho tot</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Lleuger per a la CPU; en un disc petit guarda només els descodificats.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Còpia diària del log (últims 14 dies)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Fitxer › Log</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>cada hora, només si el log ha canviat</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT de la ràdio en detall al registre detallat</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Fitxer › Registre detallat</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>sempre, després de reiniciar: una línia per cada consulta CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Només per estudiar un problema de la ràdio.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Prioritat més alta per a NBMODES i els seus descodificadors</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Configuració › Altres › PC lent</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>una ullada als processos cada 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Recomanada en un PC antic: un antivirus o un navegador ja no fan arribar tard les descodificacions.</translation>
+    </message>
+</context>
 </TS>
