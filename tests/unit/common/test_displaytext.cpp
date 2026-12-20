@@ -1796,6 +1796,103 @@ private slots:
     addPeriod (display, "P2", 10);
     QCOMPARE (topVisibleDecode (display), QString {"P2 decode 00"});
   }
+
+  // IC8TEM-Claude (19/12, voce 533, IK0NHT 1.11.0: «Attivita' di banda non scrive piu' le decodifiche», FT8 su 80 m
+  // affollati): guardia contro le regressioni, non prova del difetto (che non si e' riprodotto). Pannello pieno (tetto di
+  // righe della voce 481) con righe intere e righe tagliate come nella vista normale: ogni periodo nuovo deve restare in
+  // vista in fondo, senza il pulsante «Torna all'attivita' in corso».
+  void fullPanelKeepsFollowing_data ()
+  {
+    QTest::addColumn<bool> ("wholeLines");
+    QTest::addColumn<int> ("maxLines");
+    QTest::addColumn<int> ("periods");
+    QTest::newRow ("righe intere, 150") << true << 150 << 12;
+    QTest::newRow ("normale, 150") << false << 150 << 12;
+    QTest::newRow ("righe intere, 2000 (PC da 4 GB)") << true << 2000 << 52;
+  }
+
+  void fullPanelKeepsFollowing ()
+  {
+    QFETCH (bool, wholeLines);
+    QFETCH (int, maxLines);
+    QFETCH (int, periods);
+    createConfiguration (false);
+    auto const savedMaxLines = DisplayText::nbmMaxLines ();
+    DisplayText::setNbmMaxLines (maxLines);
+    {
+      DisplayText display;
+      DisplayText::setNbmMaxLines (savedMaxLines);
+      display.set_configuration (configuration_.get (), true);
+      display.setNbmElideLines (true);
+      display.setNbmWholeLines (wholeLines);
+      display.resize (360, 300);
+      display.show ();
+      QVERIFY (QTest::qWaitForWindowExposed (&display));
+      auto * scroll_bar = display.verticalScrollBar ();
+      auto * return_button = display.findChild<QToolButton *> ("returnToLiveActivityButton");
+      QVERIFY (return_button);
+      for (int p = 0; p < periods; ++p)
+        {
+          auto const period = QStringLiteral ("%1").arg (180000 + p * 15, 6, 10, QLatin1Char {'0'});
+          display.new_period ();
+          display.insertLineSpacer (QStringLiteral ("------ ") + period);
+          for (int i = 0; i < 45; ++i)
+            {
+              display.insertText (QStringLiteral ("%1 -12  0.2 %2 ~ CQ IK%3ABC JN61").arg (period).arg (300 + i * 50).arg (i % 10));
+            }
+          QApplication::processEvents ();
+          auto const last = display.document ()->lastBlock ();
+          auto const r = display.document ()->documentLayout ()->blockBoundingRect (last).translated (0, -scroll_bar->value ());
+          QVERIFY2 (r.top () >= 0 && r.bottom () <= display.viewport ()->height () + 1,
+                    qPrintable (QStringLiteral ("periodo %1: ultima riga fuori vista (y %2-%3, vista %4, barra %5/%6, righe %7)")
+                                .arg (p).arg (r.top ()).arg (r.bottom ()).arg (display.viewport ()->height ())
+                                .arg (scroll_bar->value ()).arg (scroll_bar->maximum ()).arg (display.document ()->blockCount ())));
+          QCOMPARE (scroll_bar->value (), scroll_bar->maximum ());
+          QVERIFY (!return_button->isVisible ());
+        }
+      QVERIFY (display.document ()->blockCount () <= maxLines);
+    }
+  }
+
+  // IC8TEM-Claude (19/12, voce 533): il controllo di Attivita' di banda (ogni 15 s) riaccende un ridisegno rimasto spento
+  // su un contenitore, riporta in fondo una vista che segue ma non mostra l'ultima riga e lascia ferma quella spostata
+  // dall'operatore
+  void bandActivityCheckRepairs ()
+  {
+    createConfiguration (false);
+    QWidget holder;
+    auto * display = new DisplayText {&holder};
+    display->set_configuration (configuration_.get (), true);
+    display->setNbmBandActivityChecks (true, false);   // senza il timer di 15 s: il controllo lo chiama la prova
+    display->resize (360, 200);
+    holder.resize (360, 200);
+    holder.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&holder));
+    for (int p = 0; p < 4; ++p) addPeriod (*display, QStringLiteral ("18%1").arg (p * 15, 4, 10, QLatin1Char {'0'}), 30);
+    auto * sb = display->verticalScrollBar ();
+    QCOMPARE (sb->value (), sb->maximum ());
+
+    holder.setUpdatesEnabled (false);
+    QVERIFY (!display->updatesEnabled ());
+    display->nbmCheckBandActivity ();
+    QVERIFY (holder.updatesEnabled ());
+    QVERIFY (display->updatesEnabled ());
+
+    sb->setValue (0);   // non e' una mossa dell'operatore: la vista dice ancora «in diretta»
+    display->nbmCheckBandActivity ();
+    QCOMPARE (sb->value (), sb->maximum ());
+
+    sb->triggerAction (QAbstractSlider::SliderPageStepSub);   // l'operatore sale: resta ferma
+    QApplication::processEvents ();
+    auto const parked = sb->value ();
+    QVERIFY (parked < sb->maximum ());
+    display->nbmCheckBandActivity ();
+    QCOMPARE (sb->value (), parked);
+    auto * back = display->findChild<QToolButton *> ("returnToLiveActivityButton");
+    QVERIFY (back && back->isVisible ());
+    back->click ();
+    QCOMPARE (sb->value (), sb->maximum ());
+  }
 };
 
 // IC8TEM-Claude (7/12): la CI Windows non mostra l'uscita standard di QtTest (test «Failed» senza spiegazione):

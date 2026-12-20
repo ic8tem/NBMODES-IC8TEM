@@ -151,6 +151,7 @@
 #include <QCloseEvent>   // voce 100: finestra separata delle schede
 #include <QLineEdit>
 #include <QToolButton>
+#include <QAbstractTextDocumentLayout>
 #include <QMouseEvent>
 #include <QDoubleValidator>
 #include <QShortcut>
@@ -5729,6 +5730,56 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                                                        + me + QStringLiteral (" VE3/DL1ABCD/P -12")},
                                                           me, m_mode, m_config.DXCC (), m_logBook, m_currentBandPeriod, m_config.ppfx ());
             }
+        });
+    // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche», FT8 su 80 m): solo per
+    // le prove (NBM_TEST_GUI + NBM_FLOOD_DEMO=<periodi>): ogni 250 ms un periodo FT8 finto da 45 righe per le stesse
+    // funzioni di readFromStdout (classificazione, filtri, separatore, riga, evidenziazione), oltre il tetto di righe del
+    // pannello (NBM_FLOOD_MAXLINES per provarlo piu' basso). Nel registro: righe, barra, ultima riga in vista o no.
+    if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FLOOD_DEMO"))
+      QTimer::singleShot (4000, this, [this] {
+          auto * timer = new QTimer {this};
+          auto period = std::make_shared<int> (0);
+          int const periods = std::max (1, qEnvironmentVariableIntValue ("NBM_FLOOD_DEMO"));
+          if (qEnvironmentVariableIsSet ("NBM_FLOOD_MAXLINES"))
+            ui->decodedTextBrowser->document ()->setMaximumBlockCount (qEnvironmentVariableIntValue ("NBM_FLOOD_MAXLINES"));
+          connect (timer, &QTimer::timeout, this, [this, timer, period, periods] {
+              static char const * const calls[] {"W1AW", "DL1ABC", "F4CTJ", "EA3XYZ", "SP9HWY", "OH2BH", "G0CLH", "HB9COF",
+                                                 "RZ3BP", "A93MO", "YO9BNP", "IU0TYC", "ON3PE", "PA0WDN", "UR6LTP"};
+              int const p = (*period)++;
+              int const secs = 6 * 3600 + p * 15;
+              auto const hms = QTime {0, 0}.addSecs (secs % 86400).toString (QStringLiteral ("hhmmss"));
+              auto * b = ui->decodedTextBrowser;
+              b->new_period ();
+              b->insertLineSpacer (QStringLiteral ("------ ") + hms + QStringLiteral (" - 80m - FT8 ------"));
+              for (int i = 0; i < 45; ++i)
+                {
+                  auto const msg = i % 3 == 0
+                      ? QStringLiteral ("CQ %1 JN%2").arg (QString::fromLatin1 (calls[(i + p) % 15])).arg (10 + i % 80)
+                      : QStringLiteral ("%1 %2 -%3").arg (QString::fromLatin1 (calls[(i + p) % 15]))
+                          .arg (QString::fromLatin1 (calls[(i + p + 7) % 15])).arg (10 + i % 9, 2, 10, QLatin1Char {'0'});
+                  QByteArray const line = (hms + QStringLiteral (" -%1  0.2 %2 ~  ").arg (5 + i % 20, 2).arg (200 + i * 60, 4) + msg).toUtf8 ();
+                  DecodedText const dt {QString::fromUtf8 (line)};
+                  auto const c = classifyDecode (dt, m_mode, nominalRxBand (), m_logBook, &m_config.lotw_users ());
+                  bool f = false;
+                  if (!applyFiltering (dt, f, &c)) continue;
+                  displayDecodedTextLine (dt, line, QString {}, false, 0.f, false, c);
+                  bool pw = false, pd = false;
+                  applyHighlighting (dt, b, true, pw, pd, &c);
+                }
+              QApplication::processEvents ();
+              auto * sb = b->verticalScrollBar ();
+              auto const last = b->document ()->lastBlock ();
+              auto const r = b->document ()->documentLayout ()->blockBoundingRect (last).translated (0, -sb->value ());
+              bool const inView = r.top () >= 0 && r.bottom () <= b->viewport ()->height () + 1;
+              auto * back = b->findChild<QToolButton *> (QStringLiteral ("returnToLiveActivityButton"));
+              LOG_INFO ("voce 533: periodo " << p << " righe " << b->document ()->blockCount () << "/"
+                        << b->document ()->maximumBlockCount () << " barra " << sb->value () << "/" << sb->maximum ()
+                        << " ultima riga " << (inView ? "IN VISTA" : "FUORI VISTA") << " (y " << r.top () << ", vista "
+                        << b->viewport ()->height () << ") torna " << (back && back->isVisible () ? "si" : "no")
+                        << " ultima: " << last.text ().left (40).toStdString ());
+              if (*period >= periods) timer->deleteLater ();
+            });
+          timer->start (250);
         });
     // IC8TEM-Claude (9/12, voce 40): solo per le prove (NBM_TEST_GUI + NBM_TXCALLSME_DEMO): due righe a me nel periodo
     // appena passato -> righe sotto «TX 00/30» (la voce viene accesa nelle impostazioni del rig-name di prova)
