@@ -470,7 +470,7 @@ void MainWindow::nbmV496Setup ()
 {
   // voce 496 (revisione): decoder di nuovo pronto, finite le riprove dopo un'uscita da solo
   connect (m_decoderBackend.get (), &DecoderBackend::becameReady, this, [this] {
-      if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo");
+      if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo o il riavvio automatico");   // voce 551
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
       if (!m_nbmMissingFile.isEmpty ())

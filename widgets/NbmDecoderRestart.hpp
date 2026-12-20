@@ -94,6 +94,27 @@ namespace nbm
         default: return 0;
         }
     }
+
+    // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): le riprove qui
+    // sopra valevano solo per il decoder uscito da solo. Con la CPU presa da altre app (browser, RUMlog) il decoder
+    // bloccato (10 s senza progressi in FT8, 6 s in FT4) si riavvia da solo; se il sostituto non finiva l'avvio in 30 s
+    // NBMODES si chiudeva col messaggio sull'avvio. Ora fuori da Windows ogni riavvio automatico arma le stesse
+    // riprove (5, 15, 60 s). Il contatore si azzera solo al primo riavvio: le riprove passano di nuovo da qui e non
+    // devono ripartire da capo (revisione avversaria). Su Windows come prima.
+    inline constexpr bool retriesOnAutomaticRestart ()
+    {
+#ifdef _WIN32
+      return false;
+#else
+      return true;
+#endif
+    }
+    inline void armOnAutomaticRestart (bool& pending, int& retries)
+    {
+      if (!retriesOnAutomaticRestart () || pending) return;
+      pending = true;
+      retries = 0;
+    }
   }
 }
 

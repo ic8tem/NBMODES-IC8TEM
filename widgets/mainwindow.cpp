@@ -8518,17 +8518,21 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
                             .arg (failure.code));
       return;
     case Kind::StartTimeout:
+      if (m_closing || !m_valid) return;   // IC8TEM-Claude (20/12, voce 551): come StartError e StartExit
       failDecoderStartup (tr ("The decoder did not complete its startup handshake within thirty seconds."));
       return;
     case Kind::HandshakeInvalid:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder reported an incompatible or unexpected startup handshake (version %1).")
                             .arg (failure.code));
       return;
     case Kind::HandshakeRefused:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder rejected the shared-memory contract: %1.")
                             .arg (failure.reason));
       return;
     case Kind::HandshakeMalformed:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder reported a malformed or out-of-order startup handshake."));
       return;
     case Kind::ProcessError:
@@ -8929,6 +8933,9 @@ void MainWindow::requestDecoderRestart (QString const& reason)
   if (DecodeOwner::Wsprd == m_decodeOwner) return;
 
   logDecoderAbnormalClear (reason);
+  // IC8TEM-Claude (20/12, voce 551): fuori da Windows anche il riavvio automatico (decoder bloccato sotto carico,
+  // pubblicazione fallita...) usa le riprove 5/15/60 s se il sostituto non parte, invece di chiudere NBMODES
+  nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
   m_decoderBackend->restart ();
 }
 
