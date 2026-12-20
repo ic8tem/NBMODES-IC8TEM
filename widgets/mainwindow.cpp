@@ -916,6 +916,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->sbTR->values ({5, 10, 15, 30, 60, 120, 300, 900, 1800});
   ui->sbTR_FST4W->values ({120, 300, 900, 1800});
   ui->decodedTextBrowser->set_configuration (&m_config, true);
+  ui->decodedTextBrowser->setNbmBandActivityChecks (true);   // IC8TEM-Claude (19/12, voce 533): controllo ogni 15 s e registro
   ui->decodedTextBrowser2->set_configuration (&m_config);
 
   //Attach or create a memory segment to be shared with QMAP.
@@ -1271,6 +1272,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (m_messageClient, &MessageClient::tx_inhibit_invalid,
            &m_config, &Configuration::tx_inhibit_invalid);
   connect (m_messageClient, &MessageClient::clear_decodes, [this] (quint8 window) {
+      // IC8TEM-Claude (19/12, voce 533): un programma collegato via UDP puo' svuotare i pannelli: nel registro
+      LOG_INFO ("UDP: un programma collegato chiede di svuotare " << (window == 0 ? "Attivita' di banda" : window == 1 ? "Frequenza RX" : "i due pannelli"));
       ++window;
       if (window & 1)
         {
