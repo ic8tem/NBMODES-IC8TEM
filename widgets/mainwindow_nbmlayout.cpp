@@ -211,6 +211,7 @@
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "widgets/NbmBandDrag.hpp"         // voce 548: maniglia di Attivita' di banda spinta contro il limite (IK0LYL, Mac)
 #include "widgets/NbmWideFeeds.hpp"        // voce 393: uscite per gli altri programmi
 #include "Decoder/DecoderAnnotations.hpp"
 #include "Network/NbmUdpId.hpp"
@@ -4659,7 +4660,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               // IC8TEM-Claude (8/12, voce 67): idem nella disposizione MSHV (vale «classica»)
               if (m_nbmMock->compactView || m_nbmMock->mshvView || m_nbmMock->jtdxView)
                 {
-                  m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare");
+                  m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
                   LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : m_nbmMock->jtdxView ? "JTDX" : "compatta")
                             << " (vale all'uscita): " << id.toStdString ());
                   return;
@@ -4667,7 +4668,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               // 13/12: riscegliere la stessa voce azzera la larghezza di Attivita' di banda trascinata col mouse
               if (m_nbmMock->arrangement == id && !m_settings->contains ("NBM/Layout/BandUserShare")) return;
               m_nbmMock->narrowPushW = -1;
-              m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare");
+              m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
               m_nbmMock->arrangement = id;
               m_nbmMock->choiceChanged = true;
               LOG_INFO ("Disposizione finestra scelta dall'operatore: "
@@ -12670,6 +12671,23 @@ void MainWindow::nbmFitMainArrangement ()
   auto goodW = [&] (Cand const& a) {
       return wantGood && a.t == 0 && a.r == 0 && (a.c < 4 || a.h < 2) ? needW (a.t, a.c, a.h, a.r) + bandGood - bandMin : huge;
     };
+  // IC8TEM-Claude (20/12, voce 548, IK0LYL sul Mac col monitor largo: «Attività di banda resta schiacciata sul lato sinistro e
+  // il separatore non la allarga»): la larghezza voluta dall'operatore che ha spinto la maniglia contro il limite
+  // (NBM/Layout/BandUserPush: nasce solo da una spinta, un passo oltre il limite, poi segue i suoi trascinamenti; si toglie
+  // scegliendo la disposizione dal menu; vedi widgets/NbmBandDrag.hpp). Se e' piu' di bandGood, prima della scelta di sempre
+  // vincono le schede (le piu' larghe prima) che la lasciano ad Attivita' di banda. Senza spinte la graduatoria e' quella
+  // di prima, anche per chi aveva gia' una larghezza trascinata (NBM/Layout/BandUserShare).
+  // Revisione avversaria: la larghezza voluta si limita (userEff, piu' sotto) a quella che la scheda piu' compatta che entra
+  // in altezza lascia davvero; senza, spingendo oltre l'ultima scheda compatta nessuna voce «user» entrava, vinceva di
+  // nuovo la scheda piu' larga e la banda tornava stretta (e trascinando si girava c0 -> c3 -> c0). E vale gia' sopra
+  // bandMin, non solo sopra bandGood: nel caso di IK0LYL la banda poteva essere al minimo, sotto le righe col paese.
+  int const userBandPx = nbm::banddrag::userBand (m_settings->value ("NBM/Layout/BandUserPush", 0).toInt (), W - handle);
+  bool const wantUser = wantGood && userBandPx > bandMin;
+  int userEff = 0;   // calcolata dopo il filtro delle candidate, vedi sotto
+  auto userW = [&] (Cand const& a) {
+      return wantUser && userEff > bandMin && a.t == 0 && a.r == 0 && (a.c < 4 || a.h < 2)
+          ? needW (a.t, a.c, a.h, a.r) + userEff - bandMin : huge;
+    };
   {
     auto famOk = [&] (int t) {
         return mk.arrangement == QLatin1String ("band") || lowAuto ? t == 0 : mk.arrangement == QLatin1String ("classic") ? t == 1 : true;
@@ -12687,6 +12705,15 @@ void MainWindow::nbmFitMainArrangement ()
   auto nW = [&] (int i) {return needW (all[i].t, all[i].c, all[i].h, all[i].r);};
   auto nH = [&] (int i) {return needH (all[i].t, all[i].c, all[i].h);};
   auto aH = [&] (int i) {return avail (all[i].t);};
+  // voce 548: la banda piu' larga che una scheda (che entra in altezza) puo' lasciare, e la larghezza voluta limitata a quella
+  if (wantUser)
+    {
+      int best = 0;
+      for (int i = 0; i < all.size (); ++i)
+        if (all[i].t == 0 && all[i].r == 0 && (all[i].c < 4 || all[i].h < 2) && nH (i) <= aH (i))
+          best = std::max (best, W - (nW (i) - bandMin));
+      userEff = std::min (userBandPx, best);
+    }
   // IC8TEM-Claude (16/12, voce 406, IC8TEM: «impilare bene tutti i comandi e non farli sfuggire»): nella MSHV, se con la
   // banda a tutta altezza la scheda non entra intera (scorrerebbe) e nella classica si', vale la classica
   // voce 407 (IC8TEM: «Comandi tutti visibili»): vale anche nella vista normale, sulle finestre piccole. La banda a tutta
@@ -12763,7 +12790,7 @@ void MainWindow::nbmFitMainArrangement ()
   //  5. classica (Automatica e Classica).
   // Per passare a una voce piu' in alto di quella attuale servono 24 px di margine (anche se l'attuale e' un
   // ripiego che entra: allora tutta la famiglia scelta chiede il margine), mai per scendere.
-  struct Entry {int i; bool tol; bool anyH = false; bool good = false;};
+  struct Entry {int i; bool tol; bool anyH = false; bool good = false; bool user = false;};   // user: voce 548
   QVector<Entry> order;
   auto collect = [&] (int t, int r) {
       QVector<int> v;
@@ -12785,11 +12812,20 @@ void MainWindow::nbmFitMainArrangement ()
     {
       auto v = collect (0, 0);
       if (lowCard) std::stable_sort (v.begin (), v.end (), lowerNoGrid);
+      // voce 548: la larghezza voluta dall'operatore (vedi userW), nell'ordine di v (prima la scheda meno compatta): prima
+      // delle righe col paese se e' piu' larga di quelle, altrimenti subito dopo, prima delle voci semplici
+      bool const userFirst = userEff > bandGood;
+      if (userFirst)
+        for (int i : v)
+          if (userW (all[i]) < huge) order.push_back ({i, false, false, false, true});
       for (int i : v)
         if (goodW (all[i]) < huge) order.push_back ({i, false, false, true});
       // 13/12: righe col paese anche se Frequenza RX deve scendere da 5 a 3 righe (MSK144: la barra di livello prende una riga)
       for (int i : v)
         if (goodW (all[i]) < huge) order.push_back ({i, true, false, true});
+      if (!userFirst)
+        for (int i : v)
+          if (userW (all[i]) < huge) order.push_back ({i, false, false, false, true});
       // la scheda stretta, se non da' le righe intere, resta dopo le altre (voce 320)
       std::stable_partition (v.begin (), v.end (), [&] (int i) {return all[i].c < 4;});
       for (int i : v) order.push_back ({i, false});
@@ -12835,6 +12871,7 @@ void MainWindow::nbmFitMainArrangement ()
     }
   auto okE = [&] (Entry const& e, int m) {
       if (e.anyH) return nW (e.i) + m <= W;   // voce 322: finestra bassa, vedi lowAuto
+      if (e.user) return userW (all[e.i]) + m <= W && nH (e.i) + m <= aH (e.i);   // voce 548
       if (e.good) return goodW (all[e.i]) + m <= W && nH (e.i) + m <= aH (e.i) + (e.tol ? rxSlack : 0);
       return nW (e.i) + m <= W && nH (e.i) + m <= aH (e.i) + (e.tol ? heightTol : 0);
     };
@@ -12849,7 +12886,9 @@ void MainWindow::nbmFitMainArrangement ()
   // voce 322: per la banda a tutta altezza della finestra bassa bastano 8 px di margine: all'avvio la finestra cresce
   // passando per larghezze piu' piccole, e con 24 px restava la banda stretta anche quando le righe intere entravano
   for (int k = 0; k < order.size () && pick < 0; ++k)
-    if (okE (order[k], k < curRank ? (order[k].anyH || order[k].good ? 8 : 24) : 0)) {pick = order[k].i; pickRank = k;}
+    // voce 548: le voci «user» senza margine: le ha chieste l'operatore spingendo la maniglia, e la piu' compatta lascia
+    // esattamente userEff (revisione: con 8 px di margine non entrava mai e si tornava alla scheda larga)
+    if (okE (order[k], k < curRank && !order[k].user ? (order[k].anyH || order[k].good ? 8 : 24) : 0)) {pick = order[k].i; pickRank = k;}
   // scelta manuale che non entra: la disposizione piu' vicina che entra (dalla lista, nell'ordine)
   for (int i = 0; i < all.size () && pick < 0; ++i)
     if (allowed (i) && fits (i)) pick = i;
@@ -13141,7 +13180,28 @@ void MainWindow::nbmFitMainArrangement ()
           // revisione: in millesimi del divisore, non in pixel (300 px scelti su una finestra piccola restavano 300 px
           // anche a tutto schermo, coi messaggi tagliati). Si azzera scegliendo la disposizione dal menu
           auto const s = ui->decodes_splitter->sizes ();
-          if (s.size () == 2 && s[0] > 0 && s[1] > 0) m_settings->setValue ("NBM/Layout/BandUserShare", s[0] * 1000 / (s[0] + s[1]));
+          if (s.size () != 2 || s[0] <= 0 || s[1] <= 0) return;
+          // IC8TEM-Claude (20/12, voce 548, IK0LYL sul Mac: il separatore non allargava Attivita' di banda): la colonna destra
+          // non scende sotto il minimo della scheda dei comandi scelta. Se la maniglia e' spinta contro quel limite, la quota
+          // si registra un passo oltre e la disposizione si rifa': se una scheda piu' compatta entra, Attivita' di banda cresce
+          QWidget * const rc = ui->decodes_splitter->widget (1);
+          int const rmin = rc ? std::max (rc->minimumSizeHint ().width (), rc->minimumWidth ()) : 0;
+          // revisione: spinta solo se Qt ha fermato la maniglia (cursore oltre la maniglia, a destra), non se ci si sposta di
+          // qualche px verso sinistra partendo dal limite
+          auto * const hnd = ui->decodes_splitter->handle (1);
+          bool const beyond = hnd && hnd->mapFromGlobal (QCursor::pos ()).x () >= hnd->width ();
+          bool const push = beyond && nbm::banddrag::atLimit (s[1], rmin);
+          int const share = nbm::banddrag::share (s[0], s[1], push ? rmin : 0);   // minimo 0: la quota vera, senza passo
+          if (share <= 0) return;
+          int const was = m_settings->value ("NBM/Layout/BandUserShare", 0).toInt ();
+          m_settings->setValue ("NBM/Layout/BandUserShare", share);
+          if (push || m_settings->contains ("NBM/Layout/BandUserPush")) m_settings->setValue ("NBM/Layout/BandUserPush", share);
+          if (push && share != was)
+            {
+              LOG_INFO ("Disposizione finestra: maniglia di Attivita' di banda contro il limite (banda " << s[0] << " px, colonna destra "
+                        << s[1] << "/" << rmin << " px): quota " << share << "/1000, si cerca una scheda piu' compatta");
+              nbmFitMainArrangementSoon ();
+            }
         });
       // IC8TEM-Claude (16/12, voce 405, IK3BNO): nella vista JTDX la larghezza trascinata ha una memoria sua (prima il
       // riallineamento di ogni mezzo secondo la rimetteva a 49-60 caratteri e il divisore sembrava bloccato)
