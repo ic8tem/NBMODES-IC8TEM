@@ -39588,8 +39588,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX，两列</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 视图（FT8 精简）</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

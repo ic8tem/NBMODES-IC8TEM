@@ -38616,8 +38616,8 @@ A mudança é salva quando você aperta OK nas Configurações; Cancelar deixa t
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, duas colunas</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Visualização 1024 (FT8 essencial)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

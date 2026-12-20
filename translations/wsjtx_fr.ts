@@ -38584,8 +38584,8 @@ Le changement est enregistré quand vous appuyez sur OK dans les Paramètres ; A
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, deux colonnes</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vue 1024 (FT8 essentiel)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

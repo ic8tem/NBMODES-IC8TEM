@@ -38730,8 +38730,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, két oszlop</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-es nézet (alap FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

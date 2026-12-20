@@ -222,7 +222,9 @@ void MainWindow::nbmCpuLoadSetup ()
   submenu ("gpu", QStringLiteral ("nbmMenuWfDraw"));
   action ("freetype", QStringLiteral ("nbmActFreeType"), true);
   group ("view", {QStringLiteral ("nbmActViewNormal"), QStringLiteral ("nbmActViewCompact"), QStringLiteral ("nbmActViewMshv"),
-                  QStringLiteral ("nbmActViewJtdx"), QStringLiteral ("nbmActViewJtdx2")});
+                  QStringLiteral ("nbmActViewJtdx"), QStringLiteral ("nbmActView1024")});
+  // IC8TEM-Claude (20/12, voce 531, IT9SVJ): la 1024 (voce 528) al posto della JTDX a due colonne tolta dalla 535. Nella
+  // 1024 nbmSyncViewActions spunta solo lei e non la compatta, cosi' la tendina segue la vista vera
   action ("tx_calls_me", QStringLiteral ("nbmActTxCallsMe"));
   action ("aircraft", QStringLiteral ("nbmActAircraft"));
 
