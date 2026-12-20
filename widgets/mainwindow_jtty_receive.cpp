@@ -141,6 +141,15 @@ struct MainWindow::JttyReceiveState {
           window.showStatusMessage(MainWindow::tr("PSK Reporter spot queue full; oldest spot dropped"));
       }
     };
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph) e 049f021 (anche
+    // dalle decodifiche dei file WAV): non dalle ridecodifiche (Review), che ripetono testo gia' visto
+    if (source != DecodeSource::Review && window.m_mode == "JTTY") {
+      for (auto const& update : updates) {
+        window.m_wideGraph->jttyCallUpdate(update.messageId, Jtty::stripJttyFillerText(update.text),
+                                           update.frequency, update.terminal == Jtty::ReceiveTerminal::Growing,
+                                           window.m_config.my_callsign(), source == DecodeSource::Wav);
+      }
+    }
     results.apply(updates, reception, inputs, effects);
   }
 };
@@ -652,6 +661,7 @@ void MainWindow::pumpJttyReceive()
         state.spans[event.session] = state.liveSpan;
         state.live.begin(event.session, 0, event.firstSample);
         state.spectrum.begin(event.session, event.firstSample, event.anchorUtcMs);
+        m_wideGraph->setJttyCallsFromFile(false);   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 049f021 (via le etichette del file)
         state.policy = savePolicy(m_saveAll, m_saveDecoded);
         auto settings = state.liveSpan.recording;
         settings.policy = state.policy;
@@ -845,6 +855,7 @@ void MainWindow::decodeJttyDisk(int k)
     state.diskSpectrum.begin(state.diskSpan.id, 0, state.diskSpan.anchor.toMSecsSinceEpoch());
     state.disk = true; state.diskK = 0;
     state.results.resetReplay();
+    m_wideGraph->clearJttyCalls();   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 049f021 (un file nuovo, etichette nuove)
   }
   if (k > state.diskK)
     state.diskSpectrum.process(state.diskK, dec_data.d2 + state.diskK, k - state.diskK,
@@ -864,7 +875,7 @@ void MainWindow::finishJttyDisk()
   auto& state = *m_jttyReceive;
   state.diskDecoder.end();
   state.apply(*this, state.diskDecoder.takeUpdates(), state.diskSpan, JttyReceiveState::DecodeSource::Wav);
-  m_wideGraph->jttyReceptionEnded();
+  m_wideGraph->jttyReceptionEnded(true);   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0c95e89 (fine del file, non input perso)
   state.disk = false;
   if (!state.jobs.empty() && !state.scheduled) {
     state.scheduled = true;

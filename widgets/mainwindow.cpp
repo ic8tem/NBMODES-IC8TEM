@@ -826,13 +826,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->q65Button->setToolTip (tr ("<html><head/><body><p>Switch to Q65 mode.<br> Cmd+right-click to switch to Q65 Pileup mode.</p></body></html>"));
 #endif
   configureModeControlsLayout ();
-  // A non-editable QComboBox always left-aligns its closed-box text, so fake a
-  // centered "label" via a read-only editable line edit; the dropdown list's
-  // own item text needs its alignment set separately (item textAlignment isn't
-  // a supported .ui property for QComboBox the way it is for list/table items).
-  ui->comboBoxJttyStyle->setEditable (true);
-  ui->comboBoxJttyStyle->lineEdit ()->setReadOnly (true);
-  ui->comboBoxJttyStyle->lineEdit ()->setAlignment (Qt::AlignCenter);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X db0c7be (pulsanti Run / S&P / Chat al posto della tendina)
+  // The style buttons live in mainwindow.ui; each names its macro set in the
+  // "macroSet" property, so another button needs no code.
+  connect (ui->buttonGroupJttyStyle,
+           qOverload<QAbstractButton *> (&QButtonGroup::buttonClicked), this,
+           [this] (QAbstractButton * button) {
+    if (m_jttyMacros.selectByName (button->property ("macroSet").toString ())) {
+      refreshJttyMacroControls ();
+    }
+  });
   connect (ui->Tx_Message, &QPlainTextEdit::textChanged, this,
            &MainWindow::guardJttyLiveEntryLock);
   connect (ui->Tx_Message, &QPlainTextEdit::textChanged, this,
@@ -1201,6 +1204,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect(m_wideGraph.data (), SIGNAL(setXIT2(int)),this,SLOT(setXIT(int)));
   connect(m_wideGraph.data(), &WideGraph::jttyDecodeAgainAtSample,
           this, &MainWindow::jttyDecodeAgainAtSample);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta del Wide Graph: il nominativo va in
+  // DX Call; con «Tx on call» anche la frequenza Tx va su quel segnale). Solo JTTY.
+  connect(m_wideGraph.data(), &WideGraph::jttyCallClicked, this,
+          [this] (QString const& call, int frequency, bool setTx) {
+            if (m_mode != "JTTY") return;
+            ui->dxCallEntry->setText(call);
+            if (setTx && ui->TxFreqSpinBox->isEnabled()) ui->TxFreqSpinBox->setValue(frequency);
+          });
   installJttyWideGraphKeyFilter ();
   m_wideGraph->setReferenceSpectrumAvailable(
         QFile::exists(m_config.writeable_data_dir ().absoluteFilePath ("refspec.dat")));
@@ -1348,11 +1359,13 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui->actionWSPR->setActionGroup(modeGroup);
   ui->actionEcho->setActionGroup(modeGroup);
   ui->actionJTTY->setActionGroup(modeGroup);
-  // NBMODES-IC8TEM: FST4, FST4W, JTTY, JT4 e JT9 non sono tra i modi del programma. Restano raggiungibili
+  // NBMODES-IC8TEM: FST4, FST4W, JT4 e JT9 non sono tra i modi del programma. Restano raggiungibili
   // solo dalle prove automatiche (--test-mode), che verificano il codice comune di WSJT-X.
   // (setVisible (false) disabilita anche l'azione in Qt: nelle prove automatiche restano visibili)
+  // IC8TEM-Claude (20/12, voce 544, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): JTTY torna nel menu come modo
+  // sperimentale (nbm::expmodes, come Q65 e JT65: si sblocca dal popup o dalle Impostazioni)
   if (!QStandardPaths::isTestModeEnabled ())
-    for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionJTTY, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9, ui->actionQRA64}) a->setVisible (false);
+    for (auto * a : {ui->actionFST4, ui->actionFST4W, ui->actionQSG_FST4, ui->actionJT4, ui->actionJT9, ui->actionQRA64}) a->setVisible (false);
   else
     ui->actionQRA64->setVisible (false);
   ui->actionMSK144->setActionGroup(modeGroup);
@@ -2765,8 +2778,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
       {
         auto * bars = new nbm::TopBars {ui->centralWidget};
         using MI = nbm::TopBars::ModeItem;
+        // voce 544 (20/12): JTTY di nuovo fra i modi, sperimentale come Q65 e JT65 (pillola grigia con il lucchetto)
         bars->addModeGroup (QList<MI> {{"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"FT2", nullptr},
-                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}});
+                                       {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65}, {"JTTY", ui->actionJTTY}});
         // D5: FSK441, JTMS, ISCAT, JT6M = MSK144 come modo della radio + modo MS di MSHV nel display MS
         auto msPill = [this] (QString const& m) {
             auto * a = new QAction {m, this};
@@ -3082,7 +3096,7 @@ void MainWindow::configureModeControlsLayout()
   // A designer minimum of 32 overrides the font/style minimumSizeHint and
   // clips FT8/JT65 at larger fonts. Let the layout use the real label hints.
   for (auto * button : {ui->houndButton, ui->ft8Button, ui->ft4Button,
-                        ui->msk144Button, ui->q65Button, ui->jt65Button})
+                        ui->msk144Button, ui->q65Button, ui->jt65Button, ui->jttyButton})   // jtty: voce 544
     button->setMinimumWidth (0);
 
   ui->horizontalLayout_2->setSpacing (2);
@@ -11990,7 +12004,7 @@ void MainWindow::updateModeControlLock ()
   ui->menuMode->setEnabled (enabled);
   for (auto * button : {ui->houndButton, ui->ft8Button, ui->ft4Button,
                         ui->msk144Button, ui->q65Button, ui->jt65Button,
-                        ui->echoButton})
+                        ui->jttyButton, ui->echoButton})
     {
       button->setEnabled (enabled);
     }
@@ -14714,7 +14728,7 @@ void MainWindow::registerMainWindowFocusControls()
     ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G,
     ui->pbQO100, ui->pb10G, ui->pb24G, ui->labDialFreq, ui->readFreq,
     ui->houndButton, ui->ft8Button, ui->ft4Button, ui->msk144Button,
-    ui->q65Button, ui->jt65Button, ui->dxCallEntry, ui->dxGridEntry,
+    ui->q65Button, ui->jt65Button, ui->jttyButton, ui->dxCallEntry, ui->dxGridEntry,
     ui->DX_Call_Button, ui->lookupButton, ui->addButton, ui->ignoreButton,
     ui->txFirstCheckBox, ui->cbHoldTxFreq, ui->TxFreqSpinBox, ui->sbSubmode,
     ui->pbR2T, ui->sbFtol, ui->pbT2R, ui->sbMaxDrift,
@@ -20552,7 +20566,8 @@ void MainWindow::check_button_color()
             lockedCss[t] = idle + QStringLiteral (" QPushButton {color: #8c8c8c; border-style: dashed;}");
           }
         for (auto const& b : {qMakePair (QStringLiteral ("Q65"), ui->q65Button),
-                              qMakePair (QStringLiteral ("JT65"), ui->jt65Button)})
+                              qMakePair (QStringLiteral ("JT65"), ui->jt65Button),
+                              qMakePair (QStringLiteral ("JTTY"), ui->jttyButton)})   // voce 544
           set_style_sheet_if_changed (b.second, m_mode == b.first ? g_nbmSel
                                       : nbmExpLocked (b.first) ? lockedCss[t] : idle);
       }
@@ -21967,7 +21982,7 @@ void MainWindow::set_mode_from_command_line(const QString& mode, bool lock_mode)
         on_actionFT8_triggered();
     } else if (m == "ft4") {
         on_actionFT4_triggered();
-    } else if (m == "jtty" && QStandardPaths::isTestModeEnabled ()) {
+    } else if (m == "jtty") {   // voce 544: anche fuori dalle prove (N1MM avvia in JTTY); passa dalla guardia dei modi sperimentali
         on_actionJTTY_triggered();
     } else {
         LOG_INFO("Invalid or unsupported mode specified via command line: " << mode);
