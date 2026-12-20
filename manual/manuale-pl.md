@@ -390,6 +390,7 @@ W FT8 pracują dwa dekodery: **wielowątkowy** (domyślny, pochodzi z JTDX) i de
 | **a7** | dwa znaki z linii zdekodowanej 30 s wcześniej (ten sam okres, parzysty lub nieparzysty), na tej samej częstotliwości i z tym samym DT. Dekoder próbuje wszystkich możliwych dalszych ciągów (raport, R i raport, RRR, RR73, 73, lokator) i zostawia najczytelniejszy; jeśli wcześniejsza linia była CQ, próbuje tylko tego samego CQ. Działa dla wszystkich stacji, nie tylko dla Twojego QSO | tylko FT8. Zwykle z późnej fazy (dekoder MSHV), jako «a7 (L)», także przy wyłączonym AP; w głównym dekoderze tylko przy wyłączonym wielowątkowym, przy włączonym AP i nie w Fox/Hound | średnio: jeśli stacja przestała nadawać albo zmieniła częstotliwość, może to być «duch» wcześniejszej linii. Dla filtra a priori jedna a7 nie potwierdza innej a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | lista pełnych wiadomości między Tobą a DX-em: «IC8TEM K1ABC» samo albo z raportem (od −30 do +30), R i raport, RRR, RR73, 73 albo lokator, oraz «CQ K1ABC FN42» | tylko FT8, tylko na Twojej częstotliwości RX (±5 Hz), ze znakiem **i** lokatorem DX-a w polach, przy włączonym AP, nie w Fox/Hound, i tylko jeśli w tym okresie nie wyszła żadna linia w odległości do 3 Hz od Twojej częstotliwości RX | dekoder wybiera z listy wiadomość najbardziej podobną do sygnału. Pomaga zamknąć trudne QSO; ze znakiem «?» jest mało pewna. `IC8TEM K1ABC R-18 a8` |
 | **a9** | inne pomoce dekodera wielowątkowego: CQ śledzonej stacji DX z jej lokatorem («CQ K1ABC FN42»), jej RR73 i 73 do kogokolwiek («??? K1ABC RR73»), także ze znakiem złożonym; wiadomości Twojego QSO oczekiwane blisko Twojej częstotliwości RX; pomoce w Hound. Także linie nasłuchu szerokopasmowego (MSHV) z typem AP 9 lub wyższym | FT8, dekoder wielowątkowy | najmniej pewna: zawsze ją sprawdź, zanim odpowiesz. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | jak aN (na przykład «a3 d»): linia odzyskana dzięki korekcji dryftu i znaleziona z tą pomocą a priori | FT8, odzyskiwanie dryftu (od 144 MHz), z włączonym AP | jak oznaczenie aN; filtr a priori wstrzymuje ją jak inne linie AP. `IC8TEM K1ABC -15 a3 d` |
 
 W Q65 znacznik zaczyna się od **q**:
 
@@ -408,7 +409,7 @@ Inne znaki w tej samej kolumnie:
 
 - **?** po wiadomości, szary tekst: dekodowanie AP niskiej jakości (albo znalezione przez czuły silnik). a8 dostaje go, gdy podobieństwo do wybranej wiadomości jest słabe. a7 nigdy go nie ma.
 - **(L)**: linia pochodzi z późnej fazy; może stać po znaczniku («a7 (L)»). Samo nie jest pomocą a priori.
-- **d**: linia odzyskana dzięki korekcji dryftu (zob. «Dryft (od 144 MHz)»). Mogła zostać znaleziona także z pomocą a priori, ale «d» tego nie mówi, a filtr a priori jej nie wstrzymuje.
+- **d**: linia odzyskana dzięki korekcji dryftu (zob. «Dryft (od 144 MHz)»). Jeśli została znaleziona z pomocą a priori, oznaczenie stoi przed «d» («a3 d», zob. tabelę), a filtr a priori wstrzymuje ją jak inne linie AP.
 
 W innych trybach: **FT4** ma tylko a1, a2, a3 i a6 (a3 i a6 tylko do 50 Hz od Twojej częstotliwości RX, bez AP w Fox/Hound); **FST4** ma a1, a2, a3 i a6; **JT65** z AP ma «aN», z jedną cyfrą więcej, gdy używa uśredniania. W Hound i w zawodach zawartość a1…a6 trochę się zmienia (na przykład a1 = «CQ TEST ???»), a dekoder wielowątkowy w Hound oznacza jako a9 większość swoich dekodowań AP.
 

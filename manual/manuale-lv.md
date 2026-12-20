@@ -390,6 +390,7 @@ FT8 režīmā strādā divi dekoderi: **daudzpavedienu** (pēc noklusējuma, nā
 | **a7** | abi izsaukuma signāli no rindas, kas dekodēta 30 s agrāk (tas pats periods, pāra vai nepāra), tajā pašā frekvencē un ar to pašu DT. Dekoders izmēģina visus iespējamos turpinājumus (raports, R un raports, RRR, RR73, 73, lokators) un patur skaidrāko; ja iepriekšējā rinda bija CQ, tas izmēģina tikai to pašu CQ. Darbojas visām stacijām, ne tikai tavam QSO | tikai FT8. Parasti no vēlās fāzes (MSHV dekoders), kā «a7 (L)», arī ar izslēgtu AP; galvenajā dekoderā tikai ar izslēgtu daudzpavedienu, ar ieslēgtu AP un ne Fox/Hound režīmā | vidēji: ja stacija beigusi raidīt vai mainījusi frekvenci, tas var būt iepriekšējās rindas «spoks». A priori filtram viena a7 neapstiprina citu a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | pilnu ziņojumu saraksts starp tevi un DX: «IC8TEM K1ABC» viens pats vai ar raportu (no −30 līdz +30), R un raports, RRR, RR73, 73 vai lokators, un «CQ K1ABC FN42» | tikai FT8, tikai tavā RX frekvencē (±5 Hz), ar DX izsaukuma signālu **un** lokatoru lodziņos, ar ieslēgtu AP, ne Fox/Hound režīmā, un tikai ja šajā periodā 3 Hz robežās no tavas RX frekvences nav iznākusi neviena rinda | dekoders izvēlas saraksta ziņojumu, kas visvairāk līdzinās signālam. Palīdz pabeigt grūtu QSO; ar «?» tā nav īsti droša. `IC8TEM K1ABC R-18 a8` |
 | **a9** | pārējā daudzpavedienu dekodera palīdzība: sekotās DX stacijas CQ ar tās lokatoru («CQ K1ABC FN42»), tās RR73 un 73 jebkuram («??? K1ABC RR73»), arī ar saliktu izsaukuma signālu; tava QSO gaidītie ziņojumi tuvu tavai RX frekvencei; palīdzība Hound režīmā. Arī platjoslas klausīšanās (MSHV) rindas ar AP tipu 9 vai vairāk | FT8, daudzpavedienu dekoders | vismazāk droša: vienmēr pārbaudi pirms atbildes. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | kā aN (piemēram «a3 d»): ar dreifa labošanu atgūta rinda, atrasta ar šo a priori palīdzību | FT8, dreifa atgūšana (no 144 MHz), ar ieslēgtu AP | kā apzīmējums aN; a priori filtrs to aiztur kā citas AP rindas. `IC8TEM K1ABC -15 a3 d` |
 
 Q65 režīmā zīme sākas ar **q**:
 
@@ -408,7 +409,7 @@ Citas zīmes tajā pašā kolonnā:
 
 - **?** pēc ziņojuma, pelēks teksts: zemas kvalitātes AP dekodēšana (vai atrasta ar jutīgo dzinēju). a8 to saņem, kad līdzība ar izvēlēto ziņojumu ir vāja. a7 tās nekad nav.
 - **(L)**: rinda nāk no vēlās fāzes; tā var sekot zīmei («a7 (L)»). Viena pati tā nav a priori palīdzība.
-- **d**: rinda, kas atgūta ar dreifa labošanu (skat. «Dreifs (no 144 MHz)»). Tā var būt atrasta arī ar a priori palīdzību, bet «d» to nepasaka, un a priori filtrs to neaiztur.
+- **d**: rinda, kas atgūta ar dreifa labošanu (skat. «Dreifs (no 144 MHz)»). Ja tā atrasta ar a priori palīdzību, apzīmējums ir pirms «d» («a3 d», skat. tabulu), un a priori filtrs to aiztur kā citas AP rindas.
 
 Citos režīmos: **FT4** ir tikai a1, a2, a3 un a6 (a3 un a6 tikai 50 Hz robežās no tavas RX frekvences, Fox/Hound režīmā bez AP); **FST4** ir a1, a2, a3 un a6; **JT65** ar AP ir «aN», ar vienu ciparu vairāk, ja izmanto vidējošanu. Hound režīmā un sacensībās a1…a6 saturs nedaudz mainās (piemēram, a1 = «CQ TEST ???»), un daudzpavedienu dekoders Hound režīmā lielāko daļu savu AP dekodēšanu atzīmē ar a9.
 

@@ -1444,6 +1444,14 @@ közelében; a Hound segítségek. Továbbá a szélessávú vétel (MSHV) sorai
 <td>a legkevésbé biztos: válasz előtt mindig ellenőrizd.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>mint aN (például «a3 d»): elcsúszással visszanyert sor, amelyet
+ezzel az a priori segítséggel találtak</td>
+<td>FT8, elcsúszás-visszanyerés (144 MHz-től), bekapcsolt AP-vel</td>
+<td>mint az aN jelzés; az a priori szűrő a többi AP-sorhoz hasonlóan
+visszatartja. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>Q65-ben a jelölés <strong>q</strong>-val kezdődik:</p>
@@ -1507,8 +1515,9 @@ gyenge a hasonlóság a választott üzenettel. Egy a7-nél soha nincs.</li>
 <li><strong>(L)</strong>: a sor a késői fázisból jön; állhat egy jelölés
 után («a7 (L)»). Magában nem a priori segítség.</li>
 <li><strong>d</strong>: elcsúszással visszanyert sor (lásd «Elcsúszás
-(144 MHz-től)»). Lehet, hogy a priori segítséggel is találták, de a «d»
-ezt nem mondja meg, és az a priori szűrő nem tartja vissza.</li>
+(144 MHz-től)»). Ha a priori segítséggel találták, a jelzés a «d» előtt
+áll («a3 d», lásd a táblázatot), és az a priori szűrő a többi AP-sorhoz
+hasonlóan visszatartja.</li>
 </ul>
 <p>A többi üzemmódban: az <strong>FT4</strong>-nek csak a1, a2, a3 és a6
 jelölése van (az a3 és az a6 csak az RX frekvenciádtól 50 Hz-en belül,

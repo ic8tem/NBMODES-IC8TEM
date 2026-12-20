@@ -5685,7 +5685,15 @@ spesso.</p>
 DX</strong>, <strong>Nascondi informazioni AP</strong>. In
 <strong>Impostazioni › Notifiche › Segni</strong> la casella
 <strong>Nascondi la sigla di aiuto</strong> toglie la sigla a1…a9 dalla
-riga (il «?» resta).</p>
+riga (il «?» resta). <strong>Abilita AP</strong> vale per tutti e due i
+decoder FT8, anche per il multithread (dalla 1.12.0; prima il
+multithread faceva le AP sempre) ed è accesa di serie per chi installa
+la prima volta. Chi aggiorna trova la casella come l’aveva lasciata: se
+era spenta, dalla 1.12.0 anche il multithread smette di fare AP finché
+non la riaccendi. Se la spegni i decoder principali non fanno righe
+a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso.
+In Fox e in Hound la casella non si vede e le AP restano sempre
+accese.</p>
 <h3 id="che-cosa-vuol-dire-ogni-sigla"><a name="che-cosa-vuol-dire-ogni-sigla"></a><span
 class="header-section-number">13.8.2</span> Che cosa vuol dire ogni
 sigla</h3>
@@ -5798,8 +5806,17 @@ RR73»), anche con un nominativo composto; i messaggi del tuo QSO attesi
 vicino alla tua frequenza RX; gli aiuti in Hound. Anche le righe della
 banda larga (MSHV) con un tipo di AP da 9 in su</td>
 <td>FT8, decoder multithread</td>
-<td>la meno sicura: controllala sempre prima di rispondere.
-<code>W1XYZ K1ABC RR73 a9</code></td>
+<td>la meno sicura: controllala sempre prima di rispondere. Fino alla
+1.11.0 il multithread segnava a9 per sbaglio anche qualche decodifica
+normale. <code>W1XYZ K1ABC RR73 a9</code></td>
+</tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>come aN (per esempio «a3 d»): riga recuperata col drift e trovata
+con quell’aiuto a priori</td>
+<td>FT8, recupero del drift (da 144 MHz), con AP acceso</td>
+<td>come la sigla aN; il filtro a priori la trattiene come le altre AP.
+<code>IC8TEM K1ABC -15 a3 d</code></td>
 </tr>
 </tbody>
 </table>
@@ -5864,8 +5881,9 @@ mai.</li>
 <li><strong>(L)</strong>: la riga viene dalla fase tardiva; può seguire
 una sigla («a7 (L)»). Da sola non è un aiuto a priori.</li>
 <li><strong>d</strong>: riga recuperata col drift (vedi «Drift (da 144
-MHz)»). Può essere stata trovata anche con un aiuto a priori, ma la «d»
-non lo dice e il filtro a priori non la trattiene.</li>
+MHz)»). Se è stata trovata con un aiuto a priori la sigla sta prima
+della «d» («a3 d», vedi la tabella) e il filtro a priori la trattiene
+come le altre righe AP.</li>
 </ul>
 <p>Negli altri modi: <strong>FT4</strong> ha solo a1, a2, a3 e a6 (a3 e
 a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound);

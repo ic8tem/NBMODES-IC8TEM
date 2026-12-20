@@ -390,6 +390,7 @@ I FT8 arbetar två avkodare: den **flertrådiga** (standard, kommer från JTDX) 
 | **a7** | de två anropssignalerna från en rad avkodad 30 s tidigare (samma period, jämn eller udda), på samma frekvens och med samma DT. Avkodaren provar alla möjliga fortsättningar (rapport, R och rapport, RRR, RR73, 73, lokator) och behåller den tydligaste; var raden innan ett CQ provar den bara samma CQ. Gäller alla stationer, inte bara ditt QSO | bara FT8. Oftast från den sena fasen (MSHV-avkodaren), som «a7 (L)», även med AP av; i huvudavkodaren bara med den flertrådiga avstängd, med AP på och inte i Fox/Hound | medel: har stationen slutat eller bytt frekvens kan det vara ett «spöke» av raden innan. För a priori-filtret bekräftar en a7 inte en annan a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | en lista med hela meddelanden mellan dig och DX-stationen: «IC8TEM K1ABC» ensamt eller med rapport (från −30 till +30), R och rapport, RRR, RR73, 73 eller lokator, och «CQ K1ABC FN42» | bara FT8, bara på din RX-frekvens (±5 Hz), med DX-stationens anropssignal **och** lokator i rutorna, AP på, inte i Fox/Hound, och bara om ingen rad har kommit fram inom 3 Hz från din RX-frekvens under den perioden | avkodaren väljer det meddelande i listan som liknar signalen mest. Hjälper att avsluta ett svårt QSO; med «?» är den inte särskilt säker. `IC8TEM K1ABC R-18 a8` |
 | **a9** | den flertrådiga avkodarens andra hjälpmedel: CQ från DX-stationen du följer, med lokator («CQ K1ABC FN42»), DX-stationens RR73 och 73 till vem som helst («??? K1ABC RR73»), även med en sammansatt anropssignal; de väntade meddelandena i ditt QSO nära din RX-frekvens; hjälpmedlen i Hound. Även raderna från bredbandsavlyssningen (MSHV) med en AP-typ från 9 och uppåt | FT8, flertrådig avkodare | minst säker: kontrollera den alltid innan du svarar. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | som aN (till exempel «a3 d»): rad räddad med drift och hittad med den a priori-hjälpen | FT8, driftsräddning (från 144 MHz), med AP på | som koden aN; a priori-filtret håller tillbaka den som de andra AP-raderna. `IC8TEM K1ABC -15 a3 d` |
 
 I Q65 börjar märket med **q**:
 
@@ -408,7 +409,7 @@ Siffran efter Q65-märket räknar perioderna som summerats med medelvärdet («q
 
 - **?** efter meddelandet, grå text: AP-avkodning av låg kvalitet (eller hittad av den känsliga motorn). En a8 får det när likheten med det valda meddelandet är dålig. En a7 har det aldrig.
 - **(L)**: raden kommer från den sena fasen; det kan stå efter ett märke («a7 (L)»). Ensamt är det ingen a priori-hjälp.
-- **d**: rad räddad med drift (se «Drift (från 144 MHz)»). Den kan också ha hittats med en a priori-hjälp, men «d» säger inte det, och a priori-filtret håller inte tillbaka den.
+- **d**: rad räddad med drift (se «Drift (från 144 MHz)»). Har den hittats med en a priori-hjälp står koden före «d» («a3 d», se tabellen), och a priori-filtret håller tillbaka den som de andra AP-raderna.
 
 I de andra trafiksätten: **FT4** har bara a1, a2, a3 och a6 (a3 och a6 bara inom 50 Hz från din RX-frekvens, ingen AP i Fox/Hound); **FST4** har a1, a2, a3 och a6; **JT65** med AP har «aN», med en siffra till när den använder medelvärde. I Hound och i tester ändras innehållet i a1…a6 lite (till exempel a1 = «CQ TEST ???»), och den flertrådiga avkodaren märker i Hound de flesta av sina AP-avkodningar med a9.
 

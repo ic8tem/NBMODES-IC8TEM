@@ -1399,6 +1399,14 @@ Hound. Även raderna från bredbandsavlyssningen (MSHV) med en AP-typ från
 <td>minst säker: kontrollera den alltid innan du svarar.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>som aN (till exempel «a3 d»): rad räddad med drift och hittad med
+den a priori-hjälpen</td>
+<td>FT8, driftsräddning (från 144 MHz), med AP på</td>
+<td>som koden aN; a priori-filtret håller tillbaka den som de andra
+AP-raderna. <code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>I Q65 börjar märket med <strong>q</strong>:</p>
@@ -1462,8 +1470,9 @@ likheten med det valda meddelandet är dålig. En a7 har det aldrig.</li>
 <li><strong>(L)</strong>: raden kommer från den sena fasen; det kan stå
 efter ett märke («a7 (L)»). Ensamt är det ingen a priori-hjälp.</li>
 <li><strong>d</strong>: rad räddad med drift (se «Drift (från 144
-MHz)»). Den kan också ha hittats med en a priori-hjälp, men «d» säger
-inte det, och a priori-filtret håller inte tillbaka den.</li>
+MHz)»). Har den hittats med en a priori-hjälp står koden före «d» («a3
+d», se tabellen), och a priori-filtret håller tillbaka den som de andra
+AP-raderna.</li>
 </ul>
 <p>I de andra trafiksätten: <strong>FT4</strong> har bara a1, a2, a3 och
 a6 (a3 och a6 bara inom 50 Hz från din RX-frekvens, ingen AP i

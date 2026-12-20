@@ -2167,7 +2167,7 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
 
-The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays).
+The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default for a first installation. If you upgrade, the box stays as you left it: if it was off, from 1.12.0 the multithread decoder too stops using AP until you turn it on again. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
 ### What each code means
 
@@ -2185,7 +2185,8 @@ In FT8 there are two decoders: the **multithread** one (the default, it comes fr
 | **a6** | the whole message «IC8TEM K1ABC RR73» | as a4 | as a4. `IC8TEM K1ABC RR73 a6` |
 | **a7** | the two callsigns of a line decoded 30 s earlier (same period, even or odd), at the same frequency and the same DT. The decoder tries every possible follow-up (report, R and report, RRR, RR73, 73, grid) and keeps the clearest; if the earlier line was a CQ it only tries the same CQ. It works for every station, not only for your QSO | FT8 only. Usually from the late phase (MSHV decoder), as «a7 (L)», even with AP off; in the main decoder only with multithread off, with AP on and not in Fox/Hound | medium: if the station stopped or changed frequency it can be a «ghost» of the earlier line. For the a-priori filter an a7 does not confirm another a7. `IK0NHT K1ABC RR73 a7` |
 | **a8** | a list of complete messages between you and the DX: «IC8TEM K1ABC» alone or with a report (−30 to +30), R and report, RRR, RR73, 73 or grid, and «CQ K1ABC FN42» | FT8 only, only on your RX frequency (±5 Hz), with DX callsign **and** grid in the boxes, AP on, not in Fox/Hound, and only if in that period no line came out within 3 Hz of your RX frequency | the decoder picks the message of the list that best matches the signal. It helps to finish a hard QSO; with the «?» it is not very safe. `IC8TEM K1ABC R-18 a8` |
-| **a9** | the other aids of the multithread decoder: the CQ of the DX you follow with their grid («CQ K1ABC FN42»), their RR73 and 73 to anybody («??? K1ABC RR73»), also with a compound callsign; the messages of your QSO expected close to your RX frequency; the Hound aids. Also the wideband (MSHV) lines with an AP type of 9 or more | FT8, multithread decoder | the least safe: always check it before answering. `W1XYZ K1ABC RR73 a9` |
+| **a9** | the other aids of the multithread decoder: the CQ of the DX you follow with their grid («CQ K1ABC FN42»), their RR73 and 73 to anybody («??? K1ABC RR73»), also with a compound callsign; the messages of your QSO expected close to your RX frequency; the Hound aids. Also the wideband (MSHV) lines with an AP type of 9 or more | FT8, multithread decoder | the least safe: always check it before answering. Up to 1.11.0 the multithread decoder also marked some normal decodes a9 by mistake. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | as aN (for example «a3 d»): line recovered with the drift and found with that a-priori aid | FT8, drift recovery (from 144 MHz), AP on | as the aN code; the a-priori filter holds it back like the other AP lines. `IC8TEM K1ABC -15 a3 d` |
 
 In Q65 the code starts with **q**:
 
@@ -2204,7 +2205,7 @@ Other marks in the same column:
 
 - **?** after the message, grey text: AP decode of low quality (or found by the sensitive engine). An a8 gets it when the match with the chosen message is poor. An a7 never has it.
 - **(L)**: the line comes from the late phase; it can follow a code («a7 (L)»). On its own it is not an a-priori aid.
-- **d**: line recovered with the drift (see «Drift (from 144 MHz)»). It may also have been found with an a-priori aid, but the «d» does not say so and the a-priori filter does not hold it back.
+- **d**: line recovered with the drift (see «Drift (from 144 MHz)»). If it was found with an a-priori aid, the code comes before the «d» («a3 d», see the table) and the a-priori filter holds it back like the other AP lines.
 
 In the other modes: **FT4** has only a1, a2, a3 and a6 (a3 and a6 only within 50 Hz of your RX frequency, no AP in Fox/Hound); **FST4** has a1, a2, a3 and a6; **JT65** with AP has «aN», with one more digit when it uses averaging. In Hound and in contests the content of a1…a6 changes a little (for example a1 = «CQ TEST ???»), and in Hound the multithread decoder marks most of its AP decodes a9.
 

@@ -253,6 +253,9 @@ namespace nbm
   // Si accende a ogni trasmissione FT8 (non col Tune); il timer del minuto la spegne quando non trasmetti e
   // l'ultima trasmissione e' finita da piu' di 2 minuti (quindi resta accesa 2-3 minuti).
   constexpr qint64 kApMyCallHoldMs = 120000;
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): «Abilita AP» FT8 (chiave FT8AP) comanda anche il multithread;
+  // accesa di serie per chi non ha ancora la chiave salvata (prima il multithread faceva le AP sempre)
+  constexpr bool kFt8ApDefault = true;
   inline bool apMyCallStarts (bool tune, QString const& mode) {return !tune && mode == QLatin1String ("FT8");}
   inline bool apMyCallExpired (bool transmitting, qint64 nowMs, qint64 lastTxMs)
   {

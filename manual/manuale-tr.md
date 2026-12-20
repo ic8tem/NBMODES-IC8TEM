@@ -390,6 +390,7 @@ FT8'de iki kod çözücü çalışır: **çok iş parçacıklı** olan (varsayı
 | **a7** | 30 s önce çözülmüş bir satırın iki çağrı işareti (aynı periyot, tek veya çift), aynı frekansta ve aynı DT'de. Kod çözücü olası tüm devamları dener (rapor, R ve rapor, RRR, RR73, 73, lokatör) ve en netini tutar; önceki satır bir CQ idiyse yalnızca aynı CQ'yu dener. Yalnızca sizin QSO'nuz için değil, tüm istasyonlar için geçerlidir | yalnızca FT8. Genellikle geç aşamadan (MSHV kod çözücüsü), «a7 (L)» olarak, AP kapalıyken bile; ana kod çözücüde yalnızca çok iş parçacıklı kapalıyken, AP açıkken ve Fox/Hound dışında | orta: istasyon durduysa veya frekans değiştirdiyse önceki satırın bir «hayaleti» olabilir. A priori filtresi için bir a7 başka bir a7'yi doğrulamaz. `IK0NHT K1ABC RR73 a7` |
 | **a8** | siz ve DX arasındaki tam mesajların bir listesi: tek başına veya raporla (−30 ile +30 arası) «IC8TEM K1ABC», R ve rapor, RRR, RR73, 73 veya lokatör, ve «CQ K1ABC FN42» | yalnızca FT8, yalnızca RX frekansınızda (±5 Hz), kutularda DX'in çağrı işareti **ve** lokatörü varken, AP açıkken, Fox/Hound dışında ve yalnızca o periyotta RX frekansınızın 3 Hz yakınında hiç satır çıkmadıysa | kod çözücü listeden sinyale en çok benzeyen mesajı seçer. Zor bir QSO'yu bitirmeye yarar; «?» ile pek güvenli değildir. `IC8TEM K1ABC R-18 a8` |
 | **a9** | çok iş parçacıklı kod çözücünün diğer yardımları: izlediğiniz DX'in lokatörüyle CQ'su («CQ K1ABC FN42»), herhangi birine RR73 ve 73'leri («??? K1ABC RR73»), birleşik çağrı işaretiyle de; QSO'nuzun RX frekansınıza yakın beklenen mesajları; Hound yardımları. Ayrıca AP türü 9 veya üstü olan geniş bant (MSHV) satırları | FT8, çok iş parçacıklı kod çözücü | en az güvenilir: yanıt vermeden önce her zaman kontrol edin. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | aN gibi (örneğin «a3 d»): kayma düzeltmesiyle kurtarılan ve o a priori yardımıyla bulunan satır | FT8, kayma kurtarma (144 MHz'den itibaren), AP açık | aN kodu gibi; a priori filtresi onu diğer AP satırları gibi bekletir. `IC8TEM K1ABC -15 a3 d` |
 
 Q65'te etiket **q** ile başlar:
 
@@ -408,7 +409,7 @@ Aynı sütundaki diğer işaretler:
 
 - **?** mesajdan sonra, gri metin: düşük kaliteli AP çözümü (veya hassas motorun bulduğu). Seçilen mesajla benzerlik zayıf olduğunda bir a8 bunu alır. Bir a7'de asla olmaz.
 - **(L)**: satır geç aşamadan gelir; bir etiketin ardından gelebilir («a7 (L)»). Tek başına bir a priori yardımı değildir.
-- **d**: kayma düzeltmesiyle kurtarılan satır (bkz. «Kayma (144 MHz'den itibaren)»). Bir a priori yardımıyla da bulunmuş olabilir, ama «d» bunu söylemez ve a priori filtresi onu bekletmez.
+- **d**: kayma düzeltmesiyle kurtarılan satır (bkz. «Kayma (144 MHz'den itibaren)»). Bir a priori yardımıyla bulunduysa kod «d»'den önce gelir («a3 d», tabloya bakın) ve a priori filtresi onu diğer AP satırları gibi bekletir.
 
 Diğer modlarda: **FT4**'te yalnızca a1, a2, a3 ve a6 vardır (a3 ve a6 yalnızca RX frekansınızın 50 Hz yakınında, Fox/Hound'da AP yok); **FST4**'te a1, a2, a3 ve a6 vardır; **JT65**'te AP ile «aN» vardır, ortalama kullandığında bir rakam fazlasıyla. Hound'da ve yarışmalarda a1…a6'nın içeriği biraz değişir (örneğin a1 = «CQ TEST ???») ve çok iş parçacıklı kod çözücü Hound'da AP çözümlerinin çoğunu a9 olarak işaretler.
 

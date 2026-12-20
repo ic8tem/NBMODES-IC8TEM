@@ -1379,6 +1379,14 @@ očekivane blizu vaše RX frekvencije; pomoći u Houndu. Također redovi
 <td>najmanje sigurna: uvijek je provjerite prije odgovora.
 <code>W1XYZ K1ABC RR73 a9</code></td>
 </tr>
+<tr>
+<td><strong>aN d</strong></td>
+<td>kao aN (na primjer «a3 d»): red vraćen ispravljanjem drifta i
+pronađen uz tu a priori pomoć</td>
+<td>FT8, vraćanje drifta (od 144 MHz), s uključenim AP</td>
+<td>kao oznaka aN; a priori filtar ga zadržava kao i ostale AP retke.
+<code>IC8TEM K1ABC -15 a3 d</code></td>
+</tr>
 </tbody>
 </table>
 <p>U Q65 oznaka počinje s <strong>q</strong>:</p>
@@ -1441,8 +1449,9 @@ sličnost s odabranom porukom slaba. a7 ga nikad nema.</li>
 <li><strong>(L)</strong>: red dolazi iz kasne faze; može stajati iza
 oznake («a7 (L)»). Sama nije a priori pomoć.</li>
 <li><strong>d</strong>: red vraćen ispravljanjem drifta (vidite «Drift
-(od 144 MHz)»). Mogao je biti pronađen i uz a priori pomoć, ali «d» to
-ne govori i a priori filtar ga ne zadržava.</li>
+(od 144 MHz)»). Ako je pronađen uz a priori pomoć, oznaka stoji prije
+«d» («a3 d», vidite tablicu) i a priori filtar ga zadržava kao i ostale
+AP retke.</li>
 </ul>
 <p>U ostalim vrstama rada: <strong>FT4</strong> ima samo a1, a2, a3 i a6
 (a3 i a6 samo unutar 50 Hz od vaše RX frekvencije, bez AP-a u

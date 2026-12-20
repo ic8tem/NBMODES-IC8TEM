@@ -25,6 +25,7 @@
 #include <QDebug>
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
+#include "widgets/NbmApFilter.hpp"   // voce 541: valore di serie di «Abilita AP»
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
 #include "widgets/NbmFirstStartWindow.hpp"      // IC8TEM-Claude (17/12, voce 456): ingrandita al primo avvio
 #include <QStatusBar>
@@ -672,7 +673,9 @@ void MainWindow::readSettings()
   ui->cbBypass->setChecked (m_settings->value ("BypassFilters", false).toBool ());
   m_pwrBandTxMemory=m_settings->value("pwrBandTxMemory").toHash();
   m_pwrBandTuneMemory=m_settings->value("pwrBandTuneMemory").toHash();
-  ui->actionEnable_AP_FT8->setChecked (m_settings->value ("FT8AP", false).toBool());
+  // IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): «Abilita AP» comanda anche il decoder FT8 multithread, che
+  // prima faceva le AP sempre. Accesa di serie solo per chi non ha ancora la chiave: chi l'ha salvata tiene la sua scelta
+  ui->actionEnable_AP_FT8->setChecked (m_settings->value ("FT8AP", nbm::kFt8ApDefault).toBool());
   ui->actionEnable_AP_JT65->setChecked (m_settings->value ("JT65AP", false).toBool());
   ui->actionAuto_Clear_Avg->setChecked (m_settings->value ("AutoClearAvg", false).toBool());
   ui->actionDisable_clicks_on_waterfall->setChecked (m_settings->value ("DisableClicksOnWaterfall", false).toBool());

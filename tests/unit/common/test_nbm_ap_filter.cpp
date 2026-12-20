@@ -118,6 +118,8 @@ private slots:
     QVERIFY (apMyCallExpired (false, end + 120001, end));
     QVERIFY (!apMyCallExpired (true, end + 600000, end));   // mentre trasmetti resta accesa
     QVERIFY (apMyCallExpired (false, end - 1000, end));     // orologio portato indietro
+    // voce 541, «Scelta A»: «Abilita AP» accesa di serie (chi non ha la chiave FT8AP non perde le AP del multithread)
+    QVERIFY (kFt8ApDefault);
   }
 
   void tagKey ()

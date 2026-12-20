@@ -28,7 +28,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
        ft8_qso_snapshot,get_ft8_qso_hint_state,publish_ft8_qso_message, &
        nlasttx,ft8_qso_hints_suppressed,suppress_ft8_qso_hints, &
        mycalllen1,msgroot,msgrootlen,   &
-       idtone25,idtone25_valid,lapmyc,idtonemyc,mycall,hiscall,lhound,apsymsp, &
+       idtone25,idtone25_valid,lapmyc,lapon,idtonemyc,mycall,hiscall,lhound,apsymsp, &
        ndxnsaptypes,apsymdxns1,apsymdxnsrrr,lenabledxcsearch,lwidedxcsearch,      &
        apcqsym,apsymdxnsrr73,apsymdxns73,mybcall,hisbcall,lskiptx1,nft8cycles,    &
        ctwkw,ctwkn,ctwk05,nincallthr,msgincall,xdtincall,maskincallthr,ctwk256,numcqsig, &
@@ -822,7 +822,8 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
 8    if(iqso.gt.1 .and. iqso.lt.4) then
         if(.not.ft8_qso_hints_suppressed() .and. .not.(.not.lmycallstd .and. .not.lhiscallstd)) then
-           if(.not.lft8sdec .and. dfqso.lt.2.0) then
+           ! voce 541: ft8svar scrive righe «a9» (iaptype2=99): con «Abilita AP» spenta non lo si chiama
+           if(lapon .and. .not.lft8sdec .and. dfqso.lt.2.0) then
               if(lvirtual2 .or. lvirtual3) srr=0.0
               call ft8svar(s82,srr,itone,msg37,lft8s,nft8rxfsens,stophint,codec)
               if(lft8s) then
@@ -1103,6 +1104,8 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      do isubp1=merge(nbm_p1,1,nbm_replay),merge(nbm_p1,nsubpasses,nbm_replay)
         call write_decode_progress(progress_generation)
         if(nweak.eq.1 .and. isubp1.eq.2) cycle
+        ! voce 541 («Scelta A»): con «Abilita AP» spenta niente sottopassate AP (dalla 3 in su sono solo AP)
+        if(.not.lapon .and. isubp1.gt.2) cycle
    
        ! skip if it is lmycsignal, can be both lcq and lmy
         if(isubp1.gt.2 .and. isubp1.lt.6 .and. lmycsignal) cycle
@@ -1466,6 +1469,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
         do isubp2=merge(nbm_p2,1,nbm_replay),merge(nbm_p2,31,nbm_replay)
            call write_decode_progress(progress_generation)
+           if(.not.lapon .and. isubp2.ge.5) cycle   ! voce 541: passaggi AP solo con «Abilita AP»
            if(isubp2.lt.5) then
               if(lapcqonly .or. lskipnotap) cycle
               if(ltxing) then

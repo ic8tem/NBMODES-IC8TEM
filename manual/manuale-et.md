@@ -390,6 +390,7 @@ FT8-s töötab kaks dekoodrit: **mitmelõimeline** (vaikimisi, pärineb JTDX-ist
 | **a7** | 30 s varem dekodeeritud rea kaks kutsungit (sama periood, paaris või paaritu), samal sagedusel ja sama DT-ga. Dekooder proovib kõiki võimalikke jätke (raport, R ja raport, RRR, RR73, 73, lokaator) ja jätab kõige selgema; kui eelmine rida oli CQ, proovib ainult sama CQ-d. Kehtib kõigi jaamade kohta, mitte ainult sinu QSO puhul | ainult FT8. Tavaliselt hilisest faasist (MSHV dekooder), kujul «a7 (L)», ka siis, kui AP on väljas; põhidekoodris ainult siis, kui mitmelõimeline on väljas, AP on sees ja pole Fox/Houndi | keskmiselt: kui jaam lõpetas või vahetas sagedust, võib see olla eelmise rea «kummitus». A priori filtri jaoks ei kinnita üks a7 teist a7-t. `IK0NHT K1ABC RR73 a7` |
 | **a8** | loend täielikest sõnumitest sinu ja DX-i vahel: «IC8TEM K1ABC» üksi või raportiga (−30 kuni +30), R ja raport, RRR, RR73, 73 või lokaator, ning «CQ K1ABC FN42» | ainult FT8, ainult sinu RX-sagedusel (±5 Hz), kui DX-i kutsung **ja** lokaator on kastides, AP on sees, pole Fox/Houndi, ja ainult siis, kui selles perioodis ei tulnud ühtegi rida sinu RX-sagedusest 3 Hz piires | dekooder valib loendist signaaliga kõige sarnasema sõnumi. Aitab lõpetada rasket QSO-d; «?»-ga pole see eriti kindel. `IC8TEM K1ABC R-18 a8` |
 | **a9** | mitmelõimelise dekoodri muud abid: jälgitava DX-i CQ koos tema lokaatoriga («CQ K1ABC FN42»), tema RR73 ja 73 ükskõik kellele («??? K1ABC RR73»), ka liitkutsungiga; sinu QSO oodatavad sõnumid sinu RX-sageduse lähedal; abid Houndis. Ka lairiba kuulamise (MSHV) read, mille AP tüüp on 9 või suurem | FT8, mitmelõimeline dekooder | kõige vähem kindel: kontrolli alati enne vastamist. `W1XYZ K1ABC RR73 a9` |
+| **aN d** | nagu aN (näiteks «a3 d»): triivi parandamisega taastatud rida, mis leiti selle a priori abiga | FT8, triivi taastamine (alates 144 MHz), AP sees | nagu tähis aN; a priori filter hoiab selle kinni nagu teised AP-read. `IC8TEM K1ABC -15 a3 d` |
 
 Q65-s algab märgis tähega **q**:
 
@@ -408,7 +409,7 @@ Muud märgid samas veerus:
 
 - **?** sõnumi järel, hall tekst: madala kvaliteediga AP dekodeering (või tundliku mootori leitud). a8 saab selle, kui sarnasus valitud sõnumiga on nõrk. a7-l seda kunagi pole.
 - **(L)**: rida tuleb hilisest faasist; võib olla märgise järel («a7 (L)»). Üksi pole see a priori abi.
-- **d**: triivi parandamisega taastatud rida (vaata «Triiv (alates 144 MHz)»). See võib olla leitud ka a priori abiga, aga «d» seda ei ütle ja a priori filter seda kinni ei hoia.
+- **d**: triivi parandamisega taastatud rida (vaata «Triiv (alates 144 MHz)»). Kui see leiti a priori abiga, on tähis enne «d»-d («a3 d», vaata tabelit) ja a priori filter hoiab selle kinni nagu teised AP-read.
 
 Teistes režiimides: **FT4**-l on ainult a1, a2, a3 ja a6 (a3 ja a6 ainult sinu RX-sagedusest 50 Hz piires, Fox/Houndis AP-d pole); **FST4**-l on a1, a2, a3 ja a6; **JT65**-l on AP-ga «aN», ühe numbriga rohkem, kui kasutab keskmistamist. Houndis ja võistlustel muutub a1…a6 sisu veidi (näiteks a1 = «CQ TEST ???») ja mitmelõimeline dekooder märgib Houndis suurema osa oma AP dekodeeringutest a9-ks.
 
