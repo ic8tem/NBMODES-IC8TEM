@@ -19,6 +19,21 @@ namespace nbm
   {
     static constexpr qint64 kStallMs = 5000;   // IC8TEM: «Avviso dopo 5 s»
 
+    // IC8TEM-Claude (20/12, voce 551, IK0LYL: dopo uno stop del Mac errore sulla porta USB): un solo errore della
+    // scheda di ricezione (IOError/OpenError/FatalError di CoreAudio, al risveglio o con un codec USB che sparisce)
+    // azzerava il dispositivo scelto in Configuration (invalidate_audio_input_device): da li' il riavvio ogni 5 s si
+    // spegneva da solo (soundcard = false), anche la riapertura dopo lo stop saltava la scheda, e la ricezione restava
+    // muta fino alle Impostazioni. Sul Mac il dispositivo resta: la riapertura lo ritrova per nome (pickByName) anche
+    // se macOS gli ha dato un altro identificativo. Su Windows e Linux come prima (eredita' di WSJT-X).
+    inline constexpr bool invalidateInputOnError ()
+    {
+#ifdef Q_OS_MACOS
+      return false;
+#else
+      return true;
+#endif
+    }
+
     struct Decision
     {
       bool stalled {false};            // nessun campione da piu' di kStallMs

@@ -8,6 +8,19 @@ class TestNbmAudioStall : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
+  // IC8TEM-Claude (20/12, voce 551): sul Mac un errore della scheda non la cancella dalle impostazioni
+  void macKeepsInputDeviceAfterError ()
+  {
+#ifdef Q_OS_MACOS
+    QVERIFY (!nbm::audiostall::invalidateInputOnError ());
+#else
+    QVERIFY (nbm::audiostall::invalidateInputOnError ());   // Windows e Linux come prima
+#endif
+    // la riapertura lo ritrova per nome anche con un identificativo nuovo
+    QStringList const names {QStringLiteral ("MacBook Pro Microphone"), QStringLiteral ("USB Audio CODEC ")};
+    QCOMPARE (nbm::audiostall::pickByName (names, QStringLiteral ("USB Audio CODEC "), -1), 1);
+  }
+
   void fiveSecondsThreshold ()
   {
     QCOMPARE (kStallMs, qint64 {5000});
