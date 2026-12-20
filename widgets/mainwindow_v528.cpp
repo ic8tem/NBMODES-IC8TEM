@@ -6,7 +6,8 @@
 // E' la vista compatta (G19: Attivita' di banda a tutta altezza a sinistra, a destra Frequenza RX e i comandi) con meno
 // cose dentro. Resta in vista solo l'essenziale per l'FT8:
 //  - fascia in alto: ☰, banda, modo, frequenza, orologio, TX 00/30, livello audio, Vol TX (nuovo qui), stato della radio;
-//  - sotto la fascia la barra dei secondi (SEGNAPOSTO della voce 527, vedi SecondsStrip);
+//  - sotto la fascia la barra dei secondi della voce 527 (nbmPeriodBarTop, «09:13:07 UTC · 1° pari · 8 s»), messa e
+//    aggiornata dalla compatta (nbm::periodbar): la vista non ne aggiunge un'altra;
 //  - colonna destra: Frequenza RX alta quanto resta, Nominativo DX e Locatore su una riga, Tx1-Tx6 in colonna, Abilita TX,
 //    Ferma TX, Monitor / Auto, Log QSO e «Altro…» (Accorda, Decodifica, Cancella, Blocca Freq Tx, Genera messaggi).
 // Va nei menu o nelle finestre a parte: spettro, Multi Answer, riquadro Comandi (opzioni d'ascolto, Tx/Rx Hz, Rapporto),
@@ -17,8 +18,8 @@
 // La vista non cambia la compatta: ogni cosa spostata o nascosta torna com'era uscendo (nbm1024Release), sia verso la
 // compatta sia verso le altre viste. Si ricorda nell'.ini: NBM/Layout/Compact = true e NBM/Layout/View1024 = true.
 //
-// PC vecchi (Windows 7, 4 GB): niente costruito finche' la vista non si sceglie; la barra dei secondi si ridisegna 4 volte
-// al secondo solo quando si vede (6 px di altezza).
+// PC vecchi (Windows 7, 4 GB): niente costruito finche' la vista non si sceglie; nessun timer in piu'
+// (la barra dei secondi e' quella della 527, che si ridisegna solo quando cambia il secondo).
 
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
@@ -37,7 +38,6 @@
 #include <QLabel>
 #include <QLocale>
 #include <QMenu>
-#include <QPainter>
 #include <QPointer>
 #include <QPushButton>
 #include <QSettings>
@@ -52,58 +52,12 @@
 #include <QToolButton>
 
 #include "Logger.hpp"
-#include "NbmClockFix.hpp"
 #include "NbmView1024.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmWheelGuard.hpp"
 
 namespace
 {
-  // SEGNAPOSTO della voce 527 (IT9SVJ: «la barra di avanzamento dei secondi appaia in tutte le gui», ramo v527 non ancora
-  // in rel1100 il 19/12): una striscia alta 6 px a tutta larghezza sotto la fascia, una tacca a ogni secondo. Conti e colori
-  // sono quelli di widgets/NbmPeriodBar.hpp della 527 (rosso mentre trasmetto, verde nel mio periodo, grigio in ascolto).
-  // Quando la 527 e' unita: se la sua barra e' gia' nella fascia della compatta questa striscia si toglie (nbm1024Enter),
-  // altrimenti si sostituiscono nbm::v1024::periodProgress/periodEven con nbm::periodbar::compute/color.
-  class SecondsStrip final : public QWidget
-  {
-  public:
-    explicit SecondsStrip (QWidget * parent) : QWidget {parent}
-    {
-      setObjectName (QStringLiteral ("nbm1024Seconds"));
-      setFixedHeight (6);
-      setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
-    }
-    void set (int value, double seconds, char const * color)
-    {
-      if (value == value_ && seconds == seconds_ && color == color_) return;
-      value_ = value;
-      seconds_ = seconds;
-      color_ = color;
-      update ();
-    }
-  protected:
-    void paintEvent (QPaintEvent *) override
-    {
-      QPainter p {this};
-      p.fillRect (rect (), QColor {0xdd, 0xe3, 0xee});
-      int const w = width () * value_ / 1000;
-      p.fillRect (QRect {0, 0, w, height ()}, QColor {QLatin1String (color_)});
-      if (seconds_ > 1 && seconds_ <= 120)   // una tacca a ogni secondo (nei periodi lunghi sarebbero un muro)
-        {
-          p.setPen (QColor {0, 0, 0, 60});
-          for (int s = 1; s < int (seconds_); ++s)
-            {
-              int const x = int (width () * s / seconds_);
-              p.drawLine (x, 0, x, height ());
-            }
-        }
-    }
-  private:
-    int value_ {-1};
-    double seconds_ {15};
-    char const * color_ {"#9aa0a6"};
-  };
-
   QLayout * findIn (QLayout * l, QWidget * w)
   {
     if (!l || !w) return nullptr;
@@ -159,30 +113,32 @@ namespace
     }
   };
 
-  // passo di riga vero di un pannello delle decodifiche: altezza di un paragrafo di una riga fra gli ultimi (come
-  // DisplayText::nbmFitWholeLines), se no quella del carattere del documento
+  // passo di riga vero di un pannello delle decodifiche: distanza fra l'inizio di due paragrafi di una riga fra gli
+  // ultimi (margini dei paragrafi compresi). IC8TEM-Claude (20/12, voce 528, foto): prima l'altezza di un paragrafo
+  // (~15 px) e, a pannello vuoto, il carattere del cursore: il registro diceva 43 e 30 righe, la foto ne mostrava 40 e
+  // 24. Pannello vuoto: 0 (si usa il passo dell'altro pannello)
   double rowPitch (QTextEdit * t)
   {
-    if (!t) return 15.86;
+    if (!t) return 0;
     if (auto * dl = t->document ()->documentLayout ())
       {
         int n = 0;
-        for (auto b = t->document ()->lastBlock (); b.isValid () && n < 8; b = b.previous (), ++n)
-          if (b.layout () && b.layout ()->lineCount () == 1 && !b.text ().isEmpty ())
-            {
-              double const h = dl->blockBoundingRect (b).height ();
-              if (h > 6 && h < 60) return h;
-            }
+        for (auto b = t->document ()->lastBlock (); b.isValid () && b.previous ().isValid () && n < 8; b = b.previous (), ++n)
+          {
+            auto const p = b.previous ();
+            if (b.layout () && p.layout () && b.layout ()->lineCount () == 1 && p.layout ()->lineCount () == 1)
+              {
+                double const h = dl->blockBoundingRect (b).top () - dl->blockBoundingRect (p).top ();
+                if (h > 6 && h < 60) return h;
+              }
+          }
       }
-    QTextCursor c {t->document ()};
-    double const ls = QFontMetricsF {c.charFormat ().font ()}.lineSpacing ();
-    return ls > 0 ? ls : 15.86;
+    return 0;
   }
 
-  int wholeRows (QTextEdit * t)
+  int wholeRows (QTextEdit * t, double line)
   {
     if (!t || !t->isVisible ()) return 0;
-    double const line = rowPitch (t);
     double const h = t->viewport ()->height () - 2 * t->document ()->documentMargin ();
     return line > 0 ? std::max (0, int (h / line + 1e-6)) : 0;
   }
@@ -197,7 +153,6 @@ struct MainWindow::Nbm1024 final : QObject
   bool on {false};                          // la vista e' applicata adesso
   bool txColumn {true};                     // Tx1-Tx6 in colonna (falso: griglia 2x3 della compatta)
   QPointer<QAction> act;                    // Vista › Disposizione finestra › Vista 1024
-  QPointer<SecondsStrip> strip;
   QPointer<QWidget> vol;                    // Vol TX nella fascia
   QPointer<QSlider> volSlider;
   QPointer<QLabel> volValue;
@@ -212,9 +167,9 @@ struct MainWindow::Nbm1024 final : QObject
   struct Sized {QPointer<QWidget> w; QSize min, max;};
   QList<Sized> sized;
   QString dxText;                           // scritta del pulsante «Nominativo DX» (nella vista: «DX»)
+  bool rebuild {false};                     // uscita scelta dall'operatore: la colonna della compatta si rifa' (nbm1024Release)
   bool stackSaved {false};
   GridSnap dxSnap, btnSnap, txSnap;         // forme della compatta (si rimettono uscendo)
-  QTimer tick;                              // barra dei secondi
   QTimer settle;                            // conteggio delle righe a disposizione assestata (registro verboso)
   QString lastRows;
   bool settleHooked {false};
@@ -265,7 +220,11 @@ void MainWindow::nbm1024Setup ()
               m_settings->setValue ("NBM/Layout/View1024", false);
               LOG_INFO ("Vista 1024 spenta dall'operatore (scelta " << chosen->objectName ().toStdString () << ")");
             }
-          if (m_nbm1024->on) nbm1024Release ();
+          if (m_nbm1024->on)
+            {
+              m_nbm1024->rebuild = true;   // scelta dell'operatore: la colonna della compatta si rifa' da capo
+              nbm1024Release ();
+            }
           // restando nella compatta: la colonna si rifa' com'era
           if (chosen == findChild<QAction *> (QStringLiteral ("nbmActViewCompact")) && m_nbm1024)
             QTimer::singleShot (0, this, [this] {nbmRefreshCompactMa (); nbmFitMainArrangementSoon ();});
@@ -405,26 +364,9 @@ void MainWindow::nbm1024Enter ()
         }
       s.vol->show ();
     }
-  if (!s.strip)
-    {
-      s.strip = new SecondsStrip {ui->centralWidget};
-      s.strip->setToolTip (tr ("Seconds of the T/R period: red = transmitting, green = my transmit period, grey = receive"));
-      s.tick.setInterval (250);
-      connect (&s.tick, &QTimer::timeout, this, [this] {
-          if (!m_nbm1024 || !m_nbm1024->strip || !m_nbm1024->strip->isVisible ()) return;
-          qint64 const ms = nbm::clockfix::nowMs ();
-          double const tr = m_TRperiod > 0 ? m_TRperiod : 15.;
-          bool const even = nbm::v1024::periodEven (ms, tr);
-          bool const mine = m_txFirst == even;
-          // colori della 527 (nbm::periodbar::color)
-          char const * c = m_transmitting ? "#d93025" : mine ? "#2e9e48" : "#9aa0a6";
-          m_nbm1024->strip->set (nbm::v1024::periodProgress (ms, tr), tr, c);
-        });
-    }
-  if (ui->verticalLayout_6->indexOf (s.strip) < 0)
-    ui->verticalLayout_6->insertWidget (std::max (0, ui->verticalLayout_6->indexOf (bar)) + 1, s.strip);
-  s.strip->show ();
-  s.tick.start ();
+  // IC8TEM-Claude (19/12, voce 528 dopo l'unione della 527): qui c'era un segnaposto della barra dei secondi (striscia di
+  // 6 px con i conti copiati dalla 527). Ora la barra e' quella della 527 sotto la fascia della compatta (nbmPeriodBarTop,
+  // stessi conti nbm::periodbar e stessa scritta delle altre viste): una barra sola sullo schermo
 
   // misure dei widget: si annota l'originale una volta sola, poi si cambia (nbm1024Release le rimette)
   auto resize = [&s] (QWidget * w, int minW, int maxH) {
@@ -436,8 +378,10 @@ void MainWindow::nbm1024Enter ()
       if (maxH >= 0) w->setMaximumHeight (maxH);
     };
   // IC8TEM-Claude (19/12, voce 528, prima foto a 1024x768): righe Tx1-Tx6 alte 30 px e pulsanti 35: Frequenza RX
-  // arrivava a 21 righe invece di 26. Righe alte quanto il carattere piu' 8 px, pulsanti piu' 12
-  int const txH = ui->tx1->fontMetrics ().height () + 8;
+  // arrivava a 21 righe invece di 26. Righe alte quanto il carattere piu' 5 px (20/12, seconda foto: con +8 Frequenza RX
+  // aveva 403 px, 24 righe; ne servono 436 per 26), pulsanti piu' 8, riga DX come le righe Tx, barra dei secondi della
+  // 527 alta 16 px (era 20); fra i pezzi della colonna la spaziatura la stringe nbmMshvTighten (piu' sopra)
+  int const txH = ui->tx1->fontMetrics ().height () + 5;
   for (QWidget * w : {static_cast<QWidget *> (ui->tx1), static_cast<QWidget *> (ui->tx2), static_cast<QWidget *> (ui->tx3),
                       static_cast<QWidget *> (ui->tx4), static_cast<QWidget *> (ui->tx5), static_cast<QWidget *> (ui->tx6),
                       static_cast<QWidget *> (ui->txb1), static_cast<QWidget *> (ui->txb2), static_cast<QWidget *> (ui->txb3),
@@ -452,6 +396,10 @@ void MainWindow::nbm1024Enter ()
     resize (ui->dxCallEntry, fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12, -1);
     resize (ui->dxGridEntry, fm.horizontalAdvance (QStringLiteral ("JN61AB")) + 12, -1);
   }
+  resize (ui->DX_Call_Button, -1, txH);
+  resize (ui->dxCallEntry, -1, txH);
+  resize (ui->dxGridEntry, -1, txH);
+  resize (findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop")), -1, 16);
   if (auto * dg = qobject_cast<QGridLayout *> (dxW->layout ()))
     {
       QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->label_4, ui->dxGridEntry, ui->labAz};
@@ -507,7 +455,7 @@ void MainWindow::nbm1024Enter ()
                           static_cast<QWidget *> (ui->DecodeButton), static_cast<QWidget *> (autoB),
                           static_cast<QWidget *> (ui->EraseButton), static_cast<QWidget *> (s.more.data ())})
         if (w) bg->removeWidget (w);
-      int const btnH = ui->autoButton->fontMetrics ().height () + 12;
+      int const btnH = ui->autoButton->fontMetrics ().height () + 8;
       for (QWidget * w : {static_cast<QWidget *> (ui->autoButton), static_cast<QWidget *> (ui->stopTxButton),
                           static_cast<QWidget *> (ui->monitorButton), static_cast<QWidget *> (autoB),
                           static_cast<QWidget *> (ui->logQSOButton), static_cast<QWidget *> (s.more.data ())})
@@ -551,8 +499,11 @@ void MainWindow::nbm1024Enter ()
   if (!s.settleHooked && (s.settleHooked = true))
     connect (&s.settle, &QTimer::timeout, this, [this] {
         if (!nbm1024On ()) return;
-        int const band = wholeRows (ui->decodedTextBrowser);
-        int const rx = wholeRows (ui->decodedTextBrowser2);
+        double bandPitch = rowPitch (ui->decodedTextBrowser), rxPitch = rowPitch (ui->decodedTextBrowser2);
+        if (bandPitch <= 0) bandPitch = rxPitch > 0 ? rxPitch : 15.86;   // stesso carattere nei due pannelli
+        if (rxPitch <= 0) rxPitch = bandPitch;
+        int const band = wholeRows (ui->decodedTextBrowser, bandPitch);
+        int const rx = wholeRows (ui->decodedTextBrowser2, rxPitch);
         QString const now = QStringLiteral ("%1/%2/%3x%4").arg (band).arg (rx).arg (width ()).arg (height ());
         if (now == m_nbm1024->lastRows) return;
         m_nbm1024->lastRows = now;
@@ -580,7 +531,13 @@ void MainWindow::nbm1024Arrange (bool force)
   in.txGap = std::max (0, tg->verticalSpacing ());
   in.btnH = bw->sizeHint ().height ();
   in.gap = side->layout () ? std::max (0, side->layout ()->spacing ()) : 2;
+  // revisione: l'avviso «⚠ Attivi e non visibili qui» (MSK144, Q65) sta in fondo alla colonna: la sua altezza si toglie
+  // a Frequenza RX come quella della riga DX
+  if (auto * note = findChild<QWidget *> (QStringLiteral ("nbmHiddenNote")))
+    if (note->isVisibleTo (this) && side->isAncestorOf (note)) in.dxH += note->sizeHint ().height () + std::max (0, in.gap);
   in.rowPx = rowPitch (ui->decodedTextBrowser2);
+  if (in.rowPx <= 0) in.rowPx = rowPitch (ui->decodedTextBrowser);
+  if (in.rowPx <= 0) in.rowPx = 15.86;
   in.wasColumn = s.txColumn;
   auto const c = nbm::v1024::column (in);
   if (!force && c.txColumn == s.txColumn && ui->controls_stack_widget->maximumHeight () >= c.txH) return;
@@ -606,6 +563,7 @@ void MainWindow::nbm1024Arrange (bool force)
   ui->controls_stack_widget->setMaximumHeight (h + 4);
   // revisione: la compatta limita la scheda dei messaggi a tre righe (nbmCapTxTabs): in colonna sei righe si accavallavano
   ui->tabWidget->setMaximumHeight (ui->tabWidget->currentIndex () == 0 ? h : QWIDGETSIZE_MAX);
+  if (s.settleHooked) s.settle.start ();   // righe vere nel registro a disposizione assestata (dopo l'ultimo ricalcolo)
   LOG_INFO ("Vista 1024: colonna destra " << in.colH << " px, Tx1-Tx6 " << (c.txColumn ? "in colonna" : "in griglia 2x3")
             << ", Frequenza RX circa " << c.rxRows << " righe");
 }
@@ -633,7 +591,8 @@ void MainWindow::nbm1024Enforce ()
       for (int i = 0; i < l->count (); ++i)
         if (auto * w = l->itemAt (i)->widget ())
           if (w != ui->controls_stack_widget && w->objectName () != QLatin1String ("nbmG19Dx")
-              && w->objectName () != QLatin1String ("nbmG19Buttons"))
+              && w->objectName () != QLatin1String ("nbmG19Buttons")
+              && w->objectName () != QLatin1String ("nbmHiddenNote"))   // «⚠ Attivo, non mostrato qui: T/R 30 s» resta (MSK144)
             hide (w);
   if (QWidget * wp = s.wp)
     if (!wp->property (nbm::wp::viewHiddenProperty).toBool ())
@@ -654,14 +613,10 @@ void MainWindow::nbm1024Release ()
 {
   if (!m_nbm1024 || !m_nbm1024->on) return;
   auto& s = *m_nbm1024;
+  bool const rebuild = s.rebuild;
+  s.rebuild = false;
   s.on = false;
-  s.tick.stop ();
   s.settle.stop ();
-  if (s.strip)
-    {
-      ui->verticalLayout_6->removeWidget (s.strip);
-      s.strip->hide ();
-    }
   if (s.vol)
     {
       if (auto * l = layoutOf (s.vol)) l->removeWidget (s.vol);
@@ -715,7 +670,21 @@ void MainWindow::nbm1024Release ()
       auto * compactToggle = findChild<QAction *> (QStringLiteral ("nbmActCompact"));
       foot->setVisible (compactToggle && compactToggle->isChecked ());
     }
+  // IC8TEM-Claude (20/12, voce 528, foto dei cambi di vista): le griglie DX e pulsanti tornavano alla forma presa entrando,
+  // prima che la compatta finisse di sistemarle (pulsanti stretti con le scritte tagliate, «Accorda» → «Ac»), e la
+  // finestra cresceva nelle viste dopo (compatta 1024x844, normale 881, MSHV 1013 invece di 768/796/931 senza la 1024).
+  // Quando l'operatore sceglie un'altra vista la colonna della compatta si rifa' da capo, come aprendo la compatta: i
+  // widget tornano a casa e vengono ripresi. Non dagli agganci dentro nbmApplyCompact/nbmApplyCompactSide (sarebbe
+  // ricorsivo): li' la compatta se ne va subito dopo e rimette lei ogni widget a casa
+  if (rebuild)
+    if (auto * side = findChild<QWidget *> (QStringLiteral ("nbmG19Side")))
+      if (layoutOf (side))
+        {
+          nbmApplyCompactSide (false);
+          nbmApplyCompactSide (true);
+          nbmFitMainArrangementSoon ();
+        }
   nbmWaitPounceSync ();
   nbm1024SyncAction ();
-  LOG_INFO ("Vista 1024 tolta: widget tornati come nella vista compatta");
+  LOG_INFO ("Vista 1024 tolta: widget tornati come nella vista compatta" << (rebuild ? " (colonna rifatta)" : ""));
 }

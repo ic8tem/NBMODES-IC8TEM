@@ -147,7 +147,7 @@ namespace nbm
         {"actionJT9", QT_TRANSLATE_NOOP ("NbmMenuTips", "Weak signals on HF with very narrow bandwidth: 60 second periods."), nullptr, false, false},
         {"actionJT65", QT_TRANSLATE_NOOP ("NbmMenuTips", "EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General."), nullptr, false, false},
         {"actionQ65", QT_TRANSLATE_NOOP ("NbmMenuTips", "EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General."), nullptr, false, false},
-        {"actionJTTY", QT_TRANSLATE_NOOP ("NbmMenuTips", "Free typing from the keyboard, as in RTTY."), nullptr, false, false},
+        {"actionJTTY", QT_TRANSLATE_NOOP ("NbmMenuTips", "Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General."), nullptr, false, false},
         {"actionMSK144", QT_TRANSLATE_NOOP ("NbmMenuTips", "Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up."), nullptr, false, false},
         {"actionFST4W", QT_TRANSLATE_NOOP ("NbmMenuTips", "Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself."), nullptr, false, false},
         {"actionWSPR", QT_TRANSLATE_NOOP ("NbmMenuTips", "Measures propagation with low power, no QSOs. Can transmit by itself."), nullptr, false, false},

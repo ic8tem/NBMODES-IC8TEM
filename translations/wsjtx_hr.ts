@@ -38593,8 +38593,8 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, dva stupca</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Prikaz 1024 (osnovni FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

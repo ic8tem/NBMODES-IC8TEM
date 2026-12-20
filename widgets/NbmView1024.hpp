@@ -93,23 +93,5 @@ namespace nbm
     {
       return columnForm ? Cell {i, 1} : Cell {i / 2, (i % 2) * 2 + 1};
     }
-
-    // barra dei secondi: avanzamento 0..1000 nel periodo T/R. SEGNAPOSTO della voce 527 (widgets/NbmPeriodBar.hpp,
-    // nbm::periodbar::compute, ancora fuori da rel1100 il 19/12): stessi conti, da sostituire con quelli quando la 527 e'
-    // unita, cosi' la barra della vista 1024 e quella delle altre viste non vanno mai in disaccordo
-    inline int periodProgress (long long msUtc, double trPeriod)
-    {
-      double const trp = trPeriod > 0 ? trPeriod : 15.0;
-      long long const perMs = std::max<long long> (1, (long long) std::llround (trp * 1000));
-      if (msUtc < 0) msUtc = 0;
-      return std::min (1000, std::max (0, int (double (msUtc % perMs) / perMs * 1000)));
-    }
-    inline bool periodEven (long long msUtc, double trPeriod)
-    {
-      double const trp = trPeriod > 0 ? trPeriod : 15.0;
-      long long const perMs = std::max<long long> (1, (long long) std::llround (trp * 1000));
-      if (msUtc < 0) msUtc = 0;
-      return ((msUtc % 86400000LL) / perMs) % 2 == 0;
-    }
   }
 }

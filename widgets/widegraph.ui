@@ -386,6 +386,17 @@
           </property>
          </widget>
         </item>
+        <!-- IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (casella Tx on call, solo in JTTY) -->
+        <item>
+         <widget class="QCheckBox" name="cbCallTx">
+          <property name="toolTip">
+           <string>JTTY: a click on a callsign label also sets the Tx frequency to that signal</string>
+          </property>
+          <property name="text">
+           <string>Tx on call</string>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
       <item row="0" column="10" rowspan="3">

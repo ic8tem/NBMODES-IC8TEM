@@ -1820,7 +1820,7 @@ The **General** tab holds the station data and the behavior of the auto-sequence
 - **Small screen (e.g. 1440x900, 1366x768)**: thinner buttons and fields, default font MS Shell Dlg 2 at 10 points;
 - **Normal screen**.
 
-**Modes not yet tested on the air.** The boxes **Enable Q65 (experimental)** and **Enable JT65 (experimental)** are off by default: Q65 and JT65 have not yet been tried on the air with NBMODES. Ticking them lets you choose the mode; unticking them brings the block back (and if you were using that mode, it goes back to FT8 after OK).
+**Modes not yet tested on the air.** The boxes **Enable Q65 (experimental)**, **Enable JT65 (experimental)** and **Enable JTTY (experimental)** (since 1.12.0) are off by default: Q65, JT65 and JTTY have not yet been tried on the air with NBMODES. Ticking them lets you choose the mode; unticking them brings the block back (and if you were using that mode, it goes back to FT8 after OK).
 
 ### Behavior: when NBMODES stops calling
 
@@ -3304,6 +3304,58 @@ To see them, turn on at least one of **«Show distance in messages with grid»**
 
 **Example**: from JN70 towards a station 1200 km away with a direct azimuth of 60°, the line shows about «HOT A 49° B 71°». Try one of the two sides first and watch the ping statistics. Since 1.11.0 the rotator can go to the HOT spot by itself:
 see «Rotator on the HOT A/B spots (meteor scatter)» in the **VHF: tropo, aircraft, chat and rotator** chapter.
+
+# JTTY: free keyboard typing as in RTTY (experimental)
+
+> **JTTY is off by default** (since 1.12.0, like Q65 and JT65): it has not been tested on the air with NBMODES yet.
+> The **JTTY** button (mode row, pills of the blue bar, Mode drop-down, Mode menu) is shown in grey with a padlock; a
+> click opens a window that offers **Enable anyway (experimental)**. The unlock stays saved and can be removed or set
+> again in **Settings › General › Modes not yet tested on the air**. On-air tests are welcome: write to
+> ic8tem@gmail.com.
+
+JTTY is a new mode by the WSJT Development Team (K1JT and others), released with WSJT-X 3.2.0-rc1 on 23 September
+2026. It was in NBMODES from the first version, hidden; since 1.12.0 it is back at the request of IZ5MMT and I2SVA. It
+works like RTTY: **there are no timed periods**, you transmit whenever you want and type from the keyboard. Each
+transmission is made of «frames» of 1.9 seconds; when you are not transmitting NBMODES keeps listening.
+
+**The signal.** Four smoothed tones (4-GFSK) at 31.25 baud, about 127 Hz wide, with error correction and a check (CRC):
+it copies signals much weaker than 45.45 baud RTTY. One frame carries 5 characters of free text (about 30 words per
+minute); CQ, callsigns and contest exchanges have compact forms (one frame for «CQ IC8TEM CQ», about 60 words per
+minute).
+
+**Frequencies.** The main meeting point is **14.090 MHz USB** (dial). The others, preliminary as in WSJT-X:
+1.839 · 3.572 · 7.078 · 10.140 · 18.104 · 21.090 · 24.920 · 28.090 · 50.160 · 144.160 MHz. At the first start of 1.12.0
+NBMODES also adds them once to the frequency list you have already saved. Rx and Tx audio around 1500 Hz.
+
+**Receiving.** Each message goes on a new line with the UTC time and grows one frame at a time as it arrives. On the
+left are all the signals of the band, on the right those within **F Tol** of the Rx frequency and your own
+transmissions. A click on the waterfall moves the Rx frequency; **F11** and **F12** move it by 1 Hz. Above the spectrum
+the **callsigns** of the stations heard appear: a click on a callsign puts it in DX Call (with the **Tx on call** box,
+among the spectrum controls (**Controls** box in the spectrum header, or **☰ › View › Spectrum controls**), also the
+Tx frequency). Red label: a station calling you; yellow: your own signal; green: a CQ.
+
+**Transmitting.** What you type goes into the Tx message box at the bottom right, even without clicking on it.
+- **F9** turns PTT on: the text goes out at once, one frame at a time, and you can keep typing; if the box runs empty,
+  filler frames («diddle») keep the transmission going. **F9** again: the text is finished, then PTT drops.
+- **Send message** sends what is there and returns to receive. **Esc** stops the transmission at once.
+- The large indicator above **Send message** shows the state: **Tx** (red), **Diddle** (orange), **Tx -> Rx** (pink),
+  **Rx** (green).
+- **F1-F8** and **Shift+F1-F8** send the macros, the same as the 4x4 grid of buttons. Three sets: **Run** and **S&P**
+  for contests, **Chat** for conversational QSOs; choose them with the Run / S&P / Chat buttons, and **Edit macros...**
+  changes them. With **Chat** and the **MyCall: prefix** box ticked, NBMODES puts «YOURCALL: » in front of a message
+  that does not contain your callsign, once per over, so the reader knows who is sending. In the macros: %M my call, %H his call, %E the exchange, %N the serial number, %G the grid, %R the
+  report, %[ turns PTT on, %] sends everything and turns it off, %L logs the QSO.
+
+**N1MM Logger+.** JTTY talks to N1MM Logger+ 1.0.11449 or later through an MMTTY-like interface: typing JTTY in N1MM's
+callsign field opens NBMODES in JTTY (if JTTY is unlocked).
+
+**What JTTY does not have.** Multi Answer, Hunt and Auto Seq work by periods and are not used in JTTY. ALL.TXT gets one
+line for each message received or sent.
+
+**Old PCs.** In JTTY the decoder works all the time, not at the end of a period. Measured on 20/12: 48 seconds of
+audio take about 7 seconds of CPU, even on a single core, and every message comes through. On a PC with 2 slow cores
+keep the waterfall width narrow (fewer Hz to search). If the window stutters or «JTTY receive audio was lost» appears,
+send the verbose log to ic8tem@gmail.com.
 
 # EME
 
@@ -4850,7 +4902,7 @@ Check these causes, from the most frequent:
 | **After a CAT error** | radio reconnected, TX off | turn Enable Tx on again (see above) |
 | **Crossband or QO-100** | «Crossband: transmission refused» box | the text says what is missing: for example «Split Operation» off with a crossband pair, or «Free split» with a radio via CAT instead of Rig «None» |
 | **Lock between instances** | line `TX BLOCCATA DA ISTANZA` in the log (in the JTDX view also the status bar) | with **Tools › Lock TX between instances…** on, another NBMODES of the same group is transmitting: TX starts as soon as the other one finishes |
-| **Q65 or JT65** | grey button with a padlock | modes not yet tested on the air, off by default: on the click choose «Enable anyway (experimental)», or Settings › General › «Modes not yet tested on the air» |
+| **Q65, JT65 or JTTY** | grey button with a padlock | modes not yet tested on the air, off by default: on the click choose «Enable anyway (experimental)», or Settings › General › «Modes not yet tested on the air» |
 
 > **Common mistake.** Thinking that TX is «stuck» when it is only waiting for the call lock: with a right click on **Enable Tx** (orange frame) NBMODES waits until the DX is decoded and only then calls. The **[Wait and Pounce manual](manual_wp-en.html)** explains the difference well.
 
@@ -5650,7 +5702,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

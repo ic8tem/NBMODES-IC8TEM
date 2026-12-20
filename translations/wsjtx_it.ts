@@ -1296,6 +1296,10 @@ Mai durante una trasmissione, dopo un errore CAT o un arresto anomalo, o mentre 
         <translation>Abilita JT65 (sperimentale)</translation>
     </message>
     <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Abilita JTTY (sperimentale)</translation>
+    </message>
+    <message>
         <source>Use DAX</source>
         <translation>Usa le DAX</translation>
     </message>
@@ -9911,6 +9915,10 @@ I messaggi RR73 vanno utilizzati solo se si è ragionevolmente certi che non sar
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passa alla modalità JT65. &lt;br&gt;Fai clic con il pulsante destro del mouse per passare alla modalità JT9.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Passa al modo JTTY: scrittura libera da tastiera, come in RTTY</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="5065"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to Echo mode&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Passa alla modalità Echo&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
@@ -14998,6 +15006,46 @@ NBMODES può spegnerlo via CAT (Hamlib: IC-7300, IC-9700, IC-7610 e le altre rad
         <location filename="../widgets/mainwindow.ui" line="4009"/>
         <source>Shift+F8</source>
         <translation>Shift+F8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: macro per chiamare CQ e collegare le stazioni che rispondono (F1-F8, Maiusc+F1-F8).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: macro per rispondere a una stazione che chiama CQ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: macro per una normale conversazione. Se vuoi, mette il tuo nominativo davanti a un messaggio che non lo contiene.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Solo per lo stile Chat: davanti a un messaggio che non contiene il tuo nominativo viene messo &quot;TUONOMINATIVO: &quot;, così chi legge sa chi trasmette.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>Prefisso MyCall</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="4103"/>
@@ -26051,6 +26099,16 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <location filename="../widgets/widegraph.ui" line="385"/>
         <source>Freq</source>
         <translation>Freq</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: un clic sull&apos;etichetta di un nominativo porta anche la frequenza Tx su quel segnale</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx sul nominativo</translation>
     </message>
     <message>
         <location filename="../widgets/widegraph.ui" line="238"/>
@@ -38665,8 +38723,8 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>EME, tropo, ionoscatter e aerei: regge segnali deboli e instabili. Se bloccato si sblocca in Impostazioni › Generale.</translation>
     </message>
     <message>
-        <source>Free typing from the keyboard, as in RTTY.</source>
-        <translation>Scrittura libera da tastiera, come in RTTY.</translation>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Scrittura libera da tastiera, come in RTTY: si trasmette quando si vuole, senza periodi a tempo. Se bloccato si sblocca in Impostazioni › Generale.</translation>
     </message>
     <message>
         <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
@@ -39848,10 +39906,6 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Accorda, Decodifica, Cancella, Blocca Freq TX e Genera messaggi standard</translation>
     </message>
     <message>
-        <source>Seconds of the T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation>Secondi del periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ascolto</translation>
-    </message>
-    <message>
         <source>More…</source>
         <translation>Altro…</translation>
     </message>
@@ -40699,8 +40753,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, due colonne</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vista 1024 (essenziale FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

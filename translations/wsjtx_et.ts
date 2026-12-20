@@ -38598,8 +38598,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, kaks veergu</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 vaade (FT8 põhiline)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

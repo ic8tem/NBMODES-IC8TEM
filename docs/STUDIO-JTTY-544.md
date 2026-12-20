@@ -158,6 +158,29 @@ riscritture dello stesso modo, e mescolarle aumenterebbe il rischio di incompati
   4,3 MB ciascuno: **meno di 20 MB** in tutto. Il codice è già nell'exe, quindi l'installatore non cresce.
 - **Fuori da JTTY non costa niente:** il decoder JTTY parte solo con il modo JTTY.
 
+### Misura dal vivo (20/12, dopo il «Sì, riaccendilo»)
+
+Percorso vero della finestra: `nbmodes.exe --jtty-live-audio-test <campione> --test-audio-speed 1`, piattaforma
+offscreen. Si usa una **copia** dell'exe e del decoder della build v539 (scratchpad), non l'exe della cartella di build.
+Il campione è `samples/JTTY/261105_101915_567.wav`: 48 s di audio con 6 righe JTTY. La CPU è il tempo di processore di
+tutto il programma (`TotalProcessorTime`), avvio della finestra compreso.
+
+| Core concessi (affinità) | Tempo a parete | CPU di tutto il programma | Picco RAM | Decodificati |
+|---|---|---|---|---|
+| 2 core (0x3) | 88,5 s | **7,1 s** | 103 MB | tutte le 6 righe |
+| 1 core (0x1) | 81,4 s | **6,9 s** | 103 MB | tutte le 6 righe |
+| 2 core (0x3), exe v544 con le correzioni portate | 78,3 s | **5,5 s** | 103 MB | tutte le 6 righe |
+
+Il tempo a parete comprende l'avvio, i 48 s di audio e l'attesa di fine prova. La CPU resta sotto i **7,1 s per 48 s di
+audio**, cioè meno del **15 % di un core** sull'i7-7700, avvio compreso. Con un core solo i decodificati arrivano tutti
+e nello stesso ordine: la fetta di 12 ms nel thread della finestra non resta indietro. Su un PC vecchio, da 2,5 a 3
+volte più lento per core, la stima è circa il **35-45 % di un core** (non misurata).
+
+**Worker: per ora no.** Il decoder resta nel thread della finestra, come in WSJT-X. Spostarlo vorrebbe dire rendere
+sicuri fra due thread i contesti Fortran `jtty_rx_*` (`MAX_CONTEXTS=8`) e le copie di `state.history`. È un cambio
+grosso su codice che a monte cambia ancora a ogni beta, e la misura non lo giustifica. Se un tester con PC vecchio vede
+la finestra scattare o il messaggio «JTTY receive audio was lost», si riapre la questione con il suo log verbose.
+
 ### Rischi
 
 1. **Il modo è ancora in prova anche da K1JT:** solo rc e beta, nessuna versione stabile. Il protocollo potrebbe
@@ -166,7 +189,9 @@ riscritture dello stesso modo, e mescolarle aumenterebbe il rischio di incompati
 3. **Thread della finestra:** è il rischio maggiore sui PC vecchi (vedi sopra). Va misurato prima di togliere
    l'etichetta «sperimentale».
 4. **Funzioni di NBMODES pensate per i modi a tempo** (Multi Answer, Caccia, Auto Seq, cani da guardia della TX): in
-   JTTY non hanno senso e vanno escluse, altrimenti c'è il rischio di TX non volute.
+   JTTY non hanno senso e vanno escluse, altrimenti c'è il rischio di TX non volute. *Controllato il 20/12:* Multi
+   Answer serve solo FT8, FT4 e Q65 Pile-up (`nbm::ma::modeServed`, `NbmMaLogic.hpp:39`); la Caccia si ferma fuori da
+   FT8/FT4 (`nbmHuntComplete`); `setupJTTY` spegne Auto Seq e il codice JTTY non lo legge.
 5. **Viste di NBMODES:** la pagina JTTY non è mai stata vista con le viste NBMODES (JTDX, compatta, 1024…). C'è il rischio
    di pannelli tagliati o nascosti (come per la voce 420).
 6. **Falsi decodificati vicino alla soglia** (issue #85, ancora aperta).
@@ -174,6 +199,11 @@ riscritture dello stesso modo, e mescolarle aumenterebbe il rischio di incompati
    da scrivere nel manuale.
 
 ## 5. Decisioni per IC8TEM
+
+**Decise il 20/12.** IC8TEM ha risposto «Sì, riaccendilo». JTTY torna come modo sperimentale, come Q65 e JT65, nella
+1.12.0. Si portano anche le correzioni della beta11 e della beta13, etichette dei nominativi comprese. FST4, QRA64 e
+JS8Call restano fuori. Le domande sotto restano come traccia.
+
 
 1. Cambiare la decisione del 14/12 e la voce D6 solo per JTTY? (FST4, QRA64 e JS8Call restano fuori.)
 2. JTTY come **modo sperimentale** (pulsante grigio con sblocco), come Q65 e JT65?

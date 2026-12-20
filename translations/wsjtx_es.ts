@@ -39920,8 +39920,8 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, dos columnas</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vista 1024 (FT8 esencial)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

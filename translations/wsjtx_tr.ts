@@ -38563,8 +38563,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, iki sütun</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 görünümü (temel FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

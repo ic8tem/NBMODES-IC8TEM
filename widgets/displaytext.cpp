@@ -452,11 +452,27 @@ void DisplayText::set_configuration (Configuration const * configuration, bool h
                                               if (high_volume_ && enabled)
                                                 {
                                                   following_live_activity_ = true;
+                                                  m_nbmParkedSince = -1;   // voce 533
                                                 }
                                               updateReturnToLiveButton ();
                                             });
     }
+  m_nbmParkedSince = -1;   // voce 533: la vista riparte in diretta
   updateReturnToLiveButton ();
+}
+
+// IC8TEM-Claude (19/12, voce 533): controlli e righe nel registro solo per il pannello Attivita' di banda della finestra
+// principale (non per le liste QO-100, anche loro ad alto volume); timer di 15 s spento nelle prove
+void DisplayText::setNbmBandActivityChecks (bool on, bool timer)
+{
+  m_nbmBandChecks = on;
+  m_nbmCheckTimer.disconnect ();
+  m_nbmCheckTimer.stop ();
+  if (on && timer)
+    {
+      connect (&m_nbmCheckTimer, &QTimer::timeout, this, &DisplayText::nbmCheckBandActivity);
+      m_nbmCheckTimer.start (15000);
+    }
 }
 
 void DisplayText::clear ()
@@ -467,14 +483,19 @@ void DisplayText::clear ()
     {
       click_state_ = ClickState::Canceled;
     }
+  bool const wasFollowing = following_live_activity_;
   following_live_activity_ = true;
   live_scroll_position_ = 0;
   QTextEdit::clear ();
+  nbmNoteFollowing (wasFollowing, "pannello svuotato");
   updateReturnToLiveButton ();
 }
 
 void DisplayText::erase ()
 {
+  // IC8TEM-Claude (19/12, voce 533): ogni svuotamento nel registro (Cancella, menu del tasto destro, cambio di banda o di
+  // modo, «Cancella Attivita' di banda» delle impostazioni)
+  if (m_nbmBandChecks) LOG_INFO ("Attivita' di banda: svuotata (" << document ()->blockCount () << " righe tolte)");
   clear ();
   Q_EMIT erased ();
 }
@@ -493,7 +514,9 @@ void DisplayText::userScrolledTo (int position)
 {
   if (stickyScrollEnabled ())
     {
+      bool const before = following_live_activity_;
       following_live_activity_ = position == live_scroll_position_;
+      nbmNoteFollowing (before, "rotella, tastiera o barra di scorrimento");
       updateReturnToLiveButton ();
     }
 }
@@ -516,7 +539,9 @@ void DisplayText::scrollToLiveActivity ()
   auto * vertical_scroll_bar = verticalScrollBar ();
   live_scroll_position_ = qBound (vertical_scroll_bar->minimum (), live_scroll_position_
                                   , vertical_scroll_bar->maximum ());
+  bool const before = following_live_activity_;
   following_live_activity_ = true;
+  nbmNoteFollowing (before, "pulsante «Torna all'attivita' in corso»");
   vertical_scroll_bar->setValue (live_scroll_position_);
   updateReturnToLiveButton ();
 }
@@ -545,6 +570,102 @@ void DisplayText::updateReturnToLiveButton ()
     }
   return_to_live_button_->setVisible (wanted);
   nbmUpdateCallsMeStrip ();   // voce 8: la striscia segue lo scorrimento
+}
+
+// IC8TEM-Claude (19/12, voce 533, IK0NHT 1.11.0, vista normale, FT8 su 80 m: «Attivita' di banda non scrive piu' le
+// decodifiche»). Nel suo registro ogni periodo arrivava alla GUI (50-60 righe ogni 15 s), il tetto era di 5000 righe e
+// nessun filtro era acceso: il registro pero' non diceva cosa mostrava il pannello. Ora Attivita' di banda scrive quando
+// smette di seguire le righe nuove (e perche'), quando riprende, quando e' ferma da 5 minuti, e ogni 10 minuti lo stato.
+void DisplayText::nbmNoteFollowing (bool before, char const * why)
+{
+  if (!m_nbmBandChecks || before == following_live_activity_) return;
+  if (!following_live_activity_)
+    {
+      // la riga «vista ferma» la scrive il controllo successivo, se la vista e' ancora ferma: niente raffiche quando si
+      // trascina la barra fino in fondo o si da' un colpo di rotella su e giu'
+      m_nbmParkedSince = m_nbmCheckTicks;
+      m_nbmParkedWhy = why;
+      m_nbmParkedNoted = m_nbmParkedLogged = false;
+    }
+  else
+    {
+      if (m_nbmParkedNoted)
+        LOG_INFO ("Attivita' di banda: di nuovo in diretta (" << why << "), era ferma da circa "
+                  << 15 * (m_nbmCheckTicks - m_nbmParkedSince) << " s");
+      m_nbmParkedSince = -1;
+      m_nbmParkedNoted = false;
+    }
+}
+
+// Ogni 15 s (anche senza «Inserisci riga vuota», con cui new_period non arriva):
+//  - ridisegno spento: le disposizioni della finestra lo spengono sulla colonna di sinistra solo dentro una stessa
+//    funzione e lo riaccendono subito; trovato spento qui (dal timer, fuori da ogni disposizione) e' rimasto spento per
+//    sbaglio e il pannello non si ridisegnerebbe piu': si riaccende e si scrive nel registro;
+//  - vista che segue le righe nuove ma ultima riga fuori vista: si riporta in fondo e si scrive (al massimo 5 volte);
+//    non in Fox (lista dei Hound tenuta in cima dal programma);
+//  - vista ferma da 5 minuti: una riga nel registro;
+//  - ogni 10 minuti una riga di stato.
+void DisplayText::nbmCheckBandActivity ()
+{
+  if (!m_nbmBandChecks) return;
+  ++m_nbmCheckTicks;
+  if (!updatesEnabled ())
+    {
+      QWidget * off = this;
+      for (QWidget * w = parentWidget (); w && !w->updatesEnabled (); w = w->parentWidget ()) off = w;
+      ++m_nbmRepaints;
+      if (m_nbmRepaintLogs < 5)
+        {
+          ++m_nbmRepaintLogs;
+          LOG_WARN ("Attivita' di banda: ridisegno spento (da «" << off->objectName ().toStdString () << "», "
+                       << off->metaObject ()->className () << "): lo riaccendo");
+        }
+      off->setUpdatesEnabled (true);
+    }
+  auto * sb = verticalScrollBar ();
+  bool lastInView = true;
+  if (isVisible () && viewport ()->height () > 0)
+    if (auto * docLayout = document ()->documentLayout ())
+      {
+        auto const r = docLayout->blockBoundingRect (document ()->lastBlock ()).translated (0, -sb->value ());
+        lastInView = r.bottom () > 0 && r.top () < viewport ()->height ();
+      }
+  // in Fox il pannello e' la lista dei Hound e il programma lo porta apposta in cima (houndCallers, selectHound2)
+  bool const fox = m_config && m_config->special_op_id () == SpecOp::FOX;
+  if (stickyScrollEnabled () && following_live_activity_ && !fox && !lastInView && sb->value () != sb->maximum ())
+    {
+      if (m_nbmOutOfViewLogs < 5)
+        {
+          ++m_nbmOutOfViewLogs;
+          LOG_WARN ("Attivita' di banda: in diretta ma l'ultima riga non si vede (barra " << sb->value () << " su "
+                       << sb->maximum () << ", vista alta " << viewport ()->height () << " px): torno in fondo");
+        }
+      ++m_nbmRepairs;
+      sb->setValue (sb->maximum ());
+      live_scroll_position_ = sb->value ();
+    }
+  bool const parked = m_nbmParkedSince >= 0 && !following_live_activity_ && stickyScrollEnabled ();
+  if (!parked) m_nbmParkedSince = -1;   // tornata in diretta senza passare dall'operatore (decodifiche dall'alto, Cancella)
+  if (parked && !m_nbmParkedNoted)
+    {
+      m_nbmParkedNoted = true;
+      LOG_INFO ("Attivita' di banda: vista ferma (" << m_nbmParkedWhy << "): le righe nuove arrivano sotto, in basso a "
+                "destra c'e' «Torna all'attivita' in corso»");
+    }
+  if (parked && !m_nbmParkedLogged && m_nbmCheckTicks - m_nbmParkedSince >= 20)
+    {
+      m_nbmParkedLogged = true;
+      LOG_INFO ("Attivita' di banda: vista ferma da 5 minuti, le righe nuove non si vedono finche' non si scende in "
+                "fondo o si preme «Torna all'attivita' in corso»");
+    }
+  if (m_nbmCheckTicks % 40 == 0)
+    LOG_INFO ("Attivita' di banda: " << document ()->blockCount () << " righe (tetto " << document ()->maximumBlockCount ()
+              << "), " << (decodesFromTop () ? "dall'alto" : following_live_activity_ ? "in diretta" : "vista ferma")
+              << ", barra " << sb->value () << " su " << sb->maximum () << ", vista " << viewport ()->width () << "x"
+              << viewport ()->height () << " px, " << (isVisible () ? "visibile" : "nascosta")
+              << ", ultima riga " << (lastInView ? "in vista" : "fuori vista") << ", riportata in fondo " << m_nbmRepairs
+              << " volte, ridisegno riacceso " << m_nbmRepaints << " volte: "
+              << document ()->lastBlock ().text ().left (48).trimmed ().toStdString ());
 }
 
 void DisplayText::resizeEvent (QResizeEvent * e)

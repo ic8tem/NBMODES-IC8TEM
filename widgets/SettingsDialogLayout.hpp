@@ -20,6 +20,9 @@ namespace SettingsDialogLayout
 {
   void install (Ui::configuration_dialog const& ui);
   QScrollArea * pageScrollArea (QWidget * page);
+  // IC8TEM-Claude (20/12, voce 525 seguito): un'etichetta dentro una pagina e' comparsa o sparita: la pagina ricalcola
+  // subito la sua altezza (niente se il widget non e' in una pagina delle Impostazioni, es. la finestrina del menu)
+  void refreshPageHeight (QWidget * inside);
   QSize preferredWindowSize (QDialog& dialog, Ui::configuration_dialog const& ui);
   QSize boundedWindowSize (QSize requested, QSize available, QMargins frame_margins);
   // IC8TEM-Claude (4/12, #14): angolo della cornice che tiene la finestra dentro l'area utile

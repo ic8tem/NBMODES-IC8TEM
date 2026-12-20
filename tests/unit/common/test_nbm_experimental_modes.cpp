@@ -21,7 +21,28 @@ private Q_SLOTS:
         QVERIFY2 (!isExperimental (m), m);
         QVERIFY2 (!isLocked (m, none), m);
       }
-    QCOMPARE (modes (), (QStringList {"Q65", "JT65"}));
+    QCOMPARE (modes (), (QStringList {"Q65", "JT65", "JTTY"}));
+  }
+
+  // voce 544 (20/12): JTTY tornato come modo sperimentale, bloccato di serie, sblocco a parte
+  void jtty_is_experimental ()
+  {
+    using namespace nbm::expmodes;
+    Unlocked const none;
+    QVERIFY (isExperimental ("JTTY"));
+    QVERIFY (isLocked ("JTTY", none));
+    QCOMPARE (settingsKey ("JTTY"), QString {"MultiSettings/NbmModoSperimentaleJTTY"});
+    auto const jtty = withUnlocked (none, "JTTY");
+    QVERIFY (!isLocked ("JTTY", jtty));
+    QVERIFY (isLocked ("Q65", jtty) && isLocked ("JT65", jtty));
+    QVERIFY (isLocked ("JTTY", withUnlocked (none, "Q65")));
+    QCOMPARE (startupMode ("JTTY", none), QString {"FT8"});
+    QCOMPARE (startupMode ("JTTY", jtty), QString {"JTTY"});
+    QVERIFY (change ("JTTY", "FT8", none, true) == Change::Ask);
+    QVERIFY (change ("JTTY", "FT8", none, false) == Change::Refuse);
+    QVERIFY (change ("JTTY", "FT8", jtty, false) == Change::Allow);
+    QVERIFY (mustLeave ("JTTY", none));
+    QVERIFY (!mustLeave ("JTTY", jtty));
   }
 
   void keys_are_separate ()
