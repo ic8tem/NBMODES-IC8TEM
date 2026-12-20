@@ -12,6 +12,7 @@
  */
 #include "decoderms.h"
 #include "../../lib/nbm_impulse_reject.hpp"   // IC8TEM-Claude (11/12, voce 210): scarto degli impulsi FSK441
+#include "../mshv_thread_helper.h"   // IC8TEM-Claude (20/12, voce 545): pila dei thread di decodifica (Mac di DV6YDG)
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 
 
@@ -3078,7 +3079,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         //2.56 stop thr_only_one_color = true;
         //s_f00=2000;
         //s_f01=2600;
-        pthread_create(&th,NULL,DecoderMs::ThreadDecode,(void*)this);
+        mshv_pthread_create(&th,DecoderMs::ThreadDecode,(void*)this);
         //pthread_attr_destroy(&thread_attr);
     }
     else
@@ -3161,11 +3162,15 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
             //qDebug()<<"D6="<<_f05_<<_f06_<<_f06_-_f05_;
         }
         //2.41 important to be here for slow speed PCs
-        pthread_create(&th0,NULL,DecoderMs::ThrDec0,(void*)this);
-        pthread_create(&th1,NULL,DecoderMs::ThrDec1,(void*)this);
-        if (nthr>2) pthread_create(&th2,NULL,DecoderMs::ThrDec2,(void*)this);
-        if (nthr>3) pthread_create(&th3,NULL,DecoderMs::ThrDec3,(void*)this);
-        if (nthr>4) pthread_create(&th4,NULL,DecoderMs::ThrDec4,(void*)this);
-        if (nthr>5) pthread_create(&th5,NULL,DecoderMs::ThrDec5,(void*)this);
+        // IC8TEM-Claude (20/12, voce 545, Mac di DV6YDG: «Thread stack size exceeded» 39 s dopo l'avvio): qui e nel
+        // thread unico sopra c'era pthread_create(...,NULL,...), pila di serie, 512K su macOS: DecoderFt8 (fase tardiva
+        // a fine periodo) tiene array grandi sulla pila e la sforava. mshv_pthread_create chiede 16 MB fuori da Windows,
+        // come la pila che wsjtx ha gia' su Windows (-Wl,--stack); su Windows nulla cambia (lib/nbm_thread_stack.h).
+        mshv_pthread_create(&th0,DecoderMs::ThrDec0,(void*)this);
+        mshv_pthread_create(&th1,DecoderMs::ThrDec1,(void*)this);
+        if (nthr>2) mshv_pthread_create(&th2,DecoderMs::ThrDec2,(void*)this);
+        if (nthr>3) mshv_pthread_create(&th3,DecoderMs::ThrDec3,(void*)this);
+        if (nthr>4) mshv_pthread_create(&th4,DecoderMs::ThrDec4,(void*)this);
+        if (nthr>5) mshv_pthread_create(&th5,DecoderMs::ThrDec5,(void*)this);
     }
 }

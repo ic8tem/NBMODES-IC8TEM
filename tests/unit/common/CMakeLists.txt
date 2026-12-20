@@ -1968,6 +1968,18 @@ target_include_directories (test_nbm_gui_watch PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_gui_watch Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_gui_watch COMMAND test_nbm_gui_watch)
 set_tests_properties (test_nbm_gui_watch PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (20/12, voce 545, Mac di DV6YDG: «Thread stack size exceeded»): pila dei thread di decodifica
+# (lib/nbm_thread_stack.h, mshv/mshv_thread_helper.h). Su Windows la pila dei thread e' quella dell'eseguibile: il test
+# si linka con 16 MB come wsjtx (-Wl,--stack), perche' il suo thread usa davvero 4 MB di pila.
+find_package (Threads REQUIRED)
+add_executable (test_nbm_thread_stack test_nbm_thread_stack.cpp)
+target_include_directories (test_nbm_thread_stack PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_thread_stack Qt5::Core Qt5::Test Threads::Threads)
+if (WIN32)
+  set_property (TARGET test_nbm_thread_stack APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+add_test (NAME test_nbm_thread_stack COMMAND test_nbm_thread_stack)
+set_tests_properties (test_nbm_thread_stack PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): decoder che si chiude da solo (riavvio, avviso dopo 3 in 10 minuti)
 add_executable (test_nbm_decoder_restart test_nbm_decoder_restart.cpp)
 target_include_directories (test_nbm_decoder_restart PRIVATE ${CMAKE_SOURCE_DIR})

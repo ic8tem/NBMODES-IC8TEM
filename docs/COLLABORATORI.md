@@ -49,6 +49,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ8EDJ | Oreste | CQ selettivi (CQ NA) bloccati nella vista JTDX da un falso avviso SuperFox | 529 |
 | IZ5MMT | — | richiesta del modo JTTY | 544 |
 | I2SVA | — | richiesta del modo JTTY | 544 |
+| DV6YDG | Rick | chiusura dopo 39 s su Mac Apple Silicon (macOS 27, «Thread stack size exceeded»), con il rapporto di crash di macOS | 545 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

@@ -174,13 +174,14 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     // ringraziamenti», «non dimenticare nei ringraziamenti anche salvo it9svj»): Stefano, IK2JUG (voce 525); Salvo, IT9SVJ (voce 527, ALC); Oreste, IZ8EDJ (voce 529)
     // IC8TEM-Claude (20/12, voce 544, IC8TEM: «iz5mmt i2sva richiesta inserimento jtty», poi «Sì, riaccendilo»): IZ5MMT e
     // I2SVA (nomi non ancora noti: solo il nominativo)
+    // IC8TEM-Claude (20/12, voce 545): Rick, DV6YDG (chiusura su Mac Apple Silicon, pila dei thread, rapporto di crash)
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Thanks to the beta testers") + "</b>" + br
     + QCoreApplication::translate ("CAboutDlg", "Special thanks to:") + " "
     + "Pierluigi, IK0NHT (ex IU0DHV) &mdash; Giuseppe, IK7FPV &mdash; Johan, IW2DNI &mdash; Fabio, IZ7NLJ" + br
     + QCoreApplication::translate ("CAboutDlg", "Testers:") + " "
     + "Davide, IU2SLB &middot; Erwin, DK5EW &middot; Davide, IW1DQS &middot; Tamara, IU1TKT &middot; Ivan, IZ0JNY &middot; Cristian, IU6PPX &middot; Giuseppe, IT9FTP &middot; "
       "Luigi, IZ8DSX &middot; Simona, IU5HIU &middot; Giacobbe, IC8FAX &middot; Claudio, IU8RYQ &middot; Mario, IU1DOF &middot; Mauro, IK0CHU &middot; "
-      "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG &middot; Stefano, IK2JUG &middot; Salvo, IT9SVJ &middot; Oreste, IZ8EDJ &middot; IZ5MMT &middot; I2SVA" + br
+      "Ermanno, IK3BNO &middot; Luca, IK5AEQ &middot; Simone, IZ0BTV &middot; Angelo, IK3JLT &middot; Francesco, IZ7AUH &middot; Carmelo, IT9RWB &middot; Maurizio, IU1MJS &middot; Claudio, IV3DXW &middot; Paolo, IW1ACL &middot; Fabrizio, IZ1DNQ &middot; Gaetano, IK0LYL &middot; Gianni, IU8MHG &middot; Stefano, IK2JUG &middot; Salvo, IT9SVJ &middot; Oreste, IZ8EDJ &middot; IZ5MMT &middot; I2SVA &middot; Rick, DV6YDG" + br
     // IC8TEM-Claude (16/12, voce 443): PA1HD, idee del suo WSJT-X per il QO-100 (rifatte da capo, nessuna riga copiata)
     + QCoreApplication::translate ("CAboutDlg", "Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):") + " PA1HD" + br
     // IC8TEM-Claude (17/12, IC8TEM: «multi answer slot è una idea uguale a quella di hristo lz2hv, scrivilo nei ringraziamenti e sul manuale»)
