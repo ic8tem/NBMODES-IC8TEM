@@ -1486,6 +1486,10 @@ target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_
 if (WIN32)
   target_link_libraries (wsjtx advapi32 psapi)   # NBMODES: portachiavi, misura delle risorse
 endif ()
+if (APPLE)
+  # IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio del Mac (widgets/NbmPowerEvents.cpp, IORegisterForSystemPower)
+  target_link_libraries (wsjtx "-framework IOKit" "-framework CoreFoundation")
+endif ()
 
 if (WSJT_ENABLE_TSAN)
   target_compile_definitions (wsjtx PRIVATE WSJT_TSAN_TEST_PROFILE)

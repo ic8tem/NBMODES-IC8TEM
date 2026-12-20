@@ -47,6 +47,13 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
 // Windows (nbm::power) e il buco nel giro di 1 s di questo timer (riserva, e fuori da Windows); nbm::resume::Detector
 // ne tiene uno solo. Per il TCI la guardia della voce 485 (TciLiveness, kGapMs) non da' il server per fermo dopo il buco:
 // qui lo si riapre e basta, come la radio seriale.
+// IC8TEM-Claude (20/12, voce 551): da dove arriva l'avviso, per il registro (sul Mac gli avvisi arrivano da IOKit)
+#ifdef Q_OS_MACOS
+#define NBM_POWER_NOTICE "avviso di macOS"
+#else
+#define NBM_POWER_NOTICE "avviso di Windows"
+#endif
+
 void MainWindow::nbmAnomalySetup ()
 {
   QPointer<MainWindow> self {this};
@@ -57,7 +64,7 @@ void MainWindow::nbmAnomalySetup ()
       if (e == nbm::power::Event::Suspend)
         self->nbmPcSuspending ();
       else if (self->m_nbmResume.event (nbm::power::uptimeMs ()))
-        QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed ("avviso di Windows");},
+        QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed (NBM_POWER_NOTICE);},
                                    Qt::QueuedConnection);
     });
   auto * t = new QTimer {this};
@@ -85,7 +92,7 @@ void MainWindow::nbmPcSuspending ()
   m_nbmResume.suspending ();
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // revisione: Multi Answer e Caccia non riaccendono la TX da sole
   bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
-  LOG_WARN ("PC in standby o ibernazione (avviso di Windows): "
+  LOG_WARN ("PC in standby o ibernazione (" NBM_POWER_NOTICE "): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): stopTx lascia il PTT spento a ptt0Timer (200 ms) e

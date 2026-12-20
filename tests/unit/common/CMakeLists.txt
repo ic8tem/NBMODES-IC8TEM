@@ -1333,6 +1333,9 @@ set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_resume test_nbm_resume.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPowerEvents.cpp)   # uptimeMs
 target_include_directories (test_nbm_resume PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_resume Qt5::Test)
+if (APPLE)
+  target_link_libraries (test_nbm_resume "-framework IOKit" "-framework CoreFoundation")   # voce 551
+endif ()
 add_test (NAME test_nbm_resume COMMAND test_nbm_resume)
 set_tests_properties (test_nbm_resume PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): porte UDP gia' usate da un altro NBMODES (conflitto, porta proposta, file comune)

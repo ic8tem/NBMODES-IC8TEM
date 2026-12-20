@@ -41,18 +41,85 @@ namespace nbm
 {
   namespace power
   {
+    namespace {bool g_installed = false;}
+
     void install (std::function<void (Event)> onEvent)
     {
       static PowerFilter filter;
-      static bool installed = false;
       handler () = std::move (onEvent);
-      if (!installed)
+      if (!g_installed)
         if (auto * app = QCoreApplication::instance ())
           {
             app->installNativeEventFilter (&filter);
-            installed = true;
+            g_installed = true;
           }
     }
+
+    bool systemEventsInstalled () {return g_installed;}
+  }
+}
+#elif defined (Q_OS_MACOS)
+// IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio sul Mac con IOKit, API C (niente .mm). La sorgente va sul
+// run loop principale, che il plugin cocoa di Qt fa girare: la callback arriva nel thread della finestra, come il
+// filtro di Windows, anche con una finestra modale aperta. Una sola registrazione per processo, mai tolta (come il
+// filtro di Windows); la finestra principale nuova sostituisce solo la funzione.
+#include <CoreFoundation/CoreFoundation.h>
+#include <IOKit/IOMessage.h>
+#include <IOKit/pwr_mgt/IOPMLib.h>
+
+static_assert (nbm::power::kMacCanSystemSleep == static_cast<unsigned> (kIOMessageCanSystemSleep), "IOMessage.h");
+static_assert (nbm::power::kMacSystemWillSleep == static_cast<unsigned> (kIOMessageSystemWillSleep), "IOMessage.h");
+static_assert (nbm::power::kMacSystemHasPoweredOn == static_cast<unsigned> (kIOMessageSystemHasPoweredOn), "IOMessage.h");
+
+namespace
+{
+  std::function<void (nbm::power::Event)>& handler ()
+  {
+    static std::function<void (nbm::power::Event)> h;
+    return h;
+  }
+
+  io_connect_t g_rootPort = MACH_PORT_NULL;
+  IONotificationPortRef g_notifyPort = nullptr;
+  io_object_t g_notifier = MACH_PORT_NULL;
+
+  void onPower (void *, io_service_t, natural_t messageType, void * messageArgument)
+  {
+    using nbm::power::MacAction;
+    auto const action = nbm::power::mapMacMessage (messageType);
+    // prima la risposta a macOS o dopo lo stop della TX: nbmPcSuspending chiede solo lo stop (non aspetta la radio),
+    // quindi la risposta arriva subito comunque. Un'eccezione dal gestore non deve mai saltare IOAllowPowerChange
+    if (action == MacAction::SuspendThenAllow && handler ())
+      {
+        try {handler () (nbm::power::Event::Suspend);} catch (...) {}
+      }
+    if (action == MacAction::Allow || action == MacAction::SuspendThenAllow)
+      IOAllowPowerChange (g_rootPort, reinterpret_cast<intptr_t> (messageArgument));
+    if (action == MacAction::Resume && handler ())
+      {
+        try {handler () (nbm::power::Event::Resume);} catch (...) {}
+      }
+  }
+}
+
+namespace nbm
+{
+  namespace power
+  {
+    void install (std::function<void (Event)> onEvent)
+    {
+      handler () = std::move (onEvent);
+      if (g_rootPort != MACH_PORT_NULL) return;
+      g_rootPort = IORegisterForSystemPower (nullptr, &g_notifyPort, onPower, &g_notifier);
+      if (g_rootPort == MACH_PORT_NULL || !g_notifyPort)
+        {
+          g_rootPort = MACH_PORT_NULL;   // resta il controllo di riserva del timer (Detector)
+          return;
+        }
+      CFRunLoopAddSource (CFRunLoopGetMain (), IONotificationPortGetRunLoopSource (g_notifyPort), kCFRunLoopCommonModes);
+    }
+
+    bool systemEventsInstalled () {return g_rootPort != MACH_PORT_NULL;}
   }
 }
 #else
@@ -61,11 +128,12 @@ namespace nbm
   namespace power
   {
     void install (std::function<void (Event)>) {}
+    bool systemEventsInstalled () {return false;}
   }
 }
 #endif
 
-#if defined (Q_OS_LINUX)
+#if defined (Q_OS_LINUX) || defined (Q_OS_MACOS)
 #include <time.h>
 #elif !defined (Q_OS_WIN)
 #include <QElapsedTimer>
@@ -82,6 +150,12 @@ namespace nbm
 #elif defined (Q_OS_LINUX)
       timespec ts {};
       clock_gettime (CLOCK_BOOTTIME, &ts);
+      return static_cast<qint64> (ts.tv_sec) * 1000 + ts.tv_nsec / 1000000 + 1;
+#elif defined (Q_OS_MACOS)
+      // IC8TEM-Claude (20/12, voce 551): CLOCK_MONOTONIC_RAW = mach_continuous_time, conta anche lo stop e non risente
+      // delle correzioni dell'ora (adjtime); da macOS 10.12, i pacchetti partono da 10.13
+      timespec ts {};
+      clock_gettime (CLOCK_MONOTONIC_RAW, &ts);
       return static_cast<qint64> (ts.tv_sec) * 1000 + ts.tv_nsec / 1000000 + 1;
 #else
       static QElapsedTimer const t = [] {QElapsedTimer e; e.start (); return e;} ();

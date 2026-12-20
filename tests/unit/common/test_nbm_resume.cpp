@@ -2,6 +2,9 @@
 #include <QtTest>
 #include "widgets/NbmResume.hpp"
 #include "widgets/NbmPowerEvents.hpp"
+#ifdef Q_OS_MACOS
+#include <time.h>
+#endif
 
 using nbm::resume::Detector;
 using nbm::resume::kGapMs;
@@ -12,6 +15,48 @@ class TestNbmResume : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
+  // IC8TEM-Claude (20/12, voce 551, IK0LYL: errore sulla porta USB dopo uno stop del Mac): messaggi di IOKit
+  void macPowerMessages ()
+  {
+    using nbm::power::MacAction;
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacCanSystemSleep), MacAction::Allow);
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacSystemWillSleep), MacAction::SuspendThenAllow);
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacSystemHasPoweredOn), MacAction::Resume);
+    QCOMPARE (nbm::power::mapMacMessage (0xE0000290u), MacAction::Ignore);   // kIOMessageSystemWillNotSleep
+    QCOMPARE (nbm::power::mapMacMessage (0xE0000320u), MacAction::Ignore);   // kIOMessageSystemWillPowerOn
+    QCOMPARE (nbm::power::mapMacMessage (0u), MacAction::Ignore);
+  }
+
+  // voce 551: sul Mac il tempo dall'avvio deve contare lo stop (mach_continuous_time = CLOCK_MONOTONIC_RAW). Fino
+  // alla 1.12.0 era un QElapsedTimer (mach_absolute_time, fermo durante lo stop): partiva da 0 alla prima chiamata
+  void macUptimeCountsSleep ()
+  {
+#ifndef Q_OS_MACOS
+    QSKIP ("solo macOS");
+#else
+    qint64 const want = qint64 (clock_gettime_nsec_np (CLOCK_MONOTONIC_RAW) / 1000000) + 1;
+    qint64 const got = nbm::power::uptimeMs ();
+    QVERIFY2 (qAbs (got - want) < 100, qPrintable (QStringLiteral ("%1 %2").arg (got).arg (want)));
+    // e non e' l'orologio che si ferma nello stop (CLOCK_UPTIME_RAW): mai piu' piccolo di quello
+    QVERIFY (got + 100 >= qint64 (clock_gettime_nsec_np (CLOCK_UPTIME_RAW) / 1000000));
+#endif
+  }
+
+  // voce 551: sul Mac la registrazione con IOKit riesce anche senza schermo (runner della CI)
+  void macInstallRegistersWithIoKit ()
+  {
+#ifndef Q_OS_MACOS
+    QSKIP ("solo macOS");
+#else
+    int calls = 0;
+    nbm::power::install ([&calls] (nbm::power::Event) {++calls;});
+    QVERIFY (nbm::power::systemEventsInstalled ());
+    nbm::power::install ([] (nbm::power::Event) {});   // la seconda sostituisce solo la funzione
+    QVERIFY (nbm::power::systemEventsInstalled ());
+    QCOMPARE (calls, 0);
+#endif
+  }
+
   void normalTicksAreQuiet ()
   {
     Detector d;
