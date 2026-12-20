@@ -262,7 +262,8 @@ namespace nbm
         {
           static void check (DecoderMs * d, int tries, int idle)
           {
-            idle = d->nbmThreadBusy () ? 0 : idle + 1;
+            // IC8TEM-Claude (20/12, voce 551): anche nessun thread vivo (si stacca e conta fino all'ultima istruzione)
+            idle = d->nbmThreadBusy () || d->nbmLiveThreads () > 0 ? 0 : idle + 1;
             if (idle >= 10) {delete d; return;}
             if (tries >= 300)   // 60 s: il thread non finisce, meglio lasciarlo in memoria che cancellarlo sotto di lui
               {

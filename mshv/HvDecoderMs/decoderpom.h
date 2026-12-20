@@ -5,6 +5,8 @@
 #ifndef DECODERPOM_H
 #define DECODERPOM_H
 
+#include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h (che ridefinisce complex)
+#include <mutex>
 #include <complex.h>
 #define complex		_Complex
 #include "../mac_complex_shim.h"//macOS: complex shim (VU2CPL)
@@ -43,6 +45,11 @@ private:
 };
 
 #include <QString>//2.61
+// IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): un solo lucchetto
+// per il pianificatore di FFTW in doppia precisione (fftw_plan_*, fftw_destroy_plan non sono thread-safe; solo
+// fftw_execute lo e'). MSHV lo proteggeva con un bool statico non atomico: due istanze di DecoderMs (fase tardiva FT8,
+// modi MS, secondo canale SDR, QO-100, WideWatch) potevano pianificare insieme e rompere le strutture di FFTW.
+std::mutex &nbm_mshv_fftw_plan_mutex();
 #define NMAX_PT 141072 //need 141072
 class PomAll
 {

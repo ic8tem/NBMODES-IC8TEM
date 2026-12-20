@@ -5,6 +5,8 @@
 #ifndef DECODERMS_H
 #define DECODERMS_H
 #include <pthread.h>//IC8TEM: explicit (needed by clang/libc++, e.g. Windows ARM64)
+#include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h
+#include <mutex>
 #include "../../widgets/NbmFsk441Accum.hpp"//IC8TEM-Claude (10/12, voce 150): somma dei ping FSK441 (prima di complex.h)
 
 #include "hvmsknoise.h"//IC8TEM: MSK144 noise blanker and carrier notch (before the complex macro)
@@ -760,6 +762,12 @@ public:
     // azzeri thred_busy: un SetDecode chiesto subito dopo (segnale accodato) poteva tornare senza decodificare
     // e senza piu' segnalare la fine, e l'ascolto a banda larga restava fermo per sempre
     bool nbmThreadBusy () const {return thred_busy;}
+    // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): thread di
+    // decodifica ancora vivi. Dopo thred_busy = false il thread toccava ancora l'oggetto (pthread_detach (pt->th), e
+    // con il buffer FT8 SETftBuff): MshvEngine::release cancellava dopo 2 s «fermo», e un thread sospeso piu' a lungo
+    // (Mac sotto pressione di memoria con un browser aperto) leggeva memoria gia' liberata. Ora il thread si stacca da
+    // solo all'inizio e conta qui fino all'ultima istruzione: si cancella solo con nbmLiveThreads () == 0.
+    int nbmLiveThreads () const {return nbm_live_threads_.load ();}
     static bool nbm_lazy_subdecoders;           // NBMODES-IC8TEM (T1): sotto-decoder solo per i modi usati
     // IC8TEM-Claude T1 (4/12): extra=true (solo da SetDecode, a decoder fermo) crea anche i sotto-decoder
     // dei thread 1-5 (se SetThrLevel>1) e SuperFox (se SetMsh>0); setMode crea solo il decoder 0 del modo.
@@ -1444,6 +1452,8 @@ private:
 
 protected:
     bool thred_busy;
+    std::atomic<int> nbm_live_threads_ {0};   // voce 551, vedi nbmLiveThreads
+    int nbmStartThread (pthread_t *thr, void *(*fn)(void *));   // voce 551: mshv_pthread_create contato
     int s_static_dat_count;
     double s_in_istart;
     int s_mousebutton;

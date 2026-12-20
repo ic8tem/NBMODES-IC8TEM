@@ -264,8 +264,8 @@ DecoderMs::~DecoderMs()
     // Si liberano qui. Chi distrugge un DecoderMs deve farlo a thread fermo (MshvEngine::release aspetta
     // nbmThreadBusy () == false); per gli altri (strumenti, prove) si aspetta qui al massimo 5 s e, se il thread
     // gira ancora, i sotto-decoder restano in memoria (meglio una perdita che un crash nel thread).
-    for (int i = 0; i < 250 && thred_busy; ++i) usleep(20000);
-    bool const nbm_can_free_sub = !thred_busy;
+    for (int i = 0; i < 250 && (thred_busy || nbm_live_threads_.load() > 0); ++i) usleep(20000);   // voce 551: anche i thread vivi
+    bool const nbm_can_free_sub = !thred_busy && nbm_live_threads_.load() == 0;
     // IC8TEM-Claude (4/12, T1 misura): una riga nel verboso con cio' che si libera davvero
     if (nbm_log)
     {
@@ -2469,11 +2469,21 @@ c990:  //2.40
     else thred_busy = false;
     //qDebug()<<"One Thread False thred_busy";
 }
+// IC8TEM-Claude (20/12, voce 551): il thread si stacca da solo all'inizio (prima pthread_detach (pt->th) alla fine,
+// lettura dell'oggetto dopo thred_busy = false) e l'ultima cosa che fa sull'oggetto e' scendere nel contatore
+int DecoderMs::nbmStartThread(pthread_t *thr, void *(*fn)(void *))
+{
+    nbm_live_threads_.fetch_add(1);
+    int const r = mshv_pthread_create(thr, fn, (void*)this);
+    if (r != 0) nbm_live_threads_.fetch_sub(1);
+    return r;
+}
 void *DecoderMs::ThreadDecode(void *argom)
 {
+    pthread_detach(pthread_self()); // inportant delete thread memory
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDecode();
-    pthread_detach(pt->th); // inportant delete thread memory
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551: da qui in poi l'oggetto si puo' cancellare
     pthread_exit(NULL);
     return NULL;
 }
@@ -2751,49 +2761,55 @@ void DecoderMs::StrtDec5()
 }
 void *DecoderMs::ThrDec0(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec0();
-    pthread_detach(pt->th0);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec1(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec1();
-    pthread_detach(pt->th1);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec2(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec2();
-    pthread_detach(pt->th2);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec3(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec3();
-    pthread_detach(pt->th3);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec4(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec4();
-    pthread_detach(pt->th4);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec5(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec5();
-    pthread_detach(pt->th5);
+    pt->nbm_live_threads_.fetch_sub(1); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
@@ -3079,7 +3095,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         //2.56 stop thr_only_one_color = true;
         //s_f00=2000;
         //s_f01=2600;
-        mshv_pthread_create(&th,DecoderMs::ThreadDecode,(void*)this);
+        nbmStartThread(&th,DecoderMs::ThreadDecode); // voce 551: contato
         //pthread_attr_destroy(&thread_attr);
     }
     else
@@ -3166,11 +3182,11 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         // thread unico sopra c'era pthread_create(...,NULL,...), pila di serie, 512K su macOS: DecoderFt8 (fase tardiva
         // a fine periodo) tiene array grandi sulla pila e la sforava. mshv_pthread_create chiede 16 MB fuori da Windows,
         // come la pila che wsjtx ha gia' su Windows (-Wl,--stack); su Windows nulla cambia (lib/nbm_thread_stack.h).
-        mshv_pthread_create(&th0,DecoderMs::ThrDec0,(void*)this);
-        mshv_pthread_create(&th1,DecoderMs::ThrDec1,(void*)this);
-        if (nthr>2) mshv_pthread_create(&th2,DecoderMs::ThrDec2,(void*)this);
-        if (nthr>3) mshv_pthread_create(&th3,DecoderMs::ThrDec3,(void*)this);
-        if (nthr>4) mshv_pthread_create(&th4,DecoderMs::ThrDec4,(void*)this);
-        if (nthr>5) mshv_pthread_create(&th5,DecoderMs::ThrDec5,(void*)this);
+        nbmStartThread(&th0,DecoderMs::ThrDec0); // voce 551: contato
+        nbmStartThread(&th1,DecoderMs::ThrDec1); // voce 551: contato
+        if (nthr>2) nbmStartThread(&th2,DecoderMs::ThrDec2);
+        if (nthr>3) nbmStartThread(&th3,DecoderMs::ThrDec3);
+        if (nthr>4) nbmStartThread(&th4,DecoderMs::ThrDec4);
+        if (nthr>5) nbmStartThread(&th5,DecoderMs::ThrDec5);
     }
 }
