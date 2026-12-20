@@ -8985,7 +8985,11 @@ void Configuration::impl::check_cat_address ()
 bool Configuration::impl::update_udp_destination_error (QLineEdit * edit, QLabel * error)
 {
   auto const invalid = is_psk_reporter_destination (edit->text ());
+  bool const changed = error->isHidden () == invalid;
   error->setVisible (invalid);
+  // IC8TEM-Claude (20/12, voce 525 seguito): la pagina Segnalazione ricalcola subito l'altezza, altrimenti con il
+  // riquadro del server TCI l'errore restava schiacciato (test_configuration_udp_destinations)
+  if (changed) SettingsDialogLayout::refreshPageHeight (error);
   edit->setAccessibleDescription (invalid ? error->text () : QString {});
   return invalid;
 }
