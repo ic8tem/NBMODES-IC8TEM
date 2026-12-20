@@ -128,21 +128,6 @@ private Q_SLOTS:
           }
       }
   }
-
-  // segnaposto della barra della voce 527: stessi conti (FT8 15 s, FT4 7,5 s, periodo 0 = 15 s)
-  void secondsBar ()
-  {
-    QCOMPARE (v::periodProgress (0, 15.), 0);
-    QCOMPARE (v::periodProgress (7500, 15.), 500);
-    QCOMPARE (v::periodProgress (14999, 15.), 999);
-    QCOMPARE (v::periodProgress (15000, 15.), 0);
-    QCOMPARE (v::periodProgress (3750, 7.5), 500);
-    QCOMPARE (v::periodProgress (7500, 0.), 500);
-    QCOMPARE (v::periodProgress (-5, 15.), 0);
-    QVERIFY (v::periodEven (1000, 15.));
-    QVERIFY (!v::periodEven (16000, 15.));
-    QVERIFY (v::periodEven (86400000LL + 1000, 15.));   // a mezzanotte si riparte dal periodo pari
-  }
 };
 
 QTEST_MAIN (TestNbmView1024)

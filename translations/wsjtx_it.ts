@@ -39825,10 +39825,6 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Accorda, Decodifica, Cancella, Blocca Freq TX e Genera messaggi standard</translation>
     </message>
     <message>
-        <source>Seconds of the T/R period: red = transmitting, green = my transmit period, grey = receive</source>
-        <translation>Secondi del periodo T/R: rosso = in trasmissione, verde = mio periodo di trasmissione, grigio = ascolto</translation>
-    </message>
-    <message>
         <source>More…</source>
         <translation>Altro…</translation>
     </message>

@@ -6875,7 +6875,9 @@ void MainWindow::nbmRefreshHiddenNote ()
   QWidget * const home = mk.jtdxView ? static_cast<QWidget *> (statusBar ()) : mk.g19 ? mk.g19Side.data () : nullptr;
   if (!sig.isEmpty () && home && !mk.hiddenNote)
     {
-      mk.hiddenNote = new QToolButton {home};
+      // IC8TEM-Claude (20/12, voce 528, foto in MSK144): senza genitore, cosi' qui sotto entra nel layout di home. Prima
+      // nasceva figlia della colonna G19 ma fuori dal suo layout: restava in alto a sinistra, sopra il pulsante DX
+      mk.hiddenNote = new QToolButton;
       mk.hiddenNote->setObjectName ("nbmHiddenNote");
       mk.hiddenNote->setAutoRaise (true);
       mk.hiddenNote->setMaximumWidth (360);   // revisione: non allarga la finestra sugli schermi piccoli (testo accorciato)
@@ -6909,7 +6911,11 @@ void MainWindow::nbmRefreshHiddenNote ()
                                                          "view. Click to hide this note."));
       if (!sig.isEmpty ()) LOG_INFO ("Vista: comandi attivi e non visibili qui: " << sig);
     }
-  if (note.isHidden () == want) note.setVisible (want);
+  if (note.isHidden () == want)
+    {
+      note.setVisible (want);
+      if (nbm1024On ()) QTimer::singleShot (0, this, [this] {nbm1024Arrange (true);});   // voce 528: la colonna rifa' i conti
+    }
 }
 
 void MainWindow::nbmRefreshMockup ()
