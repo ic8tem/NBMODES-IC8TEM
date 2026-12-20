@@ -38290,8 +38290,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, divas kolonnas</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 skats (FT8 pamata)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

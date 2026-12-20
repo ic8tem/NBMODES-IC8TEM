@@ -175,7 +175,9 @@ namespace nbm
         {"view", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Window view"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › View › Main window arrangement"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always, while the decodes arrive"), 0, 0, false, true, false,
          {{QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Normal"), 2, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Compact"), 0, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "MSHV"), 5, 0, false},
-          {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX"), 5, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX, two columns"), 5, 0, false}}, 1, nullptr},
+          {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX"), 5, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "1024 view (essential FT8)"), 1, 0, false}}, 1, nullptr},
+        // IC8TEM-Claude (20/12, voce 531, IT9SVJ; unione con 528 e 535): la JTDX a due colonne non c'e' piu' (voce 535); al
+        // suo posto la Vista 1024 (voce 528), costruita sulla compatta: 1% per le 39 righe dell'Attivita' a tutta altezza
         {"tx_calls_me", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Stations calling me under the TX box"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › View"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always, 4 times a second"), 0.5, 0, false, false, false, {}, 0, nullptr},
         {"aircraft", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Aircraft scatter"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Accessories › Aircraft scatter"),

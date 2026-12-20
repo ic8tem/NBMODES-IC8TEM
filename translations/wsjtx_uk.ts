@@ -38471,8 +38471,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, дві колонки</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Вигляд 1024 (основне для FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

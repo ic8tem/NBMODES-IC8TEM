@@ -39138,8 +39138,8 @@ Zmiana zostanie zapisana po naciśnięciu OK w Ustawieniach; Anuluj zostawia wsz
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, dwie kolumny</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>Widok 1024 (podstawowy FT8)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>

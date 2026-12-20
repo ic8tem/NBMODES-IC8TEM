@@ -39039,8 +39039,8 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <translation>JTDX</translation>
     </message>
     <message>
-        <source>JTDX, two columns</source>
-        <translation>JTDX, zwei Spalten</translation>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-Ansicht (FT8, das Wesentliche)</translation>
     </message>
     <message>
         <source>Stations calling me under the TX box</source>
