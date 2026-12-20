@@ -128,6 +128,7 @@ namespace nbm
     bool confirmed_ {false};
     bool goodStartSeen_ {false};   // voce 454: primo controllo di avvio riuscito gia' passato
     bool refused_ {false};
+    bool launched_ {false};        // voce 546: script di aggiornamento gia' lanciato da questo processo
   };
 }
 
