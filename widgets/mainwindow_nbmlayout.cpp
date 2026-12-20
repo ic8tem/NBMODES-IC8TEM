@@ -14,6 +14,7 @@
 #include "NbmMenuTips.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
+#include "NbmCfgWrite.hpp"   // IC8TEM-Claude 19/12, voce 542: file nbm_*.cfg riscritti solo se cambiano
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
@@ -15633,33 +15634,34 @@ void MainWindow::nbmAlc (Transceiver::TransceiverState const& s)
 // D2: impostazioni del recupero del drift per il decoder (file nella cartella temporanea)
 void MainWindow::nbmWriteDriftConfig ()
 {
-  QFile f {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_drift.cfg")};
-  if (!f.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) return;
+  // IC8TEM-Claude (19/12, voce 542): i quattro file si riscrivono solo quando il testo cambia o il file manca
+  // (widgets/NbmCfgWrite.hpp): prima 4 scritture a ogni decodifica nel thread della finestra, ~2,4 ms l'una sull'i7
+  static nbm::cfgwrite::ChangedWriter cfgFiles;
+  QDir const tmp {m_config.temp_dir ()};
   bool const on = m_settings->value ("NBM/DriftRecovery", false).toBool () && m_mode == "FT8";
   // IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): NB2 vale anche per FT4 e Q65 (voce 370): lib/nbm_blank.f90
   // legge questo flag e run_ft4_attempt / il ramo Q65 fanno il secondo passaggio solo se vale 1. Con "solo FT8" il
   // NB2 in FT4 e Q65 non partiva mai, anche con la casella accesa. Il drift resta solo FT8 (lo usa solo il kernel FT8)
   bool const nb = m_settings->value ("NBM/NoiseBlanker", false).toBool ()
                   && (m_mode == "FT8" || m_mode == "FT4" || m_mode == "Q65");
-  QTextStream out {&f};
+  QString drift;
+  QTextStream out {&drift};
   // IC8TEM-Claude (5/12, D2 drift ampio): drift massimo scelto nella scheda Decodifica (prima 2 fisso)
   // IC8TEM-Claude (12/12, revisione IU1DOF): quinto campo = correzione dell'orologio in ms (voce 2), per il tempo
   // limite di NB2 e della prova SuperFox misurato sull'ora corretta (lib/ft8_decode.f90, nbm_period_age)
   out << (on ? 1 : 0) << ' ' << nbmDriftMax () << ' ' << qint64 (m_operatingFrequency.rx ()) << ' ' << (nb ? 1 : 0)
       << ' ' << nbm::clockfix::correctionMs ().load (std::memory_order_relaxed) << '\n';
+  out.flush ();
+  // prima si usciva qui se nbm_drift.cfg non si apriva: gli altri tre file allora non si scrivevano
+  if (!cfgFiles.write (tmp.absoluteFilePath ("nbm_drift.cfg"), drift)) return;
   // IC8TEM-Claude (12/12, voce 391): motore sensibile per il decoder (letto in run_decoder_engine)
-  QFile fs {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_sens.cfg")};
-  if (fs.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
-    QTextStream {&fs} << (nbmSensOn () ? 1 : 0) << '\n';
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_sens.cfg"), QString::number (nbmSensOn () ? 1 : 0) + '\n');
   // IC8TEM-Claude (16/12): parte rc9 di JTDX e WSJT-X b8 in aggiunta nel multithread FT8 (letti in
   // lib/ft8var/ft8var_rc9.f90, rc9_prepare, e in lib/ft8_engine_kernel.f90, run_b8_extra); b8: 0 spento, 2 solo file
   // da disco (voce 439: 1, anche in aria, ritarda la finale e resta solo per le prove con NBM_B8ADD)
-  QFile fr {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_rc9.cfg")};
-  if (fr.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
-    QTextStream {&fr} << (nbmRc9On () ? 1 : 0) << '\n';
-  QFile fb {QDir {m_config.temp_dir ()}.absoluteFilePath ("nbm_b8add.cfg")};
-  if (fb.open (QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
-    QTextStream {&fb} << (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) << '\n';
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_rc9.cfg"), QString::number (nbmRc9On () ? 1 : 0) + '\n');
+  cfgFiles.write (tmp.absoluteFilePath ("nbm_b8add.cfg"),
+                  QString::number (m_settings->value ("NBM/B8Extra", false).toBool () ? 2 : 0) + '\n');
   // IC8TEM-Claude (12/12, registro di IU1DOF: il menu restava spuntato e il motore non girava mai): quando
   // l'adattamento al PC lo sospende (o lo riprende) lo si dice, una volta per cambio, nel registro e nella barra
   // (solo registro: nella barra lo dice il messaggio del regolatore, nbmObserveDecodeTime, che se no verrebbe coperto
