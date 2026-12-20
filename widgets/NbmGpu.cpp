@@ -259,6 +259,12 @@ namespace nbm
       {
         auto const ram = totalRamMB ();
         if (ram > 0 && ram < 6000) {say (QObject::tr ("drawn by the CPU: less than 6 GB of RAM")); return false;}
+#ifdef Q_OS_MAC
+        // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS 10.15: chiusure improvvise): sul Mac la sonda OpenGL non gira in
+        // un processo a parte (l'eseguibile si chiama wsjtx, non nbmodes) e QOpenGLWidget su Qt 5 porta tutta la finestra
+        // in OpenGL, con i driver dei Mac Intel la parte meno provata. In «Auto» la cascata resta alla CPU; «GPU» la accende
+        {say (QObject::tr ("drawn by the CPU (Auto on macOS)")); return false;}
+#endif
         // IC8TEM-Claude (17/12, voce 481, IC8TEM: «abbiamo troppa ram consumata»): con questa scheda la guardia
         // (NbmGpuLeakGuard.hpp) ha gia' visto la memoria crescere senza fermarsi con la cascata su GPU: in «Auto» resta
         // alla CPU anche nelle sessioni dopo, per 7 giorni (18/12, IC8TEM; poi si riprova: un driver nuovo puo' averla

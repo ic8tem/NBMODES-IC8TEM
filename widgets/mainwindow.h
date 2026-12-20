@@ -2168,6 +2168,7 @@ private:
   bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);
   void nbmApShowReleased (nbm::ApEntry const& e, QString const& mark);
   nbm::ApFilterService * m_nbmApf {nullptr};
+  bool m_nbmAllcall7Warned {false};   // voce 543: avviso ALLCALL7.TXT del decoder detto una volta sola
   // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
   nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;

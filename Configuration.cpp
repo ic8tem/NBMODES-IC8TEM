@@ -2951,7 +2951,12 @@ namespace
 #if CMAKE_BUILD
     if (QDir::isRelativePath (CMAKE_INSTALL_DOCDIR))
       {
-	return QApplication::applicationDirPath () + app_root + CMAKE_INSTALL_DOCDIR;
+	// IC8TEM-Claude (19/12, voce 543): anche nel bundle rinominato (NBMODES-IC8TEM.app), vedi qt_helpers.cpp
+	QString root {app_root};   // "/../../../" -> "../../.."
+	root.chop (1);
+	root.remove (0, 1);
+	return resolve_installed_data_directory (QApplication::applicationDirPath (),
+	                                         QString::fromUtf8 (CMAKE_INSTALL_DOCDIR), root).absolutePath ();
       }
     return CMAKE_INSTALL_DOCDIR;
 #else

@@ -296,6 +296,29 @@ private:
     QVERIFY (!result.absolutePath ().endsWith ("/wsjtx/wsjtx"));
   }
 
+  // voce 543 (IK0LYL, macOS 10.15): il workflow rinomina wsjtx.app in NBMODES-IC8TEM.app; i dati vanno cercati nel
+  // bundle vero, non in un «wsjtx.app» accanto (che non c'e', o e' quello di WSJT-X)
+  Q_SLOT void installed_data_directory_follows_renamed_macos_bundle ()
+  {
+    QTemporaryDir temporary;
+    QVERIFY (temporary.isValid ());
+    auto const application_directory = QDir {temporary.path ()}.absoluteFilePath ("NBMODES-IC8TEM.app/Contents/MacOS");
+
+    auto const result = resolve_installed_data_directory (
+      application_directory, "wsjtx.app/Contents/Resources/wsjtx", "../../..");
+
+    QCOMPARE (result.absolutePath (),
+              QDir {temporary.path ()}.absoluteFilePath ("NBMODES-IC8TEM.app/Contents/Resources/wsjtx"));
+    // la documentazione (CMAKE_INSTALL_DOCDIR) segue la stessa regola
+    QCOMPARE (resolve_installed_data_directory (application_directory, "wsjtx.app/Contents/Resources/doc/wsjtx", "../../..")
+              .absolutePath (),
+              QDir {temporary.path ()}.absoluteFilePath ("NBMODES-IC8TEM.app/Contents/Resources/doc/wsjtx"));
+    // fuori da un bundle (Windows, Linux) non cambia niente
+    QCOMPARE (resolve_installed_data_directory (QDir {temporary.path ()}.absoluteFilePath ("bin"), "share/wsjtx", "..")
+              .absolutePath (),
+              QDir {temporary.path ()}.absoluteFilePath ("share/wsjtx"));
+  }
+
   Q_SLOT void preferred_sounds_directory_uses_canonical_directory ()
   {
     QTemporaryDir temporary;
