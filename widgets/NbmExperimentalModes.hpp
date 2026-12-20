@@ -13,12 +13,14 @@ namespace nbm
 {
   namespace expmodes
   {
-    // modi non ancora collaudati in aria
-    inline QStringList modes () {return {QStringLiteral ("Q65"), QStringLiteral ("JT65")};}
+    // modi non ancora collaudati in aria.
+    // IC8TEM-Claude (20/12, voce 544, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): anche JTTY, tolto il 29/11 (D6)
+    // e tornato come modo sperimentale: chiave MultiSettings/NbmModoSperimentaleJTTY
+    inline QStringList modes () {return {QStringLiteral ("Q65"), QStringLiteral ("JT65"), QStringLiteral ("JTTY")};}
 
     inline bool isExperimental (QString const& mode)
     {
-      return mode == QLatin1String ("Q65") || mode == QLatin1String ("JT65");
+      return mode == QLatin1String ("Q65") || mode == QLatin1String ("JT65") || mode == QLatin1String ("JTTY");
     }
 
     // chiave del .ini: vera = sbloccato dall'operatore.
@@ -37,12 +39,14 @@ namespace nbm
     {
       bool q65 {false};    // di serie spenti
       bool jt65 {false};
+      bool jtty {false};   // voce 544
     };
 
     inline bool isLocked (QString const& mode, Unlocked const& u)
     {
       if (mode == QLatin1String ("Q65")) return !u.q65;
       if (mode == QLatin1String ("JT65")) return !u.jt65;
+      if (mode == QLatin1String ("JTTY")) return !u.jtty;
       return false;
     }
 
@@ -50,6 +54,7 @@ namespace nbm
     {
       if (mode == QLatin1String ("Q65")) u.q65 = on;
       if (mode == QLatin1String ("JT65")) u.jt65 = on;
+      if (mode == QLatin1String ("JTTY")) u.jtty = on;
       return u;
     }
 

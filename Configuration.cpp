@@ -1251,6 +1251,7 @@ private:
   // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (MultiSettings/NbmModoSperimentaleQ65 e JT65), spenti di serie
   QCheckBox * nbm_exp_q65_ {nullptr};
   QCheckBox * nbm_exp_jt65_ {nullptr};
+  QCheckBox * nbm_exp_jtty_ {nullptr};   // voce 544: JTTY sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
   int nbm_lotw_days (int spinDays) const
@@ -2286,6 +2287,9 @@ void Configuration::transceiver_receive_discontinuity (JttyReceiveReason reason)
 
 void Configuration::transceiver_receive_context (quint64 context)
 {
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X f638f42 (fix(cat): skip unchanged JTTY receive context updates):
+  // con la scheda audio JTTY manda contesto 0 a ogni giro di RX; uguale a prima = niente stato completo alla radio
+  if (context == m_->cached_rig_state_.receive_context ()) return;
   m_->cached_rig_state_.receive_context (context);
   if (m_->cached_rig_state_.online () && m_->can_control_rig ("transceiver_receive_context"))
     m_->send_transceiver ();
@@ -4432,8 +4436,12 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_exp_q65_->setToolTip (tip);
     nbm_exp_jt65_ = new QCheckBox {tr ("Enable JT65 (experimental)")};
     nbm_exp_jt65_->setToolTip (tip);
+    // voce 544 (20/12, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): JTTY tornato come modo sperimentale
+    nbm_exp_jtty_ = new QCheckBox {tr ("Enable JTTY (experimental)")};
+    nbm_exp_jtty_->setToolTip (tip);
     lay->addWidget (nbm_exp_q65_);
     lay->addWidget (nbm_exp_jt65_);
+    lay->addWidget (nbm_exp_jtty_);
     ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
   }
   // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
@@ -5214,6 +5222,7 @@ void Configuration::impl::initialize_models ()
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
   if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
   if (nbm_exp_jt65_) nbm_exp_jt65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JT65"), false).toBool ());
+  if (nbm_exp_jtty_) nbm_exp_jtty_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JTTY"), false).toBool ());   // voce 544
   if (lotw_since_on_)
     {
       auto const d = settings_->value ("NBM/LotwSince").toDate ();
@@ -5559,6 +5568,18 @@ void Configuration::impl::read_settings ()
       frequencies_.frequency_list_merge (add);
       settings_->setValue ("NbmBands40_70", true);
       LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci degli 8 m (40 MHz) e dei 4 m (70 MHz)");
+    }
+  // IC8TEM-Claude (20/12, voce 544): JTTY riacceso. Gli elenchi salvati dal 1/12 in poi non hanno le sue frequenze
+  // (le toglieva nbmRemovedMode): si aggiungono una volta sola quelle di serie, uguali a WSJT-X 3.3.0-beta13
+  // (14,090 MHz e le altre bande)
+  if (!settings_->value ("NbmJttyFreqs", false).toBool ())
+    {
+      FrequencyList_v2_101::FrequencyItems add;
+      for (auto const& item : FrequencyList_v2_101::default_items ())
+        if (item.mode_ == Modes::JTTY) add << item;
+      frequencies_.frequency_list_merge (add);
+      settings_->setValue ("NbmJttyFreqs", true);
+      LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci JTTY");
     }
 
   stations_.station_list (settings_->value ("stations").value<StationList::Stations> ());
@@ -7451,6 +7472,7 @@ void Configuration::impl::accept ()
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
   if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
   if (nbm_exp_jt65_) settings_->setValue (nbm::expmodes::settingsKey ("JT65"), nbm_exp_jt65_->isChecked ());
+  if (nbm_exp_jtty_) settings_->setValue (nbm::expmodes::settingsKey ("JTTY"), nbm_exp_jtty_->isChecked ());   // voce 544
   if (lotw_since_on_)
     {
       settings_->setValue ("NBM/LotwSinceOn", lotw_since_on_->isChecked ());

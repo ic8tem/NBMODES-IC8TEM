@@ -452,6 +452,7 @@ private:
   void nbmExpRecheckCurrentMode ();
   bool m_nbmExpQ65 {false};                              // sbloccato (copia di MultiSettings/NbmModoSperimentaleQ65)
   bool m_nbmExpJT65 {false};                             // sbloccato (copia di MultiSettings/NbmModoSperimentaleJT65)
+  bool m_nbmExpJTTY {false};                             // voce 544: sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   int m_nbmExpQuiet {0};                                 // >0: richieste di programmi/automatismi, niente popup
   int m_nbmExpBypass {0};                                // >0: cambio di modo fatto dal collaudo automatico, senza blocco
   QString m_nbmExpStartupNote;                           // avvio in FT8 al posto di un modo bloccato
@@ -574,6 +575,7 @@ private slots:
   void on_msk144Button_clicked();
   void on_q65Button_clicked();
   void on_jt65Button_clicked();
+  void on_jttyButton_clicked();   // voce 544
   void on_echoButton_clicked();
   void on_pb15A_clicked();
   void on_pb15C_clicked();
@@ -818,7 +820,8 @@ private slots:
   void on_sbTR_FST4W_valueChanged (int);
   void on_sbFtol_valueChanged (int);
   void on_sbFtol_2_valueChanged (int);
-  void on_comboBoxJttyStyle_currentIndexChanged (int index);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X db0c7be, on_comboBoxJttyStyle_currentIndexChanged tolto (tendina
+  // sostituita dai pulsanti Run / S&P / Chat, collegati nel costruttore)
   void on_cbFast9_clicked(bool b);
   void on_sbCQTxFreq_valueChanged(int n);
   void on_cbCQTx_toggled(bool b);
@@ -1055,6 +1058,9 @@ private:
   void applyJttyLiveEntryFormatting();
   void guardJttyLiveEntryLock();
   void updateJttyLiveEntryFrameLabel();
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 15de7da (revisione di pulsanti ed etichette), prefisso MyCall
+  QString withJttyOverPrefix(QString const& expanded, QString const& uncommitted,
+                             bool * added = nullptr);
   double jttyRequestSentFraction(qint64 requestId) const;
   int jttyRequestFramesDone(qint64 requestId) const;
   int countJttyTransmitFrames(QString const& preparedMessage) const;
@@ -3046,6 +3052,7 @@ private:
   QString m_jttyQueueNotice;
   bool m_jttyLiveEntryArmed {false};
   bool m_guardingJttyLiveEntryLock {false};
+  bool m_jttyOverPrefixed {false};    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 15de7da; this over's text already got the MyCall prefix
   int m_jttyLiveEntryCommitted {0};   // Tx_Message chars already sent/queued; locked against edits.
   QString m_jttyLiveEntryLockedText;  // cached committed prefix, to detect edits that touch it
   struct PendingLiveEntryCommit { qint64 requestId; int start, end; int totalFrames {0}; };

@@ -8107,7 +8107,7 @@ void MainWindow::nbmBuildCompact ()
   mk.compactModes.clear ();
   for (auto const& m : std::initializer_list<QPair<char const *, QAction *>> {
          {"FT8", ui->actionFT8}, {"FT4", ui->actionFT4}, {"Q65", ui->actionQ65}, {"JT65", ui->actionJT65},
-         {"MSK144", ui->actionMSK144}})
+         {"JTTY", ui->actionJTTY}, {"MSK144", ui->actionMSK144}})   // JTTY: voce 544
     mk.compactModes.append (qMakePair (QString::fromLatin1 (m.first), QPointer<QAction> {m.second}));
   for (auto const& m : {"MSKMS", "FSK441", "JTMS", "ISCAT", "JT6M"})
     if (auto * a = m_nbmMsPills.value (QString::fromLatin1 (m)))

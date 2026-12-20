@@ -1057,6 +1057,12 @@ void MainWindow::on_jt65Button_clicked()
     on_actionJT65_triggered();
 }
 
+// IC8TEM-Claude (20/12, voce 544): pulsante JTTY della riga dei modi (vista classica)
+void MainWindow::on_jttyButton_clicked()
+{
+    on_actionJTTY_triggered();
+}
+
 void MainWindow::on_echoButton_clicked()
 {
     on_actionEcho_triggered();

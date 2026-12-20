@@ -8,6 +8,8 @@
 // comunque (sperimentale)» / «Annulla»; richieste di programmi o automatismi (UDP, pillola EME all'avvio, Q65 Pile-up
 // rimasto nelle impostazioni) -> niente popup, solo la barra di stato. Lo sblocco resta nel .ini
 // (MultiSettings/NbmModoSperimentaleQ65 e JT65) e si toglie o rimette anche in Impostazioni › Generale.
+// Voce 544 (20/12, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): JTTY e' il terzo modo sperimentale, stesse regole
+// (MultiSettings/NbmModoSperimentaleJTTY, pulsante jttyButton, pillola e tendina).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
@@ -53,6 +55,7 @@ void MainWindow::nbmExpLoad ()
 {
   m_nbmExpQ65 = m_settings->value (nbm::expmodes::settingsKey (QStringLiteral ("Q65")), false).toBool ();
   m_nbmExpJT65 = m_settings->value (nbm::expmodes::settingsKey (QStringLiteral ("JT65")), false).toBool ();
+  m_nbmExpJTTY = m_settings->value (nbm::expmodes::settingsKey (QStringLiteral ("JTTY")), false).toBool ();   // voce 544
 }
 
 bool MainWindow::nbmExpLocked (QString const& mode) const
@@ -60,6 +63,7 @@ bool MainWindow::nbmExpLocked (QString const& mode) const
   nbm::expmodes::Unlocked u;
   u.q65 = m_nbmExpQ65;
   u.jt65 = m_nbmExpJT65;
+  u.jtty = m_nbmExpJTTY;
   return nbm::expmodes::isLocked (mode, u);
 }
 
@@ -82,6 +86,7 @@ void MainWindow::nbmExpRecheckCurrentMode ()
     if (a.first == m_mode && a.second && !a.second->isChecked ()) a.second->setChecked (true);
   if (m_mode != "Q65" && ui->actionQ65->isChecked ()) ui->actionQ65->setChecked (false);   // m_mode senza voce
   if (m_mode != "JT65" && ui->actionJT65->isChecked ()) ui->actionJT65->setChecked (false);
+  if (m_mode != "JTTY" && ui->actionJTTY->isChecked ()) ui->actionJTTY->setChecked (false);   // voce 544
 }
 
 bool MainWindow::nbmExpModeAllowed (QString const& mode)
@@ -91,6 +96,7 @@ bool MainWindow::nbmExpModeAllowed (QString const& mode)
   nbm::expmodes::Unlocked u;
   u.q65 = m_nbmExpQ65;
   u.jt65 = m_nbmExpJT65;
+  u.jtty = m_nbmExpJTTY;   // voce 544
   // prove automatiche (NBM autotest, che fotografa anche la finestra in Q65, e le prove dei WAV --q65-wav-test e
   // --jt65-wav-test di ctest, m_automated_test): nessun blocco e niente popup che le fermerebbe.
   // Revisione 11/12: per il collaudo automatico (menu Aiuto, dura minuti) il bypass vale solo attorno al suo
@@ -162,7 +168,8 @@ void MainWindow::nbmExpRefresh (bool leaveLocked)
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   struct Item {QString mode; QAction * action; QPushButton * button;};
   for (auto const& it : {Item {QStringLiteral ("Q65"), ui->actionQ65, ui->q65Button},
-                         Item {QStringLiteral ("JT65"), ui->actionJT65, ui->jt65Button}})
+                         Item {QStringLiteral ("JT65"), ui->actionJT65, ui->jt65Button},
+                         Item {QStringLiteral ("JTTY"), ui->actionJTTY, ui->jttyButton}})   // voce 544
     {
       bool const locked = nbmExpLocked (it.mode);
       auto const tip = nbmExpLockedTip (it.mode);

@@ -18,6 +18,7 @@
 
 #include "WaterfallScale.hpp"
 #include "JttySpectrum.hpp"
+#include "WaterfallCalls.hpp"   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
 #include "widgets/NbmCarrierMask.hpp"   // IC8TEM-Claude (10/12, voce 185)
 
 #define VERT_DIVS 7	//specify grid screen divisions
@@ -124,11 +125,28 @@ public:
   void setJttySpectrum (std::array<float, JttySpectrumFrame::BinCount> const& cumulative,
                         std::array<float, JttySpectrumFrame::BinCount> const& linearAverage);
 
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels), 7d57da0 (striscia sopra lo spettro),
+  // 2dfa1ec (revisione delle etichette). In NBMODES la scala delle frequenze e' in basso (bozzetto Spettro): la
+  // cascata parte da y = 0 e lo spettro da m_h1 - 30, quindi waterfallTop () e' 0 e la striscia sta sopra lo spettro.
+  // JTTY: the callsign strip above the spectrum.
+  static constexpr int callStripHeight = 32;
+  void setCallLabels (QVector<WaterfallCalls::Label> const& labels);
+  QStringList shownCallLabels () const;               // placed, in priority order
+  QRect callLabelRect (QString const& call) const;    // in widget coordinates
+  bool isOnCallLabel (QPoint const& pos) const;       // on a label's dark box
+  int  waterfallTop () const;                         // y of the first waterfall row
+  // y of the top of the label rows: on the lower edge of the waterfall, just
+  // above the spectrum (or above the frequency scale when the spectrum is 0 %).
+  // The waterfall keeps its place; only a label's own box covers it.
+  int  callStripTop () const;
+
 signals:
   void freezeDecode1(int n);
   void setFreq1(int rxFreq, int txFreq);
   void nbmMarkClicked (QString const& key, bool right, QPoint const& globalPos);
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta -> DX Call)
+  void jttyCallClicked (QString const& call, int frequency);   // a click on a call label
 
 protected:
   //re-implemented widget event handlers
@@ -156,6 +174,17 @@ private:
   bool m_nbmFullRebuild {false};     // drawSavedWaterfall rimandato (ridimensionamento, guadagno...): tutta la cascata
   QFont m_nbmFont12;                 // Arial 12 normale, costruito una volta sola invece che a ogni riga
   void drawJttyLabels (QPainter& painter, bool newestOnly);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 / 2dfa1ec / 15de7da (etichette dei nominativi, JTTY)
+  bool hasCallStrip () const {return m_mode == "JTTY";}
+  struct PlacedCall {
+    WaterfallCalls::Label label;
+    QRect rect;                 // widget coordinates
+  };
+  static QFont callLabelFont ();
+  QVector<PlacedCall> layoutCallLabels () const;
+  static QRect callLabelBox (QRect const& textRect);
+  void drawCallStrip (QPainter& painter);
+  QVector<WaterfallCalls::Label> m_callLabels;
 
   QAction * m_set_freq_action;
 

@@ -693,10 +693,11 @@ bool FrequencyList_v2_101::filterAcceptsRow (int source_row, QModelIndex const& 
 namespace
 {
   // NBMODES-IC8TEM: modi tolti dal programma (FST4, FST4W, JT4, JT9, JTTY; QRA64 non c'e' piu' gia' in WSJT-X):
-  // le loro frequenze non compaiono ne' nell'elenco di partenza ne' in quelli salvati o importati (1/12)
+  // le loro frequenze non compaiono ne' nell'elenco di partenza ne' in quelli salvati o importati (1/12).
+  // JTTY e' tornato il 20/12 (voce 544, modo sperimentale): le sue frequenze restano.
   bool nbmRemovedMode (Modes::Mode m)
   {
-    return m == Modes::FST4 || m == Modes::FST4W || m == Modes::JT4 || m == Modes::JT9 || m == Modes::JTTY;
+    return m == Modes::FST4 || m == Modes::FST4W || m == Modes::JT4 || m == Modes::JT9;
   }
 }
 

@@ -13,6 +13,8 @@
 #include <cmath>
 #include <QPen>
 #include <QMouseEvent>
+#include <QFont>          // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (font delle etichette)
+#include <QFontMetrics>
 #include <QDebug>
 #include "qt_helpers.hpp"
 #include "commons.h"
@@ -163,6 +165,9 @@ void CPlotter::paintTo (QPainter& painter)
   painter.drawPixmap(0,0,m_WaterfallPixmap,0,0,m_scale.width(),std::max (0, m_h1-30));
   painter.drawPixmap(0,std::max (0, m_h1-30),m_2DPixmap);
   painter.drawPixmap(0,m_h-30,m_ScalePixmap);
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels): le etichette JTTY sopra lo spettro,
+  // disegnate qui perche' paintTo serve sia la CPU sia la vista OpenGL
+  if (hasCallStrip ()) drawCallStrip (painter);
   int x = XfromFreq(m_rxFreq);
   if (m_bars) {
     painter.save ();
@@ -704,10 +709,119 @@ void CPlotter::drawJttyLabels (QPainter& painter, bool newestOnly)
     auto const& saved = m_jttyRows[row];
     if (!saved.audio.reception || (!saved.timestamp && !saved.audio.gap)) continue;
     QString label = QDateTime::fromMSecsSinceEpoch (saved.audio.utcEndMs, Qt::UTC).toString ("hh:mm:ss");
-    if (saved.audio.gap) label += "  " + tr ("Input interrupted");
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0c95e89 (niente «Input interrupted» a fine WAV)
+    if (saved.audio.gap && !saved.audio.endOfFile) label += "  " + tr ("Input interrupted");
     QRect const rect {5, row, m_scale.width () - 10, painter.fontMetrics ().height ()};
     painter.drawText (rect, (m_timestamp == 2 ? Qt::AlignRight : Qt::AlignLeft) | Qt::AlignTop, label);
   }
+}
+
+// IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels), 7d57da0 (striscia sopra lo spettro),
+// 49133fe (10 pt), 286560b (niente barra sopra le etichette), 2dfa1ec (fondo scuro solo sotto ogni etichetta)
+// e 15de7da (un solo font per disposizione e disegno). In NBMODES la cascata parte da y = 0 (scala in basso).
+int CPlotter::waterfallTop () const
+{
+  return 0;
+}
+
+int CPlotter::callStripTop () const
+{
+  // NBMODES: lo spettro parte da m_h1 - 30 (paintTo), sopra la scala delle frequenze in basso
+  return std::max (0, m_h1 - 30 - callStripHeight);
+}
+
+void CPlotter::setCallLabels (QVector<WaterfallCalls::Label> const& labels)
+{
+  if (labels.size () == m_callLabels.size ()) {
+    bool same = true;
+    for (int i = 0; i < labels.size () && same; ++i) {
+      same = labels[i].call == m_callLabels[i].call && labels[i].freq == m_callLabels[i].freq
+        && labels[i].kind == m_callLabels[i].kind;
+    }
+    if (same) return;
+  }
+  m_callLabels = labels;
+  if (hasCallStrip ()) refresh ();
+}
+
+// The one font of the call labels: layout (and so the click boxes) and drawing
+// both use it, so the boxes always match the drawn text.
+QFont CPlotter::callLabelFont ()
+{
+  QFont font ("Arial");
+  font.setPointSize (10);       // two rows in a 32 px strip
+  font.setBold (true);
+  return font;
+}
+
+QVector<CPlotter::PlacedCall> CPlotter::layoutCallLabels () const
+{
+  if (!hasCallStrip ()) return {};              // labels are a JTTY thing
+  QFontMetrics const fm {callLabelFont ()};
+  int const width = m_scale.width ();
+  int const rowHeight = callStripHeight / 2;
+  auto const placed = WaterfallCalls::place (
+      m_callLabels,
+      [this] (double f) {return double (m_scale.xFromFreqHz (float (f)));},
+      [&fm] (QString const& call) {return double (fm.horizontalAdvance (call));},
+      width);
+  QVector<PlacedCall> out;
+  for (auto const& p : placed) {
+    auto const& label = m_callLabels[p.index];
+    int const w = fm.horizontalAdvance (label.call);
+    int const x = int (p.xCentre) - w / 2;
+    out.append ({label, QRect (x, callStripTop () + p.row * rowHeight, w, rowHeight)});
+  }
+  return out;
+}
+
+QStringList CPlotter::shownCallLabels () const
+{
+  QStringList calls;
+  for (auto const& p : layoutCallLabels ()) calls << p.label.call;
+  return calls;
+}
+
+QRect CPlotter::callLabelBox (QRect const& textRect)
+{
+  return textRect.adjusted (-3, 0, 3, 0);       // the text plus a little room, under the 4 px gap
+}
+
+bool CPlotter::isOnCallLabel (QPoint const& pos) const
+{
+  if (!hasCallStrip ()) return false;
+  for (auto const& p : layoutCallLabels ()) {
+    if (callLabelBox (p.rect).contains (pos)) return true;
+  }
+  return false;
+}
+
+QRect CPlotter::callLabelRect (QString const& call) const
+{
+  for (auto const& p : layoutCallLabels ()) {
+    if (p.label.call == call) return p.rect;
+  }
+  return {};
+}
+
+void CPlotter::drawCallStrip (QPainter& painter)
+{
+  painter.save ();
+  painter.setFont (callLabelFont ());
+  for (auto const& p : layoutCallLabels ()) {
+    QColor colour {0xe0, 0xe0, 0xe0};
+    switch (p.label.kind) {
+    case WaterfallCalls::Kind::Me: colour = QColor (0xff, 0x70, 0x70); break;
+    case WaterfallCalls::Kind::Own: colour = QColor (0xff, 0xe0, 0x60); break;
+    case WaterfallCalls::Kind::Cq: colour = QColor (0x5e, 0xe0, 0x5e); break;
+    case WaterfallCalls::Kind::Other: break;
+    }
+    // Only the label has a dark background; the waterfall shows between labels.
+    painter.fillRect (callLabelBox (p.rect), QColor (0x18, 0x18, 0x18, 0xe0));
+    painter.setPen (colour);
+    painter.drawText (p.rect, Qt::AlignCenter, p.label.call);
+  }
+  painter.restore ();
 }
 
 void CPlotter::DrawOverlay()                   //DrawOverlay()
@@ -1364,6 +1478,21 @@ void CPlotter::mouseReleaseEvent (QMouseEvent * event)
     bool ctrl = (event->modifiers() & Qt::ControlModifier);
     if(!shift and m_mode=="FST4W") return;
     int newFreq = int(FreqfromX(x)+0.5);
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (clic su un'etichetta = quel segnale), 0d7be09 (e il
+    // nominativo va in DX Call), 2dfa1ec (riquadro di callLabelBox) e 15de7da (commento sull'ordine)
+    // A click on a call label = that signal. Keep this block above the read
+    // of m_txFreq below: jttyCallClicked's slot in MainWindow sets the Tx
+    // frequency (Tx on call) before oldTxFreq is read, and that is the only
+    // reason setFreq1 (newFreq, oldTxFreq) does not put the old Tx frequency back.
+    if (hasCallStrip ()) {
+      for (auto const& p : layoutCallLabels ()) {
+        if (callLabelBox (p.rect).contains (event->pos ())) {
+          newFreq = int (p.label.freq + 0.5f);
+          if (!shift) emit jttyCallClicked (p.label.call, newFreq);
+          break;
+        }
+      }
+    }
     int oldTxFreq = m_txFreq;
     int oldRxFreq = m_rxFreq;
     if (ctrl and m_mode!="FST4W") {
@@ -1390,8 +1519,11 @@ void CPlotter::mouseDoubleClickEvent (QMouseEvent * event)
     bool leftbutton = (event->button() & Qt::LeftButton);
     bool ctrl = (event->modifiers() & Qt::ControlModifier);
   if (leftbutton and m_mode=="JTTY" and !ctrl) {
-    int const row = event->y();
-    if (row >= 0 && row < m_jttyRows.size ()) {
+    // IC8TEM-Claude (20/12, voce 544): da WSJT-X 7d57da0 / 2dfa1ec (doppio clic su un'etichetta: non ridecodifica
+    // la riga sotto)
+    int const row = event->y() - waterfallTop();
+    bool const onLabel = isOnCallLabel (event->pos ());       // a label covers that row
+    if (!onLabel && row >= 0 && row < m_jttyRows.size ()) {
       auto const& audio = m_jttyRows[row].audio;
       if (audio.hasAudio ()) emit jttyDecodeAgainAtSample (audio.reception, audio.endSample);
     }
@@ -1447,7 +1579,10 @@ void CPlotter::setTxFreq(int n)                                 //setTxFreq
 
 void CPlotter::setMode(QString mode)                            //setMode
 {
+  // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (le etichette JTTY compaiono o spariscono col modo)
+  bool const strip = hasCallStrip ();
   m_mode=mode;
+  if (strip != hasCallStrip ()) refresh ();
 }
 
 void CPlotter::setSubMode(int n)                                //setSubMode
