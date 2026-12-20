@@ -5,6 +5,7 @@
 #   - nbmodes-ic8tem_<ver>_amd64.deb         tutto in /opt/nbmodes-ic8tem (non si scontra col pacchetto wsjtx),
 #                                            /usr/bin/nbmodes e voce nel menu; dipendenze calcolate da dpkg-shlibdeps
 #   - NBMODES-IC8TEM-<ver>-x86_64.AppImage   un solo file con Qt e librerie dentro (linuxdeploy + plugin Qt)
+#   - NBMODES-IC8TEM-<ver>-x86_64.AppImage.zsync  per AppImageUpdate e Gear Lever (voce 552, vedi il passo AppImage)
 # I file restano negli artefatti della run (nbmodes-ic8tem-linux-x86_64). Parte col push sul ramo linux-pacchetti
 # oppure a mano (Actions › NBMODES-IC8TEM Linux › Run workflow, se il file e' anche sul ramo principale).
 # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
@@ -45,7 +46,7 @@ jobs:
             libqt5websockets5-dev libqt5sql5-sqlite libqt5svg5-dev qt5-image-formats-plugins qtwayland5 \
             libboost-all-dev libfftw3-dev libusb-1.0-0-dev libudev-dev portaudio19-dev libssl-dev \
             libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 \
-            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot
+            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync
 
       - name: Hamlib 4.7
         run: |
@@ -160,11 +161,28 @@ jobs:
           done
           export QMAKE=/usr/bin/qmake LD_LIBRARY_PATH="$A/usr/lib" EXTRA_QT_PLUGINS="multimedia;sqldrivers;printsupport"
           export LDAI_OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage" OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          # IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): informazione
+          # di aggiornamento dentro l'AppImage (sezione .upd_info) e file .zsync accanto: AppImageUpdate e Gear Lever
+          # guardano l'ultima release di GitHub e scaricano solo i pezzi cambiati. Il .zsync va nella release insieme
+          # all'AppImage (nbmodes-carica-release.yml prende tutti i file dell'artefatto).
+          UPD='gh-releases-zsync|ic8tem|NBMODES-IC8TEM|latest|*x86_64.AppImage.zsync'
+          export LDAI_UPDATE_INFORMATION="$UPD" UPDATE_INFORMATION="$UPD"
           ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir "$A" \
             --executable "$A/usr/bin/nbmodes" $extra \
             --desktop-file "$A/usr/share/applications/nbmodes-ic8tem.desktop" \
             --icon-file "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png" \
             --plugin qt --output appimage
+          AI="NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          objcopy --dump-section .upd_info="$RUNNER_TEMP/upd_info" "out/$AI" "$RUNNER_TEMP/copia-elf"
+          rm -f "$RUNNER_TEMP/copia-elf"
+          dentro=$(tr -d '\0' < "$RUNNER_TEMP/upd_info")
+          echo "informazione di aggiornamento: $dentro"
+          [ "$dentro" = "$UPD" ] || { echo "::error::l'AppImage non contiene l'informazione di aggiornamento"; exit 1; }
+          # il .zsync si rifa' sempre qui con zsyncmake (quello di appimagetool, se c'e', puo' finire nella cartella di
+          # lavoro o con un indirizzo diverso): URL relativo, cosi' vale accanto all'AppImage in ogni release
+          rm -f "$AI.zsync" "out/$AI.zsync"
+          (cd out && zsyncmake -u "$AI" -o "$AI.zsync" "$AI")
+          grep -a -m1 "^URL: $AI$" "out/$AI.zsync" || { echo "::error::$AI.zsync non punta a $AI"; exit 1; }
           ls -l out
 
       - name: SHA-256
