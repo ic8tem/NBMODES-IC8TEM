@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 174): vedi NbmAircraftAsync.hpp
 #include "NbmAircraftAsync.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QFutureWatcher>
@@ -155,7 +156,7 @@ namespace nbm
       auto * watcher = new QFutureWatcher<Batch> {&d_->context};
       QObject::connect (watcher, &QFutureWatcherBase::finished, &d_->context, [this, watcher] {
           watcher->deleteLater ();
-          auto const result = watcher->result ();
+          auto const result = nbm::safeResult (*watcher, Batch {}, "Calcolo degli aerei");   // voce 551
           bool const cancelled = d_->flCancel && d_->flCancel->load ();
           d_->running = false;
           d_->inFlight.clear ();

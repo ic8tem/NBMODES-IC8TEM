@@ -1,4 +1,5 @@
 #include "NbmG7.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmCall3Pending.hpp"   // voce 492
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
@@ -870,7 +871,8 @@ namespace nbm
   {
     waitCloseWrite (30000);   // voce 487: cambio di configurazione, la finestra di prima puo' star scrivendo CALL3.TXT
     connect (&loader_, &QFutureWatcher<std::shared_ptr<Call3Index>>::finished, this, [this] {
-        index_ = loader_.result ();
+        // IC8TEM-Claude (20/12, voce 551): se il caricamento e' caduto (memoria) resta l'indice di prima, niente abort
+        index_ = nbm::safeResult (loader_, index_, "Indice di CALL3.TXT");
         // voce 447 A6 (revisione): indice nuovo, la risposta dall'indice di prima finisce qui (e nessun confronto con
         // l'indirizzo di un indice gia' liberato)
         flushIndex_ = nullptr;
@@ -1360,7 +1362,7 @@ namespace nbm
     // Con 0 voci entrate il file non e' stato toccato e non si rilegge (prima si rileggeva lo stesso).
     auto * watcher = new QFutureWatcher<FlushResult> {this};
     connect (watcher, &QFutureWatcher<FlushResult>::finished, this, [this, watcher, batch] {
-        auto const r = watcher->result ();
+        auto const r = nbm::safeResult (*watcher, FlushResult {}, "Salvataggio dei locatori in CALL3.TXT");   // voce 551: n = -1
         watcher->deleteLater ();
         writing_ = false;
         flushBatch_.clear ();   // voce 486
@@ -1392,7 +1394,7 @@ namespace nbm
             QString t1Index;   // IC8TEM-Claude (4/12, T1 misura): come si e' aggiornato l'indice
             // IC8TEM-Claude (16/12, voce 419): e solo se l'indice era fatto dal file che il thread ha letto
             if (r.patchable && index_ && !loader_.isRunning () && loader_.future ().isFinished ()
-                && index_ == loader_.result () && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
+                && index_ == nbm::safeResult (loader_, std::shared_ptr<Call3Index> {}, "Indice di CALL3.TXT") && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
               {
                 QElapsedTimer t;
                 t.start ();
@@ -1412,7 +1414,7 @@ namespace nbm
                   }
                 reloadIndex ();
                 t1Index = "indice riletto da capo (" + (!r.patchable ? (r.t1IndexWhy.isEmpty () ? QString {"via completa"} : r.t1IndexWhy)
-                                                       : index_ && !loader_.isRunning () && index_ == loader_.result ()
+                                                       : index_ && !loader_.isRunning () && index_ == nbm::safeResult (loader_, std::shared_ptr<Call3Index> {}, "Indice di CALL3.TXT")
                                                        ? QString {"file cambiato dopo il caricamento dell'indice"}
                                                        : QString {"caricamento dell'indice in corso"}) + ")";
               }
