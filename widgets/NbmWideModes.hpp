@@ -140,6 +140,62 @@ namespace nbm
       return t.join (", ");
     }
 
+    // IC8TEM-Claude (20/12, IC8TEM: «con un subagente cerca le frequenze di ft2, unisci con 144,177 e 432,177 e 1296,177»):
+    // frequenze di chiamata FT2 (dial USB) per l'ascolto a banda larga, l'unico posto dove NBMODES usa FT2. Nessun
+    // band plan IARU le ha: sono quelle di serie dei programmi. Fonti lette il 20/12: Decodium 4 di IU8LMC
+    // (models/FrequencyList.cpp, Modes::FT2), MSHV 2.76.8 rc032 di LZ2HV (src/config_band_all.h, 18/12), file
+    // ft2-bands.qrg di HamPass, DXZone 18/2. Il 40 m ha due valori in uso: si offrono tutti e due. 6 m, 4 m e 1,25 m
+    // come Decodium, coerenti con 144,177 / 432,177 / 1296,177 (Decodium; MSHV mette 70 cm e 23 cm sulla x,170 dell'FT4)
+    struct Ft2Freq
+    {
+      char const * band;
+      double mhz;
+      char const * source;
+    };
+
+    inline QVector<Ft2Freq> const& ft2Frequencies ()
+    {
+      static QVector<Ft2Freq> const list {
+        {"160 m", 1.843, "Decodium, MSHV"},
+        {"80 m", 3.578, "MSHV, Decodium 3, HamPass"},
+        {"60 m", 5.360, "Decodium, MSHV"},
+        {"40 m", 7.052, "MSHV, HamPass"},
+        {"40 m", 7.062, "Decodium"},
+        {"30 m", 10.144, "Decodium, MSHV"},
+        {"20 m", 14.084, "Decodium, MSHV"},
+        {"17 m", 18.108, "Decodium, MSHV"},
+        {"15 m", 21.144, "Decodium, MSHV"},
+        {"12 m", 24.923, "Decodium, MSHV"},
+        {"10 m", 28.184, "Decodium, MSHV"},
+        {"6 m", 50.316, "Decodium"},
+        {"4 m", 70.157, "Decodium"},
+        {"2 m", 144.177, "Decodium, MSHV"},
+        {"1.25 m", 222.177, "Decodium"},
+        {"70 cm", 432.177, "Decodium"},
+        {"23 cm", 1296.177, "Decodium"},
+      };
+      return list;
+    }
+
+    // aggiunge al campo Frequenze un canale con il suo modo («14.084 FT2»). Se la frequenza c'e' gia' (stessi 100 Hz)
+    // le aggiunge solo il modo, se manca; il resto del testo resta com'e' quando non serve riscriverlo
+    inline QString addChannel (QString const& text, double mhz, QString const& mode)
+    {
+      QList<double> dials;
+      QList<QStringList> modes;
+      parseDials (text, dials, modes);
+      double const hz = qRound64 (mhz * 1e4) * 100.0;
+      for (int i = 0; i < dials.size (); ++i)
+        if (std::abs (dials[i] - hz) < 50.0)
+          {
+            if (modes[i].contains (mode)) return text;
+            modes[i] = parseModes ((modes[i] + QStringList {mode}).join ('+'));
+            return formatDials (dials, modes);
+          }
+      QString const item = formatMHz (hz) + ' ' + mode;
+      return text.trimmed ().isEmpty () ? item : text.trimmed () + QStringLiteral (", ") + item;
+    }
+
     // IC8TEM-Claude (10/12, voce 115): lo stesso criterio di IqChannel::inBand (lib/nbm_iqchan.cpp): l'audio
     // 100-4900 Hz del canale (centro 2500, +-2450) deve stare dentro +-fs/2 dal centro dell'SDR. Frequenze in FI
     // (RF meno l'LO del transverter), come i canali.

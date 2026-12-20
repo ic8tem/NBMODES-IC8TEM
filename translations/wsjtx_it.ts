@@ -34938,6 +34938,26 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Mette nell&apos;elenco un canale ogni 2,8 kHz su tutto il segmento; poi premi Applica. I canali che il decoder non riesce a seguire in tempo vengono saltati e la riga di stato dice quanti</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>Fonte: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>Frequenze di chiamata FT2 (dial, USB). Nessun band plan IARU le riporta ancora: sono quelle di serie di Decodium (IU8LMC) e MSHV (LZ2HV). Sul 40 m ce ne sono due in uso, 7,052 e 7,062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>Aggiungi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Aggiunge all&apos;elenco la frequenza FT2 scelta, con il modo FT2; poi premi Applica</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="384"/>
         <source>%1 channels, %2 - %3 periods skipped: too many channels for this PC</source>
         <translation>%1 canali, %2 - %3 periodi saltati: troppi canali per questo PC</translation>

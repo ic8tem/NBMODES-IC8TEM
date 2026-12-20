@@ -77,6 +77,37 @@ private:
 
 private Q_SLOTS:
   // IC8TEM-Claude (7/12, voce 22): canali vicini col passo di «Riempi» (2,8 kHz): la riga doppia sparisce
+  // IC8TEM-Claude (20/12): frequenze FT2 dell'ascolto a banda larga, con 144,177 / 432,177 / 1296,177 di IC8TEM
+  void ft2_frequencies ()
+  {
+    auto const& all = nbm::wide::ft2Frequencies ();
+    QStringList mhz;
+    for (auto const& q : all) mhz << nbm::wide::formatMHz (q.mhz * 1e6);
+    for (auto const* f : {"14.084", "144.177", "432.177", "1296.177", "7.052", "7.062", "3.578", "28.184"})
+      QVERIFY2 (mhz.contains (QLatin1String (f)), f);
+    QCOMPARE (mhz.removeDuplicates (), 0);
+    // in ordine di frequenza, ogni voce con banda e fonte
+    for (int i = 1; i < all.size (); ++i) QVERIFY (all[i].mhz > all[i - 1].mhz);
+    for (auto const& q : all) QVERIFY (*q.band && *q.source);
+  }
+
+  void ft2_add_channel ()
+  {
+    using nbm::wide::addChannel;
+    QCOMPARE (addChannel (QString {}, 14.084, "FT2"), QStringLiteral ("14.084 FT2"));
+    QCOMPARE (addChannel ("14.074", 14.084, "FT2"), QStringLiteral ("14.074, 14.084 FT2"));
+    QCOMPARE (addChannel ("144.174, 144.177 FT2", 144.177, "FT2"), QStringLiteral ("144.174, 144.177 FT2"));   // gia' c'e'
+    QCOMPARE (addChannel ("14.084 FT8", 14.084, "FT2"), QStringLiteral ("14.084 FT8+FT2"));                  // solo il modo
+    QCOMPARE (addChannel ("1296.174", 1296.177, "FT2"), QStringLiteral ("1296.174, 1296.177 FT2"));
+    // il campo risultante si rilegge: canale e modo giusti
+    QList<double> dials;
+    QList<QStringList> modes;
+    nbm::wide::parseDials (addChannel ("432.174 FT8", 432.177, "FT2"), dials, modes);
+    QCOMPARE (dials.size (), 2);
+    QCOMPARE (dials[1], 432177000.0);
+    QCOMPARE (modes[1], QStringList {"FT2"});
+  }
+
   void duplicate_rows_between_adjacent_channels ()
   {
     nbm::wide::DupFilter f;
