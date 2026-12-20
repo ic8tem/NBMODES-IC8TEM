@@ -4050,6 +4050,10 @@ the same server and the same receiver as the control, if the «File or DLL» fie
 3. Press **Apply**.
 4. Or, for a whole segment: in **Whole segment** choose the band (from 40 m to 10 m), press **Fill** (one channel every
    2.8 kHz) and then **Apply**.
+5. For FT2: in the **FT2** drop-down next to it choose the band and press **Add**; the frequency goes into the field with
+   the FT2 mode (e.g. «14.084 FT2»), then **Apply**. FT2 calling frequencies (dial USB, the defaults of Decodium and
+   MSHV; no IARU band plan lists them yet): 1.843 · 3.578 · 5.360 · 7.052 or 7.062 (both are in use on 40 m) · 10.144 ·
+   14.084 · 18.108 · 21.144 · 24.923 · 28.184 · 50.316 · 70.157 · 144.177 · 222.177 · 432.177 · 1296.177 MHz.
 
 All frequencies must fall inside the SDR bandwidth. Those outside are flagged by a red box with «⚠». If you type something
 in the field that is neither a frequency nor a mode, the status line says «not understood: …».

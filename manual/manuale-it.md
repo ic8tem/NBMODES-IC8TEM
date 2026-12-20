@@ -4378,6 +4378,11 @@ usa lo stesso server e lo stesso ricevitore del controllo, se il campo «File o 
 3. Premi **Applica**.
 4. Oppure, per un segmento intero: in **Segmento intero** scegli la banda (da 40 m a 10 m), premi **Riempi** (un canale
    ogni 2,8 kHz) e poi **Applica**.
+5. Per l'FT2: nella tendina **FT2** accanto scegli la banda e premi **Aggiungi**; la frequenza entra nel campo con il
+   modo FT2 (es. «14.084 FT2»), poi **Applica**. Frequenze di chiamata FT2 (dial USB, quelle di serie di Decodium e
+   MSHV; nessun band plan IARU le riporta ancora): 1,843 · 3,578 · 5,360 · 7,052 o 7,062 (sul 40 m sono in uso tutte e
+   due) · 10,144 · 14,084 · 18,108 · 21,144 · 24,923 · 28,184 · 50,316 · 70,157 · 144,177 · 222,177 · 432,177 ·
+   1296,177 MHz.
 
 Tutte le frequenze devono cadere dentro la banda dell'SDR. Quelle fuori sono segnalate da un riquadro rosso con «⚠». Se
 nel campo scrivi qualcosa che non è una frequenza né un modo, la riga di stato dice «non capito: …».
