@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <functional>
 #include <memory>
 
@@ -45,30 +46,44 @@ public:
   bool radio_ptt = false;
   bool lose_frequency = false;
   bool lose_ptt = false;
+  // IC8TEM-Claude (19/12, voce 538, DK5EW): IC-9700 su Hamlib. Dopo il PTT spento la radio legge ancora il PTT
+  // acceso per ptt_release_polls letture (~1,2 s nel registro); con frequency_ignored_in_tx il comando di frequenza
+  // mandato mentre la radio trasmette ancora non si esegue. commands_in_tx conta i comandi di frequenza a radio in TX
+  int ptt_release_polls = 0;
+  bool frequency_ignored_in_tx = false;
+  int commands_in_tx = 0;
   int commands = 0;
   Frequency commanded = 0;
   void poll () { QMetaObject::invokeMethod (this, "handle_timeout", Qt::DirectConnection); }
 
 private:
+  int releasing_ = 0;   // voce 538: letture che mancano perche' la radio lasci davvero la TX
   int do_start () override { update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback); return 0; }
   void do_stop () override {}
   void do_poll () override
   {
     update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback);
     update_PTT (radio_ptt);
+    if (releasing_ && !--releasing_) radio_ptt = false;   // voce 538
   }
   void do_frequency (Frequency value, MODE, bool) override
   {
     ++commands;
     commanded = value;
-    if (!lose_frequency) radio_frequency = value;
+    if (radio_ptt) ++commands_in_tx;
+    if (!lose_frequency && !(frequency_ignored_in_tx && radio_ptt)) radio_frequency = value;
     update_rx_frequency (value);
   }
   void do_tx_frequency (Frequency, MODE, bool) override {}
   void do_mode (MODE mode) override { update_mode (mode); }
   void do_ptt (bool value) override
   {
-    if (!lose_ptt) radio_ptt = value;
+    if (!lose_ptt)
+      {
+        // voce 538: col PTT spento la radio lascia la TX solo dopo ptt_release_polls letture
+        if (!value && radio_ptt && ptt_release_polls) { if (!releasing_) releasing_ = ptt_release_polls; }
+        else { radio_ptt = value; releasing_ = 0; }
+      }
     update_PTT (value);
   }
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override { return true; }
@@ -709,6 +724,70 @@ private:
         QCOMPARE (rig->commands, commands + 1);
         QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3573000});
       }
+  }
+
+  // IC8TEM-Claude (19/12, voce 538, DK5EW): IC-9700, Hamlib 4.7.2, «Fake It», PTT via CAT, FT8 su 144,174 MHz. Una
+  // richiesta RX nuova (stessa frequenza, nuovo id) arriva durante la TX: il Fake It la tiene (logical_rx_) e la passa
+  // al PTT spento. La radio legge ancora il PTT acceso per 3 letture e intanto non esegue la RX mandata dal set: prima
+  // alla terza lettura la RX era «non confermata dalla radio in TX: rifiutata» (radio chiusa, TX ferma con RIG failure).
+  // Ora PTT spento ripetuto e attesa, poi la RX rimandata a radio in ricezione: Established, nessun Failed, nessun
+  // comando di frequenza a una radio che legge il PTT acceso dopo quello del set. Riga «ptt subito»: la sola
+  // richiesta nuova in TX (ipotesi di partenza) non bastava a far fallire nemmeno prima
+  Q_SLOT void fakeItNewRxRequestDuringTxWithSlowPttRelease_data ()
+  {
+    QTest::addColumn<bool> ("slowPtt");
+    QTest::newRow ("ptt lento (IC-9700)") << true;
+    QTest::newRow ("ptt subito") << false;
+  }
+  Q_SLOT void fakeItNewRxRequestDuringTxWithSlowPttRelease ()
+  {
+    using namespace RigFrequency;
+    QFETCH (bool, slowPtt);
+    Transceiver::logger_type logger;
+    auto * rig = new PolledRig {&logger};
+    EmulateSplitTransceiver transceiver {&logger, std::unique_ptr<Transceiver> {rig}};
+    QVector<Result> results;
+    connect (&transceiver, &Transceiver::frequency_result, this,
+             [&] (Result const& result) { results.append (result); });
+    QSignalSpy failures {&transceiver, &Transceiver::failure};
+    auto poll = [rig] { rig->poll (); QCoreApplication::processEvents (); };
+    transceiver.start (1);
+    // ricezione: RX e TX chieste dal programma, la RX si rilegge
+    Request const rx1 {1, 10, Path::Rx, 3573000};
+    Request const tx1 {1, 11, Path::Tx, 3571500};
+    auto state = fakeItState (false);
+    state.frequency_request (rx1);
+    state.frequency_request (tx1);
+    transceiver.set (state, 2);
+    poll ();
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3573000});
+    // TX: la radio va sulla frequenza di TX
+    transceiver.set (fakeItState (true), 3);
+    QVERIFY (rig->radio_ptt);
+    for (int i = 0; i < 3; ++i) poll ();
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3571500});
+    // richiesta RX nuova durante la TX (Configuration la ripete in TX con «TxQSYAllowed»): il Fake It la rimanda
+    Request const rx2 {1, 12, Path::Rx, 3573000};
+    auto during = fakeItState (true);
+    during.frequency_request (rx2);
+    transceiver.set (during, 4);
+    QVERIFY (std::any_of (results.cbegin (), results.cend (), [&] (Result const& r) {
+          return same_operation (r.request, rx2) && r.outcome == Outcome::Deferred;
+        }));
+    poll ();
+    // fine TX: Configuration ha gia' tolto la richiesta (esito Deferred), il Fake It manda la sua
+    rig->ptt_release_polls = slowPtt ? 3 : 0;
+    rig->frequency_ignored_in_tx = slowPtt;
+    transceiver.set (fakeItState (false), 5);
+    auto const commandsInTx = rig->commands_in_tx;
+    for (int i = 0; i < 12; ++i) poll ();
+    QVERIFY (!rig->radio_ptt);
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {3573000});
+    QCOMPARE (rig->commands_in_tx, commandsInTx);   // nessun comando di frequenza a radio letta in TX
+    QVERIFY (failures.isEmpty ());
+    for (auto const& result : results) QVERIFY (result.outcome != Outcome::Failed);
+    QCOMPARE (results.last ().request.id, rx2.id);
+    QCOMPARE (results.last ().outcome, Outcome::Established);
   }
 
   Q_SLOT void fakeItWithoutDialShiftNeverRestores ()

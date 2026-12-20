@@ -164,6 +164,7 @@ void CPlotter::paintTo (QPainter& painter)
   painter.drawPixmap(0,std::max (0, m_h1-30),m_2DPixmap);
   painter.drawPixmap(0,m_h-30,m_ScalePixmap);
   int x = XfromFreq(m_rxFreq);
+  int linesAt = -1;   // voce 542: x delle linee bianche tracciate in questo disegno
   if (m_bars) {
     painter.save ();
     painter.setClipRect (0, 0, m_scale.width (), std::max (0, m_h-30));
@@ -176,9 +177,13 @@ void CPlotter::paintTo (QPainter& painter)
       painter.drawLine (m_lastMouseX, 30, m_lastMouseX, m_hoverBottomPx);
       painter.drawLine (m_lastMouseX + m_hoverWidthPx, 30, m_lastMouseX + m_hoverWidthPx, m_hoverBottomPx);
       painter.restore ();
+      linesAt = m_lastMouseX;
     }
   }
   m_lastPaintedX = m_lastMouseX;
+  m_hoverPaintedX = linesAt;   // voce 542
+  m_hoverPaintedW = m_hoverWidthPx;
+  m_hoverPaintedBottom = m_hoverBottomPx;
 }
 
 // NBMODES-IC8TEM: vista OpenGL che copre il plotter. Riceve gli stessi disegni (pixmap del
@@ -1310,7 +1315,7 @@ void CPlotter::mouseMoveEvent (QMouseEvent * event)
   if(x>m_Size.width()) x = m_Size.width();
   if(m_freq) m_pos = event->globalPos();
   m_lastMouseX = x;
-  refresh ();
+  refreshHover ();   // voce 542: prima refresh (), cioe' tutta la cascata a ogni movimento del mouse
 
   event->ignore();
   int const mk = nbmMarkAt (x, event->y ());
@@ -1587,4 +1592,42 @@ void CPlotter::setDarkStyle (bool b)     //set wide filter lines for Hound mode
 void CPlotter::refresh ()
 {
   if (m_glView) m_glView->update (); else QWidget::update ();
+}
+
+// IC8TEM-Claude (19/12, voce 542, IC8TEM: «ulteriori ottimizzazioni di cpu gpu ram»): con il mouse sulla cascata ogni
+// movimento (60-125 al secondo) ridisegnava tutta la cascata, lo spettro, la scala e lo strato dei segni (ARGB grande
+// come il widget, fuso con la trasparenza). Con la cascata sulla CPU (sempre sotto i 6 GB di RAM) il disegno si
+// limita alle strisce larghe 4 px delle linee bianche vecchie e nuove: paintTo e' lo stesso, Qt taglia tutto il
+// resto, i pixel a video sono identici. Con la GPU resta il ridisegno intero (la vista OpenGL non ha regioni).
+QRegion CPlotter::hoverDirtyRegion ()
+{
+  QRegion r;
+  auto strip = [&r] (int sx, int w, int bottom) {
+    r += QRect {sx - 1, 0, 4, std::max (bottom, 30) + 2};
+    r += QRect {sx + w - 1, 0, 4, std::max (bottom, 30) + 2};
+  };
+  if (m_hoverPaintedX >= 0) strip (m_hoverPaintedX, m_hoverPaintedW, m_hoverPaintedBottom);   // ultimo disegno
+  if (m_hoverShownX >= 0) strip (m_hoverShownX, m_hoverShownW, m_hoverShownBottom);           // ultima richiesta
+  if (m_bars && m_lastMouseX >= 0 && m_lastMouseX != XfromFreq (m_rxFreq) && m_hoverWidthPx >= 0)
+    {
+      strip (m_lastMouseX, m_hoverWidthPx, m_hoverBottomPx);
+    }
+  return r;
+}
+
+void CPlotter::refreshHover ()
+{
+  if (m_glView)
+    {
+      m_glView->update ();
+      return;
+    }
+  auto const r = hoverDirtyRegion ();
+  // dove le linee stanno adesso: la prossima volta si cancellano anche se un grab ()/render () ha rifatto paintTo
+  bool const lines = m_bars && m_lastMouseX >= 0 && m_lastMouseX != XfromFreq (m_rxFreq) && m_hoverWidthPx >= 0;
+  m_hoverShownX = lines ? m_lastMouseX : -1;
+  m_hoverShownW = m_hoverWidthPx;
+  m_hoverShownBottom = m_hoverBottomPx;
+  m_hoverLastRegion = r;
+  if (!r.isEmpty ()) QWidget::update (r);
 }

@@ -112,6 +112,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "logbook/logbook.h"
 #include "astro.h"
 #include "widgets/nbm_doppler_step.hpp"
+#include "widgets/NbmCpuLoadPage.hpp"   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): Usage della linguetta «CPU LOAD»
 #include "widgets/nbm_sdr_status.hpp"   // IC8TEM-Claude (13/12, voce 381): riga SDR del riquadro Stato
 #include "qtextbrowser.h"
 #include "widgets/QSYMessageCreator.h"
@@ -1407,6 +1408,8 @@ private:
   // IC8TEM-Claude (11/12, voce 350, IC8TEM: «un bottone per il rientro sulla frequenza di CQ»): dove si chiamava CQ
   nbm::cqret::Memo m_nbmCqMemo;
   QPointer<QToolButton> m_nbmCqReturnBtn;
+  QPointer<QComboBox> m_nbmCqDirCombo;   // voce 529: CQ selettivo (objectName nbmCqDirCombo)
+  QString m_nbmCqDirChosen;              // voce 529: il CQ messo dalla tendina (si toglie dove la tendina non c'e')
   nbm::cqret::FirstTx m_nbmCqFirstTx;   // prima TX su ogni dial: il CQ automatico dopo lo sked non conta
   QString m_nbmCqReturnKey;             // fumetto rifatto solo quando cambiano stato o memoria
   void nbmCqReturnSetup ();
@@ -1543,7 +1546,9 @@ private:
   void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
-  void nbmMaQsoLogged (QString const& call);
+  void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
+  void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic);   // voce 538: QSO chiuso in aria
+  void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
   void nbmMaTxStarted (qint64 atMs = -1);
@@ -1693,6 +1698,19 @@ private:
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
   QAction * m_nbmMaAct {nullptr};
+  // IC8TEM-Claude (19/12, voce 524, IC8TEM: «multi answer potrebbe anche non vedersi, metti tickbox e menu per farlo
+  // sparire e riapparire»): la scheda Multi Answer si nasconde (Vista › Scheda Multi Answer e la casella «Mostra» nella
+  // sua testata) senza spegnere la MA; accesa e nascosta, la pillola «MA accesa» nella barra. widgets/mainwindow_v524.cpp
+  bool m_nbmMaCardShown {true};
+  QPointer<QAction> m_nbmMaCardAct;
+  QList<QPointer<QCheckBox>> m_nbmMaCardTicks;
+  QPointer<QToolButton> m_nbmMaCardHeaderBtn;
+  QPointer<QToolButton> m_nbmMaCardBarBtn;
+  void nbmMaCardSetup ();
+  void nbmMaCardSet (bool shown, char const * from);
+  QCheckBox * nbmMaCardTick (QWidget * parent, bool lists);
+  void nbmMaCardPlaceBadges (QWidget * header, QWidget * compactBar, QWidget * compactAfter);
+  void nbmMaCardSync ();
   // IC8TEM-Claude (4/12, JTDX-2): bande programmate per FT8
   nbm::BandSchedule m_nbmBandSched;
   QAction * m_nbmBandSchedAct {nullptr};
@@ -2062,6 +2080,8 @@ private:
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
   void nbmResourcesWindow ();   // T1: Aiuto › Risorse
+  nbm::CpuLoadPage::Usage nbmCpuLoadUsage (bool restart);   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): stessa misura, per la linguetta «CPU LOAD»
+  void nbmCpuLoadSetup ();   // voce 531: aggancio delle righe di «CPU LOAD» alle azioni dei menu (widgets/mainwindow_cpuload.cpp)
   void nbmSdrDialog ();          // S1-S7: sorgente SDR
   void nbmSelectMsMode (QString const& mode);   // D5: pillole FSK441/JTMS/ISCAT/JT6M
   void nbmFsk441TrModeChanged (QString const& msMode);   // IC8TEM-Claude (10/12, voce 110): periodo T/R di FSK441
@@ -2151,6 +2171,7 @@ private:
   bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);
   void nbmApShowReleased (nbm::ApEntry const& e, QString const& mark);
   nbm::ApFilterService * m_nbmApf {nullptr};
+  bool m_nbmAllcall7Warned {false};   // voce 543: avviso ALLCALL7.TXT del decoder detto una volta sola
   // IC8TEM-Claude (8/12, voce 23): riconoscitore MS a priori (widgets/mainwindow_mspriori.cpp)
   nbm::MsVerdict nbmMsPrioriJudge (DecodedText const& dt, QString const& mode, char source);
   std::shared_ptr<nbm::MsPrioriCore> m_nbmMsPriori;
@@ -2250,6 +2271,19 @@ private:
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
+  // IC8TEM-Claude (19/12, voce 528, IC8TEM per IK5AEQ: «Variante A»): vista «1024» essenziale FT8 sopra la compatta
+  // (widgets/mainwindow_v528.cpp, conti in NbmView1024.hpp); da nbmlayout solo gli agganci
+  struct Nbm1024;
+  Nbm1024 * m_nbm1024 {nullptr};          // nasce alla prima scelta della vista, figlio della finestra
+  bool nbm1024On () const;
+  void nbm1024Setup ();                   // voce Vista › Disposizione finestra › Vista 1024
+  void nbm1024SyncAction ();              // fine di nbmSyncViewActions
+  void nbm1024AfterCompact ();            // fine di nbmApplyCompact (true)
+  void nbm1024BeforeCompactOff (bool forget);   // inizio di nbmApplyCompact (false) / nbmApplyCompactSide (false)
+  void nbm1024Enter ();
+  void nbm1024Arrange (bool force);       // Tx1-Tx6 in colonna o in griglia secondo l'altezza
+  void nbm1024Enforce ();                 // fine di nbmRefreshCompactMa / nbmRefreshCompactBar
+  void nbm1024Release ();
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter
@@ -2544,6 +2578,11 @@ private:
   int m_nbmTciAgcIhsym {0};
   bool nbmIsMsMode () const;
   void nbmCqTxSyncEnabled ();   // voce 405: «Tx CQ» in grigio nei modi MS di MSHV
+  // IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo (CQ DX, CQ NA...) in FT8/FT4 fuori dal Fox, tutte le viste
+  QComboBox * nbmCqDirCreate (QWidget * parent);   // la tendina, accanto a «Macro» (mainwindow_v529.cpp)
+  void nbmCqDirRefresh ();      // visibile solo in FT8/FT4 senza Fox, gare, Hound
+  void nbmCqDirSync ();         // la tendina mostra il CQ del Tx6 (m_CQtype)
+  void nbmCqDirChosen ();       // scelta dell'operatore: m_CQtype e Tx6
   void nbmSetFt8Activity (bool on, bool ask);   // opzione FT8 Activity del mercoledi'
   QString nbmVerifyCall3 () const;
   QAction * m_nbmFt8Activity {nullptr};        // voce 112: l'unico comando FT8 Activity (guida anche il tabellone)

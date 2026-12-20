@@ -21,6 +21,7 @@
 #include "NbmHousekeeping.hpp"   // IC8TEM-Claude (18/12, voce 494 punto 3): disco quasi pieno, WAV vecchi
 #include <QFutureWatcher>
 #include <QStorageInfo>
+#include <QHash>   // IC8TEM-Claude (19/12, voce 530): fogli di stile compatti gia' calcolati
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmGpu.hpp"
@@ -124,6 +125,7 @@
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "widgets/NbmAutoSeqRepeat.hpp"   // IC8TEM-Claude (10/12, voce 101): ripetizioni senza risposta
 #include "widgets/NbmWaitPounce.hpp"      // voce 101: nbm::wp::selfShown per la tendina «CQ:»
+#include "widgets/NbmCqDirected.hpp"      // IC8TEM-Claude (19/12, voce 529): CQ selettivo, blocco SuperFox solo nel Fox
 #include "widgets/NbmRotator.hpp"
 #include "widgets/NbmWideWatch.hpp"        // IC8TEM-Claude (16/12, voce 62 / T3): Segnalazioni DX dopo il QSO
 #include "widgets/NbmLogUpload.hpp"
@@ -252,6 +254,11 @@ bool nbmIsSelectedPill (QWidget const * w) {return w && w->styleSheet () == g_nb
 // di WSJT-X sui temi chiari e su WSJT-X classico, colori del tema sui temi scuri (vedi applyApplicationStyle)
 static QString g_nbmDxCallIdle {"background-color: #e1e1e1; color: #000000; border-color: #adadad;"};
 static bool g_nbmDarkTheme {false};   // IC8TEM-Claude (5/12, tema scuro): tema NBMODES scuro attivo
+// IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni ... in tutte le gui»): con un tema NBMODES
+// attivo (foglio di stile con il minimo di 16 px per i pulsanti, NbmTheme.cpp) gli stili per widget di WSJT-X (Abilita TX,
+// Monitor, Nominativo DX, Hound, bande evidenziate...) passano da 3 px di margine sopra e sotto a 1 px: erano 24-25 px
+// accanto ai pulsanti del tema da 20-21. Con «WSJT-X classico» (senza minimo) restano come in WSJT-X.
+static bool g_nbmThemeButtons {false};
 
 extern "C" {
   void sfox_pack_(char* line, char* ckey, bool* more_cqs, bool* send_msg,
@@ -277,6 +284,20 @@ namespace {
 
   void set_style_sheet_if_changed(QWidget * widget, QString const& style_sheet)
   {
+    if (g_nbmThemeButtons && style_sheet.contains (QLatin1String {"padding: 3px;"}))   // voce 530: vedi g_nbmThemeButtons
+      {
+        // pochi fogli diversi, chiamata molte volte al secondo: la versione compatta si fa una volta sola (PC vecchi)
+        static QHash<QString, QString> compactSheets;
+        auto it = compactSheets.constFind (style_sheet);
+        if (it == compactSheets.constEnd ())
+          {
+            QString compact {style_sheet};
+            compact.replace (QLatin1String {"padding: 3px;"}, QLatin1String {"padding: 1px 3px;"});
+            it = compactSheets.insert (style_sheet, compact);
+          }
+        if (widget->styleSheet() != *it) widget->setStyleSheet(*it);
+        return;
+      }
     if (widget->styleSheet() != style_sheet) widget->setStyleSheet(style_sheet);
   }
 
@@ -1020,6 +1041,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // hook up the detector signals, slots and disposal
   connect (this, &MainWindow::FFTSize, m_detector, &Detector::setBlockSize);
   auto const live_data_sink = [this] (ReceiveAudio audio) {
+    // IC8TEM-Claude (19/12, voce 525, IC8TEM: «deve transitare sia audio sia comandi cat»): l'audio ricevuto (scheda
+    // audio o TCI della radio, 12000 Hz) va anche ai programmi collegati al server TCI che hanno chiesto audio_start
+    if (audio && m_nbmTciServer && m_nbmTciServer->running ())
+      m_nbmTciServer->feedRxBlock (audio->epoch, audio->start, audio->samples.data (), int (audio->samples.size ()));
     m_receiveQueue.enqueue (std::move (audio));
     // decode() may dispatch GUI events. Queue nested deliveries until the
     // current DSP invocation has finished using its consumer-owned samples.
@@ -1246,7 +1271,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
     });
   connect (m_messageClient, &MessageClient::reply, this, &MainWindow::replyToCQ);
-  connect (m_messageClient, &MessageClient::close, this, [this] { m_nbmExitConfirmed = true; close (); }); // chiusura via UDP: nessun popup
+  // chiusura via UDP: nessun popup. IC8TEM-Claude (20/12, voce 543, IK0LYL su macOS «si chiude ripetutamente» con RUMlog
+  // aperto): prima non restava nessuna traccia; ora una riga nel registro dice che la chiusura e' venuta da fuori
+  connect (m_messageClient, &MessageClient::close, this, [this] {
+      LOG_WARN ("UDP: chiusura chiesta da fuori (messaggio Close di un programma collegato, es. un logger, oppure server UDP "
+                "senza indirizzo nelle Impostazioni): NBMODES si chiude");
+      m_nbmExitConfirmed = true;
+      close ();
+    });
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
   connect (m_messageClient, &MessageClient::location, this, &MainWindow::locationChange);
   connect (m_messageClient, &MessageClient::halt_tx, [this] (bool auto_only) {
@@ -2924,6 +2956,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
   }
   nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
+  nbmCpuLoadSetup ();   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD», dopo che tutte le voci dei menu esistono
 
 // this must be the last statement of constructor
   runtime_initialize.finish ();
@@ -3423,15 +3456,17 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     auto const c = [&nbmTheme] (char const * v) {return nbm::themeColor (nbmTheme, v);};
     if (!nbm::themeStyleSheet (nbmTheme).isEmpty ())
       {
-        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none;}"}
+        // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere i bottoni in tutte le gui»): pillole delle bande come quelle
+        // dei modi nel tema (NbmTheme.cpp): alte quanto il testo piu' 2 px (erano 3+3 px su un minimo di 18 px)
+        g_nbmIdle = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %3; border-radius: 10px; padding: 1px 8px; min-height: 16px; outline: none;}"}
           .arg (c ("pill"), c ("pillfore"), c ("pillborder"));
         g_nbmIdleDark = g_nbmIdle;
-        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 3px 11px; min-height: 18px; outline: none; font-weight: 600;}"}
+        g_nbmSel = QString {"QPushButton {background-color: %1; color: %2; border: 1px solid %1; border-radius: 10px; padding: 1px 8px; min-height: 16px; outline: none; font-weight: 600;}"}
           .arg (c ("accent"), c ("accentfore"));
         // IC8TEM-Claude (5/12, schermi piccoli): pulsanti delle bande sottili come le pillole dei modi
         if (nbm::isSmallScreen ())
           for (auto * s : {&g_nbmIdle, &g_nbmSel})
-            s->replace (QStringLiteral ("padding: 3px 11px; min-height: 18px;"), QStringLiteral ("padding: 0px 7px; min-height: 0px; max-height: 16px; font-size: 8pt;"));
+            s->replace (QStringLiteral ("padding: 1px 8px; min-height: 16px;"), QStringLiteral ("padding: 0px 7px; min-height: 0px; max-height: 16px; font-size: 8pt;"));
       }
     else
       {
@@ -3442,6 +3477,7 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
     // IC8TEM-Claude (5/12, tema scuro): Nominativo DX a riposo nei colori del tema scuro (era un riquadro
     // grigio chiaro); acceso (Wait & Call, rosso) e avviso (giallo) restano come in WSJT-X
     g_nbmDarkTheme = nbm::isDarkTheme (nbmTheme);
+    g_nbmThemeButtons = !nbm::themeStyleSheet (nbmTheme).isEmpty ();   // voce 530
     g_nbmDxCallIdle = g_nbmDarkTheme
       ? QString {"background-color: %1; color: %2; border-color: %3;"}.arg (c ("pill"), c ("fore2"), c ("pillborder"))
       : QStringLiteral ("background-color: #e1e1e1; color: #000000; border-color: #adadad;");
@@ -3554,7 +3590,8 @@ void MainWindow::updateMainWindowControlSizes()
       button->ensurePolished ();
       auto text = button->text ();
       text.remove (QLatin1Char ('&'));
-      auto const horizontalRoom = 4 * button->fontMetrics ().horizontalAdvance (QStringLiteral ("M"));
+      // voce 530 (IT9SVJ): con un tema NBMODES margini laterali piccoli come gli altri pulsanti (2 «M» invece di 4)
+      auto const horizontalRoom = (g_nbmThemeButtons ? 2 : 4) * button->fontMetrics ().horizontalAdvance (QStringLiteral ("M"));
       button->setMinimumWidth (qMax (button->minimumSizeHint ().width (),
                                     button->fontMetrics ().horizontalAdvance (text) + horizontalRoom));
     }
@@ -3567,6 +3604,15 @@ void MainWindow::updateMainWindowControlSizes()
       button->setMinimumHeight (0);
       button->setMaximumHeight (QWIDGETSIZE_MAX);
       button->ensurePolished ();
+      // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni»): con un tema NBMODES l'altezza la da'
+      // il foglio di stile (testo piu' poco, mai sotto 20 px); il minimo di WSJT-X (1,5-1,75 volte il carattere) rendeva
+      // Abilita TX e Monitor 28 px e Ferma TX 24 nella stessa riga di pulsanti da 20. Si rilegge il minimo del foglio.
+      if (g_nbmThemeButtons)
+        {
+          button->style ()->unpolish (button);
+          button->style ()->polish (button);
+          return;
+        }
       button->setMinimumHeight (preferredHeight);
     };
   for (auto * button : {ui->logQSOButton, ui->stopButton, ui->EraseButton,
@@ -6046,6 +6092,7 @@ void MainWindow::statusChanged()
   if (m_specOp==SpecOp::FOX) {
     if (m_config.superFox()) ui->comboBoxCQ->setCurrentIndex(0);    // No directional calls supported yet for SuperFox mode
   }
+  nbmCqDirRefresh ();   // IC8TEM-Claude (19/12, voce 529): Fox, gare, Hound nascondono il CQ selettivo
   if (nbmJt65Vhf () && (m_mode=="JT4" or m_mode=="Q65" or m_mode=="JT65")) {   // voce 148
     ui->actionInclude_averaging->setVisible(true);
     ui->actionAuto_Clear_Avg->setVisible(true);
@@ -8502,13 +8549,25 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       }
       return;
     case Kind::StopFailed:
+      LOG_ERROR ("DECODER: il decoder non si e' fermato per il riavvio: chiusura del programma");
       MessageBox::critical_message (this, tr ("Decoder Error"),
                                     tr ("The decoder subprocess could not be stopped."));
       m_valid = false;
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::StateUnavailable:
-      m_valid = false;
+      // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS: «il programma è terminato all'improvviso»): qui la finestra si
+      // chiudeva senza una parola e senza una riga nel registro. Ora la riga c'e' e, a programma aperto, anche il perche'
+      LOG_ERROR ("DECODER: lo stato condiviso del decoder non si puo' preparare per il riavvio: chiusura del programma");
+      {
+        // m_valid spento prima della finestra modale (revisione): il suo ciclo di eventi non deve rientrare qui
+        bool const tell = !m_closing && m_valid && isVisible ();
+        m_valid = false;
+        if (tell)
+          MessageBox::critical_message (this, tr ("Decoder Error"),
+                                      tr ("The decoder could not be restarted (its shared memory could not be prepared). "
+                                          "NBMODES will close: start it again and use Report a problem."));
+      }
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::Unresponsive:
@@ -9649,6 +9708,21 @@ void MainWindow::readFromStdout()                             //readFromStdout
     ignored = false;
     m_muted = false;
     auto const raw_line = output.text;
+    // IC8TEM-Claude (19/12, voce 543, IK0LYL su macOS): l'avviso del decoder FT8 multithread sull'elenco dei nominativi
+    // (lib/ft8var/cwfilter.f90) non e' una decodifica: niente Attivita' di banda, una riga nel registro con il percorso
+    // cercato e una volta sola nella barra di stato. Il decoder funziona lo stesso, senza il filtro dei nominativi.
+    if (raw_line.startsWith ("ALLCALL7.TXT is too short or broken?"))
+      {
+        if (!m_nbmAllcall7Warned)
+          {
+            m_nbmAllcall7Warned = true;
+            auto const path = QDir::toNativeSeparators (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"));
+            LOG_WARN ("ALLCALL7.TXT mancante o rovinato, filtro dei nominativi FT8 spento: " << path.toStdString ()
+                      << (QFileInfo::exists (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT")) ? " (c'e')" : " (non c'e')"));
+            showStatusMessage (tr ("ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES."));
+          }
+        return;
+      }
     // D9: ogni riga del decoder (anche quelle che i filtri poi nascondono) vale come "gia' vista" per la fase
     // tardiva, che altrimenti la ripresenterebbe come nuova (registro del 1/12 sera: 657 "nuove" in 72 periodi)
     // IC8TEM-Claude (5/12, filtro a priori, revisione): una riga a priori si segna solo se non viene trattenuta
@@ -10219,7 +10293,12 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
   // NBMODES-IC8TEM (30/11): ogni messaggio indirizzato a me finisce nel registro con l'esito
   // dell'auto-sequenza, cosi' una risposta non seguita si vede nel verbose
   auto const words = message.messageWords ();
-  bool const forMe = words.size () > 1 && Radio::base_callsign (words.value (1)) == Radio::base_callsign (m_config.my_callsign ());
+  // IC8TEM-Claude (19/12, voce 513): messageWords () e' [0] riga, [1] gruppo «dual», [2] destinatario, [3] mittente;
+  // con value (1) la riga «PER ME» non usciva quasi mai (0 righe nel registro di IW2DNI del 19/12): solo col messaggio
+  // doppio «MIOCALL RR73; ALTRO <FOX> -10» della fase tardiva, dove [1] sono io (si tiene anche quel caso)
+  QString const myBase = Radio::base_callsign (m_config.my_callsign ());
+  bool const forMe = words.size () > 2 && (Radio::base_callsign (words.value (2)) == myBase
+                                           || (!words.value (1).isEmpty () && Radio::base_callsign (words.value (1)) == myBase));
   QString const hisBefore = m_hisCall;
   int const ntxBefore = m_ntx;
   auto const plan = DecodedMessageReaction::planAutoSequence(
@@ -10238,14 +10317,18 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
     {
       QString deCall, deGrid;
       message.deCallAndGrid (deCall, deGrid);
-      bool const followed = m_ntx != ntxBefore || m_hisCall != hisBefore;
+      // IC8TEM-Claude (19/12, voce 513, revisione): anche un piano che rimette lo stesso Tx (il DX ripete il rapporto)
+      // e' seguito; prima contava solo il cambio di Tx o di DX e scriveva «NON SEGUITA» a torto
+      bool const followed = m_ntx != ntxBefore || m_hisCall != hisBefore
+        || plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted;
       LOG_INFO ("PER ME: \"" << message.string ().left (message.string ().indexOf (QChar::Nbsp) < 0 ? message.string ().size () : message.string ().indexOf (QChar::Nbsp)).trimmed ().toStdString ()
                 << "\" da " << deCall.toStdString () << " · DX attuale " << hisBefore.toStdString ()
                 << " · Tx" << ntxBefore << " -> Tx" << m_ntx << " · auto-seq " << (ui->cbAutoSeq->isChecked () ? "si" : "no")
                 << " · Tx abilitata " << (m_auto ? "si" : "no") << " · freq " << message.frequencyOffset ()
                 << " (Rx " << ui->RxFreqSpinBox->value () << ", Tx " << ui->TxFreqSpinBox->value () << ", toll. " << start_tolerance << ")"
                 << (followed ? " · SEGUITA" : " · NON SEGUITA"));
-      if (!followed && Radio::base_callsign (deCall) != Radio::base_callsign (hisBefore))
+      // con Multi Answer o Caccia i chiamanti li mette in coda il programma: il doppio clic non serve
+      if (!followed && !m_nbmMaOn && !m_nbmHuntOn && Radio::base_callsign (deCall) != Radio::base_callsign (hisBefore))
         LOG_INFO ("PER ME NON SEGUITA: " << deCall.toStdString () << " risponde mentre il DX e' " << hisBefore.toStdString ()
                   << " (serve il doppio clic sulla riga)");
     }
@@ -10974,6 +11057,10 @@ void MainWindow::guiUpdate()
       else
         {
           if (!repeatRr73) cease_auto_Tx_after_QSO ();
+          // IC8TEM-Claude (19/12, voce 538): 73/RR73 in aria con «Chiedi di registrare» e «Registra in automatico» spenti:
+          // nessuna richiesta di log, ma per la MA a uno slot il QSO e' finito lo stesso (prima restava ferma sul bersaglio)
+          if (!endState.calling && !endState.tune && endState.hasDxCall)
+            nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
         }
     }
 
@@ -11495,16 +11582,21 @@ void MainWindow::guiUpdate()
           nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #ffffff; text-align: center;} QProgressBar::chunk {background-color: #ff0000;}"));
           progressBar.setFormat ("%v/%m");
           } else {
+            // IC8TEM-Claude (19/12, voce 534, revisione): coi temi di NBMODES la barra sta su fondo scuro (NbmTheme, QStatusBar
+            // QProgressBar): scritta bianca; nera solo col tema nativo «WSJT-X classico» (nel foglio di stile dell'applicazione
+            // manca il blocco del tema, marcato da nbm::applyThemeTo con «/*NBM-THEME-BEGIN*/»)
+            QString const nbmTxText = qApp->styleSheet ().contains (QLatin1String ("/*NBM-THEME-BEGIN*/"))
+                ? QStringLiteral ("#ffffff") : QStringLiteral ("#000000");
 #ifdef WIN32
             if(m_TRperiod > 99) {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 4em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m ");
             } else {
-              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}"));
+              nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: right; margin-right: 3em;} QProgressBar::chunk {background-color: #ff0000;}").arg (nbmTxText));
               progressBar.setFormat ("%v/%m  ");
             }
 #else
-            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: #000000; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}"));
+            nbmSetStyleSheet (progressBar, QString("QProgressBar {color: %1; text-align: center;} QProgressBar::chunk {background-color: #ff4141;}").arg (nbmTxText));
             progressBar.setFormat ("%v/%m");
 #endif
           }
@@ -12993,6 +13085,9 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     break;
   case Effect::Kind::CeaseAutoTx:
     cease_auto_Tx_after_QSO();
+    // IC8TEM-Claude (19/12, voce 538, revisione avversaria): questo effetto e' la fine del QSO con la registrazione spenta
+    // (73 ricevuto dopo il mio RRR, DecodedMessageReaction): niente richiesta di log, ma per la MA il QSO e' finito
+    nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
     break;
   case Effect::Kind::StopTx:
     on_stopTxButton_clicked();
@@ -13214,10 +13309,10 @@ void MainWindow::genCQMsg ()
     } else {
       if (stdCall (my_callsign)
           || is_type_two) {
-        msgtype (QString {"%1 %2 %3"}.arg(m_CQtype).arg(my_callsign)
-                 .arg(grid.left(4)),ui->tx6);
+        // IC8TEM-Claude (19/12, voce 529): stesso testo di prima, da nbm::cqdir::message (provata in test_nbm_cq_directed)
+        msgtype (nbm::cqdir::message (m_CQtype, my_callsign, grid, true), ui->tx6);
       } else {
-        msgtype (QString {"%1 %2"}.arg(m_CQtype).arg(my_callsign),ui->tx6);
+        msgtype (nbm::cqdir::message (m_CQtype, my_callsign, grid, false), ui->tx6);
       }
     }
     if ((m_mode=="JT4" or m_mode=="Q65") and  ui->cbShMsgs->isChecked()) {
@@ -13753,13 +13848,16 @@ void MainWindow::on_tx5_currentTextChanged (QString const& text) //tx5 edited
 void MainWindow::on_tx6_editingFinished()                       //tx6 edited
 {
   QString t=ui->tx6->text().toUpper();
-  if(t.indexOf(" ")>0) {
+  // IC8TEM-Claude (19/12, voce 529, revisione): solo un Tx6 che comincia con «CQ » cambia il tipo di CQ; prima un testo
+  // libero come «TNX 73 GL» dava «CQ 73», ora visibile nella tendina del CQ selettivo
+  if(t.startsWith("CQ ") && t.indexOf(" ")>0) {
     QString t1=t.split(" ").at(1);
     QRegExp AZ4("^[A-Z]{1,4}$");
     QRegExp NN3("^[0-9]{1,3}$");
     m_CQtype="CQ";
     if(t1.size()<=4 and t1.contains(AZ4)) m_CQtype="CQ " + t1;
     if(t1.size()<=3 and t1.contains(NN3)) m_CQtype="CQ " + t1;
+    nbmCqDirSync ();   // IC8TEM-Claude (19/12, voce 529): la tendina del CQ selettivo mostra il CQ scritto a mano
   }
   msgtype(t, ui->tx6);
   if (m_ntx==6) clear_generated_message_error ();
@@ -14196,7 +14294,8 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
         }
     }
   nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
-  nbmMaQsoLogged (call); // Multi Answer: il prossimo della coda dopo l'RR73
+  // voce 538: col segno del QSO (chiuso in aria dalla MA) dalla richiesta di log aperta, non dal nominativo
+  nbmMaQsoLogged (call, m_openLogQso && m_openLogQso->context && m_openLogQso->context->nbmMaClosed); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
   nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;
@@ -14434,6 +14533,7 @@ void MainWindow::applyModeUiState(ModeUiState state)
   if (visible(ModeUiControl::FoxQueueTab)) ui->tabWidget->setCurrentIndex(fox_queue_tab_index);
 
   ui->pbBestSP->setVisible(m_mode=="FT4");
+  nbmCqDirRefresh ();   // IC8TEM-Claude (19/12, voce 529): CQ selettivo solo in FT8/FT4
   bool b=false;
   if(m_mode=="FT4" or m_mode=="FT8" || "Q65" == m_mode) {
   b=SpecOp::EU_VHF==m_specOp or
@@ -18504,7 +18604,11 @@ void MainWindow::on_comboBoxHoundSort_activated(int index)
 
 void MainWindow::on_comboBoxCQ_activated()
 {
-  if(m_config.superFox()) {
+  // IC8TEM-Claude (19/12, voce 529, IZ8EDJ: «nella GUI JTDX le chiamate selettive CQ NA (esempio) in ft8 non si
+  // abilitano ed esce popup afferente ad errore per uso del superfox. l'utente segnala che non è in modalità superfox»):
+  // guardava solo la casella SuperFox delle Impostazioni, accesa di serie (Configuration.cpp, «SuperFox», true), anche
+  // fuori dal Fox, e la vista JTDX prestava questa tendina anche fuori dal Fox. Ora il blocco vale solo nel Fox
+  if (nbm::cqdir::superFoxBlocks (m_specOp == SpecOp::FOX, m_config.superFox ())) {
     ui->comboBoxCQ->setCurrentIndex(0);    // No directional calls supported yet for SuperFox mode
     QTimer::singleShot (0, this, [=] {           // don't block guiUpdate
       MessageBox::information_message(this, tr ("Directional calls not yet supported in SuperFox mode"));

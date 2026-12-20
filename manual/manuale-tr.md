@@ -257,7 +257,7 @@ Birden fazla telsiz veya istasyon kullanıyorsanız her WSJT-X yapılandırması
 
 Aynı menünün «Görünüm» bölümünde görünümü seçersiniz: **Normal görünüm**, **Kompakt görünüm**, **MSHV görünümü** veya **JTDX görünümü**. 1.11.0'dan itibaren komutlar her görünümde aynıdır; açık olup görünümde gösterilmeyen bir komut «⚠ Active, not shown here: …» («açık, burada gösterilmiyor») olarak listelenir.
 
-**JTDX görünümü**, pencere izin verdiğinde **üç sütun** kullanır (Bant Aktivitesi, RX Frekansı ve komutlar yan yana), örneğin 1366×768 veya 1280×720 çözünürlüklü 15" ekranlarda. **JTDX view, two columns** (JTDX görünümü, iki sütun) çözümleri tam genişlikte yan yana, komutları ise altta bir şeride koyar.
+**JTDX görünümü** JTDX'teki gibidir: Bant Aktivitesi solda tam yükseklikte, komutlar RX Frekansı'nın üstünde ve altında, dar düğmelerle. 1.12.0'dan beri üç ve iki sütunlu biçimler yoktur.
 
 Seçilen düzen pencereye sığmazsa NBMODES sığan en yakın düzeni kullanır ve bunu loga yazar («Disposizione finestra» satırı).
 
@@ -372,6 +372,45 @@ A priori çözümler (a1…a9, q1…q3 ile işaretli) en zayıf olanlardır ama 
 - QSO yaptığınız istasyondan size gelen mesajları **her zaman hemen gösterir**.
 
 50 MHz ve üstünde filtre varsayılan olarak kapalıdır («50 MHz ve üstünde de» kutusu). Karşılaştırma penceresi istatistikleri gösterir ve bekletilen satırları elle göstermenize (**[MAN]** işareti, asla oto sıraya geçmez) veya oturum boyunca bir göndericiye güvenmenize izin verir.
+
+### Her etiket ne anlama gelir
+
+Etiket, **kod çözücünün neyi bilinen kabul ettiğini** söyler: mesajın o kısmını sinyalden okumamış, varsaymıştır. Geri kalanını («???») gerçekten okumuştur. Ne kadar çok kısım bilinen kabul edilirse o kadar çok zayıf sinyal çıkar, ama satırın yanlış olması da o kadar kolaylaşır.
+
+FT8'de iki kod çözücü çalışır: **çok iş parçacıklı** olan (varsayılan, JTDX'ten gelir) ve **WSJT-X** kod çözücüsü (çok iş parçacıklı kapalıyken). Aynı şeyleri ararlar; birkaç fark tabloda yazılıdır. Örneklerde siz IC8TEM'siniz ve DX çağrısı kutusunda K1ABC var (lokatör FN42).
+
+| Etiket | Neyi bilinen kabul eder | Ne zaman görünür | Ne kadar güvenilir, örnek |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: yalnızca bunun bir CQ olduğunu (yarışmalarda «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | CQ çağırırken veya QSO'da değilken, ve 73'ünüzden sonra; çok iş parçacıklıyla bir DX'i çağırırken veya DX'e rapor gönderirken de | oldukça: çağrı işareti ve lokatör sinyalden okunur; hiç duymadığınız bir çağrı işaretini kontrol edin. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: başta sizin çağrı işaretiniz | çok iş parçacıklıyla yalnızca bir yayınınızdan sonraki 2 dakika içinde; WSJT-X ile CQ çağırırken, bir DX'i çağırırken, rapor veya 73 gönderirken | oldukça: biri sizi çağırıyor, ama o istasyonun çağrı işareti zayıf bir sinyalden okundu: kontrol edin. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: sizin ve DX'in çağrı işareti | QSO sırasında, DX çağrısı kutusunda normal bir çağrı işareti (garip `/` olmadan) varken, yalnızca RX veya TX frekansınıza yakın: HF'de 5 Hz, 6 ve 4 m'de 15 Hz, 144 MHz ve üstünde 50 Hz içinde (WSJT-X ile her zaman 50 Hz) | iyi: okunacak yalnızca rapor, R veya lokatör kalır. `IC8TEM K1ABC R-15 a3` |
+| **a4** | tüm mesaj «IC8TEM K1ABC RRR» | R ve raporu (Tx3) veya RRR/RR73'ü (Tx4) gönderdikten sonra, RX veya TX'e a3 ile aynı uzaklıkta | kod çözücü yalnızca bu mesajın orada olup olmadığına bakar: genellikle doğrudur, ama çok zayıf bir sinyalde sahte olabilir. `IC8TEM K1ABC RRR a4` |
+| **a5** | tüm mesaj «IC8TEM K1ABC 73» | a4 gibi | a4 gibi. `IC8TEM K1ABC 73 a5` |
+| **a6** | tüm mesaj «IC8TEM K1ABC RR73» | a4 gibi | a4 gibi. `IC8TEM K1ABC RR73 a6` |
+| **a7** | 30 s önce çözülmüş bir satırın iki çağrı işareti (aynı periyot, tek veya çift), aynı frekansta ve aynı DT'de. Kod çözücü olası tüm devamları dener (rapor, R ve rapor, RRR, RR73, 73, lokatör) ve en netini tutar; önceki satır bir CQ idiyse yalnızca aynı CQ'yu dener. Yalnızca sizin QSO'nuz için değil, tüm istasyonlar için geçerlidir | yalnızca FT8. Genellikle geç aşamadan (MSHV kod çözücüsü), «a7 (L)» olarak, AP kapalıyken bile; ana kod çözücüde yalnızca çok iş parçacıklı kapalıyken, AP açıkken ve Fox/Hound dışında | orta: istasyon durduysa veya frekans değiştirdiyse önceki satırın bir «hayaleti» olabilir. A priori filtresi için bir a7 başka bir a7'yi doğrulamaz. `IK0NHT K1ABC RR73 a7` |
+| **a8** | siz ve DX arasındaki tam mesajların bir listesi: tek başına veya raporla (−30 ile +30 arası) «IC8TEM K1ABC», R ve rapor, RRR, RR73, 73 veya lokatör, ve «CQ K1ABC FN42» | yalnızca FT8, yalnızca RX frekansınızda (±5 Hz), kutularda DX'in çağrı işareti **ve** lokatörü varken, AP açıkken, Fox/Hound dışında ve yalnızca o periyotta RX frekansınızın 3 Hz yakınında hiç satır çıkmadıysa | kod çözücü listeden sinyale en çok benzeyen mesajı seçer. Zor bir QSO'yu bitirmeye yarar; «?» ile pek güvenli değildir. `IC8TEM K1ABC R-18 a8` |
+| **a9** | çok iş parçacıklı kod çözücünün diğer yardımları: izlediğiniz DX'in lokatörüyle CQ'su («CQ K1ABC FN42»), herhangi birine RR73 ve 73'leri («??? K1ABC RR73»), birleşik çağrı işaretiyle de; QSO'nuzun RX frekansınıza yakın beklenen mesajları; Hound yardımları. Ayrıca AP türü 9 veya üstü olan geniş bant (MSHV) satırları | FT8, çok iş parçacıklı kod çözücü | en az güvenilir: yanıt vermeden önce her zaman kontrol edin. `W1XYZ K1ABC RR73 a9` |
+
+Q65'te etiket **q** ile başlar:
+
+| Etiket | Neyi bilinen kabul eder | Ne kadar güvenilir, örnek |
+|---|---|---|
+| **q0** | hiçbir şeyi: normal çözüm, a priori değil | etiketsiz bir satır gibi. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | a1 gibi. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | a2 gibi. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???» veya siz ve DX arasındaki tam mesajların listesi, a8 gibi | a3 veya a8 gibi. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», R ve raporu gönderdikten sonra | a4 gibi (seyrek) |
+| **q5** | q3 listesi, sinyalin kaymasını da arayarak | a8 gibi (seyrek) |
+
+Q65 etiketinden sonraki rakam, ortalamayla toplanan periyotları sayar («q32» = 2 periyot üzerinden q3). Sondaki «#», istasyonun (Q65 pile-up modunda) karşı tarafının son yayınını aldığını bildirdiği anlamına gelir. A priori filtresi q1…q5'i a1…a9 gibi ele alır; q0'ı değil.
+
+Aynı sütundaki diğer işaretler:
+
+- **?** mesajdan sonra, gri metin: düşük kaliteli AP çözümü (veya hassas motorun bulduğu). Seçilen mesajla benzerlik zayıf olduğunda bir a8 bunu alır. Bir a7'de asla olmaz.
+- **(L)**: satır geç aşamadan gelir; bir etiketin ardından gelebilir («a7 (L)»). Tek başına bir a priori yardımı değildir.
+- **d**: kayma düzeltmesiyle kurtarılan satır (bkz. «Kayma (144 MHz'den itibaren)»). Bir a priori yardımıyla da bulunmuş olabilir, ama «d» bunu söylemez ve a priori filtresi onu bekletmez.
+
+Diğer modlarda: **FT4**'te yalnızca a1, a2, a3 ve a6 vardır (a3 ve a6 yalnızca RX frekansınızın 50 Hz yakınında, Fox/Hound'da AP yok); **FST4**'te a1, a2, a3 ve a6 vardır; **JT65**'te AP ile «aN» vardır, ortalama kullandığında bir rakam fazlasıyla. Hound'da ve yarışmalarda a1…a6'nın içeriği biraz değişir (örneğin a1 = «CQ TEST ???») ve çok iş parçacıklı kod çözücü Hound'da AP çözümlerinin çoğunu a9 olarak işaretler.
 
 ## Gürültü ve parazit
 
@@ -724,6 +763,6 @@ NBMODES-IC8TEM, **IC8TEM** tarafından yazılmış özgür bir yazılımdır (GP
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ
 
 ve test sürümlerini deneyen ve loglarını gönderen tüm radyo amatörlerine.

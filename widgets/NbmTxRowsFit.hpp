@@ -53,10 +53,12 @@ namespace nbm
       return h;
     }
 
-    // riga «stretta» della vista JTDX: alta quanto il campo di testo Tx (mai meno del carattere piu' 8 px)
+    // riga «stretta» della vista JTDX: alta quanto il campo di testo Tx (mai meno del carattere piu' 6 px)
+    // IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni»): erano 8 px; con i campi e i pulsanti
+    // del tema ora alti quanto il testo piu' 6-7 px (NbmTheme.cpp), 8 px rendevano ogni riga 2 px piu' alta del suo campo
     inline int compactRowHeight (QWidget const * tx1)
     {
-      return std::max (tx1->sizeHint ().height (), tx1->fontMetrics ().height () + 8);
+      return std::max (tx1->sizeHint ().height (), tx1->fontMetrics ().height () + 6);
     }
 
     // uscendo dalla vista JTDX: niente minimi delle righe; il minimo della scheda torna quello di prima

@@ -257,7 +257,7 @@ Ja izmanto vairākas iekārtas vai stacijas, katra WSJT-X konfigurācija ir **pr
 
 Tajā pašā izvēlnē, sadaļā «Skats», izvēlies skatu: **Parastais skats**, **Kompaktais skats**, **MSHV skats** vai **JTDX skats**. Kopš versijas 1.11.0 komandas ir vienādas katrā skatā; ieslēgta komanda, ko skats nerāda, ir uzskaitīta kā «**⚠ Active, not shown here: …**» (aktīvs, šeit netiek rādīts).
 
-**JTDX skats** izmanto **trīs kolonnas** (Joslas aktivitāte, Rx frekvence un komandas blakus), ja logs to atļauj, piemēram, 15 collu ekrānos ar 1366×768 vai 1280×720. **JTDX view, two columns** (JTDX skats, divas kolonnas) novieto dekodēšanas blakus pilnā platumā un komandas joslā zem tām.
+**JTDX skats** ir kā JTDX: Joslas aktivitāte kreisajā pusē visā augstumā, komandas virs un zem Rx frekvences, ar šaurām pogām. Kopš 1.12.0 trīs un divu kolonnu formu vairs nav.
 
 Ja izvēlētais izkārtojums logā neietilpst, NBMODES izmanto tuvāko, kas ietilpst, un ieraksta to žurnālā (rinda «Disposizione finestra»).
 
@@ -372,6 +372,45 @@ A priori dekodēšanas (atzīmētas a1…a9, q1…q3) ir visvājākās, bet arī
 - **vienmēr uzreiz rāda** ziņojumus tev no stacijas, ar kuru esi QSO.
 
 No 50 MHz uz augšu filtrs pēc noklusējuma ir izslēgts (lodziņš «Arī no 50 MHz»). Salīdzinājuma logs rāda statistiku un ļauj aizturētās rindas rādīt ar roku (zīme **[MAN]**, nekad netiek nodota automātiskajai secībai) vai uzticēties sūtītājam uz sesijas laiku.
+
+### Ko nozīmē katra zīme
+
+Zīme pasaka, **ko dekoders pieņēma kā zināmu**: šo ziņojuma daļu tas nenolasīja no signāla, bet pieņēma. Pārējo («???») tas tiešām nolasīja. Jo vairāk daļu pieņemts kā zināmas, jo vairāk vāju signālu iznāk, bet jo vieglāk rinda var būt kļūdaina.
+
+FT8 režīmā strādā divi dekoderi: **daudzpavedienu** (pēc noklusējuma, nāk no JTDX) un **WSJT-X** dekoders (ar izslēgtu daudzpavedienu). Tie meklē tās pašas lietas, ar dažām atšķirībām, kas ierakstītas tabulā. Piemēros tu esi IC8TEM, un DX izsaukuma lodziņā ir K1ABC (lokators FN42).
+
+| Zīme | Ko pieņem kā zināmu | Kad parādās | Cik uzticēties, piemērs |
+|---|---|---|---|
+| **a1** | «CQ ??? ???»: tikai to, ka tas ir CQ (sacensībās «CQ TEST», «CQ FD», «CQ RU», «CQ WW») | kad sauc CQ vai neesi QSO, un pēc tava 73; ar daudzpavedienu arī tad, kad sauc DX vai sūti DX raportu | diezgan: izsaukuma signāls un lokators ir nolasīti no signāla; nekad nedzirdētu izsaukuma signālu pārbaudi. `CQ K1ABC FN42 a1` |
+| **a2** | «IC8TEM ??? ???»: tavs izsaukuma signāls sākumā | ar daudzpavedienu tikai 2 minūtes pēc tava raidījuma; ar WSJT-X, kad sauc CQ, sauc DX, sūti raportu vai 73 | diezgan: kāds sauc tevi, bet šīs stacijas izsaukuma signāls ir nolasīts no vāja signāla: pārbaudi to. `IC8TEM K1ABC FN42 a2` |
+| **a3** | «IC8TEM K1ABC ???»: tavs un DX izsaukuma signāls | QSO laikā, ar parastu izsaukuma signālu (bez dīvainiem `/`) DX izsaukuma lodziņā, tikai tuvu tavai RX vai TX frekvencei: līdz 5 Hz HF joslās, 15 Hz 6 un 4 m joslā, 50 Hz no 144 MHz uz augšu (ar WSJT-X vienmēr 50 Hz) | laba: jānolasa tikai raports, R vai lokators. `IC8TEM K1ABC R-15 a3` |
+| **a4** | viss ziņojums «IC8TEM K1ABC RRR» | pēc R un raporta nosūtīšanas (Tx3) vai RRR/RR73 nosūtīšanas (Tx4), tādā pašā attālumā no RX vai TX kā a3 | dekoders tikai pārbauda, vai šis ziņojums tur ir: parasti pareizi, bet ļoti vājā signālā tas var būt viltus. `IC8TEM K1ABC RRR a4` |
+| **a5** | viss ziņojums «IC8TEM K1ABC 73» | kā a4 | kā a4. `IC8TEM K1ABC 73 a5` |
+| **a6** | viss ziņojums «IC8TEM K1ABC RR73» | kā a4 | kā a4. `IC8TEM K1ABC RR73 a6` |
+| **a7** | abi izsaukuma signāli no rindas, kas dekodēta 30 s agrāk (tas pats periods, pāra vai nepāra), tajā pašā frekvencē un ar to pašu DT. Dekoders izmēģina visus iespējamos turpinājumus (raports, R un raports, RRR, RR73, 73, lokators) un patur skaidrāko; ja iepriekšējā rinda bija CQ, tas izmēģina tikai to pašu CQ. Darbojas visām stacijām, ne tikai tavam QSO | tikai FT8. Parasti no vēlās fāzes (MSHV dekoders), kā «a7 (L)», arī ar izslēgtu AP; galvenajā dekoderā tikai ar izslēgtu daudzpavedienu, ar ieslēgtu AP un ne Fox/Hound režīmā | vidēji: ja stacija beigusi raidīt vai mainījusi frekvenci, tas var būt iepriekšējās rindas «spoks». A priori filtram viena a7 neapstiprina citu a7. `IK0NHT K1ABC RR73 a7` |
+| **a8** | pilnu ziņojumu saraksts starp tevi un DX: «IC8TEM K1ABC» viens pats vai ar raportu (no −30 līdz +30), R un raports, RRR, RR73, 73 vai lokators, un «CQ K1ABC FN42» | tikai FT8, tikai tavā RX frekvencē (±5 Hz), ar DX izsaukuma signālu **un** lokatoru lodziņos, ar ieslēgtu AP, ne Fox/Hound režīmā, un tikai ja šajā periodā 3 Hz robežās no tavas RX frekvences nav iznākusi neviena rinda | dekoders izvēlas saraksta ziņojumu, kas visvairāk līdzinās signālam. Palīdz pabeigt grūtu QSO; ar «?» tā nav īsti droša. `IC8TEM K1ABC R-18 a8` |
+| **a9** | pārējā daudzpavedienu dekodera palīdzība: sekotās DX stacijas CQ ar tās lokatoru («CQ K1ABC FN42»), tās RR73 un 73 jebkuram («??? K1ABC RR73»), arī ar saliktu izsaukuma signālu; tava QSO gaidītie ziņojumi tuvu tavai RX frekvencei; palīdzība Hound režīmā. Arī platjoslas klausīšanās (MSHV) rindas ar AP tipu 9 vai vairāk | FT8, daudzpavedienu dekoders | vismazāk droša: vienmēr pārbaudi pirms atbildes. `W1XYZ K1ABC RR73 a9` |
+
+Q65 režīmā zīme sākas ar **q**:
+
+| Zīme | Ko pieņem kā zināmu | Cik uzticēties, piemērs |
+|---|---|---|
+| **q0** | neko: parasta dekodēšana, nav a priori | kā rinda bez zīmes. `CQ K1ABC FN42 q0` |
+| **q1** | «CQ ??? ???» | kā a1. `CQ K1ABC FN42 q1` |
+| **q2** | «IC8TEM ??? ???» | kā a2. `IC8TEM K1ABC FN42 q2` |
+| **q3** | «IC8TEM K1ABC ???» vai pilnu ziņojumu saraksts starp tevi un DX, kā a8 | kā a3 vai a8. `IC8TEM K1ABC -21 q3` |
+| **q4** | «IC8TEM K1ABC RRR», pēc R un raporta nosūtīšanas | kā a4 (reti) |
+| **q5** | q3 saraksts, meklējot arī signāla dreifu | kā a8 (reti) |
+
+Cipars pēc Q65 zīmes skaita periodus, kas saskaitīti ar vidējošanu («q32» = q3 no 2 periodiem). «#» beigās nozīmē, ka stacija (Q65 pile-up režīmā) paziņo, ka uztvērusi sava korespondenta pēdējo raidījumu. A priori filtrs q1…q5 apstrādā kā a1…a9; q0 ne.
+
+Citas zīmes tajā pašā kolonnā:
+
+- **?** pēc ziņojuma, pelēks teksts: zemas kvalitātes AP dekodēšana (vai atrasta ar jutīgo dzinēju). a8 to saņem, kad līdzība ar izvēlēto ziņojumu ir vāja. a7 tās nekad nav.
+- **(L)**: rinda nāk no vēlās fāzes; tā var sekot zīmei («a7 (L)»). Viena pati tā nav a priori palīdzība.
+- **d**: rinda, kas atgūta ar dreifa labošanu (skat. «Dreifs (no 144 MHz)»). Tā var būt atrasta arī ar a priori palīdzību, bet «d» to nepasaka, un a priori filtrs to neaiztur.
+
+Citos režīmos: **FT4** ir tikai a1, a2, a3 un a6 (a3 un a6 tikai 50 Hz robežās no tavas RX frekvences, Fox/Hound režīmā bez AP); **FST4** ir a1, a2, a3 un a6; **JT65** ar AP ir «aN», ar vienu ciparu vairāk, ja izmanto vidējošanu. Hound režīmā un sacensībās a1…a6 saturs nedaudz mainās (piemēram, a1 = «CQ TEST ???»), un daudzpavedienu dekoders Hound režīmā lielāko daļu savu AP dekodēšanu atzīmē ar a9.
 
 ## Troksnis un traucējumi
 
@@ -722,6 +761,6 @@ NBMODES-IC8TEM ir **IC8TEM** brīvā programmatūra (GPL-3.0), kas balstās uz:
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ
 
 un visiem radioamatieriem, kas izmēģina testa versijas un sūta savus žurnālus.

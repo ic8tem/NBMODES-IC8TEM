@@ -354,7 +354,7 @@ void MainWindow::nbmMenuTree ()
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
   place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActTxCallsMe"), SEP,   // voce 99: Chi mi chiama, prima in fondo
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -398,7 +398,7 @@ void MainWindow::nbmMenuTree ()
   auto * toolsTx = newSub (ui->menuTools, "nbmMenuTxPower", tr ("TX power and SWR"));
   place (toolsTx, {sub ("nbmMenuSwr"), act ("nbmActAlc"), SEP, sub ("nbmMenuTuneDuration")});   // voce 99: durata di Accorda
   auto * toolsSrv = newSub (ui->menuTools, "nbmMenuServers", tr ("Servers for other programs"));
-  place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci")});
+  place (toolsSrv, {act ("nbmActRigctld"), act ("nbmActTci"), act ("nbmActTciParams")});   // voce 525 seguito
   auto * toolsPower = findChild<QMenu *> (QStringLiteral ("nbmMenuRigPower"));   // voce 413, creato da nbmRigPowerSetup
   auto * toolsCal = newSub (ui->menuTools, "nbmMenuCalibration", tr ("Calibration"));
   place (toolsCal, {ui->actionErase_reference_spectrum, ui->actionMeasure_reference_spectrum, SEP,

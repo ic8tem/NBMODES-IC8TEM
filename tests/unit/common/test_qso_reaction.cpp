@@ -386,6 +386,111 @@ private slots:
     QCOMPARE(effectIndex(plan, Effect::Kind::StopTx) >= 0, skipped && transmitting);
   }
 
+  // IC8TEM-Claude (19/12, voce 513, IC8TEM: «in ft8 non manda tx5», IW2DNI 07:15 UTC): il 73/RR73 del DX a un altro,
+  // arrivato come 73 sintetico mentre il mio Tx4/Tx5 aspetta di partire, non rimette il Tx1
+  void dxSignoffToOtherKeepsPendingFinal_data()
+  {
+    QTest::addColumn<int>("selectedTx");
+    QTest::addColumn<int>("progress");
+    QTest::addColumn<bool>("autoEnabled");
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<int>("expectedTx");
+    QTest::newRow("tx5-signoff-rr73") << 5 << int (QsoProgress::Signoff) << true << "K9XYZ W1AW RR73" << 5;
+    QTest::newRow("tx5-signoff-73") << 5 << int (QsoProgress::Signoff) << true << "K9XYZ W1AW 73" << 5;
+    QTest::newRow("tx4-rogerreport") << 4 << int (QsoProgress::RogerReport) << true << "K9XYZ W1AW RR73" << 4;
+    QTest::newRow("tx3-as-before") << 3 << int (QsoProgress::RogerReport) << true << "K9XYZ W1AW RR73" << 3;
+    // controprove: comportamento di prima
+    QTest::newRow("replying-tx1") << 2 << int (QsoProgress::Replying) << true << "K9XYZ W1AW RR73" << 1;
+    QTest::newRow("auto-off-tx1") << 5 << int (QsoProgress::Signoff) << false << "K9XYZ W1AW RR73" << 1;
+  }
+
+  void dxSignoffToOtherKeepsPendingFinal()
+  {
+    QFETCH(int, selectedTx);
+    QFETCH(int, progress);
+    QFETCH(bool, autoEnabled);
+    QFETCH(QString, payload);
+    QFETCH(int, expectedTx);
+    auto snapshot = baseSnapshot();
+    snapshot.selectedTxMessage = selectedTx;
+    snapshot.qsoProgress = static_cast<QsoProgress>(progress);
+    snapshot.autoEnabled = autoEnabled;
+    snapshot.autoSequenceEnabled = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+    auto const plan = DecodedMessageReaction::planProcessMessage(decode(payload), snapshot);
+    QCOMPARE(finalState(plan, snapshot).txMessage, expectedTx);
+  }
+
+  // revisione della 513: le condizioni che restringono il ramo nuovo (origine, Tx4 con Rogers)
+  void dxSignoffToOtherOrigins_data()
+  {
+    using Origin = DecodedMessageReaction::SelectionOrigin;
+    QTest::addColumn<int>("origin");
+    QTest::addColumn<int>("selectedTx");
+    QTest::addColumn<int>("progress");
+    QTest::addColumn<int>("expectedTx");
+    QTest::newRow("none-tx5") << int (Origin::None) << 5 << int (QsoProgress::Signoff) << 5;
+    QTest::newRow("automatic-tx5") << int (Origin::AutomaticSelection) << 5 << int (QsoProgress::Signoff) << 5;
+    QTest::newRow("synthetic-tx4-rogers") << int (Origin::Synthetic) << 4 << int (QsoProgress::Rogers) << 4;
+    // scelta esplicita dell'operatore: come prima (Tx1)
+    QTest::newRow("manual-left-tx5") << int (Origin::ManualLeftPane) << 5 << int (QsoProgress::Signoff) << 1;
+    QTest::newRow("udp-tx5") << int (Origin::Udp) << 5 << int (QsoProgress::Signoff) << 1;
+  }
+
+  void dxSignoffToOtherOrigins()
+  {
+    QFETCH(int, origin);
+    QFETCH(int, selectedTx);
+    QFETCH(int, progress);
+    QFETCH(int, expectedTx);
+    auto snapshot = baseSnapshot();
+    snapshot.selectedTxMessage = selectedTx;
+    snapshot.qsoProgress = static_cast<QsoProgress>(progress);
+    snapshot.autoEnabled = true;
+    snapshot.autoSequenceEnabled = true;
+    snapshot.selectionOrigin = static_cast<DecodedMessageReaction::SelectionOrigin>(origin);
+    snapshot.doubleClicked = snapshot.selectionOrigin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane;
+    auto const plan = DecodedMessageReaction::planProcessMessage(decode("K9XYZ W1AW RR73"), snapshot);
+    QCOMPARE(finalState(plan, snapshot).txMessage, expectedTx);
+  }
+
+  // la sequenza vera di IW2DNI: RR73 con il 73 saltato (Tx6), doppio clic sull'RR73 (Tx5), poi l'RR73 del DX a un
+  // altro: il Tx5 resta
+  void skip73ThenDoubleClickThenDxToOther()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.loggingEnabled = true;
+    snapshot.skip73AfterRr73 = true;
+    snapshot.autoSequenceEnabled = true;
+    snapshot.autoEnabled = true;
+    snapshot.selectedTxMessage = 3;
+    auto const first = DecodedMessageReaction::planProcessMessage(decode("K1ABC W1AW RR73"), snapshot);
+    auto state = finalState(first, snapshot);
+    QCOMPARE(state.txMessage, 6);
+    QCOMPARE(state.progress, QsoProgress::Signoff);
+
+    snapshot.selectedTxMessage = state.txMessage;
+    snapshot.qsoProgress = state.progress;
+    snapshot.autoEnabled = false;
+    snapshot.quickCall = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualLeftPane;
+    snapshot.doubleClicked = true;
+    auto const click = DecodedMessageReaction::planProcessMessage(decode("K1ABC W1AW RR73"), snapshot);
+    state = finalState(click, snapshot);
+    QCOMPARE(state.txMessage, 5);
+    int const on = effectIndex(click, Effect::Kind::SetAutoEnabled);
+    QVERIFY(on >= 0 && click.effects.at(on).boolValue);
+
+    snapshot.selectedTxMessage = state.txMessage;
+    snapshot.qsoProgress = state.progress;
+    snapshot.autoEnabled = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+    snapshot.doubleClicked = false;
+    auto const dx = DecodedMessageReaction::planProcessMessage(decode("K9XYZ W1AW RR73"), snapshot);
+    QCOMPARE(finalState(dx, snapshot).txMessage, 5);
+  }
+
   // IC8TEM-Claude (11/12, voce MSHV 232, «riconosci il periodo» di MSHV): il doppio clic su una riga dei modi MS (anche
   // FSK441/JTMS/ISCAT/JT6M, che entrano in Attivita' di banda sotto MSK144) sceglie 1st/2nd dall'ora della riga
   void msPeriodFromDoubleClick_data()

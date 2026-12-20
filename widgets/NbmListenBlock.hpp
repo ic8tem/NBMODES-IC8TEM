@@ -16,6 +16,7 @@
 
 class QCheckBox;
 class QHBoxLayout;
+class QVBoxLayout;
 class QLabel;
 
 // IC8TEM-Claude (16/12, voce 410, bozzetto approvato docs/bozzetti/Filtri-410-approvato): il blocco di otto comandi
@@ -64,7 +65,16 @@ namespace nbm
       Block (Hub * hub, QList<QAction *> const& depth, bool captions, QWidget * parent = nullptr);
       QSize sizeHint () const override;
       QSize minimumSizeHint () const override;
+      // IC8TEM-Claude (19/12, voce 536, IK0NHT: «le opzioni di ascolto si possono anche allungare verso il basso»): con
+      // setWrap (true) il blocco, se stretto, va a capo e cresce in altezza (due pulsanti per riga, poi le scritte
+      // sopra, poi un pulsante per riga) invece di chiedere larghezza alla colonna che lo ospita. Di serie spento:
+      // fuori dalla colonna Stato (MSHV, JTDX, compatta) il blocco resta com'era, al massimo su due righe
+      void setWrap (bool on);
+      bool hasHeightForWidth () const override {return wrap_;}
+      int heightForWidth (int width) const override;
       bool twoRows () const {return form_ == TwoRows;}
+      int lines () const {return linesOf (form_);}   // righe di pulsanti e scritte della forma di adesso
+      int unwrappedWidth () const {return twoRowsWidth ();}   // larghezza a cui sta su due righe, senza andare a capo
       void sync ();
       Q_SIGNAL void moreRequested ();
       Q_SIGNAL void filtersMenuRequested (QPoint const& globalPos);
@@ -73,22 +83,31 @@ namespace nbm
       void changeEvent (QEvent *) override;
       bool event (QEvent *) override;
     private:
-      // una riga con le scritte «Segnale» e «Righe», una riga senza, due righe con le scritte
-      enum Form {OneRow, OneRowBare, TwoRows};
+      // una riga con le scritte «Segnale» e «Righe», una riga senza, due righe con le scritte; a capo (setWrap):
+      // due pulsanti per riga con le scritte a sinistra, con le scritte sopra, un pulsante per riga
+      enum Form {OneRow, OneRowBare, TwoRows, WrapPairs, WrapPairsAbove, WrapSingle};
       void arrange (Form form);
       Form fitting (int width) const;
+      int formWidth (Form form) const;
+      int linesOf (Form form) const;
+      int formHeight (Form form) const;
       int rowWidth (int first, int last, QLabel * caption) const;
       int oneRowWidth (bool captions) const;
       int twoRowsWidth () const;
+      int captionWidth () const;
+      int widestPair () const;
       void look (QToolButton *, Id, QString const& text);
       QPointer<Hub> hub_;
       QList<QPointer<QAction>> depth_;
-      QHBoxLayout * top_;
-      QHBoxLayout * bottom_;
+      QWidget * inner_;                // il layout sta qui: il blocco senza layout proprio puo' dire altezza per larghezza
+      QVBoxLayout * lines_;
+      QHBoxLayout * line_[10];
       QLabel * signal_ {nullptr};
       QLabel * rows_ {nullptr};
       QToolButton * button_[8];
       Form form_ {TwoRows};
+      bool wrap_ {false};
+      quint32 hints_ {0};               // misure delle scritte all'ultimo sync (per updateGeometry)
     };
 
     struct Row

@@ -115,7 +115,7 @@ contains
        !     call system_clock(icount,irate)
        !     ut0(n)=float(icount)/irate
        !     call cpu_time(ut0(n))
-       ut0(n)=secnds(0.0)
+       ut0(n)=nbm_now()   ! voce 542: prima secnds(0.0), vedi nbm_now
 
        ncall(n)=ncall(n)+1
        if(ncall(n).gt.1.and.nlevel(n).ne.level) then
@@ -139,7 +139,7 @@ contains
           !        call system_clock(icount,irate)
           !        ut1=float(icount)/irate
           !        call cpu_time(ut1)
-          ut1=secnds(0.0)
+          ut1=nbm_now()
 
           ut(n)=ut(n)+ut1-ut0(n)
        endif
@@ -151,8 +151,9 @@ contains
     if(nparent(n).ge.1 .and. nparent(n).le.MAXCALL) tname=name(nparent(n))
     if(ntrace.lt.limtrace) write(lu,1020) ntrace,dname,k,level,nparent(n),tname
 1020 format(i8,': ',a8,3i5,2x,a8)
-    flush(lu)
-    go to 998
+    ! IC8TEM-Claude (19/12, voce 542): flush solo con la traccia accesa (limtrace>0), non a ogni chiamata
+    if(ntrace.lt.limtrace) flush(lu)
+    go to 999
 
     ! Write out the timer statistics
 
@@ -203,13 +204,31 @@ contains
     level=0
     onlevel(0)=0
 
-998 flush(lu)
+    flush(lu)
 
 999 continue
 
     !$omp end critical(timer)
     return
   end subroutine default_timer
+
+  ! IC8TEM-Claude (19/12, voce 542, IC8TEM: «puoi studiare velocizzazione delle decodifiche»): orologio del timer.
+  ! Il timer gira sempre nel decoder (init_timer in jt9a e jt9) e si chiama ~17.500 volte a periodo FT8 con beta8
+  ! (timer.out del banco: ft8b 96.821, ft8_down 193.642, dec174_9 57.155 chiamate su 40 periodi), tutte dentro
+  ! critical(timer). secnds(0.0) legge l'ora locale a ogni chiamata: 1,4-1,9 us a chiamata sull'i7 carico, contro
+  ! 0,09-0,13 us con system_clock (banco tb.f90 della voce 542). I dati del decoder non passano di qui: le righe
+  ! decodificate sono le stesse. timer.out da' gli stessi tempi (secondi d'orologio), senza il salto a mezzanotte
+  ! di secnds; con REAL a 4 byte la risoluzione resta di qualche ms come prima.
+  real function nbm_now()
+    integer(8), save :: c0=-1
+    integer(8) :: c,cr
+    call system_clock(c,cr)
+    if(c0.lt.0) c0=c
+    ! revisione: come secnds si riparte ogni 24 ore, cosi' il REAL a 4 byte tiene la risoluzione di qualche ms anche
+    ! con il decoder acceso per giorni (un intervallo a cavallo del giro sbaglia, come prima a mezzanotte)
+    if(cr.gt.0 .and. c-c0.ge.86400_8*cr) c0=c-mod(c-c0,86400_8*cr)
+    nbm_now=real(dble(c-c0)/dble(max(cr,1_8)))
+  end function nbm_now
 
   recursive subroutine print_root(i)
     implicit none

@@ -1080,6 +1080,9 @@ namespace nbm
       live_ = toggle (tr ("Real time"),
                       tr ("Each ping above the noise is decoded as soon as it ends, without waiting for the end of the period (MSK144)"),
                       liveOn_);
+      // IC8TEM-Claude (19/12, voce 531, IT9SVJ): la riga «MS display: Real time» della linguetta «CPU LOAD» trova questo pulsante
+      // con la proprieta' (l'objectName nbmPingToggle e' di tutti i pulsanti della barra e serve allo stile)
+      live_->setProperty ("nbmCpuLoadId", QStringLiteral ("ms_live"));
       connect (live_, &QPushButton::toggled, this, [this] (bool on) {
           liveOn_ = on;
           nbm::appSettings ()->setValue (pkey ("Live"), on);

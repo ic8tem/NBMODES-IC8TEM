@@ -255,7 +255,7 @@ NBMODES 啟動時會出現 **啟動畫面**。若勾選 **Do not show this again
 
 在同一選單的「檢視」部分選擇檢視:**一般檢視**、**精簡檢視**、**MSHV檢視** 或 **JTDX 檢視**。從 1.11.0 起,每個檢視中的命令都相同;已開啟但在該檢視中沒有顯示的命令,會列在「⚠ Active, not shown here: …」(已開啟,但此處未顯示:…)中。
 
-視窗空間足夠時,**JTDX 檢視** 會使用 **三欄**(波段活動、接收頻率與命令並排),例如在 1366×768 或 1280×720 的 15 吋螢幕上。**JTDX view, two columns**(JTDX 檢視,兩欄)把解碼以全寬並排顯示,命令放在下方的一列中。
+**JTDX 檢視** 與 JTDX 相同:波段活動在左側佔滿整個高度,命令位於接收頻率的上方與下方,按鈕較窄。從 1.12.0 起不再有三欄與兩欄的形式。
 
 若所選配置放不進視窗,NBMODES 會使用能放下的最接近配置,並寫入日誌(「Disposizione finestra」行)。
 
@@ -370,6 +370,45 @@ NBMODES 在三個時刻解碼每個 FT8 週期:
 - 來自您正在 QSO 的電台、發給您的訊息**一律立即顯示**。
 
 50 MHz 及以上預設關閉過濾器(「50 MHz 及以上也啟用」核取方塊)。基準測試視窗會顯示統計數據,並允許手動顯示被保留的行(**[MAN]** 標記,絕不交給自動完成通聯),或在本次工作階段中信任某個發送者。
+
+### 每個標記的含義
+
+標記說明**解碼器把什麼當作已知**:訊息的這一部分不是從信號中讀出的,而是推測的。其餘部分(「???」)是真正讀出的。當作已知的部分越多,能解出的弱信號就越多,但這一行出錯的可能也越大。
+
+FT8 中有兩個解碼器:**多執行緒**解碼器(預設,來自 JTDX)與 **WSJT-X** 解碼器(關閉多執行緒時)。它們尋找的東西相同,表中寫出了一些差異。範例中您是 IC8TEM,DX 欄中是 K1ABC(網格 FN42)。
+
+| 標記 | 當作已知的內容 | 何時出現 | 可信程度,範例 |
+|---|---|---|---|
+| **a1** | 「CQ ??? ???」:只知道是 CQ(比賽中為「CQ TEST」、「CQ FD」、「CQ RU」、「CQ WW」) | 您呼叫 CQ 或不在 QSO 中時,以及您送出 73 之後;使用多執行緒時,您呼叫 DX 或送出報告時也會出現 | 相當可信:呼號與網格是從信號中讀出的;從沒聽過的呼號請核對。`CQ K1ABC FN42 a1` |
+| **a2** | 「IC8TEM ??? ???」:開頭是您的呼號 | 使用多執行緒時只在您發送後的 2 分鐘內;使用 WSJT-X 時在您呼叫 CQ、呼叫 DX、送出報告或 73 時 | 相當可信:有人在呼叫您,但對方的呼號是從弱信號中讀出的:請核對。`IC8TEM K1ABC FN42 a2` |
+| **a3** | 「IC8TEM K1ABC ???」:您的呼號與 DX 的呼號 | QSO 期間,DX 欄中是一般呼號(沒有奇怪的 `/`),只在您的 RX 或 TX 頻率附近:HF 上 5 Hz 以內,6 m 與 4 m 上 15 Hz,144 MHz 及以上 50 Hz(WSJT-X 一律為 50 Hz) | 好:只剩報告、R 或網格需要讀出。`IC8TEM K1ABC R-15 a3` |
+| **a4** | 整則訊息「IC8TEM K1ABC RRR」 | 您送出 R 與報告(Tx3)或 RRR/RR73(Tx4)之後,與 RX 或 TX 的距離同 a3 | 解碼器只檢查這則訊息是否存在:通常正確,但在極弱的信號上可能是假的。`IC8TEM K1ABC RRR a4` |
+| **a5** | 整則訊息「IC8TEM K1ABC 73」 | 同 a4 | 同 a4。`IC8TEM K1ABC 73 a5` |
+| **a6** | 整則訊息「IC8TEM K1ABC RR73」 | 同 a4 | 同 a4。`IC8TEM K1ABC RR73 a6` |
+| **a7** | 30 秒前(同一週期,偶數或奇數)在同一頻率、同一 DT 上解出的一行中的兩個呼號。解碼器嘗試所有可能的後續(報告、R 與報告、RRR、RR73、73、網格),保留最清楚的一個;如果前一行是 CQ,只嘗試同樣的 CQ。對所有電台都有效,不只是您的 QSO | 僅 FT8。通常來自延遲階段(MSHV 解碼器),顯示為「a7 (L)」,即使關閉 AP 也會出現;在主解碼器中只在關閉多執行緒、開啟 AP 且不在 Fox/Hound 時出現 | 中等:如果電台已停止發送或換了頻率,可能是前一行的「幽靈」。對先驗過濾器來說,一個 a7 不能確認另一個 a7。`IK0NHT K1ABC RR73 a7` |
+| **a8** | 您與 DX 之間完整訊息的清單:「IC8TEM K1ABC」單獨或帶報告(−30 到 +30)、R 與報告、RRR、RR73、73 或網格,以及「CQ K1ABC FN42」 | 僅 FT8,僅在您的 RX 頻率上(±5 Hz),欄中有 DX 的呼號**與**網格,AP 開啟,不在 Fox/Hound,並且只在該週期內您的 RX 頻率 3 Hz 以內沒有解出任何一行時 | 解碼器從清單中選出與信號最相似的訊息。有助於完成困難的 QSO;帶「?」時不太可靠。`IC8TEM K1ABC R-18 a8` |
+| **a9** | 多執行緒解碼器的其他輔助:您追蹤的 DX 的 CQ 及其網格(「CQ K1ABC FN42」),該 DX 發給任何人的 RR73 與 73(「??? K1ABC RR73」),複合呼號也可以;您的 QSO 中預計出現在您 RX 頻率附近的訊息;Hound 中的輔助。還有寬頻接收(MSHV)中 AP 類型為 9 及以上的行 | FT8,多執行緒解碼器 | 最不可靠:回應之前務必核對。`W1XYZ K1ABC RR73 a9` |
+
+Q65 中標記以 **q** 開頭:
+
+| 標記 | 當作已知的內容 | 可信程度,範例 |
+|---|---|---|
+| **q0** | 無:一般解碼,不是先驗解碼 | 同沒有標記的行。`CQ K1ABC FN42 q0` |
+| **q1** | 「CQ ??? ???」 | 同 a1。`CQ K1ABC FN42 q1` |
+| **q2** | 「IC8TEM ??? ???」 | 同 a2。`IC8TEM K1ABC FN42 q2` |
+| **q3** | 「IC8TEM K1ABC ???」,或者與 a8 一樣的您與 DX 之間完整訊息的清單 | 同 a3 或 a8。`IC8TEM K1ABC -21 q3` |
+| **q4** | 「IC8TEM K1ABC RRR」,在您送出 R 與報告之後 | 同 a4(少見) |
+| **q5** | q3 的清單,同時搜尋信號的漂移 | 同 a8(少見) |
+
+Q65 標記後面的數字是平均時累加的週期數(「q32」= 2 個週期上的 q3)。末尾的「#」表示該電台(在 Q65 Pile-up 模式下)告知已抄收到對方的最後一次發送。先驗過濾器對待 q1…q5 與 a1…a9 一樣;q0 則不然。
+
+同一欄中的其他符號:
+
+- **?** 在訊息之後,灰色文字:低品質的 AP 解碼(或由靈敏引擎找到)。當與所選訊息的相似度較差時,a8 會帶上它。a7 從來不帶。
+- **(L)**:這一行來自延遲階段;可以跟在標記後面(「a7 (L)」)。單獨出現時不是先驗輔助。
+- **d**:用漂移找回的行(見「漂移(144 MHz 起)」)。它也可能是藉助先驗輔助找到的,但「d」不會說明,先驗過濾器也不會保留它。
+
+在其他模式中:**FT4** 只有 a1、a2、a3 與 a6(a3 與 a6 僅在您的 RX 頻率 50 Hz 以內,Fox/Hound 中沒有 AP);**FST4** 有 a1、a2、a3 與 a6;**JT65** 使用 AP 時為「aN」,使用平均時多一位數字。在 Hound 與比賽中,a1…a6 的內容略有變化(例如 a1 =「CQ TEST ???」),多執行緒解碼器在 Hound 中把大部分 AP 解碼標為 a9。
 
 ## 雜訊與干擾
 
@@ -720,6 +759,6 @@ NBMODES-IC8TEM 是 **IC8TEM** 撰寫的自由軟體(GPL-3.0),以下列專案為�
 - **Giuseppe, IK7FPV**
 - **Johan, IW2DNI**
 - **Fabio, IZ7NLJ**
-- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG
+- Davide, IU2SLB · Erwin, DK5EW · Davide, IW1DQS · Tamara, IU1TKT · Ivan, IZ0JNY · Cristian, IU6PPX · Giuseppe, IT9FTP · Luigi, IZ8DSX · Simona, IU5HIU · Giacobbe, IC8FAX · Claudio, IU8RYQ · Mario, IU1DOF · Mauro, IK0CHU · Ermanno, IK3BNO · Luca, IK5AEQ · Simone, IZ0BTV · Angelo, IK3JLT · Francesco, IZ7AUH · Carmelo, IT9RWB · Maurizio, IU1MJS · Claudio, IV3DXW · Paolo, IW1ACL · Fabrizio, IZ1DNQ · Gaetano, IK0LYL · Gianni, IU8MHG · Stefano, IK2JUG · Salvo, IT9SVJ · Oreste, IZ8EDJ
 
 以及所有試用測試版並傳送日誌的業餘無線電愛好者。

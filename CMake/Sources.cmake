@@ -67,6 +67,8 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmTheme.cpp   # IC8TEM-Claude (9/12, 1.7.0): nella libreria, la usano Configuration e SettingsDialogLayout (voce 39)
   widgets/NbmExtrasPage.cpp      # IC8TEM-Claude (11/12, 1.9.0): nella libreria, li usa Configuration (scheda Varie e
   widgets/NbmSettingsSearch.cpp  # ricerca, voci 232-233): altrimenti i test che collegano wsjt_qt non si collegano
+  widgets/NbmCpuLoadPage.cpp     # IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» di Configuration, nella libreria
+  widgets/NbmCpuLoadCatalog.cpp  # come la scheda Varie; catalogo delle opzioni e dei carichi (provato da test_nbm_cpu_load)
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -140,6 +142,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmMenuTips.cpp      # IC8TEM-Claude (16/12, voce 412): fumetti di tutti i menu
   widgets/NbmMenuTipTexts.cpp
   widgets/NbmWheelGuard.cpp   # IC8TEM-Claude (10/12, voce 113): rotella su caselle e tendine solo dopo un clic
+  widgets/NbmTciServerParams.cpp   # IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI (Impostazioni e menu)
   )
 
 set (wsjt_qtmm_CXXSRCS
@@ -362,9 +365,12 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v497.cpp   # IC8TEM-Claude (18/12, voce 497): memoria della x86, modo della radio, ALL.TXT mensile, QSO doppi
   widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
   widgets/mainwindow_v499.cpp   # IC8TEM-Claude (18/12, voce 499): comportamenti anomali, quarto giro
+  widgets/mainwindow_v524.cpp   # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascondibile, pillola «MA accesa»
+  widgets/mainwindow_v529.cpp   # IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo in FT8/FT4 in tutte le viste
   widgets/mainwindow_late.cpp
   widgets/mainwindow_profili.cpp
   widgets/mainwindow_nbmrows.cpp   # IC8TEM-Claude (17/12, voce 478): righe Modo e Banda mostrate o nascoste, tendine nella barra blu
+  widgets/mainwindow_cpuload.cpp   # IC8TEM-Claude (19/12, voce 531, IT9SVJ): righe della linguetta «CPU LOAD» agganciate ai menu
   widgets/mainwindow_cqreturn.cpp
   widgets/mainwindow_apfilter.cpp
   widgets/mainwindow_mspriori.cpp
@@ -372,6 +378,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_rxperiod.cpp
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
+  widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp

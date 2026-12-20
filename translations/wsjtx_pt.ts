@@ -2873,6 +2873,14 @@ Nunca durante uma transmissão, após um erro CAT ou uma falha, nem enquanto o N
         <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
         <translation>Outro NBMODES está a controlar este rádio: a partir desta cópia, que só recebe o áudio, o teste CAT não é possível. Para controlar o rádio daqui, feche o outro NBMODES e reinicie este, ou escolha outro rádio ou outra porta.</translation>
     </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI para outros programas</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
+        <translation>Os programas que falam TCI (logs, painéis, skimmers) ligam-se aqui: recebem o áudio RX e o estado CAT (frequência, modo, split, TX) e, se permitido, definem a frequência. A transmissão e o modo ficam com o NBMODES. O servidor liga-se em Ferramentas, onde também estão estes parâmetros.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -15570,9 +15578,9 @@ Verifique a antena</translation>
         <translation>DLL ExtIO, só de 64 bits (a maioria das ExtIO para HDSDR são de 32 bits)</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13367"/>
-        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver from the Icom package)</source>
-        <translation>IC-7610 direto, porta I/Q [USB 2] (driver FTDI D3XX do pacote da Icom)</translation>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 direto, porta I/Q [USB 2] (driver FTDI D3XX: FTD3XX.dll com os mesmos bits do programa; o seu ficheiro ou pasta em Ficheiro ou DLL, vazio = pesquisa automática)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13368"/>
@@ -18584,6 +18592,10 @@ Split livre: nenhuma frequência de TX é enviada ao rádio, sintonize-o à mão
         <translation>Opções de receção</translation>
     </message>
     <message>
+        <source>Volumes and TX</source>
+        <translation>Volumes e TX</translation>
+    </message>
+    <message>
         <source> · sensitive engine paused</source>
         <translation> · motor sensível em pausa</translation>
     </message>
@@ -20952,6 +20964,54 @@ Indicativo, SNR em dB, distância ou país, minutos atrás. ⧉ abre a lista com
             <numerusform>%n estação nos últimos 30 minutos · atualizado às %1 UTC</numerusform>
             <numerusform>%n estações nos últimos 30 minutos · atualizado às %1 UTC</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>CQ dirigido</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ dirigido em FT8 e FT4 (CQ DX, CQ NA, CQ POTA...): vai para o Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>Cartão Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>Mostra ou oculta o cartão Multi Answer em todas as vistas. Ocultá-lo não desliga o Multi Answer: se estiver ligado, aparece em cima a pílula verde «MA ligado»</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>Desmarque para ocultar o cartão Multi Answer: o Multi Answer fica ligado ou desligado. Para voltar a vê-lo: Ver › Cartão Multi Answer, ou a pílula verde «MA ligado» em cima</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA ligado</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>O Multi Answer está ligado e o seu cartão oculto. Clique para voltar a ver o cartão</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>Os programas que só falam TCI ligam-se aqui: leem o estado CAT e o áudio RX e, se permitido, definem a frequência do NBMODES. A transmissão fica com o NBMODES. Parâmetros: Ferramentas › Servidores para outros programas.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>Parâmetros do servidor TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI para outros programas</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>O servidor liga-se e desliga-se em Ferramentas › Servidores para outros programas. Os mesmos parâmetros estão em Definições › Relatórios.</translation>
     </message>
 </context>
 <context>
@@ -31765,9 +31825,39 @@ A vermelho quando não é uma data válida: nesse caso nada é filtrado</transla
         <translation>Driver FTDI D3XX não encontrado (FTD3XX.dll / libftd3xx): instale o pacote Icom USB I/Q</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>A FTD3XX.dll em %1 não contém as funções D3XX (versão antiga ou diferente): instale a FTD3XX.dll atual do site da FTDI (página D3XX Drivers) em %2, ou indique o seu caminho em Ficheiro ou DLL da fonte SDR de receção.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Não foi possível carregar a FTD3XX.dll (%1 bits) em %2: copie a FTD3XX.dll de %1 bits do site da FTDI (página D3XX Drivers) para %3, ou indique o seu caminho em Ficheiro ou DLL da fonte SDR de receção.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Encontrada FTD3XX.dll (%1 bits) em %2: este NBMODES é de %3 bits e precisa da FTD3XX.dll de %3 bits (site da FTDI, página D3XX Drivers). Copie-a para %4, ou indique o seu caminho em Ficheiro ou DLL da fonte SDR de receção.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>Driver FTDI D3XX não encontrado (FTD3XX.dll). 1) Instale o driver FTDI D3XX (pacote Icom USB I/Q ou site da FTDI, página D3XX Drivers); 2) copie a FTD3XX.dll de %1 bits para %2, ou indique o seu caminho em Ficheiro ou DLL da fonte SDR de receção; 3) ligue a porta [USB 2] do IC-7610 com um cabo USB 3.</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
         <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
         <translation>nenhum dispositivo D3XX: o IC-7610 está ligado à porta [USB 2] com um cabo USB 3?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>Também a FTD3XXWU.dll incluída no NBMODES (driver WinUSB da FTDI) não vê o rádio: com o driver do pacote da Icom é precisa a FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>No Linux um utilizador normal também precisa da regra udev para USB 0c26:0029 (ficheiro 99-icom-ic7610-d3xx.rules, ver o manual, «IC-7610 direto»).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
@@ -37525,6 +37615,14 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
         <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
         <translation>Todas as estações que o receberam nos últimos 30 minutos, com dB e distância, segundo o PSK Reporter. Precisa de Internet.</translation>
     </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>Mostra ou oculta o cartão Multi Answer. O Multi Answer fica ligado ou desligado.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>Porta, endereço, áudio e CAT do servidor TCI. Se o servidor estiver ligado, reinicia sozinho.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -37567,6 +37665,1144 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
     <message>
         <source>Updated manual in Italian, English and 19 more languages.</source>
         <translation>Manual atualizado em italiano, inglês e mais 19 idiomas.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>Se o servidor estiver ligado, reinicia sozinho com os novos parâmetros. A transmissão e o áudio TX dos outros programas continuam bloqueados.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>Enviar o áudio RX aos programas que o pedem</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>Por omissão 41001. Não é a porta do servidor TCI do rádio (ExpertSDR 40001, Thetis 50001) nem a do servidor rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Porta:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>Só este PC (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>Rede local (os PC da rede de casa)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>Só este PC é a escolha segura. Rede local permite que também se ligue um log ou um skimmer noutro PC da casa.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>Escutar em:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>Atenção: qualquer PC da rede local pode ligar-se sem palavra-passe, receber o áudio RX e, se permitido abaixo, mudar a frequência. Os endereços públicos são recusados, mas nunca abra esta porta no router. O Windows pode pedir para deixar passar o NBMODES na firewall: permita-o só para redes privadas.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>Os programas que pedem audio_start recebem o áudio que o NBMODES está a receber, no formato que escolherem.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>Só leitura (frequência, modo, split, TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>Leitura e mudança de frequência</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>A transmissão, o áudio TX, o modo e o split ficam com o NBMODES em ambos os casos.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>inteiro de 16 bits</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>inteiro de 24 bits</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>inteiro de 32 bits</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>vírgula flutuante de 32 bits</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Mono</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>Estéreo</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>Áudio por omissão:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>O formato que um programa recebe até pedir outro. Quase todos os programas TCI escolhem o seu; 48000 Hz, vírgula flutuante de 32 bits, estéreo é o do ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>A porta %1 não está entre %2 e %3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>A porta %1 é a do servidor TCI do rádio: escolha outra (por omissão 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>A porta %1 já é usada pelo servidor rigctld do NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>A porta %1 já é usada por outro programa neste computador.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>Servidor TCI para outros programas (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>Servidor TCI para outros programas (ws://%1:%2, rede local)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>light</source>
+        <translation>leve</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>médio</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>pesado</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>muito pesado</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>está bem</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>com cuidado</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>desaconselhado</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>Todas as opções que pesam no CPU e na memória (RAM), num só lugar. Cada caixa é a mesma do seu lugar habitual: o que mudar aqui passa para lá quando carregar em OK. Carga = parte média de UM núcleo de um PC antigo (um núcleo de um PC antigo vale cerca de um terço de um núcleo de um i7 moderno) e MB de RAM, a mais quando a opção está ligada.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Medido agora, a cada 3 segundos enquanto este separador está aberto: o NBMODES e os seus descodificadores juntos, os mesmos números de Ajuda › Recursos (RAM e CPU).&lt;/p&gt;&lt;p&gt;RAM em uso = memória física; reservada = memória reservada pelo programa (também a que o Windows guarda no disco).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>Perfil leve para PCs antigos…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desliga as opções pesadas que não são precisas para fazer QSOs (depois de uma confirmação que as enumera). As escolhas vão para os seus lugares habituais quando carregar em OK; Cancelar deixa tudo como estava.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Opção</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>Carga</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>leve: abaixo de 3% de um núcleo antigo e abaixo de 20 MB; médio: 3-15% ou 20-60 MB; pesado: 15-40% ou 60-150 MB; muito pesado: acima de 40%, acima de 150 MB, ou mais um processo de descodificação em cada período</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>Percentagem média de UM núcleo de um PC antigo, a mais quando a opção está ligada</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB de RAM a mais quando a opção está ligada</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>PC antigo</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>Avaliação para um PC antigo: 2 núcleos, 4 GB de RAM, Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>Este PC</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>Avaliação para o PC onde o NBMODES está a funcionar agora</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>Lugar habitual: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>Quando pesa: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>Números medidos (estudos 390-490, num i7, convertidos para um núcleo antigo).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>Números estimados a partir do código.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>Este PC: %1 núcleos, %2 GB de RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>um PC antigo ou pequeno, mantenha desligadas as opções pesadas</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>suficientemente forte para quase todas as opções</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>Este PC: desconhecido.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>Estimativa com estas escolhas num PC antigo com 2 núcleos: cerca de %1% de todo o PC (%2% de um núcleo) e %3 MB de RAM, em FT8 durante a descodificação.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>Demasiado: as descodificações vão chegar atrasadas. Use o perfil leve.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>Alto: desligue alguma opção pesada.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>Opções não contadas (estado desconhecido): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>Medido agora (como em Ajuda › Recursos): ainda não disponível.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>Medido agora (como em Ajuda › Recursos): RAM em uso %1 MB (%2% do PC), reservada %3 MB, CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% do PC</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>O perfil leve já está em uso: nenhuma opção pesada para desligar.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>Perfil leve para PCs antigos</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>Estas opções vão mudar:
+
+• %1
+
+A mudança é guardada quando carregar em OK nas Definições; Cancelar deixa tudo como estava.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>Limpeza do sinal</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>Descodificador</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>Descodificadores extra e fase tardia</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>Recetores e servidores</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Visualização</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>Rede, log e ficheiros</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>Linha «Sinal» › NB2; ☰ › Descodificar › Limpeza do sinal</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>em cada período, mas só quando o áudio tem impulsos; em FT4 e Q65 uma segunda descodificação completa</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>Ligue-o só com ruído impulsivo verdadeiro. Em Q65 num PC de 2 núcleos pode duplicar o trabalho do descodificador.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>Compensação AGC FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>Linha «Sinal» › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>só FT8, descodificação final, só quando o nível muda 2 dB ou mais</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP portadoras (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › Descodificar › Limpeza do sinal</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>só MSK144, em cada bloco de áudio</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 que poupa os pings (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>Ocultar portadoras fixas (máscara aprendida)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › Ver › Aparência › Desenho da cascata e do espetro</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>em cada linha da cascata</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart no I/Q do SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › Ficheiro › Fonte SDR de receção…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>sempre enquanto o SDR recebe; mais com taxas de amostragem altas</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>Motor sensível (experimental)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › Descodificar</translation>
+    </message>
+    <message>
+        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>descodificação final FT8 multithread e FT4; para sozinho quando o PC está no limite</translation>
+    </message>
+    <message>
+        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
+        <translation>FT8: cerca de 4% mais trabalho para o descodificador; FT4: cerca de 45% mais.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>Parte JTDX rc9 (experimental)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>em cada descodificação FT8 multithread; para sozinha quando o PC está no limite</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>Profundidade da descodificação</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>Linha «Sinal» › Profundidade; ☰ › Descodificar</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>em cada descodificação: em FT8 multithread quase nada, mais em FT4, Q65, JT65 e MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>Rápido</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>Profunda</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>Em FT8 deixe Profunda: aí não custa quase nada.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>Ciclos de descodificação FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › Descodificar › Parâmetros › Ciclos de descodificação</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>em cada descodificação FT8 multithread (1, 2, 3 ciclos = 3, 6, 9 passagens); o regulador de carga tira um quando o PC está atrasado</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 ciclo</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 ciclos</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 ciclos</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>Ciclos de descodificação FT8 só em escuta</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › Descodificar › Parâmetros › Ciclos de descodificação › Só escuta (TX desligada)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>só com a TX desligada: substitui a linha acima</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>Como acima</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>Sensibilidade do descodificador FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › Descodificar › Parâmetros › Sensibilidade do descodificador</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>em cada descodificação FT8 multithread; o regulador de carga baixa-a primeiro</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Mínima</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>Limiares baixos</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>Limiares baixos + subpassagem</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>Início do descodificador FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › Descodificar › Parâmetros › Início do descodificador</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>em cada período FT8: 2-Stage e 3-Stage acrescentam uma ou duas descodificações antecipadas</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>Cedo</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>Tarde</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>Redução de candidatos FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › Descodificar › Potência do PC › Redução de candidatos FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>em cada descodificação FT8 multithread</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>Desligada: todos os candidatos</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>Em 40 períodos de teste: 40% = menos 13% de tempo com menos 0,2% de descodificações.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>Adaptar o descodificador ao PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › Descodificar › Potência do PC</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>sempre: quando o PC está atrasado tira candidatos, sensibilidade e ciclos, e descodifica até 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ligado</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desligado</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>Mantenha-o ligado: num PC lento é ele que alivia o trabalho.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>Histórico AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › Descodificar › AP e média</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>Útil e leve: está bem também num PC antigo.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reter as AP fracas não confirmadas</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>para cada linha AP fraca; alguns pedidos ao PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>Ativar AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>em cada descodificação FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>Procura de indicativo DX em banda larga</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › Descodificar › Parâmetros</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>em cada descodificação FT8 multithread com um indicativo DX escrito</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>Recuperação de deriva (a partir de 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › Descodificar › Recuperação de deriva</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 a partir de 144 MHz, só nos períodos em que o DX não é descodificado</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Reconhecer o SuperFox no FT8 normal</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › Descodificar › Modo</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>mais uma descodificação SuperFox a cada 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>Já desligado por omissão nos PCs com menos de 4 threads.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>Média (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>só Q65 e JT65, em cada período</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Fase tardia (3.ª descodificação)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › Descodificar › Fase tardia FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>em cada período FT8/FT4 depois da descodificação final; é saltada automaticamente quando a final está atrasada</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>Menos de 1% de linhas a mais numa banda cheia (6 horas do registo do operador).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Fase tardia: motor MSHV</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Mshv)</source>
+        <translation>só no ficheiro de definições (NBM/Late/Mshv)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>em cada período, só com a fase tardia ligada</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>Desligado, o motor já carregado fica na memória até reiniciar.</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Fase tardia: motor Decodium</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Late/Decodium)</source>
+        <translation>só no ficheiro de definições (NBM/Late/Decodium)</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on and Windows 10 or later</source>
+        <translation>em cada período, só com a fase tardia ligada e Windows 10 ou posterior</translation>
+    </message>
+    <message>
+        <source>It never runs on Windows 7.</source>
+        <translation>Nunca funciona no Windows 7.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX em paralelo (comparação)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › Ferramentas › Testes e comparações</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>sempre enquanto o JTDX está aberto: um programa inteiro que descodifica em cada período</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>Só para testes.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV em paralelo (comparação)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>sempre enquanto o MSHV está aberto: um programa inteiro que descodifica em cada período</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>Descodificadores MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › Descodificar › Meteor scatter › Descodificadores MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>só MSK144, em cada ping; muito mais com pings frequentes</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>Automático (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>Só WSJT-X</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>Só MSHV</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>Só MSHV é o mais leve, mas então o WSJT-X deixa de descodificar cada ping em tempo real.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>Somar tramas dentro de um ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>só MSK144, nos pings</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>Mantenha-a ligada: desligada, os pings fracos perdem-se.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>Ecrã MS: Auto (rede neuronal)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>Ecrã MS › Auto</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>no fim de cada período MS: até 4 zonas descodificadas como com um clique</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>Ecrã MS: Tempo real</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>Ecrã MS › Tempo real</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 com pings: até 12 pings por período, 2 tentativas cada</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>Ficam a descodificação no fim do período e a do clique.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>Ecrã MS: também MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>Ecrã MS › Também MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>em cada bloco de áudio, em FSK441, JTMS e ISCAT com o ecrã MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>Sozinha ocupa mais de um núcleo antigo.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2.º descodificador (N)</translation>
+    </message>
+    <message>
+        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
+        <translation>Definições › Geral; ☰ › Descodificar › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>só FSK441, em cada período</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>Escuta dupla SDR + rádio</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>sempre com o SDR ligado: um segundo canal descodificado em cada período</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>Segundo canal do SDR</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>em cada período do segundo canal</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>Mais leve em FSK441, mais pesado em MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>Escuta de banda larga HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › Ferramentas › Escuta de banda larga HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>em cada período de cada canal; com «Preencher» até um núcleo antigo inteiro</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>Num PC antigo no máximo 2-4 canais FT8; cada modo extra num canal (FT4, FT2) custa mais ou menos outro tanto.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>Saída I/Q para QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives</source>
+        <translation>sempre enquanto o SDR recebe</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>Servidor TCI para outros programas</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › Ferramentas › Servidores para outros programas</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>só enquanto um programa está ligado</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>Servidor rigctld para outros programas</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>só quando outro programa pede</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>Desenho da cascata e do espetro</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>sempre; com a GPU o driver de vídeo ocupa 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automático (GPU se adequada)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Sempre com a GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Sempre com o CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>Abaixo de 6 GB de RAM, Automático já desenha com o CPU.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>Desenho do texto</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › Ver › Texto com FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>sempre, em cada texto desenhado; a mudança aplica-se no próximo arranque</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>GDI do Windows</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>Vista da janela</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › Ver › Disposição da janela principal</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>sempre, enquanto chegam as descodificações</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>Compacta</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>JTDX, two columns</source>
+        <translation>JTDX, duas colunas</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>Estações que me chamam sob a caixa TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › Ver</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>sempre, 4 vezes por segundo</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › Acessórios › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 50 MHz up</source>
+        <translation>a cada 30 s, só a partir de 50 MHz</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Atualizar CALL3.TXT e LoTW todos os dias</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › Ficheiro › Listas e bases de dados</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>uma vez por dia: descarregamento, fusão e reescrita, com um pico curto de memória</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>O único pico grande do dia num PC de 4 GB: pode ser desligado e atualizado à mão de vez em quando.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Completar os locators em falta a partir do G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>no máximo um pedido por minuto</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>Sublinhado amarelo: copiou-me (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › Ver › Aparência › Já trabalhado</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>um pedido a cada 10 minutos e o cluster DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>Cluster PSK Reporter DM4X</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>só no ficheiro de definições (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>sempre enquanto está ligado, só com o sublinhado amarelo ativo</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>Spots no PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>Definições › Relatórios</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>cada linha descodificada vai para uma cache, um pacote a cada 2 minutos</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>Enviar frequência e modo ao Cloudlog ou Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>um pedido por segundo enquanto a frequência ou o modo mudam, caso contrário um por minuto</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: quem o recebeu (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › Acessórios › Janelas</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>só WSPR: um pedido 5 minutos depois de cada transmissão</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>Guardar ficheiros WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › Ficheiro › Guardar</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>em cada período: uma cópia do áudio escrita numa thread</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>Guardar descodificados</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>Guardar todos</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>Leve para o CPU; num disco pequeno guarde só os descodificados.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Cópia diária do log (últimos 14 dias)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › Ficheiro › Log</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>a cada hora, só se o log mudou</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT do rádio em detalhe no registo detalhado</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › Ficheiro › Registo detalhado</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>sempre, depois de reiniciar: uma linha por cada consulta CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>Só para estudar um problema do rádio.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>Prioridade mais alta para o NBMODES e os seus descodificadores</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>Definições › Diversos › PC lento</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>uma olhadela aos processos a cada 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>Recomendada num PC antigo: um antivírus ou um navegador já não atrasam as descodificações.</translation>
     </message>
 </context>
 </TS>

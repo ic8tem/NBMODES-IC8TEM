@@ -214,6 +214,45 @@ private slots:
       QVERIFY (b->geometry ().right () < block.width ());
   }
 
+  // IC8TEM-Claude (19/12, voce 536, IK0NHT: «le opzioni di ascolto si possono anche allungare verso il basso»): nella colonna Stato
+  // il blocco va a capo e cresce in altezza invece di chiedere larghezza; i pulsanti restano interi
+  void wraps_down_instead_of_asking_width ()
+  {
+    Hub hub;
+    QWidget window;
+    window.resize (1000, 400);
+    Block block {&hub, {}, true, &window};
+    QVERIFY (!block.hasHeightForWidth ());   // di serie come prima (MSHV, JTDX, compatta)
+    int const two = block.minimumSizeHint ().width ();
+    block.setWrap (true);
+    QVERIFY (block.hasHeightForWidth ());
+    QCOMPARE (block.unwrappedWidth (), two);
+    int const least = block.minimumSizeHint ().width ();
+    QVERIFY (least < two);   // il minimo non e' piu' quello delle due righe
+    QVERIFY (block.heightForWidth (least) > block.heightForWidth (two));
+    QCOMPARE (block.heightForWidth (two), block.heightForWidth (two + 1));
+    window.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&window));
+    auto inside = [&block] {
+        for (auto * b : block.findChildren<QToolButton *> ())
+          if (b->isVisibleTo (&block) && (b->geometry ().right () >= block.width () || b->width () < b->sizeHint ().width ()))
+            return false;
+        return true;
+      };
+    block.resize (two, block.heightForWidth (two));
+    QTRY_VERIFY (block.twoRows ());
+    QVERIFY (inside ());
+    block.resize (two - 1, block.heightForWidth (two - 1));
+    QTRY_VERIFY (block.lines () > 2);
+    QVERIFY (inside ());
+    block.resize (least, block.heightForWidth (least));
+    QTRY_COMPARE (block.lines (), 10);   // un pulsante per riga, con le scritte sopra
+    QVERIFY (inside ());
+    // a capo e di nuovo largo: torna su due righe
+    block.resize (two, block.heightForWidth (two));
+    QTRY_VERIFY (block.twoRows ());
+  }
+
   void panel_shows_and_sets_the_same_state ()
   {
     Hub hub;

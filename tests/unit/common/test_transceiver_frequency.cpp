@@ -20,6 +20,9 @@ namespace
     // IC8TEM-Claude (12/12): letture in piu' prima del rifiuto, per i comandi rimandati (frequency_resends)
     static constexpr unsigned resend_polls = polls_to_stabilize * frequency_resends;
     static constexpr unsigned resends = frequency_resends;
+    // IC8TEM-Claude (19/12, voce 538, DK5EW): letture per giro e attese col PTT ancora letto acceso dopo la fine TX
+    static constexpr unsigned stabilize = polls_to_stabilize;
+    static constexpr unsigned tail_waits = frequency_ptt_tail_waits;
     void transmitting (bool on) {update_PTT (on);}
     std::function<void (Frequency)> rx_operation;
     std::function<void (Frequency)> tx_operation;
@@ -34,6 +37,7 @@ namespace
     // rileggono la frequenza; ptt_on_commands conta i do_ptt(true) per provare l'ordine frequenza TX / PTT
     bool readback_in_tx = true;
     int ptt_on_commands = 0;
+    int ptt_off_commands = 0;   // IC8TEM-Claude (19/12, voce 538, DK5EW): PTT spento ripetuto
     int resolution_code = 0;
     // 12/12 (IZ8DSX): radio che si apre gia' in split, VFO B altrove
     Frequency start_tx = 0;
@@ -83,7 +87,7 @@ namespace
       else {update_other_frequency (value); update_split (value != 0);}
     }
     void do_mode (MODE mode) override {++mode_commands; update_mode (mode);}
-    void do_ptt (bool value) override {if (value) ++ptt_on_commands; update_PTT (value);}
+    void do_ptt (bool value) override {if (value) ++ptt_on_commands; else ++ptt_off_commands; update_PTT (value);}
     bool frequency_readback_expected (Path, Frequency) const override
     {return readback_expected && readable && (readback_in_tx || !state ().ptt ());}
     bool mode_readback_expected () const override {return mode_readable;}
@@ -584,8 +588,11 @@ private Q_SLOTS:
   }
 
   // v360 (seconda revisione del 12/12, caso 2): radio letta in TX senza che la TX sia voluta (PTT-off perso col
-  // rientro di RF). Niente rinvio e niente attesa: alla terza lettura Failed come nella 1.9.0, cosi' close_rig e
-  // shutdown rimandano do_ptt(false) invece di lasciare la radio in TX senza limite
+  // rientro di RF). Niente rinvio della frequenza a una radio in TX e niente TX senza limite: alla fine Failed, cosi'
+  // close_rig e shutdown rimandano do_ptt(false).
+  // IC8TEM-Claude (19/12, voce 538, DK5EW): prima del Failed si ripete il PTT spento e si aspettano altre
+  // polls_to_stabilize letture, al massimo frequency_ptt_tail_waits volte (l'IC-9700 legge il PTT acceso per ~1,2 s
+  // dopo il PTT spento); qui la radio resta in TX: Failed dopo le attese, mai un comando di frequenza in piu'
   void unconfirmed_frequency_fails_when_rig_reads_ptt ()
   {
     Transceiver::logger_type logger;
@@ -597,11 +604,24 @@ private Q_SLOTS:
     state.frequency_request (Path::Tx, {});
     QSignalSpy results {&rig, &Transceiver::frequency_result};
     rig.set (state, 2);
-    rig.transmitting (true);
-    for (unsigned i = 0; i < 2; ++i) rig.poll_complete ();
+    auto const offs = rig.ptt_off_commands;
+    auto poll = [&rig] {rig.transmitting (true); rig.poll_complete ();};   // ogni lettura dice ancora PTT acceso
+    for (unsigned i = 0; i < 2; ++i) poll ();
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
-    rig.poll_complete ();
+    poll ();   // terza lettura: prima attesa, PTT spento ripetuto
+    QCOMPARE (rig.ptt_off_commands, offs + 1);
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    for (unsigned wait = 2; wait <= FrequencyRig::tail_waits; ++wait)
+      {
+        for (unsigned i = 0; i < FrequencyRig::stabilize; ++i) poll ();
+        QCOMPARE (rig.ptt_off_commands, offs + int (wait));
+        QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+      }
+    for (unsigned i = 1; i < FrequencyRig::stabilize; ++i) poll ();
+    QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Pending);
+    poll ();
     QCOMPARE (rig.rx_commands, 1);   // nessun comando di frequenza a una radio in TX
+    QCOMPARE (rig.ptt_off_commands, offs + int (FrequencyRig::tail_waits));
     QCOMPARE (qvariant_cast<Result> (results.last ().at (0)).outcome, Outcome::Failed);
   }
 
