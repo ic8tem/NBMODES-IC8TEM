@@ -8,6 +8,7 @@
 #include <QScrollArea>
 #include <QSet>
 #include <QtTest>
+#include <QFontDatabase>
 
 #include "widgets/NbmCpuLoad.hpp"
 #include "widgets/NbmCpuLoadPage.hpp"
@@ -218,11 +219,28 @@ private Q_SLOTS:
   }
 
   // la linguetta entra in una finestra delle Impostazioni a 1024x768 senza barra orizzontale
+  // IC8TEM-Claude (19/12, voce 531, IT9SVJ): col carattere vero del programma (Inter 9,75 pt, come
+  // test_configuration_dialog_layout): offscreen senza caratteri le scritte misurano molto di piu'
   void pageFitsSmallScreen ()
   {
+    for (auto const * file : {"Inter-Regular.ttf", "Inter-SemiBold.ttf", "Inter-Bold.ttf"})
+      QVERIFY (QFontDatabase::addApplicationFont (QStringLiteral (NBM_FONTS_DIR "/") + file) >= 0);
+    auto const old = qApp->font ();
+    QFont font {QStringLiteral ("Inter")};
+    font.setPointSizeF (9.75);
+    qApp->setFont (font);
     nbm::CpuLoadPage page;
     page.setPcInfo (2, 4096);
-    QVERIFY2 (page.minimumSizeHint ().width () <= 780, qPrintable (QString::number (page.minimumSizeHint ().width ())));
+    int const w = page.minimumSizeHint ().width ();
+    QString wide;   // se non entra: i controlli piu' larghi, per sapere quale scritta accorciare
+    for (auto const * c : page.findChildren<QWidget *> ())
+      if (c->minimumSizeHint ().width () > 300)
+        wide += QStringLiteral (" %1 %2 (%3)").arg (QLatin1String {c->metaObject ()->className ()}, c->objectName ())
+                  .arg (c->minimumSizeHint ().width ());
+    qApp->setFont (old);
+    // a 1024x768 la finestra delle Impostazioni lascia circa 970 px alla pagina (foto della voce 531 a 1024x768, in
+    // italiano e in inglese, senza barra orizzontale); con Inter la pagina chiede circa 906 px
+    QVERIFY2 (w <= 960, qPrintable (QString::number (w) + wide));
   }
 };
 
