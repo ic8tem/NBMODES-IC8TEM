@@ -5,6 +5,7 @@
 #include <QAbstractSpinBox>
 #include <QApplication>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -558,6 +559,26 @@ bool SettingsDialogLayout::applyStyle (QDialog& dialog, Ui::configuration_dialog
 QScrollArea * SettingsDialogLayout::pageScrollArea (QWidget * page)
 {
   return findPageScrollArea (page);
+}
+
+// IC8TEM-Claude (20/12, voce 525 seguito, test_configuration_udp_destinations rosso in rel1100): quando compare
+// un'etichetta (l'errore della destinazione UDP) Qt rifa' subito il layout della pagina, ma l'area scorrevole ricalcola
+// l'altezza del contenuto (heightForWidth) solo se il contenuto scende sotto la sua misura minima. Con le etichette a capo
+// del riquadro «Server TCI per gli altri programmi» il contenuto era gia' piu' alto della minima: restava alto 1031 px
+// invece di 1098 e l'errore usciva schiacciato (57 px su 77). Qui la pagina ricalcola subito, senza aspettare il giro
+// degli eventi (l'errore si vede e si controlla subito dopo l'OK).
+void SettingsDialogLayout::refreshPageHeight (QWidget * inside)
+{
+  for (auto * w = inside; w; w = w->parentWidget ())
+    if (auto * area = qobject_cast<QScrollArea *> (w))
+      {
+        if (!area->property (scroll_area_marker).toBool ()) return;
+        if (auto * content = area->widget ())
+          if (auto * layout = content->layout ()) layout->activate ();
+        QEvent layout_request {QEvent::LayoutRequest};
+        QCoreApplication::sendEvent (area, &layout_request);
+        return;
+      }
 }
 
 QSize SettingsDialogLayout::preferredWindowSize (QDialog& dialog,

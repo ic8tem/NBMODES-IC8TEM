@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (19/12, voce 525 seguito): i campi dei parametri del server TCI per gli altri programmi (vedi .hpp)
 #include "NbmTciServerParams.hpp"
+#include "SettingsDialogLayout.hpp"   // 20/12: la pagina delle Impostazioni ricalcola l'altezza
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -99,7 +100,12 @@ namespace nbm
 
   void TciServerParamsEditor::follow ()
   {
-    lanWarning_->setVisible (address_->currentData ().toBool ());
+    bool const lan = address_->currentData ().toBool ();
+    if (lanWarning_->isHidden () == lan)
+      {
+        lanWarning_->setVisible (lan);
+        SettingsDialogLayout::refreshPageHeight (lanWarning_);   // 20/12: avviso intero anche in Impostazioni
+      }
     // il formato di serie serve solo se l'audio passa
     rate_->setEnabled (audio_->isChecked ());
     type_->setEnabled (audio_->isChecked ());
@@ -162,10 +168,16 @@ namespace nbm
       }
     error_->setText (why);
     error_->show ();
+    SettingsDialogLayout::refreshPageHeight (error_);
     return why;
   }
 
-  void TciServerParamsEditor::clearError () {error_->hide ();}
+  void TciServerParamsEditor::clearError ()
+  {
+    if (error_->isHidden ()) return;
+    error_->hide ();
+    SettingsDialogLayout::refreshPageHeight (error_);
+  }
   QWidget * TciServerParamsEditor::portField () const {return port_;}
 
   QString TciServerParamsEditor::lanAddress ()
