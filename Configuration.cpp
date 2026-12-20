@@ -1,4 +1,5 @@
 #include "Configuration.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "logbook/BandGroups.hpp"
 #include "widgets/NbmNotifyPage.hpp"
 #include "widgets/NbmMenuTips.hpp"
@@ -4892,6 +4893,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   lotw_users_.load (ui_->LotW_CSV_URL_line_edit->text (), fetch_if_needed);
 
   transceiver_thread_ = new QThread {this};
+  nbm::applySafeStack (transceiver_thread_);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata (Hamlib)
   transceiver_thread_->start ();
   {
     // IC8TEM-Claude (17/12, voce 479, tester IK0LYL): se il thread della radio resta fermo in una chiamata alla porta

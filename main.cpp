@@ -51,6 +51,7 @@
 #include <QProgressDialog>
 
 #include "ExceptionCatchingApplication.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Logger.hpp"
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
@@ -639,6 +640,9 @@ int main(int argc, char *argv[])
   // programma senza traccia). Su Windows non fa niente.
   nbm::crash::ignoreBrokenPipe ();
   ExceptionCatchingApplication a(argc, argv);
+  // IC8TEM-Claude (20/12, voce 551): pool globale di QtConcurrent (decodifica veloce JT9, WAV, ricerca della radio con
+  // Hamlib...) con la pila sicura sul Mac (16 MB invece di 512 KB) prima che nasca il primo thread; Windows invariato
+  nbm::applySafeStack (QThreadPool::globalInstance ());
 #ifdef Q_OS_WIN
   if (nbm_freetype) qunsetenv ("QT_QPA_PLATFORM");
 #endif

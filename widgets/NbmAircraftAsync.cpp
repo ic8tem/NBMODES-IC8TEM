@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 174): vedi NbmAircraftAsync.hpp
 #include "NbmAircraftAsync.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QFutureWatcher>
 #include <QElapsedTimer>
@@ -39,6 +40,7 @@ namespace nbm
         static QThreadPool p;
         static bool const once = [] {
             p.setMaxThreadCount (1);
+            nbm::applySafeStack (&p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
             p.setExpiryTimeout (10000);
             return true;
           } ();

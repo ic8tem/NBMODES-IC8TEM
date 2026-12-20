@@ -11,6 +11,7 @@
 // Le funzioni del bozzetto non ancora disponibili sono grigie con "in arrivo".
 
 #include "mainwindow.h"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmMenuTips.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
@@ -7960,6 +7961,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   static QThreadPool * pickPool = [] {
       auto * p = new QThreadPool (qApp);
       p->setMaxThreadCount (1);
+      nbm::applySafeStack (p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata (mskrtd, Fortran)
       QObject::connect (qApp, &QCoreApplication::aboutToQuit, p, [] {pickQuit.storeRelease (1);});
       return p;
     } ();

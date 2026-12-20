@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmUpdater.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
 #include "NbmUpdateRestart.hpp"   // voce 546: script, riavvio e impostazioni di prima
@@ -151,6 +152,7 @@ namespace
     static QThreadPool p;
     static bool const once = [] {
         p.setMaxThreadCount (1);
+        nbm::applySafeStack (&p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
         p.setExpiryTimeout (10000);
         return true;
       } ();
