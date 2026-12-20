@@ -363,6 +363,49 @@ jobs:
           codesign --force --options runtime --entitlements "$ENT" --sign - "$APP"
           codesign --verify --deep --strict --verbose=2 "$APP"
 
+      # IC8TEM-Claude (20/12, voce 545, IK0LYL su macOS: «ALLCALL7.TXT is too short or broken?» in Attivita' di banda).
+      # La 1.11.0 cercava i dati in «wsjtx.app» dopo che questo workflow aveva rinominato il bundle (corretto dalla voce 543
+      # in qt_helpers.cpp), ma qui nessun passo controllava che i file ci fossero e che il decoder del bundle li trovasse:
+      # build-macos.yml lo fa, questo no. Ora, sull'app gia' firmata e prima del .dmg:
+      #  - i file dati di CMake (CMake/Sources.cmake, WSJTX_DATA_FILES) in Contents/Resources/wsjtx, non vuoti, e
+      #    ALLCALL7.TXT con almeno 1000 righe;
+      #  - il decoder del bundle, con -r su quella cartella (come ShmemDecoderBackend e la fase tardiva), decodifica un
+      #    periodo FT8 di prova col decoder multithread (-M, quello che legge ALLCALL7.TXT in cwfilter.f90) senza la riga
+      #    «ALLCALL7.TXT is too short or broken?».
+      - name: Controllo dei dati nel bundle (voce 545)
+        run: |
+          set -euo pipefail
+          APP="${{ steps.stage.outputs.app }}"
+          DATA="$APP/Contents/Resources/wsjtx"
+          for f in cty.dat cty.dat_copyright.txt grid.dat state_data.bin sat.dat JPLEPH eclipse.txt ALLCALL7.TXT CALL3.TXT; do
+            if [ ! -s "$DATA/$f" ]; then
+              echo "::error::file dati mancante o vuoto nel bundle: Contents/Resources/wsjtx/$f"
+              exit 1
+            fi
+          done
+          righe=$(wc -l < "$DATA/ALLCALL7.TXT" | tr -d ' ')
+          if [ "$righe" -lt 1000 ]; then
+            echo "::error::ALLCALL7.TXT nel bundle ha solo $righe righe"
+            exit 1
+          fi
+          T="${RUNNER_TEMP}/prova-dati"
+          rm -rf "$T" && mkdir -p "$T"
+          cp samples/FT8/210703_133430.wav "$T/"
+          set +e
+          ( cd "$T" && OMP_STACKSIZE=16M "$APP/Contents/MacOS/jt9" -8 -M -p 15 -d 1 -r "$DATA" -a "$T" -t "$T" "$T/210703_133430.wav" ) > "$T/uscita.txt" 2>&1
+          rc=$?
+          set -e
+          head -n 20 "$T/uscita.txt"
+          if grep -q "ALLCALL7.TXT is too short or broken" "$T/uscita.txt"; then
+            echo "::error::il decoder del bundle non legge $DATA/ALLCALL7.TXT"
+            exit 1
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::il decoder del bundle e' uscito con $rc"
+            exit 1
+          fi
+          echo "Dati del bundle a posto: $(ls "$DATA" | wc -l | tr -d ' ') file in Contents/Resources/wsjtx, ALLCALL7.TXT $righe righe"
+
       - name: Pacchetto .dmg
         run: |
           set -euo pipefail
