@@ -22552,6 +22552,14 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <translation>Il sottolineato giallo «mi ha ricevuto» è spento: l&apos;elenco si legge da PSK Reporter solo mentre questa finestra è aperta, ogni 5 minuti.</translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>CQ selettivo</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ selettivo in FT8 e FT4 (CQ DX, CQ NA, CQ POTA...): va nel Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Scheda Multi Answer</translation>
     </message>

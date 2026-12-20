@@ -30,6 +30,7 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include "widgets/NbmCardNarrow.hpp"
+#include "widgets/NbmCqDirected.hpp"   // voce 529: voci del CQ selettivo
 
 namespace
 {
@@ -277,6 +278,18 @@ namespace
           b->setObjectName (QString::fromUtf8 (t));
           after << b;
           row2->addWidget (b);
+          if (t == l.macros)
+            {
+              // IC8TEM-Claude (19/12, voce 529): il CQ selettivo dopo «Macro», come nbmCqDirCreate (voce piu' larga
+              // «CQ SOTA»): la scheda stretta deve starci ancora
+              auto * cqd = new QComboBox {more};
+              cqd->setObjectName (QStringLiteral ("nbmCqDirCombo"));
+              cqd->addItems (nbm::cqdir::choices ());
+              cqd->setSizeAdjustPolicy (QComboBox::AdjustToContents);
+              cqd->setSizePolicy (QSizePolicy::Fixed, QSizePolicy::Fixed);
+              after << cqd;
+              row2->addWidget (cqd);
+            }
         }
       for (auto const * t : {"Clear Avg", "Echo"})   // nascosti in FT8, come ClrAvgButton e sbEchoAvg
         {
@@ -592,7 +605,10 @@ private Q_SLOTS:
   void borrowedWidgetStaysAndOrderIsRestored ()
   {
     Card c {italian};
-    auto * log = c.after[1];
+    // voce 529: dopo Macro ora c'e' il CQ selettivo, Log QSO si cerca per nome
+    QWidget * log = nullptr;
+    for (auto * w : c.after) if (w->objectName () == QString::fromUtf8 (italian.log)) log = w;
+    QVERIFY (log);
     // prestato (come fa la vista compatta): fuori dalle due righe
     c.row2->removeWidget (log);
     c.narrow (true);
@@ -601,9 +617,9 @@ private Q_SLOTS:
     // restituito al posto sbagliato (in fondo alla seconda riga)
     c.row2b->insertWidget (nbm::card::beforeTrailingStretch (c.row2b), log);
     QVERIFY (nbm::card::splitRow (c.row2, c.row2b, c.genStd, c.after, true));
-    QCOMPARE (c.row2b->indexOf (log), 1);   // dopo Macro, come prima
+    QCOMPARE (c.row2b->indexOf (log), 2);   // dopo Macro e CQ selettivo, come prima
     c.narrow (false);
-    QCOMPARE (c.row2->indexOf (log), c.row2->indexOf (c.genStd) + 2);
+    QCOMPARE (c.row2->indexOf (log), c.row2->indexOf (c.genStd) + 3);
   }
 
   void clippedSeesSqueezedAndHidden ()

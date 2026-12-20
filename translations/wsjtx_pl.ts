@@ -21501,6 +21501,14 @@ Znak, SNR w dB, odległość lub kraj, ile minut temu. ⧉ otwiera pełną list�
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Kierunkowe CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Kierunkowe CQ w FT8 i FT4 (CQ DX, CQ NA, CQ POTA...): trafia do Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Karta Multi Answer</translation>
     </message>

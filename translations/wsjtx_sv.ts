@@ -20956,6 +20956,14 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Riktat CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Riktat CQ i FT8 och FT4 (CQ DX, CQ NA, CQ POTA...): hamnar i Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer-kort</translation>
     </message>

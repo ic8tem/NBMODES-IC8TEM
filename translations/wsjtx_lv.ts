@@ -20845,6 +20845,14 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Virzīts CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Virzīts CQ FT8 un FT4 (CQ DX, CQ NA, CQ POTA...): nonāk Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer kartīte</translation>
     </message>

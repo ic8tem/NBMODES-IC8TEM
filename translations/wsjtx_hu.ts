@@ -21164,6 +21164,14 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Irányított CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Irányított CQ FT8-ban és FT4-ben (CQ DX, CQ NA, CQ POTA...): a Tx6-ba kerül</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer kártya</translation>
     </message>

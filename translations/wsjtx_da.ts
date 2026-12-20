@@ -22133,6 +22133,14 @@ Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde lis
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Rettet CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Rettet CQ i FT8 og FT4 (CQ DX, CQ NA, CQ POTA...): går til Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi Answer-kort</translation>
     </message>

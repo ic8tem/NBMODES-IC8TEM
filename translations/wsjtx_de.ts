@@ -21405,6 +21405,14 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         </translation>
     </message>
     <message>
+        <source>Directed CQ</source>
+        <translation>Gerichteter CQ</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>Gerichteter CQ in FT8 und FT4 (CQ DX, CQ NA, CQ POTA...): kommt in Tx6</translation>
+    </message>
+    <message>
         <source>Multi Answer card</source>
         <translation>Multi-Answer-Karte</translation>
     </message>

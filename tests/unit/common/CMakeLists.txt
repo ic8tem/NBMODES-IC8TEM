@@ -1227,6 +1227,15 @@ target_link_libraries (test_nbm_cq_return Qt5::Test)
 add_test (NAME test_nbm_cq_return COMMAND test_nbm_cq_return)
 set_tests_properties (test_nbm_cq_return PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo (CQ NA...) fuori dal Fox con la casella SuperFox accesa, in
+# tutte le viste (NbmCqDirected.hpp; le prove sui sorgenti leggono mainwindow.cpp e mainwindow_nbmlayout.cpp)
+add_executable (test_nbm_cq_directed test_nbm_cq_directed.cpp)
+target_include_directories (test_nbm_cq_directed PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_cq_directed PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_cq_directed Qt5::Test)
+add_test (NAME test_nbm_cq_directed COMMAND test_nbm_cq_directed)
+set_tests_properties (test_nbm_cq_directed PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (16/12, voce 455, IZ1DNQ): dial TX vicina alla RX prima del PTT
 add_executable (test_nbm_tx_window test_nbm_tx_window.cpp)
 target_include_directories (test_nbm_tx_window PRIVATE ${CMAKE_SOURCE_DIR})
