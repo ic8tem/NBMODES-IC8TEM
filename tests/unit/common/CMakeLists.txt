@@ -2026,3 +2026,13 @@ add_executable (test_nbm_cfg_write test_nbm_cfg_write.cpp)
 target_include_directories (test_nbm_cfg_write PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_cfg_write Qt5::Test)
 add_test (NAME test_nbm_cfg_write COMMAND test_nbm_cfg_write)
+set_tests_properties (test_nbm_cfg_write PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (19/12, voce 542): cascata, al movimento del mouse si ridisegnano solo le strisce delle linee bianche
+add_executable (test_plotter_hover
+  test_plotter_hover.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/plotter.cpp)
+target_link_libraries (test_plotter_hover PRIVATE wsjt_qt Qt5::Test)
+wsjt_link_common_fortran (test_plotter_hover)
+add_test (NAME test_plotter_hover COMMAND test_plotter_hover)
+set_tests_properties (test_plotter_hover PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)

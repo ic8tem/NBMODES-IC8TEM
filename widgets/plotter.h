@@ -12,6 +12,7 @@
 #include <QSize>
 #include <QImage>
 #include <QPainter>
+#include <QRegion>
 #include <QVector>
 #include <QColor>
 #include <QToolTip>
@@ -37,6 +38,10 @@ public:
   bool gpuRendering () const {return m_glView;}
   void paintTo (QPainter&);
   void refresh ();
+  // IC8TEM-Claude (19/12, voce 542): al movimento del mouse ridisegna solo le strisce delle linee bianche (senza GPU)
+  void refreshHover ();
+  QRegion hoverDirtyRegion ();   // le strisce da ridisegnare: linee vecchie e nuove
+  QRegion hoverLastRegion () const {return m_hoverLastRegion;}   // l'ultima chiesta da refreshHover (per le prove)
   explicit CPlotter(QWidget *parent = 0);
   ~CPlotter();
 
@@ -199,6 +204,18 @@ private:
   // plotter con due linee bianche, fuso a ogni ridisegno col mouse sopra) bastano la distanza e il fondo delle linee
   int m_hoverWidthPx {-1};      // -1 = niente linee (barre spente o non ancora calcolate)
   int m_hoverBottomPx {0};
+  // IC8TEM-Claude (19/12, voce 542): dove paintTo ha tracciato davvero le linee bianche l'ultima volta (x = -1: nessuna).
+  // Non e' m_lastPaintedX, che leaveEvent azzera senza ridisegnare: le linee vecchie restano a video fino al prossimo
+  // disegno e vanno cancellate lo stesso
+  int m_hoverPaintedX {-1};
+  int m_hoverPaintedW {0};
+  int m_hoverPaintedBottom {0};
+  // voce 542, revisione: dove refreshHover ha chiesto le linee l'ultima volta. Serve se un grab () o render () ridisegna
+  // fuori schermo dopo leaveEvent: paintTo azzera m_hoverPaintedX ma a video le linee vecchie ci sono ancora
+  int m_hoverShownX {-1};
+  int m_hoverShownW {0};
+  int m_hoverShownBottom {0};
+  QRegion m_hoverLastRegion;
   QPixmap m_WaterfallPixmap;
   bool m_nbmMaskOn {false};          // voce 185
   nbm::CarrierMask m_nbmMask;
