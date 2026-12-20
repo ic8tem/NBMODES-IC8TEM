@@ -160,6 +160,52 @@ private Q_SLOTS:
     QCOMPARE (closed.size (), 0);
   }
 
+  // IC8TEM-Claude (20/12, voce 545, IK0LYL su macOS: chiusure improvvise): un server UDP vuoto (Impostazioni, o
+  // «Riconnetti» con il campo vuoto) emetteva close () e MainWindow chiudeva NBMODES. Ora la presa si ferma e basta;
+  // il messaggio «Close» di un programma collegato chiude ancora, come prima.
+  void emptyServerDoesNotCloseClient ()
+  {
+    QUdpSocket receiver;
+    QVERIFY (receiver.bind (QHostAddress {QHostAddress::LocalHost}, 0));
+    MessageClient client {"test-client", "version", "revision", "127.0.0.1", receiver.localPort (), {}, 1};
+    QTRY_VERIFY (receiver.hasPendingDatagrams ());
+    QSignalSpy closed {&client, &MessageClient::close};
+    client.set_server (QString {}, {});
+    client.set_server (QString {}, {});   // anche due volte di fila (Riconnetti premuto di nuovo)
+    QTest::qWait (50);
+    QCOMPARE (closed.size (), 0);
+    // si torna a un server vero: si riprende a mandare
+    while (receiver.hasPendingDatagrams ()) receiver.receiveDatagram ();
+    client.set_server ("127.0.0.1", {});
+    client.status_update (static_cast<MessageClient::Frequency> (7074000), "FT8", QString {}, QString {},
+                          "FT8", false, false, false, 1500, 1500, "N0CALL", "AA00",
+                          QString {}, false, QString {}, false, static_cast<quint8> (0),
+                          50, 15, "Default", QString {});
+    QTRY_VERIFY (receiver.hasPendingDatagrams ());
+    QCOMPARE (closed.size (), 0);
+  }
+
+  void closeMessageStillClosesWhenRequestsAccepted ()
+  {
+    QUdpSocket receiver;
+    QVERIFY (receiver.bind (QHostAddress {QHostAddress::LocalHost}, 0));
+    MessageClient client {"test-client", "version", "revision", "127.0.0.1", receiver.localPort (), {}, 1};
+    QTRY_VERIFY (receiver.hasPendingDatagrams ());
+    auto const endpoint = receiver.receiveDatagram ();
+    QSignalSpy closed {&client, &MessageClient::close};
+    QByteArray message;
+    {
+      NetworkMessage::Builder out {&message, NetworkMessage::Close, "test-client", 2};
+    }
+    client.enable (false);   // «Accetta richieste UDP» spento (di serie): ignorato
+    receiver.writeDatagram (message, endpoint.senderAddress (), endpoint.senderPort ());
+    QTest::qWait (100);
+    QCOMPARE (closed.size (), 0);
+    client.enable (true);
+    receiver.writeDatagram (message, endpoint.senderAddress (), endpoint.senderPort ());
+    QTRY_COMPARE (closed.size (), 1);
+  }
+
   void advertisementTracksRequestAuthorization ()
   {
     QUdpSocket receiver;

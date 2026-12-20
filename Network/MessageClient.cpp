@@ -286,6 +286,12 @@ void MessageClient::impl::host_info_results (QHostInfo host_info)
         {
           server_ = server_addresses[0];
         }
+      else
+        {
+          // IC8TEM-Claude (20/12, voce 545): prima si finiva in start () con l'indirizzo vuoto, che chiudeva NBMODES;
+          // ora lo si dice nella riga Rete del riquadro Stato
+          Q_EMIT self_->error ("UDP server DNS lookup returned no address");
+        }
     }
   start ();
 }
@@ -294,7 +300,14 @@ void MessageClient::impl::start ()
 {
   if (server_.isNull ())
     {
-      Q_EMIT self_->close ();
+      // IC8TEM-Claude (20/12, voce 545, IK0LYL su macOS: «ogni tanto all'improvviso si chiude, anche senza trasmettere»):
+      // qui WSJT-X emetteva close (), lo stesso segnale del messaggio UDP «Close», e MainWindow chiudeva tutto il
+      // programma senza chiedere. Succedeva con il server UDP vuoto nelle Impostazioni (anche premendo «Riconnetti»
+      // nel riquadro Stato, che rifa' set_server) o con una ricerca DNS senza indirizzi. Un server UDP che manca vuol
+      // dire solo «non mandare niente»: si chiude la presa e si buttano i messaggi in attesa, NBMODES resta acceso.
+      // Il programma si chiude ancora, come prima, solo col messaggio «Close» di un programma collegato (e solo con
+      // «Accetta richieste UDP» acceso).
+      if (state () != UnconnectedState) close ();
       pending_messages_.clear (); // discard
       return;
     }
