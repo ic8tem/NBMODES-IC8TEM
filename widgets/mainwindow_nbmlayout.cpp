@@ -816,6 +816,8 @@ struct MainWindow::NbmMockup
   bool sideWdWrapped {false};
   std::function<bool (bool)> wrapSideWd;   // IC8TEM-Claude (19/12, voce 536, IK0NHT): Watchdog TX a capo (true) o accanto a Locatori
   std::function<int ()> sideWdNeed;        // ... larghezza della riga Locatori + Watchdog TX senza andare a capo
+  QString volsWrapKey;                     // voce 536: carattere, Potenza e scritte della misura qui sotto
+  int volsWrapMinW {0};                    // voce 536: minimo della scheda «Volumi e TX» con Watchdog TX a capo
   bool sideOn {false};
   QPointer<QWidget> wdLabel;               // «Watchdog TX» della riga 3
   QPointer<QWidget> asideGrid;             // «Locatori e DXCC…» della colonna Decodifica
@@ -4553,6 +4555,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     bodySplit->onUser = [this, bodySplit] (int user, int applied) {
         if (user > 0) m_settings->setValue ("NBM/Layout/AsideWidth", user);
         else m_settings->remove ("NBM/Layout/AsideWidth");
+        nbmFitMainArrangementSoon ();   // IC8TEM-Claude (20/12, voce 536): le schede della colonna vanno a capo (o tornano) subito
         LOG_INFO ("Disposizione finestra: colonna Stato/Code/Decodifica "
                   << (user > 0 ? "scelta trascinando la maniglia" : "di nuovo automatica (doppio clic)")
                   << ", larga " << applied << " px (minimo " << bodySplit->asideMin () << ", massimo "
@@ -12114,7 +12117,30 @@ void MainWindow::nbmFitMainArrangement ()
         QString const k = font ().toString () + (rfp && !rfp->isHidden () ? QStringLiteral ("|potenza") : QString {})
             + (wdWrap ? QStringLiteral ("|watchdog-a-capo") : QString {});
         bool const inside = mk.volsCardSlot->indexOf (mk.volW) >= 0;
-        bool const wdMoved = inside && mk.wrapSideWd && mk.wrapSideWd (wdWrap);   // revisione: spostata ora, si rimisura dal basso
+        // IC8TEM-Claude (20/12, voce 536, foto dopo): con Watchdog accanto a Locatori il minimo della scheda restava quello della
+        // riga intera (366 px a 1346x975) e l'operatore non poteva stringere la colonna. Il minimo dichiarato e' quello con
+        // Watchdog a capo (misurato una volta per carattere, Potenza e scritte): la colonna si stringe fin li', e alla
+        // disposizione dopo (subito dopo il trascinamento) Watchdog va a capo
+        bool remeasure = false;
+        if (inside && mk.wrapSideWd)
+          {
+            QString const wk = font ().toString () + (rfp && !rfp->isHidden () ? QStringLiteral ("|potenza") : QString {})
+                + (mk.asideGrid ? QStringLiteral ("|") + mk.asideGrid->property ("text").toString () : QString {})
+                + (mk.wdLabel ? QStringLiteral ("|") + mk.wdLabel->property ("text").toString () : QString {});
+            if (mk.volsWrapKey != wk)
+              {
+                bool const was = mk.sideWdWrapped;
+                mk.aside->setUpdatesEnabled (false);
+                mk.wrapSideWd (true);
+                mk.volsWrapMinW = nbmMeasureMinWidth (mk.volsCard);
+                mk.wrapSideWd (was);
+                mk.aside->setUpdatesEnabled (true);
+                mk.volsWrapKey = wk;
+                remeasure = true;   // le misure in memoria sono quelle della prova
+              }
+            if (mk.volsWrapMinW > 0 && mk.volsCard->minimumWidth () != mk.volsWrapMinW) mk.volsCard->setMinimumWidth (mk.volsWrapMinW);
+          }
+        bool const wdMoved = (inside && mk.wrapSideWd && mk.wrapSideWd (wdWrap)) || remeasure;   // revisione: spostata ora, si rimisura dal basso
         auto cardH = [&mk, aw] (bool trial) {
             // revisione: subito dopo lo spostamento di prova i layout annidati (etichetta e valore in riga, spaziature
             // azzerate) tengono le misure vecchie: si invalidano dal basso verso l'alto. A volumi gia' dentro sono giuste
