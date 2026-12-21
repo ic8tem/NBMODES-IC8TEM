@@ -1248,6 +1248,46 @@
 <context>
     <name>Configuration::impl</name>
     <message>
+        <source>closing the previous connection</source>
+        <translation>chiudo il collegamento di prima</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>apro la porta</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>mi collego al programma o alla rete</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>aspetto la risposta</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>leggo i VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>controllo il passo di frequenza</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>avvio l'audio</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>leggo la radio</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Collegamento alla radio: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Radio collegata in %1 s (passaggio più lungo: %2, %3 s)</translation>
+    </message>
+    <message>
         <source>Switching off the radio at closing is not enabled.</source>
         <translation>Lo spegnimento della radio alla chiusura non è attivo.</translation>
     </message>

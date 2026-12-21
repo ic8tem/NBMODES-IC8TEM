@@ -652,6 +652,12 @@ private slots:
         dialog ().on_test_CAT_push_button_clicked ();
         QVERIFY (s.server.wait_for ([&] { return s.previous.online || !s.failures.isEmpty (); }, 7000));
         QVERIFY (s.previous.online);
+        // IC8TEM-Claude (22/12, voce 556): radio in linea = misura chiusa e avanzamento fermo
+        nbm::cat::OpenTiming::Step step;
+        qint64 elapsed;
+        QVERIFY (s.server.wait_for ([&] { return !nbm::cat::openTiming ().progress (&step, &elapsed); }, 7000));
+        QVERIFY (!dialog ().cat_open_timer_->isActive ());
+        QVERIFY (dialog ().cat_open_label_.contains (QStringLiteral ("TCI")));
       }
     else
       {
@@ -685,6 +691,49 @@ private slots:
     QVERIFY (!s.frequency.recoveryRequired ());
     QVERIFY (s.failures.isEmpty ());
     QVERIFY (!s.wrongThread);
+  }
+
+  // IC8TEM-Claude (22/12, voce 556): il testo del Test CAT sparisce cambiando radio, i messaggi degli altri no
+  void testCatTextGoesAwayWithTheOldChoice ()
+  {
+    auto * label = ui ().test_PTT_status_label;
+    dialog ().cat_open_show ("Test CAT");
+    QVERIFY (!label->isHidden ());
+    dialog ().cat_open_hide ();
+    QVERIFY (label->isHidden ());
+    dialog ().cat_open_show ("Test CAT");
+    dialog ().set_rig_invariants ();
+    QVERIFY (label->isHidden ());
+    dialog ().cat_open_show ("Test CAT");
+    label->setText ("PTT");
+    dialog ().cat_open_hide ();
+    QVERIFY (!label->isHidden ());
+    QCOMPARE (label->text (), QString {"PTT"});
+  }
+
+  // in solo ascolto (voce 491) la misura si chiude senza testi e senza dire nel registro che la radio e' collegata
+  void listenOnlyOpeningIsNotLoggedAsConnected ()
+  {
+    dialog ().rig_opened_listen_only_ = true;
+    nbm::cat::openTiming ().begin ();
+    dialog ().cat_open_timer_->start ();
+    dialog ().cat_open_finished (false);
+    nbm::cat::OpenTiming::Report report;
+    report.valid = true;
+    report.total = 1234;
+    report.last = nbm::cat::OpenTiming::Step::Port;
+    dialog ().cat_open_label_ = "CAT: \"IC-7300\" su COM5 a 19200";
+    QVERIFY (dialog ().cat_open_line (report, true, true).isEmpty ());
+    dialog ().rig_opened_listen_only_ = false;
+    QCOMPARE (dialog ().cat_open_line (report, true, true),
+              QString {"CAT: \"IC-7300\" su COM5 a 19200 (Test CAT) collegata in 1234 ms: "});
+    QCOMPARE (dialog ().cat_open_line (report, false, false),
+              QString {"CAT: \"IC-7300\" su COM5 a 19200 non collegata dopo 1234 ms, ferma in: porta e primo contatto; "});
+    nbm::cat::OpenTiming::Step step;
+    qint64 elapsed;
+    QVERIFY (!nbm::cat::openTiming ().progress (&step, &elapsed));
+    QVERIFY (!dialog ().cat_open_timer_->isActive ());
+    QVERIFY (ui ().test_PTT_status_label->isHidden ());
   }
 
   void reconnectAfterInterruptedFrequencyPreservesExternalMode_data ()

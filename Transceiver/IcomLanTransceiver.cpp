@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "Audio/NbmIcomLan.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include "moc_IcomLanTransceiver.cpp"
 
@@ -86,6 +87,7 @@ int IcomLanTransceiver::do_start ()
 {
   CAT_TRACE ("starting");
   if (wrapped_) wrapped_->start (0);
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
 
   auto settings = nbm::icomlan::settings ();
   QString host;
@@ -115,6 +117,7 @@ int IcomLanTransceiver::do_start ()
   CAT_INFO ("Icom LAN: " << model << " CI-V 0x" << QString::number (civ_, 16).toUpper () << " at " << host << ':' << port);
   data_mode_supported_ = true;
   keyed_ = false;
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   update_rx_frequency (read_frequency ());
   observe_mode (read_mode ());
   return 0;
