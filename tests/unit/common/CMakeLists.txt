@@ -1001,6 +1001,13 @@ target_link_libraries (test_nbm_version_compare Qt5::Test)
 add_test (NAME test_nbm_version_compare COMMAND test_nbm_version_compare)
 set_tests_properties (test_nbm_version_compare PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (20/12, voce 552): su Linux da dove arriva NBMODES (deb, pacchetto Arch, AppImage) per l'aggiornatore
+add_executable (test_nbm_install_source test_nbm_install_source.cpp)
+target_include_directories (test_nbm_install_source PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_install_source Qt5::Test)
+add_test (NAME test_nbm_install_source COMMAND test_nbm_install_source)
+set_tests_properties (test_nbm_install_source PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (6/12): benchmark dei decoder FT8 (riepilogo del decoder e riga CSV)
 add_executable (test_nbm_decoder_bench test_nbm_decoder_bench.cpp)
 target_include_directories (test_nbm_decoder_bench PRIVATE ${CMAKE_SOURCE_DIR})

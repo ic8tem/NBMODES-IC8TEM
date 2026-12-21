@@ -2542,6 +2542,48 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 
 ---
 
+### 552. Flathub e Snap: valutazione (20/12, non fatti)
+
+IC8TEM ha chiesto: «si può usare update manager su linux per le distro?». La voce 552 ha fatto i repository APT e
+pacman e lo .zsync dell'AppImage. Flathub e Snap sono stati solo valutati, come chiedeva la voce.
+
+- **Flathub (Flatpak).**
+  - Pro: un solo pacchetto per quasi tutte le distribuzioni. Gli aggiornamenti arrivano da soli in GNOME Software,
+    KDE Discover e nel Gestore aggiornamenti di Mint, che ha Flathub già acceso.
+  - Contro, i lavori:
+    - un manifest `io.github.ic8tem.NBMODES` con Hamlib 4.7, FFTW, Boost e portaudio compilati dentro;
+    - Qt 5.15 dal runtime KDE 5.15, che però è a fine vita: Flathub lo sta togliendo e accetta a fatica le app nuove
+      su Qt 5;
+    - i permessi `--device=all` per le porte seriali e l'USB del CAT, PulseAudio/PipeWire per l'audio, la rete per
+      UDP, TCI e LoTW;
+    - il file AppStream (metainfo) con le schermate;
+    - una revisione umana di Flathub e un repository `flathub/io.github.ic8tem.NBMODES` da tenere aggiornato a ogni
+      release (una pull request per versione, o il bot `flatpak-external-data-checker`).
+  - Rischio pratico: CAT seriale e Hamlib dentro la sandbox danno spesso problemi di permessi (gruppo `dialout`/`uucp`
+    non visibile). Per molti radioamatori è peggio del .deb.
+  - Proposta: farlo solo dopo il passaggio a Qt 6, o se più utenti Linux lo chiedono.
+- **Snap (Snapcraft).**
+  - Pro: aggiornamento automatico su Ubuntu senza fare niente.
+  - Contro:
+    - serve un account Snapcraft e la registrazione del nome;
+    - per CAT e audio la confinement `strict` richiede le interfacce `serial-port` (connessione a mano o approvazione
+      dello Store), `audio-playback`/`audio-record` e `raw-usb`;
+    - con `classic` serve la revisione manuale dello Store;
+    - Mint blocca snapd di serie, quindi proprio chi usa Mint (la distribuzione citata da IC8TEM) non lo vedrebbe.
+  - Proposta: non farlo. Il repository APT copre Ubuntu e Mint con lo stesso .deb di oggi.
+
+Se IC8TEM ne vuole uno, Flathub è il più utile dei due. Serve però una voce a parte, con l'account e la revisione di
+Flathub a cura sua.
+
+**Da fare per accendere i repository della voce 552 (solo IC8TEM):**
+- creare la chiave e il secret `APT_GPG_KEY`;
+- mettere GitHub Pages su «GitHub Actions»;
+- ammettere il ramo `carica-release` nell'ambiente github-pages;
+- la prima volta, fare un push con `SOLO_REPOSITORY=1`.
+
+I passi sono in `packaging/repository/LEGGIMI-CHIAVE.md`. Il repository pacman e lo .zsync dell'AppImage si provano
+solo sulla CI.
+
 ## Vista compatta: cosa manca (dopo il commit del 6/12) — voce 60
 
 Bozzetto `docs/bozzetti/Istanze-compatte-proposta.html` (nella copia locale di IC8TEM, non nel repository).

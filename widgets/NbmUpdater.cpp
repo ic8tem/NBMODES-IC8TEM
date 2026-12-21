@@ -2,6 +2,7 @@
 #include "NbmUpdater.hpp"
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
+#include "NbmInstallSource.hpp"   // voce 552: su Linux, da dove arriva NBMODES
 #include "NbmUpdateRestart.hpp"   // voce 546: script, riavvio e impostazioni di prima
 #include "NbmTestNoNet.hpp"   // voce 492: niente download in prova
 #include "Logger.hpp"
@@ -82,6 +83,32 @@ namespace
   // testi tradotti nello stesso contesto della finestra principale (wsjtx_it.ts)
   // IC8TEM-Claude (4/12, L2a): niente piu' funzione T(): lupdate non vedeva i testi passati a T() e
   // non li metteva negli altri .ts; ora ogni chiamata e' QCoreApplication::translate ("MainWindow", ...)
+
+  // IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): fuori da Windows
+  // l'aggiornatore non scarica niente; su Linux dice almeno da dove arrivano gli aggiornamenti, cosi' non si scontra
+  // con apt o pacman (che sono i padroni di /opt/nbmodes-ic8tem)
+#ifndef Q_OS_WIN
+  QString notWindowsStatus ()
+  {
+#ifdef Q_OS_LINUX
+    switch (nbm::installSource (QCoreApplication::applicationDirPath (), qEnvironmentVariable ("APPIMAGE")))
+      {
+      case nbm::InstallSource::Deb:
+        return QCoreApplication::translate ("MainWindow", "Installed with the .deb package: updates arrive from your distribution's update manager "
+                                            "(Update Manager, Software Updater or «sudo apt update && sudo apt upgrade») once the NBMODES "
+                                            "repository has been added, see the manual");
+      case nbm::InstallSource::Pacman:
+        return QCoreApplication::translate ("MainWindow", "Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) "
+                                            "once the NBMODES repository has been added, see the manual");
+      case nbm::InstallSource::AppImage:
+        return QCoreApplication::translate ("MainWindow", "AppImage: update it with AppImageUpdate or Gear Lever");
+      case nbm::InstallSource::Other:
+        break;
+      }
+#endif
+    return QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows");
+  }
+#endif
 
   struct Staged
   {
@@ -420,7 +447,7 @@ namespace nbm
   {
     forgetLegacyToken ();   // voce 454: al primo avvio della versione nuova, con una riga nel registro
 #ifndef Q_OS_WIN
-    setStatus (QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows"));
+    setStatus (notWindowsStatus ());   // voce 552
     return;
 #endif
     started_ = true;
