@@ -177,7 +177,10 @@ namespace nbm
     auto const pass = user.isEmpty () ? QString {} : secret (svc, "password", tr ("eQSL password:"), true, dialog);
     if (pass.isEmpty ()) {Q_EMIT finished (name (Target::Eqsl), false, tr ("credentials missing")); return;}
     // il nome della posizione (QTH nickname) serve solo a chi ne ha piu' d'una: facoltativo
-    auto const nick = settings_->value ("NBM/Upload/EqslQth").toString ().trimmed ();
+    // IC8TEM-Claude (20/12, voce 526): lo stesso «QTH Nickname» di Impostazioni › Avanzate › eQSL; la vecchia chiave
+    // NBM/Upload/EqslQth (mai scritta dal programma) resta solo come ripiego per chi l'ha messa a mano nel .ini
+    auto nick = settings_->value ("Configuration/EQSLNick").toString ().trimmed ();
+    if (nick.isEmpty ()) nick = settings_->value ("NBM/Upload/EqslQth").toString ().trimmed ();
     QStringList recs;
     for (auto r : records)
       {

@@ -4,7 +4,26 @@ Domanda di IC8TEM (19/12): «ci sono delle impostazioni del software, che sono n
 
 **Risposta breve: sì, circa 100 chiavi su 471. I 10 spostamenti più utili ne coprono una quarantina.** Quasi tutte stanno oggi in un menu, nella linguetta Varie o in una finestrella, oppure non si possono cambiare per niente. Le altre stanno bene dove sono: sono comandi da usare in aria, finestre di un accessorio (cluster, KST, SDR, aircraft scatter) o stato interno.
 
-Questa è solo una proposta. **Non ho toccato il codice.** IC8TEM sceglie cosa fare.
+Questa era la proposta. IC8TEM l'ha approvata tutta il 20/12 («ok tutti approvati, compila»).
+
+## Stato del lavoro (20/12)
+
+**Fatto:**
+
+- meccanismo comune `widgets/NbmCfgMore.*`: i controlli nuovi si leggono all'apertura e all'OK si scrivono solo le chiavi cambiate; poi MainWindow allinea le voci di menu con le stesse chiavi (`widgets/mainwindow_v526.cpp`);
+- spostamenti 1, 2, 3, 4, 5, 7, 8, 9, 10;
+- subito dopo: tema, prefisso del paese e fumetti dei menu in Display; Hound automatico e SuperFox; server NTP e correzione dell'orologio; disegno della cascata; massimo JT65; secondo decoder FSK441 spostato in Avanzate; fonti della fase tardiva; eQSL con il «QTH Nickname» di WSJT-X;
+- doppione ROS: il menu dice la soglia vera quando non è fra 1,5, 2,0, 2,5 e 3,0;
+- le righe di CPU LOAD con la stessa chiave seguono le caselle nuove.
+
+**Non fatto, resta da decidere:**
+
+- 6, filtri: la linguetta Filtri di WSJT-X non c'è più dalla voce 65 («la finestra dei filtri proveniente da wsjt-x la puoi abbandonare»). I filtri restano nella finestra Filtri di NBMODES;
+- Telegram in Notifiche: serve un campo password nel portachiavi e la prova d'invio, con le regole della finestra Club Log;
+- macro MS (campo QRG nel pannello e regione doppia);
+- sorgente SDR in QO-100: pulsante al posto dei campi copiati (difetti già presenti, vedi «Doppioni»);
+- colore dell'istanza, carattere della vista compatta e FreeType: servono funzioni nuove nella finestra principale o un riavvio;
+- le altre righe B della tabella.
 
 ## Come è fatta oggi la finestra Impostazioni
 

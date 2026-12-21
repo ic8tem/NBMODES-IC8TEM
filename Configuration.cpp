@@ -4,6 +4,10 @@
 #include "widgets/NbmMenuTips.hpp"
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
+#include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
+#include "widgets/NbmResources.hpp"     // voce 526: nbm::cpuCount (SuperFox di serie)
+#include <QOperatingSystemVersion>       // voce 526: Decodium solo da Windows 10
+#include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
 #include "widgets/NbmTxMacrosPanel.hpp"   // IC8TEM-Claude (16/12, voce 427): macro Tx1-Tx7 come MSHV
@@ -1231,6 +1235,10 @@ private:
   nbm::NotifyPage * notify_page_ {nullptr};
   nbm::ExtrasPage * extras_page_ {nullptr};          // voci 230-237: scheda «Varie»
   nbm::CpuLoadPage * cpu_load_page_ {nullptr};       // voce 531: linguetta «CPU LOAD»
+  nbm::CfgMore * nbm_more_ {nullptr};                // voce 526: chiavi NBM/ portate nelle linguette
+  void nbm_more_build ();                            // voce 526: crea e colloca i controlli
+  QCheckBox * nbm_tci_on_ {nullptr};                 // voce 526: NBM/TciServer (casella in Segnalazione)
+  QSpinBox * nbm_rigctld_port_ {nullptr};            // voce 526: NBM/RigctldPort
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
   nbm::Qo100Page * qo100_page_ {nullptr};   // IC8TEM-Claude (9/12, QO-100)
   QCheckBox * log_current_call_ {nullptr};   // 1/12: filtro del log come JTDX
@@ -4734,6 +4742,8 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       ui_->configuration_tabs->addTab (cs, QStringLiteral ("CPU LOAD"));
       nbm_cpu_load_bind_own ();
     }
+    // IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (dopo Varie: ne sposta i riquadri)
+    nbm_more_build ();
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
     // IC8TEM-Claude (16/12, voce 413): solo prove a vista (--test-mode e NBM_TEST_GUI): NBM_SETTINGS_FOCUS=<nome del
@@ -5193,6 +5203,7 @@ void Configuration::impl::initialize_models ()
   editing_group_.clear ();
   if (notify_page_) notify_page_->load ();
   if (extras_page_) extras_page_->load ();             // voci 230-237
+  if (nbm_more_) nbm_more_->load ();                   // voce 526
   if (settings_search_) settings_search_->invalidate ();   // voce 233: caselle mostrate/nascoste cambiate
   if (qo100_page_) qo100_page_->load ();
   if (cpu_load_page_) cpu_load_page_->load ();         // voce 531: stato vero dei posti originali (dopo il QO-100: NB-smart)
@@ -6445,20 +6456,379 @@ void Configuration::impl::update_footswitch_controls ()
 // IC8TEM-Claude (19/12, voce 525): la porta scelta per il server TCI degli altri programmi va bene? Uguale alla porta
 // della radio TCI su questo PC (dall'indirizzo in Impostazioni › Radio) o del server rigctld, oppure occupata da un
 // altro programma: no. La prova di apertura solo se la porta e' cambiata (quella in uso la tiene il nostro server).
+// IC8TEM-Claude (20/12, voce 526, IC8TEM: «ok tutti approvati, compila»; proposta docs/PROPOSTA-526-IMPOSTAZIONI.md):
+// impostazioni NBMODES nelle linguette di WSJT-X. I controlli nuovi li crea nbm::CfgMore (lettura all'apertura,
+// scrittura all'OK delle sole chiavi cambiate, segnale nbm_keys_changed); i riquadri di Varie che cambiano posto
+// (livello RX, taratura ALC, UDP in piu', stazioni deboli) si spostano interi e restano salvati da ExtrasPage.
+// Le voci di menu con le stesse chiavi restano: MainWindow le allinea dopo l'OK (widgets/mainwindow_v526.cpp).
+// Niente timer: solo lavoro all'apertura e all'OK.
+void Configuration::impl::nbm_more_build ()
+{
+  nbm_more_ = new nbm::CfgMore {settings_, this};
+  auto * m = nbm_more_;
+  // riquadro di Varie che cambia linguetta: si toglie dal suo layout e lo prende il nuovo
+  auto take = [this] (char const * name) -> QGroupBox * {
+      auto * box = extras_page_ ? extras_page_->findChild<QGroupBox *> (QLatin1String {name}) : nullptr;
+      if (box && box->parentWidget () && box->parentWidget ()->layout ()) box->parentWidget ()->layout ()->removeWidget (box);
+      return box;
+    };
+  auto hrow = [] (std::initializer_list<QWidget *> widgets) {
+      auto * w = new QWidget;
+      auto * h = new QHBoxLayout {w};
+      h->setContentsMargins (0, 0, 0, 0);
+      for (auto * x : widgets) h->addWidget (x);
+      h->addStretch (1);
+      return w;
+    };
+  auto full_row = [] (QGridLayout * g, QWidget * w) {g->addWidget (w, g->rowCount (), 0, 1, -1);};
+  auto label_row = [] (QGridLayout * g, QString const& text, QWidget * w) {
+      auto * l = new QLabel {text};
+      l->setBuddy (w);
+      int const r = g->rowCount ();
+      g->addWidget (l, r, 0);
+      g->addWidget (w, r, 1, 1, -1);
+    };
+
+  // ---- 1. Radio › Dati del RIG: ALC e potenza sotto il ROS ----
+  {
+    auto * alc = m->check ("NBM/AlcAuto", true, tr ("Lower Vol TX when the radio's ALC works"),
+                           tr ("If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR."));
+    auto * alcw = m->check ("NBM/AlcWarn", false, tr ("Warn if ALC stays over half scale"),
+                            tr ("During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT"));
+    auto * pw = m->check ("NBM/PowerWarn", false, tr ("Warn if power drops under half"),
+                          tr ("During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables"));
+    full_row (ui_->gridLayout_25, hrow ({alc, alcw, pw}));
+    if (auto * box = take ("nbmExtrasAlcBox")) full_row (ui_->gridLayout_25, box);
+  }
+
+  // ---- 2. Frequenze: limiti TX per banda (NBM/TxLimits/<banda> = "basso alto" in Hz; vuoto = banda ADIF) ----
+  {
+    auto * box = new QGroupBox {tr ("TX limits per band")};
+    box->setObjectName (QStringLiteral ("nbmTxLimitsBox"));
+    box->setToolTip (tr ("NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). "
+                         "Narrow them to your licence; «Band default» goes back to the whole band."));
+    auto * band = new QComboBox;
+    band->setObjectName (QStringLiteral ("nbmTxLimitsBand"));
+    auto mhz = [] {
+        auto * s = new QDoubleSpinBox;
+        s->setDecimals (6);
+        s->setRange (0.001, 260000.);
+        s->setSingleStep (0.001);
+        s->setSuffix (QStringLiteral (" MHz"));
+        return s;
+      };
+    auto * lo = mhz ();
+    lo->setObjectName (QStringLiteral ("nbmTxLimitsLow"));
+    auto * hi = mhz ();
+    hi->setObjectName (QStringLiteral ("nbmTxLimitsHigh"));
+    auto * def = new QPushButton {tr ("Band default")};
+    auto * h = new QHBoxLayout {box};
+    h->addWidget (new QLabel {tr ("Band:")});
+    h->addWidget (band);
+    h->addWidget (new QLabel {tr ("from")});
+    h->addWidget (lo);
+    h->addWidget (new QLabel {tr ("to")});
+    h->addWidget (hi);
+    h->addWidget (def);
+    h->addStretch (1);
+    struct Edge {qint64 lo; qint64 hi;};
+    auto edges = std::make_shared<QHash<QString, Edge>> ();
+    auto custom = std::make_shared<QHash<QString, QString>> ();   // "basso alto" in Hz, vuoto = di serie
+    for (int r = 0; r < bands_.rowCount (); ++r)
+      {
+        auto const name = bands_.data (bands_.index (r, 0)).toString ();
+        if (name.isEmpty () || name == Bands::oob ()) continue;
+        edges->insert (name, {bands_.data (bands_.index (r, 1), Bands::SortRole).toLongLong (),
+                              bands_.data (bands_.index (r, 2), Bands::SortRole).toLongLong ()});
+        band->addItem (name);
+      }
+    auto parse = [] (QString const& s, qint64& a, qint64& b) {
+        auto const p = s.split (QLatin1Char {' '}, Qt::SkipEmptyParts);
+        if (p.size () != 2) return false;
+        a = p[0].toLongLong ();
+        b = p[1].toLongLong ();
+        return a > 0 && a < b;
+      };
+    auto show = [=] {
+        auto const name = band->currentText ();
+        auto e = edges->value (name);
+        qint64 a {0}, b {0};
+        if (parse (custom->value (name), a, b)) e = {a, b};
+        QSignalBlocker b1 {lo}, b2 {hi};
+        lo->setValue (e.lo / 1e6);
+        hi->setValue (e.hi / 1e6);
+      };
+    auto edit = [=] {
+        auto const name = band->currentText ();
+        auto const e = edges->value (name);
+        qint64 const a = qRound64 (lo->value () * 1e6);
+        qint64 const b = qRound64 (hi->value () * 1e6);
+        (*custom)[name] = (a == e.lo && b == e.hi) || a >= b ? QString {} : QStringLiteral ("%1 %2").arg (a).arg (b);
+      };
+    connect (band, &QComboBox::currentTextChanged, box, show);
+    connect (lo, QOverload<double>::of (&QDoubleSpinBox::valueChanged), box, edit);
+    connect (hi, QOverload<double>::of (&QDoubleSpinBox::valueChanged), box, edit);
+    connect (def, &QPushButton::clicked, box, [=] {(*custom)[band->currentText ()].clear (); show ();});
+    for (auto it = edges->cbegin (); it != edges->cend (); ++it)
+      {
+        auto const name = it.key ();
+        m->bind (QStringLiteral ("NBM/TxLimits/") + name, QVariant {},
+                 [=] {
+                   qint64 a {0}, b {0};
+                   return parse (custom->value (name), a, b) ? QVariant {custom->value (name)} : QVariant {};
+                 },
+                 [=] (QVariant const& v) {
+                   (*custom)[name] = v.toString ();
+                   if (band->currentText () == name) show ();
+                 });
+      }
+    show ();
+    ui_->verticalLayout_10->insertWidget (ui_->verticalLayout_10->indexOf (ui_->groupBox_2) + 1, box);
+  }
+
+  // ---- 3. Generale › Comportamento: regole TX che prima stavano solo nel .ini ----
+  {
+    full_row (ui_->gridLayout_8, m->check ("NBM/Fsk441CwId", true, tr ("FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off"),
+                                           tr ("In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked")));
+    full_row (ui_->gridLayout_8, m->check ("NBM/FollowDx", true, tr ("RX frequency follows the DX if it moves (FT8, FT4, Q65)"),
+                                           tr ("If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change")));
+    full_row (ui_->gridLayout_8, m->check ("NBM/Fsk441Random", true, tr ("FSK441 random: QSY between 144.360 and 144.370"),
+                                           tr ("Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched")));
+  }
+
+  // ---- 4. Radio › Metodo PTT: blocco della TX fra istanze ----
+  {
+    auto * on = m->check ("NBM/TxLock/Enabled", false, tr ("Block TX if another instance is transmitting"),
+                          tr ("For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances"));
+    auto * group = m->line ("NBM/TxLock/Group", QString {}, QStringLiteral ("antenna 1"),
+                            tr ("Only the instances with the same group block each other (capitals and spaces at the ends do not count)"));
+    group->setMaxLength (40);
+    ui_->formLayout_4->addRow (on);
+    ui_->formLayout_4->addRow (tr ("Lock group:"), group);
+    connect (on, &QCheckBox::toggled, group, &QWidget::setEnabled);
+  }
+
+  // ---- 5. Generale: fine del QSO (73 dopo RR73 e RR73 ai deboli), sotto Comportamento ----
+  {
+    auto * send73 = m->check ("NBM/Send73AfterRr73", true, tr ("Send 73 after RR73"),
+                              tr ("FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Extras › FT8/FT4 in the menu"));
+    auto * box = take ("nbmExtrasWeakBox");
+    if (!box)
+      {
+        box = new QGroupBox;
+        new QVBoxLayout {box};
+      }
+    box->setTitle (tr ("End of the QSO (FT8, FT4, FT2)"));
+    if (auto * l = qobject_cast<QBoxLayout *> (box->layout ())) l->insertWidget (0, send73);
+    ui_->verticalLayout_4->insertWidget (ui_->verticalLayout_4->indexOf (ui_->behaviour_group_box) + 1, box);
+  }
+
+  // ---- 7. Segnalazione: server per gli altri programmi, UDP in piu', registro ----
+  {
+    if (auto * udp = take ("nbmExtrasUdpBox"))
+      if (auto * parent = qobject_cast<QBoxLayout *> (ui_->groupBox_4->parentWidget () ? ui_->groupBox_4->parentWidget ()->layout () : nullptr))
+        parent->insertWidget (parent->indexOf (ui_->groupBox_4) + 1, udp);
+    auto * tci_box = findChild<QGroupBox *> (QStringLiteral ("nbmTciServerGroup"));
+    nbm_tci_on_ = m->check ("NBM/TciServer", false, tr ("TCI server on"),
+                            tr ("The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so"));
+    if (tci_box)
+      if (auto * v = qobject_cast<QBoxLayout *> (tci_box->layout ())) v->insertWidget (1, nbm_tci_on_);
+    auto * box = new QGroupBox {tr ("Other servers for other programs")};
+    box->setObjectName (QStringLiteral ("nbmOtherServersGroup"));
+    auto * g = new QGridLayout {box};
+    auto * rig = m->check ("NBM/RigctldServer", false, tr ("rigctld server (Hamlib NET rigctl), port"),
+                           tr ("Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES' frequency without opening the radio's CAT port. PTT stays with NBMODES."));
+    nbm_rigctld_port_ = m->spin ("NBM/RigctldPort", 4532, 1024, 65535, {}, tr ("A new port takes effect at the next start of NBMODES"));
+    nbm_rigctld_port_->setGroupSeparatorShown (false);
+    g->addWidget (rig, 0, 0);
+    g->addWidget (hrow ({nbm_rigctld_port_, new QLabel {tr ("(new port: at the next start)")}}), 0, 1);
+    auto * dx = m->check ("NBM/Feeds/Server", false, tr ("DX cluster server (telnet), port"),
+                          tr ("Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes"));
+    auto * dx_port = m->spin ("NBM/Feeds/ServerPort", 7300, 1024, 65535);
+    dx_port->setGroupSeparatorShown (false);
+    auto * dx_lan = m->check ("NBM/Feeds/ServerLan", false, tr ("also from the network"),
+                              tr ("Also other computers of the local network can connect (Windows may ask to allow it in the firewall)"));
+    g->addWidget (dx, 1, 0);
+    g->addWidget (hrow ({dx_port, dx_lan}), 1, 1);
+    g->setColumnStretch (1, 1);
+    if (auto * parent = qobject_cast<QBoxLayout *> (tci_box && tci_box->parentWidget () ? tci_box->parentWidget ()->layout () : nullptr))
+      parent->insertWidget (parent->indexOf (tci_box) + 1, box);
+    else
+      ui_->verticalLayout_5->addWidget (box);
+    full_row (ui_->gridLayout_14, m->check ("NBM/DupeWarn", true, tr ("Warn when calling a station already worked (band and mode)"),
+                                            tr ("After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual")));
+    full_row (ui_->gridLayout_14, m->check ("NBM/LogDailyCopy", true, tr ("Daily copy of the log (last 14 days)"),
+                                            tr ("Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)")));
+  }
+
+  // ---- 8. Log: invio a QRZ e Club Log (Avanzate), TQSL e scarichi giornalieri (Registro e LoTW) ----
+  {
+    auto * up = new QGroupBox {tr ("Log upload (QRZ, Club Log)")};
+    up->setObjectName (QStringLiteral ("nbmLogUploadGroup"));
+    auto * v = new QVBoxLayout {up};
+    v->addWidget (m->check ("NBM/Upload/Qrz", false, tr ("Upload each QSO to QRZ Logbook"),
+                            tr ("As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain")));
+    v->addWidget (m->check ("NBM/Upload/ClubLog", false, tr ("Upload each QSO to Club Log"),
+                            tr ("As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain")));
+    ui_->gridLayout_9->addWidget (up, ui_->gridLayout_9->rowCount (), 0);
+
+    auto * box = new QGroupBox {tr ("TQSL and daily downloads")};
+    box->setObjectName (QStringLiteral ("nbmTqslGroup"));
+    auto * f = new QFormLayout {box};
+    auto * path = m->line ("NBM/Upload/TqslPath", QString {}, tr ("found by itself"),
+                           tr ("tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself"));
+    auto * browse = new QPushButton {QStringLiteral ("…")};
+    connect (browse, &QPushButton::clicked, path, [this, path] {
+        auto const file = QFileDialog::getOpenFileName (this, tr ("Where is TQSL (TrustedQSL)?"), path->text ());
+        if (!file.isEmpty ()) path->setText (QDir::toNativeSeparators (file));
+      });
+    auto * prow = new QWidget;
+    auto * ph = new QHBoxLayout {prow};
+    ph->setContentsMargins (0, 0, 0, 0);
+    ph->addWidget (path, 1);
+    ph->addWidget (browse);
+    f->addRow (tr ("TQSL program:"), prow);
+    f->addRow (tr ("TQSL station location:"),
+               m->line ("NBM/Upload/TqslLocation", QString {}, tr ("asked at the first upload"),
+                        tr ("Name of the Station Location in TQSL used to sign the QSOs sent to LoTW")));
+    f->addRow (m->check ("NBM/DailyUpdates", true, tr ("Update CALL3.TXT and LoTW every day"),
+                         tr ("Once a day downloads the locators and the list of LoTW users by itself.")));
+    f->addRow (m->check ("NBM/G7VRD", true, tr ("Fill in missing locators from G7VRD"),
+                         tr ("For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.")));
+    ui_->verticalLayout_7->insertWidget (ui_->verticalLayout_7->indexOf (ui_->groupBox_11) + 1, box);
+  }
+
+  // ---- 9. Audio: livello di ricezione sotto la scheda audio ----
+  if (auto * rx = take ("nbmExtrasRxLevelBox"))
+    ui_->verticalLayout_9->insertWidget (ui_->verticalLayout_9->indexOf (ui_->soundcard_group_box) + 1, rx);
+
+  // ---- 10. Varie: il rotore in un posto solo ----
+  if (extras_page_)
+    {
+      auto * box = new QGroupBox {tr ("Rotator")};
+      box->setObjectName (QStringLiteral ("nbmRotorGroup"));
+      auto * f = new QFormLayout {box};
+      f->addRow (m->check ("NBM/Rotor/On", false, tr ("Turn the antenna on a double click on a decode"),
+                           tr ("Double click on a decode: the rotator turns the antenna to the azimuth of the station")));
+      auto * proto = m->combo ("NBM/Rotor/Proto", QStringLiteral ("pst"),
+                               {{tr ("PstRotator (UDP)"), QStringLiteral ("pst")}, {tr ("Hamlib rotctld (TCP)"), QStringLiteral ("rotctld")}});
+      f->addRow (tr ("Protocol:"), proto);
+      f->addRow (tr ("Host:"), m->line ("NBM/Rotor/Host", QStringLiteral ("127.0.0.1")));
+      auto * port = new QSpinBox;
+      port->setObjectName (QStringLiteral ("nbmCfg_NBM_Rotor_Port"));
+      port->setRange (1, 65535);
+      port->setGroupSeparatorShown (false);
+      m->bind (QStringLiteral ("NBM/Rotor/Port"), 12040, [port] {return QVariant {port->value ()};},
+               [port, proto] (QVariant const& v) {
+                 bool ok = false;
+                 int const p = v.toInt (&ok);
+                 bool const rotctld = proto->currentData ().toString () == QLatin1String {"rotctld"};
+                 port->setValue (ok && p > 0 ? p : (rotctld ? 4533 : 12040));
+               });
+      // cambiando protocollo la porta di serie segue (12040 PstRotator, 4533 rotctld), come la voce del menu
+      connect (proto, QOverload<int>::of (&QComboBox::currentIndexChanged), port, [port, proto] {
+          bool const rotctld = proto->currentData ().toString () == QLatin1String {"rotctld"};
+          if (port->value () == (rotctld ? 12040 : 4533)) port->setValue (rotctld ? 4533 : 12040);
+        });
+      f->addRow (tr ("Port:"), port);
+      f->addRow (tr ("Antenna lobe (half width):"),
+                 m->spin ("NBM/Rotor/Lobe", 25, 5, 180, QStringLiteral ("°"),
+                          tr ("After turning, the status bar warns if the station is outside the antenna lobe")));
+      auto * hot = m->check ("NBM/Rotor/Hot/On", false, tr ("Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing"),
+                             tr ("In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing"));
+      f->addRow (hot);
+      f->addRow (tr ("Hot spot:"), m->combo ("NBM/Rotor/Hot/Side", QStringLiteral ("auto"),
+                                             {{tr ("Automatic (best side for sporadic meteors now)"), QStringLiteral ("auto")},
+                                              {tr ("HOT A (left of the path)"), QStringLiteral ("A")},
+                                              {tr ("HOT B (right of the path)"), QStringLiteral ("B")}}));
+      auto * method = m->combo ("NBM/Rotor/Hot/Method", QStringLiteral ("ams"),
+                                {{tr ("AMS Bulletin 203 table (as WSJT-X)"), QStringLiteral ("ams")},
+                                 {tr ("Geometric: distance from the path line"), QStringLiteral ("km")}});
+      f->addRow (tr ("Method:"), method);
+      auto * km = m->spin ("NBM/Rotor/Hot/Km", 150, 10, 400, tr (" km"),
+                           tr ("Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)"));
+      f->addRow (tr ("Distance from the path:"), km);
+      f->addRow (tr ("Trail height:"), m->spin ("NBM/Rotor/Hot/LayerKm", 90, 70, 130, tr (" km"),
+                                                tr ("Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth")));
+      auto km_follow = [km, method] {km->setEnabled (method->currentData ().toString () == QLatin1String {"km"});};
+      connect (method, QOverload<int>::of (&QComboBox::currentIndexChanged), km, km_follow);
+      if (auto * v = qobject_cast<QBoxLayout *> (extras_page_->layout ()))
+        {
+          int at = v->count ();
+          if (at > 0 && v->itemAt (at - 1)->spacerItem ()) --at;   // prima dello spazio finale
+          v->insertWidget (at, box);
+        }
+    }
+
+  // ---- subito dopo: aspetto in Generale › Display ----
+  {
+    QVector<QPair<QString, QVariant>> themes;
+    for (auto const& name : nbm::themeNames ()) themes.push_back ({nbm::themeLabel (name), name});
+    label_row (ui_->gridLayout_4, tr ("Theme:"), m->combo ("NBM/Theme", nbm::defaultThemeName (), themes,
+                                                           tr ("Colours of the whole program. Changes at once, without restart. Same choice as View › Theme")));
+    full_row (ui_->gridLayout_4, m->check ("NBM/PrefixBesideCountry", false, tr ("Country prefix beside the name"),
+                                           tr ("Writes the country prefix before the country name on the decoded lines (IT9 Sicily).")));
+    full_row (ui_->gridLayout_4, m->check ("NBM/MenuTips", true, tr ("Menu tooltips"),
+                                           tr ("Shows these explanations when the pointer rests on a menu entry.")));
+  }
+
+  // ---- subito dopo: Fox/Hound in Avanzate › Attivita' operative speciali ----
+  {
+    full_row (ui_->gridLayout_15, m->check ("NBM/HoundAuto", true, tr ("Automatic Hound when a Fox is heard"),
+                                            tr ("In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.")));
+    full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", nbm::cpuCount () >= 4, tr ("Recognize SuperFox in normal FT8"),
+                                            tr ("In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.")));
+  }
+
+  // ---- subito dopo: Avanzate › Varie (orologio, disegno della cascata, decoder) e JT65 ----
+  {
+    auto * f = ui_->formLayout_10;
+    f->addRow (tr ("NTP server:"), m->line ("NBM/NtpServer", QStringLiteral ("pool.ntp.org"), QStringLiteral ("pool.ntp.org"),
+                                            tr ("Server to compare the PC clock with (right click on the clock offers the same choice)")));
+    f->addRow (m->check ("NBM/ClockFixAuto", true, tr ("Correct the clock used by NBMODES automatically"),
+                         tr ("Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.")));
+    f->addRow (tr ("Waterfall drawing:"), m->combo ("NBM/GpuWaterfall", 0,
+                                                    {{tr ("Automatic (GPU if suitable)"), 0}, {tr ("Always with the GPU"), 1}, {tr ("Always with the CPU"), 2}},
+                                                    tr ("Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.")));
+    // il secondo decoder FSK441 passa da Comportamento a qui: e' una scelta del decoder (Comportamento era il riquadro piu' pieno)
+    if (nbm_fsk441_n_)
+      {
+        ui_->gridLayout_8->removeWidget (nbm_fsk441_n_);
+        f->addRow (nbm_fsk441_n_);
+      }
+    f->addRow (m->check ("NBM/Late/Mshv", true, tr ("Late phase: MSHV engine"),
+                         tr ("Used only with the late phase on (Decode menu). Off saves CPU on old PCs")));
+    auto * dec = m->check ("NBM/Late/Decodium", true, tr ("Late phase: Decodium engine"),
+                           tr ("Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs"));
+#ifdef Q_OS_WIN
+    dec->setEnabled (QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10);
+#else
+    dec->setEnabled (false);
+#endif
+    f->addRow (dec);
+    ui_->formLayout_11->addRow (tr ("JT65: maximum decodes per period:"),
+                                m->combo ("NBM/Jt65MaxDecodes", 0, {{tr ("All"), 0}, {QStringLiteral ("4"), 4}, {QStringLiteral ("8"), 8},
+                                                                     {QStringLiteral ("16"), 16}, {QStringLiteral ("32"), 32}},
+                                          tr ("JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit")));
+  }
+}
+
 bool Configuration::impl::nbm_tci_server_port_ok (bool show)
 {
   if (!nbm_tci_params_) return true;
   int const port = nbm_tci_params_->params ().port;
   int const saved = settings_->value ("NBM/TciServerPort", nbm::tcirelay::kDefaultPort).toInt ();
   int const radio = nbm::tcirelay::localRadioTciPort (rig_share_key (gather_rig_data ()));
-  int const rigctld = settings_->value ("NBM/RigctldPort", 4532).toInt ();
+  // voce 526: porta rigctld e server acceso dai controlli della pagina (non ancora salvati), se ci sono
+  int const rigctld = nbm_rigctld_port_ ? nbm_rigctld_port_->value () : settings_->value ("NBM/RigctldPort", 4532).toInt ();
+  bool const tci_on = nbm_tci_on_ ? nbm_tci_on_->isChecked () : settings_->value ("NBM/TciServer", false).toBool ();
   // voce 525 seguito: il controllo (e la scritta rossa) e' quello dei campi condivisi con la finestrina del menu
   auto const why = nbm_tci_params_->check (radio, rigctld, saved, settings_->value ("NBM/TciServerLan", false).toBool (),
-                                          settings_->value ("NBM/TciServer", false).toBool ());
+                                          tci_on);
   if (why.isEmpty ()) return true;
   // revisione: a server spento e porta invariata solo la scritta rossa (OK non si blocca per un server che non si usa,
   // per esempio un secondo NBMODES che ha come radio TCI proprio il server del primo)
-  if (port == saved && !settings_->value ("NBM/TciServer", false).toBool ()) return true;
+  if (port == saved && !tci_on) return true;
   LOG_INFO ("Impostazioni: porta del server TCI " << port << " rifiutata: " << why.toStdString ());
   if (show)
     {
@@ -7477,6 +7847,11 @@ void Configuration::impl::accept ()
     }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   if (extras_page_ && extras_page_->save ()) Q_EMIT self_->extras_changed ();   // voci 230-237
+  if (nbm_more_)   // voce 526
+    {
+      auto const keys = nbm_more_->save ();
+      if (!keys.isEmpty ()) Q_EMIT self_->nbm_keys_changed (keys);
+    }
   if (cpu_load_page_) cpu_load_page_->save ();   // voce 531: le scelte cambiate tornano ai posti originali
   if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
   nbm_stash_group ();
@@ -8511,10 +8886,12 @@ void Configuration::impl::on_cbEQSL_toggled (bool checked)
 {
   ui_->eqsluser_label->setEnabled (checked);
   ui_->eqslpasswd_label->setEnabled (checked);
-  ui_->eqslnick_label->setEnabled (checked);
+  // IC8TEM-Claude (20/12, voce 526): il QTH nickname serve anche all'invio a gruppo della finestra Log
+  // (NBM/Upload/EqslQth tolta): si scrive anche con l'invio per QSO spento
+  ui_->eqslnick_label->setEnabled (true);
   ui_->eqsluser_edit->setEnabled (checked);
   ui_->eqslpasswd_edit->setEnabled (checked);
-  ui_->eqslnick_edit->setEnabled (checked);
+  ui_->eqslnick_edit->setEnabled (true);
 }
 
 void Configuration::impl::on_test_PTT_push_button_clicked (bool checked)

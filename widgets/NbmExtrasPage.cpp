@@ -61,6 +61,7 @@ namespace nbm
     // 231: livello RX
     {
       auto * g = new QGroupBox {tr ("Receive level"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasRxLevelBox"));   // voce 526: va in Impostazioni › Audio
       auto * l = new QVBoxLayout {g};
       rxAuto_ = new QCheckBox {tr ("Adjust Vol RX automatically (level meter near 30 dB)"), g};
       rxAuto_->setObjectName (QStringLiteral ("nbmRxAutoLevel"));
@@ -80,6 +81,7 @@ namespace nbm
     // 230: taratura dell'ALC
     {
       auto * g = new QGroupBox {tr ("ALC calibration with Tune"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasAlcBox"));   // voce 526: va in Impostazioni › Radio › Dati del RIG
       auto * f = new QFormLayout {g};
       alcTarget_ = new QSpinBox {g};
       alcTarget_->setObjectName (QStringLiteral ("nbmAlcTarget"));
@@ -98,6 +100,7 @@ namespace nbm
     // 236: destinatari UDP in piu'
     {
       auto * g = new QGroupBox {tr ("Extra UDP destinations"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasUdpBox"));   // voce 526: va in Impostazioni › Segnalazione
       auto * l = new QVBoxLayout {g};
       udpExtra_ = new QLineEdit {g};
       udpExtra_->setObjectName (QStringLiteral ("nbmUdpExtra"));
@@ -117,6 +120,7 @@ namespace nbm
     // 237: RR73 ripetuto al corrispondente debole
     {
       auto * g = new QGroupBox {tr ("Weak stations (FT8, FT4, FT2)"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasWeakBox"));   // voce 526: va in Impostazioni › Generale, sotto Comportamento
       auto * l = new QVBoxLayout {g};
       weakRr73_ = new QCheckBox {tr ("Repeat my RR73 when the other station is weak"), g};
       weakRr73_->setObjectName (QStringLiteral ("nbmWeakRr73"));
