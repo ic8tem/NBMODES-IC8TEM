@@ -126,6 +126,7 @@
 #include "widgets/NbmSplashRule.hpp"   // IC8TEM-Claude 17/12, voce 489: una volta a ogni versione
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
+#include "widgets/NbmUpdateRestart.hpp"   // IC8TEM-Claude 20/12, voce 546: riavvio dopo l'aggiornamento
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
 extern "C" {
@@ -604,7 +605,14 @@ int main(int argc, char *argv[])
   if (test_mode_requested (argc, argv)) QStandardPaths::setTestModeEnabled (true);
   QApplication::setAttribute (Qt::AA_EnableHighDpiScaling);
 
-  auto const env = QProcessEnvironment::systemEnvironment ();
+  auto env = QProcessEnvironment::systemEnvironment ();
+  // IC8TEM-Claude (20/12, voce 546, IU1DOF, IC8TEM: «appena si aggiorna lui si riavvia e recupera le impostazioni»):
+  // questo NBMODES l'ha avviato lo script di aggiornamento? (variabile NBM_UPD_RESTART, vedi widgets/NbmUpdateRestart.hpp).
+  // Le variabili si tolgono subito, anche da «env» (che MainWindow passa al decoder): i processi figli e un NBMODES
+  // riavviato piu' tardi non le ereditano
+  auto const nbm_update_restart = nbm::updrestart::fromEnvironment (env);
+  nbm::updrestart::clearEnvironment ();
+  for (auto const& n : nbm::updrestart::envNames ()) env.remove (n);
 
   // IC8TEM-Claude (12/12, voce 390 B1, IC8TEM: «studia se è ancora possibile ottenere ottimizzazioni dell'uso di CPU e
   // RAM»; scelto «A1 A2 B1 B5»): motore dei caratteri FreeType al posto di GDI (widgets/NbmFontEngine.hpp). Si passa
@@ -1123,8 +1131,29 @@ int main(int argc, char *argv[])
                 }
               if (probe.error () != QLockFile::LockFailedError || !probe.getLockInfo (&pid, &host, &app) || pid <= 0)
                 break;   // come prima: ci pensa il blocco vero, con la sua domanda
-              busy = resolve_busy_lock (probe, probe_path, true, nbm_lock_notes);
+              busy = resolve_busy_lock (probe, probe_path, nbm::updrestart::offerSecondInstance (nbm_update_restart),
+                                        nbm_lock_notes);
               if (busy == BusyLock::Quit) return 0;
+            }
+          // IC8TEM-Claude (20/12, voce 546, IU1DOF 20/12 10:48: «esce questa finestra ogni 15min»): il riavvio fatto
+          // dallo script di aggiornamento che trova NBMODES gia' aperto (riaperto a mano dall'operatore, o la versione
+          // vecchia che non si e' chiusa) non chiede il nome di una seconda istanza: esce senza finestre, con una riga
+          // in apply.log (la legge il prossimo avvio). La copia aperta resta quella dell'operatore, con le sue impostazioni
+          // Se invece chi teneva il blocco non c'e' piu' (blocco orfano non tolto) niente domanda: ci pensa il blocco
+          // vero, piu' sotto, che non propone la seconda istanza
+          if (busy == BusyLock::Ask && nbm_update_restart.active)
+            {
+              qint64 owner_pid = 0;
+              auto const owner = probe_lock_owner (probe, owner_pid);
+              // revisione: solo se e' davvero un NBMODES vivo su questo PC (un PID riusato da un altro programma no)
+              if (owner.infoKnown && owner.sameHost && owner.alive && owner.sameProgram)
+                {
+                  nbm::updrestart::noteInApplyLog (nbm_update_restart,
+                      QStringLiteral ("riavvio dopo l'aggiornamento: NBMODES gia' aperto (PID %1), nessuna seconda istanza, "
+                                      "esco senza finestre").arg (owner_pid));
+                  return 0;
+                }
+              busy = BusyLock::Retry;
             }
           if (busy == BusyLock::Ask || busy == BusyLock::SecondInstance)
             {
@@ -1361,6 +1390,38 @@ int main(int argc, char *argv[])
             .absoluteFilePath (a.applicationName () + ".ini");
           nbm_ini_restore = nbm::inibackup::checkAtStartup (nbm_ini_path);
         }
+      // IC8TEM-Claude (20/12, voce 546, IU1DOF «ha perso tutte impostazioni», IC8TEM: «recupera le impostazioni»): primo
+      // avvio dopo un aggiornamento (c'e' <nome>.ini.nbm-update, scritta da Updater::applyAndRestart). Dopo la voce 499:
+      // se il .ini manca, e' rovinato senza .lastgood buona, o e' di serie senza nominativo mentre la copia ce l'ha, si
+      // rimette la copia da solo. Negli avvii normali costa un QFileInfo::exists
+      // Revisione: con -r il blocco dell'istanza si guarda solo piu' sotto; se e' ancora tenuto (copia vecchia viva) il
+      // .ini non si giudica ne' si riscrive adesso: la copia resta per l'avvio dopo
+      bool nbm_upd_lock_busy = false;
+      if (!nbm_ini_path.isEmpty () && QFileInfo::exists (nbm::updrestart::settingsBackupPath (nbm_ini_path)))
+        {
+          QLockFile peek {QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
+                            .absoluteFilePath (a.applicationName () + ".lock")};
+          peek.setStaleLockTime (0);
+          if (peek.tryLock (0)) peek.unlock ();
+          else nbm_upd_lock_busy = peek.error () == QLockFile::LockFailedError;
+          if (nbm_upd_lock_busy)
+            LOG_INFO ("AGGIORNAMENTO: istanza ancora aperta, il controllo delle impostazioni si fa al prossimo avvio");
+        }
+      if (!nbm_ini_path.isEmpty () && !nbm_upd_lock_busy)
+        {
+          auto const upd = nbm::updrestart::recoverAfterUpdate (nbm_ini_path);
+          if (upd.what == nbm::updrestart::Recover::Restored)
+            LOG_WARN ("AGGIORNAMENTO: le impostazioni erano " << (upd.noCall ? "senza nominativo (di serie)"
+                                                                  : nbm::inibackup::healthText (upd.found))
+                      << ": rimesse quelle di prima dell'aggiornamento ("
+                      << nbm::updrestart::settingsBackupPath (nbm_ini_path).toStdString () << ")"
+                      << (upd.keptAs.isEmpty () ? std::string {} : ", quelle trovate tenute come " + upd.keptAs.toStdString ()));
+          else if (upd.what != nbm::updrestart::Recover::NoBackup)
+            LOG_INFO ("AGGIORNAMENTO: primo avvio dopo l'aggiornamento"
+                      << (nbm_update_restart.active ? " (riavviato dallo script, dalla " + nbm_update_restart.from.toStdString ()
+                                                      + " alla " + nbm_update_restart.to.toStdString () + ")" : std::string {})
+                      << ": " << nbm::updrestart::recoverText (upd.what));
+        }
       MultiSettings multi_settings {parser.value (cfg_option), settings_file};
       if (nbm_ini_restore.found != nbm::inibackup::Health::Good && nbm_ini_restore.found != nbm::inibackup::Health::Missing)
         {
@@ -1442,6 +1503,20 @@ int main(int argc, char *argv[])
                   nbm_lock_notes.clear ();
                   if (busy == BusyLock::Retry) continue;
                   if (busy == BusyLock::Quit) return 0;   // annullato dall'operatore (o copia non chiudibile, gia' detto)
+                  // voce 546: istanza con -r riavviata dallo script di aggiornamento e gia' aperta: niente domande
+                  // revisione: solo se chi tiene il blocco e' un NBMODES vivo; un blocco orfano che non si toglie
+                  // (antivirus sul file) va alla finestra di sempre, l'operatore non resta senza programma
+                  qint64 owner_pid = 0;
+                  auto const owner = busy == BusyLock::Ask && nbm_update_restart.active
+                    ? probe_lock_owner (instance_lock, owner_pid) : nbm::instance::LockOwner {};
+                  if (owner.infoKnown && owner.sameHost && owner.alive && owner.sameProgram)
+                    {
+                      LOG_INFO ("Avvio: riavvio dopo l'aggiornamento, " << a.applicationName ().toStdString ()
+                                << " gia' aperto: esco senza finestre");
+                      nbm::updrestart::noteInApplyLog (nbm_update_restart,
+                          QStringLiteral ("riavvio dopo l'aggiornamento: istanza gia' aperta, esco senza finestre"));
+                      return 0;
+                    }
                 }
               switch (query_lock_file_recovery (instance_lock, instance_lock_path))
                 {

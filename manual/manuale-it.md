@@ -818,6 +818,52 @@ Sono i primi pacchetti per questi sistemi e vanno ancora provati: servono confer
 > **Apri** › **Apri**. Se macOS dice che l'app è danneggiata, dal Terminale:
 > `xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app`
 
+### Aggiornamenti su Linux dal gestore della distribuzione
+
+Su Linux NBMODES non si aggiorna da solo come su Windows. Basta però aggiungere **una volta** il repository di NBMODES:
+dopo, le versioni nuove compaiono nel gestore aggiornamenti della distribuzione (Update Manager di Ubuntu e Mint,
+Aggiornamenti software, Pamac) insieme agli altri programmi. La pagina <https://ic8tem.github.io/NBMODES-IC8TEM/>
+riporta gli stessi comandi, la versione presente nel repository e l'impronta della chiave.
+
+**Ubuntu, Linux Mint, Debian e derivate (apt).** Apri un terminale e incolla una riga alla volta:
+
+```bash
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://ic8tem.github.io/NBMODES-IC8TEM/apt/nbmodes-ic8tem.gpg | sudo tee /etc/apt/keyrings/nbmodes-ic8tem.gpg > /dev/null
+printf 'Types: deb\nURIs: https://ic8tem.github.io/NBMODES-IC8TEM/apt\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/nbmodes-ic8tem.gpg\n' | sudo tee /etc/apt/sources.list.d/nbmodes-ic8tem.sources
+sudo apt update
+sudo apt install nbmodes-ic8tem
+```
+
+Se `curl` manca: `sudo apt install curl`. Se hai già installato il .deb a mano, `apt install` lo tiene e da lì in poi
+lo aggiorna. Il file `.sources` funziona da Ubuntu 20.04 e Mint 20 in avanti. Sui sistemi più vecchi usa al suo posto
+una riga in `/etc/apt/sources.list.d/nbmodes-ic8tem.list`:
+
+```bash
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/nbmodes-ic8tem.gpg] https://ic8tem.github.io/NBMODES-IC8TEM/apt stable main" | sudo tee /etc/apt/sources.list.d/nbmodes-ic8tem.list
+```
+
+Da quel momento gli aggiornamenti arrivano con Update Manager oppure con `sudo apt update && sudo apt upgrade`.
+
+**Arch Linux, Manjaro, EndeavourOS (pacman).** L'impronta della chiave è nella pagina del repository: scrivila al posto
+di `IMPRONTA`.
+
+```bash
+curl -fsSL https://ic8tem.github.io/NBMODES-IC8TEM/apt/nbmodes-ic8tem.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key IMPRONTA
+printf '\n[nbmodes-ic8tem]\nSigLevel = Required DatabaseRequired\nServer = https://ic8tem.github.io/NBMODES-IC8TEM/arch/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu nbmodes-ic8tem
+```
+
+Poi gli aggiornamenti arrivano con `sudo pacman -Syu` oppure con Pamac. Il repository ha solo il pacchetto x86_64:
+chi usa Arch Linux ARM continua a installare a mano il file della release.
+
+**AppImage.** Si aggiorna con **AppImageUpdate** o con **Gear Lever**, che scaricano solo le parti cambiate. Le AppImage
+fino alla 1.12.0 non hanno l'informazione di aggiornamento: la versione successiva va scaricata a mano una volta.
+
+Nella finestra **Aiuto › Aggiornamenti automatici…** NBMODES riconosce da dove l'hai installato e ti dice chi lo
+aggiorna. Non scarica niente e non tocca `/opt/nbmodes-ic8tem`, quindi non si scontra mai con apt o pacman.
+
 ## Il collaudo automatico (Test di collaudo)
 
 La prima volta che apri **ogni versione nuova**, dopo circa 8 secondi NBMODES fa da solo un piccolo controllo
@@ -4915,7 +4961,7 @@ una fonte sola.
 
 ### Dove si trova
 
-**☰ › Aiuto › Aggiornamenti automatici…** (solo Windows).
+**☰ › Aiuto › Aggiornamenti automatici…** (solo Windows; su Linux la finestra dice soltanto chi aggiorna NBMODES, vedi «Aggiornamenti su Linux dal gestore della distribuzione»).
 
 ### Come funziona
 

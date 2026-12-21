@@ -16004,6 +16004,21 @@ Se altre istanze condividono questo log, perdono anche loro questi contatti.</tr
         <translation>Gli aggiornamenti automatici ci sono solo su Windows</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Installato col pacchetto .deb: gli aggiornamenti arrivano dal gestore aggiornamenti della distribuzione (Update Manager, Aggiornamenti software oppure «sudo apt update &amp;&amp; sudo apt upgrade») dopo aver aggiunto il repository di NBMODES, vedi il manuale</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Installato col pacchetto Arch: gli aggiornamenti arrivano con «sudo pacman -Syu» (o con Pamac) dopo aver aggiunto il repository di NBMODES, vedi il manuale</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: si aggiorna con AppImageUpdate o con Gear Lever</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="146"/>
         <source>Checking GitHub…</source>
         <translation>Controllo su GitHub…</translation>
