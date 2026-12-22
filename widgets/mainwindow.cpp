@@ -3454,6 +3454,7 @@ void MainWindow::applyApplicationStyle (QFont const& chosenFont, bool dark)
                                                      QFont {QStringLiteral ("MS Shell Dlg 2"), 8}.toString ()).toString ()))
         font = compactFont;
     }
+  font = nbm::portableUiFont (font);   // voce 554: MS Shell Dlg 2 esiste solo su Windows
   QString darkStyleSheet;
   if (dark)
     {

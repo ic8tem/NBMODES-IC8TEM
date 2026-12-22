@@ -1426,6 +1426,31 @@ if (WSJT_ENABLE_TESTS)
       PROCESSORS 1
       TIMEOUT 90)
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
+  # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
+  # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX
+  # (le misure degli altri sistemi si simulano solo su Windows; su Linux e Mac c'e' lo stile vero: una prova sola)
+  set (_nbm_space_fonts "")
+  set (_nbm_space_like native)
+  if (WIN32)
+    set (_nbm_space_like linux mac windows)
+    set (_nbm_space_fonts "QT_QPA_FONTDIR=C:/Windows/Fonts;")
+  endif ()
+  foreach (_nbm_like IN LISTS _nbm_space_like)
+    foreach (_nbm_space IN ITEMS "1024x768;1;5" "1366x768;1;6" "1600x900;0;12" "1920x1080;0;28" "2560x1440;0;48")
+      list (GET _nbm_space 0 _nbm_size)
+      list (GET _nbm_space 1 _nbm_small)
+      list (GET _nbm_space 2 _nbm_rows)
+      set (_nbm_space_name test_wsjtx_space_${_nbm_like}_${_nbm_size})
+      add_test (NAME ${_nbm_space_name}
+        COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CT-SP-${_nbm_like}-${_nbm_size})
+      set_tests_properties (${_nbm_space_name} PROPERTIES
+        ENVIRONMENT "${_nbm_space_fonts}QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_UI_LIKE=${_nbm_like};NBM_SMALL_SCREEN=${_nbm_small};NBM_SPACE_CHECK_SIZE=${_nbm_size};NBM_SPACE_CHECK_ROWS=${_nbm_rows};NBM_GRAB_AUDIO_OK=1;NBM_SPACE_CHECK=${CMAKE_BINARY_DIR}/space-${_nbm_like}-${_nbm_size}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_space_name}"
+        LABELS "gui;integration"
+        PROCESSORS 1
+        TIMEOUT 90)
+    endforeach ()
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES

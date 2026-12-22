@@ -33,7 +33,7 @@ namespace
   {
     QFont f = b->font ();
     f.setBold (true);
-    return QFontMetrics {f}.horizontalAdvance (b->text ().remove ('&')) + 28;
+    return QFontMetrics {f}.horizontalAdvance (b->text ().remove ('&')) + 22;   // voce 554: bordo e margine interno sono 18 px (NbmTheme.cpp); con 28 «Stato» andava a capo da solo a 1260 px
   }
 
   void fitPill (QPushButton * b)
@@ -340,8 +340,10 @@ namespace nbm
     bandHint_ = hint;
     bands_->addWidget (hint);
     hint->setVisible (!side_);
-    bands_->addWidget (asideButton_);   // voce 407
+    if (asideAt_ == AsideAt::Bands) bands_->addWidget (asideButton_);   // voce 407
     applySideWidths ();
+    bandRow_ = bandRowUsed ();   // voce 554
+    placeAsideButton ();
     applyRowsVisibility ();
   }
 
@@ -384,6 +386,7 @@ namespace nbm
         bandPills_ << b;
       }
     applySideWidths ();
+    checkBandRow ();
   }
 
   void TopBars::setWsprLook (bool wspr)
@@ -424,6 +427,7 @@ namespace nbm
     int need = 0;
     for (auto * l : {modes_, bands_})
       {
+        if (l == bands_ && !bandRow_) continue;   // voce 554: riga nascosta
         int w = 40, n = 0;   // margini della fascia
         for (int i = 0; i < l->count (); ++i)
           {
@@ -435,7 +439,8 @@ namespace nbm
             else w += std::max (it->minimumWidth (), it->sizeHint ().width ());
             ++n;
           }
-        if (l == bands_ && !asideButton_->isHidden ()) {w += pillWidth (asideButton_); ++n;}
+        // voce 554: senza pulsanti di banda «Stato» sta in coda ai modi
+        if (l == (bandRow_ ? bands_ : modes_) && !asideButton_->isHidden ()) {w += pillWidth (asideButton_); ++n;}
         need = std::max (need, w + 6 * std::max (0, n - 1));
       }
     return need;
@@ -521,6 +526,7 @@ namespace nbm
             auto * lab = new QLabel {label, oneStrip_};
             lab->setObjectName ("nbmStripLabel");
             oneLayout_->addWidget (lab);
+            if (pills == bands_) bandComboLabel_ = lab;   // voce 554
             auto * c = makeCombo (oneStrip_, name, pills);
             oneLayout_->addWidget (c);
             return c;
@@ -553,18 +559,20 @@ namespace nbm
   // il pulsante «Stato» sta in coda alle bande, in fondo alla riga unica o, con le righe nascoste, nella barra blu
   void TopBars::placeAsideButton ()
   {
-    AsideAt const want = !rowsShown_ ? AsideAt::Header : (oneRow_ ? AsideAt::OneRow : AsideAt::Bands);
+    AsideAt const want = !rowsShown_ ? AsideAt::Header : (oneRow_ ? AsideAt::OneRow : bandRow_ ? AsideAt::Bands : AsideAt::Modes);
     if (want == asideAt_) return;
     bool const hidden = asideButton_->isHidden ();
     switch (asideAt_)
       {
       case AsideAt::Bands: bands_->removeWidget (asideButton_); break;
+      case AsideAt::Modes: modes_->removeWidget (asideButton_); break;
       case AsideAt::OneRow: if (oneLayout_) oneLayout_->removeWidget (asideButton_); break;
       case AsideAt::Header: if (extraLayout_) extraLayout_->removeWidget (asideButton_); break;
       }
     switch (want)
       {
       case AsideAt::Bands: asideButton_->setParent (bands_->parentWidget ()); bands_->addWidget (asideButton_); break;
+      case AsideAt::Modes: asideButton_->setParent (modes_->parentWidget ()); modes_->addWidget (asideButton_); break;
       case AsideAt::OneRow: asideButton_->setParent (oneStrip_); oneLayout_->addWidget (asideButton_); break;
       case AsideAt::Header: asideButton_->setParent (headerExtra_); extraLayout_->addWidget (asideButton_); break;
       }
@@ -574,10 +582,38 @@ namespace nbm
 
   void TopBars::applyRowsVisibility ()
   {
-    bool const bandsUsed = bandSource_ || !bandGroups_.isEmpty ();
     modes_->parentWidget ()->setVisible (rowsShown_ && !oneRow_);
-    bands_->parentWidget ()->setVisible (rowsShown_ && !oneRow_ && bandsUsed);
+    bands_->parentWidget ()->setVisible (rowsShown_ && !oneRow_ && bandRow_);
     if (oneStrip_) oneStrip_->setVisible (rowsShown_ && oneRow_);
+    for (auto * w : {static_cast<QWidget *> (bandComboLabel_), static_cast<QWidget *> (bandCombo_)})
+      if (w && w->isHidden () == bandRow_) w->setVisible (bandRow_);
+  }
+
+  // IC8TEM-Claude (22/12, voce 554, IW1ACL: «la striscia BAND (in alto) se vuota non serve»): con i pulsanti delle bande
+  // spenti (Vista › Pulsanti delle bande) o tutti nascosti la riga restava, vuota, sopra le decodifiche. isHidden e non
+  // isVisible: conta quello che hanno deciso il programma e l'operatore, non se la riga in questo momento si vede
+  bool TopBars::bandRowUsed () const
+  {
+    for (auto const& g : bandGroups_)
+      for (auto * b : g)
+        if (b && !b->isHidden ()) return true;
+    for (auto * b : bandPills_)
+      if (b && !b->isHidden ()) return true;
+    return false;
+  }
+
+  void TopBars::checkBandRow ()
+  {
+    bandCheckPending_ = false;
+    bool const used = bandRowUsed ();
+    if (used == bandRow_) return;
+    bandRow_ = used;
+    LOG_INFO ("Riga delle bande " << (used ? "visibile" : "nascosta: nessun pulsante di banda da mostrare"));
+    placeAsideButton ();
+    applyRowsVisibility ();
+    if (oneRow_ || hdrMode_) syncOneRow ();
+    updateGeometry ();
+    scheduleHeaderFit ();
   }
 
   void TopBars::setVisible (bool visible)
@@ -620,6 +656,14 @@ namespace nbm
 
   bool TopBars::eventFilter (QObject * o, QEvent * e)
   {
+    // voce 554: un pulsante di banda compare o sparisce: a giro finito (il programma li cambia tutti insieme) si guarda se
+    // la riga serve ancora
+    if ((e->type () == QEvent::ShowToParent || e->type () == QEvent::HideToParent) && o != asideButton_ && o != bar_.data ()
+        && !bandCheckPending_)
+      {
+        bandCheckPending_ = true;
+        QTimer::singleShot (0, this, &TopBars::checkBandRow);
+      }
     // il programma rimostra i pulsanti del gruppo HF o VHF/UHF a ogni cambio di frequenza: quelli
     // nascosti dall'operatore si rinascondono subito, prima che vengano disegnati
     // voce 478: la barra blu rifa i conti quando cambia la sua larghezza e quando «Stato» compare o sparisce
@@ -793,10 +837,11 @@ namespace nbm
       int c = 0;
       for (auto * x : {static_cast<QWidget *> (hdrModeLabel_), static_cast<QWidget *> (hdrMode_),
                        static_cast<QWidget *> (hdrBandLabel_), static_cast<QWidget *> (hdrBand_)})
-        c += x->sizeHint ().width () + extraLayout_->spacing ();
+        if (bandRow_ || (x != hdrBandLabel_ && x != hdrBand_)) c += x->sizeHint ().width () + extraLayout_->spacing ();
       if (asideAt_ == AsideAt::Header && !asideButton_->isHidden ()) c += asideButton_->sizeHint ().width () + extraLayout_->spacing ();
       w.combos = c + gap;
-      w.labels = hdrModeLabel_->sizeHint ().width () + hdrBandLabel_->sizeHint ().width () + 2 * extraLayout_->spacing ();
+      w.labels = hdrModeLabel_->sizeHint ().width () + extraLayout_->spacing ()
+        + (bandRow_ ? hdrBandLabel_->sizeHint ().width () + extraLayout_->spacing () : 0);
     }
     auto const p = headerfit::plan (bar_->width (), w, wantProfile_ && slotFilled, showCombos);
     bool changed = false;
@@ -807,9 +852,9 @@ namespace nbm
     set (subtitle_, p.subtitle && !compact);
     set (profileSlot_, p.profile);
     set (hdrMode_, p.combos);
-    set (hdrBand_, p.combos);
+    set (hdrBand_, p.combos && bandRow_);   // voce 554: senza pulsanti di banda la tendina sarebbe vuota
     set (hdrModeLabel_, p.combos && p.labels);
-    set (hdrBandLabel_, p.combos && p.labels);
+    set (hdrBandLabel_, p.combos && p.labels && bandRow_);
     bool const asideHere = asideAt_ == AsideAt::Header && !asideButton_->isHidden ();
     set (headerExtra_, p.combos || asideHere);
     if (changed)

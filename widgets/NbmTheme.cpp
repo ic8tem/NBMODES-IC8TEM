@@ -9,6 +9,7 @@
 #include <QStyle>
 #include <QGuiApplication>
 #include <QScreen>
+#include <QStandardPaths>   // voce 554: isTestModeEnabled
 
 namespace
 {
@@ -322,6 +323,9 @@ QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
 /* voce 407: nella scheda stretta la risposta al CQ sta sotto Auto Seq: senza un minimo la riga la riduceva a un filo */
 QMainWindow QComboBox#respondComboBox { min-height: 16px; }
+/* IC8TEM-Claude (22/12, voce 554): lo stesso per Nominativo DX, Locatore, Tx1-Tx6 e le caselle dei numeri: con poca altezza la
+   scheda li schiacciava a circa 10 px e il testo era tagliato a meta' */
+QWidget#nbmQsoInfoRow QLineEdit, QWidget#modeParameterForm QAbstractSpinBox { min-height: 15px; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }
@@ -393,6 +397,33 @@ QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
       return n;
     } ();
     return loaded > 0;
+  }
+
+  QFont portableUiFont (QFont const& font, bool windows, bool mac)
+  {
+    if (windows || !font.family ().startsWith (QLatin1String {"MS Shell Dlg"}, Qt::CaseInsensitive)) return font;
+    QFont f = font;
+    f.setFamily (QStringLiteral ("Inter"));
+    // Inter e' piu' largo di Tahoma a parita' di punti: 9,5 invece di 10 e 7,5 invece di 8 occupano lo stesso posto.
+    // Sul Mac un punto e' un pixel (72 dpi, non 96): il testo e' gia' piccolo, la misura resta quella scelta
+    if (!mac && f.pointSizeF () > 7.) f.setPointSizeF (f.pointSizeF () - .5);
+    return f;
+  }
+
+  QFont portableUiFont (QFont const& font)
+  {
+#if defined (Q_OS_WIN)
+    // sul PC di sviluppo, solo nelle prove, si guarda la disposizione con le misure degli altri sistemi (NbmUiMetrics.hpp)
+    auto const like = QStandardPaths::isTestModeEnabled () ? qgetenv ("NBM_UI_LIKE") : QByteArray {};
+    bool const windows = like != "linux" && like != "mac";
+    bool const mac = like == "mac";
+#elif defined (Q_OS_MAC)
+    bool const windows = false, mac = true;
+#else
+    bool const windows = false, mac = false;
+#endif
+    auto const f = portableUiFont (font, windows, mac);
+    return f == font || loadInterFont () ? f : font;
   }
 
   QFont defaultUiFont (QFont const& systemFont)

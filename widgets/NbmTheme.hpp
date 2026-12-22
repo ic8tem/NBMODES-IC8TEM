@@ -19,6 +19,12 @@ namespace nbm
   bool isDarkTheme (QString const& name);
   bool isSmallScreen ();   // IC8TEM-Claude (5/12): schermo sotto 1600x900 (NBM_SMALL_SCREEN=1/0 per le prove)
   void setScreenSizeMode (int mode);   // IC8TEM-Claude (5/12): 0 automatico, 1 schermo piccolo, 2 schermo normale (NBM/ScreenSize)
+  // IC8TEM-Claude (22/12, voce 554, IW1ACL): «MS Shell Dlg 2» (carattere di serie sugli schermi piccoli e nella vista
+  // compatta) esiste solo su Windows: altrove Qt lo cambiava con quello di sistema (Noto Sans, DejaVu Sans), piu' largo e
+  // piu' alto, e la scheda dei comandi toglieva posto alle decodifiche. Fuori da Windows diventa Inter (incluso nel
+  // programma) nella misura che occupa lo stesso posto di Tahoma; ogni altro carattere, scelto dall'operatore, resta
+  QFont portableUiFont (QFont const& font, bool windows, bool mac);   // parte pura, per le prove
+  QFont portableUiFont (QFont const& font);                           // per il sistema su cui gira il programma
   bool loadInterFont ();                     // registra Inter dalle risorse; true se disponibile
   QFont defaultUiFont (QFont const& systemFont);   // Inter al 90% del carattere di sistema
   QString applyThemeTo (QString const& baseStyleSheet, QString const& name);   // base + blocco tema

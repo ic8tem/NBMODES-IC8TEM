@@ -104,6 +104,8 @@ namespace nbm
     void syncOneRow ();
     QComboBox * makeCombo (QWidget * parent, char const * name, FlowLayout * pills);
     void applyRowsVisibility ();
+    bool bandRowUsed () const;               // voce 554: c'e' almeno un pulsante di banda da mostrare
+    void checkBandRow ();                    // ... e se cambia si rifanno riga, «Stato» e tendine
     void placeAsideButton ();
     void fitHeader ();
     void scheduleHeaderFit ();
@@ -115,10 +117,13 @@ namespace nbm
     QHBoxLayout * toggles_ {nullptr};
     QComboBox * modeCombo_ {nullptr};
     QComboBox * bandCombo_ {nullptr};
+    QLabel * bandComboLabel_ {nullptr};
     QPushButton * asideButton_ {nullptr};
-    enum class AsideAt {Bands, OneRow, Header};
+    enum class AsideAt {Bands, OneRow, Header, Modes};
     AsideAt asideAt_ {AsideAt::Bands};
     bool rowsShown_ {true};
+    bool bandRow_ {false};                   // ultimo valore di bandRowUsed ()
+    bool bandCheckPending_ {false};
     bool visibleWanted_ {true};
     bool subtitleFit_ {true};
     int cornerKey_ {-1};

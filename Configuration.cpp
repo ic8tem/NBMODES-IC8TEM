@@ -5456,8 +5456,10 @@ void Configuration::impl::read_settings ()
   {
     if (nbm::isSmallScreen ()) defaultFont = QFont {QStringLiteral ("MS Shell Dlg 2"), 10}.toString ();
   }
-  if (next_font_.fromString (settings_->value ("Font", defaultFont).toString ())
-      && next_font_ != font_)
+  // IC8TEM-Claude (22/12, voce 554, IW1ACL): anche quello gia' salvato; fuori da Windows non esiste (nbm::portableUiFont)
+  bool const fontRead = next_font_.fromString (settings_->value ("Font", defaultFont).toString ());
+  if (fontRead) next_font_ = nbm::portableUiFont (next_font_);
+  if (fontRead && next_font_ != font_)
     {
       font_ = next_font_;
       Q_EMIT self_->text_font_changed (font_);
