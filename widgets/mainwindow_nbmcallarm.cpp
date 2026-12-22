@@ -204,6 +204,7 @@ void MainWindow::nbmCallArmToggle ()
     }
   else if (now)
     {
+      nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): dopo un guasto l'operatore vuole di nuovo la TX da sola
       LOG_INFO ("AGGANCIO: armato su " << m_nbmCallArm.call ().toStdString () << ", TX al massimo per "
                 << nbm::CallArm::maxCycles (m_config.watchdog (), m_TRperiod) << " cicli (watchdog "
                 << m_config.watchdog () << " min)");

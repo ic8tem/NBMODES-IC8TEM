@@ -19167,6 +19167,11 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>Risposta UDP: nominativo selezionato, TX spenta (fermata per ROS alta), premi Abilita TX per riprendere</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>La TX resta spenta finché non premi Abilita TX: l&apos;aveva fermata un guasto o lo standby</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13361"/>
         <source>Receive from the SDR instead of the sound card (TX stays on the radio)</source>
         <translation>Ricevi dall&apos;SDR al posto della scheda audio (la TX resta sulla radio)</translation>
@@ -19651,6 +19656,45 @@ Finché il file non torna, la decodifica non parte.</translation>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
         <translation>Un file del decoder manca o è bloccato, spesso dall&apos;antivirus. Clicca per vedere quale file e come ripristinarlo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Un file del decoder manca o è bloccato. Clicca per vedere quale file e che cosa fare.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES non riesce ad avviare il decoder perché questo file manca o è bloccato:
+
+%1
+
+Chiudi NBMODES e installalo di nuovo: apri il .dmg scaricato, trascina NBMODES nella cartella Applicazioni e scegli Sostituisci, poi avvialo da lì. Impostazioni e log restano.
+
+Finché il file non torna, la decodifica non parte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES non riesce ad avviare il decoder perché questo file manca o è bloccato:
+
+%1
+
+Installa di nuovo NBMODES: scarica il pacchetto, oppure usa il comando per reinstallare del tuo gestore dei pacchetti (con apt: sudo apt install --reinstall nbmodes-ic8tem). Impostazioni e log restano.
+
+Finché il file non torna, la decodifica non parte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>

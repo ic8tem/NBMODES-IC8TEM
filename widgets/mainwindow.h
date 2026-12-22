@@ -3625,6 +3625,17 @@ private:
   void failDecoderStartup(QString const& reason);
   void nbmDecoderLostStopTx ();   // IC8TEM-Claude (22/12, voce 604): decoder fuori uso, TX ferma (widgets/mainwindow_v496.cpp)
   bool m_nbmDecoderLost {false};  // voce 604: da li' alla chiusura niente riaccende la TX (canEnableAutoTx, setTuneEnabled)
+  // IC8TEM-Claude (22/12, voce 651): messaggi di guasto che bloccano la finestra (NbmTxMessage.hpp, mainwindow_v496.cpp)
+  void nbmMessageStopTx (QString const& title);
+  bool nbmTxOnOrStarting () const;
+  bool nbmTxHeldByMessage () const;
+  int m_nbmTxMessages {0};        // quanti ne sono aperti: finche' ce n'e' uno la TX non si accende
+  // terza revisione: anche senza messaggio. Un guasto o lo standby ha spento la TX: finche' l'operatore non la riaccende
+  // tacciono l'Aggancio, Wait & Reply, lo Sprint NCCC, l'Hound e i Reply via UDP
+  void nbmFaultTxHold ();
+  void nbmFaultTxHoldEnd ();
+  void nbmFaultTxHeldNote (char const * what);
+  bool m_nbmFaultTxHeld {false};
   bool beginDecode(
       DecodeOwner owner, decoder_params_t const * diagnosticParams = nullptr,
       DecodeOperatingContext const * diagnosticContext = nullptr);

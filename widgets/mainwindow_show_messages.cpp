@@ -2,6 +2,7 @@
 #include "mainwindow.h"
 #include "MessageBox.hpp"
 #include "TxOutputFaultPolicy.hpp"
+#include "NbmTxMessage.hpp"
 #include <QProcess>
 #include <QStringList>
 #include <QSplashScreen>
@@ -42,10 +43,14 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
   if (action == TxOutputFaultPolicy::Action::Ignore) return;
 
   auto const& errorMsg = error.message;
-  LOG_WARN ("Audio in uscita: errore \"" << errorMsg.toStdString () << "\"");
+  LOG_WARN ("Audio in uscita: errore \"" << errorMsg.toStdString () << "\""
+            << (action == TxOutputFaultPolicy::Action::Stop ? ": TX fermata, la riaccende l'operatore" : ""));
   noteTxStopReason (TxEvidence::TxStopReason::Error);
   if (action == TxOutputFaultPolicy::Action::Stop)
-    requestTxStop (TxEvidence::TxStopReason::Error);
+    {
+      nbmFaultTxHold ();   // voce 651: come per la ROS (voce 396), senza scheda audio niente la riaccende da solo
+      requestTxStop (TxEvidence::TxStopReason::Error);
+    }
   // IC8TEM-Claude (22/12, voci 551 e 571): la scheda di trasmissione resta scelta e si cerca per nome; WSJT-X la cancellava
   // e la TX restava muta fino alle Impostazioni anche dopo il ritorno della scheda. La cerca nbmReconnectTick appena il PTT e'
   // abbassato (voce 593): qui la radio trasmette ancora, e l'elenco puo' fermare la finestra mezzo secondo
@@ -56,9 +61,20 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
     updateJttySendButton ();
   }
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  // IC8TEM-Claude (22/12, voce 651): con la TX che continua (un vuoto nell'audio) solo il riquadro rosso: la finestra copriva
+  // Halt TX a radio in aria. Resta finche' l'operatore lo chiude: la scheda non e' persa, e nbmReconnectTick lo toglierebbe
+  // dopo 15 s anche a chi non guardava
+  if (!TxOutputFaultPolicy::opensDialog (action))
+    {
+      nbmShowAlert (QStringLiteral ("txgap"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once,
+                    tr ("Error in Sound Output"), errorMsg, nbm::alerts::kFrontMs);
+      return;
+    }
   // voce 594: l'avviso resta in elenco finche' nbmReconnectTick non ritrova la scheda
   nbmShowAlert (QStringLiteral ("soundout"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State,
                 tr ("Error in Sound Output"), errorMsg, nbm::alerts::kFrontMs);
+  // voce 651: a finestra aperta la TX non si riaccende
+  nbm::txmsg::Hold const hold {m_nbmTxMessages};
   MessageBox::critical_message (this, tr ("Error in Sound Output"), errorMsg);
 }
 
@@ -111,6 +127,7 @@ bool MainWindow::subProcessFailed (QString const& program, QStringList const& pr
       MessageBox::critical_message (this, tr ("Subprocess Error")
                                     , tr ("Subprocess failed with exit code %1")
                                     .arg (exit_code)
+                                    + QStringLiteral ("\n\n") + tr ("NBMODES will now close.")   // voce 651: lo fa chi chiama
                                     , tr ("Running: %1\n%2")
                                     .arg (program + ' ' + arguments.join (' '))
                                     .arg (QString {standardError}));
@@ -148,7 +165,8 @@ void MainWindow::subProcessError (QString const& program, QStringList const& pro
       MessageBox::critical_message (this, tr ("Subprocess error")
                                     , tr ("Running: %1\n%2")
                                     .arg (program + ' ' + arguments.join (' '))
-                                    .arg (detail));
+                                    .arg (detail)
+                                    + QStringLiteral ("\n\n") + tr ("NBMODES will now close."));   // voce 651
       m_valid = false;              // ensures exit if still constructing
       QTimer::singleShot (0, this, SLOT (close ()));
     }

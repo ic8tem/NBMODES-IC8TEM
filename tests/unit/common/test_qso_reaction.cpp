@@ -1274,6 +1274,87 @@ private slots:
     QVERIFY(plan.effects.isEmpty());
   }
 
+  // IC8TEM-Claude (22/12, voce 651): un guasto o lo standby ha fermato la TX. Se il DX ripete, Wait & Reply e lo Sprint NCCC
+  // tacciono finche' l'operatore non la riaccende
+  void automaticReplyWaitsAfterFault()
+  {
+    for (bool fast : {false, true}) {
+      auto snapshot = baseSnapshot();
+      snapshot.mode = fast ? "MSK144" : "FT8";
+      snapshot.waitFeaturesEnabled = snapshot.autoSequenceChecked = true;
+      auto const source = fast ? DecodedMessageReaction::WaitDecodeSource::Msk144FastDecoder
+                               : DecodedMessageReaction::WaitDecodeSource::SlowDecoder;
+      auto const repeated = decode("K1ABC W1AW -10", fast ? "&" : "~", "060522");
+      QVERIFY(hasEffect(DecodedMessageReaction::planWaitReplyCall(repeated, snapshot, source),
+                        Effect::Kind::SetAutoEnabled));
+      QVERIFY(!DecodedMessageReaction::planWaitReplyCall(repeated, snapshot, source).heldAfterFault);
+      snapshot.automaticReplyHeld = true;
+      auto const held = DecodedMessageReaction::planWaitReplyCall(repeated, snapshot, source);
+      QVERIFY(held.effects.isEmpty());
+      QVERIFY(held.heldAfterFault);              // lo si dice all'operatore
+      snapshot.autoButtonChecked = true;         // TX gia' accesa: non c'era niente da accendere
+      if (!fast) QVERIFY(!DecodedMessageReaction::planWaitReplyCall(repeated, snapshot, source).heldAfterFault);
+      // Wait & Call armato dopo dall'operatore: la tenuta finisce li' (on_DX_Call_Button_clicked), e deve rispondere sia al CQ
+      // sia al DX che chiama lui, a cui risponde Wait & Reply
+      snapshot.autoButtonChecked = snapshot.automaticReplyHeld = false;
+      snapshot.waitAndCall = true;
+      for (auto const& heard : {decode("CQ W1AW FN31", fast ? "&" : "~", "060522"), repeated}) {
+        auto const armed = DecodedMessageReaction::planWaitReplyCall(heard, snapshot, source);
+        QVERIFY(hasEffect(armed, Effect::Kind::SetAutoEnabled));
+        QVERIFY(!armed.heldAfterFault);
+      }
+    }
+    // Hound: la riga del periodo sbagliato si scarta come prima
+    auto hound = baseSnapshot();
+    hound.specOp = SpecialOperatingActivity::HOUND;
+    hound.waitFeaturesEnabled = hound.autoSequenceChecked = true;
+    for (bool held : {false, true}) {
+      hound.automaticReplyHeld = held;
+      QCOMPARE(DecodedMessageReaction::planWaitReplyCall(decode("K1ABC W1AW -10", "~", "060515"), hound,
+                                                         DecodedMessageReaction::WaitDecodeSource::SlowDecoder).disposition,
+               DecodedMessageReaction::ReactionDisposition::IgnoreDecode);
+    }
+    auto sprint = baseSnapshot();
+    sprint.mode = "FT4";
+    sprint.specOp = SpecialOperatingActivity::NA_VHF;
+    sprint.ncccSprint = true;
+    auto const caller = decode("K1ABC W1AW FN31", "+");
+    auto const slow = DecodedMessageReaction::WaitDecodeSource::SlowDecoder;
+    QVERIFY(hasEffect(DecodedMessageReaction::planWaitReplyCall(caller, sprint, slow), Effect::Kind::SetAutoEnabled));
+    sprint.automaticReplyHeld = true;
+    QVERIFY(DecodedMessageReaction::planWaitReplyCall(caller, sprint, slow).effects.isEmpty());
+  }
+
+  // voce 651, terza revisione: un programma che risponde da solo ai CQ via UDP (JTAlert, GridTracker) prende il nominativo e
+  // basta, come dopo la ROS alta (voce 396). Il doppio clic dell'operatore accende la TX come sempre
+  void udpReplyAfterFault()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.dxCall.clear();
+    snapshot.hisCall.clear();
+    snapshot.quickCall = snapshot.doubleClicked = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Udp;
+    auto const cq = decode("CQ W1AW FN31");
+    auto plan = DecodedMessageReaction::planProcessMessage(cq, snapshot);
+    QVERIFY(hasEffect(plan, Effect::Kind::SetAutoEnabled));
+    QVERIFY(!plan.heldAfterFault);
+
+    snapshot.automaticReplyHeld = true;
+    plan = DecodedMessageReaction::planProcessMessage(cq, snapshot);
+    QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::Reacted);
+    QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"W1AW"});
+    QVERIFY(!hasEffect(plan, Effect::Kind::SetAutoEnabled));
+    QVERIFY(plan.heldAfterFault);
+    snapshot.quickCall = false;                  // la TX non si sarebbe accesa comunque: niente da dire
+    QVERIFY(!DecodedMessageReaction::planProcessMessage(cq, snapshot).heldAfterFault);
+
+    snapshot.quickCall = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualLeftPane;
+    plan = DecodedMessageReaction::planProcessMessage(cq, snapshot);
+    QVERIFY(hasEffect(plan, Effect::Kind::SetAutoEnabled));
+    QVERIFY(!plan.heldAfterFault);
+  }
+
   void waitCallDoesNotActivateWhileIgnoredOrTuning()
   {
     for (bool fast : {false, true}) {

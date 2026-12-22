@@ -324,6 +324,9 @@ namespace
   QString no_window_hint (nbm::instance::LockOwner const& owner, qint64 pid);
   nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, QString const& lockPath, qint64& pid);
 
+  // voce 651: i testi di WSJT-X dicono il nome di questo programma. Il testo da tradurre resta quello, tradotto in 37 lingue
+  QString our_name (QString text) {return text.replace (QStringLiteral ("WSJT-X"), QStringLiteral (NBM_APP_LABEL));}
+
   LockFileAction query_lock_file_recovery (QLockFile const& lock, QString const& path)
   {
     qint64 pid = 0;
@@ -331,11 +334,11 @@ namespace
     MessageBox message_box {MessageBox::Question
       , QCoreApplication::translate ("main", "Another instance may be running")
       , MessageBox::NoButton};
-    message_box.setInformativeText (QCoreApplication::translate ("main", "WSJT-X could not lock its temporary instance file. "
+    message_box.setInformativeText (our_name (QCoreApplication::translate ("main", "WSJT-X could not lock its temporary instance file. "
                                                                  "\n\nIf another WSJT-X window is still running, choose No. "
                                                                  "\nUse a unique rig name to run more than one instance. "
                                                                  "\n\nIf WSJT-X crashed or will not restart, choose Remove Lock File. "
-                                                                 "\nChoose Retry after closing the other instance.")
+                                                                 "\nChoose Retry after closing the other instance."))
                                     + no_window_hint (owner, pid));
     message_box.setDetailedText (lock_file_details (lock, path));
 
@@ -1728,7 +1731,7 @@ int main(int argc, char *argv[])
                         }
                       MessageBox::warning_message (nullptr
                                                    , a.translate ("main", "Unable to remove stale lock file")
-                                                   , a.translate ("main", "Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running.")
+                                                   , our_name (a.translate ("main", "Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running."))
                                                    , details);
                     }
                   }
@@ -2229,7 +2232,7 @@ int main(int argc, char *argv[])
                       prerelease_expiration.date (), "MMMM d, yyyy");
                     MessageBox::critical_message (
                       &w,
-                      "This is a pre-release version of WSJT-X " + version (false) + " made\n"
+                      "This is a pre-release version of " NBM_APP_LABEL " " + QCoreApplication::applicationVersion () + " made\n"
                       "available for testing purposes.  By design it will\n"
                       "be nonfunctional after " + expiration_date + ".");
                   }

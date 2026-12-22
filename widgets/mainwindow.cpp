@@ -1638,6 +1638,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #endif
   connect(&p1, static_cast<void (QProcess::*) (int, QProcess::ExitStatus)> (&QProcess::finished),
           [this] (int exitCode, QProcess::ExitStatus status) {
+            // IC8TEM-Claude (22/12, voce 651): il messaggio aspetta l'operatore e poi NBMODES si chiude: la TX si ferma prima,
+            // come in subProcessError. In WSPR non c'e' il watchdog: il beacon continuava nei suoi periodi, e wsprd ne apriva
+            // un altro ogni due minuti sopra il primo
+            if (m_nbmDecoderLost) return;
+            if (m_valid && (exitCode || QProcess::NormalExit != status)) nbmDecoderLostStopTx ();
             if (subProcessFailed (&p1, exitCode, status))
               {
                 m_valid = false;          // ensures exit if still
@@ -1652,15 +1657,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
 #else
   connect(&p3, &QProcess::errorOccurred, [this] (QProcess::ProcessError error) {
 #endif
+            // IC8TEM-Claude (22/12, voce 651): come in finished, qui sotto. subProcessError fermava il beacon, apriva una
+            // finestra e poi chiudeva NBMODES, per uno script facoltativo. Se cade (Crashed) lo dice finished
+            if (QProcess::Crashed == error) return;
 #if !defined(Q_OS_WIN)
-                                           if (QProcess::FailedToStart != error)
-#else
-                                           if (QProcess::Crashed != error)
+            if (QProcess::FailedToStart == error) return;
 #endif
-                                             {
-                                               subProcessError (&p3, error);
-                                             }
-                                         });
+            nbmShowAlert (QStringLiteral ("userhardware"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Subprocess Error"),
+                          tr ("Running: %1\n%2").arg (p3.program () + QLatin1Char (' ') + p3.arguments ().join (QLatin1Char (' ')),
+                                                      p3.errorString ()), nbm::alerts::kFrontMs);
+          });
   connect(&p3, &QProcess::started, [this] () {
                                      showStatusMessage (QString {"Started: %1 \"%2\""}.arg (p3.program ()).arg (p3.arguments ().join ("\" \"")));
                                    });
@@ -1680,7 +1686,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
             if (exitCode != 127)  // /bin/sh couldn't find file to execute
 #endif
               {
-                subProcessFailed (&p3, exitCode, status);
+                // IC8TEM-Claude (22/12, voce 651): lo script della stazione e' facoltativo e il beacon continua: riquadro rosso
+                // al posto della finestra, che copriva Halt TX a radio in aria e tornava a ogni cambio di banda
+                if (m_valid && (exitCode || QProcess::NormalExit != status))
+                  nbmShowAlert (QStringLiteral ("userhardware"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Subprocess Error"),
+                                tr ("Subprocess failed with exit code %1").arg (exitCode) + QLatin1Char ('\n')
+                                + tr ("Running: %1\n%2").arg (p3.program () + QLatin1Char (' ') + p3.arguments ().join (QLatin1Char (' ')),
+                                                             QString::fromLocal8Bit (p3.readAllStandardError ()).trimmed ()),
+                                nbm::alerts::kFrontMs);
               }
           });
 
@@ -1842,6 +1855,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_config, &Configuration::transceiver_jtty_enqueue_failed, this, &MainWindow::onJttyBackendEnqueueFailed);
   connect (&m_config, &Configuration::transceiver_closing, this, &MainWindow::handle_transceiver_closing);
   connect (&m_config, &Configuration::transceiver_failure, this, &MainWindow::handle_transceiver_failure);
+  // IC8TEM-Claude (22/12, voce 651): come nbm::txmsg::Hold, ma il messaggio lo apre la finestra delle Impostazioni
+  connect (&m_config, &Configuration::rig_fault_message, this, [this] (bool open) {
+      if (open) nbmMessageStopTx (QStringLiteral ("Rig failure"));
+      m_nbmTxMessages += open ? 1 : -1;
+    });
   // IC8TEM-Claude (17/12, voce 479, tester IK0LYL, FTDX-10): thread della radio fermo nel driver della porta. Prima non
   // lo diceva nessuno (niente errore, niente riconnessione): la finestra sembrava non rispondere ai pulsanti delle bande
   connect (&m_config, &Configuration::cat_thread_stuck_changed, this, [this] (bool stuck, qint64 waitingMs) {
@@ -8595,7 +8613,7 @@ QString MainWindow::checkLiveAudioTestOutputFaults ()
     return tr ("A stale output fault affected the current transmission.");
   fault = {current, TxEvidence::TxBackendError::Underrun,
            QStringLiteral ("Synthetic timed underrun preflight")};
-  error = deliver (fault, true, false);
+  error = deliver (fault, false, false);   // voce 651: la TX continua, quindi nessuna finestra davanti a Halt TX
   if (!error.isEmpty ()) return error;
   if (!m_transmitting || stopRequests != stopsBefore)
     return tr ("A timed underrun requested source cancellation.");
@@ -8866,7 +8884,8 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       m_valid = false;   // voce 604: prima del messaggio, come qui sotto. Un secondo guasto ne apriva un altro sopra
       nbmDecoderLostStopTx ();
       MessageBox::critical_message (this, tr ("Decoder Error"),
-                                    tr ("The decoder subprocess could not be stopped."));
+                                    tr ("The decoder subprocess could not be stopped.")
+                                    + QStringLiteral ("\n\n") + tr ("NBMODES will now close."));   // voce 651
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::StateUnavailable:
@@ -10834,6 +10853,7 @@ bool MainWindow::nbmGuiWatchTxHeld ()
     Halting const scope;
     LOG_WARN ("Cane da guardia (voce 494): la finestra riparte dopo un blocco durante la TX; TX gia' fermata (PTT e"
               " audio tolti), ora «Abilita TX» spento e Halt: la TX non riparte da sola");
+    nbmFaultTxHold ();   // voce 651
     requestTxStop (TxEvidence::TxStopReason::Error);
     if (m_auto) auto_tx_mode (false);
     m_config.transceiver_ptt (false);   // con txHeld ancora vero: alla radio PTT, Tune e audio TCI spenti
@@ -10981,6 +11001,7 @@ void MainWindow::guiUpdate()
     if ((onAirFreq > 10139900 and onAirFreq < 10140320) and m_mode!="WSPR" and m_mode!="FST4W") {
       m_bTxTime=false;
       if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
+      if (m_tune) stop_tuning ();   // voce 651: come qui sotto per il Fox; il messaggio copriva Tune e Halt TX con la portante accesa
       if(onAirFreq!=m_onAirFreq0) {
         m_onAirFreq0=onAirFreq;
         auto const& message = tr ("Please choose another Tx frequency."
@@ -13453,6 +13474,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
   snapshot.waitAndCallControlChecked = ui->DX_Call_Button->isChecked();
   snapshot.fullDuplexEnabled = ui->actionFull_Duplex_Mode->isChecked();
   snapshot.txing = m_txing;
+  snapshot.automaticReplyHeld = m_nbmFaultTxHeld;   // voce 651
   return snapshot;
 }
 
@@ -15644,6 +15666,8 @@ void MainWindow::WSPR_config(bool b)
   if (ui->Tx_Message->font () != jttyDisplayFont ()) setDecodedTextFont (jttyDisplayFont ());
   ui->autoButton->setEnabled(!jtty);
   ui->autoButton->setVisible(!jtty);
+  // IC8TEM-Claude (22/12, voce 651): in JTTY il pulsante non c'e' e la tenuta non ferma niente: via il riquadro che ne parla
+  if (jtty) nbmClearAlert (QStringLiteral ("txheld"));
   ui->rh_decodes_widget->setVisible(!b);     // UR disable for AL + widescreen version
   ui->controls_stack_widget->setCurrentIndex (b && m_mode != "Echo" ? 2 : 0);
   if(m_mode=="Echo") ui->controls_stack_widget->setCurrentIndex(3);
@@ -16849,7 +16873,8 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
   if (m_operatingFrequency.recoveryRequired ()) m_first_error = false;
   noteTxStopReason (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (4/12, revisione): guasto del rig/audio con TX in corso o abilitata: Caccia e MA non riaccendono
-  if (m_auto || m_transmitting) m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  // voce 651, terza revisione: e niente altro, quando la radio torna da sola (nbmCatReconnectStart lo promette a schermo)
+  if (nbmTxOnOrStarting ()) nbmFaultTxHold ();
   if (m_jttyTxLifecycle.active () || !m_jttyTransmitQueue.empty ()) {
     stopTx ();
     m_jttyQueueNotice = tr ("The audio backend stopped: %1").arg (reason);
@@ -17838,6 +17863,7 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                 " Abilita TX (messaggio \"" << message_text.trimmed () << "\")");
       showStatusMessage (tr ("UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume"));
     }
+  else if (plan.heldAfterFault) nbmFaultTxHeldNote ("un Reply via UDP (nominativo selezionato)");   // voce 651
   if (plan.disposition != DecodedMessageReaction::ReactionDisposition::Reacted)
     {
       LOG_DEBUG ("UDP Reply refused: " << plan.reason
@@ -18322,6 +18348,7 @@ void MainWindow::processBeaconActions (BeaconTx::Controller::Actions actions)
           {
             if (m_config.radio_mode_yielded ()) break;
             if (m_config.rig_listen_only ()) break;   // voce 485: radio di un altro NBMODES, Abilita TX resta spento
+            if (nbmTxHeldByMessage ()) break;   // voce 651: qui non passa da canEnableAutoTx
             QSignalBlocker const blocker {ui->autoButton};
             ui->autoButton->setChecked (true);
             m_auto = true;
@@ -19240,7 +19267,11 @@ void MainWindow::hound_reply (int foxFrequency)
     }
   m_houndTransmissionState = plan.nextState;
   ui->rptSpinBox->setValue (plan.report);
-  if (plan.enableAuto) auto_tx_mode (true);
+  if (plan.enableAuto)
+    {
+      if (m_nbmFaultTxHeld) nbmFaultTxHeldNote ("la risposta dell'Hound");   // voce 651
+      else auto_tx_mode (true);
+    }
   if (HoundTransmissionPolicy::FrequencyAction::Set == plan.frequencyDecision.action)
     {
       ui->TxFreqSpinBox->setValue (plan.frequencyDecision.frequency);
@@ -20963,7 +20994,9 @@ void MainWindow::check_button_color()
       m_config.NCCC_Sprint()
     };
     auto const waitAndCallEligible = wait_and_call_arming_eligible (waitContext);
-    auto const enableTxWarning = enable_tx_warning (waitContext);
+    // voce 651: il giallo dice che la TX puo' partire da sola: ne' dopo un guasto ne' dopo la ROS alta (voce 396) lo fa
+    bool const txHeld = nbmSwrTxBlocked () || m_nbmFaultTxHeld;
+    auto const enableTxWarning = txHeld ? EnableTxWarning::NONE : enable_tx_warning (waitContext);
     auto expiredContext = [this] (std::optional<WaitRetryContext> const& attempt) {
       return attempt && (attempt->call != Radio::base_callsign(m_hisCall)
         || attempt->mode != m_mode || attempt->band != nominalRxBand () || attempt->period != m_TRperiod);
@@ -22009,6 +22042,7 @@ DecodedMessageReaction::ReactionDisposition MainWindow::processWaitReplyCall(
     }
   }
   auto const plan = DecodedMessageReaction::planWaitReplyCall(message, snapshot, source);
+  if (plan.heldAfterFault) nbmFaultTxHeldNote ("Wait & Reply");   // voce 651
   if (!applyWaitReactionPlan(plan, message, block_right_display))
     return DecodedMessageReaction::ReactionDisposition::NoReaction;
   return plan.disposition;

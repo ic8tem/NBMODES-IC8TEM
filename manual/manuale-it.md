@@ -406,6 +406,9 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
   si aspettano 5 secondi e non più all'infinito, e tutta la chiusura ha il limite di un minuto. Se è un driver di Windows a
   tenerlo fermo può restare in Gestione attività, ma NBMODES riparte lo stesso. Il messaggio «è già aperto» dice che cosa
   fare se quella copia è rimasta senza finestre.
+- **Trasmissione ferma prima dei messaggi di guasto** (voce 651): con il decoder mancante, la scheda audio o la radio in
+  errore la trasmissione poteva continuare dietro il messaggio, che copriva **Ferma TX**. E dopo un guasto o lo standby la
+  riaccendi solo tu: prima potevano farlo da sole le funzioni di attesa (Wait), il modo Hound, l'aggancio o JTAlert.
 - **Decoder MSHV e lavori in sottofondo** (voce 551): due decoder MSHV insieme non fanno più cadere il programma al
   cambio di modo, e un errore del decoder MSHV fa perdere solo quel periodo. Un errore nei lavori in sottofondo (log,
   WAV, CALL3, locatori…) o un disco pieno non chiudono più NBMODES.
@@ -5685,7 +5688,18 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Finestre fuori schermo** (voce 496): tornano sullo schermo.
 - **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
   dice quale file manca, come ripristinarlo (o reinstallare) e c'è **Riprova**. Finché il file manca, una scritta rossa
-  fissa lo ricorda e cliccandola si riapre l'avviso.
+  fissa lo ricorda e cliccandola si riapre l'avviso. Sul Mac e su Linux l'avviso dice di installare di nuovo NBMODES.
+- **Messaggi di guasto e trasmissione** (voce 651, dopo la 1.12.0). Se il decoder manca o non riesce a partire, se la scheda
+  audio di trasmissione va in errore, o se la radio cade con le Impostazioni aperte, prima di aprire il messaggio NBMODES
+  ferma trasmissione, Tune, Multi Answer, Caccia e aggancio. Finché il messaggio è aperto niente li riaccende, nemmeno
+  JTAlert o il pedale. Se il messaggio finisce con «Ora NBMODES si chiude.», dopo l'OK NBMODES si chiude. Se la radio cade
+  con le Impostazioni chiuse non si apre nessun messaggio: c'è il riquadro rosso e NBMODES si ricollega da solo.
+- **Chi riaccende la trasmissione dopo un guasto** (voce 651, dopo la 1.12.0). Se la trasmissione era accesa e l'ha spenta
+  un guasto (scheda audio, radio, audio di ricezione fermo, finestra bloccata) o lo standby, **Abilita TX** lo riaccendi tu.
+  Fino ad allora le funzioni di attesa (Wait), il modo Hound e l'aggancio non rispondono da soli, e una risposta di JTAlert
+  o di GridTracker sceglie il nominativo senza trasmettere. Lo dice il riquadro rosso **Trasmissione fermata**: «La TX resta
+  spenta finché non premi Abilita TX: l'aveva fermata un guasto o lo standby». Se dopo il guasto armi l'aggancio o
+  **Nominativo DX** (Wait & Call), NBMODES torna a rispondere da solo come sempre.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
   nome che finisce in `.rovinato-<data>` e avvisa.

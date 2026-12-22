@@ -85,6 +85,20 @@ private Q_SLOTS:
       }
   }
 
+  // voce 651: una finestra che blocca con la TX che continua copre Halt TX
+  void dialogOnlyWhenTheTransmissionStops ()
+  {
+    for (bool jtty : {false, true})
+      for (auto error : {TxBackendError::None, TxBackendError::Open, TxBackendError::Io, TxBackendError::Fatal,
+                         TxBackendError::Underrun, TxBackendError::Unknown})
+        {
+          auto const action = decide (TxOutputError {context (), error, QStringLiteral ("Failure")}, context (), jtty);
+          QCOMPARE (TxOutputFaultPolicy::opensDialog (action), Action::Stop == action);
+        }
+    QVERIFY (!TxOutputFaultPolicy::opensDialog (decide (TxOutputError {context (), TxBackendError::Underrun, {}}, context (), false)));
+    QVERIFY (TxOutputFaultPolicy::opensDialog (decide (TxOutputError {context (), TxBackendError::Open, {}}, context (), false)));
+  }
+
   void partiallyInvalidActiveContextCannotStopTransmission ()
   {
     TxOutputError const fault {context (), TxBackendError::Fatal, {}};
