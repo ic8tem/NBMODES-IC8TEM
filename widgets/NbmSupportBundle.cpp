@@ -39,12 +39,15 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <limits>
 
 #ifdef Q_OS_WIN
 #include <windows.h>
 #endif
 
 #include "Logger.hpp"
+#include "NbmReportLog.hpp"    // IC8TEM-Claude (22/12, voce 518): rapporti di crash, come «Segnala problema»
+#include "NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 namespace
 {
@@ -153,6 +156,70 @@ namespace
     return bytes < 1024 * 1024 ? QStringLiteral ("%1 kB").arg (qMax<qint64> (1, (bytes + 1023) / 1024))
                                : QStringLiteral ("%1 MB").arg (double (bytes) / (1024 * 1024), 0, 'f', 1);
   }
+
+  // IC8TEM-Claude (22/12, voce 518, dal registro di IW2DNI del 19/12): i rapporti di crash finivano solo in «Segnala
+  // problema», chi mandava il pacchetto non diceva mai che il programma si era chiuso da solo. Dal piu' nuovo
+  QFileInfoList ourCrashes (QDir const& data, int max)
+  {
+    return nbm::reportlog::crashReports (QDir {data.filePath (QStringLiteral ("CrashReports"))},
+                                         QDir {data.filePath (QStringLiteral ("CrashReports/nessuna"))},   // solo i nostri
+                                         QDateTime::currentDateTime ().addDays (-nbm::support::kCrashDays), max);
+  }
+
+  // quelli di macOS stanno nella cartella dell'utente (in Retired quelli gia' mandati ad Apple); altrove non c'e'
+  QFileInfoList macCrashes (QString const& homeDir)
+  {
+    QFileInfoList out;
+    if (homeDir.isEmpty ()) return out;
+    QDir const reports {QDir {homeDir}.filePath (QStringLiteral ("Library/Logs/DiagnosticReports"))};
+    for (auto const& dir : {reports, QDir {reports.filePath (QStringLiteral ("Retired"))}})
+      if (dir.exists ())
+        out += nbm::reportlog::crashReports (QDir {dir.filePath (QStringLiteral ("nessuna"))}, dir,
+                                             QDateTime::currentDateTime ().addDays (-nbm::support::kCrashDays), 50);
+    std::stable_sort (out.begin (), out.end (), [] (QFileInfo const& a, QFileInfo const& b) {return a.lastModified () > b.lastModified ();});
+    return out;
+  }
+
+  // minidump degli stessi giorni, dal piu' nuovo; quelli vuoti (MiniDumpWriteDump non riuscita) non servono
+  QFileInfoList recentDumps (QDir const& data)
+  {
+    QFileInfoList out;
+    auto const since = QDateTime::currentDateTime ().addDays (-nbm::support::kCrashDays);
+    for (auto const& fi : QDir {data.filePath (QStringLiteral ("CrashReports"))}.entryInfoList ({QStringLiteral ("crash-*.dmp")}, QDir::Files, QDir::Time))
+      if (fi.size () > 0 && fi.lastModified () >= since) out << fi;
+    return out;
+  }
+
+  // il minidump ha i percorsi dei moduli (UTF-16) e pezzi di pila: il nome della cartella dell'utente si copre con
+  // altrettante x, senza spostare niente, e il debugger lo legge lo stesso
+  QByteArray coverHome (QByteArray data, QString const& homeDir)
+  {
+    auto const home = QDir::cleanPath (homeDir);
+    int const at = home.lastIndexOf (QLatin1Char {'/'}) + 1;
+    if (at < 1 || at >= home.size ()) return data;
+    auto const cover = [&data] (QByteArray const& parent, QByteArray const& name, QByteArray const& x) {
+        auto const low = data.toLower ();
+        auto const path = (parent + name).toLower ();
+        for (int from = 0; (from = low.indexOf (path, from)) >= 0; from += path.size ())
+          data.replace (from + parent.size (), name.size (), x.repeated (name.size () / x.size ()));
+      };
+    auto const wide = [] (QString const& s) {return QByteArray {reinterpret_cast<char const *> (s.utf16 ()), 2 * s.size ()};};
+    auto const name = home.mid (at);
+    for (auto const& parent : {home.left (at), QDir::toNativeSeparators (home.left (at))})
+      {
+        cover (wide (parent), wide (name), QByteArray {"x\0", 2});
+        cover (parent.toUtf8 (), name.toUtf8 (), "x");
+        cover (parent.toLocal8Bit (), name.toLocal8Bit (), "x");
+      }
+    return data;
+  }
+
+  // «wsjtx_2026-12-19-131517_MacBook-di-Mario.crash»: il nome del computer resta fuori
+  QString withoutHost (QString name)
+  {
+    static QRegularExpression const host {R"((_\d{4}-\d{2}-\d{2}-\d{6}(?:-\d+)?)_.*(\.\w+)$)"};
+    return name.replace (host, QStringLiteral ("\\1\\2"));
+  }
 }
 
 namespace nbm
@@ -240,6 +307,8 @@ namespace nbm
           auto const native = QDir::toNativeSeparators (home);
           for (auto const& form : {QString {native}.replace (QLatin1Char {'\\'}, QStringLiteral ("\\\\")), native, home})
             data = replaceNoCase (data, form.toUtf8 (), placeholder);
+          // voce 518: nei rapporti .ips di macOS (JSON) le barre sono «\/»
+          if (data.contains ("\\/")) data = replaceNoCase (data, QString {home}.replace (QLatin1Char {'/'}, QStringLiteral ("\\/")).toUtf8 (), placeholder);
         }
       bool hideList = false;   // righe «\tvalore» dopo «chiave segreta:» nell'elenco delle impostazioni all'avvio
       // e-mail e «password=...»: riga per riga, e solo sulle righe che possono contenerle (il registro pesa decine di MB)
@@ -353,6 +422,21 @@ namespace nbm
       QFileInfo const ini {in.iniPath};
       if (ini.isFile ())
         items.append ({QStringLiteral ("settings-without-passwords.ini"), ini.absoluteFilePath (), ini.size (), 8ll * 1024 * 1024, true});
+      // voce 518: rapporti di crash, poi il minidump piu' recente che sta nel limite, poi quelli di macOS
+      auto const reports = [&items] (QFileInfoList const& l, QString const& folder) {
+          int n = 0;
+          for (auto const& fi : l)
+            if (fi.size () < kCrashFileLimit && n++ < kCrashReports)
+              items.append ({folder + withoutHost (fi.fileName ()), fi.absoluteFilePath (), fi.size (), kCrashFileLimit, false});
+        };
+      reports (ourCrashes (data, kCrashReports), QStringLiteral ("CrashReports/"));
+      for (auto const& fi : recentDumps (data))
+        if (fi.size () < kCrashFileLimit)
+          {
+            items.append ({QStringLiteral ("CrashReports/") + fi.fileName (), fi.absoluteFilePath (), fi.size (), kCrashFileLimit, false, true});
+            break;
+          }
+      reports (macCrashes (in.homeDir), QStringLiteral ("DiagnosticReports/"));
       items.append ({QStringLiteral ("system-info.txt"), {}, 0, 0, false});
       return items;
     }
@@ -410,6 +494,17 @@ namespace nbm
       line (QStringLiteral ("CAT di rete"), cfg ("CATNetworkPort"));
       line (QStringLiteral ("PTT"), cfg ("PTTMethod") + QStringLiteral (", porta ") + cfg ("PTTport"));
       line (QStringLiteral ("Split"), cfg ("SplitMode"));
+      // IC8TEM-Claude (22/12, voce 518): sempre scritto, anche con 0: si sa subito se il programma si e' chiuso da solo
+      t += QLatin1Char {'\n'};
+      QDir const data {in.dataDir};
+      int const crashes = ourCrashes (data, std::numeric_limits<int>::max ()).size ();
+      line (QStringLiteral ("Crash negli ultimi %1 giorni").arg (kCrashDays), QString::number (crashes)
+            + (crashes > kCrashReports ? QStringLiteral (" (nel pacchetto i %1 piu' recenti)").arg (kCrashReports) : QString {}));
+      if (int const n = macCrashes (in.homeDir).size ())   // lo stesso crash di solito ha tutti e due i rapporti
+        line (QStringLiteral ("Rapporti di macOS negli ultimi %1 giorni").arg (kCrashDays), QString::number (n));
+      auto const dumps = recentDumps (data);
+      if (!dumps.isEmpty () && dumps.first ().size () >= kCrashFileLimit)
+        line (QStringLiteral ("Minidump rimasto fuori"), QStringLiteral ("%1, %2 (limite %3)").arg (dumps.first ().fileName (), mb (dumps.first ().size ()), mb (kCrashFileLimit)));
       t += QStringLiteral ("\nNel pacchetto:\n");
       for (auto const& it : items)
         if (!it.path.isEmpty ())
@@ -420,6 +515,9 @@ namespace nbm
       for (auto const& r : removed) t += QStringLiteral ("  ") + r + QLatin1Char {'\n'};
       t += QStringLiteral ("\nNon inclusi: log ADIF, registrazioni WAV, ALL.TXT, database, password e chiavi.\n"
                            "La cartella dell'utente di Windows e' scritta come %USERPROFILE%.\n");
+      for (auto const& it : items)
+        if (it.dump)
+          t += QStringLiteral ("%1 e' una copia della memoria: non si puo' filtrare, e' coperto solo il nome della cartella dell'utente.\n").arg (it.name);
       return t;
     }
 
@@ -454,18 +552,22 @@ namespace nbm
     {
       QStringList removed;
       QByteArray iniData;
-      // la configurazione per prima: i nomi delle chiavi tolte vanno nel file di informazioni
-      for (auto const& it : items)
-        if (it.ini)
-          {
-            bool cut = false;
-            iniData = redactIni (readTail (it.path, it.limit, &cut), &removed);
-            iniData = scrubText (iniData, in.homeDir);
-          }
       QString const tmp = zipPath + QStringLiteral (".part");
       QFile::remove (tmp);
       bool good = false;
+      bool noMemory = false;
+      // IC8TEM-Claude (22/12, voce 551, seconda revisione): decine di MB di registro da leggere e ripulire. Se la memoria
+      // manca il pacchetto non riesce (messaggio qui sotto), il programma resta aperto
+      try
       {
+        // la configurazione per prima: i nomi delle chiavi tolte vanno nel file di informazioni
+        for (auto const& it : items)
+          if (it.ini)
+            {
+              bool cut = false;
+              iniData = redactIni (readTail (it.path, it.limit, &cut), &removed);
+              iniData = scrubText (iniData, in.homeDir);
+            }
         ZipWriter zip {tmp};
         good = zip.isOpen ();
         for (auto const& it : items)
@@ -475,10 +577,21 @@ namespace nbm
             if (it.path.isEmpty ()) {good = zip.add (it.name, scrubText (systemInfo (in, items, removed).toUtf8 (), in.homeDir)); continue;}
             bool cut = false;
             auto data = readTail (it.path, it.limit, &cut);   // un file alla volta: la RAM dei PC vecchi
+            if (it.dump)   // voce 518: binario, cosi' com'e'; un pezzo solo non si aprirebbe
+              {
+                if (!cut) good = zip.add (it.name, coverHome (data, in.homeDir));
+                continue;
+              }
             if (cut) data.prepend (QStringLiteral ("[... solo la parte finale del file: %1 ...]\n").arg (mb (it.limit)).toUtf8 ());
             good = zip.add (it.name, scrubText (data, in.homeDir));
           }
         good = zip.close () && good;
+      }
+      catch (...)
+      {
+        good = false;
+        noMemory = true;
+        LOG_WARN ("Pacchetto per l'assistenza: memoria non sufficiente");
       }
       if (good)
         {
@@ -488,7 +601,7 @@ namespace nbm
       if (!good)
         {
           QFile::remove (tmp);
-          if (error) *error = tr ("Cannot write %1").arg (QDir::toNativeSeparators (zipPath));
+          if (error) *error = noMemory ? nbm::noMemoryText () : tr ("Cannot write %1").arg (QDir::toNativeSeparators (zipPath));
           LOG_WARN ("Pacchetto per l'assistenza NON scritto: " << QDir::toNativeSeparators (zipPath).toStdString ());
           return false;
         }
@@ -506,6 +619,9 @@ namespace nbm
           if (it.ini) what = tr ("settings, without passwords, API keys, tokens and e-mail addresses");
           else if (it.path.isEmpty ()) what = tr ("program version, Windows, RAM, CPU, screens, sound cards, radio and ports");
           else if (it.name.endsWith (QStringLiteral (".cfg"))) what = tr ("options of the verbose log");
+          else if (it.dump) what = tr ("memory snapshot of a crash (what the program was doing at that moment); the only file that cannot be filtered");
+          else if (it.name.startsWith (QStringLiteral ("CrashReports/")) || it.name.startsWith (QStringLiteral ("DiagnosticReports/")))
+            what = tr ("crash report");
           else what = tr ("verbose log");
           t += QStringLiteral ("• %1 — %2").arg (it.name, what);
           if (!it.path.isEmpty ())
@@ -584,7 +700,7 @@ namespace nbm
         }));
       if (!watcher.isFinished ()) loop.exec ();
       wait.close ();
-      bool const good = watcher.result ();
+      bool const good = nbm::safeResult (watcher, false, "Pacchetto per l'assistenza");   // voce 551
       if (!good)
         {
           QMessageBox::warning (parent, tr ("Support package"), error);

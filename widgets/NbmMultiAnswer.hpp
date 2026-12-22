@@ -26,6 +26,10 @@ namespace nbm
     bool pathTieBreak {true};      // IC8TEM-Claude (10/12, voce 200): a pari punteggio prima la tratta piu' aperta
     bool lotwUnconfirmed {false};  // IC8TEM-Claude (10/12, voce 201): avanti in coda i DXCC non confermati su LoTW
     bool snrTrend {true};          // IC8TEM-Claude (10/12, voce 182, idea di VU3EXH dal firmware sBITX): bonus a chi sale, malus a chi cala
+    // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»; IC8TEM:
+    // «impostazione del log a richiesta dell'utente: se unito o diviso. quando diviso, a fine sessione mostriamo l'adif dove sia»)
+    bool autoLog {false};          // QSO della MA nel log senza la finestra Log QSO (anche con «Chiedi di registrare»)
+    bool splitLog {false};         // false = unito (log di sempre); true = diviso: un ADIF per sessione MA (NbmMaLogFile.hpp)
 
     void load (QSettings *);
     void save (QSettings *) const;

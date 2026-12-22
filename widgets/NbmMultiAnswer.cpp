@@ -34,6 +34,8 @@ namespace nbm
     pathTieBreak = s->value ("PathTieBreak", pathTieBreak).toBool ();
     lotwUnconfirmed = s->value ("LotwUnconfirmed", lotwUnconfirmed).toBool ();
     snrTrend = s->value ("SnrTrend", snrTrend).toBool ();   // voce 182
+    autoLog = s->value ("AutoLog", autoLog).toBool ();      // voce 553
+    splitLog = s->value ("SplitLog", splitLog).toBool ();   // voce 553
     s->endGroup ();
   }
 
@@ -52,6 +54,8 @@ namespace nbm
     s->setValue ("PathTieBreak", pathTieBreak);
     s->setValue ("LotwUnconfirmed", lotwUnconfirmed);
     s->setValue ("SnrTrend", snrTrend);   // voce 182
+    s->setValue ("AutoLog", autoLog);     // voce 553
+    s->setValue ("SplitLog", splitLog);   // voce 553
     s->endGroup ();
   }
 
@@ -127,6 +131,20 @@ namespace nbm
     check (tr ("DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)"), &s_->lotwUnconfirmed);
     check (tr ("Unlock the TX slots (MSHV-IC8TEM)"), &s_->unlock);
     check (tr ("Auto-sequence follows who answers after I changed call (like JTDX)"), &s_->followAnswer);
+    // IC8TEM-Claude (22/12, voce 553, DK5EW e IC8TEM): log automatico e log unito o diviso della Multi Answer
+    check (tr ("Log Multi Answer QSOs automatically, without the Log QSO window"), &s_->autoLog)
+      ->setToolTip (tr ("Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. "
+                        "A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice."));
+    auto * logTo = new QComboBox {this};
+    logTo->addItem (tr ("together with the main log"));
+    logTo->addItem (tr ("separate ADIF file"));
+    logTo->setCurrentIndex (s_->splitLog ? 1 : 0);
+    logTo->setToolTip (tr ("Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.\n"
+                           "Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer "
+                           "next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count "
+                           "as worked. When you switch Multi Answer off the program shows where the file is."));
+    connect (logTo, QOverload<int>::of (&QComboBox::currentIndexChanged), this, [this] (int i) {s_->splitLog = i == 1; Q_EMIT changed ();});
+    row (tr ("Multi Answer log"), logTo);
     auto * warn = new QLabel {tr ("Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, "
                                   "and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. "
                                   "With more slots (FT8) the power is shared among them, like the Fox."), this};

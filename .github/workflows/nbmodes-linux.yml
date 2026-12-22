@@ -124,7 +124,7 @@ jobs:
           printf 'Source: nbmodes-ic8tem\n\nPackage: nbmodes-ic8tem\nArchitecture: amd64\n' > debian/control
           exes=$(find "$D$PREFIX/bin" -type f -executable -exec sh -c 'file -b "$1" | grep -q ELF' _ {} \; -print)
           deps=$(dpkg-shlibdeps -O -l"$D$PREFIX/lib" --ignore-missing-info $exes 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
-          rm -rf debian
+          rm -f debian/control   # solo questo: la cartella e' dei sorgenti e serve a CMake (prove in fondo, voce 549)
           cat > "$D/DEBIAN/control" <<EOF
           Package: nbmodes-ic8tem
           Version: $NBM_VERSION
@@ -200,3 +200,44 @@ jobs:
           name: nbmodes-ic8tem-linux-x86_64
           path: out/*
           if-no-files-found: error
+
+      # IC8TEM-Claude (22/12, voce 549, IK0LYL su Mac: NBMODES chiuso di colpo, jt9 rimasto vivo che blocca il riavvio,
+      # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le
+      # prove (build-macos.yml, build-linux.yml) su NBMODES non ci arrivano. Come le prove a 32 bit della voce 470: DOPO
+      # il caricamento, cosi' una prova che fallisce segna la run ma non fa perdere il pacchetto. Nello stesso albero, si
+      # compilano solo le quattro prove. Niente finestre, niente radio. Con «if» girano anche se fallisce un altro passo dopo
+      # il pacchetto.
+      - name: Prove del decoder e del registro (voce 549)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 40
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          PROVE="test_decoder_ipc_handshake test_logging_lifecycle test_nbm_verbose_rest test_nbm_housekeeping"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # una prova che non si compila non ferma le altre: ctest la segna come fallita
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-549.log
+          grep -q "out of 4" prove-549.log || { echo "::error::non sono girate tutte e 4 le prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 551): il codice che vale solo per Mac e Linux (segnali, SIGPIPE, pila dei thread, attesa
+      # del decoder) non lo provava nessuno: su Windows quelle prove sono saltate. Come sul Mac (nbmodes-macos.yml): DOPO
+      # il caricamento, nello stesso albero gia' compilato, solo prove da console. Una prova che fallisce segna la run ma
+      # non fa perdere il pacchetto.
+      - name: Prove dei processi su Linux (voce 551)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 45
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_posix_signals test_nbm_qt_thread_stack test_nbm_thread_stack test_nbm_decoder_restart test_nbm_mshv_threads test_nbm_safe_result test_nbm_fftw_lock test_logging_lifecycle test_decoder_process_supervisor"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          # -k 0: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          # tutte e 9: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 9" prove-551.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }

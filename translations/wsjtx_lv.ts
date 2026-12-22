@@ -6566,6 +6566,26 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Režīma komandas: Tx/Rx Hz, raports, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Zem pogām rāda kompaktā skata komandu lodziņu; RX frekvences panelis kļūst īsāks</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Noklikšķiniet, lai rādītu komandas šeit, zem pogām.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Vairāk…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 skats (FT8 pamata)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ieejas audio līmenis WSJT-X skalā, vidējais dažu sekunžu laikā. Labākais klusā joslā: apmēram 20-45 dB. Sarkans: pārāk zems (vāji signāli zūd) vai pārāk augsts (pārslodze, dekodējumi zūd visiem).</translation>
@@ -18367,13 +18387,13 @@ Vēlāk: nākamajā startā jautāsim vēlreiz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES skatās tikai oficiālos laidienus GitHub, startējot, ne biežāk kā reizi dienā, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES skatās tikai oficiālos laidienus GitHub, startējot, un pēc tam ik pēc 24 stundām, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Izstrādes versija: NBMODES skatās tikai izstrādes laidienus GitHub (ar atzīmi -dev), startējot, ne biežāk kā reizi dienā, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Izstrādes versija: NBMODES skatās tikai izstrādes laidienus GitHub (ar atzīmi -dev), startējot, un pēc tam ik pēc 24 stundām, bez jebkāda tokena. Pakotni pārbauda ar tās SHA-256 nospiedumu; tad NBMODES jautā «Instalēt tagad?» (nekad raidīšanas laikā) un restartējas, kad stacija ir dīkstāvē.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

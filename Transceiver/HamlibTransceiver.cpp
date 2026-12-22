@@ -23,6 +23,7 @@
 #endif
 #include "HamlibVfoRoleState.hpp"
 #include "NbmCatHealth.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "NbmFt847Meter.hpp"     // voce 504: potenza in TX dell'FT-847 dal misuratore PO
 #include "NbmRfPowerLevel.hpp"   // voce 504: scritta al posto del cursore Potenza
 #include "NbmHamlibError.hpp"
@@ -690,6 +691,7 @@ int HamlibTransceiver::do_start ()
   CAT_TRACE ("starting: " << rig_get_caps_cptr (m_->model_, RIG_CAPS_MFG_NAME_CPTR)
              << ": " << rig_get_caps_cptr (m_->model_, RIG_CAPS_MODEL_NAME_CPTR));
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Port);   // voce 556
   token_t token = rig_token_lookup (m_->rig_.data (), "client");
   if (RIG_CONF_END != token)	// only set if valid for rig model
     {
@@ -751,6 +753,7 @@ int HamlibTransceiver::do_start ()
   else if (nbm::ft847::kModel == static_cast<unsigned> (m_->model_) && !pwr_requested_)
     CAT_INFO ("voce 504: FT-847, potenza in TX non letta: casella «Leggere e visualizzare PWR e SWR» non spuntata");
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Vfo);   // voce 556
   // the Net rigctl back end promises all functions work but we must
   // test get_vfo as it determines our strategy for Icom rigs
   vfo_t vfo;
@@ -921,6 +924,7 @@ int HamlibTransceiver::do_start ()
   rig_set_cache_timeout_ms (m_->rig_.data (), HAMLIB_CACHE_ALL, 0);
 #endif
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Resolution);   // voce 556
   int resolution {0};
   if (m_->freq_query_works_)
     {
@@ -966,6 +970,7 @@ int HamlibTransceiver::do_start ()
   rig_set_cache_timeout_ms (m_->rig_.data (), HAMLIB_CACHE_ALL, orig_cache_timeout);
 #endif
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   do_poll ();
 
   CAT_TRACE ("finished start " << state () << " reversed=" << m_->vfo_roles_.reversed () << " resolution=" << resolution);

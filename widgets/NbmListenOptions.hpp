@@ -79,6 +79,16 @@ namespace nbm
       return checked && (boxShown || (swlView && applies (CqOnly, mode)));
     }
 
+    // IC8TEM-Claude (22/12, voce 561): le righe che «CQ/73» lascia: CQ, CQDX, QRZ e, se i 73 si evidenziano, 73 e RR73.
+    // Regola unica per Attivita' di banda (displaytext.cpp) e per Frequenza RX, quando i filtri valgono anche li'.
+    // words = DecodedText::messageWords ()
+    inline bool keptByCqOnly (QString const& line, QStringList const& words, bool highlight73)
+    {
+      return line.contains (QLatin1String (" CQ ")) || line.contains (QLatin1String (" CQDX "))
+          || line.contains (QLatin1String (" QRZ "))
+          || (highlight73 && (words.contains (QLatin1String ("73")) || words.contains (QLatin1String ("RR73"))));
+    }
+
     // il pulsante «NB2» del blocco e' uno solo: in MSK144 comanda l'NB2 che risparmia i ping, se no quello con e senza
     inline Id blockNb2 (QString const& mode) {return mode == "MSK144" ? Nb2Pings : Nb2;}
 

@@ -64,6 +64,7 @@ namespace
     nbm::compactbar::Fitter * fit {nullptr};
     bool allow {true};
     bool mshv {false};   // voce 172: fascia della vista MSHV
+    bool view1024 {false};   // voce 562: W&P e Locatori fuori dalla fascia
     int shortenedPx {0};  // voce 390 B1: pixel tolti dal nome dell'istanza accorciato
 
     // withFitter falso: solo spazi e scritta corta, come prima della voce 104
@@ -142,7 +143,10 @@ namespace
           parts.wp = wp;
           parts.allow = [this] {return allow;};
           // come in mainwindow_nbmlayout.cpp: nella MSHV il livello e' «● NN dB», nella compatta la barretta
-          parts.inView = [this] (QWidget const * x) {return mshv ? x != level && x != db : x != audio;};
+          parts.inView = [this] (QWidget const * x) {
+              if (view1024 && (x == grid || x == this->wp)) return false;
+              return mshv ? x != level && x != db : x != audio;
+            };
           parts.shortened = [this] {return shortenedPx;};
           fit = new nbm::compactbar::Fitter {&w, l, parts};
         }
@@ -280,6 +284,52 @@ private Q_SLOTS:
     p = nbm::compactbar::plan (600, w);
     QVERIFY (!p.hideCat && !p.hideLevel);
     QCOMPARE (p.need, 748);
+  }
+
+  // IC8TEM-Claude (22/12, voce 562, IK5AEQ): vista 1024, la barretta del livello cede per ultima, i dB allo scalino 4
+  void planKeepLevelBar ()
+  {
+    nbm::compactbar::Widths w;
+    w.full = 900;
+    w.gaps = 12;
+    w.cat = 90;
+    w.level = {64, 40};
+    w.digitsSave = 90;
+    w.keepLevelBar = true;
+    auto p = nbm::compactbar::plan (720, w);
+    QCOMPARE (p.step, 4);          // 900 - 72 - 94 - 44 = 690
+    QVERIFY (p.hideLevelText && !p.hideLevel);
+    QCOMPARE (p.need, 690);
+    p = nbm::compactbar::plan (610, w);
+    QCOMPARE (p.step, 6);          // 690 - 90 = 600
+    QVERIFY (p.smallDigits && !p.hideLevel);
+    p = nbm::compactbar::plan (540, w);
+    QCOMPARE (p.step, 7);          // 600 - 68 = 532
+    QVERIFY (p.hideLevel);
+    QCOMPARE (p.need, 532);
+  }
+
+  // IC8TEM-Claude (22/12, voce 562, foto a 1024x705 in MSK144): Locatori e W&P nascosti dalla vista non fanno risparmiare
+  // niente. Prima la scritta corta di Locatori si contava lo stesso, la scelta si fermava presto e la frequenza era tagliata
+  void hiddenGridSavesNothing_data () {table ();}
+  void hiddenGridSavesNothing ()
+  {
+    QFETCH (QString, lang);
+    Bar b {langOf (lang), true};
+    b.view1024 = true;
+    b.w.setProperty (nbm::compactbar::Fitter::keepLevelBarProperty (), true);
+    b.grid->hide ();
+    b.wp->hide ();
+    for (int width : {900, 800, 750, 700, 660})
+      {
+        b.showAt (width);
+        auto const p = b.fit->last ();
+        QVERIFY2 (b.cut ().isEmpty (), qPrintable (QStringLiteral ("%1 px, scalino %2, voluta %3: %4").arg (width).arg (p.step).arg (p.need)
+                                                   .arg (b.cut ().join (QStringLiteral (", ")))));
+        QCOMPARE (b.fit->widths ().textSave, 0);
+        QVERIFY (b.grid->isHidden () && b.wp->isHidden ());   // il Fitter non li rimette
+        QVERIFY (!b.level->isHidden () || p.step == nbm::compactbar::lastStep);
+      }
   }
 
   void oldTwoSteps_data () {table ();}

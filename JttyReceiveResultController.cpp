@@ -64,7 +64,7 @@ void ReceiveResultController::apply(QVector<ReceiveUpdate> const& updates,
         && update.terminal != ReceiveTerminal::Growing) {
       effects.log(formatJttyDecodeLine(qRound(update.frequency), update.snr, displayText), line.context);
       if (reception.source == Source::Live && update.terminal == ReceiveTerminal::Complete
-          && inputs.reporting()) {
+          && inputs.reporting(line.context)) {
         auto const fields = displayText.simplified().split(QChar{' '}, Qt::SkipEmptyParts);
         if (fields.size() >= 2) {
           auto const& first = fields.at(0);

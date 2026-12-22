@@ -1,4 +1,5 @@
 #include "NbmG7.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmCall3Pending.hpp"   // voce 492
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
@@ -870,7 +871,15 @@ namespace nbm
   {
     waitCloseWrite (30000);   // voce 487: cambio di configurazione, la finestra di prima puo' star scrivendo CALL3.TXT
     connect (&loader_, &QFutureWatcher<std::shared_ptr<Call3Index>>::finished, this, [this] {
-        index_ = loader_.result ();
+        // IC8TEM-Claude (20/12, voce 551): se il caricamento e' caduto (memoria) resta l'indice di prima, niente abort
+        auto keep = index_;
+        if (!keep)
+          {
+            // primo caricamento caduto: indice vuoto col timbro «da rileggere», call3RetryIfFailed ci riprova dopo 60 s
+            keep = std::make_shared<Call3Index> ();
+            keep->stampSize = keep->stampMs = -2;
+          }
+        index_ = nbm::safeResult (loader_, keep, "Indice di CALL3.TXT", &loadFailed_);
         // voce 447 A6 (revisione): indice nuovo, la risposta dall'indice di prima finisce qui (e nessun confronto con
         // l'indirizzo di un indice gia' liberato)
         flushIndex_ = nullptr;
@@ -1287,6 +1296,10 @@ namespace nbm
 
   void G7Locator::tick ()
   {
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): primo caricamento di CALL3.TXT caduto. Il nuovo tentativo dopo
+    // 60 s lo chiedeva solo la fase tardiva: con quella spenta l'indice restava vuoto. Terza revisione: solo se e' caduto
+    // per la memoria; un file che c'e' ma non si legge si riprova come prima, a richiesta
+    if (loadFailed_) call3RetryIfFailed ();
     if (!enabled_ || busy_ || queue_.isEmpty ()) return;
     QStringList batch;
     while (batch.size () < 40 && !queue_.isEmpty ()) batch << queue_.takeFirst ();
@@ -1360,7 +1373,7 @@ namespace nbm
     // Con 0 voci entrate il file non e' stato toccato e non si rilegge (prima si rileggeva lo stesso).
     auto * watcher = new QFutureWatcher<FlushResult> {this};
     connect (watcher, &QFutureWatcher<FlushResult>::finished, this, [this, watcher, batch] {
-        auto const r = watcher->result ();
+        auto const r = nbm::safeResult (*watcher, FlushResult {}, "Salvataggio dei locatori in CALL3.TXT");   // voce 551: n = -1
         watcher->deleteLater ();
         writing_ = false;
         flushBatch_.clear ();   // voce 486
@@ -1392,7 +1405,7 @@ namespace nbm
             QString t1Index;   // IC8TEM-Claude (4/12, T1 misura): come si e' aggiornato l'indice
             // IC8TEM-Claude (16/12, voce 419): e solo se l'indice era fatto dal file che il thread ha letto
             if (r.patchable && index_ && !loader_.isRunning () && loader_.future ().isFinished ()
-                && index_ == loader_.result () && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
+                && index_ == nbm::safeResult (loader_, std::shared_ptr<Call3Index> {}, "Indice di CALL3.TXT") && index_->stampSize == r.preSize && index_->stampMs == r.preMs)
               {
                 QElapsedTimer t;
                 t.start ();
@@ -1412,7 +1425,7 @@ namespace nbm
                   }
                 reloadIndex ();
                 t1Index = "indice riletto da capo (" + (!r.patchable ? (r.t1IndexWhy.isEmpty () ? QString {"via completa"} : r.t1IndexWhy)
-                                                       : index_ && !loader_.isRunning () && index_ == loader_.result ()
+                                                       : index_ && !loader_.isRunning () && index_ == nbm::safeResult (loader_, std::shared_ptr<Call3Index> {}, "Indice di CALL3.TXT")
                                                        ? QString {"file cambiato dopo il caricamento dell'indice"}
                                                        : QString {"caricamento dell'indice in corso"}) + ")";
               }
@@ -1497,7 +1510,8 @@ namespace nbm
     // voce 492, solo nelle prove (--test-mode): PC lento simulato, la scrittura di chiusura tarda di tanti ms
     int const slowMs = QStandardPaths::isTestModeEnabled () ? qEnvironmentVariableIntValue ("NBM_TEST_CALL3_CLOSE_DELAY_MS") : 0;
     return QtConcurrent::run ([path, learned, waits = waitFor, slowMs] () mutable {
-        for (auto& f : waits) f.waitForFinished ();   // un QFuture vuoto risulta gia' finito
+        // un QFuture vuoto risulta gia' finito. Voce 551: la scrittura si fa anche se il lavoro prima e' caduto
+        for (auto& f : waits) nbm::safeWait (f, "CALL3.TXT");
         if (slowMs > 0) QThread::msleep (static_cast<unsigned long> (slowMs));
         // voce 492: scritti in CALL3.TXT (anche 0 cambiati: c'erano gia'): via dal file in attesa
         if (apply_learned (path, learned, nullptr) >= 0) settlePending (path, learned);

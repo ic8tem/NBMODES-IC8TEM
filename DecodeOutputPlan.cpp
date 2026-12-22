@@ -20,6 +20,12 @@ namespace
   // Matches a standalone signal report token, e.g. " R-10"; shared by right-window
   // routing and the competing-Fox alert so the two rules cannot drift.
   QRegularExpression const fox_report_regexp {" R\\W\\d"};
+  // IC8TEM-Claude (22/12, voce 550): espressioni compilate una volta sola (prima 2-4 nuove per ogni riga decodificata)
+  QRegularExpression const two_portable_regexp {"(\\w+)/P (\\w+)/P "};
+  QRegularExpression const two_rover_regexp {"(\\w+)/R (\\w+)/R "};
+  QRegularExpression const hash_call_regexp {"<[^<>]*>"};
+  QRegularExpression const eight_letters_regexp {"\\w\\w\\w\\w\\w\\w\\w\\w"};
+  QRegularExpression const six_digits_regexp {"\\d\\d\\d \\d\\d\\d"};
 
   void appendAction(QVector<Action>& actions, ActionKind kind, QString text = QString {})
   {
@@ -55,8 +61,8 @@ namespace
     // impossibile: scartiamo solo se resta almeno un «<...>».
     bool const suspiciousLowSnr = SpecOp::NONE == context.specOp && decoded.snr() < -12
       && ((message.contains("> <") && message.contains("<...>"))
-          || message.contains(QRegularExpression {"(\\w+)/P (\\w+)/P "})
-          || message.contains(QRegularExpression {"(\\w+)/R (\\w+)/R "})
+          || message.contains(two_portable_regexp)
+          || message.contains(two_rover_regexp)
           || (message.contains("/R ") && message.contains("?"))
           || (message.contains(";") && message.contains(" R ")));
     if (earlyMode && (duplicate || suspiciousLowSnr)) {
@@ -68,21 +74,22 @@ namespace
     // «<DL50SANTA> <7O73T> -10» con i due hash risolti spariva ancora per la regola delle 8 lettere di fila:
     // i nominativi composti fra < > sono lunghi per natura. Solo per quella regola togliamo quello che sta
     // fra < > quando ci sono due hash («> <») e nessuno è irrisolto («<...>»).
+    // voce 550: la forma serve solo alla regola «Riduci le false decodifiche» in FT8, sotto
+    bool const reduceActive = SpecOp::NONE == context.specOp && context.reduceFalseDecodes && context.mode == "FT8";
+    if (!reduceActive) return false;
     QString shapeText = message;
     if (message.contains("> <") && !message.contains("<...>"))
-      shapeText.remove(QRegularExpression {"<[^<>]*>"});
+      shapeText.remove(hash_call_regexp);
     bool const suspiciousShape = (message.contains("/P ") && message.contains(" R "))
       || (message.contains(";") && message.contains("/R "))
       || (message.contains(";") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(" R "))
       || (message.contains("<...>") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(";"))
-      || shapeText.contains(QRegularExpression {"\\w\\w\\w\\w\\w\\w\\w\\w"})
-      || message.contains(QRegularExpression {"\\d\\d\\d \\d\\d\\d"})
+      || shapeText.contains(eight_letters_regexp)
+      || message.contains(six_digits_regexp)
       || message.contains("3.") || message.contains("2.");
-    bool const reduceFalseDecode = SpecOp::NONE == context.specOp && context.reduceFalseDecodes
-      && context.mode == "FT8"
-      && ((suspiciousShape && decoded.snr() < -15)
+    bool const reduceFalseDecode = ((suspiciousShape && decoded.snr() < -15)
           || ((message.contains("/R ") || message.contains(" R ")) && decoded.snr() < -18)
           || ((message.contains("<...>") || message.contains(";")
                || message.contains("? a") || message.contains("/R ")
@@ -364,6 +371,19 @@ namespace DecodeOutputPlan
       if (shouldResetScores(context)) decision.resetPounceScores = true;
     }
     return decision;
+  }
+
+  bool freeTextWithoutSender(DecodedText const& message)
+  {
+    if (classifyMessageKind (message) != MessageKind::FreeText) return false;
+    // il testo libero non puo' contenere «<»: «<PA9XYZ> DL1TST/P R-12» non e' standard, ma dice chi parla
+    if (message.message0 ().contains ('<')) return false;
+    if (!message.isLowConfidence ()) return true;
+    // il «?» della colonna 37 resta nel testo e basta lui a renderlo non standard: si rilegge la riga senza. Non si
+    // guarda la forma delle parole, perche' anche «100W» e «2M» somigliano a un nominativo («TNX 100W 73»)
+    QString line = message.string ();
+    line.replace (line.lastIndexOf ('?'), 1, ' ');
+    return classifyMessageKind (DecodedText {line}) == MessageKind::FreeText;
   }
 
   MessageKind classifyMessageKind(DecodedText const& message)

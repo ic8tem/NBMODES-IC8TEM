@@ -262,6 +262,52 @@ private slots:
       }
   }
 
+  // IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso da solo perche' la radio non risponde, poi la radio si collega.
+  // Con il Monitor visto come acceso (true) la QRG ricordata non torna e viene persa: per questo la finestra lo dichiara
+  // spento (nbmMonitorForRig) finche' la radio non ha risposto
+  void lateFirstConnectionWithMonitorOnWithoutRig ()
+  {
+    for (auto const seenOn : {false, true})
+      {
+        Owner frequency {rf};
+        IndependentRig rig;
+        auto context = automatic;
+        context.monitoring = seenOn;
+        // la QRG ricordata, chiesta dal programma 250 ms dopo l'avvio: resta nel programma
+        QVERIFY (frequency.requestNominal (rf, std::ref (rig), false));
+        QVERIFY (rig.commands.isEmpty ());
+        connectOwner (frequency);
+        frequency.observe (rig.evidence (Path::Rx), context);
+        auto const transition = frequency.reconcile (offline, initial, context, std::ref (rig));
+        QVERIFY (transition.monitor);
+        QVERIFY (*transition.monitor);
+        QCOMPARE (rig.commands.size (), seenOn ? 0 : 1);
+        QCOMPARE (transition.restorationAccepted, !seenOn);
+        QCOMPARE (frequency.remembered (), seenOn ? intermediate : rf);
+      }
+  }
+
+  // Banda scelta dall'operatore mentre la radio non risponde, con «torna all'ultima frequenza»: la finestra la mette
+  // anche fra le ricordate, se no il collegamento tardivo riporta la radio su quella di prima
+  void lateFirstConnectionKeepsTheBandChosenMeanwhile ()
+  {
+    constexpr Radio::Frequency chosen = 14074000;
+    for (auto const kept : {false, true})
+      {
+        Owner frequency {rf};
+        IndependentRig rig;
+        QVERIFY (frequency.requestNominal (chosen, std::ref (rig), false));
+        if (kept) frequency.loadRemembered (chosen);
+        connectOwner (frequency);
+        frequency.observe (rig.evidence (Path::Rx), automatic);
+        auto const transition = frequency.reconcile (offline, initial, automatic, std::ref (rig));
+        QVERIFY (transition.restorationAccepted);
+        QCOMPARE (rig.commands.size (), 1);
+        QCOMPARE (rig.commands.front ().target, kept ? chosen : rf);
+        QCOMPARE (frequency.remembered (), kept ? chosen : rf);
+      }
+  }
+
   void rejectionAndReconnect ()
   {
     Owner frequency {rf};

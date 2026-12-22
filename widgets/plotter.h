@@ -173,6 +173,7 @@ private:
   // solo i dati (plotsave_, maschera, contatori) e salta il disegno; alla ricomparsa la cascata si rifa' una volta
   bool nbmHidden () const;
   void nbmRebuildAfterHidden (bool redraw2D);
+  void nbmReplot2DEnd ();   // voce 550: copia dello strato dello spettro una volta alla fine del rifacimento
   bool m_nbmHiddenByEvent {true};    // ultimo evento ricevuto: hideEvent (o mai mostrato) = true, showEvent = false
   bool m_nbmNeedRebuild {false};     // righe saltate (o drawSavedWaterfall rimandato) mentre era nascosta
   int m_nbmSkippedRows {0};          // righe nuove saltate da nascosta (revisione: se ne rifanno solo queste)

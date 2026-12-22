@@ -108,7 +108,7 @@ struct MainWindow::JttyReceiveState {
         return Results::EchoOptions {};
 #endif
       },
-      [&window] { return window.m_config.spot_to_psk_reporter(); }
+      [&window] (DecodeOperatingContext const& context) {return window.nbmSpotAllowed (context);}   // voce 579
     };
     Results::Effects const effects {
       [&window](Results::Pane pane) {
@@ -228,6 +228,7 @@ void MainWindow::updateJttyReceiveContext()
   span.context = currentDecodeOperatingContext();
   span.context.diskData = false;
   span.context.periodFrequency = m_operatingFrequency.rx();
+  span.context.frequencyKnown = nbmRigDialTrue ();   // voce 579
   span.recording.directory = m_config.save_directory().absolutePath();
   span.recording.myCall = m_config.my_callsign(); span.recording.myGrid = m_config.my_grid();
   span.recording.hisCall = m_hisCall; span.recording.hisGrid = m_hisGrid;
@@ -643,6 +644,11 @@ void MainWindow::pumpJttyReceive()
       JttyReceiveEvent event;
       if (!sourceMailbox->take(event)) { state.mailboxes.pop_front(); work = true; continue; }
       work = true;
+      // IC8TEM-Claude (22/12, dalla revisione della voce 574): in JTTY l'audio della scheda e del TCI passa solo di qui, mai
+      // da live_data_sink. Il controllo «nessun audio» (voce 495) lo credeva fermo: dopo 5 s di ascolto riquadro rosso,
+      // «Abilita TX» spento e scheda chiusa e riaperta ogni 5 s, senza smettere. Era gia' nella 1.12.0 (voce 544)
+      if (event.kind == JttyReceiveEvent::Kind::Samples)
+        nbmRxAudioSeen (event.samples.data (), int (event.samples.size ()));
       if (event.kind == JttyReceiveEvent::Kind::Begin) {
         if (!state.contexts.contains(event.context)) {
           if (event.context) {
@@ -708,6 +714,7 @@ void MainWindow::pumpJttyReceive()
             if (m_mode == "JTTY" && !m_diskData) {
               m_wideGraph->jttyDataSink(frame);
               ui->signal_meter_widget->setValue(frame.powerDb, frame.maxPowerDb);
+              nbmLevel (frame.powerDb, frame.maxPowerDb);   // stessa misura di symspec: la spia AUDIO restava ferma
             }
           });
         m_dataAvailable = true;

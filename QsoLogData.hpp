@@ -33,6 +33,11 @@ struct QsoLogData
   // discesa (RX) e satName il satellite (vuoto per lo split 160 m); 0 = QSO normale
   Radio::Frequency freqRx {0};
   QString satName;
+  // IC8TEM-Claude (22/12, voce 553, DK5EW e IC8TEM): QSO chiesto con la Multi Answer accesa (nbmMa) e, deciso quando la
+  // richiesta si apre, da scrivere solo nel file della MA col log diviso (nbmSplit: niente log di sempre, wsjtx.log, UDP,
+  // log in rete). Vedi logbook/NbmMaLogFile.hpp
+  bool nbmMa {false};
+  bool nbmSplit {false};
 };
 
 #endif

@@ -78,6 +78,7 @@ LogBook::LogBook (Configuration const * configuration)
   // IC8TEM-Claude (4/12, C16 misura): log ricaricato, le ricerche "nessun'altra banda" si rifanno
   connect (&worked_before_, &WorkedBefore::finished_loading, this, [] () { c16_log_changed (); });
   connect (&worked_before_, &WorkedBefore::loading_started, this, &LogBook::loading_started);
+  connect (&worked_before_, &WorkedBefore::history_file_unavailable, this, &LogBook::history_file_unavailable);   // voce 560
 }
 
 LogBook::~LogBook ()
@@ -194,10 +195,11 @@ bool LogBook::add (QString const& call
                    , QString const& grid
                    , QString const& band
                    , QString const& mode
-                   , QByteArray const& ADIF_record)
+                   , QByteArray const& ADIF_record
+                   , QString const& file)
 {
   c16_log_changed ();   // IC8TEM-Claude (4/12, C16 misura): nuovo QSO, le ricerche "nessun'altra banda" si rifanno
-  return worked_before_.add (call, grid, band, mode, ADIF_record);
+  return worked_before_.add (call, grid, band, mode, ADIF_record, file);
 }
 
 void LogBook::rescan ()

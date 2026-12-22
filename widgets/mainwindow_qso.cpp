@@ -1,4 +1,10 @@
 #include "mainwindow.h"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+#include "logbook/NbmLogTail.hpp"     // IC8TEM-Claude (22/12, voce 512)
+#include "logbook/NbmAdifReserve.hpp"
+#include <QDir>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 #include "NbmLocatorVote.hpp"
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (10/12, voce 148)
 #include "ui_mainwindow.h"
@@ -237,10 +243,14 @@ QsoLogData MainWindow::captureLogQso ()
   // della Multi Answer il cursore RX non e' sulla stazione registrata (nbmMaLogSlot): li' resta l'audio TX di prima
   {
     bool const maSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
-    auto const lf = nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
-                                                    qint64 (m_operatingFrequency.rx ()),
-                                                    ui->TxFreqSpinBox->value (),
-                                                    maSlots ? -1 : ui->RxFreqSpinBox->value ());
+    // voce 553 (DK5EW): con «Registra la frequenza del dial» FREQ = dial RX (144,174 e non 144,1762); lo stesso valore va
+    // nell'ADIF, in UDP e nei log in rete, che partono tutti da questo dialFreq (LogQSO::accept, MainWindow::acceptQSO)
+    auto const lf = nbm::crossband::dialOnly (
+      nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
+                                      qint64 (m_operatingFrequency.rx ()),
+                                      ui->TxFreqSpinBox->value (),
+                                      maSlots ? -1 : ui->RxFreqSpinBox->value ()),
+      qint64 (m_operatingFrequency.rx ()), m_config.log_dial_frequency ());
     data.dialFreq = Frequency (lf.freq);
     data.freqRx = Frequency (lf.freqRx);
     data.satName = lf.satName;
@@ -316,10 +326,41 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
       {
         LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
                   << " gia' registrato da meno di 10 minuti: niente seconda registrazione automatica");
+        // IC8TEM-Claude (22/12, voce 553, revisione): il QSO e' finito lo stesso: per la MA a uno slot si chiude (come il
+        // ramo senza registrazione in guiUpdate), se no restava sul bersaglio fino al limite delle prove. Una volta sola
+        // per QSO (segno nbmMaClosed nel QsoCompletion)
+        nbmMaQsoClosed (data.call, context.get (), true);
+        return;
+      }
+    // IC8TEM-Claude (22/12, voce 589, controllo incrociato): lo stesso QSO e' gia' in coda per il log con un altro contesto
+    // (era in sospeso dopo un cambio in corsa e lo stesso «73» del corrispondente lo ha confermato un attimo fa)
+    auto const same = [&] (QsoLogRequest const& r) {
+        return nbm::logguard::sameQso (nbm::logguard::key (r.data.call, m_config.bands ()->find (r.data.dialFreq), r.data.mode),
+                                       r.data.dateTimeOff.toMSecsSinceEpoch (),
+                                       nbm::logguard::key (data.call, band, data.mode), data.dateTimeOff.toMSecsSinceEpoch ());
+      };
+    if (automatic && ((m_openLogQso && same (*m_openLogQso))
+                      || std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), same)))
+      {
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
+                  << " gia' in coda per il log: niente seconda registrazione automatica");
+        // il QSO e' finito lo stesso: come dopo la registrazione la TX automatica si ferma (se no partiva un CQ) e la Multi
+        // Answer va avanti; dopo la reazione in corso, come processLogRequests
+        QsoLogRequest done;
+        done.data = std::move (data);
+        done.context = context;
+        done.automatic = true;
+        QTimer::singleShot (0, this, [this, done] {applyLogCompletionEffects (done);});
         return;
       }
   }
-  data.nbmNoDialog = automatic && noDialog;
+  // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»): con la MA
+  // accesa e «Registra in automatico i QSO della Multi Answer» le sue registrazioni (fine QSO dell'auto-sequenza, slot che
+  // chiude) non aprono la finestra Log QSO. Doppioni: restano le guardie di sopra (10 minuti, gia' registrato dalla MA)
+  data.nbmMa = m_nbmMaOn;
+  data.nbmNoDialog = nbm::malog::noDialog (automatic, noDialog, data.nbmMa, automatic || m_nbmMaSlotLogging, m_nbmMa.autoLog);
+  if (data.nbmNoDialog && !(automatic && noDialog))
+    LOG_INFO ("LOG QSO " << data.call.toStdString () << ": Multi Answer, registrazione automatica senza finestra");
   if (context->confirmedAt.isValid ())
     data.dateTimeOff = qMax (data.dateTimeOn, context->confirmedAt);
   if (context->logState != QsoCompletion::LogState::Accepted)
@@ -422,6 +463,8 @@ void MainWindow::showNextLogQso ()
       LOG_INFO ("FT8 Activity, locatore " << detail.toStdString ());
       if (!g.isEmpty ()) m_openLogQso->data.grid = g;
     }
+  // voce 553: log diviso della MA, deciso qui una volta per QSO (LogQSO::accept salta wsjtx.log, acceptQSO il resto)
+  m_openLogQso->data.nbmSplit = nbm::malog::toSplitFile (m_nbmMa.splitLog, m_openLogQso->data.nbmMa);
   m_logDlg->initLogQSO (m_openLogQso->data);
   // voce 405: riportata sullo schermo di NBMODES solo se e' finita fuori da tutti gli schermi (chi la tiene su un altro
   // monitor apposta se la lascia li'); col pulsante Log QSO invece viene sempre qui (nbmShowLogDlgHere)
@@ -453,4 +496,43 @@ void MainWindow::showNextLogQso ()
 void MainWindow::on_logQSOButton_clicked ()
 {
   scheduleLogQso (false);
+}
+
+// IC8TEM-Claude (22/12, voce 512, zone oscure del 18/12, IC8TEM: «QSO doppio dopo un riavvio»): le guardie dei doppioni
+// (10 minuti e Multi Answer) stanno solo in memoria e si svuotavano a ogni avvio: chi richiudeva e riapriva NBMODES subito
+// dopo un QSO lo registrava di nuovo al 73 o all'RR73 ripetuto dall'altro. All'avvio si leggono, in un thread a parte, solo
+// le code (256 KiB) del log ADIF, del file di riserva (voce 496) e dell'ultimo file della Multi Answer col log diviso
+// (voce 553): i QSO degli ultimi 10 minuti tornano nelle guardie. Log da centinaia di MB: mai il file intero
+void MainWindow::nbmLogGuardFromTail ()
+{
+  auto const log = m_config.adif_log_file_path ();
+  auto const ma = nbm::malog::folder (log);
+  auto const reserve = nbm::adifreserve::reservePath (log);
+  using Qsos = QVector<nbm::logtail::RecentQso>;
+  auto * watch = new QFutureWatcher<Qsos> {this};
+  connect (watch, &QFutureWatcherBase::finished, this, [this, watch] {
+      auto const qsos = watch->result ();
+      watch->deleteLater ();
+      if (qsos.isEmpty ()) return;
+      auto const mine = m_nbmProfGuardCall.isEmpty () ? m_config.my_callsign () : m_nbmProfGuardCall;
+      // banda come in scheduleLogQso (Bands::find della frequenza), cosi' la chiave e' la stessa
+      int const n = nbm::logtail::seedGuards (qsos, mine, [this] (nbm::logtail::RecentQso const& q) {
+          return q.freqMHz > 0 ? m_config.bands ()->find (Frequency (std::llround (q.freqMHz * 1e6))) : QString {};
+        }, m_nbmLogGuard, m_nbmMaLogged);
+      if (n) LOG_INFO ("Guardia dei doppioni dopo l'avvio: " << n << " QSO degli ultimi 10 minuti ritrovati in fondo al log");
+    });
+  watch->setFuture (QtConcurrent::run ([log, ma, reserve] {
+      Qsos all;
+      QStringList files {log, reserve};
+      auto const split = QDir {ma}.entryList ({QStringLiteral ("multianswer_*.adi")}, QDir::Files, QDir::Name);
+      if (!split.isEmpty ()) files << QDir {ma}.filePath (split.last ());   // il nome ha l'ora d'inizio: l'ultimo e' il piu' nuovo
+      auto const now = QDateTime::currentMSecsSinceEpoch ();
+      for (auto const& file : files)
+        {
+          bool fromStart = false;
+          auto const tail = nbm::logtail::readTail (file, nbm::logtail::kTailBytes, &fromStart);
+          if (!tail.isEmpty ()) all += nbm::logtail::recentQsos (tail, fromStart, now, nbm::logguard::kWindowMs);
+        }
+      return all;
+    }));
 }

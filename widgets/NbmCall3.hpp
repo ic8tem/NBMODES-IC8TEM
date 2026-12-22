@@ -41,11 +41,18 @@ namespace nbm
     static Call3MergeResult merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
                                    QByteArray const& previous, QByteArray const& learned = {},
                                    QByteArray const& fixed = {}, QByteArray const& installed = {});
+    // IC8TEM-Claude (20/12, voce 550, G1): la merge di prima (QHash e QList di QString, circa 540 MB di picco nella GUI
+    // e 20-40 MB di memoria impegnata che restavano). merge () da' lo stesso testo con record compatti; questa resta
+    // per le prove (stesso testo byte per byte) e per i nominativi che non stanno nel Latin-1 dopo toUpper (mai visti)
+    static Call3MergeResult mergeReference (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
+                                            QByteArray const& previous, QByteArray const& learned = {},
+                                            QByteArray const& fixed = {}, QByteArray const& installed = {});
     // IC8TEM-Claude (8/12): CALL3.TXT installato col programma (blocco // [NBMODES-FISSI] e ultima fonte)
     void setInstalledPath (QString const& p) {installed_ = p;}
     // IC8TEM-Claude (8/12): revisione dei locatori fissi (defaults/call3-fissi.txt): se cambia, CALL3.TXT si riscrive subito
     static QString fixedRevision () {return QStringLiteral ("NBMODES 2026-12-08");}
     bool busy () const {return busy_;}
+    bool outOfMemory () const {return outOfMemory_;}   // IC8TEM-Claude (22/12, voce 551): l'ultima fusione e' caduta
     void start ();
     // IC8TEM-Claude (18/12, voce 486, sessione generale): alla chiusura. Gli scaricamenti in corso si fermano (CALL3.TXT
     // non e' ancora toccato, si riprova al prossimo avvio); la riscrittura gia' partita no: writeFuture la da' a
@@ -60,6 +67,7 @@ namespace nbm
     QString path_;
     QString installed_;
     bool busy_ {false};
+    bool outOfMemory_ {false};
     bool stopped_ {false};               // voce 486: chiusura, niente piu' scaricamenti ne' riscrittura
     QPointer<QNetworkReply> reply_;      // voce 486: scaricamento in corso (per stopDownloads)
     QFuture<void> write_;                // voce 486: riscrittura di CALL3.TXT in corso (vuoto se non c'e')

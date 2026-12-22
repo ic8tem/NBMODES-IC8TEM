@@ -9,6 +9,8 @@
 #ifndef NBM_AUDIO_STALL_HPP
 #define NBM_AUDIO_STALL_HPP
 
+#include <algorithm>
+
 #include <QtGlobal>
 #include <QString>
 #include <QStringList>
@@ -18,6 +20,76 @@ namespace nbm
   namespace audiostall
   {
     static constexpr qint64 kStallMs = 5000;   // IC8TEM: «Avviso dopo 5 s»
+
+    // IC8TEM-Claude (20/12, voce 551, IK0LYL, sul Mac; 22/12, voce 571, IK0NHT, su tutti i sistemi): un solo errore della
+    // scheda di ricezione (codec USB sparito o occupato da un altro programma, risveglio del computer) cancellava la scheda
+    // scelta in Configuration, eredita' di WSJT-X. Da li' il riavvio ogni 5 s si spegneva da solo e la ricezione restava
+    // muta fino alle Impostazioni: il 14/12 IK0NHT ha perso cosi' 140 periodi di fila. Ora la scheda resta scelta e a ogni
+    // riapertura si cerca per nome (pickByName), anche quella di trasmissione: dopo uno stop o un cavo staccato e
+    // riattaccato ha spesso un altro numero. Con quello vecchio il Mac non la trovava, e Windows puo' aprire al suo posto
+    // un'altra scheda. Una scheda che non c'e' non si apre
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): sul Mac QAudioInput::stop (), e start () su uno stream aperto,
+    // chiede la fermata al thread di CoreAudio e aspetta la sua prossima chiamata senza limite di tempo (sorgente di Qt
+    // 5.15.18, coreaudioinput.mm, audioThreadStop; l'uscita audio aspetta al massimo 500 ms). Una scheda USB sparita, per
+    // il cavo o per uno stop del Mac, non chiama piu': la riapertura (ogni 5 s, o al risveglio) avrebbe fermato per sempre
+    // il thread dell'audio, con RX e TX mute e NBMODES che non si chiude piu'. Percio' li' prima si guarda se la scheda
+    // consegna ancora; se no lo stream si butta via senza stop (), che non aspetta. Su Windows e Linux non serve
+    inline constexpr bool stopWaitsForCard ()
+    {
+#ifdef Q_OS_MACOS
+      return true;
+#else
+      return false;
+#endif
+    }
+
+    static constexpr int kCardProbeMs = 500;      // la scheda chiama ogni 10-90 ms; stesso limite dell'uscita audio di Qt
+    static constexpr int kCardProbeStepMs = 5;
+
+    // IC8TEM-Claude (22/12, voce 551, terza revisione): Qt sul Mac tiene un anello di 4 periodi (85-170 ms;
+    // coreaudioinput.mm: dopo open () bufferSize () e' il periodo). Se il thread dell'audio e' in ritardo (Mac carico) si
+    // riempie: la scheda chiama lo stesso ma non entra piu' niente, e il conto resta fermo. Lo svuota solo quel thread, cioe'
+    // chi sta guardando: una scheda viva passava per sparita
+    inline constexpr bool ringIsFull (int bytesReady, int periodBytes)
+    {
+      return periodBytes > 0 && bytesReady >= 4 * periodBytes;
+    }
+
+    // processed: quanto ha consegnato la scheda finora (QAudioInput::processedUSecs); sleep: attesa in ms. Vero appena il
+    // conto cambia, falso se resta fermo per kCardProbeMs, o subito se l'anello e' pieno (guardare non serve). Falso non
+    // vuol dire per forza sparita: chi chiude lo stream per questo lo riapre appena serve
+    template <typename Processed, typename Sleep>
+    bool cardAnswers (Processed processed, Sleep sleep, bool ringFull = false)
+    {
+      if (ringFull) return false;
+      auto const before = processed ();
+      for (int waited = 0; waited < kCardProbeMs; waited += kCardProbeStepMs)
+        {
+          sleep (kCardProbeStepMs);
+          if (processed () != before) return true;
+        }
+      return false;
+    }
+
+    // errore della scheda di ricezione: che cosa dire e se parte il riavvio ogni 5 s
+    enum class Notice
+    {
+      Quiet,     // tentativo della serie non riuscito, gia' detto
+      LogOnly,   // solo il registro
+      Banner     // riquadro rosso e serie di riavvii
+    };
+
+    // La scheda resta scelta e la serie continua dopo ogni errore: senza questa regola il riquadro tornava ogni 5 s, con
+    // quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo promette, se manca
+    // l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt = Reconnect::shouldLog del tentativo
+    // in corso
+    inline Notice noticeForInputError (bool monitoring, bool retrying, int attempts, bool logAttempt)
+    {
+      if (!monitoring) return Notice::LogOnly;
+      if (retrying && attempts > 0) return logAttempt ? Notice::LogOnly : Notice::Quiet;
+      return Notice::Banner;
+    }
 
     struct Decision
     {
@@ -46,6 +118,113 @@ namespace nbm
     {
       return prevCheckMs > 0 && now - prevCheckMs > kStallMs;
     }
+
+    // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT): i blocchi arrivano ma dentro non c'e' niente (radio spenta,
+    // canale virtuale vuoto, ingresso muto, Vol RX al minimo). Per decide () l'audio «arriva»: il 14/12 circa 110 periodi
+    // vuoti senza nessun avviso. Un blocco e' muto se tutti i suoi campioni stanno entro 2 unita' su 32767 (zeri, un valore
+    // fisso, o il ±1 dell'arrotondamento: nel registro «picco 0»)
+    static constexpr int kSoundSpan = 2;
+    // revisione: con l'avviso gia' dato serve un suono piu' forte. Una scheda a 16 bit con la radio spenta ha il suo rumore
+    // (0,7-0,95 unita' efficaci, 89 dB dichiarati): i blocchi passano da ±1 a ±3 e il riquadro andava e veniva da solo
+    static constexpr int kLoudSpan = 6;
+
+    inline bool hasSound (short const * samples, int count, int span = kSoundSpan)
+    {
+      if (!samples || count <= 0) return false;
+      int low = samples[0], high = samples[0];
+      for (int i = 1; i < count; ++i)
+        {
+          low = std::min (low, int (samples[i]));
+          high = std::max (high, int (samples[i]));
+          if (high - low > span) return true;
+        }
+      return false;
+    }
+
+    // Si avvisa dopo un periodo intero di silenzio, mai prima di 20 s: con due programmi sulla stessa radio la TX
+    // dell'altro puo' ammutolire un periodo. Conta solo il tempo di ascolto: la TX ferma il conto senza azzerarlo
+    // (chiamando CQ in FT8 si ascolta 15 s alla volta e l'avviso non arriverebbe mai), un suono lo azzera
+    static constexpr qint64 kSilentMinMs = 20000;
+
+    inline qint64 silentAfterMs (double trPeriodS)
+    {
+      return std::max (kSilentMinMs, qint64 (trPeriodS * 1000.) + 5000);
+    }
+
+    class Silence
+    {
+    public:
+      // Silent: il silenzio e' diventato un avviso; Back: e' tornato un suono; Stopped: i blocchi non arrivano piu'
+      enum class Event {None, Silent, Back, Stopped};
+
+      // un giro del controllo durante l'ascolto. lastSoundMs e lastLoudMs: ultimo blocco con un suono (kSoundSpan) e con
+      // un suono piu' forte (kLoudSpan), che conta ad avviso gia' dato; flowing: i blocchi arrivano
+      Event check (qint64 now, qint64 lastSoundMs, qint64 lastLoudMs, bool flowing, double trPeriodS)
+      {
+        qint64 const step = prevMs_ > 0 ? now - prevMs_ : 0;
+        prevMs_ = now;
+        qint64 const heard = warned_ ? lastLoudMs : lastSoundMs;
+        if (heard > soundMs_)
+          {
+            soundMs_ = heard;
+            lastSilentMs_ = silentMs_;
+            return over () ? Event::Back : Event::None;
+          }
+        // audio fermo del tutto: ha il suo avviso, che prende il posto di questo. Se poi i blocchi tornano ancora muti si
+        // conta da capo e si avvisa di nuovo (revisione: il conto restava «gia' avvisato» e il riquadro non tornava piu')
+        if (!flowing) return over () ? Event::Stopped : Event::None;
+        if (step <= 0 || step > kStallMs) return Event::None;   // buco dello standby: non e' tempo ascoltato
+        silentMs_ += step;
+        if (warned_ || silentMs_ < silentAfterMs (trPeriodS)) return Event::None;
+        warned_ = true;
+        return Event::Silent;
+      }
+
+      // il riquadro degli errori e' uno solo: se un altro errore copre o porta via l'avviso, chi chiama lo rimette finche'
+      // dura il silenzio. Chiuso dall'operatore invece non torna, fino al silenzio seguente
+      bool wanted () const {return warned_ && !closed_;}
+      void closed () {closed_ = warned_;}
+
+      void pause () {prevMs_ = 0;}   // TX
+
+      // Monitor spento o file WAV: si riparte da capo. true = c'era un avviso
+      bool reset ()
+      {
+        bool const was = warned_;
+        *this = Silence {};
+        return was;
+      }
+
+      // la sorgente di adesso (scheda audio, TCI, SDR): il silenzio di quella di prima non vale piu'. true = c'era un avviso
+      bool source (QString const& name)
+      {
+        if (name == source_) return false;
+        bool const was = reset ();
+        source_ = name;
+        return was;
+      }
+
+      bool warned () const {return warned_;}
+      qint64 silentMs () const {return silentMs_;}           // silenzio contato finora
+      qint64 lastSilentMs () const {return lastSilentMs_;}   // quanto e' durato quello finito con l'ultimo suono
+
+    private:
+      bool over ()   // fine del silenzio; true = c'era un avviso
+      {
+        bool const was = warned_;
+        silentMs_ = 0;
+        warned_ = closed_ = false;
+        return was;
+      }
+
+      qint64 prevMs_ {0};
+      qint64 soundMs_ {0};
+      qint64 silentMs_ {0};
+      qint64 lastSilentMs_ {0};
+      QString source_;
+      bool warned_ {false};
+      bool closed_ {false};
+    };
 
     // la scheda da riaprire, cercata per nome: dopo un cavo USB staccato e riattaccato Windows le da' spesso un altro
     // numero, e la scheda salvata (col numero vecchio) non si apre piu' o apre un'altra scheda. exact: posizione della

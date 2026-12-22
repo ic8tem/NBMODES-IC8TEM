@@ -34,7 +34,16 @@ namespace nbm
     bool forDecodes {true};
     bool forCluster {true};
     bool forWaitPounce {false};
-    bool forSounds {false};
+    // IC8TEM-Claude (22/12, voce 561, IK0NHT: «come mai nella finestra RX mi compaiono mw7 e pa0»; IC8TEM: «lo
+    // rendiamo opzionale l'inserimento di filtri pure nella finestra della freq rx»): spento di serie, come JTDX, perche'
+    // cosi' si vede chi chiama sopra la stazione DX
+    bool forRxFrequency {false};
+
+    // IC8TEM-Claude (22/12, voce 576): onlyForPounce = «solo per W&P e CQ: il primo (si vede tutto)», la chiave di
+    // WSJT-X FiltersForWaitAndPounceOnly. Prima valeva solo per le parole chiave e per le scelte «Nascondi»: i paesi, i
+    // quadrati e i continenti sparivano lo stesso, e la pillola «Wait and Pounce» non faceva niente
+    bool hidesLines (bool onlyForPounce) const {return enabled && forDecodes && !onlyForPounce;}
+    bool limitsPounce (bool onlyForPounce) const {return enabled && (forWaitPounce || onlyForPounce);}
 
     static QStringList parseList (QString const& text)
     {
@@ -49,6 +58,8 @@ namespace nbm
       if (grid.size () < 4) return false;
       auto const p = pattern.toUpper ();
       auto const g = grid.toUpper ();
+      // IC8TEM-Claude (22/12, voce 550): senza jolly basta l'inizio (prima un'espressione compilata per voce e per riga)
+      if (!p.contains ('*')) return g.startsWith (p);
       auto re = QRegularExpression::escape (p).replace ("\\*", ".*");
       // un quadrato a 4 caratteri vale anche per i suoi sotto-quadrati
       return QRegularExpression {"^" + re + (p.contains ('*') ? "$" : ".*$")}.match (g).hasMatch ();
@@ -176,6 +187,59 @@ namespace nbm
                            QString (*baseOf) (QString const&))
   {
     return addressedToMe (message, myCall, baseOf) || involvesCurrentDx (message, dxBaseCalls, baseOf);
+  }
+
+  // IC8TEM-Claude (22/12, voce 561): che cosa si sa di una riga che andrebbe in Frequenza RX
+  struct RxFrequencyLine
+  {
+    bool averaged {false};             // media di piu' periodi: si vede solo in quella finestra
+    bool alwaysShown {false};          // per me o del DX in corso (alwaysShown)
+    bool freeTextInQso {false};        // testo libero con un DX in corso: «TNX 73 GL» non porta nominativi, puo' essere suo
+    bool hiddenByVisibility {false};   // gia' nascosta in Attivita' di banda: gia' lavorati, LoTW, territori...
+    bool hiddenByCqOnly {false};       // «CQ/73» acceso e la riga non e' ne' un CQ ne' un 73
+    bool onlyForPounce {false};        // voce 576: «solo per W&P…», la finestra Filtri non nasconde righe
+  };
+
+  // La riga si nasconde anche in Frequenza RX? Solo se l'operatore lo ha scelto, e solo se un filtro la nasconde in
+  // Attivita' di banda. accepts () = passa la finestra Filtri; si chiede solo se serve. Con «decodifiche» spenta la
+  // finestra Filtri non tocca le decodifiche, quindi nemmeno qui.
+  template<typename Accepts>
+  bool hiddenInRxFrequency (DecodeFilter const& filter, RxFrequencyLine const& line, Accepts accepts)
+  {
+    if (!filter.forRxFrequency || line.averaged || line.alwaysShown || line.freeTextInQso) return false;
+    if (line.hiddenByVisibility || line.hiddenByCqOnly) return true;
+    return filter.hidesLines (line.onlyForPounce) && !accepts ();
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a
+  // priori confermata dopo. Le stesse regole delle righe normali: prima qui «solo per W&P» non valeva, e una a priori
+  // confermata che chiamava me spariva del tutto se una scelta «Nascondi» la toglieva da Attivita' di banda
+  enum class LineView {Everywhere, RxFrequencyOnly, Nowhere};
+  struct LineFacts
+  {
+    bool keywordRejected {false};      // parole chiave: la riga si scarta
+    bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
+    bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
+    bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»
+    bool alwaysShown {false};          // per me o del DX in corso
+    bool mineOnlyLeft {false};         // per me, ma Frequenza RX non la scrive (mineOnlyLeft)
+  };
+  inline LineView lineView (LineFacts const& line)
+  {
+    if (line.keywordRejected) return LineView::Nowhere;
+    if (line.onlyForPounce) return LineView::Everywhere;
+    if (line.hiddenByFilters) return LineView::Nowhere;
+    if (!line.hiddenByVisibility || line.mineOnlyLeft) return LineView::Everywhere;
+    return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
+  }
+
+  // IC8TEM-Claude (22/12, voce 576, revisione; regola della voce 114: i messaggi per me non si nascondono MAI): le scelte
+  // «Nascondi» tolgono da Attivita' di banda anche chi chiama me, perche' lo scrive Frequenza RX. Ma quella finestra e'
+  // chiusa mentre il W&P aspetta e con Best S+P armato in FT4 (rightClosed), e non prende un nominativo base fuori dalla
+  // frequenza RX (routedRight falso): allora la riga resta in Attivita' di banda. In Fox le due finestre hanno altri usi
+  inline bool mineOnlyLeft (bool forMe, bool routedRight, bool rightClosed, bool fox)
+  {
+    return forMe && !fox && (rightClosed || !routedRight);
   }
 }
 

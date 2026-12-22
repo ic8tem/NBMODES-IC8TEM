@@ -5954,6 +5954,18 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>פקודות האופן: Tx/Rx Hz, דיווח, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>מציג מתחת ללחצנים את תיבת הפקודות של התצוגה הקומפקטית; לוח תדר RX מתקצר</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>לחצו כדי להציג את הפקודות כאן, מתחת ללחצנים.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>

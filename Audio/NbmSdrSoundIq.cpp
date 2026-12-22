@@ -8,9 +8,11 @@
 #include <QCoreApplication>
 #include <QIODevice>
 #include <QScopedPointer>
+#include <QThread>
 #include <vector>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 namespace nbm
 {
@@ -72,7 +74,12 @@ namespace nbm
 
       void close () override
       {
-        if (in_) in_->stop ();
+        // IC8TEM-Claude (22/12, voce 551): sul Mac stop () aspetta per sempre una scheda sparita (stopWaitsForCard)
+        if (in_ && (!audiostall::stopWaitsForCard () || QAudio::StoppedState == in_->state ()
+                    || audiostall::cardAnswers ([this] {return in_->processedUSecs ();},
+                                                [] (int ms) {QThread::msleep (static_cast<unsigned long> (ms));},
+                                                audiostall::ringIsFull (in_->bytesReady (), in_->bufferSize ()))))
+          in_->stop ();
         in_.reset ();
         io_ = nullptr;
       }

@@ -46,6 +46,21 @@ namespace nbm
     inline qint64 nowMs () {return fromPc (QDateTime::currentMSecsSinceEpoch ());}
     inline QDateTime nowUtc () {return QDateTime::fromMSecsSinceEpoch (nowMs (), Qt::UTC);}
 
+    // IC8TEM-Claude (22/12, voce 590, controllo incrociato della 1.13): «hhmmss» d'inizio del periodo che contiene
+    // clockMs. Si passa l'ora corretta (nowMs, nbmDecodeClockMs), mai quella di Windows: col PC avanti di 1 s la fine
+    // della ricezione, a 14,4 s, per Windows e' gia' nel periodo dopo.
+    inline QString periodUtc (qint64 clockMs, double trPeriodS)
+    {
+      qint64 const per = trPeriodS > 0. ? qRound64 (trPeriodS * 1000.) : 15000;
+      return QDateTime::fromMSecsSinceEpoch (clockMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
+    }
+    // «yyMMdd» del periodo utc («hhmmss») appena finito quando l'ora e' clockMs: a cavallo della mezzanotte e' ieri
+    inline QString periodDate (qint64 clockMs, QString const& utc)
+    {
+      auto const t = QDateTime::fromMSecsSinceEpoch (clockMs, Qt::UTC);
+      return t.date ().addDays (utc > t.toString (QStringLiteral ("hhmmss")) ? -1 : 0).toString (QStringLiteral ("yyMMdd"));
+    }
+
     // la correzione si limita a ±3 s e si arrotonda ai 10 ms
     inline double clampCorrection (double s)
     {
@@ -165,8 +180,8 @@ namespace nbm
 
     // Momento in cui la correzione puo' cambiare: mai in TX, Accorda o PTT e mai a meta' periodo, ma subito dopo il
     // confine del periodo (da 50 a 400 ms): la decodifica del periodo prima ha gia' tutti i suoi campioni, quello nuovo
-    // ne ha ancora pochi e i segnali FT8/FT4 cominciano a 0,5 s. Il Detector apre un periodo nuovo quando l'ora del
-    // periodo torna indietro: con la correzione cambiata qui succede una volta sola, al confine giusto.
+    // ne ha ancora pochi e i segnali FT8/FT4 cominciano a 0,5 s. Se l'ora torna prima del confine il Detector riapre
+    // il periodo una volta sola, al confine giusto; se resta dopo il confine il periodo va avanti (voce 580).
     // Periodi sotto 2 s (nessun modo in uso): mai.
     constexpr qint64 kSafeFromMs = 50;
     constexpr qint64 kSafeUntilMs = 400;

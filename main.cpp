@@ -48,9 +48,12 @@
 #include <QMetaType>
 #include <QPushButton>
 #include <QMessageBox>
+#include <QDesktopServices>
+#include <QUrl>
 #include <QProgressDialog>
 
 #include "ExceptionCatchingApplication.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Logger.hpp"
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
@@ -59,10 +62,12 @@
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
 #include "widgets/NbmHostDialogs.hpp"   // voce 481 A14: nbm::totalRamMB
+#include "logbook/NbmMaLogFile.hpp"     // voce 584: nbm::malog::farewell
 #include "widgets/NbmPanelLines.hpp"
 #include "widgets/displaytext.h"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
+#include "widgets/NbmUiMetrics.hpp"   // IC8TEM-Claude 22/12 voce 554: margini compatti uguali sui tre sistemi
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
 #include "widgets/NbmWheelGuard.hpp"     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
 #include "MetaDataRegistry.hpp"
@@ -81,6 +86,7 @@
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
+#include "widgets/NbmMshvEngine.hpp"      // IC8TEM-Claude (22/12, voce 551): thread di MSHV ancora vivi alla chiusura
 #include "widgets/NbmHousekeeping.hpp"   // IC8TEM-Claude (17/12, voce 487): registri vecchi e avanzo della 484
 #include <QtConcurrent/QtConcurrentRun>
 #include <boost/log/core.hpp>
@@ -587,6 +593,35 @@ namespace
   }
 }
 
+namespace
+{
+  // IC8TEM-Claude (22/12, voce 584): file della Multi Answer divisa, detto a chi ha risposto «Si'» alla chiusura. Si dichiara
+  // prima del blocco dell'istanza e della memoria del decoder, cosi' il suo distruttore gira dopo i loro: radio e TX chiuse,
+  // finestra principale distrutta, tutto salvato, e NBMODES si puo' gia' riaprire mentre l'avviso resta a video
+  struct NbmFarewellAtExit
+  {
+    ~NbmFarewellAtExit ()
+    {
+      auto const bye = nbm::malog::farewell ();
+      if (bye.text.isEmpty ()) return;
+      try
+        {
+          QSqlDatabase::database (QLatin1String (QSqlDatabase::defaultConnection), false).close ();
+          QFile::remove (bye.noticeFile);   // prima della finestra: un NBMODES riaperto intanto puo' scriverne uno suo
+          QMessageBox box {QMessageBox::Information, bye.title, bye.text, QMessageBox::NoButton, nullptr};
+          auto * open = box.addButton (bye.openLabel, QMessageBox::ActionRole);
+          auto * close = box.addButton (bye.closeLabel, QMessageBox::RejectRole);
+          box.setDefaultButton (close);
+          box.setEscapeButton (close);
+          box.setTextInteractionFlags (Qt::TextSelectableByMouse);
+          box.exec ();
+          if (box.clickedButton () == open) QDesktopServices::openUrl (QUrl::fromLocalFile (bye.dir));
+        }
+      catch (...) {}
+    }
+  };
+}
+
 int main(int argc, char *argv[])
 {
   // NBMODES-IC8TEM (P1): sonda della GPU in un processo separato, cosi' il driver OpenGL
@@ -634,7 +669,14 @@ int main(int argc, char *argv[])
       }
   }
 #endif
+  // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): fuori da Windows
+  // SIGPIPE ignorato prima di tutto (una scrittura su un socket o una pipe chiusa da' EPIPE invece di chiudere il
+  // programma senza traccia). Su Windows non fa niente.
+  nbm::crash::ignoreBrokenPipe ();
   ExceptionCatchingApplication a(argc, argv);
+  // IC8TEM-Claude (20/12, voce 551): pool globale di QtConcurrent (decodifica veloce JT9, WAV, ricerca della radio con
+  // Hamlib...) con la pila sicura sul Mac (16 MB invece di 512 KB) prima che nasca il primo thread; Windows invariato
+  nbm::applySafeStack (QThreadPool::globalInstance ());
 #ifdef Q_OS_WIN
   if (nbm_freetype) qunsetenv ("QT_QPA_PLATFORM");
 #endif
@@ -646,6 +688,9 @@ int main(int argc, char *argv[])
   // revisione: il menu Vista scrive lo stesso file letto qui (le prove automatiche accendono il modo prova dopo)
   a.setProperty ("nbmFontTestMode", test_mode_requested (argc, argv));
 #endif
+  // IC8TEM-Claude (22/12, voce 554, IW1ACL: «troppo spazio perso» su Linux e Mac): margini, spazi e barre compatti come su
+  // Windows, qualunque sia lo stile del sistema; prima dei fogli di stile, che si appoggiano a questo stile
+  nbm::uimetrics::install (a, test_mode_requested (argc, argv));
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
   bool startup_smoke_test {false};
@@ -1486,6 +1531,7 @@ int main(int argc, char *argv[])
       Q_ASSERT (temp_dir.exists ()); // sanity check
 
       // disallow multiple instances with same instance key
+      NbmFarewellAtExit nbm_farewell;   // voce 584: prima di instance_lock e decoderSession
       auto const instance_lock_path = temp_dir.absoluteFilePath (a.applicationName () + ".lock");
       QLockFile instance_lock {instance_lock_path};
       instance_lock.setStaleLockTime (0);
@@ -1700,6 +1746,7 @@ int main(int argc, char *argv[])
           {
             font = original_font;
           }
+        font = nbm::portableUiFont (font);   // voce 554: MS Shell Dlg 2 esiste solo su Windows
 
         // 1/12: chi aveva acceso lo stile scuro di WSJT-X e non ha mai scelto un tema NBMODES parte con il tema Notte
         if (!multi_settings.settings ()->contains ("NBM/Theme")
@@ -1734,13 +1781,14 @@ int main(int argc, char *argv[])
       };
       // IC8TEM-Claude (17/12, voce 487, IC8TEM: «30 giorni» per i registri verbosi vecchi e «Sì, al primo avvio» per
       // %TEMP%\NBMODES-tardiva): pulizie in sottofondo, una volta per processo (widgets/NbmHousekeeping.hpp)
+      QFuture<void> housekeeping;
       if (!automated_test)
         {
           auto old_late = QDir::temp ().absoluteFilePath (QStringLiteral ("NBMODES-tardiva"));
           if (QStandardPaths::isTestModeEnabled ())   // prove: mai la cartella vera, solo quella data
             old_late = qEnvironmentVariable ("NBM_TEST_OLD_LATE_DIR", QStringLiteral ("<nessuna>"));
           QDir const housekeeping_data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
-          QtConcurrent::run ([housekeeping_data, old_late] {
+          housekeeping = QtConcurrent::run ([housekeeping_data, old_late] {
               for (auto const& line : nbm::housekeeping::runAtStart (housekeeping_data, old_late, QDateTime::currentDateTime ()))
                 LOG_INFO (line.toStdString ());
             });
@@ -1789,8 +1837,10 @@ int main(int argc, char *argv[])
               sys_lg.push_record (boost::move (rec));
             }
 
-          auto const sessionStatus = decoderSession.open (DecoderIpc::memoryName (instance_lock_path),
-                                                        instance_lock_path + QStringLiteral (".decoder"));
+          auto const sessionStatus = decoderSession.openInstance (instance_lock_path);
+          if (DecoderIpc::Status::Ok == sessionStatus
+              && decoderSession.name () != DecoderIpc::memoryName (instance_lock_path))
+            LOG_WARN ("Decoder della sessione precedente ancora in funzione: si parte con una seconda memoria");
           if (DecoderIpc::Status::Ok != sessionStatus)
             {
               std::cerr << "WSJT-X startup: " << decoderSession.errorString ().toStdString ()
@@ -1798,9 +1848,18 @@ int main(int argc, char *argv[])
               if (!automated_test)
                 {
                   splash.hide ();
-                  MessageBox::critical_message (
-                    nullptr, a.translate ("main", "Shared memory error"),
-                    decoderSession.errorString ());
+                  // IC8TEM-Claude (22/12, voce 549, Mac): occupati tutti e due i nomi: detto in modo che chi legge
+                  // sappia cosa fare
+                  if (DecoderIpc::Status::Orphaned == sessionStatus)
+                    MessageBox::critical_message (
+                      nullptr, a.translate ("main", "The decoder of the previous session is still running"),
+                      a.translate ("main", "NBMODES closed without stopping it. Wait a minute and start NBMODES again. "
+                                   "If it happens again, restart the computer."),
+                      decoderSession.errorString ());
+                  else
+                    MessageBox::critical_message (
+                      nullptr, a.translate ("main", "Shared memory error"),
+                      decoderSession.errorString ());
                 }
               throw std::runtime_error {"Decoder session error"};
             }
@@ -2234,6 +2293,10 @@ int main(int argc, char *argv[])
           std::_Exit (result);
         }
 
+      // IC8TEM-Claude (22/12, voce 549, revisione): anche la pulizia dei registri finisce prima che i blocchi si tolgano:
+      // una copia avviata subito dopo accorcerebbe gli stessi file. ~QApplication aspettava gia' questo thread
+      try {housekeeping.waitForFinished ();} catch (...) {}
+
       // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): dopo l'ultimo salvataggio della chiusura, se il
       // .ini e' sano diventa la copia di sicurezza (durante la sessione lo fa MainWindow una volta al minuto)
       if (settings_file.isEmpty ())
@@ -2261,6 +2324,29 @@ int main(int argc, char *argv[])
         {
           smoke_phase ("cleanup complete");
           std::cout << "WSJT-X startup smoke test passed" << std::endl;
+        }
+      // IC8TEM-Claude (22/12, voce 551, revisione avversaria): un thread di MSHV (fase tardiva FT8, WideWatch, secondo
+      // canale) puo' star ancora decodificando a finestra chiusa, e nessuno lo aspettava: tornando da qui i distruttori
+      // statici gli tolgono le tabelle che usa e NBMODES si chiudeva con un rapporto di crash (sul Mac «chiusura
+      // inattesa» dopo un'uscita normale). Si aspetta al massimo 3 s; se non basta si esce senza distruttori, come per
+      // CALL3.TXT qui sopra: le impostazioni e i file sono gia' scritti
+      QElapsedTimer mshvWait;
+      mshvWait.start ();
+      while (nbm::MshvEngine::liveThreads () > 0 && mshvWait.elapsed () < 3000) QThread::msleep (20);
+      if (nbm::MshvEngine::liveThreads () > 0)
+        {
+          LOG_WARN ("Chiusura: decodifica di MSHV ancora in corso dopo 3 s, uscita diretta");
+          // i file che scrive il pool (copia del registro, WAV della segnalazione) li aspettava ~QCoreApplication, che da
+          // qui non passa. Di solito non ce ne sono e si esce subito
+          QThreadPool::globalInstance ()->waitForDone (5000);
+          multi_settings.settings ()->sync ();
+          boost::log::core::get ()->flush ();
+          std::fflush (nullptr);
+          instance_lock.unlock ();
+#ifdef Q_OS_WIN
+          TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
+#endif
+          std::_Exit (result);
         }
       return result;
     }

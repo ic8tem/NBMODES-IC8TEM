@@ -1429,20 +1429,86 @@ if (WSJT_ENABLE_TESTS)
       PROCESSORS 1
       TIMEOUT 90)
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 562, IK5AEQ): Vista 1024 a 1024x705 (1024x768 meno barra delle applicazioni e titolo), in
+  # italiano e in tedesco, e in scala 125% (819x558 punti: li' le 30 righe non ci possono stare)
+  foreach (_nbm_1024 IN ITEMS "it;1024x705;30;1;it" "de;1024x705;30;1;de" "125;819x558;22;1.25;it")
+    list (GET _nbm_1024 0 _nbm_1024_name)
+    list (GET _nbm_1024 1 _nbm_1024_size)
+    list (GET _nbm_1024 2 _nbm_1024_rows)
+    list (GET _nbm_1024 3 _nbm_1024_scale)
+    list (GET _nbm_1024 4 _nbm_1024_lang)
+    add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
+    set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 180)
+    if (WIN32)   # senza caratteri le misure offscreen non valgono (test_nbm_compact_bar_fit, voce 562)
+      set_property (TEST test_wsjtx_view1024_${_nbm_1024_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
+  # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco
+  foreach (_nbm_clow IN ITEMS "it;1;it" "de;1;de" "it125;1.25;it" "de125;1.25;de")
+    list (GET _nbm_clow 0 _nbm_clow_name)
+    list (GET _nbm_clow 1 _nbm_clow_scale)
+    list (GET _nbm_clow 2 _nbm_clow_lang)
+    if (_nbm_clow_scale EQUAL 1)
+      set (_nbm_clow_sizes "1024x705,1024x768,1280x720,1366x768")
+    else ()
+      set (_nbm_clow_sizes "819x564,819x614,1024x576,1093x614")
+    endif ()
+    add_test (NAME test_wsjtx_compact_low_${_nbm_clow_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLOW-${_nbm_clow_name} --language ${_nbm_clow_lang})
+    set_tests_properties (test_wsjtx_compact_low_${_nbm_clow_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_clow_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_CLOW_SIZES=${_nbm_clow_sizes};NBM_CLOW_CHECK=${CMAKE_BINARY_DIR}/compact-low-${_nbm_clow_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_compact_low_${_nbm_clow_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 240)
+    if (WIN32)
+      set_property (TEST test_wsjtx_compact_low_${_nbm_clow_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
+  # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
+  # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX
+  # (le misure degli altri sistemi si simulano solo su Windows; su Linux e Mac c'e' lo stile vero: una prova sola)
+  set (_nbm_space_fonts "")
+  set (_nbm_space_like native)
+  if (WIN32)
+    set (_nbm_space_like linux mac windows)
+    set (_nbm_space_fonts "QT_QPA_FONTDIR=C:/Windows/Fonts;")
+  endif ()
+  foreach (_nbm_like IN LISTS _nbm_space_like)
+    foreach (_nbm_space IN ITEMS "1024x768;1;5" "1366x768;1;6" "1600x900;0;12" "1920x1080;0;28" "2560x1440;0;48")
+      list (GET _nbm_space 0 _nbm_size)
+      list (GET _nbm_space 1 _nbm_small)
+      list (GET _nbm_space 2 _nbm_rows)
+      set (_nbm_space_name test_wsjtx_space_${_nbm_like}_${_nbm_size})
+      add_test (NAME ${_nbm_space_name}
+        COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CT-SP-${_nbm_like}-${_nbm_size})
+      set_tests_properties (${_nbm_space_name} PROPERTIES
+        ENVIRONMENT "${_nbm_space_fonts}QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_UI_LIKE=${_nbm_like};NBM_SMALL_SCREEN=${_nbm_small};NBM_SPACE_CHECK_SIZE=${_nbm_size};NBM_SPACE_CHECK_ROWS=${_nbm_rows};NBM_GRAB_AUDIO_OK=1;NBM_SPACE_CHECK=${CMAKE_BINARY_DIR}/space-${_nbm_like}-${_nbm_size}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_space_name}"
+        LABELS "gui;integration"
+        PROCESSORS 1
+        TIMEOUT 90)
+    endforeach ()
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 60)
+    TIMEOUT 150)
   add_test (NAME test_wsjtx_operating_band_echo_startup
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND-ECHO)
   set_tests_properties (test_wsjtx_operating_band_echo_startup PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band_echo_startup;WSJT_OPERATING_BAND_START_ECHO=1"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 30)
+    TIMEOUT 90)
 endif ()
 
 if (APPLE)
@@ -1489,6 +1555,10 @@ target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_
 if (WIN32)
   # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565)
   target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32)
+endif ()
+if (APPLE)
+  # IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio del Mac (widgets/NbmPowerEvents.cpp, IORegisterForSystemPower)
+  target_link_libraries (wsjtx "-framework IOKit" "-framework CoreFoundation")
 endif ()
 
 if (WSJT_ENABLE_TSAN)

@@ -191,17 +191,20 @@ namespace nbm
       return s.staged && s.updatesOn && !s.confirmed && !s.refused && !s.transmitting && !s.modalOpen && !s.askOpen;
     }
 
-    // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo automatico si fa
-    // solo all'avvio e solo se l'ultimo controllo riuscito (elenco delle release letto, anche 304, anche quello a mano)
-    // ha piu' di 20 ore (sessione generale, 18/12: margine perche' chi accende ogni giorno alla stessa ora abbia il
-    // controllo tutti i giorni; la data si scrive 90 s dopo l'avvio, con 24 ore cadeva a giorni alterni).
-    // Mai fatto, data illeggibile o nel futuro (orologio spostato indietro): si controlla.
-    qint64 constexpr kMinCheckGapMs = 20LL * 60 * 60 * 1000;
-    inline bool startupCheckDue (QDateTime const& lastOkUtc, QDateTime const& nowUtc)
+    // IC8TEM-Claude (22/12, voce 563, IK0NHT: «è uscita la 12 ma a me nbmodes non me l'ha mai notificata»; IC8TEM:
+    // «Avvio e ogni 24 ore»): il controllo automatico si fa a ogni avvio e poi, col programma acceso, quando l'ultimo
+    // controllo riuscito (elenco delle release letto, anche 304, anche quello a mano) ha almeno 24 ore. Prima (17/12, voce
+    // 454: «All'avvio, max 1 al giorno») all'avvio si saltava se l'ultimo aveva meno di 20 ore e a programma acceso non si
+    // rifaceva piu': la 1.12.0, uscita il 20/12 alle 11:21 UTC, non si vedeva fino al giorno dopo o al riavvio.
+    // Si guarda l'ora vera e non un timer di 24 ore, cosi' conta anche il tempo in sospensione.
+    // Mezz'ora di margine: si guarda una volta all'ora e la data si scrive poco dopo il giro, con 24 ore esatte il
+    // controllo cadeva al 25° giro. Mai riuscito, data illeggibile o nel futuro (orologio spostato indietro): si controlla.
+    qint64 constexpr kCheckEveryMs = (24LL * 60 - 30) * 60 * 1000;
+    inline bool checkDue (bool atStartup, QDateTime const& lastOkUtc, QDateTime const& nowUtc)
     {
-      if (!lastOkUtc.isValid () || !nowUtc.isValid ()) return true;
+      if (atStartup || !lastOkUtc.isValid () || !nowUtc.isValid ()) return true;
       qint64 const age = lastOkUtc.msecsTo (nowUtc);
-      return age < 0 || age > kMinCheckGapMs;
+      return age < 0 || age >= kCheckEveryMs;
     }
 
     // data dell'ultimo controllo riuscito nelle impostazioni (NBM/Update/LastCheckUtc): ISO 8601 in UTC, con la «Z»

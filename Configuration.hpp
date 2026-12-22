@@ -19,6 +19,7 @@
 #include "Transceiver/Transceiver.hpp"
 #include "Network/CloudlogConfiguration.hpp"
 #include "logbook/HistoryFolder.hpp"
+#include "logbook/NbmOtherAdif.hpp"   // voce 560
 
 // Qt 5 moc generates unqualified argument names for these value types.
 using TxSessionId = TxEvidence::TxSessionId;
@@ -209,7 +210,11 @@ public:
   bool id_after_73 () const;
   bool tx_frequency_corrections_allowed () const;
   bool progressBar_red () const;
+  // IC8TEM-Claude (22/12, voce 579): vero solo se la frequenza e' vera (rig_frequency_known): da chiedere prima di ogni
+  // spot. psk_reporter_open: casella accesa e radio aperta, anche se non ha ancora risposto (dati della stazione, spot
+  // gia' in coda, chiusura del collegamento)
   bool spot_to_psk_reporter () const;
+  bool psk_reporter_open () const;
   bool psk_reporter_tcpip () const;
   bool send_to_eqsl () const;
   QString eqsl_username () const;
@@ -220,6 +225,7 @@ public:
   bool log_as_RTTY () const;
   bool report_in_comments () const;
   bool distance_in_comments () const;   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
+  bool log_dial_frequency () const;     // IC8TEM-Claude (22/12, voce 553, DK5EW): FREQ del log = dial RX, senza l'audio
   bool specOp_in_comments () const;
   bool cloudlog_enabled () const;
   QString cloudlog_api_url () const override;
@@ -344,6 +350,10 @@ public:
   QString adif_log_file_path () const;
   QStringList const& supplemental_history_files () const;
   HistoryFolders const& supplemental_history_folders () const;
+  // IC8TEM-Claude (22/12, voce 560, IW1DQS): «Usa anche l'ADIF di un altro programma» (logbook/NbmOtherAdif.hpp).
+  // La modifica dal menu si salva e vale subito, come l'OK delle Impostazioni.
+  nbm::otheradif::State nbm_other_adif () const;
+  void nbm_set_other_adif (bool on, QString const& path);
   void set_worked_before_status (QString const& status, QString const& errors);
   bool highlight_only_fields () const;
   bool include_WAE_entities () const;
@@ -455,6 +465,11 @@ public:
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;
 
+  // IC8TEM-Claude (22/12, voce 579, registro di IK0NHT): la frequenza che si vede e' quella vera? is_transceiver_online e'
+  // vero gia' mentre si tenta il collegamento. Qui serve una frequenza data dalla radio dopo l'apertura; con «None» vale
+  // quella scelta dall'operatore. Da chiedere prima di mandare la frequenza ad altri (spot, WSPRnet)
+  bool rig_frequency_known () const;
+
   // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
   // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)
   void outgoing_dials (Frequency * rx, Frequency * tx) const;
@@ -466,6 +481,8 @@ public:
   // check if a real rig is configured
   bool is_dummy_rig () const;
   bool is_tci () const;
+  // IC8TEM-Claude (22/12, voce 511): la radio dice la frequenza solo quando cambia (TCI, OmniRig), non a ogni lettura
+  bool cat_reports_changes_only () const;
 
   // Frequency resolution of the rig
   //
@@ -605,9 +622,6 @@ public:
   // i.e. the transceiver is ready for use.
   Q_SLOT void sync_transceiver (bool force_signal = false, bool enforce_mode_and_split = false);
 
-  Q_SLOT void invalidate_audio_input_device (QString error);
-  Q_SLOT void invalidate_audio_output_device (QString error);
-
   //
   // These signals indicate a font has been selected and accepted for
   // the application text and decoded text respectively.
@@ -638,6 +652,10 @@ public:
   Q_SIGNAL void nbm_tci_server_params_changed () const;
   // IC8TEM-Claude (11/12, voci 230-237): cambiata un'opzione della scheda «Varie» (priorita', UDP in piu', ...)
   Q_SIGNAL void extras_changed () const;
+  // IC8TEM-Claude (20/12, voce 526): chiavi NBM/ cambiate nelle linguette (nbm::CfgMore); MainWindow allinea menu e valori
+  Q_SIGNAL void nbm_keys_changed (QStringList const& keys) const;
+  // voce 526 (22/12): i controlli NBMODES delle linguette sono nati (alla prima apertura delle Impostazioni)
+  Q_SIGNAL void nbm_settings_built () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)

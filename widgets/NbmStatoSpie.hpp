@@ -14,8 +14,9 @@ namespace nbm
 {
   namespace spie
   {
-    // fasce della spia AUDIO: 0 troppo basso, 1 basso, 2 OK, 3 alto, 4 troppo alto, 5 ingresso della scheda saturo
-    enum AudioBand {TooLow = 0, Low = 1, Ok = 2, High = 3, TooHigh = 4, Clipped = 5};
+    // fasce della spia AUDIO: 0 troppo basso, 1 basso, 2 OK, 3 alto, 4 troppo alto, 5 ingresso della scheda saturo,
+    // 6 muto (IC8TEM-Claude, 22/12, voce 574, IK0NHT: con l'audio tutto a zero diceva «alza il livello»)
+    enum AudioBand {TooLow = 0, Low = 1, Ok = 2, High = 3, TooHigh = 4, Clipped = 5, Silent = 6};
 
     struct AudioParams
     {
@@ -24,6 +25,8 @@ namespace nbm
       float high {45.f};     // sopra: alto
       float tooHigh {65.f};  // sopra: troppo alto
       float peak {85.f};     // picco da qui in su: troppo alto
+      float silent {1.f};    // sotto, col picco a zero: muto
+      float unmute {12.f};   // da «muto» si esce col picco da qui in su (4 unita'), o con la media da silent in su
       float hyst {2.f};      // per scendere di fascia il livello deve andare 2 dB sotto il confine (45 su, 43 giu')
     };
 
@@ -43,6 +46,10 @@ namespace nbm
     inline int audioBand (float avg, float peakDb, int prev, bool inputClipped = false, AudioParams const& p = {})
     {
       if (inputClipped) return Clipped;
+      // muto: nessun campione oltre ±1, da una decina di secondi. IC8TEM-Claude (22/12, voce 574, revisione): se ne esce con
+      // un'isteresi, come dalle altre fasce. Il rumore proprio di una scheda a 16 bit alterna picco 0 e 6 dB: la spia
+      // saltava fra «muto» e «troppo basso» fino a cento volte al minuto, ogni volta col layout della finestra da rifare
+      if (avg < p.silent && (peakDb <= 0.f || (prev == Silent && peakDb < p.unmute))) return Silent;
       int const raw = rawAudioBand (avg, peakDb, p);
       if (prev < TooLow || prev > TooHigh || raw >= prev) return raw;
       float const bound[] = {p.low, p.ok, p.high, p.tooHigh};   // confine fra la fascia i e la i+1

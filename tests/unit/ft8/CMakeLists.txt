@@ -56,6 +56,12 @@ wsjt_link_common_fortran (test_ft8var_subtract_lowpass)
 add_test (NAME test_ft8var_subtract_lowpass COMMAND test_ft8var_subtract_lowpass)
 set_tests_properties (test_ft8var_subtract_lowpass PROPERTIES TIMEOUT 120)
 
+# IC8TEM-Claude (22/12, voce 577): casella «AP storico»
+add_executable (test_ft8var_heard_history test_ft8var_heard_history.f90)
+target_include_directories (test_ft8var_heard_history PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8var_heard_history)
+add_test (NAME test_ft8var_heard_history COMMAND test_ft8var_heard_history)
+
 add_executable (test_osd174_91_fast
   test_osd174_91_fast.f90)
 wsjt_link_common_fortran (test_osd174_91_fast)

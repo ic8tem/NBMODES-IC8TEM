@@ -54,6 +54,7 @@
 
 #include "Logger.hpp"
 #include "NbmManualSearch.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 #include <algorithm>
 #include <functional>
@@ -355,23 +356,39 @@ namespace nbm
         QElapsedTimer t;
         t.start ();
         auto index = std::make_shared<manualSearch::Index> ();
-        for (int d = 0; d < resources.size (); ++d)
+        bool whole = true;
+        // IC8TEM-Claude (22/12, voce 551): un'eccezione che esce da un QThread (memoria finita) chiude il programma; cosi'
+        // la Guida si apre senza l'indice, e la prossima apertura ci riprova
+        try
           {
-            QFile f {resources[d]};
-            if (!f.open (QIODevice::ReadOnly)) continue;
-            index->add (manualSearch::parseHtml (QString::fromUtf8 (f.readAll ()), d));
+            for (int d = 0; d < resources.size (); ++d)
+              {
+                QFile f {resources[d]};
+                if (!f.open (QIODevice::ReadOnly)) continue;
+                index->add (manualSearch::parseHtml (QString::fromUtf8 (f.readAll ()), d));
+              }
+          }
+        catch (...)
+          {
+            whole = false;
+            index = std::make_shared<manualSearch::Index> ();
+            LOG_WARN ("Guida: indice non fatto, memoria non sufficiente");
           }
         auto const ms = t.elapsed ();
         // il passaggio di consegne gira nel thread dell'interfaccia: li' il QPointer e' al sicuro dalla cancellazione
-        QMetaObject::invokeMethod (QCoreApplication::instance (), [self, index, ms, key] {
-            auto & c = indexCache ();
-            c.key = key;
-            c.index = index;
-            c.ms = ms;
+        QMetaObject::invokeMethod (QCoreApplication::instance (), [self, index, ms, key, whole] {
+            if (whole)
+              {
+                auto & c = indexCache ();
+                c.key = key;
+                c.index = index;
+                c.ms = ms;
+              }
             if (self) self->indexReady (index, ms);
           }, Qt::QueuedConnection);
       });
     connect (thread, &QThread::finished, thread, &QObject::deleteLater);
+    nbm::applySafeStack (thread);   // voce 551: 16 MB anche sul Mac (512 KB di serie), su Windows invariata
     thread->start ();
   }
 

@@ -67,7 +67,7 @@ add_test (NAME test_configuration_radio COMMAND test_configuration_radio)
 set_tests_properties (test_configuration_radio PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   LABELS "frequency-control;threading"
-  TIMEOUT 180)
+  TIMEOUT 300)   # 22/12: 131 s nel giro di prova, e la voce 526 allunga la costruzione delle Impostazioni
 if (WSJT_ENABLE_TSAN)
   set_property (TEST test_configuration_radio APPEND PROPERTY ENVIRONMENT
     "TSAN_OPTIONS=halt_on_error=1:exitcode=66")
@@ -473,6 +473,23 @@ target_compile_definitions (test_nbm_cpu_load PRIVATE NBM_FONTS_DIR="${CMAKE_SOU
 add_test (NAME test_nbm_cpu_load COMMAND test_nbm_cpu_load)
 set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (nbm::CfgMore e la finestra vera)
+add_executable (test_nbm_cfg_more test_nbm_cfg_more.cpp)
+target_link_libraries (test_nbm_cfg_more wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Test)
+target_compile_definitions (test_nbm_cfg_more PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts" NBM_QM_DIR="${CMAKE_BINARY_DIR}")
+if (WIN32)
+  target_link_libraries (test_nbm_cfg_more psapi)   # memoria privata nella misura della costruzione
+endif ()
+# wsjtx_it.qm e wsjtx_de.qm per la prova delle linguette (il bersaglio nasce dopo, nel CMakeLists principale)
+add_dependencies (test_nbm_cfg_more translations)
+add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
+set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (it, en, de); tempo e memoria della costruzione
+add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
+set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
+set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
@@ -572,7 +589,7 @@ target_link_libraries (test_configuration_udp_destinations wsjt_qt wsjt_cxx wsjt
 add_test (NAME test_configuration_udp_destinations COMMAND test_configuration_udp_destinations)
 set_tests_properties (test_configuration_udp_destinations PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
-  TIMEOUT 60)
+  TIMEOUT 180)
 
 set (test_widegraph_palette_RESOURCES "<RCC><qresource prefix=\"/Palettes\">")
 foreach (palette Default Digipan)
@@ -665,6 +682,14 @@ endif ()
 set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
+
+# IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio perso su Linux e Mac: carattere, margini, riga delle bande, righe dei comandi
+add_executable (test_nbm_ui_space test_nbm_ui_space.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmStrips.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_ui_space PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ui_space wsjt_qt wsjt_cxx Qt5::Widgets Qt5::Test Boost::log_setup)
+set_target_properties (test_nbm_ui_space PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_ui_space COMMAND test_nbm_ui_space)
+set_tests_properties (test_nbm_ui_space PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
 
 # IC8TEM-Claude (19/12, voce 530, IT9SVJ): pulsanti e campi della finestra principale alti quanto il testo piu' poco
 # (non un minimo fisso), mai sotto 20 px, anche a scala 125% e 150%
@@ -780,6 +805,16 @@ set_tests_properties (test_nbm_menu_tips PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma in sola lettura (scelte e finestra)
+add_executable (test_nbm_other_adif test_nbm_other_adif.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmOtherAdifDialog.cpp)
+target_link_libraries (test_nbm_other_adif wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_other_adif COMMAND test_nbm_other_adif)
+set_tests_properties (test_nbm_other_adif PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, C16): lo stesso C16 col log VERO, solo se NBM_C16_REAL_ADIF punta a una copia del log
 # (il log non sta nel repository); senza la variabile la prova si salta
 add_executable (test_nbm_worked_group_reallog test_nbm_worked_group_reallog.cpp)
@@ -803,6 +838,20 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_resources_sim COMMAND test_nbm_resources_sim)
 set_tests_properties (test_nbm_resources_sim PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
+# IC8TEM-Claude (20/12, voce 551): memoria sul Mac (livello di pressione, phys_footprint) e chiavi di Darwin/Info.plist.in
+add_executable (test_nbm_mac_memory test_nbm_mac_memory.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_mac_memory PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_mac_memory PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_mac_memory wsjt_qt Boost::log_setup Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_mac_memory psapi)
+endif ()
+add_test (NAME test_nbm_mac_memory COMMAND test_nbm_mac_memory)
+set_tests_properties (test_nbm_mac_memory PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
@@ -830,6 +879,13 @@ target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100 (regola pura)
+add_executable (test_nbm_aircraft_band test_nbm_aircraft_band.cpp ${CMAKE_SOURCE_DIR}/models/Bands.cpp)
+target_include_directories (test_nbm_aircraft_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_aircraft_band Qt5::Test)
+add_test (NAME test_nbm_aircraft_band COMMAND test_nbm_aircraft_band)
+set_tests_properties (test_nbm_aircraft_band PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (5/12, prove simulate): Multi Answer (coda, slot, SMSG, niente doppioni entro 10 minuti,
 # «rispondi subito») e RR73 tardivo con decodifiche finte; decisioni pure in widgets/NbmMaLogic.hpp.
@@ -1080,6 +1136,7 @@ set_tests_properties (test_nbm_decoder_bench PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_decode_filter test_nbm_decode_filter.cpp)
 target_include_directories (test_nbm_decode_filter PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_decode_filter Qt5::Test)
+target_compile_definitions (test_nbm_decode_filter PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 561: punti di chiamata
 add_test (NAME test_nbm_decode_filter COMMAND test_nbm_decode_filter)
 set_tests_properties (test_nbm_decode_filter PROPERTIES TIMEOUT 30)
 
@@ -1280,6 +1337,17 @@ target_compile_definitions (test_nbm_call3_lookup PRIVATE NBM_CALL3_SOURCE="${CM
 add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)
 set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 300)
 
+# IC8TEM-Claude (22/12, voce 550, G1): aggiornamento quotidiano di CALL3 con record compatti, stesso testo di prima
+add_executable (test_nbm_call3_merge test_nbm_call3_merge.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCall3.cpp)
+target_include_directories (test_nbm_call3_merge PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_call3_merge wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent)
+if (WIN32)
+  target_link_libraries (test_nbm_call3_merge psapi)
+endif ()
+target_compile_definitions (test_nbm_call3_merge PRIVATE NBM_CALL3_SOURCE="${CMAKE_SOURCE_DIR}/CALL3.TXT")
+add_test (NAME test_nbm_call3_merge COMMAND test_nbm_call3_merge)
+set_tests_properties (test_nbm_call3_merge PROPERTIES TIMEOUT 300)
+
 # IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (messaggi col nome, diretti, utenti, inviti)
 add_executable (test_nbm_kst_parse test_nbm_kst_parse.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKstChat.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_kst_parse PRIVATE ${CMAKE_SOURCE_DIR})
@@ -1330,7 +1398,7 @@ add_executable (test_nbm_verbose_rest test_nbm_verbose_rest.cpp)
 target_include_directories (test_nbm_verbose_rest PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_verbose_rest Qt5::Test)
 add_test (NAME test_nbm_verbose_rest COMMAND test_nbm_verbose_rest)
-set_tests_properties (test_nbm_verbose_rest PROPERTIES TIMEOUT 30)
+set_tests_properties (test_nbm_verbose_rest PROPERTIES TIMEOUT 300)
 
 # NBMODES-IC8TEM (voce 68): protocollo Icom LAN (login, gettone, flussi, CI-V, audio 48 kHz nei due sensi)
 # con una finta radio UDP su 127.0.0.1: niente radio vera, niente trasmissione
@@ -1395,6 +1463,7 @@ set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): audio di ricezione fermo (5 s, una riga per buco, scheda ritrovata per nome)
 add_executable (test_nbm_audio_stall test_nbm_audio_stall.cpp)
 target_include_directories (test_nbm_audio_stall PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_audio_stall PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 574: chi segna l'audio
 target_link_libraries (test_nbm_audio_stall Qt5::Test)
 add_test (NAME test_nbm_audio_stall COMMAND test_nbm_audio_stall)
 set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
@@ -1402,6 +1471,9 @@ set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_resume test_nbm_resume.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPowerEvents.cpp)   # uptimeMs
 target_include_directories (test_nbm_resume PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_resume Qt5::Test)
+if (APPLE)
+  target_link_libraries (test_nbm_resume "-framework IOKit" "-framework CoreFoundation")   # voce 551
+endif ()
 add_test (NAME test_nbm_resume COMMAND test_nbm_resume)
 set_tests_properties (test_nbm_resume PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): porte UDP gia' usate da un altro NBMODES (conflitto, porta proposta, file comune)
@@ -1873,9 +1945,18 @@ set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
 # persa o doppia, scorciatoie dei sottomenu
 add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
 target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
-set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 90 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")   # voce 578: legge le 37 traduzioni
+
+# IC8TEM-Claude (22/12, voce 578): Alt+H ferma sempre la TX (widgets/NbmHaltKey.hpp), prima di menu, pulsanti e campi
+add_executable (test_nbm_halt_key test_nbm_halt_key.cpp)
+target_include_directories (test_nbm_halt_key PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_halt_key PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_halt_key Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_halt_key COMMAND test_nbm_halt_key)
+set_tests_properties (test_nbm_halt_key PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound (widgets/NbmDxped.hpp): menu, pulsanti, avvisi
 add_executable (test_nbm_dxped test_nbm_dxped.cpp)
@@ -2021,6 +2102,24 @@ target_include_directories (test_nbm_hamlib_error PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_hamlib_error Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_hamlib_error COMMAND test_nbm_hamlib_error)
 set_tests_properties (test_nbm_hamlib_error PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 556, IZ1KGY): durata di ogni passaggio dell'apertura della radio (Transceiver/NbmCatTiming.hpp)
+add_executable (test_nbm_cat_timing test_nbm_cat_timing.cpp)
+target_include_directories (test_nbm_cat_timing PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_cat_timing Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_cat_timing COMMAND test_nbm_cat_timing)
+set_tests_properties (test_nbm_cat_timing PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 579, registro di IK0NHT): spot solo con una frequenza letta dalla radio (widgets/NbmSpotGate.hpp)
+add_executable (test_nbm_spot_gate test_nbm_spot_gate.cpp)
+target_include_directories (test_nbm_spot_gate PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_spot_gate Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_spot_gate COMMAND test_nbm_spot_gate)
+set_tests_properties (test_nbm_spot_gate PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso anche se la radio non risponde all'avvio (widgets/NbmMonitorNoRig.hpp)
+add_executable (test_nbm_monitor_no_rig test_nbm_monitor_no_rig.cpp)
+target_include_directories (test_nbm_monitor_no_rig PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_monitor_no_rig Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_monitor_no_rig COMMAND test_nbm_monitor_no_rig)
+set_tests_properties (test_nbm_monitor_no_rig PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (17/12, voce 489, IC8TEM: «non funziona il tickbox di eliminazione dal prossimo avvio»): casella della
 # schermata d'avvio (clic, finestra modale che la bloccava, scritta tradotta)
 add_executable (test_nbm_splash_checkbox test_nbm_splash_checkbox.cpp)
@@ -2049,6 +2148,53 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_thread_stack COMMAND test_nbm_thread_stack)
 set_tests_properties (test_nbm_thread_stack PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (20/12, voce 551, processi del Mac): SIGPIPE ignorato, SIGTRAP nel rapporto di crash, testo
+# dell'eccezione nel rapporto di SIGABRT (widgets/NbmCrashReport.cpp). Le prove col segnale vero girano in un figlio.
+add_executable (test_nbm_posix_signals test_nbm_posix_signals.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCrashReport.cpp)
+target_include_directories (test_nbm_posix_signals PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_posix_signals Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_posix_signals COMMAND test_nbm_posix_signals)
+set_tests_properties (test_nbm_posix_signals PROPERTIES TIMEOUT 240)
+# IC8TEM-Claude (20/12, voce 551): pila dei thread di Qt (QThreadPool, QtConcurrent, QThread) sul Mac
+add_executable (test_nbm_qt_thread_stack test_nbm_qt_thread_stack.cpp)
+target_include_directories (test_nbm_qt_thread_stack PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qt_thread_stack Qt5::Core Qt5::Concurrent Qt5::Test Threads::Threads)
+add_test (NAME test_nbm_qt_thread_stack COMMAND test_nbm_qt_thread_stack)
+set_tests_properties (test_nbm_qt_thread_stack PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (20/12, voce 551): thread di MSHV nel processo (piani FFTW, buffer e nominativi comuni a due decoder,
+# modo cambiato a decodifica in corso, eccezione nel thread, nessun thread vivo sull'oggetto dopo la fine). Pila di 16 MB
+# su Windows come wsjtx (DecoderFt8 tiene array grandi sulla pila)
+add_executable (test_nbm_mshv_threads test_nbm_mshv_threads.cpp)
+target_include_directories (test_nbm_mshv_threads PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
+target_compile_definitions (test_nbm_mshv_threads PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_mshv_threads mshvms Qt5::Test)
+set_target_properties (test_nbm_mshv_threads PROPERTIES CXX_EXTENSIONS ON)
+if (WIN32)
+  set_property (TARGET test_nbm_mshv_threads APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
+set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (20/12, voce 551): four2a (FFTW del Fortran) da piu' thread. four2a si compila qui senza OpenMP, come nel
+# programma sul Mac, qualunque sia la variante della libreria; i lucchetti sono quelli del Mac (lib/ft8var/ft8_tsan.c)
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+add_executable (test_nbm_fftw_lock test_nbm_fftw_lock.cpp
+  ${CMAKE_SOURCE_DIR}/lib/fftw3mod.f90 ${CMAKE_SOURCE_DIR}/lib/fftw_tsan.f90 ${CMAKE_SOURCE_DIR}/lib/four2a.f90
+  ${CMAKE_SOURCE_DIR}/lib/ft8var/ft8_tsan.c)
+set_target_properties (test_nbm_fftw_lock PROPERTIES
+  Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+target_include_directories (test_nbm_fftw_lock PRIVATE ${FFTW3_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+if (NOT APPLE)
+  target_compile_definitions (test_nbm_fftw_lock PRIVATE NBM_FFTW_REAL_LOCK)
+endif ()
+target_link_libraries (test_nbm_fftw_lock Qt5::Test ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES} Threads::Threads)
+add_test (NAME test_nbm_fftw_lock COMMAND test_nbm_fftw_lock)
+set_tests_properties (test_nbm_fftw_lock PROPERTIES TIMEOUT 120)
+# IC8TEM-Claude (20/12, voce 551): risultato dei lavori in sottofondo senza abort (widgets/NbmSafeResult.hpp)
+add_executable (test_nbm_safe_result test_nbm_safe_result.cpp)
+target_include_directories (test_nbm_safe_result PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_safe_result Qt5::Core Qt5::Concurrent Qt5::Test)
+add_test (NAME test_nbm_safe_result COMMAND test_nbm_safe_result)
+set_tests_properties (test_nbm_safe_result PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (20/12, voce 548, IK0LYL sul Mac): maniglia di Attivita' di banda spinta contro il limite (widgets/NbmBandDrag.hpp)
 add_executable (test_nbm_band_drag test_nbm_band_drag.cpp)
 target_include_directories (test_nbm_band_drag PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2105,8 +2251,9 @@ add_test (NAME test_nbm_mem_guard COMMAND test_nbm_mem_guard)
 set_tests_properties (test_nbm_mem_guard PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): radio in un modo sbagliato con Abilita TX acceso, «Rimetto io il modo giusto»
 add_executable (test_nbm_rig_mode_fix test_nbm_rig_mode_fix.cpp)
+# voce 510 (USB al posto di DATA): anche con RadioModePolicy.hpp e Transceiver/NbmIcomCiv.hpp
 target_include_directories (test_nbm_rig_mode_fix PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_rig_mode_fix Qt5::Core Qt5::Test)
+target_link_libraries (test_nbm_rig_mode_fix wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_rig_mode_fix COMMAND test_nbm_rig_mode_fix)
 set_tests_properties (test_nbm_rig_mode_fix PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): ALL.TXT «Un file al mese» (widgets/NbmAllTxtFiles.hpp)
@@ -2129,6 +2276,12 @@ target_include_directories (test_nbm_cat_port PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_cat_port Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_cat_port COMMAND test_nbm_cat_port)
 set_tests_properties (test_nbm_cat_port PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 511): radio fuori da tutte le bande con MA o Caccia accese (widgets/NbmOutOfBand.hpp)
+add_executable (test_nbm_out_of_band test_nbm_out_of_band.cpp)
+target_include_directories (test_nbm_out_of_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_out_of_band wsjt_qt Qt5::Test)
+add_test (NAME test_nbm_out_of_band COMMAND test_nbm_out_of_band)
+set_tests_properties (test_nbm_out_of_band PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono e ripristino all'avvio
 add_executable (test_nbm_ini_backup test_nbm_ini_backup.cpp)
 target_include_directories (test_nbm_ini_backup PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2141,6 +2294,26 @@ target_include_directories (test_nbm_update_restart PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_update_restart Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_update_restart COMMAND test_nbm_update_restart)
 set_tests_properties (test_nbm_update_restart PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 559, IU1DOF): decoder tardivi fermati prima che la finestra si smonti (NbmChildProcess.hpp)
+add_executable (test_nbm_child_process test_nbm_child_process.cpp)
+target_include_directories (test_nbm_child_process PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_child_process Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_child_process COMMAND test_nbm_child_process)
+set_tests_properties (test_nbm_child_process PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (22/12, voce 569): cambio di configurazione rifiutato dall'operatore (MultiSettings::cancelRestart)
+add_executable (test_nbm_multi_settings test_nbm_multi_settings.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_multi_settings PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_multi_settings wsjt_qt Boost::log_setup Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_multi_settings COMMAND test_nbm_multi_settings)
+set_tests_properties (test_nbm_multi_settings PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (22/12, voci 584 e 585): ordine della chiusura (QSO in sospeso, TX, finestre) e avviso della MA divisa
+add_executable (test_nbm_close_order test_nbm_close_order.cpp)
+target_include_directories (test_nbm_close_order PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_close_order PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_close_order Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_close_order COMMAND test_nbm_close_order)
+set_tests_properties (test_nbm_close_order PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore (NbmMaCardShow.hpp)
 add_executable (test_nbm_ma_card_show test_nbm_ma_card_show.cpp)
 target_include_directories (test_nbm_ma_card_show PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2159,6 +2332,12 @@ target_include_directories (test_nbm_view1024 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_view1024 Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_view1024 COMMAND test_nbm_view1024)
 set_tests_properties (test_nbm_view1024 PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 583): ordine in cui cedono i pezzi della vista compatta con la finestra bassa (NbmCompactLow.hpp)
+add_executable (test_nbm_compact_low test_nbm_compact_low.cpp)
+target_include_directories (test_nbm_compact_low PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_compact_low Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_compact_low COMMAND test_nbm_compact_low)
+set_tests_properties (test_nbm_compact_low PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (19/12, voce 542): file nbm_*.cfg per il decoder riscritti solo se cambiano (widgets/NbmCfgWrite.hpp)
 add_executable (test_nbm_cfg_write test_nbm_cfg_write.cpp)

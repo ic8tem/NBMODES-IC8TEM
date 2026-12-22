@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 41): radio CAT native. Vedi NbmNativeCatTransceiver.hpp.
 #include "NbmNativeCatTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include <QSerialPort>
 #include <QElapsedTimer>
@@ -252,6 +253,7 @@ int NbmNativeCatTransceiver::do_start ()
   if (wrapped_) wrapped_->start (0);
   try
     {
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Port);   // voce 556
       port_ = make_port_ ();
       port_->open ();
       // subito dopo l'apertura, come Hamlib: la linea del PTT bassa; le altre come chieste nelle
@@ -294,6 +296,7 @@ int NbmNativeCatTransceiver::do_start ()
       // IC8TEM-Claude (11/12, revisione voce 41): una radio rimasta in TX (errore o riconnessione)
       // torna in ricezione prima di ogni altra cosa, con la verifica del driver
       if (cat_ptt_) driver_->setPtt (false, rear_audio_);
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
       auto const f = driver_->frequency ();
       auto const m = driver_->mode ();
       CAT_INFO ("native CAT: " << model << " at " << f << " Hz");

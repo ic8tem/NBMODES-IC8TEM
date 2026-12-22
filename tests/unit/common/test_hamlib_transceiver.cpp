@@ -18,6 +18,7 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"      // voce 556
 #include "Transceiver/HamlibMode.hpp"
 #include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
@@ -741,24 +742,39 @@ private:
   }
 
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione e spegnimento via Hamlib, radio finta
-  void powerOnAtStartupOnlyWhenAsked ()
+  // IC8TEM-Claude (22/12, trovato dalla 557): senza Q_SLOT queste quattro prove non giravano mai
+  Q_SLOT void powerOnAtStartupOnlyWhenAsked ()
   {
+    // IC8TEM-Claude (22/12, voce 413): prima volta che gira (mancava Q_SLOT). Hamlib 4.7.2 in rig_open rimette a 0
+    // auto_power_on se la radio risponde di essere gia' accesa, e la radio finta risponde cosi': qui all'apertura e'
+    // spenta, come nel caso vero, e dopo e' accesa
+    static int asked;
+    auto const off_then_on = [] (RIG *, powerstat_t * status) -> int
+      {
+        *status = asked++ ? RIG_POWER_ON : RIG_POWER_OFF;
+        return RIG_OK;
+      };
     {
+      asked = 0;
       RigFixture fixture {RIG_VFO_A};
       QVERIFY (fixture.registered);
+      fixture.caps.get_powerstat = off_then_on;
       fixture.start ();
       QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
       QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 0);
+      QVERIFY (asked > 0);
     }
+    asked = 0;
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
+    fixture.caps.get_powerstat = off_then_on;
     fixture.start (false, rig__power);
     QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 1);
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_off, 0);   // mai: rig_close c'e' a ogni riavvio
   }
 
-  void powerOffNeverOnStopOrError ()
+  Q_SLOT void powerOffNeverOnStopOrError ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -773,7 +789,7 @@ private:
              == fixture.power_writes.end ());
   }
 
-  void powerOffWhenAskedAndReceiving ()
+  Q_SLOT void powerOffWhenAskedAndReceiving ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -787,7 +803,7 @@ private:
     QCOMPARE (fixture.power_writes.front (), RIG_POWER_OFF);
   }
 
-  void powerOffNeverDuringTransmit ()
+  Q_SLOT void powerOffNeverDuringTransmit ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -800,6 +816,42 @@ private:
     static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();
     fixture.transceiver->stop ();
     QVERIFY (fixture.power_writes.empty ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 556, IZ1KGY): i passaggi dell'apertura arrivano al registro, nell'ordine e una volta sola
+  Q_SLOT void openingStepsAreTimed ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    timing.begin ();
+    timing.queued (1);                           // il numero che usa fixture.start ()
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    auto const report = timing.finish (true);
+    QVERIFY (report.valid);
+    QList<int> steps;
+    for (auto const& e : report.steps) steps << int (e.step);
+    QCOMPARE (steps, (QList<int> {int (Step::Prepare), int (Step::Queue), int (Step::Start), int (Step::Port), int (Step::Vfo),
+                                  int (Step::Resolution), int (Step::FirstRead), int (Step::Deliver)}));
+    QCOMPARE (int (report.last), int (Step::Deliver));
+  }
+
+  Q_SLOT void failedOpeningTellsWhereItStopped ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.rig_open = [] (RIG *) {return static_cast<int> (-RIG_EIO);};
+    timing.begin ();
+    timing.queued (1);
+    fixture.start ();
+    QVERIFY (!fixture.failure.isEmpty ());
+    auto const report = timing.finish (false);
+    QVERIFY (report.valid);
+    QCOMPARE (int (report.last), int (Step::Port));
   }
 };
 

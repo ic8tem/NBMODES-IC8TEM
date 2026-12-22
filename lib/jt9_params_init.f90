@@ -165,7 +165,7 @@ contains
     params%nsecbandchanged = 0
     params%nagainfil       = .false.
     params%nstophint       = .false.
-    params%nhint           = .false.
+    params%nhint           = .true.    ! voce 577: «AP storico», acceso di serie come nella GUI
     params%fmaskact        = .false.
     params%lmultift8       = args%multift8
     params%lft8lowth       = .false.
@@ -238,7 +238,7 @@ contains
     params%nsecbandchanged = 0
     params%nagainfil       = .false.
     params%nstophint       = .false.
-    params%nhint           = .false.
+    params%nhint           = .true.    ! voce 577: «AP storico», acceso di serie come nella GUI
     params%fmaskact        = .false.
     params%ltxing          = .false.
     params%lapmyc          = .false.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (5/12, S4): client rtl_tcp, vedi NbmRtlTcp.hpp.
 #include "Audio/NbmRtlTcp.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QDateTime>
 #include <QObject>
@@ -301,6 +302,7 @@ namespace nbm
     reader_.reset (rate);
     thread_ = new QThread;
     thread_->setObjectName ("rtl_tcp");
+    nbm::applySafeStack (thread_);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
     ctx_ = new QObject;
     ctx_->moveToThread (thread_);
     thread_->start ();

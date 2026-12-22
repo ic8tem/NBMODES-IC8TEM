@@ -652,6 +652,12 @@ private slots:
         dialog ().on_test_CAT_push_button_clicked ();
         QVERIFY (s.server.wait_for ([&] { return s.previous.online || !s.failures.isEmpty (); }, 7000));
         QVERIFY (s.previous.online);
+        // IC8TEM-Claude (22/12, voce 556): radio in linea = misura chiusa e avanzamento fermo
+        nbm::cat::OpenTiming::Step step;
+        qint64 elapsed;
+        QVERIFY (s.server.wait_for ([&] { return !nbm::cat::openTiming ().progress (&step, &elapsed); }, 7000));
+        QVERIFY (!dialog ().cat_open_timer_->isActive ());
+        QVERIFY (dialog ().cat_open_label_.contains (QStringLiteral ("TCI")));
       }
     else
       {
@@ -685,6 +691,115 @@ private slots:
     QVERIFY (!s.frequency.recoveryRequired ());
     QVERIFY (s.failures.isEmpty ());
     QVERIFY (!s.wrongThread);
+  }
+
+  // IC8TEM-Claude (22/12, voce 579, registro di IK0NHT: 169 spot su 3,573 MHz con la radio mai collegata): niente spot
+  // finche' la radio non ha dato una frequenza, anche se il tentativo e' in corso e sono gia' partiti dei comandi
+  void spotsWaitForAFrequencyFromTheRadio ()
+  {
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedRx = s.appliedTx = FrequencySession::nominal;
+    QVERIFY (s.server.listen ());
+    dialog ().spot_to_psk_reporter_ = true;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    ui ().rig_combo_box->setCurrentText ("TCI-client1");
+    ui ().CAT_port_combo_box->setEditText (QString {"127.0.0.1:%1"}.arg (s.server.port ()));
+    ui ().PTT_CAT_radio_button->setChecked (true);
+    ui ().split_rig_radio_button->setChecked (true);
+    ui ().tci_audio_check_box->setChecked (false);
+    ui ().CAT_poll_interval_spin_box->setValue (0);
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    dialog ().rig_is_dummy_ = false;
+    QVERIFY (dialog ().open_rig ());
+    // il tentativo e' partito, la risposta non puo' essere ancora arrivata alla finestra
+    QVERIFY (configuration_->is_transceiver_online ());
+    QVERIFY (configuration_->psk_reporter_open ());
+    QVERIFY (!configuration_->rig_frequency_known ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    // un comando mette «in linea» lo stato in cache, ma la radio non ha risposto
+    dialog ().transceiver_mode (Transceiver::USB);
+    QVERIFY (dialog ().cached_rig_state_.online ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+
+    QVERIFY (s.server.wait_for ([&] { return configuration_->spot_to_psk_reporter () || !s.failures.isEmpty (); }, 7000));
+    QVERIFY (s.failures.isEmpty ());
+    QVERIFY (configuration_->rig_frequency_known ());
+    dialog ().spot_to_psk_reporter_ = false;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    dialog ().spot_to_psk_reporter_ = true;
+
+    configuration_->transceiver_offline ();
+    QVERIFY (!configuration_->rig_frequency_known ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    QVERIFY (s.server.wait_for ([&] { return s.server.client_disconnected (); }, 3000));
+  }
+
+  // rigctld con la radio spenta risponde 0 Hz (IK0NHT, 14/12); con «None» la frequenza e' quella dell'operatore
+  void zeroHertzIsNotAnAnswerAndNoneNeedsNone ()
+  {
+    auto& d = dialog ();
+    nbm::cat::openTiming ().finish (false);   // e' una sola per tutto il programma: chiusa se una prova l'ha lasciata aperta
+    d.spot_to_psk_reporter_ = true;
+    d.rig_is_dummy_ = false;
+    d.rig_active_ = true;
+    Transceiver::TransceiverState state;
+    state.online (true);
+    state.frequency (0);
+    d.handle_transceiver_update (state, d.transceiver_command_number_);
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    state.frequency (7074000);
+    d.handle_transceiver_update (state, d.transceiver_command_number_);
+    QVERIFY (configuration_->spot_to_psk_reporter ());
+    d.mark_rig_offline ();
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    d.rig_is_dummy_ = true;
+    QVERIFY (configuration_->spot_to_psk_reporter ());
+    d.rig_active_ = false;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 556): il testo del Test CAT sparisce cambiando radio, i messaggi degli altri no
+  void testCatTextGoesAwayWithTheOldChoice ()
+  {
+    auto * label = ui ().test_PTT_status_label;
+    dialog ().cat_open_show ("Test CAT");
+    QVERIFY (!label->isHidden ());
+    dialog ().cat_open_hide ();
+    QVERIFY (label->isHidden ());
+    dialog ().cat_open_show ("Test CAT");
+    dialog ().set_rig_invariants ();
+    QVERIFY (label->isHidden ());
+    dialog ().cat_open_show ("Test CAT");
+    label->setText ("PTT");
+    dialog ().cat_open_hide ();
+    QVERIFY (!label->isHidden ());
+    QCOMPARE (label->text (), QString {"PTT"});
+  }
+
+  // in solo ascolto (voce 491) la misura si chiude senza testi e senza dire nel registro che la radio e' collegata
+  void listenOnlyOpeningIsNotLoggedAsConnected ()
+  {
+    dialog ().rig_opened_listen_only_ = true;
+    nbm::cat::openTiming ().begin ();
+    dialog ().cat_open_timer_->start ();
+    dialog ().cat_open_finished (false);
+    nbm::cat::OpenTiming::Report report;
+    report.valid = true;
+    report.total = 1234;
+    report.last = nbm::cat::OpenTiming::Step::Port;
+    dialog ().cat_open_label_ = "CAT: \"IC-7300\" su COM5 a 19200";
+    QVERIFY (dialog ().cat_open_line (report, true, true).isEmpty ());
+    dialog ().rig_opened_listen_only_ = false;
+    QCOMPARE (dialog ().cat_open_line (report, true, true),
+              QString {"CAT: \"IC-7300\" su COM5 a 19200 (Test CAT) collegata in 1234 ms: "});
+    QCOMPARE (dialog ().cat_open_line (report, false, false),
+              QString {"CAT: \"IC-7300\" su COM5 a 19200 non collegata dopo 1234 ms, ferma in: porta e primo contatto; "});
+    nbm::cat::OpenTiming::Step step;
+    qint64 elapsed;
+    QVERIFY (!nbm::cat::openTiming ().progress (&step, &elapsed));
+    QVERIFY (!dialog ().cat_open_timer_->isActive ());
+    QVERIFY (ui ().test_PTT_status_label->isHidden ());
   }
 
   void reconnectAfterInterruptedFrequencyPreservesExternalMode_data ()
@@ -809,6 +924,25 @@ private slots:
     QVERIFY (!s.wrongThread);
   }
 
+  // voce 510: una sola lettura sbagliata di USB, corretta da quella dopo: il controllo del modo resta a NBMODES
+  void singleUsbReadingIsIgnored ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_data;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (configuration_->prepare_radio_mode ());
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready (); }, 3000));
+    auto const writes = s.modeWrites ();
+    s.selectMode (QStringLiteral ("usb"));
+    QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 1000));
+    s.selectMode (QStringLiteral ("digu"));
+    QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 5000));
+    QVERIFY (configuration_->radio_mode_ready ());
+    QCOMPARE (s.modeWrites (), writes);
+  }
+
   void yieldedModeSurvivesCatRestart_data ()
   {
     QTest::addColumn<QString> ("externalMode");
@@ -827,7 +961,13 @@ private slots:
     QVERIFY (configuration_->prepare_radio_mode ());
     QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready (); }, 3000));
     s.selectMode (externalMode);
-    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 3000));
+    // voce 510: USB con DATA nelle Impostazioni vale solo dopo 3 s senza altre letture, gli altri modi subito
+    if (externalMode == QLatin1String {"usb"})
+      {
+        QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 1500));
+        QVERIFY (configuration_->radio_mode_ready ());
+      }
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 8000));
     s.appliedRx += 1000;
     s.server.send_text (QString {"vfo:0,0,%1"}.arg (s.appliedRx));
     auto const externalDial = s.appliedRx;

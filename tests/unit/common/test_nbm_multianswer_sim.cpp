@@ -9,6 +9,10 @@
 #include <QStringList>
 
 #include "widgets/NbmMaLogic.hpp"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+
+#include <QDateTime>
+#include <QDir>
 
 namespace
 {
@@ -998,6 +1002,25 @@ private slots:
 
   // --- caso limite trovato dal banco ------------------------------------------------------------------
 
+  // IC8TEM-Claude (22/12, voce 555): onda rifatta a TX in corso: chi e' gia' in aria non cambia frequenza
+  void keepFrequenciesOnAir ()
+  {
+    using L = QList<QPair<QString, int>>;
+    L const wave {{"K1ABC IC8TEM -10", 1500}, {"W2XYZ IC8TEM -12", 1560}};
+    // W2XYZ passa all'RR73 e la composizione lo mette per primo: resta a 1560
+    L rr73 {{"W2XYZ IC8TEM RR73", 1500}, {"K1ABC IC8TEM -10", 1560}};
+    nbm::ma::keepFrequencies (rr73, wave, 1500);
+    QCOMPARE (rr73, (L {{"W2XYZ IC8TEM RR73", 1560}, {"K1ABC IC8TEM -10", 1500}}));
+    // chi entra prende il primo posto libero, anche in mezzo; i nominativi fra < > sono gli stessi
+    L const hole {{"<OZ99X> IC8TEM -10", 1500}, {"W2XYZ IC8TEM -12", 1620}};
+    L in {{"JA1XYZ IC8TEM RR73", 1500}, {"OZ99X <IC8TEM> RR73", 1560}, {"W2XYZ IC8TEM -12", 1620}, {"CQ IC8TEM JN70", 1680}};
+    nbm::ma::keepFrequencies (in, hole, 1500);
+    QCOMPARE (in[0].second, 1560);
+    QCOMPARE (in[1].second, 1500);
+    QCOMPARE (in[2].second, 1620);
+    QCOMPARE (in[3].second, 1680);
+  }
+
   // IC8TEM-Claude (5/12): CQ nello slot libero (come MSHV)
   void cqFreeSlot ()
   {
@@ -1210,6 +1233,96 @@ private slots:
     // registrazione di un altro nominativo (finestra vecchia, nominativo corretto a mano) mentre la MA lavora PA3CWS:
     // il QSO in corso non si tocca (revisione avversaria della 538)
     QCOMPARE (nbm::ma::loggedStep (false, "DL3DCW", "PA3CWS", "PA3CWS"), S::Other);
+  }
+
+  // --- voce 587 (controllo incrociato 22/12): un solo slot, prima il mio 73 e poi il prossimo della coda -------------
+
+  // Una MA a uno slot in FT8 con K1ABC in corso e W2XYZ in coda. A t=0 comincia la mia TX di R-10; l'RR73 di K1ABC arriva
+  // a rr73Ms. Passate della decodifica a ogni periodo; il 73 parte all'inizio del mio periodo seguente (my73Leaves) e
+  // alla partenza il QSO va nel log e il bersaglio si libera, come guiUpdate. Restituisce i passi in ordine
+  static QStringList serialSignoff (qint64 rr73Ms, bool my73Leaves, bool txOn = true)
+  {
+    qint64 const T0 = 1000000000000, period = 15000;
+    qint64 const my73At = rr73Ms < 1 * period ? 2 * period : (rr73Ms / (2 * period) + 1) * 2 * period;
+    QStringList out;
+    qint64 since = 0;
+    bool due = false, next = false;
+    for (qint64 t = 0; t <= 10 * period && !next; t += 500)
+      {
+        if (t == rr73Ms) due = true;
+        if (my73Leaves && due && t == my73At) {out << "73 K1ABC" << "log K1ABC"; due = false;}
+        if (t < rr73Ms || t % period != 14000) continue;   // passata finale: gira nbmMaComplete
+        if (nbm::ma::waitForMy73 (due, txOn, since, T0 + t, period)) {out << "attesa"; continue;}
+        out << "rispondo W2XYZ"; next = true;
+      }
+    return out;
+  }
+
+  void my73BeforeTheNextInQueue ()
+  {
+    // RR73 a 6 s della mia TX (trovato dalla fase tardiva, «troppo tardi» per il cambio in corsa): 73 al periodo dopo
+    auto const late = serialSignoff (6000, true);
+    QVERIFY (late.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (late.indexOf ("log K1ABC") >= 0);
+    QVERIFY (late.indexOf ("rispondo W2XYZ") > late.indexOf ("log K1ABC"));
+    // RR73 in tempo, nella passata finale del suo periodo: lo stesso
+    auto const onTime = serialSignoff (28500, true);
+    QVERIFY (onTime.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (onTime.indexOf ("rispondo W2XYZ") > onTime.indexOf ("log K1ABC"));
+  }
+
+  void my73WaitHasALimit ()
+  {
+    // il 73 non parte mai (finestra aperta, altro programma in TX): non si resta fermi
+    auto const never = serialSignoff (6000, false);
+    QCOMPARE (never.last (), QString {"rispondo W2XYZ"});
+    QCOMPARE (never.count ("attesa"), 4);
+    // Abilita TX spento: niente da aspettare
+    QCOMPARE (serialSignoff (6000, false, false), QStringList {"rispondo W2XYZ"});
+    // l'attesa di un QSO non accorcia quella del QSO dopo
+    qint64 since = 0;
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1000000, 15000));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1059000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (true, true, since, 1060000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (false, true, since, 1060000, 15000));
+    QCOMPARE (since, qint64 (0));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1090000, 15000));
+  }
+
+  // --- voce 553 (DK5EW 22/12, decisione di IC8TEM): log automatico della MA e log unito o diviso -------------------
+
+  void maAutoLogSkipsDialogOnlyForMa ()
+  {
+    using nbm::malog::noDialog;
+    // registrazione all'RR73 (voce 5): mai finestra, con o senza MA
+    QVERIFY (noDialog (true, true, false, true, false));
+    QVERIFY (noDialog (true, true, true, true, false));
+    // «Chiedi di registrare» acceso, log automatico della MA spento: la finestra come prima (anche per gli slot)
+    QVERIFY (!noDialog (true, false, true, true, false));
+    QVERIFY (!noDialog (false, false, true, true, false));
+    // log automatico della MA acceso: fine QSO dell'auto-sequenza (automatica) e slot che chiude (fromMa) senza finestra
+    QVERIFY (noDialog (true, false, true, true, true));
+    QVERIFY (noDialog (false, false, true, true, true));
+    // ma il pulsante Log QSO premuto dall'operatore apre la finestra, e senza MA accesa non cambia niente
+    QVERIFY (!noDialog (false, false, true, false, true));
+    QVERIFY (!noDialog (true, false, false, true, true));
+  }
+
+  void maSplitLogTargetAndNames ()
+  {
+    using nbm::malog::toSplitFile;
+    QVERIFY (!toSplitFile (false, true));   // unito (di serie): log di sempre
+    QVERIFY (toSplitFile (true, true));     // diviso: solo i QSO della MA nel file a parte
+    QVERIFY (!toSplitFile (true, false));   // i QSO senza MA restano nel log di sempre
+    // cartella accanto al log, un file per sessione col momento UTC del primo QSO
+    QDir const data {QDir::tempPath ()};   // vale su Windows, Linux e Mac
+    QCOMPARE (nbm::malog::folder (data.absoluteFilePath (QStringLiteral ("wsjtx_log.adi"))),
+              data.absoluteFilePath (QStringLiteral ("MultiAnswer")));
+    QDateTime const t {QDate {2026, 12, 22}, QTime {19, 27, 15}, Qt::UTC};
+    QCOMPARE (nbm::malog::fileName (t), QStringLiteral ("multianswer_20261222_192715Z.adi"));
+    // l'ora locale si porta in UTC (i registri e l'ADIF sono in UTC)
+    QCOMPARE (nbm::malog::fileName (t.toOffsetFromUtc (3600)), QStringLiteral ("multianswer_20261222_192715Z.adi"));
+    QVERIFY (nbm::malog::fileName (t).endsWith (QStringLiteral (".adi")));   // il caricamento dei lavorati legge .adi
   }
 };
 

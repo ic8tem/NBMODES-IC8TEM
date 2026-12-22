@@ -38,6 +38,7 @@
 #include <cstdint>
 #include <ctime>
 #include <fcntl.h>
+#include <pthread.h>
 #include <signal.h>
 #include <unistd.h>
 #if defined (__has_include)
@@ -58,12 +59,14 @@ namespace nbm
     namespace
     {
       // copie fisse preparate a install: nel gestore niente Qt, niente allocazioni. I buffer sono statici (un solo
-      // rapporto per processo: g_once), non sulla pila del thread caduto
+      // rapporto per processo: g_once su Windows, g_owner su Mac e Linux), non sulla pila del thread caduto
       wchar_t g_dir[MAX_PATH] {};
       char g_version[64] {};
-      volatile long g_once {0};
+      // voce 551: testo dell'eccezione C++ che sta per chiudere il programma (noteException), riportato nel rapporto
+      char g_exception[512] {};
 
 #ifdef Q_OS_WIN
+      volatile long g_once {0};
       wchar_t g_base[MAX_PATH + 64];
       wchar_t g_path[MAX_PATH + 72];
       char g_line[1024];
@@ -114,6 +117,11 @@ namespace nbm
         if (g_what)
           {
             std::snprintf (g_line, sizeof g_line, "segnale: %s\r\n", g_what);
+            writeAll (f, g_line);
+          }
+        if (g_exception[0])   // voce 551
+          {
+            std::snprintf (g_line, sizeof g_line, "eccezione C++ nel ciclo degli eventi: %s\r\n", g_exception);
             writeAll (f, g_line);
           }
         FlushFileBuffers (f);
@@ -189,8 +197,13 @@ namespace nbm
 #else
       char g_dirUtf8[1024] {};
       char g_path[1100] {};
-      std::atomic<int> g_posixOnce {0};
-      int const g_signals[] {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT};
+      // IC8TEM-Claude (22/12, voce 551, revisione avversaria): thread che sta scrivendo il rapporto (0 = nessuno)
+      std::atomic<std::uintptr_t> g_owner {0};
+      void (* g_inside) () {nullptr};   // solo per le prove (testInsideHandler)
+      // IC8TEM-Claude (20/12, voce 551): anche SIGTRAP e SIGSYS. Sui Mac Apple Silicon le trappole di libdispatch,
+      // CoreFoundation e libc++ (__builtin_trap = brk) arrivano come SIGTRAP: macOS mostra «chiusura inattesa» ma
+      // crash-*.txt non c'era. Per questi due il gestore rilancia sempre il segnale (vedi onSignal).
+      int const g_signals[] {SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT, SIGTRAP, SIGSYS};
       struct sigaction g_old[sizeof g_signals / sizeof g_signals[0]];
 #ifndef __APPLE__
       alignas (16) char g_altStack[128 * 1024];
@@ -259,6 +272,8 @@ namespace nbm
           case SIGILL: return "SIGILL (istruzione non valida)";
           case SIGFPE: return "SIGFPE (errore aritmetico)";
           case SIGABRT: return "SIGABRT (abort: std::terminate, eccezione C++ non gestita o assert)";
+          case SIGTRAP: return "SIGTRAP (trappola: controllo interno di una libreria di sistema o __builtin_trap)";
+          case SIGSYS: return "SIGSYS (chiamata di sistema non valida)";
           default: return "segnale";
           }
       }
@@ -284,12 +299,48 @@ namespace nbm
         g_path[n] = 0;
       }
 
+      std::uintptr_t currentThread ()
+      {
+        pthread_t const t = pthread_self ();   // puntatore sul Mac, intero su Linux
+        std::uintptr_t v {0};
+        std::memcpy (&v, &t, std::min (sizeof v, sizeof t));
+        return v;
+      }
+
+      // SIGTRAP e SIGSYS non si ripetono da soli ritornando dal gestore: si rilanciano (22/12: nei thread di libdispatch
+      // raise puo' fallire, allora il segnale va a tutto il processo)
+      void raiseAgain (int sig)
+      {
+        if (raise (sig) != 0) kill (getpid (), sig);
+      }
+
       void onSignal (int sig, siginfo_t * info, void *)
       {
-        if (g_posixOnce.exchange (1))
+        auto const me = currentThread ();
+        std::uintptr_t owner {0};
+        if (!g_owner.compare_exchange_strong (owner, me))
           {
+            // IC8TEM-Claude (22/12, voce 551, revisione avversaria): guasto dentro questo gestore, nello stesso thread
+            // (pila quasi finita, memoria rovinata). Niente secondo rapporto: azione di serie e il processo si chiude
+            if (owner == me)
+              {
+                ::signal (sig, SIG_DFL);
+                if (sig == SIGTRAP || sig == SIGSYS || sig == SIGABRT) raiseAgain (sig);
+                return;   // l'istruzione si ripete, senza gestore
+              }
             for (;;) pause ();   // un altro thread sta gia' scrivendo il rapporto: non chiudere il processo a meta'
           }
+#ifdef __APPLE__
+        // IC8TEM-Claude (22/12, voce 551, revisione avversaria): se il gestore stesso ha un guasto, Linux chiude il
+        // processo anche a segnale bloccato; macOS lo lascia in attesa e ripete la stessa istruzione senza fine (finestra
+        // ferma, CPU al 100%, nessun rapporto). Mentre si scrive, quindi, i segnali di crash restano aperti: li blocca
+        // sa_mask, e abort () li blocca tutti prima di mandare SIGABRT. Alla fine si rimette la maschera di prima
+        sigset_t crashSignals, maskBefore;
+        sigemptyset (&crashSignals);
+        for (auto const s : g_signals) sigaddset (&crashSignals, s);
+        pthread_sigmask (SIG_UNBLOCK, &crashSignals, &maskBefore);
+#endif
+        if (g_inside) g_inside ();
         long long const t = (long long) std::time (nullptr);
         long long const days = t >= 0 ? t / 86400 : (t - 86399) / 86400;
         long long const secs = t - days * 86400;
@@ -307,6 +358,10 @@ namespace nbm
             putStr (fd, ":"); putUInt (fd, s, 2); putStr (fd, "\n");
             putStr (fd, "segnale: "); putStr (fd, signalName (sig)); putStr (fd, " n. "); putUInt (fd, unsigned (sig));
             putStr (fd, "\n");
+            if (g_exception[0])   // voce 551: l'eccezione che ha portato ad abort
+              {
+                putStr (fd, "eccezione C++ nel ciclo degli eventi: "); putStr (fd, g_exception); putStr (fd, "\n");
+              }
             if (info && sig != SIGABRT)
               {
                 putStr (fd, "indirizzo: "); putHex (fd, reinterpret_cast<std::uintptr_t> (info->si_addr));
@@ -321,6 +376,9 @@ namespace nbm
             ::fsync (fd);
             ::close (fd);
           }
+#ifdef __APPLE__
+        pthread_sigmask (SIG_SETMASK, &maskBefore, nullptr);
+#endif
         // il gestore di prima (di serie: chiusura con il rapporto di macOS); un «ignora» diventerebbe un giro infinito
         for (std::size_t i = 0; i < sizeof g_signals / sizeof g_signals[0]; ++i)
           if (g_signals[i] == sig)
@@ -340,8 +398,57 @@ namespace nbm
             bool const external = code <= 0;
 #endif
             if (external) raise (sig);
+            // IC8TEM-Claude (20/12, voce 551, revisione avversaria): SIGTRAP e SIGSYS non si ripetono da soli
+            // ritornando (int3 su Intel lascia il PC dopo l'istruzione, SIGSYS fa solo fallire la chiamata con
+            // ENOSYS): si rilanciano sempre, cosi' il processo si chiude come senza gestore
+            else if (sig == SIGTRAP || sig == SIGSYS) raiseAgain (sig);
           }
+        else if (sig == SIGTRAP || sig == SIGSYS) raiseAgain (sig);
       }
+#endif
+    }
+
+    void noDialogFromNow ()
+    {
+#ifdef Q_OS_WIN
+      // il gestore onException gira comunque: Windows guarda SEM_NOGPFAULTERRORBOX solo dopo
+      SetErrorMode (SetErrorMode (0) | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+#endif
+    }
+
+    void noteException (char const * what)
+    {
+      // copia limitata senza allocazioni (si chiama mentre il programma sta per chiudersi)
+      std::size_t n = 0;
+      if (what)
+        for (; what[n] && n + 1 < sizeof g_exception; ++n) g_exception[n] = what[n];
+      g_exception[n] = 0;
+#ifndef Q_OS_WIN
+      // anche su stderr (visibile se NBMODES e' avviato dal Terminale); write e' sicuro anche qui
+      putStr (2, "NBMODES: eccezione C++ nel ciclo degli eventi: ");
+      putStr (2, g_exception);
+      putStr (2, "\n");
+#endif
+    }
+
+    char const * notedException ()
+    {
+      return g_exception;
+    }
+
+    void testInsideHandler (void (* f) ())
+    {
+#ifndef Q_OS_WIN
+      g_inside = f;
+#else
+      (void) f;
+#endif
+    }
+
+    void ignoreBrokenPipe ()
+    {
+#ifndef Q_OS_WIN
+      ::signal (SIGPIPE, SIG_IGN);
 #endif
     }
 
@@ -386,7 +493,8 @@ namespace nbm
           struct sigaction a {};
           a.sa_sigaction = onSignal;
           // revisione: gli altri segnali di crash bloccati durante il gestore; un guasto dentro il gestore stesso chiude il
-          // processo con l'azione di serie invece di aspettare per sempre in pause ()
+          // processo con l'azione di serie invece di aspettare per sempre in pause () (su Linux da solo; su macOS perche'
+          // onSignal riapre i segnali e riconosce il proprio thread)
           sigemptyset (&a.sa_mask);
           for (auto const other : g_signals) sigaddset (&a.sa_mask, other);
 #ifdef __APPLE__

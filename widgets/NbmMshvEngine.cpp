@@ -81,34 +81,37 @@ namespace nbm
         //  JT6M: utc, t, ..., messaggio (5)
         //  FT8/FT4: utc, dB, dt, DF, messaggio (4), ..., frequenza audio (ultimo)
         auto const at = [&l] (int i) {return l.value (i).trimmed ();};
-        if (mode_ == "FT8" || mode_ == "FT4" || mode_ == "FT2")
+        // IC8TEM-Claude (22/12, voce 551): il modo della decodifica partita, non quello scelto intanto con un clic: le
+        // colonne cambiano da modo a modo e le ultime righe del periodo si leggevano e si segnavano col modo nuovo
+        QString const rowMd = rowMode ();
+        if (rowMd == "FT8" || rowMd == "FT4" || rowMd == "FT2")
           {
             if (l.size () < 5 || at (4).isEmpty ()) return;
             // IC8TEM-Claude (5/12, filtro a priori, revisione): colonna 5 = marca a priori di MSHV ("AP7", "? AP1")
             auto const ap = l.size () > 6 ? apTagFromMshv (at (5)) : QString {};
             if (!ap.isEmpty () && apGated_ && apFilterActiveAt (apDialHz_))
               {
-                int const periodS = mode_ == "FT8" ? 15 : mode_ == "FT4" ? 8 : 4;
+                int const periodS = rowMd == "FT8" ? 15 : rowMd == "FT4" ? 8 : 4;
                 // IC8TEM-Claude (9/12, voce 12): se manca la ripetizione basta il mittente nell'elenco PSKReporter
                 // fresco della banda del canale (archivio comune, nessuna richiesta di rete in piu')
                 QString why;
-                if (!apWidePass (apGate_, pskConfirmCache (), apScope_ + '|' + mode_, at (4), ap, at (0), periodS,
-                                 ApPskQuery::bandKey (apDialHz_, mode_), QDateTime::currentMSecsSinceEpoch (), &why))
+                if (!apWidePass (apGate_, pskConfirmCache (), apScope_ + '|' + rowMd, at (4), ap, at (0), periodS,
+                                 ApPskQuery::bandKey (apDialHz_, rowMd), QDateTime::currentMSecsSinceEpoch (), &why))
                   {
-                    LOG_INFO ("AP-filtro: MSHV " << mode_ << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
+                    LOG_INFO ("AP-filtro: MSHV " << rowMd << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
                               << ", " << ap << " non mostrata (" << why << "): " << at (0) << ' ' << at (4));
                     return;
                   }
                 if (why.contains (QLatin1String ("PSKReporter")))
-                  LOG_INFO ("AP-filtro: MSHV " << mode_ << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
+                  LOG_INFO ("AP-filtro: MSHV " << rowMd << (apScope_.isEmpty () ? QString {} : QStringLiteral (" ") + apScope_)
                             << ", " << ap << " confermata (" << why << "): " << at (0) << ' ' << at (4));
               }
             else if (ap.isEmpty () && apGated_)
-              apGate_.pass (apScope_ + '|' + mode_, at (4), {}, at (0), 15, QDateTime::currentMSecsSinceEpoch ());
+              apGate_.pass (apScope_ + '|' + rowMd, at (4), {}, at (0), 15, QDateTime::currentMSecsSinceEpoch ());
             Q_EMIT decoded (at (0), at (2).toDouble (), 0, at (1).toInt (), at (l.size () - 1).toInt (), at (4), picking_, ap);
             return;
           }
-        int const mi = mode_ == "JT6M" ? 5 : 6;
+        int const mi = rowMd == "JT6M" ? 5 : 6;
         if (l.size () <= mi) return;
         auto const msg = at (mi);
         if (msg.isEmpty ()) return;
@@ -119,10 +122,10 @@ namespace nbm
             // «^» o «$» (decodermsk144.cpp): con «^ 1500» toInt dava 0; si prende l'ultimo pezzo
             df = at (l.size () - 1).remove ('*').section (' ', -1, -1, QString::SectionSkipEmpty).toInt ();
             // voce 148: MSKMS ha le colonne dell'MSK144 (frequenza in fondo), non quelle di FSK441
-            if (mode_ != "JT6M" && mode_ != "MSK144" && mode_ != "MSKMS") df = at (mi + 1).remove ('*').trimmed ().toInt ();
+            if (rowMd != "JT6M" && rowMd != "MSK144" && rowMd != "MSKMS") df = at (mi + 1).remove ('*').trimmed ().toInt ();
           }
         // IC8TEM-Claude (10/12, voce 110): colonna 8 di FSK441/FSK315 = "p" per un ping corto accettato come parziale
-        bool const partial = (mode_ == "FSK441" || mode_ == "FSK315") && at (8) == QLatin1String ("p");
+        bool const partial = (rowMd == "FSK441" || rowMd == "FSK315") && at (8) == QLatin1String ("p");
         // IC8TEM-Claude (10/12, voce 148, IC8TEM: «voglio prove di miglioramento del jt6m»; ALL.TXT di MSHV del 10/12
         // 20:05, «R26 R26 DH8BQA IZ8DSX» largo 14.16 s): in JT6M la colonna 2 e' la larghezza del ping in secondi
         // (decoder6m, width_all: somma dei pezzi sopra soglia del periodo, come la mostra MSHV; con piu' ping separati
@@ -133,12 +136,12 @@ namespace nbm
         // IC8TEM-Claude (10/12, voce 150): colonna 8 = "a" per la riga sommata dai ping deboli: si marca con la ★ in fondo
         // (in testa coprirebbe il primo nominativo, che serve per riconoscere le righe per me)
         QString msgOut = msg;
-        if (mode_ == "FSK441" && at (8) == QLatin1String ("a"))
+        if (rowMd == "FSK441" && at (8) == QLatin1String ("a"))
           {
             tag = QStringLiteral ("a");
             msgOut = msg + QLatin1Char {' '} + QChar {0x2605};
           }
-        if (mode_ == "JT6M")
+        if (rowMd == "JT6M")
           {
             ms = int (std::lround (at (2).toDouble () * 1000.0));
             if (at (6).startsWith ('*')) tag = QStringLiteral ("*");
@@ -149,7 +152,7 @@ namespace nbm
         // MSHV (decoderiscat.cpp) hanno altre colonne: 1 sincronismo, 2 dB, 3 tempo, 4 DF, 6 messaggio, 10 durata
         // analizzata (tana, s). Prima si leggevano come FSK441: durata = dB, dB = tempo, tempo = sincronismo.
         // MSKMS (MSK144 v1) da' gia' durata in ms (colonna 2) e dB (3) come FSK441.
-        if (mode_.startsWith (QLatin1String ("ISCAT")))
+        if (rowMd.startsWith (QLatin1String ("ISCAT")))
           {
             t = at (3).toDouble ();
             db = at (2).toInt ();
@@ -186,9 +189,11 @@ namespace nbm
     int const id = mshvModeId (name);
     if (id < 0 || (id == 0 && !allowMsk144_)) return false;
     ensure ();
+    // IC8TEM-Claude (22/12, voce 551, revisione avversaria): se il thread sta decodificando DecoderMs tiene il modo nuovo
+    // in attesa (prima lo cambiava sotto il thread); lo mette startDecode, con le soglie, prima del periodo dopo
     dec_->setMode (id);
     mode_ = name.toUpper ();
-    applyFskRx ();
+    if (!dec_->nbmThreadBusy ()) applyFskRx ();
     ++modeSerial_;   // IC8TEM-Claude (5/12, T3 multimodo): una richiesta in attesa del thread non vale piu'
     LOG_INFO ("Modi MS di MSHV: modo " << mode_);
     return true;
@@ -262,7 +267,8 @@ namespace nbm
         {
           static void check (DecoderMs * d, int tries, int idle)
           {
-            idle = d->nbmThreadBusy () ? 0 : idle + 1;
+            // IC8TEM-Claude (20/12, voce 551): anche nessun thread vivo (si stacca e conta fino all'ultima istruzione)
+            idle = d->nbmThreadBusy () || d->nbmLiveThreads () > 0 ? 0 : idle + 1;
             if (idle >= 10) {delete d; return;}
             if (tries >= 300)   // 60 s: il thread non finisce, meglio lasciarlo in memoria che cancellarlo sotto di lui
               {
@@ -276,6 +282,7 @@ namespace nbm
     }
     dec_ = nullptr;
     mode_.clear ();
+    runMode_.clear ();
     ++modeSerial_;
     // IC8TEM-Claude (12/12, revisione): la fine del periodo che girava non arrivera' piu' (decoder staccato): senza
     // azzerare busy_ i clic dei 60 s dopo restavano in attesa di un periodo che non c'e'
@@ -309,6 +316,7 @@ namespace nbm
     return y;
   }
 
+  int MshvEngine::liveThreads () {return DecoderMs::nbmAllLiveThreads ();}   // voce 551
   bool MshvEngine::threadBusy () const {return dec_ && dec_->nbmThreadBusy ();}
   QString MshvEngine::runningUtc () const {return threadBusy () ? runUtc_ : QString {};}
 
@@ -375,8 +383,10 @@ namespace nbm
         dec_->setMode (id);   // niente log: in multimodo cambia a ogni periodo
         mode_ = reqMode_;
       }
+    else dec_->nbmApplyNextMode ();   // voce 551: modo scelto durante la decodifica precedente
     runGen_ = gen;   // la fine che arrivera' e' di questa richiesta
     runUtc_ = utc;
+    runMode_ = mode_;   // voce 551: qui mode_ e' il modo della richiesta (reqMode_)
     applyFskRx ();   // IC8TEM-Claude (10/12, voce 110): soglia e parziali scelti anche durante la decodifica precedente
     // IC8TEM-Claude (17/12, voce 483 seguito): limite alto di FT8/FT4/FT2/Q65; frequenza RX (1270.46) e inizio (200 Hz)
     // restano i valori di serie di DecoderMs, che NBMODES non ha mai cambiato. A thread fermo, come applyFskRx

@@ -103,6 +103,11 @@ public:
   // (la finestra si chiude per riaprirsi): li' non si spegne la radio. Solo lettura, non tocca exit ().
   bool restarting () const;
 
+  // IC8TEM-Claude (22/12, voce 569): da chiamare in closeEvent quando l'operatore risponde «No» alla chiusura. Se la
+  // chiusura veniva da un cambio, «Azzera» o copia nella configurazione attuale, tutto torna come prima e si puo' riprovare;
+  // true se c'era qualcosa da annullare. NON quando la finestra rimanda solo la chiusura (JTTY): li' il cambio resta valido.
+  bool cancelRestart ();
+
   // emitted when the name of the current configuration changes
   Q_SIGNAL void configurationNameChanged (QString name) const;
 

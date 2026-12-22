@@ -6621,6 +6621,26 @@ Erreur : %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Commandes du mode : Tx/Rx Hz, report, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Affiche sous les boutons le cadre des commandes de la vue compacte ; Fréquence RX devient plus courte</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Cliquez pour afficher les commandes ici, sous les boutons.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Plus…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vue 1024 (FT8 essentiel)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Niveau d&apos;entrée audio sur l&apos;échelle WSJT-X, moyenné sur quelques secondes. Idéal sur une bande calme : environ 20-45 dB. Rouge : trop bas (signaux faibles perdus) ou trop haut (saturation, décodages perdus pour tous).</translation>
@@ -18486,13 +18506,13 @@ Plus tard : la question vous sera reposée au prochain démarrage.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES ne regarde que les versions officielles sur GitHub, au démarrage, au plus une fois par jour, sans aucun jeton. Le paquet est contrôlé avec son empreinte SHA-256 ; ensuite NBMODES demande « Installer maintenant ? » (jamais pendant l'émission) et redémarre quand la station est inactive.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES ne regarde que les versions officielles sur GitHub, au démarrage, puis toutes les 24 heures, sans aucun jeton. Le paquet est contrôlé avec son empreinte SHA-256 ; ensuite NBMODES demande « Installer maintenant ? » (jamais pendant l'émission) et redémarre quand la station est inactive.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Version de développement : NBMODES ne regarde que les versions de développement sur GitHub (marquées -dev), au démarrage, au plus une fois par jour, sans aucun jeton. Le paquet est contrôlé avec son empreinte SHA-256 ; ensuite NBMODES demande « Installer maintenant ? » (jamais pendant l'émission) et redémarre quand la station est inactive.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Version de développement : NBMODES ne regarde que les versions de développement sur GitHub (marquées -dev), au démarrage, puis toutes les 24 heures, sans aucun jeton. Le paquet est contrôlé avec son empreinte SHA-256 ; ensuite NBMODES demande « Installer maintenant ? » (jamais pendant l'émission) et redémarre quand la station est inactive.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

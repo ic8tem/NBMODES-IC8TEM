@@ -12,6 +12,7 @@
 
 #include "Network/NetworkServerLookup.hpp"
 #include "Transceiver/HRDMessage.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "qt_helpers.hpp"
 
 namespace
@@ -119,6 +120,7 @@ int HRDTransceiver::do_start ()
   reset_discovery ();
   if (wrapped_) wrapped_->start (0);
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
   auto server_details = network_server_lookup (server_, 7809u);
   if (!hrd_)
     {
@@ -166,6 +168,7 @@ int HRDTransceiver::do_start ()
     }
   QTextStream HRD_info {&HRD_info_file};
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   auto id = send_command ("get id", false, false);
   auto version = send_command ("get version", false, false);
 

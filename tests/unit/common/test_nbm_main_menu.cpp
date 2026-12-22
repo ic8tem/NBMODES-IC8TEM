@@ -1,11 +1,22 @@
 // IC8TEM-Claude (16/12, voce 400, IC8TEM: «tutte le viste, unico menu»): i menu della barra dentro «☰», Automatismi in
 // testa, nessuna voce persa o doppia, scorciatoie dei sottomenu che scattano ancora (widgets/NbmMainMenu.hpp).
 
-#include <QtTest>
-#include <QHash>
-#include <QMainWindow>
-#include <QToolButton>
+#include <memory>
 
+#include <QtTest>
+#include <QDir>
+#include <QFile>
+#include <QHash>
+#include <QLineEdit>
+#include <QMainWindow>
+#include <QMap>
+#include <QPushButton>
+#include <QRegularExpression>
+#include <QToolButton>
+#include <QVBoxLayout>
+#include <QXmlStreamReader>
+
+#include "widgets/NbmHaltKey.hpp"
 #include "widgets/NbmMainMenu.hpp"
 
 namespace
@@ -52,6 +63,144 @@ namespace
       w.activateWindow ();
       w.setFocus ();
       return QTest::qWaitForWindowActive (&w);
+    }
+  };
+
+  // come si leggono 'wanted' nella lingua di un file .ts (contesto MainWindow); senza traduzione resta l'inglese
+  QHash<QString, QString> inLanguage (QString const& path, QStringList const& wanted)
+  {
+    QHash<QString, QString> words;
+    for (auto const& w : wanted) words[w] = w;
+    if (path.isEmpty ()) return words;
+    QFile file {path};
+    if (!file.open (QIODevice::ReadOnly)) return {};
+    QXmlStreamReader xml {&file};
+    bool mainWindow = false;
+    QString source;
+    while (!xml.atEnd ())
+      {
+        if (QXmlStreamReader::StartElement != xml.readNext ()) continue;
+        if (xml.name () == QLatin1String {"name"}) mainWindow = xml.readElementText () == QLatin1String {"MainWindow"};
+        else if (mainWindow && xml.name () == QLatin1String {"source"}) source = xml.readElementText ();
+        else if (mainWindow && xml.name () == QLatin1String {"translation"} && words.contains (source))
+          {
+            bool const good = !xml.attributes ().hasAttribute ("type");
+            auto const text = xml.readElementText (QXmlStreamReader::IncludeChildElements);
+            if (good && !text.isEmpty ()) words[source] = text;
+          }
+      }
+    return xml.hasError () ? QHash<QString, QString> {} : words;
+  }
+
+  // il testo di un sorgente, senza i commenti: una riga commentata non conta
+  QString source (char const * name)
+  {
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/") + QLatin1String {name}};
+    if (!file.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+    return QString::fromUtf8 (file.readAll ()).remove (QRegularExpression {"(?:^|(?<=[\\s;{}),]))//[^\\n]*"});
+  }
+
+  // nome -> testo inglese dei pulsanti che nella finestra vera hanno una lettera Alt+: quelli di mainwindow.ui, con i testi
+  // che la disposizione NBMODES cambia (nbmBuildMockupLayout)
+  QMap<QString, QString> buttonsWithALetter ()
+  {
+    QMap<QString, QString> all;
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.ui")};
+    if (!file.open (QIODevice::ReadOnly)) return {};
+    QXmlStreamReader xml {&file};
+    QStringList inside;                                   // i widget aperti, l'ultimo e' quello delle proprieta'
+    while (!xml.atEnd ())
+      {
+        auto const token = xml.readNext ();
+        if (xml.name () == QLatin1String {"widget"})
+          {
+            if (QXmlStreamReader::StartElement == token)
+              {
+                auto const kind = xml.attributes ().value ("class").toString ();
+                inside << (kind.contains ("Button") || kind.contains ("CheckBox") ? xml.attributes ().value ("name").toString () : QString {});
+              }
+            else if (QXmlStreamReader::EndElement == token) inside.removeLast ();
+          }
+        else if (QXmlStreamReader::StartElement == token && xml.name () == QLatin1String {"property"}
+                 && xml.attributes ().value ("name") == QLatin1String {"text"} && !inside.isEmpty () && !inside.last ().isEmpty ())
+          {
+            xml.readNextStartElement ();
+            all[inside.last ()] = xml.readElementText ();
+          }
+      }
+    if (xml.hasError ()) return {};
+    auto const text = source ("widgets/mainwindow_nbmlayout.cpp");
+    int const from = text.indexOf ("void MainWindow::nbmBuildMockupLayout (");
+    auto const layout = text.mid (from, text.indexOf ("\n}\n", from) - from);
+    auto it = QRegularExpression {"ui->(\\w+)->setText \\(tr \\(\"([^\"]*)\"\\)\\);"}.globalMatch (layout);
+    while (it.hasNext ())
+      {
+        auto const m = it.next ();
+        if (all.contains (m.captured (1))) all[m.captured (1)] = m.captured (2);
+      }
+    QMap<QString, QString> letters;
+    for (auto b = all.cbegin (); b != all.cend (); ++b)
+      {
+        auto const key = QKeySequence::mnemonic (b.value ());
+        if (!key.isEmpty () && QChar (key[0] & ~int (Qt::KeyboardModifierMask)).isLetter ()) letters[b.key ()] = b.value ();
+      }
+    return letters;
+  }
+
+  // voce 578: una finestra che, come quella di NBMODES, usa da se' alcune lettere Alt+ (keyPressEvent), con un campo, il
+  // pulsante «&Stop» e una voce con la scorciatoia Alt+X
+  struct LetterWindow final
+    : QMainWindow
+  {
+    QString mode {"FT8"};
+    QStringList keys;
+    QLineEdit * field {new QLineEdit {"K1ABC"}};
+    QList<QPushButton *> buttons;
+    QPushButton * stop {nullptr};
+    QMenu * root {nullptr};
+    QAction * decodeAll {nullptr};
+
+    explicit LetterWindow (QStringList const& titles, QStringList const& commands = {"&Stop"})
+    {
+      auto * page = new QWidget;
+      auto * box = new QVBoxLayout {page};
+      box->addWidget (field);
+      for (auto const& text : commands) {buttons << new QPushButton {text}; box->addWidget (buttons.last ());}
+      stop = buttons.first ();
+      setCentralWidget (page);
+      for (auto const& title : titles) menuBar ()->addMenu (title)->addAction (title + " 1");
+      decodeAll = menuBar ()->actions ().first ()->menu ()->addAction ("Decode all");
+      decodeAll->setShortcut (QKeySequence {"Alt+X"});
+      root = nbm::mainmenu::collapse (menuBar (), nullptr, "☰ Menu",
+                                      [this] (int key) {return nbm::mainmenu::windowUses (key, mode);});
+      nbm::mainmenu::bindShortcuts (this, root);
+    }
+
+    bool activate ()
+    {
+      show ();
+      activateWindow ();
+      field->setFocus ();
+      return QTest::qWaitForWindowActive (this);
+    }
+
+    // titolo del menu aperto da Alt+lettera, vuoto se non si apre niente; poi lo chiude
+    QString opened (Qt::Key key, QWidget * where = nullptr)
+    {
+      if (!where) where = field;
+      where->setFocus ();
+      QTest::keyClick (where, key, Qt::AltModifier);
+      QCoreApplication::processEvents ();
+      auto const title = root->isVisible () && root->activeAction () ? root->activeAction ()->text () : QString {};
+      if (root->activeAction () && root->activeAction ()->menu ()) root->activeAction ()->menu ()->hide ();
+      root->hide ();
+      return title;
+    }
+
+    void keyPressEvent (QKeyEvent * e) override
+    {
+      if (Qt::AltModifier == e->modifiers () && Qt::Key_Alt != e->key ()) keys << QKeySequence {e->key ()}.toString ();
+      QMainWindow::keyPressEvent (e);
     }
   };
 }
@@ -139,6 +288,147 @@ private:
     QTest::keyClick (&x.w, Qt::Key_T, Qt::ControlModifier);
     QCOMPARE (direct.size (), 2);
     QCOMPARE (nested.size (), 2);
+  }
+
+  // voce 578: in tedesco «&Zubehör» prendeva Alt+Z (riavvio del decoder fermo), in olandese «&Bestand» Alt+B (Best S+P,
+  // solo in FT4), in italiano «&Accessori» Alt+A (stazioni attive, solo in Q65)
+  Q_SLOT void aCommandOfTheWindowKeepsItsLetter ()
+  {
+    LetterWindow x {{"&Zubehör", "&Bestand", "&Accessori", "&Kiegészítők", "&Vista"}};
+    QVERIFY (x.activate ());
+    QCOMPARE (x.opened (Qt::Key_Z), QString {});
+    QCOMPARE (x.keys, QStringList {"Z"});
+    QCOMPARE (x.opened (Qt::Key_B), QString {"&Bestand"});
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+    QCOMPARE (x.opened (Qt::Key_K), QString {"&Kiegészítők"});
+    x.mode = "FT4";
+    QCOMPARE (x.opened (Qt::Key_B), QString {});
+    x.mode = "Q65";
+    QCOMPARE (x.opened (Qt::Key_A), QString {});
+    x.mode = "JTTY";
+    QCOMPARE (x.opened (Qt::Key_K), QString {});
+    QCOMPARE (x.keys, (QStringList {"Z", "B", "A", "K"}));
+    QCOMPARE (x.opened (Qt::Key_V), QString {"&Vista"});
+    QCOMPARE (x.field->text (), QString {"K1ABC"});
+  }
+
+  Q_SLOT void aButtonOrAnEntryKeepsItsLetter ()
+  {
+    LetterWindow x {{"&File", "&Strumenti", "E&xtras", "&Help"}};
+    QVERIFY (x.activate ());
+    QSignalSpy stopped {x.stop, &QPushButton::clicked};
+    QSignalSpy decoded {x.decodeAll, &QAction::triggered};
+    QCOMPARE (x.opened (Qt::Key_S), QString {});
+    QTRY_COMPARE (stopped.size (), 1);
+    QCOMPARE (x.opened (Qt::Key_X), QString {});
+    QCOMPARE (decoded.size (), 1);
+    QCOMPARE (x.opened (Qt::Key_H), QString {});
+    QCOMPARE (x.opened (Qt::Key_F), QString {"&File"});
+  }
+
+  // in italiano «&Accessori» e «&Aiuto»: dalla voce 400 Alt+A non apriva nessuno dei due
+  Q_SLOT void betweenTwoMenusTheFirstKeepsTheLetter ()
+  {
+    LetterWindow x {{"&File", "&Accessori", "&Aiuto"}};
+    QVERIFY (x.activate ());
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+  }
+
+  // Alt+A in italiano accendeva il Tune: i pulsanti che vanno in aria o fermano la ricezione non hanno lettera. Chi ne da'
+  // una a un pulsante la vede qui, e la prova nelle altre lingue la conosce da sola
+  Q_SLOT void onlyTheseButtonsHaveALetter ()
+  {
+    auto const buttons = buttonsWithALetter ();
+    QVERIFY (!buttons.contains ("tuneButton"));
+    QCOMPARE (QStringList {buttons.keys ()}, (QStringList {"EraseButton", "logQSOButton", "lookupButton", "stopButton"}));
+  }
+
+  // le parole vere di ogni traduzione: in nessuna lingua un menu si apre al posto di un comando, e Alt+H ferma sempre la TX
+  Q_SLOT void inEveryLanguageTheCommandWins_data ()
+  {
+    QTest::addColumn<QString> ("file");
+    QTest::newRow ("en (sorgente)") << QString {};
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
+    auto const files = dir.entryList ({"wsjtx_*.ts"}, QDir::Files);
+    QVERIFY (files.size () > 30);
+    for (auto const& name : files) QTest::newRow (qPrintable (name)) << dir.filePath (name);
+  }
+
+  Q_SLOT void inEveryLanguageTheCommandWins ()
+  {
+    QFETCH (QString, file);
+    QStringList const menus {"&File", "&View", "&Decode", "&Accessories", "&Tools", "&Profiles", "&Help"};
+    auto const buttons = buttonsWithALetter ();
+    QStringList commands {buttons.value ("stopButton")};     // il primo prende il cursore, piu' sotto
+    for (auto const& b : buttons) if (!commands.contains (b)) commands << b;
+    QStringList const quiet {"Tune", "Tuning", "Enable TX", "Halt TX", "Monitor", "Decode"};
+    auto const words = inLanguage (file, menus + commands + quiet);
+    QCOMPARE (words.size (), menus.size () + commands.size () + quiet.size ());
+    for (auto const& q : quiet) QVERIFY2 (QKeySequence::mnemonic (words[q]).isEmpty (), qPrintable (words[q]));
+    QStringList titles, texts;
+    for (auto const& m : menus) titles << words[m];
+    for (auto const& c : commands) texts << words[c];
+
+    LetterWindow x {titles, texts};
+    int halts = 0;
+    nbm::HaltKey halt {[&halts] {++halts;}};
+    QVERIFY (x.activate ());
+    int pressed = 0;
+    for (auto * b : x.buttons) connect (b, &QPushButton::pressed, [&pressed] {++pressed;});
+    auto const letterOf = [] (QString const& text) {
+      auto const key = QKeySequence::mnemonic (text);
+      return key.isEmpty () ? 0 : key[0] & ~int (Qt::KeyboardModifierMask);
+    };
+    auto const check = [&] (int letter) {
+      QString menu;
+      for (auto const& t : titles) if (menu.isEmpty () && letterOf (t) == letter) menu = t;
+      bool button = false;
+      for (auto const& t : texts) button = button || letterOf (t) == letter;
+      bool const own = nbm::mainmenu::windowUses (letter, x.mode);
+      halts = pressed = 0;
+      x.keys.clear ();
+      auto const opened = x.opened (Qt::Key (letter), x.stop);
+      auto const what = QString {"%1 Alt+%2: menu «%3», pulsanti %4, tasti «%5», TX fermata %6"}.arg (x.mode).arg (QChar (letter))
+        .arg (opened).arg (pressed).arg (x.keys.join (' ')).arg (halts);
+      bool const good = Qt::Key_H == letter ? opened.isEmpty () && 1 == halts && !pressed && x.keys.isEmpty ()
+        : button ? opened.isEmpty () && !halts
+        : own ? opened.isEmpty () && !halts && 1 == x.keys.size ()
+        : opened == menu && !halts;
+      QVERIFY2 (good, qPrintable (what));
+    };
+    QList<int> letters {Qt::Key_C, Qt::Key_G, Qt::Key_H, Qt::Key_O, Qt::Key_R, Qt::Key_Z};
+    for (auto const& t : titles + texts)     // QTest sa premere solo i tasti ASCII: le lettere arabe, greche... non sono di nessun comando
+      if (letterOf (t) && letterOf (t) < 0x80 && !letters.contains (letterOf (t))) letters << letterOf (t);
+    letters.removeAll (Qt::Key_X);           // Alt+X e' della voce «Decode all»
+    for (int letter : letters) {check (letter); if (QTest::currentTestFailed ()) return;}
+    x.mode = "Q65"; check (Qt::Key_A); if (QTest::currentTestFailed ()) return;
+    x.mode = "FT4"; check (Qt::Key_B); if (QTest::currentTestFailed ()) return;
+    x.mode = "JTTY"; check (Qt::Key_J); if (QTest::currentTestFailed ()) return;
+    check (Qt::Key_K);
+  }
+
+  // windowUses deve conoscere tutte le lettere Alt+ di MainWindow::keyPressEvent: chi ne aggiunge una la scriva anche li'
+  Q_SLOT void theLettersOfTheMainWindowAreAllKnown ()
+  {
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (file.open (QIODevice::ReadOnly));
+    auto const source = QString::fromUtf8 (file.readAll ());
+    auto const from = source.indexOf ("switch(e->key())", source.indexOf ("void MainWindow::keyPressEvent"));
+    auto const to = source.indexOf ("QMainWindow::keyPressEvent (e);", from);
+    QVERIFY (from > 0 && to > from);
+    QStringList letters;
+    for (auto const& part : source.mid (from, to - from).split ("case Qt::Key_"))
+      {
+        if (part.size () < 2 || ':' != part.at (1) || !part.contains ("Qt::AltModifier")) continue;
+        letters << part.left (1);
+        auto const mode = QRegularExpression {R"re(m_mode=="(\w+)" && e->modifiers\(\) & Qt::AltModifier)re"}.match (part).captured (1);
+        int const key = part.at (0).unicode ();
+        if (Qt::Key_H == key || Qt::Key_X == key) continue;   // Alt+H: NbmHaltKey.hpp; Alt+X: una voce di menu
+        QVERIFY2 (nbm::mainmenu::windowUses (key, mode.isEmpty () ? QString {"FT8"} : mode), qPrintable (part.left (1)));
+        QCOMPARE (nbm::mainmenu::windowUses (key, "FT8"), mode.isEmpty ());
+      }
+    QCOMPARE (letters.join (""), QString {"ABCGHORXZ"});
   }
 };
 

@@ -122,6 +122,18 @@ namespace nbm
       return maOn && slotsEffective <= 1 && automatic && !closedAlready && !call.trimmed ().isEmpty ();
     }
 
+    // IC8TEM-Claude (22/12, voce 587, controllo incrociato): Multi Answer a uno slot. Il corrispondente ha chiuso (RR73) e il
+    // mio 73 deve ancora partire: per la TX che sta per iniziare, o rimandato al periodo dopo perche' l'RR73 e' arrivato
+    // troppo tardi per il cambio in corsa. La MA prendeva subito il prossimo della coda: il 73 non partiva mai e il QSO, che
+    // si registra alla partenza del 73, non andava nel log. Ora si aspetta il 73, al massimo 4 periodi (due mie TX) e solo
+    // con Abilita TX acceso. due = il 73 e' da mandare; sinceMs = da quando si aspetta (0 = non si aspetta)
+    inline bool waitForMy73 (bool due, bool txOn, qint64& sinceMs, qint64 nowMs, qint64 periodMs)
+    {
+      if (!due || !txOn) {sinceMs = 0; return false;}
+      if (sinceMs <= 0) sinceMs = nowMs;
+      return nowMs - sinceMs < 4 * periodMs;
+    }
+
     // registrazione vera di un QSO (OK nella finestra Log QSO, o registrazione automatica)
     enum class LoggedStep
     {
@@ -697,6 +709,35 @@ namespace nbm
         return false;
       txMsgs << qMakePair (cq, base + 60 * int (txMsgs.size ()));
       return true;
+    }
+
+    // IC8TEM-Claude (22/12, voce 555): onda rifatta a TX in corso: chi e' gia' in aria resta sulla sua frequenza (gli RR73
+    // passano davanti ai rapporti e con «base + 60 Hz per posto» gli altri messaggi si spostavano a meta' trasmissione).
+    // Chi entra adesso prende il primo posto libero.
+    template <typename PairList>
+    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base)
+    {
+      auto const who = [] (QString s) {
+          auto const w = s.remove ('<').remove ('>').section (' ', 0, 0);
+          return w == QLatin1String ("CQ") ? w : Radio::base_callsign (w);
+        };
+      QList<int> used;
+      QList<int> toPlace;
+      for (int i = 0; i < txMsgs.size (); ++i)
+        {
+          int hz = -1;
+          for (auto const& m : wave)
+            if (who (m.first) == who (txMsgs[i].first) && !used.contains (m.second)) {hz = m.second; break;}
+          if (hz < 0) toPlace << i;
+          else {txMsgs[i].second = hz; used << hz;}
+        }
+      for (int i : toPlace)
+        {
+          int hz = base;
+          while (used.contains (hz)) hz += 60;
+          txMsgs[i].second = hz;
+          used << hz;
+        }
     }
 
     // il CQ dello slot libero non nomina nessuno: conta come QSO solo cio' che non e' un CQ

@@ -146,7 +146,7 @@ void MainWindow::nbmWantedComplete ()
         ui->dxCallEntry->clear ();
         ui->dxGridEntry->clear ();
         genStdMsgs (m_rpt);
-        selectTx6Message ();
+        nbmTxSwitchAutoCq (st.wasCq);   // voce 555
         // prima si faceva CQ: si torna al CQ con la TX accesa; altrimenti la TX si spegne (non si inventa un CQ)
         if (!st.wasCq && m_auto) auto_tx_mode (false);
         statusBar ()->showMessage (st.wasCq ? tr ("Wanted auto-call: no answer, back to CQ")

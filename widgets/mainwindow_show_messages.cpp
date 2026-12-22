@@ -12,6 +12,17 @@
 void MainWindow::showSoundInError(const QString& errorMsg)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  // IC8TEM-Claude (22/12, voci 551 e 571): la scheda resta scelta dopo un errore e la serie di riavvii continua: il
+  // riquadro si mostra una volta per serie, non a ogni tentativo, e mai a Monitor spento, quando nessuno riavvia la scheda
+  // (regola in nbm::audiostall::noticeForInputError)
+  using nbm::audiostall::Notice;
+  int const n = m_nbmAudioReconnect.attempts ();
+  auto const notice = nbm::audiostall::noticeForInputError (m_monitoring, m_nbmAudioReconnect.retrying (), n,
+                                                            nbm::Reconnect::shouldLog (n));
+  if (Notice::LogOnly == notice)
+    LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\""
+              << (m_monitoring ? ": riavvio automatico gia' in corso" : ": Monitor spento, si riapre quando lo si accende"));
+  if (Notice::Banner != notice) return;
   // IC8TEM-Claude (9/12, voce 31): niente finestra bloccante; il riquadro rosso resta e la scheda audio si
   // riavvia da sola ogni 5 s (nbmReconnectTick), in ricezione e mai durante la trasmissione
   LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\": riavvio automatico ogni 5 s");
@@ -32,9 +43,13 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
   auto const& errorMsg = error.message;
   LOG_WARN ("Audio in uscita: errore \"" << errorMsg.toStdString () << "\"");
   noteTxStopReason (TxEvidence::TxStopReason::Error);
-  m_config.invalidate_audio_output_device (errorMsg);
   if (action == TxOutputFaultPolicy::Action::Stop)
     requestTxStop (TxEvidence::TxStopReason::Error);
+  // IC8TEM-Claude (22/12, voci 551 e 571): la scheda di trasmissione resta scelta e si cerca per nome; WSJT-X la cancellava
+  // e la TX restava muta fino alle Impostazioni anche dopo il ritorno della scheda
+  bool const back = nbmReopenTxCard ();   // fuori dalla riga di registro: con il livello spento non si valuterebbe
+  LOG_INFO ("Audio in uscita: scheda \"" << m_config.audio_output_device ().deviceName ().toStdString () << "\" "
+            << (back ? "presente, la usa la prossima TX" : "non trovata fra quelle presenti, si cerca ogni 5 s"));
   if (jtty) {
     m_jttyQueueNotice = errorMsg;
     updateJttySendButton ();

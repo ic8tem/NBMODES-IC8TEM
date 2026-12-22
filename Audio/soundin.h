@@ -7,11 +7,11 @@
 #include <QDateTime>
 #include <QScopedPointer>
 #include <QPointer>
+#include <QAudioDeviceInfo>
 #include <QAudioInput>
 
 #include "Audio/AudioInputSource.hpp"
 
-class QAudioDeviceInfo;
 class QAudioInput;
 
 // Gets audio data from sound sample source and passes it to a sink device
@@ -44,6 +44,7 @@ private:
   Q_SLOT void handleStateChanged (QAudio::State);
 
   bool checkStream ();
+  bool dropLostCard ();   // IC8TEM-Claude (22/12, voce 551): scheda sparita (Mac), stream chiuso senza aspettarla
   void updateStreamInterruption (QAudio::State, QAudio::Error);
   void publishStreamDescriptor ();
 
@@ -53,6 +54,14 @@ private:
   QAudio::Error m_lastStreamError {QAudio::NoError};
   bool m_interruptionReported {false};
   bool m_destroying {false};
+
+  // IC8TEM-Claude (22/12, voce 551, terza revisione): ultimo start (), per riaprire in resume () uno stream che suspend ()
+  // ha dovuto chiudere (dropLostCard)
+  QAudioDeviceInfo m_lastDevice;
+  int m_lastFrames {-1};
+  unsigned m_lastDownSample {4};
+  AudioDevice::Channel m_lastChannel {AudioDevice::Mono};
+  bool m_reopenOnResume {false};
 };
 
 #endif

@@ -11,6 +11,53 @@ class TestNbmDecoderRestart : public QObject
   Q_OBJECT
 
 private Q_SLOTS:
+  // IC8TEM-Claude (20/12, voce 551): riavvio automatico (decoder bloccato sotto carico) seguito da un sostituto che
+  // non parte. Fuori da Windows: riprove 5/15/60 s e poi il messaggio; il contatore non torna a zero quando la
+  // riprova passa di nuovo dal riavvio automatico. Su Windows niente riprove (come prima).
+  void riavvioAutomaticoConRiprove ()
+  {
+    bool pending = false;
+    int retries = 7;
+    nbm::decrestart::armOnAutomaticRestart (pending, retries);
+#ifdef _WIN32
+    QVERIFY (!nbm::decrestart::retriesOnAutomaticRestart ());
+    QVERIFY (!pending);
+    QCOMPARE (retries, 7);
+#else
+    QVERIFY (nbm::decrestart::retriesOnAutomaticRestart ());
+    QVERIFY (pending);
+    QCOMPARE (retries, 0);
+    int const want[] {5000, 15000, 60000, 0};
+    for (int const w : want)
+      {
+        // il sostituto non parte (StartTimeout): nbmDecoderReplacementFailed fa ++retries
+        QCOMPARE (nbm::decrestart::startRetryDelayMs (++retries), w);
+        // la riprova passa da requestDecoderRestart: non deve azzerare il contatore
+        nbm::decrestart::armOnAutomaticRestart (pending, retries);
+      }
+    QCOMPARE (retries, 4);
+#endif
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): quanto si aspetta il decoder nuovo e quando un avvio rifiutato si
+  // riprova prima del popup «file mancante o bloccato»
+  void attesaCheCresceEAvvioRifiutato ()
+  {
+    QCOMPARE (startLimitMs (30000, 0), 30000);
+#ifdef _WIN32
+    QCOMPARE (startLimitMs (30000, 3), 30000);              // Windows come prima
+    QVERIFY (!retryBeforeMissingPopup (true, true, true));
+#else
+    QCOMPARE (startLimitMs (30000, 1), 60000);
+    QCOMPARE (startLimitMs (30000, 2), 120000);
+    QCOMPARE (startLimitMs (30000, 3), 120000);
+    QVERIFY (retryBeforeMissingPopup (true, true, true));   // fork non riuscita con la macchina carica
+#endif
+    QVERIFY (!retryBeforeMissingPopup (false, true, true));   // primo avvio: subito il popup
+    QVERIFY (!retryBeforeMissingPopup (true, true, false));   // il file manca davvero
+    QVERIFY (!retryBeforeMissingPopup (true, false, true));   // un altro guasto
+  }
+
   void primaUscitaSoloRiavvio ()
   {
     State s;

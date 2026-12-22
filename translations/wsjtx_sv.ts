@@ -6609,6 +6609,26 @@ Fel: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Lägets kommandon: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Visar den kompakta vyns kommandoruta under knapparna; RX-frekvens blir kortare</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klicka för att visa kommandona här, under knapparna.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mer…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-vy (FT8, det viktigaste)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ljudingångens nivå på WSJT-X-skalan, medelvärde över några sekunder. Bäst på ett tyst band: cirka 20–45 dB. Rött: för låg (svaga signaler går förlorade) eller för hög (överstyrning, avkodningar går förlorade för alla).</translation>
@@ -18479,13 +18499,13 @@ Senare: du tillfrågas igen vid nästa start.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES tittar bara på de officiella utgåvorna på GitHub, vid start, högst en gång om dagen, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES tittar bara på de officiella utgåvorna på GitHub, vid start, och sedan var 24:e timme, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Utvecklingsversion: NBMODES tittar bara på utvecklingsutgåvorna på GitHub (märkta -dev), vid start, högst en gång om dagen, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Utvecklingsversion: NBMODES tittar bara på utvecklingsutgåvorna på GitHub (märkta -dev), vid start, och sedan var 24:e timme, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

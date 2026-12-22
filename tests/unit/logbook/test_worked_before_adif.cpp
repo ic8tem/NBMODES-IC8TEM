@@ -12,6 +12,13 @@
 #include <functional>
 #include <QSemaphore>
 #include <QRunnable>
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <psapi.h>   // voce 560: memoria nella misura
+#endif
 
 #include "Configuration.cpp"
 #include "logbook/WorkedBefore.hpp"
@@ -91,6 +98,8 @@ private Q_SLOTS:
   void shutdown_during_scan_preserves_published_history ();
   void destruction_cancels_running_scan_data ();
   void destruction_cancels_running_scan ();
+  void memory_failure_keeps_published_history ();
+  void memory_failure_in_an_append_counts_each_contact_once ();
   void shutdown_discards_queued_completion ();
   void shutdown_during_completion_prevents_restart ();
   void destruction_cancels_queued_scan ();
@@ -108,6 +117,20 @@ private Q_SLOTS:
   void history_source_changes_are_picked_up ();
   void concurrent_appends_stay_whole_records ();
   void chosen_log_location_receives_new_qsos ();
+  void nbm_other_adif_counts_shared_qsos_once ();
+  void nbm_other_adif_append_reads_only_the_tail ();
+  void nbm_other_adif_rewritten_waits_until_it_settles ();
+  void nbm_other_adif_missing_keeps_the_qsos ();
+  void nbm_other_adif_damaged_or_foreign_text_data ();
+  void nbm_other_adif_damaged_or_foreign_text ();
+  void nbm_other_adif_never_written ();
+  void nbm_other_adif_off_changes_nothing ();
+  void nbm_other_adif_locked_is_retried ();
+  void nbm_other_adif_bad_append_does_not_loop ();
+  void nbm_other_adif_logged_while_loading_counts_once ();
+  void nbm_other_adif_can_be_replaced_while_parsing ();
+  void nbm_other_adif_from_configuration ();
+  void nbm_other_adif_bench ();
 
 private:
   QString data_directory () const;
@@ -1339,6 +1362,62 @@ void TestWorkedBeforeAdif::shutdown_during_scan_preserves_published_history ()
   QVERIFY (worked.call_worked ("K3NEW", "FT8", "20M"));
 }
 
+// IC8TEM-Claude (22/12, voce 551, seconda revisione): std::bad_alloc nel caricatore (log grande, memoria presa da altri
+// programmi). Prima l'eccezione usciva da result () nello slot e chiudeva il programma. Ora restano i QSO di prima, il
+// controllo dei file non fa ripartire la lettura di continuo e quella dopo funziona
+void TestWorkedBeforeAdif::memory_failure_keeps_published_history ()
+{
+  QVERIFY (write_data_file ("nbmodes_log.adi", "<CALL:5>K1ABC<EOR>"));
+  std::atomic_int loads {0};
+  std::atomic_bool full {false};
+  std::atomic_bool full_at_start {false};
+  ScopedHistoryCheckpoints checkpoints;
+  history_checkpoint = [&] (char const * point, std::atomic_bool const&) {
+    if (!qstrcmp (point, "load_start")) ++loads;
+    if (full.load () && !qstrcmp (point, "record")) throw std::bad_alloc {};
+    if (full_at_start.load () && !qstrcmp (point, "load_start")) throw std::bad_alloc {};
+  };
+  WorkedBefore worked {configuration_.get ()};
+  int count {0};
+  QString error;
+  QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+  QCOMPARE (count, 1);
+
+  worked.set_source_poll_interval (0);
+  QVERIFY (write_data_file ("nbmodes_log.adi", "<CALL:5>W1XYZ<EOR><CALL:5>W2XYZ<EOR>"));
+  full.store (true);
+  worked.reload ();
+  QVERIFY (!wait_for_load (worked, count, error));
+  QVERIFY2 (error.contains ("memory"), qPrintable (error));
+  QCOMPARE (count, 1);
+  QVERIFY (worked.call_worked ("K1ABC", {}, {}));
+  QVERIFY (!worked.call_worked ("W1XYZ", {}, {}));
+
+  int const before = loads.load ();
+  worked.set_source_poll_interval (20);
+  QTest::qWait (500);
+  QCOMPARE (loads.load (), before);   // aspetta il nuovo tentativo (1 minuto), non riparte a ogni controllo
+
+  full.store (false);
+  worked.set_source_poll_interval (0);
+  worked.reload ();
+  QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+  QCOMPARE (count, 2);
+  QVERIFY (worked.call_worked ("W1XYZ", {}, {}));
+  QVERIFY (!worked.call_worked ("K1ABC", {}, {}));
+
+  // terza revisione: log cancellato e rilettura caduta: i QSO di prima non valgono piu', quelli messi a log dopo si'
+  full_at_start.store (true);
+  QVERIFY (worked.erase_log ());
+  QVERIFY (worked.add ("K3NEW", "FN20", "20M", "FT8", "<CALL:5>K3NEW"));
+  QVERIFY (!wait_for_load (worked, count, error));
+  QVERIFY2 (error.contains ("memory"), qPrintable (error));
+  QCOMPARE (worked.load_status (), error);
+  QCOMPARE (count, 1);
+  QVERIFY (!worked.call_worked ("W1XYZ", {}, {}));
+  QVERIFY (worked.call_worked ("K3NEW", {}, {}));
+}
+
 void TestWorkedBeforeAdif::destruction_cancels_running_scan_data ()
 {
   QTest::addColumn<bool> ("pending_rescan");
@@ -1632,6 +1711,38 @@ void TestWorkedBeforeAdif::appended_records_are_read_without_a_full_reload ()
   QCOMPARE (b_started.count (), 0);
 }
 
+// IC8TEM-Claude (22/12, voce 551, terza revisione): memoria finita a meta' dell'aggiunta in coda (QSO messi a log da
+// un'altra copia del programma). Il controllo dopo li rimetteva tutti da capo e quello gia' entrato contava due volte
+void TestWorkedBeforeAdif::memory_failure_in_an_append_counts_each_contact_once ()
+{
+  int inserts {0};
+  ScopedHistoryCheckpoints checkpoints;
+  WorkedBefore a {configuration_.get ()};
+  QSignalSpy a_loaded {&a, &WorkedBefore::finished_loading};
+  WorkedBefore b {supplemental_configuration_.get ()};
+  QSignalSpy b_loaded {&b, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!a_loaded.isEmpty () && !b_loaded.isEmpty (), 5000);
+  a.set_source_poll_interval (0);
+  b.set_source_poll_interval (0);
+  QVERIFY (add_qso (a, "N2AAA")); // gives the log a non-empty baseline
+  b.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (b_loaded.count (), 2, 5000);
+  QVERIFY (add_qso (a, "K1ABC"));
+  QVERIFY (add_qso (a, "W1XYZ"));
+  history_checkpoint = [&] (char const * point, std::atomic_bool const&) {
+    if (!qstrcmp (point, "append") && 2 == ++inserts) throw std::bad_alloc {};
+  };
+  b.set_source_poll_interval (50);
+  QTRY_COMPARE_WITH_TIMEOUT (b_loaded.count (), 3, 5000);   // il log intero, non di nuovo la coda
+  QCOMPARE (inserts, 2);
+  for (auto const * call : {"N2AAA", "K1ABC", "W1XYZ"})
+    {
+      auto const rows = b.counts (WorkedBefore::CountKind::Call, call, 0, WorkedBefore::Continent::EU, false);
+      QCOMPARE (rows.size (), 1);
+      QCOMPARE (rows.first ().value (0), 1);   // un QSO in FT8, non due
+    }
+}
+
 void TestWorkedBeforeAdif::appended_records_carry_their_qso_dates ()
 {
   // QSOs another instance appends to a shared log are read by the tail check
@@ -1850,6 +1961,448 @@ void TestWorkedBeforeAdif::chosen_log_location_receives_new_qsos ()
   worked_before.reload ();
   QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
   QVERIFY (worked_before.call_worked ("K1ABC", "FT8", "20M"));
+}
+
+// ---- IC8TEM-Claude (22/12, voce 560, IW1DQS): l'ADIF di un altro programma conta per il «gia' lavorato» ----
+namespace
+{
+  QByteArray other_record (QByteArray const& call, QByteArray const& time = "120000", QByteArray const& extra = {})
+  {
+    return "<call:" + QByteArray::number (call.size ()) + ">" + call + " <gridsquare:4>FN42 <mode:3>FT8 <band:3>20m <qso_date:8>20251109 <time_on:"
+      + QByteArray::number (time.size ()) + ">" + time + " " + extra + "<eor>\n";
+  }
+
+  bool put (QString const& path, QByteArray const& bytes, QIODevice::OpenMode how = QIODevice::Truncate)
+  {
+    QFile f {path};
+    return f.open (QIODevice::WriteOnly | how) && f.write (bytes) == bytes.size ();
+  }
+
+  int qsos (WorkedBefore const& w, QString const& call, bool confirmed = false)
+  {
+    int n {0};
+    for (auto const& row : w.counts (WorkedBefore::CountKind::Call, call, 0, WorkedBefore::Continent::UN, confirmed)) for (int v : row) n += v;
+    return n;
+  }
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_counts_shared_qsos_once ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other = settings_dir_.filePath ("station.adi");
+  // K1ABC in tutti e due (l'altro programma scrive l'ora senza secondi e conferma LoTW), W1XYZ solo nell'altro,
+  // N2AAA due volte lo stesso giorno a ore diverse, K3CCC senza ora: non si puo' dire, si conta
+  QVERIFY (put (own, other_record ("K1ABC", "120030") + other_record ("N2AAA", "080000")));
+  QVERIFY (put (other, other_record ("K1ABC", "1200", "<lotw_qsl_rcvd:1>Y ") + other_record ("W1XYZ") + other_record ("N2AAA", "0800")
+                + other_record ("N2AAA", "2100") + other_record ("W1XYZ")));
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  w.set_source_poll_interval (0);
+  QCOMPARE (qsos (w, "K1ABC"), 1);
+  QCOMPARE (qsos (w, "K1ABC", true), 1);   // la conferma dell'altro programma vale
+  QCOMPARE (qsos (w, "W1XYZ"), 1);
+  QCOMPARE (qsos (w, "N2AAA"), 2);
+  QVERIFY (w.call_worked ("W1XYZ", "FT8", "20M"));
+  QVERIFY (w.grid_worked ("FN42", "FT8", "20M"));
+  QVERIFY (!w.call_worked ("W1XYZ", "FT8", "40M"));   // banda e modo restano quelli del QSO
+  QVERIFY (!w.call_worked ("W1XYZ", "FT4", "20M"));
+  // un QSO nuovo di NBMODES, poi scritto anche dall'altro programma (che lo riceve da NBMODES)
+  QVERIFY (w.add ("K9NEW", "FN42", "20m", "FT8", "<call:5>K9NEW <mode:3>FT8 <band:3>20m <qso_date:8>20261222 <time_on:6>101510"));
+  w.set_source_poll_interval (50);
+  QVERIFY (put (other, "<call:5>K9NEW <mode:3>FT8 <band:3>20m <qso_date:8>20261222 <time_on:6>101510 <eor>\n" + other_record ("W5END"), QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W5END", {}, {}), 5000);
+  QCOMPARE (qsos (w, "K9NEW"), 1);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_append_reads_only_the_tail ()
+{
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, "altro\n<eoh>\n" + other_record ("K1ABC")));
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QSignalSpy started {&w, &WorkedBefore::loading_started};
+  w.set_source_poll_interval (50);
+  QVERIFY (put (other, other_record ("W1XYZ"), QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W1XYZ", "FT8", "20M"), 5000);
+  // un record lasciato a meta' si prende quando e' finito
+  QVERIFY (put (other, "<call:5>W2HAL <mode:3>FT8 ", QIODevice::Append));
+  QTest::qWait (300);
+  QVERIFY (!w.call_worked ("W2HAL", {}, {}));
+  QVERIFY (put (other, "<band:3>20m <eor>\n", QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W2HAL", "FT8", "20M"), 5000);
+  QCOMPARE (started.count (), 0);                         // finora solo la coda
+  // i due file crescono insieme
+  QVERIFY (put (w.path (), other_record ("N2OWN")));
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
+  started.clear ();
+  QVERIFY (put (w.path (), other_record ("N3OWN"), QIODevice::Append));
+  QVERIFY (put (other, other_record ("N3OTH"), QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("N3OWN", {}, {}) && w.call_worked ("N3OTH", {}, {}), 5000);
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+  QCOMPARE (started.count (), 0);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_rewritten_waits_until_it_settles ()
+{
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, other_record ("K1ABC") + other_record ("W1XYZ")));
+  QHash<QString, file_signature> known {{own, signature_of (own, true)}, {other, signature_of (other, true, true)}};
+  QCOMPARE (check_sources ({own, other}, known).what, poll_result::action::None);
+  // riscritto da capo: vuoto, poi a meta', poi fermo
+  QVERIFY (put (other, {}));
+  auto r = check_sources ({own, other}, known);
+  QVERIFY (poll_result::action::None == r.what && r.unsettled.isEmpty () && r.missing.isEmpty ());
+  QVERIFY (put (other, other_record ("K1ABC", "130000", "<comment:300>" + QByteArray (300, 'x'))));
+  r = check_sources ({own, other}, known, r.unsettled);
+  QVERIFY (poll_result::action::None == r.what && r.unsettled.contains (other));
+  QVERIFY (put (other, other_record ("N9FIN"), QIODevice::Append));
+  r = check_sources ({own, other}, known, r.unsettled);
+  QCOMPARE (r.what, poll_result::action::None);         // ancora in movimento
+  r = check_sources ({own, other}, known, r.unsettled);
+  QCOMPARE (r.what, poll_result::action::Reload);       // fermo: si rilegge
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_missing_keeps_the_qsos ()
+{
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, other_record ("K1ABC")));
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QSignalSpy lost {&w, &WorkedBefore::history_file_unavailable};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QCOMPARE (lost.count (), 0);
+  // staccata un attimo prima di una rilettura, senza che il controllo l'abbia ancora vista
+  w.set_source_poll_interval (0);
+  auto const bytes = other_record ("K1ABC");
+  QVERIFY (QFile::remove (other));
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+  QCOMPARE (lost.count (), 1);
+  QVERIFY (put (other, bytes));
+  w.set_source_poll_interval (50);
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 3, 5000);
+  QCOMPARE (lost.count (), 1);
+  lost.clear ();
+  loaded.clear ();
+  loaded.append (QList<QVariant> {});
+  QVERIFY (QFile::remove (other));                      // chiavetta staccata
+  QTRY_COMPARE_WITH_TIMEOUT (lost.count (), 1, 5000);
+  QCOMPARE (lost.first ().at (1).toInt (), int (WorkedBefore::HistoryFileGone));
+  QTest::qWait (400);
+  QCOMPARE (lost.count (), 1);                          // un avviso solo
+  QCOMPARE (loaded.count (), 1);
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+  // intanto il log si rilegge per un altro motivo (un QSO corretto): quelli della chiavetta restano, senza un altro avviso
+  QVERIFY (put (QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other_record ("N4FIX")));
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 2, 5000);
+  QVERIFY (w.call_worked ("N4FIX", "FT8", "20M"));
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+  QCOMPARE (qsos (w, "K1ABC"), 1);
+  // due volte di fila, e un QSO tolto dal proprio log se ne va davvero
+  QVERIFY (put (QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other_record ("N5FIX")));
+  w.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (loaded.count (), 3, 5000);
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+  QVERIFY (!w.call_worked ("N4FIX", "FT8", "20M"));
+  QTest::qWait (200);
+  QCOMPARE (lost.count (), 1);
+  QVERIFY (put (other, other_record ("K1ABC") + other_record ("W1XYZ")));   // tornata, con un QSO in piu'
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W1XYZ", "FT8", "20M"), 5000);
+  QCOMPARE (qsos (w, "K1ABC"), 1);
+
+  // all'avvio il file manca: avviso, si continua col proprio log, e quando compare si legge
+  QVERIFY (QFile::remove (other));
+  QVERIFY (put (QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other_record ("N2OWN")));
+  WorkedBefore v {supplemental_configuration_.get ()};
+  QSignalSpy missing {&v, &WorkedBefore::history_file_unavailable};
+  QTRY_COMPARE_WITH_TIMEOUT (missing.count (), 1, 5000);
+  QCOMPARE (missing.first ().at (1).toInt (), int (WorkedBefore::HistoryFileUnreadable));
+  QVERIFY (v.call_worked ("N2OWN", "FT8", "20M"));
+  v.set_source_poll_interval (50);
+  QTest::qWait (300);
+  QCOMPARE (missing.count (), 1);
+  QVERIFY (put (other, other_record ("K1ABC")));
+  QTRY_VERIFY_WITH_TIMEOUT (v.call_worked ("K1ABC", "FT8", "20M"), 5000);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_damaged_or_foreign_text_data ()
+{
+  QTest::addColumn<QByteArray> ("bytes");
+  QTest::addColumn<bool> ("readable");
+  auto const two = [] (QByteArray const& middle) {return other_record ("K1ABC") + middle + other_record ("W1XYZ");};
+  // «é» in Latin-1: un byte solo, non valido in UTF-8
+  QTest::newRow ("latin1") << two ("<call:5>N2AAA <name:4>Jos\xe9 <band:3>20m <mode:3>FT8 <eor>\n") << true;
+  QTest::newRow ("utf8 bom") << QByteArray {"\xef\xbb\xbf"} + two ({}) << true;
+  auto const text = QString::fromLatin1 (two ({}));
+  QByteArray utf16 {"\xff\xfe"};
+  for (auto const c : text) {utf16 += char (c.unicode () & 0xff); utf16 += char (c.unicode () >> 8);}
+  QTest::newRow ("utf16") << utf16 << true;
+  QTest::newRow ("record a meta'") << two ("<call:5>N2AAA <band:3>20m <comment:900>corto ") << true;
+  QTest::newRow ("coda tagliata") << two ({}) + "<call:5>N3AA" << true;
+  QByteArray junk;
+  for (int i = 0; i < 2 * 1024 * 1024; ++i) junk += char ((i * 2654435761u) >> 13);
+  QTest::newRow ("non e' un ADIF") << junk << false;
+  QTest::newRow ("zeri") << QByteArray (1024 * 1024, '\0') << false;
+  QTest::newRow ("vuoto") << QByteArray {} << false;
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_damaged_or_foreign_text ()
+{
+  QFETCH (QByteArray, bytes);
+  QFETCH (bool, readable);
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (QDir {data_directory ()}.filePath ("nbmodes_log.adi"), other_record ("N2OWN")));
+  QVERIFY (put (other, bytes));
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QSignalSpy notice {&w, &WorkedBefore::history_file_unavailable};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 15000);
+  // un file che non e' un log si dice, uno vuoto o rovinato solo in parte no
+  QTRY_COMPARE_WITH_TIMEOUT (notice.count (), !readable && !bytes.isEmpty () ? 1 : 0, 1000);
+  if (notice.count ()) QCOMPARE (notice.first ().at (1).toInt (), int (WorkedBefore::HistoryFileWithoutQsos));
+  QVERIFY (w.call_worked ("N2OWN", "FT8", "20M"));       // il proprio log c'e' sempre
+  QCOMPARE (w.call_worked ("K1ABC", "FT8", "20M"), readable);
+  if (qstrcmp (QTest::currentDataTag (), "record a meta'")) QCOMPARE (w.call_worked ("W1XYZ", "FT8", "20M"), readable);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_never_written ()
+{
+  auto const other = settings_dir_.filePath ("station.adi");
+  auto const bytes = "altro programma\n<eoh>\n" + other_record ("K1ABC");
+  QVERIFY (put (other, bytes));
+  auto const when = QFileInfo {other}.lastModified ();
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  w.set_source_poll_interval (50);
+  QVERIFY (add_qso (w, "N2OWN"));
+  QTest::qWait (300);
+  QVERIFY (w.erase_log ());                               // «cancella il log» tocca solo quello di NBMODES
+  QTRY_VERIFY_WITH_TIMEOUT (loaded.count () > 1, 5000);
+  QFile f {other};
+  QVERIFY (f.open (QIODevice::ReadOnly));
+  QCOMPARE (f.readAll (), bytes);
+  QCOMPARE (QFileInfo {other}.lastModified (), when);
+  QVERIFY (!QFile::exists (other + ".lock"));
+  QVERIFY (w.call_worked ("K1ABC", "FT8", "20M"));
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_off_changes_nothing ()
+{
+  // spenta: il file dell'altro programma non si apre e i conteggi del log restano quelli di sempre (anche i doppioni)
+  auto const own = QDir {data_directory ()}.filePath ("nbmodes_log.adi");
+  QVERIFY (put (own, other_record ("K1ABC") + other_record ("K1ABC") + other_record ("N2AAA")));
+  QVERIFY (put (settings_dir_.filePath ("station.adi"), other_record ("W1XYZ")));
+  WorkedBefore w {configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QVERIFY (!w.call_worked ("W1XYZ", {}, {}));
+  QCOMPARE (qsos (w, "K1ABC"), 2);
+  std::atomic_bool stop {false};
+  AD1CCty prefixes {configuration_.get ()};
+  QVERIFY (!load_sources (own, {}, {}, &prefixes, 0, stop).keys);   // niente memoria in piu'
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_locked_is_retried ()
+{
+#ifdef Q_OS_WIN
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, other_record ("K1ABC")));
+  auto const native = QDir::toNativeSeparators (other);
+  HANDLE const h = CreateFileW (reinterpret_cast<wchar_t const *> (native.utf16 ()), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+  QVERIFY (h != INVALID_HANDLE_VALUE);
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QSignalSpy lost {&w, &WorkedBefore::history_file_unavailable};
+  bool const seen = QTest::qWaitFor ([&] {return lost.count () == 1;}, 5000);
+  w.set_source_poll_interval (50);
+  QTest::qWait (400);
+  int const reloads = loaded.count ();
+  CloseHandle (h);
+  QVERIFY (seen);
+  QCOMPARE (reloads, 1);                                  // chiuso dall'altro: non si rilegge a vuoto
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("K1ABC", "FT8", "20M"), 5000);
+#else
+  QSKIP ("solo Windows chiude i file agli altri programmi");
+#endif
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_bad_append_does_not_loop ()
+{
+  // l'altro programma aggiunge un QSO buono e uno con la lunghezza sbagliata: niente rilettura ogni 2 secondi, il QSO buono
+  // conta una volta, e quelli dopo si vedono
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, other_record ("K1ABC")));
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  w.set_source_poll_interval (50);
+  QVERIFY (put (other, other_record ("W1XYZ") + "<call:5>N2BAD <comment:900>corto <eor>\n", QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W1XYZ", "FT8", "20M"), 5000);
+  QTest::qWait (500);
+  QVERIFY (loaded.count () <= 2);
+  QCOMPARE (qsos (w, "W1XYZ"), 1);
+  QVERIFY (put (w.path (), other_record ("N2OWN"), QIODevice::Append));   // il proprio log continua a essere seguito
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("N2OWN", "FT8", "20M"), 5000);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_logged_while_loading_counts_once ()
+{
+  auto const other = settings_dir_.filePath ("station.adi");
+  QVERIFY (put (other, other_record ("K1ABC")));
+  QByteArray const mine {"<call:5>K9NEW <mode:3>FT8 <band:3>20m <qso_date:8>20261222 <time_on:6>101510"};
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QVERIFY (w.add ("K9NEW", "FN42", "20m", "FT8", mine));    // il caricamento d'avvio e' ancora in corso
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QCOMPARE (qsos (w, "K9NEW"), 1);
+  w.set_source_poll_interval (50);
+  QVERIFY (put (other, mine + " <eor>\n" + other_record ("W5END"), QIODevice::Append));
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W5END", {}, {}), 5000);
+  QCOMPARE (qsos (w, "K9NEW"), 1);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_can_be_replaced_while_parsing ()
+{
+  // mentre NBMODES analizza il file, l'altro programma ci mette sopra quello nuovo (su Windows riesce solo se non e' aperto)
+  auto const other = settings_dir_.filePath ("station.adi"), fresh = settings_dir_.filePath ("station.new");
+  QVERIFY (put (other, other_record ("K1ABC")));
+  QVERIFY (put (fresh, other_record ("K1ABC") + other_record ("W1XYZ")));
+  ScopedHistoryCheckpoints checkpoints;
+  std::atomic_int records {0};
+  std::atomic_bool replaced {false};
+  history_checkpoint = [&] (char const * point, std::atomic_bool const&) {
+    if (qstrcmp (point, "record") || records++) return;
+#ifdef Q_OS_WIN
+    auto const from = QDir::toNativeSeparators (fresh), to = QDir::toNativeSeparators (other);
+    replaced = MoveFileExW (reinterpret_cast<wchar_t const *> (from.utf16 ()), reinterpret_cast<wchar_t const *> (to.utf16 ()), MOVEFILE_REPLACE_EXISTING);
+#else
+    replaced = !std::rename (QFile::encodeName (fresh).constData (), QFile::encodeName (other).constData ());
+#endif
+  };
+  WorkedBefore w {supplemental_configuration_.get ()};
+  QSignalSpy loaded {&w, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 5000);
+  QVERIFY (replaced.load ());
+  w.set_source_poll_interval (50);
+  QTRY_VERIFY_WITH_TIMEOUT (w.call_worked ("W1XYZ", "FT8", "20M"), 5000);
+  QCOMPARE (qsos (w, "K1ABC"), 1);
+}
+
+void TestWorkedBeforeAdif::nbm_other_adif_from_configuration ()
+{
+  QSettings settings {settings_dir_.filePath ("other-adif.ini"), QSettings::IniFormat};
+  settings.clear ();
+  auto const a = settings_dir_.filePath ("station.adi"), b = settings_dir_.filePath ("altro.adi");
+  {
+    Configuration c {&network_, QDir {settings_dir_.path ()}, &settings, nullptr};
+    QSignalSpy changed {&c, &Configuration::supplemental_history_sources_changed};
+    QVERIFY (!c.nbm_other_adif ().on);                    // di serie spenta
+    c.nbm_set_other_adif (true, a);
+    QCOMPARE (changed.count (), 1);
+    QCOMPARE (c.supplemental_history_files (), QStringList {a});
+    c.nbm_set_other_adif (true, a);
+    QCOMPARE (changed.count (), 1);                       // uguale: niente rilettura
+    c.nbm_set_other_adif (true, b);
+    QCOMPARE (c.supplemental_history_files (), QStringList {b});
+    c.nbm_set_other_adif (false, b);
+    QVERIFY (c.supplemental_history_files ().isEmpty ());
+    QCOMPARE (c.nbm_other_adif ().path, b);               // ricorda il file
+    c.nbm_set_other_adif (true, c.adif_log_file_path ()); // il proprio log non entra mai fra le fonti
+    QVERIFY (c.supplemental_history_files ().isEmpty ());
+    c.nbm_set_other_adif (true, a);
+  }
+  Configuration again {&network_, QDir {settings_dir_.path ()}, &settings, nullptr};
+  QVERIFY (again.nbm_other_adif ().on);
+  QCOMPARE (again.nbm_other_adif ().path, a);
+  settings.clear ();
+}
+
+// IC8TEM-Claude (22/12, voce 560, IW1DQS): misura con l'ADIF di un altro programma da NBM_BENCH_ADIF QSO (es. 100000).
+// Senza la variabile non gira. Stampa: lettura all'avvio, memoria, tempo per vedere un QSO aggiunto dall'altro programma,
+// quante riletture complete e il blocco piu' lungo del thread della finestra.
+void TestWorkedBeforeAdif::nbm_other_adif_bench ()
+{
+  int const n = qEnvironmentVariableIntValue ("NBM_BENCH_ADIF");
+  if (n <= 0) QSKIP ("NBM_BENCH_ADIF non impostata");
+  auto const letter = [] (int v) {return QByteArray (1, char ('A' + v % 26));};
+  auto record = [&] (int i) {
+      QByteArray const call = "K" + QByteArray::number (i % 10) + letter (i / 10) + letter (i / 260) + letter (i / 6760);
+      QByteArray const grid = letter (i % 18) + letter (i % 17) + QByteArray::number (10 + i % 90);
+      QByteArray const band = i % 3 ? "20m" : "40m";
+      return "<call:" + QByteArray::number (call.size ()) + ">" + call + " <gridsquare:4>" + grid + " <mode:3>FT8 <rst_sent:3>-10 <rst_rcvd:3>-12 <qso_date:8>"
+        + QDate {2015, 1, 1}.addDays (i % 3600).toString ("yyyyMMdd").toLatin1 () + " <time_on:6>" + QTime {0, 0}.addSecs ((i * 37) % 86400).toString ("hhmmss").toLatin1 ()
+        + " <band:3>" + band + " <freq:9>14.074500 <station_callsign:5>K1ABC <my_gridsquare:4>FN42 <comment:20>FT8 prova di misura  <eor>\n";
+    };
+  auto const path = settings_dir_.filePath ("station.adi");
+  {
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write ("altro programma\n<eoh>\n");
+    for (int i = 0; i < n; ++i) f.write (record (i));
+  }
+  auto memory = [] {
+#ifdef Q_OS_WIN
+      PROCESS_MEMORY_COUNTERS c {};
+      c.cb = sizeof c;
+      GetProcessMemoryInfo (GetCurrentProcess (), &c, sizeof c);
+      return qMakePair (c.WorkingSetSize / 1048576.0, c.PeakWorkingSetSize / 1048576.0);
+#else
+      return qMakePair (0.0, 0.0);
+#endif
+    };
+  auto const before = memory ();
+  // un timer da 1 ms: il buco piu' lungo fra due scatti e' il blocco della finestra
+  QElapsedTimer gap;
+  qint64 worst {0};
+  QTimer tick;
+  connect (&tick, &QTimer::timeout, [&] {worst = qMax (worst, gap.restart ());});
+  gap.start ();
+  tick.start (1);
+  QElapsedTimer t;
+  t.start ();
+  WorkedBefore worked {supplemental_configuration_.get ()};
+  auto const constructed = t.elapsed ();
+  QSignalSpy loaded {&worked, &WorkedBefore::finished_loading};
+  QSignalSpy started {&worked, &WorkedBefore::loading_started};
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 120000);
+  auto const first = t.elapsed ();
+  auto const after = memory ();
+  qInfo ("MISURA avvio: %d QSO, file %.1f MB, costruttore %lld ms, lettura %lld ms, memoria %.1f -> %.1f MB (massimo %.1f), blocco finestra %lld ms",
+         n, QFileInfo {path}.size () / 1048576.0, constructed, first, before.first, after.first, after.second, worst);
+  worked.set_source_poll_interval (200);
+  worst = 0;
+  started.clear ();
+  for (int i = 0; i < 5; ++i)
+    {
+      QByteArray const call = "W9" + letter (i) + "ZZ";
+      t.restart ();
+      QFile f {path};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Append));
+      f.write ("<call:5>" + call + " <mode:3>FT8 <band:3>20m <qso_date:8>20261222 <time_on:6>120000 <eor>\n");
+      f.close ();
+      QTRY_VERIFY_WITH_TIMEOUT (worked.call_worked (call, "FT8", "20M"), 120000);
+      qInfo ("MISURA QSO %d aggiunto dall'altro programma: visto dopo %lld ms", i + 1, t.elapsed ());
+    }
+  QTest::qWait (500);
+  auto const end = memory ();
+  qInfo ("MISURA fine: riletture complete %d, memoria %.1f MB (massimo %.1f), blocco finestra %lld ms",
+         started.count (), end.first, end.second, worst);
+  // chiavetta staccata e log riletto per un altro motivo
+  QSignalSpy lost {&worked, &WorkedBefore::history_file_unavailable};
+  QVERIFY (QFile::remove (path));
+  QTRY_VERIFY_WITH_TIMEOUT (!lost.isEmpty (), 30000);
+  worst = 0;
+  loaded.clear ();
+  t.restart ();
+  worked.reload ();
+  QTRY_VERIFY_WITH_TIMEOUT (!loaded.isEmpty (), 120000);
+  qInfo ("MISURA file staccato: rilettura %lld ms, blocco finestra %lld ms, primo QSO ancora valido: %d", t.elapsed (), worst,
+         int (worked.call_worked ("K0AAA", {}, {})));
 }
 
 QTEST_MAIN (TestWorkedBeforeAdif)

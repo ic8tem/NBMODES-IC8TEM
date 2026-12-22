@@ -6578,6 +6578,26 @@ Hiba(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Az üzemmód parancsai: Tx/Rx Hz, riport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>A gombok alatt megjeleníti a kompakt nézet parancsmezőjét; az RX frekvencia panel rövidebb lesz</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Kattintson a parancsok megjelenítéséhez itt, a gombok alatt.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Továbbiak…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-es nézet (alap FT8)</translation>
+    </message>
+    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   by K1JT</translation>
     </message>
@@ -18688,13 +18708,13 @@ Később: a következő indításkor újra rákérdezünk.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Az NBMODES csak a GitHubon lévő hivatalos kiadásokat nézi, indításkor, legfeljebb naponta egyszer, token nélkül. A csomagot SHA-256 ujjlenyomattal ellenőrzi; ezután az NBMODES megkérdezi: „Telepíti most?” (adás közben soha), és újraindul, amikor az állomás tétlen.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Az NBMODES csak a GitHubon lévő hivatalos kiadásokat nézi, indításkor, majd 24 óránként, token nélkül. A csomagot SHA-256 ujjlenyomattal ellenőrzi; ezután az NBMODES megkérdezi: „Telepíti most?” (adás közben soha), és újraindul, amikor az állomás tétlen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Fejlesztői változat: az NBMODES csak a GitHubon lévő fejlesztői kiadásokat nézi (-dev címkével), indításkor, legfeljebb naponta egyszer, token nélkül. A csomagot SHA-256 ujjlenyomattal ellenőrzi; ezután az NBMODES megkérdezi: „Telepíti most?” (adás közben soha), és újraindul, amikor az állomás tétlen.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Fejlesztői változat: az NBMODES csak a GitHubon lévő fejlesztői kiadásokat nézi (-dev címkével), indításkor, majd 24 óránként, token nélkül. A csomagot SHA-256 ujjlenyomattal ellenőrzi; ezután az NBMODES megkérdezi: „Telepíti most?” (adás közben soha), és újraindul, amikor az állomás tétlen.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

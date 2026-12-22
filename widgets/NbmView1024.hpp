@@ -78,6 +78,45 @@ namespace nbm
       return with (false);
     }
 
+    // IC8TEM-Claude (22/12, voce 562, IK5AEQ): larghezza della colonna destra. Era quella della compatta (316 px): una riga
+    // FT8 di Frequenza RX (24 caratteri di ora, dB, DT, Hz e poi il messaggio) finiva con «…» proprio sul rapporto, mentre
+    // ad Attivita' di banda avanzavano ~240 px vuoti. Ora 47 caratteri interi («IK5AEQ VE3/DL1ABCD/P -12»), se Attivita'
+    // di banda ne tiene 57 (messaggio, pallino e paese). minW: il minimo della compatta (Tx1-Tx6 e pulsanti interi)
+    constexpr int kRxChars = 47, kBandChars = 57;
+    constexpr int kTextSide = 2 + 8 + 18;   // cornice, margine del documento e barra di scorrimento
+    // IC8TEM-Claude (22/12, voce 583): sopra questa larghezza la colonna destra cresce in proporzione. A 1920 px restava di
+    // ~400 px e ad Attivita' di banda ne avanzavano circa 1000 vuoti
+    constexpr int kWideFrom = 1280;
+
+    inline int rxColumnWidth (int total, double charPx, int minW)
+    {
+      if (charPx <= 0 || total <= 0) return minW;
+      int const rx = int (std::ceil (kRxChars * charPx)) + kTextSide;
+      int const band = int (std::ceil (kBandChars * charPx)) + kTextSide;
+      int const wide = total > kWideFrom ? int (std::ceil (double (rx) * total / kWideFrom)) : rx;
+      return std::max (minW, std::min (wide, total - band));
+    }
+
+    // altezza della finestra dopo un cambio di vista: quella di prima, mai sotto il minimo della vista e mai oltre lo
+    // schermo (area utile meno titolo e bordi). 0 = niente da cambiare
+    inline int keepHeight (int now, int before, int minH, int screenH)
+    {
+      int want = before > 0 ? before : now;
+      if (screenH > 0) want = std::min (want, screenH);
+      want = std::max (want, minH);
+      return want < now ? want : 0;
+    }
+
+    // IC8TEM-Claude (22/12, voce 562, foto in MSK144 coi comandi aperti): altezza del riquadro Comandi. Tutto il contenuto
+    // (full) se sotto la testata di Frequenza RX restano kCommandsRxRows righe, se no quello che resta (il riquadro scorre).
+    // others: le altre parti della colonna con i loro spazi, senza Frequenza RX e senza il riquadro
+    constexpr int kCommandsRxRows = 5;
+
+    inline int commandsHeight (int full, int colH, int headH, int others, double rowPx)
+    {
+      return std::max (0, std::min (full, colH - headH - others - textHeightFor (kCommandsRxRows, rowPx)));
+    }
+
     struct Cell
     {
       int row, col;

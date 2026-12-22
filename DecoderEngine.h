@@ -82,6 +82,7 @@ typedef struct {
   int32_t wide_dx_search;
   int32_t multiple_instances;
   int32_t skip_first_message;
+  int32_t no_heard_history;   /* IC8TEM-Claude (22/12, voce 577): 1 = "AP history" off; 0 (zeroed request) = on, as before */
   float eme_delay_seconds;
   char mycall[12];
   char my_base_call[12];

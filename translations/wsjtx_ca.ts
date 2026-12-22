@@ -6603,6 +6603,26 @@ Error(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Ordres del mode: Tx/Rx Hz, informe, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Mostra el quadre d’ordres de la vista compacta sota els botons; Freqüència RX queda més baixa</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Feu clic per mostrar les ordres aquí, sota els botons.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Més…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vista 1024 (FT8 essencial)</translation>
+    </message>
+    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   de K1JT</translation>
     </message>
@@ -18870,13 +18890,13 @@ Més tard: t'ho tornarem a preguntar al proper inici.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES només mira les versions oficials a GitHub, en iniciar-se, com a màxim un cop al dia, sense cap testimoni. El paquet es verifica amb la seva empremta SHA-256; després NBMODES pregunta «Instal·lar ara?» (mai mentre transmet) i es reinicia quan l'estació està inactiva.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES només mira les versions oficials a GitHub, en iniciar-se, i després cada 24 hores, sense cap testimoni. El paquet es verifica amb la seva empremta SHA-256; després NBMODES pregunta «Instal·lar ara?» (mai mentre transmet) i es reinicia quan l'estació està inactiva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Versió de desenvolupament: NBMODES només mira les versions de desenvolupament a GitHub (marcades -dev), en iniciar-se, com a màxim un cop al dia, sense cap testimoni. El paquet es verifica amb la seva empremta SHA-256; després NBMODES pregunta «Instal·lar ara?» (mai mentre transmet) i es reinicia quan l'estació està inactiva.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Versió de desenvolupament: NBMODES només mira les versions de desenvolupament a GitHub (marcades -dev), en iniciar-se, i després cada 24 hores, sense cap testimoni. El paquet es verifica amb la seva empremta SHA-256; després NBMODES pregunta «Instal·lar ara?» (mai mentre transmet) i es reinicia quan l'estació està inactiva.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

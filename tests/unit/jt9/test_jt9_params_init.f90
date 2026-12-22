@@ -183,11 +183,13 @@ contains
     call assert_true(all(value%listutc == 0), 'unused decode-list times have a zero baseline')
     call assert_true(all(value%mybcall == ' ') .and. all(value%hisbcall == ' '), &
          'unused base calls are blank padded')
-    call assert_true(.not. any(logical([value%nagainfil, value%nstophint, value%nhint, value%fmaskact, &
+    call assert_true(.not. any(logical([value%nagainfil, value%nstophint, value%fmaskact, &
          value%lft8lowth, value%lft8subpass, value%ltxing, value%lhideft8dupes, value%lhound, &
          value%lcommonft8b, value%lapmyc, value%lmodechanged, &
          value%lbandchanged, value%lenabledxcsearch, value%lwidedxcsearch, value%lmultinst, value%lskiptx1])), &
          'unused logical fields have a false baseline')
+    ! voce 577: «AP storico» acceso di serie anche da riga di comando e in streaming
+    call assert_true(logical(value%nhint), 'AP history is on by default')
   end subroutine assert_baseline
 
   subroutine assert_true(condition, message)

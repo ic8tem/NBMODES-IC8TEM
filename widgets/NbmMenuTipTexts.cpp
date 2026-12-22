@@ -65,6 +65,7 @@ namespace nbm
         {"actionOpen_log_directory", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files."), nullptr, false, false},
         {"actionOpen_ADIF_log_folder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder that contains the ADIF log."), nullptr, false, false},
         {"nbmMenuImportQso", QT_TRANSLATE_NOOP ("NbmMenuTips", "Copies into the NBMODES log the QSOs made with another program."), nullptr, true, false},
+        {"nbmActOtherAdif", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the log of another program for worked before: the file is only read, nothing is copied."), nullptr, false, false},
         {"nbmMenuLogUpload", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sends each QSO to the online logs by itself. Needs the Internet."), nullptr, false, false},
         {"nbmActUploadQrz", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook."), nullptr, false, false},
         {"nbmActUploadClubLog", QT_TRANSLATE_NOOP ("NbmMenuTips", "As soon as you save a QSO it is sent to Club Log. Needs your Club Log login."), nullptr, false, false},

@@ -6678,6 +6678,26 @@ Fejl(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Tilstandens kommandoer: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Viser kommandofeltet fra den kompakte visning under knapperne; RX-frekvens bliver kortere</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klik for at vise kommandoerne her, under knapperne.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mere…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-visning (FT8, det vigtigste)</translation>
+    </message>
+    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   by K1JT</translation>
     </message>
@@ -19656,13 +19676,13 @@ Senere: du bliver spurgt igen ved næste start.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES kigger kun efter de officielle udgivelser på GitHub, ved opstart, højst én gang om dagen, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES kigger kun efter de officielle udgivelser på GitHub, ved opstart, og derefter hver 24. time, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Udviklingsversion: NBMODES kigger kun efter udviklingsudgivelserne på GitHub (mærket -dev), ved opstart, højst én gang om dagen, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Udviklingsversion: NBMODES kigger kun efter udviklingsudgivelserne på GitHub (mærket -dev), ved opstart, og derefter hver 24. time, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

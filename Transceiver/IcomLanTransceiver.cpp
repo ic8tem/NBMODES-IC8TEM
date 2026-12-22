@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "Audio/NbmIcomLan.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include "moc_IcomLanTransceiver.cpp"
 
@@ -86,6 +87,7 @@ int IcomLanTransceiver::do_start ()
 {
   CAT_TRACE ("starting");
   if (wrapped_) wrapped_->start (0);
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
 
   auto settings = nbm::icomlan::settings ();
   QString host;
@@ -115,6 +117,7 @@ int IcomLanTransceiver::do_start ()
   CAT_INFO ("Icom LAN: " << model << " CI-V 0x" << QString::number (civ_, 16).toUpper () << " at " << host << ':' << port);
   mode_split_.reset ();
   keyed_ = false;
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   update_rx_frequency (read_frequency ());
   observe_mode (read_mode ());
   // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub (o

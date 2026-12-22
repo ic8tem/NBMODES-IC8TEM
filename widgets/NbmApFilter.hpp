@@ -270,6 +270,19 @@ namespace nbm
     settings.setValue (ft8ApMigrationKey (), true);
     return true;
   }
+  // IC8TEM-Claude (22/12, voce 577): «AP storico» (NBM/ApHistory) fino alla 1.12.0 non aveva effetto e il passaggio si
+  // faceva sempre. Ora comanda davvero: chi l'aveva spenta perderebbe circa il 6% delle righe FT8 senza guadagnare CPU,
+  // quindi si riaccende una volta sola per profilo, come «Abilita AP» qui sopra. Dopo vale la scelta dell'operatore.
+  inline QString const& apHistoryKey () {static QString const key {QStringLiteral ("NBM/ApHistory")}; return key;}
+  inline QString const& apHistoryMigrationKey () {static QString const key {QStringLiteral ("NBM/ApHistoryMigrated1130")}; return key;}
+  inline bool loadApHistorySetting (QSettings& settings)
+  {
+    if (settings.value (apHistoryMigrationKey (), false).toBool ())
+      return settings.value (apHistoryKey (), true).toBool ();
+    settings.setValue (apHistoryKey (), true);
+    settings.setValue (apHistoryMigrationKey (), true);
+    return true;
+  }
   inline bool apMyCallStarts (bool tune, QString const& mode) {return !tune && mode == QLatin1String ("FT8");}
   inline bool apMyCallExpired (bool transmitting, qint64 nowMs, qint64 lastTxMs)
   {

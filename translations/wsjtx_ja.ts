@@ -6673,6 +6673,26 @@ Error(%2): %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>モードの操作: Tx/Rx Hz、レポート、F Tol、T/R、CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>コンパクト表示の操作ボックスをボタンの下に表示します。受信周波数の欄は短くなります</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>クリックすると、ここ（ボタンの下）に操作を表示します。</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>その他…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 表示（FT8 基本）</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <location filename="../widgets/mainwindow.cpp" line="5358"/>
@@ -19530,13 +19550,13 @@ Later: you will be asked again at the next start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES は GitHub の公式リリースだけを、起動時に1日1回まで、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES は GitHub の公式リリースだけを、起動時とその後24時間ごとに、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>開発ビルド: NBMODES は GitHub の開発リリース(-dev タグ)だけを、起動時に1日1回まで、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>開発ビルド: NBMODES は GitHub の開発リリース(-dev タグ)だけを、起動時とその後24時間ごとに、トークンなしで確認します。パッケージは SHA-256 フィンガープリントで検証され、その後 NBMODES が「今すぐインストールしますか?」と尋ね(送信中は尋ねません)、局が待機中のときに再起動します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

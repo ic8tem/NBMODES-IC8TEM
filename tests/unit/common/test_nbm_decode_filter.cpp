@@ -1,6 +1,7 @@
 // IC8TEM-Claude (6/12, COMMIT-MANCANTI voce 37, JTDX-2 «nascondi il proprio continente»): prove del filtro
 // delle decodifiche (logbook/NbmFilters.hpp) con il continente del mio nominativo.
 #include <QtTest>
+#include <QFile>
 #include "logbook/NbmFilters.hpp"
 
 class TestNbmDecodeFilter : public QObject
@@ -202,6 +203,344 @@ private Q_SLOTS:
     QVERIFY (shown (f, "CQ DL1ABC JO62", me, noDx, "EU"));
     // senza il mio nominativo nessuna riga e' «per me»
     QVERIFY (!nbm::addressedToMe ("I0TST DL1ABC JO62", QString {}, &baseCall));
+  }
+
+  // IC8TEM-Claude (22/12, voce 561, IK0NHT): col filtro sugli europei MW7 e PA0 si vedevano in Frequenza RX.
+  // La riga e' descritta come fa MainWindow::nbmRxFrequencyHides
+  static bool hiddenRight (nbm::DecodeFilter const& f, QString const& msg, QStringList const& dx,
+                           QString const& continent, bool worked = false, bool averaged = false)
+  {
+    nbm::RxFrequencyLine line;
+    line.averaged = averaged;
+    line.alwaysShown = nbm::alwaysShown (msg, QStringLiteral ("I0TST"), dx, &baseCall);
+    line.hiddenByVisibility = worked;
+    return nbm::hiddenInRxFrequency (f, line, [&] {return f.accept ({}, continent, {}, {}, true);});
+  }
+
+  void rxFrequencyFilterIsOptional ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("EU");
+    QStringList const dx {"VK2WN", QString {}};
+    QString const european {"IU1TST MW7TST IO73"};
+    // di serie resta tutto com'era: chi e' sulla frequenza RX si vede
+    QVERIFY (!f.forRxFrequency);
+    QVERIFY (!hiddenRight (f, european, dx, "EU"));
+    QVERIFY (!hiddenRight (f, european, dx, "EU", true));
+    f.forRxFrequency = true;
+    QVERIFY (hiddenRight (f, european, dx, "EU"));
+    QVERIFY (hiddenRight (f, "PP1TST PA0TST JO21", dx, "EU"));
+    QVERIFY (!hiddenRight (f, "CQ JA1TST PM95", dx, "AS"));
+    QVERIFY (hiddenRight (f, "CQ JA1TST PM95", dx, "AS", true));       // nascosta dai gia' lavorati
+    // per me, del DX in corso (anche chi lo chiama) e medie: sempre
+    QVERIFY (!hiddenRight (f, "I0TST PD1TST JO21", dx, "EU", true));
+    QVERIFY (!hiddenRight (f, "VK2WN MW7TST IO73", dx, "EU", true));
+    QVERIFY (!hiddenRight (f, "PD3TST VK2WN QG61", dx, "OC", true));
+    QVERIFY (!hiddenRight (f, european, dx, "EU", true, true));
+    // «Filtri» spenti: contano solo gli altri filtri
+    f.enabled = false;
+    QVERIFY (!hiddenRight (f, european, dx, "EU"));
+    QVERIFY (hiddenRight (f, european, dx, "EU", true));
+  }
+
+  // revisione: con «decodifiche» spenta (filtri solo per il cluster) la riga si vede in Attivita' di banda, quindi anche qui
+  void rxFrequencyFollowsTheDecodesPill ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.forRxFrequency = true;
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("EU");
+    QStringList const noDx;
+    QVERIFY (hiddenRight (f, "IU1TST MW7TST IO73", noDx, "EU"));
+    f.forDecodes = false;
+    QVERIFY (!hiddenRight (f, "IU1TST MW7TST IO73", noDx, "EU"));
+    QVERIFY (hiddenRight (f, "IU1TST MW7TST IO73", noDx, "EU", true));   // gli altri filtri non dipendono dalla pillola
+  }
+
+  // revisione: «TNX 73 GL» del DX in corso non porta nominativi (cty.dat non trova «73», «GL» sarebbe l'Inghilterra)
+  void rxFrequencyKeepsTheFreeTextOfTheQso ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.forRxFrequency = true;
+    auto const rejected = [] {return false;};
+    nbm::RxFrequencyLine line;
+    line.hiddenByVisibility = true;
+    QVERIFY (nbm::hiddenInRxFrequency (f, line, rejected));      // testo libero senza un DX in corso: come a sinistra
+    line.freeTextInQso = true;
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, rejected));
+    line.hiddenByCqOnly = true;
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, rejected));
+  }
+
+  // revisione: anche «CQ/73» nasconde righe in Attivita' di banda; e la finestra Filtri si interroga solo se serve
+  void rxFrequencyFollowsCqOnly ()
+  {
+    nbm::DecodeFilter f;
+    int asked {0};
+    auto const accepts = [&asked] {++asked; return true;};
+    nbm::RxFrequencyLine line;
+    line.hiddenByCqOnly = true;
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, accepts));      // di serie: spento
+    f.forRxFrequency = true;
+    QVERIFY (nbm::hiddenInRxFrequency (f, line, accepts));       // «Filtri» spenti: CQ/73 non dipende da loro
+    line.alwaysShown = true;
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, accepts));
+    line = nbm::RxFrequencyLine {};
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, accepts));
+    QCOMPARE (asked, 0);
+    f.enabled = true;
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, accepts));
+    QCOMPARE (asked, 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): che cosa toccano le pillole di «Si applica a» e «solo per W&P e CQ: il primo (si
+  // vede tutto)». Prima «Wait and Pounce» non faceva niente, e con «solo per W&P…» i paesi sparivano lo stesso
+  void pillsDecideWhatTheFiltersTouch_data ()
+  {
+    QTest::addColumn<bool> ("enabled");
+    QTest::addColumn<bool> ("forDecodes");
+    QTest::addColumn<bool> ("forWaitPounce");
+    QTest::addColumn<bool> ("onlyForPounce");
+    QTest::addColumn<bool> ("hides");
+    QTest::addColumn<bool> ("limits");
+    QTest::newRow ("di serie") << false << true << false << false << false << false;
+    QTest::newRow ("Filtri accesi") << true << true << false << false << true << false;
+    QTest::newRow ("... e Wait and Pounce") << true << true << true << false << true << true;
+    QTest::newRow ("solo per W&P: si vede tutto") << true << true << false << true << false << true;
+    QTest::newRow ("solo per W&P e Wait and Pounce") << true << true << true << true << false << true;
+    QTest::newRow ("decodifiche spenta") << true << false << false << false << false << false;
+    QTest::newRow ("decodifiche spenta, Wait and Pounce") << true << false << true << false << false << true;
+    QTest::newRow ("Filtri spenti: le pillole non contano") << false << true << true << true << false << false;
+  }
+
+  void pillsDecideWhatTheFiltersTouch ()
+  {
+    QFETCH (bool, enabled);
+    QFETCH (bool, forDecodes);
+    QFETCH (bool, forWaitPounce);
+    QFETCH (bool, onlyForPounce);
+    nbm::DecodeFilter f;
+    QVERIFY (!f.forWaitPounce);      // di serie il W&P sceglie come prima
+    f.enabled = enabled;
+    f.forDecodes = forDecodes;
+    f.forWaitPounce = forWaitPounce;
+    QTEST (f.hidesLines (onlyForPounce), "hides");
+    QTEST (f.limitsPounce (onlyForPounce), "limits");
+    // Frequenza RX (voce 561) segue la stessa regola; CQ/73 non e' un filtro di questa finestra e vale sempre
+    f.forRxFrequency = true;
+    nbm::RxFrequencyLine line;
+    line.onlyForPounce = onlyForPounce;
+    QTEST (nbm::hiddenInRxFrequency (f, line, [] {return false;}), "hides");
+    QVERIFY (!nbm::hiddenInRxFrequency (f, line, [] {return true;}));
+    line.hiddenByCqOnly = true;
+    QVERIFY (nbm::hiddenInRxFrequency (f, line, [] {return true;}));
+  }
+
+  // voce 576: righe tardive «(L)» e a priori confermate, le stesse regole delle righe normali
+  void lateAndConfirmedLinesFollowTheNormalRules_data ()
+  {
+    QTest::addColumn<bool> ("keyword");
+    QTest::addColumn<bool> ("visibility");
+    QTest::addColumn<bool> ("filters");
+    QTest::addColumn<bool> ("onlyForPounce");
+    QTest::addColumn<bool> ("alwaysShown");
+    QTest::addColumn<bool> ("mineOnlyLeft");
+    QTest::addColumn<int> ("view");
+    int const everywhere = int (nbm::LineView::Everywhere), right = int (nbm::LineView::RxFrequencyOnly),
+      nowhere = int (nbm::LineView::Nowhere);
+    QTest::newRow ("nessun filtro") << false << false << false << false << false << false << everywhere;
+    QTest::newRow ("parola chiave") << true << false << false << false << false << false << nowhere;
+    QTest::newRow ("parola chiave, per me") << true << true << false << false << true << false << nowhere;
+    QTest::newRow ("parola chiave, per me, W&P armato") << true << true << false << false << true << true << nowhere;
+    QTest::newRow ("gia' lavorata") << false << true << false << false << false << false << nowhere;
+    QTest::newRow ("gia' lavorata, chiama me") << false << true << false << false << true << false << right;
+    QTest::newRow ("gia' lavorata, chiama me, W&P armato") << false << true << false << false << true << true << everywhere;
+    QTest::newRow ("continente") << false << false << true << false << false << false << nowhere;
+    QTest::newRow ("solo per W&P: parola chiave o gia' lavorata") << false << true << false << true << false << false << everywhere;
+    QTest::newRow ("solo per W&P: gia' lavorata, chiama me") << false << true << false << true << true << false << everywhere;
+  }
+
+  void lateAndConfirmedLinesFollowTheNormalRules ()
+  {
+    QFETCH (int, view);
+    QFETCH (bool, keyword);
+    QFETCH (bool, visibility);
+    QFETCH (bool, filters);
+    QFETCH (bool, onlyForPounce);
+    QFETCH (bool, alwaysShown);
+    QFETCH (bool, mineOnlyLeft);
+    nbm::LineFacts line;
+    line.keywordRejected = keyword;
+    line.hiddenByVisibility = visibility;
+    line.hiddenByFilters = filters;
+    line.onlyForPounce = onlyForPounce;
+    line.alwaysShown = alwaysShown;
+    line.mineOnlyLeft = mineOnlyLeft;
+    QCOMPARE (int (nbm::lineView (line)), view);
+  }
+
+  // revisione della voce 576: chi chiama me ed e' nascosto da una scelta «Nascondi» sta in Frequenza RX; se quella
+  // finestra non lo scrive resta in Attivita' di banda, mai in nessuna delle due
+  void aLineForMeIsAlwaysInOneOfTheTwoWindows ()
+  {
+    using nbm::mineOnlyLeft;
+    QVERIFY (!mineOnlyLeft (true, true, false, false));     // la scrive Frequenza RX, come sempre
+    QVERIFY (mineOnlyLeft (true, true, true, false));       // W&P armato, o Best S+P armato in FT4
+    QVERIFY (mineOnlyLeft (true, false, false, false));     // «IC8TEM K1ABC» fuori dalla frequenza RX per IC8TEM/P
+    QVERIFY (!mineOnlyLeft (false, true, true, false));     // non per me: l'operatore ha scelto di nasconderla
+    QVERIFY (!mineOnlyLeft (false, false, true, false));
+    QVERIFY (!mineOnlyLeft (true, true, true, true));       // Fox: le due finestre hanno altri usi
+
+    auto const main = source ("widgets/mainwindow.cpp");
+    auto const late = source ("widgets/mainwindow_late.cpp");
+    QVERIFY (main.contains ("bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);"));
+    QVERIFY (main.contains ("if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) "
+                            "&& m_config.insert_blank ()) {"));
+    QVERIFY (main.contains ("DecodeOutputPlan::shouldDisplayLeft(bAvgMsg, decodeContext.mode, decodeContext.specOp, hiddenLeft, "
+                            "m_config.filters_for_Wait_and_Pounce_only())"));
+    // la stessa condizione chiude la finestra e fa tenere la riga a sinistra
+    QVERIFY (main.contains ("if (!nbmRightClosed ()) { "));
+    QVERIFY (late.contains ("return pounce || (m_bestSP.armed () && m_mode == \"FT4\");"));
+    QVERIFY (late.contains ("return nbmLateRouting (dt).displayRight && !nbmRightClosed ();"));
+    // chiusa vuol dire anche: nascosta dalle due liste QO-100, o mai usata da chi chiama (riga «S» del doppio ascolto)
+    QVERIFY (late.contains ("return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), "
+                            "m_config.my_callsign (), +baseOf), routing.displayRight, rightNotUsed || nbmRightClosed () "
+                            "|| !ui->rh_decodes_widget->isVisibleTo (this), SpecOp::FOX == m_specOp);"));
+    QVERIFY (main.contains ("bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));"));
+    QVERIFY (main.contains ("if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    // una media non passa mai da sinistra: se e' per me e la destra e' chiusa, ci va
+    QVERIFY (main.contains ("} else if (bAvgMsg && for_us) { ui->decodedTextBrowser->displayDecodedText (decodedtext0,"));
+  }
+
+  static QString source (char const * file)
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/") + QString::fromLatin1 (file)};
+    if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+    // i commenti non contano: una chiamata solo commentata non deve sembrare codice
+    static QRegularExpression const comment {QStringLiteral ("(?:^|(?<=[\\s;{}),]))//[^\\n]*")};
+    return QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+  }
+
+  // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
+  // saltare conteneva «RxFreq» senza fine riga e saltava anche questa
+  void theChoiceIsWrittenInTheLog ()
+  {
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    QString const opening {QStringLiteral ("static QRegularExpression const skip {R\"(")};
+    int const at = layout.indexOf (opening);
+    QVERIFY (at >= 0);
+    int const from = at + opening.size ();
+    int const to = layout.indexOf (QStringLiteral (")\"};"), from);
+    QVERIFY (to > from);
+    QRegularExpression const skip {layout.mid (from, to - from)};
+    QVERIFY2 (skip.isValid (), qPrintable (skip.errorString ()));
+    for (auto const * key : {"NBM/Filter/ForRxFrequency", "NBM/Filter/ForDecodes", "NBM/Filter/OnlyNew", "NBM/Filter/On"})
+      QVERIFY2 (!skip.match (QString::fromLatin1 (key)).hasMatch (), key);
+    // RxFreq_old si riscrive a ogni cambio della frequenza RX: riempirebbe il registro
+    for (auto const * key : {"Common/RxFreq", "RxFreq_old", "Common/FST4W_RxFreq", "Common/TxFreq", "TxFreq_old", "Common/DialFreq",
+                             "MainWindow/geometry"})
+      QVERIFY2 (skip.match (QString::fromLatin1 (key)).hasMatch (), key);
+  }
+
+  // I tre punti che scrivono una decodifica in Frequenza RX passano dalla regola: periodo, riga tardiva, AP confermata
+  void everyDecodePathAsksTheRule ()
+  {
+    auto const main = source ("widgets/mainwindow.cpp");
+    QVERIFY (main.contains ("if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, "
+                            "hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (), bAvgMsg, for_us)) {"));
+    // seconda revisione: «Riduci decodifiche false» nasconde a sinistra anche con Bypass, ma non e' un filtro: a destra no
+    QVERIFY (main.contains ("bool hiddenByFilters {false}; applyExperimentalFT8Filter(decodedtext, filtered);"));
+    QVERIFY (main.contains ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification); "
+                            "filtered = filtered || hiddenByFilters; if (!goOn) return;"));
+    QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
+                            "false, nbmLateRouting (decodedtext).forUs);"));
+    QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
+        "if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))"));
+    // la regola: istruzioni intere, cosi' si vedono anche un «!» perso, due argomenti scambiati o il valore di serie
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    int const start = layout.indexOf ("bool MainWindow::nbmRxFrequencyHides (");
+    QVERIFY (start >= 0);
+    auto const body = layout.mid (start, layout.indexOf ("bool MainWindow::nbmFilterAccepts (", start) - start);
+    for (auto const * what : {
+          "nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByVisibility, bool averaged, bool forUs) {",
+          "if (!m_nbmFilter.forRxFrequency) return false;",
+          "line.averaged = averaged;",
+          "line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);",
+          "line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ()) "
+            "&& DecodeOutputPlan::freeTextWithoutSender (decoded);",
+          "line.hiddenByVisibility = hiddenByVisibility;",
+          "line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();",
+          "if (nbmCqOnlyFilters ()) {",
+          "if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ()) { text.remove ('?'); "
+            "words.replaceInStrings (QStringLiteral (\"?\"), QString {}); }",
+          "line.hiddenByCqOnly = !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());",
+          "return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});"})
+      QVERIFY2 (body.contains (QString::fromLatin1 (what)), what);
+    // la pillola: spenta di serie, letta, salvata, spenta da «Ripristina»; e la finestra di sinistra usa la stessa CQ/73
+    for (auto const * what : {
+          "f.forRxFrequency = m_settings->value (\"NBM/Filter/ForRxFrequency\", false).toBool ();",
+          "fRx->setChecked (m_settings->value (\"NBM/Filter/ForRxFrequency\", false).toBool ());",
+          "fRx->setChecked (false);",
+          "m_settings->setValue (\"NBM/Filter/ForRxFrequency\", fRx->isChecked ());",
+          "bool MainWindow::nbmFilterAccepts (DecodedText const& decoded) { if (nbmFilterAlwaysShown (decoded)) return true;"})
+      QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
+    QVERIFY (source ("widgets/displaytext.cpp").contains (
+        "if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))"));
+  }
+
+  // voce 576: ogni punto passa dalla regola. Il comportamento col programma intero e' in test_wsjtx_wait_features
+  void everyChoiceOfACallAsksThePill ()
+  {
+    auto const main = source ("widgets/mainwindow.cpp");
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    auto const late = source ("widgets/mainwindow_late.cpp");
+    auto const ap = source ("widgets/mainwindow_apfilter.cpp");
+    // la vista: righe normali, meteor scatter, tardive, a priori confermate
+    QVERIFY (main.contains ("if (nbmFilterHides (decodedtext)) return; bool displayed;"));
+    QVERIFY (main.contains ("bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);"));
+    QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
+                            "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
+                            "<< l.toStdString ()); continue; }"));
+    QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
+    QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
+    QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
+                          "LOG_INFO (\"AP-filtro: confermata ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));
+    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) ui->decodedTextBrowser->displayDecodedText (dt,"));
+    // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
+    for (auto const * text : {&main, &late, &ap})
+      {
+        QVERIFY (!text->contains ("m_nbmFilter."));
+        QVERIFY (!text->contains ("!nbmFilterAccepts ("));
+      }
+    // la scelta di chi chiamare: W&P e «CQ:», Best S+P, Caccia (la coda e chi chiama me restano fuori)
+    QVERIFY (main.contains ("bool const pounceCq = pounce && text.contains(\" CQ \") && m_config.Wait_features_enabled() "
+                            "&& !nbmDirectedCqNotForMe (decodedtext.message ())"));
+    QVERIFY (main.contains ("&& !nbmFilterSkipsCall (decodedtext, \"W&P\");"));
+    for (auto const * who : {"First", "Distance", "Priority", "Maximum", "Minimum"})
+      QVERIFY2 (main.contains (QStringLiteral ("bool const selectPounce%1 = pounceCq && ").arg (QString::fromLatin1 (who))), who);
+    QVERIFY (main.contains ("if (nbmFilterSkipsCall (message, \"Best S+P\")) return {};"));
+    QVERIFY (layout.contains ("if (!callsMe && !(m_nbmHunt.queueOn && m_nbmHunt.queue.contains (facts.sender)) "
+                              "&& nbmFilterSkipsCall (d, \"CACCIA\")) continue;"));
+    for (auto const * what : {
+          "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
+          "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
+          "if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;",
+          "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
+          "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
+            "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "
+            "line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded); "
+            "line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded); return nbm::lineView (line);",
+          "f.forWaitPounce = m_settings->value (\"NBM/Filter/ForWaitPounce\", false).toBool ();",
+          "auto * fWp = check (tr (\"Wait and Pounce\"), \"NBM/Filter/ForWaitPounce\", false);",
+          "m_settings->setValue (\"NBM/Filter/ForWaitPounce\", fWp->isChecked ());"})
+      QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
+    // «avvisi sonori mai» (IC8TEM, 5/12): la pillola non poteva fare niente e non c'e' piu'
+    QVERIFY (!layout.contains ("sound alerts"));
   }
 
 };

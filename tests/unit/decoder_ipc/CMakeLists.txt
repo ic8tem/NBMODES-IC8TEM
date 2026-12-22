@@ -65,6 +65,7 @@ add_test (NAME test_decoder_ipc_layout COMMAND test_decoder_ipc_layout)
 add_executable (test_decoder_ipc_handshake
   test_decoder_ipc_handshake.cpp
   ${CMAKE_SOURCE_DIR}/DecoderIpc.cpp
+  ${CMAKE_SOURCE_DIR}/lib/shmem.cpp
 )
 target_link_libraries (test_decoder_ipc_handshake wsjt_cxx Qt5::Test)
 target_compile_definitions (test_decoder_ipc_handshake PRIVATE

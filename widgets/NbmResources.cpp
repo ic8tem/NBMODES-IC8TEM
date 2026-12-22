@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmResources.hpp"
+#include "NbmMacMemory.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <algorithm>
 
@@ -18,10 +19,41 @@
 #include <tlhelp32.h>
 #else
 #include <unistd.h>
+#ifdef Q_OS_MACOS
+#include <mach/mach.h>
+#include <sys/sysctl.h>
+#endif
 #endif
 
 namespace nbm
 {
+  // IC8TEM-Claude (20/12, voce 551): memoria sul Mac, vedi NbmMacMemory.hpp
+  namespace macmem
+  {
+    int pressureLevel ()
+    {
+#ifdef Q_OS_MACOS
+      int level = 0;
+      size_t size = sizeof level;
+      if (sysctlbyname ("kern.memorystatus_vm_pressure_level", &level, &size, nullptr, 0) == 0
+          && (level == kNormal || level == kWarning || level == kCritical))
+        return level;
+#endif
+      return kUnknown;
+    }
+
+    double footprintMB ()
+    {
+#ifdef Q_OS_MACOS
+      task_vm_info_data_t info {};
+      mach_msg_type_number_t count = TASK_VM_INFO_COUNT;
+      if (task_info (mach_task_self (), TASK_VM_INFO, reinterpret_cast<task_info_t> (&info), &count) == KERN_SUCCESS)
+        return double (info.phys_footprint) / 1048576.0;
+#endif
+      return -1.;
+    }
+  }
+
   int cpuCount () {return QThread::idealThreadCount ();}
 
   // IC8TEM-Claude (4/12, risorse): orologio monotono condiviso, partito alla prima lettura
@@ -40,6 +72,9 @@ namespace nbm
     m.cb = sizeof m;
     if (GetProcessMemoryInfo (GetCurrentProcess (), reinterpret_cast<PROCESS_MEMORY_COUNTERS *> (&m), sizeof m))
       return m.PrivateUsage / 1048576.0;
+#elif defined (Q_OS_MACOS)
+    // IC8TEM-Claude (20/12, voce 551): sul Mac phys_footprint (prima -1: la guardia della cascata su GPU non partiva)
+    return nbm::macmem::footprintMB ();
 #endif
     return -1.;
   }
