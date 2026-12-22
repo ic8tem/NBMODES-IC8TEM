@@ -5,6 +5,7 @@
 #include <QtTest>
 #include <QTemporaryDir>
 #include <QProcess>
+#include "NbmVerboseRest.hpp"
 #include "widgets/NbmHousekeeping.hpp"
 
 namespace hk = nbm::housekeeping;
@@ -318,6 +319,85 @@ private slots:
               qPrintable (lines.join ('\n')));
     QVERIFY (QFile::exists (data.absoluteFilePath (day (today.addDays (-1)))));
     QVERIFY (QFile::exists (data.absoluteFilePath ("NBMODES-verbose.log")));
+  }
+
+  // voce 549: registro mai archiviato, sette sere da 60 MB (qui in KB). All'avvio se ne leggono 64, il resto entra in
+  // archivio intero; col tetto dei 200 restano gli ultimi 200, senza buchi, e la copia accorciata tiene la sua ora
+  void registroEnorme ()
+  {
+    QTemporaryDir tmp;
+    QDir const data {tmp.path ()};
+    auto const read = [&data] (QString const& name) {
+        QFile f {data.absoluteFilePath (name)};
+        return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {"(manca)"};
+      };
+    QByteArray text;
+    for (int day = 10; day < 17; ++day)
+      for (int i = 0; i < 600; ++i)
+        text += "[SYSLOG][2026-12-" + QByteArray::number (day) + " 20:00:00.000000][info] " + QByteArray::number (i).rightJustified (49, '.') + '\n';
+    QDateTime const written {QDate {2026, 12, 16}, QTime {23, 0}, Qt::UTC};
+    QFile log {data.absoluteFilePath ("NBMODES-verbose.log")};
+    QVERIFY (log.open (QIODevice::WriteOnly));
+    QCOMPARE (log.write (text), qint64 (text.size ()));
+    QVERIFY (log.flush () && log.setFileTime (written, QFileDevice::FileModificationTime));
+    log.close ();
+    nbm::restVerboseLog (data, {}, {QDate {2026, 12, 17}, QTime {12, 0}, Qt::UTC}, 64 * 1024);
+    // un accorciamento interrotto si butta se la copia c'e' ancora; le copie dell'operatore e i pezzi in attesa no
+    QString const other {data.absoluteFilePath ("verbose-archive/NBMODES-verbose-2026-12-15.log.")};
+    for (char const * end : {"accorciata", "backup", "0.part"}) touch (other + end);
+    QVERIFY (data.mkpath ("verbose-logs"));
+    QString const oldCopy {data.absoluteFilePath ("verbose-logs/NBMODES-verbose_1.log")};
+    touch (oldCopy, "", written);
+    touch (hk::shortened (oldCopy));
+    qint64 const cap = 200 * 1024;
+    qint64 before = 0, after = 0;
+    auto const r = hk::capVerboseCopies (data, cap, &before, &after);
+    QCOMPARE (before, qint64 (text.size ()));   // l'archiviazione non perde niente
+    QCOMPARE (r.files, 1);
+    QCOMPARE (r.failed, 0);
+    QVERIFY (!QFile::exists (other + "accorciata") && !QFile::exists (hk::shortened (oldCopy)));
+    QVERIFY (QFile::exists (other + "backup") && QFile::exists (other + "0.part"));
+    QString const whole {"verbose-archive/NBMODES-verbose-2026-12-15-2.log"};
+    auto const all = read (whole) + read ("verbose-archive/NBMODES-verbose-2026-12-15.log") + read ("NBMODES-verbose.log");
+    QCOMPARE (after, qint64 (all.size ()));
+    // un ottavo di margine: al prossimo avvio, con poche righe in piu', non si riscrive niente
+    QVERIFY2 (all.size () <= cap - cap / 8 && all.size () > cap - cap / 8 - 200, qPrintable (QString::number (all.size ())));
+    QVERIFY (text.endsWith (all));
+    QVERIFY (all.startsWith ("[SYSLOG]"));
+    QCOMPARE (QFileInfo {data.absoluteFilePath (whole)}.lastModified ().toUTC (), written);
+    QCOMPARE (hk::capVerboseCopies (data, cap).files, 0);
+    // chiuso a forza fra la cancellazione della copia e la rinomina: quella accorciata e' completa
+    auto const kept = read (whole);
+    QVERIFY (QFile::rename (data.absoluteFilePath (whole), hk::shortened (data.absoluteFilePath (whole))));
+    QCOMPARE (hk::capVerboseCopies (data, cap).files, 0);
+    QCOMPARE (read (whole), kept);
+#ifdef Q_OS_WIN
+    // la cartella cambia ora se dentro nasce un file, anche quando poi si toglie
+    auto const folderTime = [&data] {return QFileInfo {data.absoluteFilePath ("verbose-archive")}.lastModified ();};
+    // un altro programma la tiene aperta: la rinomina aspetta l'avvio dopo, mai una copia a pezzi col nome buono
+    QVERIFY (QFile::rename (data.absoluteFilePath (whole), hk::shortened (data.absoluteFilePath (whole))));
+    {
+      QFile busy {hk::shortened (data.absoluteFilePath (whole))};
+      QVERIFY (busy.open (QIODevice::ReadOnly));
+      auto const changed = folderTime ();
+      QTest::qSleep (50);
+      hk::capVerboseCopies (data, cap);
+      QCOMPARE (folderTime (), changed);
+      QVERIFY (!QFile::exists (data.absoluteFilePath (whole)));
+    }
+    hk::capVerboseCopies (data, cap);
+    QCOMPARE (read (whole), kept);
+    // di sola lettura non si toglie, e non si riscrive nemmeno: la cartella resta com'era
+    QFile fixed {data.absoluteFilePath (whole)};
+    QVERIFY (fixed.setPermissions (QFile::ReadOwner | QFile::ReadUser));
+    auto const changed = folderTime ();
+    QTest::qSleep (50);
+    auto const skipped = hk::capVerboseCopies (data, cap / 2);
+    QCOMPARE (skipped.failed, 1);
+    QCOMPARE (folderTime (), changed);
+    QCOMPARE (read (whole), kept);
+    QVERIFY (fixed.setPermissions (QFile::ReadOwner | QFile::ReadUser | QFile::WriteOwner | QFile::WriteUser));
+#endif
   }
 
   // una giunzione (o un collegamento) al posto della cartella: non si segue, i file dall'altra parte restano

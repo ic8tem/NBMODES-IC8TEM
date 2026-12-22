@@ -29996,6 +29996,16 @@ Scegli Riprova dopo aver chiuso l&apos;altra istanza.</translation>
         <translation>Errore di memoria condivisa</translation>
     </message>
     <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Il decodificatore della sessione precedente è ancora in funzione</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES si è chiuso senza fermarlo. Aspetta un minuto e riavvia NBMODES. Se succede ancora, riavvia il computer.</translation>
+    </message>
+    <message>
         <source>Unable to create shared memory segment</source>
         <translation type="vanished">Impossibile creare il segmento di memoria condivisa</translation>
     </message>

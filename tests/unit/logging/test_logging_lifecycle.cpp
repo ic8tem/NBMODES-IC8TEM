@@ -1,16 +1,24 @@
 #include "Logger.hpp"
 #include "WSJTXLogging.hpp"
+#include "NbmVerboseRest.hpp"
 
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QLockFile>
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <boost/log/attributes/attribute_set.hpp>
+#include <boost/log/attributes/attribute_value_set.hpp>
+#include <boost/log/attributes/constant.hpp>
 #include <boost/log/core.hpp>
 #include <boost/log/sources/severity_channel_logger.hpp>
+#include <boost/log/utility/setup/filter_parser.hpp>
+#include <chrono>
 #include <set>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -105,6 +113,107 @@ private slots:
     QVERIFY (second.startsWith (first));
     QCOMPARE (second.count ("appended-session"), 1);
     QVERIFY (QDir {QDir {data_path_}.filePath ("logs")}.entryList (QDir::Files).isEmpty ());
+  }
+
+  // voce 549 (22/12, IK0LYL, Mac): il debug della radio nel registro verboso solo se richiesto, su ogni sistema
+  void verbose_rig_debug_only_on_request ()
+  {
+    qunsetenv ("NBM_RIG_DEBUG");
+    for (bool on : {false, true})
+      {
+        nbm::VerboseOptions options;
+        options.rigDebug = on;
+        nbm::writeVerboseOptions (QDir {data_path_}, options);
+        {
+          WSJTXLogging logging {config_path_, QDir {data_path_}};
+          emit_channel ("RIGCTRL", boost::log::trivial::trace, on ? "rig-trace-on" : "rig-trace-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::debug, on ? "rig-debug-on" : "rig-debug-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::info, on ? "rig-info-on" : "rig-info-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::error, on ? "rig-error-on" : "rig-error-off");
+          emit_channel ("SYSLOG", boost::log::trivial::trace, on ? "sys-trace-on" : "sys-trace-off");
+        }
+      }
+    auto const log = read_file (QDir {data_path_}.filePath ("NBMODES-verbose.log"));
+    for (auto message : {"rig-info-off", "rig-error-off", "rig-error-on", "sys-trace-off", "rig-info-on", "sys-trace-on", "rig-debug-on"})
+      QVERIFY2 (log.contains (message), message);
+    for (auto message : {"rig-debug-off", "rig-trace-off", "rig-trace-on"})
+      QVERIFY2 (!log.contains (message), message);
+  }
+
+  // il filtro scritto come testo per Mac e Linux, letto qui dallo stesso interprete di Boost.Log: su ogni canale e livello
+  void verbose_filter_text ()
+  {
+    using boost::log::trivial::severity_level;
+    Logger::init ();   // registra %Severity%; rifarlo qui non si compila con GCC 16 (falso array-bounds di Boost.Log)
+    boost::log::attribute_set const none;   // deve vivere fino a freeze ()
+    for (bool on : {false, true})
+      {
+        auto const filter = boost::log::parse_filter (nbm::verboseFilter (on).toStdString ());
+        for (std::string const channel : {"RIGCTRL", "SYSLOG", "DATALOG", "DECODER"})
+          for (int level = boost::log::trivial::trace; level <= boost::log::trivial::fatal; ++level)
+            {
+              boost::log::attribute_set attributes;
+              attributes["Channel"] = boost::log::attributes::make_constant (channel);
+              attributes["Severity"] = boost::log::attributes::make_constant (static_cast<severity_level> (level));
+              boost::log::attribute_value_set values {attributes, none, none};
+              values.freeze ();
+              bool const expected = channel != "RIGCTRL" || level >= (on ? boost::log::trivial::debug : boost::log::trivial::info);
+              QVERIFY2 (filter (values) == expected, qPrintable (QString::fromStdString (channel) + ' ' + QString::number (level)));
+            }
+      }
+  }
+
+  // un secondo avvio non tocca il registro della prima istanza ancora aperta
+  void second_instance_leaves_the_log_alone ()
+  {
+    QByteArray const old {"[SYSLOG][2020-01-01 00:00:00.000000][info] riga vecchia\n"};
+    auto const path = QDir {data_path_}.filePath ("NBMODES-verbose.log");
+    auto const put = [&] {
+        QFile file {path};
+        QVERIFY (file.open (QIODevice::WriteOnly));
+        QCOMPARE (file.write (old), qint64 (old.size ()));
+      };
+    put ();
+    {
+      QLockFile first {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (first.tryLock (0));
+      auto const before = std::chrono::steady_clock::now ();
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+      // la prima puo' non aver ancora creato i suoi file di lavoro
+      QVERIFY (std::chrono::steady_clock::now () - before >= std::chrono::milliseconds {300});
+    }
+    QVERIFY (read_file (path).startsWith (old));
+    {
+      // la prima sta ancora archiviando: la seconda aspetta prima di aprire il registro
+      QLockFile first {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (first.tryLock (0));
+      auto const work = path + ".nuovo";
+      QVERIFY (QFile::copy (path, work));
+      bool opened = true;
+      put ();
+      std::thread archiving {[&] {
+          std::this_thread::sleep_for (std::chrono::milliseconds {400});
+          opened = read_file (path) != old;
+          QFile::remove (work);
+        }};
+      {
+        WSJTXLogging logging {config_path_, QDir {data_path_}};
+      }
+      archiving.join ();
+      QVERIFY (!opened);
+      QVERIFY (read_file (path) != old);
+    }
+    {
+      // rimasto dopo un crash, col nome di un altro computer (sul Mac cambia con la rete)
+      QFile leftover {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (leftover.open (QIODevice::WriteOnly));
+      QVERIFY (leftover.write ("1\nnbmodes\naltro.local\n") > 0);
+    }
+    {
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+    }
+    QVERIFY (!read_file (path).contains ("riga vecchia"));
+    QVERIFY (!QFile::exists (QDir {data_path_}.filePath ("NBMODES-verbose.lock")));
   }
 
   void asynchronous_writers_flush_exactly_once ()

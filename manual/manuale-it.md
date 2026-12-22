@@ -4885,6 +4885,11 @@ valgono **dal prossimo avvio**. Dalla 1.11.0 i file d'archivio più vecchi di **
 davvero, all'avvio e al massimo una volta al giorno; il file attuale `NBMODES-verbose.log` non si cancella mai. Dalla 1.11.0 i registri verbosi (file attuale e archivio
 insieme) **non superano 200 MB in tutto**.
 
+Dopo la 1.12.0 (voce 549) un registro molto grande non rallenta più l'avvio: la parte più vecchia va in archivio in un
+file solo. Un file d'archivio troppo grande per il tetto dei 200 MB si accorcia, tenendone la fine, invece di sparire
+intero. Su **macOS e Linux** fino alla 1.12.0 il registro si comportava come se «CAT della radio in dettaglio» fosse
+sempre acceso: ora la scelta vale come su Windows. Gli errori del CAT si scrivono sempre.
+
 > **PC vecchi.** Lascia spento «CAT della radio in dettaglio»: scrive ogni domanda alla radio e il file cresce in fretta.
 > Accendilo solo per studiare un problema della radio, poi spegnilo.
 
@@ -4976,6 +4981,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 ### Decoder, file e finestre
 
 - **Il decoder si chiude** (voce 496): riparte da solo.
+- **Decoder rimasto acceso** (voce 549, dopo la 1.12.0): se NBMODES si chiude di colpo, anche su macOS e Linux il decoder
+  finisce da solo in pochi secondi. Se all'avvio dopo ce n'è ancora uno, NBMODES parte lo stesso e non chiude i programmi
+  degli altri (WSJT-X, JTDX, un altro NBMODES).
 - **Log ADIF bloccato** (voce 496): NBMODES scrive in un file di riserva e riprova.
 - **Finestre fuori schermo** (voce 496): tornano sullo schermo.
 - **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
@@ -5425,6 +5433,7 @@ posizione nel menu ☰ è la stessa: cercale con l'aiuto di questo manuale o pas
 2. **Il programma si chiude o si blocca**: alla riapertura usa **Aiuto › Segnala problema…** (oppure, nella vista normale, il pulsante **⚑ Segnala problema** nella fascia in basso). Scrivi due righe su cosa è successo; lo zip contiene il registro dettagliato degli ultimi 15 minuti, le ultime righe di ALL.TXT, una schermata di ogni finestra aperta e una scheda con versione, Windows, radio e modo. Viene salvato in Documenti, cartella `NBMODES-segnalazioni`. Non viene inviato niente da solo: lo mandi tu.
 3. **Per un problema che dura da giorni** usa **Aiuto › Crea pacchetto per l'assistenza…** (a video «Create support package…»). Prima ti mostra cosa conterrà: registro dettagliato (quello attuale e quelli degli ultimi due giorni), impostazioni senza password, chiavi, token ed e-mail, e una descrizione del PC. Non contiene log ADIF, WAV né ALL.TXT. Lo zip va sul Desktop (puoi cambiare cartella). Si crea anche senza aprire il programma: `nbmodes.exe --support-bundle`.
 4. I rapporti dei crash si trovano con **File › Log › Apri la cartella dei rapporti di crash** (a video «Open the crash reports folder»).
+5. **«Il decodificatore della sessione precedente è ancora in funzione»** all'avvio: NBMODES si è chiuso di colpo più volte e i decoder di prima non sono ancora usciti. Aspetta un minuto e riaprilo; se succede ancora, riavvia il computer.
 
 > **Quando scrivi a IC8TEM**, indica l'ora UTC in cui è successo il problema: il registro dettagliato è in UTC e così si trova subito il punto giusto.
 
