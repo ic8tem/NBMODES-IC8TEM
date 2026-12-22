@@ -1241,6 +1241,7 @@ private:
   quint64 usb_hold_generation_ {0};
   TestPttState test_ptt_state_ = TestPttState::Idle;
   Frequency observed_rx_frequency_ = 0;
+  bool reread_rx_frequency_ = false;   // voce 660: in memoria c'e' una frequenza letta prima di un cambio interrotto
   bool deferred_frequency_retry_scheduled_ = false;
   std::function<RigFrequencyChangePolicy::Activity ()> frequency_activity_provider_;
   quint64 legacy_frequency_id_ = quint64 {1} << 63;
@@ -11013,7 +11014,13 @@ void Configuration::impl::notify_mode_control (RadioModePolicy::State previous)
       auto const cancelled = frequency_adapter_.cancel_pending ();
       cached_rig_state_.frequency_request (RigFrequency::Path::Rx, {});
       cached_rig_state_.frequency_request (RigFrequency::Path::Tx, {});
-      if (observed_rx_frequency_) cached_rig_state_.frequency (observed_rx_frequency_);
+      if (observed_rx_frequency_)
+        {
+          // IC8TEM-Claude (22/12, voce 660): la radio non conferma il modo mentre cambia banda. Questa puo' essere la frequenza di
+          // prima: vale la prossima che legge, senno' il comando dopo riportava la radio indietro
+          cached_rig_state_.frequency (observed_rx_frequency_);
+          reread_rx_frequency_ = true;
+        }
       if (test_ptt_state_ == TestPttState::Active) stop_test_ptt ();
       for (auto const& request : cancelled)
         Q_EMIT self_->frequency_result (
@@ -11068,7 +11075,7 @@ void Configuration::impl::satellite_nudge_later ()
 void Configuration::impl::satellite_nudge ()
 {
   if (!satellite_due_ || !rig_active_) return;
-  if (cached_rig_state_.online () && cached_rig_state_.frequency ()
+  if (cached_rig_state_.online () && cached_rig_state_.frequency () && !reread_rx_frequency_
       && frequency_change_allowed (RigFrequencyChangePolicy::ChangeKind::NominalQsy)) send_transceiver ();
   else satellite_nudge_later ();   // radio non ancora letta o in trasmissione: dopo
 }
@@ -11267,7 +11274,11 @@ void Configuration::impl::dispatch_frequencies ()
         }
       cached_rig_state_.online (true);
       cached_rig_state_.frequency_request (*command);
-      if (path == RigFrequency::Path::Rx) cached_rig_state_.frequency (command->target);
+      if (path == RigFrequency::Path::Rx)
+        {
+          cached_rig_state_.frequency (command->target);
+          reread_rx_frequency_ = false;
+        }
       else
         {
           cached_rig_state_.tx_frequency (command->target);
@@ -11331,7 +11342,11 @@ void Configuration::impl::handle_frequency_observation (RigFrequency::Evidence c
 {
   if (evidence.path == RigFrequency::Path::Rx
       && evidence.basis == RigFrequency::Basis::Readback && evidence.value)
-    observed_rx_frequency_ = evidence.value;
+    {
+      observed_rx_frequency_ = evidence.value;
+      if (reread_rx_frequency_) cached_rig_state_.frequency (evidence.value);
+      reread_rx_frequency_ = false;
+    }
   auto translated = frequency_adapter_.observe (evidence, discovery);
   if (!translated) return;
   if (!translated->operation)
@@ -11898,6 +11913,7 @@ void Configuration::impl::close_rig (bool failed)
   if (radio_mode_policy_.state () == RadioModePolicy::State::Preparing)
     handle_mode_status ({Transceiver::UNK, Transceiver::ModeStatusKind::Unavailable}, transceiver_command_number_);
   observed_rx_frequency_ = 0;
+  reread_rx_frequency_ = false;
   ++tx_inhibit_generation_;
   tx_inhibit_active_ = false;
   if (tx_inhibit_status_forwarded_)

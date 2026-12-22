@@ -1452,6 +1452,39 @@ private slots:
     QCOMPARE (command (commands.size () - 1).mode (), Transceiver::DIG_U);
   }
 
+  // La radio non conferma il modo mentre cambia frequenza: in memoria torna la frequenza letta prima, ma il comando che segue
+  // aspetta la lettura nuova e non riporta la radio sulla banda di prima
+  void satelliteCommandWaitsForTheFrequencyReadAfterAYieldedMode ()
+  {
+    using Kind = RigFrequencyChangePolicy::ChangeKind;
+    using Path = RigFrequency::Path;
+    auto& d = dialog ();
+    d.rig_params_.rig_name = TransceiverFactory::basic_transceiver_name_;
+    d.rig_params_.ptt_type = TransceiverFactory::PTT_method_VOX;
+    d.rig_params_.split_mode = TransceiverFactory::split_mode_none;
+    d.data_mode_ = Configuration::data_mode_none;
+    d.initialize_models ();
+    QVERIFY (configuration_->transceiver_online ());
+    QTRY_VERIFY_WITH_TIMEOUT (d.cached_rig_state_.online (), 8000);
+    d.rig_is_dummy_ = false;                               // come una radio vera, con modo e split
+    QVERIFY (configuration_->transceiver_frequency (14074000, Kind::NominalQsy));
+    QTRY_VERIFY_WITH_TIMEOUT (!d.cached_rig_state_.frequency_request (Path::Rx) && d.observed_rx_frequency_ == 14074000, 8000);
+
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (configuration_->transceiver_frequency (435612000, Kind::NominalQsy));
+    d.handle_mode_status ({Transceiver::UNK, Transceiver::ModeStatusKind::Unavailable}, d.transceiver_command_number_);
+    QVERIFY (configuration_->radio_mode_yielded ());
+    QCOMPARE (d.cached_rig_state_.frequency (), Radio::Frequency {14074000});
+
+    QSignalSpy commands {&d, &Configuration::impl::set_transceiver};
+    configuration_->satellite_rig ({});
+    d.satellite_nudge ();                                   // prima della lettura: niente comando
+    QVERIFY (commands.isEmpty ());
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 8000);
+    QCOMPARE (qvariant_cast<Transceiver::TransceiverState> (commands.at (0).at (0)).frequency (), Radio::Frequency {435612000});
+    QCOMPARE (d.cached_rig_state_.frequency (), Radio::Frequency {435612000});
+  }
+
   void enginesThatGiveTheTransmitVfoItsOwnMode ()
   {
     auto const& f = dialog ().transceiver_factory_;
@@ -1549,6 +1582,7 @@ private slots:
     QVERIFY (commands.isEmpty ());
     QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
     QVERIFY (!command (0).satellite ());
+    QCOMPARE (command (0).frequency (), Radio::Frequency {435612000});
     QTest::qWait (700);
     QCOMPARE (commands.size (), 1);
   }
