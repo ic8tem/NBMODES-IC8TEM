@@ -1149,7 +1149,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                 .arg (m_mode).arg (fromS, 0, 'f', 1).arg (lostS, 0, 'f', 1));
                       if (lostS >= 3.0)
                         QMetaObject::invokeMethod (this, [this, lostS] {
-                            showStatusMessage (tr ("Audio lost: the last %1 s of the period arrived late and were not decoded. "
+                            showStatusRefusal (tr ("Audio lost: the last %1 s of the period arrived late and were not decoded. "
                                                    "Causes: PC too busy, sound card or USB").arg (lostS, 0, 'f', 1));
                           }, Qt::QueuedConnection);
                     }
@@ -1162,7 +1162,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                       // IC8TEM-Claude (7/12, voce 55, JTDX «blocchi audio persi»): avviso anche a video, non solo nel registro
                       int const pct = m_hsymStop > 0 ? qBound (0, 100 * m_ihsym / m_hsymStop, 100) : 0;
                       QMetaObject::invokeMethod (this, [this, pct] {
-                          showStatusMessage (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
+                          showStatusRefusal (tr ("Audio lost: the last period arrived late and was not decoded (%1% received). "
                                                  "Causes: sound card or USB, PC too busy, or a mode/period change").arg (pct));
                         }, Qt::QueuedConnection);
                     }
@@ -1758,7 +1758,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_cloudlog, &Cloudlog::radio_status_finished, this, [this] (Cloudlog::UploadResult const& result) {
     if (result.status != Cloudlog::UploadStatus::Success)
       {
-        showStatusMessage (result.message);
+        showStatusRefusal (result.message);
       }
   });
   connect (&m_config, &Configuration::transceiver_update, this, &MainWindow::handle_transceiver_update);
@@ -1883,7 +1883,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                    "cable for a few seconds (or switch the radio off and on): NBMODES reconnects by "
                                    "itself.").arg (waitingMs / 1000);
           nbmShowAlert (QStringLiteral ("catstuck"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text);
-          statusBar ()->showMessage (text, 30000);
+          nbmRefuse (text, 30000);
         }
       else
         {
@@ -2117,7 +2117,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_footswitch, &FootswitchInput::pressed, this, &MainWindow::footswitchPressed);
   connect (&m_footswitch, &FootswitchInput::released, this, &MainWindow::footswitchReleased);
   connect (&m_footswitch, &FootswitchInput::error, this, [this] (QString const& reason) {
-      statusBar ()->showMessage (reason); // stays until the next message
+      nbmRefuse (reason); // stays until the next message
     });
   connect (&m_footswitch, &FootswitchInput::waitingForRelease, this, [this] {
       statusBar ()->showMessage (tr ("Footswitch is closed: release it to arm it"));
@@ -2132,7 +2132,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         {
           stopFootswitchTx ();
           m_footswitchLimitReached = true;
-          statusBar ()->showMessage (tr ("Footswitch transmission stopped after 3 minutes: "
+          nbmRefuse (tr ("Footswitch transmission stopped after 3 minutes: "
                                          "release and press again to transmit"));
         }
     });
@@ -2322,7 +2322,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                       " salvato oltre 24 ore da togliere (" << d.recentKept << " dell'ultimo giorno restano)");
             QString const text = tr ("Disk almost full (%1 MB free). There are no saved WAV files older than one day to"
                                      " delete: free some space on the disk.").arg (mb (d.freeBefore));
-            statusBar ()->showMessage (text, 15000);
+            nbmRefuse (text, 15000);
             QToolTip::showText (mapToGlobal (QPoint {width () / 4, height () / 3}), text, this, {}, 10000);
           }
       });
@@ -2722,7 +2722,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // IC8TEM-Claude (7/12, IC8TEM: «per ft8/ft4 mi serve», JTDX 2.2.160 rc9 «AGCc»): compensazione AGC del FT8.
     // Corregge i livelli di inizio e fine periodo abbassati dall'AGC della radio (segnali forti, fine della propria
     // trasmissione); se la differenza e' sotto 2 dB il decoder la lascia stare. Spenta di serie come in JTDX.
-    m_nbmAgcc = new QAction {tr ("FT8 AGC compensation"), this};
+    m_nbmAgcc = new QAction {tr ("AGCc, AGC compensation (FT8)"), this};
     m_nbmAgcc->setObjectName (QStringLiteral ("nbmActAgcc"));
     m_nbmAgcc->setCheckable (true);
     m_nbmAgcc->setToolTip (tr ("As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio's AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio's AGC is off."));
@@ -2736,7 +2736,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // (60%, 40%, 25% dei candidati prima di togliere sensibilita' e cicli), oppure un valore fisso per PC lenti
     if (auto * m = menu_of (ui->actionDeepestDecode))
       {
-        auto * sub = m->addMenu (tr ("FT8 candidate thinning (slow PCs)"));
+        auto * sub = m->addMenu (tr ("FT8 candidate thinning (CL)"));
         sub->setObjectName (QStringLiteral ("nbmMenuThinning"));   // IC8TEM-Claude (5/12, menu ad albero)
         sub->setToolTip (tr ("Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer."));
         sub->setToolTipsVisible (true);
@@ -3896,7 +3896,7 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
   // revisione: niente cambi con il modo bloccato (riga di comando) o in trasmissione (periodo e XIT del modulatore)
   if (m_modeLocked || m_transmitting)
     {
-      showStatusMessage (tr ("Q65 preset not applied: mode locked or transmitting"));
+      showStatusRefusal (tr ("Q65 preset not applied: mode locked or transmitting"));
       return;
     }
   // IC8TEM-Claude (11/12, unione 1.9.0, IC8TEM: «q65 jt65, questi modi restano spenti, e si avvisa con fumetto e popup»):
@@ -3908,7 +3908,7 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
   // Lo sblocco resta salvato, l'operatore riprova a TX finita
   if (m_modeLocked || m_transmitting || g_iptt == 1)
     {
-      showStatusMessage (tr ("Q65 preset not applied: mode locked or transmitting"));
+      showStatusRefusal (tr ("Q65 preset not applied: mode locked or transmitting"));
       return;
     }
   auto apply = [this, p, id] {
@@ -6982,7 +6982,7 @@ void MainWindow::nbmRigPowerSetup ()
         }
       if (!m_config.transceiver_power_on_now ())
         {
-          showStatusMessage (tr ("The CAT could not be reopened"));
+          showStatusRefusal (tr ("The CAT could not be reopened"));
           return;
         }
       showStatusMessage (tr ("Switching on the radio: the CAT reconnects…"));
@@ -8011,7 +8011,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     {
       ui->DecodeButton->setChecked (false);
       // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-      if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+      if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
       return;
     }
   if (!m_dataAvailable || m_TRperiod == 0.0)
@@ -8028,7 +8028,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if (m_mode == "FST4W" && !m_diskData && !dec_data.params.newdat)
     {
       ui->DecodeButton->setChecked (false);
-      showStatusMessage (tr ("FST4W manual decoding is available only for WAV files."));
+      showStatusRefusal (tr ("FST4W manual decoding is available only for WAV files."));
       return;
     }
   int const retainedMode = m_mode == "Q65" ? 66 : m_mode == "FST4" ? 240
@@ -8038,7 +8038,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
            && retained.period == int (m_TRperiod)))
     {
       ui->DecodeButton->setChecked (false);
-      showStatusMessage (tr ("No completed %1 reception is available to decode again.").arg (m_mode));
+      showStatusRefusal (tr ("No completed %1 reception is available to decode again.").arg (m_mode));
       return;
     }
   if (usesJt9Process () && !dec_data.params.newdat && !retained.available)
@@ -8101,6 +8101,12 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
   if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
+  if (m_nbmDepthMode != m_mode || m_nbmDepthSent != (depth & 7))   // voce 567: in FT4 da qui dipende l'AP
+    {
+      m_nbmDepthMode = m_mode;
+      m_nbmDepthSent = depth & 7;
+      nbmListenRefresh ();
+    }
   if (!ui->actionInclude_averaging->isVisible ()) depth &= ~16;
   if (!ui->actionInclude_correlation->isVisible ()) depth &= ~32;
   if (!ui->actionEnable_AP_DXcall->isVisible ()) depth &= ~64;
@@ -9098,7 +9104,7 @@ bool MainWindow::nbmTryShortPeriodDecode ()
     }
   m_nbmShortPeriodDecoding = false;
   m_nbmDecodeClockShiftMs = 0;
-  showStatusMessage (tr ("Audio lost: period decoded anyway with %1 of %2 audio blocks "
+  showStatusRefusal (tr ("Audio lost: period decoded anyway with %1 of %2 audio blocks "
                          "(missing blocks filled with silence)").arg (received).arg (blocks));
   return true;
 }
@@ -10132,7 +10138,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             auto const path = QDir::toNativeSeparators (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT"));
             LOG_WARN ("ALLCALL7.TXT mancante o rovinato, filtro dei nominativi FT8 spento: " << path.toStdString ()
                       << (QFileInfo::exists (m_decoderDataDir.absoluteFilePath ("ALLCALL7.TXT")) ? " (c'e')" : " (non c'e')"));
-            showStatusMessage (tr ("ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES."));
+            showStatusRefusal (tr ("ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES."));
           }
         return;
       }
@@ -11207,14 +11213,14 @@ void MainWindow::guiUpdate()
               {
                 LOG_INFO ("TX non avviata dal clic: " << QString::number (nbmNowS, 'f', 1).toStdString ()
                           << " s dall'inizio del periodo, non resta tempo per un simbolo utile: parte al prossimo periodo di TX");
-                statusBar ()->showMessage (tr ("Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period")
+                nbmRefuse (tr ("Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period")
                                            .arg (nbmNowS, 0, 'f', 1), 8000);
               }
             else {
             LOG_INFO ("TX non avviata: " << QString::number (fTR * m_TRperiod, 'f', 1).toStdString ()
                       << " s dall'inizio del periodo (limite " << QString::number (nbmTxLateLimitS (), 'f', 2).toStdString ()
                       << " s): parte al prossimo periodo di TX");
-            statusBar ()->showMessage (tr ("Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period")
+            nbmRefuse (tr ("Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period")
                                        .arg (fTR * m_TRperiod, 0, 'f', 1), 8000);
             }
           }
@@ -12007,7 +12013,7 @@ void MainWindow::guiUpdate()
                 m_nbmRuleWarned.insert (key);
                 LOG_WARN ("FT8 Activity: " << m_mode.toStdString () << " in " << band.toStdString ()
                           << " MHz non e' fra i modi del regolamento (" << rule.toStdString () << "): solo avviso, TX non fermata");
-                showStatusMessage (tr ("FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)")
+                showStatusRefusal (tr ("FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)")
                                    .arg (m_mode, band, rule));
               }
           }
@@ -13321,7 +13327,7 @@ void MainWindow::handleDecodeSelection(
   // righe a priori: left (61) taglia «a3» e lascia il «?» da solo
   DecodedText message {DecodedMessageReaction::withoutDoubtMark (DecodedText {nbmLine.trimmed ().left (61)}).string ().remove ("TU; ")};
   if(SpecOp::HOUND==m_specOp && (message.string().mid(4,2).contains("15") or message.string().mid(4,2).contains("45"))) {
-    statusBar()->showMessage(tr("Hound: select a Fox at :00 or :30."), 5000);
+    nbmRefuse(tr("Hound: select a Fox at :00 or :30."), 5000);
     return;
   }
 //  if(message.string().contains(";") && message.string().contains("<")) {
@@ -13446,7 +13452,7 @@ void MainWindow::handleDecodeSelection(
         else if (!m_config.radio_mode_ready ()) why = tr ("the rig mode is not ready yet");
         else why = tr ("refused (band limits or rig)");
         LOG_WARN ("DOPPIO CLIC su " << hiscall.toStdString () << ": Abilita TX non attivata, " << why.toStdString ());
-        showStatusMessage (tr ("Double click on %1: Enable TX not switched on, %2").arg (hiscall, why));
+        showStatusRefusal (tr ("Double click on %1: Enable TX not switched on, %2").arg (hiscall, why));
       }
     if (nbmRestoreTx1) nbmApplyTx1 ();   // voce 658: finita la chiamata torna la scelta dell'operatore
     nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
@@ -15893,7 +15899,7 @@ void MainWindow::on_RxFreqSpinBox_valueChanged(int n)
         auto const dial = OperatingBand::calibrationDial (m_frequency_list_fcal_iter->frequency_, n);
         bool const out_of_range = !dial || m_config.rig_cannot_tune (*dial);
         if (dial && out_of_range)
-          statusBar ()->showMessage (
+          nbmRefuse (
             tr ("Rx %1 Hz would put the dial at %2 MHz, outside the radio's range; Rx was not changed (check Ignore range to allow it).")
             .arg (n).arg (*dial / 1.e6, 0, 'f', 6), 10000);
         if (out_of_range
@@ -16274,7 +16280,7 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
   if (target.source == nbm::bandpill::Source::None)
     {
       LOG_WARN ("BANDA: nessuna frequenza per " << wantedBand.toStdString () << " in " << m_mode.toStdString ());
-      statusBar ()->showMessage (tr ("No frequency for the %1 band in %2: add one in File › Settings › Frequencies.")
+      nbmRefuse (tr ("No frequency for the %1 band in %2: add one in File › Settings › Frequencies.")
                                  .arg (wantedBand, m_mode), 15000);
       return false;
     }
@@ -16417,13 +16423,13 @@ void MainWindow::applyFootswitchSettings ()
   auto const port = m_config.footswitch_port ();
   if (port.isEmpty ())
     {
-      statusBar ()->showMessage (tr ("Footswitch: no port selected"));
+      nbmRefuse (tr ("Footswitch: no port selected"));
       return;
     }
   if (m_config.footswitch_port_clash ())
     {
       // Opening it would assert DTR on the CAT or PTT port.
-      statusBar ()->showMessage (tr ("Footswitch not started: %1 is also the CAT or PTT port").arg (port));
+      nbmRefuse (tr ("Footswitch not started: %1 is also the CAT or PTT port").arg (port));
       return;
     }
   if (m_footswitch.start (port, static_cast<FootswitchInput::Pin> (m_config.footswitch_pin ())))
@@ -16449,7 +16455,7 @@ void MainWindow::footswitchPressed ()
   // Tune started from the button.
   if (m_tune || m_auto || m_transmitting || m_tx_when_ready || g_iptt == 1)
     {
-      if (!m_tune) showStatusMessage (tr ("Footswitch ignored while WSJT-X is transmitting"));
+      if (!m_tune) showStatusRefusal (tr ("Footswitch ignored while WSJT-X is transmitting"));
       return;
     }
   m_footswitchTune = true;
@@ -16698,7 +16704,7 @@ bool MainWindow::nbmTxWindowOk (qint64 period)
               "The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig")
         : tr ("Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). "
               "Check Split Operation (Settings › Radio) and VFO B on the rig");
-      showStatusMessage (msg.arg (Radio::pretty_frequency_MHz_string (txDial))
+      showStatusRefusal (msg.arg (Radio::pretty_frequency_MHz_string (txDial))
                          .arg (verdict.deltaHz / 1000.0, 0, 'f', 1)
                          .arg (Radio::pretty_frequency_MHz_string (rxDial))
                          .arg (verdict.limitHz / 1000.0, 0, 'f', 1));
@@ -17466,7 +17472,7 @@ void MainWindow::nbmSpotQsy (QString const& source, QString const& what, std::fu
     {
     case Action::Refuse:
       LOG_INFO (source.toStdString () << ": spot " << what.toStdString () << " non preso, Tune acceso");
-      showStatusMessage (tr ("Spot %1 not taken: Tune is on").arg (what));
+      showStatusRefusal (tr ("Spot %1 not taken: Tune is on").arg (what));
       return;
     case Action::Qsy:
       if (apply) apply ();
@@ -17987,7 +17993,7 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
     {
       LOG_WARN ("UDP Reply: nominativo selezionato, TX bloccata per ROS alta, resta spenta finche' l'operatore non preme"
                 " Abilita TX (messaggio \"" << message_text.trimmed () << "\")");
-      showStatusMessage (tr ("UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume"));
+      showStatusRefusal (tr ("UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume"));
     }
   else if (plan.heldAfterFault) nbmFaultTxHeldNote ("un Reply via UDP (nominativo selezionato)");   // voce 651
   if (plan.disposition != DecodedMessageReaction::ReactionDisposition::Reacted)
@@ -18597,7 +18603,7 @@ bool MainWindow::nominalFrequencyChangeAllowed (FrequencyRequestOrigin origin)
     RigFrequencyChangePolicy::ChangeKind::NominalQsy);
   if (!decision.allowed && origin == FrequencyRequestOrigin::User)
     {
-      statusBar ()->showMessage (
+      nbmRefuse (
         tr ("Stop transmitting or tuning before changing the dial frequency."), 5000);
     }
   return decision.allowed;
@@ -18620,7 +18626,7 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
     || m_config.request_frequency (request, RigFrequencyChangePolicy::ChangeKind::NominalQsy);
   if (!accepted && origin == FrequencyRequestOrigin::User)
     {
-      statusBar ()->showMessage (
+      nbmRefuse (
         tr ("Stop transmitting or tuning before changing the dial frequency."), 5000);
     }
   // voce 499: solo un cambio mandato davvero alla radio sposta la banda di lavoro (a Monitor spento resta li')
@@ -18671,7 +18677,7 @@ void MainWindow::nbmApplyOfflineBand (char const * why, int attempt)
 void MainWindow::nbmTciLinkNote ()
 {
   if (!m_nbmTciLink.isDown ()) {m_nbmTciLinkTimer.stop (); return;}
-  statusBar ()->showMessage (tr ("TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; "
+  nbmRefuse (tr ("TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; "
                                  "no transmission until it is back.").arg (m_nbmTciLink.downMs (QDateTime::currentMSecsSinceEpoch ()) / 1000),
                              int (nbm::TciLinkStatus::kNoteEveryMs) + 1000);
 }
@@ -18729,7 +18735,7 @@ bool MainWindow::nbmListenOnlyBlocksTx ()
     {
       lastNoteMs = nowMs;
       LOG_WARN ("TX non avviata: la radio e' comandata da un altro NBMODES, questa copia e' in solo ascolto");
-      statusBar ()->showMessage (nbmListenOnlyWhy (), 15000);
+      nbmRefuse (nbmListenOnlyWhy (), 15000);
     }
   return true;
 }
@@ -18758,7 +18764,7 @@ bool MainWindow::nbmOfflineBandBlocksTx ()
       lastNoteMs = nowMs;
       LOG_WARN ("TX non avviata: " << m_nbmOfflineBand << " Hz scelti mentre la radio non rispondeva non sono ancora "
                 "arrivati alla radio");
-      statusBar ()->showMessage (tr ("TX not started: the band you chose has not reached the radio yet. Wait for the "
+      nbmRefuse (tr ("TX not started: the band you chose has not reached the radio yet. Wait for the "
                                      "radio to answer, or choose the band again."), 15000);
     }
   return true;
@@ -18810,7 +18816,7 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
               "as it answers.").arg (where)
         : tr ("The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be "
               "moved there as soon as it answers.").arg (where);
-      statusBar ()->showMessage (text, 10000);
+      nbmRefuse (text, 10000);
       QToolTip::showText (QCursor::pos (), text, this, {}, 8000);
       m_pendingModeRetune.cancel ();
       synchronizeOperatingBandState (FrequencyChangeIntent::NominalRequest);
@@ -18994,7 +19000,7 @@ void MainWindow::freqCalStep()
     return;
   }
   if (next != frequencies->end ()) {
-    statusBar ()->showMessage (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
+    nbmRefuse (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
   }
 }
 
@@ -19491,7 +19497,7 @@ QString MainWindow::foxOTPcode()
   } else
   {
     code = "000000";
-    showStatusMessage(tr("TOTP: No seed entered in fox configuration to generate verification code."));
+    showStatusRefusal(tr("TOTP: No seed entered in fox configuration to generate verification code."));
     LOG_INFO(QString("foxOTPcode: No seed entered in fox configuration to generate verification code."));
   }
   return code;
@@ -19696,7 +19702,7 @@ void MainWindow::selectHound(QString line, bool bTopQueue)
   if(m_config.superFox() && !superFoxQueueableHound(m_baseCall,houndCall,t2))
   {
     removeHoundFromCallingList(houndCall);
-    showStatusMessage(tr("SuperFox cannot queue %1: unsupported callsign.")
+    showStatusRefusal(tr("SuperFox cannot queue %1: unsupported callsign.")
                       .arg(houndCall));
     writeFoxQSO(" Reject: " + houndCall + " unsupported SuperFox callsign");
     return;
@@ -20942,7 +20948,7 @@ bool MainWindow::sfox_tx() {
         ckey=(QString("OTP:%1").arg(otp_key));
       } else
       {
-        showStatusMessage (tr ("TOTP SF: seed not long enough."));
+        showStatusRefusal (tr ("TOTP SF: seed not long enough."));
         LOG_INFO(QString("TOTP SF: seed not long enough"));
       }
   }
@@ -20975,7 +20981,7 @@ bool MainWindow::sfox_tx() {
       message = tr ("SuperFox Tx stopped: message could not be packed.");
       break;
     }
-    showStatusMessage (message);
+    showStatusRefusal (message);
     LOG_WARN(QString("%1 Error code: %2").arg(message).arg(pack_error));
     return false;
   }
@@ -22654,7 +22660,8 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
             }
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
-          showStatusMessage ((ok ? tr ("CALL3.TXT updated: ") : tr ("CALL3.TXT not updated: ")) + summary);
+          if (ok) showStatusMessage (tr ("CALL3.TXT updated: ") + summary);
+          else showStatusRefusal (tr ("CALL3.TXT not updated: ") + summary);   // voce 581
           if (m_nbmCall3Interactive)
             {
               if (ok) MessageBox::information_message (this, tr ("CALL3.TXT updated"), summary);

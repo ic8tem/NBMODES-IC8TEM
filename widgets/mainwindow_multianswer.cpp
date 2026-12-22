@@ -88,7 +88,7 @@ void MainWindow::nbmMaSet (bool on)
       m_settings->setValue ("NBM/MultiAnswer/On", true);
       if (m_nbmMaAct && m_nbmMaAct->isChecked ()) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (false);}
       LOG_INFO ("MULTI ANSWER non acceso: Fox/SuperFox attivo, torna con l'FT8 normale");
-      showStatusMessage (tr ("Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8."));
+      showStatusRefusal (tr ("Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8."));
       nbmMaRefresh ();
       return;
     }

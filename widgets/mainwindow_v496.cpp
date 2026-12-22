@@ -219,7 +219,7 @@ void MainWindow::nbmFaultTxHoldEnd ()
 void MainWindow::nbmFaultTxHeldNote (char const * what)
 {
   auto const text = tr ("TX stays off until you press Enable Tx: a fault or standby had stopped it");
-  showStatusMessage (text);
+  showStatusRefusal (text);
   static QElapsedTimer last;
   if (last.isValid () && last.elapsed () < 10000) return;   // in MSK144 il DX ripete piu' volte al secondo
   last.start ();

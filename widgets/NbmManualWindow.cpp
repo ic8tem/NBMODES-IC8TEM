@@ -427,9 +427,11 @@ namespace nbm
           else menus_ << MenuEntry {a, p};
         }
     };
+    // voce 568: con le voci in orizzontale gli stessi menu stanno anche nella barra: si contano una volta, da ☰
+    auto * const root = mw->findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
     for (auto * top : mw->menuBar ()->actions ())
       {
-        if (!top->menu ()) continue;
+        if (!top->menu () || (root && top->menu () != root)) continue;
         auto const text = cleanMenuText (top->text ());
         // dalla 1.11.0 la barra ha una sola voce «☰ Menu»: il percorso parte da ☰, senza ripeterla
         QStringList base;

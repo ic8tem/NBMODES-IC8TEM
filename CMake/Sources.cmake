@@ -89,6 +89,8 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmQo100Page.cpp
   widgets/NbmDxccAlert.cpp
   widgets/NbmListenBlock.cpp
+  widgets/NbmNotices.cpp
+  widgets/mainwindow_v581.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp

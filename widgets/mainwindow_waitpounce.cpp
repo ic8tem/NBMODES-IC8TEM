@@ -73,7 +73,7 @@ void MainWindow::nbmWaitPounceClick ()
           QPointer<QWidget> at = ui->autoButton;
           for (auto const& b : s_wpButtons)
             if (b && b->isVisible ()) {at = b.data (); break;}
-          statusBar ()->showMessage (QString {where}.replace (QLatin1Char ('\n'), QLatin1Char (' ')), 8000);
+          nbmRefuse (QString {where}.replace (QLatin1Char ('\n'), QLatin1Char (' ')), 8000);
           QTimer::singleShot (100, this, [at, where] {
               if (at) QToolTip::showText (at->mapToGlobal (QPoint {0, at->height ()}), where, at, QRect {}, 5000);
             });
@@ -86,7 +86,7 @@ void MainWindow::nbmWaitPounceClick ()
           // voce 101: prima il clic non faceva niente, senza dire perche'
           LOG_INFO ("Wait and Pounce non acceso: Abilita TX e' acceso");
           auto const message = tr ("Wait & Pounce: turn Enable Tx off first.");
-          statusBar ()->showMessage (message, 5000);
+          nbmRefuse (message, 5000);
           QToolTip::showText (ui->autoButton->mapToGlobal (QPoint {0, ui->autoButton->height ()}), message,
                               ui->autoButton, QRect {}, 5000);
         }
@@ -291,7 +291,7 @@ void MainWindow::nbmWaitPounceSetup ()
       connect (a, &QAction::toggled, b, [b] (bool on) {if (b->isChecked () != on) b->setChecked (on);});
       connect (b, &QCheckBox::toggled, a, [a] (bool on) {QSignalBlocker k {a}; a->setChecked (on);});
     };
-  mirror ("nbmNb2Box", "nbmActNb2", tr ("Noise blanker NB2 (with and without)"));
+  mirror ("nbmNb2Box", "nbmActNb2", tr ("NB2 with and without (FT8, FT4, Q65)"));
   mirror ("nbmDriftBox", "nbmActDriftRecovery", tr ("Drift recovery (from 144 MHz)"));
   mirror ("nbmApHistoryBox", "nbmActApHistory", tr ("AP history"));
   mirror ("nbmFiltersOnBox", "nbmActFiltersOn", tr ("Filters on"));
@@ -493,7 +493,7 @@ void MainWindow::nbmWaitPounceTestHook ()
             auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
             auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
             bool const fromButton = ham && ham->isVisible () && ham->menu () == root;
-            bool const fromBar = menuBar ()->isVisible () && menuBar ()->actions ().size () == 1
+            bool const fromBar = menuBar ()->isVisible () && !menuBar ()->actions ().isEmpty ()   // voce 568: dopo ☰ anche le sue voci
                                  && root && menuBar ()->actions ().first () == root->menuAction ();
             put (root && (fromButton || fromBar), QString {"vista %1: ☰ %2"}.arg (v)
                  .arg (fromButton ? "sul pulsante della fascia" : fromBar ? "nella barra in alto" : "NON raggiungibile"));

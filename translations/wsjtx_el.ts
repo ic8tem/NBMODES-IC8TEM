@@ -2365,6 +2365,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Νέο προφίλ: όνομα, σήμα κλήσης και locator</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, αντιστάθμιση AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 με και χωρίς (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Και από 50 MHz και πάνω (6 m, 4 m, 2 m και πάνω)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Παράμετροι AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Κράτημα μόνο των αποκωδικοποιήσεων AP ασθενέστερων από αυτό</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Και από 50 MHz και πάνω</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m και πάνω</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP και μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Στοιχεία μενού σε μία σειρά (αν υπάρχει χώρος)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Τελευταίες ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Καμία επίδραση σε Fox και Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Choose Retry after closing the other instance.</source>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Με ενεργό το Bypass, μια κρατημένη αποκωδικοποίηση εμφανίζεται αμέσως με τη σήμανση [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Κράτημα μόνο των αποκωδικοποιήσεων AP ασθενέστερων από</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Διαγράφει το προφίλ σε χρήση, μετά από επιβεβαίωση.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Βάζει τα Αρχείο, Προβολή, Αποκωδικοποίηση και τα υπόλοιπα και δίπλα στο ☰ Μενού, όταν το παράθυρο είναι αρκετά φαρδύ για να χωρέσουν όλα.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): ο αποκωδικοποιητής δοκιμάζει πιθανά μηνύματα, όπως αυτά με το σήμα κλήσης σας.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Κρατά τις ασθενείς αποκωδικοποιήσεις AP και από 50 MHz και πάνω· ανενεργό από προεπιλογή.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Ανοίγει τις επιλογές λήψης, με τη στάθμη σε dB κάτω από την οποία κρατιούνται οι αποκωδικοποιήσεις AP.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Οι τελευταίες 20 σύντομες ειδοποιήσεις με την ώρα τους: καταγεγραμμένα QSO, απορρίψεις, σφάλματα.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Profile in use</source>
         <translation>Προφίλ σε χρήση</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Στο FT4 το AP είναι πάντα ενεργό, εκτός από το βάθος «Γρήγορο».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Εδώ το AP είναι πάντα ενεργό και δεν μπορεί να απενεργοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>Στο JT65 το AP χρειάζεται ένα από αυτά: δυνατότητες VHF, υπολειτουργία B ή C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Στο FT4 το AP είναι ανενεργό με το βάθος «Γρήγορο» και σε Fox ή Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Εδώ το AP είναι ανενεργό και δεν μπορεί να ενεργοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>Το %1 δεν έχει διακόπτη AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 με και χωρίς (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, αντιστάθμιση AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Αποκωδικοποίηση › Ισχύς Η/Υ › Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Προσαρμογή του αποκωδικοποιητή στην ισχύ του υπολογιστή</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Αποκωδικοποίηση › AP και μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Ενεργοποίηση AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Αποκωδικοποίηση › Ανάκτηση drift (από 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Όψιμη φάση FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Στοιχεία μενού σε μία σειρά (αν υπάρχει χώρος)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Ανενεργό από προεπιλογή. Αρχείο, Προβολή, Αποκωδικοποίηση και τα υπόλοιπα και δίπλα στο ☰ Μενού στην μπλε γραμμή, στην κανονική προβολή και στην προβολή JTDX. Αν δεν χωρούν όλα, μένει μόνο το ☰ Μενού.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Επιλογές λήψης</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Κλικ: οι τελευταίες ειδοποιήσεις</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Τελευταίες ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Ώρα UTC. Η νεότερη είναι επάνω· με κόκκινο ό,τι απορρίφθηκε ή απέτυχε.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Καμία ειδοποίηση ακόμη.</translation>
     </message>
 </context>
 </TS>

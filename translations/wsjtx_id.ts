@@ -2364,6 +2364,10 @@ Hamlib yang dikembalikan akan dipakai setelah mulai ulang</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: dekoder ke-2 (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17492,6 +17496,66 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Profil baru: nama, tanda panggil, dan lokator</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompensasi AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Penipisan kandidat FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 dengan dan tanpa (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Juga mulai 50 MHz ke atas (6 m, 4 m, 2 m, dan di atasnya)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parameter AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Tahan hanya dekode AP yang lebih lemah dari ini</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Juga mulai 50 MHz ke atas</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m, dan di atasnya</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP dan rata-rata beberapa periode</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Rata-rata beberapa periode</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu berjajar (jika ada ruang)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Pemberitahuan terakhir</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Tidak berpengaruh di Fox dan Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23356,6 +23420,14 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Dengan Bypass aktif, dekode yang ditahan langsung ditampilkan dengan tanda [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Tahan hanya dekode AP yang lebih lemah dari</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27603,6 +27675,26 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Menghapus profil yang sedang dipakai, setelah konfirmasi.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Menempatkan File, Tampilan, Dekode, dan menu lainnya juga di samping ☰ Menu, bila jendela cukup lebar untuk semuanya.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoder mencoba pesan yang mungkin muncul, misalnya yang berisi tanda panggil Anda.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Menahan dekode AP yang lemah juga mulai 50 MHz ke atas; mati secara default.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Membuka opsi penerimaan, dengan level dalam dB; dekode AP di bawah level itu ditahan.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>20 pemberitahuan singkat terakhir beserta waktunya: QSO tercatat, penolakan, kesalahan.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27620,6 +27712,116 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Profile in use</source>
         <translation>Profil yang sedang dipakai</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Di FT4 AP selalu aktif, kecuali dengan kedalaman «Cepat».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Di sini AP selalu aktif dan tidak dapat dimatikan.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>Di JT65 AP memerlukan salah satu dari ini: fitur VHF, submode B atau C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Di FT4 AP mati dengan kedalaman «Cepat» dan pada Fox atau Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Di sini AP mati dan tidak dapat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 tidak memiliki sakelar AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 dengan dan tanpa (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompensasi AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Penipisan kandidat FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekode › Daya PC › Penipisan kandidat FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Sesuaikan dekoder dengan daya PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekode › AP dan rata-rata beberapa periode</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Aktifkan AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekode › Pemulihan drift (mulai 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase akhir FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu berjajar (jika ada ruang)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Mati secara default. File, Tampilan, Dekode, dan menu lainnya juga di samping ☰ Menu di bilah biru, pada tampilan normal dan JTDX. Jika tidak semuanya muat, hanya ☰ Menu yang tersisa.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Opsi penerimaan</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klik: pemberitahuan terakhir</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Pemberitahuan terakhir</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Waktu UTC. Yang terbaru ada di paling atas; yang ditolak atau gagal berwarna merah.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Belum ada pemberitahuan.</translation>
     </message>
 </context>
 </TS>

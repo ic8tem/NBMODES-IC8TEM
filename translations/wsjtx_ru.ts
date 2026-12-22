@@ -2882,6 +2882,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>Программы, работающие по TCI (логгеры, панели, скиммеры), подключаются сюда: они получают RX-аудио и состояние CAT (частота, режим, split, TX) и, если разрешено, устанавливают частоту. Передача и режим остаются за NBMODES. Сервер включается в меню Инструменты, там же находятся эти параметры.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-й декодер (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21421,6 +21425,62 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Сервер включается и выключается в Инструменты › Серверы для других программ. Те же параметры есть в Настройки › Отчёты.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, компенсация AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Прореживание кандидатов FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2: с ним и без него (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Также от 50 MHz и выше (6 м, 4 м, 2 м и выше)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Параметры AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Задерживать только AP-декодирования слабее этого значения</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Также от 50 MHz и выше</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 м, 4 м, 2 м и выше</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP и усреднение нескольких периодов</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (априорное декодирование)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Усреднение нескольких периодов</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Пункты меню в ряд (если хватает места)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Последние уведомления</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Не действует в Fox и Hound.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28493,6 +28553,14 @@ The damaged file is kept as:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>При включённом Bypass задержанное декодирование показывается сразу, с отметкой [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Задерживать только AP-декодирования слабее, чем</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Задерживать слабые неподтверждённые AP-декодирования</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35506,6 +35574,14 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>none</source>
         <translation>нет</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Пункты меню в ряд (если хватает места)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>По умолчанию выключено. Файл, Вид, Декодирование и остальные меню также рядом с ☰ Меню в синей панели, в обычном виде и виде JTDX. Если все не помещаются, остаётся только ☰ Меню.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36360,6 +36436,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc и декодер SD: всегда включены</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Параметры приёма</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36370,6 +36450,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>No effect in %1.</source>
         <translation>В %1 не действует.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>В FT4 AP всегда включено, кроме глубины «Быстрый».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Здесь AP всегда включено, выключить его нельзя.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>В JT65 для AP нужно одно из условий: функции VHF, подрежим B или C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>В FT4 AP выключено при глубине «Быстрый» и в режиме Fox или Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Здесь AP выключено, включить его нельзя.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>В %1 нет переключателя AP.</translation>
     </message>
 </context>
 <context>
@@ -38074,6 +38178,26 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>Порт, адрес, аудио и CAT сервера TCI. Если сервер включён, он сам перезапускается.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Размещает Файл, Вид, Декодирование и остальные меню также рядом с ☰ Меню, если ширины окна хватает для всех.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (априорное декодирование): декодер пробует вероятные сообщения, например с вашим позывным.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Задерживает слабые AP-декодирования также от 50 MHz и выше; по умолчанию выключено.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Открывает параметры приёма с уровнем в dB, ниже которого AP-декодирования задерживаются.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Последние 20 кратких уведомлений с временем: записанные QSO, отказы, ошибки.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39254,6 +39378,64 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Рекомендуется на старом ПК: антивирус или браузер больше не задерживают декодирования.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2: с ним и без него (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, компенсация AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Прореживание кандидатов FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Декодирование › Мощность ПК › Прореживание кандидатов FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Подстраивать декодер под мощность ПК</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Декодирование › AP и усреднение нескольких периодов</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Включить AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Декодирование › Восстановление дрейфа (от 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Поздняя фаза FT8/FT4</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Щелчок: последние уведомления</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Последние уведомления</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Время UTC. Самые новые вверху; красным — то, что отклонено или не удалось.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Уведомлений пока нет.</translation>
     </message>
 </context>
 </TS>

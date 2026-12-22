@@ -229,7 +229,7 @@ bool MainWindow::nbmDivRefuseUdpReply (QString const& hms, QString const& msg)
   if (!m_nbmDivGuard.blockReply (nowMs (), hms, msg)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): Reply UDP da un altro programma bloccato, riga solo S da un ricevitore lontano ("
             << m_nbmSdrBackend << "): " << hms << " " << msg.simplified ());
-  showStatusMessage (tr ("UDP reply refused: the line was heard only by the remote SDR"));
+  showStatusRefusal (tr ("UDP reply refused: the line was heard only by the remote SDR"));
   return true;
 }
 
@@ -239,7 +239,7 @@ bool MainWindow::nbmDivRefuseUdpFreeText (QString const& text)
   if (!m_nbmDivGuard.blockFreeText (nowMs (), text)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): Free Text UDP da un altro programma bloccato, stazione sentita solo da un "
             "ricevitore lontano (" << m_nbmSdrBackend << "): " << text.simplified ());
-  showStatusMessage (tr ("UDP free text refused: the station was heard only by the remote SDR"));
+  showStatusRefusal (tr ("UDP free text refused: the station was heard only by the remote SDR"));
   return true;
 }
 
@@ -251,7 +251,7 @@ bool MainWindow::nbmDivRefuseUdpDxCall (QString const& call)
   if (!m_nbmDivGuard.remoteOnlyCall (nowMs (), call)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): DX call via UDP (Configure) da un altro programma non applicato, stazione sentita "
             "solo da un ricevitore lontano (" << m_nbmSdrBackend << "): " << call.simplified ());
-  showStatusMessage (tr ("UDP DX call refused: the station was heard only by the remote SDR"));
+  showStatusRefusal (tr ("UDP DX call refused: the station was heard only by the remote SDR"));
   return true;
 }
 

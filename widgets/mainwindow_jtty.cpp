@@ -180,7 +180,7 @@ void MainWindow::maybeTopUpJttyFiller()
         m_jttyQueueProgress.served_samples) > 1) return;
   if (jttyQueuedSamples () > kJttyFillerLeadSamples) return;
   if (m_jttyDiddleFrames >= kJttyMaxDiddleFrames) {
-    showStatusMessage (tr ("PTT dropped: JTTY was sending diddle with nothing "
+    showStatusRefusal (tr ("PTT dropped: JTTY was sending diddle with nothing "
                            "to transmit. Press F9 to go back on the air."));
     setJttyPttEnabled (false);
     return;
@@ -551,7 +551,7 @@ void MainWindow::execute_jtty_tx(qint64 requestId, QString message, bool isFinal
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::Empty);
     return;
   case Jtty::TransmitTextStatus::EncodingFailed:
-    showStatusMessage(tr("JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again"));
+    showStatusRefusal(tr("JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again"));
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::EncodingFailed);
     return;
   case Jtty::TransmitTextStatus::Encoded:

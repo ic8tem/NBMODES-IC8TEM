@@ -320,13 +320,13 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
       if (!m_openLogQso) return;
       LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": in attesa, prima va confermata o annullata la finestra Log QSO di "
                 << m_openLogQso->data.call.toStdString ());
-      showStatusMessage (tr ("Log QSO: first confirm or cancel the open Log QSO window of %1").arg (m_openLogQso->data.call));
+      showStatusRefusal (tr ("Log QSO: first confirm or cancel the open Log QSO window of %1").arg (m_openLogQso->data.call));
       if (m_logDlg->isVisible ()) nbmShowLogDlgHere ();
     };
   if (context->logState == QsoCompletion::LogState::Pending) {
     if (!automatic) {
       LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": registrazione gia' in corso per questo QSO");
-      if (m_openLogQso) waitingFor (); else showStatusMessage (tr ("Log QSO: this QSO is already being logged"));
+      if (m_openLogQso) waitingFor (); else showStatusRefusal (tr ("Log QSO: this QSO is already being logged"));
     }
     return;
   }
@@ -395,7 +395,7 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
                        || std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), alone)))
       {
         LOG_INFO ("LOG QSO " << data.call.toStdString () << ": registrazione gia' in corso, era confermato senza il mio 73");
-        if (m_openLogQso) waitingFor (); else showStatusMessage (tr ("Log QSO: this QSO is already being logged"));
+        if (m_openLogQso) waitingFor (); else showStatusRefusal (tr ("Log QSO: this QSO is already being logged"));
         return;
       }
     if (!automatic && nbm::logguard::alreadyLoggedAlone (m_nbmLogGuard, m_nbmLoggedAlone, data.call, band, data.mode,
@@ -404,7 +404,7 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
         m_nbmLoggedAlone.remove (nbm::logguard::key (data.call, band, data.mode));
         LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
                   << ": pulsante Log QSO, ma il QSO confermato e' gia' nel log da solo: non si registra due volte (di nuovo il pulsante = si')");
-        showStatusMessage (tr ("Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway").arg (data.call));
+        showStatusRefusal (tr ("Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway").arg (data.call));
         return;
       }
   }

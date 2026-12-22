@@ -102,6 +102,62 @@ namespace nbm
       QList<QPointer<QAbstractButton>> buttons_;
     };
 
+    // IC8TEM-Claude (22/12, voce 568, IK0NHT: «direttamente in orizzontale»; bozzetto approvato docs/bozzetti/V567-568-proposta.html):
+    // il titolo senza la lettera sottolineata; «&&» resta una & vera
+    inline QString withoutLetter (QString text)
+    {
+      return text.replace (QLatin1String ("&&"), QString {QChar {1}}).remove (QLatin1Char ('&'))
+        .replace (QChar {1}, QLatin1String ("&&"));
+    }
+
+    // i menu di primo livello di «☰», nel loro ordine
+    inline QList<QAction *> rowEntries (QMenu const * root)
+    {
+      QList<QAction *> out;
+      if (root) for (auto * a : root->actions ()) if (a->menu ()) out << a;
+      return out;
+    }
+
+    // mette nella barra, dopo «☰ Menu», gli stessi menu (non copie), o li toglie: in «☰» restano sempre. Nella barra stanno
+    // senza la lettera sottolineata: con la «&» Qt la registrerebbe una seconda volta, e con due scorciatoie uguali non
+    // scatta piu' nemmeno il pulsante con la stessa lettera («&Stop»). Alt+lettera resta quella di collapse ()
+    inline void setRow (QMenuBar * bar, QMenu * root, bool on)
+    {
+      if (!bar || !root) return;
+      static char const * const kept = "nbmRowTitle";
+      for (auto * a : rowEntries (root))
+        {
+          bool const there = bar->actions ().contains (a);
+          if (on && !there)
+            {
+              a->setProperty (kept, a->text ());
+              a->setText (withoutLetter (a->text ()));
+              bar->addAction (a);
+            }
+          else if (!on && there)
+            {
+              bar->removeAction (a);
+              auto const title = a->property (kept).toString ();
+              if (withoutLetter (title) == a->text ()) a->setText (title);   // non cambiato intanto
+            }
+        }
+    }
+
+    // con la riga accesa «☰» aperto riprende le lettere: Ctrl+Maiusc+M e poi V apre Vista come sempre
+    inline void keepLettersInside (QMenuBar * bar, QMenu * root)
+    {
+      QObject::connect (root, &QMenu::aboutToShow, bar, [bar, root] {
+          for (auto * a : rowEntries (root))
+            {
+              auto const title = a->property ("nbmRowTitle").toString ();
+              if (bar->actions ().contains (a) && withoutLetter (title) == a->text ()) a->setText (title);
+            }
+        });
+      QObject::connect (root, &QMenu::aboutToHide, bar, [bar, root] {
+          for (auto * a : rowEntries (root)) if (bar->actions ().contains (a)) a->setText (withoutLetter (a->text ()));
+        });
+    }
+
     // sposta tutte le voci della barra, nello stesso ordine, in un menu nuovo con 'title'; 'first' (Automatismi) va in
     // testa, con una riga sotto. Nella barra resta solo il menu nuovo. 'usedNow': la lettera ora serve a un comando della
     // finestra (windowUses col modo in uso)
@@ -142,12 +198,14 @@ namespace nbm
                   return;
                 }
               if (!a->isVisible ()) return;
+              if (bar->actions ().contains (a)) {bar->setActiveAction (a); return;}   // voce 568: e' gia' nella barra
               bar->setActiveAction (root->menuAction ());
               root->setActiveAction (a);
             };
           QObject::connect (open, &QShortcut::activated, root, go);
         }
       bar->addMenu (root);
+      keepLettersInside (bar, root);   // voce 568
       return root;
     }
   }

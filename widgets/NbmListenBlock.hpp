@@ -39,6 +39,9 @@ namespace nbm
       // voce 646: un altro motivo, oltre al modo, per cui adesso l'opzione non ha effetto (vuoto = ha effetto)
       void bindReason (Id id, std::function<QString ()> why);
       QString reason (Id id) const;
+      // voce 567: che cosa fa l'AP adesso (senza: come un interruttore)
+      void bindAp (std::function<ApUse ()> use);
+      ApUse ap () const {return ap_ ? ap_ () : ApUse::Switch;}
       bool has (Id id) const;
       bool on (Id id) const;
       void set (Id id, bool on);
@@ -57,7 +60,9 @@ namespace nbm
         std::function<QString ()> why;
         bool serie {false};
       };
+      Id holder (Id id) const {return id == ApDecode ? apHolder (mode_) : id;}
       Item items_[IdCount];
+      std::function<ApUse ()> ap_;
       QString mode_;
     };
 
@@ -76,9 +81,9 @@ namespace nbm
       void setWrap (bool on);
       bool hasHeightForWidth () const override {return wrap_;}
       int heightForWidth (int width) const override;
-      bool twoRows () const {return form_ == TwoRows;}
+      bool twoRows () const {return form_ == TwoRows || form_ == TwoRowsBare;}
       int lines () const {return linesOf (form_);}   // righe di pulsanti e scritte della forma di adesso
-      int unwrappedWidth () const {return twoRowsWidth ();}   // larghezza a cui sta su due righe, senza andare a capo
+      int unwrappedWidth () const {return formWidth (TwoRowsBare);}   // larghezza a cui sta su due righe, senza andare a capo
       // IC8TEM-Claude (22/12, voce 562): posto stretto (riquadro Comandi della vista 1024): su due righe senza le scritte
       // «Segnale» e «Righe»; se non basta va a capo come con setWrap. captionedWidth: quanto serve con le scritte
       void setTight (bool on);
@@ -86,14 +91,16 @@ namespace nbm
       void sync ();
       Q_SIGNAL void moreRequested ();
       Q_SIGNAL void filtersMenuRequested (QPoint const& globalPos);
+      Q_SIGNAL void apMenuRequested (QPoint const& globalPos);   // voce 567
     protected:
       void resizeEvent (QResizeEvent *) override;
       void changeEvent (QEvent *) override;
       bool event (QEvent *) override;
     private:
-      // una riga con le scritte «Segnale» e «Righe», una riga senza, due righe con le scritte; a capo (setWrap):
+      // una riga con le scritte «Segnale» e «Righe», una riga senza, due righe con le scritte, due righe senza (voce 567: con
+      // «AP» il blocco non chiede piu' larghezza di prima); a capo (setWrap):
       // due pulsanti per riga con le scritte a sinistra, con le scritte sopra, un pulsante per riga
-      enum Form {OneRow, OneRowBare, TwoRows, WrapPairs, WrapPairsAbove, WrapSingle};
+      enum Form {OneRow, OneRowBare, TwoRows, TwoRowsBare, WrapPairs, WrapPairsAbove, WrapSingle};
       void arrange (Form form);
       Form fitting (int width) const;
       int formWidth (Form form) const;
@@ -109,12 +116,13 @@ namespace nbm
       QList<QPointer<QAction>> depth_;
       QWidget * inner_;                // il layout sta qui: il blocco senza layout proprio puo' dire altezza per larghezza
       QVBoxLayout * lines_;
-      QHBoxLayout * line_[10];
+      QHBoxLayout * line_[11];
       QLabel * signal_ {nullptr};
       QLabel * rows_ {nullptr};
-      QToolButton * button_[8];
-      Form form_ {TwoRows};
+      QToolButton * button_[9];
+      Form form_ {TwoRowsBare};
       bool wrap_ {false};
+      int slim_ {0};                   // voce 567: px risparmiati coi margini stretti (setTight)
       bool bare_ {false};              // due righe senza le scritte (setTight)
       quint32 hints_ {0};               // misure delle scritte all'ultimo sync (per updateGeometry)
     };
@@ -151,6 +159,7 @@ namespace nbm
     };
 
     QString whyNot (Id id, QString const& mode);   // «In FT8 non ha effetto: vale in MSK144.»
+    QString whyAp (ApUse use, QString const& mode);   // voce 567: perche' «AP» non si comanda (vuoto = si comanda)
   }
 }
 

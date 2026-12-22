@@ -428,6 +428,11 @@ public:
   void showSoundOutError(TxEvidence::TxOutputError const& error);
   void showStatusMessage(const QString& statusMsg);
   void showStatusWarning(const QString& statusMsg);
+  void showStatusRefusal (QString const& statusMsg);         // voce 581: un rifiuto o un errore, in rosso
+  void nbmRefuse (QString const& text, int ms = 0);          // voce 581: lo stesso, con la durata
+  void nbmNoticesSetup ();
+  void nbmNoticesAddFoot ();                                 // la riga di stato della compatta nasce al primo uso
+  void nbmShowNotices ();
   // JTTY text submission is asynchronous. The returned request id is completed
   // by accepted/rejected signals; accepted means queued for backend transmit,
   // not finished on RF. Graceful external OFF commands should stop submitting
@@ -1620,6 +1625,10 @@ private:
   // D9 fase tardiva FT8
   QAction * m_nbmLateAct {nullptr};
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
+  QPointer<QObject> m_nbmNotices;                  // voce 581: nbm::notices::Board
+  QPointer<QDialog> m_nbmNoticesWindow;
+  QString m_nbmDepthMode;                           // voce 567: modo e profondita' dell'ultima decodifica, gia' ridotta
+  int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
   QAction * m_nbmSensAct {nullptr};
   QAction * m_nbmRc9Act {nullptr};      // voce 439
@@ -1631,6 +1640,7 @@ private:
   QAction * m_nbmNoClicksAct {nullptr};
   QAction * m_nbmOnlyNewAct {nullptr};
   QAction * m_nbmApfAct {nullptr};
+  QAction * m_nbmApVhfAct {nullptr};   // voce 567: filtro a priori anche dai 50 MHz in su
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
   // IC8TEM-Claude (17/12, voce 484, revisione): banda audio (nfa, nfb in Hz) decodificata dal principale nei periodi
@@ -2341,6 +2351,8 @@ private:
   bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
+  void nbmApplyMenuRow ();                 // voce 568
+  QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();

@@ -22,7 +22,7 @@ namespace nbm
   {
     namespace
     {
-      enum {BDepth, BNb2, BZap, BAgcc, BFilters, BBypass, BCq, BMore};
+      enum {BDepth, BAp, BNb2, BZap, BAgcc, BFilters, BBypass, BCq, BMore};   // voce 567: AP accanto alla profondita'
     }
 
     void Hub::bind (Id id, QAbstractButton * holder, bool serie)
@@ -51,21 +51,32 @@ namespace nbm
       items_[id].why = std::move (why);
     }
 
-    QString Hub::reason (Id id) const {return items_[id].why ? items_[id].why () : QString {};}
+    void Hub::bindAp (std::function<ApUse ()> use) {ap_ = std::move (use);}
 
-    bool Hub::has (Id id) const {return items_[id].box || items_[id].action;}
+    QString Hub::reason (Id id) const
+    {
+      if (id == ApDecode) return whyAp (ap (), mode_);
+      return items_[id].why ? items_[id].why () : QString {};
+    }
+
+    bool Hub::has (Id id) const
+    {
+      auto const& i = items_[holder (id)];
+      return i.box || i.action;
+    }
 
     bool Hub::on (Id id) const
     {
-      auto const& i = items_[id];
+      if (id == ApDecode && ap () != ApUse::Switch) return ap () == ApUse::AlwaysOn;
+      auto const& i = items_[holder (id)];
       if (i.box) return i.box->isChecked ();
       return i.action && i.action->isChecked ();
     }
 
     void Hub::set (Id id, bool value)
     {
-      auto const& i = items_[id];
-      if (value && (id == CqOnly || id == Swl) && !applies (id, mode_))
+      auto const& i = items_[holder (id)];
+      if ((value && (id == CqOnly || id == Swl) && !applies (id, mode_)) || (id == ApDecode && ap () != ApUse::Switch))
         {
           Q_EMIT changed ();   // chi ha cliccato torna allo stato vero
           return;
@@ -78,7 +89,7 @@ namespace nbm
 
     QString Hub::toolTip (Id id) const
     {
-      auto const& i = items_[id];
+      auto const& i = items_[holder (id)];
       if (i.box) return i.box->toolTip ();
       if (!i.action) return {};
       // una QAction senza suggerimento restituisce il proprio testo: non serve ripeterlo
@@ -114,6 +125,27 @@ namespace nbm
       return QCoreApplication::translate ("NbmListen", "No effect in %1.").arg (mode);
     }
 
+    QString whyAp (ApUse use, QString const& mode)
+    {
+      switch (use)
+        {
+        case ApUse::Switch: break;
+        case ApUse::AlwaysOn:
+          return mode == "FT4"
+            ? QCoreApplication::translate ("NbmListen", "In FT4 AP is always on, except with the Fast depth.")
+            : QCoreApplication::translate ("NbmListen", "Here AP is always on and cannot be switched off.");
+        case ApUse::Off:
+          if (mode == "JT65")
+            return QCoreApplication::translate ("NbmListen", "In JT65 AP needs one of these: VHF features, submode B or C, «Sh».");
+          return mode == "FT4"
+            ? QCoreApplication::translate ("NbmListen", "In FT4 AP is off with the Fast depth and in Fox or Hound.")
+            : QCoreApplication::translate ("NbmListen", "Here AP is off and cannot be switched on.");
+        case ApUse::NoSwitch:
+          return QCoreApplication::translate ("NbmListen", "%1 has no AP switch.").arg (mode);
+        }
+      return {};
+    }
+
     Block::Block (Hub * hub, QList<QAction *> const& depth, bool captions, QWidget * parent)
       : QWidget {parent}
       , hub_ {hub}
@@ -136,6 +168,8 @@ namespace nbm
       // (Qt aggiunge 3 px ai QToolButton dopo il minimo): 20 px con MS Shell Dlg (erano 30-33); 3 px fra i pulsanti
       setStyleSheet (QStringLiteral (
           "QToolButton {padding: 0px 6px; min-height: 15px;}"
+          // voce 567: posto stretto (vista 1024 al 125%, circa 300 px): 3 px per lato, cosi' «AP» ci sta senza andare a capo
+          "QToolButton[nbmTight=\"true\"] {padding: 0px 3px;}"
           // la freccia sta nel testo (come nel bozzetto): quella di Qt finiva sopra il nome della profondita'
           "QToolButton#nbmListenDepth::menu-indicator {image: none; width: 0px;}"
           "QToolButton[nbmState=\"on\"] {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443; border-radius: 4px; font-weight: 700;}"
@@ -144,12 +178,13 @@ namespace nbm
           + nbm::bypass::style (QStringLiteral ("QToolButton#nbmListenBypass")));
       if (captions)
         {
-          signal_ = new QLabel {tr ("Signal"), this};
-          rows_ = new QLabel {tr ("Lines"), this};
+          // voce 567: gia' dentro inner_: si parte senza scritte, e cambiando genitore al primo uso Qt le nascondeva per un giro
+          signal_ = new QLabel {tr ("Signal"), inner_};
+          rows_ = new QLabel {tr ("Lines"), inner_};
         }
-      char const * const names[] {"nbmListenDepth", "nbmListenNb2", "nbmListenZap", "nbmListenAgcc", "nbmListenFilters",
+      char const * const names[] {"nbmListenDepth", "nbmListenAp", "nbmListenNb2", "nbmListenZap", "nbmListenAgcc", "nbmListenFilters",
                                   "nbmListenBypass", "nbmListenCq", "nbmListenMore"};
-      for (int i = 0; i < 8; ++i)
+      for (int i = BDepth; i <= BMore; ++i)
         {
           auto * b = new QToolButton {this};
           b->setObjectName (QString::fromLatin1 (names[i]));
@@ -158,6 +193,7 @@ namespace nbm
           b->setCursor (Qt::PointingHandCursor);
           button_[i] = b;
         }
+      button_[BAp]->setText (QStringLiteral ("AP"));
       button_[BNb2]->setText (QStringLiteral ("NB2"));
       button_[BZap]->setText (QStringLiteral ("ZAP"));
       button_[BAgcc]->setText (QStringLiteral ("AGCc"));
@@ -188,6 +224,7 @@ namespace nbm
               sync ();   // il clic ha gia' cambiato il pulsante: torna allo stato vero
             });
         };
+      toggle (BAp, [] {return ApDecode;});
       toggle (BNb2, [this] {return blockNb2 (hub_->mode ());});
       toggle (BZap, [] {return Zap;});
       toggle (BAgcc, [] {return Agcc;});
@@ -198,8 +235,13 @@ namespace nbm
       connect (button_[BFilters], &QWidget::customContextMenuRequested, this, [this] (QPoint const& pos) {
           Q_EMIT filtersMenuRequested (button_[BFilters]->mapToGlobal (pos));
         });
+      // voce 567: clic destro su «AP», i suoi parametri (lo stesso menu di ☰ › Decodifica)
+      button_[BAp]->setContextMenuPolicy (Qt::CustomContextMenu);
+      connect (button_[BAp], &QWidget::customContextMenuRequested, this, [this] (QPoint const& pos) {
+          Q_EMIT apMenuRequested (button_[BAp]->mapToGlobal (pos));
+        });
       if (hub_) connect (hub_.data (), &Hub::changed, this, &Block::sync);
-      arrange (TwoRows);   // parte stretto: non allarga la colonna; con posto, resizeEvent lo mette su una riga
+      arrange (TwoRowsBare);   // parte stretto: non allarga la colonna; con posto, resizeEvent lo mette su una riga
       sync ();
     }
 
@@ -227,7 +269,9 @@ namespace nbm
     int Block::captionedWidth () const
     {
       int const caps = signal_ ? captionWidth () + line_[0]->spacing () : 0;
-      return caps + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
+      // voce 567: coi margini di sempre anche quando adesso sono stretti: chi decide se stringere vede la stessa misura e
+      // non cambia idea a ogni giro
+      return caps + slim_ + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
     }
 
     int Block::captionWidth () const
@@ -237,12 +281,20 @@ namespace nbm
       return cw;
     }
 
-    // due pulsanti per riga, larghi uguale (fattore 1): ognuno quanto il piu' largo della coppia
+    // due pulsanti per riga, larghi uguale (fattore 1): ognuno quanto il piu' largo della coppia. Voce 567: AGCc, quinto del
+    // primo gruppo, sta da solo nella sua riga, largo mezza riga come gli altri
     int Block::widestPair () const
     {
       int w = 0;
-      for (int i = BDepth; i <= BMore; i += 2)
-        w = qMax (w, 2 * qMax (button_[i]->sizeHint ().width (), button_[i + 1]->sizeHint ().width ()) + line_[0]->spacing ());
+      auto pairs = [&] (int first, int last) {
+          for (int i = first; i <= last; i += 2)
+            {
+              int const right = i < last ? button_[i + 1]->sizeHint ().width () : 0;
+              w = qMax (w, 2 * qMax (button_[i]->sizeHint ().width (), right) + line_[0]->spacing ());
+            }
+        };
+      pairs (BDepth, BAgcc);
+      pairs (BFilters, BMore);
       return w;
     }
 
@@ -254,6 +306,7 @@ namespace nbm
         case OneRow: return oneRowWidth (true);
         case OneRowBare: return oneRowWidth (false);
         case TwoRows: return twoRowsWidth ();
+        case TwoRowsBare: return qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
         case WrapPairs: return (signal_ ? cw + line_[0]->spacing () : 0) + widestPair ();
         case WrapPairsAbove: return qMax (cw, widestPair ());
         case WrapSingle:
@@ -272,10 +325,10 @@ namespace nbm
       switch (form)
         {
         case OneRow: case OneRowBare: return 1;
-        case TwoRows: return 2;
-        case WrapPairs: return 4;
-        case WrapPairsAbove: return 4 + caps;
-        case WrapSingle: return 8 + caps;
+        case TwoRows: case TwoRowsBare: return 2;
+        case WrapPairs: return 5;
+        case WrapPairsAbove: return 5 + caps;
+        case WrapSingle: return 9 + caps;
         }
       return 2;
     }
@@ -292,7 +345,7 @@ namespace nbm
 
     Block::Form Block::fitting (int width) const
     {
-      Form const last = wrap_ ? WrapSingle : TwoRows;
+      Form const last = wrap_ ? WrapSingle : TwoRowsBare;
       for (int f = OneRow; f < last; ++f)
         if (width >= formWidth (Form (f))) return Form (f);
       return last;
@@ -310,7 +363,7 @@ namespace nbm
         if (c)
           {
             c->setMinimumWidth (capsLeft ? cw : 0);
-            c->setVisible (form != OneRowBare && !(bare_ && form == TwoRows));
+            c->setVisible (form != OneRowBare && form != TwoRowsBare && !(bare_ && form == TwoRows));
           }
       int const sp = line_[0]->spacing ();
       if (form == OneRow || form == OneRowBare)
@@ -324,30 +377,40 @@ namespace nbm
         }
       else
         {
-          // un gruppo (la scritta e i suoi quattro pulsanti) dalla riga 'at': torna la prima riga libera
-          auto group = [&] (int at, QLabel * cap, int first) {
-              if (form == TwoRows)
+          auto pair = [&] (int at, int i, int last) {
+              line_[at]->addWidget (button_[i], 1);
+              if (i < last) line_[at]->addWidget (button_[i + 1], 1);
+              else
                 {
-                  if (cap && !bare_) line_[at]->addWidget (cap);
-                  for (int i = first; i < first + 4; ++i) line_[at]->addWidget (button_[i]);
+                  line_[at]->addSpacing (0);   // voce 567: mezza riga vuota, il pulsante resta in colonna
+                  line_[at]->addStretch (1);
+                }
+            };
+          // un gruppo (la scritta e i suoi pulsanti) dalla riga 'at': torna la prima riga libera
+          auto group = [&] (int at, QLabel * cap, int first, int last) {
+              if (form == TwoRows || form == TwoRowsBare)
+                {
+                  if (cap && !bare_ && form == TwoRows) line_[at]->addWidget (cap);
+                  for (int i = first; i <= last; ++i) line_[at]->addWidget (button_[i]);
                   return at + 1;
                 }
               if (form == WrapPairs)
                 {
-                  for (int r = 0; r < 2; ++r)
+                  int const rows = (last - first) / 2 + 1;
+                  for (int r = 0; r < rows; ++r)
                     {
                       if (cap && r == 0) line_[at]->addWidget (cap);
                       else if (cap) line_[at + r]->addSpacing (cw + sp);   // sotto la scritta: i pulsanti restano in colonna
-                      for (int i = first + 2 * r; i < first + 2 * r + 2; ++i) line_[at + r]->addWidget (button_[i], 1);
+                      pair (at + r, first + 2 * r, last);
                     }
-                  return at + 2;
+                  return at + rows;
                 }
               if (cap) line_[at++]->addWidget (cap);
-              int const per = form == WrapPairsAbove ? 2 : 1;
-              for (int i = first; i < first + 4; ++i) line_[at + (i - first) / per]->addWidget (button_[i], 1);
-              return at + 4 / per;
+              if (form == WrapPairsAbove) for (int i = first; i <= last; i += 2) pair (at++, i, last);
+              else for (int i = first; i <= last; ++i) line_[at++]->addWidget (button_[i], 1);
+              return at;
             };
-          group (group (0, signal_, BDepth), rows_, BFilters);
+          group (group (0, signal_, BDepth, BAgcc), rows_, BFilters, BMore);
         }
       updateGeometry ();
     }
@@ -366,8 +429,19 @@ namespace nbm
     void Block::setTight (bool on)
     {
       if (bare_ == on) return;
+      int const before = captionedWidth ();
       bare_ = on;
-      arrange (testAttribute (Qt::WA_Resized) ? fitting (width ()) : TwoRows);
+      for (auto * b : button_)
+        {
+          b->setProperty ("nbmTight", on);
+          b->style ()->unpolish (b);
+          b->style ()->polish (b);
+          QEvent restyled {QEvent::StyleChange};   // senza, il pulsante tiene in memoria la misura di prima
+          QCoreApplication::sendEvent (b, &restyled);
+        }
+      slim_ = 0;
+      if (on) slim_ = before - captionedWidth ();   // quanto si e' ristretto: captionedWidth lo rimette
+      arrange (testAttribute (Qt::WA_Resized) ? fitting (width ()) : TwoRowsBare);
       setWrap (on);
     }
 
@@ -386,7 +460,7 @@ namespace nbm
       // la larghezza minima e' quella della forma piu' stretta (due righe; a capo, un pulsante per riga): il blocco non
       // allarga mai la colonna che lo ospita. A capo l'altezza la da' heightForWidth: qui basta una riga
       if (wrap_) return {formWidth (WrapSingle), formHeight (OneRow)};
-      return {twoRowsWidth (), sizeHint ().height ()};
+      return {formWidth (TwoRowsBare), sizeHint ().height ()};
     }
 
     void Block::resizeEvent (QResizeEvent * e)
@@ -419,7 +493,9 @@ namespace nbm
     void Block::look (QToolButton * b, Id id, QString const& text)
     {
       bool const on = hub_->on (id);
-      bool const applies = listen::applies (id, hub_->mode ());
+      // voce 567: anche un motivo diverso dal modo (AP: Fox, Hound, profondita') lo fa grigio
+      QString const why = listen::applies (id, hub_->mode ()) ? hub_->reason (id) : whyNot (id, hub_->mode ());
+      bool const applies = why.isEmpty ();
       QString const state = applies ? (on ? QStringLiteral ("on") : QStringLiteral ("off"))
                                     : (on ? QStringLiteral ("greyon") : QStringLiteral ("grey"));
       {
@@ -429,7 +505,7 @@ namespace nbm
       QString const shown = !applies && on ? QString {QChar (0x2713)} + ' ' + text : text;
       if (b->text () != shown) b->setText (shown);
       QString tip = hub_->toolTip (id);
-      if (!applies) tip = whyNot (id, hub_->mode ()) + (tip.isEmpty () ? QString {} : QStringLiteral ("\n\n") + tip);
+      if (!applies) tip = why + (tip.isEmpty () ? QString {} : QStringLiteral ("\n\n") + tip);
       b->setToolTip (tip);
       if (b->property ("nbmState").toString () != state)
         {
@@ -461,6 +537,7 @@ namespace nbm
             b->style ()->polish (b);
           }
       }
+      look (button_[BAp], ApDecode, QStringLiteral ("AP"));
       look (button_[BNb2], blockNb2 (mode), QStringLiteral ("NB2"));
       look (button_[BZap], Zap, QStringLiteral ("ZAP"));
       look (button_[BAgcc], Agcc, QStringLiteral ("AGCc"));
@@ -485,7 +562,7 @@ namespace nbm
       , hub_ {hub}
     {
       setObjectName (QStringLiteral ("nbmListenPanel"));
-      setWindowTitle (tr ("Reception options"));
+      setWindowTitle (tr ("Receive options"));   // voce 567: lo stesso nome della scheda
       auto * columns = new QHBoxLayout {this};
       columns->setSpacing (14);
       struct Head {Group group; QString title; QString sub;};

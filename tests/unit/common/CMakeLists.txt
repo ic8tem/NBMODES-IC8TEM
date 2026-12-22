@@ -725,6 +725,16 @@ set_tests_properties (test_nbm_bypass PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 581, IK0NHT): gli avvisi della barra di stato nascosta, in ogni vista
+add_executable (test_nbm_notices test_nbm_notices.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmNotices.cpp)
+set_target_properties (test_nbm_notices PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_notices PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_notices Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_notices COMMAND test_nbm_notices)
+set_tests_properties (test_nbm_notices PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (16/12, voce 410): blocco di ascolto uguale in tutte le viste
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)

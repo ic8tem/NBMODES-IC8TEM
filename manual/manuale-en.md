@@ -273,6 +273,15 @@ See «Log and LoTW» in the **Settings** chapter.
 - **«Clear DX» button in every view** (item 655, CE3SX): it was only in the JTDX view. It is next to the DX callsign and locator and empties callsign, locator and reports; where there is little room it becomes «× DX» or «×», with the name in the tooltip. **F4** and a right-click on **DX Call** do the same. If you are transmitting, the message on the air is completed.
 - **Waterfall lines and time, your choice** (item 657, CE3SX): the green (RX) and red (TX) lines can run along the whole waterfall, as before, or stay **only at the top**; the time can go **on the right**. You choose in the **Spectrum** window with the **Lines and time** button and, from every view, in **☰ › View › Waterfall lines and time**.
 - **A skipped Tx1 stays skipped** (item 658, CE3SX), like **SkipTx1** in JTDX: with a double-click on **Tx1** the QSO starts from the report, but Tx1 could come back by itself (with Multi Answer, when leaving Hound, when changing contest or callsign), and with the NBMODES themes you could not see that it was skipped. Now the choice stays, also after **Esc** and after a restart, until you undo it, and every view shows it: the word «Tx1» is struck out. You also find it in **☰ › Automation › Skip Tx1: QSOs start with the report**.
+- **AP button in the listening block** (item 567, IK0NHT), in every view: one click switches **Enable AP** on and off. It is
+  grey where the decoder decides by itself, and the tooltip says whether AP is always on or always off there. A right-click
+  opens the **AP and averaging of several periods** menu, with the AP parameters. The same choice now has the same name in
+  the menus, in the card and in the Settings (see «The listening block»).
+- **Menu entries in a row** (item 568, IK0NHT), off by default: **☰ › View › Menu entries in a row (if there is room)** puts
+  Automation, File, View, Decode and the others also next to **☰ Menu**, in the normal and JTDX views.
+- **Short notices can now be seen** (item 581, from IK0NHT's logs). «QSO with … logged», the refusals of Enable Tx and the
+  errors went to a bar that is hidden in every view but the JTDX one. Now they cover for a few seconds a text that is
+  already there, without moving anything; refusals and errors in red, no sound. **☰ › Help › Last notices** shows the last 20.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
@@ -1831,6 +1840,35 @@ pills go back to the top. The choice is kept from one start to the next. It is u
 example 1366×768: the rows gained in height go to the decodes. In this arrangement too, sub-profiles are chosen from
 the profile pill in the blue bar or from **☰ › Profiles**.
 
+## The menu entries in a row
+
+All the menus are inside **☰ Menu**. If you prefer to see them side by side, switch on **☰ › View › Menu entries in a row
+(if there is room)**, or the same box in **Settings › Extras**. It is off by default.
+
+- Next to **☰ Menu** you get Automation, File, View, Decode, Accessories, Tools, Profiles and Help. They are the same menus: they all stay
+  inside **☰ Menu** too.
+- It works in the **normal** and **JTDX** views. The compact, 1024 and MSHV views stay as they are.
+- The entries show only if they **all** fit. When the window gets narrower the subtitle goes first, then the entries all
+  together, and **☰ Menu** stays.
+- **Alt** with the letter of the menu (for example **Alt+F** for File) opens the entry in the bar. **Ctrl+Shift+M** always opens **☰ Menu**.
+
+## Short notices
+
+NBMODES writes one-line notices: «QSO with K1ABC logged (20m FT8)», «Double click on …: Enable TX not switched on», «The
+radio answers again». From 1.13.0 they can be seen in every view. The notice covers for 5-30 seconds a text that is already
+there, then that text comes back:
+
+| View | Where it appears |
+|---|---|
+| Normal | over the legend at the bottom; **⚑ Report a problem**, version and NTP stay |
+| Compact | over the status row at the bottom; the period bar and **Profile** stay |
+| MSHV | over the period bar at the top; the coloured part keeps moving |
+| JTDX | in the status bar at the bottom, as before |
+
+- **Red** = a refusal or an error (in the JTDX view the bar stays as it was).
+- **A click on the notice** opens **Last notices**: the last 20, with the UTC time. The same list is in **☰ › Help › Last notices**.
+- No sound. The red boxes at the top («No receive audio» and the like) do not change.
+
 ## Normal view arrangement and small screens
 
 **View › Main window arrangement** offers three choices for the normal view:
@@ -2443,7 +2481,7 @@ At the bottom of the **Behavior** box there are three rules, all on by default:
 - **RX frequency follows the DX if it moves (FT8, FT4, Q65)**: if the station in DX Call transmits far from your RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change.
 - **FSK441 random: QSY between 144.360 and 144.370**: when you go from MSK144 on 144.360 to FSK441, the radio moves to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched.
 
-The **Second FSK441 decoder (N), optional** box is now in **Settings › Advanced › Miscellaneous** (see «Advanced», below).
+The **FSK441: 2nd decoder (N)** box is now in **Settings › Advanced › Miscellaneous** (see «Advanced», below).
 
 **End of the QSO (FT8, FT4, FT2).** Below **Behavior** there is the **End of the QSO (FT8, FT4, FT2)** box.
 
@@ -2557,7 +2595,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 - **NTP server:** the server used to check the PC clock (`pool.ntp.org` by default). A right click on the clock offers the same choice.
 - **Correct the clock used by NBMODES automatically** (on by default): NBMODES corrects its own time from the NTP server, or from the DT of the decodes when no server answers. The Windows clock does not change. See «Automatic clock correction».
 - **Waterfall drawing:** **Automatic (GPU if suitable)**, **Always with the GPU** or **Always with the CPU**. Change it only if the waterfall stutters.
-- **Second FSK441 decoder (N), optional** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
+- **FSK441: 2nd decoder (N)** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
 - **Late phase: MSHV engine** and **Late phase: Decodium engine** (both on): they are used only with the late phase on (*Decode* menu). The Decodium engine works on Windows 10 and later; when to use it (Automatic, Always or Never) is chosen in **☰ › Decode › Decodium engine (SuperLDPC)**, and «Never» is the same as clearing this box. Turning them off saves CPU on old PCs.
 
 **JT65 VHF/UHF/Microwave decoding parameters.** **JT65: maximum decodes per period:** **All** (default), 4, 8, 16 or 32. JT65 stops after that many decodes in one period, as «Max decoded signals» in MSHV: on slow PCs the decoder finishes in time.
@@ -2596,25 +2634,43 @@ This chapter explains how NBMODES finds the signals in the audio: when it decode
 
 ## The listening block
 
-Eight controls, always in the same order and in every view:
+Nine controls, always in the same order and in every view:
 
-**Signal:** [Depth ▾] [NB2] [ZAP] [AGCc]  **Lines:** [Filters] [Bypass] [CQ/73] [More…]
+**Signal:** [Depth ▾] [AP] [NB2] [ZAP] [AGCc]  **Lines:** [Filters] [Bypass] [CQ/73] [More…]
 
 Where: in the normal and classic views in the **Receive options** card; in the compact view below the buttons of the right-hand column; in the MSHV view above **Enable Tx** (also in the normal view when the cards are in a separate window); in the JTDX view below Rx Frequency.
 
 - **Green** = on (Bypass on is orange).
 - **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
 - **Grey with ✓** = on, but with no effect in this mode.
+- **AP** switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
+  with the Fast depth (also when **Adapt the decoder to the PC's power** lowers it by itself) and in Fox or Hound; in FT8 as Hound it is always on too: there the button is grey and the tooltip says what the
+  decoder does. In JT65 one of these is needed: VHF features, submode B or C, «Sh». **Right-click on AP**: the **AP and
+  averaging of several periods** menu, with **AP parameters…**.
 - **NB2** is a single button: in FT8, FT4 and Q65 it is "NB2 with and without", in MSK144 "NB2 that spares the pings".
 - **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round. Since
   1.11.0 there is also a **Bypass** button in the header of **Band activity**, in every view and always visible (see
   «Filters»). From the version after 1.12.0 it also shows at once the a-priori decodes that are being held, in grey with the mark
   **[BYP]** (see «A-priori decodes»).
 - The depth button shows the choice in use: **Fast ▾**, **Normal ▾** or **Deep ▾**.
-- **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group, Only new.
+- **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group (HF / VHF-up), Only new DXCC or grids on the band.
 - **More (n)**: opens the panel; **n** says how many of its choices differ from the default.
 
-The panel (**Reception options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
+**Names changed in 1.13.0.** The same choice had different names from one place to another. Now there is one name:
+
+| Name now | Before, in some places, it was |
+|---|---|
+| AP and averaging of several periods | AP and averaging |
+| Hold only AP decodes weaker than | Hold only a-priori decodes weaker than |
+| FT8/FT4 late phase | Late phase (3rd decode) |
+| FT8 candidate thinning (CL) | FT8 candidate thinning (slow PCs) |
+| NB2 with and without (FT8, FT4, Q65) | Noise blanker NB2 (with and without) |
+| AGCc, AGC compensation (FT8) | FT8 AGC compensation |
+| Filters window… | Filters: DXCC, grids, continents… |
+| FSK441: 2nd decoder (N) | Second FSK441 decoder (N), optional |
+| Only new DXCC or grids on the band | Only new; only new (band) |
+
+The panel (**Receive options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
 
 
 > **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (sensitive engine, double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit. The superldpc row has three bars but it is always active and cannot be switched off.
@@ -2715,7 +2771,7 @@ On an old PC the final decode may not finish in time. If it arrives late, you mi
 **Decode › PC power**:
 
 - **Adapt the decoder to the PC's power**: on by default. Leave it on.
-- **FT8 candidate thinning (slow PCs)** ▸ **Automatic (only when the PC is at its limit)** (default), **Off: all candidates**, **60%**, **40%**, **25%**.
+- **FT8 candidate thinning (CL)** ▸ **Automatic (only when the PC is at its limit)** (default), **Off: all candidates**, **60%**, **40%**, **25%**.
 
 In the JTDX view the same thinning is in the **CL** box (CL Auto = automatic, or a fixed percentage).
 
@@ -2832,7 +2888,7 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
 
-The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
+The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
 **AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
 
@@ -2882,8 +2938,8 @@ In JT65 with the VHF features on, a line with only «#» or «##» and no text i
 
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:
 
-- **Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)**: on by default;
-- **Hold only a-priori decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
+- **Hold weak unconfirmed AP decodes**: on by default. The confirmation is PSKReporter in the last 5 minutes, or the same message in a later period;
+- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
 - **Also from 50 MHz up (6 m, 4 m, 2 m and above)**: off by default, so from 50 MHz up AP decodes are shown at once as without the filter.
 
 The first two choices are also in the **More…** panel of the listening block: the row **Hold weak unconfirmed AP decodes** and the threshold next to it, from −30 to +30 dB. In the modes without AP, and from 50 MHz up if the third choice is off, the row is grey because the filter does nothing there: the tooltip says why.
@@ -2936,7 +2992,7 @@ The **<...> calls** filter (Filters window, see below) hides lines with unresolv
 
 **What it is for.** Sparks, electric fences, power lines and car ignitions make short, strong pulses that cover the weak signals.
 
-**Where.** The **NB2** button of the listening block, or **☰ › Decode › Signal cleaning › Noise blanker NB2 (with and without)**. Off by default.
+**Where.** The **NB2** button of the listening block, or **☰ › Decode › Signal cleaning › NB2 with and without (FT8, FT4, Q65)**. Off by default.
 
 **How it works.** The normal decode stays as it is. Afterwards, if there are pulses in the audio, NBMODES zeroes them in a **copy** of the audio and decodes the copy again; only the new messages are added. If there are no pulses nothing happens and it costs nothing.
 
@@ -2952,7 +3008,7 @@ The **<...> calls** filter (Filters window, see below) hides lines with unresolv
 
 ### FT8 AGC compensation
 
-**Decode › FT8 AGC compensation** (like «AGCc» in JTDX; in the JTDX view it is the **AGCc** button). Off by default. It rebalances the start and the end of the FT8 period when the radio AGC has lowered them: a very strong signal nearby, or the end of your own transmission. Leave it off if the radio AGC is off.
+**Decode › Signal cleaning › AGCc, AGC compensation (FT8)** (like «AGCc» in JTDX; in the JTDX view it is the **AGCc** button). Off by default. It rebalances the start and the end of the FT8 period when the radio AGC has lowered them: a very strong signal nearby, or the end of your own transmission. Leave it off if the radio AGC is off.
 
 ### AGC: software RX attenuation
 
@@ -3187,7 +3243,7 @@ The lines that a **Hide** choice or a **keyword** removes from Band Activity are
 
 ### Common mistakes
 
-- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **only new (band)** pill of the Filters window.
+- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **Only new DXCC or grids on the band** pill of the Filters window.
 - «W&P calls stations I have already worked»: switch on **Ignore › worked before** in the Filters window (or switch off **Ans. B4** in the JTDX view).
 - «I hid the highlight rows in the JTDX view and cannot find them»: untick **Hide** next to Wanted, or use **☰ › Decode › Lines to show › Highlight callsigns, grids, countries…**.
 - «I wrote some countries in the rows of the JTDX view to hide them, and now the lines get coloured»: since 1.11.0 those rows highlight. To hide a country use the **DXCC › hide** row of the Filters window.
@@ -3972,7 +4028,7 @@ The **Also MSK144** box (in FSK441, JTMS and ISCAT) also runs the WSJT-X MSK144 
 
 ### Second FSK441 decoder (N)
 
-Optional, off by default. You turn it on with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › Second FSK441 decoder (N), optional** (they are the same setting).
+Optional, off by default. You turn it on with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › FSK441: 2nd decoder (N)** (they are the same setting).
 
 - It works after MSHV on the same audio, looks for pings on the 4 tones only and discards wideband clicks.
 - Lines that only it finds come out with **(N)** in the annotation column; lines MSHV already gave are not repeated.
@@ -5864,7 +5920,7 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 
 **What you can do:**
 
-1. Leave **Decode › PC power › FT8 candidate thinning (slow PCs) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
+1. Leave **Decode › PC power › FT8 candidate thinning (CL) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
 2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): it is off by default and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
 3. Leave **View › Text with FreeType (less CPU, after restart)** on (Windows only, on by default): it draws the characters with much less CPU.
 4. Close the windows you do not use (cluster, chat, maps, wide listening) and the other heavy programs, such as a browser with many tabs.

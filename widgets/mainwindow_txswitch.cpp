@@ -137,7 +137,7 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
     case nbm::txswitch::Kind::TooLate:
       m_restart = false;
       nbmTxSwitchOweConfirmed ();   // voce 587: il 73 aspetta il prossimo periodo, il QSO confermato non si perde
-      statusBar ()->showMessage (tr ("Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period")
+      nbmRefuse (tr ("Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period")
                                  .arg (t, 0, 'f', 1), 8000);
       break;
     default:

@@ -53,12 +53,41 @@ void MainWindow::nbmModeBandRowsSetup ()
       nbmApplyModeBandRows ();
     });
   ui->menuView->addAction (act);
+  // IC8TEM-Claude (22/12, voce 568, IK0NHT; approvata da IC8TEM): le voci di «☰» in orizzontale. Facoltativa, spenta di serie
+  auto * row = new QAction {tr ("Menu entries in a row (if there is room)"), this};
+  m_nbmMenuRowAct = row;
+  row->setObjectName (QStringLiteral ("nbmActMenuRow"));
+  row->setCheckable (true);
+  row->setChecked (m_settings->value ("NBM/Layout/MenuRow", false).toBool ());
+  connect (row, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue ("NBM/Layout/MenuRow", on);
+      LOG_INFO ("Voci del menu in orizzontale: " << (on ? "accese, se c'e' posto" : "spente"));
+      nbmApplyMenuRow ();
+    });
+  ui->menuView->addAction (row);
   // Impostazioni › Varie cambia la stessa chiave: si rilegge quando la scheda salva
-  connect (&m_config, &Configuration::extras_changed, this, [this] {nbmApplyModeBandRows ();});
+  connect (&m_config, &Configuration::extras_changed, this, [this] {
+      nbmApplyModeBandRows ();
+      nbmApplyMenuRow ();
+    });
   // all'avvio a finestra costruita (giro successivo del ciclo degli eventi)
   QTimer::singleShot (0, this, [this] {nbmApplyModeBandRows ();});
   if (QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V478_DEMO"))
     QTimer::singleShot (9000, this, [this] {nbmRowsDemo ();});
+}
+
+// voce 568: a menu fatto, a ogni cambio di scelta (Vista o Impostazioni › Varie). Se le voci ci stanno lo decide TopBars
+void MainWindow::nbmApplyMenuRow ()
+{
+  bool const on = m_settings->value ("NBM/Layout/MenuRow", false).toBool ();
+  if (m_nbmMenuRowAct && m_nbmMenuRowAct->isChecked () != on)
+    {
+      QSignalBlocker block {m_nbmMenuRowAct.data ()};
+      m_nbmMenuRowAct->setChecked (on);
+    }
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
+  if (bars && root) bars->setMenuRow (root, on);
 }
 
 // Chiamata all'avvio, a ogni cambio di scelta e a ogni disposizione della finestra (la larghezza decide in «auto»):

@@ -2365,6 +2365,10 @@ Fyrra Hamlib verður notað eftir endurræsingu</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. afkóðari (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Nýtt snið: nafn, kallmerki og staðsetning</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-bætur (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 með og án (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Líka frá 50 MHz og upp (6 m, 4 m, 2 m og ofar)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-færibreytur…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Halda aðeins AP-afkóðunum veikari en þetta</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Líka frá 50 MHz og upp</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m og ofar</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP og meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Valmyndir hlið við hlið (ef pláss er)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Síðustu tilkynningar</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Engin áhrif í Fox og Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Þegar «Sniðganga» er virk er haldin afkóðun sýnd strax með merkinu [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Halda aðeins AP-afkóðunum veikari en</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Eyðir sniðinu sem er í notkun, eftir staðfestingu.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Setur Skrá, Skoða, Afkóða og hinar valmyndirnar líka við hliðina á ☰ Valmynd þegar glugginn er nógu breiður fyrir þær allar.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): afkóðarinn prófar líkleg skilaboð, til dæmis þau sem innihalda kallmerkið þitt.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Heldur veikum AP-afkóðunum líka frá 50 MHz og upp; slökkt sjálfgefið.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Opnar móttökuvalkostina, með styrknum í dB; AP-afkóðunum undir honum er haldið.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Síðustu 20 stuttu tilkynningarnar með tíma: skráð QSO, hafnanir, villur.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Profile in use</source>
         <translation>Snið í notkun</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Í FT4 er alltaf kveikt á AP, nema með dýptinni «Hröð».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Hér er alltaf kveikt á AP og ekki hægt að slökkva á því.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>Í JT65 þarf AP eitt af þessu: VHF eiginleika, undirham B eða C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Í FT4 er slökkt á AP með dýptinni «Hröð» og í Fox eða Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Hér er slökkt á AP og ekki hægt að kveikja á því.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 er ekki með AP-rofa.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 með og án (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-bætur (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Afkóðun › Afl tölvu › FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Aðlaga afkóðarann að afli tölvunnar</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Afkóðun › AP og meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Virkja AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Afkóðun › Endurheimt reks (frá 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 seint stig</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Valmyndir hlið við hlið (ef pláss er)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Slökkt sjálfgefið. Skrá, Skoða, Afkóða og hinar valmyndirnar líka við hliðina á ☰ Valmynd í bláu stikunni, í venjulegri sýn og JTDX-sýn. Ef þær komast ekki allar fyrir er aðeins ☰ Valmynd eftir.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Móttökuvalkostir</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Smelltu: síðustu tilkynningar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Síðustu tilkynningar</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tími. Nýjasta tilkynningin er efst; það sem var hafnað eða mistókst er í rauðu.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Engar tilkynningar enn.</translation>
     </message>
 </context>
 </TS>

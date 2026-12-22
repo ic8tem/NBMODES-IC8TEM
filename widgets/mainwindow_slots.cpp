@@ -336,7 +336,7 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
         {
           ui->DecodeButton->setChecked (false);
           // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-          if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+          if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;
@@ -632,14 +632,14 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
   if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
+      showStatusRefusal (tr ("Band rotation listening (RX only): transmission blocked"));
       return;
     }
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): Tune non si accende
   if (checked && m_config.rig_listen_only ())
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
+      showStatusRefusal (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
       return;
     }
   // IC8TEM-Claude (22/12, voce 591): radio che si sta collegando: la portante partirebbe sulla sua frequenza
@@ -983,6 +983,7 @@ void MainWindow::cancelBestSPForCQSelection ()
 void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 {
   bool const wasArmed = m_bestSP.armed ();
+  bool const wanted = armed;
   auto status = feedback;
   if (armed && (!m_config.best_sp_new_dxcc () && !m_config.best_sp_new_call_on_band ()))
     {
@@ -1029,7 +1030,8 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
   if (status.isEmpty ()) return;
   ui->pbBestSP->setAccessibleDescription (status);
   ui->pbBestSP->setStatusTip (status);
-  showStatusMessage (status);
+  if (wanted && !armed) showStatusRefusal (status);   // voce 581: rifiutato
+  else showStatusMessage (status);
 }
 
 void MainWindow::on_houndButton_clicked (bool checked)
