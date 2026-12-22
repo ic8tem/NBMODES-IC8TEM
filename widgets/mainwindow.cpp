@@ -2891,6 +2891,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
         t->start (500);
       }
     QTimer::singleShot (0, this, &MainWindow::nbmProfSetup);   // IC8TEM-Claude (12/12): sottoprofili per nominativo
+    QTimer::singleShot (0, this, &MainWindow::nbmLogGuardFromTail);   // voce 512: dopo nbmProfSetup (nominativo delle guardie)
     nbmAnomalySetup ();        // IC8TEM-Claude (18/12, voce 495): standby e risveglio del PC
     nbmBandScheduleSetup ();   // IC8TEM-Claude (4/12, JTDX-2): voci «Bande programmate FT8» (menù FT8/FT4)
     nbmRxHopSetup ();          // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione delle bande, solo RX
@@ -6860,6 +6861,9 @@ void MainWindow::closeEvent(QCloseEvent * e)
   m_closing = true;
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
   nbm::guiwatch::disarm ();
+  // IC8TEM-Claude (22/12, voce 517): importazione dei QSO in corso: smette prima di scrivere (o finisce la scrittura gia'
+  // cominciata), cosi' il log non resta a meta' e il thread non lavora piu' a finestra chiusa
+  nbmImportStopAndWait ();
   // IC8TEM-Claude (22/12, voce 559, IU1DOF): un crash da qui in poi scrive il suo rapporto e finisce, senza la finestra di
   // Windows «ha smesso di funzionare»: finche' resta aperta la copia vecchia e' viva, tiene il blocco dell'istanza e ferma
   // lo script di aggiornamento. Non nel cambio di configurazione, dove questo stesso processo continua

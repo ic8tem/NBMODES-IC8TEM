@@ -27,6 +27,8 @@ namespace nbm
     {
       std::function<void ()> logChanged;                 // dopo ogni scrittura (il programma rilegge «gia' lavorato»)
       std::function<void (int kind)> importOther;        // Aggiungi da QLog/Log4OM/CQRLOG/KLog (kind come nbmImportQsosDialog)
+      // IC8TEM-Claude (22/12, voce 517): «Aggiungi ADIF» in un thread a parte (MainWindow::nbmImportQsosFrom); done dopo
+      std::function<void (QString const& path, std::function<void ()> done)> importAdif;
       std::function<QString ()> myCall;
       std::function<QString ()> myGrid;
       std::function<void (int target, QStringList records)> upload;   // 0 Club Log, 1 QRZ, 2 eQSL, 3 LoTW (voce 57)

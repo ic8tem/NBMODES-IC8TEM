@@ -6223,6 +6223,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           h.importOther = [this] (int) {
               if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuImportQso"))) m->exec (QCursor::pos ());
             };
+          // voce 517: il log della finestra e' quello delle Impostazioni (se cambia la finestra si ricrea, vedi sopra)
+          h.importAdif = [this] (QString const& src, std::function<void ()> done) {
+              nbmImportQsosFrom (int (nbm::ImportKind::Adif), src, std::move (done));
+            };
           h.myCall = [this] {return m_config.my_callsign ();};
           h.myGrid = [this] {return m_config.my_grid ();};
           m_nbmLogWindow = new nbm::LogWindow {m_config.adif_log_file_path (), m_settings, h, this};
@@ -15373,6 +15377,11 @@ void MainWindow::nbmRunSelfTest (bool interactive)
 
 void MainWindow::nbmImportQsosDialog (int kind)
 {
+  if (m_nbmImportWatch)   // IC8TEM-Claude (22/12, voce 517): una importazione alla volta
+    {
+      showStatusMessage (tr ("A QSO import is already running: wait for it to finish"));
+      return;
+    }
   QString path;
   nbm::ImportKind k = nbm::ImportKind::Adif;
   switch (kind)
@@ -15425,23 +15434,81 @@ void MainWindow::nbmImportQsosDialog (int kind)
   nbmImportQsosFrom (int (k), path);
 }
 
-void MainWindow::nbmImportQsosFrom (int kind, QString const& path)
+// IC8TEM-Claude (22/12, voce 517, registro di IW2DNI del 19/12, IC8TEM: «Sì, segnale»): l'importazione girava nel thread
+// della finestra: con un log grande la decodifica si fermava e una TX a meta' QSO saltava. Ora gira in un thread a parte
+// (QtConcurrent + QFutureWatcher): menu «Importa QSO» spento e testo nella barra di stato finche' lavora, una sola alla
+// volta. Con un QSO in corso o «Abilita TX» acceso si chiede prima. Alla chiusura smette prima di scrivere
+// (nbmImportStopAndWait); un QSO registrato intanto resta nel log (lucchetto solo per la scrittura, nbm::importQsos)
+void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function<void ()> done)
 {
-  QGuiApplication::setOverrideCursor (Qt::WaitCursor);
-  auto const r = nbm::importQsos (nbm::ImportKind (kind), path, m_config.adif_log_file_path ());
-  QGuiApplication::restoreOverrideCursor ();
-  if (!r.error.isEmpty ())
+  if (m_nbmImportWatch)
     {
-      nbmShowError (tr ("QSO import"), r.error);
-      MessageBox::warning_message (this, tr ("QSO import"), tr ("Import failed:\n%1").arg (r.error));
+      showStatusMessage (tr ("A QSO import is already running: wait for it to finish"));
       return;
     }
-  m_logBook.rescan ();
-  MessageBox::information_message (this, tr ("QSO import"),
-                                   tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
-                                   .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
-                                   // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
-                                   + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+  if (m_transmitting || ui->autoButton->isChecked () || (m_QSOProgress != CALLING && !m_hisCall.isEmpty ()))
+    {
+      auto const answer = QMessageBox::question (this, tr ("QSO import"),
+          tr ("A QSO is in progress or TX is enabled.\n\nThe import runs in the background and does not stop decoding "
+              "or TX, but on a slow PC it can take a while. Import now?"),
+          QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+      if (answer != QMessageBox::Yes)
+        {
+          LOG_INFO ("Importazione QSO rimandata dall'operatore (QSO in corso o Abilita TX)");
+          return;
+        }
+    }
+  auto const log = m_config.adif_log_file_path ();
+  auto const source = path.isEmpty () ? tr ("CQRLOG") : QDir::toNativeSeparators (path);
+  LOG_INFO ("Importazione QSO avviata in un thread a parte da " << source.toStdString ());
+  m_nbmImportStop = std::make_shared<std::atomic_bool> (false);
+  m_nbmImportWatch = new QFutureWatcher<nbm::ImportResult> {this};
+  auto * menu = findChild<QMenu *> (QStringLiteral ("nbmMenuImportQso"));
+  if (menu) menu->setEnabled (false);
+  auto const busy = tr ("Importing QSOs from %1…").arg (source);
+  statusBar ()->showMessage (busy);
+  connect (m_nbmImportWatch, &QFutureWatcherBase::finished, this, [this, menu = QPointer<QMenu> {menu}, busy, done] {
+      auto const r = m_nbmImportWatch->result ();
+      m_nbmImportWatch->deleteLater ();
+      m_nbmImportWatch = nullptr;
+      m_nbmImportStop.reset ();
+      if (menu) menu->setEnabled (true);
+      if (statusBar ()->currentMessage () == busy) statusBar ()->clearMessage ();
+      if (r.error.isEmpty () || r.written > 0) m_logBook.rescan ();
+      if (m_nbmLogWindow) m_nbmLogWindow->refreshIfIdle ();
+      if (done) done ();
+      if (r.stopped || m_closing) return;   // chiusura: nessuna finestra (revisione: la chiusura puo' girare il ciclo d'eventi)
+      if (!r.error.isEmpty ())
+        {
+          nbmShowError (tr ("QSO import"), r.error);
+          MessageBox::warning_message (this, tr ("QSO import"), tr ("Import failed:\n%1").arg (r.error));
+          return;
+        }
+      MessageBox::information_message (this, tr ("QSO import"),
+                                       tr ("From %1\n\nQSOs read: %2\nimported into the NBMODES log: %3\nskipped (no callsign or date): %4\n\nThe source was opened read-only.")
+                                       .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
+                                       // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
+                                       + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+    });
+  auto const stop = m_nbmImportStop;
+  // revisione: non il pool comune (2 thread su un PC a 2 core, usato anche dalla decodifica veloce e dalla fase tardiva):
+  // un pool suo da un thread, a priorita' bassa
+  static QThreadPool pool;
+  pool.setMaxThreadCount (1);
+  m_nbmImportWatch->setFuture (QtConcurrent::run (&pool, [kind, path, log, stop] {
+      QThread::currentThread ()->setPriority (QThread::LowPriority);
+      return nbm::importQsos (nbm::ImportKind (kind), path, log, stop.get ());
+    }));
+}
+
+// voce 517: dalla chiusura del programma. La lettura smette al prossimo QSO; la scrittura, se e' gia' cominciata, e' una
+// sola e si finisce (niente file a meta')
+void MainWindow::nbmImportStopAndWait ()
+{
+  if (!m_nbmImportWatch) return;
+  LOG_WARN ("Chiusura con un'importazione di QSO in corso: la si ferma prima che scriva");
+  if (m_nbmImportStop) *m_nbmImportStop = true;
+  m_nbmImportWatch->waitForFinished ();
 }
 
 // IC8TEM-Claude (22/12, voce 560, IW1DQS riferito da IC8TEM: «poter usare il precedente adif di un altro programma per ft8
