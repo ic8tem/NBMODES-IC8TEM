@@ -97,20 +97,23 @@ namespace nbm
       void changeEvent (QEvent *) override;
       bool event (QEvent *) override;
     private:
-      // una riga con le scritte «Segnale» e «Righe», una riga senza, due righe con le scritte, due righe senza (voce 567: con
+      // una riga con le scritte «Segnale» e «Righe», una riga senza, una riga senza e coi margini stretti (voce 567: nella vista
+      // normale a 1024 «AP» portava il blocco su due righe), due righe con le scritte, due righe senza (voce 567: con
       // «AP» il blocco non chiede piu' larghezza di prima); a capo (setWrap):
       // due pulsanti per riga con le scritte a sinistra, con le scritte sopra, un pulsante per riga
-      enum Form {OneRow, OneRowBare, TwoRows, TwoRowsBare, WrapPairs, WrapPairsAbove, WrapSingle};
+      enum Form {OneRow, OneRowBare, OneRowTight, TwoRows, TwoRowsBare, WrapPairs, WrapPairsAbove, WrapSingle};
       void arrange (Form form);
       Form fitting (int width) const;
       int formWidth (Form form) const;
       int linesOf (Form form) const;
       int formHeight (Form form) const;
-      int rowWidth (int first, int last, QLabel * caption) const;
-      int oneRowWidth (bool captions) const;
+      int buttonWidth (int button, bool narrow) const;
+      int rowWidth (int first, int last, QLabel * caption, bool narrow) const;
+      int oneRowWidth (bool captions, bool narrow) const;
+      void setNarrow (bool on);
       int twoRowsWidth () const;
       int captionWidth () const;
-      int widestPair () const;
+      int widestPair (bool narrow) const;
       void look (QToolButton *, Id, QString const& text);
       QPointer<Hub> hub_;
       QList<QPointer<QAction>> depth_;
@@ -122,7 +125,7 @@ namespace nbm
       QToolButton * button_[9];
       Form form_ {TwoRowsBare};
       bool wrap_ {false};
-      int slim_ {0};                   // voce 567: px risparmiati coi margini stretti (setTight)
+      bool narrow_ {false};            // voce 567: margini stretti adesso (setTight o OneRowTight)
       bool bare_ {false};              // due righe senza le scritte (setTight)
       quint32 hints_ {0};               // misure delle scritte all'ultimo sync (per updateGeometry)
     };

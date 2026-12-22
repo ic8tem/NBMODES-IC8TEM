@@ -146,6 +146,8 @@ namespace nbm
       return {};
     }
 
+    static int const kNarrowGain = 6;   // px in meno per pulsante coi margini stretti: 3 per lato, vedi il foglio di stile
+
     Block::Block (Hub * hub, QList<QAction *> const& depth, bool captions, QWidget * parent)
       : QWidget {parent}
       , hub_ {hub}
@@ -169,7 +171,7 @@ namespace nbm
       setStyleSheet (QStringLiteral (
           "QToolButton {padding: 0px 6px; min-height: 15px;}"
           // voce 567: posto stretto (vista 1024 al 125%, circa 300 px): 3 px per lato, cosi' «AP» ci sta senza andare a capo
-          "QToolButton[nbmTight=\"true\"] {padding: 0px 3px;}"
+          "QToolButton[nbmTight=\"true\"] {padding: 0px 3px;}"   // la differenza e' kNarrowGain
           // la freccia sta nel testo (come nel bozzetto): quella di Qt finiva sopra il nome della profondita'
           "QToolButton#nbmListenDepth::menu-indicator {image: none; width: 0px;}"
           "QToolButton[nbmState=\"on\"] {background: #1f7a2e; color: #e9ffe9; border: 1px solid #2fa443; border-radius: 4px; font-weight: 700;}"
@@ -246,24 +248,30 @@ namespace nbm
     }
 
     // larghezza di una riga: la scritta e i pulsanti da 'first' a 'last'
-    int Block::rowWidth (int first, int last, QLabel * caption) const
+    // voce 567: la misura coi margini di sempre o stretti non dipende da come sono adesso: la forma scelta non cambia idea
+    int Block::buttonWidth (int button, bool narrow) const
+    {
+      return button_[button]->sizeHint ().width () + (narrow_ ? kNarrowGain : 0) - (narrow ? kNarrowGain : 0);
+    }
+
+    int Block::rowWidth (int first, int last, QLabel * caption, bool narrow) const
     {
       int const sp = line_[0]->spacing ();
       int w = caption ? caption->sizeHint ().width () + sp : 0;
-      for (int i = first; i <= last; ++i) w += button_[i]->sizeHint ().width () + (i > first ? sp : 0);
+      for (int i = first; i <= last; ++i) w += buttonWidth (i, narrow) + (i > first ? sp : 0);
       return w;
     }
 
-    int Block::oneRowWidth (bool captions) const
+    int Block::oneRowWidth (bool captions, bool narrow) const
     {
-      return rowWidth (BDepth, BAgcc, captions ? signal_ : nullptr) + 12 + rowWidth (BFilters, BMore, captions ? rows_ : nullptr);
+      return rowWidth (BDepth, BAgcc, captions ? signal_ : nullptr, narrow) + 12 + rowWidth (BFilters, BMore, captions ? rows_ : nullptr, narrow);
     }
 
     // IC8TEM-Claude (19/12, voce 536, IK0NHT): le due scritte sono larghe uguale (la piu' larga): prima la misura delle due righe
     // contava ognuna con la sua e, con «Righe» piu' larga di «Segnale», la riga di «Altro (1)» restava qualche px sotto il vero
     int Block::twoRowsWidth () const
     {
-      return bare_ ? qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr)) : captionedWidth ();
+      return bare_ ? qMax (rowWidth (BDepth, BAgcc, nullptr, true), rowWidth (BFilters, BMore, nullptr, true)) : captionedWidth ();
     }
 
     int Block::captionedWidth () const
@@ -271,7 +279,7 @@ namespace nbm
       int const caps = signal_ ? captionWidth () + line_[0]->spacing () : 0;
       // voce 567: coi margini di sempre anche quando adesso sono stretti: chi decide se stringere vede la stessa misura e
       // non cambia idea a ogni giro
-      return caps + slim_ + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
+      return caps + qMax (rowWidth (BDepth, BAgcc, nullptr, false), rowWidth (BFilters, BMore, nullptr, false));
     }
 
     int Block::captionWidth () const
@@ -283,14 +291,14 @@ namespace nbm
 
     // due pulsanti per riga, larghi uguale (fattore 1): ognuno quanto il piu' largo della coppia. Voce 567: AGCc, quinto del
     // primo gruppo, sta da solo nella sua riga, largo mezza riga come gli altri
-    int Block::widestPair () const
+    int Block::widestPair (bool narrow) const
     {
       int w = 0;
       auto pairs = [&] (int first, int last) {
           for (int i = first; i <= last; i += 2)
             {
-              int const right = i < last ? button_[i + 1]->sizeHint ().width () : 0;
-              w = qMax (w, 2 * qMax (button_[i]->sizeHint ().width (), right) + line_[0]->spacing ());
+              int const right = i < last ? buttonWidth (i + 1, narrow) : 0;
+              w = qMax (w, 2 * qMax (buttonWidth (i, narrow), right) + line_[0]->spacing ());
             }
         };
       pairs (BDepth, BAgcc);
@@ -303,16 +311,17 @@ namespace nbm
       int const cw = captionWidth ();
       switch (form)
         {
-        case OneRow: return oneRowWidth (true);
-        case OneRowBare: return oneRowWidth (false);
+        case OneRow: return oneRowWidth (true, bare_);
+        case OneRowBare: return oneRowWidth (false, bare_);
+        case OneRowTight: return oneRowWidth (false, true);
         case TwoRows: return twoRowsWidth ();
-        case TwoRowsBare: return qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
-        case WrapPairs: return (signal_ ? cw + line_[0]->spacing () : 0) + widestPair ();
-        case WrapPairsAbove: return qMax (cw, widestPair ());
+        case TwoRowsBare: return qMax (rowWidth (BDepth, BAgcc, nullptr, bare_), rowWidth (BFilters, BMore, nullptr, bare_));
+        case WrapPairs: return (signal_ ? cw + line_[0]->spacing () : 0) + widestPair (bare_);
+        case WrapPairsAbove: return qMax (cw, widestPair (bare_));
         case WrapSingle:
           {
             int w = cw;
-            for (auto * b : button_) w = qMax (w, b->sizeHint ().width ());
+            for (int i = BDepth; i <= BMore; ++i) w = qMax (w, buttonWidth (i, bare_));
             return w;
           }
         }
@@ -324,7 +333,7 @@ namespace nbm
       int const caps = signal_ ? 2 : 0;   // righe delle sole scritte (forme con le scritte sopra)
       switch (form)
         {
-        case OneRow: case OneRowBare: return 1;
+        case OneRow: case OneRowBare: case OneRowTight: return 1;
         case TwoRows: case TwoRowsBare: return 2;
         case WrapPairs: return 5;
         case WrapPairsAbove: return 5 + caps;
@@ -354,6 +363,7 @@ namespace nbm
     void Block::arrange (Form form)
     {
       form_ = form;
+      setNarrow (bare_ || form == OneRowTight);
       for (auto * l : line_)
         while (auto * item = l->takeAt (0)) delete item;   // i pulsanti restano: si tolgono solo le voci del layout
       // le due scritte larghe uguale, cosi' in due righe i pulsanti cominciano allineati
@@ -363,10 +373,10 @@ namespace nbm
         if (c)
           {
             c->setMinimumWidth (capsLeft ? cw : 0);
-            c->setVisible (form != OneRowBare && form != TwoRowsBare && !(bare_ && form == TwoRows));
+            c->setVisible (form != OneRowBare && form != OneRowTight && form != TwoRowsBare && !(bare_ && form == TwoRows));
           }
       int const sp = line_[0]->spacing ();
-      if (form == OneRow || form == OneRowBare)
+      if (form == OneRow || form == OneRowBare || form == OneRowTight)
         {
           auto * l = line_[0];
           if (signal_) l->addWidget (signal_);
@@ -426,11 +436,10 @@ namespace nbm
       updateGeometry ();
     }
 
-    void Block::setTight (bool on)
+    void Block::setNarrow (bool on)
     {
-      if (bare_ == on) return;
-      int const before = captionedWidth ();
-      bare_ = on;
+      if (narrow_ == on) return;
+      narrow_ = on;
       for (auto * b : button_)
         {
           b->setProperty ("nbmTight", on);
@@ -439,8 +448,12 @@ namespace nbm
           QEvent restyled {QEvent::StyleChange};   // senza, il pulsante tiene in memoria la misura di prima
           QCoreApplication::sendEvent (b, &restyled);
         }
-      slim_ = 0;
-      if (on) slim_ = before - captionedWidth ();   // quanto si e' ristretto: captionedWidth lo rimette
+    }
+
+    void Block::setTight (bool on)
+    {
+      if (bare_ == on) return;
+      bare_ = on;
       arrange (testAttribute (Qt::WA_Resized) ? fitting (width ()) : TwoRowsBare);
       setWrap (on);
     }
@@ -553,7 +566,7 @@ namespace nbm
       // IC8TEM-Claude (19/12, voce 536, IK0NHT): misure nuove anche quando la forma resta (chi ospita il blocco tiene in memoria
       // l'altezza per larghezza e il minimo); solo se le scritte hanno cambiato misura
       quint32 hints = 0;   // revisione: senza segno, il conto puo' traboccare
-      for (auto * b : button_) hints = hints * 31u + quint32 (b->sizeHint ().width ());
+      for (int i = BDepth; i <= BMore; ++i) hints = hints * 31u + quint32 (buttonWidth (i, false));
       if (hints != hints_) {hints_ = hints; updateGeometry ();}
     }
 
