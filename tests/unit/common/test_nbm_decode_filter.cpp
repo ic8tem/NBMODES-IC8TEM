@@ -533,12 +533,17 @@ private Q_SLOTS:
   void periodsAreCountedApartFromTheBlankLine ()
   {
     auto const main = source ("widgets/mainwindow.cpp");
-    int const line = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);");
+    int const heard = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);");
+    int const filters = main.indexOf ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);");
+    int const line = main.indexOf ("if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ())) "
+                                   "ui->decodedTextBrowser->nbmPeriodLine (line_read);");
     int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
-    QVERIFY (line > 0 && line < blank);
+    QVERIFY (heard > 0 && heard < filters && filters < line && line < blank);
+    int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);");
+    int const fastFilters = main.indexOf ("auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);");
     int const fast = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);");
     int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
-    QVERIFY (fast > 0 && fast < fastBlank);
+    QVERIFY (fastHeard > 0 && fastHeard < fastFilters && fastFilters < fast && fast < fastBlank);
     for (int const from : {blank, fastBlank})
       QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
   }
@@ -589,6 +594,9 @@ private Q_SLOTS:
           "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
             "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
           "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
+          // voce 600: i continenti non tolgono chi non ha un paese; nel cluster lo fa «DXCC sconosciuti», come nelle decodifiche
+          "if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty () && m_nbmHideUnknownDxcc "
+            "&& m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx)) continue;",
           "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "

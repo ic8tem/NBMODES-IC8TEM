@@ -2593,6 +2593,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_nbmHideUnknownDxcc = make (tr ("Hide unknown DXCC"),
                                    tr ("Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible."),
                                    "NBM/HideUnknownDxcc");
+      connect (m_nbmHideUnknownDxcc, &QAction::toggled, this, &MainWindow::nbmClusterRefresh);   // voce 600: vale anche per il cluster
       m_nbmOnlyCqEnds = make (tr ("Show only CQ, RR73 and 73"),
                               tr ("Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything."),
                               "NBM/OnlyCqEnds");
@@ -4710,6 +4711,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
+  if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);   // voce 597: prima dei filtri
 
   // Filtering for MSK144
   MessageFilterLogic::FilterContext ctx;
@@ -10085,6 +10087,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext, nbmLineDialTrue (decodeContext));   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
+        // voce 597, seguito: il periodo conta anche se i filtri ne tolgono ogni riga
+        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);
         bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
         filtered = filtered || hiddenByFilters;
         if (!goOn) return;
@@ -10100,8 +10104,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
         // IC8TEM-Claude (22/12, voce 597, seguito): il periodo si conta una volta sola, anche con la riga vuota spenta o con
-        // la sua prima riga nascosta: la striscia «chi mi chiama» resta 4 periodi e «Nuovo periodo in alto» funziona sempre
-        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);
+        // la sua prima riga nascosta: «Nuovo periodo in alto» funziona sempre, e un periodo tutto nascosto non svuota la vista
+        if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ()))
+          ui->decodedTextBrowser->nbmPeriodLine (line_read);
 
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;

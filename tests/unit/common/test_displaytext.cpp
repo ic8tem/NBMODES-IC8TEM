@@ -826,33 +826,52 @@ private slots:
     QVERIFY (starts (86400 + 15 - nbm::PeriodStart::kLateSecs));   // orologio rimesso indietro: si riparte da li'
   }
 
-  // la striscia «chi mi chiama» resta kKeepPeriods periodi anche quando i filtri nascondono tutto il resto
+  // la striscia «chi mi chiama» resta kKeepPeriods periodi, che i filtri nascondano tutto il resto o niente; e un periodo di
+  // cui non si vede niente non sposta la vista
   void callsMeOutlivesHiddenLines ()
   {
-    createConfiguration (false);
+    createConfiguration (true);     // «Nuovo periodo in alto»
     LogBook logbook {configuration_.get ()};
     QSignalSpy loaded {&logbook, &LogBook::finished_loading};
     QTRY_VERIFY (!loaded.isEmpty ());
     auto& style = nbm::workedStyle ();
     style = nbm::WorkedStyle {};
     style.n2Mode = 0;
-    DisplayText display;
-    display.set_configuration (configuration_.get (), true);
-    display.nbmPeriodLine ("060500 -10  0.3  815 ~  W1AAA K1ABC FN42");
-    QVERIFY (display.displayDecodedText (DecodedText {"060500 -10  0.3  815 ~  W1AAA K1ABC FN42"},
-                                         "W1AAA", "FT8", true, logbook, "20m"));
-    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
-    auto const hidden = [&display] (int period) {   // un periodo di 30 righe, tutte nascoste dai filtri
-        auto const at = QTime {6, 5}.addSecs (15 * period).toString ("hhmmss");
-        for (int i = 0; i < 30; ++i) display.nbmPeriodLine (at + QString {" -12  0.1 %1 ~  CQ DL1ABC JO62"}.arg (300 + 80 * i, 4));
-      };
-    for (int p = 1; p < nbm::CallsMeList::kKeepPeriods; ++p)
+    for (bool const visible : {false, true})
       {
-        hidden (p);
+        DisplayText display;
+        display.set_configuration (configuration_.get (), true);
+        display.resize (420, 160);
+        display.show ();
+        QVERIFY (QTest::qWaitForWindowExposed (&display));
+        auto const row = [] (int period, int i) {
+            return QTime {6, 5}.addSecs (15 * period).toString ("hhmmss") + QString {" -12  0.1 %1 ~  CQ DL1ABC JO62"}.arg (300 + 40 * i, 4);
+          };
+        QString const mine {"060500 -10  0.3  815 ~  W1AAA K1ABC FN42"};
+        display.nbmPeriodHeard (mine);
+        display.nbmPeriodLine (mine);
+        QVERIFY (display.displayDecodedText (DecodedText {mine}, "W1AAA", "FT8", true, logbook, "20m"));
+        for (int i = 0; i < 40; ++i) display.insertText (row (0, i));
+        display.nbmPeriodHeard (row (1, 0));   // il periodo dopo comincia in cima: chi mi chiama esce dalla vista
+        display.nbmPeriodLine (row (1, 0));
+        display.insertText (row (1, 0));
+        QApplication::processEvents ();
         QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+        QVERIFY (display.nbmCallsMeStrip ()->isVisible ());
+        auto * bar = display.verticalScrollBar ();
+        QPair<int, int> const before {bar->value (), bar->maximum ()};
+        for (int p = 2; p <= nbm::CallsMeList::kKeepPeriods; ++p)
+          {
+            for (int i = 0; i < 30; ++i)
+              {
+                display.nbmPeriodHeard (row (p, i));
+                if (visible) display.nbmPeriodLine (row (p, i));
+              }
+            QCOMPARE (display.nbmCallsMe ().entries ().size (), p < nbm::CallsMeList::kKeepPeriods ? 1 : 0);
+            QCOMPARE (display.nbmCallsMeStrip ()->isVisible (), p < nbm::CallsMeList::kKeepPeriods);
+          }
+        if (!visible) QCOMPARE ((QPair<int, int> {bar->value (), bar->maximum ()}), before);
       }
-    hidden (nbm::CallsMeList::kKeepPeriods);
-    QCOMPARE (display.nbmCallsMe ().entries ().size (), 0);
     style = nbm::WorkedStyle {};
   }
 
