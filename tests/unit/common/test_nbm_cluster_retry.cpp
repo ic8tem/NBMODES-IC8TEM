@@ -152,6 +152,40 @@ private Q_SLOTS:
     QVERIFY (is (backupFor ({}, false, true, f), {}, false));                        // tolta dall'operatore: resta tolta
     QVERIFY (is (backupFor (QStringLiteral ("a:1"), false, false, f), QStringLiteral ("a:1"), false));
     QVERIFY (is (backupFor (QStringLiteral ("a:1"), true, false, f), QStringLiteral ("a:1"), true));
+    // «OK» nella finestra con la riserva di serie gia' scritta: usata, ma ancora senza password
+    QVERIFY (is (backupFor (f, true, true, f), f, true));
+    QVERIFY (backupFor (f.toUpper (), true, true, f).factory);
+    QVERIFY (!backupFor ({}, false, true, {}).factory);
+    QCOMPARE (defaultBackup (), QStringLiteral ("dxmaps.com:7300"));                 // scelta da IC8TEM; qui non ci si collega
+  }
+
+  // la riserva uguale al principale, scritta con o senza la porta 7300, non e' una riserva. Porte chiuse di questo PC
+  void sameServerIsNoBackup_data ()
+  {
+    QTest::addColumn<QString> ("backup");
+    QTest::addColumn<bool> ("used");
+    QTest::newRow ("altra porta") << QStringLiteral ("127.0.0.1:1") << true;
+    QTest::newRow ("stesso server") << QStringLiteral ("127.0.0.1:7300") << false;
+  }
+  void sameServerIsNoBackup ()
+  {
+    QFETCH (QString, backup);
+    QFETCH (bool, used);
+    ClusterClient c;
+    ClusterSettings s;
+    s.server = QStringLiteral ("127.0.0.1");
+    s.backup = backup;
+    s.useBackup = true;
+    s.callsign = QStringLiteral ("IZ0TST");
+    s.minuteMs = 60;
+    c.setSettings (s);
+    QSignalSpy bad {&c, &ClusterClient::problem};
+    c.connectToCluster ();
+    // la riserva entra dopo due tentativi falliti: al quarto si sarebbe gia' vista
+    bool seen {false};
+    QVERIFY (QTest::qWaitFor ([&] {seen = seen || c.currentServer () == backup; return seen || bad.size () >= 4;}, 30000));
+    c.disconnectFromCluster ();
+    QCOMPARE (seen, used);
   }
 
   void colours ()

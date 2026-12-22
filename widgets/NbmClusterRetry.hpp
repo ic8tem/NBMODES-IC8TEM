@@ -15,9 +15,9 @@ namespace nbm
 {
   namespace clusterretry
   {
-    // riserva pronta di serie (host:porta), modificabile in Impostazioni DX cluster. Vuota finche' IC8TEM non sceglie il
-    // server: vuota = nessuna riserva, come prima
-    inline QString defaultBackup () {return QString {};}
+    // riserva pronta di serie (host:porta), modificabile in Impostazioni DX cluster. Scelta da IC8TEM il 22/12 («si va
+    // bene»): DXMAPS, orientato a VHF e superiori. Vuota = nessuna riserva di serie
+    inline QString defaultBackup () {return QStringLiteral ("dxmaps.com:7300");}
 
     // durate in minuti; un minuto vale minuteMs, cosi' le prove non aspettano davvero
     constexpr int kSilentMin = 10;       // senza byte: si manda una riga vuota
@@ -95,7 +95,8 @@ namespace nbm
       return m.captured (1) + QLatin1Char {'-'} + QString::number (n >= 99 ? 2 : n + 1);
     }
 
-    // riserva da usare: quella dell'operatore se l'ha scritta o se ha salvato la finestra (anche vuota), se no quella di serie
+    // riserva da usare: quella dell'operatore se l'ha scritta o se ha salvato la finestra (anche vuota), se no quella di
+    // serie. La finestra la mostra gia' scritta: salvata cosi' com'e' resta di serie, la password non ci va
     struct Backup
     {
       QString server;
@@ -104,7 +105,9 @@ namespace nbm
     };
     inline Backup backupFor (QString const& saved, bool savedOn, bool chosen, QString const& factory)
     {
-      if (chosen || savedOn || !saved.trimmed ().isEmpty ()) return {saved.trimmed (), savedOn && !saved.trimmed ().isEmpty (), false};
+      auto const own = saved.trimmed ();
+      if (chosen || savedOn || !own.isEmpty ())
+        return {own, savedOn && !own.isEmpty (), !own.isEmpty () && own.compare (factory, Qt::CaseInsensitive) == 0};
       return {factory, !factory.isEmpty (), true};
     }
 

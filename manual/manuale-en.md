@@ -3613,6 +3613,7 @@ If the last message of the chosen station contains a sked request (for example Â
 **If the server does not answer** (since 1.13). A server that accepts the connection and then stays silent counts as one that does not answer. NBMODES tries again after 1, 2, 4, 8 and then every 15 minutes, never while transmitting; as soon as the server answers the count starts over.
 
 - With a **backup server**, after two failed attempts that one is used. The main server is tried again every 15 minutes and, when it answers, NBMODES goes back to it by itself. If the main server blocks logins for a while, the backup one is used at once.
+- The factory backup server is **dxmaps.com:7300** (DXMAPS): change or remove it in DX cluster settings. The saved password is not sent to it.
 - After 10 minutes without data NBMODES sends an empty line; if nothing arrives within 2 minutes it closes and connects again.
 - The **Network** row of the Status box gives the cause: **red** for the main cluster, PSK Reporter, UDP, TCI and rigctld; **orange** for the other services (for example DM4X) and while the backup server is in use. **Reconnect** tries again at once, DM4X included.
 

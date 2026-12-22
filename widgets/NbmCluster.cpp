@@ -144,11 +144,12 @@ namespace nbm
 
   bool ClusterClient::haveBackup () const
   {
-    QString host;
-    quint16 port {0};
+    QString host, mainHost;
+    quint16 port {0}, mainPort {0};
     address::splitHostPort (settings_.backup.trimmed (), 7300, &host, &port);   // una riserva scritta male non ferma il principale
+    address::splitHostPort (settings_.server.trimmed (), 7300, &mainHost, &mainPort);   // «dxmaps.com» e' gia' «dxmaps.com:7300»
     return settings_.useBackup && !host.isEmpty () && port
-      && settings_.backup.trimmed ().compare (settings_.server.trimmed (), Qt::CaseInsensitive) != 0;
+      && (port != mainPort || host.compare (mainHost, Qt::CaseInsensitive) != 0);
   }
 
   void ClusterClient::openNext (bool backup)
