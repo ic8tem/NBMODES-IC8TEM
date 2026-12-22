@@ -473,6 +473,12 @@ target_compile_definitions (test_nbm_cpu_load PRIVATE NBM_FONTS_DIR="${CMAKE_SOU
 add_test (NAME test_nbm_cpu_load COMMAND test_nbm_cpu_load)
 set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (nbm::CfgMore e la finestra vera)
+add_executable (test_nbm_cfg_more test_nbm_cfg_more.cpp)
+target_link_libraries (test_nbm_cfg_more wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Test)
+add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
+set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp

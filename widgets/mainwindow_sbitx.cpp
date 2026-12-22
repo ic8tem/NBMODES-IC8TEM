@@ -314,8 +314,14 @@ void MainWindow::nbmSbitxSetup ()
   if (auto * swr = findChild<QMenu *> (QStringLiteral ("nbmMenuSwr")))
     connect (swr, &QMenu::aboutToShow, this, [this, swr] {
         auto const cur = QString::number (m_settings->value ("NBM/SwrLimit", 250).toUInt () / 100., 'f', 1);
+        bool listed = false;
         for (auto * a : swr->actions ())
-          if (a->isCheckable ()) a->setChecked (a->text () == cur);
+          if (a->isCheckable ()) {a->setChecked (a->text () == cur); listed = listed || a->text () == cur;}
+        // IC8TEM-Claude (20/12, voce 526): una soglia scelta nelle Impostazioni fuori elenco (es. 1.8) non lascia il menu
+        // senza risposta: la nota dice la soglia vera e dove si cambia
+        if (auto * note = swr->findChild<QAction *> (QStringLiteral ("nbmActSwrNote")))
+          note->setText (listed ? tr ("(off on bands with a transverter; needs Settings › Radio › check SWR)")
+                                : tr ("Now %1, set in Settings › Radio (off on bands with a transverter)").arg (cur));
       });
 
   // voce 185: maschera delle portanti fisse, spenta di serie

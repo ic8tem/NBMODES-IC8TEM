@@ -3503,6 +3503,8 @@ private:
   void finishDecoderDiagnostic();
   void clearHungDecoderStatus(QString const& reason);
   void nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
+  void nbmV526Setup ();   // IC8TEM-Claude (20/12, voce 526): menu e Impostazioni allineati (widgets/mainwindow_v526.cpp)
+  void nbmV526Apply (QStringList const& keys);   // voce 526: dopo l'OK, chiavi NBM/ cambiate nelle linguette
   // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): decoder uscito da solo (widgets/mainwindow_v496.cpp)
   void nbmDecoderExited (DecoderBackend::Failure const& failure);
   void nbmDecoderExitRestart (int tries);
