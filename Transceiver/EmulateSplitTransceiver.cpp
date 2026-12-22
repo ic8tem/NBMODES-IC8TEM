@@ -24,7 +24,7 @@ EmulateSplitTransceiver::EmulateSplitTransceiver (logger_type * logger,
            this, &EmulateSplitTransceiver::handle_frequency_result);
   connect (wrapped_.get (), &Transceiver::frequency_observation,
            this, &EmulateSplitTransceiver::handle_frequency_observation);
-  connect (wrapped_.get (), &Transceiver::mode_status, this, &Transceiver::mode_status);
+  connect (wrapped_.get (), &Transceiver::mode_status, this, &EmulateSplitTransceiver::handle_mode_status);   // voce 660
 
   // Connect other signals of wrapped Transceiver object to our
   // parent matching signals.
@@ -59,6 +59,28 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
 #if WSJT_TRACE_CAT
   qDebug () << "EmulateSplitTransceiver::set: state:" << s << "#:" << sequence_number;
 #endif
+  // voce 660
+  bool const direct = (only_satellite_ && !(s.satellite () && s.split ()))
+    || (duplex_ && s.satellite () && s.split () && s.duplex () && wrapped_->satellite_duplex ());
+  if (direct != direct_)
+    {
+      direct_ = direct;
+      leaving_direct_ = !direct;
+      tx_requested_ = tx_echo_window_ = restore_armed_ = tx_mode_sent_ = false;
+      emulated_tx_ = logical_rx_ = logical_tx_ = physical_request_ = RigFrequency::Request {};
+      physical_path_ = RigFrequency::Path::Rx;
+    }
+  if (direct_)
+    {
+      split_ = false;
+      wrapped_->set (s, sequence_number);
+      return;
+    }
+  if (satellite_ != s.satellite () || !s.satellite ()) asked_rx_mode_ = UNK;
+  satellite_ = s.satellite ();
+  tx_mode_ = satellite_ ? s.tx_mode () : UNK;
+  if (satellite_ && UNK != s.mode ()) asked_rx_mode_ = s.mode ();
+
   bool const was_tx = tx_requested_;
   // save for use in updates
   rx_frequency_ = s.frequency ();
@@ -94,6 +116,18 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
   physical_request_ = emulated_state.frequency_request (RigFrequency::Path::Rx);
   emulated_state.split (false);
   emulated_state.tx_frequency (0);
+  emulated_state.duplex (false);   // voce 660: la radio si sposta, niente modalita' satellite
+  if (two_modes ())
+    {
+      if (tx_requested_)
+        {
+          emulated_state.mode (tx_mode_);
+          tx_mode_sent_ = true;
+        }
+      else if (std::exchange (tx_mode_sent_, false) && UNK == s.mode ())
+        emulated_state.mode (rx_mode ());   // fine TX: col PTT spento la finestra non manda il modo
+    }
+  else tx_mode_sent_ = false;
   // IC8TEM-Claude (12/12, fine TX col Fake It): si ricorda lo stato di ricezione da rimandare se la radio resta
   // sulla frequenza di TX (comando CAT perso, per esempio per il rientro di RF). Si arma solo quando la TX ha
   // spostato davvero la radio (TX diversa dalla RX); una nuova TX o il passaggio a simplex lo disarmano
@@ -102,6 +136,7 @@ void EmulateSplitTransceiver::set (TransceiverState const& s, unsigned sequence_
   else
     {
       last_rx_state_ = emulated_state;
+      if (two_modes ()) last_rx_state_.mode (rx_mode ());   // voce 660: restore_rx rimette anche il modo
       last_rx_sequence_ = sequence_number;
       if (was_tx && tx_frequency_ && rx_frequency_ && tx_frequency_ != rx_frequency_)
         {
@@ -194,8 +229,36 @@ void EmulateSplitTransceiver::restore_rx ()
   in_wrapped_set_ = false;
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM): dopo una TX sul satellite la radio legge ancora il modo di trasmissione (LSB invece
+// di USB): e' un comando CAT perso, non una scelta dell'operatore. Si rimette come la frequenza (stessi tentativi) e non si
+// passa su: per RadioModePolicy sarebbe un modo cambiato a mano, e la TX dopo non partirebbe
+void EmulateSplitTransceiver::handle_mode_status (ModeStatus const& status, unsigned sequence_number)
+{
+  if (!direct_ && two_modes () && !tx_requested_ && ModeStatusKind::Observed == status.kind
+      && is_tx_mode (status.mode) && UNK != rx_mode () && status.mode != rx_mode ()
+      && restore_clock_.isValid () && restore_clock_.elapsed () <= restore_window_ms && restore_tries_ < restore_max_tries)
+    {
+      if (!restore_queued_)
+        {
+          restore_queued_ = restore_armed_ = true;
+          ++restore_tries_;
+          if (log_)
+            LOG_LOG_LOCATION (*log_, warning, "FAKE IT: dopo la TX la radio e' rimasta nel modo di trasmissione, lo rimetto in "
+                              "ricezione, tentativo " << restore_tries_ << "/" << restore_max_tries);
+          QMetaObject::invokeMethod (this, [this] {restore_rx ();}, Qt::QueuedConnection);
+        }
+      return;
+    }
+  Q_EMIT mode_status (status, sequence_number);
+}
+
 void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result const& result)
 {
+  if (direct_)   // voce 660
+    {
+      Q_EMIT frequency_result (result);
+      return;
+    }
   if (result.outcome == RigFrequency::Outcome::Established
       && result.basis != RigFrequency::Basis::Emulated
       && RigFrequency::same_operation (result.request, physical_request_))
@@ -205,6 +268,11 @@ void EmulateSplitTransceiver::handle_frequency_result (RigFrequency::Result cons
 
 void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Evidence const& report)
 {
+  if (direct_)   // voce 660
+    {
+      Q_EMIT frequency_observation (report);
+      return;
+    }
   if (report.path == RigFrequency::Path::Rx && report.basis == RigFrequency::Basis::Readback && !report.operation)
     check_rx_restored (report.value);
   // IC8TEM-Claude (16/12, IC8TEM: "il programma va in trasmissione su sub-banda cw e non in su vfo giusto della
@@ -243,11 +311,17 @@ void EmulateSplitTransceiver::handle_frequency_observation (RigFrequency::Eviden
 void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
                                              unsigned sequence_number)
 {
+  if (direct_)   // voce 660
+    {
+      Q_EMIT update (state, sequence_number);
+      return;
+    }
   // v360 (difetto 3): solo gli update delle letture (fuori dai set) dicono il PTT vero; quelli emessi dentro un set
   // portano il PTT scritto in anticipo da do_ptt, anche se il comando si e' perso
   if (!in_wrapped_set_)
     {
       rig_ptt_ = state.ptt ();
+      if (!rig_ptt_ && !tx_requested_ && UNK != state.mode () && !is_tx_mode (state.mode ())) read_rx_mode_ = state.mode ();   // voce 660
       if (restore_armed_ && tx_readback_)
         {
           if (rig_ptt_ || tx_requested_ || !split_ || restore_clock_.elapsed () > restore_window_ms)
@@ -266,7 +340,8 @@ void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
   qDebug () << "EmulateSplitTransceiver::handle_update: from wrapped:" << state;
 #endif
 
-  if (state.split ())
+  if (!state.split ()) leaving_direct_ = false;
+  if (state.split () && !leaving_direct_)
     {
       Q_EMIT failure (tr ("Emulated split mode requires rig to be in simplex mode"));
     }
@@ -285,6 +360,8 @@ void EmulateSplitTransceiver::handle_update (TransceiverState const& state,
       // These are always what was requested in prior set state operation
       new_state.tx_frequency (tx_frequency_);
       new_state.split (split_);
+      // voce 660: per il programma il modo e' quello di ricezione, anche mentre la radio trasmette nell'altro
+      if (two_modes () && UNK != rx_mode () && is_tx_mode (state.mode ())) new_state.mode (rx_mode ());
 
 #if WSJT_TRACE_CAT
       qDebug () << "EmulateSplitTransceiver::handle_update: signalling:" << state;

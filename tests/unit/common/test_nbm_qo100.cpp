@@ -115,6 +115,19 @@ private:
     QVERIFY2 (rx.contains ("<band:3>3cm"), rx.constData ());
     QVERIFY (!rx.contains ("QO-100>") && !rx.contains ("<band:6>"));
   }
+
+  // IC8TEM-Claude (22/12, voce 660): RS-44 come lo vuole LoTW: salita in 2m, discesa in 70cm, frequenze al satellite
+  Q_SLOT void adif_rs44_for_lotw ()
+  {
+    auto const rec = AdifQso::to_adif ("DL1ABC", "JO62", "FT4", "-10", "-12",
+                                       QDateTime (QDate (2026, 12, 23), QTime (10, 0, 0), Qt::UTC),
+                                       QDateTime (QDate (2026, 12, 23), QTime (10, 1, 0), Qt::UTC),
+                                       "2m", {}, {}, "145.991500", "IC8TEM", "JN70", {}, {}, {}, {}, "SAT", "RS-44", {},
+                                       "435.613500", AdifQso::Contest::None, "RS-44");
+    for (auto const * field : {"<band:2>2m", "<freq:10>145.991500", "<band_rx:4>70cm", "<freq_rx:10>435.613500",
+                               "<prop_mode:3>SAT", "<sat_name:5>RS-44"})
+      QVERIFY2 (rec.contains (field), rec.constData ());
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmQo100);

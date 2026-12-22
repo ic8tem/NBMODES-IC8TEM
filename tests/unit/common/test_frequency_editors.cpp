@@ -157,6 +157,7 @@ private Q_SLOTS:
   void frequency_conversion_rejects_unsigned_limit ();
   void frequency_delta_line_edit_accepts_signed_offsets ();
   void station_list_rejects_invalid_offset_variants ();
+  void rs44_uses_the_70cm_offset ();
   void frequency_list_rejects_invalid_frequency_variants ();
   void translated_region_editor_preserves_and_changes_keys ();
   void mode_editor_preserves_and_changes_keys ();
@@ -168,6 +169,7 @@ private Q_SLOTS:
   void live_frequency_entry_requests_one_qsy_data ();
   void live_frequency_entry_requests_one_qsy ();
   void live_frequency_band_entry_requests_working_frequency ();
+  void live_frequency_70cm_is_not_rs44 ();
   void live_frequency_rejected_request_preserves_selection ();
   void live_frequency_unresolved_submission_data ();
   void live_frequency_unresolved_submission ();
@@ -235,6 +237,25 @@ void TestFrequencyEditors::station_list_rejects_invalid_offset_variants ()
   QVERIFY (stations.setData (offset_index, Radio::FrequencyDelta {-2000}, Qt::EditRole));
   QCOMPARE (stations.data (offset_index, Qt::EditRole).value<Radio::FrequencyDelta> (),
             Radio::FrequencyDelta {-2000});
+}
+
+// IC8TEM-Claude (22/12, voce 660): col Doppler il dial della radio entra ed esce dai bordi di RS-44. L'offset del transverter
+// dei 70 cm deve restare lo stesso, anche se nella tabella c'e' una riga RS-44
+void TestFrequencyEditors::rs44_uses_the_70cm_offset ()
+{
+  Bands bands;
+  Radio::Frequency const inside {435612000}, above {435671000}, below {435609000};
+  StationList stations {&bands, {{"70cm", -404000000, "Yagi", -400000000, true}, {"RS-44", 5000, "Yagi"}, {"2m", 0, "Yagi"}}};
+  for (bool const on : {true, false})
+    {
+      Bands::rs44 (on);
+      QCOMPARE (bands.find (inside), QString {on ? "RS-44" : "70cm"});
+      for (auto const f : {inside, above, below})
+        {
+          QCOMPARE (stations.offset (f), Radio::FrequencyDelta {-404000000});
+          QCOMPARE (stations.tx_offset (f), Radio::FrequencyDelta {-400000000});
+        }
+    }
 }
 
 void TestFrequencyEditors::frequency_list_rejects_invalid_frequency_variants ()
@@ -490,6 +511,20 @@ void TestFrequencyEditors::live_frequency_band_entry_requests_working_frequency 
   QCOMPARE (fixture.requests, QVector<Radio::Frequency> {preferred_3cm_frequency});
   QCOMPARE (fixture.bands_at_request, QVector<QString> {QString {"3cm"}});
   QCOMPARE (fixture.band_editor.currentText (), QString {"3cm"});
+}
+
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): la riga 435,612 vale per tutti i modi. Scrivendo «70cm» non si va sul satellite
+void TestFrequencyEditors::live_frequency_70cm_is_not_rs44 ()
+{
+  LiveFrequencyEditorFixture fixture;
+  fixture.frequencies.add ({435612000, Modes::ALL, IARURegions::ALL, {}, {}, {}, {}, false});
+
+  fixture.enter ("70cm");
+  QCOMPARE (fixture.requests, QVector<Radio::Frequency> {});
+
+  fixture.frequencies.add ({432174000, Modes::FT8, IARURegions::ALL, {}, {}, {}, {}, true});
+  fixture.enter ("70cm");
+  QCOMPARE (fixture.requests, QVector<Radio::Frequency> {432174000});
 }
 
 void TestFrequencyEditors::live_frequency_rejected_request_preserves_selection ()

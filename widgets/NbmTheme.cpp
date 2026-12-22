@@ -142,6 +142,10 @@ QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius:
 QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
+/* voce 581: l'avviso breve copre la scritta che c'e' sotto; sulla barra del periodo e' trasparente */
+QWidget#nbmLegend QLabel#nbmNotice { background-color: @bar@; color: @barfore@; }
+QWidget#nbmCompactFoot QLabel#nbmNotice { background-color: @back@; color: @fore@; }
+QProgressBar QLabel#nbmNotice { background: transparent; color: @fore@; }
 /* IC8TEM-Claude (8/12, IC8TEM: «rimpicciolire i bottoni ... il bordo dei bottoni potrebbe essere piu' aderente al testo»; carattere Inter) */
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni, quando si usa il carattere ms shell dig. ma in
    generale dovresti restringere i bottoni in tutte le gui»): nella finestra principale pulsanti e campi alti quanto il testo
@@ -164,6 +168,8 @@ QWidget#nbmMoreBar { border-top: 1px solid @border@; }
 QWidget#nbmMoreBar QLabel { color: @muted@; }
 QFrame#nbmCmdLine { color: @border@; background: @border@; max-height: 1px; border: 0; }
 QLabel#nbmErrorBanner { background-color: #FDE2E2; color: #8A0000; border: 1px solid #E05050; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
+QLabel#nbmSatStrip { background-color: @card@; color: @fore@; border: 1px solid @accent@; border-radius: 6px; padding: 3px 10px; font-weight: 600; }
+QLabel#nbmSatStrip[nbmWarn="true"] { background-color: @warnbg@; color: @orange@; border-color: @orange@; }
 QPushButton[nbmBig="true"]:checked { background-color: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
 /* Stile YA-NEC (tema Fluent di Avalonia): campi alti e arrotondati, bordo blu quando aperti o attivi,
    caselle e tendine con i segni disegnati, schede piatte con la sottolineatura blu. Solo finestre di dialogo. */

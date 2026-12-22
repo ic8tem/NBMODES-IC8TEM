@@ -725,6 +725,16 @@ set_tests_properties (test_nbm_bypass PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 581, IK0NHT): gli avvisi della barra di stato nascosta, in ogni vista
+add_executable (test_nbm_notices test_nbm_notices.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmNotices.cpp)
+set_target_properties (test_nbm_notices PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_notices PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_notices Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_notices COMMAND test_nbm_notices)
+set_tests_properties (test_nbm_notices PROPERTIES
+  ENVIRONMENT "${_nbm_jtdx_env}"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (16/12, voce 410): blocco di ascolto uguale in tutte le viste
 add_executable (test_nbm_listen test_nbm_listen.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmListenBlock.cpp)
 set_target_properties (test_nbm_listen PROPERTIES AUTOMOC ON)
@@ -880,6 +890,43 @@ target_include_directories (test_nbm_crossband PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (22/12, voce 660, IV3DXW): la finestra Log QSO vera con un QSO via satellite (RS-44, QO-100): campi e ADIF
+qt5_wrap_ui (test_nbm_log_satellite_UIS ${CMAKE_SOURCE_DIR}/widgets/logqso.ui)
+add_executable (test_nbm_log_satellite test_nbm_log_satellite.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/logqso.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp
+  ${test_nbm_log_satellite_UIS})
+target_include_directories (test_nbm_log_satellite PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_log_satellite wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_log_satellite COMMAND test_nbm_log_satellite)
+set_tests_properties (test_nbm_log_satellite PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
+# IC8TEM-Claude (22/12, voce 659): bande satellite (QO-100, RS-44): full duplex, mia eco, periodi trasmessi, SDR o radio
+add_executable (test_nbm_sat_band test_nbm_sat_band.cpp)
+target_include_directories (test_nbm_sat_band PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sat_band Qt5::Test)
+add_test (NAME test_nbm_sat_band COMMAND test_nbm_sat_band)
+set_tests_properties (test_nbm_sat_band PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (22/12, voce 660): SGP4 per orbite basse (vettori pubblicati di Vallado), TLE, azimut, elevazione, velocita'
+# radiale e passaggi (NbmSgp4.hpp, NbmSatOrbit.hpp: funzioni pure)
+add_executable (test_nbm_sgp4 test_nbm_sgp4.cpp)
+target_include_directories (test_nbm_sgp4 PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sgp4 Qt5::Test)
+add_test (NAME test_nbm_sgp4 COMMAND test_nbm_sgp4)
+set_tests_properties (test_nbm_sgp4 PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (22/12, voce 660): Doppler di RS-44: dial fra un periodo e l'altro, audio ricevuto e onda TX corretti in
+# continuo, salita sempre dentro il trasponder, dati orbitali una volta al giorno (NbmSatDoppler.hpp, NbmSatStation.hpp)
+add_executable (test_nbm_sat_doppler test_nbm_sat_doppler.cpp)
+target_include_directories (test_nbm_sat_doppler PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sat_doppler Qt5::Test)
+add_test (NAME test_nbm_sat_doppler COMMAND test_nbm_sat_doppler)
+set_tests_properties (test_nbm_sat_doppler PROPERTIES TIMEOUT 60)
 
 # IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100 (regola pura)
 add_executable (test_nbm_aircraft_band test_nbm_aircraft_band.cpp ${CMAKE_SOURCE_DIR}/models/Bands.cpp)

@@ -83,6 +83,12 @@ void MainWindow::showStatusMessage(const QString& statusMsg)
   statusBar()->showMessage(statusMsg, 5000);
 }
 
+// voce 581: come sopra, per un rifiuto o un errore (in rosso, tranne che nella barra della vista JTDX: li' com'era)
+void MainWindow::showStatusRefusal (QString const& statusMsg)
+{
+  nbmRefuse (statusMsg, 5000);
+}
+
 // Like showStatusMessage, but with the whole bar red until the message
 // expires or is replaced, for refusals an operator would otherwise miss.
 void MainWindow::showStatusWarning(const QString& statusMsg)
@@ -95,7 +101,7 @@ void MainWindow::showStatusWarning(const QString& statusMsg)
   }
   bar->setStyleSheet (m_statusBarStyleBeforeWarning
                       + QStringLiteral ("QStatusBar{background-color: #ff6666; color: #000000;}"));
-  bar->showMessage (statusMsg, 8000);
+  nbmRefuse (statusMsg, 8000);
   // Connected after showMessage, so only a later change restores the style.
   m_statusWarningConnection = connect (bar, &QStatusBar::messageChanged, this, [this, bar] {
     disconnect (m_statusWarningConnection);

@@ -2915,6 +2915,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>TCIを使うプログラム (ロガー、パネル、スキマー) はここに接続します: RXオーディオとCAT状態 (周波数、モード、スプリット、TX) を受け取り、許可されていれば周波数を設定します。送信とモードはNBMODESが担当します。サーバーは「ツール」でオンにします。これらのパラメータもそこにあります。</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 第2デコーダ (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22242,6 +22246,62 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>サーバーのオン/オフは ツール › 他のプログラム用のサーバー で行います。同じパラメータは 設定 › レポート にもあります。</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc、AGC 補償 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 候補の間引き (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 あり・なし (FT8、FT4、Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz 以上でも (6 m、4 m、2 m 以上)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP パラメータ…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>これより弱い AP デコードだけを保留</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz 以上でも</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m、4 m、2 m 以上</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP と複数周期の平均化</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (アプリオリ)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>複数周期の平均化</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>メニュー項目を横に並べる (幅に余裕がある場合)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>最近の通知</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox と Hound では効果がありません。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29453,6 +29513,14 @@ The damaged file is kept as:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Bypass がオンのとき、保留中のデコードはマーク [BYP] 付きですぐ表示されます。</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>次より弱い AP デコードだけを保留</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>弱い未確認の AP デコードを保留</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -36458,6 +36526,14 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>none</source>
         <translation>なし</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>メニュー項目を横に並べる (幅に余裕がある場合)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>既定はオフです。標準表示と JTDX 表示で、ファイル、表示、デコードなどのメニューを青いバーの ☰ メニュー の横にも並べます。すべて入りきらない場合は ☰ メニュー だけが残ります。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37312,6 +37388,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc と SD デコーダ: 常にオン</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>受信オプション</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -37322,6 +37402,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>No effect in %1.</source>
         <translation>%1 では効果なし。</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 では、深さが「高速」の場合を除き、AP は常にオンです。</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>ここでは AP は常にオンで、オフにできません。</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 で AP を使うには、VHF 機能、サブモード B または C、«Sh» のいずれかが必要です。</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 では、深さが「高速」の場合と Fox または Hound の場合、AP はオフです。</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>ここでは AP はオフで、オンにできません。</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 には AP の切り替えがありません。</translation>
     </message>
 </context>
 <context>
@@ -39026,6 +39130,26 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCIサーバーのポート、アドレス、オーディオ、CAT。サーバーが動作中なら自動的に再起動します。</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>ウィンドウの幅がすべて入るだけ広いとき、ファイル、表示、デコードなどのメニューを ☰ メニュー の横にも並べます。</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (アプリオリ): 自分のコールサインを含むものなど、可能性の高いメッセージをデコーダが試します。</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>弱い AP デコードを 50 MHz 以上でも保留します。既定はオフです。</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>受信オプションを開きます。AP デコードを保留する基準レベル (dB) もここにあります。</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>最近の短い通知 20 件を時刻付きで表示します: 記録した QSO、拒否、エラー。</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -40206,6 +40330,64 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>古い PC におすすめ: ウイルス対策ソフトやブラウザーがあってもデコードが遅れなくなります。</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 あり・なし (FT8、FT4、Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc、AGC 補償 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 候補の間引き (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › デコード › PC の性能 › FT8 候補の間引き (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>デコーダーを PC の性能に合わせる</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › デコード › AP と複数周期の平均化</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP使用</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › デコード › ドリフト補正(144 MHz 以上)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 後半フェーズ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>クリック: 最近の通知</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>最近の通知</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>時刻は UTC です。新しいものが上に表示され、拒否や失敗は赤で示されます。</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>通知はまだありません。</translation>
     </message>
 </context>
 </TS>

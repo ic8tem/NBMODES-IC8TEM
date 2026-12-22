@@ -62,6 +62,7 @@ namespace nbm
       {"pb220", "1.25m", "1,25 m", VhfButtons},
       {"pb70", "70cm", "70 cm", HfButtons},
       {"pb432", "70cm", "70 cm", VhfButtons},
+      {"pbRS44", "RS-44", "RS-44", BothButtons},   // voce 660, IC8TEM: discesa del satellite, 435,610-435,670 MHz
       {"pb902", "33cm", "33 cm", VhfButtons},
       {"pb23", "23cm", "23 cm", VhfButtons},
       {"pb13", "13cm", "13 cm", VhfButtons},

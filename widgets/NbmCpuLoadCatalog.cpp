@@ -35,11 +35,11 @@ namespace nbm
       //  nota, conta in FT8, dipende da}
       static QVector<Option> const opts {
         // --- pulizia del segnale ---
-        {"nb2", 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Noise blanker NB2"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Signal row › NB2; ☰ › Decoding › Signal cleaning"),
+        {"nb2", 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "NB2 with and without (FT8, FT4, Q65)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Signal row › NB2; ☰ › Decoding › Signal cleaning"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, but only when the audio has impulses; in FT4 and Q65 a second full decode"),
          8, 2, false, false, false, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work."), true},
-        {"agcc", 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 AGC compensation (AGCc)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Signal row › AGCc"),
+        {"agcc", 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "AGCc, AGC compensation (FT8)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Signal row › AGCc"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 only, final decode, only when the level changes by 2 dB or more"),
          1, 0, false, false, false, {}, 0, nullptr},
         {"ms_zap", 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "ZAP carriers (MSK144)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Signal cleaning"),
@@ -82,33 +82,33 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 period: 2-Stage and 3-Stage add one or two early decodes"), 0, 0, false, false, true,
          {{QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "2-Stage"), 25, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "3-Stage"), 50, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Early"), 0, 0, false},
           {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Normal"), 0, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late"), 0, 0, false}}, 3, nullptr},
-        {"cand_thin", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 candidate thinning"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › PC power › FT8 candidate thinning"),
+        {"cand_thin", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 candidate thinning (CL)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › PC power › FT8 candidate thinning (CL)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 multithread decode"), 0, 0, false, true, true,
          {{QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Automatic"), 15, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Off: all candidates"), 18, 0, false}, {"60%", 8, 0, false},
           {"40%", 4, 0, false}, {"25%", 0, 0, false}}, 3,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.")},
-        {"adapt", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Adapt the decoder to the PC"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › PC power"),
+        {"adapt", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Adapt the decoder to the PC's power"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › PC power"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz"),
          0, 0, false, false, true, {{QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On"), 0, 0, false}, {QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Off"), 15, 0, false}}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Keep it on: on a slow PC it is the one that lightens the work.")},
         // IC8TEM-Claude (22/12, voce 577): 0 misurato (era 2,5 stimato). 40 periodi FT8 multithread, un thread: acceso 170-173 s
         // di CPU e 1100 righe, spento 174-178 s e 1033 righe. Spegnerlo non alleggerisce il PC
-        {"ap_history", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "AP history"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging"),
+        {"ap_history", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "AP history"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging of several periods"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 multithread decode"), 0, 1, false, true, false, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Useful and cheap: fine also on an old PC.")},
-        {"ap_filter", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Hold weak unconfirmed AP decodes"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging"),
+        {"ap_filter", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Hold weak unconfirmed AP decodes"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging of several periods"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "for every weak AP line; a few requests to PSK Reporter"), 0.2, 1, false, false, false, {}, 0, nullptr},
-        {"ft8_ap", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Enable AP (FT8)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 decode"),
+        {"ft8_ap", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Enable AP"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging of several periods"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 decode"),
          1, 0, false, false, false, {}, 0, nullptr},
         {"wide_dx", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Wideband DX Call search"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Parameters"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8 multithread decode with a DX call written"), 2, 0, false, false, false, {}, 0, nullptr},
-        {"drift", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Drift recovery (from 144 MHz)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Drift recovery"),
+        {"drift", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Drift recovery (from 144 MHz)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Drift recovery (from 144 MHz)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8 from 144 MHz up, only in the periods when the DX is not decoded"), 2, 0, false, false, false, {},
          0, nullptr, false},
         {"superfox", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Recognize SuperFox in normal FT8"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Mode"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "one more SuperFox decode every 30 s"), 3, 2, false, false, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Already off by default on PCs with fewer than 4 threads.")},
-        {"q65_avg", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Averaging (Q65, JT65)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging"),
+        {"q65_avg", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Averaging (Q65, JT65)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging of several periods"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 and JT65 only, every period"), 3, 3, false, false, false, {}, 0, nullptr, false},
         // IC8TEM-Claude (22/12, voce 564): stima dal banco: con tanti segnali deboli costa meno di prima (60A a -27 dB: da 11
         // a 4 s di CPU per periodo), con segnali forti o una stazione sola 1-2 s in piu' (x3 sul core lento, 60 s = 5-10 %);
@@ -119,7 +119,7 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On a slow PC the last windows are skipped: they never delay your answer."), false},
 
         // --- decoder in piu' e fase tardiva ---
-        {"late", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase (3rd decode)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › FT8/FT4 late phase"),
+        {"late", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8/FT4 late phase"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › FT8/FT4 late phase"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8/FT4 period after the final decode; it skips by itself when the final decode is late"),
          30, 45, true, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Less than 1% more lines on a busy band (6 hours of the operator's log).")},

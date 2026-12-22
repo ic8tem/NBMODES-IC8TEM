@@ -234,6 +234,9 @@ void DXLabSuiteCommanderTransceiver::do_frequency (Frequency f, MODE m, bool /*n
 
 void DXLabSuiteCommanderTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ignore*/)
 {
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): Commander ha un modo solo per i due VFO: se la salita del satellite ne vuole un
+  // altro non lo tocca, resta quello messo a mano sulla radio
+  if (satellite_tx_mode (mode) != mode) mode = UNK;
   CAT_TRACE (tx << ' ' << state ());
   if (tx)
     {

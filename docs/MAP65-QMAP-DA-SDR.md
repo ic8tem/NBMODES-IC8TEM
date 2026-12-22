@@ -59,16 +59,26 @@ nei pacchetti della 1.9.0. La misura vera esce dalla run.
 
 **Da guardare nelle run**, il giorno della pubblicazione. I pacchetti si caricano prima delle prove: ci sono anche se una prova è rossa.
 
-1. La compilazione. Se manca MAP65 o QMAP la run si ferma prima di fare il pacchetto.
+1. In cima alla run, gli avvisi. «Pacchetto SENZA QMAP» vuol dire che QMAP non si è compilato e che NBMODES è uscito senza: gli errori sono
+   nel registro della compilazione. Se manca MAP65, invece, la run si ferma prima di fare il pacchetto.
 2. Passi «Prove di QMAP su Linux» e «Prove di QMAP sul Mac»; per la 32 bit la fine di «Prove a 32 bit con Wine». Il QMAP del pacchetto si
    apre come fa NBMODES e deve mettersi in ascolto (`.github/scripts/prova-avvio-qmap.sh`); poi cinque ricevitori finti fino al suo
    decoder vero, pacchetti di rete persi, opzioni di avvio e memoria in comune. Per Arch c'è solo la compilazione.
 3. Se nella 32 bit manca solo «W1AW W9XYZ» e il registro dice «decoder» oltre 16000 ms, non è un guasto: QMAP dopo 16 secondi smette di
    cercare, e quella macchina è lenta.
 
-**Se in un sistema non va** e non c'è tempo: in quello script rimettere `-DWSJT_SKIP_QMAP=ON` nelle opzioni di CMake (nella 32 bit in due
-punti), togliere `qmap` dal suo controllo di presenza e le prove di QMAP, e correggere la tabella qui sopra e il manuale. La finestra si
-regola da sola: senza il programma il pulsante resta spento.
+**Se QMAP non si compila** su un sistema, lo script riprova da solo senza (`.github/scripts/compila-qmap.sh`) e il pacchetto di NBMODES esce
+lo stesso. Su 32 bit, Linux e Mac il passo delle prove di QMAP resta rosso, per farlo vedere; su Arch c'è solo l'avviso.
+
+**Se si compila ma non funziona**, si spegne con una riga sola, in cima allo script di quel sistema: `WSJT_SKIP_QMAP: 'ON'` nei tre workflow
+(`nbmodes-win32.yml`, `nbmodes-linux.yml`, `nbmodes-macos.yml`), `_skip_qmap=ON` nei due PKGBUILD. Controlli e prove si regolano da soli.
+
+In tutti e due i casi vanno corretti la tabella qui sopra e il manuale. La finestra no: senza il programma il pulsante resta spento.
+
+**PC vecchi (Windows 7 a 32 bit, 4 GB, 2 core).** QMAP occupa circa 850 MB quando lavora e 85 appena aperto; se non lo si apre, niente. A
+32 bit i conti tornano (tabella qui sopra), quindi resta nel pacchetto. Ma la prova è stata fatta su Windows 10 a 64 bit: su un Windows 7 a
+32 bit vero non l'ha provato nessuno, e nemmeno la velocità del decoder su un processore così (oltre i 16 secondi salta dei segnali). Con
+4 GB conviene non aprire MAP65 e QMAP insieme.
 
 ## Cosa non andava prima
 

@@ -2369,6 +2369,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: مفكك الترميز الثاني (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17502,6 +17506,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>ملف شخصي جديد: الاسم والنداء والمحدد</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc، تعويض AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 مع وبدون (FT8، FT4، Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>أيضاً من 50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>معلمات AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>حجز فقط فكوك ترميز AP الأضعف من هذا</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>أيضاً من 50 MHz فما فوق</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 م و4 م و2 م وما فوقها</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ومتوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (مسبق)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>متوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>عناصر القائمة في صف واحد (إن توفرت مساحة)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>آخر التنبيهات</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>لا تأثير له في Fox و Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23366,6 +23430,14 @@ Choose Retry after closing the other instance.</source>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>عند تفعيل «تجاوز» يُعرض فك الترميز المحتجز فوراً مع العلامة [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>حجز فقط فكوك ترميز AP الأضعف من</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27623,6 +27695,26 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>يحذف الملف الشخصي قيد الاستخدام بعد التأكيد.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>يضع «ملف» و«عرض» و«فك الترميز» وبقية القوائم أيضاً بجانب ☰ القائمة، عندما تتسع النافذة لها جميعاً.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (مسبق): يجرّب مفكك الترميز الرسائل المحتملة، مثل التي تحتوي على ندائك.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>يحجز فكوك ترميز AP الضعيفة أيضاً من 50 MHz فما فوق؛ متوقف افتراضياً.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>يفتح خيارات الاستقبال، وفيها المستوى بوحدة dB الذي تُحجز دونه فكوك ترميز AP.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>آخر 20 تنبيهاً قصيراً مع وقتها: اتصالات QSO المسجلة، حالات الرفض، الأخطاء.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27640,6 +27732,116 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Profile in use</source>
         <translation>الملف الشخصي قيد الاستخدام</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>في FT4 يكون AP مفعّلاً دائماً، إلا مع العمق «سريع».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>هنا AP مفعّل دائماً ولا يمكن إيقافه.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>في JT65 يحتاج AP إلى أحد هذه: ميزات VHF، أو الوضع الفرعي B أو C، أو «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>في FT4 يكون AP متوقفاً مع العمق «سريع» وفي Fox أو Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>هنا AP متوقف ولا يمكن تشغيله.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 ليس فيه مفتاح AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 مع وبدون (FT8، FT4، Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc، تعويض AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › فك الترميز › طاقة الكمبيوتر › تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>تكييف المفكك مع قدرة الحاسوب</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › فك الترميز › AP ومتوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>تفعيل AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › فك الترميز › استعادة الانحراف (من 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>مرحلة FT8/FT4 المتأخرة</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>عناصر القائمة في صف واحد (إن توفرت مساحة)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>متوقف افتراضياً. تظهر «ملف» و«عرض» و«فك الترميز» وبقية القوائم أيضاً بجانب ☰ القائمة في الشريط الأزرق، في العرض العادي وعرض JTDX. إذا لم تتسع المساحة لها جميعاً، تبقى ☰ القائمة وحدها.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>خيارات الاستقبال</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>انقر: آخر التنبيهات</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>آخر التنبيهات</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>الوقت بتوقيت UTC. الأحدث في الأعلى؛ وبالأحمر ما رُفض أو فشل.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>لا توجد تنبيهات بعد.</translation>
     </message>
 </context>
 </TS>

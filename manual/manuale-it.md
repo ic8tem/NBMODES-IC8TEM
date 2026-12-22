@@ -339,6 +339,16 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Linee e ora della cascata, a scelta** (voce 657, CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
   cascata, come prima, oppure stare **solo in alto**; l'ora può andare **a destra**. Si sceglie nella finestra **Spettro** col
   pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**.
+- **Pulsante AP nel blocco di ascolto** (voce 567, IK0NHT), in tutte le viste: accende e spegne **Abilita AP** con un
+  clic. È grigio dove il decoder decide da solo, e il fumetto dice se lì l'AP è sempre acceso o sempre spento. Con il tasto
+  destro si apre il menu **AP e media di più periodi**, con i parametri AP. La stessa scelta ora si chiama allo stesso modo
+  nei menu, nella scheda e nelle Impostazioni (vedi «Il blocco di ascolto»).
+- **Voci del menu in orizzontale** (voce 568, IK0NHT), spente di serie: **☰ › Vista › Voci del menu in orizzontale (se c'è
+  posto)** mette Automatismi, File, Vista, Decodifica e le altre anche accanto a **☰ Menu**, nelle viste normale e JTDX.
+- **Gli avvisi brevi ora si vedono** (voce 581, dai registri di IK0NHT). «QSO con … registrato», i rifiuti di Abilita TX e
+  gli errori finivano in una barra nascosta in tutte le viste tranne la JTDX. Ora coprono per qualche secondo una scritta
+  che c'è già, senza spostare niente; rifiuti ed errori in rosso, nessun suono. **☰ › Aiuto › Ultimi avvisi** mostra gli
+  ultimi 20.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
 principale** e il capitolo **Scorciatoie utili**.
@@ -459,6 +469,46 @@ Descrizione completa nel capitolo **Decodifica**.
 
 Vedi «Audio assente: nessuna decodifica» nel capitolo **Problemi frequenti** e «Scegliere la radio, passo per passo» nel
 capitolo **Impostazioni**.
+
+## QO-100: una banda come le altre, in full duplex
+
+Basta un clic sulla pillola **QO-100** (voce 659, IC8TEM): coppia di frequenze, salita sulla radio e ricezione dall'SDR
+o dalla radio si mettono a posto da sole. Cambiando banda torna tutto com'era.
+
+- **Full duplex da solo**: in FT8 e FT4 la cascata, la ricezione e le decodifiche continuano mentre trasmetti. Sulle
+  altre bande vale sempre la tua scelta in **Decodifica › Modalità Full Duplex**, che non viene toccata.
+- **La tua eco** dal satellite si vede in Attività di banda con la scritta «mia eco +12 Hz»: quanto torna spostata. Non
+  fa partire risposte, Multi Answer, log o spot.
+- **Le altre stazioni** ricevute mentre trasmetti si vedono e vanno a PSK Reporter. Le chiamate automatiche guardano solo
+  i periodi in cui ascolti.
+- **SDR sull'LNB**: quando torni in HF o in VHF riceve di nuovo la radio, senza spegnere l'SDR a mano. Con l'SDR che
+  riceve **Abilita TX** funziona anche con **Operazione in Split** su «Nessuno».
+- **In ogni vista** una riga dice la frequenza di salita: sotto la frequenza nella vista normale, sopra le decodifiche
+  nelle altre. Arancione = la trasmissione sarebbe rifiutata; il fumetto dice perché.
+
+Esempi per ogni tipo di stazione in «QO-100 con un clic», nel capitolo **Satelliti e crossband**.
+
+## RS-44: banda nuova in FT4, col Doppler
+
+Un clic sulla pillola **RS-44** (voce 660, IC8TEM) e sei in FT4 sul satellite: discesa 435,612 MHz in USB, salita
+145,993 MHz in LSB. Split, modi e Doppler li mette il programma. Cambiando banda torna tutto com'era. Nella vista JTDX,
+che non ha le pillole, scegli la riga **(RS-44)** nella tendina delle frequenze; per QO-100 la riga **(QO-100)**.
+
+- **Modo giusto da solo**: in salita LSB-D (il nome cambia con la marca: DATA-L, LSB-DATA, DATA-REV) se la radio ce l'ha,
+  altrimenti LSB. IC-9700, IC-9100, IC-910H e FT-847 vanno nella loro modalità satellite: ricevono anche mentre trasmetti.
+- **Doppler automatico** in ricezione e in trasmissione, con una radio sola o con radio più SDR. La frequenza che leggi e
+  quella del log restano quelle del satellite. Mentre ricevi o trasmetti la radio non riceve comandi.
+- **Dati orbitali da Internet** (CelesTrak, di riserva AMSAT), al massimo una volta al giorno e solo con RS-44 scelta.
+  Senza rete valgono gli ultimi, con scritto quanti giorni hanno. Si possono anche incollare a mano.
+- **In ogni vista** una riga con elevazione, azimut, Doppler e fine del passaggio, oppure col prossimo passaggio. Un clic
+  sulla riga apre i prossimi sei.
+- **Trasmissione sicura**: mai fuori da 145,935-145,995 MHz. Col satellite sotto l'orizzonte CQ, Multi Answer e Caccia si
+  fermano; a mano si può trasmettere, con un avviso.
+- **Log già compilato** (chiesto da IV3DXW): nella finestra Log QSO trovi già scritti Frequenza TX, Frequenza RX, Modo
+  Propagazione, Satellite e Modalità Sat (VU). Vale anche per QO-100 (SX).
+
+Provata finora solo con radio finte. Esempi per ogni tipo di stazione in «RS-44 con un clic», nel capitolo **Satelliti e
+crossband**.
 
 ## IC-7610
 
@@ -1989,6 +2039,7 @@ colonna sul bordo destro con **Vista › Disposizione finestra › Bande e modi 
 - **QO-100** (dalla 1.13.0) è una banda come le altre, ma di serie è spenta. La accendi e la spegni con la sua pillola, con
   la casella **QO-100** di **Bande mostrate** o con **Usa QO-100** in *Impostazioni › QO-100*. La pillola e la casella
   mostrano solo il pulsante: le altre scelte di QO-100 non cambiano.
+- **RS-44** (dalla 1.13.0) sta accanto a 70 cm ed è già accesa. Se non lavori i satelliti la spegni come le altre bande.
 
 Nella vista normale il profilo si sceglie dalla **pillola del profilo** nella barra blu in alto, subito dopo il titolo
 (vedi «Profili di stazione»). Se la barra blu è stretta cede prima il sottotitolo, poi le etichette «Modo» e «Banda»
@@ -2157,6 +2208,35 @@ accesa, sposta le pillole dei modi e delle bande in una colonna sul bordo destro
 insieme); spenta, le pillole tornano in alto. La scelta resta fra un avvio e l'altro. Serve sugli schermi larghi ma
 bassi, per esempio 1366×768: le righe guadagnate in altezza vanno alle decodifiche. Anche in questa disposizione i
 sottoprofili si scelgono dalla pillola del profilo nella barra blu o da **☰ › Profili**.
+
+## Le voci del menu in orizzontale
+
+Tutti i menu stanno dentro **☰ Menu**. Se preferisci vederli affiancati, accendi **☰ › Vista › Voci del menu in
+orizzontale (se c'è posto)**, oppure la stessa casella in **Impostazioni › Varie**. È spenta di serie.
+
+- Accanto a **☰ Menu** compaiono Automatismi, File, Vista, Decodifica, Accessori, Strumenti, Profili e Aiuto. Sono gli stessi menu:
+  dentro **☰ Menu** restano tutti.
+- Vale nelle viste **normale** e **JTDX**. Le viste compatta, 1024 e MSHV restano come sono.
+- Le voci si vedono solo se ci stanno **tutte**. Se la finestra si stringe sparisce prima il sottotitolo, poi le voci
+  tutte insieme, e resta **☰ Menu**.
+- **Alt** con la lettera del menu (per esempio **Alt+F** per File) apre la voce nella barra. **Ctrl+Maiusc+M** apre sempre **☰ Menu**.
+
+## Gli avvisi brevi
+
+NBMODES scrive avvisi di una riga: «QSO con K1ABC registrato (20m FT8)», «Doppio clic su …: Abilita TX non attivata»,
+«La radio risponde di nuovo». Dalla 1.13.0 si vedono in ogni vista. L'avviso copre per 5-30 secondi una scritta che c'è già,
+poi torna la scritta di prima:
+
+| Vista | Dove compare |
+|---|---|
+| Normale | sulla legenda in basso; **⚑ Segnala problema**, versione e NTP restano |
+| Compatta | sulla riga di stato in basso; la barra del periodo e **Profilo** restano |
+| MSHV | sulla barra del periodo in alto; la parte colorata continua ad avanzare |
+| JTDX | nella barra di stato in basso, come prima |
+
+- **Rosso** = un rifiuto o un errore (nella vista JTDX la barra resta com'era).
+- **Un clic sull'avviso** apre **Ultimi avvisi**: gli ultimi 20, con l'ora UTC. Lo stesso elenco è in **☰ › Aiuto › Ultimi avvisi**.
+- Nessun suono. I riquadri rossi in alto («Nessun audio in ricezione» e simili) non cambiano.
 
 ## Disposizione della vista normale e schermi piccoli
 
@@ -2785,7 +2865,7 @@ In fondo al riquadro **Comportamento** ci sono tre regole di NBMODES, tutte acce
 - **La frequenza RX segue il DX se si sposta (FT8, FT4, Q65)**: se la stazione in Nominativo DX trasmette lontano dalla frequenza RX, la frequenza RX va su di lei e la sua riga va nella finestra di destra. La frequenza TX non cambia.
 - **FSK441 random: QSY fra 144,360 e 144,370**: entrando in FSK441 da MSK144 su 144,360 la radio va a 144,370, e torna a 144,360 quando torni a MSK144. Una frequenza diversa (uno sked) non si tocca mai (vedi «Meteor scatter»).
 
-Il **Secondo decoder FSK441 (N), opzionale** non sta più qui: è in **Impostazioni › Avanzate › Miscellanea** (vedi «Avanzate»).
+Il **FSK441: 2° decoder (N)** non sta più qui: è in **Impostazioni › Avanzate › Miscellanea** (vedi «Avanzate»).
 
 **Fine del QSO (FT8, FT4, FT2).** È il riquadro subito sotto **Comportamento**.
 
@@ -2900,7 +2980,7 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **Server NTP:** il server con cui confrontare l'orologio del PC (di serie `pool.ntp.org`; lo stesso del tasto destro sull'orologio).
   - **Correggi da solo l'orologio usato da NBMODES** (accesa di serie): corregge l'ora usata da NBMODES, da NTP o dal DT delle decodifiche. L'orologio di Windows non cambia. Vedi «Correzione automatica dell'orologio».
   - **Disegno della cascata:** **Automatico (GPU se adatta)** (di serie), **Sempre con la GPU**, **Sempre con la CPU**. Cambialo solo se la cascata va a scatti (vedi «Vista › Aspetto»).
-  - **Secondo decoder FSK441 (N), opzionale** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
+  - **FSK441: 2° decoder (N)** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
   - **Fase tardiva: motore MSHV** e **Fase tardiva: motore Decodium** (accese di serie): si usano solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va solo da Windows 10 in poi; quando usarlo (Automatico, Sempre o Mai) si sceglie in **☰ › Decodifica › Motore Decodium (SuperLDPC)**, e «Mai» è come togliere questa spunta. Spegnerle fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
 - **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
@@ -2935,24 +3015,42 @@ Questo capitolo spiega come NBMODES trova i segnali nell'audio: quando decodific
 
 ## Il blocco di ascolto
 
-Otto comandi, sempre nello stesso ordine e in tutte le viste:
+Nove comandi, sempre nello stesso ordine e in tutte le viste:
 
-**Segnale:** [Profondità ▾] [NB2] [ZAP] [AGCc]  **Righe:** [Filtri] [Bypass] [CQ/73] [Altro…]
+**Segnale:** [Profondità ▾] [AP] [NB2] [ZAP] [AGCc]  **Righe:** [Filtri] [Bypass] [CQ/73] [Altro…]
 
 Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella vista compatta sotto i pulsanti della colonna di destra; nella vista MSHV sopra **Abilita TX** (anche nella vista normale quando le schede sono in una finestra separata); nella vista JTDX sotto Frequenza RX.
 
 - **Verde** = acceso (Bypass acceso è arancione).
 - **Grigio tratteggiato** = in questo modo non fa niente; il fumetto dice in quali modi vale. Resta cliccabile.
 - **Grigio con ✓** = acceso, ma in questo modo senza effetto.
+- **AP** accende e spegne **Abilita AP** (dalla 1.13.0). In FT8 e in JT65 è un interruttore. In FT4 l'AP è sempre
+  acceso, tranne con la profondità Veloce (anche quando la abbassa da solo **Adatta il decoder alla potenza del PC**) e in Fox o Hound; anche in FT8 come Hound è sempre acceso: lì il pulsante è grigio e il fumetto dice
+  che cosa fa il decoder. In JT65 serve una di queste: funzioni VHF, sottomodo B o C, «Sh». **Clic destro su AP**: il menu
+  **AP e media di più periodi**, con **Parametri AP…**.
 - **NB2** è un pulsante solo: in FT8, FT4 e Q65 è «NB2 con e senza», in MSK144 «NB2 che risparmia i ping».
 - **Bypass** fa passare tutte le righe: accendendolo si spengono Filtri e CQ/73, e viceversa. Dalla 1.11.0 c'è anche
   un pulsante **Bypass** nella testata di **Attività di banda**, in tutte le viste e sempre visibile (vedi «Filtri»). Dalla versione
   dopo la 1.12.0 fa vedere subito anche le decodifiche a priori trattenute, in grigio con la marca **[BYP]** (vedi «Decodifiche a priori»).
 - Il pulsante della profondità mostra la scelta in uso: **Veloce ▾**, **Normale ▾** o **Profondo ▾**.
-- **Clic destro su Filtri**: Finestra Filtri…, Solo stazioni LoTW, Nascondi già lavorati, Lavorato = gruppo di bande, Solo nuovi.
+- **Clic destro su Filtri**: Finestra Filtri…, Solo stazioni LoTW, Nascondi già lavorati, Lavorato = gruppo di bande (HF / VHF-up), Solo nuovi DXCC o quadrati sulla banda.
 - **Altro (n)**: apre il pannello; **n** dice quante scelte del pannello sono diverse da quelle di serie.
 
-Il pannello (**Opzioni di ascolto**) ha tre colonne: **Decodifica** (profondità, motore sensibile, **Parte JTDX rc9 (sperimentale)**, **WSJT-X b8 in aggiunta (sperimentale)**, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2 con e senza, AGCc, NB2 che risparmia i ping, ZAP portanti, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
+**Nomi cambiati nella 1.13.0.** La stessa scelta aveva nomi diversi da un punto all'altro. Ora il nome è uno solo:
+
+| Nome di adesso | Prima, in qualche punto, era |
+|---|---|
+| AP e media di più periodi | AP e media |
+| Trattieni solo le AP più deboli di | Trattieni solo le decodifiche a priori più deboli di |
+| Fase tardiva FT8/FT4 | Fase tardiva (terza decodifica) |
+| Riduzione dei candidati FT8 (CL) | Riduzione dei candidati FT8 (PC lenti); Sfoltimento dei candidati FT8 |
+| NB2 con e senza (FT8, FT4, Q65) | Noise blanker NB2 (con e senza) |
+| AGCc, compensazione AGC (FT8) | Compensazione AGC FT8 |
+| Finestra Filtri… | Filtri: DXCC, quadrati, continenti… |
+| FSK441: 2° decoder (N) | Secondo decoder FSK441 (N), opzionale |
+| Solo nuovi DXCC o quadrati sulla banda | Solo nuovi; solo nuovi (banda) |
+
+Il pannello (**Opzioni ascolto**) ha tre colonne: **Decodifica** (profondità, motore sensibile, **Parte JTDX rc9 (sperimentale)**, **WSJT-X b8 in aggiunta (sperimentale)**, fase tardiva, AP storico, filtro a priori, decodifiche false, recupero drift, adattamento al PC, riduzione dei candidati, 2° decoder FSK441, decoder MSK144, SWL, doppio ascolto SDR, filtro RX della radio), **Pulizia del segnale** (NB2 con e senza, AGCc, NB2 che risparmia i ping, ZAP portanti, No impulsi, noise blanker FST4) e **Righe da mostrare** (filtri, solo nuovi, Bypass, CQ/73, già lavorati, LoTW, gruppi di bande, doppioni FT8). Le stesse voci sono in **☰ › Decodifica**, nei sottomenu **Pulizia del segnale**, **Righe da mostrare** e **Meteor scatter**.
 
 > **PC vecchio (Windows 7, 4 GB, 2 core)**: motore sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU: accendili solo quando servono davvero (rumore impulsivo, VHF con drift, segnali al limite). superldpc e il decoder SD sono sempre accesi.
 
@@ -3052,7 +3150,7 @@ Su un PC vecchio la decodifica finale può non finire in tempo. Se arriva tardi,
 **Decodifica › Potenza del PC**:
 
 - **Adatta il decoder alla potenza del PC**: accesa di serie. Lasciala accesa.
-- **Riduzione dei candidati FT8 (PC lenti)** ▸ **Automatica (solo quando il PC è al limite)** (di serie), **Spenta: tutti i candidati**, **60%**, **40%**, **25%**.
+- **Riduzione dei candidati FT8 (CL)** ▸ **Automatica (solo quando il PC è al limite)** (di serie), **Spenta: tutti i candidati**, **60%**, **40%**, **25%**.
 
 Nella vista JTDX la stessa riduzione c'è nella casella **CL** (CL Auto = automatica, oppure una percentuale fissa).
 
@@ -3174,7 +3272,7 @@ Un drift massimo più ampio recupera drift più veloci e costa un po' più di te
 
 Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (il tuo nominativo, quello del DX, un CQ) per tirare fuori segnali molto deboli. Sono segnate a fine riga con una sigla: **a1…a9** in FT8/FT4, **q1…q3** in Q65. Sono le decodifiche più sensibili, ma anche quelle che sbagliano più spesso.
 
-Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
+Le voci di base sono in **Decodifica › AP e media di più periodi**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
 **AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: per questo chi aggiorna alla 1.13 la trova accesa una volta, anche se l'aveva spenta, poi resta come la lasci. Spegnerla di solito non alleggerisce il PC. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.
 
@@ -3224,8 +3322,8 @@ In JT65 con le funzioni VHF una riga con solo «#» o «##» e nessun testo non 
 
 Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. Si regola nella finestra **Strumenti › Prove e confronti › Benchmark a priori**:
 
-- **Trattieni le decodifiche a priori finché non sono confermate (PSKReporter negli ultimi 5 minuti o lo stesso messaggio in un periodo successivo)**: acceso di serie;
-- **Trattieni solo le decodifiche a priori più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
+- **Trattieni le AP deboli non confermate**: acceso di serie. La conferma è PSKReporter negli ultimi 5 minuti, o lo stesso messaggio in un periodo successivo;
+- **Trattieni solo le AP più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
 - **Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)**: spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come senza filtro.
 
 Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: la riga **Trattieni le AP deboli non confermate** e la soglia accanto, da −30 a +30 dB. Nei modi senza AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia perché lì il filtro non fa niente: il fumetto dice il motivo.
@@ -3278,7 +3376,7 @@ Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le r
 
 **A cosa serve.** Scintille, recinti elettrici, linee elettriche e accensioni delle auto fanno impulsi brevi e forti che coprono i segnali deboli.
 
-**Dove.** Pulsante **NB2** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › Noise blanker NB2 (con e senza)**. Spento di serie.
+**Dove.** Pulsante **NB2** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › NB2 con e senza (FT8, FT4, Q65)**. Spento di serie.
 
 **Come funziona.** La decodifica normale resta com'è. Dopo, se nell'audio ci sono impulsi, NBMODES li azzera in una **copia** dell'audio e decodifica di nuovo la copia; si aggiungono solo i messaggi nuovi. Se non ci sono impulsi non succede niente e non costa niente.
 
@@ -3294,7 +3392,7 @@ Il filtro **nominativi <...>** (finestra Filtri, vedi più avanti) nasconde le r
 
 ### Compensazione AGC FT8
 
-Pulsante **AGCc** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › Compensazione AGC FT8** (come «AGCc» di JTDX). Spenta di serie. Riequilibra l'inizio e la fine del periodo FT8 quando l'AGC della radio li ha abbassati: un segnale molto forte vicino, oppure la fine della tua trasmissione. Lasciala spenta se l'AGC della radio è spento.
+Pulsante **AGCc** del blocco di ascolto, oppure **☰ › Decodifica › Pulizia del segnale › AGCc, compensazione AGC (FT8)** (come «AGCc» di JTDX). Spenta di serie. Riequilibra l'inizio e la fine del periodo FT8 quando l'AGC della radio li ha abbassati: un segnale molto forte vicino, oppure la fine della tua trasmissione. Lasciala spenta se l'AGC della radio è spento.
 
 ### AGC: attenuazione RX software
 
@@ -3531,7 +3629,7 @@ Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività
 
 ### Errori comuni
 
-- «Non vedo più nessuno»: spesso è **Solo nuovi DXCC o quadrati sulla banda** acceso; con molti paesi lavorati nasconde quasi tutto. Spegnila dal clic destro sul pulsante **Filtri** del blocco di ascolto oppure con la pillola **solo nuovi (banda)** della finestra Filtri.
+- «Non vedo più nessuno»: spesso è **Solo nuovi DXCC o quadrati sulla banda** acceso; con molti paesi lavorati nasconde quasi tutto. Spegnila dal clic destro sul pulsante **Filtri** del blocco di ascolto oppure con la pillola **Solo nuovi DXCC o quadrati sulla banda** della finestra Filtri.
 - «Il W&P chiama stazioni che ho già lavorato»: accendi **Ignora › lavorati prima** nella finestra Filtri (oppure spegni **Risp. B4** nella vista JTDX).
 - «Ho nascosto le righe dell'evidenziazione nella vista JTDX e non le ritrovo»: togli la spunta a **Nascondi** accanto a Ricercati, oppure usa **☰ › Decodifica › Righe da mostrare › Evidenzia nominativi, locatori, paesi…**.
 - «Ho scritto dei paesi nelle righe della vista JTDX per nasconderli, e ora le righe si colorano»: dalla 1.11.0 quelle righe evidenziano. Per nascondere un paese usa la riga **DXCC › nascondi** della finestra Filtri.
@@ -4380,7 +4478,7 @@ Spenta = meno CPU, si decodifica solo il modo scelto. In JT6M non gira mai.
 ### Secondo decoder FSK441 (N)
 
 Opzionale, spento di serie. Si accende con la casella **2° decoder (N)** nella riga FSK441 del display MS, oppure in
-**Impostazioni › Avanzate › Miscellanea › Secondo decoder FSK441 (N), opzionale** (sono la stessa impostazione).
+**Impostazioni › Avanzate › Miscellanea › FSK441: 2° decoder (N)** (sono la stessa impostazione).
 
 - Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi a larga banda.
 - Le righe che trova solo lui escono con **(N)** nella colonna delle annotazioni; quelle già date da MSHV non si
@@ -4932,11 +5030,13 @@ o molto lontano:
 
 ## Prima di cominciare
 
-1. **Impostazioni › Radio › Operazione in Split**: **«Rig»** o **«Simula»**. RX e TX vanno alla radio separatamente.
+1. **Impostazioni › Radio › Operazione in Split**: **«Rig»** o **«Simula»**. RX e TX vanno alla radio separatamente. Su
+   QO-100 e RS-44 lo split lo accende il programma, anche se qui c'è «Nessuno».
 2. Con transverter, upconverter o LNB: gli oscillatori locali vanno in **Impostazioni › Frequenze › Informazioni
-   Stazione**: l'offset RX sulla banda di discesa, l'offset TX sulla banda di salita.
-3. Per un trasponder invertente (RS-44): **Impostazioni › Radio › Modo** su «Nessuno» e VFO di TX in LSB/LSB-D sulla
-   radio, altrimenti i toni FT8 arrivano capovolti e la TX è rifiutata.
+   Stazione**: l'offset RX sulla banda di discesa, l'offset TX sulla banda di salita. Per RS-44 le righe sono 70cm e 2m.
+3. Con un trasponder invertente si trasmette in LSB, altrimenti i toni arrivano capovolti. Su **RS-44** ci pensa il
+   programma. Con una coppia personale invertente: **Impostazioni › Radio › Modo** su «Nessuno» e VFO di TX in LSB/LSB-D
+   sulla radio, altrimenti la TX è rifiutata.
 
 ## Passi
 
@@ -4975,11 +5075,101 @@ Casella **«Split libero: la radio serve solo per il PTT»**: per chi non ha il 
 
 Il QSO va nel log come lo vuole LoTW: salita in FREQ/BAND, discesa in FREQ_RX/BAND_RX, **PROP_MODE SAT** e **SAT_NAME**
 (per QO-100: salita 13cm, discesa 3cm, SAT_NAME QO-100). Già lavorati e avvisi di banda nuova usano la banda di salita.
+Dalla 1.13.0 c'è anche il modo del satellite, **SAT_MODE**: VU per RS-44, SX per QO-100, le sigle di eQSL.
 Con QO-100 i campi satellite si scrivono anche a coppia spenta, se il dial è nel tratto di discesa (10489,500-10490,000)
 o di salita (2400,000-2400,500).
 
+Nella finestra **Log QSO** questi campi sono già compilati; tranne **Frequenza TX** si possono cambiare prima di OK. Dopo il
+QSO tornano le tue scelte: un QSO in HF non resta segnato SAT. Con una coppia personale fra due bande senza sigla **Modalità
+Sat** resta vuota.
+
+Per **RS-44**: salita 2m, discesa 70cm, SAT_NAME RS-44, con le frequenze del satellite senza Doppler. LoTW conferma un QSO
+via satellite se combaciano nominativi, banda, modo, satellite, PROP_MODE e ora (entro 30 minuti): la frequenza esatta non
+conta.
+
 **Esempio**: IT9FTP riceve QO-100 con un LNB e trasmette con una radio a 432 MHz e un up-converter. Sceglie «QO-100 FT8»
 e Split libero; il QSO con IK0NHT va nel log come 13cm/3cm SAT, non come 70 cm.
+
+## QO-100 con un clic (1.13.0)
+
+La pillola **QO-100** della riga Banda fa tutto: mette la coppia di frequenze, manda la radio in salita, riceve dall'SDR o
+dalla radio e, in FT8 e FT4, accende il **full duplex**. La coppia scelta in *Strumenti › Crossband* per un'altra banda
+non si tocca. Una volta sola controlla gli oscillatori dei convertitori. Nella **vista JTDX**, che non ha le pillole, scegli
+la riga con **(QO-100)** nella tendina delle frequenze: fa le stesse cose.
+
+**Esempi per tipo di stazione**
+
+- **SDR sull'LNB e radio a 432 MHz con up-converter** (la più comune): l'SDR riceve, la radio sta sempre sulla salita. In
+  **Impostazioni › Frequenze › Informazioni Stazione** metti l'offset TX del convertitore sulla riga **13cm** (per 432 →
+  2400 MHz: −1968 MHz) e in **Impostazioni › QO-100** l'oscillatore dell'LNB (di solito 9750 MHz). Lo split può restare
+  spento. Trasmetti e sul waterfall vedi tornare il tuo segnale: è la prova che va tutto.
+- **Una radio sola con LNB e up-converter**: servono i due offset, RX sulla riga **QO-100** (o 3cm) e TX sulla riga
+  **13cm**, e **Operazione in Split** su «Rig» o «Simula». Se la radio non riceve mentre trasmette, in TX la cascata resta vuota: è
+  normale, il resto funziona come sempre. Con IC-9700, IC-9100 e IC-910H, split su «Rig» e i due convertitori su bande
+  diverse (per esempio 144 e 432 MHz), la radio va da sola in modalità satellite e riceve anche in TX.
+- **Radio senza CAT** (solo PTT): usa lo **Split libero** descritto sopra. Il full duplex vale lo stesso, con l'SDR.
+- **Stazione già regolata a mano** (offset TX messo da te nella riga di stazione, linguetta QO-100 spenta): NBMODES non
+  cambia niente, accende solo il full duplex.
+
+**Che cosa si vede in full duplex**
+
+- La tua trasmissione che torna dal satellite è la riga con **«mia eco»**. I Hz accanto sono lo scarto di tutta la catena:
+  se crescono, è la deriva dell'LNB (aggancio al beacon o **Correzione RX**).
+- Le righe delle altre stazioni arrivano anche nei tuoi periodi di trasmissione. Le risposte automatiche, la Multi Answer
+  e la caccia guardano solo i periodi in cui ascolti.
+- L'avviso «Audio di ricezione muto» e il riavvio della scheda aspettano la fine della trasmissione: molte radio in TX
+  sono mute per costruzione.
+- Sul QO-100 il DT delle righe non corregge l'orologio: il segnale arriva sempre un quarto di secondo dopo (circa 76.000 km
+  fra salita e discesa).
+
+> **PC vecchi**: in full duplex si decodifica in ogni periodo, anche mentre trasmetti. Su un PC a 2 core scegli **solo
+> FT8** (o solo FT4) in **Impostazioni › QO-100**.
+
+## RS-44 con un clic (1.13.0)
+
+La pillola **RS-44** della riga Banda mette FT4 su 435,612 MHz in USB (discesa) e 145,993 MHz in LSB (salita). Il
+trasponder è invertente: se alzi il dial di ricezione, la salita si abbassa (salita = 581,605 MHz − discesa). Nella
+**vista JTDX**, che non ha le pillole, scegli la riga con **(RS-44)** nella tendina delle frequenze: fa le stesse cose.
+
+**Una volta sola**: scrivi il locatore a **6 caratteri** in **Impostazioni › Generale** e controlla che l'orologio del PC
+sia giusto: la posizione del satellite dipende da tutti e due. I dati orbitali arrivano da soli al primo clic.
+
+**Esempi per tipo di stazione**
+
+- **Una radio sola che riceve mentre trasmette** (IC-9700, IC-9100, IC-910H, FT-847): **Operazione in Split** su «Rig». La
+  radio va da sola in modalità satellite; sulle Icom Main riceve a 435 MHz e Sub trasmette a 145 MHz. Sul waterfall vedi
+  tornare il tuo segnale. Quando esci da RS-44 (o da QO-100) NBMODES la spegne, anche se l'avevi accesa tu: sulle altre
+  bande la radio trasmetterebbe dal Sub, cioè su una frequenza diversa da quella che leggi.
+- **Una radio sola che non riceve mentre trasmette** (TS-2000, IC-7100, FT-991, FT-857, FT-818): **Operazione in Split** su
+  «Simula». A ogni trasmissione la radio passa a 145 MHz in LSB, poi torna a 435 MHz in USB. In TX la cascata resta
+  vuota: è normale. Sulla TS-2000 tieni spento **SAT**: NBMODES non usa la sua modalità satellite.
+- **Radio in salita e SDR in ricezione**: l'SDR ascolta a 435 MHz e la radio sta sempre sulla salita in LSB, quindi basta
+  anche una radio per i soli 2 metri. Se quell'SDR di solito sta sull'LNB del QO-100, nella finestra del satellite scegli
+  «L'SDR, con l'antenna dei 70 cm attaccata diretta (senza convertitore)».
+- **Radio senza CAT** (Rig «None», PTT su DTR, RTS o VOX): la riga del satellite dice quali frequenze mettere a mano, col
+  Doppler già contato: «metti RX 435,618 000 · metti TX 145,991 000». Cambiano circa una volta al minuto. Metti tu la
+  ricezione in USB e la trasmissione in LSB.
+
+**Che cosa si vede**
+
+- La riga del satellite, in ogni vista: «RS-44 · el 34° az 212° · Doppler RX +5,9 TX -2,0 kHz · fino alle 18:42 UTC ·
+  massimo 56°». Col satellite sotto l'orizzonte dice l'ora del prossimo passaggio e da quale azimut sorge. È arancione se
+  il satellite è sotto l'orizzonte, se i dati orbitali hanno più di 14 giorni o se la trasmissione sarebbe rifiutata.
+- Un clic sulla riga (o **Strumenti › Satellite RS-44…**) apre i prossimi sei passaggi, i dati orbitali con **Aggiorna
+  ora** e **Incolla…**, la scelta **Chi riceve RS-44** e **Lascia RS-44**.
+- Il dial a video non si muove: è la frequenza del satellite. La radio si sposta fra un periodo e l'altro; durante il
+  periodo il programma corregge l'audio, in ricezione e in trasmissione.
+
+**Quando trasmetti**
+
+- Mai fuori da 145,935-145,995 MHz, Doppler compreso. Con la frequenza audio di TX sopra i 1100 Hz non succede; se
+  succede, la finestra dice quali valori usare.
+- Satellite sotto l'orizzonte: CQ, Multi Answer e Caccia si fermano e non ripartono da soli al passaggio dopo.
+- Senza locatore o senza dati orbitali si trasmette senza Doppler: la riga lo dice in arancione.
+
+**Esempio**: alle 17:05 UTC clicchi **RS-44**. La riga dice «RS-44 sotto l'orizzonte · prossimo passaggio 17:20-17:38 UTC,
+fino a 41°, da azimut 190°»: punti l'antenna a sud. Alle 17:21 compaiono i primi CQ: doppio clic e rispondi, come su ogni
+altra banda. Alle 17:38 il satellite tramonta e, se stavi chiamando CQ, il CQ si ferma.
 
 ## QO-100 con l'SDR (linguetta QO-100)
 
@@ -5012,6 +5202,12 @@ scorri. In alto lo stato del beacon («Beacon agganciato», «Cerco il beacon»)
   senza Split libero. Leggi il motivo nella finestra.
 - **QSO a 70 cm nel log invece che via satellite**: la coppia era spenta e il dial era fuori dal tratto QO-100. Accendi la
   coppia giusta.
+- **«RS-44 · niente Doppler»**: manca il locatore, oppure i dati orbitali non sono arrivati. Clicca sulla riga e premi
+  **Aggiorna ora**; senza Internet incolla le due righe di RS-44 prese da celestrak.org con un altro computer.
+- **RS-44: una stazione scivola in frequenza**: non corregge il suo Doppler, e a metà passaggio può non decodificarsi. Se
+  scivolano tutte, controlla l'orologio del PC e il locatore.
+- **RS-44: «La radio non ha accettato…» durante il passaggio**: un comando CAT è andato perso. NBMODES riprova da solo una
+  volta, dopo 2 secondi; se vedi l'avviso premi **Riprova**. Poi riaccendi **Abilita TX**, che resta spento.
 - **I segnali scivolano**: è la deriva dell'LNB. Usa l'aggancio al beacon o la **Correzione RX**.
 
 # SDR e ascolto a banda larga
@@ -6388,7 +6584,7 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 
 **Cosa puoi fare tu:**
 
-1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (PC lenti) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
+1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (CL) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
 2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): è spento di serie e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
 3. Lascia accesa **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie): disegna i caratteri con molta meno CPU.
 4. Chiudi le finestre che non usi (cluster, chat, mappe, ascolto a banda larga) e gli altri programmi pesanti, come il browser con molte schede.

@@ -352,6 +352,8 @@ namespace
       {432300000, Modes::WSPR, IARURegions::ALL,"","", QDateTime(), QDateTime(), false},
       {432360000, Modes::MSK144, IARURegions::ALL, "","", QDateTime(), QDateTime(), false},
       {432065000, Modes::Q65, IARURegions::ALL,"EME","", QDateTime(), QDateTime(), false},
+      // IC8TEM-Claude (22/12, voce 660): come QO-100. Nella vista JTDX la banda si sceglie solo da questo elenco
+      {435612000, Modes::ALL, IARURegions::ALL,"RS-44 Downlink","", QDateTime(), QDateTime(), false},
       
       {902065000, Modes::JT65, IARURegions::R2, "","", QDateTime(), QDateTime(), false},
       {902065000, Modes::Q65, IARURegions::R2, "","", QDateTime(), QDateTime(), false},
@@ -563,7 +565,7 @@ int FrequencyList_v2_101::best_working_frequency (Frequency f) const
         {
           auto const& source_row = mapToSource (index (row, 0)).row ();
           auto const& candidate_frequency = m_->frequency_list_[source_row].frequency_;
-          auto const& band = m_->bands_->find (candidate_frequency);
+          auto const& band = m_->bands_->findListed (candidate_frequency);
           if (band == target_band)
             {
               // take the preferred one
@@ -593,7 +595,7 @@ int FrequencyList_v2_101::best_working_frequency (QString const& target_band) co
       for (int row = 0; row < rowCount (); ++row)
         {
           auto const& source_row = mapToSource (index (row, 0)).row ();
-          auto const& band = m_->bands_->find (m_->frequency_list_[source_row].frequency_);
+          auto const& band = m_->bands_->findListed (m_->frequency_list_[source_row].frequency_);
           if (band == target_band)
             {
                if (m_->frequency_list_[source_row].preferred_)
@@ -866,7 +868,7 @@ QVariant FrequencyList_v2_101::impl::data (QModelIndex const& index, int role) c
 
             case Qt::DisplayRole:
               {
-                auto const& band = bands_->find (frequency_item.frequency_);
+                auto const& band = bands_->findListed (frequency_item.frequency_);
                 item = Radio::pretty_frequency_MHz_string (frequency_item.frequency_)
                   + " MHz (" + (band.isEmpty () ? "OOB" : band) + ')';
               }
@@ -893,7 +895,7 @@ QVariant FrequencyList_v2_101::impl::data (QModelIndex const& index, int role) c
 
             case Qt::DisplayRole:
               {
-                auto const& band = bands_->find (frequency_item.frequency_);
+                auto const& band = bands_->findListed (frequency_item.frequency_);
                 QString desc_text;
                 desc_text = frequency_item.description_.isEmpty() ? "" : " \u2502 " + frequency_item.description_;
                 item = (frequency_item.preferred_ ? "\u2055 " : "") +
@@ -1060,7 +1062,7 @@ QVariant FrequencyList_v2_101::impl::data (QModelIndex const& index, int role) c
 void FrequencyList_v2_101::impl::unprefer_all_but(Item &item, int const item_row, QVector<int> roles)
 {
   // un-prefer all of the other frequencies in this band
-  auto const band = bands_->find (item.frequency_);
+  auto const band = bands_->findListed (item.frequency_);
   if (band.isEmpty ()) return; // out of any band
 
   roles << Qt::CheckStateRole;
@@ -1071,7 +1073,7 @@ void FrequencyList_v2_101::impl::unprefer_all_but(Item &item, int const item_row
       if (row == item_row) continue;
 
       Item &i = frequency_list_[row];
-      auto const &iter_band = bands_->find(i.frequency_);
+      auto const &iter_band = bands_->findListed (i.frequency_);
 
       if (!iter_band.isEmpty() && band == iter_band && (i.region_ == item.region_) && (i.mode_ == item.mode_))
       {
@@ -1380,7 +1382,7 @@ auto FrequencyList_v2_101::filtered_bands () const -> BandSet
   BandSet result;
   for (auto const& item : *this)
     {
-      result << m_->bands_->find (item.frequency_);
+      result << m_->bands_->findListed (item.frequency_);
     }
   return result;
 }
@@ -1396,7 +1398,9 @@ auto FrequencyList_v2_101::all_bands (Region region, Mode mode) const -> BandSet
       if ((region == IARURegions::ALL || item.region_ == IARURegions::ALL || item.region_ == region)
           && (mode == Modes::ALL || item.mode_ == Modes::ALL || item.mode_ == mode))
         {
-          result << m_->bands_->find (item.frequency_);
+          // IC8TEM-Claude (22/12, voce 660): le rotazioni delle bande propongono RS-44 solo a chi la usa
+          auto const band = m_->bands_->findListed (item.frequency_);
+          if (m_->bands_->find (item.frequency_) == band) result << band;
         }
     }
   return result;

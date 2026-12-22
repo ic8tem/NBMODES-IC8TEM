@@ -37,6 +37,11 @@ public:
                                     std::unique_ptr<Transceiver> wrapped,
                                     QObject * parent = nullptr);
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): CAT nativo, che non fa lo split sulla radio. only_satellite (split «Nessuno»):
+  // il Fake It serve solo con una banda satellite, per il resto passa tutto com'e'. duplex (split non «Fake It»): le Icom da
+  // satellite trasmettono sul Sub senza spostare la ricezione (Transceiver::satellite_duplex)
+  void native_split (bool only_satellite, bool duplex) {direct_ = only_satellite_ = only_satellite; duplex_ = duplex;}
+
   void set (TransceiverState const&,
             unsigned sequence_number) noexcept override;
 
@@ -65,6 +70,7 @@ private:
   void handle_update (TransceiverState const&, unsigned seqeunce_number);
   void handle_frequency_result (RigFrequency::Result const&);
   void handle_frequency_observation (RigFrequency::Evidence const&);
+  void handle_mode_status (ModeStatus const&, unsigned sequence_number);
   void check_rx_restored (Frequency read_back);
   void restore_rx ();
   void queue_restore ();
@@ -97,6 +103,21 @@ private:
   QElapsedTimer restore_clock_;
   TransceiverState last_rx_state_;
   unsigned last_rx_sequence_ = 0;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): RS-44 inverte la banda laterale, quindi col Fake It cambia anche il modo:
+  // in TX quello di trasmissione, alla fine quello di ricezione
+  bool two_modes () const {return satellite_ && split_ && UNK != tx_mode_;}
+  MODE rx_mode () const {return UNK != asked_rx_mode_ ? asked_rx_mode_ : read_rx_mode_;}
+  // il modo letto e' quello di trasmissione, anche come lo legge una radio senza modi dati
+  bool is_tx_mode (MODE m) const {return UNK != m && (m == tx_mode_ || m == without_data (tx_mode_));}
+  bool only_satellite_ = false;
+  bool duplex_ = false;
+  bool direct_ = false;              // comandi e segnali passano com'e'
+  bool leaving_direct_ = false;      // la radio avvolta non ha ancora tolto il suo split
+  bool satellite_ = false;
+  bool tx_mode_sent_ = false;        // la radio e' nel modo di trasmissione: alla fine della TX va rimesso
+  MODE tx_mode_ = UNK;
+  MODE asked_rx_mode_ = UNK;         // modo di ricezione chiesto dal programma; se non lo chiede, quello letto
+  MODE read_rx_mode_ = UNK;
 
 public:
   static constexpr int restore_max_tries = 3;

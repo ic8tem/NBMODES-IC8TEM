@@ -283,6 +283,59 @@ private:
     QVERIFY (!root->isVisible ());
   }
 
+  // IC8TEM-Claude (22/12, voce 568, IK0NHT): gli stessi menu anche nella barra, senza toglierli da «☰»
+  Q_SLOT void rowShowsTheSameMenus ()
+  {
+    Window x;
+    auto * bar = x.w.menuBar ();
+    auto * root = nbm::mainmenu::collapse (bar, x.automation, "☰ Menu");
+    auto const before = root->actions ();
+    nbm::mainmenu::setRow (bar, root, true);
+    nbm::mainmenu::setRow (bar, root, true);   // due volte: nessun doppione
+    QCOMPARE (bar->actions ().size (), 2 + x.titles.size ());
+    QCOMPARE (bar->actions ().first (), root->menuAction ());   // ☰ Menu resta primo
+    QCOMPARE (bar->actions ().mid (1), nbm::mainmenu::rowEntries (root));
+    QCOMPARE (root->actions (), before);
+    nbm::mainmenu::setRow (bar, root, false);
+    QCOMPARE (bar->actions ().size (), 1);
+    QCOMPARE (root->actions (), before);
+    for (int i = 0; i < x.titles.size (); ++i) QCOMPARE (root->actions ().at (2 + i)->text (), x.titles.at (i));
+    QCOMPARE (nbm::mainmenu::withoutLetter ("&Chat && Cluster"), QString {"Chat && Cluster"});
+  }
+
+  // Alt+lettera apre la voce nella barra; se la lettera e' di un pulsante che si vede, resta del pulsante
+  Q_SLOT void rowKeepsTheLetters ()
+  {
+    LetterWindow w {{"&File", "&Strumenti"}};
+    nbm::mainmenu::setRow (w.menuBar (), w.root, true);
+    QVERIFY (w.activate ());
+    QSignalSpy stop {w.stop, &QPushButton::clicked};
+    for (int i = 1; i <= 3; ++i)
+      {
+        QTest::keyClick (w.field, Qt::Key_S, Qt::AltModifier);
+        QTRY_COMPARE (stop.size (), i);   // da tastiera Qt fa scattare il clic 100 ms dopo
+      }
+    auto * file = nbm::mainmenu::rowEntries (w.root).at (0);
+    for (int i = 0; i < 3; ++i)
+      {
+        w.field->setFocus ();
+        QTest::keyClick (w.field, Qt::Key_F, Qt::AltModifier);
+        QTRY_VERIFY (file->menu ()->isVisible ());
+        QVERIFY (!w.root->isVisible ());
+        QCOMPARE (w.menuBar ()->activeAction (), file);
+        QTest::qWait (50);   // chiuso nell'istante in cui si apre, Qt non da' piu' le scorciatoie: nessuno e' cosi' svelto
+        file->menu ()->hide ();
+        w.menuBar ()->setActiveAction (nullptr);
+      }
+    // dentro «☰» aperto le lettere ci sono ancora; chiuso, la barra torna senza
+    w.root->popup (w.mapToGlobal (QPoint {0, 0}));
+    QCOMPARE (file->text (), QString {"&File"});
+    w.root->hide ();
+    QCOMPARE (file->text (), QString {"File"});
+    nbm::mainmenu::setRow (w.menuBar (), w.root, false);
+    QCOMPARE (w.opened (Qt::Key_F), QString {"&File"});   // spenta: di nuovo dentro ☰
+  }
+
   Q_SLOT void shortcutsInSubmenusStillWork ()
   {
     Window x;

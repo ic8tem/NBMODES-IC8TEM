@@ -3563,6 +3563,10 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Questo è il log di NBMODES: è già in uso.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2° decoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5830,6 +5834,10 @@ Errore: %2 - %3</translation>
         <translation>impostazione della modalità VFO split TX</translation>
     </message>
     <message>
+        <source>setting satellite mode</source>
+        <translation>impostazione della modalità satellite</translation>
+    </message>
+    <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
         <translation>ottenere lo stato PTT</translation>
@@ -6075,6 +6083,10 @@ Errore: %2 - %3</translation>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
         <translation>Icom LAN: la radio ha rifiutato la frequenza %1 Hz</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: la radio ha rifiutato la modalità satellite</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
@@ -17708,6 +17720,254 @@ RX correction: %1 Hz</source>
 Correzione RX: %1 Hz</translation>
     </message>
     <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Prossimo passaggio %1-%2 UTC, fino a %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Nessun passaggio nei prossimi due giorni.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 sotto l&apos;orizzonte</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Non ti riceverebbe nessuno: CQ, Multi Answer e Caccia sono fermati. Riaccendili quando il satellite sorge. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Stai trasmettendo, ma attraverso il satellite non ti riceverà nessuno. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: trasmissione rifiutata</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Con la correzione Doppler il tuo segnale uscirebbe dalla salita del satellite (145,935-145,995 MHz). Usa una frequenza audio TX fra %1 e %2 Hz, oppure sposta il dial RX.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>niente dati orbitali</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>dati orbitali di oggi</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>dati orbitali di 1 giorno fa</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>dati orbitali di %1 giorni fa</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Clic per i passaggi e i dati orbitali</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · niente Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>scrivi il tuo locatore in Impostazioni › Generale</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>chiedo i dati orbitali…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>mancano i dati orbitali, clicca qui</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler applicato: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Questo passaggio finisce alle %1 UTC, fino a %2° alle %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Il tuo locatore ha solo 4 caratteri: con 6 il Doppler è più preciso</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 sotto l&apos;orizzonte, nessun passaggio nei prossimi due giorni</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · prossimo passaggio %1-%2 UTC, fino a %3°, da azimut %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · prossimo passaggio %1-%2 UTC, fino a %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 alle %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>fino alle %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>massimo %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>metti TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>metti RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Satellite RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Satellite RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satellite RS-44 in FT4: riceve a 435,612 MHz in USB, trasmette a 145,993 MHz in LSB, con la correzione Doppler</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Elevazione massima</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Incolla…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>L&apos;SDR se arriva a 435 MHz, altrimenti la radio</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>L&apos;SDR, con l&apos;antenna dei 70 cm attaccata diretta (senza convertitore)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>La radio</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>Chi riceve RS-44</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Lascia RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435,610-435,670 MHz torna a essere una normale frequenza dei 70 cm. Il pulsante di banda RS-44 la riaccende</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Senza dati orbitali non ci sono né la correzione Doppler né i passaggi.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Scrivi il tuo locatore in Impostazioni › Generale: senza non c&apos;è la correzione Doppler.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Sopra l&apos;orizzonte: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Sotto l&apos;orizzonte: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Il CAT di questa radio non sa mettere il modo sul VFO di trasmissione: mettilo a mano in LSB e scegli Impostazioni › Radio › Modo «Nessuno»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>incollati a mano</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>L&apos;ultimo aggiornamento non è riuscito</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Arrivano da CelesTrak (o da AMSAT), al massimo una volta al giorno e solo con RS-44 scelta. Senza Internet si usano gli ultimi.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Incolla i dati orbitali</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Le due righe di RS-44 (satellite 44909), con o senza il nome sopra:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Dati orbitali non accettati</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Il testo incollato non contiene le due righe di RS-44 (satellite 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Fine</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mia eco %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mia eco</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Riceve l&apos;SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>L&apos;SDR non arriva a questa banda: riceve la radio</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Riceve l&apos;SDR: la radio sta sulla frequenza di salita</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
         <source>
 Split operation is off: transmission refused</source>
@@ -23857,6 +24117,66 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>This package does not contain Decodium.</source>
         <translation>Questo pacchetto non contiene Decodium.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensazione AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Riduzione dei candidati FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 con e senza (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametri AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Trattieni solo le AP più deboli di</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Anche dai 50 MHz in su</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m e oltre</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP e media di più periodi</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Media di più periodi</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Voci del menu in orizzontale (se c&apos;è posto)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimi avvisi</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Nessun effetto in Fox e Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -26979,6 +27299,10 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Errore imprevisto del rig</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>modalità satellite accesa ma manca la frequenza di trasmissione</translation>
     </message>
 </context>
 <context>
@@ -31587,6 +31911,14 @@ Il file rovinato è conservato come:
     <message>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Con Bypass acceso una decodifica trattenuta si vede subito, con la marca [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Trattieni solo le AP più deboli di</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Trattieni le AP deboli non confermate</translation>
     </message>
 </context>
 <context>
@@ -38942,6 +39274,14 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <source>none</source>
         <translation>nessuno</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Voci del menu in orizzontale (se c&apos;è posto)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Spenta di serie. File, Vista, Decodifica e le altre anche accanto a ☰ Menu nella barra blu, nelle viste normale e JTDX. Se non ci stanno tutte, resta solo ☰ Menu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -40125,6 +40465,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc e decoder SD: sempre accesi</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Opzioni ascolto</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -40135,6 +40479,30 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>No effect in %1.</source>
         <translation>In %1 non ha effetto.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>In FT4 l&apos;AP è sempre acceso, tranne con la profondità Veloce.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Qui l&apos;AP è sempre acceso e non si può spegnere.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>In JT65 l&apos;AP vuole una di queste: funzioni VHF, sottomodo B o C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>In FT4 l&apos;AP è spento con la profondità Veloce e in Fox o Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Qui l&apos;AP è spento e non si può accendere.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 non ha un interruttore AP.</translation>
     </message>
 </context>
 <context>
@@ -41180,6 +41548,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Con un SDR ascolta FT8 e FT4 su più bande HF insieme. Solo ricezione.</translation>
     </message>
     <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Prossimi passaggi del satellite RS-44, dati orbitali per la correzione Doppler e chi riceve: SDR o radio.</translation>
+    </message>
+    <message>
         <source>Rotator, power and SWR of your station in one window.</source>
         <translation>Rotore, potenza e ROS della stazione in una finestra.</translation>
     </message>
@@ -41860,6 +42232,26 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
         <translation>Terzo motore della fase tardiva. Automatico: spento per questa sessione se dopo 10 periodi trova meno del 3% di righe in più.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Mette File, Vista, Decodifica e le altre anche accanto a ☰ Menu, quando la finestra è larga abbastanza per tutte.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): il decoder prova i messaggi probabili, per esempio quelli col tuo nominativo.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Trattiene le decodifiche AP deboli anche dai 50 MHz in su; spenta di serie.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Apre le Opzioni ascolto, col livello in dB sotto il quale le AP si trattengono.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Gli ultimi 20 avvisi brevi con l&apos;ora: QSO registrati, rifiuti, errori.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42211,7 +42603,7 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
-        <translation>Parte iniziale rc9 di JTDX (sperimentale)</translation>
+        <translation>Parte JTDX rc9 (sperimentale)</translation>
     </message>
     <message>
         <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
@@ -42399,7 +42791,7 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
     </message>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
-        <translation>Trattieni le decodifiche AP deboli non confermate</translation>
+        <translation>Trattieni le AP deboli non confermate</translation>
     </message>
     <message>
         <source>for every weak AP line; a few requests to PSK Reporter</source>
@@ -42427,7 +42819,7 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
     </message>
     <message>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation>Recupero del drift (da 144 MHz)</translation>
+        <translation>Recupero drift (da 144 MHz)</translation>
     </message>
     <message>
         <source>☰ › Decoding › Drift recovery</source>
@@ -42961,6 +43353,42 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Consigliata su un PC vecchio: un antivirus o un browser non fanno più arrivare tardi le decodifiche.</translation>
     </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 con e senza (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensazione AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Riduzione dei candidati FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decodifica › Potenza del PC › Riduzione dei candidati FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adatta il decoder alla potenza del PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decodifica › AP e media di più periodi</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Abilita AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decodifica › Recupero drift (da 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase tardiva FT8/FT4</translation>
+    </message>
 </context>
 <context>
     <name>nbm::OtherAdifDialog</name>
@@ -43037,6 +43465,28 @@ Importalo: i suoi QSO si copiano una volta nel log di NBMODES, senza doppioni.</
     <message>
         <source>In use now.</source>
         <translation>In uso adesso.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Clic: gli ultimi avvisi</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimi avvisi</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Ora UTC. Il più recente è in alto; in rosso quello che è stato rifiutato o non è riuscito.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Ancora nessun avviso.</translation>
     </message>
 </context>
 </TS>

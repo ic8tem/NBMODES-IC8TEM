@@ -2877,6 +2877,10 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>Programi koji govore TCI (dnevnici, paneli, skimmeri) spajaju se ovdje: primaju RX audio i CAT stanje (frekvencija, način rada, split, TX) i, ako je dopušteno, postavljaju frekvenciju. Odašiljanje i način rada ostaju kod NBMODES-a. Poslužitelj se uključuje u izborniku Alati, gdje su i ovi parametri.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21209,6 +21213,62 @@ Znak postaje, SNR u dB, udaljenost ili država, prije koliko minuta. ⧉ otvara 
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Poslužitelj se uključuje i isključuje u Alati › Poslužitelji za druge programe. Isti parametri su u Postavke › Izvještavanje.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzacija AGC-a (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Prorjeđivanje FT8 kandidata (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 sa i bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>I od 50 MHz naviše (6 m, 4 m, 2 m i više)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametri AP-a…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Zadrži samo AP dekodiranja slabija od ovoga</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>I od 50 MHz naviše</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m i više</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP i usrednjavanje više razdoblja</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Usrednjavanje više razdoblja</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Stavke izbornika u jednom redu (ako ima mjesta)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Posljednje obavijesti</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Nema učinka u Fox i Hound.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28308,6 +28368,14 @@ Oštećena datoteka sačuvana je kao:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Kad je Bypass uključen, zadržano dekodiranje prikazuje se odmah s oznakom [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Zadrži samo AP dekodiranja slabija od</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadrži slaba nepotvrđena AP dekodiranja</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35322,6 +35390,14 @@ Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
         <source>none</source>
         <translation>nijedan</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Stavke izbornika u jednom redu (ako ima mjesta)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Zadano isključeno. Datoteka, Prikaz, Dekodiranje i ostali izbornici i pokraj ☰ Izbornik u plavoj traci, u normalnom i JTDX prikazu. Ako svi ne stanu, ostaje samo ☰ Izbornik.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36176,6 +36252,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc i SD dekoder: uvijek uključeni</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Opcije prijema</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36186,6 +36266,30 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>No effect in %1.</source>
         <translation>Nema učinka u %1.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>U FT4 AP je uvijek uključen, osim s dubinom «Brzo».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Ovdje je AP uvijek uključen i ne može se isključiti.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>U JT65 AP zahtijeva jedno od ovoga: VHF značajke, podnačin B ili C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>U FT4 AP je isključen s dubinom «Brzo» te u načinu Fox ili Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Ovdje je AP isključen i ne može se uključiti.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 nema prekidač za AP.</translation>
     </message>
 </context>
 <context>
@@ -37890,6 +37994,26 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>Port, adresa, audio i CAT TCI poslužitelja. Ako je poslužitelj uključen, sam se ponovno pokreće.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Stavlja Datoteka, Prikaz, Dekodiranje i ostale izbornike i pokraj ☰ Izbornik, kad je prozor dovoljno širok za sve.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoder isprobava vjerojatne poruke, primjerice one s vašim pozivnim znakom.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Zadržava slaba AP dekodiranja i od 50 MHz naviše; zadano isključeno.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Otvara opcije prijema, s razinom u dB ispod koje se AP dekodiranja zadržavaju.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Posljednjih 20 kratkih obavijesti s vremenom: upisani QSO-i, odbijanja, pogreške.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39070,6 +39194,64 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Preporučeno na starom računalu: antivirus ili preglednik više ne uzrokuju kašnjenje dekodiranja.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 sa i bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzacija AGC-a (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Prorjeđivanje FT8 kandidata (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekodiranje › Snaga računala › Prorjeđivanje FT8 kandidata (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Prilagodi dekoder snazi računala</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekodiranje › AP i usrednjavanje više razdoblja</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Omogući AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekodiranje › Oporavak drifta (od 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Kasna faza FT8/FT4</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klik: posljednje obavijesti</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Posljednje obavijesti</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Vrijeme je UTC. Najnovija je na vrhu; crveno je ono što je odbijeno ili nije uspjelo.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Još nema obavijesti.</translation>
     </message>
 </context>
 </TS>

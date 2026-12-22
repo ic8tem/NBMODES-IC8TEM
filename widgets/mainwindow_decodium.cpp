@@ -275,7 +275,7 @@ void MainWindow::nbmAlcCalStart ()
         case C::Yes: return true;
         case C::TestMode:
           LOG_INFO ("TARATURA ALC (voce 230): non disponibile con --test-mode (niente Tune, niente PTT)");
-          showStatusMessage (tr ("ALC calibration is disabled with --test-mode: it would key the real radio."));
+          showStatusRefusal (tr ("ALC calibration is disabled with --test-mode: it would key the real radio."));
           return false;
         case C::Offline: info (tr ("The radio is not connected via CAT.")); return false;
         case C::Busy: info (tr ("Stop the transmission and turn off Enable Tx first.")); return false;
@@ -395,7 +395,9 @@ void MainWindow::nbmAlcCalFinish (int result)
     default: text = tr ("Stopped: Vol TX restored."); break;
     }
   LOG_INFO ("TARATURA ALC: fine (" << result << "), Vol TX " << finalAtt / 10. << " dB di attenuazione");
-  showStatusMessage (tr ("ALC calibration: %1").arg (text));
+  bool const failed = result == int (R::MaxDrive) || result == int (R::MinDrive) || result == int (R::Timeout) || result == int (R::NoAlc);
+  if (failed) showStatusRefusal (tr ("ALC calibration: %1").arg (text));   // voce 581
+  else showStatusMessage (tr ("ALC calibration: %1").arg (text));
   if (result != -1) QMessageBox::information (this, tr ("ALC calibration"), text);
 }
 
@@ -621,7 +623,7 @@ void MainWindow::nbmDxcalDownload (bool manual)
             .arg (nbm::dxcal::activeCalls (events, QDateTime::currentDateTimeUtc ().date ()).size ());
         }
       LOG_INFO ("Calendario DXpedition (voce 235): " << msg.toStdString ());
-      showStatusMessage (msg);
+      if (events.isEmpty ()) showStatusRefusal (msg); else showStatusMessage (msg);   // voce 581
       Q_UNUSED (manual);
       Q_EMIT nbmDxcalUpdated (msg);   // revisione: anche dopo quello automatico (pulsante «Aggiorna ora» bloccato)
     });

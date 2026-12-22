@@ -249,6 +249,7 @@
 #include "NbmAircraft.hpp"
 #include "NbmAircraftAsync.hpp"
 #include "NbmAircraftBand.hpp"   // IC8TEM-Claude (22/12, voce 603): solo dai 2 m in su, mai su QO-100
+#include "NbmSatStrip.hpp"       // IC8TEM-Claude (22/12, voce 659): riga del satellite, in tutte le viste
 #include "NbmAirDataWindow.hpp"         // IC8TEM-Claude (16/12, voce 409)
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
@@ -2481,6 +2482,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.errorBanner = err;
     leftLayout->addWidget (err);
+    m_nbmSatStrip = new nbm::SatStrip {left};   // IC8TEM-Claude (22/12, voce 659): riga del satellite, in tutte le viste
+    leftLayout->addWidget (m_nbmSatStrip);
   }
 
   // pannelli delle decodifiche: testata "Attivita' di banda · colonne" come nel bozzetto
@@ -2714,6 +2717,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->rh_decodes_widget->installEventFilter (watch);
     // IC8TEM-Claude (4/12, layout 1.3.13): il riquadro degli errori toglie altezza alla colonna
     if (mk.errorBanner) mk.errorBanner->installEventFilter (watch);
+    if (m_nbmSatStrip) m_nbmSatStrip->installEventFilter (watch);
   }
   // opzioni sotto le decodifiche (minuscole, campi JTTY): restano sotto i pannelli, non sopra
   if (auto * opts = detachLayout (ui->verticalLayout_6, ui->horizontalLayout_decodeOptions))
@@ -2917,7 +2921,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             // CPU e RAM»): la barra si ridisegnava 5 volte al secondo col foglio di stile e due volte a giro (setValue
             // ridisegna subito, setFormat dopo): 23-39% della CPU della GUI a riposo nelle misure. Ora si ridisegna una
             // volta, quando cambia il secondo scritto o il colore; il tema si rilegge dalle impostazioni solo allora
-            bool const newSecond = text != per->format ();
+            // voce 581: con un avviso sopra la barra avanza senza scritta (NbmNotices.cpp, Strip::coverBar)
+            bool const covered = per->property ("nbmNoticeOn").toBool ();
+            bool const newSecond = text != per->property ("nbmBarText").toString ();
             QString theme = per->property ("nbmThemeName").toString ();
             if (newSecond || theme.isEmpty ())
               {
@@ -2934,7 +2940,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             bool const recolor = per->property ("nbmColor").toString () != key;
             if (!newSecond && !recolor) continue;
             per->setUpdatesEnabled (false);
-            per->setFormat (text);
+            if (newSecond) per->setProperty ("nbmBarText", text);
+            per->setFormat (covered ? QString {} : text);
             per->setValue (st.value);
             if (recolor)
               {
@@ -4021,7 +4028,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     dl->setSpacing (8);
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
-      auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
+      auto * nb = new QCheckBox {tr ("NB2 with and without (FT8, FT4, Q65)"), c};
       nb->setObjectName (QStringLiteral ("nbmNb2Box"));   // voce 99: anche nel menu (Decodifica)
       nb->setToolTip (tr ("FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked "
                           "in a copy of the audio and decoded again; only new messages are added.")
@@ -4173,7 +4180,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         m_nbmMock->asideGrid->setProperty ("nbmHomeAt", l->indexOf (gw));
         m_nbmWinMenu->addAction (nbmGridAction ());   // Accessori ▸ Finestre (voce 99: la stessa azione del menu ☰)
       }
-      auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
+      auto * act = new QAction {tr ("Filters window…"), this};
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog (); nbmListenRefresh ();});
       ui->menuTools->addAction (act);
@@ -5018,7 +5025,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       LOG_INFO ("QSY (voce 260): messaggio libero «" << text << "» messo in Tx5");
     });
     ui->menuTools->addAction (act);
-    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup ();});
+    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup (); nbmRs44Setup ();});
   }
 
   // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
@@ -5727,18 +5734,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               }
           }
         nbmQo100Tick ();   // IC8TEM-Claude (9/12, QO-100)
-        double const rf = double (m_operatingFrequency.rx ());
-        if (rf > 0 && rf != m_nbmSdrDial)
-          {
-            m_nbmSdrDial = rf;
-            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-              QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
-          }
+        nbmSdrDialSync ();   // voce 660: col Doppler di RS-44
         nbmIqOutWatch ();
         // voce 565: dove sta davvero la radio rispetto alla frequenza mostrata (l'I/Q dell'IC-7610 e' centrato li'): transverter
         // delle Impostazioni e correzione Doppler che la radio ha davvero. Quella voluta no: a Monitor spento torna a 0 e la radio
         // resta dov'era, e MAP65 e QMAP mostravano tutto fuori posto
         double const shift = double (qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()))
+          - double (nbmRs44On () ? m_nbmSatDopRx : 0)   // voce 660: gia' nel dial mandato all'SDR
           + (m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0);
         if (shift != m_nbmSdrShift)
           {
@@ -5774,6 +5776,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("MAP65 / QMAP from the SDR…"), this};
     act->setObjectName (QStringLiteral ("nbmActMap65Qmap"));
     connect (act, &QAction::triggered, this, [this] {nbmShowMap65Window ();});
+    ui->menuTools->addAction (act);
+  }
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»): passaggi e dati orbitali
+  {
+    auto * act = new QAction {tr ("RS-44 satellite…"), this};
+    act->setObjectName (QStringLiteral ("nbmActRs44"));
+    connect (act, &QAction::triggered, this, [this] {nbmRs44OpenDialog ();});
     ui->menuTools->addAction (act);
   }
 
@@ -5937,7 +5947,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbmMaCardSetup ();   // IC8TEM-Claude (19/12, voce 524): Vista › Scheda Multi Answer (mainwindow_v524.cpp)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
-    m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
+    m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase"), this};
     m_nbmLateAct->setObjectName (QStringLiteral ("nbmActLatePhase"));
     m_nbmLateAct->setCheckable (true);
     m_nbmLateAct->setToolTip (tr ("After the final decode, the same audio is decoded again during the next period by a "
@@ -6295,7 +6305,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                 {
                   m_nbmBatchUpload = new nbm::LogBatchUpload {&m_network_manager, m_settings, this};
                   connect (m_nbmBatchUpload.data (), &nbm::LogBatchUpload::finished, this, [this] (QString t, bool ok, QString d) {
-                      showStatusMessage (tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d)));
+                      auto const line = tr ("Log upload %1: %2").arg (t, ok ? tr ("ok") + " — " + d : tr ("failed — %1").arg (d));
+                      if (ok) showStatusMessage (line); else showStatusRefusal (line);
                       QMessageBox::information (m_nbmLogWindow ? static_cast<QWidget *> (m_nbmLogWindow.data ()) : this,
                                                 tr ("Log upload %1").arg (t), ok ? d : tr ("failed — %1").arg (d));
                     });
@@ -6483,6 +6494,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // periodo, watchdog, potenza e ROS sono nel riquadro Stato (aggiornato ogni 500 ms)
   statusBar ()->hide ();
   nbmBuildCompact ();   // IC8TEM-Claude (6/12, vista compatta)
+  nbmNoticesSetup ();   // voce 581: i suoi avvisi si vedono lo stesso, sopra una scritta che c'e' gia'
   nbmApplyInstanceMark ();   // IC8TEM-Claude (10/12, voce 118): colore dell'istanza anche fuori dalla compatta
   {
     auto * t = new QTimer {this};
@@ -6751,7 +6763,7 @@ bool MainWindow::nbmDialDigitClick (QMouseEvent * e, QLabel * label)
             }
           if (hz <= 0.0)
             {
-              showStatusMessage (tr ("Frequency not understood: %1").arg (s));
+              showStatusRefusal (tr ("Frequency not understood: %1").arg (s));
               return;
             }
           // come la rotella (nbmWheelApply): la cifra scritta e' quella mostrata, corretta (transverter/Doppler)
@@ -7727,8 +7739,7 @@ void MainWindow::nbmRefreshMockup ()
     // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
     // la ricezione principale resta la radio: prima l'avviso dava la colpa all'«SDR» anche li', e il riavvio
     // automatico della scheda audio restava spento col doppio ascolto.
-    bool const sdr = sdrIn && !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-      && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+    bool const sdr = sdrIn && nbmSdrMainRx ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
     // Voce 593: anche col doppio ascolto, e anche quella che mancava all'avvio (nbmRxFromCard)
     bool const soundcard = nbmRxFromCard ();
@@ -8425,7 +8436,7 @@ void MainWindow::nbmNetProblem (QString const& source, QString const& error, boo
   if (prev != error)
     {
       LOG_WARN ("Rete: " << source.toStdString () << ": " << error.toStdString () << " (riga Rete del riquadro Stato)");
-      showStatusMessage (tr ("Network: %1: %2").arg (source, error));
+      showStatusRefusal (tr ("Network: %1: %2").arg (source, error));
     }
   nbmRefreshMockup ();
 }
@@ -10475,7 +10486,9 @@ void MainWindow::nbmApplyCompact (bool on)
     for (auto * w : dup) if (w && w->isHidden () != noDup) w->setVisible (!noDup);
     // IC8TEM-Claude (19/12, voce 527, IT9SVJ): la barra del periodo sparisce dalla scheda solo se c'e' quella sotto la
     // fascia: c'e' una barra sola sullo schermo, in ogni vista (in WSPR resta quella della scheda, come prima)
-    if (mk.compactPeriodBar && mk.compactPeriodBar->isHidden () == noDup) mk.compactPeriodBar->setVisible (noDup);
+    // voce 581: MSHV in WSPR: li' quella della scheda e' in un riquadro nascosto, e gli avvisi non avevano un posto
+    bool const top = noDup || (mk.mshvView && !mk.compactView && mk.wspr);
+    if (mk.compactPeriodBar && mk.compactPeriodBar->isHidden () == top) mk.compactPeriodBar->setVisible (top);
   }
   nbmApplyCompactSide (on && !mk.wspr);
   nbmApplyInstanceLook (on);
@@ -10961,6 +10974,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       f->hide ();
       ui->verticalLayout_6->addWidget (f, 0);
       mk.compactFoot = f;
+      nbmNoticesAddFoot ();   // voce 581
     }
   mk.compactFoot->setVisible (mk.compactView && mk.lowStep < 4);   // voce 583: nella finestra molto bassa cede il posto ai comandi
 
@@ -14709,6 +14723,7 @@ void MainWindow::nbmBuildMainMenu ()
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
+  nbmApplyMenuRow ();   // voce 568
   // IC8TEM-Claude (16/12, voce 402): pulsante con lo stato Fox/Hound, nella barra in alto e nella riga della compatta
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   nbmDxpedPlaceButtons (bars ? bars->headerRight () : nullptr,
@@ -15626,7 +15641,7 @@ void MainWindow::nbmImportQsosDialog (int kind)
 {
   if (m_nbmImportWatch)   // IC8TEM-Claude (22/12, voce 517): una importazione alla volta
     {
-      showStatusMessage (tr ("A QSO import is already running: wait for it to finish"));
+      showStatusRefusal (tr ("A QSO import is already running: wait for it to finish"));
       return;
     }
   QString path;
@@ -15690,7 +15705,7 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
 {
   if (m_nbmImportWatch)
     {
-      showStatusMessage (tr ("A QSO import is already running: wait for it to finish"));
+      showStatusRefusal (tr ("A QSO import is already running: wait for it to finish"));
       return;
     }
   if (m_transmitting || ui->autoButton->isChecked () || (m_QSOProgress != CALLING && !m_hisCall.isEmpty ()))
@@ -16342,7 +16357,9 @@ void MainWindow::nbmBuildWsprPanels ()
     chip (tr ("already received (struck)"), QColor {0x00, 0xd0, 0x00});
     l->addWidget (new QLabel {tr ("● LoTW user"), legend});
     l->addStretch (1);
-    l->addWidget (new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend});
+    auto * version = new QLabel {QStringLiteral ("NBMODES-IC8TEM " NBM_VERSION_STR), legend};
+    version->setObjectName (QStringLiteral ("nbmVersionLabel"));   // voce 581
+    l->addWidget (version);
     ui->verticalLayout_6->addWidget (legend);
     legend->hide ();
     mk.legendWspr = legend;
@@ -17335,7 +17352,7 @@ void MainWindow::nbmFilterDialog ()
   fWp->setToolTip (tr ("Wait and Pounce, Best S+P and Hunt W&P+ do not call the stations hidden by these filters (countries, grids, continents, only new).\n"
                        "Off: they can also call stations you do not see in Band Activity.\n"
                        "Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change."));
-  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  auto * onlyNew = check (tr ("Only new DXCC or grids on the band"), "NBM/Filter/OnlyNew", false);
   og->addStretch (1);
   optV->addLayout (og);
   // dalla linguetta di WSJT-X: «filtri solo per Wait and Pounce, CQ: il primo...» (FiltersForWaitAndPounceOnly)
@@ -18458,7 +18475,8 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
         {
           m_nbmDxSummit = new nbm::DxSummit {&m_network_manager, this};
           connect (m_nbmDxSummit, &nbm::DxSummit::result, this, [this] (bool ok, QString const& detail) {
-              statusBar ()->showMessage (ok ? tr ("DXSummit: spot sent") : tr ("DXSummit: spot not sent (%1)").arg (detail), 8000);
+              if (ok) statusBar ()->showMessage (tr ("DXSummit: spot sent"), 8000);
+              else nbmRefuse (tr ("DXSummit: spot not sent (%1)").arg (detail), 8000);
             });
         }
       LOG_INFO ("DXSummit: spot " << c->text () << ' ' << f->text () << ' ' << comment->text ());
@@ -18467,7 +18485,7 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
       if (!why.isEmpty ())
         {
           LOG_INFO ("DXSummit: spot non inviato: " << why);
-          statusBar ()->showMessage (tr ("DXSummit: spot not sent (%1)").arg (why), 8000);
+          nbmRefuse (tr ("DXSummit: spot not sent (%1)").arg (why), 8000);
         }
       return;
     }
@@ -20031,12 +20049,20 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   if (restart)   // voce 594: l'operatore riprova: se l'errore c'e' ancora si rivede subito, anche se l'aveva chiuso
     for (auto const * key : {"sdr", "sdrsource"}) nbmClearAlert (QString::fromLatin1 (key), true);
   QVariantMap c;
-  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  // IC8TEM-Claude (22/12, voce 659): l'SDR con l'LNB del QO-100 non arriva alle altre bande: li' torna a ricevere la radio, e
+  // sul QO-100 di nuovo l'SDR, senza passare dalle Impostazioni (nbmSatTick rifa' questo giro quando cambia)
+  auto const nbmRxNow = qint64 (m_operatingFrequency.rx ());
+  bool const sdrHere = nbm::satband::sdrReaches (double (nbmRxNow), nbmSdrLoHz (nbmRxNow))
+    && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
+  m_nbmSdrMain = nbmSdrMainRx ();
+  m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
+  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
   c["centerHz"] = m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble ();
   c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
-  c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["loOffsetHz"] = nbmRs44Dial (nbmRxNow) ? m_nbmSdrMainLo : m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["satDuplex"] = nbmFullDuplex ();   // voce 660: RS-44 come il QO-100, i canali SDR non tacciono mentre trasmetto
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
   c["nbSmart"] = m_settings->value ("NBM/Sdr/NbSmart", false).toBool ();          // voce 50: NB-smart sull'I/Q
   c["nbSmartDb"] = m_settings->value ("NBM/Sdr/NbSmartDb", 14.0).toDouble ();
@@ -21127,7 +21153,7 @@ void MainWindow::nbmWideWatch ()
               if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND)
                 {
                   LOG_INFO ("Ascolto a banda larga: niente QSY verso " << call << " in " << mode << " (Fox/Hound)");
-                  showStatusMessage (tr ("%1 is in %2: the radio does not move in Fox/Hound mode").arg (call, mode));
+                  showStatusRefusal (tr ("%1 is in %2: the radio does not move in Fox/Hound mode").arg (call, mode));
                   return;
                 }
               nbmSpotQsy (QStringLiteral ("Ascolto a banda larga"), what, [this, rf, audio, call, mode] {
@@ -21199,7 +21225,7 @@ void MainWindow::nbmApplyFeeds ()
   m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
   m_nbmFeeds->setSpotServer (server, port, lan);
   if (server && !m_nbmFeeds->spotServerOn ())
-    showStatusMessage (tr ("DX cluster server not started on port %1: %2").arg (port).arg (m_nbmFeeds->spotServerError ()));
+    showStatusRefusal (tr ("DX cluster server not started on port %1: %2").arg (port).arg (m_nbmFeeds->spotServerError ()));
   nbm::WideFeeds::Udp u;
   u.id = nbm::udpClientId (QApplication::applicationName (), m_config.udp_id_wsjtx ()) + QStringLiteral (" - WIDE");
   u.server = m_config.udp_server_name ();
@@ -21210,7 +21236,7 @@ void MainWindow::nbmApplyFeeds ()
   m_nbmFeeds->setUdp (udpOn, u);
   // revisione: con il server UDP vuoto nelle Impostazioni la casella non fa niente: lo si dice
   if (udpOn && (u.server.isEmpty () || !u.port))
-    showStatusMessage (tr ("Wide listening to UDP: set the UDP server in Settings › Reporting"));
+    showStatusRefusal (tr ("Wide listening to UDP: set the UDP server in Settings › Reporting"));
   m_nbmFeeds->setAllWide (m_settings->value ("NBM/Feeds/AllWide", false).toBool (), m_config.writeable_data_dir ().absolutePath ());
 }
 
@@ -21387,7 +21413,7 @@ void MainWindow::nbmWantedQsoLogged (QString const& call, QString const& grid)
   m_settings->setValue ("NBM/Wanted", nbm::wantedList ().entries);
   LOG_INFO ("Ricercati: tolto " << removed.join (", ").toStdString () << " dopo il QSO con "
             << call.toStdString () << " (" << nbm::wantedList ().entries.size () << " voci rimaste)");
-  statusBar ()->showMessage (tr ("Removed from the Wanted list: %1").arg (removed.join (", ")), 3000);
+  statusBar ()->showMessage (tr ("Removed from the Wanted list: %1").arg (removed.join (", ")), 5000);
 }
 
 void MainWindow::nbmActivityLogged (QString const& grid)
@@ -22985,7 +23011,7 @@ void MainWindow::nbmKstWindow ()
       QTimer::singleShot (6000, this, [this] {if (m_nbmKst && m_nbmKst->isConnected ()) m_nbmKst->requestUsers ();});
     });
   connect (dlg, &nbm::KstDialog::pointRotator, this, [this] (int az, QString const& grid) {
-      if (!m_nbmRotator) {showStatusMessage (tr ("Rotator: set it in Tools › Rotator (rotctld)…")); return;}
+      if (!m_nbmRotator) {showStatusRefusal (tr ("Rotator: set it in Tools › Rotator (rotctld)…")); return;}
       QString note;   // voce 403: nei modi MS, con la casella accesa, HOT A o B invece del diretto
       int const sent = nbmRotorTarget (az, grid, &note);
       m_nbmRotator->turnTo (sent, 0);

@@ -273,6 +273,15 @@ See «Log and LoTW» in the **Settings** chapter.
 - **«Clear DX» button in every view** (item 655, CE3SX): it was only in the JTDX view. It is next to the DX callsign and locator and empties callsign, locator and reports; where there is little room it becomes «× DX» or «×», with the name in the tooltip. **F4** and a right-click on **DX Call** do the same. If you are transmitting, the message on the air is completed.
 - **Waterfall lines and time, your choice** (item 657, CE3SX): the green (RX) and red (TX) lines can run along the whole waterfall, as before, or stay **only at the top**; the time can go **on the right**. You choose in the **Spectrum** window with the **Lines and time** button and, from every view, in **☰ › View › Waterfall lines and time**.
 - **A skipped Tx1 stays skipped** (item 658, CE3SX), like **SkipTx1** in JTDX: with a double-click on **Tx1** the QSO starts from the report, but Tx1 could come back by itself (with Multi Answer, when leaving Hound, when changing contest or callsign), and with the NBMODES themes you could not see that it was skipped. Now the choice stays, also after **Esc** and after a restart, until you undo it, and every view shows it: the word «Tx1» is struck out. You also find it in **☰ › Automation › Skip Tx1: QSOs start with the report**.
+- **AP button in the listening block** (item 567, IK0NHT), in every view: one click switches **Enable AP** on and off. It is
+  grey where the decoder decides by itself, and the tooltip says whether AP is always on or always off there. A right-click
+  opens the **AP and averaging of several periods** menu, with the AP parameters. The same choice now has the same name in
+  the menus, in the card and in the Settings (see «The listening block»).
+- **Menu entries in a row** (item 568, IK0NHT), off by default: **☰ › View › Menu entries in a row (if there is room)** puts
+  Automation, File, View, Decode and the others also next to **☰ Menu**, in the normal and JTDX views.
+- **Short notices can now be seen** (item 581, from IK0NHT's logs). «QSO with … logged», the refusals of Enable Tx and the
+  errors went to a bar that is hidden in every view but the JTDX one. Now they cover for a few seconds a text that is
+  already there, without moving anything; refusals and errors in red, no sound. **☰ › Help › Last notices** shows the last 20.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
@@ -333,6 +342,31 @@ See «MAP65 and QMAP from the SDR» in the **SDR and wideband listening** chapte
 
 - **Announced restart** (item 696, IU1DOF): after **Install now** NBMODES waits until the station, the mouse and the
   keyboard have been still for 2 minutes, and warns you one minute before it restarts. It applies from the next update.
+
+## QO-100: a band like the others, in full duplex
+
+One click on the **QO-100** pill is enough (item 659, IC8TEM): the frequency pair, the radio on the uplink and reception from the SDR or from the radio set themselves up. When you change band everything goes back as it was.
+
+- **Full duplex by itself**: in FT8 and FT4 the waterfall, reception and decoding go on while you transmit. On the other bands your choice in **Decode › Full Duplex Mode** still applies and is not touched.
+- **Your echo** from the satellite shows in Band Activity with «my echo +12 Hz»: how far off it comes back. It never starts replies, Multi Answer, logging or spots.
+- **The other stations** received while you transmit are shown and sent to PSK Reporter. Automatic calls only look at the periods in which you listen.
+- **SDR on the LNB**: when you go back to HF or VHF the radio receives again, without turning the SDR off by hand. With the SDR receiving, **Enable Tx** works with **Split Operation** on «None» too.
+- **In every view** a line gives the uplink frequency: under the frequency in the normal view, above the decodes in the others. Orange = transmission would be refused; the tooltip says why.
+
+Examples for each kind of station in «QO-100 with one click», in the **Satellites and crossband** chapter.
+
+## RS-44: a new band in FT4, with Doppler
+
+One click on the **RS-44** pill (item 660, IC8TEM) and you are in FT4 on the satellite: downlink 435.612 MHz in USB, uplink 145.993 MHz in LSB. The program sets split, modes and Doppler. When you change band everything goes back as it was. In the JTDX view, which has no pills, choose the **(RS-44)** line in the frequency drop-down; for QO-100 the **(QO-100)** line.
+
+- **The right mode by itself**: on the uplink LSB-D (the name changes with the brand: DATA-L, LSB-DATA, DATA-REV) if the radio has it, otherwise LSB. IC-9700, IC-9100, IC-910H and FT-847 go into their satellite mode: they receive while you transmit.
+- **Automatic Doppler** in receive and transmit, with one radio or with a radio and an SDR. The frequency you read and the one in the log stay those of the satellite. While you receive or transmit the radio gets no commands.
+- **Orbital data from the Internet** (CelesTrak, AMSAT as a backup), at most once a day and only with RS-44 chosen. Without the network the last ones are used, and you read how many days old they are. You can also paste them by hand.
+- **In every view** a line with elevation, azimuth, Doppler and end of the pass, or with the next pass. A click on the line opens the next six.
+- **Safe transmission**: never outside 145.935-145.995 MHz. With the satellite below the horizon CQ, Multi Answer and Hunt stop; by hand you can still transmit, with a warning.
+- **The log fills itself in** (asked by IV3DXW): the Log QSO window already has TX Frequency, RX Frequency, Prop Mode, Satellite and Sat Mode (VU). It works for QO-100 too (SX).
+
+So far tried only with simulated radios. Examples for each kind of station in «RS-44 with one click», in the **Satellites and crossband** chapter.
 
 ## Mac and Linux
 
@@ -1644,6 +1678,7 @@ a column on the right edge with **View › Main window arrangement › Bands and
 - **QO-100** (since 1.13.0) is a band like the others, but it is off by default. You turn it on and off with its pill, with
   the **QO-100** box in **Bands shown** or with **Use QO-100** in *Settings › QO-100*. The pill and the box only show the
   button: the other QO-100 choices do not change.
+- **RS-44** (since 1.13.0) is next to 70 cm and already on. If you do not work satellites, turn it off like the other bands.
 
 In the normal view the profile is chosen from the **profile pill** in the blue bar at the top, right after the title
 (see «Station profiles»). If the blue bar is narrow, first the subtitle gives way, then the «Mode» and «Band» labels in
@@ -1804,6 +1839,35 @@ when on, it moves the mode and band pills into a column on the right edge (not b
 pills go back to the top. The choice is kept from one start to the next. It is useful on wide but short screens, for
 example 1366×768: the rows gained in height go to the decodes. In this arrangement too, sub-profiles are chosen from
 the profile pill in the blue bar or from **☰ › Profiles**.
+
+## The menu entries in a row
+
+All the menus are inside **☰ Menu**. If you prefer to see them side by side, switch on **☰ › View › Menu entries in a row
+(if there is room)**, or the same box in **Settings › Extras**. It is off by default.
+
+- Next to **☰ Menu** you get Automation, File, View, Decode, Accessories, Tools, Profiles and Help. They are the same menus: they all stay
+  inside **☰ Menu** too.
+- It works in the **normal** and **JTDX** views. The compact, 1024 and MSHV views stay as they are.
+- The entries show only if they **all** fit. When the window gets narrower the subtitle goes first, then the entries all
+  together, and **☰ Menu** stays.
+- **Alt** with the letter of the menu (for example **Alt+F** for File) opens the entry in the bar. **Ctrl+Shift+M** always opens **☰ Menu**.
+
+## Short notices
+
+NBMODES writes one-line notices: «QSO with K1ABC logged (20m FT8)», «Double click on …: Enable TX not switched on», «The
+radio answers again». From 1.13.0 they can be seen in every view. The notice covers for 5-30 seconds a text that is already
+there, then that text comes back:
+
+| View | Where it appears |
+|---|---|
+| Normal | over the legend at the bottom; **⚑ Report a problem**, version and NTP stay |
+| Compact | over the status row at the bottom; the period bar and **Profile** stay |
+| MSHV | over the period bar at the top; the coloured part keeps moving |
+| JTDX | in the status bar at the bottom, as before |
+
+- **Red** = a refusal or an error (in the JTDX view the bar stays as it was).
+- **A click on the notice** opens **Last notices**: the last 20, with the UTC time. The same list is in **☰ › Help › Last notices**.
+- No sound. The red boxes at the top («No receive audio» and the like) do not change.
 
 ## Normal view arrangement and small screens
 
@@ -2417,7 +2481,7 @@ At the bottom of the **Behavior** box there are three rules, all on by default:
 - **RX frequency follows the DX if it moves (FT8, FT4, Q65)**: if the station in DX Call transmits far from your RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change.
 - **FSK441 random: QSY between 144.360 and 144.370**: when you go from MSK144 on 144.360 to FSK441, the radio moves to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched.
 
-The **Second FSK441 decoder (N), optional** box is now in **Settings › Advanced › Miscellaneous** (see «Advanced», below).
+The **FSK441: 2nd decoder (N)** box is now in **Settings › Advanced › Miscellaneous** (see «Advanced», below).
 
 **End of the QSO (FT8, FT4, FT2).** Below **Behavior** there is the **End of the QSO (FT8, FT4, FT2)** box.
 
@@ -2531,7 +2595,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 - **NTP server:** the server used to check the PC clock (`pool.ntp.org` by default). A right click on the clock offers the same choice.
 - **Correct the clock used by NBMODES automatically** (on by default): NBMODES corrects its own time from the NTP server, or from the DT of the decodes when no server answers. The Windows clock does not change. See «Automatic clock correction».
 - **Waterfall drawing:** **Automatic (GPU if suitable)**, **Always with the GPU** or **Always with the CPU**. Change it only if the waterfall stutters.
-- **Second FSK441 decoder (N), optional** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
+- **FSK441: 2nd decoder (N)** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
 - **Late phase: MSHV engine** and **Late phase: Decodium engine** (both on): they are used only with the late phase on (*Decode* menu). The Decodium engine works on Windows 10 and later; when to use it (Automatic, Always or Never) is chosen in **☰ › Decode › Decodium engine (SuperLDPC)**, and «Never» is the same as clearing this box. Turning them off saves CPU on old PCs.
 
 **JT65 VHF/UHF/Microwave decoding parameters.** **JT65: maximum decodes per period:** **All** (default), 4, 8, 16 or 32. JT65 stops after that many decodes in one period, as «Max decoded signals» in MSHV: on slow PCs the decoder finishes in time.
@@ -2570,25 +2634,43 @@ This chapter explains how NBMODES finds the signals in the audio: when it decode
 
 ## The listening block
 
-Eight controls, always in the same order and in every view:
+Nine controls, always in the same order and in every view:
 
-**Signal:** [Depth ▾] [NB2] [ZAP] [AGCc]  **Lines:** [Filters] [Bypass] [CQ/73] [More…]
+**Signal:** [Depth ▾] [AP] [NB2] [ZAP] [AGCc]  **Lines:** [Filters] [Bypass] [CQ/73] [More…]
 
 Where: in the normal and classic views in the **Receive options** card; in the compact view below the buttons of the right-hand column; in the MSHV view above **Enable Tx** (also in the normal view when the cards are in a separate window); in the JTDX view below Rx Frequency.
 
 - **Green** = on (Bypass on is orange).
 - **Dashed grey** = does nothing in this mode; the tooltip says where it works. It can still be clicked.
 - **Grey with ✓** = on, but with no effect in this mode.
+- **AP** switches **Enable AP** on and off (from 1.13.0). In FT8 and JT65 it is a switch. In FT4 AP is always on, except
+  with the Fast depth (also when **Adapt the decoder to the PC's power** lowers it by itself) and in Fox or Hound; in FT8 as Hound it is always on too: there the button is grey and the tooltip says what the
+  decoder does. In JT65 one of these is needed: VHF features, submode B or C, «Sh». **Right-click on AP**: the **AP and
+  averaging of several periods** menu, with **AP parameters…**.
 - **NB2** is a single button: in FT8, FT4 and Q65 it is "NB2 with and without", in MSK144 "NB2 that spares the pings".
 - **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round. Since
   1.11.0 there is also a **Bypass** button in the header of **Band activity**, in every view and always visible (see
   «Filters»). From the version after 1.12.0 it also shows at once the a-priori decodes that are being held, in grey with the mark
   **[BYP]** (see «A-priori decodes»).
 - The depth button shows the choice in use: **Fast ▾**, **Normal ▾** or **Deep ▾**.
-- **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group, Only new.
+- **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group (HF / VHF-up), Only new DXCC or grids on the band.
 - **More (n)**: opens the panel; **n** says how many of its choices differ from the default.
 
-The panel (**Reception options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
+**Names changed in 1.13.0.** The same choice had different names from one place to another. Now there is one name:
+
+| Name now | Before, in some places, it was |
+|---|---|
+| AP and averaging of several periods | AP and averaging |
+| Hold only AP decodes weaker than | Hold only a-priori decodes weaker than |
+| FT8/FT4 late phase | Late phase (3rd decode) |
+| FT8 candidate thinning (CL) | FT8 candidate thinning (slow PCs) |
+| NB2 with and without (FT8, FT4, Q65) | Noise blanker NB2 (with and without) |
+| AGCc, AGC compensation (FT8) | FT8 AGC compensation |
+| Filters window… | Filters: DXCC, grids, continents… |
+| FSK441: 2nd decoder (N) | Second FSK441 decoder (N), optional |
+| Only new DXCC or grids on the band | Only new; only new (band) |
+
+The panel (**Receive options**) has three columns: **Decoding** (depth, sensitive engine, **JTDX rc9 front end (experimental)**, **WSJT-X b8 in addition (experimental)**, late phase, AP history, a-priori filter, false decodes, drift recovery, adaptation to the PC, candidate reduction, 2nd FSK441 decoder, MSK144 decoder, SWL, SDR dual listening, radio RX filter), **Signal cleaning** (NB2 with and without, AGCc, NB2 that spares the pings, ZAP carriers, No impulses, FST4 noise blanker) and **Lines to show** (filters, only new, Bypass, CQ/73, worked before, LoTW, band groups, FT8 duplicates). The same entries are in **☰ › Decode**, in the submenus **Signal cleaning**, **Lines to show** and **Meteor scatter**.
 
 
 > **Old PC (Windows 7, 4 GB, 2 cores)**: keep on only the rows with one or two bars. Switch on the rows with three or four bars (sensitive engine, double noise blanker, drift recovery, dual listening) only when you really need them: impulse noise, VHF with drift, signals at the limit. The superldpc row has three bars but it is always active and cannot be switched off.
@@ -2689,7 +2771,7 @@ On an old PC the final decode may not finish in time. If it arrives late, you mi
 **Decode › PC power**:
 
 - **Adapt the decoder to the PC's power**: on by default. Leave it on.
-- **FT8 candidate thinning (slow PCs)** ▸ **Automatic (only when the PC is at its limit)** (default), **Off: all candidates**, **60%**, **40%**, **25%**.
+- **FT8 candidate thinning (CL)** ▸ **Automatic (only when the PC is at its limit)** (default), **Off: all candidates**, **60%**, **40%**, **25%**.
 
 In the JTDX view the same thinning is in the **CL** box (CL Auto = automatic, or a fixed percentage).
 
@@ -2806,7 +2888,7 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
 
-The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
+The basic items are in **Decode › AP and averaging of several periods**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
 **AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
 
@@ -2856,8 +2938,8 @@ In JT65 with the VHF features on, a line with only «#» or «##» and no text i
 
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:
 
-- **Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)**: on by default;
-- **Hold only a-priori decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
+- **Hold weak unconfirmed AP decodes**: on by default. The confirmation is PSKReporter in the last 5 minutes, or the same message in a later period;
+- **Hold only AP decodes weaker than** [−22 dB by default]: stronger ones are shown at once; 30 dB = hold them all;
 - **Also from 50 MHz up (6 m, 4 m, 2 m and above)**: off by default, so from 50 MHz up AP decodes are shown at once as without the filter.
 
 The first two choices are also in the **More…** panel of the listening block: the row **Hold weak unconfirmed AP decodes** and the threshold next to it, from −30 to +30 dB. In the modes without AP, and from 50 MHz up if the third choice is off, the row is grey because the filter does nothing there: the tooltip says why.
@@ -2910,7 +2992,7 @@ The **<...> calls** filter (Filters window, see below) hides lines with unresolv
 
 **What it is for.** Sparks, electric fences, power lines and car ignitions make short, strong pulses that cover the weak signals.
 
-**Where.** The **NB2** button of the listening block, or **☰ › Decode › Signal cleaning › Noise blanker NB2 (with and without)**. Off by default.
+**Where.** The **NB2** button of the listening block, or **☰ › Decode › Signal cleaning › NB2 with and without (FT8, FT4, Q65)**. Off by default.
 
 **How it works.** The normal decode stays as it is. Afterwards, if there are pulses in the audio, NBMODES zeroes them in a **copy** of the audio and decodes the copy again; only the new messages are added. If there are no pulses nothing happens and it costs nothing.
 
@@ -2926,7 +3008,7 @@ The **<...> calls** filter (Filters window, see below) hides lines with unresolv
 
 ### FT8 AGC compensation
 
-**Decode › FT8 AGC compensation** (like «AGCc» in JTDX; in the JTDX view it is the **AGCc** button). Off by default. It rebalances the start and the end of the FT8 period when the radio AGC has lowered them: a very strong signal nearby, or the end of your own transmission. Leave it off if the radio AGC is off.
+**Decode › Signal cleaning › AGCc, AGC compensation (FT8)** (like «AGCc» in JTDX; in the JTDX view it is the **AGCc** button). Off by default. It rebalances the start and the end of the FT8 period when the radio AGC has lowered them: a very strong signal nearby, or the end of your own transmission. Leave it off if the radio AGC is off.
 
 ### AGC: software RX attenuation
 
@@ -3161,7 +3243,7 @@ The lines that a **Hide** choice or a **keyword** removes from Band Activity are
 
 ### Common mistakes
 
-- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **only new (band)** pill of the Filters window.
+- «I no longer see anyone»: often **Only new DXCC or grids on the band** is on; with many countries worked it hides almost everything. Switch it off from the right-click on the **Filters** button of the listening block or with the **Only new DXCC or grids on the band** pill of the Filters window.
 - «W&P calls stations I have already worked»: switch on **Ignore › worked before** in the Filters window (or switch off **Ans. B4** in the JTDX view).
 - «I hid the highlight rows in the JTDX view and cannot find them»: untick **Hide** next to Wanted, or use **☰ › Decode › Lines to show › Highlight callsigns, grids, countries…**.
 - «I wrote some countries in the rows of the JTDX view to hide them, and now the lines get coloured»: since 1.11.0 those rows highlight. To hide a country use the **DXCC › hide** row of the Filters window.
@@ -3946,7 +4028,7 @@ The **Also MSK144** box (in FSK441, JTMS and ISCAT) also runs the WSJT-X MSK144 
 
 ### Second FSK441 decoder (N)
 
-Optional, off by default. You turn it on with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › Second FSK441 decoder (N), optional** (they are the same setting).
+Optional, off by default. You turn it on with the **2nd decoder (N)** box in the FSK441 row of the MS display, or in **Settings › Advanced › Miscellaneous › FSK441: 2nd decoder (N)** (they are the same setting).
 
 - It works after MSHV on the same audio, looks for pings on the 4 tones only and discards wideband clicks.
 - Lines that only it finds come out with **(N)** in the annotation column; lines MSHV already gave are not repeated.
@@ -4385,9 +4467,9 @@ NBMODES writes `nbmodes_status.txt` and `wsjtx_status.txt` in the instance's tem
 
 ## Before you start
 
-1. **Settings › Radio › Split Operation**: **«Rig»** or **«Fake It»**. RX and TX go to the radio separately.
-2. With a transverter, upconverter or LNB: the local oscillators go in **Settings › Frequencies › Station Information**: the RX offset on the downlink band, the TX offset on the uplink band.
-3. For an inverting transponder (RS-44): **Settings › Radio › Mode** on «None» and the TX VFO in LSB/LSB-D on the radio, otherwise the FT8 tones arrive upside down and TX is refused.
+1. **Settings › Radio › Split Operation**: **«Rig»** or **«Fake It»**. RX and TX go to the radio separately. On QO-100 and RS-44 the program turns split on, even with «None» here.
+2. With a transverter, upconverter or LNB: the local oscillators go in **Settings › Frequencies › Station Information**: the RX offset on the downlink band, the TX offset on the uplink band. For RS-44 the rows are 70cm and 2m.
+3. With an inverting transponder you transmit in LSB, otherwise the tones arrive upside down. On **RS-44** the program does it. With an inverting custom pair: **Settings › Radio › Mode** on «None» and the TX VFO in LSB/LSB-D on the radio, otherwise TX is refused.
 
 ## Steps
 
@@ -4414,9 +4496,60 @@ Box **«Free split: the rig is used only for PTT»**: for those who have no CAT 
 
 ## The log
 
-The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FREQ_RX/BAND_RX, **PROP_MODE SAT** and **SAT_NAME** (for QO-100: uplink 13cm, downlink 3cm, SAT_NAME QO-100). Worked before and new band alerts use the uplink band. With QO-100 the satellite fields are written even with the pair off, if the dial is in the downlink range (10489.500-10490.000) or the uplink range (2400.000-2400.500).
+The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FREQ_RX/BAND_RX, **PROP_MODE SAT** and **SAT_NAME** (for QO-100: uplink 13cm, downlink 3cm, SAT_NAME QO-100). Worked before and new band alerts use the uplink band. Since 1.13.0 there is also the satellite mode, **SAT_MODE**: VU for RS-44, SX for QO-100, the eQSL codes. With QO-100 the satellite fields are written even with the pair off, if the dial is in the downlink range (10489.500-10490.000) or the uplink range (2400.000-2400.500).
+
+In the **Log QSO** window these fields are already filled in; all but **TX Frequency** can be changed before OK. After the QSO your own choices come back: an HF QSO is not left marked SAT. With a custom pair between two bands that have no code, **Sat Mode** stays empty.
+
+For **RS-44**: uplink 2m, downlink 70cm, SAT_NAME RS-44, with the satellite frequencies without Doppler. LoTW confirms a satellite QSO when callsigns, band, mode, satellite, PROP_MODE and time (within 30 minutes) match: the exact frequency does not count.
 
 **Example**: IT9FTP receives QO-100 with an LNB and transmits with a 432 MHz radio and an up-converter. He chooses «QO-100 FT8» and Free split; the QSO with IK0NHT goes into the log as 13cm/3cm SAT, not as 70 cm.
+
+## QO-100 with one click (1.13.0)
+
+The **QO-100** pill in the Band row does everything: it sets the frequency pair, sends the radio to the uplink, receives from the SDR or from the radio and, in FT8 and FT4, turns on **full duplex**. The pair chosen in *Tools › Crossband* for another band is not touched. Just once, check the oscillators of your converters. In the **JTDX view**, which has no pills, choose the line with **(QO-100)** in the frequency drop-down: it does the same things.
+
+**Examples for each kind of station**
+
+- **SDR on the LNB and a 432 MHz radio with an up-converter** (the most common one): the SDR receives, the radio always stays on the uplink. In **Settings › Frequencies › Station Information** enter the TX offset of the converter on the **13cm** row (for 432 → 2400 MHz: −1968 MHz) and in **Settings › QO-100** the LNB oscillator (usually 9750 MHz). Split may stay off. Transmit and you see your own signal come back on the waterfall: that is the proof that everything works.
+- **One radio only, with LNB and up-converter**: you need both offsets, RX on the **QO-100** (or 3cm) row and TX on the **13cm** row, and **Split Operation** on «Rig» or «Fake It». If the radio does not receive while transmitting, the waterfall stays empty during TX: that is normal, the rest works as always. With IC-9700, IC-9100 and IC-910H, split on «Rig» and the two converters on different bands (for example 144 and 432 MHz), the radio goes into satellite mode by itself and receives during TX too.
+- **Radio without CAT** (PTT only): use the **Free split** described above. Full duplex works all the same, with the SDR.
+- **Station already set by hand** (your own TX offset in the station line, QO-100 tab off): NBMODES changes nothing, it only turns on full duplex.
+
+**What you see in full duplex**
+
+- Your transmission coming back from the satellite is the line with **«my echo»**. The Hz next to it are the error of the whole chain: if they grow, it is the LNB drift (beacon lock or **RX correction**).
+- Lines from the other stations also arrive in your transmit periods. Automatic replies, Multi Answer and hunting only look at the periods in which you listen.
+- The «receive audio is silent» warning and the sound card restart wait for the end of the transmission: many radios are mute in TX by design.
+- On QO-100 the DT of the lines does not correct the clock: the signal always arrives a quarter of a second later (about 76,000 km up and down).
+
+> **Old PCs**: in full duplex every period is decoded, even while you transmit. On a 2-core PC choose **FT8 only** (or FT4 only) in **Settings › QO-100**.
+
+## RS-44 with one click (1.13.0)
+
+The **RS-44** pill in the Band row sets FT4 on 435.612 MHz in USB (downlink) and 145.993 MHz in LSB (uplink). The transponder is inverting: if you raise the receive dial, the uplink goes down (uplink = 581.605 MHz − downlink). In the **JTDX view**, which has no pills, choose the line with **(RS-44)** in the frequency drop-down: it does the same things.
+
+**Just once**: write your **6-character** locator in **Settings › General** and check that the PC clock is right: the position of the satellite depends on both. The orbital data arrive by themselves at the first click.
+
+**Examples for each kind of station**
+
+- **One radio only, that receives while transmitting** (IC-9700, IC-9100, IC-910H, FT-847): **Split Operation** on «Rig». The radio goes into satellite mode by itself; on the Icoms Main receives on 435 MHz and Sub transmits on 145 MHz. On the waterfall you see your own signal come back. When you leave RS-44 (or QO-100) NBMODES turns it off, even if you had turned it on yourself: on the other bands the radio would transmit from Sub, that is on a frequency different from the one you read.
+- **One radio only, that does not receive while transmitting** (TS-2000, IC-7100, FT-991, FT-857, FT-818): **Split Operation** on «Fake It». At each transmission the radio goes to 145 MHz in LSB, then back to 435 MHz in USB. During TX the waterfall stays empty: that is normal. On the TS-2000 keep **SAT** off: NBMODES does not use its satellite mode.
+- **Radio on the uplink and SDR in receive**: the SDR listens on 435 MHz and the radio always stays on the uplink in LSB, so even a 2-metre-only radio is enough. If that SDR is normally on the QO-100 LNB, choose «The SDR, with the 70 cm antenna straight on it (no converter)» in the satellite window.
+- **Radio without CAT** (Rig «None», PTT on DTR, RTS or VOX): the satellite line tells you which frequencies to set by hand, with the Doppler already counted: «set RX 435.618 000 · set TX 145.991 000». They change about once a minute. Set receive to USB and transmit to LSB yourself.
+
+**What you see**
+
+- The satellite line, in every view: «RS-44 · el 34° az 212° · Doppler RX +5.9 TX -2.0 kHz · until 18:42 UTC · up to 56°». With the satellite below the horizon it gives the time of the next pass and the azimuth where it rises. It is orange when the satellite is below the horizon, when the orbital data are more than 14 days old or when transmission would be refused.
+- A click on the line (or **Tools › RS-44 satellite…**) opens the next six passes, the orbital data with **Update now** and **Paste…**, the choice **RS-44 is received by** and **Leave RS-44**.
+- The dial on screen does not move: it is the frequency at the satellite. The radio moves between one period and the next; during the period the program corrects the audio, in receive and in transmit.
+
+**When you transmit**
+
+- Never outside 145.935-145.995 MHz, Doppler included. With a TX audio frequency above 1100 Hz it does not happen; if it does, the window tells you which values to use.
+- Satellite below the horizon: CQ, Multi Answer and Hunt stop, and do not start again by themselves at the next pass.
+- Without the locator or the orbital data you transmit without Doppler: the line says so in orange.
+
+**Example**: at 17:05 UTC you click **RS-44**. The line says «RS-44 below the horizon · next pass 17:20-17:38 UTC, up to 41°, from azimuth 190°»: you point the antenna south. At 17:21 the first CQs appear: double-click and answer, as on any other band. At 17:38 the satellite sets and, if you were calling CQ, the CQ stops.
 
 ## QO-100 with the SDR (QO-100 tab)
 
@@ -4438,6 +4571,9 @@ In the main window, with «FT8 and FT4», there are **two lists** on the same fr
 
 - **«TX is refused»**: the radio is not on the TX frequency of the pair, or Split Operation is on «None» without Free split. Read the reason in the window.
 - **QSO logged on 70 cm instead of via satellite**: the pair was off and the dial was outside the QO-100 range. Turn on the right pair.
+- **«RS-44 · no Doppler»**: the locator is missing, or the orbital data did not arrive. Click on the line and press **Update now**; without the Internet paste the two lines of RS-44 taken from celestrak.org with another computer.
+- **RS-44: a station slides in frequency**: it does not correct its own Doppler, and in the middle of the pass it may not decode. If they all slide, check the PC clock and the locator.
+- **RS-44: «The radio did not accept…» during the pass**: a CAT command was lost. NBMODES tries again by itself once, after 2 seconds; if you see the warning press **Retry**. Then turn **Enable Tx** on again: it stays off.
 - **Signals slide**: it is the LNB drift. Use the beacon lock or the **RX correction**.
 
 # SDR and wideband listening
@@ -5784,7 +5920,7 @@ On old PCs (Windows 7, 4 GB of RAM, 2 cores) the typical symptoms are: decodes t
 
 **What you can do:**
 
-1. Leave **Decode › PC power › FT8 candidate thinning (slow PCs) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
+1. Leave **Decode › PC power › FT8 candidate thinning (CL) › Automatic (only when the PC is at its limit)**. On a very slow PC you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer lines).
 2. Do not turn on the **Sensitive engine (experimental)** («More…» panel of the listening block): it is off by default and in FT4 it costs about 45 % more CPU. If you turn it on and the PC cannot cope, it pauses by itself: in the log the line «Motore sensibile sospeso» («sensitive engine paused») appears (in the JTDX view the status bar also says so with « · sensitive engine paused»).
 3. Leave **View › Text with FreeType (less CPU, after restart)** on (Windows only, on by default): it draws the characters with much less CPU.
 4. Close the windows you do not use (cluster, chat, maps, wide listening) and the other heavy programs, such as a browser with many tabs.

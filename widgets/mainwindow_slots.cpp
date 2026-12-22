@@ -172,7 +172,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
-  if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
+  if (nbmSplitMissing ())   // voce 659: non serve nemmeno quando riceve l'SDR
     {
       LOG_WARN ("Crossband " << m_nbmXband.name.toStdString () << ": Abilita TX rifiutato, manca lo Split operation");
       nbmShowError (tr ("Crossband: transmission refused"),
@@ -336,7 +336,7 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
         {
           ui->DecodeButton->setChecked (false);
           // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-          if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+          if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;
@@ -632,14 +632,14 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
   if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
+      showStatusRefusal (tr ("Band rotation listening (RX only): transmission blocked"));
       return;
     }
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): Tune non si accende
   if (checked && m_config.rig_listen_only ())
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
+      showStatusRefusal (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
       return;
     }
   // IC8TEM-Claude (22/12, voce 591): radio che si sta collegando: la portante partirebbe sulla sua frequenza
@@ -983,6 +983,7 @@ void MainWindow::cancelBestSPForCQSelection ()
 void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 {
   bool const wasArmed = m_bestSP.armed ();
+  bool const wanted = armed;
   auto status = feedback;
   if (armed && (!m_config.best_sp_new_dxcc () && !m_config.best_sp_new_call_on_band ()))
     {
@@ -1029,7 +1030,8 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
   if (status.isEmpty ()) return;
   ui->pbBestSP->setAccessibleDescription (status);
   ui->pbBestSP->setStatusTip (status);
-  showStatusMessage (status);
+  if (wanted && !armed) showStatusRefusal (status);   // voce 581: rifiutato
+  else showStatusMessage (status);
 }
 
 void MainWindow::on_houndButton_clicked (bool checked)
@@ -1241,6 +1243,14 @@ void MainWindow::on_pb432_clicked()
   requestBandButtonFrequency (432174000, 432177000, m_msk144_tr);
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4: in uplink siamo a 145993 LSB e downlink 435612
+// USB»): modo, coppia di frequenze, split e Doppler si mettono a posto da soli (mainwindow_satelliti.cpp, mainwindow_rs44.cpp)
+void MainWindow::on_pbRS44_clicked()
+{
+  nbmSatPrepare (nbm::satband::Band::Rs44);
+  requestBandButtonFrequency (435612000, 435612000, m_msk144_tr);
+}
+
 void MainWindow::on_pb902_clicked()
 {
   requestBandButtonFrequency (902174000, 902177000, m_msk144_tr);
@@ -1257,8 +1267,10 @@ void MainWindow::on_pb13_clicked()
 }
 
 // IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta, discesa 10489,540 (FT8 e FT4)
+// voce 659: un clic mette a posto anche la coppia di frequenze, l'SDR e lo split (widgets/mainwindow_satelliti.cpp)
 void MainWindow::on_pbQO100_clicked()
 {
+  nbmSatPrepare (nbm::satband::Band::Qo100);
   requestBandButtonFrequency (10489540000, 10489540000, m_msk144_tr);
 }
 

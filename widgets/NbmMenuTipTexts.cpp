@@ -121,6 +121,7 @@ namespace nbm
         {"actionBand_Buttons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the buttons to change HF band with one click."), nullptr, false, false},
         {"actionVHF_UHF_Buttons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the buttons of the bands from 50 MHz up."), nullptr, false, false},
         {"nbmActModeBandButtons", QT_TRANSLATE_NOOP ("NbmMenuTips", "Choose which modes and bands to have as buttons."), nullptr, false, false},
+        {"nbmActMenuRow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them."), nullptr, false, false},   // voce 568
         {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
@@ -187,6 +188,11 @@ namespace nbm
         {"actionStartLate", QT_TRANSLATE_NOOP ("NbmMenuTips", "Waits longer: hears also stations whose clock is late."), nullptr, false, false},
         {"actionFT8WidebandDXCallSearch", QT_TRANSLATE_NOOP ("NbmMenuTips", "Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency."), nullptr, false, false},
         {"nbmMenuAp", QT_TRANSLATE_NOOP ("NbmMenuTips", "Help for weak signals: information already known (AP) and summing of several periods."), nullptr, false, false},
+        // voce 567
+        {"nbmActApHeading", QT_TRANSLATE_NOOP ("NbmMenuTips", "AP (a priori): the decoder tries messages that are likely, such as those with your callsign."), nullptr, false, false},
+        {"nbmActAvgHeading", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sums several periods of the same message to bring out very weak signals."), nullptr, false, false},
+        {"nbmActApVhf", QT_TRANSLATE_NOOP ("NbmMenuTips", "Holds the weak AP decodes also from 50 MHz up; off by default."), nullptr, false, false},
+        {"nbmActApParams", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the receive options, with the level in dB below which AP decodes are held."), nullptr, false, false},
         {"nbmActApHistory", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the stations heard before to decode them again when weaker."), nullptr, false, false},
         {"nbmActApFilter", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows a weak AP decode only when a second one confirms it: fewer false lines."), nullptr, false, false},
         {"actionEnable_AP_FT8", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses what is already known (your callsign, the DX) to decode weaker signals."), nullptr, false, false},
@@ -271,6 +277,7 @@ namespace nbm
         {"nbmActHeardList", QT_TRANSLATE_NOOP ("NbmMenuTips", "Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet."), nullptr, false, false},
         {"nbmActMissedCq", QT_TRANSLATE_NOOP ("NbmMenuTips", "CQs heard while you were busy, to call them back."), nullptr, false, false},
         {"nbmActCrossband", QT_TRANSLATE_NOOP ("NbmMenuTips", "Transmit on one band and receive on another: satellites and split."), nullptr, false, false},
+        {"nbmActRs44", QT_TRANSLATE_NOOP ("NbmMenuTips", "Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio."), nullptr, false, false},
         {"nbmActHfWide", QT_TRANSLATE_NOOP ("NbmMenuTips", "With an SDR listens to FT8 and FT4 on several HF bands together. Receive only."), nullptr, false, false},
         {"nbmActMap65Qmap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set."), nullptr, false, false},
         {"nbmActStation", QT_TRANSLATE_NOOP ("NbmMenuTips", "Rotator, power and SWR of your station in one window."), nullptr, false, false},
@@ -332,6 +339,7 @@ namespace nbm
         {"nbmActAdaptComputer", QT_TRANSLATE_NOOP ("NbmMenuTips", "Suggests the best settings for processor, memory and screen of this PC."), nullptr, false, false},
         {"nbmActResources", QT_TRANSLATE_NOOP ("NbmMenuTips", "How much memory and processor NBMODES is using now."), nullptr, false, false},
         {"nbmActUpdates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Checks for a new version and lets you choose when to install it. Needs the Internet."), nullptr, false, false},
+        {"nbmActNotices", QT_TRANSLATE_NOOP ("NbmMenuTips", "The last 20 short notices with their time: QSOs logged, refusals, errors."), nullptr, false, false},   // voce 581
         {"nbmActReport", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes to IC8TEM a fault or an idea."), nullptr, false, false},
         {"nbmActSupportBundle", QT_TRANSLATE_NOOP ("NbmMenuTips", "Collects logs and settings in one file to send for help, without passwords."), nullptr, false, false},
         {"nbmActSplashAgain", QT_TRANSLATE_NOOP ("NbmMenuTips", "The start screen, switched off with \"Do not show this again\", appears again at the next start."), nullptr, false, false},

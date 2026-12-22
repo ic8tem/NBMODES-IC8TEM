@@ -567,6 +567,25 @@ public:
   // modo giusto» (MainWindow::nbmRigModeFix)
   Transceiver::MODE radio_mode_observed () const;
   Transceiver::MODE radio_mode_configured () const;   // USB, DIG_U (DATA) o UNK (Mode = None)
+
+  // IC8TEM-Claude (22/12, voci 659 e 660, IC8TEM): banda satellite scelta (QO-100, RS-44). Finche' active, questi valori stanno
+  // al posto di Impostazioni > Radio
+  struct SatelliteRig
+  {
+    bool active {false};
+    Transceiver::MODE rx {Transceiver::UNK};   // modo del VFO di ricezione; UNK = quello delle Impostazioni
+    Transceiver::MODE tx {Transceiver::UNK};   // modo del VFO di trasmissione; UNK = come rx. RS-44 inverte: USB e LSB
+    bool split {false};                        // la radio va in split, anche con «Nessuno» nelle Impostazioni; falso = mai
+    bool duplex {false};                       // RX e TX su due bande insieme: Main/Sub, modalita' satellite della radio
+  };
+  // Mai in trasmissione e sempre prima del cambio di frequenza: il cambio arriva alla radio con quel comando
+  void satellite_rig (SatelliteRig const&);
+  SatelliteRig const& satellite_rig () const;
+  // il motore CAT aperto sa dare al VFO di trasmissione un modo diverso da quello di ricezione
+  bool rig_sets_tx_mode () const;
+  // scelte di Impostazioni > Radio, senza guardare la banda satellite: split chiesto (Rig o Fake It) e modo (USB, DIG_U o UNK)
+  bool settings_split () const;
+  Transceiver::MODE settings_mode () const;
   Q_SIGNAL void radio_mode_control_changed (bool yielded, bool ready) const;
 
   // Set transceiver mode.

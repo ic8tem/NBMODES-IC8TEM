@@ -190,6 +190,8 @@ namespace nbm {namespace fullprof {enum class Busy;}}   // IC8TEM-Claude (22/12,
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
+namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
+namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace nbm {namespace tx1 {struct Facts;}}   // IC8TEM-Claude (22/12, voce 658)
@@ -259,6 +261,7 @@ class Cloudlog;
 #include <deque>
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
+#include "NbmSatBand.hpp"     // IC8TEM-Claude (22/12, voce 659)
 #include "NbmCqReturn.hpp"   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ»
 #include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
@@ -425,6 +428,11 @@ public:
   void showSoundOutError(TxEvidence::TxOutputError const& error);
   void showStatusMessage(const QString& statusMsg);
   void showStatusWarning(const QString& statusMsg);
+  void showStatusRefusal (QString const& statusMsg);         // voce 581: un rifiuto o un errore, in rosso
+  void nbmRefuse (QString const& text, int ms = 0);          // voce 581: lo stesso, con la durata
+  void nbmNoticesSetup ();
+  void nbmNoticesAddFoot ();                                 // la riga di stato della compatta nasce al primo uso
+  void nbmShowNotices ();
   // JTTY text submission is asynchronous. The returned request id is completed
   // by accepted/rejected signals; accepted means queued for backend transmit,
   // not finished on RF. Graceful external OFF commands should stop submitting
@@ -566,6 +574,7 @@ private slots:
   void on_pb144_clicked();
   void on_pb220_clicked();
   void on_pb432_clicked();
+  void on_pbRS44_clicked();   // voce 660
   void on_pb902_clicked();
   void on_pb23_clicked();
   void on_pb13_clicked();
@@ -1616,6 +1625,10 @@ private:
   // D9 fase tardiva FT8
   QAction * m_nbmLateAct {nullptr};
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
+  QPointer<QObject> m_nbmNotices;                  // voce 581: nbm::notices::Board
+  QPointer<QDialog> m_nbmNoticesWindow;
+  QString m_nbmDepthMode;                           // voce 567: modo e profondita' dell'ultima decodifica, gia' ridotta
+  int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
   QAction * m_nbmSensAct {nullptr};
   QAction * m_nbmRc9Act {nullptr};      // voce 439
@@ -1627,6 +1640,7 @@ private:
   QAction * m_nbmNoClicksAct {nullptr};
   QAction * m_nbmOnlyNewAct {nullptr};
   QAction * m_nbmApfAct {nullptr};
+  QAction * m_nbmApVhfAct {nullptr};   // voce 567: filtro a priori anche dai 50 MHz in su
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
   // IC8TEM-Claude (17/12, voce 484, revisione): banda audio (nfa, nfb in Hz) decodificata dal principale nei periodi
@@ -2337,6 +2351,8 @@ private:
   bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
+  void nbmApplyMenuRow ();                 // voce 568
+  QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale
   void nbmApplySdrConfig (bool restart);
   // voce 392, revisione della sera punto 9: stato di TX alla sorgente SDR appena cambia (-1 = mai mandato)
   void nbmSdrTxNotify ();
@@ -2786,6 +2802,72 @@ private:
   qint64 m_nbmTxLockIdleSinceMs {0};         // fine della TX in decimi monotoni (0 = TX in corso): il gruppo si libera 500 ms dopo
   void nbmCrossbandUpdateLabel ();
   void nbmSetDesiredCorrection (qint64 rx, qint64 tx);   // Doppler + correzione RX della coppia
+  // IC8TEM-Claude (22/12, voce 659, IC8TEM: «qo-100 deve essere trattato come una banda»): widgets/mainwindow_satelliti.cpp,
+  // regole in NbmSatBand.hpp
+  QString m_nbmSatPair;                      // coppia della banda satellite in uso; vuota = quella dell'operatore
+  qint64 m_nbmSatPairDial {-1};              // dial RX per cui e' stata scelta
+  qint64 m_nbmSatDialSeen {-1};              // dial RX dell'ultimo giro di nbmSatTick
+  int m_nbmSdrMain {-1};                     // chi riceve: 1 l'SDR, 0 la radio, -1 non ancora configurato
+  bool m_nbmDuplexWas {false};               // full duplex all'ultimo giro
+  int m_nbmSatSlow {0};                      // conta i decimi: la riga del satellite si guarda una volta al secondo
+  nbm::SatStrip * m_nbmSatStrip {nullptr};   // riga del satellite sopra le decodifiche (widgets/NbmSatStrip.hpp)
+  void nbmSatStripUpdate ();
+  nbm::satband::TxPeriods m_nbmTxPeriods;    // periodi in cui ho trasmesso in full duplex
+  nbm::satband::Sent m_nbmSent;              // messaggi in aria negli ultimi periodi, per riconoscere la mia eco
+  nbm::satband::Band nbmSatBand () const;    // banda satellite in uso
+  bool nbmFullDuplex () const;               // si riceve anche in TX: voce del menu, o banda satellite in FT8/FT4
+  QString nbmSatPairWanted (qint64 rxDial) const;
+  void nbmSatPairFor (qint64 rxDial);        // cambia la coppia se il dial entra o esce da una banda satellite
+  void nbmCrossbandLoadPair ();
+  void nbmPairCorrection (qint64 rxDial);
+  qint64 nbmPairRxCorrection (qint64 rxDial) const;
+  Frequency nbmRigDialFor (Frequency rxDial) const;   // dove va davvero la radio per questo dial RX
+  bool nbmRadioOnUplink (qint64 rxDial) const;        // riceve l'SDR: la radio sta sulla salita
+  bool nbmSplitMissing () const;                      // coppia attiva e split spento, dove serve
+  bool nbmSdrMainRx (qint64 rxDial) const;   // la ricezione principale viene dall'SDR (acceso, e arriva a questo dial)
+  bool nbmSdrMainRx () const;
+  double nbmSdrLoHz (qint64 rxDial) const;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»)
+  double m_nbmSdrMainLo {0.0};               // oscillatore davanti all'SDR nell'ultima configurazione
+  bool nbmRs44Enabled () const;
+  void nbmRs44BandName ();
+  bool nbmRs44Dial (qint64 rxDial) const;
+  nbm::satband::RigSetup nbmSatRigSetup (qint64 rxDial) const;
+  void nbmSatRigFor (qint64 rxDial);
+  // Doppler, passaggi e finestra del satellite: widgets/mainwindow_rs44.cpp
+  std::shared_ptr<nbm::Rs44> m_nbmRs44;      // nasce al primo uso di RS-44
+  qint64 m_nbmSatDopRx {0}, m_nbmSatDopTx {0};   // Doppler che hanno adesso il dial di ricezione e quello di trasmissione, Hz
+  qint64 m_nbmSatRetryMs {0};                // ultimo nuovo invio di una correzione che la radio non ha ancora
+  nbm::Rs44& nbmRs44State ();
+  bool nbmRs44On () const;
+  void nbmRs44Setup ();
+  void nbmRs44Orbit ();
+  qint64 nbmRs44PeriodMs () const;
+  qint64 nbmRs44DataMs () const;
+  void nbmRs44Dials (qint64 rxDial, qint64 nowMs, bool gap);
+  void nbmRs44Aim (qint64 rxDial);
+  void nbmRs44Audio (qint64 rxDial, qint64 nowMs, bool always);
+  void nbmRs44Tick ();
+  qint64 nbmPairTxCorrection () const;
+  void nbmSdrDialSync ();
+  bool nbmRs44AutomaticTx () const;
+  void nbmRs44SkyCheck ();
+  bool nbmRs44TxOk ();
+  std::function<double (double)> nbmRs44TxShift () const;
+  bool nbmRs44TxWave (float * wave, int samples, std::function<void (float *, float *)> const& complexWave) const;
+  QString nbmRs44NextPass () const;
+  QString nbmRs44DataAge () const;
+  QStringList nbmRs44StripTexts (bool * warn, QString * tip);
+  void nbmRs44OpenDialog ();
+  void nbmSatPrepare (nbm::satband::Band);   // clic sulla pillola: tutto quello che serve prima di cambiare frequenza
+  void nbmSatTick ();
+  bool nbmTxPeriodOnly (DecodeOperatingContext const&) const;   // riga di un periodo in cui ho trasmesso: si vede e basta
+  bool nbmTxPeriodOnly (DecodedText const&) const;
+  bool nbmOwnEcho (DecodedText const&, DecodeOperatingContext const&) const;
+  bool nbmOwnEcho (DecodedText const&) const;
+  bool nbmOwnEcho (DecodedText const&, bool txPeriod) const;
+  QString nbmEchoTag (DecodedText const&) const;
+  void nbmShowEcho (DecodedText const&, QString const& band);
   void nbmCrossbandOpenDialog ();            // Strumenti › Crossband RX/TX
   // IC8TEM-Claude (9/12, QO-100, bozzetto QO100-proposta): widgets/mainwindow_qo100.cpp
   bool nbmQo100Enabled () const;
@@ -2793,7 +2875,6 @@ private:
   bool nbmQo100ListsWanted () const;
   void nbmQo100Setup ();
   void nbmQo100Apply (bool fromSettings);
-  qint64 nbmQo100RxCorrection (qint64 stored) const;
   void nbmQo100SdrConfig (QVariantMap&);
   void nbmQo100Update (QVector<float> spectrumDb, double freq0Rf, double binHz, bool found, double offsetHz,
                        double snrDb, bool locked, bool inBand, double driftApplied);

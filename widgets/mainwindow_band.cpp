@@ -282,7 +282,7 @@ auto MainWindow::freqCalStartTarget () -> std::optional<Frequency>
       tr ("FreqCal starts at the %1 MHz reference; lower references are outside the radio's range (check Ignore range to use them).")
       .arg (m_frequency_list_fcal_iter->frequency_ / 1.e6, 0, 'f', 3), 10000);
   else if (skipped)
-    statusBar ()->showMessage (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
+    nbmRefuse (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
   return target;
 }
 
@@ -447,7 +447,7 @@ void MainWindow::nbmBandPillCheck (quint64 seq, QString const& wantedBand, QStri
     }
   LOG_WARN ("BANDA: " << text.toStdString () << " [radio " << rigName.toStdString () << " su " << rig << " Hz, finestra "
             << now << " Hz, frequenza da rileggere: " << (recovery ? "si'" : "no") << "]");
-  statusBar ()->showMessage (text, 30000);
+  nbmRefuse (text, 30000);
 }
 
 void MainWindow::on_freqcal_range_check_box_toggled (bool checked)

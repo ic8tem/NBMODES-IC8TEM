@@ -2366,6 +2366,10 @@ Grąžinta Hamlib bus naudojama paleidus iš naujo</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-as dekoderis (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17496,6 +17500,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Naujas profilis: pavadinimas, šaukinys ir lokatorius</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensavimas (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 su ir be (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Taip pat nuo 50 MHz (6 m, 4 m, 2 m ir aukščiau)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parametrai…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Sulaikyti tik AP dekodavimus, silpnesnius už šį lygį</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Taip pat nuo 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ir aukščiau</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ir kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Paskutiniai pranešimai</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox ir Hound režimuose neveikia.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23360,6 +23424,14 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Įjungus „Aplenkti“, sulaikytas dekodavimas parodomas iš karto su žyma [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Sulaikyti tik AP dekodavimus, silpnesnius nei</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27611,6 +27683,26 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Ištrina naudojamą profilį, jums patvirtinus.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Failas, Rodymas, Dekoduoti ir kiti meniu rodomi ir šalia ☰ Meniu, kai langas pakankamai platus jiems visiems.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoderis išbando tikėtinus pranešimus, pavyzdžiui, su jūsų šaukiniu.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Sulaiko silpnus AP dekodavimus ir nuo 50 MHz; pagal numatymą išjungta.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Atveria priėmimo parinktis, tarp jų lygį dB, žemiau kurio AP dekodavimai sulaikomi.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Paskutiniai 20 trumpų pranešimų su laiku: įrašyti QSO, atmetimai, klaidos.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27628,6 +27720,116 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Profile in use</source>
         <translation>Naudojamas profilis</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 režime AP visada įjungtas, išskyrus esant gyliui «Greitas».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Čia AP visada įjungtas ir jo išjungti negalima.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 režime AP reikia vieno iš šių: VHF funkcijų, porežimio B arba C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 režime AP išjungtas esant gyliui «Greitas» ir Fox arba Hound režime.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Čia AP išjungtas ir jo įjungti negalima.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 neturi AP jungiklio.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 su ir be (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensavimas (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekoduoti › Kompiuterio galia › FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Pritaikyti dekoderį prie kompiuterio galios</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekoduoti › AP ir kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Įjungti AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekoduoti › Dreifo atkūrimas (nuo 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vėlyvoji fazė</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Pagal numatymą išjungta. Failas, Rodymas, Dekoduoti ir kiti meniu rodomi ir šalia ☰ Meniu mėlynoje juostoje, įprastame ir JTDX rodinyje. Jei visi netelpa, lieka tik ☰ Meniu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Priėmimo parinktys</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Spustelėkite: paskutiniai pranešimai</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Paskutiniai pranešimai</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC laikas. Naujausias yra viršuje; raudonai pažymėta, kas atmesta ar nepavyko.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Pranešimų dar nėra.</translation>
     </message>
 </context>
 </TS>

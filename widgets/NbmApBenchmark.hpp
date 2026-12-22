@@ -71,6 +71,7 @@ namespace nbm
     std::function<ApContext ()> context;      // mio nominativo, corrispondente del QSO, (filtro dal servizio)
     bool enabled () const {return enabled_;}
     int holdBelow () const {return holdBelow_;}
+    bool vhf () const {return vhf_;}   // voce 567: anche dal menu AP e dal pannello «Altro»
     Q_SIGNAL void settingsChanged ();   // voce 410: acceso/spento o soglia cambiati (spunta del pannello «Altro»)
     void setEnabled (bool on);
     // ogni decodifica del percorso normale o della fase tardiva; true = trattenuta (solo ALL.TXT)

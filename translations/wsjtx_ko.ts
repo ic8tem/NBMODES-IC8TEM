@@ -2364,6 +2364,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 두 번째 디코더 (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17492,6 +17496,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>새 프로필: 이름, 호출부호 및 로케이터</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC 보상 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 적용 및 미적용 (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz 이상에서도 (6 m, 4 m, 2 m 이상)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP 매개변수…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>이보다 약한 AP 디코딩만 보류</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz 이상에서도</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m 이상</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP 및 여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (사전 정보)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>최근 알림</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox와 Hound에서는 효과가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23356,6 +23420,14 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>«우회»가 켜져 있으면 보류된 디코딩이 [BYP] 표시와 함께 즉시 나타납니다.</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>다음보다 약한 AP 디코딩만 보류</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27603,6 +27675,26 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>확인을 거쳐 사용 중인 프로필을 삭제합니다.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>창이 모두 들어갈 만큼 넓으면 파일, 보기, 디코딩 등의 메뉴를 ☰ 메뉴 옆에도 표시합니다.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (사전 정보): 내 호출부호가 들어간 메시지처럼 가능성이 높은 메시지를 디코더가 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>약한 AP 디코딩을 50 MHz 이상에서도 보류합니다. 기본값은 꺼짐입니다.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>수신 옵션을 엽니다. AP 디코딩을 보류하는 기준 레벨(dB)도 여기에 있습니다.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>최근의 짧은 알림 20개를 시각과 함께 표시합니다: 기록된 QSO, 거부, 오류.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27620,6 +27712,116 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Profile in use</source>
         <translation>사용 중인 프로필</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4에서는 디코딩 깊이가 «빠름»일 때를 제외하고 AP가 항상 켜져 있습니다.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>여기서는 AP가 항상 켜져 있으며 끌 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65에서 AP를 쓰려면 VHF 기능, 서브모드 B 또는 C, «Sh» 중 하나가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4에서는 디코딩 깊이가 «빠름»이거나 Fox 또는 Hound일 때 AP가 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>여기서는 AP가 꺼져 있으며 켤 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1에는 AP 스위치가 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 적용 및 미적용 (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC 보상 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › 디코딩 › PC 전원 › FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>PC 성능에 맞게 디코더 조정</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › 디코딩 › AP 및 여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP 사용</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › 디코딩 › 드리프트 복구 (144 MHz부터)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 후반 단계</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>기본값은 꺼짐입니다. 일반 보기와 JTDX 보기에서 파일, 보기, 디코딩 등의 메뉴를 파란색 막대의 ☰ 메뉴 옆에도 표시합니다. 모두 들어가지 않으면 ☰ 메뉴만 남습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>수신 옵션</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>클릭: 최근 알림</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>최근 알림</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>시각은 UTC입니다. 최신 알림이 맨 위에 있고, 거부되거나 실패한 것은 빨간색입니다.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>아직 알림이 없습니다.</translation>
     </message>
 </context>
 </TS>

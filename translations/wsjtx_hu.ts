@@ -2854,6 +2854,10 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>A TCI-t ismerő programok (naplók, panelek, skimmerek) ide csatlakoznak: megkapják az RX hangot és a CAT állapotot (frekvencia, mód, split, TX), és ha engedélyezve van, beállítják a frekvenciát. Az adás és a mód az NBMODES-nál marad. A szervert az Eszközök menüben lehet bekapcsolni, ott vannak ezek a paraméterek is.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekóder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21400,6 +21404,62 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>A szervert az Eszközök › Kiszolgálók más programoknak menüben lehet be- és kikapcsolni. Ugyanezek a paraméterek a Beállítások › Jelentés lapon is megvannak.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompenzáció (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 jelöltek ritkítása (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2-vel és nélküle (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz-től felfelé is (6 m, 4 m, 2 m és feljebb)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP paraméterek…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Csak az ennél gyengébb AP dekódolások visszatartása</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz-től felfelé is</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m és feljebb</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP és több periódus átlagolása</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Több periódus átlagolása</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menüpontok egymás mellett (ha elférnek)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Legutóbbi értesítések</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox és Hound módban nincs hatása.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28454,6 +28514,14 @@ A sérült fájl ezen a néven maradt meg:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Bekapcsolt Bypass mellett a visszatartott dekódolás azonnal megjelenik a [BYP] jelöléssel.</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Csak az ennél gyengébb AP dekódolások visszatartása:</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Gyenge, meg nem erősített AP dekódolások visszatartása</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35459,6 +35527,14 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
         <source>none</source>
         <translation>nincs</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menüpontok egymás mellett (ha elférnek)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Alapból ki. A Fájl, Nézet, Dekódolás és a többi menü a ☰ Menü mellett is megjelenik a kék sávban, a normál és a JTDX nézetben. Ha nem fér el mind, csak a ☰ Menü marad.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36313,6 +36389,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc és SD dekóder: mindig be</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Vételi beállítások</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36323,6 +36403,30 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>No effect in %1.</source>
         <translation>Nincs hatása itt: %1.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4-ben az AP mindig be van kapcsolva, kivéve a «Gyors» mélységnél.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Itt az AP mindig be van kapcsolva, és nem kapcsolható ki.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65-ben az AP-hez ezek egyike kell: VHF funkciók, B vagy C almód, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4-ben az AP ki van kapcsolva a «Gyors» mélységnél, valamint Fox vagy Hound esetén.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Itt az AP ki van kapcsolva, és nem kapcsolható be.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1: nincs AP kapcsoló.</translation>
     </message>
 </context>
 <context>
@@ -38027,6 +38131,26 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>A TCI szerver portja, címe, hangja és CAT-je. Ha a szerver be van kapcsolva, magától újraindul.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>A Fájl, Nézet, Dekódolás és a többi menüt a ☰ Menü mellé is kiteszi, ha az ablak elég széles mindegyikhez.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): a dekóder valószínű üzeneteket próbál ki, például a hívójelét tartalmazókat.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>A gyenge AP dekódolásokat 50 MHz-től felfelé is visszatartja; alapból ki.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Megnyitja a vételi beállításokat, benne azzal a dB szinttel, amely alatt az AP dekódolásokat visszatartja.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Az utolsó 20 rövid értesítés időponttal: naplózott QSO-k, elutasítások, hibák.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39207,6 +39331,64 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Régi PC-n ajánlott: egy vírusirtó vagy böngésző már nem késlelteti a dekódolásokat.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2-vel és nélküle (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompenzáció (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 jelöltek ritkítása (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekódolás › A PC teljesítménye › FT8 jelöltek ritkítása (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>A dekóder igazítása a PC teljesítményéhez</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekódolás › AP és több periódus átlagolása</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP engedélyezése</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekódolás › Drift-visszaállítás (144 MHz-től)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 késői fázis</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Kattintás: a legutóbbi értesítések</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Legutóbbi értesítések</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC idő. A legújabb van legfelül; pirossal az, amit a program elutasított vagy ami nem sikerült.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Még nincs értesítés.</translation>
     </message>
 </context>
 </TS>

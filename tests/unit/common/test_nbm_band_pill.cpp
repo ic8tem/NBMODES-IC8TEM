@@ -9,6 +9,7 @@ namespace
   QString bandOf (quint64 hz)
   {
     if (hz >= 144000000u && hz <= 148000000u) return QStringLiteral ("2m");
+    if (hz >= 435610000u && hz <= 435670000u) return QStringLiteral ("RS-44");   // voce 660: Bands::findListed
     if (hz >= 420000000u && hz <= 450000000u) return QStringLiteral ("70cm");
     if (hz >= 1240000000u && hz <= 1300000000u) return QStringLiteral ("23cm");
     return {};
@@ -20,12 +21,12 @@ namespace
     struct R {quint64 hz; char const * mode; bool preferred;};
     static R const all[] {
       {144174000u, "FT8", true}, {144170000u, "FT4", true}, {144360000u, "MSK144", false}, {144180000u, "Q65", true},
-      {432065000u, "Q65", false}, {432174000u, "FT8", true}, {432360000u, "MSK144", false},
+      {432065000u, "Q65", false}, {432174000u, "FT8", true}, {432360000u, "MSK144", false}, {435612000u, "", false},
       {1296065000u, "Echo", false}, {1296065000u, "JT65", false}, {1296065000u, "Q65", false},
       {1296174000u, "FT8", true}, {1296170000u, "FT4", true}, {1296500000u, "WSPR", false}};
     QList<nbm::bandpill::Entry> rows;
     for (auto const& r : all)
-      if (mode == QLatin1String (r.mode)) rows << nbm::bandpill::Entry {r.hz, r.preferred};
+      if (!*r.mode || mode == QLatin1String (r.mode)) rows << nbm::bandpill::Entry {r.hz, r.preferred};   // "": tutti i modi
     return rows;
   }
 }
@@ -42,7 +43,7 @@ private Q_SLOTS:
     auto const t = choose (1296065000u, 1296065000u, "FT8", defaultRows ("FT8"), bandOf);
     QCOMPARE (t.hz, quint64 {1296174000u});
     QCOMPARE (t.source, Source::List);
-    QCOMPARE (t.row, 2);   // terza riga FT8: 144,174, 432,174, 1296,174
+    QCOMPARE (t.row, 3);   // quarta riga FT8: 144,174, 432,174, 435,612 (RS-44), 1296,174
   }
 
   // elenco salvato senza 1296,174 (o modo senza riga): frequenza di serie del modo, non piu' 1296,065 per tutti
@@ -105,6 +106,20 @@ private Q_SLOTS:
     // fuori dalle bande note: la frequenza del pulsante
     QCOMPARE (choose (5357000u, 5357000u, "FT8", defaultRows ("FT8"), bandOf).hz, quint64 {5357000u});
     QCOMPARE (choose (5357000u, 0u, "FT8", defaultRows ("FT8"), bandOf).source, Source::None);
+  }
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): la riga 435,612 vale per tutti i modi e sta dentro i 70 cm. La pillola «70 cm»
+  // in FT4, dove i 70 cm non hanno righe, non deve finirci sopra; la pillola «RS-44» si'
+  void rs44_row_is_not_70cm ()
+  {
+    using namespace nbm::bandpill;
+    for (auto const& mode : {QStringLiteral ("FT4"), QStringLiteral ("FT8"), QStringLiteral ("Q65")})
+      {
+        QVERIFY2 (435612000u != choose (432174000u, 432177000u, mode, defaultRows (mode), bandOf).hz, qPrintable (mode));
+        auto const t = choose (435612000u, 435612000u, mode, defaultRows (mode), bandOf);
+        QCOMPARE (t.hz, quint64 {435612000u});
+        QCOMPARE (t.source, Source::List);
+      }
   }
 
   void mode_defaults ()

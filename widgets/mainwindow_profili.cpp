@@ -429,7 +429,7 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
       LOG_INFO ("PROFILO COMPLETO: cambio a " << shown (to).toStdString () << " rifiutato: " << nbm::fullprof::busyLog (why)
                 << (byProgram ? " (chiesto via UDP)" : ""));
       // nessuna finestra da chiudere se l'operatore non c'e', ne' una sopra a un'altra gia' aperta
-      if (byProgram || QApplication::activeModalWidget ()) showStatusMessage (busyText (why));
+      if (byProgram || QApplication::activeModalWidget ()) showStatusRefusal (busyText (why));
       else QMessageBox::warning (this, tr ("Profiles"), busyText (why));
       nbmProfRebuild ();   // la tendina torna su quello in uso
     };

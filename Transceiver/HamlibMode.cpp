@@ -118,6 +118,22 @@ namespace HamlibMode
     return RIG_MODEL_IC7610 == model && (requested & data) && current && !(current & ssb) ? 1 : RIG_PASSBAND_NOCHANGE;
   }
 
+  // DATA-L delle Yaesu (DATA-REV sulle meno recenti) e LSB-D delle Icom in Hamlib sono lo stesso RIG_MODE_PKTLSB
+  rmode_t data_modes (Transceiver::MODE mode)
+  {
+    if (Transceiver::DIG_U == mode) return RIG_MODE_PKTUSB | RIG_MODE_USBD1 | RIG_MODE_USBD2 | RIG_MODE_USBD3;
+    if (Transceiver::DIG_L == mode) return RIG_MODE_PKTLSB | RIG_MODE_LSBD1 | RIG_MODE_LSBD2 | RIG_MODE_LSBD3;
+    return 0;
+  }
+
+  // FT-817, 818, 857 e 897: il modo DIG e' in USB o in LSB secondo un menu, uno per i due VFO (nell'FT-817 Hamlib lo scrive
+  // nella EEPROM a ogni cambio): un VFO in DIG-U e l'altro in DIG-L non si puo'
+  bool one_digital_sideband (rig_model_t model)
+  {
+    return RIG_MODEL_FT817 == model || RIG_MODEL_FT818 == model || RIG_MODEL_FT857 == model
+      || RIG_MODEL_FT897 == model || RIG_MODEL_FT897D == model;
+  }
+
   int get_uncached_mode (RIG * rig, vfo_t vfo, rmode_t * mode, pbwidth_t * width)
   {
 #if HAVE_HAMLIB_CACHING || HAVE_HAMLIB_OLD_CACHING

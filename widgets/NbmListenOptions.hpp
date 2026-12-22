@@ -25,6 +25,9 @@ namespace nbm
         Nb2, Nb2Pings, Zap, Agcc, NoClicks, Fst4Blanker,
         // righe da mostrare
         Filters, OnlyNew, Bypass, CqOnly, HideWorked, LotwOnly, WorkedByGroup, HideDupes,
+        // IC8TEM-Claude (22/12, voce 567, IK0NHT): AP. ApDecode e' il comando a video («Abilita AP», pulsante «AP»): in FT8 e
+        // in JT65 comanda ognuno la sua voce di menu (ApFt8, ApJt65), con la sua impostazione
+        ApDecode, ApFt8, ApJt65, ApVhf, HideApInfo,
         IdCount
       };
 
@@ -43,7 +46,10 @@ namespace nbm
         case Sensitive: case LatePhase: case RigRxFilter: return ft;
         case ApFilter: return {"FT8", "FT4", "Q65", "JT65", "FST4"};   // voce 646: dove il decoder segna a1...a9 e q1...q5
         case Rc9Jtdx: case B8Extra:   // voce 439: solo FT8 multithread
+        case ApFt8: case HideApInfo:
         case ApHistory: case ReduceFalse: case Drift: case DriftMax: case CandThin: case Agcc: case HideDupes: return ft8;
+        case ApJt65: return {"JT65"};
+        case ApVhf: return modes (ApFilter);
         case Fsk441SecondDecoder: case NoClicks: return fsk;
         case MskDecoders: case Swl: case Nb2Pings: case Zap: return msk;
         case Nb2: return {"FT8", "FT4", "Q65"};
@@ -93,11 +99,33 @@ namespace nbm
     // il pulsante «NB2» del blocco e' uno solo: in MSK144 comanda l'NB2 che risparmia i ping, se no quello con e senza
     inline Id blockNb2 (QString const& mode) {return mode == "MSK144" ? Nb2Pings : Nb2;}
 
+    // IC8TEM-Claude (22/12, voce 567, IK0NHT: «attivare e disattivare la priori con un click»): che cosa fa l'AP adesso.
+    // Switch: lo decide l'operatore. AlwaysOn: acceso, senza interruttore. Off: qui il decoder non lo usa. NoSwitch: il
+    // modo non ha un interruttore. Letto nei decoder: ft8_engine_kernel.f90 (Fox e Hound: sempre acceso nel multithread),
+    // ft8b.f90 (decoder standard: solo Hound), ft4_decode.f90 (Veloce, Fox e Hound: solo i passaggi senza AP)
+    enum class ApUse {Switch, AlwaysOn, Off, NoSwitch};
+    enum class ApSpecial {None, Fox, Hound};
+
+    // ft8Switch, jt65Switch: la voce «Abilita AP» di quel modo si vede (se no il programma non la legge)
+    inline ApUse apUse (QString const& mode, ApSpecial special, bool ft8Switch, bool jt65Switch, bool multithread, bool fastDepth)
+    {
+      if (mode == "FT8")
+        {
+          if (special == ApSpecial::Hound || (special == ApSpecial::Fox && multithread)) return ApUse::AlwaysOn;
+          return ft8Switch ? ApUse::Switch : ApUse::Off;
+        }
+      if (mode == "FT4") return fastDepth || special != ApSpecial::None ? ApUse::Off : ApUse::AlwaysOn;
+      if (mode == "JT65") return jt65Switch ? ApUse::Switch : ApUse::Off;
+      return ApUse::NoSwitch;
+    }
+
+    inline Id apHolder (QString const& mode) {return mode == "JT65" ? ApJt65 : ApFt8;}
+
     // le opzioni che il blocco mostra da se': il numero accanto ad «Altro» conta solo le altre
     inline bool inBlock (Id id)
     {
       return id == Depth || id == Nb2 || id == Nb2Pings || id == Zap || id == Agcc || id == Filters || id == Bypass
-          || id == CqOnly;
+          || id == CqOnly || id == ApDecode || id == ApFt8 || id == ApJt65;
     }
   }
 }

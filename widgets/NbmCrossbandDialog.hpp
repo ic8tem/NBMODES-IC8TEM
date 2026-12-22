@@ -22,8 +22,9 @@ class QCheckBox;
 // coppia scelta (false = spenta) e la sua correzione RX in Hz (NBM/Crossband/RxCorrectionHz/<id>)
 // IC8TEM-Claude (11/12, voce 300, IT9FTP): freeSplit = «Split libero» (NBM/Crossband/FreeSplit): la radio serve
 // solo per il PTT, il programma non le manda la frequenza di TX
+// IC8TEM-Claude (22/12, voce 659): id = una coppia precisa (quella della banda satellite in uso) invece di quella scelta
 bool nbmCrossbandLoad (QSettings * settings, nbm::crossband::Profile * profile, qint64 * rxCorrectionHz,
-                       bool * freeSplit = nullptr);
+                       bool * freeSplit = nullptr, QString id = {});
 
 class NbmCrossbandDialog final
   : public QDialog

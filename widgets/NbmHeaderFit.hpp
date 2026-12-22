@@ -12,6 +12,8 @@
 //   1. il sottotitolo («narrow-band digital modes ...»), che e' solo un'etichetta;
 //   2. le etichette «Modo» e «Banda» davanti alle tendine;
 //   3. la pillola del profilo (resta ☰ › Profili e il pulsante nella barra di stato, voce 440).
+// Voce 568 (IK0NHT, scelta facoltativa, spenta di serie): le voci del menu in orizzontale accanto a «☰ Menu». Stanno solo se ci
+// stanno tutte intere: cede prima il sottotitolo, poi le voci tutte insieme, e la barra torna quella di sempre.
 // Le tendine Modo e Banda, quando le righe sono nascoste, restano SEMPRE: sono l'unico modo di scegliere modo e banda
 // dalla finestra.
 
@@ -25,6 +27,7 @@ namespace nbm
       int title {0};      // «NBMODES-IC8TEM» col suo margine
       int subtitle {0};   // il sottotitolo a due righe
       int menus {0};      // i menu della barra (in pratica «☰ Menu»)
+      int menuRow {0};    // voce 568: le voci del menu in orizzontale (0 = l'operatore non le ha chieste)
       int buttons {0};    // Fox/Hound, Apri spettro, Apri display MS
       int profile {0};    // pillola del profilo e «+»
       int combos {0};     // tendine Modo e Banda con le loro etichette (e «Stato» quando sta qui)
@@ -34,6 +37,7 @@ namespace nbm
     struct Plan
     {
       bool subtitle {true};
+      bool menuRow {false};
       bool labels {true};   // etichette «Modo» e «Banda» davanti alle tendine
       bool profile {false};
       bool combos {false};
@@ -46,11 +50,19 @@ namespace nbm
       Plan p;
       p.profile = wantProfile;
       p.combos = rowsHidden;
-      if (!wantProfile && !rowsHidden) return p;   // niente di nuovo da mettere: la barra resta com'era
       auto const total = [&] (Plan const& q) {
           return w.title + (q.subtitle ? w.subtitle : 0) + w.menus + w.buttons
               + (q.profile ? w.profile : 0) + (q.combos ? w.combos - (q.labels ? 0 : w.labels) : 0);
         };
+      if (w.menuRow > 0)
+        for (bool subtitle : {true, false})
+          {
+            Plan q {p};
+            q.subtitle = subtitle;
+            q.menuRow = true;
+            if (total (q) + w.menuRow <= available) return q;
+          }
+      if (!wantProfile && !rowsHidden) return p;   // niente di nuovo da mettere: la barra resta com'era
       if (total (p) <= available) return p;
       p.subtitle = false;
       if (total (p) <= available) return p;

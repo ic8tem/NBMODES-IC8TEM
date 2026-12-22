@@ -251,7 +251,7 @@ bool MainWindow::nbmNoRigTxNote (bool front)
 {
   if (!m_config.rig_awaits_frequency ()) return false;   // voce 591: la stessa domanda che ferma la TX
   m_nbmNoRigTxShown = true;
-  showStatusMessage (tr ("Transmission not started: the radio is not connected."));
+  showStatusRefusal (tr ("Transmission not started: the radio is not connected."));
   // voce 594: davanti al guasto del CAT solo quando risponde a un comando, non a ogni ripetizione dei 30 s
   nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
                 m_config.is_transceiver_online () && m_rigState.online () && !m_rigState.frequency ()
@@ -291,7 +291,8 @@ void MainWindow::nbmReopenAfterResume ()
   // audio: la scheda di ricezione (cercata per nome, la USB puo' aver cambiato numero) e quella di trasmissione. Il
   // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre. Voce 593: col doppio ascolto la scheda si',
   // perche' un I/Q che arriva resta aperto (voce 565)
-  bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+    && (nbmSdrMainRx () || m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());   // voce 659: dove l'SDR non arriva riceve la radio
   bool const rxCard = nbmRxFromCard ();
   bool rxFound = false;
   if (rxCard)
@@ -345,8 +346,7 @@ QString MainWindow::nbmCardName (QAudio::Mode mode) const
 bool MainWindow::nbmRxFromCard () const
 {
   return !m_tci_audio && !nbmCardName (QAudio::AudioInput).isEmpty ()
-    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-         && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());
+    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && nbmSdrMainRx ());   // voce 659: compreso «SameFreq»
 }
 
 namespace

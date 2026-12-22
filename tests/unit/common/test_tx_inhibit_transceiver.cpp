@@ -108,6 +108,25 @@ private:
     QCOMPARE (statuses.first ().at (1).toUInt (), 17u);
   }
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): il modo di trasmissione del satellite arriva alla radio
+  Q_SLOT void satelliteOrdersReachTheRadio ()
+  {
+    auto * fake = new FakeInhibitTransceiver;
+    TxInhibitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    transceiver.start (1);
+    Transceiver::TransceiverState state;
+    state.online (true);
+    state.frequency (435612000);
+    state.tx_frequency (145993000);
+    state.satellite (true);
+    state.tx_mode (Transceiver::DIG_L);
+    state.duplex (true);
+    transceiver.set (state, 2);
+    QVERIFY (fake->last_state.satellite ());
+    QVERIFY (fake->last_state.duplex ());
+    QCOMPARE (fake->last_state.tx_mode (), Transceiver::DIG_L);
+  }
+
   Q_SLOT void intermediateUnkeyRetainsOldFrequencyIdentity ()
   {
     using namespace RigFrequency;
