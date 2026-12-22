@@ -1331,6 +1331,36 @@ private slots:
     QVERIFY (!noDialog (true, false, false, true, true));
   }
 
+  // IC8TEM-Claude (22/12, voce 586, controllo incrociato): QSO della MA registrato piu' tardi (voce 555: fine TX, in
+  // sospeso dopo Halt o cambio di banda, conferma arrivata dopo) o con la MA spenta nel frattempo. Il segno si prende coi
+  // dati: il QSO va nel file della sessione e, col log automatico della MA, senza finestra Log QSO
+  void maHeldQsoKeepsMaMark ()
+  {
+    using namespace nbm::malog;
+    bool const captured = maQsoAtCapture (true, false);   // RR73 deciso con la MA accesa
+    QVERIFY (captured);
+    QVERIFY (maQsoAtCapture (false, true));                // slot registrato da nbmMaLogSlot
+    QVERIFY (!maQsoAtCapture (false, false));              // QSO normale
+    bool const maOnNow = false;                            // spenta prima della fine della TX
+    // prima: segno letto quando si registra (m_nbmMaOn), log di sempre e finestra aperta
+    QVERIFY (!toSplitFile (true, maOnNow));
+    QVERIFY (!noDialog (true, false, maOnNow, true, true));
+    // adesso: coi dati presi allora
+    auto const held = heldLog (captured, true, true, false, true, true);
+    QVERIFY (held.toSplit);
+    QVERIFY (held.noDialog);
+    // log unito: nel log di sempre, ma col log automatico della MA comunque senza finestra
+    auto const together = heldLog (captured, false, true, false, true, true);
+    QVERIFY (!together.toSplit);
+    QVERIFY (together.noDialog);
+    // al contrario: QSO normale entrato in corsa e MA accesa prima della fine della TX: resta fuori dal file della MA
+    auto const normal = heldLog (maQsoAtCapture (false, false), true, true, false, true, true);
+    QVERIFY (!normal.toSplit);
+    QVERIFY (!normal.noDialog);
+    // «Chiedi di registrare» senza log automatico della MA: la finestra come prima
+    QVERIFY (!heldLog (captured, true, true, false, true, false).noDialog);
+  }
+
   void maSplitLogTargetAndNames ()
   {
     using nbm::malog::toSplitFile;
