@@ -9985,6 +9985,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
         nbmTxSwitchHeard (decodedtext);                 // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
+        // voce 576 (revisione): chi chiama me si vede sempre. Se un filtro toglie la riga di qui e Frequenza RX non la
+        // scrive (W&P armato...), resta in Attivita' di banda. Cambia solo la vista
+        bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
 
         // insert blank line, but only if not filtered and no decodes
@@ -9996,7 +9999,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
           }
-          if (SpecOp::FOX != m_specOp && (!filtered or m_config.filters_for_Wait_and_Pounce_only()) && m_config.insert_blank ()) {
+          if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && m_config.insert_blank ()) {
             QString band;
             if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
               band = ' ' + decodeContext.band;
@@ -10033,7 +10036,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         // show distance and bearing
         if (DecodeOutputPlan::shouldDisplayLeft(bAvgMsg, decodeContext.mode,
-                                                decodeContext.specOp, filtered,
+                                                decodeContext.specOp, hiddenLeft,
                                                 m_config.filters_for_Wait_and_Pounce_only())) {
           QString distance = calculateDistanceAndBearing(decodedtext);
           displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification);
@@ -10200,7 +10203,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                  bAvgMsg, for_us)) {
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 
-        if(!pounce && (!m_bestSP.armed () or m_mode!="FT4")) {
+        if (!nbmRightClosed ()) {
           // insert blank line when band was changed
           if (m_config.insert_blank () && SpecOp::FOX!=m_specOp && m_band_changed && (m_currentBandPeriod == nominalRxBand ())) {
             if (ui->actionUse_Dark_Style->isChecked()) {
