@@ -70,6 +70,10 @@ public:
   Delta desiredTxCorrection () const { return txState_.desiredCorrection; }
   Frequency correctedRx () const;
   Frequency correctedTx () const;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): la radio ha ricevuto la frequenza di adesso, con la correzione voluta, e la mette da
+  // sola al PTT (Outcome Deferred). Le radio che cambiano il VFO di trasmissione solo li' non la confermano mai prima: chi la
+  // aspettava per trasmettere aspettava per sempre
+  bool deferred (Path) const;
   bool requestNominal (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTx (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTxPlan (TxPlan const&, Dispatch const&, bool dispatchToRig = true,
@@ -100,6 +104,7 @@ private:
     Delta desiredCorrection = 0;
     std::optional<Mapping> pending;
     std::optional<Mapping> established;
+    std::optional<Mapping> deferred;   // l'ultima rimandata dalla radio, se dopo non ne e' partita un'altra
     quint64 lastEvidenceSerial = 0;
     quint64 lastExternalResult = 0;
     std::optional<Frequency> observed;

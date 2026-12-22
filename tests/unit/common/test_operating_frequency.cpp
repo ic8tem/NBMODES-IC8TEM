@@ -840,6 +840,61 @@ private slots:
     QCOMPARE (frequency.remembered (), rf);
   }
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): radio che cambiano il VFO di trasmissione solo al PTT. Non confermano mai
+  // prima: la TX che aspettava la conferma del Doppler non partiva
+  void transmitDialSetByTheRigAtPtt ()
+  {
+    Owner frequency {rf};
+    connectOwner (frequency);
+    IndependentRig rig;
+    QVERIFY (frequency.requestNominal (rf, std::ref (rig)));
+    rig.establish (frequency, 0);
+    frequency.setDesiredCorrection (0, -916);
+    QVERIFY (frequency.requestTx (intermediate, std::ref (rig)));
+    QVERIFY (!frequency.deferred (Path::Tx));                 // mandata, la radio non ha ancora risposto
+    rig.result (frequency, 1, Outcome::Deferred);
+    QVERIFY (frequency.deferred (Path::Tx));
+    QVERIFY (!frequency.deferred (Path::Rx));
+    QVERIFY (!frequency.snapshot ().pendingTx);
+    QCOMPARE (frequency.correctedTx (), intermediate);        // ricevuta, non confermata
+
+    frequency.setDesiredCorrection (0, -822);                 // il Doppler cambia: quella di prima non basta piu'
+    QVERIFY (!frequency.deferred (Path::Tx));
+    QVERIFY (frequency.applyCorrection (Path::Tx, idle, true, std::ref (rig)));
+    QCOMPARE (rig.commands.last ().target, intermediate - 822);
+    QVERIFY (!frequency.deferred (Path::Tx));
+    rig.result (frequency, 1, Outcome::Deferred);             // risposta vecchia ripetuta
+    QVERIFY (!frequency.deferred (Path::Tx));
+    rig.result (frequency, 2, Outcome::Deferred);
+    QVERIFY (frequency.deferred (Path::Tx));
+
+    QVERIFY (frequency.requestTx (intermediate + 1000, std::ref (rig)));   // altro dial
+    QVERIFY (!frequency.deferred (Path::Tx));
+    rig.apply (3);
+    rig.result (frequency, 3);                                // questa la conferma: non e' piu' «rimandata»
+    QVERIFY (!frequency.deferred (Path::Tx));
+    QCOMPARE (frequency.correctedTx (), intermediate + 178);
+    QVERIFY (frequency.requestTx (intermediate, std::ref (rig)));          // quella rimandata prima non vale piu'
+    QVERIFY (!frequency.deferred (Path::Tx));
+    rig.result (frequency, 4, Outcome::Deferred);
+    QVERIFY (frequency.deferred (Path::Tx));
+    frequency.requestTx (intermediate + 2000, std::ref (rig), false);      // cambiato solo a video: la radio non lo sa
+    QVERIFY (!frequency.deferred (Path::Tx));
+    QCOMPARE (rig.commands.size (), 5);
+
+    // la confermata, poi una rimandata, poi di nuovo la prima: alla radio e' rimasta quella in mezzo, si rimanda
+    QVERIFY (frequency.requestTx (intermediate + 1000, std::ref (rig)));
+    QCOMPARE (rig.commands.size (), 6);
+    QCOMPARE (rig.commands.last ().target, intermediate + 178);
+    rig.result (frequency, 5, Outcome::Deferred);
+    QVERIFY (frequency.deferred (Path::Tx));
+
+    frequency.disconnect ();
+    QVERIFY (!frequency.deferred (Path::Tx));
+    frequency.retry (2);                                      // radio riaperta: non sa piu' niente
+    QVERIFY (!frequency.deferred (Path::Tx));
+  }
+
   void readbackFollowsActiveFrequencyPath ()
   {
     Owner frequency {rf};

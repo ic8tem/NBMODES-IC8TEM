@@ -171,7 +171,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
-  if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
+  if (nbmSplitMissing ())   // voce 659: non serve nemmeno quando riceve l'SDR
     {
       LOG_WARN ("Crossband " << m_nbmXband.name.toStdString () << ": Abilita TX rifiutato, manca lo Split operation");
       nbmShowError (tr ("Crossband: transmission refused"),

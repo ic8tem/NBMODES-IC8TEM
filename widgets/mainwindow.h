@@ -2766,6 +2766,7 @@ private:
   qint64 nbmPairRxCorrection (qint64 rxDial) const;
   Frequency nbmRigDialFor (Frequency rxDial) const;   // dove va davvero la radio per questo dial RX
   bool nbmRadioOnUplink (qint64 rxDial) const;        // riceve l'SDR: la radio sta sulla salita
+  bool nbmSplitMissing () const;                      // coppia attiva e split spento, dove serve
   bool nbmSdrMainRx (qint64 rxDial) const;   // la ricezione principale viene dall'SDR (acceso, e arriva a questo dial)
   bool nbmSdrMainRx () const;
   double nbmSdrLoHz (qint64 rxDial) const;

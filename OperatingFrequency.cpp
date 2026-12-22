@@ -19,6 +19,13 @@ OperatingFrequency::Frequency OperatingFrequency::correctedTx () const
   return tx_ + (txState_.established ? txState_.established->correction : 0);
 }
 
+bool OperatingFrequency::deferred (Path path) const
+{
+  auto const& s = state (path);
+  return online_ && !recoveryRequired_ && s.deferred && s.deferred->request.generation == generation_
+    && s.deferred->nominal == (path == Path::Rx ? rx_ : tx_) && s.deferred->correction == s.desiredCorrection;
+}
+
 void OperatingFrequency::setDesiredCorrection (Delta rx, Delta tx)
 {
   rxState_.desiredCorrection = rx;
@@ -30,7 +37,7 @@ bool OperatingFrequency::dispatch (Path path, Frequency nominal, Dispatch const&
   auto& pathState = state (path);
   if (!online_ || recoveryRequired_ || pathState.pending) return false;
   auto const target = nominal + pathState.desiredCorrection;
-  if (!pathState.needsReapplication && pathState.established
+  if (!pathState.needsReapplication && !pathState.deferred && pathState.established
       && pathState.established->request.generation == generation_
       && pathState.established->nominal == nominal
       && pathState.established->correction == pathState.desiredCorrection)
@@ -39,6 +46,7 @@ bool OperatingFrequency::dispatch (Path path, Frequency nominal, Dispatch const&
   Mapping mapping {{generation_, ++nextRequest_, path, target}, nominal,
                    pathState.desiredCorrection};
   pathState.pending = mapping;
+  pathState.deferred.reset ();
   if (send (mapping.request)) return true;
   if (pathState.pending
       && RigFrequency::same_operation (pathState.pending->request, mapping.request))
@@ -155,6 +163,7 @@ OperatingFrequency::Transition OperatingFrequency::handleResult (RigFrequency::R
     {
     case RigFrequency::Outcome::Pending: break;
     case RigFrequency::Outcome::Deferred:
+      pathState.deferred = pathState.pending;
       pathState.pending.reset ();
       break;
     case RigFrequency::Outcome::Established:
@@ -258,6 +267,8 @@ void OperatingFrequency::retry (quint64 generation)
 {
   rxState_.pending.reset ();
   txState_.pending.reset ();
+  rxState_.deferred.reset ();
+  txState_.deferred.reset ();
   rxState_.lastEvidenceSerial = txState_.lastEvidenceSerial = 0;
   rxState_.needsReapplication = txState_.needsReapplication = true;
   generation_ = generation;

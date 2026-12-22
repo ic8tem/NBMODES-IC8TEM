@@ -164,8 +164,10 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
   auto const pending = [this] {
       auto const s = m_operatingFrequency.snapshot ();
       if (s.pendingTx) return true;
-      // voce 660: il dial TX della radio non ha ancora l'ultima correzione Doppler
-      if (m_config.split_mode () && qint64 (s.correctedTx) - qint64 (s.tx) != m_operatingFrequency.desiredTxCorrection ())
+      // voce 660: il dial TX della radio non ha ancora l'ultima correzione Doppler. Le radio che lo cambiano solo al PTT non la
+      // confermano prima: basta che l'abbiano ricevuta
+      if (m_config.split_mode () && qint64 (s.correctedTx) - qint64 (s.tx) != m_operatingFrequency.desiredTxCorrection ()
+          && !m_operatingFrequency.deferred (RigFrequency::Path::Tx))
         {
           setXIT (ui->TxFreqSpinBox->value ());
           return true;
@@ -201,7 +203,7 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
       QString text;
       if (m_nbmXbandFree && !m_config.is_dummy_rig ())   // revisione di rel1100 (11/12)
         text = tr ("Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig's COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig's split off and transmit on the RX frequency).");
-      else if (!m_config.split_mode () && !m_nbmXbandFree && !nbmRadioOnUplink (qint64 (m_operatingFrequency.rx ())))
+      else if (nbmSplitMissing ())
         text = tr ("Split operation is off (Settings › Radio): with a crossband pair RX and TX must be sent to the rig separately.");
       else if (m_config.split_mode () && m_nbmXbandFree)
         text = tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).");

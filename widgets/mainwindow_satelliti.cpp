@@ -128,6 +128,14 @@ bool MainWindow::nbmRadioOnUplink (qint64 rxDial) const
     && nbmSdrMainRx (rxDial);
 }
 
+// Con la coppia attiva RX e TX vanno mandate alla radio separatamente. Non in split libero (la regola l'operatore) e non se riceve
+// l'SDR (la radio sta gia' sulla salita)
+bool MainWindow::nbmSplitMissing () const
+{
+  return nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree
+    && !nbmRadioOnUplink (qint64 (m_operatingFrequency.rx ()));
+}
+
 // correzione del dial di ricezione della radio con la coppia attiva: quella dell'LNB, o tutta la strada fino alla salita; in piu'
 // il Doppler di RS-44 (voce 660), di ricezione o di trasmissione
 qint64 MainWindow::nbmPairRxCorrection (qint64 rxDial) const
