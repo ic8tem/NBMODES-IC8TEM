@@ -3085,6 +3085,16 @@ K1ABC è già nel log. Nel periodo dopo, se W9XYZ manda `R-12`, riceve il suo RR
 | **Prima i DXCC non confermati su LoTW** | spento | spinta in coda, mai una TX in più |
 | **Sblocca gli slot TX (MSHV-IC8TEM)** | spento | toglie i limiti di LZ2HV |
 | **L'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)** | acceso | la regola W2 |
+| **Registra in automatico i QSO della Multi Answer, senza la finestra Log QSO** | spento | ogni QSO va nel log quando finisce (RR73/73), anche con «Chiedi di registrare il QSO» acceso; il pulsante Log QSO premuto da te apre ancora la finestra |
+| **Log della Multi Answer** (unito / in un file ADIF a parte) | unito | vedi sotto |
+
+**Log unito o diviso.** *Unito*: i QSO della Multi Answer vanno nel log di sempre, in UDP e nei log in rete, come gli
+altri. *Diviso*: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (dall'accensione allo
+spegnimento), nella cartella **MultiAnswer** accanto al log (per esempio `multianswer_20261222_192715Z.adi`, ora UTC del
+primo QSO). Non vanno nel log di sempre, né in UDP, N1MM, Club Log, QRZ, Cloudlog o eQSL; contano lo stesso come
+lavorati, anche dopo un riavvio. Quando spegni la Multi Answer (o chiudi il programma con la Multi Answer accesa) una
+finestra dice quanti QSO ci sono e dov'è il file, col pulsante **Apri cartella**: lo importi tu nel programma di log
+quando vuoi. Se il file non si può scrivere, il QSO va nel log di sempre (non si perde).
 
 ## Limiti e sblocco
 
@@ -4596,7 +4606,10 @@ In *Impostazioni › Segnalazione*, riquadro **Registrazione**:
 
 - **Registra automaticamente**: il QSO va a log senza la finestra Log QSO;
 - **Distanza nei commenti** (presa da JTDX): aggiunge al commento la distanza fra il tuo locatore e quello del DX; se
-  manca un locatore non aggiunge niente.
+  manca un locatore non aggiunge niente;
+- **Registra la frequenza del dial (senza audio)** (spenta di serie, idea di DK5EW): nel log va la frequenza del dial di
+  ricezione (per esempio 144,174 MHz) invece di dial + audio TX (144,1762 MHz). Lo stesso valore va nel log ADIF, in UDP
+  e nei log in rete. I QSO via satellite e crossband restano con le loro frequenze di salita e discesa.
 
 ## Estratto per una stazione (OQRS)
 

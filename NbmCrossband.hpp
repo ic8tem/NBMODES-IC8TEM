@@ -213,6 +213,15 @@ namespace nbm
       return r;
     }
 
+    // IC8TEM-Claude (22/12, voce 553, DK5EW: «QSO qrg RX=TX for logging. example: RX FT8 QRG 144.174 - logging 144.176.2.
+    // Better allways log 144.174»): con l'opzione «Registra la frequenza del dial» FREQ e' la dial RX, senza l'audio TX.
+    // Solo per i QSO senza coppia crossband ne' satellite (FREQ_RX vuota): li' FREQ e' la salita che LoTW vuole
+    inline LogFrequencies dialOnly (LogFrequencies r, qint64 rxDial, bool on)
+    {
+      if (on && rxDial > 0 && !r.freqRx && r.satName.isEmpty ()) r.freq = rxDial;
+      return r;
+    }
+
     // coppia personale: finestra RX di +-250 kHz attorno al dial scelto
     inline Profile custom (Kind kind, qint64 rxDial, qint64 value, qint64 txLow, qint64 txHigh,
                            QString const& satName)

@@ -1554,6 +1554,9 @@ private:
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
   void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic);   // voce 538: QSO chiuso in aria
+  // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, file della sessione e avviso a fine sessione
+  bool nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode, QByteArray const& adif);
+  void nbmMaSplitSessionEnd (bool closing);
   void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
@@ -1758,6 +1761,11 @@ private:
   QList<NbmMaSlot> m_nbmMaSlots;
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
+  // IC8TEM-Claude (22/12, voce 553): registrazione chiesta da uno slot della MA (non dal pulsante dell'operatore); file
+  // ADIF della sessione MA col log diviso (vuoto finche' non c'e' un QSO) e quanti QSO ci sono andati
+  bool m_nbmMaSlotLogging {false};
+  QString m_nbmMaSplitFile;
+  int m_nbmMaSplitCount {0};
 
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:

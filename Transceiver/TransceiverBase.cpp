@@ -650,6 +650,21 @@ void TransceiverBase::frequency_poll_complete ()
           if (transmitting)
             CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target
                          << " Hz non confermata dalla radio in TX: rifiutata (la radio si chiude e il PTT si spegne)");
+          // IC8TEM-Claude (22/12, voce 553, DK5EW: «RIG failure message only when I stop Multi CQ», senza registro della
+          // 1.12.0): solo diagnosi, nessun cambio di comportamento. Si scrive perche' le attese della 538 (PTT letto in
+          // ritardo) non sono bastate o non sono scattate: PTT voluto e letto, richiesta ancora attuale o superata da una
+          // dopo (es. un set arrivato allo stop), attese e rinvii rimasti, frequenza letta. Cosi' il prossimo registro
+          // di uno stop dice quale percorso porta al RIG failure
+          CAT_WARNING ("frequenza " << (index ? "TX " : "RX ") << result.request.target << " Hz non confermata, dettagli:"
+                       << " PTT voluto " << (requested_.ptt () ? "acceso" : "spento")
+                       << ", PTT letto " << (actual_.ptt () ? "acceso" : "spento")
+                       << ", richiesta " << (current ? "attuale" : "superata")
+                       << " (percorso " << (result.request.path == Path::Tx ? "TX" : "RX")
+                       << ", ultima voluta " << last_wanted_[index] << " Hz, id " << result.request.id << ")"
+                       << ", attese per il PTT rimaste " << frequency_ptt_tail_waits_remaining_[index]
+                       << ", rinvii rimasti " << frequency_resends_remaining_[index]
+                       << ", letta " << (index ? actual_.tx_frequency () : actual_.frequency ()) << " Hz"
+                       << ", split " << (actual_.split () ? "si" : "no"));
           result.outcome = Outcome::Failed;
           Q_EMIT frequency_result (result);
         }

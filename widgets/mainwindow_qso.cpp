@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
 #include "NbmLocatorVote.hpp"
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (10/12, voce 148)
 #include "ui_mainwindow.h"
@@ -237,10 +238,14 @@ QsoLogData MainWindow::captureLogQso ()
   // della Multi Answer il cursore RX non e' sulla stazione registrata (nbmMaLogSlot): li' resta l'audio TX di prima
   {
     bool const maSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
-    auto const lf = nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
-                                                    qint64 (m_operatingFrequency.rx ()),
-                                                    ui->TxFreqSpinBox->value (),
-                                                    maSlots ? -1 : ui->RxFreqSpinBox->value ());
+    // voce 553 (DK5EW): con «Registra la frequenza del dial» FREQ = dial RX (144,174 e non 144,1762); lo stesso valore va
+    // nell'ADIF, in UDP e nei log in rete, che partono tutti da questo dialFreq (LogQSO::accept, MainWindow::acceptQSO)
+    auto const lf = nbm::crossband::dialOnly (
+      nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
+                                      qint64 (m_operatingFrequency.rx ()),
+                                      ui->TxFreqSpinBox->value (),
+                                      maSlots ? -1 : ui->RxFreqSpinBox->value ()),
+      qint64 (m_operatingFrequency.rx ()), m_config.log_dial_frequency ());
     data.dialFreq = Frequency (lf.freq);
     data.freqRx = Frequency (lf.freqRx);
     data.satName = lf.satName;
@@ -316,10 +321,20 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
       {
         LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
                   << " gia' registrato da meno di 10 minuti: niente seconda registrazione automatica");
+        // IC8TEM-Claude (22/12, voce 553, revisione): il QSO e' finito lo stesso: per la MA a uno slot si chiude (come il
+        // ramo senza registrazione in guiUpdate), se no restava sul bersaglio fino al limite delle prove. Una volta sola
+        // per QSO (segno nbmMaClosed nel QsoCompletion)
+        nbmMaQsoClosed (data.call, context.get (), true);
         return;
       }
   }
-  data.nbmNoDialog = automatic && noDialog;
+  // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»): con la MA
+  // accesa e «Registra in automatico i QSO della Multi Answer» le sue registrazioni (fine QSO dell'auto-sequenza, slot che
+  // chiude) non aprono la finestra Log QSO. Doppioni: restano le guardie di sopra (10 minuti, gia' registrato dalla MA)
+  data.nbmMa = m_nbmMaOn;
+  data.nbmNoDialog = nbm::malog::noDialog (automatic, noDialog, data.nbmMa, automatic || m_nbmMaSlotLogging, m_nbmMa.autoLog);
+  if (data.nbmNoDialog && !(automatic && noDialog))
+    LOG_INFO ("LOG QSO " << data.call.toStdString () << ": Multi Answer, registrazione automatica senza finestra");
   if (context->confirmedAt.isValid ())
     data.dateTimeOff = qMax (data.dateTimeOn, context->confirmedAt);
   if (context->logState != QsoCompletion::LogState::Accepted)
@@ -422,6 +437,8 @@ void MainWindow::showNextLogQso ()
       LOG_INFO ("FT8 Activity, locatore " << detail.toStdString ());
       if (!g.isEmpty ()) m_openLogQso->data.grid = g;
     }
+  // voce 553: log diviso della MA, deciso qui una volta per QSO (LogQSO::accept salta wsjtx.log, acceptQSO il resto)
+  m_openLogQso->data.nbmSplit = nbm::malog::toSplitFile (m_nbmMa.splitLog, m_openLogQso->data.nbmMa);
   m_logDlg->initLogQSO (m_openLogQso->data);
   // voce 405: riportata sullo schermo di NBMODES solo se e' finita fuori da tutti gli schermi (chi la tiene su un altro
   // monitor apposta se la lascia li'); col pulsante Log QSO invece viene sempre qui (nbmShowLogDlgHere)

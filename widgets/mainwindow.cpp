@@ -6796,6 +6796,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
       m_nbmExitConfirmed = true;
       m_nbmUserExit = true;   // voce 413: solo questa uscita puo' spegnere la radio
       if (wantExtract) nbmActivityExportExtract ();
+      // IC8TEM-Claude (22/12, voce 553): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
+      nbmMaSplitSessionEnd (true);
     }
   // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
   // chiude mentre trasmette o con la TX abilitata non spegne la radio
@@ -11041,7 +11043,8 @@ void MainWindow::guiUpdate()
     endState.maDriving = nbmMaDriving;
     endState.ownLogPath = SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
       || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ());
-    endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog ();
+    // voce 553: «Registra in automatico i QSO della Multi Answer» registra anche con la registrazione spenta in Impostazioni
+    endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
     if (endLog != nbm::logguard::EndLog::NotEnd) {
@@ -12898,7 +12901,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
     if (m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
       snapshot.completion.logRequested = m_qsoCompletion->logState != QsoCompletion::LogState::None;
   }
-  snapshot.loggingEnabled = m_config.prompt_to_log() || m_config.autoLog();
+  snapshot.loggingEnabled = m_config.prompt_to_log() || m_config.autoLog() || (m_nbmMaOn && m_nbmMa.autoLog);   // voce 553
   snapshot.contestHintShown = m_contestModeHintShown;
   snapshot.ncccSprint = m_config.NCCC_Sprint();
   snapshot.tx73Count = m_nTx73;
@@ -14330,7 +14333,15 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // QSO va nel file di riserva accanto al log (avviso leggero nella barra) e nel log appena si libera
   // (widgets/mainwindow_v496.cpp); il messaggio di prima solo se non si scrive neanche la riserva. Un QSO in riserva
   // e' al sicuro: esce dai Ricercati come uno nel log (revisione)
-  auto const nbmAdif = nbmAdifLog (call, grid, m_config.bands()->find(dial_freq), mode, ADIF);
+  // IC8TEM-Claude (22/12, voce 553, IC8TEM: «impostazione del log a richiesta dell'utente: se unito o diviso»): col log
+  // diviso il QSO della Multi Answer va solo nel file ADIF della sessione MA (e nei lavorati), non nel log di sempre ne'
+  // in UDP/N1MM/Club Log/QRZ/Cloudlog/eQSL (vedi logbook/NbmMaLogFile.hpp). Se quel file non si scrive il QSO non si perde:
+  // va nel log di sempre come prima
+  bool const nbmSplit = request && request->data.nbmSplit
+    && nbmMaSplitWrite (call, grid, m_config.bands()->find(dial_freq), mode, ADIF);
+  if (request && request->data.nbmSplit && !nbmSplit)
+    LOG_WARN ("LOG QSO " << call.toStdString () << ": file della Multi Answer non scrivibile, il QSO va nel log di sempre");
+  auto const nbmAdif = nbmSplit ? 0 : nbmAdifLog (call, grid, m_config.bands()->find(dial_freq), mode, ADIF);
   if (nbmAdif == 2)
     {
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
@@ -14348,7 +14359,9 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // registra senza finestra e senza segni, e IK3BNO l'ha premuto sette volte (D2UY 8 volte nel log). Ora ogni
       // registrazione riuscita, automatica o a mano, lo dice nella barra di stato
       // voce 496: col QSO in riserva resta l'avviso rosso di nbmAdifLog
-      if (nbmAdif == 0)
+      if (nbmSplit)
+        showStatusMessage (tr ("QSO with %1 logged in the Multi Answer file (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
+      else if (nbmAdif == 0)
         showStatusMessage (tr ("QSO with %1 logged (%2 %3)").arg (call, m_config.bands ()->find (dial_freq), mode));
       // voce 405: la finestra Log aperta mostra subito il QSO
       // IC8TEM-Claude (16/12, voce 447 A1, IC8TEM: «Sì, tutte e sei»): 4 s dopo e non subito. Il log arriva dopo RR73/73,
@@ -14363,6 +14376,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
   // #1 FT8 Activity: ogni QSO loggato in FT8/FT4 entra nel tabellone (QSO e moltiplicatori)
   if (mode.startsWith ("FT", Qt::CaseInsensitive)) nbmActivityLogged (grid);
 
+  // voce 553: col log diviso della MA niente UDP, N1MM, QRZ/Club Log, Cloudlog ed eQSL (fino alla fine dei log esterni)
+  if (nbmSplit)
+    LOG_INFO ("LOG QSO " << call.toStdString () << ": log diviso della Multi Answer, niente UDP, N1MM, QRZ, Club Log, Cloudlog, eQSL");
+  if (!nbmSplit) {
   m_messageClient->qso_logged (QSO_date_off, call, grid, dial_freq, mode, rpt_sent, rpt_received
                                , tx_power, comments, name, QSO_date_on, operator_call, my_call, my_grid
                                , exchange_sent, exchange_rcvd, propmode, satellite, satmode, freqRx);
@@ -14401,6 +14418,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
 
   // Log to eqsl.cc
   if (m_config.send_to_eqsl()) Eqsl->upload(m_config.eqsl_username(),m_config.eqsl_passwd(),m_config.eqsl_nickname(),call,mode,QSO_date_on,rpt_sent,m_config.bands ()->find (dial_freq),comments);
+  }   // voce 553: fine dei log esterni
 
   if (request && request->context->defersClear ()
       && !(request->context->phase == QsoCompletion::Phase::TimedOut

@@ -34,6 +34,7 @@
 #include "JttyReceiveLine.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/logbook.h"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/JttyMessages.hpp"
 #include "widgets/NbmNotifyPage.hpp"
@@ -305,6 +306,47 @@ private slots:
     QVERIFY (otherEntity.worked);
     QCOMPARE (otherEntity.worked->entity, !byMode && !includeWae);
     nbm::notifyRules ().perMode.fill (false);
+  }
+
+  // IC8TEM-Claude (22/12, voce 553, IC8TEM: «se unito o diviso»): log diviso della Multi Answer. Il QSO va solo nel file
+  // della sessione (con l'intestazione ADIF), non nel log di sempre, conta subito come lavorato e anche dopo una nuova
+  // lettura del log (la cartella MultiAnswer accanto al log entra nel caricamento)
+  void maSplitLogCountsAsWorked ()
+  {
+    createConfiguration (false);
+    configuration_.reset ();
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    QString primary;
+    QString split;
+    {
+      LogBook logbook {configuration_.get ()};
+      QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      primary = logbook.path ();
+      auto const dir = nbm::malog::folder (primary);
+      QVERIFY (QDir {}.mkpath (dir));
+      split = QDir {dir}.absoluteFilePath (nbm::malog::fileName (QDateTime::currentDateTimeUtc ()));
+      QByteArray const rec {"<call:6>DL3DCW <gridsquare:4>JO40 <mode:3>FT8 <qso_date:8>20261222 <time_on:6>192700 <band:2>2m"};
+      QVERIFY (logbook.add ("DL3DCW", "JO40", "2m", "FT8", rec, split));
+      QVERIFY (logbook.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+      QFile f {split};
+      QVERIFY (f.open (QIODevice::ReadOnly));
+      auto const text = f.readAll ();
+      QVERIFY (text.startsWith ("ADIF Export"));
+      QVERIFY (text.contains ("<eoh>"));
+      QVERIFY (text.contains ("<call:6>DL3DCW"));
+      QVERIFY (text.contains ("<eor>"));
+      QFile p {primary};
+      QVERIFY (!p.exists () || (p.open (QIODevice::ReadOnly) && !p.readAll ().contains ("DL3DCW")));
+    }
+    {
+      LogBook again {configuration_.get ()};   // come dopo un riavvio
+      QSignalSpy loaded {&again, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      QVERIFY (again.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+    }
+    QFile::remove (split);
+    QDir {}.rmdir (nbm::malog::folder (primary));
   }
 
   // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato

@@ -9,6 +9,10 @@
 #include <QStringList>
 
 #include "widgets/NbmMaLogic.hpp"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+
+#include <QDateTime>
+#include <QDir>
 
 namespace
 {
@@ -1210,6 +1214,42 @@ private slots:
     // registrazione di un altro nominativo (finestra vecchia, nominativo corretto a mano) mentre la MA lavora PA3CWS:
     // il QSO in corso non si tocca (revisione avversaria della 538)
     QCOMPARE (nbm::ma::loggedStep (false, "DL3DCW", "PA3CWS", "PA3CWS"), S::Other);
+  }
+
+  // --- voce 553 (DK5EW 22/12, decisione di IC8TEM): log automatico della MA e log unito o diviso -------------------
+
+  void maAutoLogSkipsDialogOnlyForMa ()
+  {
+    using nbm::malog::noDialog;
+    // registrazione all'RR73 (voce 5): mai finestra, con o senza MA
+    QVERIFY (noDialog (true, true, false, true, false));
+    QVERIFY (noDialog (true, true, true, true, false));
+    // «Chiedi di registrare» acceso, log automatico della MA spento: la finestra come prima (anche per gli slot)
+    QVERIFY (!noDialog (true, false, true, true, false));
+    QVERIFY (!noDialog (false, false, true, true, false));
+    // log automatico della MA acceso: fine QSO dell'auto-sequenza (automatica) e slot che chiude (fromMa) senza finestra
+    QVERIFY (noDialog (true, false, true, true, true));
+    QVERIFY (noDialog (false, false, true, true, true));
+    // ma il pulsante Log QSO premuto dall'operatore apre la finestra, e senza MA accesa non cambia niente
+    QVERIFY (!noDialog (false, false, true, false, true));
+    QVERIFY (!noDialog (true, false, false, true, true));
+  }
+
+  void maSplitLogTargetAndNames ()
+  {
+    using nbm::malog::toSplitFile;
+    QVERIFY (!toSplitFile (false, true));   // unito (di serie): log di sempre
+    QVERIFY (toSplitFile (true, true));     // diviso: solo i QSO della MA nel file a parte
+    QVERIFY (!toSplitFile (true, false));   // i QSO senza MA restano nel log di sempre
+    // cartella accanto al log, un file per sessione col momento UTC del primo QSO
+    QDir const data {QDir::tempPath ()};   // vale su Windows, Linux e Mac
+    QCOMPARE (nbm::malog::folder (data.absoluteFilePath (QStringLiteral ("wsjtx_log.adi"))),
+              data.absoluteFilePath (QStringLiteral ("MultiAnswer")));
+    QDateTime const t {QDate {2026, 12, 22}, QTime {19, 27, 15}, Qt::UTC};
+    QCOMPARE (nbm::malog::fileName (t), QStringLiteral ("multianswer_20261222_192715Z.adi"));
+    // l'ora locale si porta in UTC (i registri e l'ADIF sono in UTC)
+    QCOMPARE (nbm::malog::fileName (t.toOffsetFromUtc (3600)), QStringLiteral ("multianswer_20261222_192715Z.adi"));
+    QVERIFY (nbm::malog::fileName (t).endsWith (QStringLiteral (".adi")));   // il caricamento dei lavorati legge .adi
   }
 };
 

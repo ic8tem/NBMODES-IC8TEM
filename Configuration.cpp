@@ -1445,6 +1445,8 @@ private:
   bool report_in_comments_;
   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log (distanceToComments)
   bool distance_in_comments_;
+  // IC8TEM-Claude (22/12, voce 553, DK5EW: «Better allways log 144.174»): nel log la dial RX, senza l'audio
+  bool log_dial_frequency_;
   bool specOp_in_comments_;
   bool prompt_to_log_;
   bool autoLog_;
@@ -1683,6 +1685,7 @@ bool Configuration::log_as_RTTY () const {return m_->log_as_RTTY_;}
 bool Configuration::report_in_comments () const {return m_->report_in_comments_;}
 // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
 bool Configuration::distance_in_comments () const {return m_->distance_in_comments_;}
+bool Configuration::log_dial_frequency () const {return m_->log_dial_frequency_;}   // voce 553
 bool Configuration::specOp_in_comments () const {return m_->specOp_in_comments_;}
 bool Configuration::cloudlog_enabled () const {return m_->bCloudLog_;}
 QString Configuration::cloudlog_api_url () const {return m_->cloudLogApiUrl_;}
@@ -3732,6 +3735,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->log_as_RTTY_check_box,
     ui_->report_in_comments_check_box,
     ui_->distance_in_comments_check_box,   // IC8TEM-Claude (4/12, da JTDX)
+    ui_->log_dial_frequency_check_box,     // voce 553
     ui_->specOp_in_comments_check_box,
     ui_->psk_reporter_check_box,
     ui_->psk_reporter_tcpip_check_box,
@@ -5036,6 +5040,7 @@ void Configuration::impl::initialize_models ()
   ui_->log_as_RTTY_check_box->setChecked (log_as_RTTY_);
   ui_->report_in_comments_check_box->setChecked (report_in_comments_);
   ui_->distance_in_comments_check_box->setChecked (distance_in_comments_);   // IC8TEM-Claude (4/12, da JTDX)
+  ui_->log_dial_frequency_check_box->setChecked (log_dial_frequency_);   // voce 553
   ui_->specOp_in_comments_check_box->setChecked (specOp_in_comments_);
   ui_->prompt_to_log_check_box->setChecked (prompt_to_log_);
   ui_->cbAutoLog->setChecked(autoLog_);
@@ -5657,6 +5662,7 @@ void Configuration::impl::read_settings ()
   report_in_comments_ = settings_->value("dBtoComments", false).toBool ();
   // IC8TEM-Claude (4/12, da JTDX): chiave come le altre NBM/
   distance_in_comments_ = settings_->value ("NBM/DistanceToComments", false).toBool ();
+  log_dial_frequency_ = settings_->value ("NBM/LogDialFrequency", false).toBool ();   // voce 553, spenta di serie
   specOp_in_comments_ = settings_->value("specOptoComments", false).toBool ();
   rig_params_.rig_name = settings_->value ("Rig", TransceiverFactory::basic_transceiver_name_).toString ();
   rig_is_dummy_ = TransceiverFactory::basic_transceiver_name_ == rig_params_.rig_name;
@@ -6035,6 +6041,7 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("toRTTY", log_as_RTTY_);
   settings_->setValue ("dBtoComments", report_in_comments_);
   settings_->setValue ("NBM/DistanceToComments", distance_in_comments_);   // IC8TEM-Claude (4/12, da JTDX)
+  settings_->setValue ("NBM/LogDialFrequency", log_dial_frequency_);   // voce 553
   settings_->setValue ("specOptoComments", specOp_in_comments_);
   settings_->setValue ("Rig", rig_params_.rig_name);
   settings_->setValue ("CATNetworkPort", rig_params_.network_port);
@@ -7307,6 +7314,7 @@ void Configuration::impl::accept ()
   log_as_RTTY_ = ui_->log_as_RTTY_check_box->isChecked ();
   report_in_comments_ = ui_->report_in_comments_check_box->isChecked ();
   distance_in_comments_ = ui_->distance_in_comments_check_box->isChecked ();   // IC8TEM-Claude (4/12, da JTDX)
+  log_dial_frequency_ = ui_->log_dial_frequency_check_box->isChecked ();   // voce 553
   specOp_in_comments_ = ui_->specOp_in_comments_check_box->isChecked ();
   prompt_to_log_ = ui_->prompt_to_log_check_box->isChecked ();
   autoLog_ = ui_->cbAutoLog->isChecked();

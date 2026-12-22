@@ -1,4 +1,5 @@
 #include "WorkedBefore.hpp"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
 #include "BandGroups.hpp"
 #include <QMutex>
 #include <QMutexLocker>
@@ -1353,9 +1354,18 @@ public:
     }
     PerformanceTrace::milestone (loader_run_, "logbook.load_started");
     t1_load_timer_.start ();   // IC8TEM-Claude (4/12, T1 misura)
+    // IC8TEM-Claude (22/12, voce 553): i QSO della Multi Answer col log diviso (cartella MultiAnswer accanto al log) contano
+    // come lavorati anche dopo un riavvio. Solo se la cartella c'e': chi non divide il log non paga niente. Il controllo
+    // sul disco si fa nel thread del caricamento (revisione: un log su un disco di rete irraggiungibile non deve fermare
+    // la finestra)
     async_loader_ = QtConcurrent::run ([primary = path_, files = configuration_->supplemental_history_files (),
-                                       folders = configuration_->supplemental_history_folders (), prefixes = &prefixes_,
-                                       run = loader_run_, stop = &stop_requested_] {
+                                       folders = configuration_->supplemental_history_folders (),
+                                       ma = nbm::malog::folder (path_), prefixes = &prefixes_,
+                                       run = loader_run_, stop = &stop_requested_] () mutable {
+        if (QFileInfo {ma}.isDir ()
+            && std::none_of (folders.cbegin (), folders.cend (), [&ma] (HistoryFolder const& f) {
+                return QDir::cleanPath (f.path).compare (QDir::cleanPath (ma), Qt::CaseInsensitive) == 0;}))
+          folders.append (HistoryFolder {ma, false});
         // Baseline for the change check, taken before anything is read so that a
         // write made during the load is noticed afterwards.
         QHash<QString, file_signature> signatures;
@@ -1670,20 +1680,23 @@ bool WorkedBefore::add (QString const& call
                         , QString const& grid
                         , QString const& band
                         , QString const& mode
-                        , QByteArray const& ADIF_record)
+                        , QByteArray const& ADIF_record
+                        , QString const& target_file)
 {
   if (call.size ())
     {
       auto const& entity = m_->prefixes_.lookup (call);
-      QFile file {m_->path_};
+      // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, il record va nel suo file (vedi NbmMaLogFile.hpp)
+      auto const& target = target_file.isEmpty () ? m_->path_ : target_file;
+      QFile file {target};
       ensure_parent_directory (file.fileName ());
       // Other WSJT-X instances may share this file. Appends are serialised
       // between instances that use the lock; the record is written in one call.
-      QLockFile lock {m_->path_ + ".lock"};
+      QLockFile lock {target + ".lock"};
       lock.setStaleLockTime (30000);
       if (!lock.tryLock (2000))
         {
-          LOG_WARN ("Could not lock ADIF log file, appending anyway: " << m_->path_);
+          LOG_WARN ("Could not lock ADIF log file, appending anyway: " << target);
         }
       if (!file.open(QIODevice::WriteOnly | QIODevice::Append))
         {
@@ -1741,7 +1754,7 @@ bool WorkedBefore::add (QString const& call
           // Our own append must not look like a change made by someone else, unless
           // another writer also appended since the last read. Judge that from the
           // size seen on the open file, not from possibly cached directory metadata.
-          auto const known = m_->watched_.find (m_->path_);
+          auto const known = target_file.isEmpty () ? m_->watched_.find (m_->path_) : m_->watched_.end ();
           if (known != m_->watched_.end () && known->size == size_at_open && (known->exists || !size_at_open))
             {
               auto const after = signature_of (m_->path_);

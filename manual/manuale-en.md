@@ -2924,6 +2924,16 @@ K1ABC is already in the log. In the next period, if W9XYZ sends `R-12`, he gets 
 | **DXCC not confirmed on LoTW first** | off | push in the queue, never an extra TX |
 | **Unlock the TX slots (MSHV-IC8TEM)** | off | removes the LZ2HV limits |
 | **Auto-sequence follows who answers after I changed call (like JTDX)** | on | the W2 rule |
+| **Log Multi Answer QSOs automatically, without the Log QSO window** | off | each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on; the Log QSO button pressed by you still opens the window |
+| **Multi Answer log** (together with the main log / separate ADIF file) | together | see below |
+
+**Log together or separate.** *Together*: Multi Answer QSOs go into the main log, UDP and the online logs like the
+others. *Separate*: they go only into an ADIF file of their own, one per Multi Answer session (from switching it on to
+switching it off), in the **MultiAnswer** folder next to the log (for example `multianswer_20261222_192715Z.adi`, UTC time
+of the first QSO). They do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
+as worked, also after a restart. When you switch Multi Answer off (or close the program with Multi Answer on) a window
+tells how many QSOs there are and where the file is, with an **Open folder** button: import it into your logging
+program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost).
 
 ## Limits and unlock
 
@@ -4267,7 +4277,10 @@ In *Settings › Reporting*, **Logging** box:
 
 - **Log automatically**: the QSO goes into the log without the Log QSO window;
 - **Distance to comments** (taken from JTDX): adds to the comment the distance between your locator and the DX's; if a
-  locator is missing it adds nothing.
+  locator is missing it adds nothing;
+- **Log the dial frequency (without audio)** (off by default, idea of DK5EW): the log gets the receive dial frequency
+  (for example 144.174 MHz) instead of dial + TX audio (144.1762 MHz). The same value goes to the ADIF log, UDP and the
+  online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.
 
 ## Extract for one station (OQRS)
 

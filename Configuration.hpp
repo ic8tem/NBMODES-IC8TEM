@@ -220,6 +220,7 @@ public:
   bool log_as_RTTY () const;
   bool report_in_comments () const;
   bool distance_in_comments () const;   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
+  bool log_dial_frequency () const;     // IC8TEM-Claude (22/12, voce 553, DK5EW): FREQ del log = dial RX, senza l'audio
   bool specOp_in_comments () const;
   bool cloudlog_enabled () const;
   QString cloudlog_api_url () const override;
