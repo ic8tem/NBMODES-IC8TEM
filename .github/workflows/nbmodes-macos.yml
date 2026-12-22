@@ -52,6 +52,8 @@ jobs:
       RUNNER: ${{ matrix.runner }}
       DEPLOYMENT_TARGET: ${{ matrix.target }}
       APP_NAME: NBMODES-IC8TEM
+      # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
+      WSJT_SKIP_QMAP: 'OFF'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -274,13 +276,16 @@ jobs:
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DWSJT_SKIP_QMAP="$WSJT_SKIP_QMAP" \
             -Wno-dev 2>&1 | tee configure.log
 
       - name: Compila NBMODES
+        env:   # serve se compila-qmap.sh deve riconfigurare
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
         run: |
           set -euo pipefail
           # -k: al primo giro con Clang/libc++ si vogliono tutti gli errori in una volta, non solo il primo
-          cmake --build build -j"$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee build.log
+          bash .github/scripts/compila-qmap.sh build cmake -j"$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee build.log
 
       - name: Registro della compilazione (anche se fallisce)
         if: always()
@@ -325,7 +330,9 @@ jobs:
           ls -la "$APP/Contents/MacOS"
           test -x "$APP/Contents/MacOS/jt9"
           # voce 706: MAP65 e QMAP accanto a NBMODES, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
-          for p in map65 qmap; do [ -x "$APP/Contents/MacOS/$p" ] || { echo "::error::manca $p nel bundle"; exit 1; }; done
+          # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+          [ -x "$APP/Contents/MacOS/map65" ] || { echo "::error::manca map65 nel bundle"; exit 1; }
+          [ -x "$APP/Contents/MacOS/qmap" ] || echo "::warning::bundle senza QMAP"
           echo "app=$APP" >> "$GITHUB_OUTPUT"
 
       - name: Librerie dentro il bundle (script di WSJT-X)
@@ -588,6 +595,10 @@ jobs:
         run: |
           set -euo pipefail
           ko=0
+          if [ ! -x "${{ steps.stage.outputs.app }}/Contents/MacOS/qmap" ]; then
+            [ "$WSJT_SKIP_QMAP" = ON ] && { echo "QMAP spento con l'interruttore: niente da provare"; exit 0; }
+            echo "::error::QMAP non e' nel pacchetto (NBMODES si'): vedere il registro della compilazione"; exit 1
+          fi
           bash .github/scripts/prova-avvio-qmap.sh "${{ steps.stage.outputs.app }}/Contents/MacOS/qmap" || ko=1
           export QT_QPA_PLATFORM=offscreen
           PROVE="test_nbm_iq_qmap test_linrad_sequence test_nbm_iq_launch test_qmap_ipc"
