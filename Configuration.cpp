@@ -2512,16 +2512,6 @@ void Configuration::sync_transceiver (bool force_signal, bool enforce_mode_and_s
     }
 }
 
-void Configuration::invalidate_audio_input_device (QString /* error */)
-{
-  m_->audio_input_device_ = QAudioDeviceInfo {};
-}
-
-void Configuration::invalidate_audio_output_device (QString /* error */)
-{
-  m_->audio_output_device_ = QAudioDeviceInfo {};
-}
-
 // OTP seed can be empty, in which case it is not used, or a valid 16 character base32 string.
 bool Configuration::validate_otp_seed(QString seed)
 {
