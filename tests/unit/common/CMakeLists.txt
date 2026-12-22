@@ -2009,6 +2009,21 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
 set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (20/12, voce 551): four2a (FFTW del Fortran) da piu' thread. four2a si compila qui senza OpenMP, come nel
+# programma sul Mac, qualunque sia la variante della libreria; i lucchetti sono quelli del Mac (lib/ft8var/ft8_tsan.c)
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+add_executable (test_nbm_fftw_lock test_nbm_fftw_lock.cpp
+  ${CMAKE_SOURCE_DIR}/lib/fftw3mod.f90 ${CMAKE_SOURCE_DIR}/lib/fftw_tsan.f90 ${CMAKE_SOURCE_DIR}/lib/four2a.f90
+  ${CMAKE_SOURCE_DIR}/lib/ft8var/ft8_tsan.c)
+set_target_properties (test_nbm_fftw_lock PROPERTIES
+  Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+target_include_directories (test_nbm_fftw_lock PRIVATE ${FFTW3_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+if (NOT APPLE)
+  target_compile_definitions (test_nbm_fftw_lock PRIVATE NBM_FFTW_REAL_LOCK)
+endif ()
+target_link_libraries (test_nbm_fftw_lock Qt5::Test ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES} Threads::Threads)
+add_test (NAME test_nbm_fftw_lock COMMAND test_nbm_fftw_lock)
+set_tests_properties (test_nbm_fftw_lock PROPERTIES TIMEOUT 120)
 # IC8TEM-Claude (20/12, voce 551): risultato dei lavori in sottofondo senza abort (widgets/NbmSafeResult.hpp)
 add_executable (test_nbm_safe_result test_nbm_safe_result.cpp)
 target_include_directories (test_nbm_safe_result PRIVATE ${CMAKE_SOURCE_DIR})
