@@ -119,6 +119,7 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
       updateRadioModeStatus ();
       return;
     }
+    nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): in JTTY Abilita TX non c'e', la TX la riaccende questo
     setXIT (ui->TxFreqSpinBox->value ());
     m_jttyLiveEntryArmed = true;
     // IC8TEM-Claude (20/12, voce 544): da WSJT-X 15de7da (revisione di pulsanti ed etichette)
@@ -226,6 +227,7 @@ void MainWindow::commitJttyLiveEntry()
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
       if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
+      nbmFaultTxHoldEnd ();   // voce 651, come in setJttyPttEnabled
       setXIT (ui->TxFreqSpinBox->value ());
     }
     m_jttyAutoAdvanceIdleTimer.stop ();
@@ -573,6 +575,7 @@ void MainWindow::enqueueJttySegments(
 {
   if (m_mode != "JTTY" || m_closing || jttyDrainInProgress()
       || m_config.radio_mode_yielded () || segments.isEmpty()
+      || nbmTxHeldByMessage ()   // voce 651
       || nbmNoRigBlocksTx ()) {   // voce 591: anche i testi di N1MM e MMTTY
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);
     return;

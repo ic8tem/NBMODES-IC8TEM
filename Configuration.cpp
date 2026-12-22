@@ -287,6 +287,7 @@
 #include "Transceiver/CatAutoDetect.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"   // IC8TEM-Claude (11/12, voce 41)
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): uscita forzata
+#include "widgets/NbmCloseGuard.hpp"     // voce 652
 #include "Transceiver/Transceiver.hpp"
 #include "models/Bands.hpp"
 #include "models/IARURegions.hpp"
@@ -2152,6 +2153,18 @@ void Configuration::transceiver_offline ()
 {
   LOG_TRACE (m_->cached_rig_state_);
   m_->close_rig ();
+}
+
+void Configuration::stop_ptt_test ()
+{
+  m_->stop_test_ptt ();
+}
+
+// voce 652: le stesse righe di ~impl
+void Configuration::save_settings_now ()
+{
+  m_->settings_->setValue ("NBM/TciAudio12kSent", nbm::tciopt::sent12k.load ());
+  m_->write_settings ();
 }
 
 // IC8TEM-Claude (16/12, voce 413): regole comuni allo spegnimento alla chiusura e a quello a mano (menu Strumenti)
@@ -5108,6 +5121,7 @@ Configuration::impl::~impl ()
     PerformanceTrace::Phase settings_write {"configuration.settings_write"};
     write_settings ();
   }
+  nbm::closing::guard ().release ("radio", {});   // voce 652: il blocco sparisce con questo oggetto
 }
 
 void Configuration::impl::initialize_models ()
@@ -10649,8 +10663,10 @@ bool Configuration::impl::have_rig ()
       else if (!have_rig_box_open_)   // mai una dentro l'altra (il controllo della riconnessione gira ogni 500 ms)
         {
           QScopedValueRollback<bool> open {have_rig_box_open_, true};
+          Q_EMIT self_->rig_fault_message (true);   // voce 651
           MessageBox::critical_message (this, tr ("Rig control error")
                                         , tr ("Failed to open connection to rig"));
+          Q_EMIT self_->rig_fault_message (false);
         }
     }
   return rig_active_;
@@ -11678,6 +11694,8 @@ bool Configuration::impl::rig_share_apply (TransceiverFactory::ParameterPack& da
       if (step == Step::Keep)
         {
           rig_share_lock_ = std::move (lock);
+          // IC8TEM-Claude (22/12, voce 652): a chiusura mai finita NBMODES esce lo stesso, e questo blocco lo lascia prima
+          nbm::closing::guard ().release ("radio", [this] {if (rig_share_lock_) rig_share_lock_->unlock ();});
           LOG_INFO ("Radio: \"" << data.rig_name.toStdString () << "\" su " << where.toStdString ()
                     << " comandata da questa copia di NBMODES (blocco " << key.toStdString () << ")");
         }
@@ -11751,7 +11769,11 @@ void Configuration::impl::handle_transceiver_failure (QString const& reason)
 
   if (isVisible ())
     {
+      // IC8TEM-Claude (22/12, voce 651): a Impostazioni aperte la finestra principale non sa del guasto (qui sotto): Abilita
+      // TX, Tune e Multi Answer restavano accesi dietro il messaggio, e la TX ripartiva da sola appena la radio rispondeva
+      Q_EMIT self_->rig_fault_message (true);
       MessageBox::critical_message (this, tr ("Rig failure"), reason);
+      Q_EMIT self_->rig_fault_message (false);
     }
   else
     {

@@ -30,6 +30,10 @@ namespace TxOutputFaultPolicy
       }
     return Action::Report;
   }
+
+  // IC8TEM-Claude (22/12, voce 651): con Report la TX continua, e una finestra che blocca copriva Halt TX a radio in aria.
+  // Si apre solo se la TX e' stata fermata; se no basta il riquadro rosso
+  inline bool opensDialog (Action action) noexcept {return Action::Stop == action;}
 }
 
 #endif

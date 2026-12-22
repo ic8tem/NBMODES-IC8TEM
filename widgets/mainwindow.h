@@ -1284,7 +1284,8 @@ private:
   int m_rx_audio_buffer_frames_active {0};    // size the capture stream was last opened with
   bool m_rx_audio_buffer_restart_pending {false};
   int m_tx_audio_buffer_frames;
-  QThread m_audioThread;
+  // voce 652: nello heap: un filo fermo nel driver della scheda si abbandona, e ~QThread col filo vivo chiuderebbe NBMODES con un errore
+  QThread& m_audioThread {*new QThread};
 
   qint64  m_msErase;
   qint64  m_secBandChanged;
@@ -3668,6 +3669,17 @@ private:
   void failDecoderStartup(QString const& reason);
   void nbmDecoderLostStopTx ();   // IC8TEM-Claude (22/12, voce 604): decoder fuori uso, TX ferma (widgets/mainwindow_v496.cpp)
   bool m_nbmDecoderLost {false};  // voce 604: da li' alla chiusura niente riaccende la TX (canEnableAutoTx, setTuneEnabled)
+  // IC8TEM-Claude (22/12, voce 651): messaggi di guasto che bloccano la finestra (NbmTxMessage.hpp, mainwindow_v496.cpp)
+  void nbmMessageStopTx (QString const& title);
+  bool nbmTxOnOrStarting () const;
+  bool nbmTxHeldByMessage () const;
+  int m_nbmTxMessages {0};        // quanti ne sono aperti: finche' ce n'e' uno la TX non si accende
+  // terza revisione: anche senza messaggio. Un guasto o lo standby ha spento la TX: finche' l'operatore non la riaccende
+  // tacciono l'Aggancio, Wait & Reply, lo Sprint NCCC, l'Hound e i Reply via UDP
+  void nbmFaultTxHold ();
+  void nbmFaultTxHoldEnd ();
+  void nbmFaultTxHeldNote (char const * what);
+  bool m_nbmFaultTxHeld {false};
   bool beginDecode(
       DecodeOwner owner, decoder_params_t const * diagnosticParams = nullptr,
       DecodeOperatingContext const * diagnosticContext = nullptr);

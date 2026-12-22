@@ -134,6 +134,9 @@ namespace DecodedMessageReaction
     bool waitAndCallControlChecked {false};
     bool fullDuplexEnabled {false};
     bool txing {false};
+    // IC8TEM-Claude (22/12, voce 651): un guasto o lo standby ha spento la TX e l'operatore non l'ha ancora riaccesa: non lo
+    // fanno nemmeno Wait & Reply e i programmi che rispondono via UDP
+    bool automaticReplyHeld {false};
 
   };
 
@@ -223,6 +226,8 @@ namespace DecodedMessageReaction
     // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X «il DX risponde a un altro sulla mia frequenza TX, fermo la
     // TX» sarebbe scattata ma la scelta dell'operatore la salta: MainWindow lo scrive nel registro verboso
     bool txOnDxFrequencyKept {false};
+    // voce 651: qui la TX si sarebbe accesa, l'ha tenuta spenta automaticReplyHeld: MainWindow lo dice all'operatore
+    bool heldAfterFault {false};
   };
 
   // IC8TEM-Claude (22/12, voce 575): riga col «?» senza sigla (Motore sensibile): il «?» resta nel testo e il messaggio non

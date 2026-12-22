@@ -506,6 +506,11 @@ public:
 
   // Close down connection to rig.
   void transceiver_offline ();
+  // IC8TEM-Claude (22/12, voce 652): scrive subito le impostazioni sul disco, come il distruttore. Alla chiusura, prima delle
+  // attese che possono non finire: il distruttore viene dopo
+  void save_settings_now ();
+  // IC8TEM-Claude (22/12, voce 651): toglie il Test PTT delle Impostazioni, se e' acceso: un messaggio di guasto copre il pulsante
+  void stop_ptt_test ();
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): come transceiver_offline, ma alla chiusura normale di NBMODES,
   // con «Spegni la radio alla chiusura» spuntata, prima spegne la radio via CAT. Mai se tx_busy (TX, Tune o
   // TX abilitata), se shared (NBMODES fa da server Rigctl/TCI per altri programmi), con la radio scollegata
@@ -711,6 +716,8 @@ public:
   // CAT or PTT is about to be opened on the port the live footswitch uses
   Q_SIGNAL void footswitch_port_needed () const;
   Q_SIGNAL void transceiver_closing (bool failed) const;
+  // IC8TEM-Claude (22/12, voce 651): messaggio di guasto della radio che aspetta l'operatore: vero prima di aprirlo, falso dopo
+  Q_SIGNAL void rig_fault_message (bool open) const;
   Q_SIGNAL void leavingSettings (bool) const;
 
   // Signals a failure of a control rig CAT or PTT connection.

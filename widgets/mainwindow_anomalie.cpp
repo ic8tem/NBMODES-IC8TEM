@@ -60,6 +60,7 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
   // decodifiche (come dopo uno stop: la riaccende l'operatore)
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   if (!txOn) return {};
+  nbmFaultTxHold ();   // voce 651: ne' Wait & Reply, l'Hound, l'Aggancio e i Reply via UDP
   requestTxStop (TxEvidence::TxStopReason::Error);
   return tr ("Transmission stopped: enable it again when the audio is back.");
 }
@@ -121,6 +122,7 @@ void MainWindow::nbmPcSuspending ()
   bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1 || nbmTxAboutToStart ();
   LOG_WARN ("PC in standby o ibernazione (" NBM_POWER_NOTICE "): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
+  if (txOn) nbmFaultTxHold ();   // voce 651
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): stopTx lascia il PTT spento a ptt0Timer (200 ms) e
   // Windows puo' sospendere prima: qui il PTT si toglie subito, con lo stesso giro di stopTx2
@@ -144,6 +146,7 @@ void MainWindow::nbmPcResumed (char const * how)
   LOG_WARN ("Ripresa dopo standby o ibernazione (" << how << "): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta")
             << "; radio e audio si riaprono fra " << nbm::resume::kReopenDelayMs / 1000 << " s");
+  if (txOn) nbmFaultTxHold ();   // voce 651
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
   if (nbm::resume::revisedRules () && m_nbmAudioReconnect.retrying ())
     {

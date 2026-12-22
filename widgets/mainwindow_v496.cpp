@@ -6,12 +6,14 @@
 //  4. decoder che manca all'avvio (antivirus): «Spiego cosa fare» (widgets/NbmDecoderMissing.hpp).
 // Le decisioni sono funzioni pure con i loro test; qui solo i collegamenti con la finestra.
 #include "mainwindow.h"
+#include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "DecDataMutex.hpp"
 #include "Logger.hpp"
 #include "Audio/WavFile.hpp"
 #include "NbmDecoderRestart.hpp"
 #include "NbmDecoderMissing.hpp"
+#include "NbmTxMessage.hpp"
 #include "NbmLogWindow.hpp"
 #include "logbook/NbmAdifReserve.hpp"
 #include "NbmScreenFit.hpp"
@@ -151,14 +153,95 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
 void MainWindow::nbmDecoderLostStopTx ()
 {
   if (m_closing) return;
-  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1 || m_tx_when_ready || ptt1Timer.isActive ()
-    || TxAgainTimer.isActive () || rigTuneTimer.isActive () || m_pendingRigTune;
+  bool const txOn = nbmTxOnOrStarting ();
   LOG_WARN ("DECODER: fuori uso, NBMODES si chiude dopo il messaggio; "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
   // seconda revisione: fermarla non basta. Un Reply UDP (JTAlert, GridTracker), l'Aggancio o la Multi Answer la riaccendevano
   // dietro il messaggio: fino alla chiusura Abilita TX e Tune si rifiutano da ogni strada (canEnableAutoTx, setTuneEnabled)
   m_nbmDecoderLost = true;
+  m_config.stop_ptt_test ();   // voce 651: anche a TX spenta, la finestra principale non sa del Test PTT
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
+}
+
+// IC8TEM-Claude (22/12, voce 651): lo stesso prima di un messaggio di guasto dopo il quale NBMODES resta aperto (regole in
+// NbmTxMessage.hpp). Come Halt TX, e anche a TX gia' spenta: con il messaggio aperto o appena chiuso Multi Answer, Caccia e
+// Aggancio la accenderebbero alla prima chiamata. Chi apre il messaggio tiene un nbm::txmsg::Hold finche' non si chiude
+void MainWindow::nbmMessageStopTx (QString const& title)
+{
+  if (m_closing) return;
+  bool const txOn = nbmTxOnOrStarting ();
+  LOG_WARN ("Messaggio che aspetta l'operatore, \"" << title.toStdString () << "\": "
+            << (txOn ? "TX fermata e «Abilita TX» spento (la riaccende l'operatore)" : "TX gia' spenta"));
+  nbmCallArmHalt ();   // requestTxStop non spegne l'Aggancio
+  m_config.stop_ptt_test ();
+  m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  if (txOn)
+    {
+      nbmFaultTxHold ();
+      requestTxStop (TxEvidence::TxStopReason::Error);
+    }
+  else
+    {
+      // armati a TX spenta la accenderebbero loro: si spengono come con Halt TX, e il pulsante lo dice
+      setBestSPArmed (false);
+      if (ui->DX_Call_Button->isChecked ()) ui->DX_Call_Button->click ();
+      cancelAutomaticCQSelection ();
+      check_button_color ();
+    }
+}
+
+// IC8TEM-Claude (22/12, voce 651, seconda e terza revisione): una TX spenta da un guasto (scheda audio, radio, audio fermo,
+// finestra bloccata) o dallo standby la riaccende l'operatore: e' quello che dicono messaggi e riquadri rossi. Appena il DX
+// ripeteva la riaccendevano da soli Wait & Reply (acceso di serie), l'Hound, lo Sprint NCCC, l'Aggancio e i programmi che
+// rispondono via UDP. Si chiama solo se la TX era accesa: con la radio spenta all'avvio di NBMODES, o una porta sbagliata
+// provata nelle Impostazioni, le risposte automatiche restano come prima
+void MainWindow::nbmFaultTxHold ()
+{
+  nbmCallArmHalt ();   // requestTxStop non spegne l'Aggancio
+  // una radio che cade a Impostazioni chiuse non passa da requestTxStop: la riaccendevano anche questi, al suo ritorno
+  TxAgainTimer.stop ();
+  m_pendingRigTune = false;
+  setBestSPArmed (false);
+  m_nbmHuntTxBlocked = m_nbmMaHalt = m_nbmFaultTxHeld = true;
+}
+
+// Finisce con un gesto dell'operatore: Abilita TX (installAutoTxEnabled), Wait & Call o l'Aggancio armati dopo il guasto, che
+// chiedono a NBMODES di rispondere da solo, una trasmissione JTTY (li' Abilita TX non c'e')
+void MainWindow::nbmFaultTxHoldEnd ()
+{
+  if (!m_nbmFaultTxHeld) return;
+  m_nbmFaultTxHeld = false;
+  nbmClearAlert (QStringLiteral ("txheld"));
+}
+
+// chi lascia rispondere NBMODES da solo deve sapere perche' tace. La barra di stato si vede solo nella vista JTDX: nelle altre
+// c'e' il riquadro rosso, che resta finche' la TX non si riaccende
+void MainWindow::nbmFaultTxHeldNote (char const * what)
+{
+  auto const text = tr ("TX stays off until you press Enable Tx: a fault or standby had stopped it");
+  showStatusMessage (text);
+  static QElapsedTimer last;
+  if (last.isValid () && last.elapsed () < 10000) return;   // in MSK144 il DX ripete piu' volte al secondo
+  last.start ();
+  LOG_INFO ("TX tenuta spenta dopo un guasto o lo standby: " << what << " non la riaccende, serve Abilita TX");
+  nbmShowAlert (QStringLiteral ("txheld"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Transmission stopped"), text);
+}
+
+bool MainWindow::nbmTxOnOrStarting () const
+{
+  nbm::txmsg::Tx t;
+  t.enabled = m_auto;
+  t.onAir = m_transmitting || m_tune || g_iptt == 1 || m_jttyTxLifecycle.active () || !m_jttyTransmitQueue.empty ();
+  t.starting = m_tx_when_ready || ptt1Timer.isActive () || TxAgainTimer.isActive ();
+  t.tuner = rigTuneTimer.isActive () || m_pendingRigTune;
+  return nbm::txmsg::on (t);
+}
+
+// da nessuna strada: canEnableAutoTx, setTuneEnabled, enqueueJttySegments. L'avviso della ROS alta (showHighSWRWarning) blocca
+// la finestra senza exec (): il pedale rimetteva la portante sull'antenna guasta con l'avviso ancora aperto
+bool MainWindow::nbmTxHeldByMessage () const
+{
+  return nbm::txmsg::refused (m_nbmDecoderLost, m_nbmTxMessages + (m_swrWarning ? 1 : 0));
 }
 
 // WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.
@@ -406,12 +489,12 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
       return false;
     }
   LOG_WARN ("DECODER: non parte, " << why.toStdString () << " (" << program.toStdString ()
-            << "). Antivirus? Popup all'operatore, decodifica ferma finche' il file non torna");
+            << ")." << (nbmWindows ? " Antivirus?" : "") << " Popup all'operatore, decodifica ferma finche' il file non torna");
   m_nbmMissingFile = file;   // da subito: niente «Decoder is starting» nella barra
   // scritta, riquadro e popup fuori dal segnale del processo (a volte arriva dentro QProcess::start, nel costruttore,
   // prima che la vista NBMODES e il suo riquadro degli errori esistano)
   QTimer::singleShot (0, this, [this, file] {
-      if (m_nbmMissingFile != file) return;   // decoder gia' tornato
+      if (m_closing || m_nbmMissingFile != file) return;   // decoder gia' tornato, o NBMODES che si chiude (voce 652)
       nbmDecoderMissingBar (file);
       nbmDecoderMissingPopup (file, true);
     });
@@ -423,12 +506,11 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
 bool MainWindow::nbmDecoderMissingPopup (QString const& file, bool retry)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  // IC8TEM-Claude (22/12, voce 651): senza decoder un CQ continuava alla cieca finche' qualcuno non chiudeva il popup
+  nbmMessageStopTx (QStringLiteral ("Decoder file missing"));
+  nbm::txmsg::Hold const hold {m_nbmTxMessages};
   QMessageBox box {QMessageBox::Warning, tr ("Decoder file missing"),
-                   tr ("NBMODES cannot start the decoder because this file is missing or blocked:\n\n%1\n\n"
-                       "Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine "
-                       "(or protection history), restore the file and allow it, for example by adding the NBMODES folder "
-                       "to the exclusions. Otherwise reinstall NBMODES.\n\n"
-                       "Until the file is back, decoding does not start.").arg (file)
+                   nbm::decmissing::popupText (nbm::decmissing::thisOs (), file)
                    + (retry ? QString {} : QStringLiteral ("\n\n") + tr ("NBMODES will now close.")),
                    QMessageBox::NoButton, this};
   QPushButton * again = retry ? box.addButton (tr ("Retry"), QMessageBox::AcceptRole) : nullptr;
@@ -452,7 +534,7 @@ bool MainWindow::nbmProcessFileMissing (QString const& program)
 {
   auto const exe = nbm::decmissing::exeFile (program, nbmWindows);
   if (m_automated_test || exe.isEmpty () || QFileInfo::exists (exe)) return false;
-  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (exe).toStdString () << " (antivirus?)");
+  LOG_WARN ("DECODER: manca " << QDir::toNativeSeparators (exe).toStdString () << (nbmWindows ? " (antivirus?)" : ""));
   if (!nbm::decmissing::firstTime (m_nbmMissingShown, exe)) return true;
   nbmDecoderMissingPopup (QDir::toNativeSeparators (exe), false);
   return true;
@@ -486,8 +568,7 @@ void MainWindow::nbmDecoderMissingBar (QString const& file)
       m_nbmMissingLabel->setText (QStringLiteral ("<a href=\"#\" style=\"color:#000000;\">")
                                   + tr ("Decoder missing: decoding stopped. Click here for what to do").toHtmlEscaped ()
                                   + QStringLiteral ("</a>"));
-      m_nbmMissingLabel->setToolTip (tr ("A decoder file is missing or blocked, often by the antivirus. "
-                                         "Click to see which file and how to restore it."));
+      m_nbmMissingLabel->setToolTip (nbm::decmissing::barTip (nbm::decmissing::thisOs ()));
       connect (m_nbmMissingLabel, &QLabel::linkActivated, this, [this] {
           if (!m_nbmMissingFile.isEmpty ()) nbmDecoderMissingPopup (m_nbmMissingFile, true);
         });

@@ -6,10 +6,14 @@
 //  - chiusura chiesta da un altro programma, dall'aggiornamento, da un cambio di configurazione o da Windows che si spegne:
 //    nessuna finestra; il file si dice nel registro verboso e al prossimo avvio;
 //  - il riavvio dell'aggiornamento aspetta che la finestra Log QSO sia chiusa, la coda vuota e l'importazione finita;
-//  - la TX si ferma subito, prima di scrivere e di aspettare qualunque cosa (voce 626).
+//  - la TX si ferma subito, prima di scrivere e di aspettare qualunque cosa (voce 626);
+//  - nessuna attesa senza fine a finestra gia' sparita: il filo dell'audio fermo nel driver si abbandona (voce 652), e tutta la
+//    chiusura ha un limite (NbmCloseGuard.hpp).
 // Solo decisioni pure, cosi' si provano senza la finestra principale (test_nbm_close_order).
 #ifndef NBM_CLOSE_ORDER_HPP
 #define NBM_CLOSE_ORDER_HPP
+
+#include <atomic>
 
 namespace nbm
 {
@@ -51,6 +55,30 @@ namespace nbm
     inline bool tellAtExit (bool operatorSaidYes, bool restarting)
     {
       return operatorSaidYes && !restarting;
+    }
+
+    // IC8TEM-Claude (22/12, voce 652): ~MainWindow aspettava il filo dell'audio senza limite. Con la scheda USB staccata, un
+    // SDR piantato o CoreAudio fermo quella chiamata non torna mai: NBMODES restava acceso senza finestre, e sul Mac il
+    // doppio clic dopo non mostrava niente. Di solito il filo finisce in pochi millesimi; se no si va avanti senza aspettarlo.
+    // La DLL di un SDR si prende al massimo 3 s (NbmExtIoOpen::closeMs)
+    constexpr int kAudioWaitMs = 5000;
+
+    // fili abbandonati cosi' e ancora vivi: con uno solo il processo non puo' finire per la strada normale (i distruttori
+    // gli toglierebbero la memoria di sotto, o lo aspetterebbero): main.cpp esce diretto, a cose salvate
+    inline std::atomic<int>& abandonedThreads ()
+    {
+      static std::atomic<int> n {0};
+      return n;
+    }
+
+    // quanto main.cpp aspetta i lavori in sottofondo (copie di file, letture) prima di uscire diretto: li aspettava
+    // ~QApplication, senza limite. Le scritture del log non passano di li' (nbmLogHeldQsosNow, nbmImportStopAndWait)
+    constexpr int kPoolWaitMs = 30000;
+
+    // vero = si esce diretti, saltando i distruttori
+    inline bool exitDirect (int mshvThreads, int abandoned, bool poolDone)
+    {
+      return mshvThreads > 0 || abandoned > 0 || !poolDone;
     }
   }
 }
