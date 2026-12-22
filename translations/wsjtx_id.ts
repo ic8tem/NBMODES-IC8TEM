@@ -9373,8 +9373,8 @@ Sufiks Tipe 1:      /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Menyembunyikan tanda panggil yang belum mengunggah ke LoTW dalam jumlah hari yang dikonfigurasi (Pengaturan › Warna). Stasiun yang memanggil Anda selalu tetap terlihat.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Menyembunyikan tanda panggil yang belum mengunggah ke LoTW dalam jumlah hari yang dikonfigurasi (Pengaturan › Log dan LoTW). Stasiun yang memanggil Anda selalu tetap terlihat.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12636,8 +12636,8 @@ Tidak pernah ada rata-rata antara ping atau periode yang berbeda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Satu entri per baris: tanda panggil (K1ABC), prefiks dengan tanda bintang (3Y*), entitas DXCC dalam tanda kutip ("Bouvet") atau lokator 4 karakter (JN70). Dekodenya mendapat warna Dicari atau DXpedition (Pengaturan › Warna).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Satu entri per baris: tanda panggil (K1ABC), prefiks dengan tanda bintang (3Y*), entitas DXCC dalam tanda kutip (&quot;Bouvet&quot;) atau lokator 4 karakter (JN70). Dekodenya mendapat warna Dicari atau DXpedition (Pengaturan › Notifikasi).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23394,8 +23394,8 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>ditutup oleh server: program lain mungkin sedang memakai %1 di cluster ini (gunakan SSID, mis. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>ditutup oleh server: program lain mungkin sedang memakai %1 di cluster ini (gunakan SSID, mis. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23615,8 +23615,8 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Tidak ada konfirmasi LoTW di log. Unduh laporan Anda dari LoTW (lotwreport.adi, dengan rincian QSL) dan tambahkan di Pengaturan › Warna › Sumber riwayat…: konfirmasi dibaca dari situ tanpa menghitung QSO dua kali.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Tidak ada konfirmasi LoTW di log. Unduh laporan Anda dari LoTW (lotwreport.adi, dengan rincian QSL) dan tambahkan di Pengaturan › Log dan LoTW › Sumber riwayat…: konfirmasi dibaca dari situ tanpa menghitung QSO dua kali.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

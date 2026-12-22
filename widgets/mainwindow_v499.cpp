@@ -6,6 +6,7 @@
 #include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "models/Bands.hpp"
+#include "models/StationList.hpp"
 
 #include <functional>
 #include <memory>
@@ -103,9 +104,11 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
   QString const port = m_config.cat_serial_port ();   // vuota: CAT non seriale, TCI, solo ascolto (voce 485)
   if (!nbm::catport::watchable (port))
     {
-      // (il riquadro rosso «porta sparita» resta finche' l'operatore non lo chiude: per toglierlo da qui serve una
-      // funzione in mainwindow_nbmlayout.cpp, che questa voce non tocca)
-      if (m_nbmCatPort.missing ()) LOG_INFO ("CAT: porta da guardare tolta (radio cambiata o solo ascolto), fine attesa");
+      if (m_nbmCatPort.missing ())
+        {
+          LOG_INFO ("CAT: porta da guardare tolta (radio cambiata o solo ascolto), fine attesa");
+          nbmClearAlert (QStringLiteral ("cat"));   // voce 594: «porta sparita» non vale piu'
+        }
       m_nbmCatPort.reset ();
       m_nbmCatPortPoll.stop ();
       return false;
@@ -115,6 +118,7 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   bool const present = nbmCatPortPresent (port);
   bool const inUse = failing || m_config.is_transceiver_online () || m_nbmCatReconnect.retrying ();
+  bool const wasMissing = m_nbmCatPort.missing ();
   switch (m_nbmCatPort.check (now, port, present, inUse))
     {
     case nbm::catport::Act::Lost:
@@ -136,7 +140,7 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
             // (handle_transceiver_failure -> rigFailure, che qui trova la porta gia' segnata come mancante)
             m_config.cat_port_lost (tr ("The radio's port %1 has disappeared.").arg (port));
           }
-        nbmShowError (tr ("Rig Control Error"), text);
+        nbmShowAlert (QStringLiteral ("cat"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text);
         m_nbmCatPortPoll.start ();
         return true;
       }
@@ -147,8 +151,9 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
       m_nbmCatPortPoll.stop ();
       if (m_config.is_transceiver_online ())   // CAT gia' riaperto (Impostazioni): niente da fare
         {
-          // IC8TEM-Claude (22/12, voce 551): su Mac e Linux si toglie anche «porta sparita», che restava sullo schermo
-          if (nbm::resume::revisedRules ()) nbmHideErrorBanner (tr ("Rig Control Error"));
+          // voce 551: si toglie anche «porta sparita», che restava sullo schermo; voce 594: anche su Windows, se no
+          // terrebbe nascosti gli avvisi dell'audio
+          nbmClearAlert (QStringLiteral ("cat"));
           return false;
         }
       // la riconnessione della voce 31 (nbmReconnectTick) riapre la radio, riprova se il driver non e' ancora pronto
@@ -161,11 +166,13 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
       m_nbmCatReconnect.failed (nbm::power::uptimeMs (), nbm::catport::kSettleMs);
       m_first_error = false;   // i guasti dei tentativi restano nella serie (niente secondo tentativo immediato)
       // nel riquadro rosso al posto di «porta sparita»; lo toglie nbmCatReconnectDone quando la radio risponde
-      nbmShowError (tr ("Rig Control Error"),
+      nbmShowAlert (QStringLiteral ("cat"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"),
                     tr ("The radio's port %1 is back: reconnecting. Transmission stays off until you enable it again.")
                     .arg (port));
       return false;
     case nbm::catport::Act::Nothing:
+      // voce 594: scelta un'altra porta COM, «porta sparita» parla di quella di prima
+      if (wasMissing && !m_nbmCatPort.missing ()) nbmClearAlert (QStringLiteral ("cat"));
       break;
     }
   if (!m_nbmCatPort.missing ()) m_nbmCatPortPoll.stop ();
@@ -198,7 +205,7 @@ void MainWindow::nbmBandKnobObserve (bool nbmodesRequest)
           m_nbmBandKnobAskedMs = 0;
           m_nbmBandKnob.moved (now, band, txBand);
         }
-      return;
+      return;   // voce 511: se la frequenza chiesta e' fuori da tutte le bande lo dice la lettura della radio che segue
     }
   // senza CAT (radio None, solo ascolto, radio non in linea) nessuna manopola: la banda di lavoro segue e basta
   bool const cat = m_config.is_transceiver_online () && !m_config.is_dummy_rig () && m_rigState.online ();
@@ -206,6 +213,46 @@ void MainWindow::nbmBandKnobObserve (bool nbmodesRequest)
   using Act = nbm::ma::BandKnobGuard::Act;
   if (m_nbmBandKnob.observe (now, band, txBand, active) == Act::Wait && !m_nbmBandKnobTimer.isActive ())
     m_nbmBandKnobTimer.start ();
+  nbmOutOfBandCheck ();
+}
+
+// IC8TEM-Claude (22/12, voce 511): a ogni lettura della radio, e una volta al secondo finche' resta fuori da tutte le bande
+void MainWindow::nbmOutOfBandCheck ()
+{
+  bool const active = !m_closing && (m_nbmMaOn || m_nbmHuntOn) && m_config.is_transceiver_online ()
+    && !m_config.is_dummy_rig () && m_rigState.online ();
+  auto const& dial = m_operatingFrequency.snapshot ();
+  bool outside = false;
+  // quasi sempre la radio e' su una banda: gli offset si guardano solo se non lo e'
+  if (active && dial.rx && m_config.bands ()->find (dial.rx).isEmpty ())
+    {
+      nbm::oob::Offsets offsets;
+      for (auto const& s : m_config.stations ()->station_list ()) offsets << qMakePair (s.band_name_, qint64 (s.offset_));
+      outside = nbm::oob::outside (dial.rx, !dial.pendingRx && !dial.recoveryRequired, m_nbmXbandOn, offsets,
+                                   [this] (quint64 f) {return m_config.bands ()->find (Frequency (f));});
+    }
+  using Act = nbm::oob::Guard::Act;
+  auto const act = m_nbmOutOfBand.check (QDateTime::currentMSecsSinceEpoch (), active, outside, nbmRigBusy (),
+                                         m_nbmRxReadings, m_config.cat_reports_changes_only ());
+  if (act != Act::Wait) m_nbmOutOfBandTimer.stop ();
+  else if (!m_nbmOutOfBandTimer.isActive ())
+    {
+      if (!m_nbmOutOfBandTimer.interval ())
+        {
+          m_nbmOutOfBandTimer.setInterval (1000);
+          connect (&m_nbmOutOfBandTimer, &QTimer::timeout, this, [this] {nbmOutOfBandCheck ();});
+        }
+      m_nbmOutOfBandTimer.start ();
+    }
+  if (act != Act::Stop) return;
+  QString const mhz = QString::number (double (dial.rx) / 1.e6, 'f', 3);
+  LOG_WARN ("BANDA: la radio e' da " << nbm::oob::Guard::kStopMs / 1000 << " s su " << mhz.toStdString ()
+            << " MHz, fuori da tutte le bande, con " << (m_nbmMaOn ? "Multi Answer" : "")
+            << (m_nbmMaOn && m_nbmHuntOn ? " e " : "") << (m_nbmHuntOn ? "Caccia W&P+" : "")
+            << " accese: TX fermata, Multi Answer e Caccia spente");
+  nbmMaHuntStop (tr ("radio outside every band"));
+  nbmV497Tip (tr ("The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. "
+                  "Go back to a band and turn them on again.").arg (mhz));
 }
 
 void MainWindow::nbmBandKnobConfirm ()
@@ -234,6 +281,18 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
             << (hunt ? "Caccia W&P+" : "") << " accese: " << (txOn ? "TX fermata, " : "")
             << (ma ? "Multi Answer spenta" : "") << (ma && hunt ? ", " : "") << (hunt ? "Caccia spenta" : "")
             << ", coda della banda vecchia svuotata (" << queued << " chiamate e slot)");
+  nbmMaHuntStop (tr ("band changed on the radio"));
+  showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
+                         "the old band cleared. Turn them on again on the new band.").arg (from, to));
+}
+
+// TX, Multi Answer e Caccia fermate e coda svuotata: banda cambiata dalla manopola (voce 499) o radio fuori da tutte le
+// bande (voce 511)
+void MainWindow::nbmMaHuntStop (QString const& huntWhy)
+{
+  bool const ma = m_nbmMaOn;
+  bool const hunt = m_nbmHuntOn;
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   if (txOn) requestTxStop (TxEvidence::TxStopReason::UserHalt);
   // nbmMaSet (false) svuota coda, slot, bersaglio, prove, lasciati, ignorati e messaggi della TX; qui anche le
@@ -252,11 +311,9 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
   m_nbmMaHeardTarget = false;
   m_nbmMaCqAfterQso = false;
   m_nbmMaPrevDriving = false;
-  if (hunt) nbmHuntSet (false, tr ("band changed on the radio"));
+  if (hunt) nbmHuntSet (false, huntWhy);
   m_nbmHuntCallers.clear ();
   if (ma) nbmMaRefresh ();
-  showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
-                         "the old band cleared. Turn them on again on the new band.").arg (from, to));
 }
 
 // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (widgets/NbmIniBackup.hpp).

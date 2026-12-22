@@ -9375,8 +9375,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Slepia šaukinius, kurie per nustatytą dienų skaičių neįkėlė į LoTW (Nustatymai › Spalvos). Jus šaukiančios stotys visada lieka matomos.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Slepia šaukinius, kurie per nustatytą dienų skaičių neįkėlė į LoTW (Nustatymai › Žurnalas ir LoTW). Jus šaukiančios stotys visada lieka matomos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12638,8 +12638,8 @@ Vidurkis tarp skirtingų pingų ar periodų niekada neskaičiuojamas.</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Po vieną įrašą eilutėje: šaukinys (K1ABC), prefiksas su žvaigždute (3Y*), DXCC teritorija kabutėse ("Bouvet") arba 4 simbolių lokatorius (JN70). Jų dekodavimai gauna Ieškomų arba DX ekspedicijos spalvą (Nustatymai › Spalvos).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Po vieną įrašą eilutėje: šaukinys (K1ABC), prefiksas su žvaigždute (3Y*), DXCC teritorija kabutėse (&quot;Bouvet&quot;) arba 4 simbolių lokatorius (JN70). Jų dekodavimai gauna Ieškomų arba DX ekspedicijos spalvą (Nustatymai › Pranešimai).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23398,8 +23398,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23619,8 +23619,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Žurnale nėra LoTW patvirtinimų. Atsisiųskite savo ataskaitą iš LoTW (lotwreport.adi, su QSL duomenimis) ir pridėkite ją Nustatymai › Spalvos › Istorijos šaltiniai…: patvirtinimai iš jos nuskaitomi, QSO neskaičiuojant dukart.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Žurnale nėra LoTW patvirtinimų. Atsisiųskite savo ataskaitą iš LoTW (lotwreport.adi, su QSL duomenimis) ir pridėkite ją Nustatymai › Žurnalas ir LoTW › Istorijos šaltiniai…: patvirtinimai iš jos nuskaitomi, QSO neskaičiuojant dukart.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QTimer>
 #include <QPushButton>
+#include <QScopedValueRollback>
 #include <QRegularExpression>   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento
 
 #include "HelpTextWindow.hpp"
@@ -18,6 +19,7 @@
 #include "validators/MaidenheadLocatorValidator.hpp"
 #include "qt_helpers.hpp"
 #include "PerformanceTrace.hpp"
+#include "Logger.hpp"
 #include "NbmHunt.hpp"   // IC8TEM-Claude (4/12, da JTDX): nbm::gridDistanceKm per la distanza nel commento
 
 #include "ui_logqso.h"
@@ -411,8 +413,18 @@ void LogQSO::initLogQSO(QsoLogData const& data)
     }
 }
 
+void LogQSO::acceptAtClose ()
+{
+  if (m_accepting) return;   // l'operatore ha gia' premuto OK: finisce quello, se no il QSO andrebbe nel log due volte
+  if (ui->call->text ().trimmed ().isEmpty ()) {reject (); return;}
+  m_atClose = true;
+  accept ();
+  m_atClose = false;
+}
+
 void LogQSO::accept()
 {
+  QScopedValueRollback<bool> accepting {m_accepting, true};
   auto hisCall = ui->call->text ();
   auto hisGrid = ui->grid->text ();
   auto mode = ui->mode->text ();
@@ -475,7 +487,10 @@ void LogQSO::accept()
   // validate
   if ((SpOp::NONE < special_op && special_op < SpOp::FOX) || (special_op > SpOp::HOUND))
     {
-      if (xsent.isEmpty () || xrcvd.isEmpty ())
+      // voce 585: alla chiusura il QSO va comunque nel log ADIF, manca solo dal riepilogo del contest
+      if (m_atClose && (xsent.isEmpty () || xrcvd.isEmpty ()))
+        LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": scambio mancante, non entra nel riepilogo del contest");
+      else if (xsent.isEmpty () || xrcvd.isEmpty ())
         {
           show ();
           MessageBox::warning_message (this, tr ("Invalid QSO Data"),
@@ -483,12 +498,15 @@ void LogQSO::accept()
           return;               // without accepting
         }
 
-      if (!m_log->contest_log ()->add_QSO (m_data.dialFreq, mode, dateTimeOff, hisCall, xsent, xrcvd))
+      else if (!m_log->contest_log ()->add_QSO (m_data.dialFreq, mode, dateTimeOff, hisCall, xsent, xrcvd))
         {
+          if (m_atClose) LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": rifiutato dal riepilogo del contest");
+          else {
           show ();
           MessageBox::warning_message (this, tr ("Invalid QSO Data"),
                                        tr ("Check all fields"));
           return;               // without accepting
+          }
         }
     }
 
@@ -522,7 +540,8 @@ void LogQSO::accept()
   if (!m_data.nbmSplit) ensure_parent_directory (f.fileName ());
   if (m_data.nbmSplit) {}
   else if(!f.open(QIODevice::Text | QIODevice::Append)) {
-    MessageBox::warning_message (this, tr ("Log file error"),
+    if (m_atClose) LOG_WARN ("LOG QSO alla chiusura: " << f.fileName ().toStdString () << " non scrivibile (" << f.errorString ().toStdString () << ")");
+    else MessageBox::warning_message (this, tr ("Log file error"),
                                  tr ("Cannot open \"%1\" for append").arg (f.fileName ()),
                                  tr ("Error: %1").arg (f.errorString ()));
   } else {

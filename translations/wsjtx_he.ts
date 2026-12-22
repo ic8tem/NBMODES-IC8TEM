@@ -9374,8 +9374,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>מסתיר אותות קריאה שלא העלו ל-LoTW במספר הימים שהוגדר (הגדרות › צבעים). תחנות הקוראות לך תמיד נשארות גלויות.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>מסתיר אותות קריאה שלא העלו ל-LoTW במספר הימים שהוגדר (הגדרות › יומן ו-LoTW). תחנות הקוראות לך תמיד נשארות גלויות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>רשומה אחת בכל שורה: אות קריאה (K1ABC), קידומת עם כוכבית (3Y*), ישות DXCC במירכאות ("Bouvet") או לוקטור בן 4 תווים (JN70). הפענוחים שלהם מקבלים את צבע המבוקש או ה-DXpedition (הגדרות › צבעים).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>רשומה אחת בכל שורה: אות קריאה (K1ABC), קידומת עם כוכבית (3Y*), ישות DXCC במירכאות (&quot;Bouvet&quot;) או לוקטור בן 4 תווים (JN70). הפענוחים שלהם מקבלים את צבע המבוקש או ה-DXpedition (הגדרות › התראות).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23396,8 +23396,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>נסגר על ידי השרת: ייתכן שתוכנה אחרת משתמשת ב-%1 בקלאסטר זה (השתמש ב-SSID, למשל %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>נסגר על ידי השרת: ייתכן שתוכנה אחרת משתמשת ב-%1 בקלאסטר זה (השתמש ב-SSID, למשל %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23617,8 +23617,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>אין אישורי LoTW ביומן. הורד את הדוח שלך מ-LoTW ‏(lotwreport.adi, עם פרטי QSL) והוסף אותו בהגדרות › צבעים › מקורות היסטוריה…: האישורים נקראים ממנו בלי לספור את ה-QSO פעמיים.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>אין אישורי LoTW ביומן. הורד את הדוח שלך מ-LoTW ‏(lotwreport.adi, עם פרטי QSL) והוסף אותו בהגדרות › יומן ו-LoTW › מקורות היסטוריה…: האישורים נקראים ממנו בלי לספור את ה-QSO פעמיים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

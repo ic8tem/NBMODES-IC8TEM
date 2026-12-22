@@ -66,6 +66,9 @@ namespace nbm
     // Windows della porta [USB 2] della radio (collegata adesso? con quale driver?). Solo lettura, SetupAPI (Windows 7).
     d3xx::UsbDriver usbDriverInWindows (QString * services)
     {
+      // voce 596, solo per test_nbm_icom_d3xx: il driver che Windows darebbe alla radio
+      if (qEnvironmentVariableIsSet ("NBM_TEST_USB_DRIVER"))
+        return d3xx::usbDriverOf (true, {qEnvironmentVariable ("NBM_TEST_USB_DRIVER")});
       QStringList found;
       bool present = false;
       HDEVINFO const set = SetupDiGetClassDevsW (nullptr, L"USB", nullptr, DIGCF_PRESENT | DIGCF_ALLCLASSES);
@@ -127,9 +130,10 @@ namespace nbm
         if (!usingWu_ && QFileInfo {lib_.fileName ()}.fileName ().compare (QStringLiteral ("FTD3XXWU.dll"), Qt::CaseInsensitive) == 0)
           usingWu_ = true;
         // IC8TEM-Claude (22/12, voce 557): radio ancora spenta (o cavo staccato) quando si apre l'I/Q: prima un errore e
-        // basta, e accendendo la radio il CAT si ricollegava ma l'I/Q no. Con la FTD3XX.dll classica gia' caricata si
-        // resta in attesa e si riprova ogni 5 s, come dopo un distacco
-        if (!n && !usingWu_ && usb == d3xx::UsbDriver::NotSeen)
+        // basta, e accendendo la radio il CAT si ricollegava ma l'I/Q no. Si resta in attesa e si riprova ogni 5 s, come
+        // dopo un distacco. Voce 596: anche con la sola FTD3XXWU.dll; quando la radio arriva si guarda il suo driver
+        // (adaptDll)
+        if (!n && usb == d3xx::UsbDriver::NotSeen)
           {
             LOG_WARN ("IC-7610 diretto: radio non ancora presente, riprovo ogni 5 s");
             if (onWarning) onWarning (d3xx::noDeviceMessage (usb));
@@ -206,7 +210,8 @@ namespace nbm
       bool load (QVariantMap const& config)
       {
         failure_.clear ();
-        usingWu_ = false;
+        usingWu_ = adapted_ = false;
+        noDriver_ = 0;
 #if defined (Q_OS_WIN)
         QString const appDir = QCoreApplication::applicationDirPath ();
         QStringList roots;
@@ -333,6 +338,45 @@ namespace nbm
         usingWu_ = t.functions;
         return t.functions;
       }
+
+      // voce 596: nel thread di lettura, a porta chiusa, quando la DLL caricata non elenca niente. Una volta sola per caso
+      void adaptDll ()
+      {
+        if (adapted_) return;
+        QString services;
+        auto const usb = usbDriverInWindows (&services);
+        switch (d3xx::waitStep (usb, usingWu_))
+          {
+          case d3xx::WaitStep::Keep:
+            // radio arrivata senza driver: lo si dice al terzo tentativo (prima Windows puo' essere ancora all'opera)
+            if (usb == d3xx::UsbDriver::NoDriver && ++noDriver_ == 3 && onWarning) onWarning (d3xx::noDeviceMessage (usb));
+            break;
+          case d3xx::WaitStep::LoadWu:
+            {
+              adapted_ = true;
+              LOG_INFO (d3xx::usbDriverLine (usb, services).toStdString ());
+              LOG_INFO ("IC-7610 diretto: la radio e' arrivata col driver WinUSB, passo alla FTD3XXWU.dll");
+              std::lock_guard<std::mutex> l {handleMutex_};    // close usa abortPipe_
+              QString const classic = lib_.fileName ();
+              lib_.unload ();
+              if (!loadWu ())
+                {
+                  // Windows 7: la FTD3XXWU non si carica, si torna alla classica che si era caricata poco fa
+                  lib_.setFileName (classic);
+                  if (!lib_.load () || !resolveAll ()) createList_ = nullptr;
+                  LOG_WARN ("IC-7610 diretto: driver WinUSB ma la FTD3XXWU.dll non si carica");
+                  if (onWarning) onWarning (d3xx::noDeviceMessage (usb));
+                }
+            }
+            break;
+          case d3xx::WaitStep::ClassicMissing:
+            adapted_ = true;
+            LOG_WARN (d3xx::usbDriverLine (usb, services).toStdString ());
+            if (onWarning) onWarning (!failure_.isEmpty () ? failure_
+              : QCoreApplication::translate ("nbm::SdrAudioInput", "The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed."));
+            break;
+          }
+      }
 #endif
 
       bool resolveAll ()
@@ -365,7 +409,7 @@ namespace nbm
       bool openRadio (QString * why)
       {
         uint32_t n = 0;
-        if (createList_ (&n) != 0) n = 0;
+        if (!createList_ || createList_ (&n) != 0) n = 0;
         std::vector<FtNode> nodes (n);
         if (n && getList_ (nodes.data (), &n) != 0) n = 0;
         nodes.resize (std::min<size_t> (n, nodes.size ()));
@@ -387,6 +431,9 @@ namespace nbm
           for (size_t i = 0; i < nodes.size () && index < 0; ++i) if (!nodes[i].Description[0]) index = intptr_t (i);
         if (index < 0)
           {
+#if defined (Q_OS_WIN)
+            if (nodes.empty () && run_) adaptDll ();           // solo mentre si aspetta: al prossimo tentativo
+#endif
             *why = QCoreApplication::translate ("nbm::SdrAudioInput", "no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?");
             return false;
           }
@@ -533,6 +580,8 @@ namespace nbm
 
       QLibrary lib_;
       bool usingWu_ {false};            // voce 537: caricata la FTD3XXWU.dll inclusa (WinUSB)
+      int noDriver_ {0};                // voce 596: tentativi con la radio presente ma senza driver
+      bool adapted_ {false};            // voce 596: DLL gia' cambiata (o avviso gia' dato) mentre si aspettava la radio
       QString failure_;                 // voce 537: perche' nessuna FTD3XX.dll va bene (vuoto fuori da Windows)
       CreateList_t createList_ {};
       GetList_t getList_ {};

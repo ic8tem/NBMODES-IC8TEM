@@ -1,5 +1,10 @@
 #include "mainwindow.h"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+#include "logbook/NbmLogTail.hpp"     // IC8TEM-Claude (22/12, voce 512)
+#include "logbook/NbmAdifReserve.hpp"
+#include <QDir>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 #include "NbmLocatorVote.hpp"
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (10/12, voce 148)
 #include "ui_mainwindow.h"
@@ -262,6 +267,9 @@ QsoLogData MainWindow::captureLogQso ()
   data.contestName = m_config.Contest_Name ();
   data.individualContestName = m_config.Individual_Contest_Name ();
   data.superFox = m_config.superFox ();
+  // IC8TEM-Claude (22/12, voce 586): il segno della Multi Answer si prende con i dati, cosi' vale anche per i QSO che la
+  // voce 555 registra piu' tardi (fine TX, in sospeso) e per quelli chiusi con la MA spenta nel frattempo
+  data.nbmMa = nbm::malog::maQsoAtCapture (m_nbmMaOn, m_nbmMaSlotLogging);
   return data;
 }
 
@@ -327,11 +335,32 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
         nbmMaQsoClosed (data.call, context.get (), true);
         return;
       }
+    // IC8TEM-Claude (22/12, voce 589, controllo incrociato): lo stesso QSO e' gia' in coda per il log con un altro contesto
+    // (era in sospeso dopo un cambio in corsa e lo stesso «73» del corrispondente lo ha confermato un attimo fa)
+    auto const same = [&] (QsoLogRequest const& r) {
+        return nbm::logguard::sameQso (nbm::logguard::key (r.data.call, m_config.bands ()->find (r.data.dialFreq), r.data.mode),
+                                       r.data.dateTimeOff.toMSecsSinceEpoch (),
+                                       nbm::logguard::key (data.call, band, data.mode), data.dateTimeOff.toMSecsSinceEpoch ());
+      };
+    if (automatic && ((m_openLogQso && same (*m_openLogQso))
+                      || std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), same)))
+      {
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
+                  << " gia' in coda per il log: niente seconda registrazione automatica");
+        // il QSO e' finito lo stesso: come dopo la registrazione la TX automatica si ferma (se no partiva un CQ) e la Multi
+        // Answer va avanti; dopo la reazione in corso, come processLogRequests
+        QsoLogRequest done;
+        done.data = std::move (data);
+        done.context = context;
+        done.automatic = true;
+        QTimer::singleShot (0, this, [this, done] {applyLogCompletionEffects (done);});
+        return;
+      }
   }
   // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»): con la MA
   // accesa e «Registra in automatico i QSO della Multi Answer» le sue registrazioni (fine QSO dell'auto-sequenza, slot che
   // chiude) non aprono la finestra Log QSO. Doppioni: restano le guardie di sopra (10 minuti, gia' registrato dalla MA)
-  data.nbmMa = m_nbmMaOn;
+  // voce 586: data.nbmMa e' gia' segnato da captureLogQso (qui un istante fa, stesso valore)
   data.nbmNoDialog = nbm::malog::noDialog (automatic, noDialog, data.nbmMa, automatic || m_nbmMaSlotLogging, m_nbmMa.autoLog);
   if (data.nbmNoDialog && !(automatic && noDialog))
     LOG_INFO ("LOG QSO " << data.call.toStdString () << ": Multi Answer, registrazione automatica senza finestra");
@@ -470,4 +499,43 @@ void MainWindow::showNextLogQso ()
 void MainWindow::on_logQSOButton_clicked ()
 {
   scheduleLogQso (false);
+}
+
+// IC8TEM-Claude (22/12, voce 512, zone oscure del 18/12, IC8TEM: «QSO doppio dopo un riavvio»): le guardie dei doppioni
+// (10 minuti e Multi Answer) stanno solo in memoria e si svuotavano a ogni avvio: chi richiudeva e riapriva NBMODES subito
+// dopo un QSO lo registrava di nuovo al 73 o all'RR73 ripetuto dall'altro. All'avvio si leggono, in un thread a parte, solo
+// le code (256 KiB) del log ADIF, del file di riserva (voce 496) e dell'ultimo file della Multi Answer col log diviso
+// (voce 553): i QSO degli ultimi 10 minuti tornano nelle guardie. Log da centinaia di MB: mai il file intero
+void MainWindow::nbmLogGuardFromTail ()
+{
+  auto const log = m_config.adif_log_file_path ();
+  auto const ma = nbm::malog::folder (log);
+  auto const reserve = nbm::adifreserve::reservePath (log);
+  using Qsos = QVector<nbm::logtail::RecentQso>;
+  auto * watch = new QFutureWatcher<Qsos> {this};
+  connect (watch, &QFutureWatcherBase::finished, this, [this, watch] {
+      auto const qsos = watch->result ();
+      watch->deleteLater ();
+      if (qsos.isEmpty ()) return;
+      auto const mine = m_nbmProfGuardCall.isEmpty () ? m_config.my_callsign () : m_nbmProfGuardCall;
+      // banda come in scheduleLogQso (Bands::find della frequenza), cosi' la chiave e' la stessa
+      int const n = nbm::logtail::seedGuards (qsos, mine, [this] (nbm::logtail::RecentQso const& q) {
+          return q.freqMHz > 0 ? m_config.bands ()->find (Frequency (std::llround (q.freqMHz * 1e6))) : QString {};
+        }, m_nbmLogGuard, m_nbmMaLogged);
+      if (n) LOG_INFO ("Guardia dei doppioni dopo l'avvio: " << n << " QSO degli ultimi 10 minuti ritrovati in fondo al log");
+    });
+  watch->setFuture (QtConcurrent::run ([log, ma, reserve] {
+      Qsos all;
+      QStringList files {log, reserve};
+      auto const split = QDir {ma}.entryList ({QStringLiteral ("multianswer_*.adi")}, QDir::Files, QDir::Name);
+      if (!split.isEmpty ()) files << QDir {ma}.filePath (split.last ());   // il nome ha l'ora d'inizio: l'ultimo e' il piu' nuovo
+      auto const now = QDateTime::currentMSecsSinceEpoch ();
+      for (auto const& file : files)
+        {
+          bool fromStart = false;
+          auto const tail = nbm::logtail::readTail (file, nbm::logtail::kTailBytes, &fromStart);
+          if (!tail.isEmpty ()) all += nbm::logtail::recentQsos (tail, fromStart, now, nbm::logguard::kWindowMs);
+        }
+      return all;
+    }));
 }

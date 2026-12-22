@@ -179,6 +179,11 @@ private:
     QVERIFY (!nbm::HaltKey::matches (other));
     QKeyEvent const plain {QEvent::KeyPress, 0x0420, Qt::NoModifier, 0x23, 0x48, 0, QString {QChar {0x0440}}};
     QVERIFY (!nbm::HaltKey::matches (plain));
+    // tastiera azera: il codice 0x48 e' della «N», e Alt+N non ferma la TX
+    QKeyEvent const azeri {QEvent::KeyPress, Qt::Key_N, Qt::AltModifier, 0x31, 0x48, 0, QStringLiteral ("n")};
+    QVERIFY (!nbm::HaltKey::matches (azeri));
+    QKeyEvent const azeriH {QEvent::KeyPress, Qt::Key_H, Qt::AltModifier, 0x23, 0x4e, 0, QStringLiteral ("h")};
+    QVERIFY (nbm::HaltKey::matches (azeriH));
 #else
     QSKIP ("codice del tasto di Windows");
 #endif

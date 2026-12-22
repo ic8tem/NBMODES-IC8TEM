@@ -122,6 +122,18 @@ namespace nbm
       return maOn && slotsEffective <= 1 && automatic && !closedAlready && !call.trimmed ().isEmpty ();
     }
 
+    // IC8TEM-Claude (22/12, voce 587, controllo incrociato): Multi Answer a uno slot. Il corrispondente ha chiuso (RR73) e il
+    // mio 73 deve ancora partire: per la TX che sta per iniziare, o rimandato al periodo dopo perche' l'RR73 e' arrivato
+    // troppo tardi per il cambio in corsa. La MA prendeva subito il prossimo della coda: il 73 non partiva mai e il QSO, che
+    // si registra alla partenza del 73, non andava nel log. Ora si aspetta il 73, al massimo 4 periodi (due mie TX) e solo
+    // con Abilita TX acceso. due = il 73 e' da mandare; sinceMs = da quando si aspetta (0 = non si aspetta)
+    inline bool waitForMy73 (bool due, bool txOn, qint64& sinceMs, qint64 nowMs, qint64 periodMs)
+    {
+      if (!due || !txOn) {sinceMs = 0; return false;}
+      if (sinceMs <= 0) sinceMs = nowMs;
+      return nowMs - sinceMs < 4 * periodMs;
+    }
+
     // registrazione vera di un QSO (OK nella finestra Log QSO, o registrazione automatica)
     enum class LoggedStep
     {
@@ -660,6 +672,17 @@ namespace nbm
       return msgs;
     }
 
+    // IC8TEM-Claude (22/12, voce 611, revisione della 590; registro dell'8/12, FT4: la fase tardiva finisce a 6,2-7,4 s, 168
+    // volte su 168 prima della fine del periodo): la riga e' del periodo ancora in corso, quindi la mia TX deve ancora
+    // partire e la risposta e' quella normale, senza limite di secondi. Col PC avanti andava per caso (per l'orologio di
+    // Windows era gia' il periodo dopo); con l'orologio giusto si rispondeva un giro dopo
+    inline bool linePeriodOpen (qint64 nowMs, double trPeriodS, QString const& linePeriod)
+    {
+      qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
+      if (per <= 0 || linePeriod.size () < 6) return false;
+      return linePeriod.left (6) == QDateTime::fromMSecsSinceEpoch (nowMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
+    }
+
     // IC8TEM-Claude (6/12, IC8TEM: «se entro 3 secondi prelevi una decodifica in multianswer la puoi inserire in
     // chiamata sul periodo, se hai la coda vuota»; log 11:30:02 DK1ZB trovato dalla fase tardiva a 2,2 s e servito
     // solo un periodo dopo): una riga raccolta a periodo iniziato si serve subito (onda rifatta a TX in corso) solo se
@@ -679,7 +702,7 @@ namespace nbm
     // periodo prima non deve riportarlo indietro e cancellare le risposte gia' raccolte)
     inline bool lateLineStale (qint64 nowMs, double trPeriodS, QString const& linePeriod, QString const& maPeriod)
     {
-      if (linePeriod == maPeriod) return false;
+      if (linePeriod == maPeriod || linePeriodOpen (nowMs, trPeriodS, linePeriod)) return false;   // voce 611
       if (!answerInPeriod (nowMs, trPeriodS, linePeriod, trPeriodS)) return true;
       qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
       return maPeriod == QDateTime::fromMSecsSinceEpoch (nowMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));

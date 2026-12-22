@@ -554,8 +554,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q e ExtIO (mesma arquitetura do programa: 64 bits com a versão de 64 bits, 32 bits com a de 32 bits) controlados pelo NBMODES-IC8TEM; os outros SDR através do SDRangel (F4EXB, GPLv3), um programa à parte não incluído. A API SDRplay, o driver FTDI D3XX e as DLL ExtIO não estão incluídos: instalam-se a partir dos respetivos fabricantes.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q e ExtIO (DLL de 32 ou 64 bits) controlados pelo NBMODES-IC8TEM; os outros SDR através do SDRangel (F4EXB, GPLv3), um programa à parte não incluído. A API SDRplay, o driver FTDI D3XX e as DLL ExtIO não estão incluídos: instalam-se a partir dos respetivos fabricantes.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -11829,8 +11829,8 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Oculta os indicativos que não enviaram para o LoTW dentro do número de dias configurado (Definições › Cores). As estações que o chamam ficam sempre visíveis.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Oculta os indicativos que não enviaram para o LoTW dentro do número de dias configurado (Definições › Log e LoTW). As estações que o chamam ficam sempre visíveis.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13498,8 +13498,8 @@ Envie ao Claude o ficheiro:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Uma entrada por linha: um indicativo (K1ABC), um prefixo com asterisco (3Y*), uma entidade DXCC entre aspas (&quot;Bouvet&quot;) ou um locator de 4 caracteres (JN70). As suas descodificações recebem a cor Procurado ou DXpedition (Definições › Cores).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Uma entrada por linha: um indicativo (K1ABC), um prefixo com asterisco (3Y*), uma entidade DXCC entre aspas (&quot;Bouvet&quot;) ou um locator de 4 caracteres (JN70). As suas descodificações recebem a cor Procurado ou DXpedition (Definições › Notificações).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -18900,8 +18900,8 @@ Split livre: nenhuma frequência de TX é enviada ao rádio, sintonize-o à mão
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>DLL ExtIO, mesma arquitetura do programa (64 bits com a versão de 64 bits, 32 bits com a de 32 bits)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>DLL ExtIO (de 32 ou 64 bits)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
@@ -19407,8 +19407,8 @@ Os QSO ficam na fila e são enviados quando as credenciais mudarem (desligue e v
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Transmite uma portadora (Sintonizar) durante no máximo 25 s e move o Vol TX até o ALC do rádio indicar o alvo de Definições › Diversos. Precisa de um rádio que indique o ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Transmite uma portadora (Sintonizar) durante no máximo 25 s e move o Vol TX até o ALC do rádio indicar o alvo de Definições › Rádio. Precisa de um rádio que indique o ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -28447,8 +28447,8 @@ O ficheiro danificado foi guardado como:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>fechado pelo servidor: outro programa pode estar a usar %1 neste cluster (use um SSID, p. ex. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>fechado pelo servidor: outro programa pode estar a usar %1 neste cluster (use um SSID, p. ex. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28775,8 +28775,8 @@ O ficheiro danificado foi guardado como:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Não há confirmações LoTW no log. Descarregue o seu relatório do LoTW (lotwreport.adi, com detalhes QSL) e adicione-o em Definições › Cores › Fontes do histórico…: as confirmações são lidas daí sem contar os QSOs duas vezes.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Não há confirmações LoTW no log. Descarregue o seu relatório do LoTW (lotwreport.adi, com detalhes QSL) e adicione-o em Definições › Log e LoTW › Fontes do histórico…: as confirmações são lidas daí sem contar os QSOs duas vezes.</translation>
     </message>
 </context>
 <context>
@@ -35095,7 +35095,7 @@ Passe o rádio para receção à mão (ou desligue-o) agora.</translation>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Até mais 3 programas que recebem as mesmas mensagens UDP que o servidor UDP do separador Relatórios (p. ex. JTAlert, GridTracker e um programa de log em conjunto, sem multicast). Endereço numérico ou localhost, dois pontos e a porta.&lt;/p&gt;&lt;p&gt;Só são usados quando o servidor UDP principal está definido.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Até mais 3 programas que recebem as mesmas mensagens UDP que o servidor UDP do separador Relatórios e registo (p. ex. JTAlert, GridTracker e um programa de log em conjunto, sem multicast). Endereço numérico ou localhost, dois pontos e a porta.&lt;/p&gt;&lt;p&gt;Só são usados quando o servidor UDP principal está definido.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
@@ -38409,8 +38409,8 @@ A mudança é guardada quando carregar em OK nas Definições; Cancelar deixa tu
         <translation>Fase tardia: motor MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>só no ficheiro de definições (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Definições › Avançado</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38425,8 +38425,8 @@ A mudança é guardada quando carregar em OK nas Definições; Cancelar deixa tu
         <translation>Fase tardia: motor Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>só no ficheiro de definições (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Definições › Avançado; ☰ › Descodificar › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38553,8 +38553,8 @@ A mudança é guardada quando carregar em OK nas Definições; Cancelar deixa tu
         <translation>FSK441: 2.º descodificador (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Definições › Geral; ☰ › Descodificar › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Definições › Avançado; ☰ › Descodificar › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

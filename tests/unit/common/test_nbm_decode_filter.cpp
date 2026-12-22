@@ -22,6 +22,32 @@ private Q_SLOTS:
     QVERIFY (f.accept ({}, {}, {}, {}, true));                        // continente sconosciuto: si mostra
   }
 
+  // voce 600: chi non ha un paese noto (marittimi mobili, prefissi nuovi) per AD1CCty e' di «UN», che non e' un continente:
+  // con i continenti scelti spariva. Paesi, quadrati e «solo nuovi» decidono come prima
+  void unknownCountryIsOfNoContinent ()
+  {
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains ("case Continent::SA: return \"SA\"; default: return \"UN\"; }"));
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains (
+        "if (exact_search.endsWith (\"/MM\") || exact_search.endsWith (\"/AM\")) return {};"));
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.continents = {QStringLiteral ("EU"), QStringLiteral ("AS")};
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    QVERIFY (f.accept ("IM67", "UN", {}, {}, true));
+    QVERIFY (!f.accept ("FN31", "NA", "United States", "K", true));   // un continente non scelto si nasconde come prima
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("UN");                            // il mio nominativo non riconosciuto
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    f.dxccYes = QStringList {"I"};
+    QVERIFY (!f.accept ({}, "UN", {}, {}, true));                     // «mostra solo» un paese: il suo non si sa
+    f.dxccYes.clear ();
+    f.gridNo = QStringList {"IM67"};
+    QVERIFY (!f.accept ("IM67", "UN", {}, {}, true));
+    f.gridNo.clear ();
+    f.onlyNew = true;
+    QVERIFY (!f.accept ({}, "UN", {}, {}, false));
+  }
+
   void offOrUnknownDoesNotHide ()
   {
     nbm::DecodeFilter f;
@@ -406,16 +432,23 @@ private Q_SLOTS:
     QVERIFY (main.contains ("if (!nbmRightClosed ()) { "));
     QVERIFY (late.contains ("return pounce || (m_bestSP.armed () && m_mode == \"FT4\");"));
     QVERIFY (late.contains ("return nbmLateRouting (dt).displayRight && !nbmRightClosed ();"));
+    // chiusa vuol dire anche: nascosta dalle due liste QO-100, o mai usata da chi chiama (riga «S» del doppio ascolto)
     QVERIFY (late.contains ("return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), "
-                            "m_config.my_callsign (), +baseOf), routing.displayRight, nbmRightClosed (), "
-                            "SpecOp::FOX == m_specOp);"));
+                            "m_config.my_callsign (), +baseOf), routing.displayRight, rightNotUsed || nbmRightClosed () "
+                            "|| !ui->rh_decodes_widget->isVisibleTo (this), SpecOp::FOX == m_specOp);"));
+    QVERIFY (main.contains ("bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));"));
+    QVERIFY (main.contains ("if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    // una media non passa mai da sinistra: se e' per me e la destra e' chiusa, ci va
+    QVERIFY (main.contains ("} else if (bAvgMsg && for_us) { ui->decodedTextBrowser->displayDecodedText (decodedtext0,"));
   }
 
   static QString source (char const * file)
   {
     QFile f {QStringLiteral (NBM_SOURCE_DIR "/") + QString::fromLatin1 (file)};
     if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
-    return QString::fromUtf8 (f.readAll ()).simplified ();
+    // i commenti non contano: una chiamata solo commentata non deve sembrare codice
+    static QRegularExpression const comment {QStringLiteral ("(?:^|(?<=[\\s;{}),]))//[^\\n]*")};
+    return QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
   }
 
   // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
@@ -495,9 +528,14 @@ private Q_SLOTS:
     // la vista: righe normali, meteor scatter, tardive, a priori confermate
     QVERIFY (main.contains ("if (nbmFilterHides (decodedtext)) return; bool displayed;"));
     QVERIFY (main.contains ("bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);"));
-    QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden;"));
+    QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
+                            "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
+                            "<< l.toStdString ()); continue; }"));
+    QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
-    QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) {"));
+    QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
+                          "LOG_INFO (\"AP-filtro: confermata ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));
     QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) ui->decodedTextBrowser->displayDecodedText (dt,"));
     // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
     for (auto const * text : {&main, &late, &ap})
@@ -509,16 +547,27 @@ private Q_SLOTS:
     QVERIFY (main.contains ("bool const pounceCq = pounce && text.contains(\" CQ \") && m_config.Wait_features_enabled() "
                             "&& !nbmDirectedCqNotForMe (decodedtext.message ())"));
     QVERIFY (main.contains ("&& !nbmFilterSkipsCall (decodedtext, \"W&P\");"));
+    for (auto const * who : {"First", "Distance", "Priority", "Maximum", "Minimum"})
+      QVERIFY2 (main.contains (QStringLiteral ("bool const selectPounce%1 = pounceCq && ").arg (QString::fromLatin1 (who))), who);
     QVERIFY (main.contains ("if (nbmFilterSkipsCall (message, \"Best S+P\")) return {};"));
     QVERIFY (layout.contains ("if (!callsMe && !(m_nbmHunt.queueOn && m_nbmHunt.queue.contains (facts.sender)) "
                               "&& nbmFilterSkipsCall (d, \"CACCIA\")) continue;"));
     for (auto const * what : {
           "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
           "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
-          "if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;",
+          // voce 599: «passa sempre» in un punto solo, cosi' vale per la vista, per Frequenza RX e per la scelta di chi chiamare
+          "newOnBand, nbmIsMsMode (), id.abbreviated_name) || nbmAlwaysPassWord (decoded); }",
+          "bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const { if (!m_config.AlwaysPass ()) return false; "
+            "DecodeOutputPlan::KeywordFilterContext words; words.mode = m_mode; words.specOp = m_specOp; "
+            "words.filterBySecondWord = m_config.filters_for_word2 (); words.alwaysPass = true; "
+            "words.passKeywords = m_config.pass_keywords (); return DecodeOutputPlan::alwaysPasses (decoded, words); }",
+          "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
+            "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
+          "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
+          "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
-            "line.hiddenByFilters = nbmFilterHides (decoded);",
-          "line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded); "
+            "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "
+            "line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded); "
             "line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded); return nbm::lineView (line);",
           "f.forWaitPounce = m_settings->value (\"NBM/Filter/ForWaitPounce\", false).toBool ();",
           "auto * fWp = check (tr (\"Wait and Pounce\"), \"NBM/Filter/ForWaitPounce\", false);",

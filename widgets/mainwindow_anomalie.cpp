@@ -26,6 +26,18 @@
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
 
+// IC8TEM-Claude (22/12, voce 574): un blocco di audio di ricezione e' arrivato. Un blocco di soli zeri arriva ma non e'
+// audio; di solito bastano i primi campioni per saperlo
+void MainWindow::nbmRxAudioSeen (short const * samples, int count)
+{
+  using namespace nbm::audiostall;
+  m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+  m_nbmLastRxAudioMono = nbm::power::uptimeMs ();   // voce 495: per il controllo «nessun audio»
+  if (!hasSound (samples, count)) return;
+  m_nbmLastRxSoundMono = m_nbmLastRxAudioMono;
+  if (hasSound (samples, count, kLoudSpan)) m_nbmLastRxLoudMono = m_nbmLastRxAudioMono;
+}
+
 // Audio di ricezione fermo da 5 s (cavo USB staccato, driver bloccato): la chiama il controllo «nessun audio» del
 // riquadro Stato, una volta per buco. IC8TEM: «Avviso dopo 5 s e riprova». La TX si ferma e «Abilita TX» si spegne:
 // senza audio NBMODES non sente il corrispondente e trasmetterebbe alla cieca (o, col cavo USB della radio staccato,
@@ -212,8 +224,8 @@ bool MainWindow::nbmNoRigTxNote ()
   if (m_config.is_dummy_rig () || m_config.rig_frequency_known () || m_config.cat_thread_stuck ()) return false;
   m_nbmNoRigTxShown = true;
   showStatusMessage (tr ("Transmission not started: the radio is not connected."));
-  nbmShowErrorBesideCat ("tx", tr ("Transmission not started"),
-                         tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."));
+  nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
+                tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."), nbm::alerts::kFrontMs);
   return true;
 }
 

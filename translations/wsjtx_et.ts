@@ -554,8 +554,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ja ExtIO (sama arhitektuur kui programmil: 64-bitine 64-bitise versiooniga, 32-bitine 32-bitisega), mida juhib NBMODES-IC8TEM; teised SDR-id SDRangeli kaudu (F4EXB, GPLv3), eraldi programm, mis pole kaasas. SDRplay API, FTDI D3XX draiver ja ExtIO DLL-id pole kaasas: need paigaldatakse tootjatelt.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ja ExtIO (32- või 64-bitine DLL), mida juhib NBMODES-IC8TEM; teised SDR-id SDRangeli kaudu (F4EXB, GPLv3), eraldi programm, mis pole kaasas. SDRplay API, FTDI D3XX draiver ja ExtIO DLL-id pole kaasas: need paigaldatakse tootjatelt.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -11832,8 +11832,8 @@ Tüüp 1 sufiksid:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Peidab kutsungid, mis pole seadistatud päevade jooksul LoTW-sse üles laadinud (Seaded › Värvid). Sind kutsuvad jaamad jäävad alati nähtavaks.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Peidab kutsungid, mis pole seadistatud päevade jooksul LoTW-sse üles laadinud (Seaded › Logi ja LoTW). Sind kutsuvad jaamad jäävad alati nähtavaks.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13501,8 +13501,8 @@ Saada Claude&apos;ile fail:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Üks kirje rea kohta: kutsung (K1ABC), tärniga prefiks (3Y*), jutumärkides DXCC maa (&quot;Bouvet&quot;) või 4-märgiline lokaator (JN70). Nende dekodeeringud saavad värvi Otsitud või DX-ekspeditsioon (Seaded › Värvid).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Üks kirje rea kohta: kutsung (K1ABC), tärniga prefiks (3Y*), jutumärkides DXCC maa (&quot;Bouvet&quot;) või 4-märgiline lokaator (JN70). Nende dekodeeringud saavad värvi Otsitud või DX-ekspeditsioon (Seaded › Teavitused).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -18904,8 +18904,8 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO DLL, sama arhitektuur kui programmil (64-bitine 64-bitise versiooniga, 32-bitine 32-bitisega)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32- või 64-bitine)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
@@ -19411,8 +19411,8 @@ QSO-d jäävad järjekorda ja saadetakse, kui sisselogimisandmed muutuvad (nende
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Saadab kandevsagedust (Häälesta) kuni 25 s ja liigutab Vol TX-i, kuni raadio ALC näitab menüüs Seaded › Muud seatud sihtväärtust. Vajab raadiot, mis teatab ALC-d CAT-i kaudu.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Saadab kandevsagedust (Häälesta) kuni 25 s ja liigutab Vol TX-i, kuni raadio ALC näitab menüüs Seaded › Raadio seatud sihtväärtust. Vajab raadiot, mis teatab ALC-d CAT-i kaudu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -28420,8 +28420,8 @@ Kahjustatud fail on säilitatud nimega:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>server sulges ühenduse: võib-olla kasutab mõni teine programm selles klastris kutsungit %1 (kasuta SSID-d, nt %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>server sulges ühenduse: võib-olla kasutab mõni teine programm selles klastris kutsungit %1 (kasuta SSID-d, nt %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28748,8 +28748,8 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Logis pole LoTW kinnitusi. Laadi LoTW-st alla oma aruanne (lotwreport.adi koos QSL üksikasjadega) ja lisa see menüüs Seaded › Värvid › Ajaloo allikad…: kinnitused loetakse sealt ilma QSO-sid topelt lugemata.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Logis pole LoTW kinnitusi. Laadi LoTW-st alla oma aruanne (lotwreport.adi koos QSL üksikasjadega) ja lisa see menüüs Seaded › Logi ja LoTW › Ajaloo allikad…: kinnitused loetakse sealt ilma QSO-sid topelt lugemata.</translation>
     </message>
 </context>
 <context>
@@ -38382,8 +38382,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>Hiline faas: MSHV mootor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>ainult seadete failis (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Seaded › Täpsemad</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38398,8 +38398,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>Hiline faas: Decodiumi mootor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>ainult seadete failis (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38526,8 +38526,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>FSK441: 2. dekooder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Seaded › Üldine; ☰ › Dekodeerimine › Meteoorhajumine</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Meteoorhajumine</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

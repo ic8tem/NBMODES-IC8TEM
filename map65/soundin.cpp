@@ -1,6 +1,8 @@
 #include "soundin.h"
 #include "commons.h"
 #include "Network/LinradPacket.hpp"
+#include "Network/NbmIqLaunch.hpp"
+#include "Network/LinradSequence.hpp"
 #include <math.h>
 #include <complex>
 #include "mainwindow.h"
@@ -362,17 +364,22 @@ void SoundInThread::setPeriod(int n)
 void SoundInThread::inputUDP()
 {
   udpSocket = new QUdpSocket();
-  if(!udpSocket->bind(m_udpPort,QUdpSocket::ShareAddress) )
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES si
+  // ascolta solo questo computer, cosi' Windows non chiede il permesso del firewall
+  auto const address = NbmIqLaunch::current().active() ? QHostAddress::LocalHost : QHostAddress::Any;
+  if(!udpSocket->bind(address,m_udpPort,QUdpSocket::ShareAddress) )
   {
     emit error(tr("UDP Socket bind failed."));
     return;
   }
 
   // Set this socket's total buffer space for received UDP packets
-  udpSocket->setSocketOption (QUdpSocket::ReceiveBufferSizeSocketOption, 141600);
+  // IC8TEM-Claude (22/12, voce 565): 2 MB (prima 141600 byte, 0,18 s: una pausa del PC e i pacchetti si perdevano)
+  udpSocket->setSocketOption (QUdpSocket::ReceiveBufferSizeSocketOption, LinradSequence::SocketBytes);
 
   bool qe = quitExecution;
   LinradPacket b;
+  LinradSequence sequence;      // voce 565: silenzio al posto dei pacchetti persi, i tempi restano giusti
   bool warned_invalid_packet = false;
 
   int ntr0=99;
@@ -409,9 +416,20 @@ void SoundInThread::inputUDP()
         m_TRperiod0=m_TRperiod;
       }
       ntr0=ntr;
+      int const lost = sequence.missing (b.iblk);
+      if (lost < 0) continue;                      // pacchetto ripetuto o in ritardo
+      if (LinradSequence::early (ms % (1000 * m_TRperiod), m_rate, k)) continue;
 
       if(m_monitoring) {
         m_nrx=b.nrx;
+
+        for (int n = LinradSequence::fill (lost, ms % (1000 * m_TRperiod), iz, m_rate, k);
+             n > 0 && (k + iz) <= 60 * m_rate; --n) {
+          LinradPacket silence {};
+          silence.nrx = b.nrx;
+          int nsam=-1;
+          recvpkt_(&nsam, &silence.iblk, &silence.nrx, &k, silence.d8, silence.d8, silence.d8);
+        }
 
         // If buffer will not overflow, move data into datcom_
         if ((k + iz) <= 60 * m_rate) {

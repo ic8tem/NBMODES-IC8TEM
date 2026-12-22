@@ -242,6 +242,32 @@ namespace nbm
       return signoffCut (k, signoff) || (signoff && (startedLate || (inAir && k == Kind::Same && wasCut)));
     }
 
+    // Voce 588: una riga della fase tardiva dice a chi e' in sospeso che la conferma e' arrivata. La fase tardiva accende
+    // sempre anche il segno del secondo canale: da solo quel segno e' il secondo ricevitore SDR, che non guida il QSO
+    inline bool lateLineConfirms (bool lateLine, bool secondChannel, bool msDoubt)
+    {
+      (void) secondChannel;
+      return lateLine && !msDoubt;
+    }
+
+    // Voce 586: a fine TX il QSO si registra come quello in corso solo se il DX e' ancora lui e la Multi Answer e' accesa (o
+    // spenta) come quando i dati si sono presi; se no coi dati di allora (log diviso, registrazione automatica della MA)
+    inline bool logAsCurrentQso (bool sameDx, bool maThen, bool maNow) {return sameDx && maThen == maNow;}
+
+    // Voce 587: lui ha gia' chiuso (RR73, RRR, 73) e il mio 73 non e' ancora partito: il QSO si mette in sospeso adesso?
+    struct Before73
+    {
+      bool my73Due {false};      // Tx5 scelto, stato SIGNOFF
+      bool confirmed {false};    // la sua conferma e' arrivata
+      bool logging {false};      // qualche registrazione e' accesa
+      bool logAsked {false};     // log gia' chiesto, fatto o rifiutato, o QSO gia' chiuso dalla Multi Answer
+      bool owed {false};         // gia' in sospeso
+    };
+    inline bool oweBefore73 (Before73 const& s)
+    {
+      return s.my73Due && s.confirmed && s.logging && !s.logAsked && !s.owed;
+    }
+
     // Voce 555: registrazione in attesa della fine del periodo di TX (RR73/73 entrato in aria a periodo iniziato).
     // Se il messaggio in aria cambia ancora l'attesa si annulla (nbmTxSwitchInAir): quell'RR73 non e' mai finito. Se
     // cambia solo il campo DX call l'RR73 finisce lo stesso: si registra coi dati presi quando l'attesa e' nata, mai
@@ -321,6 +347,14 @@ namespace nbm
         return std::any_of (m_list.cbegin (), m_list.cend (), [&base] (Entry const& e) {return e.base == base;});
       }
 
+      // chi e' in sospeso (voce 588: il filtro a priori non deve trattenere la sua conferma)
+      QStringList bases () const
+      {
+        QStringList out;
+        for (auto const& e : m_list) out << e.base;
+        return out;
+      }
+
       // e' arrivata la sua conferma: la voce da registrare adesso, se c'e' (non oltre 10 minuti dopo). stillSending = la TX
       // e' accesa verso di lui: il mio 73 tagliato sta per ripartire intero e lo registra quello (registrare adesso
       // spegnerebbe la TX), la voce resta segnata come confermata
@@ -342,6 +376,14 @@ namespace nbm
         for (int i = m_list.size () - 1; i >= 0; --i)
           if (m_list[i].confirmed && (keep.isEmpty () || m_list[i].base != keep) && nowMs - m_list[i].atMs >= minAgeMs)
             out.prepend (m_list.takeAt (i));
+        return out;
+      }
+
+      // voce 585: chi resta in sospeso (alla chiusura si scrive nel registro verboso, non si perde in silenzio)
+      QStringList waiting () const
+      {
+        QStringList out;
+        for (auto const& e : m_list) out << e.base;
         return out;
       }
 

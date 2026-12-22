@@ -9374,8 +9374,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>ان کال سائنز کو چھپاتا ہے جنہوں نے ترتیب شدہ دنوں کے اندر LoTW پر اپ لوڈ نہیں کیا (Settings › Colors)۔ آپ کو کال کرنے والے اسٹیشنز ہمیشہ نظر آتے رہتے ہیں۔</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>ان کال سائنز کو چھپاتا ہے جنہوں نے ترتیب شدہ دنوں کے اندر LoTW پر اپ لوڈ نہیں کیا (Settings › Log and LoTW)۔ آپ کو کال کرنے والے اسٹیشنز ہمیشہ نظر آتے رہتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>ہر لائن میں ایک اندراج: کال سائن (K1ABC)، ستارے کے ساتھ پریفکس (3Y*)، کوٹیشن میں DXCC اینٹیٹی ("Bouvet") یا 4 حروف کا لوکیٹر (JN70)۔ ان کے ڈی کوڈز کو مطلوب یا DXpedition کا رنگ ملتا ہے (Settings › Colors)۔</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>ہر لائن میں ایک اندراج: کال سائن (K1ABC)، ستارے کے ساتھ پریفکس (3Y*)، کوٹیشن میں DXCC اینٹیٹی (&quot;Bouvet&quot;) یا 4 حروف کا لوکیٹر (JN70)۔ ان کے ڈی کوڈز کو مطلوب یا DXpedition کا رنگ ملتا ہے (Settings › Notifications)۔</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23396,8 +23396,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>سرور نے بند کر دیا: ہو سکتا ہے کوئی دوسرا پروگرام اس کلسٹر پر %1 استعمال کر رہا ہو (SSID استعمال کریں، مثلاً %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>سرور نے بند کر دیا: ہو سکتا ہے کوئی دوسرا پروگرام اس کلسٹر پر %1 استعمال کر رہا ہو (SSID استعمال کریں، مثلاً %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23617,8 +23617,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>لاگ میں LoTW کی کوئی تصدیق نہیں۔ LoTW سے اپنی رپورٹ ڈاؤن لوڈ کریں (lotwreport.adi، QSL تفصیلات کے ساتھ) اور اسے Settings › Colors › History sources… میں شامل کریں: تصدیقات اس سے پڑھی جاتی ہیں، QSOs کو دو بار گنے بغیر۔</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>لاگ میں LoTW کی کوئی تصدیق نہیں۔ LoTW سے اپنی رپورٹ ڈاؤن لوڈ کریں (lotwreport.adi، QSL تفصیلات کے ساتھ) اور اسے Settings › Log and LoTW › History sources… میں شامل کریں: تصدیقات اس سے پڑھی جاتی ہیں، QSOs کو دو بار گنے بغیر۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

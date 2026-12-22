@@ -9374,8 +9374,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Κρύβει τα σήματα κλήσης που δεν έχουν ανεβάσει στο LoTW μέσα στον ρυθμισμένο αριθμό ημερών (Ρυθμίσεις › Χρώματα). Οι σταθμοί που σας καλούν μένουν πάντα ορατοί.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Κρύβει τα σήματα κλήσης που δεν έχουν ανεβάσει στο LoTW μέσα στον ρυθμισμένο αριθμό ημερών (Ρυθμίσεις › Log και LoTW). Οι σταθμοί που σας καλούν μένουν πάντα ορατοί.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Μία καταχώριση ανά γραμμή: ένα σήμα κλήσης (K1ABC), ένα πρόθεμα με αστερίσκο (3Y*), μια οντότητα DXCC σε εισαγωγικά ("Bouvet") ή ένα locator 4 χαρακτήρων (JN70). Οι αποκωδικοποιήσεις τους παίρνουν το χρώμα Ζητούμενο ή DXpedition (Ρυθμίσεις › Χρώματα).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Μία καταχώριση ανά γραμμή: ένα σήμα κλήσης (K1ABC), ένα πρόθεμα με αστερίσκο (3Y*), μια οντότητα DXCC σε εισαγωγικά (&quot;Bouvet&quot;) ή ένα locator 4 χαρακτήρων (JN70). Οι αποκωδικοποιήσεις τους παίρνουν το χρώμα Ζητούμενο ή DXpedition (Ρυθμίσεις › Ειδοποιήσεις).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23396,8 +23396,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23617,8 +23617,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Δεν υπάρχει επιβεβαίωση LoTW στο log. Κατεβάστε την αναφορά σας από το LoTW (lotwreport.adi, με λεπτομέρειες QSL) και προσθέστε την στις Ρυθμίσεις › Χρώματα › Πηγές ιστορικού…: οι επιβεβαιώσεις διαβάζονται από εκεί χωρίς να μετρηθούν δύο φορές τα QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Δεν υπάρχει επιβεβαίωση LoTW στο log. Κατεβάστε την αναφορά σας από το LoTW (lotwreport.adi, με λεπτομέρειες QSL) και προσθέστε την στις Ρυθμίσεις › Log και LoTW › Πηγές ιστορικού…: οι επιβεβαιώσεις διαβάζονται από εκεί χωρίς να μετρηθούν δύο φορές τα QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

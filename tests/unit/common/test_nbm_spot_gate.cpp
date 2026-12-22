@@ -32,6 +32,66 @@ private Q_SLOTS:
     QTEST (rigFrequencyKnown (active, manual, answered, stuck), "known");
   }
 
+  // --- voce 596: la frequenza a video e' quella della radio? ------------------------------------------------------
+  void dialOnTheScreen_data ()
+  {
+    QTest::addColumn<bool> ("known");
+    QTest::addColumn<bool> ("manual");
+    QTest::addColumn<bool> ("listenOnly");
+    QTest::addColumn<bool> ("linkDown");
+    QTest::addColumn<bool> ("pending");
+    QTest::addColumn<bool> ("ok");
+    QTest::newRow ("radio che risponde") << true << false << false << false << false << true;
+    QTest::newRow ("radio che non ha risposto") << false << false << false << false << false << false;
+    QTest::newRow ("banda scelta e non ancora mandata") << true << false << false << false << true << false;
+    QTest::newRow ("None, banda a mano") << true << true << false << false << true << true;
+    QTest::newRow ("copia in solo ascolto: risponde la radio finta") << true << false << true << false << false << false;
+    QTest::newRow ("TCI caduto") << true << false << false << true << false << false;
+  }
+  void dialOnTheScreen ()
+  {
+    QFETCH (bool, known);
+    QFETCH (bool, manual);
+    QFETCH (bool, listenOnly);
+    QFETCH (bool, linkDown);
+    QFETCH (bool, pending);
+    QTEST (dialTrue (known, manual, listenOnly, linkDown, pending), "ok");
+  }
+
+  // il TCI cade e torna: l'operatore ha cambiato banda sull'SDR nel frattempo, il periodo in corso non si segnala
+  void tciLinkLostAndBack ()
+  {
+    PeriodWatch w;
+    qint64 const T {15000};
+    auto const second = [&] (bool down, qint64 t) {
+        return w.tick (dialTrue (true, false, false, down, false), false, t, T, 14074000, 14074000);
+      };
+    for (qint64 t = 0; t <= 20000; t += 1000) second (false, t);
+    QVERIFY (w.periodKnown ());
+    second (true, 21000);
+    QVERIFY (!w.periodKnown ());
+    QVERIFY (!w.capture (40000, T));
+    QVERIFY (second (false, 41000));
+    QVERIFY (!w.capture (45000, T));
+    second (false, 57000);
+    QVERIFY (w.periodKnown ());
+  }
+
+  // I/Q diretto dell'IC-7610 di IK0NHT: il centro e' il Main, che si sa solo dal CAT. Le altre sorgenti restano come prima
+  void wideListeningWithTheIc7610 ()
+  {
+    PeriodWatch w;
+    auto const wide = [&w] (bool ic7610, bool dial, qint64 t) {return wideDialTrue (ic7610, dial, w.capture (t, 60000));};
+    w.tick (false, false, 0, 15000, 14074000, 14074000);           // CAT su una porta sbagliata: 14,074 e' solo ricordata
+    QVERIFY (!wide (true, false, 1000));
+    QVERIFY (wide (false, false, 1000));                           // RSPlay, Airspy...: la frequenza e' dell'SDR
+    w.tick (true, false, 10000, 15000, 14074000, 14074000);        // la radio risponde a meta' di un periodo
+    QVERIFY (!wide (true, true, 17000));                           // la riga e' di un periodo cominciato prima
+    QVERIFY (!wide (true, true, 39000));
+    QVERIFY (wide (true, true, 40000));
+    QVERIFY (!wide (true, false, 90000));                          // CAT perso
+  }
+
   // la radio risponde a meta' periodo su 40 m e NBMODES la riporta sui 3,573 ricordati: quel periodo non si segnala
   void answerHalfwayWithTheRememberedDial ()
   {

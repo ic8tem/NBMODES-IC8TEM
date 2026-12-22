@@ -1,0 +1,15 @@
+; IC8TEM-Claude (22/12, voce 565): funzioni di user32.dll usate dal ponte ExtIO e dalla DLL finta delle prove (kernel32.def)
+LIBRARY user32.dll
+EXPORTS
+CreateWindowExW@48
+DefWindowProcW@16
+DestroyWindow@4
+DispatchMessageW@4
+GetMessageW@16
+KillTimer@8
+PostMessageW@16
+PostQuitMessage@4
+RegisterClassW@4
+SetTimer@16
+TranslateMessage@4
+UnregisterClassW@8

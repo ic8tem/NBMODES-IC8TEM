@@ -9373,8 +9373,8 @@ Type 1 서픽스:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>설정된 일수 안에 LoTW에 업로드하지 않은 호출부호를 숨깁니다 (설정 › 색상). 나를 호출하는 국은 항상 표시됩니다.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>설정된 일수 안에 LoTW에 업로드하지 않은 호출부호를 숨깁니다 (설정 › 로그 및 LoTW). 나를 호출하는 국은 항상 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12636,8 +12636,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>한 줄에 항목 하나: 호출부호 (K1ABC), 별표가 붙은 프리픽스 (3Y*), 따옴표 안의 DXCC 엔티티 ("Bouvet") 또는 4자리 로케이터 (JN70). 이들의 디코딩에는 Wanted 또는 DXpedition 색상이 적용됩니다 (설정 › 색상).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>한 줄에 항목 하나: 호출부호 (K1ABC), 별표가 붙은 프리픽스 (3Y*), 따옴표 안의 DXCC 엔티티 (&quot;Bouvet&quot;) 또는 4자리 로케이터 (JN70). 이들의 디코딩에는 Wanted 또는 DXpedition 알림이 적용됩니다 (설정 › 알림).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23394,8 +23394,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23615,8 +23615,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>로그에 LoTW 확인이 없습니다. LoTW에서 리포트 (QSL 세부 정보가 포함된 lotwreport.adi)를 다운로드하여 설정 › 색상 › 이력 소스…에 추가하십시오: QSO를 두 번 세지 않고 확인 정보만 읽어 옵니다.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>로그에 LoTW 확인이 없습니다. LoTW에서 리포트 (QSL 세부 정보가 포함된 lotwreport.adi)를 다운로드하여 설정 › 로그 및 LoTW › 이력 소스…에 추가하십시오: QSO를 두 번 세지 않고 확인 정보만 읽어 옵니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

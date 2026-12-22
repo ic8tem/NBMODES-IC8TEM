@@ -563,8 +563,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR:SDRplay、IC-7610、TCI I/Q 與 ExtIO(與程式相同架構:64 位元版本用 64 位元,32 位元版本用 32 位元)由 NBMODES-IC8TEM 控制;其他 SDR 透過 SDRangel(F4EXB,GPLv3,未隨附的獨立程式)。SDRplay API、FTDI D3XX 驅動程式與 ExtIO DLL 未隨附:請從各製造商安裝。</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR:SDRplay、IC-7610、TCI I/Q 與 ExtIO(32 位元或 64 位元 DLL)由 NBMODES-IC8TEM 控制;其他 SDR 透過 SDRangel(F4EXB,GPLv3,未隨附的獨立程式)。SDRplay API、FTDI D3XX 驅動程式與 ExtIO DLL 未隨附:請從各製造商安裝。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -9776,8 +9776,8 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>隱藏在設定天數內（設定 › 顏色）未上傳到 LoTW 的呼號。呼叫你的電台一律保持顯示。</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>隱藏在設定天數內（設定 › 日誌與 LoTW）未上傳到 LoTW 的呼號。呼叫你的電台一律保持顯示。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12837,8 +12837,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>每行一個項目：呼號（K1ABC）、加星號的字首（3Y*）、加引號的 DXCC 實體（&quot;Bouvet&quot;）或 4 字元網格（JN70）。它們的解碼會套用需求或 DXpedition 顏色（設定 › 顏色）。</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>每行一個項目：呼號（K1ABC）、加星號的字首（3Y*）、加引號的 DXCC 實體（&quot;Bouvet&quot;）或 4 字元網格（JN70）。它們的解碼會套用需求或 DXpedition 通知（設定 › 通知）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -19537,8 +19537,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO DLL,與程式相同架構(64 位元版本用 64 位元,32 位元版本用 32 位元)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL(32 位元或 64 位元)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
@@ -20044,8 +20044,8 @@ QSO 留在佇列中,會在憑證變更時(關閉再開啟上傳選項以輸入)�
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>發送載波(調諧)最多 25 秒,並調整 Vol TX 直到電台的 ALC 讀數達到 設定 › 其他 的目標值。需要能透過 CAT 回報 ALC 的電台。</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>發送載波(調諧)最多 25 秒,並調整 Vol TX 直到電台的 ALC 讀數達到 設定 › 電臺 的目標值。需要能透過 CAT 回報 ALC 的電台。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -29161,8 +29161,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>被伺服器關閉: 可能有另一個程式在此 cluster 上使用 %1 (請使用 SSID, 例如 %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>被伺服器關閉: 可能有另一個程式在此 cluster 上使用 %1 (請使用 SSID, 例如 %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -29412,8 +29412,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>日誌中沒有 LoTW 確認。請從 LoTW 下載你的報告 (lotwreport.adi, 含 QSL 詳細資料), 並在 設定 › 顏色 › 歷史來源… 中加入: 確認會從中讀取, 而不會重複計算 QSO。</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>日誌中沒有 LoTW 確認。請從 LoTW 下載你的報告 (lotwreport.adi, 含 QSL 詳細資料), 並在 設定 › 日誌與 LoTW › 歷史來源… 中加入: 確認會從中讀取, 而不會重複計算 QSO。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -39097,8 +39097,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後段:MSHV 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>僅在設定檔中(NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>設定 › 進階設定</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39113,8 +39113,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後段:Decodium 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>僅在設定檔中(NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>設定 › 進階設定;☰ › 解碼 › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39241,8 +39241,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441:第二解碼器(N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>設定 › 一般;☰ › 解碼 › 流星散射</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 進階設定;☰ › 解碼 › 流星散射</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

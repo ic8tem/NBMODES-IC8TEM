@@ -668,6 +668,29 @@ private slots:
     QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:13.000"), 15.0, QString {"112945"}, QString {"113000"}));
   }
 
+  // IC8TEM-Claude (22/12, voce 611, revisione della 590; registro dell'8/12 08:14:29, EU1BO DK7JK trovato a 6,5 s): in FT4
+  // la fase tardiva finisce prima della fine del periodo. La mia TX deve ancora partire: chi chiama si serve subito
+  void lateLineBeforeItsPeriodEnds ()
+  {
+    auto const ms = [] (QString const& iso) {
+      auto t = QDateTime::fromString (iso, Qt::ISODateWithMs);
+      t.setTimeSpec (Qt::UTC);
+      return t.toMSecsSinceEpoch ();
+    };
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"113000"}));
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 7.5, QString {"113007"}));   // periodo FT4 da 7,5 a 15
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"113000"}));
+    // periodo gia' finito: decide answerInPeriod, con il suo limite di secondi
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:07.600"), 7.5, QString {"113000"}));
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"112945"}));
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {}));
+    // riga del periodo in corso: mai superata, anche se la MA e' rimasta indietro (decoder principale senza righe)
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"113000"}, QString {"112945"}));
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"113000"}, QString {"112930"}));
+    // riga lenta del periodo prima con la MA gia' al periodo in corso: superata, come prima
+    QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"112952"}, QString {"113000"}));
+  }
+
   void lateReportAnswersTx1 ()
   {
     Slot sl; sl.call = "JA1AAA"; sl.tx1 = true; sl.sent = "-10";
@@ -1235,6 +1258,60 @@ private slots:
     QCOMPARE (nbm::ma::loggedStep (false, "DL3DCW", "PA3CWS", "PA3CWS"), S::Other);
   }
 
+  // --- voce 587 (controllo incrociato 22/12): un solo slot, prima il mio 73 e poi il prossimo della coda -------------
+
+  // Una MA a uno slot in FT8 con K1ABC in corso e W2XYZ in coda. A t=0 comincia la mia TX di R-10; l'RR73 di K1ABC arriva
+  // a rr73Ms. Passate della decodifica a ogni periodo; il 73 parte all'inizio del mio periodo seguente (my73Leaves) e
+  // alla partenza il QSO va nel log e il bersaglio si libera, come guiUpdate. Restituisce i passi in ordine
+  static QStringList serialSignoff (qint64 rr73Ms, bool my73Leaves, bool txOn = true)
+  {
+    qint64 const T0 = 1000000000000, period = 15000;
+    qint64 const my73At = rr73Ms < 1 * period ? 2 * period : (rr73Ms / (2 * period) + 1) * 2 * period;
+    QStringList out;
+    qint64 since = 0;
+    bool due = false, next = false;
+    for (qint64 t = 0; t <= 10 * period && !next; t += 500)
+      {
+        if (t == rr73Ms) due = true;
+        if (my73Leaves && due && t == my73At) {out << "73 K1ABC" << "log K1ABC"; due = false;}
+        if (t < rr73Ms || t % period != 14000) continue;   // passata finale: gira nbmMaComplete
+        if (nbm::ma::waitForMy73 (due, txOn, since, T0 + t, period)) {out << "attesa"; continue;}
+        out << "rispondo W2XYZ"; next = true;
+      }
+    return out;
+  }
+
+  void my73BeforeTheNextInQueue ()
+  {
+    // RR73 a 6 s della mia TX (trovato dalla fase tardiva, «troppo tardi» per il cambio in corsa): 73 al periodo dopo
+    auto const late = serialSignoff (6000, true);
+    QVERIFY (late.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (late.indexOf ("log K1ABC") >= 0);
+    QVERIFY (late.indexOf ("rispondo W2XYZ") > late.indexOf ("log K1ABC"));
+    // RR73 in tempo, nella passata finale del suo periodo: lo stesso
+    auto const onTime = serialSignoff (28500, true);
+    QVERIFY (onTime.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (onTime.indexOf ("rispondo W2XYZ") > onTime.indexOf ("log K1ABC"));
+  }
+
+  void my73WaitHasALimit ()
+  {
+    // il 73 non parte mai (finestra aperta, altro programma in TX): non si resta fermi
+    auto const never = serialSignoff (6000, false);
+    QCOMPARE (never.last (), QString {"rispondo W2XYZ"});
+    QCOMPARE (never.count ("attesa"), 4);
+    // Abilita TX spento: niente da aspettare
+    QCOMPARE (serialSignoff (6000, false, false), QStringList {"rispondo W2XYZ"});
+    // l'attesa di un QSO non accorcia quella del QSO dopo
+    qint64 since = 0;
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1000000, 15000));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1059000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (true, true, since, 1060000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (false, true, since, 1060000, 15000));
+    QCOMPARE (since, qint64 (0));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1090000, 15000));
+  }
+
   // --- voce 553 (DK5EW 22/12, decisione di IC8TEM): log automatico della MA e log unito o diviso -------------------
 
   void maAutoLogSkipsDialogOnlyForMa ()
@@ -1252,6 +1329,36 @@ private slots:
     // ma il pulsante Log QSO premuto dall'operatore apre la finestra, e senza MA accesa non cambia niente
     QVERIFY (!noDialog (false, false, true, false, true));
     QVERIFY (!noDialog (true, false, false, true, true));
+  }
+
+  // IC8TEM-Claude (22/12, voce 586, controllo incrociato): QSO della MA registrato piu' tardi (voce 555: fine TX, in
+  // sospeso dopo Halt o cambio di banda, conferma arrivata dopo) o con la MA spenta nel frattempo. Il segno si prende coi
+  // dati: il QSO va nel file della sessione e, col log automatico della MA, senza finestra Log QSO
+  void maHeldQsoKeepsMaMark ()
+  {
+    using namespace nbm::malog;
+    bool const captured = maQsoAtCapture (true, false);   // RR73 deciso con la MA accesa
+    QVERIFY (captured);
+    QVERIFY (maQsoAtCapture (false, true));                // slot registrato da nbmMaLogSlot
+    QVERIFY (!maQsoAtCapture (false, false));              // QSO normale
+    bool const maOnNow = false;                            // spenta prima della fine della TX
+    // prima: segno letto quando si registra (m_nbmMaOn), log di sempre e finestra aperta
+    QVERIFY (!toSplitFile (true, maOnNow));
+    QVERIFY (!noDialog (true, false, maOnNow, true, true));
+    // adesso: coi dati presi allora
+    auto const held = heldLog (captured, true, true, false, true, true);
+    QVERIFY (held.toSplit);
+    QVERIFY (held.noDialog);
+    // log unito: nel log di sempre, ma col log automatico della MA comunque senza finestra
+    auto const together = heldLog (captured, false, true, false, true, true);
+    QVERIFY (!together.toSplit);
+    QVERIFY (together.noDialog);
+    // al contrario: QSO normale entrato in corsa e MA accesa prima della fine della TX: resta fuori dal file della MA
+    auto const normal = heldLog (maQsoAtCapture (false, false), true, true, false, true, true);
+    QVERIFY (!normal.toSplit);
+    QVERIFY (!normal.noDialog);
+    // «Chiedi di registrare» senza log automatico della MA: la finestra come prima
+    QVERIFY (!heldLog (captured, true, true, false, true, false).noDialog);
   }
 
   void maSplitLogTargetAndNames ()

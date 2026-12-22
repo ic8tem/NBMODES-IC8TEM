@@ -79,3 +79,13 @@ target_include_directories (test_qmap_q65_connection PRIVATE ${CMAKE_BINARY_DIR}
 target_link_libraries (test_qmap_q65_connection PRIVATE qmap_impl)
 add_test (NAME test_qmap_q65_connection COMMAND test_qmap_q65_connection)
 add_test (NAME test_qmap_q65_connection_30_second_half COMMAND test_qmap_q65_connection 30)
+
+# IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): dal ricevitore finto (con
+# il campionamento, il rumore e i guai di IC-7610, SDRplay, ExtIO e TCI) alla rete e al decoder vero di QMAP
+add_executable (test_nbm_iq_qmap test_nbm_iq_qmap.cpp)
+target_include_directories (test_nbm_iq_qmap PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/qmap)
+target_link_libraries (test_nbm_iq_qmap PRIVATE qmap_impl Qt5::Test Qt5::Network Qt5::Multimedia)
+foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k)
+  add_test (NAME test_nbm_iq_qmap_${receiver} COMMAND test_nbm_iq_qmap receives:${receiver})
+  set_tests_properties (test_nbm_iq_qmap_${receiver} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1" TIMEOUT 300)
+endforeach ()

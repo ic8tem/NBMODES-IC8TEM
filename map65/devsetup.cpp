@@ -387,6 +387,20 @@ for (id = 0; id < numDevices; id++) {
   
   ui.pskBox->setChecked(mw->m_spot_to_psk_reporter);
   ui.pskReporterTcpIpBox->setChecked(mw->m_psk_reporter_tcpip);
+
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES
+  // l'ingresso lo decide NBMODES: si vede ma non si cambia, e OK non tocca i valori dell'operatore
+  if (NbmIqLaunch::current().active()) {
+    ui.sbPort->setRange(1, 65535);              // il campo va da 20000 a 51000: OK cambierebbe una porta fuori da li'
+    ui.sbPort->setValue(mw->m_udpPort);
+    for (QWidget* w : std::initializer_list<QWidget*> {
+           ui.networkRadioButton, ui.soundCardRadioButton, ui.comboBoxSndIn, ui.sbPort,
+           ui.rb95238, ui.rb96000, ui.rb128000, ui.rb192000, ui.rb256000, ui.faddEntry, ui.fCalSpinBox,
+           ui.cbIQswap, ui.sb_dB, ui.cbXpol, ui.rbAntenna, ui.rbAntennaX, ui.dPhiSpinBox}) {
+      w->setEnabled(false);
+      w->setToolTip("Set by NBMODES-IC8TEM for this run");
+    }
+  }
 }
 
 //------------------------------------------------------- accept()
