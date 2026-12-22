@@ -9,10 +9,12 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDoubleSpinBox>
+#include <QElapsedTimer>
 #include <QFontDatabase>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QTranslator>
+#include <algorithm>
 #include <QGroupBox>
 #include <QLineEdit>
 #include <QNetworkAccessManager>
@@ -28,6 +30,10 @@
 #include "MetaDataRegistry.hpp"
 #include "widgets/NbmCfgMore.hpp"
 #include "widgets/NbmTheme.hpp"
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <psapi.h>
+#endif
 #include "widgets/itoneAndicw.h"
 
 int volatile itone[MAX_NUM_SYMBOLS] {};
@@ -35,6 +41,17 @@ float gran () { return 0; }
 
 namespace
 {
+  // memoria privata del processo in MB (0 fuori da Windows)
+  double privateMb ()
+  {
+#ifdef Q_OS_WIN
+    PROCESS_MEMORY_COUNTERS_EX pmc {};
+    if (GetProcessMemoryInfo (GetCurrentProcess (), reinterpret_cast<PROCESS_MEMORY_COUNTERS *> (&pmc), sizeof pmc))
+      return pmc.PrivateUsage / (1024.0 * 1024.0);
+#endif
+    return 0;
+  }
+
   bool inside (QWidget const * w, char const * ancestor)
   {
     for (auto const * p = w; p; p = p->parentWidget ())
@@ -96,6 +113,29 @@ private Q_SLOTS:
     settings_.reset ();
   }
 
+  // i controlli della 526 nascono alla prima apertura: prima un OK non scrive niente e non avvisa i menu
+  void controlsAreBuiltOnFirstOpen ()
+  {
+    loadConfiguration (false);
+    QVERIFY (!dialog_->findChild<QWidget *> ("nbmCfg_NBM_AlcAuto"));
+    QSignalSpy keys {configuration_.get (), &Configuration::nbm_keys_changed};
+    QSignalSpy built {configuration_.get (), &Configuration::nbm_settings_built};
+    dialog_->accept ();
+    QCOMPARE (keys.count (), 0);
+    QStringList written;
+    for (auto const& k : settings_->allKeys ()) if (k.startsWith ("NBM/")) written << k;
+    for (auto const * k : {"NBM/AlcAuto", "NBM/Theme", "NBM/NtpServer", "NBM/Rotor/Port", "NBM/TxLock/Enabled"})
+      QVERIFY2 (!written.contains (QLatin1String {k}), k);
+    dialog_->show ();
+    QCOMPARE (built.count (), 1);
+    QVERIFY (dialog_->findChild<QWidget *> ("nbmCfg_NBM_AlcAuto"));
+    QVERIFY (inside (dialog_->findChild<QWidget *> ("nbmExtrasAlcBox"), "radio_tab"));
+    dialog_->hide ();
+    dialog_->show ();
+    QCOMPARE (built.count (), 1);   // una volta sola
+    dialog_->hide ();
+  }
+
   // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato, in italiano, inglese e tedesco.
   // Lenta (tre finestre complete): gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_layout)
   void noTabScrollsSidewaysAt1024_data ()
@@ -144,6 +184,46 @@ private Q_SLOTS:
       }
     dialog_->hide ();
     QVERIFY2 (wide.isEmpty (), qPrintable (language + QStringLiteral (": ") + wide.join (QStringLiteral ("; "))));
+  }
+
+  // tempo e memoria per costruire la finestra (a ogni avvio) e per la prima apertura (controlli della 526).
+  // Minimo di 10 ripetizioni: il carico del PC conta poco. Gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_time)
+  void constructionTime ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_CFG_SLOW")) QSKIP ("solo con NBM_CFG_SLOW");
+    QVector<qint64> build, open;
+    QVector<double> buildMb, openMb;
+    for (int i = 0; i < 10; ++i)
+      {
+        configuration_.reset ();
+        QCoreApplication::processEvents ();
+        double const mb0 = privateMb ();
+        QElapsedTimer t;
+        t.start ();
+        loadConfiguration (false);
+        build << t.elapsed ();
+        double const mb1 = privateMb ();
+        buildMb << mb1 - mb0;
+        qint64 at = -1;
+        double mbAt = 0;
+        auto const c = connect (configuration_.get (), &Configuration::nbm_settings_built, this,
+                                [&] {at = t.elapsed (); mbAt = privateMb ();});
+        t.restart ();
+        dialog_->show ();
+        disconnect (c);
+        dialog_->hide ();
+        QVERIFY (at >= 0);
+        open << at;
+        openMb << mbAt - mb1;
+      }
+    std::sort (build.begin (), build.end ());
+    std::sort (open.begin (), open.end ());
+    std::sort (buildMb.begin (), buildMb.end ());
+    std::sort (openMb.begin (), openMb.end ());
+    qInfo ().noquote () << QString {"MISURA voce 526: costruzione della finestra min %1 ms, mediana %2 ms, %3 MB; "
+                                    "controlli 526 alla prima apertura min %4 ms, mediana %5 ms, %6 MB"}
+      .arg (build.first ()).arg (build.at (5)).arg (buildMb.at (5), 0, 'f', 1)
+      .arg (open.first ()).arg (open.at (5)).arg (openMb.at (5), 0, 'f', 1);
   }
 
   // solo le chiavi cambiate si scrivono; un valore non valido toglie la chiave

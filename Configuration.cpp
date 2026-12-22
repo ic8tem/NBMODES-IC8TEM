@@ -1236,6 +1236,7 @@ private:
   nbm::CpuLoadPage * cpu_load_page_ {nullptr};       // voce 531: linguetta «CPU LOAD»
   nbm::CfgMore * nbm_more_ {nullptr};                // voce 526: chiavi NBM/ portate nelle linguette
   void nbm_more_build ();                            // voce 526: crea e colloca i controlli
+  void nbm_more_ensure ();                           // voce 526: li crea alla prima apertura (non all'avvio)
   QCheckBox * nbm_tci_on_ {nullptr};                 // voce 526: NBM/TciServer (casella in Segnalazione)
   QSpinBox * nbm_rigctld_port_ {nullptr};            // voce 526: NBM/RigctldPort
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
@@ -3029,6 +3030,7 @@ void Configuration::impl::showEvent (QShowEvent * event)
   // nelle prove (--test-mode) senza NBM_TEST_GUI resta l'aspetto «WSJT-X classico».
   auto const nbm_theme = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     ? QStringLiteral ("WSJT-X classico") : settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  nbm_more_ensure ();   // voce 526: anche quando la finestra si mostra senza exec (prove, foto); prima della misura
   SettingsDialogLayout::applyStyle (*this, *ui_, nbm_theme);
   QDialog::showEvent (event);
   if (!event->spontaneous ())
@@ -4749,8 +4751,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       ui_->configuration_tabs->addTab (cs, QStringLiteral ("CPU LOAD"));
       nbm_cpu_load_bind_own ();
     }
-    // IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (dopo Varie: ne sposta i riquadri)
-    nbm_more_build ();
+    // IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (dopo Varie: ne sposta i riquadri).
+    // 22/12 (sessione generale: «costruisci i blocchi nuovi solo quando servono»): la finestra si costruisce a ogni avvio
+    // anche se nessuno la apre; i controlli della 526 nascono alla prima apertura (exec o showEvent), nbm_more_ensure
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
     // IC8TEM-Claude (16/12, voce 413): solo prove a vista (--test-mode e NBM_TEST_GUI): NBM_SETTINGS_FOCUS=<nome del
@@ -6469,6 +6472,22 @@ void Configuration::impl::update_footswitch_controls ()
 // (livello RX, taratura ALC, UDP in piu', stazioni deboli) si spostano interi e restano salvati da ExtrasPage.
 // Le voci di menu con le stesse chiavi restano: MainWindow le allinea dopo l'OK (widgets/mainwindow_v526.cpp).
 // Niente timer: solo lavoro all'apertura e all'OK.
+// IC8TEM-Claude (22/12, voce 526 seguito): i controlli della 526 si costruiscono alla prima apertura. Finche' non ci sono,
+// un OK (chiamato dal programma) non scrive niente: CfgMore non esiste. La ricerca in alto e' visibile solo a finestra
+// aperta, quindi li trova sempre; le righe di CPU LOAD si riagganciano col segnale nbm_settings_built.
+void Configuration::impl::nbm_more_ensure ()
+{
+  if (nbm_more_) return;
+  QElapsedTimer t;
+  t.start ();
+  nbm_more_build ();
+  nbm_more_->load ();
+  LOG_INFO (QString {"Impostazioni: controlli NBMODES (voce 526) costruiti alla prima apertura in %1 ms"}.arg (t.elapsed ()));
+  Q_EMIT self_->nbm_settings_built ();
+  if (cpu_load_page_) cpu_load_page_->load ();         // righe riagganciate alle caselle nuove
+  if (settings_search_) settings_search_->invalidate ();
+}
+
 void Configuration::impl::nbm_more_build ()
 {
   nbm_more_ = new nbm::CfgMore {settings_, this};
@@ -7030,6 +7049,7 @@ int Configuration::impl::exec ()
   auto const ports_ms = prepare_timer.elapsed ();
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
+  nbm_more_ensure ();   // voce 526: prima di initialize_models, che poi li carica
   initialize_models ();
   auto const models_ms = prepare_timer.elapsed () - ports_ms;
   nbm_apply_prefill ();

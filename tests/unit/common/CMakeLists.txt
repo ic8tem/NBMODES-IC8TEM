@@ -477,13 +477,18 @@ set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=
 add_executable (test_nbm_cfg_more test_nbm_cfg_more.cpp)
 target_link_libraries (test_nbm_cfg_more wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Test)
 target_compile_definitions (test_nbm_cfg_more PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts" NBM_QM_DIR="${CMAKE_BINARY_DIR}")
+if (WIN32)
+  target_link_libraries (test_nbm_cfg_more psapi)   # memoria privata nella misura della costruzione
+endif ()
 # wsjtx_it.qm e wsjtx_de.qm per la prova delle linguette (il bersaglio nasce dopo, nel CMakeLists principale)
 add_dependencies (test_nbm_cfg_more translations)
 add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
 set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
-# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (it, en, de)
+# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (it, en, de); tempo e memoria della costruzione
 add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
 set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
+set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
