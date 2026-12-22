@@ -5321,11 +5321,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       }
     }
     if (!m_tci_tx_audio) {
-      if((transmit_sink_changed || m_config.restart_audio_output ()) && !m_config.audio_output_device ().isNull ()) {
-        Q_EMIT initializeAudioOutputStream (m_config.audio_output_device ()
-                                            , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
-                                            , m_tx_audio_buffer_frames);
-      }
+      // IC8TEM-Claude (22/12, voce 551, terza revisione): sul Mac la scheda si cerca per nome: quella salvata, dopo uno stop o
+      // un cavo riattaccato, ha un numero vecchio e la prima TX falliva. Su Windows e Linux e' la stessa richiesta di prima
+      if (transmit_sink_changed || m_config.restart_audio_output ()) nbmReopenTxCard ();
     }
     if (!was_monitoring && receive_source_changed && !m_tci_audio)
       Q_EMIT suspendAudioInputStream ();
@@ -12198,36 +12196,34 @@ int MainWindow::rxAudioBufferFrames () const
                                       ui->actionFull_Duplex_Mode->isChecked ());
 }
 
-void MainWindow::startSoundcardInputStream ()
+bool MainWindow::startSoundcardInputStream ()
 {
   m_rx_audio_buffer_frames_active = rxAudioBufferFrames ();
   m_rx_audio_buffer_restart_pending = false;
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): la stessa scheda, cercata per nome fra quelle
   // presenti adesso. Dopo un cavo USB staccato e riattaccato (o dopo lo standby) Windows le da' spesso un altro numero:
   // con quella salvata all'avvio il riavvio automatico ogni 5 s non la riapriva piu'.
-  QAudioDeviceInfo device = m_config.audio_input_device ();
-  if (!device.isNull ())
+  // IC8TEM-Claude (22/12, voce 551): la ricerca e' in nbmPresentDevice (mainwindow_anomalie.cpp), comune alla scheda di
+  // trasmissione; vero = la scheda scelta e' fra quelle presenti
+  QAudioDeviceInfo const saved = m_config.audio_input_device ();
+  bool present = false;
+  QAudioDeviceInfo const device = nbmPresentDevice (saved, QAudio::AudioInput, &present);
+  if (present && !(device == saved))
     {
-      auto const devices = QAudioDeviceInfo::availableDevices (QAudio::AudioInput);
-      QStringList names;
-      int exact = -1;
-      for (int i = 0; i < devices.size (); ++i)
-        {
-          names << devices.at (i).deviceName ();
-          if (exact < 0 && devices.at (i) == device) exact = i;
-        }
-      int const at = nbm::audiostall::pickByName (names, device.deviceName (), exact);
-      if (at >= 0 && at != exact)
-        {
-          LOG_INFO ("Scheda audio: \"" << device.deviceName ().toStdString ()
-                    << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
-          device = devices.at (at);
-        }
+      LOG_INFO ("Scheda audio: \"" << saved.deviceName ().toStdString ()
+                << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
+      if (nbm::audiostall::cardsByName ()) nbmReopenTxCard ();   // Mac: di solito e' lo stesso codec USB
     }
+  // sul Mac una scheda che non c'e' non si apre: ogni 5 s erano un errore e tre righe di registro. La serie riguarda
+  // l'elenco e la apre quando torna. Con l'SDR acceso la partenza passa comunque da qui (SdrAudioInput::start)
+  if (!present && !saved.isNull () && nbm::audiostall::cardsByName ()
+      && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()))
+    return false;
   Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor
                                 , m_config.audio_input_channel ());
+  return present;
 }
 
 // Full Duplex was toggled: reopen the soundcard capture stream if the

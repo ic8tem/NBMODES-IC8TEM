@@ -145,7 +145,12 @@ bool MainWindow::nbmCatPortCheck (char const * why, bool failing)
                 << m_nbmCatPort.lastDownMs () / 1000 << " s (" << why << "): CAT riaperto fra "
                 << nbm::catport::kSettleMs / 1000.0 << " s, la TX resta spenta finche' non la riaccende l'operatore");
       m_nbmCatPortPoll.stop ();
-      if (m_config.is_transceiver_online ()) return false;   // CAT gia' riaperto (Impostazioni): niente da fare
+      if (m_config.is_transceiver_online ())   // CAT gia' riaperto (Impostazioni): niente da fare
+        {
+          // IC8TEM-Claude (22/12, voce 551): su Mac e Linux si toglie anche «porta sparita», che restava sullo schermo
+          if (nbm::resume::revisedRules ()) nbmHideErrorBanner (tr ("Rig Control Error"));
+          return false;
+        }
       // la riconnessione della voce 31 (nbmReconnectTick) riapre la radio, riprova se il driver non e' ancora pronto
       // e toglie l'avviso quando risponde (nbmCatReconnectDone)
       m_nbmCatReconnect.reset ();

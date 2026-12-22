@@ -34,6 +34,30 @@ namespace nbm
 #endif
     }
 
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta dopo un errore (Mac) la si cerca
+    // sempre per nome, anche quella di trasmissione: dopo uno stop o un cavo staccato e riattaccato macOS le da' un altro
+    // identificativo, e con quello vecchio ogni TX falliva fino alle Impostazioni. Una scheda che non c'e' non si apre
+    inline constexpr bool cardsByName () {return !invalidateInputOnError ();}
+
+    // errore della scheda di ricezione: che cosa dire e se parte il riavvio ogni 5 s
+    enum class Notice
+    {
+      Quiet,     // tentativo della serie non riuscito, gia' detto
+      LogOnly,   // solo il registro
+      Banner     // riquadro rosso e serie di riavvii
+    };
+
+    // Usata dove la scheda resta scelta (cardsByName): li' la serie continua dopo ogni errore, e il riquadro tornava
+    // ogni 5 s con quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo
+    // promette, se manca l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt =
+    // Reconnect::shouldLog del tentativo in corso
+    inline Notice noticeForInputError (bool monitoring, bool retrying, int attempts, bool logAttempt)
+    {
+      if (!monitoring) return Notice::LogOnly;
+      if (retrying && attempts > 0) return logAttempt ? Notice::LogOnly : Notice::Quiet;
+      return Notice::Banner;
+    }
+
     struct Decision
     {
       bool stalled {false};            // nessun campione da piu' di kStallMs

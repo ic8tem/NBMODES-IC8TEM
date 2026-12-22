@@ -8,7 +8,8 @@
 // riserva era cieco (uptimeMs si fermava durante lo stop, vedi sotto): niente stop della TX prima dello stop e niente
 // riapertura ordinata di radio e audio dopo. Ora sul Mac gli avvisi arrivano da IOKit (IORegisterForSystemPower, API
 // C, nessun Objective-C): kIOMessageSystemWillSleep -> Suspend, kIOMessageSystemHasPoweredOn -> Resume; a ogni
-// richiesta di macOS si risponde subito con IOAllowPowerChange (altrimenti macOS aspetta 30 s prima dello stop).
+// richiesta di macOS si risponde con IOAllowPowerChange (altrimenti macOS aspetta 30 s prima dello stop): subito, o 1 s
+// dopo lo stop della TX, il tempo di togliere il PTT.
 #ifndef NBM_POWER_EVENTS_HPP
 #define NBM_POWER_EVENTS_HPP
 

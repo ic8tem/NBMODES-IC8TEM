@@ -729,7 +729,7 @@ private slots:
   void stopTx();
   void stopTx2();
   int rxAudioBufferFrames () const;
-  void startSoundcardInputStream ();
+  bool startSoundcardInputStream ();   // IC8TEM-Claude (22/12, voce 551): vero = la scheda scelta e' fra quelle presenti
   void applyRxAudioBufferSize ();
   void on_rptSpinBox_valueChanged(int n);
   void killWaveFile();
@@ -1949,6 +1949,7 @@ private:
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
   void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
+  void nbmHideErrorBanner (QString const& title);   // IC8TEM-Claude (22/12, voce 551): lo toglie se e' quello con questo titolo
   // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
   bool nbmGuiWatchTxHeld ();
   bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto
@@ -2623,6 +2624,12 @@ private:
   void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
   void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
   void nbmReopenAfterResume ();
+  // IC8TEM-Claude (22/12, voce 551): schede audio cercate per nome (sul Mac anche quella di trasmissione)
+  static QAudioDeviceInfo nbmPresentDevice (QAudioDeviceInfo const& saved, QAudio::Mode mode, bool * present);
+  bool nbmReopenTxCard ();
+  bool nbmTxAboutToStart () const;
+  bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita (solo Mac): si cerca ogni 5 s
+  qint64 m_nbmTxCardCheckMs {0};
   nbm::resume::Detector m_nbmResume;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): porte UDP gia' usate da

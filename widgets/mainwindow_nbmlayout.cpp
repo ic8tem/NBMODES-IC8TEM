@@ -7479,7 +7479,10 @@ void MainWindow::nbmRefreshMockup ()
     else if (mk.noAudioWarned)
       {
         mk.noAudioWarned = false;
-        LOG_INFO ("Audio in ricezione tornato");
+        // IC8TEM-Claude (22/12, voce 551, terza revisione): dopo uno stop, o col Monitor spento e riacceso, il conto riparte da
+        // adesso ma l'audio non e' tornato: la riga lo diceva lo stesso. Su Windows come prima
+        if (!nbm::resume::revisedRules () || now - m_nbmLastRxAudioMono <= nbm::audiostall::kStallMs)
+          LOG_INFO ("Audio in ricezione tornato");
         if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
       }
   }
@@ -7608,6 +7611,13 @@ void MainWindow::nbmReconnectTick ()
           if (m_nbmMock->statusAudio->text () != t) m_nbmMock->statusAudio->setText (t);
         }
     }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (Mac: stop, cavo staccato). Si
+  // cerca per nome ogni 5 s, cosi' la prossima TX la trova. Fuori dal Mac il segno non si accende mai
+  if (m_nbmTxCardLost && !txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs
+      && nbmReopenTxCard ())
+    LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
+              << "\" di nuovo presente, la usa la prossima TX");
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -8098,6 +8108,12 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
                                          tr ("close")));
   m_nbmMock->errorBanner->show ();
+}
+
+void MainWindow::nbmHideErrorBanner (QString const& title)
+{
+  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (title.toHtmlEscaped ()))
+    m_nbmMock->errorBanner->hide ();
 }
 
 // IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con

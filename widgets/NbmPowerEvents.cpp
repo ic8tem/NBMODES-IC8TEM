@@ -66,6 +66,7 @@ namespace nbm
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/IOMessage.h>
 #include <IOKit/pwr_mgt/IOPMLib.h>
+#include <QTimer>
 
 static_assert (nbm::power::kMacCanSystemSleep == static_cast<unsigned> (kIOMessageCanSystemSleep), "IOMessage.h");
 static_assert (nbm::power::kMacSystemWillSleep == static_cast<unsigned> (kIOMessageSystemWillSleep), "IOMessage.h");
@@ -87,14 +88,19 @@ namespace
   {
     using nbm::power::MacAction;
     auto const action = nbm::power::mapMacMessage (messageType);
-    // prima la risposta a macOS o dopo lo stop della TX: nbmPcSuspending chiede solo lo stop (non aspetta la radio),
-    // quindi la risposta arriva subito comunque. Un'eccezione dal gestore non deve mai saltare IOAllowPowerChange
+    auto const id = reinterpret_cast<intptr_t> (messageArgument);
+    // Un'eccezione dal gestore non deve mai saltare IOAllowPowerChange
     if (action == MacAction::SuspendThenAllow && handler ())
       {
         try {handler () (nbm::power::Event::Suspend);} catch (...) {}
       }
-    if (action == MacAction::Allow || action == MacAction::SuspendThenAllow)
-      IOAllowPowerChange (g_rootPort, reinterpret_cast<intptr_t> (messageArgument));
+    // IC8TEM-Claude (22/12, voce 551, revisione avversaria): nbmPcSuspending chiede lo stop della TX, ma il comando alla
+    // radio parte dal thread della radio: con la risposta immediata il Mac poteva fermarsi col PTT acceso. 1 s basta
+    // e macOS ne aspetta fino a 30
+    if (action == MacAction::SuspendThenAllow && QCoreApplication::instance ())
+      QTimer::singleShot (1000, QCoreApplication::instance (), [id] {IOAllowPowerChange (g_rootPort, id);});
+    else if (action == MacAction::Allow || action == MacAction::SuspendThenAllow)
+      IOAllowPowerChange (g_rootPort, id);
     if (action == MacAction::Resume && handler ())
       {
         try {handler () (nbm::power::Event::Resume);} catch (...) {}

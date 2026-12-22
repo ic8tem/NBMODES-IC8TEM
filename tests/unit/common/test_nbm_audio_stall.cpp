@@ -21,6 +21,24 @@ private Q_SLOTS:
     QCOMPARE (nbm::audiostall::pickByName (names, QStringLiteral ("USB Audio CODEC "), -1), 1);
   }
 
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta (Mac) la serie di riavvii continua,
+  // e il riquadro rosso tornava ogni 5 s, anche dopo «chiudi»
+  void inputErrorIsShownOncePerSeries ()
+  {
+#ifdef Q_OS_MACOS
+    QVERIFY (cardsByName ());
+#else
+    QVERIFY (!cardsByName ());
+#endif
+    QVERIFY (noticeForInputError (true, false, 0, false) == Notice::Banner);      // primo errore
+    QVERIFY (noticeForInputError (true, true, 0, false) == Notice::Banner);       // serie appena partita, nessun tentativo
+    QVERIFY (noticeForInputError (true, true, 1, true) == Notice::LogOnly);       // tentativo non riuscito: solo registro
+    QVERIFY (noticeForInputError (true, true, 7, false) == Notice::Quiet);        // e non a ogni tentativo
+    QVERIFY (noticeForInputError (true, false, 4, false) == Notice::Banner);      // serie finita, guasto nuovo
+    QVERIFY (noticeForInputError (false, false, 0, false) == Notice::LogOnly);    // Monitor spento: niente promesse
+    QVERIFY (noticeForInputError (false, true, 3, true) == Notice::LogOnly);
+  }
+
   void fiveSecondsThreshold ()
   {
     QCOMPARE (kStallMs, qint64 {5000});
