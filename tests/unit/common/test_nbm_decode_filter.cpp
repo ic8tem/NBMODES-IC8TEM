@@ -451,7 +451,15 @@ private Q_SLOTS:
     if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
     // i commenti non contano: una chiamata solo commentata non deve sembrare codice
     static QRegularExpression const comment {QStringLiteral ("(?:^|(?<=[\\s;{}),]))//[^\\n]*")};
-    return QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    auto code = QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    // voce 659: la mia eco dal satellite si vede sempre e salta i filtri. Qui si guarda la regola di tutte le altre righe
+    static QVector<QPair<QString, QString>> const echo {
+      {"= nbmEcho || applyFiltering", "= applyFiltering"},
+      {"filtered = !nbmEcho && (filtered || hiddenByFilters);", "filtered = filtered || hiddenByFilters;"},
+      {"keptLeft && !nbmEcho && nbmFilterHides", "keptLeft && nbmFilterHides"},
+      {"(nbmEcho || !nbmCqOnlyHides (decodedtext1))", "!nbmCqOnlyHides (decodedtext1)"}};
+    for (auto const& e : echo) code.replace (e.first, e.second);
+    return code;
   }
 
   // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
@@ -483,9 +491,8 @@ private Q_SLOTS:
                             "hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (), bAvgMsg, for_us)) {"));
     // seconda revisione: «Riduci decodifiche false» nasconde a sinistra anche con Bypass, ma non e' un filtro: a destra no
     QVERIFY (main.contains ("bool hiddenByFilters {false}; applyExperimentalFT8Filter(decodedtext, filtered);"));
-    // voce 659: la mia eco dal satellite si vede sempre, i filtri sono per le righe degli altri
-    QVERIFY (main.contains ("bool const goOn = nbmEcho || applyFiltering(decodedtext, hiddenByFilters, &classification); "
-                            "filtered = !nbmEcho && (filtered || hiddenByFilters); if (!goOn) return;"));
+    QVERIFY (main.contains ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification); "
+                            "filtered = filtered || hiddenByFilters; if (!goOn) return;"));
     QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
@@ -541,11 +548,11 @@ private Q_SLOTS:
   {
     auto const main = source ("widgets/mainwindow.cpp");
     int const heard = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read, decodeContext.trPeriod);");
-    int const filters = main.indexOf ("bool const goOn = nbmEcho || applyFiltering(decodedtext, hiddenByFilters, &classification);");
+    int const filters = main.indexOf ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);");
     // la vista si sposta, e il separatore si scrive, solo per una riga che si vedra': contano anche la finestra Filtri e «CQ/73»
     int const line = main.indexOf ("bool const keptLeft = !hiddenLeft || m_config.filters_for_Wait_and_Pounce_only (); "
-                                   "bool const hiddenByWindow = keptLeft && !nbmEcho && nbmFilterHides (decodedtext1); "
-                                   "bool const writtenLeft = keptLeft && !hiddenByWindow && (nbmEcho || !nbmCqOnlyHides (decodedtext1)); "
+                                   "bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1); "
+                                   "bool const writtenLeft = keptLeft && !hiddenByWindow && !nbmCqOnlyHides (decodedtext1); "
                                    "if (!decodeContext.diskData && writtenLeft) "
                                    "ui->decodedTextBrowser->nbmPeriodLine (line_read, decodeContext.trPeriod);");
     int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
@@ -574,7 +581,7 @@ private Q_SLOTS:
     auto const late = source ("widgets/mainwindow_late.cpp");
     auto const ap = source ("widgets/mainwindow_apfilter.cpp");
     // la vista: righe normali, meteor scatter, tardive, a priori confermate
-    QVERIFY (main.contains ("bool const hiddenByWindow = keptLeft && !nbmEcho && nbmFilterHides (decodedtext1);"));
+    QVERIFY (main.contains ("bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1);"));
     QVERIFY (main.contains ("bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);"));
     QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
     QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
