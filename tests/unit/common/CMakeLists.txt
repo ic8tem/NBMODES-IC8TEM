@@ -1958,6 +1958,7 @@ set_tests_properties (test_nbm_subprofiles PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 650): profili completi (radio, audio e impostazioni): elenco, nomi, rifiuti, --config con --rig-name
 add_executable (test_nbm_full_profiles test_nbm_full_profiles.cpp)
 target_include_directories (test_nbm_full_profiles PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_full_profiles PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_full_profiles Qt5::Test)
 add_test (NAME test_nbm_full_profiles COMMAND test_nbm_full_profiles)
 set_tests_properties (test_nbm_full_profiles PROPERTIES TIMEOUT 30)

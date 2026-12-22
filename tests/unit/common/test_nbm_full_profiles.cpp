@@ -295,6 +295,22 @@ private Q_SLOTS:
     auto const next = ownSecretAccount (s, key, "chiave");
     QVERIFY (next != mine && next != "chiave");
   }
+
+  // la chiave si legge e si scrive solo nel posto del suo profilo: con «wavelog-api-key» scritto a mano da qualche altra parte (una
+  // voce nuova, o un'unione) un profilo mostrerebbe la chiave di un altro
+  void secretAlwaysOfTheProfile ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/Configuration.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    int found {0};
+    for (auto const& line : QString::fromUtf8 (f.readAll ()).split ('\n'))
+      if (line.contains ("\"wavelog-api-key\""))
+        {
+          ++found;
+          QVERIFY2 (line.contains ("CloudLogKeyAccount"), qPrintable (line.trimmed ()));
+        }
+    QVERIFY (found > 0);
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmFullProfiles)
