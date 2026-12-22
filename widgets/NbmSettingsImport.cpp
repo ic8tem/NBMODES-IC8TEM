@@ -103,7 +103,13 @@ namespace
     out << "/opt" << "/usr/share";
 #endif
     auto const home = QDir::homePath ();
-    out << home << home + "/Desktop" << home + "/Downloads";
+    out << home;
+#ifndef Q_OS_MACOS
+    // IC8TEM-Claude (22/12, voce 604, avvio sul Mac): non sul Mac. Da macOS 10.15 la prima lettura di Scrivania e di Download
+    // aspetta la risposta a una domanda di sistema per cartella, e qui siamo nel thread della finestra: al primo avvio NBMODES
+    // restava fermo, con la domanda magari sotto la schermata iniziale. MSHV per Mac non c'e'; la cartella si sceglie a mano
+    out << home + "/Desktop" << home + "/Downloads";
+#endif
     return out;
   }
 

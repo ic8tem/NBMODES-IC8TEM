@@ -3,6 +3,7 @@
 #include "widgets/NbmResume.hpp"
 #include "widgets/NbmPowerEvents.hpp"
 #ifdef Q_OS_MACOS
+#include <CoreFoundation/CoreFoundation.h>
 #include <time.h>
 #endif
 
@@ -58,6 +59,20 @@ private Q_SLOTS:
     nbm::power::install ([] (nbm::power::Event) {});   // la seconda sostituisce solo la funzione
     QVERIFY (nbm::power::systemEventsInstalled ());
     QCOMPARE (calls, 0);
+#endif
+  }
+
+  // voce 604: sul Mac la domanda «riaprire le finestre?» si toglie con una preferenza dell'applicazione, valida da subito
+  void macNoReopenQuestion ()
+  {
+#ifndef Q_OS_MACOS
+    QSKIP ("solo macOS");
+#else
+    auto const key = CFSTR ("ApplePersistenceIgnoreState");
+    CFPreferencesSetAppValue (key, nullptr, kCFPreferencesCurrentApplication);
+    QVERIFY (!CFPreferencesGetAppBooleanValue (key, kCFPreferencesCurrentApplication, nullptr));
+    nbm::noReopenQuestion ();
+    QVERIFY (CFPreferencesGetAppBooleanValue (key, kCFPreferencesCurrentApplication, nullptr));
 #endif
   }
 

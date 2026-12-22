@@ -53,6 +53,12 @@ namespace nbm
     // vero dopo un install riuscito con gli avvisi del sistema (Windows: filtro; Mac: porta IOKit). Per le prove
     bool systemEventsInstalled ();
   }
+
+  // IC8TEM-Claude (22/12, voce 604, IC8TEM: «il sistema operativo opera una sorta di protezione»): dopo una chiusura di
+  // colpo macOS puo' chiedere, prima di ogni finestra, se riaprire quelle di prima, e il programma resta fermo finche' non si
+  // risponde. NBMODES le sue finestre se le ricorda da solo: la domanda non si fa. Da chiamare prima di QApplication; sugli
+  // altri sistemi non fa niente. Sta in questo file perche' e' quello che usa gia' CoreFoundation
+  void noReopenQuestion ();
 }
 
 #endif

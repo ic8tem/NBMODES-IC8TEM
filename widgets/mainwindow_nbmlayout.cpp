@@ -15503,8 +15503,13 @@ void MainWindow::nbmRunSelfTest (bool interactive)
     }
   {
     QDir data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
-    if (QFile::exists (data.absoluteFilePath ("CALL3.TXT"))) ok (nbmVerifyCall3 ());
-    else warn (tr ("CALL3.TXT missing (download it with File › Lists and databases)"));
+    QFileInfo const call3 {data.absoluteFilePath ("CALL3.TXT")};
+    // IC8TEM-Claude (22/12, voce 604, avvio sul Mac): al primo avvio di ogni versione la verifica di 1,27 milioni di righe
+    // teneva ferma la finestra 3,4-4,6 s sul PC di IC8TEM (registri dell'11, 19 e 20/12), con tutti i nominativi in memoria;
+    // sui PC vecchi e sul Mac di piu', e sembrava di nuovo bloccato. Da sola guarda se il file c'e'; la verifica resta dal menu
+    if (!call3.exists ()) warn (tr ("CALL3.TXT missing (download it with File › Lists and databases)"));
+    else if (interactive) ok (nbmVerifyCall3 ());
+    else ok (QStringLiteral ("CALL3.TXT, %1 MB").arg (call3.size () / 1048576));
   }
 
   // decoder
@@ -15795,6 +15800,8 @@ void MainWindow::nbmOtherAdifWindow (bool proposal, QWidget * over)
       else LOG_INFO ("ADIF di un altro programma: niente cambiato");
     }, over ? over : this};
   dlg->setAttribute (Qt::WA_DeleteOnClose);
+  // voce 604: non modale, la schermata d'avvio (sempre in primo piano per 20 s) la copriva
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   if (over) dlg->open ();
   else dlg->show ();
 }
@@ -22704,8 +22711,10 @@ void MainWindow::nbmApplyHiddenBands ()
 
 void MainWindow::nbmSetupKst ()
 {
+  // IC8TEM-Claude (22/12, voce 604, IK0LYL su Mac): qui le impostazioni non si leggono piu'. Con loro si leggeva la
+  // password dal portachiavi, che sul Mac e' un processo da aspettare (fino a 10 s) prima che compaia la finestra, a ogni
+  // avvio e anche per chi la chat non l'ha mai usata. Ogni collegamento le legge appena prima (nbmKstWindow)
   m_nbmKst = new nbm::KstChat {this};
-  nbmKstApplySettings ();
   connect (m_nbmKst, &nbm::KstChat::message, this, [this] (nbm::KstMessage const& m) {
       if (m_nbmKstWin) m_nbmKstWin->appendMessage (m);
     });

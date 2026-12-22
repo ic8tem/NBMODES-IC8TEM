@@ -1601,7 +1601,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_activeJt9Decode = {};
       updateDecodeControls ();
     });
-  connect(m_decoderBackend.get (), &DecoderBackend::becameReady, this, [this] {
+  connect(m_decoderBackend.get (), &DecoderBackend::becameReady, this, [this, first = true] () mutable {
+      // IC8TEM-Claude (22/12, voce 604): decoder pronto davvero («process_started» dice solo che il processo e' partito): la
+      // cerca la prova di avvio sul Mac (.github/scripts/prova-avvio-mac.sh)
+      if (first) PerformanceTrace::milestone (m_startup_trace_run, "decoder.ready");
+      first = false;
       m_decoderCompletedSinceStart = false;
       updateDecodeControls ();
       Q_EMIT decoderBackendStarted ();
@@ -2306,20 +2310,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
     low_disk_timer->start (60000);
   }
 
-  {
-    //delete any .quit file that might have been left lying around
-    //since its presence will cause jt9 to exit a soon as we start it
-    //and decodes will hang
-    QFile quitFile {m_config.temp_dir ().absoluteFilePath (".quit")};
-    while (quitFile.exists ())
-      {
-        if (!quitFile.remove ())
-          {
-            MessageBox::query_message (this, tr ("Error removing \"%1\"").arg (quitFile.fileName ())
-                                       , tr ("Click OK to retry"));
-          }
-      }
-  }
+  // IC8TEM-Claude (22/12, voce 604): un tentativo solo. Se il file non si lasciava cancellare la domanda «Click OK to retry»
+  // tornava all'infinito, con qualunque risposta, e la finestra non compariva mai. Fermava il jt9 di una volta: quello di
+  // adesso si ferma dalla memoria condivisa e non lo guarda
+  QFile::remove (m_config.temp_dir ().absoluteFilePath (".quit"));
 
   {
     PerformanceTrace::Phase decoder_start {m_startup_trace_run, "decoder.start_request"};
@@ -8748,9 +8742,15 @@ void MainWindow::failDecoderStartup (QString const& reason)
   auto const detail = m_decoderBackend->failureDetail (reason);
   qCritical () << "Decoder startup failed:" << detail;
   Q_EMIT decoderBackendFailed (detail);
-  QTimer::singleShot (0, this, SLOT (close ()));
+  // IC8TEM-Claude (22/12, voce 604, IC8TEM: «preoccupanti perché nbmodes non parte»): prima il messaggio, poi la chiusura. Al
+  // contrario la chiusura scattava dentro il ciclo di eventi del messaggio: spariva tutto insieme, senza dire il perche'
   if (!m_automated_test)
-    MessageBox::critical_message (this, tr ("Decoder Error"), detail);
+    {
+      nbmDecoderLostStopTx ();
+      MessageBox::critical_message (this, tr ("Decoder Error"),
+                                    detail + QStringLiteral ("\n\n") + tr ("NBMODES will now close."));
+    }
+  QTimer::singleShot (0, this, SLOT (close ()));
 }
 
 void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
@@ -8838,9 +8838,10 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       return;
     case Kind::StopFailed:
       LOG_ERROR ("DECODER: il decoder non si e' fermato per il riavvio: chiusura del programma");
+      m_valid = false;   // voce 604: prima del messaggio, come qui sotto. Un secondo guasto ne apriva un altro sopra
+      nbmDecoderLostStopTx ();
       MessageBox::critical_message (this, tr ("Decoder Error"),
                                     tr ("The decoder subprocess could not be stopped."));
-      m_valid = false;
       QTimer::singleShot (0, this, SLOT (close ()));
       return;
     case Kind::StateUnavailable:
@@ -8852,9 +8853,12 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
         bool const tell = !m_closing && m_valid && isVisible ();
         m_valid = false;
         if (tell)
-          MessageBox::critical_message (this, tr ("Decoder Error"),
-                                      tr ("The decoder could not be restarted (its shared memory could not be prepared). "
-                                          "NBMODES will close: start it again and use Report a problem."));
+          {
+            nbmDecoderLostStopTx ();   // voce 604
+            MessageBox::critical_message (this, tr ("Decoder Error"),
+                                        tr ("The decoder could not be restarted (its shared memory could not be prepared). "
+                                            "NBMODES will close: start it again and use Report a problem."));
+          }
       }
       QTimer::singleShot (0, this, SLOT (close ()));
       return;

@@ -304,6 +304,7 @@
 #include "validators/CallsignValidator.hpp"
 #include "Network/LotWUsers.hpp"
 #include "Network/Cloudlog.hpp"
+#include "Network/NbmWavelogKey.hpp"   // IC8TEM-Claude (22/12, voce 604): quando leggere la chiave dal portachiavi
 #include "models/DecodeHighlightingModel.hpp"
 #include "logbook/logbook.h"
 #include "widgets/LazyFillComboBox.hpp"
@@ -1442,6 +1443,7 @@ private:
   QString cloudLogApiKey_;
   QString cloudLogApiKeyStored_;   // voce 203: ultima chiave scritta nel portachiavi
   bool cloudLogApiKeyInKeychain_ {false};   // voce 203: vero solo se la chiave attuale e' davvero nel portachiavi
+  nbm::WavelogKey cloudLogApiKeyReader_;     // voce 604: senza indirizzo niente portachiavi all'avvio
   QString cloudLogRadioName_;
   QDir voice_directory_;
   bool send_to_eqsl_;
@@ -5893,7 +5895,9 @@ void Configuration::impl::read_settings ()
           }
         else
           {
-            cloudLogApiKey_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
+            // voce 604: solo se c'e' l'indirizzo, sul Mac la finestra aspettava il portachiavi a ogni avvio
+            cloudLogApiKey_ = cloudLogApiKeyReader_.atStart (cloudLogApiUrl_)
+              ? g_secret_load (QStringLiteral ("wavelog-api-key")) : QString {};
             cloudLogApiKeyInKeychain_ = true;
           }
         cloudLogApiKeyStored_ = cloudLogApiKey_;
@@ -7175,6 +7179,9 @@ int Configuration::impl::exec ()
   // pick up USB serial adapters plugged in since the dialog was last shown
   refresh_serial_ports ();   // una sola lettura, usata da piede, CAT e PTT
   auto const ports_ms = prepare_timer.elapsed ();
+  // voce 604: chiave di Wavelog non letta all'avvio perche' manca l'indirizzo: qui serve alla sua casella
+  if (cloudLogApiKeyReader_.atSettings ())
+    cloudLogApiKey_ = cloudLogApiKeyStored_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
   nbm_more_ensure ();   // voce 526: prima di initialize_models, che poi li carica

@@ -926,9 +926,24 @@ These are the first packages for these systems and they still need testing: conf
 > **Linux, CAT serial port.** On Arch the user must be in the `uucp` group:
 > `sudo usermod -aG uucp $USER`, then log out and log in again.
 >
-> **macOS, first start.** The app is not signed with an Apple certificate. The first time, right-click the app ›
-> **Open** › **Open**. If macOS says the app is damaged, from the Terminal:
+> **macOS, first start.** NBMODES has no Apple certificate, so macOS blocks the first start of every version you
+> download. Nothing is broken: you have to allow it once. Copy the app to Applications and open it from there, not from
+> the .dmg.
+>
+> - **macOS 15 (Sequoia) and later**, 26 and 27 included: double-click the app and in the warning press **Done**, not
+>   «Move to Trash». Then Apple menu › **System Settings** › **Privacy & Security**, scroll down to **Security**, press
+>   **Open Anyway** and confirm with your Mac password. The button stays for about an hour: if it is not there, try to
+>   open the app again.
+> - **macOS 10.13 to 14 (Sonoma)**: in the Finder, in Applications, right-click the app › **Open** › **Open**. If «Open»
+>   is not there, press **Open Anyway** in System Preferences › Security & Privacy › General (macOS 13 and 14: System
+>   Settings › Privacy & Security).
+>
+> If macOS says the app is **damaged**, download the .dmg again. If it still says so, from the Terminal:
 > `xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app`
+>
+> **macOS, microphone.** For macOS the sound card of your radio is a microphone too: when it asks for permission answer
+> yes, otherwise NBMODES receives nothing. You can change it later in Privacy & Security › **Microphone** (up to macOS 12:
+> Security & Privacy › Privacy › **Microphone**). After an update macOS may ask again.
 
 ### Updates on Linux from the distribution update manager
 
