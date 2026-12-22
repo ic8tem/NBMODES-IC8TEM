@@ -38,8 +38,10 @@ namespace nbm
       setText (normal_);
     }
 
-    QSize sizeHint () const override {return waiting_ ? hint_ : QPushButton::sizeHint ();}
-    QSize minimumSizeHint () const override {return waiting_ ? hint_ : QPushButton::minimumSizeHint ();}
+    // mai dentro il chiamante: GCC 16 le portava nei sizeHint () dei QPushButton normali (48 byte, senza waiting_) e la build
+    // si fermava con «array subscript is partly outside array bounds» (avviso trattato da errore)
+    Q_NEVER_INLINE QSize sizeHint () const override {return waiting_ ? hint_ : QPushButton::sizeHint ();}
+    Q_NEVER_INLINE QSize minimumSizeHint () const override {return waiting_ ? hint_ : QPushButton::minimumSizeHint ();}
 
   private:
     bool waiting_ {false};
