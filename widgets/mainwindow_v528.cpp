@@ -452,6 +452,8 @@ void MainWindow::nbm1024Enter ()
   resize (ui->dxCallEntry, -1, txH);
   resize (ui->dxGridEntry, -1, txH);
   resize (findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop")), -1, 16);
+  resize (dxW, -1, -1);   // voce 562: solo per rimettere uscendo le misure che cambia nbm1024Arrange
+  resize (bw, -1, -1);
   if (auto * dg = qobject_cast<QGridLayout *> (dxW->layout ()))
     {
       QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->label_4, ui->dxGridEntry, ui->labAz};
@@ -600,6 +602,10 @@ void MainWindow::nbm1024Arrange (bool force)
   in.txRowH = std::min (std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ()), ui->tx1->maximumHeight ());
   in.txGap = std::max (0, tg->verticalSpacing ());
   in.btnH = bw->sizeHint ().height ();
+  // voce 562 (prova a 819x476): il minimo dei pulsanti e delle caselle col foglio di stile e' di 4 px e a corto di altezza la
+  // riga DX e i pulsanti si schiacciavano, mentre Frequenza RX teneva la sua. Ora cede Frequenza RX
+  if (dxW->minimumHeight () != in.dxH) dxW->setMinimumHeight (in.dxH);
+  if (bw->minimumHeight () != in.btnH) bw->setMinimumHeight (in.btnH);
   in.gap = side->layout () ? std::max (0, side->layout ()->spacing ()) : 2;
   // revisione: l'avviso «⚠ Attivi e non visibili qui» (MSK144, Q65) sta in fondo alla colonna: la sua altezza si toglie
   // a Frequenza RX come quella della riga DX
@@ -849,7 +855,8 @@ void MainWindow::nbm1024KeepHeight (int before)
     QTimer::singleShot (ms, this, [this, before, id] {
         if (!m_nbm1024 || m_nbm1024->keepId != id || !isVisible () || isMaximized () || isFullScreen () || isMinimized ()) return;
         if (QGuiApplication::mouseButtons () != Qt::NoButton) {++m_nbm1024->keepId; return;}
-        int const screenH = screen () ? screen ()->availableGeometry ().height () - (frameGeometry ().height () - height ()) : 0;
+        // lo schermo delle prove offscreen e' di 800x600: li' non conta
+        int const screenH = screen () && QGuiApplication::platformName () != QLatin1String ("offscreen") ? screen ()->availableGeometry ().height () - (frameGeometry ().height () - height ()) : 0;
         int const minH = std::max (minimumHeight (), minimumSizeHint ().height ());
         int const want = nbm::v1024::keepHeight (height (), before, minH, screenH);
         if (want <= 0) return;
@@ -968,7 +975,9 @@ void MainWindow::nbm1024Check (QString const& file)
     };
   auto act = [this] (char const * name) {if (auto * a = findChild<QAction *> (QString::fromLatin1 (name))) a->trigger ();};
   auto size = [this, w, h, check] (QString const& when, bool in1024 = true) {
-      check (when + QStringLiteral (", misura"), height () <= h && width () <= w, QStringLiteral ("%1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
+      // uscendo, la vista normale o la compatta possono avere un minimo piu' alto della finestra (125%)
+      int const maxH = in1024 ? h : std::max (h, std::max (minimumHeight (), minimumSizeHint ().height ()));
+      check (when + QStringLiteral (", misura"), height () <= maxH && height () >= h - 2 && width () == w, QStringLiteral ("%1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
       check (when + QStringLiteral (", vista"), nbm1024On () == in1024, in1024 ? QStringLiteral ("1024") : QStringLiteral ("un'altra"));
     };
   auto view = [this, check, minBand] (QString const& when, bool commands) {
