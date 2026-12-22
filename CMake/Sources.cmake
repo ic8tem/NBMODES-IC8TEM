@@ -206,6 +206,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrExtIoBridge.cpp
   Audio/NbmSdrPlay.cpp
+  Audio/NbmSdrWorker.hpp   # voce 707: ha una frase da tradurre; qui perche' lupdate la trovi
   Audio/NbmSdrTci.cpp
   Audio/NbmTciIq.cpp
   Audio/NbmSdrAngel.cpp

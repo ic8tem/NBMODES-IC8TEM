@@ -215,7 +215,7 @@ void MainWindow::nbmCpuLoadSetup ()
   key ("sdr_ch2", QStringLiteral ("NBM/Sdr/Ch2Enabled"), false, [this] (bool) {nbmApplySdrConfig (true);});
   // ascolto a banda larga: solo lo stato (si apre e si chiude dalla sua finestra: chiuderla non ferma sempre i canali)
   page->bind (QStringLiteral ("wide"), Binding {[this] {return int (m_nbmWide && m_nbmWide->isVisible ());}, {}});
-  // voce 669: mai durante la TX (voce 634): il ricevitore si chiude nel thread dell'audio in uscita e ammutolirebbe il messaggio
+  // voce 669: mai durante la TX, come ogni apertura e chiusura del ricevitore (voce 634)
   key ("iq_out", QStringLiteral ("NBM/Sdr/IqOut"), false, [this] (bool) {m_nbmIqApply = qMax (m_nbmIqApply, 1); nbmIqOutApply ();});
   action ("tci_server", QStringLiteral ("nbmActTci"));
   action ("rigctld", QStringLiteral ("nbmActRigctld"));

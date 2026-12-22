@@ -1097,6 +1097,16 @@ if (TARGET nbm-extio32)
   add_dependencies (test_nbm_iq_out_sdr extio_finte32 extio_finta64)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
     FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  # IC8TEM-Claude (22/12, voce 707): aprire e chiudere un ricevitore lento non ferma il thread dell'audio. Misura dei tempi: da sola
+  add_executable (test_nbm_sdr_no_gap test_nbm_sdr_no_gap.cpp ${NBM_SDR_INPUT_SOURCES})
+  add_dependencies (test_nbm_sdr_no_gap sdrplay_finta ftd3xx_finta extio_finte32 extio_finta64)
+  target_compile_definitions (test_nbm_sdr_no_gap PRIVATE FAKE_SDRPLAY_DLL="$<TARGET_FILE:sdrplay_finta>"
+    FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>" NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
+    FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  target_include_directories (test_nbm_sdr_no_gap PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_sdr_no_gap wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
+  add_test (NAME test_nbm_sdr_no_gap COMMAND test_nbm_sdr_no_gap)
+  set_tests_properties (test_nbm_sdr_no_gap PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE)
 endif ()
 
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati

@@ -2611,7 +2611,7 @@ int main(int argc, char *argv[])
       if (nbm::closing::exitDirect (nbm::MshvEngine::liveThreads (), nbm::closing::abandonedThreads (), poolDone))
         {
           if (nbm::MshvEngine::liveThreads () > 0) LOG_WARN ("Chiusura: decodifica di MSHV ancora in corso dopo 3 s, uscita diretta");
-          if (nbm::closing::abandonedThreads () > 0) LOG_WARN ("Chiusura: filo dell'audio ancora fermo, uscita diretta");
+          if (nbm::closing::abandonedThreads () > 0) LOG_WARN ("Chiusura: filo dell'audio o ricevitore SDR ancora fermo, uscita diretta");
           if (!poolDone) LOG_WARN ("Chiusura: un lavoro in sottofondo non finisce, uscita diretta");
           multi_settings.settings ()->sync ();
           boost::log::core::get ()->flush ();

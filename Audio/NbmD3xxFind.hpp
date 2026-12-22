@@ -84,7 +84,7 @@ namespace nbm
 
     // il campo si guarda sul disco come cartella solo se puo' esserlo: un .wav della sorgente «file», un indirizzo con
     // opzioni («host:porta gain=30») e i percorsi di rete \\server\... no (QFileInfo::isDir su un server spento si
-    // ferma per secondi, e qui siamo nel thread dell'audio)
+    // ferma per secondi, e intanto la radio non si apre)
     inline bool mayBeDir (QString const& u)
     {
       return !u.isEmpty () && !u.contains (QLatin1Char ('=')) && !u.startsWith (QStringLiteral ("\\\\")) && !u.startsWith (QStringLiteral ("//"))

@@ -7,6 +7,7 @@
 // interrompe e il ponte chiude la DLL e se ne va. Se finisce il ponte (la DLL va in errore) qui si vede dal processo, non
 // dalla pipe: un altro programma avviato da NBMODES nello stesso istante potrebbe averne ereditato un capo e tenerla aperta.
 #include "Audio/NbmSdrExtIo.hpp"
+#include "Audio/NbmSdrClosings.hpp"
 
 #if defined (Q_OS_WIN)
 #include <QCoreApplication>
@@ -37,33 +38,37 @@ namespace nbm
     public:
       ~BridgeLink () override {stop (true);}
 
-      bool start (extio::Params const& p, extio::Listener * listener, QString * error) override
+      void start (extio::Params const& p, extio::Listener * listener) override
       {
-        auto const exe = QDir::toNativeSeparators (program ());
-        if (!QFileInfo::exists (exe))
-          {
-            *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again").arg (exe);
-            return false;
-          }
         listener_ = listener;
         closeMs_ = p.closeMs;
         wake_.reset (CreateEventW (nullptr, FALSE, FALSE, nullptr));
         // avviare un programma puo' costare mezzo secondo, con l'antivirus che lo guarda: lo fa questo thread, non la sorgente
-        thread_ = std::thread {[this, p, exe] {
+        thread_ = std::thread {[this, p, exe = QDir::toNativeSeparators (program ()), earlier = SdrClosings::last ()] {
             SetThreadPriority (GetCurrentThread (), THREAD_PRIORITY_ABOVE_NORMAL);
-            waitForPrevious ();
+            SdrClosings::wait (earlier, SdrClosings::WaitMs);
             if (leave_) return;
-            if (DWORD const code = connect (p, exe))
-              listener_->gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs did not start: %1")
-                               .arg (qt_error_string (int (code)).simplified ()));
+            if (!QFileInfo::exists (exe))
+              gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again").arg (exe));
+            else if (DWORD const code = connect (p, exe))
+              gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs did not start: %1")
+                    .arg (qt_error_string (int (code)).simplified ()));
             else run ();
           }};
-        return true;
       }
 
-      void stop (bool wait) override
+      void mute () override
+      {
+        std::lock_guard<std::mutex> lock {listen_};
+        listener_ = nullptr;
+      }
+
+      void stop (bool opened) override
       {
         if (!thread_.joinable ()) return;
+        int const ms = opened ? closeMs_ : closeMs_ + 2000;   // il ponte si chiude da se' entro closeMs + 1000
+        QElapsedTimer t;
+        t.start ();
         HANDLE process = nullptr;
         {
           std::lock_guard<std::mutex> lock {mutex_};
@@ -71,19 +76,17 @@ namespace nbm
           process = process_.get ();
         }
         SetEvent (wake_.get ());
-        if (wait && process && WaitForSingleObject (process, DWORD (closeMs_)) != WAIT_OBJECT_0)
-          {
-            LOG_WARN ("ExtIO: la DLL non si chiude dopo " << closeMs_ << " ms, chiudo il ponte");
-            TerminateProcess (process, 3);
-            WaitForSingleObject (process, 500);
-          }
+        if (process) WaitForSingleObject (process, DWORD (ms));
         leave_ = true;
         SetEvent (wake_.get ());
         thread_.join ();
         command_.reset ();             // se non sapeva ancora di dover chiudere, lo capisce da qui
-        if (wait || !process_) return;
-        std::lock_guard<std::mutex> lock {previous ().mutex};
-        previous ().process = std::shared_ptr<void> {process_.release (), CloseHandle};
+        // anche quello che stava partendo proprio adesso: lui un secondo per chiudersi bene lo ha comunque
+        qint64 const left = std::max<qint64> (process ? 0 : 1000, ms - t.elapsed ());
+        if (!process_ || WaitForSingleObject (process_.get (), DWORD (left)) == WAIT_OBJECT_0) return;
+        LOG_WARN ("ExtIO: la DLL non si chiude dopo " << ms << " ms, chiudo il ponte");
+        TerminateProcess (process_.get (), 3);
+        WaitForSingleObject (process_.get (), 500);
       }
 
       void setCenter (quint32 seq, double hz) override
@@ -113,40 +116,6 @@ namespace nbm
       {
         auto const forced = qEnvironmentVariable ("NBM_EXTIO32");   // per le prove
         return forced.isEmpty () ? QCoreApplication::applicationDirPath () + "/extio32/nbm-extio32.exe" : forced;
-      }
-
-      // Il ponte lasciato andare senza aspettarlo (stop (false)): finche' vive tiene la radio. Si chiude da solo entro
-      // NbmExtIoOpen::closeMs, ma se proprio non se ne va lo si termina
-      struct Previous
-      {
-        std::mutex mutex;
-        std::shared_ptr<void> process;
-      };
-      static Previous& previous () {static Previous p; return p;}
-
-      void waitForPrevious ()
-      {
-        std::shared_ptr<void> process;
-        {
-          std::lock_guard<std::mutex> lock {previous ().mutex};
-          process = previous ().process;
-        }
-        if (!process) return;
-        HANDLE const waits[] {process.get (), wake_.get ()};
-        QElapsedTimer t;
-        t.start ();
-        while (!leave_)
-          {
-            qint64 const left = closeMs_ + 2000 - t.elapsed ();
-            DWORD const event = left > 0 ? WaitForMultipleObjects (2, waits, FALSE, DWORD (left)) : DWORD (WAIT_TIMEOUT);
-            if (event == WAIT_OBJECT_0 + 1) continue;          // un comando: parte dopo il saluto
-            if (event != WAIT_OBJECT_0)
-              {
-                TerminateProcess (process.get (), 3);
-                WaitForSingleObject (process.get (), 500);
-              }
-            break;
-          }
       }
 
       // avvia il ponte e gli dice che cosa aprire; 0 = fatto, se no l'errore di Windows
@@ -281,7 +250,7 @@ namespace nbm
             else
               {
                 if (finished) break;
-                listener_->flush ();
+                tell ([] (extio::Listener& l) {l.flush ();});
                 // i 100 ms sono una riserva: dati, comandi e fine del ponte svegliano subito
                 finished = WaitForMultipleObjects (3, waits, FALSE, 100) == WAIT_OBJECT_0 + 2;
               }
@@ -294,8 +263,16 @@ namespace nbm
         DWORD code = 0;
         GetExitCodeProcess (process_.get (), &code);
         LOG_ERROR ("ExtIO: il ponte e' finito da solo, codice 0x" << QString::number (code, 16));
-        listener_->gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again").arg (code, 0, 16));
+        gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again").arg (code, 0, 16));
       }
+
+      // al motore, finche' non ci ha lasciati (mute)
+      template<typename F> void tell (F f)
+      {
+        std::lock_guard<std::mutex> lock {listen_};
+        if (listener_) f (*listener_);
+      }
+      void gone (QString const& why) {tell ([&] (extio::Listener& l) {l.gone (why);});}
 
       // passa al motore i messaggi interi e tiene il resto; false = flusso rovinato
       bool parse (std::vector<char>& buffer, size_t& have)
@@ -308,7 +285,7 @@ namespace nbm
             if (head.magic != NBM_EXTIO_MAGIC || head.size > NBM_EXTIO_MAX_SIZE) return false;
             whole = sizeof head + NBM_EXTIO_PAD (head.size);
             if (have - at < whole) break;
-            listener_->message (head, buffer.data () + at + sizeof head);
+            tell ([&] (extio::Listener& l) {l.message (head, buffer.data () + at + sizeof head);});
             at += whole;
           }
         have -= at;
@@ -317,6 +294,7 @@ namespace nbm
         return true;
       }
 
+      std::mutex listen_;              // listener_. Mai con mutex_
       extio::Listener * listener_ {nullptr};
       int closeMs_ {2500};
       Handle wake_, process_;          // process_ nasce nel thread: gli altri lo leggono con mutex_
