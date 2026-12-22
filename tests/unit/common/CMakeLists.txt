@@ -2374,6 +2374,7 @@ set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): finestra MAP65 e QMAP e
 # controllo di quello che serve al ricevitore (Audio/NbmIqNeeds.hpp). Niente ricevitori e nessun programma avviato
 add_executable (test_nbm_map65_window test_nbm_map65_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMap65Window.cpp)
+target_compile_definitions (test_nbm_map65_window PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_include_directories (test_nbm_map65_window PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_map65_window Qt5::Widgets Qt5::Network Qt5::Multimedia Qt5::Test)
 if (WIN32)

@@ -2264,6 +2264,9 @@ private:
   QPointer<nbm::Map65Window> m_nbmMap65;   // voce 565: finestra MAP65 e QMAP, creata al primo uso
   void nbmShowMap65Window ();
   void nbmIqOutWatch ();
+  bool nbmIqOutMayChange () const;     // voce 634: mai mentre si trasmette
+  void nbmIqOutApply ();
+  int m_nbmIqApply {0};                // chiesto dalla finestra e non ancora applicato: 1 = configurazione, 2 = anche riaprire
   enum {IqQuietEnough = 5};
   int m_nbmIqQuiet {IqQuietEnough};    // giri di nbmIqOutWatch senza MAP65 ne' QMAP in ascolto
   int m_nbmIqTick {0};

@@ -76,7 +76,7 @@ namespace
     QTemporaryDir dir;
     QSettings settings {dir.filePath ("a.ini"), QSettings::IniFormat};
     QStringList launched;
-    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false};
+    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false}, tx {false};
     double stationOffset {0};
     std::unique_ptr<Map65Window> w;
     std::unique_ptr<QSignalSpy> applied;
@@ -111,6 +111,7 @@ namespace
       env.q65Mode = [this] {return q65;};
       env.radioKnown = [this] {return radio;};
       env.radioByHand = [this] {return byHand;};
+      env.transmitting = [this] {return tx;};
       env.launch = [this] (QString const& program, QStringList const& args) {
           launched << QFileInfo {program}.fileName () + ' ' + args.join (' ');
           return launchOk;
@@ -476,10 +477,65 @@ private Q_SLOTS:
     QCOMPARE (b.config ("device").toString (), QString {"10.0.0.2:1234"});
     QCOMPARE (b.config ("rate").toInt (), 240000);
     QCOMPARE (b.config ("iqOutLoHz").toDouble (), 116e6);
-    QVERIFY (!b.config ("ppm").isValid ());  // stesso ricevitore: stessa correzione del quarzo
+    for (auto const * k : {"ppm", "loOffsetHz"}) QVERIFY2 (!b.config (k).isValid (), k);   // stesso ricevitore: stesso quarzo e oscillatore
     b.choose ("nbmMap65Receiver", "sdrplay");
     QTRY_COMPARE (b.config ("backend").toString (), QString {"sdrplay"});
     QCOMPARE (b.config ("ppm"), QVariant (0.0));
+    // voce 636: anche il secondo canale e la banda larga ascoltano questo ricevitore, col suo oscillatore e non con l'altro
+    QCOMPARE (b.config ("loOffsetHz").toDouble (), 116e6);
+    b.get<QDoubleSpinBox> ("nbmMap65Lo")->setValue (0);
+    QTRY_COMPARE (b.config ("iqOutLoHz").toDouble (), 0.0);
+    QCOMPARE (b.config ("loOffsetHz"), QVariant (0.0));
+    QVERIFY (!b.config ("loOffsetHz", false).isValid ());               // MAP65 e QMAP chiusi: la ricezione ha di nuovo il suo
+  }
+
+  // voce 632: il ricevitore si ferma con MAP65 aperto (DLL ExtIO in errore, cavo dell'SDRplay staccato). La finestra dice perche',
+  // e «Open MAP65» lo riapre anche se MAP65 e' gia' aperto
+  void aFallenReceiverOpensAgain ()
+  {
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "extio"}, {"NBM/Map65/Rate", 192000}, {"NBM/Sdr/IqOutHost", "127.0.0.1"}}};
+    QUdpSocket map65;
+    QVERIFY (listenOn (map65, b.sdr ("IqOutPort2").toInt ()));
+    b.open ();
+    auto const status = [&b] (int state) {b.w->setIqOutStatus (state, "ExtIO", 192000, 144.155e6, 144.125e6, -72, state == Sdr::IqOutSending ? 552 : 0);};
+    auto * open = b.button ("Open MAP65");
+    status (Sdr::IqOutSending);
+    open->click ();
+    QCOMPARE (b.applied->count (), 0);       // riceve: premere di nuovo non tocca niente
+    b.w->setSdrWarning ("the ExtIO DLL stopped working (error 0xc0000005): reopen the SDR source to try again");
+    QVERIFY (b.status ().contains ("Running"));
+    status (Sdr::IqOutNoSamples);
+    QVERIFY (b.status ().contains ("stopped working (error 0xc0000005)") && b.status ().contains ("press «Open MAP65»"));
+    open->click ();
+    QVERIFY (b.launched.isEmpty ());
+    QCOMPARE (b.applied->count (), 1);
+    QCOMPARE (b.applied->at (0).at (0).toBool (), true);
+    status (Sdr::IqOutSending);
+    QVERIFY (b.status ().contains ("Running"));
+    status (Sdr::IqOutNoSamples);            // l'avviso di prima non vale piu'
+    QVERIFY (b.status ().contains ("Waiting for the samples"));
+  }
+
+  // voce 634, regola del progetto: mentre si trasmette il ricevitore non si apre e non si chiude, ne' da solo ne' dalla finestra
+  void neverWhileTransmitting ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const all = QString::fromUtf8 (f.readAll ());
+    auto const body = [&all] (QString const& name) {
+        auto const from = all.indexOf (name);
+        return from < 0 ? QString {} : all.mid (from, all.indexOf ("\n}", from) - from);
+      };
+    auto const may = body ("bool MainWindow::nbmIqOutMayChange () const");
+    for (auto const * busy : {"m_transmitting", "m_tune", "g_iptt"}) QVERIFY2 (may.contains (busy), busy);
+    for (auto const * name : {"void MainWindow::nbmIqOutWatch ()", "void MainWindow::nbmIqOutApply ()"})
+      {
+        auto const b = body (name);
+        int const rule = b.indexOf ("!nbmIqOutMayChange ()"), change = b.indexOf ("nbmApplySdrConfig (");
+        QVERIFY2 (rule > 0 && change > rule, name);
+      }
+    auto const window = body ("void MainWindow::nbmShowMap65Window ()");
+    QVERIFY (window.contains ("nbmIqOutApply ()") && !window.contains ("nbmApplySdrConfig ("));
   }
 
   void savesByItself ()
@@ -607,6 +663,13 @@ private Q_SLOTS:
     QVERIFY (has ({"&lt;no&gt; device"}, bad));
     status (Sdr::IqOutNoSamples);
     QVERIFY (has ({"Waiting for the samples"}, wait));
+    b.tx = true;                             // aperto mentre si trasmette: si aspetta la fine
+    QVERIFY (has ({"Waiting for the samples"}, wait));
+    status (Sdr::IqOutOff);
+    QVERIFY (has ({"NBMODES is transmitting", "opens as soon as it ends"}, wait));
+    status (Sdr::IqOutSending);
+    QVERIFY (has ({"Running"}, ok));
+    b.tx = false;
 
     // TCI e IC-7610: il centro e' quello della radio, si dice dove metterla (qui col transverter a 116 MHz)
     b.choose ("nbmMap65Receiver", "tci");

@@ -166,8 +166,13 @@ namespace nbm
     c["rate"] = rate;
     c["iqOutLoHz"] = lo;
     c["centerHz"] = double (qRound64 (center - lo));
-    // la correzione del quarzo e' quella dell'altro ricevitore
-    if (backend != s.value ("NBM/Sdr/Backend").toString ()) c["ppm"] = 0.0;
+    // correzione del quarzo e oscillatore di «Sorgente SDR in ricezione» sono dell'altro ricevitore. Voce 636: col suo oscillatore
+    // il secondo canale e la banda larga ascoltavano questo sulla frequenza sbagliata
+    if (backend != s.value ("NBM/Sdr/Backend").toString ())
+      {
+        c["ppm"] = 0.0;
+        c["loOffsetHz"] = lo;
+      }
     return c;
   }
 
@@ -553,7 +558,8 @@ namespace nbm
     if (!p.failed)
       {
         send_->setChecked (true);
-        commit (!error_.isEmpty ());
+        // voce 632: anche a programma gia' aperto. Un ricevitore che si e' fermato si riapre, uno che sta partendo no (setConfig)
+        commit (!error_.isEmpty () || last_.state == SdrAudioInput::IqOutNoSamples);
       }
     refreshPrograms ();
   }
@@ -617,6 +623,7 @@ namespace nbm
   {
     last_ = {state, receiver, rateHz, centerRfHz, outRfHz, noiseDb, packets};
     if (state != SdrAudioInput::IqOutOff) error_.clear ();   // aperto: l'errore di prima non vale piu'
+    if (state != SdrAudioInput::IqOutNoSamples) warning_.clear ();
     // acceso o spento da un'altra parte (pagina del consumo di CPU)
     if (!saveTimer_->isActive () && send_->isChecked () != settings_->value ("NBM/Sdr/IqOut", false).toBool ()) load ();
     refreshStatus ();
@@ -625,6 +632,13 @@ namespace nbm
   void Map65Window::setSdrError (QString const& message)
   {
     error_ = message;
+    refreshStatus ();
+  }
+
+  // voce 632: la barra di stato, dove vanno gli avvisi, di solito e' nascosta: qui restava solo «In attesa dei campioni»
+  void Map65Window::setSdrWarning (QString const& message)
+  {
+    warning_ = message;
     refreshStatus ();
   }
 
@@ -637,7 +651,12 @@ namespace nbm
     if (hostText ().isEmpty ()) return say (bad, tr ("Write the IP address of the other computer, for example 192.168.1.20."));
     if (last_.state == SdrAudioInput::IqOutOff && !computer_->currentIndex () && !programs_[0].busy && !programs_[1].busy)
       return say (grey, tr ("Ready: the receiver opens together with MAP65 or QMAP."));
-    if (!error_.isEmpty ()) return say (bad, error_);
+    auto const failed = [&] (QString const& why) {
+        say (bad, computer_->currentIndex () ? why : why + (why.endsWith ('.') ? " " : ". ") + tr ("To try again press «Open MAP65» or «Open QMAP»."));
+      };
+    if (!error_.isEmpty ()) return failed (error_);
+    if (last_.state == SdrAudioInput::IqOutOff && env_.transmitting && env_.transmitting ())
+      return say (wait, tr ("NBMODES is transmitting: the receiver opens as soon as it ends."));
     double const lo = lo_->value () * 1e6;
     bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
     if (icom && env_.radioKnown && !env_.radioKnown ())   // iqOutWait in sdrConfig
@@ -672,6 +691,7 @@ namespace nbm
       case SdrAudioInput::IqOutBadAddress:
         return say (bad, tr ("The address of the other computer is not valid: write its IP address."));
       default:
+        if (!warning_.isEmpty ()) return failed (warning_);
         return say (wait, tr ("Waiting for the samples of the receiver…"));
       }
   }

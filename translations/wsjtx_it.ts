@@ -34881,6 +34881,11 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>la DLL ExtIO ha fermato il flusso I/Q: fallo ripartire dalla sua finestra, oppure riapri la sorgente SDR</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>il ricevitore SDRplay è stato staccato o si è fermato: controlla il cavo USB, poi riapri la sorgente SDR per riprovare</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
         <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
         <translation>manca il ponte a 32 bit per le DLL ExtIO (%1): reinstalla NBMODES</translation>
@@ -36088,6 +36093,14 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     <message>
         <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
         <translation>%1 dà solo %2: a MAP65 e QMAP servono almeno 96 kS/s. Scegli un campionamento più alto.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Per riprovare premi «Apri MAP65» o «Apri QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES sta trasmettendo: il ricevitore si apre appena finisce.</translation>
     </message>
     <message>
         <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>

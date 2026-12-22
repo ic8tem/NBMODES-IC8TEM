@@ -35,6 +35,7 @@ namespace nbm
       std::function<bool ()> q65Mode;                        // NBMODES e' in Q65
       std::function<bool ()> radioKnown;                     // si sa dov'e' la radio (voce 579), e quindi l'I/Q dell'IC-7610
       std::function<bool ()> radioByHand;                    // radio «None»: la frequenza la mette l'operatore
+      std::function<bool ()> transmitting;                   // chi riceve applyConfig aspetta che finisca
       std::function<bool (QString const& program, QStringList const& args)> launch;   // vuota = QProcess::startDetached
     };
 
@@ -53,10 +54,11 @@ namespace nbm
     // impostazioni salvate; reopen: ricevitore da riaprire anche se la configurazione e' la stessa di prima
     Q_SIGNAL void applyConfig (bool reopen);
 
-    // SdrAudioInput::iqOutStatus e sdrError
+    // SdrAudioInput::iqOutStatus, sdrError e sdrWarning
     Q_SLOT void setIqOutStatus (int state, QString const& receiver, double rateHz, double centerRfHz, double outRfHz,
                                 double noiseDb, int packets);
     Q_SLOT void setSdrError (QString const& message);
+    Q_SLOT void setSdrWarning (QString const& message);
 
   protected:
     bool event (QEvent *) override;
@@ -113,7 +115,8 @@ namespace nbm
     QTimer * watchTimer_;          // solo a finestra aperta
     QString backend_;              // ricevitore mostrato
     Status last_;
-    QString error_;
+    QString error_;                // il ricevitore non si e' aperto
+    QString warning_;              // l'ultimo avviso del ricevitore: se non arrivano campioni il motivo e' questo
     bool loading_ {false};
   };
 }

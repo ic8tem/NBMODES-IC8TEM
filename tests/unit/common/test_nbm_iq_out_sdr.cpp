@@ -578,7 +578,11 @@ private Q_SLOTS:
     sdr.start (QAudioDeviceInfo {}, 1024, &detector, 4);
     sdr.suspend ();
     QTRY_VERIFY_WITH_TIMEOUT (!warnings.isEmpty (), 15000);
-    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutNoSamples), 6000);
+    // voce 632: il primo stato dopo l'avviso dice gia' che non arriva niente, anche se prima del guasto qualcosa era arrivato:
+    // con «in funzione» la finestra MAP65 e QMAP butterebbe via il motivo appena saputo
+    status.state = -1;
+    QTRY_VERIFY_WITH_TIMEOUT (status.state >= 0, 6000);
+    QCOMPARE (status.state, int (nbm::SdrAudioInput::IqOutNoSamples));
     qunsetenv ("NBM_FINTA_ORDINE");
     qmap.clear ();
     wide = 0;

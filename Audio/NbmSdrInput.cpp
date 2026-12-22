@@ -1061,7 +1061,9 @@ namespace nbm
     if (dt >= 500 || iqOutSent_ == IqOutOff)
       {
         int const state = iqOutState ();
-        if (state != IqOutOff) reportIqOut (state == IqOutSending && perSec <= 0 && !tx_ ? int (IqOutNoSamples) : state);
+        // voce 632: un motore fermo da solo lo e' subito, anche se nei due secondi prima qualche campione e' arrivato
+        bool const silent = backend_->stopped () || (perSec <= 0 && !tx_);
+        if (state != IqOutOff) reportIqOut (state == IqOutSending && silent ? int (IqOutNoSamples) : state);
       }
   }
 

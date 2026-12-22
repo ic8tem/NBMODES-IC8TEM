@@ -5632,8 +5632,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
         // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
-        connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {showStatusWarning (text);},
-                 Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {
+            showStatusWarning (text);
+            if (m_nbmMap65) m_nbmMap65->setSdrWarning (text);   // voce 632
+          }, Qt::QueuedConnection);
       }
     // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
     {
@@ -20227,6 +20229,8 @@ void MainWindow::nbmSdrDialog ()
 // se la radio risponde (iqOutWait)
 void MainWindow::nbmIqOutWatch ()
 {
+  if (!nbmIqOutMayChange ()) return;
+  nbmIqOutApply ();
   if (++m_nbmIqTick % 4) return;
   int const before = m_nbmIqQuiet;
   m_nbmIqQuiet = IqQuietEnough;
@@ -20239,6 +20243,20 @@ void MainWindow::nbmIqOutWatch ()
     }
   auto const c = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
   if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
+}
+
+// Voce 634: il ricevitore si apre e si chiude nel thread dell'audio, che e' anche quello dell'audio in uscita: mai durante la
+// trasmissione, come nbmReconnectTick. Quello che si chiede dalla finestra mentre si trasmette si fa appena finisce
+bool MainWindow::nbmIqOutMayChange () const {return !m_transmitting && !m_tune && g_iptt != 1;}
+
+void MainWindow::nbmIqOutApply ()
+{
+  if (!m_nbmIqApply || !nbmIqOutMayChange ()) return;
+  // l'SDR che va da solo lo riapre gia' setConfig: la scheda audio non riparte, e il periodo che si riceve resta intero
+  bool const restart = m_nbmIqApply > 1 && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+    && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  m_nbmIqApply = 0;
+  nbmApplySdrConfig (restart);
 }
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): Strumenti › MAP65 / QMAP
@@ -20256,6 +20274,7 @@ void MainWindow::nbmShowMap65Window ()
       env.q65Mode = [this] {return m_mode == "Q65";};
       env.radioKnown = [this] {return nbmRigDialTrue ();};
       env.radioByHand = [this] {return m_config.is_dummy_rig ();};
+      env.transmitting = [this] {return !nbmIqOutMayChange ();};
       env.launch = [] (QString const& program, QStringList const& args) {
           bool const ok = QProcess::startDetached (program, args);
           LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));
@@ -20263,10 +20282,9 @@ void MainWindow::nbmShowMap65Window ()
         };
       m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
       m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
-      // l'SDR che va da solo lo riapre gia' setConfig: la scheda audio non riparte, e il periodo che si riceve resta intero
       connect (m_nbmMap65.data (), &nbm::Map65Window::applyConfig, this, [this] (bool reopen) {
-          nbmApplySdrConfig (reopen && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-                             && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());
+          m_nbmIqApply = qMax (m_nbmIqApply, reopen ? 2 : 1);
+          nbmIqOutApply ();
         });
       connect (m_nbmMap65.data (), &QDialog::finished, this, [this] {
           m_settings->setValue ("NBM/Map65/Geometry", m_nbmMap65->saveGeometry ());
