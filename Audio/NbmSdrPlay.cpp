@@ -110,7 +110,9 @@ namespace nbm
         rx.tunerParams.gain.LNAstate = (unsigned char) config.value ("sdrplayLna", 2).toInt ();
         rx.ctrlParams.decimation.enable = decim > 1;
         rx.ctrlParams.decimation.decimationFactor = (unsigned char) decim;
-        rx.ctrlParams.decimation.wideBandSignal = 0;
+        // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): con la IF zero la banda
+        // serve tutta (MAP65 e QMAP usano 90 dei 192 kHz, da un lato del centro): 1 come fa SoapySDRPlay3 con la IF zero
+        rx.ctrlParams.decimation.wideBandSignal = 1;
         rx.ctrlParams.agc.enable = config.value ("sdrplayAgc", false).toBool () ? 3 : 0;   // 5 Hz o spento
         rx.ctrlParams.dcOffset.DCenable = 1;
         rx.ctrlParams.dcOffset.IQenable = 1;

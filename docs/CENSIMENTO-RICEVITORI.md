@@ -10,7 +10,7 @@ canale (es. FSK441 a 144,370), i canali a banda larga (T2). La TX resta sempre s
 
 Vincolo importante trovato il 29/11: le DLL ExtIO per HDSDR sono quasi tutte **a 32 bit**
 (hdsdr.de: "32Bit [x86] only") e NBMODES per Windows è **a 64 bit**, quindi non può caricarle.
-Per queste serve un programma ponte a 32 bit (S8b) oppure la libreria nativa a 64 bit.
+Per queste c'è dal 22/12 il programma ponte a 32 bit `nbm-extio32.exe` (S8b, voce 565), oppure la libreria nativa a 64 bit.
 
 Legenda strada: **N** motore nativo in NBMODES · **S** tramite SoapySDR (S3) · **L** libreria
 diretta (S4) · **R** protocollo di rete (S6/S7) · **P** ponte ExtIO a 32 bit (S8b) · **T** TCI.
@@ -22,7 +22,7 @@ su apparecchio o documentazione.
 | Apparecchio | I/Q | Frequenze | Strada | Stato | Note |
 |---|---|---|---|---|---|
 | SDRplay RSP1 (sull'uscita RX del transverter 144→28) | fino a ~8 MHz, 12 bit | 1 kHz–2 GHz | N (API SDRplay 3.x a runtime) | FATTO rc4b, da provare | centro 28,350 + offset 116 MHz; doppio ascolto MSK144 144,360 + FSK441 144,370 |
-| Icom IC-7610 porta [USB 2] | 1,92 MS/s, 16 bit, banda 1,66 MHz | 0,03–60 MHz | N (FTDI D3XX diretto) | FATTO nbm-base 55f2aa0, da provare | I/Q centrato sul Main; ExtIO Icom a 32 bit non utilizzabile |
+| Icom IC-7610 porta [USB 2] | 1,92 MS/s, 16 bit, banda 1,66 MHz | 0,03–60 MHz | N (FTDI D3XX diretto) | FATTO nbm-base 55f2aa0, da provare | I/Q centrato sul Main; ExtIO Icom a 32 bit: dal ponte della voce 565, da provare |
 | Icom IC-7300 | no (solo audio USB) | HF/50/70 | scheda audio | — | come canale secondario solo via audio (seconda istanza audio, da valutare) |
 | Icom IC-9700 | no I/Q | 144/432/1296 | scheda audio / LAN audio | — | idem |
 
@@ -39,8 +39,8 @@ su apparecchio o documentazione.
 | Airspy HF+ / Discovery | 768 kS/s (660 kHz utili), 18 bit | 0,5 kHz–31 MHz, 60–260 MHz | L (libairspyhf) o S | DA FARE | ottimo per T2 in HF e per i 144 diretti |
 | Airspy R2 / Mini | 10/6 MS/s | 24–1800 MHz | L o S | DA FARE | |
 | RX888 / RF103 (sddc) | fino a 64 MS/s, 16 bit | 0–32 MHz diretto | L (libsddc) o P | DA FARE | ideale per T2: tutta la HF in un colpo; CPU alta |
-| ELAD FDM-S1 / S2 / S3, FDM-DUO(r) | fino a ~6 MHz | HF (+VHF S2/S3) | P (ExtIO 32 bit) | DA VERIFICARE | esiste libreria nativa? da controllare |
-| Perseus (Microtelecom) | 2 MHz | 10 kHz–40 MHz | P | DA VERIFICARE | |
+| ELAD FDM-S1 / S2 / S3, FDM-DUO(r) | fino a ~6 MHz | HF (+VHF S2/S3) | P (ExtIO 32 bit) | ponte FATTO (voce 565), da provare con l'apparecchio | esiste libreria nativa? da controllare |
+| Perseus (Microtelecom) | 2 MHz | 10 kHz–40 MHz | P | ponte FATTO (voce 565), da provare con l'apparecchio | |
 | WiNRADiO G31/G33/G65DDC | fino a 2 MHz | HF | P o API WiNRADiO | DA VERIFICARE | |
 | Afedri SDR-Net | fino a 2,5 MS/s | HF/VHF | R (protocollo SDR-IQ in rete) | DA FARE | |
 | RFspace SDR-IQ / SDR-14 / NetSDR | fino a 2 MS/s | HF | R / L | DA VERIFICARE | |
@@ -55,8 +55,8 @@ su apparecchio o documentazione.
 ## Decisione del 29/11 (IC8TEM)
 
 Gli SDR che NBMODES puo' comandare direttamente li serve NBMODES (motori nativi: SDRplay, IC-7610
-diretto, TCI I/Q, ExtIO della stessa architettura del programma (dalla 1.11.0: 64 bit con la versione a 64 bit,
-32 bit con quella a 32 bit), file I/Q; poi quelli con libreria a 64 bit e i protocolli di rete).
+diretto, TCI I/Q, ExtIO (dalla voce 565 la versione a 64 bit apre anche quelle a 32 bit, col ponte; la versione a 32 bit solo
+quelle a 32 bit), file I/Q; poi quelli con libreria a 64 bit e i protocolli di rete).
 Tutti gli altri SDR si comandano con SDRangel (API REST, popup 9). Va scritto chiaramente in tutte le
 descrizioni e nelle licenze: README (IT/EN), Informazioni su, dialogo Sorgente SDR, note delle versioni.
 
@@ -68,7 +68,7 @@ HackRF, LimeSDR, PlutoSDR, USRP, BladeRF, Perseus, SDRplay v3, KiwiSDR, Hermes/M
 SoapySDR...) e un'API REST: comandare SDRangel da NBMODES (popup 9) e ricevere da lui l'I/Q o l'audio
 (Remote sink / UDP) dà in un colpo solo tutti quegli apparecchi come canali secondari, su Windows,
 Linux e macOS. Restano fuori solo gli apparecchi che hanno soltanto un'ExtIO (es. ELAD, WiNRADiO):
-per quelli serve il ponte a 32 bit (S8b). Lo fa anche SparkSDR (cartella ExtIO_32bit separata).
+per quelli c'è il ponte a 32 bit (S8b, voce 565). Lo fa anche SparkSDR (cartella ExtIO_32bit separata).
 
 ## Priorità proposte
 
@@ -76,7 +76,7 @@ per quelli serve il ponte a 32 bit (S8b). Lo fa anche SparkSDR (cartella ExtIO_3
 2. Motore "I/Q da scheda audio stereo" (FUNcube, Softrock, FiFi): poco lavoro, molti apparecchi.
 3. openHPSDR (Hermes-Lite 2) e KiwiSDR: canali secondari via rete, nessun problema di driver.
 4. SoapySDR (S3): RTL-SDR, Airspy, HackRF, Lime, Pluto in un colpo solo.
-5. Ponte ExtIO a 32 bit (S8b) per ELAD, Perseus, WiNRADiO e le altre ExtIO.
+5. ~~Ponte ExtIO a 32 bit (S8b)~~ FATTO il 22/12 (voce 565): resta la prova con ELAD, Perseus, WiNRADiO e le altre ExtIO.
 6. RX888 per T2 su tutta la HF.
 
 Ogni riga DA VERIFICARE va controllata su documentazione del costruttore o con l'apparecchio prima

@@ -321,6 +321,9 @@ endif ()
 
 include (GNUInstallDirs)
 
+# IC8TEM-Claude (22/12, voce 565): nbm-extio32.exe, il ponte per le DLL ExtIO a 32 bit (solo Windows a 64 bit)
+include (CMake/NbmExtIoBridge.cmake)
+
 set (WSJT_DATA_DESTINATION "${CMAKE_INSTALL_DATADIR}/${CMAKE_PROJECT_NAME}")
 
 set (PLUGIN_DESTINATION ${CMAKE_INSTALL_LIBDIR}/plugins)
@@ -1550,7 +1553,8 @@ else ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})
 if (WIN32)
-  target_link_libraries (wsjtx advapi32 psapi setupapi)   # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610
+  # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565)
+  target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32)
 endif ()
 if (APPLE)
   # IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio del Mac (widgets/NbmPowerEvents.cpp, IORegisterForSystemPower)

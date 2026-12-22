@@ -109,7 +109,7 @@ The **«CQ:»** drop-down (in the normal view next to Auto Seq; in the other vie
 | **CQ: Min dB** | the weakest signal | those already in the log |
 | **CQ: DXCC+Dist** | first a new DXCC, then a new DXCC on the band, then a callsign new on the band; on a tie the farthest | those already in the log |
 
-«Already in the log» here means that the callsign appears in the program's QSO log (`wsjtx.log`), on any band. The check is on the text of the log: a callsign contained in a longer one counts as already in the log (K1AB is skipped if K1ABC is in the log). With **Multi Answer** on, «DXCC+Dist» works like «First».
+«Already in the log» here means that the callsign appears in the program's QSO log (`wsjtx.log`, plus the Multi Answer files when its log is separate), on any band. The check is on the text of the log: a callsign contained in a longer one counts as already in the log (K1AB is skipped if K1ABC is in the log). With **Multi Answer** on, «DXCC+Dist» works like «First».
 
 The same drop-down also applies when **you call CQ** with Auto Seq: if several stations answer in the same period, it picks whom to answer with the same rule.
 

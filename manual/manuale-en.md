@@ -82,7 +82,7 @@ Everything else is IC8TEM's work, written since 26 November 2026, mostly with th
 
 - A radio with **CAT** (serial or USB port, Hamlib, native Icom/Kenwood/Yaesu CAT, TCI, Icom LAN), or without CAT, with PTT only or with VOX.
 - A **sound card** (or the one inside the radio), or audio over TCI or over the Icom network.
-- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 64-bit or 32-bit ExtIO DLL matching NBMODES, rtl_tcp, KiwiSDR and SpyServer over the network, I/Q WAV file). Transmission always stays on the radio.
+- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 32-bit or 64-bit ExtIO DLL, rtl_tcp, KiwiSDR and SpyServer over the network, I/Q WAV file). Transmission always stays on the radio.
 - **Internet** is not required: it is used for the NTP clock, PSK Reporter, cluster, chat, updates and log upload.
 
 ### Tips for old PCs
@@ -241,6 +241,7 @@ Full description in the **Colors, notifications and filters** chapter.
 - **CAT COM port gone** (item 499): if the radio's port disappears (cable pulled out) and then comes back, NBMODES reconnects by itself; TX stays off until you turn it on again.
 - **Band changed with the radio's knob** (item 499): with Multi Answer or Hunt W&P+ on, both stop.
 - **Wrong radio mode** (item 497): if the radio is on a wrong mode, NBMODES puts it right by itself.
+  This includes a radio in USB when Settings say DATA (item 510).
 - **Test CAT in a listen-only copy** (item 491): it stays red and the message says «Radio already in use», because the test cannot be done from that copy.
 
 ## Log
@@ -284,6 +285,8 @@ The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in
 ## Closing, hangs and logs
 
 - **No more hang on closing** (items 479 and 487): the radio is waited for at most 10 seconds and CALL3.TXT is written in the background; NBMODES closes even if the radio or a connection does not answer.
+- **No QSO lost on closing** (item 585): before closing, NBMODES logs the finished QSOs that are still waiting: those in the queue, those the other station confirmed while your last message was on the air, and the one in a **Log QSO** window left open (if you do not want it in the log, press **Cancel** in that window before closing).
+- **Windows shutdown** (item 585): if you shut the PC down with NBMODES open, the «Do you want to close?» question does not appear: NBMODES logs the QSOs, saves the settings and closes.
 - **Hang warning** (item 487): if NBMODES stays frozen for 60 seconds, a «NBMODES is not responding» window says so and prepares on the Desktop a support zip file to send to IC8TEM. You can choose **Wait** or **Close**.
 - **«Preparing the callsign list…»** (item 487): this line appears in the status bar while NBMODES reads the callsign list again, so it does not look frozen.
 - **Verbose logs** (item 487): the last 30 days are kept, then they are deleted by themselves. Since item 494 they do not exceed **200 MB in all**.
@@ -1904,9 +1907,9 @@ In the **Behavior** box, on the watchdog row, there are the rules that stop or c
 
 The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Auto Seq* on; not with Multi Answer, Fox/Hound and contests. The stop for an undecoded DX comes from an idea in JTDX 2.2.160; «then wait for the DX…» was born from a request by IK0NHT.
 
-**Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 calls without an answer TX stops and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
+**Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 full calls without an answer TX stops, without keying the radio for the fifth, and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
 
-> **Repeats or undecoded DX?** «Repeats without answer» counts your calls without an answer, even if the DX is heard very well (maybe answering others). «Stop TX if the DX is not decoded» instead notices a DX that is no longer heard.
+> **Repeats or undecoded DX?** «Repeats without answer» counts your calls without an answer, even if the DX is heard very well. Calls (Tx1 and Tx2) made while the DX is working another station are not counted: the count goes on when he is free, and the watchdog remains the limit. They do count if the watchdog is off or if the DX works several stations at once (Multi Answer, Fox). «Stop TX if the DX is not decoded» instead notices a DX that is no longer heard.
 
 Other useful boxes in the **Behavior** box:
 
@@ -2239,6 +2242,8 @@ A wider maximum drift recovers faster drifts and costs a little more time after 
 An a-priori (AP) decode uses what the decoder expects to receive (your callsign, the DX callsign, a CQ) to pull out very weak signals. They are marked at the end of the line with a code: **a1…a9** in FT8/FT4, **q1…q3** in Q65. They are the most sensitive decodes, but also the ones that are wrong most often.
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
+
+**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
 
 ### What each code means
 
@@ -2680,6 +2685,8 @@ There is a limit no program can remove: the symbols already sent carried the old
 - An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**.
 - If the message is interrupted (you press **Halt Tx** or move to another station), what counts is the other station's confirmation. If it has already sent you RR73, RRR or 73, the QSO is complete and is logged anyway, with its own data. If it has not confirmed yet, your interrupted RR73 is not logged; if the confirmation arrives within the next 10 minutes, it is logged at that moment.
 - If you put it on air too late to be decoded, the whole message goes out in the next period and the QSO is logged then.
+- If the other station has already closed with RR73 and your 73 still has to go out, the QSO is not lost: if you pick another station in the meantime it is logged anyway. **Multi Answer** with one slot sends your 73 first and then moves on to the next in the queue.
+- Picking a station in JTAlert or GridTracker counts as a double click in NBMODES: in your TX period it starts at once.
 - An RR73 that went out at the **start** of the period is already in the log (see «Logging the QSO»): if you move to another station before it ends, check whether the other operator received it.
 - With split («Rig» or «Fake It») the radio does not change its dial in the middle of a transmission. If the new station is too far away in frequency, you stay on the previous frequency for that period and are on the right one from the next.
 - With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. With a QSO in progress the station goes into the queue, as always.
@@ -2974,9 +2981,12 @@ K1ABC is already in the log. In the next period, if W9XYZ sends `R-12`, he gets 
 others. *Separate*: they go only into an ADIF file of their own, one per Multi Answer session (from switching it on to
 switching it off), in the **MultiAnswer** folder next to the log (for example `multianswer_20261222_192715Z.adi`, UTC time
 of the first QSO). They do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
-as worked, also after a restart. When you switch Multi Answer off (or close the program with Multi Answer on) a window
+as worked, also after a restart and for the «worked today» choices. The FT8 Activity ADIF extract includes them. When you
+switch Multi Answer off (or close the program with Multi Answer on) a window
 tells how many QSOs there are and where the file is, with an **Open folder** button: import it into your logging
-program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost).
+program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost). When you close
+NBMODES the window comes last, with transmission and radio already stopped. If NBMODES is closed by another program, an
+update, a configuration change or Windows shutting down, no window holds it back: it tells you at the next start.
 
 ## Limits and unlock
 
@@ -3139,7 +3149,7 @@ At the end time (within 6 hours of the end, once per evening) «FT8 Activity end
 2. Choose where to save it. The proposed name is `FT8Activity_<date>_<callsign>.adi`, for example `FT8Activity_2026-12-16_IK0NHT.adi`, in the Documents folder (the next time it proposes the last folder used).
 3. The file opens by itself: check it and send it.
 
-The extract contains the QSOs of the ADIF log made during the time of the evening. If there are none, «There are no QSOs of the FT8 Activity evening in the log.» appears.
+The extract contains the QSOs of the ADIF log made during the time of the evening, including those of Multi Answer with the separate log (**MultiAnswer** folder); a QSO present in both appears only once. If there are none, «There are no QSOs of the FT8 Activity evening in the log.» appears.
 
 If you close the program with FT8 Activity on, the same question is a checkbox in the closing window («Do you want the ADIF extract of the log to send (FT8 Activity)?»).
 
@@ -3518,10 +3528,14 @@ An aircraft passing through the «common volume» between you and the DX reflect
 ### How to use it
 
 1. Put the DX **callsign** and **locator** in the DX boxes.
-2. Be on 50 MHz or higher (on HF it is off); aircraft scatter is usually used from 144 MHz up.
+2. Be on **2 metres (144 MHz) or higher**. Below that and on **QO-100** the calculation is paused.
 3. Turn on **Accessories › Aircraft scatter ▸ Aircraft scatter (ADS-B windows to the DX)**.
 4. Every 30 seconds NBMODES reads the aircraft from **airplanes.live**; if it does not answer for 2 minutes it moves to **OpenSky** (anonymous, with reduced limits; with **«Enter OpenSky credentials»** you enter client ID and secret, saved only in the system keychain).
 5. When an aircraft is about to enter the common volume, **«Aircraft scatter: window coming»** opens.
+
+### When it pauses by itself (1.13)
+
+The aircraft calculation is optional and off by default. If you turn it on, it works only from 2 metres up, except on QO-100. When you move to another band it stops by itself: no network requests, no calculation, no warnings and no dots in the KST chat. When you go back to 2 metres or higher it starts again by itself and reads the aircraft after one second. Your choice does not change: if you turned it off it stays off. The menu item says when it is paused and why. On **6 and 4 metres** it did calculate up to 1.12.0: from 1.13 it does not.
 
 ### What the warning shows
 
@@ -3551,7 +3565,7 @@ If you have LIVETROPOVHF, NBMODES asks whether it may read its data (read only) 
 ### Where the aircraft come from and the «Aircraft data» window (1.11.0)
 
 The aircraft positions are asked, in this order, of **airplanes.live**, of the backup source **VHF e Superiori** and of
-**OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 50 MHz up and
+**OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 144 MHz up (except on QO-100) and
 with both locators (yours and the DX's).
 
 - **☰ › Accessories › Aircraft scatter › Aircraft data (exchange with the services)…** shows every exchange with the
@@ -3797,7 +3811,7 @@ An SDR (software defined receiver) receives a whole piece of the band, not just 
 | **Reception from the SDR** | the SDR takes the place of the sound card; TX always stays on the radio | File › SDR receive source… |
 | **Dual listening** | radio and SDR listen together, on the same frequency or on two different frequencies | File › SDR receive source… and the «Decoders» button |
 | **HF wideband listening** | decodes many FT8/FT4/FT2 channels together to find where the DX stations are working | Tools › HF wide listening (SDR)… |
-| **I/Q output** | sends 96 kHz of I/Q to QMAP or MAP65 for EME | File › SDR receive source… |
+| **MAP65 and QMAP** | sends the I/Q to the two programs for wideband EME and opens them already set | Tools › MAP65 / QMAP from the SDR… |
 
 None of these functions transmits: with the SDR you only receive.
 
@@ -3815,7 +3829,7 @@ In the **Source** drop-down list you find:
 | Source (start of the name on screen) | What to type in «File or DLL» | Notes |
 |---|---|---|
 | **I/Q WAV file (I left, Q right)** | the WAV file (**Browse…** button) | to test without an SDR, with a recording |
-| **ExtIO DLL** | the ExtIO DLL | Windows only; the DLL must have the same architecture as NBMODES (64 or 32 bit, see below) |
+| **ExtIO DLL** | the ExtIO DLL | Windows only; 32 or 64 bit (see below) |
 | **SDRplay RSP (SDRplay API 3.x)** | nothing | needs the SDRplay API, installed separately; below it there are **LNA state**, **gain reduction** and **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | the address, for example `localhost:40001` | empty = the same TCI server as the radio |
 | **IC-7610 direct, [USB 2] I/Q port** | nothing (automatic search), or the FTD3XX.dll or its folder | needs the FTDI D3XX driver and an **FTD3XX.dll with the same bits as NBMODES** (64 or 32 bit, see below) |
@@ -3842,10 +3856,11 @@ listening these sources always count as a **remote receiver** (see «Dual listen
 **Calibrate…** button does not use the ppm correction. None of the three has been tested with a real server yet: tell
 IC8TEM how it goes.
 
-**The ExtIO DLL must have the same architecture as NBMODES (1.11.0).** 64-bit NBMODES loads 64-bit ExtIO DLLs; 32-bit
-NBMODES loads **32-bit ExtIO DLLs** (almost all the ones made for HDSDR), and the IC-7610 direct also works in 32 bit. A
-DLL of the wrong architecture gives a clear message («this ExtIO DLL is 64-bit and this NBMODES is 32-bit…»). If you
-only have 32-bit ExtIO DLLs, install 32-bit NBMODES. The 32-bit version has not yet been tested with a real SDR.
+**32-bit and 64-bit ExtIO DLLs (1.13.0).** Almost all the ExtIO DLLs made for HDSDR are 32-bit. The 64-bit NBMODES opens them with
+a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it loads the 64-bit ones directly. You
+do not have to choose anything: type the DLL in **File or DLL** and NBMODES looks at its type. The 32-bit NBMODES opens only 32-bit
+DLLs. Leave the DLL in its folder: it often needs the files next to it. If the DLL hangs or crashes, NBMODES stays open and says so
+in the status bar; if it does not answer, after 30 seconds. It has not yet been tested with a real DLL: tell IC8TEM how it goes.
 
 **IC-7610 direct: the FTD3XX.dll must have the same bits as NBMODES (1.12.0).** Icom's USB I/Q package is made for
 HDSDR, which is 32-bit: it puts a **32-bit** FTD3XX.dll in the HDSDR folder. 64-bit NBMODES cannot use it. What to do
@@ -3958,7 +3973,7 @@ is not checked, so no false reds appear.
 - **«Receive from the SDR» has no effect with TCI audio.** If **TCI audio RX** is ticked in *Settings › Audio*, the
   audio comes from the radio, not from the SDR. A red box says so and offers three ways: **Enable dual listening**,
   *Tools › HF wide listening (SDR)*, or untick «TCI audio RX».
-- **ExtIO of the wrong architecture**: a 32-bit ExtIO does not load in 64-bit NBMODES (and a 64-bit one not in 32-bit NBMODES). Install the NBMODES of the same architecture as the DLL, or use SDRangel or another source.
+- **64-bit ExtIO with the 32-bit NBMODES**: it cannot be opened. Install the 64-bit NBMODES, or use the 32-bit DLL.
 - **«SDR source error»**: the SDR did not open. The red box gives the reason and adds «Check File › SDR receive source.
   The sound card is not involved.»
 - **No audio**: after 5 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
@@ -4258,33 +4273,105 @@ With two or three modes every channel is decoded in each of them: the load adds 
 FT8. If the PC cannot keep up, the status line says «… N periods skipped: too many channels for this PC». Remove a few
 channels, or go from FT8+FT4 to a single mode.
 
-## I/Q output for QMAP and MAP65
+## MAP65 and QMAP from the SDR
 
 ### What it is for
 
-It sends **96 kHz of I/Q** around a frequency in the **Linrad** network format. This way **QMAP** or **MAP65** decode
-Q65 and JT65 on EME from the same SDR, without Linrad. The idea comes from **JTSkimmer** by VE3NEA; the network format is
-Linrad's (SM5BSZ).
+**MAP65** and **QMAP** are the two WSJT-X programs for wideband EME: they decode all the stations in 90 kHz at once. MAP65
+reads JT65 and Q65, QMAP reads Q65. NBMODES receives the I/Q from your SDR and passes it to them, without Linrad. The
+receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 2]) or a **TCI** radio; rtl_tcp, SpyServer
+and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
+the one of **Linrad** (SM5BSZ).
+
+MAP65 is in all the NBMODES installers. **QMAP is only in the 64-bit Windows one.**
 
 ### Where it is
 
-«SDR receive source» window, **I/Q output for QMAP/MAP65, centre (MHz)** row: the box, the center (default 144.125), the
-address of the PC with QMAP/MAP65 (default 127.0.0.1, that is this PC) and the port (default 50004). It is **off by
-default**.
+**Tools › MAP65 / QMAP from the SDR…** It also opens from the **MAP65 / QMAP…** button of *File › SDR receive source…*.
+Everything is in one window: receiver, band and the two buttons that open the programs already set.
+
+What you choose here is only for MAP65 and QMAP: the normal reception of NBMODES stays as it is. But NBMODES opens one receiver
+at a time: if you already receive from an SDR, the one chosen here is used as long as MAP65 or QMAP is open.
 
 ### Steps
 
-1. Check that the SDR covers the wanted frequency (with a transverter, type its offset in the **Transverter offset**
-   field).
-2. Tick **I/Q output for QMAP/MAP65** and type the center (for example 144.125, or 1296.065 with a transverter).
-3. Press **OK**.
-4. In QMAP or MAP65 choose input from the network, port 50004, and leave their frequency offset at 0 (QMAP at 96000 Hz).
+1. In **Receiver** choose yours. The line below says if something is missing (the SDRplay API, the DLL, the driver) and
+   where to get it: NBMODES downloads and installs nothing by itself.
+2. Leave the proposed **Sample rate**: it is the lowest that is enough.
+3. In **Band** choose the band and check the **Centre**: MAP65 and QMAP receive about 43 kHz below and above. With a
+   transverter type its oscillator (for example 116 MHz for a 144/28 one): every band remembers its own.
+4. Press **Open MAP65** or **Open QMAP**. The receiver opens together with the program and the bottom line says «Running».
+5. The first time, type your call and grid in MAP65 (*Setup › Options*) or QMAP (*File › Settings*).
+6. If you already used MAP65 and QMAP, set **Span** to **90** in their waterfall: they decode only the band they show.
 
-> **Old PCs.** It costs a few CPU points with the SDR at 2.4 MS/s, much more at 10 MS/s. With 192 kS/s the SDR's center
-> line falls inside the 96 kHz sent.
+MAP65 and QMAP show the real frequency, also with a transverter: leave their offset at 0. The receiver stays on as long as one of
+the two programs is open, also with this window closed or with *Monitor* off, and turns itself off about 10 seconds later. To
+send nothing at all, clear the **Send the I/Q** box.
 
-**Common mistake.** The address field needs an IP address (for example 192.168.1.30) or `localhost`, not the name of the
-PC: with a name the output does not start and the detailed log writes «indirizzo non valido» (invalid address).
+### SDRplay
+
+1. Install the **SDRplay API 3.x** from the sdrplay.com site. Close SDRuno and the other programs that use the receiver.
+2. Choose **SDRplay RSP**, 192 kS/s. The SDRplay reaches 144, 432 and 1296 MHz by itself: leave the transverter at 0.
+3. If the bottom line says «Noise too low» or «Noise too high», change LNA and gain reduction in *File › SDR receive
+   source…*: they take effect as soon as you press OK.
+
+### Receivers with an ExtIO DLL (Windows only)
+
+1. Choose **ExtIO DLL** and with **Browse…** point to the DLL of the maker (for example `ExtIO_….dll` of HDSDR). Leave it in
+   its folder: it often needs the files next to it.
+2. **Both 32-bit and 64-bit DLLs** work. Almost all are 32-bit: the 64-bit NBMODES opens them with a small program of its
+   own, `nbm-extio32.exe`, and you do not have to do anything.
+3. **DLL window** opens the window of the DLL, where you set the gain and the antenna.
+
+### IC-7610
+
+1. Install the Icom USB I/Q package and the right FTD3XX.dll, as explained in **SDR sources**. HDSDR must be closed.
+2. Choose **IC-7610 ([USB 2] port)**. The sample rate is fixed.
+3. The IC-7610 receives only HF and 50 MHz. For 50 MHz nothing else is needed. **144 MHz and above need a transverter**:
+   type its oscillator (if it is already in the *Settings* of NBMODES you find it filled in). NBMODES can stay on the frequency of
+   the radio (28 MHz) or on the real one (144 MHz): MAP65 and QMAP always show the real one.
+4. Keep the **Main** band of the radio near the centre: the window tells the frequency and how far you can go (about
+   900 kHz below and above). If you go outside, the window says it in red. The Doppler correction that NBMODES gives to the radio is
+   already taken into account.
+
+### TCI radio
+
+The centre is the one of the radio (DDS) and NBMODES does not move it. At 192 kS/s the DDS can be up to 50 kHz away from the
+centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
+
+### What comes back to NBMODES
+
+- **QMAP**: with NBMODES in **Q65**, the stations appear in *Accessories › Windows › Active Stations*; a click takes the
+  radio to the station. The spots to PSK Reporter have the frequency of the I/Q, even if the radio is on another band. Q65 is
+  off by default: enable it in *Settings › General › Modes not yet tested on the air*.
+- **MAP65** sends nothing back to NBMODES: read its lines in its own windows.
+
+### Level
+
+NBMODES keeps the noise always at the same level, the one MAP65 and QMAP work best with. To measure the noise of Sun and
+Moon tick **Fixed level**: the gain stays as it is and the meters of the two programs follow the real noise.
+
+### Another PC
+
+In **Computer** choose **Another one, IP address:** and type the address (for example 192.168.1.20, not the name of the PC).
+On that PC open the programs yourself and choose the input from the network at 96000 Hz: port **50004** for QMAP, **50005**
+for MAP65. Here NBMODES cannot know if they are open over there and always sends: when you have finished, clear the **Send the
+I/Q** box.
+
+> **Old PCs.** NBMODES needs little CPU for the I/Q output (on an i7 about 2 % of one core at 192 kS/s, 6 % with the
+> IC-7610). MAP65 and QMAP are the heavy ones: MAP65 takes about 1.3 GB of RAM, QMAP 0.85 GB, and each uses a whole core
+> while decoding. With 4 GB of RAM or only two cores open **one at a time**.
+
+### Common mistakes
+
+- **«Out of band»**: the receiver is far from the chosen band. With the IC-7610 and TCI tune the radio; with the others it
+  means that NBMODES is using it for the main reception or for the wideband listening.
+- **«Ready: the receiver opens together with MAP65 or QMAP»**: it is not an error, only the program is missing.
+- **A receiver error in red**: fix the cable, the DLL or the driver and press **Open MAP65** or **Open QMAP** again, even if the
+  program is already open: NBMODES tries again.
+- **The Open QMAP button is off**: this version of NBMODES has no QMAP, or the oscillator you typed is too high for the band.
+- **MAP65 or QMAP open but the waterfall does not move**: check the bottom line of the window and, if you opened them by
+  hand, that the input is the network and the port is the right one.
 
 The QMAP and MAP65 guides are in *Help › Quick start guides*.
 
@@ -4325,7 +4412,9 @@ The **File › Log** menu also has a few items taken from MSHV:
 | Open the log copies folder | Apri la cartella delle copie del log | opens `log-copies` |
 | Open the crash reports folder | Apri la cartella dei rapporti di crash | opens `CrashReports` |
 
-To import a whole log from another program use **File › Log › Import QSOs**.
+To import a whole log from another program use **File › Log › Import QSOs**. The import works in the background: decoding and TX go on, the menu stays disabled and the status bar shows where the QSOs come from until the summary appears. With a QSO in progress or **Enable TX** on, NBMODES asks first. A QSO logged meanwhile stays in the log; if you close the program halfway, the import stops without writing anything.
+
+The double-QSO protection (same callsign, band and mode logged automatically only once in 10 minutes) also works after a restart: at start-up NBMODES reads only the end of the log (also of the Multi Answer file with the separate log) and finds the QSOs of the last 10 minutes again.
 
 ### Options for the logged QSO
 
@@ -4595,6 +4684,10 @@ The zip goes into the **Documents › NBMODES-segnalazioni** folder, with date a
 log, the settings **without passwords, API keys, tokens and e-mail addresses**, the log options and a description of the
 PC (version, Windows, RAM, CPU, screens, sound cards, radio and ports). Since 1.11.0 the file is always called `NBMODES-support-YYYYMMDD-hhmmssZ.zip`.
 
+Since 1.13 it also contains the **crash reports** of the last 7 days, at most 5 (on the Mac those of macOS too), and on
+Windows the memory snapshot of the last crash, if it is under 4 MB: it shows where the program closed. It is the only
+file that cannot be filtered: NBMODES only covers the name of your user folder in it.
+
 1. The **«Support package»** window lists what will go into the zip.
 2. With **Change folder…** choose where to save it.
 3. Press **Create package**.
@@ -4634,6 +4727,9 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **UDP port already taken** (item 495). If another program holds the UDP port, a window offers new ports or looks for other free ones.
 - **CAT COM port gone** (item 499). If the radio's port disappears (for example the USB cable pulled out), NBMODES closes the CAT and stops TX; when the port comes back it reconnects by itself. TX stays off until you turn it on again.
 - **Band changed with the knob** (item 499). If the radio stays on another band, Multi Answer and Hunt W&P+ stop.
+- **Radio outside every band** (item 511). If the radio stays for 10 seconds on a frequency outside the amateur bands,
+  for example 14.400 MHz, transmission, Multi Answer and Hunt W&P+ stop, with a message. A quick pass over the band edge
+  does not count. Go back to a band and turn them on again.
 
 ### Decoder, files and windows
 
@@ -4648,6 +4744,9 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 
 - **32-bit version with little memory** (item 497): it frees memory and warns only once.
 - **Wrong radio mode** (item 497): NBMODES puts it right by itself.
+- **Radio in USB with DATA in Settings** (item 510): with Enable Tx on, NBMODES puts the radio back in DATA, at most
+  twice in 10 minutes; then it stops transmitting and tells you. If your radio has no DATA mode, choose USB in
+  **Settings, Radio**. To go on phone, turn Enable Tx off first.
 - **ALL.TXT** (item 497): one file per month.
 - **Duplicate QSO** (item 497): it is logged anyway, with a warning.
 - **Disk almost full** (item 494): with less than 500 MB free NBMODES deletes the saved WAV files older than one day (never those of the last day); the verbose logs do not exceed 200 MB in all.
@@ -4704,7 +4803,7 @@ to one source only.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+    or **Log QSO** window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
     before. If the disk does not have enough space, the update does not start and the status bar says how many MB are
@@ -5076,7 +5175,7 @@ place in the ☰ menu is the same: look for them with the help of this manual, o
 
 1. **Decoder stuck** (the «Decode» button stays lit and no more lines arrive): press **Alt+Z**, which restarts the stuck decoder.
 2. **The program closes or freezes**: when you open it again use **Help › Report a problem…** (or, in the normal view, the **⚑ Report a problem** button in the bottom strip). Write two lines on what happened; the zip contains the detailed log of the last 15 minutes, the last lines of ALL.TXT, a screenshot of each open window and a sheet with version, Windows, radio and mode. It is saved in Documents, folder `NBMODES-segnalazioni`. Nothing is sent by itself: you send it.
-3. **For a problem that has lasted for days** use **Help › Create support package…**. First it shows you what it will contain: detailed log (the current one and those of the last two days), settings without passwords, keys, tokens and e-mail addresses, and a description of the PC. It does not contain ADIF logs, WAV files or ALL.TXT. The zip goes on the Desktop (you can change folder). It can also be created without opening the program: `nbmodes.exe --support-bundle`.
+3. **For a problem that has lasted for days** use **Help › Create support package…**. First it shows you what it will contain: detailed log (the current one and those of the last two days), settings without passwords, keys, tokens and e-mail addresses, the crash reports of the last 7 days and a description of the PC. It does not contain ADIF logs, WAV files or ALL.TXT. The zip goes on the Desktop (you can change folder). It can also be created without opening the program: `nbmodes.exe --support-bundle`.
 4. The crash reports are found with **File › Log › Open the crash reports folder**.
 5. **«The decoder of the previous session is still running»** at start: NBMODES closed suddenly more than once and the old decoders have not ended yet. Wait a minute and open it again; if it still happens, restart the computer.
 
@@ -5365,6 +5464,10 @@ with a small change so that it builds (`tools/decodium-jt9-patch.py`). It is not
 **Where you see it:** **Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)**. Lines found this way carry
 "(L)".
 
+**When it runs:** it is the source that loads the processor most. It runs when the main decoder has found at least 10
+lines; on a quiet band it runs in one period out of four. During a QSO, with transmission enabled or with a callsign in
+the DX Call box, it always runs.
+
 > **Windows 7.** The Decodium `jt9` is built with Qt6 and needs **Windows 10 or later**. On Windows 7 the late phase
 > works with the other two sources (beta8 and MSHV).
 
@@ -5562,7 +5665,7 @@ taken as it is.
 | noise blanker threshold | same window, "Noise blanker" … "threshold" |
 | mode column, colours and alerts of wideband listening | **Tools › HF wide listening (SDR)…** |
 | DX cluster server, UDP and decode file | same window, **"Send to other programs:"** (`widgets/NbmSpotFormat.hpp`, `widgets/NbmWideFeeds.hpp`) |
-| I/Q output for QMAP and MAP65 | **File › SDR receive source…**, check box **"I/Q output for QMAP/MAP65, centre (MHz)"** (`Audio/NbmIqOut.hpp`) |
+| MAP65 and QMAP from the SDR | **Tools › MAP65 / QMAP from the SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
 | MSK144 on the wideband channels | wideband frequencies, for example "50.260 MSK144" (MSHV decoder) |
 
 **Item 380** (13/12, TCI I/Q at 96 kHz) also took JTSkimmer as inspiration: the second channel and the wideband channels

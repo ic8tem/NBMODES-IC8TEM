@@ -4,6 +4,7 @@
 #include "SettingsGroup.hpp"
 #include "ui_widegraph.h"
 #include "spectrum_columns.h"
+#include "Network/NbmIqLaunch.hpp"
 
 
 WideGraph::WideGraph (QString const& settings_filename, QWidget * parent)
@@ -37,7 +38,9 @@ WideGraph::WideGraph (QString const& settings_filename, QWidget * parent)
   ui->widePlot->setPlotGain(settings.value("PlotGain", 0).toInt());
   ui->zeroSpinBox->setValue(ui->widePlot->getPlotZero());
   ui->gainSpinBox->setValue(ui->widePlot->getPlotGain());
-  int n = settings.value("FreqSpan",60).toInt();
+  // IC8TEM-Claude (22/12, voce 565): aperto da NBMODES parte da tutta la banda che riceve (90 kHz). Con 60 le stazioni oltre
+  // i 30 kHz dal centro non si decodificavano; il valore salvato dall'operatore resta il suo
+  int n = settings.value("FreqSpan", NbmIqLaunch::current().active() ? 90 : 60).toInt();
   int w = settings.value("PlotWidth",1000).toInt();
   //The widest selectable span is 90 kHz at 96 kHz, and scales with the sample rate.  A span saved
   //at a higher rate must be brought within range here, so that the plot and the spin box agree.

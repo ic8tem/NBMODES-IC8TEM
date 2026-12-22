@@ -21,25 +21,13 @@ namespace nbm
   {
     static constexpr qint64 kStallMs = 5000;   // IC8TEM: «Avviso dopo 5 s»
 
-    // IC8TEM-Claude (20/12, voce 551, IK0LYL: dopo uno stop del Mac errore sulla porta USB): un solo errore della
-    // scheda di ricezione (IOError/OpenError/FatalError di CoreAudio, al risveglio o con un codec USB che sparisce)
-    // azzerava il dispositivo scelto in Configuration (invalidate_audio_input_device): da li' il riavvio ogni 5 s si
-    // spegneva da solo (soundcard = false), anche la riapertura dopo lo stop saltava la scheda, e la ricezione restava
-    // muta fino alle Impostazioni. Sul Mac il dispositivo resta: la riapertura lo ritrova per nome (pickByName) anche
-    // se macOS gli ha dato un altro identificativo. Su Windows e Linux come prima (eredita' di WSJT-X).
-    inline constexpr bool invalidateInputOnError ()
-    {
-#ifdef Q_OS_MACOS
-      return false;
-#else
-      return true;
-#endif
-    }
-
-    // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta dopo un errore (Mac) la si cerca
-    // sempre per nome, anche quella di trasmissione: dopo uno stop o un cavo staccato e riattaccato macOS le da' un altro
-    // identificativo, e con quello vecchio ogni TX falliva fino alle Impostazioni. Una scheda che non c'e' non si apre
-    inline constexpr bool cardsByName () {return !invalidateInputOnError ();}
+    // IC8TEM-Claude (20/12, voce 551, IK0LYL, sul Mac; 22/12, voce 571, IK0NHT, su tutti i sistemi): un solo errore della
+    // scheda di ricezione (codec USB sparito o occupato da un altro programma, risveglio del computer) cancellava la scheda
+    // scelta in Configuration, eredita' di WSJT-X. Da li' il riavvio ogni 5 s si spegneva da solo e la ricezione restava
+    // muta fino alle Impostazioni: il 14/12 IK0NHT ha perso cosi' 140 periodi di fila. Ora la scheda resta scelta e a ogni
+    // riapertura si cerca per nome (pickByName), anche quella di trasmissione: dopo uno stop o un cavo staccato e
+    // riattaccato ha spesso un altro numero. Con quello vecchio il Mac non la trovava, e Windows puo' aprire al suo posto
+    // un'altra scheda. Una scheda che non c'e' non si apre
 
     // IC8TEM-Claude (22/12, voce 551, seconda revisione): sul Mac QAudioInput::stop (), e start () su uno stream aperto,
     // chiede la fermata al thread di CoreAudio e aspetta la sua prossima chiamata senza limite di tempo (sorgente di Qt
@@ -92,10 +80,10 @@ namespace nbm
       Banner     // riquadro rosso e serie di riavvii
     };
 
-    // Usata dove la scheda resta scelta (cardsByName): li' la serie continua dopo ogni errore, e il riquadro tornava
-    // ogni 5 s con quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo
-    // promette, se manca l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt =
-    // Reconnect::shouldLog del tentativo in corso
+    // La scheda resta scelta e la serie continua dopo ogni errore: senza questa regola il riquadro tornava ogni 5 s, con
+    // quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo promette, se manca
+    // l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt = Reconnect::shouldLog del tentativo
+    // in corso
     inline Notice noticeForInputError (bool monitoring, bool retrying, int attempts, bool logAttempt)
     {
       if (!monitoring) return Notice::LogOnly;

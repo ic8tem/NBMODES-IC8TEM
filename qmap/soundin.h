@@ -4,6 +4,7 @@
 #include <QtCore>
 #include <QtNetwork/QUdpSocket>
 #include <QDebug>
+#include <atomic>
 #include <valarray>
 
 // Thread gets audio data from soundcard and signals when a buffer of
@@ -19,7 +20,7 @@ protected:
   virtual void run();
 
 public:
-  bool m_dataSinkBusy;
+  std::atomic_bool m_dataSinkBusy;     // voce 565: due thread (finestra e rete)
 
   SoundInThread():
     quitExecution(false),

@@ -600,8 +600,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO (stessa architettura del programma: 64 bit con la versione a 64 bit, 32 bit con quella a 32 bit) comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ed ExtIO (DLL a 32 o a 64 bit) comandati da NBMODES-IC8TEM; gli altri SDR tramite SDRangel (F4EXB, GPLv3), programma separato non incluso. API SDRplay, driver FTDI D3XX e DLL ExtIO non sono inclusi: si installano dai costruttori.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -7455,8 +7455,23 @@ Errore (%2):%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>La radio resta in USB e non accetta DATA: trasmissione fermata. Se la tua radio non ha il modo DATA, scegli USB in Impostazioni, Radio, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>The radio was in %1: NBMODES put it back in %2.</source>
         <translation>La radio era in %1: NBMODES l&apos;ha riportata in %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>radio fuori da tutte le bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>La radio è su %1 MHz, fuori da tutte le bande radioamatoriali: trasmissione, Multi Answer e Caccia fermate. Torna su una banda e riaccendile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
@@ -15477,6 +15492,25 @@ Il dettaglio è nel log verboso (righe COLLAUDO).</translation>
         <translation>Importazione QSO</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Un'importazione di QSO è già in corso: aspetta che finisca</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>C'è un QSO in corso o la TX è abilitata.
+
+L'importazione lavora in sottofondo e non ferma decodifica e TX, ma su un PC lento può durare un po'. Importo adesso?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>Importazione dei QSO da %1…</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
         <source>Import failed:
 %1</source>
@@ -18681,6 +18715,26 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>Aircraft scatter (finestre ADS-B verso il DX)</translation>
     </message>
     <message>
+        <source>paused below 144 MHz</source>
+        <translation>in pausa sotto i 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>in pausa su QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>In pausa: su questa banda il calcolo degli aerei non serve. Riparte da solo da 144 MHz in su.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>In pausa: su QO-100 il calcolo degli aerei non serve. Riparte da solo sulle altre bande da 144 MHz in su.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Il calcolo degli aerei funziona da 144 MHz in su e non su QO-100: su questa banda non ci sono finestre da mandare.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
         <translation>Aircraft scatter: invio finestre al DX (KST)…</translation>
@@ -19009,6 +19063,22 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4147"/>
         <source>SDR receive source…</source>
         <translation>Sorgente SDR in ricezione…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP dall&apos;SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Conferma questa finestra e apre quella che manda l&apos;I/Q a MAP65 e QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>Uscita I/Q</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13359"/>
@@ -19617,8 +19687,8 @@ Finché il file non torna, la decodifica non parte.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>DLL ExtIO, stessa architettura del programma (64 bit con la versione a 64 bit, 32 bit con quella a 32 bit)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>DLL ExtIO (a 32 o a 64 bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
@@ -20766,6 +20836,13 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14216"/>
         <source>There are no QSOs of the FT8 Activity evening in the log.</source>
         <translation>Nel log non ci sono QSO della serata FT8 Activity.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Questi file non si possono leggere: i loro QSO mancano dall&apos;estratto ADIF.
+%1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14225"/>
@@ -24609,6 +24686,16 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
         <source>No QSO table found in the database</source>
         <translation>Nessuna tabella di QSO trovata nel database</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Importazione fermata perché NBMODES si chiude: non è stato scritto niente.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>Il log di NBMODES è usato da un altro programma: non è stato scritto niente, riprova.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>
@@ -34697,8 +34784,43 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
     </message>
     <message>
         <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
-        <source>this ExtIO DLL is 32-bit and NBMODES is 64-bit: it cannot be loaded (for the IC-7610 choose &quot;IC-7610 direct&quot;; a 32-bit bridge is planned for the others)</source>
-        <translation>questa DLL ExtIO è a 32 bit e NBMODES è a 64 bit: non si può caricare (per l&apos;IC-7610 scegli &quot;IC-7610 diretto&quot;; per le altre è previsto un ponte a 32 bit)</translation>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>la DLL ExtIO è ancora occupata: chiudi l&apos;altra sorgente che la usa, oppure riavvia NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>la DLL ExtIO non risponde (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>il ponte a 32 bit per le DLL ExtIO è di un&apos;altra versione di NBMODES: reinstalla NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>manca un&apos;altra DLL che le serve (spesso il runtime di Visual C++)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>la DLL ExtIO ha fermato il flusso I/Q: fallo ripartire dalla sua finestra, oppure riapri la sorgente SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>manca il ponte a 32 bit per le DLL ExtIO (%1): reinstalla NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>il ponte a 32 bit per le DLL ExtIO non è partito: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>la DLL ExtIO ha smesso di funzionare (errore 0x%1): riapri la sorgente SDR per riprovare</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
@@ -35657,6 +35779,341 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
     </message>
 </context>
 <context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>DLL ExtIO</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (porta [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>vuoto = ricerca automatica</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR via rete (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Scheda audio stereo (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>File WAV I/Q</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 e QMAP dall&apos;SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Ricevitore</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Basta quello proposto: uno più alto usa solo più CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Campionamento</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Sfoglia…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>Finestra della DLL</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Mostra la finestra della DLL, dove si regolano guadagno e antenna</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Centro</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 e QMAP ricevono 43 kHz sotto e sopra</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Frequenza in aria meno frequenza del ricevitore: 116 per un transverter da 144 a 28 MHz. 0 = niente transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Oscillatore del transverter (0 = non c&apos;è)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programmi</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Apri QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Apri MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Manda l&apos;I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Manda a MAP65 e QMAP 96 kHz di I/Q attorno al centro finché uno dei due è aperto, anche con questa finestra chiusa. Si accende da sola quando li apri da qui</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Livello fermo, per misurare il rumore di Sole e Luna</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Di solito il livello segue il rumore: così MAP65 e QMAP lavorano sempre al meglio, ma il rumore che mostrano non cambia mai</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Questo</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Un altro, indirizzo IP:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>File o DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Scheda audio</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Indirizzo</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>ricevitore su %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>troppo alto per questa banda</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>Su quel computer: ingresso dalla rete, porta %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Aperto</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Già aperto (o la porta %1 la usa un altro programma)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Le sue stazioni arrivano in «Stazioni Attive» solo con NBMODES in Q65</translation>
+    </message>
+    <message>
+        <source>Not included: QMAP is only in the 64-bit Windows version</source>
+        <translation>Non incluso: QMAP c&apos;è solo nella versione Windows a 64 bit</translation>
+    </message>
+    <message>
+        <source>Not included in this version</source>
+        <translation>Non incluso in questa versione</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Non è partito: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>In apertura…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Pronto</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Spento: parte quando apri MAP65 o QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Pronto: il ricevitore si apre insieme a MAP65 o QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Scrivi l&apos;indirizzo IP dell&apos;altro computer, per esempio 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>In funzione: %1, %2, centro %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, rumore %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 pacchetti/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>File › Sorgente SDR in ricezione</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>nella finestra della DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= nell&apos;indirizzo</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Rumore troppo basso: alza il guadagno del ricevitore (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Rumore troppo alto: abbassa il guadagno del ricevitore (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 dà solo %2: a MAP65 e QMAP servono almeno 96 kS/s. Scegli un campionamento più alto.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Fuori banda: la radio è su %1. Portala su %2, al massimo a %3 kHz di distanza.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Fuori banda: il ricevitore è su %1 e non arriva a %2. O lo usa la ricezione principale o l&apos;ascolto a banda larga, oppure manca l&apos;oscillatore del transverter.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>L&apos;indirizzo dell&apos;altro computer non è valido: scrivi il suo indirizzo IP.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>In attesa dei campioni del ricevitore…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Scegli la DLL ExtIO del tuo ricevitore: la dà chi lo costruisce (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Il file non esiste.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>DLL a %1 bit: NBMODES la apre direttamente.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>DLL a 32 bit: NBMODES la apre col suo programma nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>DLL a 32 bit: serve il programma nbm-extio32.exe di NBMODES, che manca. Installa di nuovo NBMODES.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>DLL a 64 bit: serve NBMODES a 64 bit.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Questo file non è una DLL per questo computer.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>API SDRplay trovata.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>API SDRplay non trovata: installa la SDRplay API 3.x da %1, poi torna qui.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>Driver I/Q trovato (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll non trovata: installa il pacchetto USB I/Q di Icom (cartella drivers\icom-ic7610-usb-iq di NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Da sola la IC-7610 riceve solo HF e 50 MHz: per questa banda scrivi qui sotto l&apos;oscillatore del transverter.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Tieni il Main della radio entro %1 kHz da %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Il centro è quello della radio: sintonizzala (DDS) entro %1 kHz da %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Avvia prima rtl_tcp. Senza indirizzo: questo computer, porta 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Avvia prima SpyServer. Senza indirizzo: questo computer, porta 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Scrivi il nome della scheda audio, o una sua parte.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES non sintonizza questo ricevitore: mettilo su %1 col suo programma.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Registrazione I/Q, per le prove: per usare MAP65 e QMAP scegli un ricevitore vero.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Questo ricevitore è troppo stretto per MAP65 e QMAP: scegline un altro.</translation>
+    </message>
+</context>
+<context>
     <name>nbm::StationWindow</name>
     <message>
         <source>Station</source>
@@ -36505,6 +36962,14 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <message>
         <source>options of the verbose log</source>
         <translation>opzioni del registro verboso</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment); the only file that cannot be filtered</source>
+        <translation>copia della memoria di un crash (cosa stava facendo il programma in quel momento); è l'unico file che non si può filtrare</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>rapporto di crash</translation>
     </message>
     <message>
         <source>verbose log</source>
@@ -38737,8 +39202,12 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Airscatter è spento (Accessori › Aircraft scatter): nessuno scambio.</translation>
     </message>
     <message>
-        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
-        <translation>Airscatter funziona da 50 MHz in su: nessuno scambio su questa banda.</translation>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Airscatter funziona da 144 MHz in su: nessuno scambio su questa banda.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Airscatter è in pausa su QO-100: nessuno scambio.</translation>
     </message>
     <message>
         <source>My locator is missing (Settings): no exchange.</source>
@@ -40125,6 +40594,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Rotator, power and SWR of your station in one window.</source>
         <translation>Rotore, potenza e ROS della stazione in una finestra.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Decodifica in una volta tutto il tratto dell&apos;EME: scegli l&apos;SDR e la banda, poi MAP65 o QMAP si apre già impostato.</translation>
     </message>
     <message>
         <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
@@ -41585,8 +42058,12 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Uscita I/Q per QMAP/MAP65</translation>
     </message>
     <message>
-        <source>always while the SDR receives</source>
-        <translation>sempre mentre l'SDR riceve</translation>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Strumenti › MAP65 / QMAP dall'SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>mentre MAP65 o QMAP è aperto</translation>
     </message>
     <message>
         <source>TCI server for other programs</source>
@@ -41701,8 +42178,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>☰ › Accessori › Aircraft scatter</translation>
     </message>
     <message>
-        <source>every 30 s, only from 50 MHz up</source>
-        <translation>ogni 30 s, solo da 50 MHz in su</translation>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>ogni 30 s, solo da 144 MHz in su e non su QO-100</translation>
     </message>
     <message>
         <source>Update CALL3.TXT and LoTW every day</source>

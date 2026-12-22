@@ -8,6 +8,9 @@
 
 #include <QString>
 
+#include <atomic>
+#include <functional>
+
 namespace nbm
 {
   struct ImportResult
@@ -17,6 +20,7 @@ namespace nbm
     int skipped {0};     // senza nominativo o data
     int duplicates {0};  // IC8TEM-Claude (7/12): gia' nel log (o ripetuti nella sorgente), non riscritti
     QString error;       // vuoto se tutto bene
+    bool stopped {false};  // IC8TEM-Claude (22/12, voce 517): interrotta alla chiusura, log non toccato
     QString source;      // descrizione della sorgente (tabella, file)
   };
 
@@ -38,7 +42,12 @@ namespace nbm
 
   // sourcePath: per gli SQLite e' il file; per Cqrlog e' "host:porta" o un UNIX socket
   // (vuoto = socket di default di CQRLOG). Per Adif e' il file .adi.
-  ImportResult importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath);
+  // IC8TEM-Claude (22/12, voce 517): gira in un thread a parte (niente oggetti della finestra). stop: se diventa vero
+  // (il programma si chiude) si smette prima di scrivere e il log resta com'era; una volta cominciata, la scrittura e'
+  // una sola e si finisce. beforeWrite: solo per le prove, gira fra la lettura del log e la scrittura (un QSO registrato
+  // a meta' importazione)
+  ImportResult importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath,
+                          std::atomic_bool const * stop = nullptr, std::function<void ()> const& beforeWrite = {});
 }
 
 #endif

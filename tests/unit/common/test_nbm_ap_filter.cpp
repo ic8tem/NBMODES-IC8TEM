@@ -124,6 +124,59 @@ private slots:
     QVERIFY (kFt8ApDefault);
   }
 
+  // voce 577: «AP storico» si riaccende una volta sola per profilo, poi vale la scelta salvata
+  void apHistoryMigration ()
+  {
+    using namespace nbm;
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QString const ini = dir.filePath (QStringLiteral ("nbmodes.ini"));
+    QCOMPARE (apHistoryKey (), QStringLiteral ("NBM/ApHistory"));   // la chiave gia' salvata nei profili non cambia
+    QString const marca = apHistoryMigrationKey ();
+    QCOMPARE (marca, QStringLiteral ("NBM/ApHistoryMigrated1130"));
+
+    {   // profilo nuovo: accesa, anche al riavvio
+      for (int avvio = 0; avvio < 2; ++avvio)
+        {
+          QSettings s {ini, QSettings::IniFormat};
+          QVERIFY (loadApHistorySetting (s));
+          QVERIFY (s.value (marca).toBool ());
+        }
+    }
+    {   // spenta prima dell'aggiornamento: accesa una volta, scritta subito nel file
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.clear ();
+        s.setValue (apHistoryKey (), false);
+      }
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        QVERIFY (loadApHistorySetting (s));
+      }
+      QSettings rilettura {ini, QSettings::IniFormat};
+      QVERIFY (rilettura.value (apHistoryKey ()).toBool ());
+      QVERIFY (rilettura.value (marca).toBool ());
+    }
+    {   // rispenta dall'operatore dopo l'aggiornamento: resta spenta a ogni riavvio
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.setValue (apHistoryKey (), false);
+      }
+      for (int avvio = 0; avvio < 3; ++avvio)
+        {
+          QSettings s {ini, QSettings::IniFormat};
+          QVERIFY (!loadApHistorySetting (s));
+        }
+    }
+    {   // le due riaccensioni non si confondono: la marca di «Abilita AP» non vale per «AP storico»
+      QSettings s {ini, QSettings::IniFormat};
+      s.clear ();
+      s.setValue (ft8ApMigrationKey (), true);
+      s.setValue (apHistoryKey (), false);
+      QVERIFY (loadApHistorySetting (s));
+    }
+  }
+
   // voce 541, IC8TEM «Sì, accendila»: alla 1.12.0 FT8AP si accende una volta sola, poi vale la scelta salvata
   void ft8ApMigration ()
   {

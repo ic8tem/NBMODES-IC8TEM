@@ -316,22 +316,19 @@ QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudioDeviceInfo const& saved, QA
   return at == exact ? saved : devices.at (at);
 }
 
-// La scheda di trasmissione per la prossima TX (SoundOutput::setFormat la conserva, si apre quando si trasmette). Sul Mac
-// si cerca per nome: con quella salvata prima dello stop ogni TX falliva fino alle Impostazioni, col registro che diceva
-// «riaperto». Falso = non c'e' ancora: nbmReconnectTick la cerca ogni 5 s. Altrove si passa quella salvata, come prima
+// La scheda di trasmissione per la prossima TX (SoundOutput::setFormat la conserva, si apre quando si trasmette), cercata per
+// nome: con quella salvata prima dello stop ogni TX falliva fino alle Impostazioni, col registro che diceva «riaperto», e su
+// Windows il numero vecchio puo' essere di un'altra scheda, per esempio gli altoparlanti (voce 571). Falso = non c'e'
+// ancora: nbmReconnectTick la cerca ogni 5 s
 bool MainWindow::nbmReopenTxCard ()
 {
   m_nbmTxCardLost = false;
   if (m_tci_tx_audio || m_config.audio_output_device ().isNull ()) return false;
-  QAudioDeviceInfo device = m_config.audio_output_device ();
-  if (nbm::audiostall::cardsByName ())
-    {
-      bool present = false;
-      device = nbmPresentDevice (device, QAudio::AudioOutput, &present);
-      m_nbmTxCardLost = !present;
-      m_nbmTxCardCheckMs = nbm::power::uptimeMs ();
-      if (!present) return false;
-    }
+  bool present = false;
+  QAudioDeviceInfo const device = nbmPresentDevice (m_config.audio_output_device (), QAudio::AudioOutput, &present);
+  m_nbmTxCardLost = !present;
+  m_nbmTxCardCheckMs = nbm::power::uptimeMs ();
+  if (!present) return false;
   Q_EMIT initializeAudioOutputStream (device
                                       , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
                                       , m_tx_audio_buffer_frames);

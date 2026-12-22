@@ -18,10 +18,33 @@
 #include <QUuid>
 
 #include "Logger.hpp"
-#include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): pausa del cane da guardia della finestra
 
 namespace
 {
+  // IC8TEM-Claude (22/12, voce 517): chiavi dei QSO (nbm::qsoKey) dei record ADIF in un pezzo di log
+  void collectKeys (QString const& text, int pos, QSet<QString>& seen, std::atomic_bool const * stop = nullptr)
+  {
+    // revisione: anche qui si guarda lo stop (log enormi: la chiusura non deve aspettare minuti)
+    for (int n = 0; ; ++n)
+      {
+        auto const end = text.indexOf ("<EOR>", pos, Qt::CaseInsensitive);
+        if (end < 0 || (stop && !(n & 1023) && stop->load ())) break;
+        auto const k = nbm::qsoKey (text.mid (pos, end - pos));
+        if (!k.isEmpty ()) seen.insert (k);
+        pos = end + 5;
+      }
+  }
+
+  // posizione (in byte) subito dopo l'ultimo <eor> del log: da li' si rilegge quello che altri hanno aggiunto
+  qint64 afterLastEor (QByteArray const& bytes)
+  {
+    auto const a = bytes.lastIndexOf ("<eor>");
+    auto const b = bytes.lastIndexOf ("<EOR>");
+    auto const c = bytes.lastIndexOf ("<Eor>");
+    auto const last = qMax (a, qMax (b, c));
+    return last < 0 ? 0 : last + 5;
+  }
+
   QString adifField (QString const& name, QString const& value)
   {
     if (value.isEmpty ()) return {};
@@ -87,7 +110,7 @@ namespace
 
   // legge la tabella dei QSO da un database gia' aperto e accoda i record ADIF
   void readQsoTable (QSqlDatabase & db, QStringList const& candidates,
-                     nbm::ImportResult & r, QStringList & records)
+                     nbm::ImportResult & r, QStringList & records, std::atomic_bool const * stop)
   {
     QString table;
     for (auto const& t : candidates) if (db.tables ().contains (t, Qt::CaseInsensitive)) {table = t; break;}
@@ -120,6 +143,7 @@ namespace
     int const cRstR = column (rec, {"rst_rcvd", "rstrcvd", "rst_r"});
     while (q.next ())
       {
+        if (stop && stop->load ()) return;   // voce 517: il programma si chiude, il chiamante dice «interrotta»
         ++r.read;
         auto const call = cCall >= 0 ? q.value (cCall).toString ().trimmed ().toUpper () : QString {};
         auto when = cStart >= 0 ? parseWhen (q.value (cStart)) : QDateTime {};
@@ -152,9 +176,15 @@ namespace
 
 QString nbm::qsoKey (QString const& rec)
 {
+  // IC8TEM-Claude (22/12, voce 517, revisione): le espressioni si costruivano a ogni campo di ogni QSO (7 per record): con
+  // un log da centinaia di migliaia di QSO erano decine di secondi su un PC vecchio. Una volta per thread
+  static thread_local QHash<QByteArray, QRegularExpression> cache;
   auto field = [&rec] (char const * name) -> QString {
-      QRegularExpression const re {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QLatin1String (name)), QRegularExpression::CaseInsensitiveOption};
-      auto const m = re.match (rec);
+      auto it = cache.find (name);
+      if (it == cache.end ())
+        it = cache.insert (name, QRegularExpression {QStringLiteral ("<%1:(\\d+)(?::[^>]*)?>").arg (QLatin1String (name)),
+                                                      QRegularExpression::CaseInsensitiveOption});
+      auto const m = it->match (rec);
       return m.hasMatch () ? rec.mid (m.capturedEnd (), m.captured (1).toInt ()).trimmed ().toUpper () : QString {};
     };
   auto const call = field ("CALL");
@@ -172,12 +202,15 @@ QString nbm::qsoKey (QString const& rec)
   return call + '|' + band + '|' + mode + '|' + date + '|' + time;
 }
 
-nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath)
+// IC8TEM-Claude (22/12, voce 517, IW2DNI 19/12, IC8TEM: «Sì, segnale»): adesso gira in un thread a parte (MainWindow::
+// nbmImportQsosFrom), quindi niente pausa del cane da guardia della finestra (voce 487): coprirebbe un blocco vero.
+// Niente oggetti della finestra qui dentro; la connessione al database si crea e si chiude in questo thread
+nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, QString const& nbmLogPath,
+                                   std::atomic_bool const * stop, std::function<void ()> const& beforeWrite)
 {
-  // IC8TEM-Claude (17/12, voce 487): un import grande su un PC vecchio tiene la finestra a lungo, non e' un blocco
-  nbm::guiwatch::Pause const watchPause;
   ImportResult r;
   QStringList records;
+  auto const stopped = [stop] {return stop && stop->load ();};
 
   if (kind == ImportKind::Adif)
     {
@@ -187,7 +220,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
       auto start = text.indexOf ("<EOH>", 0, Qt::CaseInsensitive);
       start = start < 0 ? 0 : start + 5;
       int pos = start;
-      while (true)
+      while (!stopped ())
         {
           auto const end = text.indexOf ("<EOR>", pos, Qt::CaseInsensitive);
           if (end < 0) break;
@@ -249,7 +282,7 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
               }
             else
               {
-                readQsoTable (db, tableCandidates (kind), r, records);
+                readQsoTable (db, tableCandidates (kind), r, records, stop);
                 db.close ();
               }
           }
@@ -257,61 +290,122 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
       if (QSqlDatabase::contains (name)) QSqlDatabase::removeDatabase (name);
     }
 
+  if (r.error.isEmpty () && stopped ())
+    {
+      r.stopped = true;
+      r.error = QCoreApplication::translate ("NbmImport", "Import stopped because NBMODES is closing: nothing was written.");
+    }
   if (!r.error.isEmpty ())
     {
       LOG_ERROR ("Importazione QSO non riuscita da " << sourcePath.toStdString () << ": " << r.error.toStdString ());
       return r;
     }
 
-  // 13/12 (revisione): lo stesso blocco di WorkedBefore::add, dalla lettura dei doppioni alla scrittura
-  QLockFile lock {nbmLogPath + QStringLiteral (".lock")};
-  lock.setStaleLockTime (30000);
-  if (!lock.tryLock (3000)) LOG_WARN ("Importazione QSO: log occupato da un'altra istanza, si prosegue");
-  // IC8TEM-Claude (7/12): si somma al log che c'e', senza i QSO gia' presenti ne' quelli ripetuti nella sorgente
+  // IC8TEM-Claude (7/12): si somma al log che c'e', senza i QSO gia' presenti ne' quelli ripetuti nella sorgente.
+  // IC8TEM-Claude (22/12, voce 517): la lettura del log (centinaia di MB su un PC vecchio: anche molti secondi) si fa SENZA
+  // il lucchetto. Prima lo teneva per tutta la lettura: un QSO registrato intanto (WorkedBefore::add aspetta 2 s, poi scrive
+  // lo stesso) finiva nel log mentre questa funzione apriva il file, e su Windows la scrittura dell'importazione poteva
+  // finirgli sopra; a disco pieno il «torna com'era» lo cancellava. Ora il lucchetto si prende solo per scrivere: si
+  // rilegge quello che e' stato aggiunto dopo la lettura (i suoi QSO contano come gia' nel log), si scrive in fondo
+  QSet<QString> seen;
+  qint64 readUpTo = 0;
   {
-    QSet<QString> seen;
     QFile old {nbmLogPath};
     if (old.open (QIODevice::ReadOnly))
       {
-        auto const text = QString::fromUtf8 (old.readAll ());
+        auto bytes = old.readAll ();
         old.close ();
-        int pos = qMax (0, text.indexOf ("<EOH>", 0, Qt::CaseInsensitive));
-        while (true)
-          {
-            auto const end = text.indexOf ("<EOR>", pos, Qt::CaseInsensitive);
-            if (end < 0) break;
-            auto const k = qsoKey (text.mid (pos, end - pos));
-            if (!k.isEmpty ()) seen.insert (k);
-            pos = end + 5;
-          }
+        readUpTo = afterLastEor (bytes);
+        auto const text = QString::fromUtf8 (bytes);
+        bytes = QByteArray {};   // PC da 4 GB: non tenere due copie del log
+        collectKeys (text, qMax (0, text.indexOf ("<EOH>", 0, Qt::CaseInsensitive)), seen, stop);
       }
     else if (old.exists ())   // senza leggerlo non si sa che cosa c'e' gia': niente doppioni a migliaia
       {
         r.error = old.errorString ();
         return r;
       }
-    QStringList fresh;
-    for (auto const& rec : records)
+  }
+  auto const dropKnown = [&r, &seen, &stopped] (QStringList const& in) {
+      QStringList fresh;
+      int n = 0;
+      for (auto const& rec : in)
+        {
+          if (!(++n & 1023) && stopped ()) break;   // revisione: chiusura, si esce subito sotto (niente si scrive)
+          auto const k = qsoKey (rec);
+          if (!k.isEmpty () && seen.contains (k)) {++r.duplicates; continue;}
+          if (!k.isEmpty ()) seen.insert (k);
+          fresh << rec;
+        }
+      return fresh;
+    };
+  records = dropKnown (records);
+  if (beforeWrite) beforeWrite ();   // solo per le prove: un QSO registrato a meta' importazione
+  if (stopped ())
+    {
+      r.stopped = true;
+      r.error = QCoreApplication::translate ("NbmImport", "Import stopped because NBMODES is closing: nothing was written.");
+      LOG_WARN ("Importazione QSO interrotta prima di scrivere (chiusura): log non toccato");
+      return r;
+    }
+  if (records.isEmpty ())
+    {
+      LOG_INFO ("Importazione QSO: niente di nuovo, " << r.duplicates << " gia' nel log, " << r.skipped << " saltati, letti "
+                << r.read << " da " << r.source.toStdString ());
+      return r;
+    }
+
+  // 13/12 (revisione): lo stesso lucchetto di WorkedBefore::add
+  QLockFile lock {nbmLogPath + QStringLiteral (".lock")};
+  lock.setStaleLockTime (30000);
+  // IC8TEM-Claude (22/12, voce 517, revisione): l'importazione non e' urgente: senza il lucchetto non scrive. Prima scriveva
+  // dopo 3 s: un salvataggio lungo della finestra Log (QSaveFile) avrebbe poi rinominato il suo file sopra i QSO importati.
+  // Fino a 60 s, guardando lo stop; poi «log occupato»
+  bool locked = false;
+  for (int i = 0; i < 60 && !locked && !stopped (); ++i) locked = lock.tryLock (1000);
+  if (!locked)
+    {
+      r.stopped = stopped ();
+      r.error = r.stopped
+        ? QCoreApplication::translate ("NbmImport", "Import stopped because NBMODES is closing: nothing was written.")
+        : QCoreApplication::translate ("NbmImport", "The NBMODES log is in use by another program: nothing was written, try again.");
+      LOG_WARN ("Importazione QSO: log occupato (lucchetto non preso), niente scritto");
+      return r;
+    }
+  {
+    QFile grown {nbmLogPath};
+    // revisione: un file piu' corto di prima e' stato riscritto (finestra Log): si rileggono tutte le chiavi
+    if (grown.open (QIODevice::ReadOnly) && grown.size () != readUpTo && grown.seek (grown.size () < readUpTo ? 0 : readUpTo))
       {
-        auto const k = qsoKey (rec);
-        if (!k.isEmpty () && seen.contains (k)) {++r.duplicates; continue;}
-        if (!k.isEmpty ()) seen.insert (k);
-        fresh << rec;
+        QSet<QString> added;
+        collectKeys (QString::fromUtf8 (grown.readAll ()), 0, added);
+        grown.close ();
+        if (!added.isEmpty ())
+          {
+            LOG_INFO ("Importazione QSO: " << added.size () << " QSO aggiunti al log durante la lettura, si tengono");
+            QStringList kept;
+            for (auto const& rec : records)
+              {
+                auto const k = qsoKey (rec);
+                if (!k.isEmpty () && added.contains (k)) {++r.duplicates; continue;}
+                kept << rec;
+              }
+            records = kept;
+          }
       }
-    records = fresh;
   }
 
   // aggiunta in coda al log di NBMODES (che si crea con l'intestazione se non c'e')
   // IC8TEM-Claude (13/12, revisione): una scrittura sola e controllata; se non riesce (disco pieno) il log torna com'era.
   // Prima diceva «aggiunti N» anche a disco pieno e lasciava un QSO a meta', che si fondeva col successivo fatto in aria
   QFile out {nbmLogPath};
-  bool const fresh = !out.exists () || out.size () == 0;
   if (!out.open (QIODevice::WriteOnly | QIODevice::Append))
     {
       r.error = out.errorString ();
       return r;
     }
   qint64 const sizeBefore = out.size ();
+  bool const fresh = sizeBefore == 0;
   QByteArray bytes;
   if (fresh) bytes += "NBMODES-IC8TEM ADIF Export\n<ADIF_VER:5>3.1.4\n<PROGRAMID:14>NBMODES-IC8TEM\n<EOH>\n";
   for (auto const& rec : records) {bytes += rec.toUtf8 (); bytes += '\n';}
@@ -319,10 +413,11 @@ nbm::ImportResult nbm::importQsos (ImportKind kind, QString const& sourcePath, Q
   bytes.replace ("\r\n", "\n");
   bytes.replace ("\n", "\r\n");
 #endif
+  out.seek (out.size ());   // voce 517: come WorkedBefore::add, su Windows l'aggiunta in fondo si fissa all'apertura
   if (out.write (bytes) != bytes.size () || !out.flush ())
     {
       r.error = out.errorString ();
-      out.resize (sizeBefore);
+      out.resize (sizeBefore);   // col lucchetto preso nessuno ha aggiunto altro
       LOG_ERROR ("Importazione QSO non riuscita, il log torna com'era: " << r.error.toStdString ());
       return r;
     }

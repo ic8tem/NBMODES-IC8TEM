@@ -14,6 +14,7 @@
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 #include "widgets/NbmAircraft.hpp"
+#include "widgets/NbmAircraftBand.hpp"
 #include "widgets/NbmAirDataWindow.hpp"
 #include "widgets/NbmCluster.hpp"
 #include "widgets/NbmTelnetWindow.hpp"
@@ -93,8 +94,12 @@ void MainWindow::nbmAirDataWindow ()
   w->setStatusProvider ([this] {
       if (!m_settings->value ("NBM/AS/On", false).toBool ())
         return nbm::AirDataWindow::tr ("Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.");
-      if (m_operatingFrequency.rx () < 50000000)
-        return nbm::AirDataWindow::tr ("Aircraft scatter works from 50 MHz up: no exchange on this band.");
+      // voce 603: dai 2 m in su (prima da 50 MHz) e mai su QO-100
+      auto const band = nbm::aircraftBand (qint64 (m_operatingFrequency.rx ()), nbmCrossbandEngaged () ? &m_nbmXband : nullptr);
+      if (band == nbm::AircraftBand::Below2m)
+        return nbm::AirDataWindow::tr ("Aircraft scatter works from 144 MHz up: no exchange on this band.");
+      if (band == nbm::AircraftBand::Qo100)
+        return nbm::AirDataWindow::tr ("Aircraft scatter is paused on QO-100: no exchange.");
       if (!nbm::GeoPoint::fromLocator (m_config.my_grid ()).valid)
         return nbm::AirDataWindow::tr ("My locator is missing (Settings): no exchange.");
       if (!nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ()).valid)

@@ -14,10 +14,13 @@
 // l'audio di questo periodo e si scarta tutto. Sui registri del 5-17/12 (65.223 lotti) prende 216 delle 221 righe
 // fantasma mostrate e nessuna tardiva vera (test_nbm_late_batch).
 
+#include <QElapsedTimer>
 #include <QRegularExpression>
 #include <QString>
 #include <QStringList>
 #include <functional>
+
+#include "NbmStatoSpie.hpp"   // voce 516: countIsStale
 
 namespace nbm { namespace late {
 
@@ -71,6 +74,103 @@ inline bool foreignBatch (BatchCount const& c)
 {
   return c.lines >= kForeignMinLines && c.known * 100 < kForeignKnownPct * c.lines;
 }
+
+// IC8TEM-Claude (22/12, voce 516, dal registro di IW2DNI; IC8TEM: «Sì, segnale»): Decodium e' il motore piu' caro della
+// fase tardiva e a banda tranquilla trova quasi niente. Parte se il decoder principale ha almeno 10 righe, altrimenti un
+// periodo su 4. Con un QSO in corso, la TX abilitata o un DX impostato parte sempre: a banda quasi vuota (6 metri, QO-100)
+// la riga tardiva che conta e' proprio la risposta del DX.
+// Il periodo su 4 cambia posto a ogni gruppo di quattro: sempre lo stesso resto sarebbe sempre un periodo pari, e chi
+// trasmette nei periodi dispari non passerebbe mai da Decodium.
+// Registri veri del 7-20/12, senza contare QSO e DX: IW2DNI 532 periodi saltati su 926, 2 righe perse su 19, meta' del
+// tempo di Decodium; IC8TEM (banda affollata) 1914 su 16366, 21 righe perse su 1090.
+constexpr int kDecodiumMinLines = 10;
+constexpr int kDecodiumQuietEvery = 4;
+constexpr int kLinesUnknown = -1;
+
+// righe del decoder principale nel periodo appena decodificato: 0 se l'ultima riga contata (statKey, hhmmss) e' di un altro
+// periodo; kLinesUnknown se la passata finita non e' quella finale (PC lento: la finale e' in coda, il conto e' a meta')
+inline int mainLines (QString const& statKey, QString const& periodKey, int statN, bool finalPass)
+{
+  if (!finalPass) return kLinesUnknown;
+  return nbm::spie::countIsStale (statKey, periodKey) ? 0 : statN;
+}
+
+inline bool decodiumDue (int righePrincipale, qint64 indicePeriodo, bool inQso = false)
+{
+  if (inQso || righePrincipale == kLinesUnknown || righePrincipale >= kDecodiumMinLines) return true;
+  return (indicePeriodo + indicePeriodo / kDecodiumQuietEvery) % kDecodiumQuietEvery == 0;
+}
+
+// voce 516: vero se la riga tardiva con un nominativo non risolto («<...> DL1ABC -12», gia' passata da lateNorm) e' la
+// stessa di una riga mostrata («9A670KC DL1ABC -12»). Un solo «...», al posto di un nominativo (mai di CQ, QRZ, DE)
+inline bool sameUnresolved (QString const& late, QString const& shown)
+{
+  static QString const dots {QStringLiteral ("...")};
+  int const at = late.indexOf (dots);
+  if (at < 0 || late.indexOf (dots, at + 3) >= 0) return false;
+  int const tail = late.size () - at - 3;            // caratteri dopo i puntini
+  int const hidden = shown.size () - at - tail;      // caratteri del nominativo nella riga mostrata
+  if (late.size () <= 4 || hidden < 3) return false;
+  if (shown.leftRef (at) != late.leftRef (at) || shown.rightRef (tail) != late.rightRef (tail)) return false;
+  bool digit = false;
+  for (int i = at; i < at + hidden; ++i)
+    {
+      if (shown[i] == QLatin1Char (' ')) return false;
+      if (shown[i] >= QLatin1Char ('0') && shown[i] <= QLatin1Char ('9')) digit = true;
+    }
+  return digit;
+}
+
+// voce 516: una riga di registro all'ora, con i periodi in cui Decodium e' stato saltato e quanto ci mettono a partire i
+// due processi tardivi (da start () a started ())
+struct StartStat
+{
+  int n {0};
+  qint64 sum {0};
+  qint64 max {0};
+  void add (qint64 ms)
+  {
+    ++n;
+    sum += ms;
+    if (ms > max) max = ms;
+  }
+  QString text () const
+  {
+    return n ? QStringLiteral ("%1 avvii, media %2 ms, massimo %3 ms").arg (n).arg (sum / n).arg (max)
+             : QStringLiteral ("nessun avvio");
+  }
+};
+
+struct LateHour
+{
+  int decodiumRun {0};
+  int decodiumSkipped {0};
+  StartStat beta8;
+  StartStat decodium;
+  QElapsedTimer beta8Clock;
+  QElapsedTimer decodiumClock;
+
+  // riga da scrivere, vuota se non e' ancora passata un'ora (tempo monotono, in ms) o se non c'e' niente da dire; quando
+  // la rende il conto riparte. closing = alla chiusura si scrive anche l'ora incompleta
+  QString take (qint64 monoMs, bool closing = false)
+  {
+    if (since < 0) since = monoMs;
+    if (!closing && monoMs - since < 3600 * 1000) return {};
+    qint64 const minutes = (monoMs - since) / 60000;
+    since = monoMs;
+    if (!beta8.n && !decodium.n && !decodiumRun && !decodiumSkipped) return {};
+    auto const line = QStringLiteral ("ultimi %1 minuti: Decodium avviato in %2 periodi, saltato in %3 (meno di %4 righe, "
+                                      "nessun QSO); avvio dei processi: beta8 %5; Decodium %6")
+      .arg (minutes).arg (decodiumRun).arg (decodiumSkipped).arg (kDecodiumMinLines).arg (beta8.text (), decodium.text ());
+    decodiumRun = decodiumSkipped = 0;
+    beta8 = {};
+    decodium = {};
+    return line;
+  }
+
+private:
+  qint64 since {-1};
+};
 
 // IC8TEM-Claude (19/12, voce 541): argomenti del decoder beta8 della fase tardiva. Senza «-f» jt9 usa
 // nrxfreq=1500 (lib/jt9.f90) e la a8 (e in FT4 le a3/a6 entro 50 Hz) cercava il QSO a 1500 Hz invece che alla

@@ -15,6 +15,7 @@
 #include "mainwindow.h"
 #include "qmap_runtime_config.h"
 #include "runtime_paths.h"
+#include "Network/NbmIqLaunch.hpp"
 
 extern "C" {
   // Fortran procedures we need
@@ -28,6 +29,10 @@ extern "C" {
 
 int main(int argc, char *argv[])
 {
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): NBMODES apre QMAP con
+  // --nbmodes-iq=PORTA; --test-mode va messo prima di qualunque percorso
+  NbmIqLaunch::current () = NbmIqLaunch::parse (argc, argv);
+  if (NbmIqLaunch::current ().testMode) QStandardPaths::setTestModeEnabled (true);
   QCoreApplication::setApplicationName ("QMAP");
   QString dataDir = QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation);
   if (dataDir.isEmpty ())
@@ -66,6 +71,7 @@ int main(int argc, char *argv[])
     settings.beginGroup ("Common");
     int rate = settings.value ("IQRate", qmap_runtime::BASELINE_RATE).toInt ();
     if (!qmap_runtime::isSupportedRate (rate)) rate = qmap_runtime::BASELINE_RATE;
+    if (NbmIqLaunch::current ().active ()) rate = qmap_runtime::BASELINE_RATE;   // voce 565: NBMODES manda 96000 Hz
     qmap_runtime::setActive (rate, qmap_runtime::nfftForRate (rate));
   }
   // switch off as we share an Info.plist file with WSJT-X

@@ -1,6 +1,7 @@
 // IC8TEM-Claude (10/12, voce 153): pacchetto per l'assistenza. Filtro dei segreti nel .ini (per nome della chiave e
 // e-mail nei valori), pulizia del registro verboso, elenco dei file (niente ADIF ne' WAV) e zip leggibile:
 // si rilegge lo zip scritto, si controlla il CRC e si cerca ogni segreto finto in ogni file.
+// IC8TEM-Claude (22/12, voce 518): rapporti di crash degli ultimi 7 giorni, i nostri e quelli di macOS.
 #include <QtTest>
 
 #include <QDir>
@@ -278,6 +279,112 @@ private Q_SLOTS:
     QVERIFY (info.contains ("Istanza: NBMODES-IC8TEM - prova"));
     QVERIFY (info.contains ("Windows: "));
     QVERIFY (info.contains ("CPU: "));
+    QVERIFY (info.contains ("\nCrash negli ultimi 7 giorni: 0\n"));   // voce 518: nessun crash, scritto lo stesso
+    QVERIFY (!info.contains ("macOS"));
+  }
+
+  // IC8TEM-Claude (22/12, voce 518, dal registro di IW2DNI del 19/12): fin qui i rapporti di crash finivano solo in
+  // «Segnala problema». Ora anche qui: al massimo 5 degli ultimi 7 giorni e un minidump sotto i 4 MB
+  void crashReports ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    QDir const d {tmp.path ()};
+    auto const data = d.filePath ("dati");
+    auto const now = QDateTime::currentDateTime ();
+    writeFile (data + "/NBMODES-verbose.log", "riga\n");
+    auto const crash = [&] (int day, char const * ext, QByteArray const& text) {
+        writeFile (QString {"%1/CrashReports/crash-202612%2-100000.%3"}.arg (data).arg (22 - day).arg (ext), text, now.addDays (-day));
+      };
+    // sei crash negli ultimi 7 giorni e uno di prima
+    for (int day : {1, 2, 3, 4, 5, 6, 9})
+      crash (day, "txt", "eccezione: 0xC0000005\r\nmodulo: nbmodes.exe + 0x" + QByteArray::number (day)
+             + "\r\nC:\\Users\\Mario Rossi\\AppData mario.rossi@esempio.it\r\n");
+    // minidump: l'ultimo troppo grande, quello prima vuoto (MiniDumpWriteDump non riuscita), poi due buoni
+    crash (1, "dmp", QByteArray (5 * 1024 * 1024, 'g'));
+    crash (2, "dmp", {});
+    auto const wide = [] (QString const& s) {return QByteArray {reinterpret_cast<char const *> (s.utf16 ()), 2 * s.size ()};};
+    auto const dump = [&wide] (QString const& user) {
+        QByteArray b {"MDMP"};
+        for (int i = 0; i < 256; ++i) b += char (i);
+        b += wide ("c:\\users\\" + user + "\\nbmodes\\nbmodes.exe") + QByteArray (3, '\0');
+        b += "pila password=abc a@b.it C:/Users/" + user.toLatin1 () + "/x\n\r\n";
+        return b + QByteArray (70000, '\x7f');
+      };
+    crash (3, "dmp", dump ("mario rossi"));
+    crash (4, "dmp", "MDMP piu' vecchio");
+    crash (9, "dmp", "MDMP di nove giorni fa");
+
+    nbm::support::Inputs in;
+    in.dataDir = data;
+    in.homeDir = "C:/Users/Mario Rossi";
+    auto const items = nbm::support::plan (in);
+    QStringList names;
+    for (auto const& it : items) names << it.name;
+    QCOMPARE (names, (QStringList {"NBMODES-verbose.log", "CrashReports/crash-20261221-100000.txt",
+                                   "CrashReports/crash-20261220-100000.txt", "CrashReports/crash-20261219-100000.txt",
+                                   "CrashReports/crash-20261218-100000.txt", "CrashReports/crash-20261217-100000.txt",
+                                   "CrashReports/crash-20261219-100000.dmp", "system-info.txt"}));
+    auto const list = nbm::support::describe (items);
+    QCOMPARE (list.count ("crash report"), 5);   // non «registro verboso»
+    QCOMPARE (list.count ("verbose log"), 1);
+    QVERIFY (list.contains ("cannot be filtered"));   // chi manda il file sa che il minidump non si ripulisce
+
+    auto const zipPath = d.filePath ("prova.zip");
+    QString error;
+    QVERIFY2 (nbm::support::create (zipPath, in, items, &error), qPrintable (error));
+    QStringList errors;
+    auto const files = readZip (zipPath, &errors);
+    QVERIFY2 (errors.isEmpty (), qPrintable (errors.join ("; ")));
+    QCOMPARE (files.size (), names.size ());
+    QCOMPARE (files.value ("CrashReports/crash-20261219-100000.txt"),
+              QByteArray {"eccezione: 0xC0000005\r\nmodulo: nbmodes.exe + 0x3\r\n%USERPROFILE%\\AppData <e-mail removed>\r\n"});
+    // il minidump resta lungo uguale e leggibile dal debugger: cambia solo il nome dell'utente
+    QVERIFY (files.value ("CrashReports/crash-20261219-100000.dmp") == dump ("xxxxxxxxxxx"));
+    auto const info = QString::fromUtf8 (files.value ("system-info.txt"));
+    QVERIFY2 (info.contains ("\nCrash negli ultimi 7 giorni: 6 (nel pacchetto i 5 piu' recenti)\n"), qPrintable (info));
+    QVERIFY2 (info.contains ("5.0 MB"), qPrintable (info));   // il minidump rimasto fuori
+  }
+
+  // macOS scrive i suoi rapporti in ~/Library/Logs/DiagnosticReports: per IK0LYL sono quello che ci mancava
+  void macReports ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    QDir const d {QFileInfo {tmp.path ()}.canonicalFilePath ()};
+    auto const home = d.filePath ("Users/mariorossi");
+    auto const reports = home + "/Library/Logs/DiagnosticReports/";
+    auto const now = QDateTime::currentDateTime ();
+    // con il nome del computer in coda, come fino a macOS 11
+    writeFile (reports + "wsjtx_2026-12-21-101010_MacBook-Pro-di-Mario.crash",
+               "Process: wsjtx [1]\nPath: " + home.toUtf8 () + "/NBMODES-IC8TEM.app/Contents/MacOS/wsjtx\n", now.addDays (-1));
+    writeFile (reports + "Retired/jt9-2026-12-20-111111.ips",
+               "{\"procPath\":\"" + QString {home}.replace ("/", "\\/").toUtf8 () + "\\/NBMODES-IC8TEM.app\\/jt9\"}\n", now.addDays (-2));
+    writeFile (reports + "wsjtx_2026-12-19-121212_Mac.crash", "Path: /Applications/wsjtx.app\n", now.addDays (-3));   // WSJT-X
+    writeFile (reports + "wsjtx_2026-12-10-131313_Mac.crash", "NBMODES di prima\n", now.addDays (-12));
+    writeFile (reports + "wsjtx_2026-12-18-141414_Mac.crash", "NBMODES" + QByteArray (5 * 1024 * 1024, 'g'), now.addDays (-4));
+    nbm::support::Inputs in;
+    in.dataDir = d.filePath ("dati");
+    in.homeDir = home;
+    auto const items = nbm::support::plan (in);
+    QStringList names;
+    for (auto const& it : items) names << it.name;
+    QCOMPARE (names, (QStringList {"DiagnosticReports/wsjtx_2026-12-21-101010.crash", "DiagnosticReports/jt9-2026-12-20-111111.ips",
+                                   "system-info.txt"}));
+    QCOMPARE (nbm::support::describe (items).count ("crash report"), 2);
+    auto const zipPath = d.filePath ("prova.zip");
+    QString error;
+    QVERIFY2 (nbm::support::create (zipPath, in, items, &error), qPrintable (error));
+    QStringList errors;
+    auto const files = readZip (zipPath, &errors);
+    QVERIFY2 (errors.isEmpty (), qPrintable (errors.join ("; ")));
+    QCOMPARE (files.value ("DiagnosticReports/wsjtx_2026-12-21-101010.crash"),
+              QByteArray {"Process: wsjtx [1]\nPath: %USERPROFILE%/NBMODES-IC8TEM.app/Contents/MacOS/wsjtx\n"});
+    QCOMPARE (files.value ("DiagnosticReports/jt9-2026-12-20-111111.ips"),
+              QByteArray {"{\"procPath\":\"%USERPROFILE%\\/NBMODES-IC8TEM.app\\/jt9\"}\n"});
+    auto const info = QString::fromUtf8 (files.value ("system-info.txt"));
+    QVERIFY2 (info.contains ("\nCrash negli ultimi 7 giorni: 0\n"), qPrintable (info));
+    QVERIFY2 (info.contains ("\nRapporti di macOS negli ultimi 7 giorni: 3\n"), qPrintable (info));   // anche quello troppo grande
   }
 };
 

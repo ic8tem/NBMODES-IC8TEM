@@ -276,6 +276,7 @@
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
+#include "widgets/NbmRigModeFix.hpp"     // IC8TEM-Claude (22/12, voce 510): lettura di USB con DATA nelle Impostazioni
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
@@ -915,6 +916,9 @@ private:
   void send_transceiver (MODE = Transceiver::UNK);
   bool prepare_radio_mode ();
   void handle_mode_status (Transceiver::ModeStatus const&, unsigned);
+  void apply_mode_status (Transceiver::ModeStatus const&, unsigned);
+  bool hold_usb_reading (Transceiver::ModeStatus const&, unsigned);   // voce 510
+  void check_usb_reading ();
   void notify_mode_control (RadioModePolicy::State);
   enum class TestPttState { Idle, Preparing, Active };
   void set_test_ptt_state (TestPttState, QString const& status = {});
@@ -1219,6 +1223,11 @@ private:
   FrequencyAdapter frequency_adapter_;
   RadioModePolicy radio_mode_policy_;
   MODE observed_mode_ = Transceiver::UNK;   // IC8TEM-Claude (18/12, voce 497): ultimo modo letto dal CAT
+  // IC8TEM-Claude (22/12, voce 510): USB letto dalla radio in DATA, da confermare (nbm::rigmode::UsbHold)
+  nbm::rigmode::UsbHold usb_hold_;
+  QTimer * usb_hold_timer_ {nullptr};
+  unsigned usb_hold_sequence_ {0};
+  quint64 usb_hold_generation_ {0};
   TestPttState test_ptt_state_ = TestPttState::Idle;
   Frequency observed_rx_frequency_ = 0;
   bool deferred_frequency_retry_scheduled_ = false;
@@ -1259,6 +1268,7 @@ private:
   nbm::CpuLoadPage * cpu_load_page_ {nullptr};       // voce 531: linguetta «CPU LOAD»
   nbm::CfgMore * nbm_more_ {nullptr};                // voce 526: chiavi NBM/ portate nelle linguette
   void nbm_more_build ();                            // voce 526: crea e colloca i controlli
+  void nbm_more_ensure ();                           // voce 526: li crea alla prima apertura (non all'avvio)
   QCheckBox * nbm_tci_on_ {nullptr};                 // voce 526: NBM/TciServer (casella in Segnalazione)
   QSpinBox * nbm_rigctld_port_ {nullptr};            // voce 526: NBM/RigctldPort
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
@@ -2083,6 +2093,11 @@ bool Configuration::is_dummy_rig () const
   return m_->rig_is_dummy_;
 }
 
+bool Configuration::cat_reports_changes_only () const
+{
+  return m_->is_tci_ || m_->rig_params_.rig_name.startsWith (QLatin1String {"OmniRig"});
+}
+
 bool Configuration::is_tci () const
 {
   return m_->is_tci_;
@@ -2509,16 +2524,6 @@ void Configuration::sync_transceiver (bool force_signal, bool enforce_mode_and_s
     {
       m_->transceiver_tx_frequency (0, RigFrequencyChangePolicy::ChangeKind::TxPathCorrection);
     }
-}
-
-void Configuration::invalidate_audio_input_device (QString /* error */)
-{
-  m_->audio_input_device_ = QAudioDeviceInfo {};
-}
-
-void Configuration::invalidate_audio_output_device (QString /* error */)
-{
-  m_->audio_output_device_ = QAudioDeviceInfo {};
 }
 
 // OTP seed can be empty, in which case it is not used, or a valid 16 character base32 string.
@@ -3089,6 +3094,7 @@ void Configuration::impl::showEvent (QShowEvent * event)
   // nelle prove (--test-mode) senza NBM_TEST_GUI resta l'aspetto «WSJT-X classico».
   auto const nbm_theme = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     ? QStringLiteral ("WSJT-X classico") : settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
+  nbm_more_ensure ();   // voce 526: anche quando la finestra si mostra senza exec (prove, foto); prima della misura
   SettingsDialogLayout::applyStyle (*this, *ui_, nbm_theme);
   QDialog::showEvent (event);
   if (!event->spontaneous ())
@@ -4520,6 +4526,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     lay->addWidget (nbm_exp_jtty_);
     ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
   }
+  // IC8TEM-Claude (22/12, voce 526 seguito, sessione generale: «a 1024x768 nessuna linguetta scorre di lato»): ripetizioni
+  // e rinuncia MS su una riga loro sotto il watchdog; sulla stessa riga la linguetta Generale superava i 1024 px
+  auto * nbm_watchdog_row2 = new QHBoxLayout;
   // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
   // l'auto-sequenza FT8/FT4/FT2 ripete lo stesso messaggio senza risposta prima di tornare al CQ (0 = mai)
   {
@@ -4529,14 +4538,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_autoseq_repeats_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if \"then CQ\" is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests)."));
     auto * lbl = new QLabel {tr ("Repeats without answer:")};
     lbl->setBuddy (nbm_autoseq_repeats_);
-    ui_->TxWatchdog_Layout->addWidget (lbl);
-    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_);
+    nbm_watchdog_row2->addWidget (lbl);
+    nbm_watchdog_row2->addWidget (nbm_autoseq_repeats_);
     // IC8TEM-Claude (9/12, osservazione O10 di IC8TEM: «nelle impostazioni serve mettere opzionale con tickbox il
     // comportamento per cui esaurito il watchdog parta il cq»; casella spenta di serie = finite le ripetizioni si ferma
     // la TX, niente CQ)
     nbm_autoseq_repeats_cq_ = new QCheckBox {tr ("then CQ")};
     nbm_autoseq_repeats_cq_->setToolTip (tr ("Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays."));
-    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_cq_);
+    nbm_watchdog_row2->addWidget (nbm_autoseq_repeats_cq_);
     connect (nbm_autoseq_repeats_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_autoseq_repeats_cq_, [this] (int v) {nbm_autoseq_repeats_cq_->setEnabled (v > 0);});
   }
   // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
@@ -4549,9 +4558,15 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_ms_giveup_->setToolTip (tr ("Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never)."));
     auto * lbl = new QLabel {tr ("MS: give up after:")};
     lbl->setBuddy (nbm_ms_giveup_);
-    ui_->TxWatchdog_Layout->addWidget (lbl);
-    ui_->TxWatchdog_Layout->addWidget (nbm_ms_giveup_);
+    nbm_watchdog_row2->addSpacing (12);
+    nbm_watchdog_row2->addWidget (lbl);
+    nbm_watchdog_row2->addWidget (nbm_ms_giveup_);
+    nbm_watchdog_row2->addStretch (1);
   }
+  if (auto * grid = qobject_cast<QGridLayout *> (ui_->TxWatchdog_Layout->parent ()))
+    grid->addLayout (nbm_watchdog_row2, grid->rowCount (), 1, 1, 3);   // come la riga «Ferma la TX se il DX...» sotto
+  else
+    ui_->TxWatchdog_Layout->addLayout (nbm_watchdog_row2);
   // IC8TEM-Claude (10/12, voce 184, IC8TEM: «ok apri sessione e compila»): protezione SWR come l'idea di VU3EXH
   // (firmware sBITX: SWR sopra soglia per 2 s di fila -> TX fermata). La casella «Ferma la TX» c'era gia' (spenta
   // di serie); accanto ora la soglia (la stessa di Strumenti › Potenza TX e ROS) e i secondi sopra la soglia.
@@ -4801,8 +4816,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       ui_->configuration_tabs->addTab (cs, QStringLiteral ("CPU LOAD"));
       nbm_cpu_load_bind_own ();
     }
-    // IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (dopo Varie: ne sposta i riquadri)
-    nbm_more_build ();
+    // IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (dopo Varie: ne sposta i riquadri).
+    // 22/12 (sessione generale: «costruisci i blocchi nuovi solo quando servono»): la finestra si costruisce a ogni avvio
+    // anche se nessuno la apre; i controlli della 526 nascono alla prima apertura (exec o showEvent), nbm_more_ensure
     // voce 233: casella di ricerca sopra le schede (indice fatto alla prima lettera scritta)
     settings_search_ = nbm::installSettingsSearch (ui_->configuration_tabs);
     // IC8TEM-Claude (16/12, voce 413): solo prove a vista (--test-mode e NBM_TEST_GUI): NBM_SETTINGS_FOCUS=<nome del
@@ -6534,6 +6550,22 @@ void Configuration::impl::update_footswitch_controls ()
 // (livello RX, taratura ALC, UDP in piu', stazioni deboli) si spostano interi e restano salvati da ExtrasPage.
 // Le voci di menu con le stesse chiavi restano: MainWindow le allinea dopo l'OK (widgets/mainwindow_v526.cpp).
 // Niente timer: solo lavoro all'apertura e all'OK.
+// IC8TEM-Claude (22/12, voce 526 seguito): i controlli della 526 si costruiscono alla prima apertura. Finche' non ci sono,
+// un OK (chiamato dal programma) non scrive niente: CfgMore non esiste. La ricerca in alto e' visibile solo a finestra
+// aperta, quindi li trova sempre; le righe di CPU LOAD si riagganciano col segnale nbm_settings_built.
+void Configuration::impl::nbm_more_ensure ()
+{
+  if (nbm_more_) return;
+  QElapsedTimer t;
+  t.start ();
+  nbm_more_build ();
+  nbm_more_->load ();
+  LOG_INFO (QString {"Impostazioni: controlli NBMODES (voce 526) costruiti alla prima apertura in %1 ms"}.arg (t.elapsed ()));
+  Q_EMIT self_->nbm_settings_built ();
+  if (cpu_load_page_) cpu_load_page_->load ();         // righe riagganciate alle caselle nuove
+  if (settings_search_) settings_search_->invalidate ();
+}
+
 void Configuration::impl::nbm_more_build ()
 {
   nbm_more_ = new nbm::CfgMore {settings_, this};
@@ -7096,6 +7128,7 @@ int Configuration::impl::exec ()
   auto const ports_ms = prepare_timer.elapsed ();
   fill_port_combo_box (ui_->footswitch_port_combo_box);
 
+  nbm_more_ensure ();   // voce 526: prima di initialize_models, che poi li carica
   initialize_models ();
   auto const models_ms = prepare_timer.elapsed () - ports_ms;
   nbm_apply_prefill ();
@@ -10892,6 +10925,57 @@ bool Configuration::impl::prepare_radio_mode ()
 
 void Configuration::impl::handle_mode_status (Transceiver::ModeStatus const& status,
                                                unsigned sequence)
+{
+  if (!hold_usb_reading (status, sequence)) apply_mode_status (status, sequence);
+}
+
+// IC8TEM-Claude (22/12, voce 510): vero = USB letto da una radio che era in DATA, tenuto da parte finche' non e' confermato
+bool Configuration::impl::hold_usb_reading (Transceiver::ModeStatus const& status, unsigned sequence)
+{
+  bool const was_pending = usb_hold_.pending ();
+  bool const usb = status.kind == Transceiver::ModeStatusKind::Observed && status.mode == Transceiver::USB;
+  bool const held = usb_hold_.reading (
+    configured_mode () == Transceiver::DIG_U, usb,
+    radio_mode_policy_.ready () && radio_mode_policy_.has_prepared (), QDateTime::currentMSecsSinceEpoch (),
+    RigFrequencyChangePolicy::nominal_qsy_locked (frequency_change_activity ()));
+  if (!held)
+    {
+      if (was_pending)
+        {
+          usb_hold_timer_->stop ();
+          LOG_INFO ("MODO RADIO: USB non confermato (modo riletto o rimandato alla radio): non conta");
+        }
+      return false;
+    }
+  usb_hold_sequence_ = sequence;
+  usb_hold_generation_ = frequency_adapter_.generation ();
+  if (!usb_hold_timer_)
+    {
+      usb_hold_timer_ = new QTimer {this};
+      usb_hold_timer_->setInterval (500);
+      connect (usb_hold_timer_, &QTimer::timeout, this, [this] {check_usb_reading ();});
+    }
+  usb_hold_timer_->start ();
+  LOG_INFO ("MODO RADIO: letto USB con DATA nelle Impostazioni, aspetto la conferma");
+  return true;
+}
+
+void Configuration::impl::check_usb_reading ()
+{
+  // radio chiusa o riaperta, o impostazioni cambiate nel frattempo: la lettura non vale piu'
+  if (usb_hold_generation_ != frequency_adapter_.generation () || !rig_active_
+      || configured_mode () != Transceiver::DIG_U) usb_hold_.clear ();
+  if (usb_hold_.confirmed (QDateTime::currentMSecsSinceEpoch (),
+                           RigFrequencyChangePolicy::nominal_qsy_locked (frequency_change_activity ()),
+                           is_tci_ || cached_rig_state_.mode () == Transceiver::USB))
+    {
+      usb_hold_timer_->stop ();
+      apply_mode_status ({Transceiver::USB, Transceiver::ModeStatusKind::Observed}, usb_hold_sequence_);
+    }
+  else if (!usb_hold_.pending ()) usb_hold_timer_->stop ();
+}
+
+void Configuration::impl::apply_mode_status (Transceiver::ModeStatus const& status, unsigned sequence)
 {
   auto const previous = radio_mode_policy_.state ();
   radio_mode_policy_.configure (configured_mode ());

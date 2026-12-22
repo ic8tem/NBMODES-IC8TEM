@@ -481,6 +481,8 @@ public:
   // check if a real rig is configured
   bool is_dummy_rig () const;
   bool is_tci () const;
+  // IC8TEM-Claude (22/12, voce 511): la radio dice la frequenza solo quando cambia (TCI, OmniRig), non a ogni lettura
+  bool cat_reports_changes_only () const;
 
   // Frequency resolution of the rig
   //
@@ -620,9 +622,6 @@ public:
   // i.e. the transceiver is ready for use.
   Q_SLOT void sync_transceiver (bool force_signal = false, bool enforce_mode_and_split = false);
 
-  Q_SLOT void invalidate_audio_input_device (QString error);
-  Q_SLOT void invalidate_audio_output_device (QString error);
-
   //
   // These signals indicate a font has been selected and accepted for
   // the application text and decoded text respectively.
@@ -655,6 +654,8 @@ public:
   Q_SIGNAL void extras_changed () const;
   // IC8TEM-Claude (20/12, voce 526): chiavi NBM/ cambiate nelle linguette (nbm::CfgMore); MainWindow allinea menu e valori
   Q_SIGNAL void nbm_keys_changed (QStringList const& keys) const;
+  // voce 526 (22/12): i controlli NBMODES delle linguette sono nati (alla prima apertura delle Impostazioni)
+  Q_SIGNAL void nbm_settings_built () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)

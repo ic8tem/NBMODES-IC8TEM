@@ -12,6 +12,7 @@
 #include "ui_widegraph.h"
 #include "globals.h"
 #include "sample_rates.h"
+#include "Network/NbmIqLaunch.hpp"
 
 extern int g_sampleRate;
 
@@ -43,7 +44,9 @@ WideGraph::WideGraph (QString const& settings_filename, QWidget * parent)
   ui->widePlot->setPlotGain(settings.value("PlotGain", 0).toInt());
   ui->zeroSpinBox->setValue(ui->widePlot->getPlotZero());
   ui->gainSpinBox->setValue(ui->widePlot->getPlotGain());
-  int n = settings.value("FreqSpan",60).toInt();
+  // IC8TEM-Claude (22/12, voce 565): aperto da NBMODES parte da tutta la banda che riceve (90 kHz). Con 60 le stazioni oltre
+  // i 30 kHz dal centro non si decodificavano; il valore salvato dall'operatore resta il suo
+  int n = settings.value("FreqSpan", NbmIqLaunch::current().active() ? 90 : 60).toInt();
   int w = settings.value("PlotWidth",1000).toInt();
   // Widen the range first: the spinbox's UI-defined maximum would clamp a
   // saved span above 190 kHz.
@@ -336,7 +339,10 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
                           uchar lstrong[], int lstrongSize)
 {
   static std::vector<float> splot;
-  float swide[2048];
+  // IC8TEM-Claude (22/12, voce 565): con la scala dello schermo al 200% o piu' il grafico supera i 2048 punti e si scriveva
+  // oltre la fine del vettore: MAP65 si chiudeva da solo 2 secondi dopo l'arrivo dell'I/Q
+  int const columns = std::max(2048, ui->widePlot->plotWidth());
+  std::vector<float> swide(columns);
   float smax;
   double df;
   int nbpp = ui->widePlot->binsPerPixel();
@@ -387,7 +393,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
     // How many bins can we safely consume?
     int maxBins = g_activeNfft - 1 - i0;
     int maxCols = maxBins > 0 ? maxBins / nbpp : 0;
-    if (maxCols > 2048) maxCols = 2048;
+    if (maxCols > columns) maxCols = columns;
 
     for (int j = 0; j < maxCols; ++j) {
         smax = 0.0f;
@@ -404,8 +410,8 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
             swide[j] = -smax;
     }
 
-    // Optionally zero any remaining swide entries if j < 2048
-    for (int j = maxCols; j < 2048; ++j)
+    // Optionally zero any remaining swide entries
+    for (int j = maxCols; j < columns; ++j)
         swide[j] = 0.0f;
 
 
@@ -414,7 +420,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
     int ntr = (ms/1000) % m_TRperiod;
 
     if((ndiskdata && ihsym <= m_waterfallAvg) || (!ndiskdata && ntr<ntrz)) {
-      for (int i=0; i<2048; i++) {
+      for (int i=0; i<columns; i++) {
         swide[i] = 1.e30;
       }
       for (int i=0; i<g_activeNfft; i++) {
@@ -422,7 +428,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
       }
     }
     ntrz=ntr;
-    ui->widePlot->draw(swide,i0,splot.data());
+    ui->widePlot->draw(swide.data(),i0,splot.data());
   }
 }
 

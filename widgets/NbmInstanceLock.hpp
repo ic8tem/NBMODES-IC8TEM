@@ -91,7 +91,8 @@ namespace nbm
               QStringLiteral ("Configuration/PTTMethod"), QStringLiteral ("Configuration/PTTport"),
               // revisione: anche il pedale (stessa COM) e l'SDR (stesso apparecchio) restano della prima istanza
               QStringLiteral ("Configuration/FootswitchEnabled"), QStringLiteral ("Configuration/FootswitchPort"),
-              QStringLiteral ("NBM/Sdr/Enabled"),
+              QStringLiteral ("NBM/Sdr/Enabled"), QStringLiteral ("NBM/Sdr/IqOut"), QStringLiteral ("NBM/Sdr/Ch2Enabled"),   // voce 565
+              QStringLiteral ("NBM/Sdr/SameFreq"),
               QStringLiteral ("NBM/Instance/Color")};
     }
 

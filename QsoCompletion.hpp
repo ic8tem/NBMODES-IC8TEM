@@ -23,6 +23,7 @@ struct QsoCompletion
   // IC8TEM-Claude (19/12, voce 538, DK5EW): la Multi Answer a uno slot ha gia' chiuso questo QSO in aria (73/RR73) ed
   // e' andata avanti; la registrazione che arriva dopo (OK nella finestra Log QSO) non la fa avanzare di nuovo
   bool nbmMaClosed {false};
+  bool nbmDeclined {false};   // voce 587: finestra Log QSO annullata dall'operatore
 
   bool waiting () const
   {
