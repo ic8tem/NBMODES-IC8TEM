@@ -82,6 +82,14 @@ void MainWindow::on_monitorButton_clicked (bool checked)
   if (!m_transmitting) {
     if (checked)
       {
+        // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio e riacceso dal programma (OK delle Impostazioni che
+        // cambia l'audio): solo l'audio, senza mettere in coda una QRG per una radio che non ha mai risposto
+        if (m_nbmMonitorNoRig.active ())
+          {
+            monitor (true);
+            if (m_mode == "Echo") m_echoRunning = false;
+            return;
+          }
         if (m_config.radio_mode_yielded ())
           {
             applyMonitorEffects (true, false);
@@ -120,7 +128,7 @@ void MainWindow::applyMonitorEffects (bool checked, bool restored)
       else
         on_RxFreqSpinBox_valueChanged (ui->RxFreqSpinBox->value ());
     }
-  m_config.sync_transceiver (true, checked);
+  if (!m_nbmMonitorNoRig.active ()) m_config.sync_transceiver (true, checked);   // voce 572: nessun comando senza radio
   if (m_mode == "Echo") m_echoRunning = false;
   check_button_color ();
 }
@@ -169,6 +177,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   cancelRigTune ();
   if (m_config.prepare_radio_mode ()) return true;
   updateRadioModeStatus ();
+  if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
   return false;
 }
 
@@ -620,6 +629,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     {
       ui->tuneButton->setChecked (false);
       updateRadioModeStatus ();
+      if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
       return;
     }
   if (checked) m_autoRespondPeriodState.disarm();

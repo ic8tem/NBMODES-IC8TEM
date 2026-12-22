@@ -288,6 +288,7 @@ bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
 {
   if (!frequency || m_transmitting) return false;
   m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
+  if (m_nbmMonitorNoRig.active ()) m_operatingFrequency.loadRemembered (frequency);   // voce 572: vedi tryRequestNominalFrequencyChange
   LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
   if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
   m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda

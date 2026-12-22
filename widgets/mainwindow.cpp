@@ -2316,6 +2316,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
     PerformanceTrace::Phase rig_start {m_startup_trace_run, "rig.start_request"};
     m_config.transceiver_online ();
   }
+  // IC8TEM-Claude (22/12, voce 572): una radio muta senza errore (driver fermo, Impostazioni aperte) non da' guasti
+  QTimer::singleShot (10000, this, [this] {nbmMonitorWithoutRig ("nessuna risposta in 10 s");});
+  // il clic vero dell'operatore (il programma chiama da solo le stesse funzioni); dopo setupUi: gira dopo i loro slot
+  for (QAbstractButton * b : {static_cast<QAbstractButton *> (ui->monitorButton), static_cast<QAbstractButton *> (ui->stopButton)})
+    connect (b, &QAbstractButton::clicked, this, [this] {m_nbmMonitorNoRig.operatorActed (m_monitoring);});
   bool vhf {m_config.enable_VHF_features ()};
 
   ui->txFirstCheckBox->setChecked(m_txFirst);
@@ -5207,7 +5212,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   static bool settings_deferred = false;
   bool const from_operator = sender () == ui->actionSettings;
   if (from_operator && settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
-  if (from_operator && m_monitoring && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
+  if (from_operator && nbmMonitorForRig () && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
     {
       auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
       auto const intoPeriod = QDateTime::currentMSecsSinceEpoch () % periodMs;
@@ -11028,6 +11033,7 @@ void MainWindow::guiUpdate()
           beginTxEvidenceSession ();
         }
       m_config.transceiver_ptt (true);
+      nbmNoRigTxNote ();   // voce 572: senza comando del modo Abilita TX si accende, ma il PTT non arriva a nessuno
       m_tx_when_ready = true;
       if (m_tx_inhibited) startTxAudioAfterPttDelay ();
     }
@@ -12798,6 +12804,7 @@ void MainWindow::handleDecodeSelection(
         if (!m_nbmLastPlanAuto) why = m_config.quick_call () ? tr ("not requested for this message")
                                   : tr ("the option «Double-click on call sets Tx enable» is off (Settings › General)");
         else if (m_tune || ui->tuneButton->isChecked ()) why = tr ("Tune is on");
+        else if (nbmNoRigTxNote ()) why = tr ("the radio is not connected");   // voce 572
         else if (!m_config.radio_mode_ready ()) why = tr ("the rig mode is not ready yet");
         else why = tr ("refused (band limits or rig)");
         LOG_WARN ("DOPPIO CLIC su " << hiscall.toStdString () << ": Abilita TX non attivata, " << why.toStdString ());
@@ -13986,6 +13993,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
             m_pendingRigTune = true;
             startPendingRigTune ();
           }
+        else nbmNoRigTxNote ();   // voce 572
       }
     ui->tuneButton->clearFocus();
   }
@@ -15600,7 +15608,7 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
     {
       Frequency const wanted = target.hz;
       // a Monitor spento la frequenza fuori elenco non parte verso la radio finche' non si ascolta
-      bool const sent = target.source == nbm::bandpill::Source::List || m_monitoring || m_transmitting;
+      bool const sent = target.source == nbm::bandpill::Source::List || nbmMonitorForRig () || m_transmitting;   // voce 572
       auto const seq = m_nbmBandPillSeq;
       QTimer::singleShot (5000, this, [this, seq, wantedBand, oldBand, wanted, sent] {
           nbmBandPillCheck (seq, wantedBand, oldBand, wanted, sent, 1);
@@ -15876,7 +15884,7 @@ void MainWindow::setXIT(int n, Frequency base)
       requested_xit=(n/500)*500 - 1500;
     }
 
-    if ((m_monitoring || m_transmitting)
+    if ((nbmMonitorForRig () || m_transmitting)   // voce 572
         && m_config.is_transceiver_online ()
         && m_config.split_mode ())
       {
@@ -15900,7 +15908,7 @@ void MainWindow::setXIT(int n, Frequency base)
       }
   }
   if (SpecOp::FOX==m_specOp && m_config.superFox()
-      && (m_monitoring || m_transmitting)
+      && (nbmMonitorForRig () || m_transmitting)
       && m_config.is_transceiver_online ())
       {
         // the transceiver Tx dial frequency must be consistent with
@@ -16175,13 +16183,27 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   if (transition.restorationAccepted || (!old_state.online () && s.online ()))
     m_pendingModeRetune.follow (m_operatingFrequency.snapshot ().rx);
   synchronizeOperatingBandState ();
+  // IC8TEM-Claude (22/12, voce 572): la radio ha risposto. Qui e non prima: reconcile doveva vedere il Monitor spento per
+  // chiedere la QRG ricordata, setXIT e la riapplicazione qui sotto devono vederlo acceso
+  if (s.online () && m_nbmMonitorNoRig.active ())
+    {
+      LOG_INFO ("MONITOR acceso senza radio: la radio ha risposto, i comandi ripartono");
+      m_nbmMonitorNoRig.rigOnline ();
+      // passato intanto all'audio TCI: il Monitor e' gia' acceso, nessun altro lo chiederebbe
+      if (m_tci_audio && m_monitoring && !operatingBand ().isEmpty ()) Q_EMIT m_config.transceiver_audio (true);
+    }
+  if (m_nbmNoRigTxShown && s.online () && m_config.rig_frequency_known ())
+    {
+      m_nbmNoRigTxShown = false;
+      nbmClearErrorBesideCat ("tx");
+    }
   if (transition.monitor)
     {
       applyMonitorEffects (*transition.monitor, transition.restorationAccepted);
     }
   else if (!old_state.online () && s.online ())
     {
-      ui->monitorButton->setChecked (false);
+      ui->monitorButton->setChecked (m_monitoring);   // voce 572: era sempre false
     }
   if (s.online () && s.frequency () && !s.ptt ()
       && s.frequency () != old_state.frequency () && !transition.restorationAccepted)
@@ -16291,6 +16313,7 @@ void MainWindow::handle_transceiver_failure (QString const& reason)
   reset_transmit_controls_after_stop ();
   rigFailure (reason);
   rigFailed = true;
+  QTimer::singleShot (0, this, [this] {nbmMonitorWithoutRig ("guasto del CAT");});   // voce 572
 #ifdef WIN32
   finalizeMmttyExternalAbort ();
 #endif
@@ -17778,7 +17801,7 @@ void MainWindow::astroUpdate ()
       if (audioCorrectionAllowed) m_fAudioShift=m_fDop;
     }
 
-    if ((m_monitoring || m_transmitting)
+    if ((nbmMonitorForRig () || m_transmitting)
         && m_operatingFrequency.rx () >= 21000000          // No Doppler correction below 15m
         && m_config.split_mode ())            // Doppler correcion needs split mode
       {
@@ -17841,7 +17864,7 @@ bool MainWindow::nominalFrequencyChangeAllowed (FrequencyRequestOrigin origin)
 
 OperatingFrequency::Context MainWindow::operatingFrequencyContext () const
 {
-  return {m_monitoring, !m_transmitting && !m_wav_load_coordinator.isLoading (),
+  return {nbmMonitorForRig (), !m_transmitting && !m_wav_load_coordinator.isLoading (),
           !m_config.monitor_off_at_startup (), m_config.monitor_last_used (), m_mode == "Echo",
           m_rigState.ptt (), m_rigState.split ()};
 }
@@ -17868,7 +17891,7 @@ bool MainWindow::dispatchNominalFrequency (RigFrequency::Request const& request,
 bool MainWindow::requestNominalFrequencyChange (Frequency frequency,
                                                 FrequencyRequestOrigin origin)
 {
-  if (!tryRequestNominalFrequencyChange (frequency, origin, m_monitoring)) return false;
+  if (!tryRequestNominalFrequencyChange (frequency, origin, nbmMonitorForRig ())) return false;
   m_pendingModeRetune.cancel ();
   synchronizeOperatingBandState (FrequencyChangeIntent::NominalRequest);
   return true;
@@ -18066,6 +18089,9 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
       return false;
     }
   ++m_nbmBandPillSeq;   // IC8TEM-Claude (16/12, voce 453): una richiesta nuova annulla il controllo della pillola di prima
+  // IC8TEM-Claude (22/12, voce 572): a radio non ancora collegata la banda scelta dall'operatore e' la QRG da ricordare: con
+  // «torna all'ultima frequenza» il collegamento tardivo riporterebbe la radio su quella di prima
+  if (origin == FrequencyRequestOrigin::User && m_nbmMonitorNoRig.active ()) m_operatingFrequency.loadRemembered (frequency);
   m_nbmOfflineBand = 0; // voce 479: una richiesta partita davvero vale piu' della banda scelta a radio scollegata
 
   genCQMsg ();
@@ -18079,7 +18105,7 @@ bool MainWindow::reapplyCurrentRigFrequencyCorrection ()
   auto const activity = rigFrequencyActivity ();
   if (!RigFrequencyChangePolicy::evaluate (
         kind, activity, m_config.tx_frequency_corrections_allowed ()).allowed) return false;
-  if ((m_monitoring || m_transmitting || m_nbmRecoverDispatch) && m_config.transceiver_online ()) {
+  if ((nbmMonitorForRig () || m_transmitting || m_nbmRecoverDispatch) && m_config.transceiver_online ()) {
     m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
     auto const path = m_transmitting && m_config.split_mode ()
       && !(m_config.superFox () && m_specOp == SpecOp::FOX)

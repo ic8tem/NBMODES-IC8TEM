@@ -91,6 +91,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
+#include "widgets/NbmMonitorNoRig.hpp"   // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
 #include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
@@ -1600,6 +1601,17 @@ private:
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
   Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
   void nbmApplyOfflineBand (char const * why);
+  // IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso anche se la radio non risponde all'avvio
+  nbm::monitornorig::Flag m_nbmMonitorNoRig;
+  bool m_nbmMonitorNoRigRetry {false};   // riprova fra 10 s gia' in coda (WAV o TX in corso)
+  bool m_nbmNoRigTxShown {false};        // «radio non collegata» nel riquadro rosso, da togliere al collegamento
+  void nbmMonitorWithoutRig (char const * why);
+  bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
+  bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text);
+  void nbmClearErrorBesideCat (char const * key);
+  bool nbmCatErrorShown (QString const& html) const;
+  void nbmAudioWarningAgain ();
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
   nbm::spotgate::PeriodWatch m_nbmSpotWatch;
   bool m_nbmWsprDialKnown {false};

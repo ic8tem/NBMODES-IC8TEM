@@ -177,7 +177,7 @@ void MainWindow::nbmRxHopComplete ()
     }
   if (st.kind != nbm::rxhop::Step::Hop) return;
   // mai durante una TX (comunque bloccata), con la radio lasciata all'operatore o a Monitor spento
-  if (m_transmitting || m_tune || !m_monitoring || m_config.radio_mode_yielded ()
+  if (m_transmitting || m_tune || !nbmMonitorForRig () || m_config.radio_mode_yielded ()
       || m_operatingFrequency.recoveryRequired () || !nominalFrequencyChangeAllowed (FrequencyRequestOrigin::Automatic))
     return;   // si riprova dopo la prossima passata finale
   auto const row = m_config.frequencies ()->best_working_frequency (st.band);

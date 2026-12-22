@@ -7472,14 +7472,14 @@ void MainWindow::nbmRefreshMockup ()
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
             if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
             if (!txOff.isEmpty ()) text += QStringLiteral ("\n") + txOff;
-            nbmShowError (tr ("No receive audio"), text);
+            nbmShowErrorBesideCat ("audio", tr ("No receive audio"), text);   // voce 572: senza coprire il guasto del CAT
           }
       }
     else if (mk.noAudioWarned)
       {
         mk.noAudioWarned = false;
         LOG_INFO ("Audio in ricezione tornato");
-        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
+        nbmClearErrorBesideCat ("audio");
       }
   }
 }
@@ -7516,6 +7516,7 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
                 "Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio's port?") + QStringLiteral ("\n");
   text += tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.")
     + QLatin1Char (' ') + tr ("After the first minute it tries every 30 s.");
+  nbmAudioWarningAgain ();   // voce 572
   nbmShowError (tr ("Rig Control Error"), text);
   if (m_nbmMock && m_nbmMock->errorBanner)
     {
@@ -7537,7 +7538,10 @@ void MainWindow::nbmCatReconnectDone ()
   LOG_INFO ("CAT: radio di nuovo collegata dopo " << n << " tentativi automatici ("
             << m_nbmCatReconnect.lastDownMs () / 1000 << " s senza CAT)");
   if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (tr ("Rig Control Error")))
-    m_nbmMock->errorBanner->hide ();
+    {
+      nbmAudioWarningAgain ();   // voce 572
+      m_nbmMock->errorBanner->hide ();
+    }
 }
 
 void MainWindow::nbmReconnectTick ()
@@ -7578,9 +7582,9 @@ void MainWindow::nbmReconnectTick ()
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
                     << m_nbmAudioReconnect.lastDownMs () / 1000 << " s)");
+          nbmClearErrorBesideCat ("audio");   // voce 572
           if (m_nbmMock && m_nbmMock->errorBanner
-              && (m_nbmMock->errorBanner->text ().contains (tr ("No receive audio"))
-                  || m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input"))))
+              && m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input")))
             m_nbmMock->errorBanner->hide ();
         }
       else if (!soundcard || !m_monitoring || m_diskData || m_closing)
@@ -8094,6 +8098,56 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
                                          tr ("close")));
   m_nbmMock->errorBanner->show ();
+}
+
+// IC8TEM-Claude (22/12, voce 572): il riquadro rosso e' uno solo. Se mostra il guasto del CAT, con i suoi collegamenti, un
+// altro avviso si aggiunge sotto invece di coprirlo; se no e' un avviso normale. La stessa chiave non si ripete.
+bool MainWindow::nbmCatErrorShown (QString const& html) const
+{
+  return html.contains (QStringLiteral ("<b>%1</b>").arg (tr ("Rig Control Error").toHtmlEscaped ()));
+}
+
+// il riquadro sta per essere coperto o nascosto con dentro «nessun audio»: se l'audio manca ancora, l'avviso ritorna
+void MainWindow::nbmAudioWarningAgain ()
+{
+  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<!--audio-->")))
+    m_nbmMock->noAudioWarned = false;
+}
+
+void MainWindow::nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text)
+{
+  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
+  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
+  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
+  auto html = banner && !banner->isHidden () ? banner->text () : QString {};
+  if (html.contains (open)) return;
+  int const links = nbmCatErrorShown (html) ? html.indexOf (QStringLiteral ("&nbsp;&nbsp;<a href=")) : -1;
+  if (links < 0)
+    {
+      nbmShowError (title, text);
+      if (banner) banner->setText (banner->text () + open + shut);
+      return;
+    }
+  LOG_ERROR ("Avviso aggiunto sotto il guasto del CAT: " << title.toStdString () << ": " << text.toStdString ());
+  html.insert (links, open + QStringLiteral ("<br><b>%1</b> · %2 ")
+                 .arg (title.toHtmlEscaped (), text.toHtmlEscaped ().replace ('\n', "<br>")) + shut);
+  banner->setText (html);
+}
+
+void MainWindow::nbmClearErrorBesideCat (char const * key)
+{
+  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
+  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
+  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
+  if (!banner) return;
+  auto html = banner->text ();
+  int const from = html.indexOf (open);
+  int const to = html.indexOf (shut);
+  if (from < 0 || to < from) return;
+  if (nbmCatErrorShown (html))
+    banner->setText (html.remove (from, to + shut.size () - from));
+  else
+    banner->hide ();
 }
 
 // IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con
