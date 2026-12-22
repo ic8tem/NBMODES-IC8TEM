@@ -22,6 +22,32 @@ private Q_SLOTS:
     QVERIFY (f.accept ({}, {}, {}, {}, true));                        // continente sconosciuto: si mostra
   }
 
+  // voce 600: chi non ha un paese noto (marittimi mobili, prefissi nuovi) per AD1CCty e' di «UN», che non e' un continente:
+  // con i continenti scelti spariva. Paesi, quadrati e «solo nuovi» decidono come prima
+  void unknownCountryIsOfNoContinent ()
+  {
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains ("case Continent::SA: return \"SA\"; default: return \"UN\"; }"));
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains (
+        "if (exact_search.endsWith (\"/MM\") || exact_search.endsWith (\"/AM\")) return {};"));
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.continents = {QStringLiteral ("EU"), QStringLiteral ("AS")};
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    QVERIFY (f.accept ("IM67", "UN", {}, {}, true));
+    QVERIFY (!f.accept ("FN31", "NA", "United States", "K", true));   // un continente non scelto si nasconde come prima
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("UN");                            // il mio nominativo non riconosciuto
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    f.dxccYes = QStringList {"I"};
+    QVERIFY (!f.accept ({}, "UN", {}, {}, true));                     // «mostra solo» un paese: il suo non si sa
+    f.dxccYes.clear ();
+    f.gridNo = QStringList {"IM67"};
+    QVERIFY (!f.accept ("IM67", "UN", {}, {}, true));
+    f.gridNo.clear ();
+    f.onlyNew = true;
+    QVERIFY (!f.accept ({}, "UN", {}, {}, false));
+  }
+
   void offOrUnknownDoesNotHide ()
   {
     nbm::DecodeFilter f;
