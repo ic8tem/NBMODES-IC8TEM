@@ -236,6 +236,8 @@ jobs:
           SYSROOT="$PWD/mxe/usr/$MXE_TARGET"
           git clone --depth 1 --branch "$HAMLIB_REF" https://github.com/Hamlib/Hamlib.git hamlib-src
           cd hamlib-src
+          # voce 566: nell'attesa della radio sulla porta COM si dorme invece di girare a vuoto, come nel 64 bit
+          git apply ../.github/patches/hamlib-windows-serial-wait.patch
           ./bootstrap
           # dentro il sysroot MXE: la toolchain MXE cerca le librerie solo li' (CMAKE_FIND_ROOT_PATH)
           PKG_CONFIG="$MXE_TARGET-pkg-config" ./configure --host="$MXE_TARGET" --prefix="$SYSROOT" \

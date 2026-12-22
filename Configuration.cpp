@@ -8822,8 +8822,13 @@ void Configuration::impl::after_hamlib_downloaded ()
   QDir dataPath = QCoreApplication::applicationDirPath();
   QFile::rename(dataPath.absolutePath() + "/" + "libhamlib-4.dll", dataPath.absolutePath() + "/" + "libhamlib-4_old.dll");
   QTimer::singleShot (1000, this, [=] {
-    QFile::rename(dataPath.absolutePath() + "/" + "libhamlib-4_new.dll", dataPath.absolutePath() + "/" + "libhamlib-4.dll");
+    bool const replaced = QFile::rename(dataPath.absolutePath() + "/" + "libhamlib-4_new.dll", dataPath.absolutePath() + "/" + "libhamlib-4.dll");
     ui_->in_use->setText("Download completed. Restart the program.");
+    // IC8TEM-Claude (22/12, voce 566): la DLL ufficiale non ha l'attesa della seriale di NBMODES
+    if (replaced)
+      LOG_INFO ("voce 566: libhamlib-4.dll ufficiale al posto di quella di NBMODES: dal prossimo avvio la CAT su porta COM usa piu' CPU (per tornare a quella di NBMODES si reinstalla NBMODES)");
+    else
+      LOG_WARN ("voce 566: libhamlib-4.dll ufficiale scaricata ma non messa al suo posto");
   });
   QTimer::singleShot (1500, this, [=] {
     MessageBox::information_message (this, tr ("Hamlib Update successful \n\nNew Hamlib will be used after restart"));

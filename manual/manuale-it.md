@@ -2115,6 +2115,8 @@ Il **CAT** è il collegamento con cui NBMODES legge e cambia la frequenza della 
 
 > **Hamlib 5: non usarla con NBMODES.** In rete, e dentro alcuni programmi, circolano librerie chiamate `libhamlib-5.dll`. Sono versioni di sviluppo compilate da terzi: il gruppo Hamlib, che è la fonte ufficiale, non ha ancora rilasciato la versione 5 (situazione al 14 dicembre 2026). NBMODES usa la **Hamlib 4.7.2**, l'ultima ufficiale, già compresa nell'installazione: non devi scaricare niente. Non copiare una `libhamlib-5.dll` nella cartella di NBMODES e non rinominarla `libhamlib-4.dll`: le due versioni non sono compatibili e il controllo della radio può sbagliare o bloccarsi. Passeremo alla 5 quando uscirà quella ufficiale e dopo averla provata.
 
+> **«Aggiorna Hamlib» e consumo (dalla 1.13).** Su Windows, con la radio su una porta COM, la Hamlib di NBMODES aspetta la risposta della radio senza tenere occupato il processore. **Aggiorna Hamlib** mette al suo posto quella ufficiale, che non ha questa correzione: la radio funziona lo stesso, ma NBMODES usa più CPU. Per tornare a quella di NBMODES basta reinstallare NBMODES.
+
 ### Cerca impostazioni CAT
 
 Se non sai quale porta o quale velocità usare, il pulsante **Cerca impostazioni CAT** (accanto a **Test CAT**) le prova per te.
