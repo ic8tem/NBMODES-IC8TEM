@@ -20463,8 +20463,9 @@ void MainWindow::nbmIqOutWatch ()
   if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
 }
 
-// Voce 634: il ricevitore si apre e si chiude nel thread dell'audio, che e' anche quello dell'audio in uscita: mai durante la
-// trasmissione, come nbmReconnectTick. Quello che si chiede dalla finestra mentre si trasmette si fa appena finisce
+// Voce 634: il ricevitore non si apre e non si chiude mai durante la trasmissione, come nbmReconnectTick. Dalla voce 707 lo fa in
+// un thread suo e non in quello dell'audio in uscita, ma quelle DLL e i loro driver USB sono di altri: la regola resta. Quello che
+// si chiede dalla finestra mentre si trasmette si fa appena finisce
 bool MainWindow::nbmIqOutMayChange () const {return !m_transmitting && !m_tune && g_iptt != 1;}
 
 void MainWindow::nbmIqOutApply ()

@@ -72,6 +72,19 @@ namespace
     return v == values.end () ? std::nan ("") : v->second;
   }
 
+  // comando slowMs: aprire, chiudere e risintonizzare durano tanto cosi' ognuno, come l'API vera su un PC vecchio. slowCalls:
+  // quante chiamate lo sono state, contate quando cominciano
+  void slow ()
+  {
+    double const ms = value ("slowMs");
+    if (!(ms > 0)) return;
+    {
+      std::lock_guard<std::mutex> l {mutex};
+      values["slowCalls"] += 1;
+    }
+    Sleep (DWORD (ms));
+  }
+
   double nowMs ()
   {
     LARGE_INTEGER f, t;
@@ -138,18 +151,18 @@ API void FAKE_Reset (int hwVer)
   std::lock_guard<std::mutex> l {mutex};
   values.clear ();
   for (auto name : {"Open", "Close", "SelectDevice", "ReleaseDevice", "Init", "Uninit", "events", "misuse", "fromApiThread",
-                    "failInit"})
+                    "failInit", "failUpdate", "slowCalls"})
     values[name] = 0;
   values["hwVer"] = hwVer;
   values["plugged"] = 1;
 }
-API void FAKE_Set (char const * name, double v) {std::lock_guard<std::mutex> l {mutex}; values[name] = v;}   // plugged, failInit
+API void FAKE_Set (char const * name, double v) {std::lock_guard<std::mutex> l {mutex}; values[name] = v;}   // plugged, failInit, failUpdate, slowMs
 API double FAKE_Get (char const * name) {return value (name);}
 // evento mandato dal thread dell'API; staccato (2) e guasto (4) fermano anche i campioni
 API void FAKE_Event (int id) {std::lock_guard<std::mutex> l {mutex}; events.push_back (id);}
 
-API int sdrplay_api_Open () {call ("Open", !isOpen); isOpen = true; return 0;}
-API int sdrplay_api_Close () {call ("Close", isOpen && !selected && !thread); isOpen = false; return 0;}
+API int sdrplay_api_Open () {slow (); call ("Open", !isOpen); isOpen = true; return 0;}
+API int sdrplay_api_Close () {slow (); call ("Close", isOpen && !selected && !thread); isOpen = false; return 0;}
 API int sdrplay_api_ApiVersion (float * version) {call ("ApiVersion", isOpen); *version = 3.15f; return 0;}
 API int sdrplay_api_LockDeviceApi () {call ("LockDeviceApi", isOpen && !locked); locked = true; return 0;}
 API int sdrplay_api_UnlockDeviceApi () {call ("UnlockDeviceApi", locked); locked = false; return 0;}
@@ -168,6 +181,7 @@ API int sdrplay_api_GetDevices (Device * d, unsigned int * n, unsigned int max)
 }
 API int sdrplay_api_SelectDevice (Device * d)
 {
+  slow ();
   if (!call ("SelectDevice", locked && !selected) || !value ("plugged")) return Fail;
   if (d->hwVer == RspDuo && (d->tuner != TunerA || d->duoMode != SingleTuner)) return Fail;
   d->handle = &handle;
@@ -179,6 +193,7 @@ API int sdrplay_api_SelectDevice (Device * d)
 }
 API int sdrplay_api_ReleaseDevice (Device * d)
 {
+  slow ();
   call ("ReleaseDevice", selected && !thread && d->handle == &handle);
   selected = false;
   return 0;
@@ -191,6 +206,7 @@ API int sdrplay_api_GetDeviceParams (void * h, Params ** p)
 }
 API int sdrplay_api_Init (void * h, Callbacks * c, void * ctx)
 {
+  slow ();
   if (!call ("Init", selected && !thread && h == &handle) || value ("failInit")) return Fail;
   auto const& t = rx.tuner;
   auto const& k = rx.control;
@@ -213,6 +229,7 @@ API int sdrplay_api_Init (void * h, Callbacks * c, void * ctx)
 }
 API int sdrplay_api_Uninit (void * h)
 {
+  slow ();
   if (!call ("Uninit", thread && h == &handle) || GetCurrentThreadId () == threadId) return Fail;
   stopping = true;
   WaitForSingleObject (thread, INFINITE);
@@ -223,7 +240,8 @@ API int sdrplay_api_Uninit (void * h)
 }
 API int sdrplay_api_Update (void * h, int tuner, int why, int)
 {
-  if (!call ("Update", thread && h == &handle && tuner == TunerA) || !value ("plugged")) return Fail;
+  slow ();
+  if (!call ("Update", thread && h == &handle && tuner == TunerA) || !value ("plugged") || value ("failUpdate")) return Fail;
   if (why & UpdateRf) tunedHz = rx.tuner.rf.hz;
   FAKE_Set ("tunedHz", tunedHz);
   return 0;

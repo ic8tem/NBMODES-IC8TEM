@@ -12,7 +12,7 @@
 //
 // Una DLL puo' metterci secondi ad aprirsi (carica il firmware nella radio, apre un riquadro se la radio manca) o non rispondere
 // piu'. Nel thread della sorgente ci sono anche l'audio della radio e la trasmissione: percio' open () torna subito, e come e'
-// andata lo dice onOpened.
+// andata lo dice onOpened. Anche close () torna subito (voce 707): la DLL si chiude in un altro thread, e chi riapre l'aspetta.
 //
 // Thread: la DLL chiama da thread suoi. I campioni vanno a onSamples da li', con feedMutex_; tutto il resto passa in coda
 // (ctx_) al thread della sorgente, quello di open (): onOpened, onRateChanged, onCenterChanged, onHealth e onWarning.
@@ -37,6 +37,7 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+#include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrExtIo.hpp"
 #include "Audio/extio32/nbm-extio-host.h"
 #include "Logger.hpp"
@@ -50,7 +51,7 @@ namespace nbm
 
     // Prima la DLL girava nel thread della sorgente, senza un ciclo di messaggi per le sue finestre, e SetHWLO si chiamava coi
     // lucchetti della sorgente presi: se la DLL aspettava la fine di una callback, ferma su quei lucchetti, si bloccava tutto.
-    // Ora ha un thread suo (l'ospite). Se si pianta, close () la lascia li' invece di aspettarla per sempre.
+    // Ora ha un thread suo (l'ospite). Se si pianta, stop () la lascia li' invece di aspettarla per sempre.
     class DirectLink final : public extio::Link
     {
     public:
@@ -69,7 +70,8 @@ namespace nbm
         host.wantRate = p.rate;
         host.deliver = &DirectLink::deliver;
         host.user = state_.get ();
-        thread_ = std::thread {[state = state_, ms = 4 * closeMs_] {
+        thread_ = std::thread {[state = state_, ms = 4 * closeMs_, earlier = SdrClosings::last ()] {
+            SdrClosings::wait (earlier, SdrClosings::WaitMs);
             if (takeTurn (*state, ms))
               {
                 DWORD before = 0;      // niente finestre di Windows se alla DLL ne manca un'altra: lo dice NBMODES
@@ -82,6 +84,13 @@ namespace nbm
             state->finished.notify_all ();
           }};
         return true;
+      }
+
+      void mute () override
+      {
+        if (!state_) return;
+        std::lock_guard<std::mutex> lock {state_->feed};
+        state_->listener = nullptr;
       }
 
       void stop (bool wait) override
@@ -99,8 +108,6 @@ namespace nbm
             if (wait)
               LOG_ERROR ("ExtIO: la DLL non si chiude dopo " << closeMs_
                          << " ms, la lascio: per usarla ancora serve riavviare NBMODES");
-            std::lock_guard<std::mutex> lock {state_->feed};
-            state_->listener = nullptr;
             thread_.detach ();
           }
         state_.reset ();
@@ -272,8 +279,12 @@ namespace nbm
           std::lock_guard<std::mutex> lock {feedMutex_};
           feeding_ = false;            // da qui niente piu' campioni a onSamples
         }
-        if (link_) link_->stop (!opening_ && !dead_);   // chi non e' ancora partito, o e' gia' finito, non si aspetta
-        link_.reset ();
+        if (link_)
+          {
+            link_->mute ();
+            // chi non e' ancora partito, o e' gia' finito, non si aspetta
+            SdrClosings::start (name (), [link = std::move (link_), wait = !opening_ && !dead_] {link->stop (wait);});
+          }
         ctx_.reset ();                 // gli eventi ancora in coda si scartano
         opening_ = false;
         if (lost_) LOG_WARN ("ExtIO: in tutto " << lost_ << " campioni I/Q persi");

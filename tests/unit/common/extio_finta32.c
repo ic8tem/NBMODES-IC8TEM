@@ -7,7 +7,8 @@
 //
 // Variabili d'ambiente: NBM_FINTA_RATE, NBM_FINTA_TIPO (tipo dei campioni), NBM_FINTA_CNT (cnt della callback, 0 = coppie),
 // NBM_FINTA_GUASTO (vedi enum), NBM_FINTA_NOME (1 = InitHW carica per nome per_nome.dll, che sta accanto), NBM_FINTA_ORDINE
-// (un ordine eseguito dal thread dei dati dopo 0,3 s: le DLL vere chiamano da thread loro).
+// (un ordine eseguito dal thread dei dati dopo 0,3 s: le DLL vere chiamano da thread loro), NBM_FINTA_LENTA (ms che ci mettono
+// InitHW e StopHW).
 // Un centro sotto i 100 Hz e' un ordine per la DLL (vedi enum) e non sposta la sintonia.
 #ifndef _WIN32_WINNT
 #define _WIN32_WINNT 0x0601
@@ -41,7 +42,7 @@ static HANDLE thread;
 static HINSTANCE library;
 static HWND window;
 static int volatile rate = 96000, type = 3, running, lo = 7000000, dirty, swapped;
-static int guasto, cntOut, misaligned, order;
+static int guasto, cntOut, misaligned, order, slow;
 static int shift;                                               // Hz in piu' al prossimo StartHW, senza dirlo
 static int volatile longer = 1;                                 // blocchi piu' lunghi
 static int block;                                               // coppie per blocco nella tabella di adesso
@@ -243,6 +244,8 @@ API (unsigned char) InitHW (char * name, char * model, int * hwType)
   if (guasto == GuastoInit) return 0;
   if (guasto == CrashInit) crash ();
   if (guasto == BloccoInit) Sleep (INFINITE);
+  slow = number ("NBM_FINTA_LENTA", 0);
+  Sleep (slow);
   rate = number ("NBM_FINTA_RATE", 96000);
   type = number ("NBM_FINTA_TIPO", 3);
   cntOut = number ("NBM_FINTA_CNT", 0);
@@ -270,6 +273,7 @@ API (void) StopHW (void)
 {
   if (guasto == BloccoStop) Sleep (INFINITE);
   if (guasto == CrashStop) crash ();
+  Sleep (slow);
   running = 0;
   WaitForSingleObject (thread, INFINITE);                       // come fanno le DLL vere: aspetta la callback in corso
   CloseHandle (thread);

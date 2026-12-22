@@ -41,7 +41,7 @@ namespace nbm
     virtual QString name () const = 0;
     virtual QString label () const {return name ();}                     // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile (dopo open)
     virtual bool open (QVariantMap const& config, QString * error) = 0;   // avvia il flusso
-    virtual void close () = 0;
+    virtual void close () = 0;                                            // voce 707: non aspetta l'apparecchio (SdrClosings)
     virtual double sampleRate () const = 0;
     virtual double centerHz () const = 0;                                 // centro reale del flusso
     // IC8TEM-Claude (13/12, voce 381, IC8TEM: «come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): il
@@ -59,10 +59,10 @@ namespace nbm
     std::function<void (double)> onRateChanged;
     std::function<void (int code, int detail)> onHealth;
     virtual bool stopped () const {return false;}
-    // IC8TEM-Claude (22/12, voce 565): un motore che puo' metterci secondi ad aprirsi (ExtIO) torna subito da open con
-    // opening () vero, e com'e' andata lo dice onOpened, nel thread della sorgente: vuoto = aperto, e solo adesso campionamento,
-    // centro ed etichetta sono quelli veri; se no il motivo, gia' tradotto, e il motore va chiuso. In quel thread ci sono anche
-    // l'audio della radio e la trasmissione: aspettando una DLL si fermavano con lei
+    // IC8TEM-Claude (22/12, voce 565): un motore che puo' metterci secondi ad aprirsi (ExtIO; voce 707: SDRplay e IC-7610) torna
+    // subito da open con opening () vero, e com'e' andata lo dice onOpened, nel thread della sorgente: vuoto = aperto, e solo
+    // adesso campionamento, centro ed etichetta sono quelli veri; se no il motivo, gia' tradotto, e il motore va chiuso. In quel
+    // thread ci sono anche l'audio della radio e la trasmissione: aspettando una DLL si fermavano con lei
     std::function<void (QString const& error)> onOpened;
     virtual bool opening () const {return false;}
     // IC8TEM-Claude (22/12, voce 607): il motore aspetta il suo apparecchio e ci riprova da solo finche' non lo si chiude (IC-7610,
@@ -104,7 +104,8 @@ namespace nbm
     // iqOutLoHz (oscillatore del transverter dell'uscita; senza, loOffsetHz), iqOutWait (dov'e' la radio non si sa: il
     // ricevitore resta aperto ma non si manda niente);
     // voce 565, DLL ExtIO: extioShowGui (finestra della DLL aperta), extioSetRate (campionamento piu' basso della DLL che basti
-    // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime
+    // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime; voce 707, SDRplay e
+    // IC-7610: openMs (30000)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)

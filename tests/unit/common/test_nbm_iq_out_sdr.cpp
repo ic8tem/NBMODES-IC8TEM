@@ -656,7 +656,7 @@ private Q_SLOTS:
     // «Ricevi dall'SDR» acceso con la DLL che non risponde, poi spento
     hangs (true);
     c["enabled"] = true;
-    sdr.setConfig (c);                           // qui si chiude una DLL che va, e la si aspetta: non conta
+    apply ();
     QTRY_COMPARE_WITH_TIMEOUT (errors.size (), 2, 8000);
     hangs (false);
     c["enabled"] = false;

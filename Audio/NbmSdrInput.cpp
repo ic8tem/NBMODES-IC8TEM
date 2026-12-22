@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmSdrCal.hpp"
+#include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmIqOut.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmSmartBlanker.hpp"
 
 #include "Audio/soundin.h"
 #include "lib/nbm_iqchan.hpp"
+#include "widgets/NbmCloseOrder.hpp"
 #include "widgets/NbmWideModes.hpp"
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -201,6 +203,12 @@ namespace nbm
   SdrAudioInput::~SdrAudioInput ()
   {
     stopSdr ();
+    // IC8TEM-Claude (22/12, voce 707): il ricevitore si chiude in un altro thread, e NBMODES non finisce prima di lui: resterebbe
+    // preso. Se la sua DLL non risponde si esce lo stesso, ma diretti, come col filo dell'audio fermo (voce 652)
+    if (SdrClosings::wait (SdrClosings::last (), closing::kSdrWaitMs)) return;
+    LOG_ERROR ("Chiusura: il ricevitore SDR (" << SdrClosings::running ().join (", ") << ") non si e' chiuso entro "
+               << closing::kSdrWaitMs / 1000.0 << " s, lo si lascia");
+    ++closing::abandonedThreads ();
   }
 
   void SdrAudioInput::setConfig (QVariantMap config)

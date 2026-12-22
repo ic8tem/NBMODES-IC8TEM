@@ -35298,6 +35298,11 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <translation>la DLL ExtIO è ancora occupata: chiudi l&apos;altra sorgente che la usa, oppure riavvia NBMODES</translation>
     </message>
     <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>il ricevitore non risponde: chiudi gli altri programmi che lo usano, oppure riavvia NBMODES</translation>
+    </message>
+    <message>
         <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
         <source>the ExtIO DLL does not answer (%1)</source>
         <translation>la DLL ExtIO non risponde (%1)</translation>

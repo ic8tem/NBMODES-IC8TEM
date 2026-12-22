@@ -25,6 +25,7 @@
 #define PSAPI_VERSION 2
 #include <psapi.h>
 #include <tlhelp32.h>
+#include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrExtIo.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
@@ -625,7 +626,7 @@ private slots:
         QElapsedTimer t;
         t.start ();
         r.b->close ();
-        QVERIFY2 (t.elapsed () < 2500, qPrintable (QString::number (t.elapsed ())));   // 700 piu' 500, e il PC carico
+        QVERIFY2 (t.elapsed () < 600, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse ci metterebbe almeno 700
         QTRY_VERIFY_WITH_TIMEOUT (bridges ().empty (), 10000);
       }
   }
@@ -675,6 +676,8 @@ private slots:
       Receiver r;                                              // la prima volta carica quello che resta per sempre
       QVERIFY2 (r.open (dll32), qPrintable (r.error));
     }
+    auto const closed = [] {return nbm::SdrClosings::wait (nbm::SdrClosings::last (), 10000);};   // voce 707: in un altro thread
+    QVERIFY (closed ());
     DWORD const before = handles ();
     QElapsedTimer t;
     t.start ();
@@ -686,6 +689,7 @@ private slots:
         r.b->close ();
         QTRY_VERIFY (bridges ().empty ());
       }
+    QVERIFY (closed ());
     DWORD const after = handles ();
     qInfo ("20 aperture e chiusure: %.0f ms l'una, handle da %lu a %lu", t.elapsed () / 20.0, before, after);
     QVERIFY (after <= before + 3);
@@ -862,7 +866,7 @@ private slots:
     QElapsedTimer t;
     t.start ();
     r.b->close ();
-    QVERIFY2 (t.elapsed () < 2000, qPrintable (QString::number (t.elapsed ())));
+    QVERIFY2 (t.elapsed () < 450, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse ci metterebbe almeno 500
     r.clear ();
     QTest::qWait (100);
     QVERIFY (r.x.empty ());                                    // la DLL chiama ancora, ma non arriva piu' niente

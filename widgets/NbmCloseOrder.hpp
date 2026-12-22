@@ -104,8 +104,11 @@ namespace nbm
     // IC8TEM-Claude (22/12, voce 652): ~MainWindow aspettava il filo dell'audio senza limite. Con la scheda USB staccata, un
     // SDR piantato o CoreAudio fermo quella chiamata non torna mai: NBMODES restava acceso senza finestre, e sul Mac il
     // doppio clic dopo non mostrava niente. Di solito il filo finisce in pochi millesimi; se no si va avanti senza aspettarlo.
-    // La DLL di un SDR si prende al massimo 3 s (NbmExtIoOpen::closeMs)
     constexpr int kAudioWaitMs = 5000;
+
+    // voce 707: di quei 5 s, quanti ne ha un ricevitore SDR per chiudersi, in un filo suo. Una DLL ExtIO se ne prende al massimo 3
+    // (NbmExtIoOpen::closeMs)
+    constexpr int kSdrWaitMs = 3500;
 
     // fili abbandonati cosi' e ancora vivi: con uno solo il processo non puo' finire per la strada normale (i distruttori
     // gli toglierebbero la memoria di sotto, o lo aspetterebbero): main.cpp esce diretto, a cose salvate

@@ -204,7 +204,8 @@ private Q_SLOTS:
     go = true;
     QVERIFY (stuck->wait (10000));
     delete stuck;
-    QVERIFY (closing::kAudioWaitMs >= 4000 && closing::kAudioWaitMs <= 10000);   // un SDR si prende fino a 3 s
+    QVERIFY (closing::kAudioWaitMs >= 4000 && closing::kAudioWaitMs <= 10000);
+    QVERIFY (closing::kSdrWaitMs > 3000 && closing::kSdrWaitMs + 1000 <= closing::kAudioWaitMs);   // un SDR si prende fino a 3 s
   }
 
   // voce 652, revisione: tutta la chiusura ha un limite, non solo l'audio

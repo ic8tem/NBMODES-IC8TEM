@@ -6,7 +6,10 @@
 // Protocollo come ic7610ftdi di Christoph Berg DF7CB (licenza MIT): comandi CI-V sulla pipe 0x02
 // (FE FE 98 E0 ... FD, completati a multipli di 4 byte con FF), risposte sulla 0x82, I/Q a 16 bit
 // I,Q sulla 0x84 a 1,92 MS/s centrato sulla frequenza della banda Main (1A 0B 01 acceso, 00 spento).
+//
+// open () e close () girano nel thread di WorkerBackend (voce 707); la lettura dell'I/Q in uno suo, loop ().
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmSdrWorker.hpp"
 #include "Audio/NbmD3xxFind.hpp"
 #include "Audio/NbmIcomIq.hpp"
 
@@ -99,14 +102,15 @@ namespace nbm
     public:
       ~IcomD3xxBackend () override {close ();}
       QString name () const override {return "ic7610";}
-      double sampleRate () const override {return 1920000.0;}
+      static double constexpr Rate = 1920000.0;
+      double sampleRate () const override {return Rate;}
       double centerHz () const override {return center_;}
       // l'I/Q e' centrato sulla frequenza del Main: segue la radio, non si risintonizza da qui.
       // IC8TEM-Claude (22/12, voce 557, IK0NHT): prima setCenterHz rispondeva «fatto» a chiunque: con la 7610 usata solo
       // per il secondo canale, o col QO-100, il programma spostava il centro solo sulla carta (la radio restava dov'era) e
-      // decodificava un'altra frequenza. Ora il centro lo cambia solo la frequenza letta dalla radio (setRadioCenterHz)
+      // decodificava un'altra frequenza. Ora il centro lo cambia solo la frequenza letta dalla radio (setRadioCenterHz, che
+      // tiene WorkerBackend)
       bool setCenterHz (double) override {return false;}
-      void setRadioCenterHz (double hz) override {center_ = hz;}
       // in TX l'I/Q puo' fermarsi: il flusso non si giudica (e per 3 s dopo)
       void setTransmitting (bool on) override {tx_ = on;}
       bool keepsTrying () const override {return true;}      // voce 607: reopen (), finche' non la si chiude
@@ -253,8 +257,8 @@ namespace nbm
               }
             return false;
           };
-        // revisione: prima i percorsi fissi; le cartelle si cercano (Program Files, DriverStore: centinaia di cartelle,
-        // nel thread dell'audio) solo se nessuno va bene
+        // revisione: prima i percorsi fissi; le cartelle si cercano (Program Files, DriverStore: centinaia) solo se nessuno
+        // va bene
         if (tryFiles (d3xx::candidateFiles (user, appDir, sysRoot + QStringLiteral ("/System32"), roots, {}))) return true;
         QStringList extra;
         for (auto const& r : roots)
@@ -594,12 +598,17 @@ namespace nbm
       Pipe_t readPipe_ {};
       FtHandle h_ {nullptr};
       std::mutex handleMutex_;          // voce 557: h_ cambia nel thread di lettura (riapertura), close lo interrompe
-      std::atomic<double> center_ {0};
+      double center_ {0};
       std::atomic<bool> tx_ {false};
       int const reopenTicks_ {50};      // 5 s fra un tentativo e l'altro
       std::atomic<bool> run_ {false};
       std::thread thread_;
     };
   }
-  std::unique_ptr<IqBackend> makeIcomD3xxBackend () {return std::unique_ptr<IqBackend> {new IcomD3xxBackend};}
+
+  std::unique_ptr<IqBackend> makeIcomD3xxBackend ()
+  {
+    return std::unique_ptr<IqBackend> {new WorkerBackend {std::unique_ptr<IqBackend> {new IcomD3xxBackend},
+          [] (QVariantMap const&) {return IcomD3xxBackend::Rate;}, false}};
+  }
 }

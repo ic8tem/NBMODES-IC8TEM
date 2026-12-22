@@ -24,7 +24,7 @@ namespace nbm
       int closeMs {2500};              // quanto puo' durare la chiusura della DLL
     };
 
-    // chi riceve i messaggi della DLL (il motore): da un altro thread, mai dopo Link::stop ()
+    // chi riceve i messaggi della DLL (il motore): da un altro thread, mai dopo Link::mute ()
     class Listener
     {
     public:
@@ -40,8 +40,10 @@ namespace nbm
     public:
       virtual ~Link () = default;
       virtual bool start (Params const&, Listener *, QString * error) = 0;   // non aspetta niente: il saluto arriva dopo
-      // Con wait aspetta che la DLL si chiuda e lasci la radio, al piu' closeMs e mezzo secondo anche se si e' piantata. Senza
-      // (DLL che si sta ancora aprendo, o che non risponde) torna subito: finisce da sola, e chi la riapre l'aspetta nel suo thread
+      virtual void mute () = 0;                        // il motore lascia; al piu' aspetta il messaggio che sta ricevendo
+      // Dopo mute (), in un thread a parte (voce 707). Con wait aspetta che la DLL si chiuda e lasci la radio, al piu' closeMs e
+      // mezzo secondo anche se si e' piantata. Senza (DLL che si sta ancora aprendo, o che non risponde) no: finisce da sola, e
+      // chi la riapre l'aspetta nel suo thread
       virtual void stop (bool wait) = 0;
       virtual void setCenter (quint32 seq, double hz) = 0;                   // non aspetta mai
       virtual void showGui (bool on) = 0;

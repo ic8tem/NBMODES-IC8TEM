@@ -3,10 +3,13 @@
 // NBMODES, con un'API finta (nbm_fake_sdrplay.cpp): i parametri che le arrivano, il tono alla frequenza giusta nei pacchetti per
 // MAP65 e QMAP, il cavo staccato o il guasto detti una volta sola, la ripresa, la chiusura mentre arriva l'avviso, Init che non
 // riesce. Niente radio, solo Windows. Mai con l'API vera, che sul PC puo' essere installata: vedi init ().
+// Voce 707: il ricevitore si apre e si chiude in un thread suo, anche con un'API lenta o piantata (test_nbm_sdr_no_gap: quanto
+// si ferma l'audio).
 #include "Audio/AudioDevice.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Network/LinradPacket.hpp"
 #include "Network/LinradSequence.hpp"
+#include "widgets/NbmCloseOrder.hpp"
 
 #include <QAudioDeviceInfo>
 #include <QFileInfo>
@@ -102,9 +105,9 @@ namespace
     bool start (int wanted)
     {
       if (!qmap.open ()) return false;
-      config = {{"enabled", false}, {"backend", "sdrplay"}, {"rate", wanted}, {"centerHz", 144125000.0},
-                {"sdrplayLna", 4}, {"sdrplayGr", 35}, {"sdrplayAgc", true}, {"iqOut", true}, {"iqOutCenterHz", 144125000.0},
-                {"iqOutHost", "127.0.0.1"}, {"iqOutPort", qmap.socket.localPort ()}};
+      config.insert ({{"enabled", false}, {"backend", "sdrplay"}, {"rate", wanted}, {"centerHz", 144125000.0},
+                      {"sdrplayLna", 4}, {"sdrplayGr", 35}, {"sdrplayAgc", true}, {"iqOut", true}, {"iqOutCenterHz", 144125000.0},
+                      {"iqOutHost", "127.0.0.1"}, {"iqOutPort", qmap.socket.localPort ()}});
       sdr.setConfig (config);
       sdr.start (QAudioDeviceInfo {}, 1024, &detector, 4);
       return true;
@@ -186,6 +189,7 @@ private Q_SLOTS:
     reset_ (receiver);
     Station s;
     QVERIFY (s.start (rate));
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("Init"), 1.0, 10000);
     QVERIFY2 (s.errors.isEmpty (), qPrintable (s.errors.join ('\n')));
     struct {char const * name; double value;} const wanted[] {
       {"fsHz", fs}, {"decimation", factor > 1 ? 1.0 : 0.0}, {"decimationFactor", factor}, {"wideBandSignal", 1},
@@ -255,14 +259,14 @@ private Q_SLOTS:
     if (event == 2)
       {
         s.sdr.setConfig (s.config);
-        QCOMPARE (s.errors.size (), 1);
+        QTRY_COMPARE_WITH_TIMEOUT (s.errors.size (), 1, 10000);
         QVERIFY2 (s.errors[0].contains ("RSP"), qPrintable (s.errors[0]));
         QCOMPARE (get_ ("Close"), 2.0);
         set_ ("plugged", 1);
       }
     // la stessa configurazione lo riapre, e i campioni tornano
     s.sdr.setConfig (s.config);
-    QCOMPARE (get_ ("Init"), 2.0);
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("Init"), 2.0, 10000);
     s.qmap.clear ();
     QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
     QVERIFY2 (std::abs (s.qmap.toneError ()) < 2, qPrintable (QString::number (s.qmap.toneError ())));
@@ -278,14 +282,14 @@ private Q_SLOTS:
     QVERIFY (s.start (192000));
     for (int i = 0; i < Times; ++i)
       {
-        QCOMPARE (get_ ("Init"), i + 1.0);
+        QTRY_COMPARE_WITH_TIMEOUT (get_ ("Init"), i + 1.0, 10000);
         event_ (i & 1 ? 2 : 4);
         // un caso su due: l'evento e' gia' arrivato e il suo avviso aspetta in coda. Se no arriva dentro la chiusura
         for (int ms = 0; i % 4 > 1 && get_ ("events") <= i && ms < 5000; ++ms) QThread::msleep (1);
         s.config["iqOut"] = false;
         s.sdr.setConfig (s.config);
+        QTRY_COMPARE_WITH_TIMEOUT (get_ ("Close"), i + 1.0, 10000);
         QCOMPARE (get_ ("events"), i + 1.0);
-        QCOMPARE (get_ ("Close"), i + 1.0);
         s.config["iqOut"] = i + 1 < Times;
         s.sdr.setConfig (s.config);
       }
@@ -300,13 +304,111 @@ private Q_SLOTS:
     set_ ("failInit", 1);
     Station s;
     QVERIFY (s.start (192000));
-    QCOMPARE (s.errors.size (), 1);
+    QTRY_COMPARE_WITH_TIMEOUT (s.errors.size (), 1, 10000);
     QCOMPARE (get_ ("ReleaseDevice"), 1.0);
     QCOMPARE (get_ ("Close"), 1.0);
     QCOMPARE (get_ ("misuse"), 0.0);
     set_ ("failInit", 0);
     s.sdr.setConfig (s.config);
     QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+  }
+
+  // ---- voce 707: in un thread suo ----
+
+  // MAP65 chiuso e riaperto subito, anche mentre il ricevitore si sta aprendo: la chiusura finisce prima dell'apertura dopo
+  // (l'API finta conta gli ordini fuori posto: cleanup), e all'operatore non si dice niente
+  void opensAgainWhileItCloses ()
+  {
+    set_ ("slowMs", 40);
+    Station s;
+    QVERIFY (s.start (192000));
+    for (int i = 0; i < 6; ++i)
+      {
+        QTest::qWait (i * 60);
+        s.config["iqOut"] = false;
+        s.sdr.setConfig (s.config);
+        s.config["iqOut"] = true;
+        s.sdr.setConfig (s.config);
+      }
+    s.qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 30000);
+    QVERIFY2 (std::abs (s.qmap.toneError ()) < 2, qPrintable (QString::number (s.qmap.toneError ())));
+    QVERIFY2 (s.errors.isEmpty () && s.warnings.isEmpty (), qPrintable ((s.errors + s.warnings).join ('\n')));
+    QCOMPARE (get_ ("Open"), get_ ("Close") + 1);
+  }
+
+  // Il ricevitore non va dove gli si chiede: resta dov'era, i pacchetti restano giusti e non glielo si richiede senza fine
+  void refusesTheFrequency ()
+  {
+    set_ ("failUpdate", 1);
+    Station s;
+    QVERIFY (s.start (192000));
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    QVERIFY2 (std::abs (s.qmap.toneError ()) < 2, qPrintable (QString::number (s.qmap.toneError ())));
+    QTRY_COMPARE_WITH_TIMEOUT (s.state, int (Sdr::IqOutSending), 6000);
+    QCOMPARE (s.center, 144125000.0);
+    QCOMPARE (get_ ("Update"), 1.0);
+    // piu' in la' della sua banda: si dice, e quando accetta ci va
+    s.config["iqOutCenterHz"] = 144325000.0;
+    s.sdr.setConfig (s.config);
+    QTRY_COMPARE_WITH_TIMEOUT (s.state, int (Sdr::IqOutOutOfBand), 6000);
+    QTest::qWait (200);
+    QCOMPARE (get_ ("Update"), 2.0);
+    set_ ("failUpdate", 0);
+    s.config["iqOutCenterHz"] = 144135000.0;
+    s.sdr.setConfig (s.config);
+    s.qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    QCOMPARE (s.qmap.centerMHz, 144.135);
+    QVERIFY2 (std::abs (s.qmap.toneError ()) < 2, qPrintable (QString::number (s.qmap.toneError ())));
+    QTRY_COMPARE_WITH_TIMEOUT (s.state, int (Sdr::IqOutSending), 6000);
+    QCOMPARE (s.center, get_ ("tunedHz"));
+    QVERIFY (s.errors.isEmpty () && s.warnings.isEmpty ());
+  }
+
+  // L'API non risponde: lo si dice una volta sola, e quando risponde il ricevitore si rilascia da se'; chi riprova l'aspetta
+  void neverOpens ()
+  {
+    set_ ("slowMs", 1500);
+    Station s;
+    s.config = {{"openMs", 300}};
+    QVERIFY (s.start (192000));
+    QTRY_COMPARE_WITH_TIMEOUT (s.errors.size (), 1, 5000);
+    QVERIFY2 (s.errors[0].contains ("does not answer"), qPrintable (s.errors[0]));
+    QCOMPARE (get_ ("Open"), 0.0);
+    set_ ("slowMs", 0);
+    s.config["openMs"] = 30000;
+    s.sdr.setConfig (s.config);
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    QCOMPARE (get_ ("Open"), 2.0);
+    QCOMPARE (get_ ("Close"), 1.0);
+    QCOMPARE (s.errors.size (), 1);
+  }
+
+  // NBMODES si chiude: aspetta il ricevitore, ma se l'API si e' piantata non per sempre, e poi esce diretto (main.cpp)
+  void nbmodesEnds ()
+  {
+    set_ ("slowMs", 150);
+    {
+      Station s;
+      QVERIFY (s.start (192000));
+      QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    }
+    QCOMPARE (get_ ("Close"), 1.0);
+    QCOMPARE (int (nbm::closing::abandonedThreads ()), 0);
+    set_ ("slowMs", 0);
+    QElapsedTimer t;
+    {
+      Station s;
+      QVERIFY (s.start (192000));
+      QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+      set_ ("slowMs", 4500);
+      t.start ();
+    }
+    QVERIFY2 (t.elapsed () < nbm::closing::kAudioWaitMs, qPrintable (QString::number (t.elapsed ())));
+    QCOMPARE (int (nbm::closing::abandonedThreads ()), 1);
+    set_ ("slowMs", 0);
+    QTRY_COMPARE_WITH_TIMEOUT (get_ ("Close"), 2.0, 10000);
   }
 };
 

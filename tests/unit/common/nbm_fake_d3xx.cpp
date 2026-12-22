@@ -22,7 +22,7 @@ namespace
     char Description[32];
     void * ftHandle;
   };
-  std::atomic<int> plugged {1}, answer {0xfb}, foreign {0}, iqOn {0}, opened {0}, misuse {0};
+  std::atomic<int> plugged {1}, answer {0xfb}, foreign {0}, iqOn {0}, opened {0}, misuse {0}, slowMs {0};
   std::mutex mutex;
   std::vector<unsigned char> commands;     // tutto quello scritto sulla pipe 0x02
   bool replyPending = false;
@@ -80,6 +80,7 @@ API int FAKE_Commands (unsigned char * out, int max)
   return n;
 }
 API int FAKE_Opened () {return opened;}
+API void FAKE_Slow (int ms) {slowMs = ms;}       // quanto durano aprire la porta, chiuderla e una risposta della radio
 API int FAKE_Misuse () {return misuse;}      // chiamate con la porta chiusa
 
 API uint32_t __stdcall FT_CreateDeviceInfoList (uint32_t * n) {*n = plugged ? 1 : 0; return 0;}
@@ -95,6 +96,7 @@ API uint32_t __stdcall FT_GetDeviceInfoList (Node * d, uint32_t * n)
 }
 API uint32_t __stdcall FT_Create (void * arg, uint32_t flags, void ** h)
 {
+  Sleep (DWORD (slowMs));
   if (!plugged || arg || flags != 0x10 || opened) return 3;
   opened = 1;
   sent = 0;                                // da capo, se no l'apertura dopo scambierebbe I e Q
@@ -102,7 +104,13 @@ API uint32_t __stdcall FT_Create (void * arg, uint32_t flags, void ** h)
   *h = &handle;
   return 0;
 }
-API uint32_t __stdcall FT_Close (void * h) {if (h != &handle || !opened) ++misuse; opened = 0; return 0;}
+API uint32_t __stdcall FT_Close (void * h)
+{
+  Sleep (DWORD (slowMs));
+  if (h != &handle || !opened) ++misuse;
+  opened = 0;
+  return 0;
+}
 API uint32_t __stdcall FT_SetPipeTimeout (void *, unsigned char, uint32_t) {return 0;}
 API uint32_t __stdcall FT_AbortPipe (void *, unsigned char) {if (!opened) ++misuse; return 0;}
 API uint32_t __stdcall FT_WritePipe (void * h, unsigned char pipe, unsigned char * p, uint32_t n, uint32_t * done, void *)
@@ -124,6 +132,7 @@ API uint32_t __stdcall FT_ReadPipe (void * h, unsigned char pipe, unsigned char 
   if (!plugged) return IoError;
   if (pipe == 0x82)
     {
+      Sleep (DWORD (slowMs));
       std::lock_guard<std::mutex> l {mutex};
       if (!replyPending || !answer) return Timeout;
       replyPending = false;

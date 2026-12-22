@@ -81,8 +81,8 @@ Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
 
 - Se la DLL va in errore si chiude solo il ponte: NBMODES resta aperto e lo dice. Per riprovare si preme di nuovo «Apri MAP65» o «Apri
   QMAP», anche se il programma è già aperto.
-- La DLL si apre in secondo piano, anche quella a 64 bit: la ricezione di NBMODES non aspetta. Se dopo 30 secondi non ha risposto
-  NBMODES lo dice. In chiusura invece si aspetta la DLL, fino a 3 secondi se è lenta: vedi «Quando si apre il ricevitore».
+- La DLL si apre e si chiude in secondo piano, anche quella a 64 bit: la ricezione di NBMODES non aspetta. Se dopo 30 secondi non
+  ha risposto NBMODES lo dice.
 - Se NBMODES si chiude, il ponte si chiude da solo entro mezzo secondo (al massimo 4 secondi se la DLL è bloccata).
 - Una DLL **a 64 bit** che si blocca resta bloccata dentro NBMODES: per riaprirla si riavvia NBMODES. Col ponte non serve.
 - A 2 MS/s il ponte usa meno dell'1 % di un core (i7-7700) e 7 MB di RAM. In prova nessun campione perso o fuori posto.
@@ -98,9 +98,11 @@ Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
   non conta. QMAP sta sulla 50004 anche con Linrad: chi torna a Linrad toglie la spunta a «Manda l'I/Q». Chi ha acceso l'uscita nella
   1.12 e non ha mai usato la finestra li apre a mano come prima, su una porta qualsiasi delle due. Su Linux e Mac non si può sapere di
   chi è la porta: basta che sia occupata.
-- **Mai mentre NBMODES trasmette** (voce 634): aprire o chiudere un ricevitore può fermare l'audio della radio per qualche secondo, e
-  la trasmissione uscirebbe col buco. Si apre o si chiude appena finisce, e la finestra lo dice. In ricezione il buco è ancora
-  possibile, al massimo in quel periodo.
+- **Mai mentre NBMODES trasmette** (voce 634): si apre o si chiude appena finisce, e la finestra lo dice.
+- **In ricezione l'audio della radio non si ferma** (voce 707): SDRplay, IC-7610 e DLL ExtIO si aprono e si chiudono in secondo piano,
+  anche se ci mettono qualche secondo. Prima l'audio si fermava con loro, e il periodo in corso si poteva perdere. Chi riapre subito
+  aspetta che la chiusura di prima sia finita.
+- **Se il ricevitore non risponde** NBMODES lo dice dopo 30 secondi. Chiudendo NBMODES lo si aspetta al massimo 3 secondi e mezzo.
 - **Se il ricevitore si ferma** (voce 632: DLL caduta, cavo dell'SDRplay staccato) la finestra dice il motivo in rosso. «Apri MAP65» o
   «Apri QMAP» lo riapre, anche a programma già aperto.
 - **Un MAP65 solo** (voce 639, Windows): se ce n'è già uno aperto a mano su un'altra porta il pulsante non ne apre un secondo. I due
@@ -176,6 +178,9 @@ pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una
    DLL», livello del rumore, cambio di campionamento, chiusura e riapertura (il driver non deve restare occupato), e NBMODES che resta
    aperto se si stacca il cavo. Se si può, anche su Windows 7 e con la versione a 32 bit di NBMODES.
 5. **MAP65 e QMAP insieme** su un PC vecchio: i processori non devono restare al 100 % per tutto il minuto.
+6. **L'audio della radio** (voce 707): mentre si riceve in FT8, aprire e chiudere MAP65 un paio di volte (il ricevitore si chiude dieci
+   secondi dopo). Il periodo in corso si deve decodificare come gli altri. Il registro dice quanto ci ha messo il ricevitore: «SDR:
+   sdrplay aperto in … ms» e «chiuso in … ms».
 
 **IK0NHT**
 

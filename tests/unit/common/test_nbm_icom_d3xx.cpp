@@ -100,7 +100,7 @@ private Q_SLOTS:
       sdr.setConfig (config ());
       sdr.setDial (14074000.0);
       sdr.startSecondOnly ();
-      QCOMPARE (commands (), QByteArray ("fefe98e01a0b01fd"));
+      QTRY_COMPARE_WITH_TIMEOUT (commands (), QByteArray ("fefe98e01a0b01fd"), 10000);
       QTRY_VERIFY_WITH_TIMEOUT (audio.size () >= 24000, 10000);
       auto const tail = audio.mid (6000);
       double const tone = dbAt (tail, 1500);
@@ -113,7 +113,7 @@ private Q_SLOTS:
       QCOMPARE (warnings.size (), 0);
       sdr.setTransmitting (false);
       QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 5000);
-      QVERIFY (!opened_ ());
+      QTRY_VERIFY (!opened_ ());                 // la porta si chiude un attimo dopo l'avviso
 
       // la radio torna: porta riaperta, I/Q riacceso, audio di nuovo
       qint64 const before = samples;
