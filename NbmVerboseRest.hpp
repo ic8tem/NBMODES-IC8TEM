@@ -522,6 +522,15 @@ namespace nbm
   }
   // sta nel namespace dei suoi pezzi: mainwindow.h ha anche nbm::resume (NbmResume.hpp), e da qui i nomi si scontrerebbero
   using verboserest::restVerboseLog;
+
+  // filtro del registro verboso per Boost.Log fuori da Windows, uguale a quello scritto in WSJTXLogging.cpp per Windows.
+  // IC8TEM-Claude (22/12, voce 549, IK0LYL, Mac): qui il debug di Hamlib si scriveva sempre, senza guardare «CAT della
+  // radio in dettaglio»: era il 92% del registro, 1 MB ogni 3 minuti. Ora da info in su, errori CAT compresi
+  inline QString verboseFilter (bool rigDebug)
+  {
+    return QStringLiteral ("!(%Channel% = \"RIGCTRL\" & %Severity% < %1)")
+      .arg (rigDebug ? QStringLiteral ("debug") : QStringLiteral ("info"));
+  }
 }
 
 #endif

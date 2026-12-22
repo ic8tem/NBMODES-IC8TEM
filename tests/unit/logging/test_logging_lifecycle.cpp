@@ -1,5 +1,6 @@
 #include "Logger.hpp"
 #include "WSJTXLogging.hpp"
+#include "NbmVerboseRest.hpp"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -9,10 +10,15 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <boost/log/attributes/attribute_set.hpp>
+#include <boost/log/attributes/attribute_value_set.hpp>
+#include <boost/log/attributes/constant.hpp>
 #include <boost/log/core.hpp>
 #include <boost/log/sources/severity_channel_logger.hpp>
+#include <boost/log/utility/setup/filter_parser.hpp>
 #include <chrono>
 #include <set>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -107,6 +113,54 @@ private slots:
     QVERIFY (second.startsWith (first));
     QCOMPARE (second.count ("appended-session"), 1);
     QVERIFY (QDir {QDir {data_path_}.filePath ("logs")}.entryList (QDir::Files).isEmpty ());
+  }
+
+  // voce 549 (22/12, IK0LYL, Mac): il debug della radio nel registro verboso solo se richiesto, su ogni sistema
+  void verbose_rig_debug_only_on_request ()
+  {
+    qunsetenv ("NBM_RIG_DEBUG");
+    for (bool on : {false, true})
+      {
+        nbm::VerboseOptions options;
+        options.rigDebug = on;
+        nbm::writeVerboseOptions (QDir {data_path_}, options);
+        {
+          WSJTXLogging logging {config_path_, QDir {data_path_}};
+          emit_channel ("RIGCTRL", boost::log::trivial::trace, on ? "rig-trace-on" : "rig-trace-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::debug, on ? "rig-debug-on" : "rig-debug-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::info, on ? "rig-info-on" : "rig-info-off");
+          emit_channel ("RIGCTRL", boost::log::trivial::error, on ? "rig-error-on" : "rig-error-off");
+          emit_channel ("SYSLOG", boost::log::trivial::trace, on ? "sys-trace-on" : "sys-trace-off");
+        }
+      }
+    auto const log = read_file (QDir {data_path_}.filePath ("NBMODES-verbose.log"));
+    for (auto message : {"rig-info-off", "rig-error-off", "rig-error-on", "sys-trace-off", "rig-info-on", "sys-trace-on", "rig-debug-on"})
+      QVERIFY2 (log.contains (message), message);
+    for (auto message : {"rig-debug-off", "rig-trace-off", "rig-trace-on"})
+      QVERIFY2 (!log.contains (message), message);
+  }
+
+  // il filtro scritto come testo per Mac e Linux, letto qui dallo stesso interprete di Boost.Log: su ogni canale e livello
+  void verbose_filter_text ()
+  {
+    using boost::log::trivial::severity_level;
+    Logger::init ();   // registra %Severity%; rifarlo qui non si compila con GCC 16 (falso array-bounds di Boost.Log)
+    boost::log::attribute_set const none;   // deve vivere fino a freeze ()
+    for (bool on : {false, true})
+      {
+        auto const filter = boost::log::parse_filter (nbm::verboseFilter (on).toStdString ());
+        for (std::string const channel : {"RIGCTRL", "SYSLOG", "DATALOG", "DECODER"})
+          for (int level = boost::log::trivial::trace; level <= boost::log::trivial::fatal; ++level)
+            {
+              boost::log::attribute_set attributes;
+              attributes["Channel"] = boost::log::attributes::make_constant (channel);
+              attributes["Severity"] = boost::log::attributes::make_constant (static_cast<severity_level> (level));
+              boost::log::attribute_value_set values {attributes, none, none};
+              values.freeze ();
+              bool const expected = channel != "RIGCTRL" || level >= (on ? boost::log::trivial::debug : boost::log::trivial::info);
+              QVERIFY2 (filter (values) == expected, qPrintable (QString::fromStdString (channel) + ' ' + QString::number (level)));
+            }
+      }
   }
 
   // un secondo avvio non tocca il registro della prima istanza ancora aperta

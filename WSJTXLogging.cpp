@@ -281,7 +281,9 @@ namespace
     verbose_setting ("AutoFlush", "true");
     verbose_setting ("FileName", app_data.absoluteFilePath ("NBMODES-verbose.log"));
     verbose_setting ("Append", "true");
-    verbose_setting ("Filter", R"(%Channel% != "RIGCTRL" | %Severity% >= debug)");
+    // IC8TEM-Claude (22/12, voce 549, IK0LYL): stesso filtro di Windows, prima il debug della radio si scriveva sempre
+    verbose_setting ("Filter", nbm::verboseFilter (qEnvironmentVariableIsSet ("NBM_RIG_DEBUG")
+                                                   || nbm::readVerboseOptions (app_data).rigDebug));
     verbose_setting ("Format", R"([%Channel%][%TimeStamp(format="%Y-%m-%d %H:%M:%S.%f")%][%Severity%] %Message%)");
 #endif
     logging::init_from_settings (settings);
