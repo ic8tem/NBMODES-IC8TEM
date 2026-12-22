@@ -4,9 +4,14 @@
 // IC8TEM-Claude (22/12, voce 518): rapporti di crash degli ultimi 7 giorni, i nostri e quelli di macOS.
 #include <QtTest>
 
+#include <QApplication>
+#include <QCheckBox>
+#include <QDialog>
 #include <QDir>
 #include <QFile>
+#include <QPlainTextEdit>
 #include <QTemporaryDir>
+#include <QTimer>
 
 #include <zlib.h>
 
@@ -280,7 +285,7 @@ private Q_SLOTS:
     QVERIFY (info.contains ("Windows: "));
     QVERIFY (info.contains ("CPU: "));
     QVERIFY (info.contains ("\nCrash negli ultimi 7 giorni: 0\n"));   // voce 518: nessun crash, scritto lo stesso
-    QVERIFY (!info.contains ("macOS"));
+    QVERIFY (!info.contains ("\nRapporti di macOS"));
   }
 
   // IC8TEM-Claude (22/12, voce 518, dal registro di IW2DNI del 19/12): fin qui i rapporti di crash finivano solo in
@@ -293,38 +298,49 @@ private Q_SLOTS:
     auto const data = d.filePath ("dati");
     auto const now = QDateTime::currentDateTime ();
     writeFile (data + "/NBMODES-verbose.log", "riga\n");
-    auto const crash = [&] (int day, char const * ext, QByteArray const& text) {
-        writeFile (QString {"%1/CrashReports/crash-202612%2-100000.%3"}.arg (data).arg (22 - day).arg (ext), text, now.addDays (-day));
+    // nome del rapporto: giorno e ora UTC del crash; la data del file e' quella della riapertura, il giorno dopo
+    auto const name = [&now] (int day, char const * ext) {
+        return QStringLiteral ("CrashReports/crash-%1.%2").arg (now.toUTC ().addDays (-day).toString ("yyyyMMdd-hhmmss"), QLatin1String {ext});
       };
-    // sei crash negli ultimi 7 giorni e uno di prima
-    for (int day : {1, 2, 3, 4, 5, 6, 9})
+    auto const crash = [&] (int day, char const * ext, QByteArray const& text) {
+        writeFile (data + '/' + name (day, ext), text, now.addDays (day > 1 && !qstrcmp (ext, "txt") ? 1 - day : -day));
+      };
+    // sei crash negli ultimi 7 giorni e due di prima: uno riaperto quando i 7 giorni non erano ancora passati
+    for (int day : {1, 2, 3, 4, 5, 6, 8, 20})
       crash (day, "txt", "eccezione: 0xC0000005\r\nmodulo: nbmodes.exe + 0x" + QByteArray::number (day)
              + "\r\nC:\\Users\\Mario Rossi\\AppData mario.rossi@esempio.it\r\n");
+    writeFile (data + '/' + name (8, "txt"), "riaperto ieri\n", now.addDays (-1));
     // minidump: l'ultimo troppo grande, quello prima vuoto (MiniDumpWriteDump non riuscita), poi due buoni
     crash (1, "dmp", QByteArray (5 * 1024 * 1024, 'g'));
     crash (2, "dmp", {});
     auto const wide = [] (QString const& s) {return QByteArray {reinterpret_cast<char const *> (s.utf16 ()), 2 * s.size ()};};
-    auto const dump = [&wide] (QString const& user) {
+    // percorsi veri di un minidump: UTF-16 (moduli, anche a posto dispari) e 8 bit, nome lungo, corto e barre doppie
+    auto const dump = [&wide] (QString const& user, QString const& shortName) {
         QByteArray b {"MDMP"};
         for (int i = 0; i < 256; ++i) b += char (i);
         b += wide ("c:\\users\\" + user + "\\nbmodes\\nbmodes.exe") + QByteArray (3, '\0');
-        b += "pila password=abc a@b.it C:/Users/" + user.toLatin1 () + "/x\n\r\n";
-        return b + QByteArray (70000, '\x7f');
+        b += wide ("C:\\Users\\" + shortName + "\\x.dll") + QByteArray (2, '\0') + wide ("C:\\\\Users\\\\" + user + "\\\\y.dll") + QByteArray (2, '\0');
+        b += "pila password=abc a@b.it C:/Users/" + user.toLatin1 () + "/x\n\r\nC:\\Users\\" + shortName.toLatin1 ();
+        return b + '\0' + QByteArray (70000, '\x7f');
       };
-    crash (3, "dmp", dump ("mario rossi"));
+    crash (3, "dmp", dump ("mario rossi", "MARIOR~1"));
     crash (4, "dmp", "MDMP piu' vecchio");
-    crash (9, "dmp", "MDMP di nove giorni fa");
+    crash (8, "dmp", "MDMP di otto giorni fa");
 
     nbm::support::Inputs in;
     in.dataDir = data;
     in.homeDir = "C:/Users/Mario Rossi";
+    // pacchetto preparato dal cane da guardia, senza elenco a video: niente copia della memoria, ma si dice che c'e'
+    auto const alone = nbm::support::plan (in);
+    QVERIFY (std::none_of (alone.begin (), alone.end (), [] (nbm::support::Item const& it) {return it.dump;}));
+    QVERIFY (nbm::support::systemInfo (in, alone, {}).contains ("Minidump rimasto fuori"));
+    QVERIFY (!nbm::support::describe (alone).contains ("The memory snapshot is the exception"));
+    in.memoryDump = true;
     auto const items = nbm::support::plan (in);
     QStringList names;
     for (auto const& it : items) names << it.name;
-    QCOMPARE (names, (QStringList {"NBMODES-verbose.log", "CrashReports/crash-20261221-100000.txt",
-                                   "CrashReports/crash-20261220-100000.txt", "CrashReports/crash-20261219-100000.txt",
-                                   "CrashReports/crash-20261218-100000.txt", "CrashReports/crash-20261217-100000.txt",
-                                   "CrashReports/crash-20261219-100000.dmp", "system-info.txt"}));
+    QCOMPARE (names, (QStringList {"NBMODES-verbose.log", name (1, "txt"), name (2, "txt"), name (3, "txt"), name (4, "txt"),
+                                   name (5, "txt"), name (3, "dmp"), "system-info.txt"}));
     auto const list = nbm::support::describe (items);
     QCOMPARE (list.count ("crash report"), 5);   // non «registro verboso»
     QCOMPARE (list.count ("verbose log"), 1);
@@ -337,13 +353,66 @@ private Q_SLOTS:
     auto const files = readZip (zipPath, &errors);
     QVERIFY2 (errors.isEmpty (), qPrintable (errors.join ("; ")));
     QCOMPARE (files.size (), names.size ());
-    QCOMPARE (files.value ("CrashReports/crash-20261219-100000.txt"),
+    QCOMPARE (files.value (name (3, "txt")),
               QByteArray {"eccezione: 0xC0000005\r\nmodulo: nbmodes.exe + 0x3\r\n%USERPROFILE%\\AppData <e-mail removed>\r\n"});
     // il minidump resta lungo uguale e leggibile dal debugger: cambia solo il nome dell'utente
-    QVERIFY (files.value ("CrashReports/crash-20261219-100000.dmp") == dump ("xxxxxxxxxxx"));
+    QVERIFY (files.value (name (3, "dmp")) == dump ("xxxxxxxxxxx", "xxxxxxxx"));
     auto const info = QString::fromUtf8 (files.value ("system-info.txt"));
     QVERIFY2 (info.contains ("\nCrash negli ultimi 7 giorni: 6 (nel pacchetto i 5 piu' recenti)\n"), qPrintable (info));
     QVERIFY2 (info.contains ("5.0 MB"), qPrintable (info));   // il minidump rimasto fuori
+  }
+
+  // profilo nella radice di un disco: «D:\» da solo coprirebbe ogni cartella, si cerca col nome
+  void dumpFromAProfileInTheDriveRoot ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    nbm::support::Inputs in;
+    in.dataDir = tmp.path () + "/dati";
+    in.homeDir = "D:/Mario";
+    in.memoryDump = true;
+    auto const wide = [] (QString const& s) {return QByteArray {reinterpret_cast<char const *> (s.utf16 ()), 2 * s.size ()};};
+    auto const dump = [&wide] (QString const& user) {
+        return "MDMP" + wide ("D:\\" + user + "\\AppData\\x.dll") + QByteArray (2, '\0') + wide ("D:\\Radio\\nbmodes.exe") + QByteArray (2, '\0')
+          + "d:\\" + user.toLatin1 () + "\\log.adi" + '\0' + "D:/" + user.toLatin1 () + '\0';
+      };
+    auto const name = "CrashReports/crash-" + QDateTime::currentDateTimeUtc ().addDays (-1).toString ("yyyyMMdd-hhmmss") + ".dmp";
+    writeFile (in.dataDir + '/' + name, dump ("Mario"));
+    auto const zipPath = tmp.path () + "/prova.zip";
+    QString error;
+    QVERIFY2 (nbm::support::create (zipPath, in, nbm::support::plan (in), &error), qPrintable (error));
+    QStringList errors;
+    QVERIFY (readZip (zipPath, &errors).value (name) == dump ("xxxxx"));
+  }
+
+  // la copia della memoria puo' contenere password: nella finestra si legge sempre e si puo' togliere
+  void dumpCanBeLeftOut ()
+  {
+    QTemporaryDir tmp;
+    QVERIFY (tmp.isValid ());
+    nbm::support::Inputs in;
+    in.dataDir = tmp.path () + "/dati";
+    in.homeDir = "C:/Users/Mario Rossi";
+    writeFile (in.dataDir + "/CrashReports/crash-" + QDateTime::currentDateTimeUtc ().addDays (-1).toString ("yyyyMMdd-hhmmss") + ".dmp", "MDMP");
+    QString with;
+    QString without;
+    QTimer t;
+    connect (&t, &QTimer::timeout, this, [&] {
+        auto * dlg = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        if (!dlg) return;
+        auto * list = dlg->findChild<QPlainTextEdit *> ("nbmSupportList");
+        if (auto * memory = dlg->findChild<QCheckBox *> ("nbmSupportDump"))
+          {
+            with = list->toPlainText ();
+            memory->setChecked (false);
+            without = list->toPlainText ();
+          }
+        dlg->reject ();
+      });
+    t.start (20);
+    QVERIFY (!nbm::support::showAndCreate (nullptr, in, tmp.path ()));
+    QVERIFY2 (with.contains (".dmp"), qPrintable (with));
+    QVERIFY2 (without.contains ("system-info.txt") && !without.contains (".dmp"), qPrintable (without));
   }
 
   // macOS scrive i suoi rapporti in ~/Library/Logs/DiagnosticReports: per IK0LYL sono quello che ci mancava

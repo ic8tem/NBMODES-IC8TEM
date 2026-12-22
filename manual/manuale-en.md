@@ -4595,8 +4595,11 @@ log, the settings **without passwords, API keys, tokens and e-mail addresses**, 
 PC (version, Windows, RAM, CPU, screens, sound cards, radio and ports). Since 1.11.0 the file is always called `NBMODES-support-YYYYMMDD-hhmmssZ.zip`.
 
 Since 1.13 it also contains the **crash reports** of the last 7 days, at most 5 (on the Mac those of macOS too), and on
-Windows the memory snapshot of the last crash, if it is under 4 MB: it shows where the program closed. It is the only
-file that cannot be filtered: NBMODES only covers the name of your user folder in it.
+Windows the most recent memory snapshot under 4 MB (usually that of the last crash): it shows where the program closed. It
+is the only file that cannot be filtered: NBMODES only covers the name of your user folder in it, and it may contain pieces
+of what was in memory, passwords included. If you do not want to send it, clear **Include the memory snapshot of the crash
+(it may contain passwords)**, under the list. It is never in the package that NBMODES prepares by itself when it does not
+respond.
 
 1. The **«Support package»** window lists what will go into the zip.
 2. With **Change folder…** choose where to save it.

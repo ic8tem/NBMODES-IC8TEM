@@ -57,6 +57,9 @@ namespace nbm
       QString instance;     // nome dell'applicazione (con l'istanza)
       bool testMode {false};
       QString screens;      // descrizione degli schermi, preparata nel thread dell'interfaccia (screensText)
+      // voce 518 (revisione): il minidump non si puo' filtrare: solo dove prima si mostra l'elenco (showAndCreate), mai nel
+      // pacchetto che il cane da guardia prepara da solo o in quello senza finestre
+      bool memoryDump {false};
     };
 
     // limiti di peso (non compressi): file attuale 32 MB, ogni giorno a riposo 16 MB, al massimo 2 giorni

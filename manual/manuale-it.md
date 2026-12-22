@@ -4932,8 +4932,11 @@ chiavi API, token e indirizzi e-mail**, le opzioni del registro e la descrizione
 schermi, schede audio, radio e porte). Dalla 1.11.0 il file si chiama sempre `NBMODES-support-AAAAMMGG-hhmmssZ.zip`.
 
 Dalla 1.13 contiene anche i **rapporti di crash** degli ultimi 7 giorni, al massimo 5 (sul Mac anche quelli di macOS), e
-su Windows la copia della memoria dell'ultimo crash, se sta sotto i 4 MB: serve a capire in che punto si è chiuso il
-programma. È l'unico file che non si può filtrare: NBMODES ci copre solo il nome della tua cartella utente.
+su Windows la copia della memoria più recente fra quelle sotto i 4 MB (di solito è dell'ultimo crash): serve a capire in
+che punto si è chiuso il programma. È l'unico file che non si può filtrare: NBMODES ci copre solo il nome della tua
+cartella utente, e può contenere pezzi di quello che c'era in memoria, password comprese. Se non vuoi mandarla, togli la
+spunta a **Includi la copia della memoria del crash (può contenere password)**, sotto l'elenco. Nel pacchetto che NBMODES
+prepara da solo quando non risponde non c'è mai.
 
 1. La finestra **«Pacchetto per l'assistenza»** elenca cosa entrerà nello zip.
 2. Con **Cambia cartella…** scegli dove salvarlo.

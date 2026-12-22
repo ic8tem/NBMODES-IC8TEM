@@ -10,6 +10,7 @@
 #endif
 
 #include <QApplication>
+#include <QCheckBox>
 #include <QCoreApplication>
 #include <QDesktopServices>
 #include <QDialog>
@@ -39,7 +40,7 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
-#include <limits>
+#include <cstring>
 
 #ifdef Q_OS_WIN
 #include <windows.h>
@@ -158,13 +159,26 @@ namespace
   }
 
   // IC8TEM-Claude (22/12, voce 518, dal registro di IW2DNI del 19/12): i rapporti di crash finivano solo in «Segnala
-  // problema», chi mandava il pacchetto non diceva mai che il programma si era chiuso da solo. Dal piu' nuovo
-  QFileInfoList ourCrashes (QDir const& data, int max)
+  // problema», chi mandava il pacchetto non diceva mai che il programma si era chiuso da solo. Dal piu' nuovo.
+  // Il giorno viene dal nome (crash-AAAAMMGG-hhmmss, ora UTC) e non dalla data del file, che alla riapertura diventa quella
+  // di oggi: finalizePending aggiunge al .txt le ultime righe del registro (e non al .dmp)
+  QFileInfoList ourCrashes (QDir const& data, QString const& pattern, qint64 minSize = 0)
   {
-    return nbm::reportlog::crashReports (QDir {data.filePath (QStringLiteral ("CrashReports"))},
-                                         QDir {data.filePath (QStringLiteral ("CrashReports/nessuna"))},   // solo i nostri
-                                         QDateTime::currentDateTime ().addDays (-nbm::support::kCrashDays), max);
+    QFileInfoList out;
+    auto const since = QDateTime::currentDateTimeUtc ().addDays (-nbm::support::kCrashDays);
+    for (auto const& fi : QDir {data.filePath (QStringLiteral ("CrashReports"))}.entryInfoList ({pattern}, QDir::Files, QDir::Name | QDir::Reversed))
+      {
+        // data e ora lette a parte e messe in UTC: un'ora che nel fuso locale non esiste (ora legale) resta valida
+        auto const part = fi.completeBaseName ().split (QLatin1Char {'-'});
+        QDateTime const when {QDate::fromString (part.value (1), QStringLiteral ("yyyyMMdd")),
+                              QTime::fromString (part.value (2), QStringLiteral ("hhmmss")), Qt::UTC};
+        if (fi.size () >= minSize && (when.isValid () ? when : fi.lastModified ()) >= since) out << fi;
+      }
+    return out;
   }
+
+  // minidump degli stessi giorni; quelli vuoti (MiniDumpWriteDump non riuscita) non servono
+  QFileInfoList ourDumps (QDir const& data) {return ourCrashes (data, QStringLiteral ("crash-*.dmp"), 1);}
 
   // quelli di macOS stanno nella cartella dell'utente (in Retired quelli gia' mandati ad Apple); altrove non c'e'
   QFileInfoList macCrashes (QString const& homeDir)
@@ -180,36 +194,40 @@ namespace
     return out;
   }
 
-  // minidump degli stessi giorni, dal piu' nuovo; quelli vuoti (MiniDumpWriteDump non riuscita) non servono
-  QFileInfoList recentDumps (QDir const& data)
-  {
-    QFileInfoList out;
-    auto const since = QDateTime::currentDateTime ().addDays (-nbm::support::kCrashDays);
-    for (auto const& fi : QDir {data.filePath (QStringLiteral ("CrashReports"))}.entryInfoList ({QStringLiteral ("crash-*.dmp")}, QDir::Files, QDir::Time))
-      if (fi.size () > 0 && fi.lastModified () >= since) out << fi;
-    return out;
-  }
-
-  // il minidump ha i percorsi dei moduli (UTF-16) e pezzi di pila: il nome della cartella dell'utente si copre con
-  // altrettante x, senza spostare niente, e il debugger lo legge lo stesso
+  // il minidump ha i percorsi dei moduli (UTF-16) e pezzi di pila: il nome della cartella dell'utente, cioe' quello che
+  // segue «\Users\» anche nella forma corta (MARIOR~1), si copre con altrettante x senza spostare niente, e il debugger lo
+  // legge lo stesso. Se il profilo sta nella radice di un disco (D:\Mario) «D:\» non basta: si cerca col nome
   QByteArray coverHome (QByteArray data, QString const& homeDir)
   {
     auto const home = QDir::cleanPath (homeDir);
-    int const at = home.lastIndexOf (QLatin1Char {'/'}) + 1;
-    if (at < 1 || at >= home.size ()) return data;
-    auto const cover = [&data] (QByteArray const& parent, QByteArray const& name, QByteArray const& x) {
-        auto const low = data.toLower ();
+    int const first = home.indexOf (QLatin1Char {'/'});
+    int const last = home.lastIndexOf (QLatin1Char {'/'}) + 1;
+    bool const root = last < first + 3;
+    auto const users = root ? home.left (last) : home.mid (first, last - first);   // «D:/» o, senza «C:», «/Users/»
+    auto const user = root ? home.mid (last) : QString {};
+    if (users.size () < 3 || last >= home.size ()) return data;         // niente da riconoscere
+    auto const low = data.toLower ();
+    auto const cover = [&data, &low] (QByteArray const& parent, QByteArray const& name, int width) {
         auto const path = (parent + name).toLower ();
-        for (int from = 0; (from = low.indexOf (path, from)) >= 0; from += path.size ())
-          data.replace (from + parent.size (), name.size (), x.repeated (name.size () / x.size ()));
+        char * const d = data.data ();
+        for (int at = 0; (at = low.indexOf (path, at)) >= 0;)
+          {
+            at += parent.size ();
+            for (int n = 0; n < 128 && at + width <= data.size (); ++n, at += width)
+              {
+                if ((width == 1 || !d[at + 1]) && (uchar (d[at]) < ' ' || std::strchr ("\\/\"", d[at]))) break;   // fine del nome
+                d[at] = 'x';
+                if (width == 2) d[at + 1] = 0;
+              }
+          }
       };
     auto const wide = [] (QString const& s) {return QByteArray {reinterpret_cast<char const *> (s.utf16 ()), 2 * s.size ()};};
-    auto const name = home.mid (at);
-    for (auto const& parent : {home.left (at), QDir::toNativeSeparators (home.left (at))})
+    for (auto const& separator : {QStringLiteral ("/"), QStringLiteral ("\\"), QStringLiteral ("\\\\")})
       {
-        cover (wide (parent), wide (name), QByteArray {"x\0", 2});
-        cover (parent.toUtf8 (), name.toUtf8 (), "x");
-        cover (parent.toLocal8Bit (), name.toLocal8Bit (), "x");
+        auto const parent = QString {users}.replace (QLatin1Char {'/'}, separator);
+        cover (wide (parent), wide (user), 2);
+        cover (parent.toUtf8 (), user.toUtf8 (), 1);
+        if (root) cover (parent.toLocal8Bit (), user.toLocal8Bit (), 1);
       }
     return data;
   }
@@ -304,7 +322,7 @@ namespace nbm
       if (home.size () > 3)
         {
           QByteArray const placeholder {"%USERPROFILE%"};
-          auto const native = QDir::toNativeSeparators (home);
+          auto const native = QString {home}.replace (QLatin1Char {'/'}, QLatin1Char {'\\'});   // voce 518: uguale su ogni sistema
           for (auto const& form : {QString {native}.replace (QLatin1Char {'\\'}, QStringLiteral ("\\\\")), native, home})
             data = replaceNoCase (data, form.toUtf8 (), placeholder);
           // voce 518: nei rapporti .ips di macOS (JSON) le barre sono «\/»
@@ -429,13 +447,14 @@ namespace nbm
             if (fi.size () < kCrashFileLimit && n++ < kCrashReports)
               items.append ({folder + withoutHost (fi.fileName ()), fi.absoluteFilePath (), fi.size (), kCrashFileLimit, false});
         };
-      reports (ourCrashes (data, kCrashReports), QStringLiteral ("CrashReports/"));
-      for (auto const& fi : recentDumps (data))
-        if (fi.size () < kCrashFileLimit)
-          {
-            items.append ({QStringLiteral ("CrashReports/") + fi.fileName (), fi.absoluteFilePath (), fi.size (), kCrashFileLimit, false, true});
-            break;
-          }
+      reports (ourCrashes (data, QStringLiteral ("crash-*.txt")), QStringLiteral ("CrashReports/"));
+      if (in.memoryDump)
+        for (auto const& fi : ourDumps (data))
+          if (fi.size () < kCrashFileLimit)
+            {
+              items.append ({QStringLiteral ("CrashReports/") + fi.fileName (), fi.absoluteFilePath (), fi.size (), kCrashFileLimit, false, true});
+              break;
+            }
       reports (macCrashes (in.homeDir), QStringLiteral ("DiagnosticReports/"));
       items.append ({QStringLiteral ("system-info.txt"), {}, 0, 0, false});
       return items;
@@ -497,14 +516,16 @@ namespace nbm
       // IC8TEM-Claude (22/12, voce 518): sempre scritto, anche con 0: si sa subito se il programma si e' chiuso da solo
       t += QLatin1Char {'\n'};
       QDir const data {in.dataDir};
-      int const crashes = ourCrashes (data, std::numeric_limits<int>::max ()).size ();
+      int const crashes = ourCrashes (data, QStringLiteral ("crash-*.txt")).size ();
       line (QStringLiteral ("Crash negli ultimi %1 giorni").arg (kCrashDays), QString::number (crashes)
             + (crashes > kCrashReports ? QStringLiteral (" (nel pacchetto i %1 piu' recenti)").arg (kCrashReports) : QString {}));
       if (int const n = macCrashes (in.homeDir).size ())   // lo stesso crash di solito ha tutti e due i rapporti
         line (QStringLiteral ("Rapporti di macOS negli ultimi %1 giorni").arg (kCrashDays), QString::number (n));
-      auto const dumps = recentDumps (data);
-      if (!dumps.isEmpty () && dumps.first ().size () >= kCrashFileLimit)
-        line (QStringLiteral ("Minidump rimasto fuori"), QStringLiteral ("%1, %2 (limite %3)").arg (dumps.first ().fileName (), mb (dumps.first ().size ()), mb (kCrashFileLimit)));
+      auto const dumps = ourDumps (data);
+      if (!dumps.isEmpty () && (!in.memoryDump || dumps.first ().size () >= kCrashFileLimit))   // c'e', nella cartella CrashReports
+        line (QStringLiteral ("Minidump rimasto fuori"), QStringLiteral ("%1, %2 (%3)")
+              .arg (dumps.first ().fileName (), mb (dumps.first ().size ()),
+                    in.memoryDump ? QStringLiteral ("limite %1").arg (mb (kCrashFileLimit)) : QStringLiteral ("tolto dall'operatore o pacchetto automatico")));
       t += QStringLiteral ("\nNel pacchetto:\n");
       for (auto const& it : items)
         if (!it.path.isEmpty ())
@@ -517,7 +538,8 @@ namespace nbm
                            "La cartella dell'utente di Windows e' scritta come %USERPROFILE%.\n");
       for (auto const& it : items)
         if (it.dump)
-          t += QStringLiteral ("%1 e' una copia della memoria: non si puo' filtrare, e' coperto solo il nome della cartella dell'utente.\n").arg (it.name);
+          t += QStringLiteral ("%1 e' una copia della memoria: non si puo' filtrare e puo' contenere pezzi di quello che c'era in "
+                               "memoria, password comprese; e' coperto solo il nome della cartella dell'utente.\n").arg (it.name);
       return t;
     }
 
@@ -619,7 +641,7 @@ namespace nbm
           if (it.ini) what = tr ("settings, without passwords, API keys, tokens and e-mail addresses");
           else if (it.path.isEmpty ()) what = tr ("program version, Windows, RAM, CPU, screens, sound cards, radio and ports");
           else if (it.name.endsWith (QStringLiteral (".cfg"))) what = tr ("options of the verbose log");
-          else if (it.dump) what = tr ("memory snapshot of a crash (what the program was doing at that moment); the only file that cannot be filtered");
+          else if (it.dump) what = tr ("memory snapshot of a crash (what the program was doing at that moment)");
           else if (it.name.startsWith (QStringLiteral ("CrashReports/")) || it.name.startsWith (QStringLiteral ("DiagnosticReports/")))
             what = tr ("crash report");
           else what = tr ("verbose log");
@@ -631,12 +653,17 @@ namespace nbm
         }
       t += QLatin1Char {'\n'} + tr ("Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. "
                                     "Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.");
+      for (auto const& it : items)
+        if (it.dump)   // voce 518 (revisione): la frase sopra per questo file non vale
+          t += QStringLiteral ("\n\n") + tr ("The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.");
       return t;
     }
 
-    bool showAndCreate (QWidget * parent, Inputs const& in, QString const& startFolder)
+    bool showAndCreate (QWidget * parent, Inputs const& inputs, QString const& startFolder)
     {
-      auto const items = plan (in);
+      auto in = inputs;
+      in.memoryDump = true;   // voce 518: qui l'elenco si vede prima di creare lo zip
+      auto items = plan (in);
       QString folder = startFolder.isEmpty () ? defaultFolder () : startFolder;
       auto const name = fileName (QDateTime::currentDateTimeUtc ());
       QDialog dlg {parent};
@@ -650,6 +677,19 @@ namespace nbm
       list->setObjectName (QStringLiteral ("nbmSupportList"));
       list->setMinimumSize (560, 200);
       v->addWidget (list, 1);
+      // voce 518 (revisione): l'avviso in fondo all'elenco puo' restare fuori vista: qui si legge sempre, e si puo' togliere
+      if (std::any_of (items.cbegin (), items.cend (), [] (Item const& it) {return it.dump;}))
+        {
+          auto * memory = new QCheckBox {tr ("Include the memory snapshot of the crash (it may contain passwords)"), &dlg};
+          memory->setObjectName (QStringLiteral ("nbmSupportDump"));
+          memory->setChecked (true);
+          v->addWidget (memory);
+          QObject::connect (memory, &QCheckBox::toggled, &dlg, [&in, &items, list] (bool on) {
+              in.memoryDump = on;
+              items = plan (in);
+              list->setPlainText (describe (items));
+            });
+        }
       auto * row = new QHBoxLayout;
       auto * where = new QLabel {&dlg};
       where->setWordWrap (true);
