@@ -247,6 +247,7 @@
 #include "NbmAircraft.hpp"
 #include "NbmAircraftAsync.hpp"
 #include "NbmAircraftBand.hpp"   // IC8TEM-Claude (22/12, voce 603): solo dai 2 m in su, mai su QO-100
+#include "NbmSatStrip.hpp"       // IC8TEM-Claude (22/12, voce 659): riga del satellite, in tutte le viste
 #include "NbmAirDataWindow.hpp"         // IC8TEM-Claude (16/12, voce 409)
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
@@ -2474,6 +2475,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       });
     mk.errorBanner = err;
     leftLayout->addWidget (err);
+    m_nbmSatStrip = new nbm::SatStrip {left};   // IC8TEM-Claude (22/12, voce 659): riga del satellite, in tutte le viste
+    leftLayout->addWidget (m_nbmSatStrip);
   }
 
   // pannelli delle decodifiche: testata "Attivita' di banda · colonne" come nel bozzetto
@@ -2707,6 +2710,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->rh_decodes_widget->installEventFilter (watch);
     // IC8TEM-Claude (4/12, layout 1.3.13): il riquadro degli errori toglie altezza alla colonna
     if (mk.errorBanner) mk.errorBanner->installEventFilter (watch);
+    if (m_nbmSatStrip) m_nbmSatStrip->installEventFilter (watch);
   }
   // opzioni sotto le decodifiche (minuscole, campi JTTY): restano sotto i pannelli, non sopra
   if (auto * opts = detachLayout (ui->verticalLayout_6, ui->horizontalLayout_decodeOptions))
@@ -7723,8 +7727,7 @@ void MainWindow::nbmRefreshMockup ()
     // decide da quella che gira davvero. Con l'audio TCI la sorgente SDR non parte, e col doppio ascolto (SameFreq)
     // la ricezione principale resta la radio: prima l'avviso dava la colpa all'«SDR» anche li', e il riavvio
     // automatico della scheda audio restava spento col doppio ascolto.
-    bool const sdr = sdrIn && !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-      && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+    bool const sdr = sdrIn && nbmSdrMainRx ();   // voce 659: anche «l'SDR arriva su questa banda»; TCI e SameFreq li guarda lei
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
     // Voce 593: anche col doppio ascolto, e anche quella che mancava all'avvio (nbmRxFromCard)
     bool const soundcard = nbmRxFromCard ();
@@ -19998,7 +20001,11 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   if (restart)   // voce 594: l'operatore riprova: se l'errore c'e' ancora si rivede subito, anche se l'aveva chiuso
     for (auto const * key : {"sdr", "sdrsource"}) nbmClearAlert (QString::fromLatin1 (key), true);
   QVariantMap c;
-  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  // IC8TEM-Claude (22/12, voce 659): l'SDR con l'LNB del QO-100 non arriva alle altre bande: li' torna a ricevere la radio, e
+  // sul QO-100 di nuovo l'SDR, senza passare dalle Impostazioni (nbmSatTick rifa' questo giro quando cambia)
+  bool const sdrHere = nbm::satband::sdrReaches (double (m_operatingFrequency.rx ()), nbmSdrLoHz ());
+  m_nbmSdrMain = nbmSdrMainRx ();
+  c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
   c["centerHz"] = m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble ();

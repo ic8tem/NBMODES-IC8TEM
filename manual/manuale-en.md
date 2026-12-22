@@ -266,6 +266,18 @@ See «FT8 and FT4 in three steps» and «Sensitive engine (experimental)» in th
 
 See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in the **Settings** chapter, «SDR sources» in the **SDR and wideband listening** chapter and «No audio: no decodes» in the **Common problems** chapter.
 
+## QO-100: a band like the others, in full duplex
+
+One click on the **QO-100** pill is enough (item 659, IC8TEM): the frequency pair, the radio on the uplink and reception from the SDR or from the radio set themselves up. When you change band everything goes back as it was.
+
+- **Full duplex by itself**: in FT8 and FT4 the waterfall, reception and decoding go on while you transmit. On the other bands your choice in **Decode › Full Duplex Mode** still applies and is not touched.
+- **Your echo** from the satellite shows in Band Activity with «my echo +12 Hz»: how far off it comes back. It never starts replies, Multi Answer, logging or spots.
+- **The other stations** received while you transmit are shown and sent to PSK Reporter. Automatic calls only look at the periods in which you listen.
+- **SDR on the LNB**: when you go back to HF or VHF the radio receives again, without turning the SDR off by hand.
+- **In every view** a line gives the uplink frequency: under the frequency in the normal view, above the decodes in the others. Orange = transmission would be refused; the tooltip says why.
+
+Examples for each kind of station in «QO-100 with one click», in the **Satellites and crossband** chapter.
+
 ## Mac and Linux
 
 - **Apple Silicon** (item 545, DV6YDG, IK0LYL): NBMODES closed 39 seconds after start-up, at the first late phase: fixed. On every system, a missing or unreachable UDP server stops only the sending; before, it could close the program without asking.
@@ -4191,6 +4203,26 @@ Box **«Free split: the rig is used only for PTT»**: for those who have no CAT 
 The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FREQ_RX/BAND_RX, **PROP_MODE SAT** and **SAT_NAME** (for QO-100: uplink 13cm, downlink 3cm, SAT_NAME QO-100). Worked before and new band alerts use the uplink band. With QO-100 the satellite fields are written even with the pair off, if the dial is in the downlink range (10489.500-10490.000) or the uplink range (2400.000-2400.500).
 
 **Example**: IT9FTP receives QO-100 with an LNB and transmits with a 432 MHz radio and an up-converter. He chooses «QO-100 FT8» and Free split; the QSO with IK0NHT goes into the log as 13cm/3cm SAT, not as 70 cm.
+
+## QO-100 with one click (1.13.0)
+
+The **QO-100** pill in the Band row does everything: it sets the frequency pair, sends the radio to the uplink, receives from the SDR or from the radio and, in FT8 and FT4, turns on **full duplex**. The pair chosen in *Tools › Crossband* for another band is not touched. Just once, check the oscillators of your converters.
+
+**Examples for each kind of station**
+
+- **SDR on the LNB and a 432 MHz radio with an up-converter** (the most common one): the SDR receives, the radio always stays on the uplink. In **Settings › Frequencies › Station Information** enter the TX offset of the converter on the **13cm** row (for 432 → 2400 MHz: −1968 MHz) and in **Settings › QO-100** the LNB oscillator (usually 9750 MHz). Split may stay off. Transmit and you see your own signal come back on the waterfall: that is the proof that everything works.
+- **One radio only, with LNB and up-converter**: you need both offsets, RX on the **QO-100** (or 3cm) row and TX on the **13cm** row, and **Split Operation** on «Rig» or «Fake It». If the radio does not receive while transmitting, the waterfall stays empty during TX: that is normal, the rest works as always.
+- **Radio without CAT** (PTT only): use the **Free split** described above. Full duplex works all the same, with the SDR.
+- **Station already set by hand** (your own TX offset in the station line, QO-100 tab off): NBMODES changes nothing, it only turns on full duplex.
+
+**What you see in full duplex**
+
+- Your transmission coming back from the satellite is the line with **«my echo»**. The Hz next to it are the error of the whole chain: if they grow, it is the LNB drift (beacon lock or **RX correction**).
+- Lines from the other stations also arrive in your transmit periods. Automatic replies, Multi Answer and hunting only look at the periods in which you listen.
+- The «receive audio is silent» warning and the sound card restart wait for the end of the transmission: many radios are mute in TX by design.
+- On QO-100 the DT of the lines does not correct the clock: the signal always arrives a quarter of a second later (about 76,000 km up and down).
+
+> **Old PCs**: in full duplex every period is decoded, even while you transmit. On a 2-core PC choose **FT8 only** (or FT4 only) in **Settings › QO-100**.
 
 ## QO-100 with the SDR (QO-100 tab)
 

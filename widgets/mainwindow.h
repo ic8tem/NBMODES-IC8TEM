@@ -188,6 +188,7 @@ namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
+namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace Ui {
@@ -256,6 +257,7 @@ class Cloudlog;
 #include <deque>
 #include "logbook/NbmFilters.hpp"
 #include "NbmCrossband.hpp"   // IC8TEM-Claude (5/12, B2)
+#include "NbmSatBand.hpp"     // IC8TEM-Claude (22/12, voce 659)
 #include "NbmCqReturn.hpp"   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ»
 #include "widgets/NbmFsk441Rx.hpp"   // IC8TEM-Claude (10/12, voce 110)
 #include "widgets/NbmClockFix.hpp"   // IC8TEM-Claude (9/12, voce 2)
@@ -2729,6 +2731,39 @@ private:
   qint64 m_nbmTxLockIdleSinceMs {0};         // fine della TX in decimi monotoni (0 = TX in corso): il gruppo si libera 500 ms dopo
   void nbmCrossbandUpdateLabel ();
   void nbmSetDesiredCorrection (qint64 rx, qint64 tx);   // Doppler + correzione RX della coppia
+  // IC8TEM-Claude (22/12, voce 659, IC8TEM: «qo-100 deve essere trattato come una banda»): widgets/mainwindow_satelliti.cpp,
+  // regole in NbmSatBand.hpp
+  QString m_nbmSatPair;                      // coppia della banda satellite in uso; vuota = quella dell'operatore
+  qint64 m_nbmSatPairDial {-1};              // dial RX per cui e' stata scelta
+  qint64 m_nbmSatDialSeen {-1};              // dial RX dell'ultimo giro di nbmSatTick
+  int m_nbmSdrMain {-1};                     // chi riceve: 1 l'SDR, 0 la radio, -1 non ancora configurato
+  bool m_nbmDuplexWas {false};               // full duplex all'ultimo giro
+  int m_nbmSatSlow {0};                      // conta i decimi: la riga del satellite si guarda una volta al secondo
+  nbm::SatStrip * m_nbmSatStrip {nullptr};   // riga del satellite sopra le decodifiche (widgets/NbmSatStrip.hpp)
+  void nbmSatStripUpdate ();
+  nbm::satband::TxPeriods m_nbmTxPeriods;    // periodi in cui ho trasmesso in full duplex
+  nbm::satband::Sent m_nbmSent;              // messaggi in aria negli ultimi periodi, per riconoscere la mia eco
+  nbm::satband::Band nbmSatBand () const;    // banda satellite in uso
+  bool nbmFullDuplex () const;               // si riceve anche in TX: voce del menu, o banda satellite in FT8/FT4
+  QString nbmSatPairWanted (qint64 rxDial) const;
+  void nbmSatPairFor (qint64 rxDial);        // cambia la coppia se il dial entra o esce da una banda satellite
+  void nbmCrossbandLoadPair ();
+  void nbmPairCorrection (qint64 rxDial);
+  qint64 nbmPairRxCorrection (qint64 rxDial) const;
+  Frequency nbmRigDialFor (Frequency rxDial) const;   // dove va davvero la radio per questo dial RX
+  bool nbmRadioOnUplink (qint64 rxDial) const;        // riceve l'SDR: la radio sta sulla salita
+  bool nbmSdrMainRx (qint64 rxDial) const;   // la ricezione principale viene dall'SDR (acceso, e arriva a questo dial)
+  bool nbmSdrMainRx () const;
+  double nbmSdrLoHz () const;
+  void nbmSatPrepare (nbm::satband::Band);   // clic sulla pillola: tutto quello che serve prima di cambiare frequenza
+  void nbmSatTick ();
+  bool nbmTxPeriodOnly (DecodeOperatingContext const&) const;   // riga di un periodo in cui ho trasmesso: si vede e basta
+  bool nbmTxPeriodOnly (DecodedText const&) const;
+  bool nbmOwnEcho (DecodedText const&, DecodeOperatingContext const&) const;
+  bool nbmOwnEcho (DecodedText const&) const;
+  bool nbmOwnEcho (DecodedText const&, bool txPeriod) const;
+  QString nbmEchoTag (DecodedText const&) const;
+  void nbmShowEcho (DecodedText const&, QString const& band);
   void nbmCrossbandOpenDialog ();            // Strumenti › Crossband RX/TX
   // IC8TEM-Claude (9/12, QO-100, bozzetto QO100-proposta): widgets/mainwindow_qo100.cpp
   bool nbmQo100Enabled () const;
@@ -2736,7 +2771,6 @@ private:
   bool nbmQo100ListsWanted () const;
   void nbmQo100Setup ();
   void nbmQo100Apply (bool fromSettings);
-  qint64 nbmQo100RxCorrection (qint64 stored) const;
   void nbmQo100SdrConfig (QVariantMap&);
   void nbmQo100Update (QVector<float> spectrumDb, double freq0Rf, double binHz, bool found, double offsetHz,
                        double snrDb, bool locked, bool inBand, double driftApplied);

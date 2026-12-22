@@ -345,6 +345,23 @@ Descrizione completa nel capitolo **Decodifica**.
 Vedi «Audio assente: nessuna decodifica» nel capitolo **Problemi frequenti** e «Scegliere la radio, passo per passo» nel
 capitolo **Impostazioni**.
 
+## QO-100: una banda come le altre, in full duplex
+
+Basta un clic sulla pillola **QO-100** (voce 659, IC8TEM): coppia di frequenze, salita sulla radio e ricezione dall'SDR
+o dalla radio si mettono a posto da sole. Cambiando banda torna tutto com'era.
+
+- **Full duplex da solo**: in FT8 e FT4 la cascata, la ricezione e le decodifiche continuano mentre trasmetti. Sulle
+  altre bande vale sempre la tua scelta in **Decodifica › Modalità Full Duplex**, che non viene toccata.
+- **La tua eco** dal satellite si vede in Attività di banda con la scritta «mia eco +12 Hz»: quanto torna spostata. Non
+  fa partire risposte, Multi Answer, log o spot.
+- **Le altre stazioni** ricevute mentre trasmetti si vedono e vanno a PSK Reporter. Le chiamate automatiche guardano solo
+  i periodi in cui ascolti.
+- **SDR sull'LNB**: quando torni in HF o in VHF riceve di nuovo la radio, senza spegnere l'SDR a mano.
+- **In ogni vista** una riga dice la frequenza di salita: sotto la frequenza nella vista normale, sopra le decodifiche
+  nelle altre. Arancione = la trasmissione sarebbe rifiutata; il fumetto dice perché.
+
+Esempi per ogni tipo di stazione in «QO-100 con un clic», nel capitolo **Satelliti e crossband**.
+
 ## IC-7610
 
 Provato finora solo con una radio finta (voce 557, IK0NHT).
@@ -4677,6 +4694,39 @@ o di salita (2400,000-2400,500).
 
 **Esempio**: IT9FTP riceve QO-100 con un LNB e trasmette con una radio a 432 MHz e un up-converter. Sceglie «QO-100 FT8»
 e Split libero; il QSO con IK0NHT va nel log come 13cm/3cm SAT, non come 70 cm.
+
+## QO-100 con un clic (1.13.0)
+
+La pillola **QO-100** della riga Banda fa tutto: mette la coppia di frequenze, manda la radio in salita, riceve dall'SDR o
+dalla radio e, in FT8 e FT4, accende il **full duplex**. La coppia scelta in *Strumenti › Crossband* per un'altra banda
+non si tocca. Una volta sola controlla gli oscillatori dei convertitori.
+
+**Esempi per tipo di stazione**
+
+- **SDR sull'LNB e radio a 432 MHz con up-converter** (la più comune): l'SDR riceve, la radio sta sempre sulla salita. In
+  **Impostazioni › Frequenze › Informazioni Stazione** metti l'offset TX del convertitore sulla riga **13cm** (per 432 →
+  2400 MHz: −1968 MHz) e in **Impostazioni › QO-100** l'oscillatore dell'LNB (di solito 9750 MHz). Lo split può restare
+  spento. Trasmetti e sul waterfall vedi tornare il tuo segnale: è la prova che va tutto.
+- **Una radio sola con LNB e up-converter**: servono i due offset, RX sulla riga **QO-100** (o 3cm) e TX sulla riga
+  **13cm**, e **Operazione in Split** su «Rig» o «Simula». Se la radio non riceve mentre trasmette, in TX la cascata resta vuota: è
+  normale, il resto funziona come sempre.
+- **Radio senza CAT** (solo PTT): usa lo **Split libero** descritto sopra. Il full duplex vale lo stesso, con l'SDR.
+- **Stazione già regolata a mano** (offset TX messo da te nella riga di stazione, linguetta QO-100 spenta): NBMODES non
+  cambia niente, accende solo il full duplex.
+
+**Che cosa si vede in full duplex**
+
+- La tua trasmissione che torna dal satellite è la riga con **«mia eco»**. I Hz accanto sono lo scarto di tutta la catena:
+  se crescono, è la deriva dell'LNB (aggancio al beacon o **Correzione RX**).
+- Le righe delle altre stazioni arrivano anche nei tuoi periodi di trasmissione. Le risposte automatiche, la Multi Answer
+  e la caccia guardano solo i periodi in cui ascolti.
+- L'avviso «Audio di ricezione muto» e il riavvio della scheda aspettano la fine della trasmissione: molte radio in TX
+  sono mute per costruzione.
+- Sul QO-100 il DT delle righe non corregge l'orologio: il segnale arriva sempre un quarto di secondo dopo (circa 76.000 km
+  fra salita e discesa).
+
+> **PC vecchi**: in full duplex si decodifica in ogni periodo, anche mentre trasmetti. Su un PC a 2 core scegli **solo
+> FT8** (o solo FT4) in **Impostazioni › QO-100**.
 
 ## QO-100 con l'SDR (linguetta QO-100)
 

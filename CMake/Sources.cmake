@@ -350,6 +350,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_decodium.cpp
   widgets/NbmQo100View.cpp
   widgets/mainwindow_qo100.cpp
+  widgets/mainwindow_satelliti.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
   widgets/mainwindow_jtty_receive.cpp

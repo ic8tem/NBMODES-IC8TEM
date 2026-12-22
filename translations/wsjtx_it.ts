@@ -17688,6 +17688,38 @@ RX correction: %1 Hz</source>
 Correzione RX: %1 Hz</translation>
     </message>
     <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mia eco %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mia eco</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Riceve l&apos;SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>L&apos;SDR non arriva a questa banda: riceve la radio</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Riceve l&apos;SDR: la radio sta sulla frequenza di salita</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
         <source>
 Split operation is off: transmission refused</source>

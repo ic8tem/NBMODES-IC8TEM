@@ -881,6 +881,13 @@ target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 659): bande satellite (QO-100, RS-44): full duplex, mia eco, periodi trasmessi, SDR o radio
+add_executable (test_nbm_sat_band test_nbm_sat_band.cpp)
+target_include_directories (test_nbm_sat_band PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_sat_band Qt5::Test)
+add_test (NAME test_nbm_sat_band COMMAND test_nbm_sat_band)
+set_tests_properties (test_nbm_sat_band PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100 (regola pura)
 add_executable (test_nbm_aircraft_band test_nbm_aircraft_band.cpp ${CMAKE_SOURCE_DIR}/models/Bands.cpp)
 target_include_directories (test_nbm_aircraft_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
