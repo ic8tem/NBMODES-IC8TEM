@@ -270,6 +270,8 @@ void MainWindow::nbm1024Setup ()
   m_nbm1024->act = a;
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V1024_CHECK"))
     QTimer::singleShot (6000, this, [this] {nbm1024Check (qEnvironmentVariable ("NBM_V1024_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLOW_CHECK"))   // voce 583
+    QTimer::singleShot (6000, this, [this] {nbmCompactLowCheck (qEnvironmentVariable ("NBM_CLOW_CHECK"));});
   connect (a, &QAction::triggered, this, [this] {
       bool const was = m_settings->value ("NBM/Layout/View1024", false).toBool ();
       m_settings->setValue ("NBM/Layout/View1024", true);
@@ -356,6 +358,7 @@ void MainWindow::nbm1024Enter ()
 
   if (first)
     {
+      nbmCompactLowReset ();   // voce 583: la forma da ricordare e' quella intera della compatta
       s.dxSnap.take (qobject_cast<QGridLayout *> (dxW->layout ()));
       s.btnSnap.take (qobject_cast<QGridLayout *> (bw->layout ()));
       s.txSnap.take (ui->gridLayout_6);

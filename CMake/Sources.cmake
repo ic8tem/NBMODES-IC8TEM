@@ -380,6 +380,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
   widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
+  widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp

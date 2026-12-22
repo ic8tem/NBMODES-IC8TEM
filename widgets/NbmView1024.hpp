@@ -84,13 +84,17 @@ namespace nbm
     // di banda ne tiene 57 (messaggio, pallino e paese). minW: il minimo della compatta (Tx1-Tx6 e pulsanti interi)
     constexpr int kRxChars = 47, kBandChars = 57;
     constexpr int kTextSide = 2 + 8 + 18;   // cornice, margine del documento e barra di scorrimento
+    // IC8TEM-Claude (22/12, voce 583): sopra questa larghezza la colonna destra cresce in proporzione. A 1920 px restava di
+    // ~400 px e ad Attivita' di banda ne avanzavano circa 1000 vuoti
+    constexpr int kWideFrom = 1280;
 
     inline int rxColumnWidth (int total, double charPx, int minW)
     {
       if (charPx <= 0 || total <= 0) return minW;
       int const rx = int (std::ceil (kRxChars * charPx)) + kTextSide;
       int const band = int (std::ceil (kBandChars * charPx)) + kTextSide;
-      return std::max (minW, std::min (rx, total - band));
+      int const wide = total > kWideFrom ? int (std::ceil (double (rx) * total / kWideFrom)) : rx;
+      return std::max (minW, std::min (wide, total - band));
     }
 
     // altezza della finestra dopo un cambio di vista: quella di prima, mai sotto il minimo della vista e mai oltre lo

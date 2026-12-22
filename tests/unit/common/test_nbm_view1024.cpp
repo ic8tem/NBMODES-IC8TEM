@@ -108,7 +108,8 @@ private Q_SLOTS:
     QVERIFY (1006 - v::rxColumnWidth (1006, 8., 316) >= 57 * 8 + 28);
     QCOMPARE (v::rxColumnWidth (800, 8., 316), 800 - (57 * 8 + 28));    // 125%: cede la colonna destra...
     QCOMPARE (v::rxColumnWidth (700, 8., 316), 316);                    // ...ma non sotto Tx1-Tx6 e pulsanti interi
-    QCOMPARE (v::rxColumnWidth (1920, 8., 316), 47 * 8 + 28);           // finestra larga: il resto alla banda
+    QCOMPARE (v::rxColumnWidth (1280, 8., 316), 47 * 8 + 28);           // fino a 1280 px: il resto alla banda
+    QCOMPARE (v::rxColumnWidth (1920, 8., 316), (47 * 8 + 28) * 3 / 2); // voce 583, finestra larga: cresce in proporzione
     QCOMPARE (v::rxColumnWidth (0, 8., 316), 316);
     QCOMPARE (v::rxColumnWidth (1006, 0., 316), 316);
   }
