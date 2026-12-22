@@ -455,8 +455,8 @@ private slots:
   }
 
   // IC8TEM-Claude (22/12, voce 575): riga del Motore sensibile, «?» in colonna 37. Il messaggio non risulta standard e un
-  // «73» di terzi entro 25 Hz passava per testo libero di saluto: Tx5 e QSO chiuso. Una riga dubbia non chiude mai
-  void doubtfulSignoffNeverClosesQso_data()
+  // «73» di terzi entro 25 Hz passava per testo libero di saluto: Tx5 e QSO chiuso. Ora chiude solo se e' del mio DX per me
+  void doubtfulSignoffOnlyFromMyDx_data()
   {
     QTest::addColumn<QString>("payload");
     QTest::addColumn<QString>("suffix");
@@ -467,9 +467,19 @@ private slots:
     QTest::newRow("third-party-late") << "EA8TST DL1TST 73" << "? (L)" << false;
     QTest::newRow("dx-to-other") << "K9XYZ W1AW RR73" << "?" << false;
     QTest::newRow("free-text") << "TNX QSO 73" << "?" << false;
-    QTest::newRow("mine-73") << "K1ABC W1AW 73" << "?" << false;
-    QTest::newRow("mine-rr73") << "K1ABC W1AW RR73" << "?" << false;
-    QTest::newRow("mine-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "?" << false;
+    QTest::newRow("free-text-61") << "TNX BOB 73 GL" << "?" << false;
+    QTest::newRow("third-party-hash") << "<EA8TST> DL1TST/P 73" << "?" << false;
+    QTest::newRow("unresolved-recipient") << "<...> W1AW RR73" << "?" << false;
+    QTest::newRow("unresolved-sender") << "K1ABC <...> RR73" << "?" << false;
+    QTest::newRow("other-to-me-73") << "K1ABC DL1TST 73" << "?" << false;
+    QTest::newRow("other-to-me-rr73") << "K1ABC DL1TST RR73" << "?" << false;
+    QTest::newRow("other-dual") << "K1ABC RR73; W2XX <DL1TST> -10" << "?" << false;
+    // dal mio DX per me: come prima, chiude (bloccarla perderebbe i QSO deboli)
+    QTest::newRow("mine-73") << "K1ABC W1AW 73" << "?" << true;
+    QTest::newRow("mine-rr73") << "K1ABC W1AW RR73" << "?" << true;
+    QTest::newRow("mine-rrr-not-followed-as-before") << "K1ABC W1AW RRR" << "?" << false;
+    QTest::newRow("mine-rr73-hash") << "K1ABC <W1AW/P> RR73" << "?" << true;
+    QTest::newRow("mine-rr73-late") << "K1ABC W1AW RR73" << "?  (L)" << true;
     // a priori con «?» («IK0NHT IU2SMA RR73 ? a3», 14/12 18:58:29, vero): messaggio standard, si segue come in WSJT-X
     QTest::newRow("ap-rr73") << "K1ABC W1AW RR73" << "? a3" << true;
     QTest::newRow("ap-rrr") << "K1ABC W1AW RRR" << "? a3" << true;
@@ -489,7 +499,7 @@ private slots:
     QTest::newRow("sure-dx-hash") << "K1ABC <W1AW/P> RR73" << "" << true;
   }
 
-  void doubtfulSignoffNeverClosesQso()
+  void doubtfulSignoffOnlyFromMyDx()
   {
     QFETCH(QString, payload);
     QFETCH(QString, suffix);
@@ -512,13 +522,34 @@ private slots:
                             || hasEffect(reaction, Effect::Kind::RequestLogQso)), closes);
       if (!closes) {
         // anche se arriva al piano per altra via (Multi Answer, Caccia): niente chiusura, niente registro
-        QVERIFY(!DecodedMessageReaction::isDoubtfulText(line) || reaction.effects.isEmpty());
+        QVERIFY(!DecodedMessageReaction::isDoubtfulForeignSignoff(line, "K1ABC", "W1AW") || reaction.effects.isEmpty());
         QVERIFY(!hasEffect(reaction, Effect::Kind::RequestLogQso));
       }
     }
   }
 
-  // il 73 sicuro del DX dopo il mio RR73, e lo stesso con «?»
+  // chi parla e a chi, riletto senza il «?» (usato anche da Hound, voce 237 e conferma del QSO in sospeso)
+  void doubtfulForeignSignoff()
+  {
+    auto const foreign = [] (QString const& payload, QString const& suffix = "?") {
+      return DecodedMessageReaction::isDoubtfulForeignSignoff(
+        DecodedText {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + suffix}, "K1ABC/P", "W1AW");
+    };
+    QVERIFY(foreign("EA8TST DL1TST 73"));
+    QVERIFY(foreign("K1ABC DL1TST RR73"));
+    QVERIFY(foreign("W1AW K1ABC 73"));
+    QVERIFY(foreign("K1ABC RR73; W2XX <DL1TST> -10"));
+    QVERIFY(foreign("W2XX RR73; K1ABC <W1AW> -10"));
+    QVERIFY(foreign("TNX BOB 73 GL"));
+    QVERIFY(!foreign("K1ABC W1AW RR73"));
+    QVERIFY(!foreign("<K1ABC> W1AW/P 73"));
+    QVERIFY(!foreign("K1ABC RR73; W2XX <W1AW> -10"));
+    QVERIFY(!foreign("EA8TST DL1TST R-12"));       // non e' un saluto
+    QVERIFY(!foreign("EA8TST DL1TST 73", "? a3")); // a priori: regole di sempre
+    QVERIFY(!foreign("EA8TST DL1TST 73", ""));
+  }
+
+  // il 73 sicuro del DX dopo il mio RR73
   void sureFinal73AfterRogers()
   {
     auto snapshot = baseSnapshot();
@@ -530,7 +561,6 @@ private slots:
       return DecodedText {"060515 -10  0.3 1500 ~  " + QString {"K1ABC W1AW 73"}.leftJustified(36) + mark};
     };
     QVERIFY(hasEffect(DecodedMessageReaction::planProcessMessage(line(""), snapshot), Effect::Kind::RequestLogQso));
-    QVERIFY(DecodedMessageReaction::planProcessMessage(line("?"), snapshot).effects.isEmpty());
   }
 
   // la scelta dell'operatore non cambia: il suo clic su una riga dubbia vale come prima

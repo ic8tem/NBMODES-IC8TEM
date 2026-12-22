@@ -257,7 +257,7 @@ void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, DecodedText
   auto const back = m_nbmTxSwitchSentRpt.value (base).forCall (base, now);
   // la riga cliccata e' la sua conferma, arrivata quando nel campo DX call c'era gia' un altro
   auto const c = nbm::txswitch::confirmation (clicked.message ());
-  if (!DecodedMessageReaction::isDoubtfulText (clicked) && !back.isEmpty () && Radio::base_callsign (c.from) == base
+  if (!back.isEmpty () && Radio::base_callsign (c.from) == base
       && Radio::base_callsign (c.to) == Radio::base_callsign (m_config.my_callsign ()))
     m_nbmTxSwitchHeard.insert (base, now);
   if (!m_transmitting || previousCall.isEmpty ())
@@ -403,7 +403,10 @@ bool MainWindow::nbmTxSwitchConfirmed (QString const& call) const
 
 void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
 {
-  if (DecodedMessageReaction::isDoubtfulText (decode)) return;   // voce 575: una riga dubbia («?» del Motore sensibile) non conferma e non registra
+  // voce 575: una riga dubbia («?» del Motore sensibile) conferma solo se e' del mio DX, o di uno slot della MA, per me
+  bool doubt = DecodedMessageReaction::isDoubtfulForeignSignoff (decode, m_config.my_callsign (), m_hisCall);
+  for (auto const& sl : m_nbmMaSlots) doubt = doubt && DecodedMessageReaction::isDoubtfulForeignSignoff (decode, m_config.my_callsign (), sl.call);
+  if (doubt) return;
   auto const message = decode.message ();
   if ((m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
   auto const c = nbm::txswitch::confirmation (message);

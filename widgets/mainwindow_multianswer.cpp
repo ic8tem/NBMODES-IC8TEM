@@ -128,10 +128,7 @@ void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
   for (auto const& sl : m_nbmMaSlots)
     if (sl.call == sender) inSlot = true;
   if (inSlot && stale) return;   // uno slot avanza solo con le righe del periodo in corso
-  // 22/12 (voce 575): un RR73, 73 o RRR col «?» del Motore sensibile non chiude ne' registra neanche chi e' gia' in uno slot
-  if (!d.isLowConfidence () || (inSlot && !m_nbmMaSlotRx.contains (sender)
-                                 && !(isSignoff (w.value (2)) && DecodedMessageReaction::isDoubtfulText (d))))
-    m_nbmMaSlotRx.insert (sender, w.value (2));
+  if (!d.isLowConfidence () || (inSlot && !m_nbmMaSlotRx.contains (sender))) m_nbmMaSlotRx.insert (sender, w.value (2));
   // IC8TEM-Claude (4/12, log 12:48:49 «IC8TEM WB3BBG R-04» trovato solo dalla fase tardiva, 4,9 s dopo l'inizio
   // della mia TX: lo slot ripeteva -08 un periodo in piu'). Una riga tardiva sicura per uno slot lo fa avanzare
   // subito: al periodo dopo parte l'RR73. La TX gia' in aria non si tocca (ripartire a 5 s e' indecodificabile).

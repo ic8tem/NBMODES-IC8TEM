@@ -228,6 +228,11 @@ namespace DecodedMessageReaction
   // IC8TEM-Claude (22/12, voce 575): riga col «?» senza sigla (Motore sensibile): il «?» resta nel testo e il messaggio non
   // risulta standard. Quelle a priori («? a3») sono standard e si seguono come in WSJT-X.
   bool isDoubtfulText(DecodedText const& message);
+  // la stessa riga riletta senza il «?», come se fosse sicura
+  DecodedText withoutDoubtMark(DecodedText const& message);
+  // 73, RR73 o RRR di una riga dubbia che non e' del mio DX per me (di terzi, di un altro per me, testo libero): non chiude e
+  // non registra. Con tutti e due i nominativi giusti vale come una riga normale: bloccarla perderebbe i QSO deboli
+  bool isDoubtfulForeignSignoff(DecodedText const& message, QString const& myCall, QString const& dxCall);
 
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73);
   void applyAutoTxStopAfterLogging(QString const& mode, bool repeatTx, bool sendRr73,
