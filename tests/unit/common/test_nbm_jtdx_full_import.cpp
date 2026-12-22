@@ -279,6 +279,12 @@ private Q_SLOTS:
             QVERIFY2 (!res.unavailable.contains (k), qPrintable (k));   // non «manca ancora»: non arrivera'
           }
       }
+    // e la finestra di importazione le elenca nel fumetto dell'ultima riga, coi nomi soltanto
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmSettingsImport.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const window = QString::fromUtf8 (f.readAll ());
+    QVERIFY (window.contains ("never = res.never;"));
+    QVERIFY (window.contains ("it.detail = never.join ('\\n');"));
     // nessun'altra chiave di JTDX accende gli avvisi sonori di NBMODES
     for (auto const& m : jtdxFull::table ())
       QVERIFY2 (!QString::fromLatin1 (m.nbm).contains ("alert_"), m.jtdx);

@@ -144,6 +144,7 @@ void MainWindow::nbmListenSetup ()
                               "with many countries worked it can hide almost everything"), [this] (bool on) {
       m_settings->setValue ("NBM/Filter/OnlyNew", on);
       m_nbmFilter.onlyNew = on;
+      nbmClusterRefresh ();   // voce 600
       LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento"));
     });
   if (m_nbmApf)

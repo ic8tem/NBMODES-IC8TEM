@@ -4108,6 +4108,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_settings->setValue ("NBM/Filter/On", on);
           m_nbmFilter.enabled = on;
           LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
+          nbmClusterRefresh ();   // voce 600
         });
       // voce 399: Bypass mai acceso insieme a «Filtri» o a CQ/73, in qualunque vista o menu li si tocchi
       nbm::bypass::exclusive (ui->cbBypass, {fbox, ui->cbCQonly});
@@ -17522,6 +17523,7 @@ void MainWindow::nbmFilterDialog ()
             << ", parole nascondi " << out.blacklisted << " [" << kwHide.second->text () << "], mostra solo " << out.whitelisted
             << " [" << kwOnly.second->text () << "], passa sempre " << out.alwaysPass << " [" << kwPass.second->text ()
             << "], solo chi chiama " << out.word2 << ", solo W&P/CQ primo " << out.waitPounceOnly << ", oggi e ieri " << out.twoDays);
+  nbmClusterRefresh ();   // voce 600: subito, non al prossimo spot
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
@@ -17936,6 +17938,11 @@ void MainWindow::nbmClusterRefresh ()
                                   looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
                                   looked_up.dxcc.abbreviated_name)
           && !nbmAlwaysPassCall (dx))   // voce 599
+        continue;
+      // IC8TEM-Claude (22/12, voce 600, seguito): i continenti non tolgono chi non ha un paese (/MM, prefisso nuovo). Lo fa
+      // «DXCC sconosciuti», come nelle decodifiche
+      if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty ()
+          && m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx))
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
@@ -21166,6 +21173,7 @@ void MainWindow::nbmActivityFiltersOff ()   // #2
   m_nbmFilter.enabled = false;
   m_settings->setValue ("NBM/Filter/On", false);
   if (m_nbmFilterBox) {QSignalBlocker b {m_nbmFilterBox}; m_nbmFilterBox->setChecked (false);}
+  nbmClusterRefresh ();   // voce 600
   QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410: la casella qui cambia senza segnali
   LOG_INFO ("FT8 Activity: filtri disattivati (solo LoTW, Filtri, Nascondi gia' lavorati)");
   showStatusMessage (tr ("Filters off: every station shows"));

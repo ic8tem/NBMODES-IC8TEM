@@ -719,6 +719,7 @@ namespace
     // IC8TEM-Claude (10/12, voce 122, IC8TEM: «le impostazioni di jtdx siano importabili totalmente»): tutte le
     // altre chiavi di JTDX (2.2.160 e contest 3.0) che hanno un equivalente in NBMODES, a gruppi; si applicano al
     // prossimo avvio (NbmImportPending.hpp), perche' NBMODES le riscrive alla chiusura
+    QStringList never;
     if (jtdx)
       {
         QStringList allKeys;
@@ -757,6 +758,7 @@ namespace
                         << ctyTable.entities.size () << " paesi (per i paesi Wanted e il filtro paesi)");
             }
             auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current, &ctyTable);
+            never = res.never;
             QString const groupName[] {
               nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
               nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
@@ -831,6 +833,7 @@ namespace
       Item it;
       it.label = jtdx ? nbm::SettingsImportDialog::tr ("Window positions, JTDX folders, macros, frequency list, passwords")
                       : nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
+      it.detail = never.join ('\n');   // voce 597: solo i nomi delle chiavi; ci sono anche gli avvisi sonori di JTDX
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;
