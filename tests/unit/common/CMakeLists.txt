@@ -1505,6 +1505,19 @@ target_link_libraries (test_nbm_fit_button wsjt_qt Qt5::Widgets Qt5::Test)
 set_target_properties (test_nbm_fit_button PROPERTIES AUTOMOC ON)
 add_test (NAME test_nbm_fit_button COMMAND test_nbm_fit_button)
 set_tests_properties (test_nbm_fit_button PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+# IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX intere o solo in alto e ora a destra, scelte dalla finestra Spettro
+# (risorse e finestra di test_widegraph_palette)
+add_executable (test_widegraph_look test_widegraph_look.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/widegraph.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/plotter.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/JttySpectrum.cpp
+  ${test_widegraph_palette_UIS}
+  ${test_l10n_QM_FILES} ${test_l10n_RCC} ${test_widegraph_palette_RCC})
+target_include_directories (test_widegraph_look PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries (test_widegraph_look wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test)
+add_test (NAME test_widegraph_look COMMAND test_widegraph_look)
+set_tests_properties (test_widegraph_look PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 120)
 # IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s del CAT e della scheda audio (tempi, tentativi, stato)
 add_executable (test_nbm_reconnect test_nbm_reconnect.cpp)
 target_include_directories (test_nbm_reconnect PRIVATE ${CMAKE_SOURCE_DIR})

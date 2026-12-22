@@ -280,6 +280,9 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Pulsante «Pulisci DX» in tutte le viste** (voce 655, CE3SX): c'era solo nella vista JTDX. Sta accanto a nominativo e
   locatore del DX e svuota nominativo, locatore e rapporti; dove manca il posto diventa «× DX» o «×», col nome nel fumetto.
   **F4** e il clic destro su **Nominativo DX** fanno lo stesso. Se stai trasmettendo, il messaggio in aria finisce.
+- **Linee e ora della cascata, a scelta** (voce 657, CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
+  cascata, come prima, oppure stare **solo in alto**; l'ora può andare **a destra**. Si sceglie nella finestra **Spettro** col
+  pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
 principale** e il capitolo **Scorciatoie utili**.
@@ -1951,6 +1954,19 @@ Dalla 1.11.0 la finestra **Spettro** (la cascata) si stringe molto di più:
   impostazioni tiene partenza e Bins/Pixel di prima;
 - la casella **Inizio** (la frequenza audio più bassa mostrata) sta sempre in vista nella testata, accanto a Palette e
   Velocità, e scende fino a 0 Hz.
+
+**Linee RX e TX e ora (dalla 1.13.0).** Il pulsante **Linee e ora** è nella testata dello Spettro (se lo spazio è poco
+diventa «⋯»); lo stesso elenco si apre col **clic destro sulla testata** e da ogni vista con **☰ › Vista › Linee e ora del
+waterfall**. La scelta si salva subito.
+
+| Scelta | Che cosa vedi |
+|---|---|
+| **Linee RX e TX: intere** (di serie) | le linee verde (RX) e rossa (TX) lungo tutta la cascata |
+| **Linee RX e TX: solo in alto** | un segno corto accanto alle etichette RX e TX; restano i segni sulla scala delle frequenze, quelli della Multi Answer e le finestre di F Tol |
+| **Linee RX e TX: nessuna, neanche le etichette** | cascata pulita, senza neppure i segni della Multi Answer e le finestre di F Tol: è la casella **Barre** dei comandi dello spettro, spenta |
+| **Ora: a sinistra**, **a destra** o **nessuna** | dove si scrivono ora e banda di ogni periodo: è la tendina **Time stamp** dei comandi. Vale dal periodo dopo, le righe già disegnate non cambiano |
+
+Sulla cascata il clic destro resta la frequenza TX, come in WSJT-X.
 
 **La decodifica va oltre lo spettro.** Lo spettro mostra di serie 0-3000 Hz, ma la decodifica arriva **sempre almeno
 fino a 4000 Hz** (o fino al bordo destro dello spettro, se è più in alto; lo spettro arriva al massimo a 5000 Hz). Vale
@@ -6233,7 +6249,8 @@ Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va all
 
 I comandi più usati (l'elenco completo è in **Aiuto › Comandi speciali mouse**):
 
-- **cascata**: clic = frequenza RX; tasto destro = frequenza TX; doppio clic destro = tutte e due;
+- **cascata**: clic = frequenza RX; tasto destro = frequenza TX; doppio clic destro = tutte e due; tasto destro sulla testata
+  dello Spettro = linee e ora;
 - **riga decodificata**: doppio clic = risponde alla stazione; con **Alt** premuto il doppio clic non accende la TX;
 - **Abilita TX**: tasto destro = aggancio (W&P), la stazione nel Nominativo DX viene chiamata appena è decodificata;
 - **Nominativo DX** (il pulsante): tasto destro = Pulisci DX, come il tasto F4.

@@ -17795,6 +17795,10 @@ Controlla l&apos;antenna</translation>
         <translation>Comandi dello spettro</translation>
     </message>
     <message>
+        <source>Waterfall lines and time</source>
+        <translation>Linee e ora del waterfall</translation>
+    </message>
+    <message>
         <source>CAT: no radio</source>
         <translation type="vanished">CAT: nessuna radio</translation>
     </message>
@@ -27223,6 +27227,38 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
     <message>
         <source>Scale spectrum by median value.</source>
         <translation>Scala lo spettro sul valore mediano.</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Linee e ora</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>Linee RX e TX sul waterfall e dove scrivere l&apos;ora. Anche col clic destro su questa barra e in ☰ › Vista.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>Linee RX e TX: intere</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>Linee RX e TX: solo in alto</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>Linee RX e TX: nessuna, neanche le etichette</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Ora: a sinistra</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Ora: a destra</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Ora: nessuna</translation>
     </message>
 </context>
 <context>
@@ -40103,6 +40139,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
         <translation>Mostra o nasconde i comandi di guadagno, zero e velocità dello spettro.</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Linee RX (verdi) e TX (rosse) lungo tutto il waterfall o solo un segno in alto. Ora a sinistra o a destra, dal periodo dopo.</translation>
     </message>
     <message>
         <source>Panel with what is known about the chosen callsign.</source>
