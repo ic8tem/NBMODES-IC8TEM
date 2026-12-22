@@ -14,6 +14,7 @@
 //  - frequenza non nota (0), cambio di frequenza ancora in corso, coppia crossband accesa (ha il suo controllo, B2);
 //  - radio con transverter di cui NBMODES non ha ancora l'offset: la frequenza letta, con un offset delle Impostazioni,
 //    cade nella sua banda.
+// In FreqCal (taratura) NBMODES porta la radio fuori banda di proposito: dopo i 10 s si ferma solo la TX (voce 629).
 // La TX dello split e del «Fake It» non c'entra: si guarda la frequenza di ricezione.
 // Decisione pura, provata da tests/unit/common/test_nbm_out_of_band.cpp.
 #include <QString>
@@ -28,11 +29,19 @@ namespace nbm
   {
     using Offsets = QList<QPair<QString, qint64>>;   // banda e offset del transverter in Hz (Impostazioni, Frequenze)
 
+    // vero = la frequenza e' quella buona. Un cambio in corso di solito fa ricominciare il conto; in FreqCal no (voce 629):
+    // il ciclo di taratura cambia riferimento a ogni periodo, anche ogni 5 s, e i 10 s non arriverebbero mai. Li' vale
+    // l'ultima frequenza nota
+    constexpr bool settled (bool pendingRx, bool recoveryRequired, bool freqCal)
+    {
+      return !recoveryRequired && (!pendingRx || freqCal);
+    }
+
     // vero = frequenza di ricezione nota e fuori da tutte le bande. bandOf (Hz) = nome della banda, vuoto se nessuna
     template <typename BandOf>
-    bool outside (quint64 rx, bool settled, bool crossband, Offsets const& offsets, BandOf const& bandOf)
+    bool outside (quint64 rx, bool isSettled, bool crossband, Offsets const& offsets, BandOf const& bandOf)
     {
-      if (!rx || !settled || crossband || !bandOf (rx).isEmpty ()) return false;
+      if (!rx || !isSettled || crossband || !bandOf (rx).isEmpty ()) return false;
       for (auto const& o : offsets)
         {
           // radio = banda + offset, quindi banda = radio - offset
@@ -49,18 +58,23 @@ namespace nbm
     {
     public:
       static constexpr qint64 kStopMs = 10000;
-      enum class Act {Nothing, Wait, Stop};
+      // StopTx = ferma la TX e basta, MA e Caccia restano accese ma non la riaccendono da sole (come dopo un Halt)
+      enum class Act {Nothing, Wait, StopTx, Stop};
 
       // a ogni lettura della radio e poi una volta al secondo finche' dice Wait. active = MA o Caccia accese col CAT in
       // linea; outside = fuori da tutte le bande; readings = letture della frequenza arrivate finora; changesOnly = la
-      // radio la dice solo quando cambia
-      Act check (qint64 now, bool active, bool outside, bool tx, quint64 readings, bool changesOnly)
+      // radio la dice solo quando cambia; freqCal = modo FreqCal: li' lo stop e' StopTx, e si continua a chiamare come
+      // con Wait (la TX riaccesa a mano si ferma di nuovo, e uscendo dal modo vale la regola intera)
+      Act check (qint64 now, bool active, bool outside, bool tx, quint64 readings, bool changesOnly, bool freqCal)
       {
         if (!active || !outside)
           {
-            waiting_ = false;
+            waiting_ = txHeld_ = false;
             return Act::Nothing;
           }
+        // uscito da FreqCal con la TX gia' fermata qui: 10 s interi per tornare su una banda. Se la TX non era stata
+        // fermata il conto va avanti, se no fuori banda si potrebbe trasmettere piu' a lungo
+        if (txHeld_ && !freqCal) waiting_ = txHeld_ = false;
         if (!waiting_)
           {
             waiting_ = true;
@@ -73,13 +87,15 @@ namespace nbm
         if (elapsed_.rx () >= catconfirm::kNeedMs) rxEnough_ = true;
         if (elapsed_.total () < kStopMs || !rxEnough_ || (readings == first_ && !changesOnly)) return Act::Wait;
         waiting_ = false;
-        return Act::Stop;
+        txHeld_ = freqCal;
+        return freqCal ? Act::StopTx : Act::Stop;
       }
 
     private:
       catconfirm::Elapsed elapsed_;
       bool waiting_ {false};
       bool rxEnough_ {false};
+      bool txHeld_ {false};
       quint64 first_ {0};
     };
   }

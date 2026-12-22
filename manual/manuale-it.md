@@ -5549,7 +5549,9 @@ l'elenco, con le voci dei lavori fra parentesi.
   fermano.
 - **Radio fuori da tutte le bande** (voce 511). Se la radio resta per 10 secondi su una frequenza fuori dalle bande
   radioamatoriali, per esempio 14,400 MHz, si fermano la trasmissione, Multi Answer e Caccia W&P+, con un avviso. Un
-  passaggio veloce sul bordo della banda non conta. Torna su una banda e riaccendile.
+  passaggio veloce sul bordo della banda non conta. Torna su una banda e riaccendile. Nel modo FreqCal, che lavora fuori
+  banda di proposito, si ferma solo la trasmissione: Multi Answer e Caccia W&P+ restano accese. Finita la
+  taratura scegli una banda in NBMODES e premi **Abilita TX**.
 
 ### Decoder, file e finestre
 

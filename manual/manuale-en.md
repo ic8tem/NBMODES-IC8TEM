@@ -5071,7 +5071,9 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **Band changed with the knob** (item 499). If the radio stays on another band, Multi Answer and Hunt W&P+ stop.
 - **Radio outside every band** (item 511). If the radio stays for 10 seconds on a frequency outside the amateur bands,
   for example 14.400 MHz, transmission, Multi Answer and Hunt W&P+ stop, with a message. A quick pass over the band edge
-  does not count. Go back to a band and turn them on again.
+  does not count. Go back to a band and turn them on again. In FreqCal mode, which works outside the bands on purpose,
+  only transmission stops: Multi Answer and Hunt W&P+ stay on. When the calibration is done, choose a band in NBMODES and
+  press **Enable Tx**.
 
 ### Decoder, files and windows
 
