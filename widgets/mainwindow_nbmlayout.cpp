@@ -16075,7 +16075,6 @@ void MainWindow::nbmLoadFilter ()
   f.forDecodes = m_settings->value ("NBM/Filter/ForDecodes", true).toBool ();
   f.forCluster = m_settings->value ("NBM/Filter/ForCluster", true).toBool ();
   f.forWaitPounce = m_settings->value ("NBM/Filter/ForWaitPounce", false).toBool ();
-  f.forSounds = m_settings->value ("NBM/Filter/ForSounds", false).toBool ();
   f.forRxFrequency = m_settings->value ("NBM/Filter/ForRxFrequency", false).toBool ();   // voce 561
 }
 
@@ -16101,6 +16100,7 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
     && DecodeOutputPlan::freeTextWithoutSender (decoded);
   line.hiddenByVisibility = hiddenByVisibility;
+  line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();   // voce 576
   if (nbmCqOnlyFilters ())
     {
       // lo stesso testo che decide a sinistra (displayDecodedTextLine): «Nascondi informazioni AP» toglie il «?» («QRZ?»)
@@ -16138,6 +16138,47 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
                              id.name, id.primary_prefix, newOnBand, nbmIsMsMode (), id.abbreviated_name);
+}
+
+// IC8TEM-Claude (22/12, voce 576): la finestra Filtri toglie questa riga dalla vista? No con «decodifiche» spenta e con
+// «solo per W&P e CQ: il primo (si vede tutto)»
+bool MainWindow::nbmFilterHides (DecodedText const& decoded)
+{
+  return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);
+}
+
+// IC8TEM-Claude (22/12, voce 576): con «Wait and Pounce» o «solo per W&P…» accese chi risponde da solo ai CQ (W&P, Best
+// S+P, Caccia) salta le stazioni che la finestra Filtri nasconde. Toglie soltanto chiamate, non ne aggiunge mai. Le righe
+// per me e del DX in corso passano sempre; i nominativi scelti dall'operatore (coda, Ricercati, aggancio) non passano di qui
+bool MainWindow::nbmFilterSkipsCall (DecodedText const& decoded, char const * who)
+{
+  if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;
+  // una riga di registro ogni 5 minuti per stazione, come la Caccia
+  static QHash<QString, qint64> logged;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  QString call, grid;
+  decoded.deCallAndGrid (call, grid);
+  auto const key = QString::fromLatin1 (who) + '|' + call;
+  auto const it = logged.constFind (key);
+  if (it == logged.cend () || now - it.value () >= 5 * 60000 || now < it.value ())
+    {
+      if (logged.size () > 1000) logged.clear ();
+      logged.insert (key, now);
+      LOG_INFO (who << ": \"" << decoded.message ().simplified ().toStdString () << "\" escluso dalla finestra Filtri, non lo chiamo (voce 576)");
+    }
+  return true;
+}
+
+nbm::LineView MainWindow::nbmLineView (DecodedText const& decoded)
+{
+  auto const decision = decodeFilterDecision (decoded, false, nullptr);
+  nbm::LineFacts line;
+  line.keywordRejected = !decision.continueProcessing;
+  line.hiddenByVisibility = decision.filtered;
+  line.hiddenByFilters = nbmFilterHides (decoded);
+  line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();
+  line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded);
+  return nbm::lineView (line);
 }
 
 // IC8TEM-Claude (9/12, IC8TEM): opzioni generali dei filtri come voci spuntabili (menu del pulsante Filtri della vista
@@ -16310,8 +16351,13 @@ void MainWindow::nbmFilterDialog ()
     };
   auto * fDec = check (tr ("decodes"), "NBM/Filter/ForDecodes", true);
   auto * fClu = check (tr ("cluster"), "NBM/Filter/ForCluster", true);
+  // voce 576: prima non faceva niente. La pillola «avvisi sonori» accanto non c'e' piu': NBMODES non suona mai avvisi
+  // (IC8TEM, 5/12: «avvisi sonori mai»), quindi non aveva niente da filtrare
   auto * fWp = check (tr ("Wait and Pounce"), "NBM/Filter/ForWaitPounce", false);
-  auto * fSnd = check (tr ("sound alerts"), "NBM/Filter/ForSounds", false);
+  fWp->setObjectName ("nbmFilterForWaitPounce");
+  fWp->setToolTip (tr ("Wait and Pounce, Best S+P and Hunt W&P+ do not call the stations hidden by these filters (countries, grids, continents, only new).\n"
+                       "Off: they can also call stations you do not see in Band Activity.\n"
+                       "Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted and the call lock do not change."));
   auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
   og->addStretch (1);
   optV->addLayout (og);
@@ -16623,7 +16669,6 @@ void MainWindow::nbmFilterDialog ()
   m_settings->setValue ("NBM/Filter/ForDecodes", fDec->isChecked ());
   m_settings->setValue ("NBM/Filter/ForCluster", fClu->isChecked ());
   m_settings->setValue ("NBM/Filter/ForWaitPounce", fWp->isChecked ());
-  m_settings->setValue ("NBM/Filter/ForSounds", fSnd->isChecked ());
   m_settings->setValue ("NBM/Filter/ForRxFrequency", fRx->isChecked ());   // voce 561
   // i filtri della vecchia linguetta, con le chiavi di WSJT-X
   auto out = kw;
@@ -16652,7 +16697,8 @@ void MainWindow::nbmFilterDialog ()
     }
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
-            << ", solo nuovi " << onlyNew->isChecked () << ", anche Frequenza RX " << fRx->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ()
+            << ", solo nuovi " << onlyNew->isChecked () << ", decodifiche " << fDec->isChecked () << ", Wait and Pounce "
+            << fWp->isChecked () << ", anche Frequenza RX " << fRx->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ()
             << ", parole nascondi " << out.blacklisted << " [" << kwHide.second->text () << "], mostra solo " << out.whitelisted
             << " [" << kwOnly.second->text () << "], passa sempre " << out.alwaysPass << " [" << kwPass.second->text ()
             << "], solo chi chiama " << out.word2 << ", solo W&P/CQ primo " << out.waitPounceOnly << ", oggi e ieri " << out.twoDays);
@@ -20807,6 +20853,9 @@ void MainWindow::nbmHuntComplete ()
             }
           auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
           if (facts.sender.isEmpty () || facts.sender == m_config.my_callsign ()) continue;
+          // IC8TEM-Claude (22/12, voce 576): con «Wait and Pounce» accesa nella finestra Filtri la Caccia non chiama chi i
+          // filtri nascondono. La coda la sceglie l'operatore: passa sempre, come chi chiama me
+          if (!callsMe && !(m_nbmHunt.queueOn && m_nbmHunt.queue.contains (facts.sender)) && nbmFilterSkipsCall (d, "CACCIA")) continue;
           // IC8TEM-Claude (4/12, revisione): un bersaglio appena lasciato non si richiama per 10 minuti
           // (prima vinceva di nuovo subito e il limite di chiamate non serviva), salvo che chiami lui me
           {

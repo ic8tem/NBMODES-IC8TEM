@@ -90,18 +90,23 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   // la riga originale (ora del suo periodo, marca AP visibile) con la marca della conferma in fondo
   DecodedText const dt {e.d.line + QStringLiteral ("  ") + mark};
   // gli stessi filtri delle righe normali (lista nera/bianca, continenti, gia' lavorati, Filtri)
-  auto const f = decodeFilterDecision (dt, false, nullptr);
-  if (!f.continueProcessing || f.filtered || (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt)))
+  // IC8TEM-Claude (22/12, voce 576): come le righe tardive (nbm::lineView). Prima una scelta «Nascondi» toglieva anche la
+  // riga che chiama me: ora va in Frequenza RX, come nel percorso normale
+  auto const view = nbmLineView (dt);
+  if (view == nbm::LineView::Nowhere)
     {
       LOG_INFO ("AP-filtro: confermata ma nascosta dai filtri: " << e.d.line.simplified ());
       return;
     }
+  if (view == nbm::LineView::RxFrequencyOnly)
+    LOG_INFO ("AP-filtro: confermata, per me o del DX, nascosta dai filtri solo in Attivita' di banda: " << e.d.line.simplified ());
   // IC8TEM-Claude (5/12, filtro a priori, revisione): ora e' mostrata: la fase tardiva non la ripresenta come nuova
   nbmLateNoteDecode (e.d.message);
   // IC8TEM-Claude (17/12, voce 460, IC8TEM: «Filtrare davvero»): anche la riga AP confermata passa da «Solo CQ/73»,
   // come le righe normali (prima il valore di serie false la mostrava sempre)
-  ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
-                                              m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
+  if (view == nbm::LineView::Everywhere)
+    ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
+                                                m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
   if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))   // voce 561
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());

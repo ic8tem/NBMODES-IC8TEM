@@ -4701,8 +4701,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // Continenti, quadrati e «solo nuovi» nei modi MS restano spenti come l'8/12 («deve scrivere tutto nella finestra
   // principale»).
   bool const nbmMsText = nbm::msFamilyOf (m_nbmFastModeLabel.isEmpty () ? m_mode : m_nbmFastModeLabel) == nbm::MsFamily::Text;
-  bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && m_nbmFilter.enabled
-    && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext);
+  bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);
 
   // hide or ignore callsigns for MSK144
   if (ui->actionHideIgnored->isChecked() or ui->actionHideToday->isChecked() or ui->actionIgnoreIgnored->isChecked() or ui->actionIgnoreToday->isChecked()
@@ -21495,6 +21494,7 @@ void MainWindow::completeBestSP (quint64 backendRequest)
       // S+P in FT4 (deferCQSelection) saltava il controllo dei CQ diretti: un «CQ NA» o un «CQ DX» dal mio continente
       // poteva essere scelto e chiamato, mentre il W&P normale (updateRespondTarget) li scarta. Ora come il W&P.
       if (nbmDirectedCqNotForMe (message.message (), false)) return {};
+      if (nbmFilterSkipsCall (message, "Best S+P")) return {};   // voce 576: pillola «Wait and Pounce» dei Filtri
       if (ui->actionIgnoreIgnored->isChecked () && nbm_ignore_has (ignoreList, facts.sender)) return {};
       if (ui->actionIgnoreB4->isChecked () && !ui->cbBypass->isChecked ()
           && facts.workedOnBand && facts.workedOnBand->call) return {};
@@ -21744,7 +21744,8 @@ void MainWindow::updateRespondTarget(const DecodedText& decodedtext, const QStri
   bool const pounceCq = pounce
     && text.contains(" CQ ")
     && m_config.Wait_features_enabled()
-    && !nbmDirectedCqNotForMe (decodedtext.message ());   // voce 251: «CQ NA», «CQ DX» dal mio continente, «CQ 145»
+    && !nbmDirectedCqNotForMe (decodedtext.message ())   // voce 251: «CQ NA», «CQ DX» dal mio continente, «CQ 145»
+    && !nbmFilterSkipsCall (decodedtext, "W&P");         // voce 576: pillola «Wait and Pounce» dei Filtri
 
   bool const selectPounceFirst = pounceCq
     && !filtered
@@ -21965,7 +21966,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   // meteor scatter saltavano anche la finestra Filtri, che l'operatore accende apposta (di serie e' spenta). Ora vale
   // anche in MSK144/FSK441/...; le righe per me e quelle del DX in corso passano sempre (nbmFilterAccepts) e «solo
   // nuovi» resta spento nei modi MS, come «nascondi gia' lavorati».
-  if (m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (decodedtext)) return;
+  if (nbmFilterHides (decodedtext)) return;
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

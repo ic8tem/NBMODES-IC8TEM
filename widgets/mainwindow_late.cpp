@@ -433,22 +433,21 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       // a destra, alla MA e all'auto-sequenza); resta nascosta solo in Attivita' di banda
       bool hideLeft = false;
       {
-        DecodedText const dt {l};
-        auto const f = decodeFilterDecision (dt, false, nullptr);
-        bool const keywordReject = !f.continueProcessing;   // lista nera/bianca: si scarta come nel percorso normale
-        bool const nbmReject = m_nbmFilter.enabled && m_nbmFilter.forDecodes && !nbmFilterAccepts (dt);
-        if (keywordReject || f.filtered || nbmReject)
+        // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me;
+        // lista nera/bianca e Filtri la scartano sempre.
+        // IC8TEM-Claude (22/12, voce 576): vale anche «solo per W&P e CQ: il primo (si vede tutto)», e la riga del DX in
+        // corso va a destra come quella per me (nbm::lineView, la stessa delle a priori confermate)
+        auto const view = nbmLineView (DecodedText {l});
+        if (view == nbm::LineView::Nowhere)
           {
-            // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la
-            // riga per me; lista nera/bianca e Filtri la scartano sempre
-            if (keywordReject || nbmReject || !nbmLateRouting (dt).forUs)
-              {
-                ++hidden;
-                LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
-                continue;
-              }
+            ++hidden;
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
+            continue;
+          }
+        if (view == nbm::LineView::RxFrequencyOnly)
+          {
             hideLeft = true;
-            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me o del DX, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
           }
       }
       // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT.

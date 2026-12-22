@@ -34,11 +34,16 @@ namespace nbm
     bool forDecodes {true};
     bool forCluster {true};
     bool forWaitPounce {false};
-    bool forSounds {false};
     // IC8TEM-Claude (22/12, voce 561, IK0NHT: «come mai nella finestra RX mi compaiono mw7 e pa0»; IC8TEM: «lo
     // rendiamo opzionale l'inserimento di filtri pure nella finestra della freq rx»): spento di serie, come JTDX, perche'
     // cosi' si vede chi chiama sopra la stazione DX
     bool forRxFrequency {false};
+
+    // IC8TEM-Claude (22/12, voce 576): onlyForPounce = «solo per W&P e CQ: il primo (si vede tutto)», la chiave di
+    // WSJT-X FiltersForWaitAndPounceOnly. Prima valeva solo per le parole chiave e per le scelte «Nascondi»: i paesi, i
+    // quadrati e i continenti sparivano lo stesso, e la pillola «Wait and Pounce» non faceva niente
+    bool hidesLines (bool onlyForPounce) const {return enabled && forDecodes && !onlyForPounce;}
+    bool limitsPounce (bool onlyForPounce) const {return enabled && (forWaitPounce || onlyForPounce);}
 
     static QStringList parseList (QString const& text)
     {
@@ -190,6 +195,7 @@ namespace nbm
     bool freeTextInQso {false};        // testo libero con un DX in corso: «TNX 73 GL» non porta nominativi, puo' essere suo
     bool hiddenByVisibility {false};   // gia' nascosta in Attivita' di banda: gia' lavorati, LoTW, territori...
     bool hiddenByCqOnly {false};       // «CQ/73» acceso e la riga non e' ne' un CQ ne' un 73
+    bool onlyForPounce {false};        // voce 576: «solo per W&P…», la finestra Filtri non nasconde righe
   };
 
   // La riga si nasconde anche in Frequenza RX? Solo se l'operatore lo ha scelto, e solo se un filtro la nasconde in
@@ -200,7 +206,28 @@ namespace nbm
   {
     if (!filter.forRxFrequency || line.averaged || line.alwaysShown || line.freeTextInQso) return false;
     if (line.hiddenByVisibility || line.hiddenByCqOnly) return true;
-    return filter.enabled && filter.forDecodes && !accepts ();
+    return filter.hidesLines (line.onlyForPounce) && !accepts ();
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a
+  // priori confermata dopo. Le stesse regole delle righe normali: prima qui «solo per W&P» non valeva, e una a priori
+  // confermata che chiamava me spariva del tutto se una scelta «Nascondi» la toglieva da Attivita' di banda
+  enum class LineView {Everywhere, RxFrequencyOnly, Nowhere};
+  struct LineFacts
+  {
+    bool keywordRejected {false};      // parole chiave: la riga si scarta
+    bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
+    bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
+    bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»
+    bool alwaysShown {false};          // per me o del DX in corso
+  };
+  inline LineView lineView (LineFacts const& line)
+  {
+    if (line.keywordRejected) return LineView::Nowhere;
+    if (line.onlyForPounce) return LineView::Everywhere;
+    if (line.hiddenByFilters) return LineView::Nowhere;
+    if (line.hiddenByVisibility) return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
+    return LineView::Everywhere;
   }
 }
 

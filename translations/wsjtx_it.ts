@@ -17500,6 +17500,14 @@ Spenta: Frequenza RX mostra anche chi è nascosto in Attività di banda, così v
 Le parole chiave valgono sempre in tutte e due le finestre.</translation>
     </message>
     <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted and the call lock do not change.</source>
+        <translation>Wait and Pounce, Best S+P e Caccia W&amp;P+ non chiamano le stazioni nascoste da questi filtri (paesi, quadrati, continenti, solo nuovi).
+Spenta: possono chiamare anche stazioni che non vedi in Attività di banda.
+Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei Ricercati e l&apos;aggancio non cambiano.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>superldpc + OSD (Decodium)</source>
         <translation>superldpc + OSD (Decodium)</translation>
