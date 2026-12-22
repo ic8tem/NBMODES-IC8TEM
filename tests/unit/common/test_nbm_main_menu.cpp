@@ -9,6 +9,7 @@
 #include <QHash>
 #include <QLineEdit>
 #include <QMainWindow>
+#include <QMap>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QToolButton>
@@ -89,6 +90,61 @@ namespace
           }
       }
     return xml.hasError () ? QHash<QString, QString> {} : words;
+  }
+
+  // il testo di un sorgente, senza i commenti: una riga commentata non conta
+  QString source (char const * name)
+  {
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/") + QLatin1String {name}};
+    if (!file.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+    return QString::fromUtf8 (file.readAll ()).remove (QRegularExpression {"(?:^|(?<=[\\s;{}),]))//[^\\n]*"});
+  }
+
+  // nome -> testo inglese dei pulsanti che nella finestra vera hanno una lettera Alt+: quelli di mainwindow.ui, con i testi
+  // che la disposizione NBMODES cambia (nbmBuildMockupLayout)
+  QMap<QString, QString> buttonsWithALetter ()
+  {
+    QMap<QString, QString> all;
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.ui")};
+    if (!file.open (QIODevice::ReadOnly)) return {};
+    QXmlStreamReader xml {&file};
+    QStringList inside;                                   // i widget aperti, l'ultimo e' quello delle proprieta'
+    while (!xml.atEnd ())
+      {
+        auto const token = xml.readNext ();
+        if (xml.name () == QLatin1String {"widget"})
+          {
+            if (QXmlStreamReader::StartElement == token)
+              {
+                auto const kind = xml.attributes ().value ("class").toString ();
+                inside << (kind.contains ("Button") || kind.contains ("CheckBox") ? xml.attributes ().value ("name").toString () : QString {});
+              }
+            else if (QXmlStreamReader::EndElement == token) inside.removeLast ();
+          }
+        else if (QXmlStreamReader::StartElement == token && xml.name () == QLatin1String {"property"}
+                 && xml.attributes ().value ("name") == QLatin1String {"text"} && !inside.isEmpty () && !inside.last ().isEmpty ())
+          {
+            xml.readNextStartElement ();
+            all[inside.last ()] = xml.readElementText ();
+          }
+      }
+    if (xml.hasError ()) return {};
+    auto const text = source ("widgets/mainwindow_nbmlayout.cpp");
+    int const from = text.indexOf ("void MainWindow::nbmBuildMockupLayout (");
+    auto const layout = text.mid (from, text.indexOf ("\n}\n", from) - from);
+    auto it = QRegularExpression {"ui->(\\w+)->setText \\(tr \\(\"([^\"]*)\"\\)\\);"}.globalMatch (layout);
+    while (it.hasNext ())
+      {
+        auto const m = it.next ();
+        if (all.contains (m.captured (1))) all[m.captured (1)] = m.captured (2);
+      }
+    QMap<QString, QString> letters;
+    for (auto b = all.cbegin (); b != all.cend (); ++b)
+      {
+        auto const key = QKeySequence::mnemonic (b.value ());
+        if (!key.isEmpty () && QChar (key[0] & ~int (Qt::KeyboardModifierMask)).isLetter ()) letters[b.key ()] = b.value ();
+      }
+    return letters;
   }
 
   // voce 578: una finestra che, come quella di NBMODES, usa da se' alcune lettere Alt+ (keyPressEvent), con un campo, il
@@ -279,6 +335,15 @@ private:
     QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
   }
 
+  // Alt+A in italiano accendeva il Tune: i pulsanti che vanno in aria o fermano la ricezione non hanno lettera. Chi ne da'
+  // una a un pulsante la vede qui, e la prova nelle altre lingue la conosce da sola
+  Q_SLOT void onlyTheseButtonsHaveALetter ()
+  {
+    auto const buttons = buttonsWithALetter ();
+    QVERIFY (!buttons.contains ("tuneButton"));
+    QCOMPARE (QStringList {buttons.keys ()}, (QStringList {"EraseButton", "logQSOButton", "lookupButton", "stopButton"}));
+  }
+
   // le parole vere di ogni traduzione: in nessuna lingua un menu si apre al posto di un comando, e Alt+H ferma sempre la TX
   Q_SLOT void inEveryLanguageTheCommandWins_data ()
   {
@@ -294,9 +359,13 @@ private:
   {
     QFETCH (QString, file);
     QStringList const menus {"&File", "&View", "&Decode", "&Accessories", "&Tools", "&Profiles", "&Help"};
-    QStringList const commands {"&Stop", "&Erase", "Log &QSO", "&Lookup"};   // i pulsanti che in NBMODES hanno ancora la lettera
-    auto const words = inLanguage (file, menus + commands);
-    QCOMPARE (words.size (), menus.size () + commands.size ());
+    auto const buttons = buttonsWithALetter ();
+    QStringList commands {buttons.value ("stopButton")};     // il primo prende il cursore, piu' sotto
+    for (auto const& b : buttons) if (!commands.contains (b)) commands << b;
+    QStringList const quiet {"Tune", "Tuning", "Enable TX", "Halt TX", "Monitor", "Decode"};
+    auto const words = inLanguage (file, menus + commands + quiet);
+    QCOMPARE (words.size (), menus.size () + commands.size () + quiet.size ());
+    for (auto const& q : quiet) QVERIFY2 (QKeySequence::mnemonic (words[q]).isEmpty (), qPrintable (words[q]));
     QStringList titles, texts;
     for (auto const& m : menus) titles << words[m];
     for (auto const& c : commands) texts << words[c];

@@ -3054,6 +3054,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->stopTxButton->setText (tr ("Halt TX"));
     ui->monitorButton->setText (tr ("Monitor"));
     ui->DecodeButton->setText (tr ("Decode"));
+    // IC8TEM-Claude (22/12, voce 578): Tune teneva la lettera («&Accorda») fino al primo Halt. Tolta quella lettera ai menu,
+    // in italiano Alt+A accendeva la portante invece di aprire Accessori (Alt+T in inglese: Tools)
+    ui->tuneButton->setText (tr ("Tune"));
     for (auto * b : {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
       {
         detach (b);
