@@ -2299,7 +2299,7 @@ set_tests_properties (test_nbm_gui_watch PROPERTIES TIMEOUT 30)
 # (lib/nbm_thread_stack.h, mshv/mshv_thread_helper.h). Su Windows la pila dei thread e' quella dell'eseguibile: il test
 # si linka con 16 MB come wsjtx (-Wl,--stack), perche' il suo thread usa davvero 4 MB di pila.
 find_package (Threads REQUIRED)
-add_executable (test_nbm_thread_stack test_nbm_thread_stack.cpp)
+add_executable (test_nbm_thread_stack test_nbm_thread_stack.cpp nbm_thread_stack_refused.cpp)
 target_include_directories (test_nbm_thread_stack PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_thread_stack Qt5::Core Qt5::Test Threads::Threads)
 if (WIN32)

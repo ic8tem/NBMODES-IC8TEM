@@ -764,6 +764,9 @@ public:
     // azzeri thred_busy: un SetDecode chiesto subito dopo (segnale accodato) poteva tornare senza decodificare
     // e senza piu' segnalare la fine, e l'ascolto a banda larga restava fermo per sempre
     bool nbmThreadBusy () const {return thred_busy;}
+    // voce 713: l'ultimo periodo chiesto non e' stato decodificato (thread rifiutato, errore interno): zero righe non vuol
+    // dire «niente segnali»
+    bool nbmPeriodLost () const {return nbm_period_lost_;}
     // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): thread di
     // decodifica ancora vivi. Dopo thred_busy = false il thread toccava ancora l'oggetto (pthread_detach (pt->th), e
     // con il buffer FT8 SETftBuff): MshvEngine::release cancellava dopo 2 s «fermo», e un thread sospeso piu' a lungo
@@ -785,6 +788,9 @@ public:
     // sotto-decoder e tabelle. MSHV non dipende dal Logger di WSJT-X: la funzione la imposta MshvEngine
     // (nullptr = nessun log, come in MSHV classico e negli strumenti di prova).
     static void (*nbm_log)(QString const&);
+    // IC8TEM-Claude (23/12, voce 713): chi crea i thread di decodifica; sempre mshv_pthread_create, lo cambia solo la prova
+    // (test_nbm_mshv_threads: pila rifiutata dal sistema, pila usata davvero)
+    static int (*nbm_create_thread)(pthread_t *, void *(*)(void *), void *);
     // IC8TEM-Claude (10/12, voce 110): FSK441/FSK315, soglie del rivelatore dei ping e di chk441 (valori di MSHV
     // di serie) e conteggi per il banco: [0] ping trovati, [1] scartati senza testo, [2] scartati da chk441,
     // [3] scartati per DF, [4] righe emesse, [5] di cui parziali (ping corti accettati con le soglie dei parziali)
@@ -1461,10 +1467,12 @@ private:
 
 protected:
     std::atomic<bool> thred_busy {false};   // voce 551: atomico (sugli Apple Silicon un bool semplice non ordina le altre scritture)
+    std::atomic<bool> nbm_period_lost_ {false};   // voce 713, vedi nbmPeriodLost
     int nbm_next_mode_ {-1};                // voce 551, vedi nbmApplyNextMode (solo thread della finestra)
     std::atomic<int> nbm_live_threads_ {0};   // voce 551, vedi nbmLiveThreads
     void nbmThreadEnd ();                     // voce 551: ultima cosa che fa un thread di decodifica
     int nbmStartThread (pthread_t *thr, void *(*fn)(void *));   // voce 551: mshv_pthread_create contato
+    void nbmPeriodSkipped (int err);          // voce 713: nessun thread per questo periodo
     int s_static_dat_count;
     double s_in_istart;
     int s_mousebutton;

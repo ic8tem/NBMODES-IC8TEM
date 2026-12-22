@@ -29,14 +29,25 @@
 #include <stddef.h>
 #include <pthread.h>
 
+/* Su Windows decide l'eseguibile. NBM_THREAD_STACK_TEST lo mette solo la prova, per provare anche li' le regole degli
+ * altri sistemi (tests/unit/common/nbm_thread_stack_refused.cpp). */
+#if defined (_WIN32) && !defined (NBM_THREAD_STACK_TEST)
+#define NBM_THREAD_STACK_FROM_EXE 1
+#else
+#define NBM_THREAD_STACK_FROM_EXE 0
+#endif
+
 /* Pila minima chiesta ai thread nativi fuori da Windows: 16 MB, come -Wl,--stack di wsjtx su Windows. */
 #define NBM_THREAD_STACK_BYTES ((size_t) 16 << 20)
+/* IC8TEM-Claude (23/12, voce 713): pila di serie con cui si puo' lavorare lo stesso se quella grande e' rifiutata: 4 MB,
+ * il doppio della catena piu' lunga di MSHV (ISCAT, 2 MB; FT8 0,6; FT4 0,7: misure in test_nbm_mshv_threads). */
+#define NBM_THREAD_STACK_ENOUGH_BYTES ((size_t) 4 << 20)
 
 /* Decisione pura (provata in tests/unit/common/test_nbm_thread_stack.cpp): data la pila di serie dei thread
  * (0 se non si sa), la pila da chiedere; 0 = lasciare quella di serie. Mai piu' piccola di quella di serie. */
 static inline size_t nbm_thread_stack_wanted (size_t default_bytes)
 {
-#ifdef _WIN32
+#if NBM_THREAD_STACK_FROM_EXE
   (void) default_bytes;
   return 0;
 #else
@@ -55,24 +66,32 @@ static inline int nbm_thread_stack_attr (pthread_attr_t *attr)
   return wanted ? pthread_attr_setstacksize (attr, wanted) : 0;
 }
 
-/* Al posto di pthread_create (thr, NULL, fn, arg). Su Windows e' proprio quella chiamata. Fuori da Windows, se la
- * pila grande non si puo' avere (limite del sistema), si crea comunque il thread con la pila di serie, come prima. */
+/* Decisione pura (voce 713): se la pila grande e' rifiutata, il thread puo' nascere con quella di serie? Si' solo se si sa
+ * quant'e' e basta: Linux (8 MB) si', macOS (512K) no. */
+static inline int nbm_thread_stack_default_ok (size_t default_bytes)
+{
+  return default_bytes >= NBM_THREAD_STACK_ENOUGH_BYTES;
+}
+
+/* Al posto di pthread_create (thr, NULL, fn, arg). Su Windows e' proprio quella chiamata.
+ * IC8TEM-Claude (23/12, voce 713, IC8TEM: «Sì, falla»; Mac di IK0LYL, caduto il 22/12 22:20:34 con la 1.11.0 perche' MSHV
+ * chiedeva 583.680 byte di pila e ne aveva 524.288): prima, se il sistema rifiutava la pila grande, il thread nasceva lo
+ * stesso con quella di serie, senza dirlo: sul Mac la stessa caduta. Ora la pila di serie si usa solo se basta; se no
+ * torna l'errore e chi chiama rinuncia (DecoderMs salta il periodo e lo scrive nel registro). */
 static inline int nbm_pthread_create (pthread_t *thr, void *(*fn) (void *), void *arg)
 {
-#ifdef _WIN32
+#if NBM_THREAD_STACK_FROM_EXE
   return pthread_create (thr, NULL, fn, arg);
 #else
   pthread_attr_t attr;
-  int r;
-  if (pthread_attr_init (&attr) != 0) return pthread_create (thr, NULL, fn, arg);
-  if (nbm_thread_stack_attr (&attr) != 0)
-    {
-      pthread_attr_destroy (&attr);
-      return pthread_create (thr, NULL, fn, arg);
-    }
-  r = pthread_create (thr, &attr, fn, arg);
+  size_t default_bytes = 0;
+  int r = pthread_attr_init (&attr);
+  if (r != 0) return r;
+  if (pthread_attr_getstacksize (&attr, &default_bytes) != 0) default_bytes = 0;
+  r = nbm_thread_stack_attr (&attr);
+  if (r == 0) r = pthread_create (thr, &attr, fn, arg);
   pthread_attr_destroy (&attr);
-  if (r != 0) r = pthread_create (thr, NULL, fn, arg);
+  if (r != 0 && nbm_thread_stack_default_ok (default_bytes)) r = pthread_create (thr, NULL, fn, arg);
   return r;
 #endif
 }

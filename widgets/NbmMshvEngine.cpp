@@ -171,9 +171,11 @@ namespace nbm
     connect (dec_, &DecoderMs::EmitDecode, this, [this] (bool on, int) {
         if (on) return;
         int const run = runGen_;
-        QMetaObject::invokeMethod (this, [this, run] {
+        bool const lost = dec_ && dec_->nbmPeriodLost ();   // voce 713
+        QMetaObject::invokeMethod (this, [this, run, lost] {
             if (run != gen_) return;
             busy_ = false;
+            if (lost) Q_EMIT periodSkipped (runUtc_);
             Q_EMIT finished ();
           }, Qt::QueuedConnection);
       }, Qt::QueuedConnection);

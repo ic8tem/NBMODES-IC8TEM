@@ -143,6 +143,7 @@ namespace nbm
     QList<QStringList> explicit_;           // modi scritti nell'elenco (vuoti = modo della finestra)
     QVector<Lane> lanes_;
     QQueue<Job> jobs_;
+    bool curLost_ {false};   // voce 713: periodo in corso non decodificato da MSHV
     int skipped_ {0};
     int current_ {-1};
     QPointer<MshvEngine> engine_;

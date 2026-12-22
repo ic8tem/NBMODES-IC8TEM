@@ -2492,13 +2492,32 @@ int DecoderMs::nbmAllLiveThreads()
 {
     return nbm_all_live_threads_.load();
 }
+int (*DecoderMs::nbm_create_thread)(pthread_t *, void *(*)(void *), void *) = mshv_pthread_create;   // voce 713
 int DecoderMs::nbmStartThread(pthread_t *thr, void *(*fn)(void *))
 {
     nbm_live_threads_.fetch_add(1);
     nbm_all_live_threads_.fetch_add(1);
-    int const r = mshv_pthread_create(thr, fn, (void*)this);
+    int const r = nbm_create_thread(thr, fn, (void*)this);
     if (r != 0) nbmThreadEnd();
     return r;
+}
+// IC8TEM-Claude (23/12, voce 713, IC8TEM: «Sì, falla»; Mac di IK0LYL): il sistema non da' il thread, o non gli da' la pila che
+// serve (lib/nbm_thread_stack.h). Si perde il periodo, non NBMODES: riga nel registro, cronometro fermo (se no il periodo
+// dopo contava anche il tempo di questo) e fine segnalata come a decodifica finita, o chi aspetta il periodo resta fermo
+void DecoderMs::nbmPeriodSkipped(int err)
+{
+    nbm_period_lost_ = true;
+    if (is_thrTime)
+    {
+        delete thrTime;
+        is_thrTime = false;
+    }
+    id3decFt = 0;
+    thred_busy = false;
+    emit EmitDecodeInProgresPskRep(false);
+    emit EmitDecode(false,0);
+    // per ultima: se anche la memoria per la riga manca, il motore e' gia' libero e la fine segnalata
+    try { if (nbm_log) nbm_log(QStringLiteral("MSHV: il sistema non da' la memoria al thread di decodifica (errore %1), periodo saltato").arg(err)); } catch (...) {}
 }
 void DecoderMs::nbmThreadEnd()
 {
@@ -2522,6 +2541,7 @@ void *DecoderMs::ThreadDecode(void *argom)
         try { if (nbm_log) nbm_log(QStringLiteral("MSHV: decodifica interrotta da un errore interno (memoria finita?), periodo perso")); } catch (...) {}
         // terza revisione: anche l'elenco dei doppioni e il timer ripartono da capo, come a fine decodifica (emette anche
         // EmitDecodeInProgresPskRep): senza, il periodo dopo scartava come doppie le righe gia' mostrate da questo
+        pt->nbm_period_lost_ = true; // voce 713
         pt->id3decFt = 100;
         try { pt->ResetDupThr(); } catch (...) {}
         try { emit pt->EmitDecode(false,0); } catch (...) {}
@@ -2980,6 +3000,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     }
     else s_static_dat_count = fmin(30*DEC_SAMPLE_RATE,count_q);//max 30sec static dufer for decode thread        
     //////////// END Minimum Count For Decode from mode in 1.46 realy this is from second display data ////////
+    nbm_period_lost_ = false; // voce 713
     thred_busy = true;//critical -> hv need to be after all return
 
     //kkk = false;
@@ -3140,12 +3161,8 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         //2.56 stop thr_only_one_color = true;
         //s_f00=2000;
         //s_f01=2600;
-        if (nbmStartThread(&th,DecoderMs::ThreadDecode) != 0) // voce 551: contato
-        {
-            // il sistema non da' il thread: senza questo il motore restava occupato per sempre
-            thred_busy = false;
-            emit EmitDecode(false,0);
-        }
+        int const err = nbmStartThread(&th,DecoderMs::ThreadDecode); // voce 551: contato
+        if (err != 0) nbmPeriodSkipped(err); // senza, il motore restava occupato per sempre
         //pthread_attr_destroy(&thread_attr);
     }
     else
@@ -3232,11 +3249,25 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         // thread unico sopra c'era pthread_create(...,NULL,...), pila di serie, 512K su macOS: DecoderFt8 (fase tardiva
         // a fine periodo) tiene array grandi sulla pila e la sforava. mshv_pthread_create chiede 16 MB fuori da Windows,
         // come la pila che wsjtx ha gia' su Windows (-Wl,--stack); su Windows nulla cambia (lib/nbm_thread_stack.h).
-        nbmStartThread(&th0,DecoderMs::ThrDec0); // voce 551: contato
-        nbmStartThread(&th1,DecoderMs::ThrDec1); // voce 551: contato
-        if (nthr>2) nbmStartThread(&th2,DecoderMs::ThrDec2);
-        if (nthr>3) nbmStartThread(&th3,DecoderMs::ThrDec3);
-        if (nthr>4) nbmStartThread(&th4,DecoderMs::ThrDec4);
-        if (nthr>5) nbmStartThread(&th5,DecoderMs::ThrDec5);
+        // voce 713: un thread che non nasce non deve far aspettare gli altri: la sua parte di banda si da' per finita
+        int failed = 0;
+        int err = 0;
+        auto const start = [&](pthread_t *t, void *(*fn)(void *), bool &ended)
+        {
+            int const r = nbmStartThread(t,fn); // voce 551: contato
+            if (r == 0) return;
+            ended = true;
+            err = r;
+            ++failed;
+        };
+        start(&th0,DecoderMs::ThrDec0,end_dec0_);
+        start(&th1,DecoderMs::ThrDec1,end_dec1_);
+        if (nthr>2) start(&th2,DecoderMs::ThrDec2,end_dec2_);
+        if (nthr>3) start(&th3,DecoderMs::ThrDec3,end_dec3_);
+        if (nthr>4) start(&th4,DecoderMs::ThrDec4,end_dec4_);
+        if (nthr>5) start(&th5,DecoderMs::ThrDec5,end_dec5_);
+        if (failed==nthr) nbmPeriodSkipped(err);
+        else if (failed>0 && nbm_log)
+            nbm_log(QStringLiteral("MSHV: %1 thread di decodifica su %2 non partiti (errore %3), parte della banda saltata").arg(failed).arg(nthr).arg(err));
     }
 }

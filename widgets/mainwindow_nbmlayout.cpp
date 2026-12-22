@@ -8088,6 +8088,12 @@ void MainWindow::nbmEnsurePingDisplay ()
             // 11/12, prova a vista: per FSK441 il «df» del segnale e' f0 (frequenza del ping), non il DF: non si usa
             fskN->mainLine (utc, t, ms, nbm::fsk441n::kUnknownDf, msg);
           });
+        // IC8TEM-Claude (23/12, voce 713): periodo non decodificato da MSHV: niente «no decodes» in Attivita' di banda
+        connect (m_nbmMshv, &nbm::MshvEngine::periodSkipped, this, [this] (QString const& utc) {
+            bool ok = false;
+            int const hms = utc.left (6).toInt (&ok);
+            if (ok) nbmMsNoDecodeNote (hms, false);
+          });
         connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
             // 11/12, prova a vista: la fine di un clic sul display (decodePick) non chiude il periodo di N

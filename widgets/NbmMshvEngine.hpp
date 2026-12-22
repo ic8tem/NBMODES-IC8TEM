@@ -104,6 +104,9 @@ namespace nbm
     // utc, t (s), durata (ms), dB, DF (Hz), messaggio, marca a priori ("a7", vuota se non a priori; solo FT8/FT4/FT2)
     Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked,
                            QString const& apTag);
+    // voce 713: il periodo non e' stato decodificato (il sistema non da' il thread, errore interno); arriva subito prima di
+    // finished: zero righe qui non vuol dire «niente segnali»
+    Q_SIGNAL void periodSkipped (QString const& utc);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
     bool busy () const {return busy_;}
     // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero

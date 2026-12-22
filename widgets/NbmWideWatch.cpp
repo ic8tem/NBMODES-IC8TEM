@@ -600,7 +600,13 @@ namespace nbm
                      // voce 394, revisione: i dB MSK144 di MSHV (da -4 a +24) sulla scala di WSJT-X, come il secondo canale
                      onDecoded (utc, cur_.mode == QLatin1String ("MSK144") ? MshvEngine::msk144DbToWsjtx (db) : db, df, msg);
                    });
-        connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});
+        connect (engine_.data (), &MshvEngine::finished, this, [this] {
+            // IC8TEM-Claude (23/12, voce 713): un periodo che MSHV non ha potuto decodificare conta fra i saltati e non insegna
+            // alla rete che il canale e' vuoto (i pesi restano su disco)
+            if (current_ >= 0) {if (curLost_) ++skipped_; else n6Learn (cur_, curDecodes_);}
+            decodeNext ();
+          });
+        connect (engine_.data (), &MshvEngine::periodSkipped, this, [this] {curLost_ = true;});
       }
     // N6: prima i canali con piu' probabilita' di segnale; quelli quasi certamente vuoti si saltano se c'e' coda,
     // ma uno ogni cinque si decodifica lo stesso perche' la rete continui a imparare
@@ -615,6 +621,7 @@ namespace nbm
         }
     cur_ = jobs_.takeAt (best);
     curDecodes_ = 0;
+    curLost_ = false;
     current_ = cur_.index;
     // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale. (5/12, T3 multimodo): setMode solo la prima
     // volta (thread fermo); poi il modo lo cambia il motore quando il thread del periodo prima ha finito
