@@ -1259,6 +1259,15 @@ MainWindow::MainWindow(QDir const& temp_directory,
       nbmLoadFilter ();
     });
 
+  // IC8TEM-Claude (22/12, voce 560): l'ADIF dell'altro programma non si legge: una riga semplice, e si continua
+  connect (&m_logBook, &LogBook::history_file_unavailable, this, [this] (QString const& path, int issue) {
+      auto const file = QDir::toNativeSeparators (path);
+      nbmShowError (tr ("ADIF of another program"),
+                    WorkedBefore::HistoryFileGone == issue ? tr ("%1 is no longer there. The QSOs already read still count.").arg (file)
+                    : WorkedBefore::HistoryFileWithoutQsos == issue ? tr ("%1 does not contain a readable log. NBMODES goes on with its own.").arg (file)
+                         : tr ("%1 cannot be read. NBMODES goes on with its own log and tries again by itself.").arg (file));
+    });
+
   // Network message handlers
   m_messageClient->enable (m_config.accept_udp_requests ());
   // IC8TEM-Claude (11/12, IW1DQS: «flusso di dati su porta 2237 con messa a log automatica non giunge a easylog»):

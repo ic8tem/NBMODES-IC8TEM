@@ -120,6 +120,7 @@ set (wsjt_qt_CXXSRCS
   models/CabrilloLog.cpp
   logbook/AD1CCty.cpp
   logbook/WorkedBefore.cpp
+  logbook/NbmOtherAdif.cpp   # IC8TEM-Claude (22/12, voce 560): ADIF di un altro programma per il «gia' lavorato»
   logbook/Multiplier.cpp
   Network/NetworkAccessManager.cpp
   widgets/LazyFillComboBox.cpp
@@ -388,6 +389,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
+  widgets/NbmOtherAdifDialog.cpp   # IC8TEM-Claude (22/12, voce 560)
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp

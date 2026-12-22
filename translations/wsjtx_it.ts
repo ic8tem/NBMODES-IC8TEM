@@ -2969,6 +2969,26 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>I programmi che parlano TCI (log, pannelli, skimmer) si collegano qui: ricevono l&apos;audio RX e lo stato CAT (frequenza, modo, split, TX) e, se permesso, impostano la frequenza. Trasmissione e modo restano di NBMODES. Il server si accende da Strumenti, dove ci sono anche questi parametri.</translation>
     </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Usa anche l&apos;ADIF di un altro programma (sola lettura)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>Anche i QSO di WSJT-X, JTDX, MSHV o del tuo log di stazione contano come già lavorati, su ogni banda e modo, secondo le regole che hai scelto. Il file viene solo letto: i QSO nuovi vanno solo nel log di NBMODES, e quelli di questo file non vengono mai spediti ai servizi in rete.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>File ADIF dell&apos;altro programma</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Scegli il file…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Questo è il log di NBMODES: è già in uso.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22646,6 +22666,34 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
         <translation>Multi Answer accesa e scheda nascosta. Clic per rivedere la scheda</translation>
     </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF di un altro programma…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF di un altro programma</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 non c&apos;è più. I QSO già letti contano ancora.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 non si può leggere. NBMODES continua con il suo log e riprova da solo.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>In %1 non c&apos;è un log leggibile. NBMODES continua con il suo.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Usa l&apos;ADIF di un altro programma senza copiarlo…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV o il tuo log di stazione: il file viene solo letto</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39882,6 +39930,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
         <translation>Mostra o nasconde la scheda Multi Answer. La Multi Answer resta accesa o spenta com&apos;è.</translation>
     </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Usa il log di un altro programma per il già lavorato: il file viene solo letto, non si copia niente.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -40966,6 +41018,83 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Consigliata su un PC vecchio: un antivirus o un browser non fanno più arrivare tardi le decodifiche.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF di un altro programma</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>Il log di NBMODES è ancora vuoto. Hai già i tuoi QSO in WSJT-X, JTDX, MSHV o nel log di stazione?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES può usare anche quel file ADIF per il «già lavorato», i colori, i DXCC e i locatori nuovi, i filtri, la Multi Answer e la Caccia.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>File ADIF dell&apos;altro programma</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Scegli il file…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Usalo: il file viene solo letto, mai modificato. I QSO nuovi vanno solo nel log di NBMODES, e quelli di questo file non vengono mai spediti a Club Log, eQSL, LoTW o altri servizi.
+Importalo: i suoi QSO si copiano una volta nel log di NBMODES, senza doppioni.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Questa domanda compare una volta sola. La ritrovi in File › Log e in Impostazioni › Registro e LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Usalo</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Importalo</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>No, grazie</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Non usarlo più</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Questo è il log di NBMODES: è già in uso.</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Nessun log di altri programmi trovato su questo computer: scegli il file ADIF.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Il file adesso non c&apos;è. NBMODES lo legge appena torna.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, scritto l&apos;ultima volta %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>In uso adesso.</translation>
     </message>
 </context>
 </TS>

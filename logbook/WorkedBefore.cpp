@@ -8,6 +8,7 @@
 #include <atomic>
 #include <functional>
 #include <limits>
+#include <vector>
 #include <memory> // IC8TEM-Claude T1 (4/12): std::shared_ptr per il risultato del caricamento (vedi load_handle)
 #include <stdexcept>
 #include <boost/multi_index_container.hpp>
@@ -42,6 +43,7 @@
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 #include "WorkedBeforeLoadState.hpp"
+#include "NbmOtherAdif.hpp"   // IC8TEM-Claude (22/12, voce 560): lettura che non blocca il file dell'altro programma
 #include "pimpl_impl.hpp"
 
 #include "moc_WorkedBefore.cpp"
@@ -98,6 +100,9 @@ struct worked_entry
   AD1CCty::Continent continent_;
   int CQ_zone_;
   int ITU_zone_;
+  // IC8TEM-Claude (22/12, voce 560): vista in un file aggiuntivo. Non fa parte dell'identita'; sta nello spazio che
+  // restava vuoto prima di dates_, la voce non cresce.
+  mutable bool history_ {false};
 
   // Every QSO_DATE seen for this entry, sorted, no repeats (empty if the
   // records had none). Not part of the entry's identity or of any index, so
@@ -341,6 +346,7 @@ namespace
         for (auto const& date : entry.dates_) result.first->add_date (date);
         result.first->qsos_ += entry.qsos_;
         result.first->confirmed_ += entry.confirmed_;
+        if (entry.history_) result.first->history_ = true;
       }
   }
 
@@ -726,6 +732,72 @@ namespace
     return date.isValid () ? date : QDateTime::currentDateTimeUtc ().date ();
   }
 
+  // IC8TEM-Claude (22/12, voce 560, IW1DQS: «usare il precedente adif di un altro programma»): lo stesso QSO scritto nel log
+  // di NBMODES e in quello dell'altro programma conta una volta sola nei conteggi della finestra «Locatori e DXCC». Un
+  // numero di 64 bit per QSO (nominativo, banda, modo, data e ora al minuto, come nbm::qsoKey): 100.000 QSO = 0,8 MB.
+  // C'e' solo quando si legge piu' di un file: senza file aggiuntivi non si crea niente.
+  class qso_keys
+  {
+  public:
+    static quint64 key (adif_record const& record)
+    {
+      auto const call = record.fields.value ("CALL").trimmed ().toUpper ();
+      auto const date = record.fields.value ("QSO_DATE").trimmed ();
+      auto const time = record.fields.value ("TIME_ON").trimmed ().left (4);
+      if (call.isEmpty () || date.isEmpty () || time.isEmpty ()) return 0;   // senza data e ora non si puo' dire
+      quint64 h {14695981039346656037ull};
+      for (auto const& part : {call, record.fields.value ("BAND").trimmed ().toUpper (), record.mode ().trimmed (), date, time})
+        {
+          for (auto const c : part) h = (h ^ c.unicode ()) * 1099511628211ull;
+          h = (h ^ 0xffffu) * 1099511628211ull;
+        }
+      return h ? h : 1;
+    }
+
+    // Segna il QSO; falso se c'era gia'
+    bool add (quint64 k)
+    {
+      if (std::binary_search (sorted_.cbegin (), sorted_.cend (), k) || recent_.contains (k)) return false;
+      recent_.insert (k);
+      if (marking_) marked_.push_back (k);
+      return true;
+    }
+
+    // Toglie da una voce quello che e' gia' stato contato. count_repeats: il log di NBMODES, contato com'e' sempre stato
+    void take (adif_record const& record, worked_entry& e, bool count_repeats) {take (key (record), e, count_repeats);}
+    void take (quint64 k, worked_entry& e, bool count_repeats)
+    {
+      if (!k) return;
+      if (!add (k) && !count_repeats) e.qsos_ = 0;
+      if (e.confirmed_ && !add (k ^ 0x9e3779b97f4a7c15ull) && !count_repeats) e.confirmed_ = 0;
+    }
+
+    // Aggiunta in coda: se poi non si puo' usare (record a meta'), i suoi QSO non devono risultare gia' contati
+    void begin () {marked_.clear (); marking_ = true;}
+    void commit () {marking_ = false; marked_.clear ();}
+    void rollback ()
+    {
+      for (auto const k : marked_) recent_.remove (k);
+      commit ();
+    }
+
+    // Fine di un file: dall'insieme alla lista ordinata, che occupa molto meno
+    void settle ()
+    {
+      if (recent_.isEmpty ()) return;
+      sorted_.reserve (sorted_.size () + recent_.size ());
+      for (auto const k : recent_) sorted_.push_back (k);
+      QSet<quint64> {}.swap (recent_);
+      std::sort (sorted_.begin (), sorted_.end ());
+    }
+
+  private:
+    std::vector<quint64> sorted_;
+    QSet<quint64> recent_;
+    std::vector<quint64> marked_;
+    bool marking_ {false};
+  };
+
   enum class source_status {Complete, Warnings, Incomplete, Failed};
 
   struct adif_diagnostic
@@ -750,11 +822,15 @@ namespace
     quint64 diagnostic_count {0};
     QVector<adif_diagnostic> diagnostics;
     bool stopped {false};
+    bool not_opened {false};   // voce 560: file che c'e' ma non si apre (l'altro programma lo tiene chiuso): si riprova
   };
+
+  constexpr qint64 max_foreign_in_memory {96 * 1024 * 1024};   // voce 560
 
   source_result loader (QString const& path, AD1CCty const * prefixes,
                         PerformanceTrace::RunId run, std::atomic_bool const& stop,
-                        QByteArray const * data = nullptr, bool pending_append = false)
+                        QByteArray const * data = nullptr, bool pending_append = false,
+                        qso_keys * keys = nullptr, bool count_repeats = true, bool foreign = false)
   {
     check_load_cancelled (stop, "file");
     PerformanceTrace::Phase parse {run, "logbook.parse"};
@@ -763,6 +839,7 @@ namespace
     try
       {
         QFile inputFile {path};
+        QByteArray foreign_bytes;   // voce 560
         QBuffer memory;
         QIODevice * device = &inputFile;
         bool opened {false};
@@ -774,7 +851,29 @@ namespace
           }
         else
           {
-            opened = inputFile.open (QFile::ReadOnly);
+            // voce 560: il file di un altro programma si apre senza impedirgli di riscriverlo o cambiargli nome
+            opened = foreign ? nbm::otheradif::openSharedRead (inputFile, path) : inputFile.open (QFile::ReadOnly);
+            result.not_opened = !opened;
+            // e si tiene aperto il meno possibile: su Windows, finche' e' aperto, l'altro programma non puo' metterci sopra
+            // un file nuovo. Si copia in memoria (di solito qualche decina di ms), si chiude e si analizza la copia. I file
+            // enormi si leggono a pezzi come il log, per non pesare sui PC con poca memoria.
+            if (opened && foreign && inputFile.size () <= max_foreign_in_memory)
+              {
+                while (!inputFile.atEnd ())
+                  {
+                    check_load_cancelled (stop, "foreign_read");
+                    auto const chunk = inputFile.read (1024 * 1024);
+                    if (chunk.isEmpty ()) break;
+                    foreign_bytes += chunk;
+                  }
+                if (inputFile.error () != QFile::NoError)
+                  throw LoaderException (std::runtime_error {QCoreApplication::translate ("WorkedBefore", "Error reading ADIF file: %1").arg (inputFile.errorString ()).toLocal8Bit ()});
+                inputFile.close ();
+                memory.setData (foreign_bytes);
+                foreign_bytes = QByteArray {};   // resta solo quella di memory
+                device = &memory;
+                opened = memory.open (QIODevice::ReadOnly);
+              }
           }
         if (opened)
           {
@@ -934,6 +1033,8 @@ namespace
                               record.fields.value ("BAND").toUpper (), record.mode (), prefixes->lookup (call),
                               QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"), confirmed};
                             if (lotwReport) e.qsos_ = 0;
+                            else if (keys) keys->take (record, e, count_repeats);   // voce 560
+                            e.history_ = foreign;
                             insert_worked (worked, e);
                             ++result.imported_records;
                             if (record.partial) ++result.partial_records;
@@ -1004,6 +1105,9 @@ namespace
     return result;
   }
 
+  // Voci dei file aggiuntivi lette prima, da tenere se un file adesso non si legge
+  using kept_entries = std::vector<worked_entry>;
+
   constexpr int anchor_size {64};
 
   // What a source file looked like when it was last read or written by us.
@@ -1014,22 +1118,25 @@ namespace
     qint64 modified {0};
     // Last bytes of the file, used to recognise that it only grew by appending.
     QByteArray anchor;
+    bool unreadable {false};   // voce 560: c'era ma non si apriva o la lettura si e' interrotta; non fa parte del confronto
+    qint64 retry_at {0};       // voce 560: quando riprovare (ms), per non rileggere di continuo un disco guasto
     bool operator== (file_signature const& other) const
     {
       return exists == other.exists && size == other.size && modified == other.modified;
     }
   };
 
-  file_signature signature_of (QString const& path, bool with_anchor = false)
+  file_signature signature_of (QString const& path, bool with_anchor = false, bool foreign = false)
   {
     QFileInfo info {path};
     info.refresh ();
-    file_signature signature {info.exists (), info.size (), info.lastModified ().toMSecsSinceEpoch (), {}};
+    file_signature signature {info.exists (), info.size (), info.lastModified ().toMSecsSinceEpoch (), {}, false, 0};
     if (with_anchor && signature.exists && signature.size > 0)
       {
         QFile file {path};
         auto const length = qMin<qint64> (anchor_size, signature.size);
-        if (file.open (QIODevice::ReadOnly) && file.seek (signature.size - length))
+        bool const opened = foreign ? nbm::otheradif::openSharedRead (file, path) : file.open (QIODevice::ReadOnly);
+        if (opened && file.seek (signature.size - length))
           signature.anchor = file.read (length);
       }
     return signature;
@@ -1051,9 +1158,39 @@ namespace
     quint64 bytes_read {0};         // IC8TEM-Claude (4/12, T1 misura): byte dei file letti, cartelle comprese
     int files_failed {0};
     int files_expected {0};
+    // voce 560: solo i file aggiuntivi scelti uno per uno (quelli delle cartelle li racconta gia' lo stato dello storico)
+    QStringList failed_paths;          // non letti, o letti solo in parte: restano i QSO della lettura di prima
+    QStringList not_opened;            // di questi, quelli che ci sono ma non si aprono: si riprova appena si aprono
+    QStringList no_qsos;               // letti, ma dentro non c'e' niente che si capisca
+    QStringList sources;               // file aggiuntivi chiesti
+    QString filter;                    // filtro del log usato per questa lettura
+    std::shared_ptr<qso_keys> keys;    // voce 560: solo con piu' di un file
     bool primary_absent {false};
     bool cancelled {false};
   };
+
+  // IC8TEM-Claude (22/12, voce 560): il log si rilegge per un altro motivo (un QSO corretto, un'importazione) mentre la
+  // chiavetta con l'ADIF dell'altro programma e' staccata: i suoi QSO gia' letti restano, come dice l'avviso. Gira nel thread
+  // del caricamento. Con un filtro del log diverso quelli di prima non valgono piu'.
+  void keep_unavailable (load_result& result, kept_entries const& kept, QString const& filter, std::atomic_bool const& stop)
+  {
+    if (kept.empty () || result.failed_paths.isEmpty () || result.filter != filter) return;
+    int added {0};
+    auto const& index = result.worked.get<call_mode_band> ();
+    for (auto const& entry : kept)
+      {
+        if (stop.load (std::memory_order_relaxed)) return;
+        auto const same = index.find (std::make_tuple (entry.call_, entry.mode_, entry.band_, entry.grid_, entry.dxcc_country_
+                                                       , entry.wae_country_, entry.continent_, entry.CQ_zone_, entry.ITU_zone_));
+        if (same != index.end ()) same->history_ = true;
+        else
+          {
+            insert_worked (result.worked, entry);
+            ++added;
+          }
+      }
+    LOG_INFO ("File aggiuntivo del «gia' lavorato» non raggiungibile: tenute " << added << " voci della lettura di prima");
+  }
 
   // IC8TEM-Claude T1 (4/12): il caricamento in background restituisce un puntatore
   // condiviso invece del load_result per valore. Con Qt5 QFuture<T> tiene una copia
@@ -1142,6 +1279,13 @@ namespace
     return matches;
   }
 
+  // voce 560: annullamento e filtro del log, per sapere se i QSO letti prima valgono ancora
+  QString worked_filter_text ()
+  {
+    auto const text = [] (QDateTime const& t) {return t.isValid () ? QString::number (t.toMSecsSinceEpoch ()) : QString {};};
+    return nbm::workedFilterCall () + '|' + text (nbm::workedFilterFrom ()) + '|' + text (nbm::workedCutoffUtc ());
+  }
+
   load_result load_sources (QString const& primary, QStringList const& supplemental, HistoryFolders const& folders,
                             AD1CCty const * prefixes, PerformanceTrace::RunId run, std::atomic_bool const& stop)
   {
@@ -1150,6 +1294,8 @@ namespace
         check_load_cancelled (stop, "load_start");
         load_result result;
         auto configured = WorkedBefore::normalize_history_files (supplemental, primary);
+        result.sources = configured;   // voce 560
+        result.filter = worked_filter_text ();
         check_load_cancelled (stop, "sources_normalized");
         configured.prepend (primary);
         QStringList discovered;
@@ -1176,6 +1322,7 @@ namespace
               }
           }
         result.files_expected = sources.size ();
+        if (sources.size () > 1) result.keys = std::make_shared<qso_keys> ();   // voce 560
         for (auto const& path : sources)
           {
             check_load_cancelled (stop, "source");
@@ -1185,7 +1332,18 @@ namespace
                 --result.files_expected;
                 continue;
               }
-            auto source = loader (path, prefixes, run, stop);
+            bool const foreign = path != primary;
+            auto source = loader (path, prefixes, run, stop, nullptr, false, result.keys.get (), !foreign, foreign);
+            if (result.keys) result.keys->settle ();
+            if (foreign && result.sources.contains (path))
+              {
+                if (source.stopped)   // non aperto, o lettura interrotta a meta' (chiavetta staccata, rete caduta)
+                  {
+                    result.failed_paths.append (path);
+                    if (source.not_opened && QFileInfo::exists (path)) result.not_opened.append (path);
+                  }
+                else if (source_status::Incomplete == source.status && !source.imported_records) result.no_qsos.append (path);
+              }
             bool recovered = source.status == source_status::Incomplete;
             result.warnings += source.diagnostic_count;
             result.partial_records += source.partial_records;
@@ -1233,10 +1391,14 @@ namespace
   struct poll_result
   {
     enum class action {None, Reload, Append} what {action::None};
-    QString primary;
-    file_signature known;   // primary log signature this result is based on
-    file_signature current; // primary log signature after the appended bytes
+    QString path;           // file with the appended bytes (the log or, voce 560, a history file)
+    file_signature known;   // its signature this result is based on
+    file_signature current; // its signature after the appended bytes
     QByteArray appended;
+    // voce 560: file aggiuntivi cambiati ma forse ancora in scrittura (si rileggono quando due controlli di fila li
+    // trovano uguali), e file che non ci sono piu' (chiavetta staccata: restano i QSO gia' letti)
+    QHash<QString, file_signature> unsettled;
+    QStringList missing;
   };
 
   constexpr qint64 max_append_bytes {256 * 1024};
@@ -1247,45 +1409,101 @@ namespace
     return end.endsWith ("<eor>") || end.endsWith ("<eoh>");
   }
 
-  // Decide whether anything changed since 'known'. When only the primary log grew
-  // and the bytes before the growth are the ones we saw, return the appended bytes.
-  // Runs on a worker thread and touches only files, never shared state.
-  poll_result check_sources (QStringList const& paths, QHash<QString, file_signature> const& known)
+  // Decide whether one file only grew since 'old'. Returns Append with the added bytes, None when another program is
+  // partway through a record (look again at the next check), Reload when the file must be read again.
+  poll_result check_appended (QString const& path, file_signature const& old, bool foreign)
   {
     poll_result result;
-    QStringList changed;
-    for (auto const& path : paths)
-      {
-        auto const old = known.constFind (path);
-        if (old == known.constEnd () || !(*old == signature_of (path))) changed.append (path);
-      }
-    if (changed.isEmpty ()) return result;
     result.what = poll_result::action::Reload;
-    auto const primary = paths.first ();
-    result.primary = primary;
-    auto const old = known.constFind (primary);
-    if (changed.size () != 1 || changed.first () != primary || old == known.constEnd ()
-        || !old->exists || old->size <= 0 || !ends_at_record_boundary (old->anchor)) return result;
-    result.known = *old;
-    auto const current = signature_of (primary);
-    if (!current.exists || current.size <= old->size) return result;
+    result.path = path;
+    if (!old.exists || old.size <= 0 || !ends_at_record_boundary (old.anchor)) return result;
+    result.known = old;
+    auto const current = signature_of (path);
+    if (!current.exists || current.size <= old.size) return result;
     // A large addition is parsed more cheaply, and off the GUI thread, by a full reload.
-    if (current.size - old->size > max_append_bytes) return result;
-    QFile file {primary};
-    auto const start = old->size - old->anchor.size ();
-    if (!file.open (QIODevice::ReadOnly) || !file.seek (start)) return result;
+    if (current.size - old.size > max_append_bytes) return result;
+    QFile file {path};
+    auto const start = old.size - old.anchor.size ();
+    bool const opened = foreign ? nbm::otheradif::openSharedRead (file, path) : file.open (QIODevice::ReadOnly);
+    if (!opened || !file.seek (start)) return result;
     auto const data = file.read (current.size - start);
-    if (data.size () != current.size - start || !data.startsWith (old->anchor)) return result;
-    result.appended = data.mid (old->anchor.size ());
+    if (data.size () != current.size - start || !data.startsWith (old.anchor)) return result;
+    result.appended = data.mid (old.anchor.size ());
     if (!ends_at_record_boundary (result.appended))
       {
-        // Another program is partway through a record: look again at the next check.
         result.what = poll_result::action::None;
         return result;
       }
     result.current = current;
     result.current.anchor = data.right (anchor_size);
     result.what = poll_result::action::Append;
+    return result;
+  }
+
+  // Decide whether anything changed since 'known'. When a file only grew and the bytes before the growth are the ones we
+  // saw, return the appended bytes, for one file at a time: the others are seen at the next check.
+  // Runs on a worker thread and touches only files, never shared state.
+  // IC8TEM-Claude (22/12, voce 560): prima un QSO aggiunto a un file aggiuntivo faceva rileggere tutti i file; ora si
+  // leggono solo i byte in piu', come per il log. Un file aggiuntivo riscritto si rilegge quando ha finito di cambiare, e
+  // uno sparito (o vuoto, a meta' di una riscrittura) non fa perdere i QSO gia' letti. Per il log non cambia niente.
+  poll_result check_sources (QStringList const& paths, QHash<QString, file_signature> const& known,
+                             QHash<QString, file_signature> const& unsettled = {})
+  {
+    poll_result result;
+    bool reload {false};
+    for (auto const& path : paths)
+      {
+        bool const foreign = path != paths.first ();
+        auto const old = known.constFind (path);
+        auto const now = signature_of (path);
+        if (foreign && old != known.constEnd ())
+          {
+            if (old->exists && (!now.exists || (!now.size && old->size > 0)))
+              {
+                if (!now.exists) result.missing.append (path);
+                continue;
+              }
+            if (old->unreadable)
+              {
+                QFile file {path};
+                if (now.exists && QDateTime::currentMSecsSinceEpoch () >= old->retry_at && nbm::otheradif::openSharedRead (file, path)) reload = true;
+                continue;
+              }
+          }
+        if (old != known.constEnd () && *old == now) continue;
+        if (old != known.constEnd ())
+          {
+            auto const added = check_appended (path, *old, foreign);
+            if (poll_result::action::Append == added.what)
+              {
+                if (poll_result::action::Append != result.what)
+                  {
+                    result.what = added.what;
+                    result.path = added.path;
+                    result.known = added.known;
+                    result.current = added.current;
+                    result.appended = added.appended;
+                  }
+                continue;
+              }
+            if (poll_result::action::None == added.what) continue;
+          }
+        if (foreign)
+          {
+            auto const before = unsettled.constFind (path);
+            if (before == unsettled.constEnd () || !(*before == now))
+              {
+                result.unsettled.insert (path, now);
+                continue;
+              }
+          }
+        reload = true;
+      }
+    if (reload)
+      {
+        result.what = poll_result::action::Reload;
+        result.appended.clear ();
+      }
     return result;
   }
 }
@@ -1312,7 +1530,9 @@ public:
 #endif
   }
 
-  QStringList watched_paths () const
+  // voce 560: chiede al disco i nomi veri dei file, quindi gira nel thread del controllo: una cartella di rete che non
+  // risponde non deve fermare la finestra ogni 2 secondi
+  static QStringList watched_paths (QString const& primary, QStringList const& files)
   {
     // A history file that is the same file as the log (a link, another spelling) must
     // not be watched on its own: our own appends would then look like foreign changes.
@@ -1320,9 +1540,9 @@ public:
       auto const canonical = QFileInfo {path}.canonicalFilePath ();
       return canonical.isEmpty () ? QDir::cleanPath (path) : canonical;
     };
-    QStringList paths {path_};
-    QStringList keys {key (path_)};
-    for (auto const& file : configuration_->supplemental_history_files ())
+    QStringList paths {primary};
+    QStringList keys {key (primary)};
+    for (auto const& file : files)
       {
         auto const k = key (file);
         if (keys.contains (k, Qt::CaseSensitive)) continue;
@@ -1337,10 +1557,19 @@ public:
   void start_poll ()
   {
     poll_pending_ = true;
-    poll_future_ = QtConcurrent::run ([paths = watched_paths (), known = watched_] {
-        return check_sources (paths, known);
+    poll_future_ = QtConcurrent::run ([primary = path_, files = configuration_->supplemental_history_files (),
+                                      known = watched_, unsettled = unsettled_] {
+        return check_sources (watched_paths (primary, files), known, unsettled);
       });
     poll_watcher_.setFuture (poll_future_);
+  }
+
+  // voce 560: i file aggiuntivi dell'ultima lettura sono ancora fra quelli chiesti
+  bool same_sources () const
+  {
+    if (loaded_sources_.isEmpty ()) return false;
+    auto const now = configuration_->supplemental_history_files ();
+    return std::all_of (loaded_sources_.cbegin (), loaded_sources_.cend (), [&now] (QString const& f) {return now.contains (f);});
   }
 
   void start_loader ()
@@ -1353,17 +1582,32 @@ public:
     }
     PerformanceTrace::milestone (loader_run_, "logbook.load_started");
     t1_load_timer_.start ();   // IC8TEM-Claude (4/12, T1 misura)
+    // voce 560: un file aggiuntivo gia' letto adesso manca: si passano al caricamento le sue voci (copie leggere)
+    kept_entries kept;
+    keeping_ = same_sources () && (keep_next_ || !reported_.isEmpty ());
+    keep_next_ = false;
+    if (keeping_)
+      for (auto const& entry : worked_) if (entry.history_) kept.push_back (entry);
     async_loader_ = QtConcurrent::run ([primary = path_, files = configuration_->supplemental_history_files (),
                                        folders = configuration_->supplemental_history_folders (), prefixes = &prefixes_,
-                                       run = loader_run_, stop = &stop_requested_] {
+                                       run = loader_run_, stop = &stop_requested_,
+                                       kept = std::move (kept), filter = loaded_filter_] {
         // Baseline for the change check, taken before anything is read so that a
         // write made during the load is noticed afterwards.
         QHash<QString, file_signature> signatures;
         signatures.insert (primary, signature_of (primary, true));
-        for (auto const& file : files) signatures.insert (file, signature_of (file));
+        for (auto const& file : files) signatures.insert (file, signature_of (file, true, true));   // voce 560: anche la coda
         // IC8TEM-Claude T1 (4/12): il load_result viene spostato (non copiato) in un
         // oggetto condiviso; il futuro conserva solo il puntatore (vedi load_handle)
         auto result = std::make_shared<load_result> (load_sources (primary, files, folders, prefixes, run, *stop));
+        keep_unavailable (*result, kept, filter, *stop);
+        for (auto const& file : result->failed_paths)   // voce 560: si riprova da solo
+          {
+            auto const it = signatures.find (file);
+            if (it == signatures.end () || !it->exists) continue;   // non c'era: si rilegge appena compare
+            it->unreadable = true;
+            if (!result->not_opened.contains (file)) it->retry_at = QDateTime::currentMSecsSinceEpoch () + 60 * 1000;
+          }
         result->signatures = signatures;
         return result;
       });
@@ -1374,6 +1618,15 @@ public:
   Configuration const * configuration_;
   QString path_;
   QHash<QString, file_signature> watched_;
+  // IC8TEM-Claude (22/12, voce 560): vedi poll_result e qso_keys
+  QHash<QString, file_signature> unsettled_;
+  QHash<QString, int> reported_;       // file per cui l'avviso e' gia' stato dato: si ripete solo se torna e risparisce
+  std::shared_ptr<qso_keys> keys_;
+  file_signature stalled_;             // aggiunta con un record a meta', vista al controllo di prima
+  QStringList loaded_sources_;         // file aggiuntivi e filtro dell'ultima lettura
+  QString loaded_filter_;
+  bool keeping_ {false};               // al caricamento in corso sono state passate le voci da tenere
+  bool keep_next_ {false};
   QTimer * poll_timer_ {nullptr};
   QFutureWatcher<poll_result> poll_watcher_;
   QFuture<poll_result> poll_future_;
@@ -1387,7 +1640,8 @@ public:
   // NBMODES: stati gia' lavorati (dal locatore, tabella di JTDX), ricostruiti quando il log cambia
   mutable QHash<QString, QSet<QString>> state_cache_;
   mutable std::size_t state_cache_size_ {std::size_t (-1)};
-  worked_before_database_type added_during_load_;
+  struct added_entry {quint64 key; worked_entry entry;};
+  std::vector<added_entry> added_during_load_;   // voce 560: con la chiave, per non contarli di nuovo dai file
   QString load_status_;
   QString load_errors_;
   WorkedBeforeLoadState load_state_;
@@ -1415,6 +1669,22 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
       m_->poll_pending_ = false;
       if (m_->stopping () || m_->load_state_.active ()) return;
       auto const result = m_->poll_watcher_.result ();
+      m_->unsettled_ = result.unsettled;
+      for (auto it = m_->reported_.begin (); it != m_->reported_.end ();)
+        {
+          auto const known = m_->watched_.constFind (it.key ());
+          if (HistoryFileGone == it.value () && known != m_->watched_.constEnd () && known->exists && !result.missing.contains (it.key ())) it = m_->reported_.erase (it);
+          else ++it;
+        }
+      for (auto const& path : result.missing)
+        if (!m_->reported_.contains (path))
+          {
+            m_->reported_.insert (path, HistoryFileGone);
+            LOG_WARN ("File aggiuntivo del «gia' lavorato» non piu' raggiungibile, restano i QSO gia' letti: " << QDir::toNativeSeparators (path));
+            QPointer<WorkedBefore> guard {this};
+            Q_EMIT history_file_unavailable (path, HistoryFileGone);
+            if (!guard || m_->stopping () || m_->load_state_.active ()) return;
+          }
       if (poll_result::action::Reload == result.what)
         {
           // IC8TEM-Claude (4/12, T1 misura)
@@ -1425,15 +1695,31 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
         {
           // Ignore the result if our own logging or a reload moved the baseline meanwhile;
           // the next check starts again from the current state.
-          auto const known = m_->watched_.find (m_->path_);
-          if (result.primary != m_->path_ || known == m_->watched_.end () || !(*known == result.known)) return;
+          auto const known = m_->watched_.find (result.path);
+          if (known == m_->watched_.end () || !(*known == result.known)) return;
+          bool const foreign = result.path != m_->path_;
           try
             {
               QElapsedTimer t1_timer;   // IC8TEM-Claude (4/12, T1 misura)
               t1_timer.start ();
-              auto parsed = loader (m_->path_, &m_->prefixes_, m_->loader_run_, m_->stop_requested_, &result.appended, true);
-              if (parsed.unfinished_tails) return;
-              if (parsed.status != source_status::Complete)
+              if (m_->keys_) m_->keys_->begin ();
+              auto parsed = loader (result.path, &m_->prefixes_, m_->loader_run_, m_->stop_requested_, &result.appended, true,
+                                    m_->keys_.get (), false, foreign);
+              if (parsed.unfinished_tails)
+                {
+                  if (m_->keys_) m_->keys_->rollback ();
+                  // voce 560: un record sbagliato che resta li' non deve farci rileggere gli stessi byte ogni 2 secondi
+                  if (foreign && m_->stalled_ == result.current)
+                    {
+                      m_->t1_reload_reason_ = "file aggiuntivo con un record a meta'";
+                      reload ();
+                    }
+                  m_->stalled_ = result.current;
+                  return;
+                }
+              if (m_->keys_) m_->keys_->commit ();
+              // voce 560: nel file di un altro programma un campo scritto male non fa rileggere tutto a ogni QSO
+              if (parsed.status != source_status::Complete && !(foreign && parsed.status == source_status::Warnings))
                 {
                   m_->t1_reload_reason_ = "aggiunta in coda non leggibile";   // IC8TEM-Claude (4/12, T1 misura)
                   reload ();
@@ -1443,10 +1729,11 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
               *known = result.current;
               // IC8TEM-Claude (4/12, T1 misura): via veloce, senza rileggere tutto il log
               LOG_INFO ("T1 LOG: via incrementale, " << parsed.imported_records << " QSO da " << result.appended.size ()
-                        << " byte aggiunti in coda al log in " << t1_timer.elapsed () << " ms, totale " << m_->worked_.size () << " voci");
+                        << " byte aggiunti in coda " << (foreign ? "a un file aggiuntivo" : "al log") << " in " << t1_timer.elapsed () << " ms, totale " << m_->worked_.size () << " voci");
             }
           catch (LoadCancelled const&)
             {
+              if (m_->keys_) m_->keys_->rollback ();
             }
         }
     });
@@ -1486,8 +1773,29 @@ void WorkedBefore::handle_loader_finished ()
   if (!loaded) loaded = std::make_shared<load_result> ();
   load_result& result = *loaded;
   if (result.cancelled) return;
-  for (auto const& entry : m_->added_during_load_) insert_worked (result.worked, entry);
+  // voce 560: un file aggiuntivo gia' letto e' sparito proprio adesso, prima che il controllo se ne accorgesse: si rilegge
+  // subito, questa volta tenendo i suoi QSO. Intanto valgono i dati di prima.
+  if (!m_->keeping_ && m_->same_sources () && result.filter == m_->loaded_filter_
+      && std::any_of (result.failed_paths.cbegin (), result.failed_paths.cend (), [this] (QString const& f) {return m_->loaded_sources_.contains (f);}))
+    {
+      m_->keep_next_ = true;
+      m_->load_state_.request_reload ();
+      m_->load_state_.finish_completion ();
+      m_->start_loader ();
+      return;
+    }
+  for (auto const& added : m_->added_during_load_)
+    {
+      auto entry = added.entry;   // copia: la lista serve ancora se si ricarica subito
+      if (result.keys) result.keys->take (added.key, entry, false);   // voce 560: gia' contato se il caricamento l'ha letto
+      insert_worked (result.worked, entry);
+    }
   m_->watched_ = result.signatures;
+  m_->unsettled_.clear ();
+  m_->stalled_ = {};
+  m_->keys_ = std::move (result.keys);
+  m_->loaded_sources_ = result.sources;
+  m_->loaded_filter_ = result.filter;
   m_->worked_.swap (result.worked);
   m_->state_cache_size_ = std::size_t (-1);   // IC8TEM-Claude (9/12, voce 56): log riletto (filtro cambiato), stati da rifare
   // IC8TEM-Claude T1 (4/12): dopo lo swap result.worked contiene il database precedente;
@@ -1540,7 +1848,16 @@ void WorkedBefore::handle_loader_finished ()
   auto const error = m_->load_errors_;
   LOG_DEBUG(QString{"WorkedBefore::reload: CTY.DAT version %1"}.arg (cty_ver));
   QPointer<WorkedBefore> guard {this};
+  // voce 560: un avviso per file, non uno a ogni rilettura
+  QList<QPair<QString, int>> notices;
+  for (auto const& path : result.failed_paths) if (!m_->reported_.contains (path)) notices.append ({path, HistoryFileUnreadable});
+  for (auto const& path : result.no_qsos) if (!m_->reported_.contains (path)) notices.append ({path, HistoryFileWithoutQsos});
+  m_->reported_.clear ();
+  for (auto const& path : result.failed_paths) m_->reported_.insert (path, HistoryFileUnreadable);
+  for (auto const& path : result.no_qsos) m_->reported_.insert (path, HistoryFileWithoutQsos);
   Q_EMIT finished_loading (n, cty_ver, error);
+  for (auto const& notice : notices)
+    if (guard && !m_->stopping ()) Q_EMIT history_file_unavailable (notice.first, notice.second);
   if (!guard || m_->stopping ())
     {
       return;
@@ -1753,11 +2070,16 @@ bool WorkedBefore::add (QString const& call
         }
       worked_entry entry {call.toUpper (), grid.left (4).toUpper (), band.toUpper (), mode.toUpper ()
                           , entity, adif_record_date (ADIF_record)};
-      insert_worked (m_->worked_, entry);
-      if (m_->load_state_.active ())
+      bool const loading = m_->load_state_.active ();
+      quint64 key {0};
+      if (m_->keys_ || loading)   // voce 560: con un file aggiuntivo, che puo' avere gia' lo stesso QSO
         {
-          insert_worked (m_->added_during_load_, entry);
+          std::atomic_bool const no_stop {false};
+          key = qso_keys::key (inspect_adif_record (QString::fromUtf8 (ADIF_record), no_stop));
         }
+      if (loading) m_->added_during_load_.push_back ({key, entry});
+      if (m_->keys_) m_->keys_->take (key, entry, false);
+      insert_worked (m_->worked_, entry);
     }
   return true;
 }

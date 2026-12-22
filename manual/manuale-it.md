@@ -921,6 +921,10 @@ decodifiche sono giusti fin dal primo minuto. Nella finestra ci sono tre pulsant
 Il database dell'altro programma viene **solo letto**, mai modificato. Altre sorgenti (KLog, PyQSO, CQRLOG, un altro log
 SQLite) si trovano dopo in **File › Log › Importa QSO**.
 
+Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge soltanto il log di WSJT-X, JTDX, MSHV o di
+stazione e lo conta per il «già lavorato», senza portarlo nel proprio log. È una scelta: se non ti serve, non toccarlo. Vedi
+**Registro e LoTW** nel capitolo delle impostazioni.
+
 ### 2. Importare le impostazioni da WSJT-X, JTDX o MSHV
 
 Se sul PC ci sono WSJT-X, JTDX o MSHV, la finestra lo dice («Impostazioni di altri programmi trovate su questo
@@ -2105,6 +2109,13 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 - **Fonti dello storico…** apre la finestra «Fonti dello storico dei già lavorati». In alto c'è il **Log di WSJT-X (qui si salvano i nuovi QSO):**, con **Cambia log...** e **Log predefinito**. Sotto puoi aggiungere altri file ADIF in **sola lettura** con **Aggiungi file...** o **Aggiungi cartella...** (con **Includi le sottocartelle**): servono solo a sapere chi hai già lavorato, i loro QSO non vengono copiati nel log. **Togli** toglie una fonte senza cancellare i file. Le modifiche valgono dopo **OK** nelle Impostazioni.
 - **Rileggi il registro ADIF** rilegge subito il log; sotto leggi l'esito dell'ultima lettura.
+- **Usa anche l'ADIF di un altro programma (sola lettura)**, spenta di serie: spuntala e scegli il file con **Scegli il file…**. È la strada breve per aggiungere una fonte dello storico, e la trovi anche in **File › Log › ADIF di un altro programma…**, dove NBMODES propone da solo i log di WSJT-X, JTDX e MSHV che trova sul computer.
+  - I QSO di quel file contano per il «già lavorato», i colori, i DXCC e i locatori nuovi, i filtri, la Multi Answer e la Caccia.
+  - Il file viene **solo letto**. I QSO nuovi vanno solo nel log di NBMODES, e quelli dell'altro file non vengono mai spediti a Club Log, eQSL, LoTW o altri servizi.
+  - Si leggono tutti i QSO, non solo quelli in FT8: banda e modo contano come hai scelto tu (**per banda** e **per modo** in **Notifiche «nuovo» e «già lavorato»**). Così un paese lavorato in CW non risulta nuovo, se non vuoi distinguere i modi.
+  - Se l'altro programma aggiunge un QSO, NBMODES lo vede entro pochi secondi. Un QSO scritto in tutti e due i log conta una volta sola.
+  - Se il file manca (per esempio la chiavetta è staccata) compare un avviso e si continua. I QSO già letti restano validi finché NBMODES è aperto, e il file si rilegge quando torna.
+  - Se NBMODES parte con il log vuoto, la domanda compare da sola **una volta**: usarlo, importarlo o no.
 - **Solo Campi griglia ricercati**, **Includi entità WAE extra**, **Evidenziare anche i messaggi con 73 o RR73**, **Evidenzia in arancione:** / **Evidenzia in blu:** (con un elenco di nominativi, locatori, prefissi o CQ direzionali): regolano come si contano e si colorano le stazioni.
 
 **Esempio.** Fino all'anno scorso usavi un altro programma di log e hai esportato tutto in `vecchio-log.adi`. Aggiungilo con **Aggiungi file...**: le stazioni lavorate allora compaiono come «già lavorate», ma i nuovi QSO continuano ad andare solo nel log di NBMODES.

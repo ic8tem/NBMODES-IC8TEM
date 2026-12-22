@@ -118,6 +118,7 @@
 #include <QTabWidget>
 #include <QDateTime>
 #include "NbmImport.hpp"
+#include "NbmOtherAdifDialog.hpp"   // voce 560
 #include "NbmSettingsImport.hpp"   // IC8TEM-Claude (4/12, import impostazioni)
 #include "NbmSupportBundle.hpp"    // IC8TEM-Claude (10/12, voce 153): Aiuto › Crea pacchetto per l'assistenza
 #include "NbmPota.hpp"              // IC8TEM-Claude (10/12, voce 154): spot POTA nella finestra del cluster
@@ -6147,6 +6148,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     connect (sub->addAction (tr ("From another SQLite logbook…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (6);});
     connect (sub->addAction (tr ("From an ADIF file (any logbook)…")), &QAction::triggered, this, [this] {nbmImportQsosDialog (2);});
     ui->menuFile->insertMenu (ui->menuFile->actions ().value (1), sub);
+    // IC8TEM-Claude (22/12, voce 560, IW1DQS): il log di un altro programma per il «gia' lavorato», senza copiarlo
+    {
+      auto * other = new QAction {tr ("ADIF of another program…"), this};
+      other->setObjectName (QStringLiteral ("nbmActOtherAdif"));
+      connect (other, &QAction::triggered, this, [this] {nbmOtherAdifWindow (false);});
+      ui->menuFile->insertAction (ui->menuFile->actions ().value (2), other);
+    }
     // IC8TEM-Claude (7/12, bozzetto approvato, IC8TEM: «puoi copiare il sistema di log di mshv-ic8tem»): finestra Log
     {
       auto * logAct = new QAction {tr ("Log…"), this};
@@ -6248,8 +6256,24 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // non modale, testo semplice. Mai con --force-setup, in --test-mode senza NBM_TEST_GUI e nello stesso avvio
     // della finestra del primo avvio (resta per l'avvio dopo). Regole e testi in NbmNewsRule.hpp
     auto const newsVersion = QCoreApplication::applicationVersion ();
-    if (nbm::news::shouldShow (m_multi_settings->common_value (nbm::news::seenForVersionKey ()).toString (), newsVersion,
-                               {testModeWithoutGui, nbmForceSetup, firstRunNow}))
+    bool const newsNow = nbm::news::shouldShow (m_multi_settings->common_value (nbm::news::seenForVersionKey ()).toString (), newsVersion,
+                                                {testModeWithoutGui, nbmForceSetup, firstRunNow});
+    // IC8TEM-Claude (22/12, voce 560, IW1DQS): chi non ha ancora un log vede una volta sola la proposta di usare quello di
+    // un altro programma. Con il log gia' pieno o le fonti gia' scelte niente finestre: basta la voce nelle Impostazioni.
+    // Il log si guarda solo finche' la proposta non e' stata fatta (e solo l'inizio del file).
+    if (!m_settings->value (nbm::otheradif::askedKey (), false).toBool ())
+      {
+        nbm::otheradif::Ask ask;
+        ask.sources = !m_config.supplemental_history_files ().isEmpty () || !m_config.supplemental_history_folders ().isEmpty ();
+        ask.logHasQsos = nbm::otheradif::logHasQsos (m_config.adif_log_file_path ());
+        ask.otherWindow = firstRunNow || nbmForceSetup || newsNow;
+        // in --test-mode mai, nemmeno per le foto delle altre finestre: solo con NBM_TEST_OTHER_ADIF
+        ask.testMode = QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_OTHER_ADIF");
+        if (ask.sources || ask.logHasQsos) m_settings->setValue (nbm::otheradif::askedKey (), true);   // non serve piu' guardare
+        else if (nbm::otheradif::shouldPropose (ask))
+          QTimer::singleShot (4000, this, [this] {if (!m_closing) nbmOtherAdifWindow (true);});
+      }
+    if (newsNow)
       QTimer::singleShot (4000, this, [this, newsVersion] {
           if (m_closing) return;
           m_multi_settings->set_common_value (nbm::news::seenForVersionKey (), newsVersion);
@@ -14869,8 +14893,13 @@ void MainWindow::nbmImportQsosDialog (int kind)
       break;
     }
   if (path.isEmpty () && k != nbm::ImportKind::Cqrlog) return;
+  nbmImportQsosFrom (int (k), path);
+}
+
+void MainWindow::nbmImportQsosFrom (int kind, QString const& path)
+{
   QGuiApplication::setOverrideCursor (Qt::WaitCursor);
-  auto const r = nbm::importQsos (k, path, m_config.adif_log_file_path ());
+  auto const r = nbm::importQsos (nbm::ImportKind (kind), path, m_config.adif_log_file_path ());
   QGuiApplication::restoreOverrideCursor ();
   if (!r.error.isEmpty ())
     {
@@ -14884,6 +14913,47 @@ void MainWindow::nbmImportQsosDialog (int kind)
                                    .arg (r.source).arg (r.read).arg (r.written).arg (r.skipped)
                                    // IC8TEM-Claude (7/12): i QSO gia' presenti non si riscrivono (somma senza doppioni)
                                    + QStringLiteral ("\n") + tr ("already in the NBMODES log, not written again: %1").arg (r.duplicates));
+}
+
+// IC8TEM-Claude (22/12, voce 560, IW1DQS riferito da IC8TEM: «poter usare il precedente adif di un altro programma per ft8
+// (opzionale, perché non tutti vogliono questo)»). proposal: la domanda fatta una volta sola a chi non ha ancora un log; si
+// segna quando compare, cosi' non torna nemmeno dopo una chiusura brusca. Non blocca il programma, tranne che sopra il benvenuto.
+void MainWindow::nbmOtherAdifWindow (bool proposal, QWidget * over)
+{
+  if (auto * open = findChild<QDialog *> (QStringLiteral ("nbmOtherAdifDialog")))
+    {
+      open->raise ();
+      open->activateWindow ();
+      return;
+    }
+  if (proposal) m_settings->setValue (nbm::otheradif::askedKey (), true);
+  nbm::OtherAdifDialog::Setup setup;
+  setup.proposal = proposal;
+  setup.state = m_config.nbm_other_adif ();
+  setup.ownLog = m_config.adif_log_file_path ();
+  QStringList mshv;
+  for (auto const& s : nbm::SettingsImportDialog::findSources ()) if (s.mshv) mshv << s.path;
+  setup.found = nbm::otheradif::candidates (mshv);
+  LOG_INFO ("ADIF di un altro programma: " << (proposal ? "proposta a chi non ha ancora un log" : "finestra dal menu")
+            << ", trovati " << setup.found.size () << " log");
+  using Choice = nbm::OtherAdifDialog::Choice;
+  auto * dlg = new nbm::OtherAdifDialog {setup, [this] (Choice choice, QString const& path) {
+      if (Choice::Use == choice && !path.isEmpty ())
+        {
+          LOG_INFO ("ADIF di un altro programma: in uso, sola lettura");
+          m_config.nbm_set_other_adif (true, path);
+        }
+      else if (Choice::Off == choice)
+        {
+          LOG_INFO ("ADIF di un altro programma: spento");
+          m_config.nbm_set_other_adif (false, m_config.nbm_other_adif ().path);   // quello in uso, non quello mostrato nella tendina
+        }
+      else if (Choice::Import == choice && !path.isEmpty ()) nbmImportQsosFrom (int (nbm::ImportKind::Adif), path);
+      else LOG_INFO ("ADIF di un altro programma: niente cambiato");
+    }, over ? over : this};
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  if (over) dlg->open ();
+  else dlg->show ();
 }
 
 // #18: riconfigurazione guidata a step (non azzera niente: accompagna fra Generale, Radio, Audio, Import)
@@ -14961,6 +15031,13 @@ void MainWindow::nbmFirstRun ()
   auto * bAdif = new QPushButton {tr ("Import from ADIF file"), &dlg};
   for (auto * b : {bQLog, bL4, bAdif}) importRow->addWidget (b);
   l->addLayout (importRow);
+  {
+    // IC8TEM-Claude (22/12, voce 560, IW1DQS): usarlo senza copiarlo; anche qui e' una scelta
+    auto * bOther = new QPushButton {tr ("Use the ADIF of another program without copying it…"), &dlg};
+    bOther->setToolTip (tr ("WSJT-X, JTDX, MSHV or your station log: the file is only read"));
+    l->addWidget (bOther, 0, Qt::AlignLeft);
+    connect (bOther, &QPushButton::clicked, &dlg, [this, &dlg] {nbmOtherAdifWindow (false, &dlg);});
+  }
   connect (bQLog, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (0);});
   connect (bL4, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (1);});
   connect (bAdif, &QPushButton::clicked, this, [this] {nbmImportQsosDialog (2);});
@@ -15108,6 +15185,7 @@ void MainWindow::nbmFirstRun ()
   if (!m_settings->contains ("NBM/Rules/Modes/432")) m_settings->setValue ("NBM/Rules/Modes/432", QStringLiteral ("FT8,FT4"));
   if (!m_settings->contains ("NBM/Rules/Modes/1296")) m_settings->setValue ("NBM/Rules/Modes/1296", QString {});   // libero
   m_settings->setValue ("NBM/FirstRunDone", true);
+  m_settings->setValue (nbm::otheradif::askedKey (), true);   // voce 560: la scelta era gia' nel benvenuto
   if (openSettings) QTimer::singleShot (0, ui->actionSettings, &QAction::trigger);
 }
 

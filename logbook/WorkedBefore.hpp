@@ -101,6 +101,15 @@ public:
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const, QString const& error) const;
   Q_SIGNAL void loading_started () const;
+  // IC8TEM-Claude (22/12, voce 560): un file aggiuntivo (l'ADIF di un altro programma) non si legge: manca, e' su una
+  // chiavetta staccata, e' chiuso da un altro programma o dentro non c'e' un log. Un avviso solo per file.
+  enum HistoryFileIssue
+  {
+    HistoryFileGone,          // c'era e non c'e' piu': i suoi QSO gia' letti restano validi
+    HistoryFileUnreadable,    // non si legge: si riprova da soli
+    HistoryFileWithoutQsos    // si legge, ma non ci sono QSO
+  };
+  Q_SIGNAL void history_file_unavailable (QString const& path, int issue) const;
 
 private:
   Q_SLOT void handle_loader_finished ();
