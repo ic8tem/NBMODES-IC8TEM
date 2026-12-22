@@ -19731,9 +19731,15 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // voce 394 (F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65, spenta di serie
   // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): la prepara la sua finestra;
   // mentre si manda, anche il ricevitore e' quello scelto la'
-  auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough);
+  auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
   for (auto i = iqOut.cbegin (); i != iqOut.cend (); ++i) c[i.key ()] = i.value ();
   m_nbmIqOutHere = c["iqOutHost"].toString () == QLatin1String ("127.0.0.1");
+  if (m_nbmIqOutWait != c["iqOutWait"].toBool ())
+    {
+      m_nbmIqOutWait = !m_nbmIqOutWait;
+      LOG_INFO ("MAP65 e QMAP: " << (m_nbmIqOutWait ? "la radio non risponde e la sua frequenza non si sa, l'I/Q dell'IC-7610 aspetta"
+                                                    : "l'I/Q dell'IC-7610 non aspetta piu' la radio"));
+    }
   m_nbmSdrBackend = c["backend"].toString ();
   m_nbmSdrDevice = c["device"].toString ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
@@ -20119,15 +20125,22 @@ void MainWindow::nbmSdrDialog ()
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): ogni 2 s (dal giro di mezzo
 // secondo). Il ricevitore si apre per l'uscita I/Q quando MAP65 o QMAP aspetta i dati su questo PC, e si chiude dieci secondi
-// dopo che li si e' chiusi tutti e due: riaprirne uno subito non deve riaprire anche il ricevitore
+// dopo che li si e' chiusi tutti e due: riaprirne uno subito non deve riaprire anche il ricevitore. Con l'IC-7610 conta anche
+// se la radio risponde (iqOutWait)
 void MainWindow::nbmIqOutWatch ()
 {
   if (++m_nbmIqTick % 4) return;
   int const before = m_nbmIqQuiet;
   m_nbmIqQuiet = IqQuietEnough;
-  if (!m_nbmIqOutHere || !m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
-  m_nbmIqQuiet = nbm::Map65Window::programListening (*m_settings) ? 0 : qMin (before + 1, int (IqQuietEnough));
-  if ((before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough)) nbmApplySdrConfig (false);
+  if (!m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
+  bool apply = false;
+  if (m_nbmIqOutHere)
+    {
+      m_nbmIqQuiet = nbm::Map65Window::programListening (*m_settings) ? 0 : qMin (before + 1, int (IqQuietEnough));
+      apply = (before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough);
+    }
+  auto const c = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
+  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
 }
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): Strumenti › MAP65 / QMAP
@@ -20143,7 +20156,8 @@ void MainWindow::nbmShowMap65Window ()
       env.programDir = QCoreApplication::applicationDirPath ();
       env.testMode = QStandardPaths::isTestModeEnabled ();
       env.q65Mode = [this] {return m_mode == "Q65";};
-      env.radioKnown = [this] {return m_config.is_transceiver_online () && !m_config.is_dummy_rig ();};
+      env.radioKnown = [this] {return nbmRigDialTrue ();};
+      env.radioByHand = [this] {return m_config.is_dummy_rig ();};
       env.launch = [] (QString const& program, QStringList const& args) {
           bool const ok = QProcess::startDetached (program, args);
           LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));

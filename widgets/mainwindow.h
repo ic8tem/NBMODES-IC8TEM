@@ -2255,6 +2255,7 @@ private:
   int m_nbmIqQuiet {IqQuietEnough};    // giri di nbmIqOutWatch senza MAP65 ne' QMAP in ascolto
   int m_nbmIqTick {0};
   bool m_nbmIqOutHere {true};          // l'I/Q va a questo PC
+  bool m_nbmIqOutWait {false};         // l'I/Q dell'IC-7610 aspetta che la radio dica dov'e'
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
   static QString nbmModeFamily (QString const& mode);

@@ -98,7 +98,8 @@ namespace nbm
     // canale mentre si trasmette);
     // voce 565, uscita I/Q per MAP65 e QMAP: iqOut (bool), iqOutCenterHz (RF), iqOutHost (indirizzo IP), iqOutPort,
     // iqOutPort2 (seconda porta, 0 = nessuna: MAP65 e QMAP aperti insieme), iqOutHold (livello fermo, misure di rumore),
-    // iqOutLoHz (oscillatore del transverter dell'uscita; senza, loOffsetHz);
+    // iqOutLoHz (oscillatore del transverter dell'uscita; senza, loOffsetHz), iqOutWait (dov'e' la radio non si sa: il
+    // ricevitore resta aperto ma non si manda niente);
     // voce 565, DLL ExtIO: extioShowGui (finestra della DLL aperta), extioSetRate (campionamento piu' basso della DLL che basti
     // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime
     Q_SLOT void setConfig (QVariantMap config);

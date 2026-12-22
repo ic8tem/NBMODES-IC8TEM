@@ -36017,6 +36017,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>%1 dà solo %2: a MAP65 e QMAP servono almeno 96 kS/s. Scegli un campionamento più alto.</translation>
     </message>
     <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>La radio non risponde (CAT): NBMODES non sa su che frequenza è e non manda niente a MAP65 e QMAP.</translation>
+    </message>
+    <message>
         <source>The radio is not connected (CAT): this frequency may be wrong.</source>
         <translation>La radio non è collegata (CAT): questa frequenza può essere sbagliata.</translation>
     </message>

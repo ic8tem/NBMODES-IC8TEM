@@ -368,6 +368,61 @@ private Q_SLOTS:
     sdr.setDial (dial + 780000.0);
     QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 5000);
   }
+
+  // finche' non si sa dov'e' la radio (CAT che non risponde) non parte niente: MAP65 segnala a PSK Reporter da solo, e
+  // sbaglierebbe frequenza. L'IC-7610 intanto resta aperta: riaprirla a ogni incertezza del CAT fermerebbe l'audio
+  void icomWaitsForTheRadio ()
+  {
+    using Sdr = nbm::SdrAudioInput;
+    QLibrary dll {QStringLiteral (FAKE_D3XX_DLL)};
+    QVERIFY2 (dll.load (), qPrintable (dll.errorString ()));
+    reinterpret_cast<void (*) (int, int, int)> (dll.resolve ("FAKE_Set")) (1, 0xfb, 0);
+    auto const opened = reinterpret_cast<int (*) ()> (dll.resolve ("FAKE_Opened"));
+    auto const commands = [&dll] {
+        std::vector<unsigned char> sent (65536);
+        return reinterpret_cast<int (*) (unsigned char *, int)> (dll.resolve ("FAKE_Commands")) (sent.data (), int (sent.size ()));
+      };
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    auto c = output (qmap, map65);
+    c["backend"] = "ic7610";
+    c["device"] = QStringLiteral (FAKE_D3XX_DLL);
+    c["rate"] = 192000;
+    c["iqOutWait"] = true;
+    sdr.setConfig (c);
+    sdr.setDial (144120000.0);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (opened (), 10000);
+    QTest::qWait (2000);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q mandato senza sapere dov'e' la radio");
+    QVERIFY (status.state != Sdr::IqOutSending);
+
+    c["iqOutWait"] = false;                      // la radio ha risposto
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (qmap.toneRf () - 144121500.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (Sdr::IqOutSending), 5000);
+    int const sentSoFar = commands ();
+
+    c["iqOutWait"] = true;                       // il CAT cade
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (Sdr::IqOutOff), 5000);
+    QTest::qWait (300);                          // i pacchetti gia' in viaggio
+    qmap.clear ();
+    map65.clear ();
+    QTest::qWait (1500);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q ancora mandato col CAT caduto");
+
+    c["iqOutWait"] = false;                      // e torna
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (map65.toneRf () - 144121500.0) < 2, qPrintable (QString::number (map65.toneRf (), 'f', 1)));
+    QVERIFY (opened ());
+    QCOMPARE (commands (), sentSoFar);           // ne' chiusa ne' riaperta: nessun comando alla radio
+  }
 #endif
 
 #ifdef FINTA64_DLL

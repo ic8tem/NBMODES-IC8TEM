@@ -33,7 +33,8 @@ namespace nbm
       QString programDir;                                    // cartella di map65 e qmap, la stessa di nbmodes
       bool testMode {false};
       std::function<bool ()> q65Mode;                        // NBMODES e' in Q65
-      std::function<bool ()> radioKnown;                     // CAT collegato: dove sta l'IC-7610, e il suo I/Q, si sa solo da li'
+      std::function<bool ()> radioKnown;                     // si sa dov'e' la radio (voce 579), e quindi l'I/Q dell'IC-7610
+      std::function<bool ()> radioByHand;                    // radio «None»: la frequenza la mette l'operatore
       std::function<bool (QString const& program, QStringList const& args)> launch;   // vuota = QProcess::startDetached
     };
 
@@ -42,8 +43,8 @@ namespace nbm
     void load ();                  // rilegge le impostazioni, che un'altra finestra puo' aver cambiato
 
     // La parte di nbm::SdrAudioInput::setConfig che serve all'uscita I/Q. Mentre si manda, il ricevitore e' quello di questa
-    // finestra; finito, la ricezione di NBMODES ritrova il suo. listening: vedi programListening
-    static QVariantMap sdrConfig (QSettings const& settings, bool listening);
+    // finestra; finito, la ricezione di NBMODES ritrova il suo. listening: vedi programListening; radioKnown: vedi Env
+    static QVariantMap sdrConfig (QSettings const& settings, bool listening, bool radioKnown);
     // MAP65, QMAP o un altro programma di questo PC aspetta l'I/Q su una delle due porte. Se nessuno ascolta il ricevitore non
     // si apre: lasciato acceso, a ogni avvio di NBMODES occupava ricevitore e CPU anche con i due programmi chiusi
     static bool programListening (QSettings const& settings);

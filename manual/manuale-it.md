@@ -4671,8 +4671,9 @@ dopo. Per non mandare più niente togli la spunta a **Manda l'I/Q**.
 4. Tieni la banda **Main** della radio vicina al centro: la finestra dice quale frequenza e quanto puoi spostarti (circa
    900 kHz sotto e sopra). Se esci, la finestra lo scrive in rosso. La correzione Doppler che NBMODES dà alla radio è già nel
    conto.
-5. Il **CAT** deve essere collegato: solo da lì NBMODES sa dove sta la radio. Se non lo è l'I/Q arriva lo stesso, ma la
-   frequenza può essere sbagliata: la finestra lo dice.
+5. Il **CAT** deve essere collegato: solo da lì NBMODES sa dove sta la radio. Finché la radio non risponde MAP65 e QMAP non
+   ricevono niente, e la finestra lo dice in rosso: le frequenze sarebbero sbagliate, e anche gli spot che MAP65 manda da solo
+   a PSK Reporter. Senza CAT (radio **None**) conta la frequenza scritta in NBMODES: la radio deve stare lì.
 
 ### Radio TCI
 

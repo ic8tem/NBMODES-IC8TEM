@@ -138,7 +138,7 @@ namespace nbm
     }
   }
 
-  QVariantMap Map65Window::sdrConfig (QSettings const& s, bool listening)
+  QVariantMap Map65Window::sdrConfig (QSettings const& s, bool listening, bool radioKnown)
   {
     auto const host = s.value ("NBM/Sdr/IqOutHost").toString ().trimmed ();
     bool const here = thisComputer (host), on = s.value ("NBM/Sdr/IqOut", false).toBool () && (listening || !here);
@@ -152,6 +152,10 @@ namespace nbm
                    // (guadagno, antenna) si apre a richiesta
                    {"extioSetRate", on}, {"extioShowGui", s.value ("NBM/Sdr/ExtioShowGui", false).toBool ()}};
     auto const backend = s.value ("NBM/Map65/Backend").toString ();
+    // l'I/Q dell'IC-7610 e' centrato dov'e' la radio, e lo dice solo il CAT. Finche' non risponde non si manda niente: MAP65
+    // segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (regola della voce 579)
+    c["iqOutWait"] = on && !radioKnown
+      && (backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend) == QLatin1String ("ic7610");
     if (!on || backend.isEmpty ()) return c;             // vuoto: uscita accesa nella 1.12, col ricevitore di NBM/Sdr/*
     double const lo = s.value ("NBM/Map65/LoMHz").toDouble () * 1e6;
     int const rate = s.value ("NBM/Map65/Rate", 192000).toInt ();
@@ -636,8 +640,10 @@ namespace nbm
     if (!error_.isEmpty ()) return say (bad, error_);
     double const lo = lo_->value () * 1e6;
     bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
-    // col CAT scollegato l'I/Q dell'IC-7610 arriva lo stesso, ma il centro e' solo la frequenza scritta in NBMODES
-    QString const blind = icom && env_.radioKnown && !env_.radioKnown ()
+    if (icom && env_.radioKnown && !env_.radioKnown ())   // iqOutWait in sdrConfig
+      return say (bad, tr ("The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP."));
+    // radio «None»: l'I/Q dell'IC-7610 parte, ma il centro e' solo la frequenza scritta in NBMODES
+    QString const blind = icom && env_.radioByHand && env_.radioByHand ()
       ? ' ' + tr ("The radio is not connected (CAT): this frequency may be wrong.") : QString {};
     switch (last_.state)
       {

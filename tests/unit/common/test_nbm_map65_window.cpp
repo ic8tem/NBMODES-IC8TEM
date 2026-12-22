@@ -76,7 +76,7 @@ namespace
     QTemporaryDir dir;
     QSettings settings {dir.filePath ("a.ini"), QSettings::IniFormat};
     QStringList launched;
-    bool launchOk {true}, q65 {true}, testMode {false}, radio {true};
+    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false};
     double stationOffset {0};
     std::unique_ptr<Map65Window> w;
     std::unique_ptr<QSignalSpy> applied;
@@ -100,7 +100,7 @@ namespace
       return m;
     }
     // quello che riceve la sorgente SDR; listening: MAP65 o QMAP aperto
-    QVariant config (char const * key, bool listening = true) const {return Map65Window::sdrConfig (settings, listening).value (key);}
+    QVariant config (char const * key, bool listening = true) const {return Map65Window::sdrConfig (settings, listening, radio).value (key);}
 
     Map65Window& open ()
     {
@@ -110,6 +110,7 @@ namespace
       env.testMode = testMode;
       env.q65Mode = [this] {return q65;};
       env.radioKnown = [this] {return radio;};
+      env.radioByHand = [this] {return byHand;};
       env.launch = [this] (QString const& program, QStringList const& args) {
           launched << QFileInfo {program}.fileName () + ' ' + args.join (' ');
           return launchOk;
@@ -617,18 +618,49 @@ private Q_SLOTS:
     b.radio = false;                         // il centro lo dice il server TCI, il CAT non c'entra
     status (Sdr::IqOutSending, -72, 552);
     QVERIFY (has ({"Running"}, ok));
-    // IC-7610 col CAT scollegato: l'I/Q arriva, ma dove sta la radio non si sa
+    // IC-7610 col CAT che non risponde: dove sta la radio non si sa e non si manda niente
     b.choose ("nbmMap65Receiver", "ic7610");
+    status (Sdr::IqOutOff);
+    QVERIFY (has ({"The radio does not answer (CAT)", "sends nothing"}, bad));
+    b.radio = b.byHand = true;               // radio «None»: la frequenza la mette l'operatore
     status (Sdr::IqOutSending, -72, 552, 1920000);
     QVERIFY (has ({"Running", "The radio is not connected (CAT)"}, wait));
     status (Sdr::IqOutOutOfBand, 0, 0, 1920000, 160.1e6);
     QVERIFY (has ({"Out of band", "The radio is not connected (CAT)"}, bad));
-    b.radio = true;
+    b.byHand = false;
     status (Sdr::IqOutSending, -72, 552, 1920000);
     QVERIFY (has ({"Running"}, ok) && !b.status ().contains ("CAT"));
 
     b.get<QCheckBox> ("nbmMap65Send")->setChecked (false);
     QVERIFY (b.status ().contains ("Off: it starts"));
+  }
+
+  // finche' la radio non dice dov'e' l'I/Q dell'IC-7610 aspetta: MAP65 segnala a PSK Reporter da solo, e di serie. Gli altri
+  // ricevitori la loro frequenza la sanno da soli
+  void onlyTheIcomWaitsForTheRadio ()
+  {
+    QTemporaryDir t;
+    QSettings s {t.filePath ("a.ini"), QSettings::IniFormat};
+    auto const waits = [&s] (bool listening, bool radioKnown) {
+        auto const c = Map65Window::sdrConfig (s, listening, radioKnown);
+        return c.contains ("iqOutWait") && c.value ("iqOutWait").toBool ();
+      };
+    s.setValue ("NBM/Sdr/IqOut", true);
+    s.setValue ("NBM/Sdr/Backend", "ic7610");    // uscita accesa nella 1.12: il ricevitore e' quello normale
+    QVERIFY (waits (true, false) && !waits (true, true));
+    for (auto const * other : {"sdrplay", "extio", "tci", "rtl_tcp", "spyserver", "soundiq"})
+      {
+        s.setValue ("NBM/Map65/Backend", other);
+        QVERIFY2 (!waits (true, false), other);
+      }
+    s.setValue ("NBM/Sdr/Backend", "sdrplay");
+    s.setValue ("NBM/Map65/Backend", "ic7610");
+    QVERIFY (waits (true, false) && !waits (true, true));
+    QVERIFY (!waits (false, false));             // ne' MAP65 ne' QMAP aperti: non c'e' niente da mandare
+    s.setValue ("NBM/Sdr/IqOutHost", "192.168.1.20");
+    QVERIFY (waits (false, false));              // su un altro PC non si sa se ascoltano: si manda sempre, ma non alla cieca
+    s.setValue ("NBM/Sdr/IqOut", false);
+    QVERIFY (!waits (true, false));
   }
 
   void whatTheReceiverNeeds ()

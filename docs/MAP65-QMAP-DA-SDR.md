@@ -60,8 +60,12 @@ L'IC-7610 riceve fino a 60 MHz: per i 144 MHz e oltre serve il transverter. L'SD
 transverter (frequenza vera − frequenza della radio, per esempio 116 MHz per il 144/28) si scrive nella finestra, una volta
 per banda; se è già nelle Impostazioni di NBMODES si riempie da solo. MAP65 e QMAP ricevono la frequenza vera. Con l'IC-7610
 NBMODES può stare sui 28 MHz della radio, sui 144 MHz col transverter nelle Impostazioni, o sui 144 MHz detti dalla radio stessa:
-provati tutti e tre, la frequenza esce giusta. Dove sta l'IC-7610 NBMODES lo sa dal CAT: se non è collegato l'I/Q arriva lo stesso e la
-finestra avvisa che la frequenza può essere sbagliata.
+provati tutti e tre, la frequenza esce giusta.
+
+Dove sta l'IC-7610 NBMODES lo sa solo dal CAT. Finché la radio non risponde NBMODES non manda niente a MAP65 e QMAP e la finestra lo
+dice in rosso: MAP65 segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (è la regola della
+voce 579). Il ricevitore resta aperto e l'invio riparte da solo quando la radio risponde. Con la radio «None» vale la frequenza
+scritta in NBMODES: si manda, e la finestra avvisa che può essere sbagliata.
 
 ## Le DLL ExtIO a 32 bit: il ponte
 
@@ -152,4 +156,4 @@ pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una
 2. **IC-7610 col transverter**: scrivere l'oscillatore e controllare la frequenza mostrata.
 3. **Sintonia**: spostare il Main di qualche centinaio di kHz (la frequenza mostrata non cambia), poi di oltre 914 kHz (avviso in rosso).
 4. **Doppler**: con la correzione di NBMODES accesa, la stazione resta ferma nella cascata di MAP65.
-5. **CAT scollegato**: la finestra avvisa che la frequenza può essere sbagliata.
+5. **CAT scollegato**: MAP65 e QMAP non ricevono più niente e la finestra lo dice in rosso; ricollegato, riparte da solo.
