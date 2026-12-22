@@ -4459,6 +4459,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     lay->addWidget (nbm_exp_jtty_);
     ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
   }
+  // IC8TEM-Claude (22/12, voce 526 seguito, sessione generale: «a 1024x768 nessuna linguetta scorre di lato»): ripetizioni
+  // e rinuncia MS su una riga loro sotto il watchdog; sulla stessa riga la linguetta Generale superava i 1024 px
+  auto * nbm_watchdog_row2 = new QHBoxLayout;
   // IC8TEM-Claude (5/12 notte, IC8TEM: «ripetizioni regolabili, 4 di serie»): accanto al watchdog, quante volte
   // l'auto-sequenza FT8/FT4/FT2 ripete lo stesso messaggio senza risposta prima di tornare al CQ (0 = mai)
   {
@@ -4468,14 +4471,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_autoseq_repeats_->setToolTip (tr ("FT8/FT4/FT2 auto-sequence: after this many transmissions of the same message without an answer, stop transmitting, or go back to CQ if \"then CQ\" is ticked (0 = never; the watchdog still applies). Only with Auto Seq on; not used with Multi Answer and the special activities (Fox/Hound, contests)."));
     auto * lbl = new QLabel {tr ("Repeats without answer:")};
     lbl->setBuddy (nbm_autoseq_repeats_);
-    ui_->TxWatchdog_Layout->addWidget (lbl);
-    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_);
+    nbm_watchdog_row2->addWidget (lbl);
+    nbm_watchdog_row2->addWidget (nbm_autoseq_repeats_);
     // IC8TEM-Claude (9/12, osservazione O10 di IC8TEM: «nelle impostazioni serve mettere opzionale con tickbox il
     // comportamento per cui esaurito il watchdog parta il cq»; casella spenta di serie = finite le ripetizioni si ferma
     // la TX, niente CQ)
     nbm_autoseq_repeats_cq_ = new QCheckBox {tr ("then CQ")};
     nbm_autoseq_repeats_cq_->setToolTip (tr ("Ticked: after the repeats without an answer NBMODES clears the DX and calls CQ. Not ticked (default): it stops transmitting (Enable TX off), the DX call stays."));
-    ui_->TxWatchdog_Layout->addWidget (nbm_autoseq_repeats_cq_);
+    nbm_watchdog_row2->addWidget (nbm_autoseq_repeats_cq_);
     connect (nbm_autoseq_repeats_, QOverload<int>::of (&QSpinBox::valueChanged), nbm_autoseq_repeats_cq_, [this] (int v) {nbm_autoseq_repeats_cq_->setEnabled (v > 0);});
   }
   // IC8TEM-Claude (6/12, voce 9b, IC8TEM: «si rinuncia dopo un tempo regolabile senza ping del corrispondente,
@@ -4488,9 +4491,15 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     nbm_ms_giveup_->setToolTip (tr ("Meteor scatter random QSO (MSK144, FSK441, JTMS, ISCAT, JT6M): with Auto on, after this many minutes without a ping from the station you are calling, go back to CQ (0 = never)."));
     auto * lbl = new QLabel {tr ("MS: give up after:")};
     lbl->setBuddy (nbm_ms_giveup_);
-    ui_->TxWatchdog_Layout->addWidget (lbl);
-    ui_->TxWatchdog_Layout->addWidget (nbm_ms_giveup_);
+    nbm_watchdog_row2->addSpacing (12);
+    nbm_watchdog_row2->addWidget (lbl);
+    nbm_watchdog_row2->addWidget (nbm_ms_giveup_);
+    nbm_watchdog_row2->addStretch (1);
   }
+  if (auto * grid = qobject_cast<QGridLayout *> (ui_->TxWatchdog_Layout->parent ()))
+    grid->addLayout (nbm_watchdog_row2, grid->rowCount (), 1, 1, 3);   // come la riga «Ferma la TX se il DX...» sotto
+  else
+    ui_->TxWatchdog_Layout->addLayout (nbm_watchdog_row2);
   // IC8TEM-Claude (10/12, voce 184, IC8TEM: «ok apri sessione e compila»): protezione SWR come l'idea di VU3EXH
   // (firmware sBITX: SWR sopra soglia per 2 s di fila -> TX fermata). La casella «Ferma la TX» c'era gia' (spenta
   // di serie); accanto ora la soglia (la stessa di Strumenti › Potenza TX e ROS) e i secondi sopra la soglia.

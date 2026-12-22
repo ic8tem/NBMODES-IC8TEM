@@ -9,6 +9,10 @@
 #include <QComboBox>
 #include <QDialog>
 #include <QDoubleSpinBox>
+#include <QFontDatabase>
+#include <QScrollArea>
+#include <QScrollBar>
+#include <QTranslator>
 #include <QGroupBox>
 #include <QLineEdit>
 #include <QNetworkAccessManager>
@@ -23,6 +27,7 @@
 #include "Configuration.hpp"
 #include "MetaDataRegistry.hpp"
 #include "widgets/NbmCfgMore.hpp"
+#include "widgets/NbmTheme.hpp"
 #include "widgets/itoneAndicw.h"
 
 int volatile itone[MAX_NUM_SYMBOLS] {};
@@ -48,7 +53,8 @@ class TestNbmCfgMore final : public QObject
   std::unique_ptr<Configuration> configuration_;
   QDialog * dialog_ {};
 
-  void loadConfiguration ()
+  // open: la finestra si mostra e si nasconde, cosi' nascono i controlli della 526 (alla prima apertura)
+  void loadConfiguration (bool open = true)
   {
     configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
     dialog_ = nullptr;
@@ -61,6 +67,11 @@ class TestNbmCfgMore final : public QObject
         auto combo = dialog_->findChild<QComboBox *> (name);
         QVERIFY (combo);
         if (combo->currentIndex () < 0) combo->addItem ("Test audio");
+      }
+    if (open)
+      {
+        dialog_->show ();
+        dialog_->hide ();
       }
   }
 
@@ -83,6 +94,56 @@ private Q_SLOTS:
   {
     configuration_.reset ();
     settings_.reset ();
+  }
+
+  // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato, in italiano, inglese e tedesco.
+  // Lenta (tre finestre complete): gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_layout)
+  void noTabScrollsSidewaysAt1024_data ()
+  {
+    QTest::addColumn<QString> ("language");
+    QTest::newRow ("it") << QString {"it"};
+    QTest::newRow ("en") << QString {"en"};
+    QTest::newRow ("de") << QString {"de"};
+  }
+
+  void noTabScrollsSidewaysAt1024 ()
+  {
+    if (!qEnvironmentVariableIsSet ("NBM_CFG_SLOW")) QSKIP ("solo con NBM_CFG_SLOW");
+    QFETCH (QString, language);
+    for (auto const * file : {"Inter-Regular.ttf", "Inter-SemiBold.ttf", "Inter-Bold.ttf"})
+      QVERIFY (QFontDatabase::addApplicationFont (QStringLiteral (NBM_FONTS_DIR "/") + file) >= 0);
+    QTranslator translator;
+    if (language != QLatin1String {"en"})
+      QVERIFY (translator.load (QStringLiteral (NBM_QM_DIR "/wsjtx_") + language + QStringLiteral (".qm")));
+    struct Restore
+    {
+      QFont font; QString sheet; QTranslator * tr;
+      ~Restore () {QCoreApplication::removeTranslator (tr); qApp->setStyleSheet (sheet); qApp->setFont (font);}
+    } const restore {qApp->font (), qApp->styleSheet (), &translator};
+    QCoreApplication::installTranslator (&translator);
+    QFont font {QStringLiteral ("Inter")};
+    font.setPointSizeF (9.75);   // come main.cpp e il tema
+    qApp->setFont (font);
+    qApp->setStyleSheet (nbm::themeStyleSheet (nbm::defaultThemeName ()));
+    loadConfiguration (false);
+    dialog_->show ();
+    dialog_->resize (1008, 690);
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    QVERIFY (tabs);
+    QStringList wide;
+    for (int i = 0; i < tabs->count (); ++i)
+      {
+        tabs->setCurrentIndex (i);
+        for (int k = 0; k < 4; ++k) QCoreApplication::processEvents ();
+        auto areas = tabs->currentWidget ()->findChildren<QScrollArea *> ();
+        if (auto * page = qobject_cast<QScrollArea *> (tabs->currentWidget ())) areas.prepend (page);
+        for (auto * area : areas)
+          if (area->isVisible () && area->horizontalScrollBar ()->maximum () > 0)
+            wide << QString {"%1 (%2: %3 px in piu')"}.arg (tabs->tabText (i).remove (QLatin1Char {'&'}))
+                      .arg (area->objectName ()).arg (area->horizontalScrollBar ()->maximum ());
+      }
+    dialog_->hide ();
+    QVERIFY2 (wide.isEmpty (), qPrintable (language + QStringLiteral (": ") + wide.join (QStringLiteral ("; "))));
   }
 
   // solo le chiavi cambiate si scrivono; un valore non valido toglie la chiave
