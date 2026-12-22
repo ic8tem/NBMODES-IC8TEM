@@ -127,6 +127,17 @@ private Q_SLOTS:
     QCOMPARE (decide ("FT8", t2.data (), t4.data (), 1.0, Who::Automatic, true).kind, Kind::TooLate);
   }
 
+  // Voce 555: tornando sulla stazione lasciata il rapporto mandato e' il suo, non vuoto e non quello dell'altra
+  void sentReportComesBack ()
+  {
+    SentReport const r {QStringLiteral ("K1ABC"), QStringLiteral ("-05"), 1000};
+    QCOMPARE (r.forCall ("K1ABC", 31000), QStringLiteral ("-05"));
+    QVERIFY (r.forCall ("JA1XYZ", 31000).isEmpty ());
+    QVERIFY (r.forCall ("", 31000).isEmpty ());
+    QVERIFY (r.forCall ("K1ABC", 1000 + 600000).isEmpty ());
+    QVERIFY (SentReport {}.forCall ("", 0).isEmpty ());
+  }
+
   // Voce 555: RR73/73 messo in aria troppo tardi: il QSO non e' chiuso, l'RR73 intero parte dopo
   void lateSignoffDoesNotCloseTheQso ()
   {

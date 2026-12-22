@@ -1789,6 +1789,10 @@ private:
   std::shared_ptr<QsoCompletion> m_nbmTxSwitchContext;
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso
   void nbmTxSwitchCancelHeld ();             // il messaggio che lo chiudeva e' stato sostituito in aria
+  void nbmTxSwitchAutoCq (bool onAir);       // ritorno AUTOMATICO al CQ: in aria solo finche' si decodifica (onAir false: mai)
+  QString m_nbmTxSwitchRr73Owed;             // stazione col mio RR73 interrotto o tagliato e non ancora registrato
+  bool nbmTxSwitchRr73Owed () const;         // e' quella del campo DX call?
+  nbm::txswitch::SentReport m_nbmTxSwitchPrevRpt;   // rapporto mandato alla stazione lasciata con un cambio in corsa
   qint64 m_nbmTxSwitchPeriodMs {0};       // inizio del periodo della TX con registrazioni in attesa
   QList<NbmMaSlot> m_nbmTxSwitchMaNext;   // slot MA all'RR73 deciso troppo tardi per questa TX: si registrano quando parte intero
   void nbmTxSwitchMaFreshTx ();           // parte una TX nuova: registra gli slot il cui RR73 va in aria dall'inizio

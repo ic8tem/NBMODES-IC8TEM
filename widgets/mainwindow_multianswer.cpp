@@ -732,7 +732,7 @@ bool MainWindow::nbmMaComplete ()
       ui->dxCallEntry->clear ();
       ui->dxGridEntry->clear ();
       genStdMsgs (m_rpt);
-      selectTx6Message ();
+      nbmTxSwitchAutoCq (true);   // voce 555
       m_nbmMaCqAfterQso = false;
       if (afterQso && !m_auto) auto_tx_mode (true);
       LOG_INFO ("MULTI ANSWER coda vuota: torno al CQ" << (afterQso ? " (TX accesa)" : ""));

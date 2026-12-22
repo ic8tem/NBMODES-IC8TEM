@@ -11091,6 +11091,7 @@ void MainWindow::guiUpdate()
     bool const nbmSignoffCut = (m_mode == "FT8" || m_mode == "FT4")
       && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate, m_nbmTxSwitchSignoffCut);
     if (nbmSignoffCut) is_73 = false;
+    if (nbmSignoffCut && nbm::logguard::carriesRr73 (msg_parts)) m_nbmTxSwitchRr73Owed = m_hisCall;
     m_sentFirst73 = is_73
       && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts)));
     m_nbmTxSwitchSignoffCut = nbmSignoffCut;
@@ -11130,6 +11131,7 @@ void MainWindow::guiUpdate()
           nbmTxSwitchHoldLog (true);
         }
         else {
+          if (nbmTxSwitchRr73Owed ()) m_nbmTxSwitchRr73Owed.clear ();
           LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
           scheduleLogQso (true, true);
         }
@@ -11151,7 +11153,13 @@ void MainWindow::guiUpdate()
           if (!repeatRr73) cease_auto_Tx_after_QSO ();
           // IC8TEM-Claude (19/12, voce 538): 73/RR73 in aria con «Chiedi di registrare» e «Registra in automatico» spenti:
           // nessuna richiesta di log, ma per la MA a uno slot il QSO e' finito lo stesso (prima restava ferma sul bersaglio)
-          if (!endState.calling && !endState.tune && endState.hasDxCall)
+          if (!endState.calling && !endState.tune && endState.hasDxCall && nbmTxSwitchRr73Owed ())
+            {
+              // voce 555: il mio RR73 era stato tagliato o sostituito da questo 73: il QSO va nel log lo stesso (voce 5)
+              if (nbmSwitch != nbm::txswitch::Kind::Same) nbmTxSwitchHoldLog (true);
+              else {m_nbmTxSwitchRr73Owed.clear (); scheduleLogQso (true, true);}
+            }
+          else if (!endState.calling && !endState.tune && endState.hasDxCall)
             nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
         }
     }
@@ -12823,7 +12831,10 @@ void MainWindow::handleDecodeSelection(
     m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
     processMessage (message, modifiers, selection_origin);
     if (selection_origin != DecodedMessageReaction::SelectionOrigin::AutomaticSelection
-        && selection_origin != DecodedMessageReaction::SelectionOrigin::Synthetic && modifiers != Qt::AltModifier && m_nbmLastPlanDx)
+        && selection_origin != DecodedMessageReaction::SelectionOrigin::Synthetic && modifiers != Qt::AltModifier
+        // il piano non riprende il DX se e' gia' nel campo DX call: vale lo stesso come scelta dell'operatore
+        && (m_nbmLastPlanDx || m_nbmLastPlanAuto
+            || (m_auto && !hiscall.isEmpty () && Radio::base_callsign (hiscall) == Radio::base_callsign (m_hisCall))))
       nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
     nbmTxSwitchNewStation (m_hisCall0, message.message ());   // voce 555: cambio in corsa, i rapporti del QSO di prima non passano al nuovo
     // IC8TEM-Claude (11/12, IK0NHT: «Per avviare la chiamata deve prendere abilita tx (il doppio click non va)», 10/12
@@ -13181,6 +13192,8 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     endQsoRepeat (QsoRepeatEnd::FinalReply);
     break;
   case Effect::Kind::CeaseAutoTx:
+    // IC8TEM-Claude (22/12, voce 555): il mio RR73 era partito tardi (non registrato), ma il DX l'ha decodificato: ecco il 73
+    if (nbmTxSwitchRr73Owed ()) {m_nbmTxSwitchRr73Owed.clear (); scheduleLogQso (true, true);}
     cease_auto_Tx_after_QSO();
     // IC8TEM-Claude (19/12, voce 538, revisione avversaria): questo effetto e' la fine del QSO con la registrazione spenta
     // (73 ricevuto dopo il mio RRR, DecodedMessageReaction): niente richiesta di log, ma per la MA il QSO e' finito

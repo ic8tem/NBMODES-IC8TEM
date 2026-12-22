@@ -99,6 +99,16 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
   if (m_ntx == 6) txText = ui->tx6->text ();
   auto const next = expandTxMacros (txText).simplified ();
   auto const old = before.simplified ();
+  // voce 555: in aria c'e' l'RR73/73 di un QSO che aspetta la fine della TX per il registro: nessuna scelta automatica lo
+  // toglie per un'altra stazione o per il CQ (dopo un RR73 la TX automatica e' spenta e il programma sembra libero)
+  if (m_nbmTxSwitchPending.active ()
+      && Radio::base_callsign (bare (next).section (' ', 0, 0)) != Radio::base_callsign (m_nbmTxSwitchPending.call))
+    {
+      m_restart = false;
+      LOG_INFO ("CAMBIO TX IN ARIA: «" << next.toStdString () << "» aspetta, sta finendo il messaggio che chiude il QSO con "
+                << m_nbmTxSwitchPending.call.toStdString ());
+      return;
+    }
   int a[103] {}, b[103] {};
   if (!nbmTxTones (old, a) || !nbmTxTones (next, b))
     {
@@ -236,11 +246,19 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
 // (il rapporto ricevuto vale solo se la riga cliccata lo portava a me; quello mandato lo riscrive guiUpdate)
 void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, QString const& clickedMessage)
 {
-  if (!m_transmitting || m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp
-      || SpecOp::HOUND == m_specOp || previousCall.isEmpty ()
+  if (m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
       || Radio::base_callsign (previousCall) == Radio::base_callsign (m_hisCall))
     return;
-  m_rptSent.clear ();
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  // si torna su una stazione lasciata poco fa: il rapporto che le avevo mandato (se ne mando un altro lo riscrive guiUpdate)
+  auto const back = m_nbmTxSwitchPrevRpt.forCall (Radio::base_callsign (m_hisCall), now);
+  if (!m_transmitting || previousCall.isEmpty ())
+    {
+      if (!back.isEmpty ()) m_rptSent = back;
+      return;
+    }
+  if (!m_rptSent.isEmpty ()) m_nbmTxSwitchPrevRpt = {Radio::base_callsign (previousCall), m_rptSent, now};
+  m_rptSent = back;
   m_rptRcvd = nbm::txswitch::reportToMe (clickedMessage, m_config.my_callsign (), Radio::base_callsign (m_config.my_callsign ()));
 }
 
@@ -294,6 +312,7 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
 {
   m_nbmTxSwitchPending = {m_hisCall, true, noDialog};
   if (!m_nbmTxSwitchPending.active ()) return;
+  if (nbmTxSwitchRr73Owed ()) m_nbmTxSwitchRr73Owed.clear ();
   m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
   m_nbmTxSwitchContext = currentQsoCompletion ();
@@ -345,9 +364,29 @@ void MainWindow::nbmTxSwitchMaNotSent ()
   m_nbmTxSwitchMaNext.clear ();
 }
 
+// Voce 555: Multi Answer, Caccia e Ricercati tornano al CQ da soli (coda vuota, prove esaurite). Sui PC lenti la decodifica
+// finisce a TX partita: il CQ non deve tagliare a meta' il messaggio in aria. Come ogni cambio automatico entra solo finche'
+// si decodifica; onAir false (la TX si sta spegnendo) mai: il messaggio in aria finisce intero.
+void MainWindow::nbmTxSwitchAutoCq (bool onAir)
+{
+  bool const restartBefore = m_restart;
+  QString const before = m_currentMessage;
+  selectTx6Message ();
+  if (restartBefore || m_nbmMaOperatorStep) return;
+  if (!onAir && (m_mode == "FT8" || m_mode == "FT4")) m_restart = false;
+  nbmTxSwitchLate (before);
+}
+
+bool MainWindow::nbmTxSwitchRr73Owed () const
+{
+  return !m_nbmTxSwitchRr73Owed.isEmpty () && !m_hisCall.isEmpty ()
+    && Radio::base_callsign (m_nbmTxSwitchRr73Owed) == Radio::base_callsign (m_hisCall);
+}
+
 void MainWindow::nbmTxSwitchCancelHeld ()
 {
   if (!m_nbmTxSwitchPending.active ()) return;
+  if (m_nbmTxSwitchPending.noDialog) m_nbmTxSwitchRr73Owed = m_nbmTxSwitchPending.call;   // era un RR73
   LOG_INFO ("CAMBIO TX IN CORSA: il messaggio che chiudeva il QSO con " << m_nbmTxSwitchPending.call.toStdString ()
             << " non e' andato in aria fino in fondo, registrazione annullata");
   m_nbmTxSwitchPending = {};
@@ -377,6 +416,7 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
       LOG_INFO ("CAMBIO TX IN ARIA: TX fermata prima della fine del periodo, registrazione annullata"
                 << (single.active () ? " (QSO " + single.call.toStdString () + ")" : std::string {})
                 << (pending.isEmpty () ? std::string {} : " (" + std::to_string (pending.size ()) + " slot MA)"));
+      if (single.active () && single.noDialog) m_nbmTxSwitchRr73Owed = single.call;
       for (auto const& sl : pending) undo (sl);
       return;
     }

@@ -20802,7 +20802,7 @@ void MainWindow::nbmHuntComplete ()
               ui->dxGridEntry->clear ();
             }
           genStdMsgs (m_rpt);
-          selectTx6Message ();
+          nbmTxSwitchAutoCq (true);   // voce 555
           if (!m_auto) auto_tx_mode (true);
           LOG_INFO ("CACCIA Auto CQ " << m_nbmHuntCq << "/" << m_nbmHunt.autoCqTimes);
         }
@@ -20821,7 +20821,7 @@ void MainWindow::nbmHuntComplete ()
       ui->dxGridEntry->clear ();
       // messaggi rigenerati senza il nominativo lasciato (prima Tx1..Tx5 lo chiamavano ancora)
       genStdMsgs (m_rpt);
-      selectTx6Message ();
+      nbmTxSwitchAutoCq (false);   // voce 555: la TX si spegne, niente CQ a meta' periodo
       if (m_auto) {QScopedValueRollback<bool> pause {m_nbmHuntTxBlocked}; auto_tx_mode (false);}   // pausa della Caccia
       LOG_INFO ("CACCIA nessun altro bersaglio: TX spenta, riprende al prossimo candidato");
     }

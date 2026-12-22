@@ -123,6 +123,19 @@ namespace nbm
       return ft4 ? 2.0 : 4.0;
     }
 
+    // rapporto mandato alla stazione appena lasciata: se l'operatore ci torna entro 10 minuti e chiude con RR73 (che non
+    // porta il rapporto) nel registro deve restare quello vero
+    struct SentReport
+    {
+      QString call;        // nominativo base
+      QString report;
+      qint64 atMs {0};
+      QString forCall (QString const& base, qint64 nowMs) const
+      {
+        return !base.isEmpty () && base == call && nowMs >= atMs && nowMs - atMs < 600000 ? report : QString {};
+      }
+    };
+
     // chi ha deciso il cambio
     enum class Who
     {
