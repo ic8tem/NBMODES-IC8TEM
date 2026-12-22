@@ -199,7 +199,7 @@ Full description in the **The main window** chapter.
 - **Whoever calls you is always red** (item 442): red background and black text in every view and window.
 - **Filter boxes without a length limit** (item 444), and the short country name also works in the DXCC filters («Germany»).
 - «Only CQ/73» also filters in the SWL view and on the confirmed AP lines (item 460).
-- **No red background on the DX and blue on its locator** (item 502): the **red** (DX callsign) and **blue** (DX locator) highlights inherited from WSJT-X Improved are removed in every view; the two boxes are no longer in the Settings. The DX sound alert and the highlights sent over UDP by JTAlert and GridTracker stay.
+- **No red background on the DX and blue on its locator** (item 502): the **red** (DX callsign) and **blue** (DX locator) highlights inherited from WSJT-X Improved are removed in every view; the two boxes are no longer in the Settings. The highlights sent over UDP by JTAlert and GridTracker stay.
 
 Full description in the **Colors, notifications and filters** chapter.
 
@@ -1445,7 +1445,7 @@ same order; rows without data are hidden.
 | **Network** | PSK Reporter on or off, how many LoTW users are loaded; network errors with the time and the **Reconnect** link |
 | **Audio** | input audio level: ideally between about 20 and 45 dB on a quiet band; red if too low or too high |
 
-**Automatic reconnection.** If CAT drops (the radio stops answering), or if audio does not arrive for more than 10
+**Automatic reconnection.** If CAT drops (the radio stops answering), or if audio does not arrive for more than 5
 seconds, the warning appears in the red box and in the Radio or Audio row, not in a window that blocks you. NBMODES tries
 again by itself:
 
@@ -1589,7 +1589,7 @@ If you open the Settings in the last seconds of a receive period, the window app
 | **Notifications** | line colors and marks | «Colors, notifications and filters» |
 | **Log and LoTW** | worked before, log sources, LoTW users, CTY and CALL3 | below |
 | **Advanced** | Best S+P, Cloudlog/Wavelog, eQSL, tone spacing, JT65 parameters, special activities (contest, Fox/Hound) | «Decoding», «Log and network services» |
-| **Alert sounds** | the sounds of the alerts | «Colors, notifications and filters» |
+| **Alert sounds** | the choices of the alerts (today NBMODES plays no sound) | «Colors, notifications and filters» |
 | **Extras** | priority on slow PCs, RX level, ALC calibration, extra UDP destinations, RR73 to weak stations | below, «Extras» |
 
 > **Sub-profiles.** If you use more than one callsign (for example IC8TEM and IC8TEM/P) you do not need to change the Settings every time: use the **sub-profiles** (profile pill in the blue bar, drop-down list or button, depending on the view), described in «Sub-profiles per callsign» in the chapter «Installation and first start». If you change callsign or grid here in the Settings, the active sub-profile follows them.
@@ -1856,7 +1856,7 @@ Other boxes in the tab:
 
 **Vol RX and Vol TX.** The two volume sliders are in the controls card of the main window (where exactly depends on the view and on the window width). The dB value can also be typed by hand. Vol RX sets the level that reaches the decoder; Vol TX the level sent to the radio. Set Vol TX so that the radio's ALC barely moves, or not at all.
 
-**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 10 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back. If instead the audio arrives but is completely silent, the indicator says «silent: radio off, wrong or muted input?» and, after a whole period of listening (at least 20 s), the box **«Receive audio is silent»** appears.
+**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 5 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. TX stops and **Enable TX** goes off: when the audio is back, you switch it on again. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back. If instead the audio arrives but is completely silent, the indicator says «silent: radio off, wrong or muted input?» and, after a whole period of listening (at least 20 s), the box **«Receive audio is silent»** appears.
 
 **Power.** Next to Vol TX the **Power** slider (0–100 %) appears only if the radio, connected via CAT through Hamlib, lets NBMODES read and change the RF power. When the radio is opened NBMODES reads the power and shows it; it changes it only when you move the slider (one single command when the slider stops) and then reads back the value the radio actually took. With radios that do not offer it (or with CAT «None», OmniRig, TCI) the slider stays hidden.
 
@@ -2374,7 +2374,7 @@ Colors follow JTDX: **the color always applies to the whole line**.
 - **Worked before**: by default the line has a **green background** («Worked before» color); in **View › Appearance › Worked before** you can choose **Strikethrough** or **Underline** instead.
 - By default the novelty colors apply only to the lines to work (CQ, 73 and who calls you), so Band Activity does not turn into a harlequin. To color reports, R-xx, RRR and RR73 too, switch on **View › Appearance › Worked before › Colour every line (CQ, reports, RRR, 73)**: it is the same choice as **Highlight other standard messages** in **Settings › Notifications**.
 
-**No red on the DX and no blue on the locator** (since 1.11.0, item 502). The **red** (on the DX callsign) and **blue** (on its locator) highlights that NBMODES inherited from WSJT-X Improved are gone, in every view: the two boxes have disappeared from the Settings, so no colour covers those of NBMODES. The DX sound alert and the highlights that JTAlert or GridTracker send over UDP stay.
+**No red on the DX and no blue on the locator** (since 1.11.0, item 502). The **red** (on the DX callsign) and **blue** (on its locator) highlights that NBMODES inherited from WSJT-X Improved are gone, in every view: the two boxes have disappeared from the Settings, so no colour covers those of NBMODES. The highlights that JTAlert or GridTracker send over UDP stay.
 
 Other marks you may find on the line:
 
@@ -3961,7 +3961,7 @@ is not checked, so no false reds appear.
 - **ExtIO of the wrong architecture**: a 32-bit ExtIO does not load in 64-bit NBMODES (and a 64-bit one not in 32-bit NBMODES). Install the NBMODES of the same architecture as the DLL, or use SDRangel or another source.
 - **«SDR source error»**: the SDR did not open. The red box gives the reason and adds «Check File › SDR receive source.
   The sound card is not involved.»
-- **No audio**: after 10 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
+- **No audio**: after 5 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
   example «the SDR»).
 
 ## Frequency correction (ppm)
@@ -4910,7 +4910,7 @@ The check only reads: it does not change settings, does not open ports and does 
 
 ## No audio: no decodes
 
-**What you see.** After 10 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 12 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit).
+**What you see.** After 5 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 6 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit). TX stops and **Enable TX** goes off: when the audio is back, you switch it on again.
 
 **Silent audio.** Sometimes the card works and sends data, but there is no sound in it: the radio is off or its squelch is closed, the cable is unplugged, the virtual channel is the wrong one or empty, the input is muted in Windows, or Vol RX or AGC is at minimum. It also happens if Windows 10 or 11 does not let programs use the microphone (Windows Settings, *Privacy › Microphone*: desktop apps must be allowed to use it). In this case the box **«Receive audio is silent»** appears, with the source and for how many seconds it has lasted. It comes after a whole period of listening without sound, never before 20 s (65 s with one-minute periods); the time you spend transmitting, or the radio spends transmitting for another program, does not count. TX is not stopped. If the box already shows another error, for example the CAT one, the warning is added below it and does not cover it. When the sound comes back the warning disappears by itself; if you close it, it does not return until the next silence. The case came from IK0NHT's log.
 

@@ -253,7 +253,7 @@ capitolo **Fare un QSO**.
 - «Solo CQ/73» filtra anche nella vista SWL e sulle righe AP confermate (voce 460).
 - **Niente fondo rosso sul DX e blu sul suo locatore** (voce 502): le evidenze **rossa** (nominativo del DX) e **blu**
   (locatore del DX), ereditate da WSJT-X Improved, sono tolte in ogni vista; le due caselle non ci sono più nelle
-  Impostazioni. Restano l'avviso sonoro del DX e le evidenze mandate via UDP da JTAlert e GridTracker.
+  Impostazioni. Restano le evidenze mandate via UDP da JTAlert e GridTracker.
 
 Descrizione completa nel capitolo **Colori, notifiche e filtri**.
 
@@ -1582,7 +1582,7 @@ stesso ordine; le righe senza dati si nascondono.
 | **Audio** | livello dell'audio in ingresso: ideale fra circa 20 e 45 dB a banda tranquilla; rosso se troppo basso o troppo alto |
 
 **Riconnessione automatica.** Se il CAT si interrompe (la radio smette di rispondere), oppure se l'audio non arriva
-per più di 10 secondi, l'avviso compare nel riquadro rosso e nella riga Radio o Audio, non in una finestra che blocca.
+per più di 5 secondi, l'avviso compare nel riquadro rosso e nella riga Radio o Audio, non in una finestra che blocca.
 NBMODES riprova da solo:
 
 - la scheda audio ogni 5 secondi (solo una scheda audio vera: non l'SDR);
@@ -1727,7 +1727,7 @@ Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la fine
 | **Notifiche** | colori e segni delle righe | «Colori, notifiche e filtri» |
 | **Registro e LoTW** | già lavorati, fonti del log, utenti LoTW, CTY e CALL3 | qui sotto |
 | **Avanzate** | Best S+P, Cloudlog/Wavelog, eQSL, spaziatura dei toni, parametri JT65, attività speciali (contest, Fox/Hound) | «Decodifica», «Log e servizi in rete» |
-| **Avvisi sonori** | i suoni degli avvisi | «Colori, notifiche e filtri» |
+| **Avvisi sonori** | le scelte degli avvisi (oggi NBMODES non suona) | «Colori, notifiche e filtri» |
 | **Varie** | priorità sui PC lenti, livello RX, taratura ALC, UDP in più, RR73 ai deboli | qui sotto, «Varie» |
 
 > **Sottoprofili.** Se usi più nominativi (per esempio IC8TEM e IC8TEM/P) non serve cambiare ogni volta le Impostazioni: usa i **sottoprofili** (pillola del profilo nella barra blu, tendina o pulsante, secondo la vista), descritti in «Sottoprofili per nominativo» nel capitolo «Installazione e primo avvio». Se cambi nominativo o locatore qui nelle Impostazioni, il sottoprofilo attivo li segue.
@@ -2004,7 +2004,7 @@ Altre caselle della scheda:
 
 **Vol RX e Vol TX.** I due cursori del volume sono nella scheda dei comandi della finestra principale (dove esattamente dipende dalla vista e dalla larghezza della finestra). Il valore in dB si può anche scrivere a mano. Vol RX regola il livello che arriva al decoder; Vol TX il livello mandato alla radio. Regola Vol TX in modo che l'ALC della radio si muova appena, o niente.
 
-**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 10 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
+**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 5 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. La TX si ferma e **Abilita TX** si spegne: quando l'audio torna lo riaccendi tu. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
 
 **Potenza.** Accanto a Vol TX compare il cursore **Potenza** (0–100 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e cambiare la potenza RF. All'apertura della radio NBMODES legge la potenza e la mostra; la cambia soltanto quando muovi il cursore (un solo comando quando il cursore si ferma) e poi rilegge il valore preso davvero dalla radio. Con le radio che non la offrono (o con CAT «None», OmniRig, TCI) il cursore resta nascosto.
 
@@ -2535,7 +2535,7 @@ I colori seguono JTDX: **il colore riguarda sempre l'intera riga**.
 
 **Niente rosso sul DX e blu sul locatore** (dalla 1.11.0, voce 502). Le evidenze **rossa** (sul nominativo del DX) e
 **blu** (sul suo locatore) che NBMODES ereditava da WSJT-X Improved non ci sono più, in nessuna vista: le due caselle
-sono sparite dalle Impostazioni, così nessun colore copre quelli di NBMODES. L'avviso sonoro del DX e le evidenze che
+sono sparite dalle Impostazioni, così nessun colore copre quelli di NBMODES. Le evidenze che
 JTAlert o GridTracker mandano via UDP restano.
 
 Altri segni che puoi trovare sulla riga:
@@ -4292,7 +4292,7 @@ controlla, così non compaiono rossi falsi.
 - **ExtIO dell'architettura sbagliata**: una ExtIO a 32 bit non si carica nel NBMODES a 64 bit (e una a 64 bit non si carica in quello a 32 bit). Installa il NBMODES della stessa architettura della DLL, oppure usa SDRangel o un'altra sorgente.
 - **«Errore della sorgente SDR»**: l'SDR non si è aperto. Il riquadro rosso dice il motivo e aggiunge «Controlla File ›
   Sorgente SDR in ricezione. La scheda audio non c'entra.»
-- **Nessun audio**: dopo 10 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
+- **Nessun audio**: dopo 5 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
   sorgente manca (per esempio «l'SDR»).
 
 ## Correzione di frequenza (ppm)
@@ -5265,7 +5265,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
 ## Audio assente: nessuna decodifica
 
-**Cosa si vede.** Dopo 10 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 12 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti).
+**Cosa si vede.** Dopo 5 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 6 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti). La TX si ferma e **Abilita TX** si spegne: quando l'audio torna lo riaccendi tu.
 
 **Audio muto.** A volte la scheda funziona e manda dati, ma dentro non c'è nessun suono: la radio è spenta o ha lo squelch chiuso, il cavo è staccato, il canale virtuale è quello sbagliato o vuoto, l'ingresso è silenziato in Windows, oppure Vol RX o AGC sono al minimo. Succede anche se Windows 10 o 11 non lascia usare il microfono ai programmi (Impostazioni di Windows, *Privacy › Microfono*: le app desktop devono poterlo usare). In questo caso compare il riquadro **«Audio di ricezione muto»**, con la sorgente e da quanti secondi dura. Arriva dopo un periodo intero di ascolto senza suoni, mai prima di 20 s (65 s con i periodi da un minuto); il tempo in cui trasmetti, o in cui la radio trasmette per un altro programma, non conta. La TX non viene fermata. Se nel riquadro c'è già un altro errore, per esempio quello del CAT, l'avviso si aggiunge sotto e non lo copre. Quando il suono torna l'avviso sparisce da solo; se lo chiudi tu, non ricompare fino al silenzio seguente. Il caso è venuto dal registro di IK0NHT.
 
