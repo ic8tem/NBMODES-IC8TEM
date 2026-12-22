@@ -3391,6 +3391,10 @@ Viga: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Kahtlane rida: meteoorhajumise tekstirežiimides (veakontrollita) on rida, milles on alla kahe kutsungi, sageli müra. See ainult märgitakse, mitte kunagi ei eemaldata: kontrolli seda enne vastamist.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>See rida on eelmisest profiilist: võetakse ainult kutsung, midagi ei saadeta eetrisse.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19804,6 +19808,14 @@ Kas alustada?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Kustuta see profiil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Foxil on veel QSO-sid pooleli: lõpeta need või vajuta „Lähtesta“ enne profiili vahetamist</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Mõned selle profiili QSO-d ootavad veel saatmist Wavelogi, QRZ.com-i või Club Logi: neid ei saadeta. Logisse jäävad need alles.</translation>
     </message>
     <message>
         <source>Rename profile</source>

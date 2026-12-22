@@ -2814,6 +2814,10 @@ Eroare: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stațiile care mă cheamă, ținute la vedere cât timp lista se derulează: clic pentru a afișa rândul, dublu clic pentru a răspunde</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Această linie este din profilul folosit înainte: se preia doar indicativul, nu se transmite nimic.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17456,6 +17460,14 @@ Acțiunea nu poate fi anulată.</translation>
     <message>
         <source>Delete this profile…</source>
         <translation>Șterge acest profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox are încă QSO-uri în curs: termină-le sau apasă „Resetează” înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Unele QSO-uri ale acestui profil așteaptă încă să fie trimise la Wavelog, QRZ.com sau Club Log: nu vor fi trimise. Rămân în log.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

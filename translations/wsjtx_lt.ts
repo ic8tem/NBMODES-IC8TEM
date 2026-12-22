@@ -2814,6 +2814,10 @@ Klaida: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Mane šaukiančios stotys, matomos ir slenkant sąrašui: spustelėkite, kad pamatytumėte eilutę, dukart spustelėkite, kad atsakytumėte</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ši eilutė yra iš anksčiau naudoto profilio: paimamas tik šaukinys, nieko nesiunčiama.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17456,6 +17460,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>Ištrinti šį profilį…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox dar turi nebaigtų QSO: užbaikite juos arba paspauskite „Atstatyti“ prieš keisdami profilį</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Kai kurie šio profilio QSO dar laukia išsiuntimo į Wavelog, QRZ.com arba Club Log: jie nebus išsiųsti. Žurnale jie lieka.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

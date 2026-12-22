@@ -3381,6 +3381,10 @@ Error: %2 - %3</source>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ 可疑行：在流星散射文本模式中（无差错校验），少于两个呼号的行通常是噪声。它只会被标记，绝不会被删除：回复前请先检查。</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>此行来自之前使用的配置文件：只取呼号，不会发射。</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -20747,6 +20751,14 @@ Start?</source>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>删除此配置文件…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>狐狸仍有正在进行的 QSO：更换配置文件前请完成它们，或按“重置”</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>该配置文件的部分 QSO 仍在等待发送到 Wavelog、QRZ.com 或 Club Log：它们不会被发送，但仍保留在日志中。</translation>
     </message>
     <message>
         <source>Rename profile</source>

@@ -2813,6 +2813,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>תחנות שקוראות לי, נשארות גלויות בזמן שהרשימה נגללת: לחיצה מציגה את השורה, לחיצה כפולה עונה</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>השורה הזו היא מהפרופיל הקודם: נלקח רק סימן הקריאה, שום דבר אינו משודר.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>מחק פרופיל זה…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>ל-Fox יש עדיין QSO בעיצומם: סיים אותם או לחץ על “איפוס” לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>חלק מה-QSO של הפרופיל הזה עדיין ממתינים לשליחה אל Wavelog, QRZ.com או Club Log: הם לא יישלחו. הם נשארים ביומן.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

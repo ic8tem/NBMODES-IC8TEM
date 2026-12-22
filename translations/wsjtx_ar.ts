@@ -2817,6 +2817,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>المحطات التي تناديني، تبقى ظاهرة أثناء تمرير القائمة: انقر لإظهار السطر، وانقر نقراً مزدوجاً للرد</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>هذا السطر من الملف الشخصي المستخدم سابقاً: يؤخذ النداء فقط ولا يُبث أي شيء.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17462,6 +17466,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>حذف هذا الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>لا يزال لدى Fox اتصالات QSO جارية: أنهِها أو اضغط «إعادة ضبط» قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>بعض اتصالات QSO لهذا الملف الشخصي لا تزال تنتظر الإرسال إلى Wavelog أو QRZ.com أو Club Log: لن تُرسل. وتبقى في السجل.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

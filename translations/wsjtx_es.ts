@@ -3415,6 +3415,10 @@ Error: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Línea sospechosa: en los modos de texto de meteor scatter (sin control de errores) una línea con menos de dos indicativos suele ser ruido. Solo se marca, nunca se elimina: compruébala antes de responder.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Esta línea es del perfil usado antes: solo se toma el indicativo, no se transmite nada.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -20975,6 +20979,14 @@ El ALC solo se lee con Ajustes › Radio › Leer y mostrar PWR y ROE.
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Borrar este perfil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>El Fox todavía tiene QSO en curso: termínalos, o pulsa «Reiniciar», antes de cambiar de perfil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Algunos de sus QSO aún esperan ser enviados a Wavelog, QRZ.com o Club Log: no se enviarán. Permanecen en el log.</translation>
     </message>
     <message>
         <source>Rename profile</source>

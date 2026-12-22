@@ -3365,6 +3365,10 @@ Error: %2 - %3</source>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Підозрілий рядок: у текстових режимах метеорного розсіювання (без перевірки помилок) рядок, що має менше двох позивних, часто є шумом. Його лише позначено, ніколи не видалено: перевірте перед відповіддю.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Цей рядок із попереднього профілю: береться лише позивний, передачі немає.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19751,6 +19755,14 @@ ALC зчитується лише з Налаштування › Трансив
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Видалити цей профіль…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>У Fox ще є незавершені QSO: завершіть їх або натисніть «Скинути» перед зміною профілю</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Деякі QSO цього профілю ще чекають надсилання до Wavelog, QRZ.com або Club Log: їх не буде надіслано. У журналі вони залишаться.</translation>
     </message>
     <message>
         <source>Rename profile</source>

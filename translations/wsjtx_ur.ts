@@ -2813,6 +2813,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>مجھے کال کرنے والے اسٹیشن، فہرست اسکرول ہونے پر بھی نظر میں رہتے ہیں: لائن دکھانے کے لیے کلک، جواب دینے کے لیے ڈبل کلک</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>یہ سطر پچھلے پروفائل کی ہے: صرف کال سائن لیا جاتا ہے، کچھ بھی نشر نہیں ہوتا۔</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>یہ پروفائل حذف کریں…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox کے QSO ابھی جاری ہیں: پروفائل بدلنے سے پہلے انہیں مکمل کریں یا «ری سیٹ» دبائیں</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>اس پروفائل کے کچھ QSO ابھی Wavelog، QRZ.com یا Club Log کو بھیجے جانے کے منتظر ہیں: وہ نہیں بھیجے جائیں گے۔ وہ لاگ میں رہیں گے۔</translation>
     </message>
     <message>
         <source>Profile: %1</source>

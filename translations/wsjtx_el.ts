@@ -2813,6 +2813,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Σταθμοί που με καλούν, πάντα ορατοί ενώ η λίστα κυλά: κλικ για εμφάνιση της γραμμής, διπλό κλικ για απάντηση</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Αυτή η γραμμή είναι από το προηγούμενο προφίλ: λαμβάνεται μόνο το σήμα κλήσης, δεν εκπέμπεται τίποτα.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>Διαγραφή αυτού του προφίλ…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Το Fox έχει ακόμη QSO σε εξέλιξη: ολοκληρώστε τα ή πατήστε «Επαναφορά» πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Ορισμένα QSO αυτού του προφίλ περιμένουν ακόμη να σταλούν στο Wavelog, στο QRZ.com ή στο Club Log: δεν θα σταλούν. Παραμένουν στο log.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

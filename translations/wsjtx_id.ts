@@ -2812,6 +2812,10 @@ Kesalahan: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stasiun yang memanggil saya, tetap terlihat saat daftar bergulir: klik untuk menampilkan baris, klik ganda untuk menjawab</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Baris ini berasal dari profil sebelumnya: hanya tanda panggil yang diambil, tidak ada yang dipancarkan.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17452,6 +17456,14 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Delete this profile…</source>
         <translation>Hapus profil ini…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox masih memiliki QSO yang berlangsung: selesaikan, atau tekan Reset, sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Beberapa QSO profil ini masih menunggu dikirim ke Wavelog, QRZ.com, atau Club Log: QSO itu tidak akan dikirim. QSO tetap ada di log.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

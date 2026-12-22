@@ -2812,6 +2812,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>สถานีที่เรียกฉัน คงไว้ให้เห็นขณะรายการเลื่อน: คลิกเพื่อแสดงบรรทัด ดับเบิลคลิกเพื่อตอบ</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>บรรทัดนี้มาจากโปรไฟล์ที่ใช้ก่อนหน้า: ใช้เฉพาะคอลล์ไซน์ ไม่มีการส่งออกอากาศ</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17452,6 +17456,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>ลบโปรไฟล์นี้…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox ยังมี QSO ที่กำลังดำเนินอยู่: ทำให้เสร็จ หรือกด “รีเซ็ต” ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>QSO บางรายการของโปรไฟล์นี้ยังรอส่งไปยัง Wavelog, QRZ.com หรือ Club Log: จะไม่ถูกส่ง แต่ยังอยู่ในล็อก</translation>
     </message>
     <message>
         <source>Profile: %1</source>

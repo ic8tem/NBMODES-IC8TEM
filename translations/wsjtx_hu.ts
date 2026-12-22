@@ -3340,6 +3340,10 @@ Hiba: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Gyanús sor: a meteorszórásos szöveges módokban (hibaellenőrzés nélkül) a kettőnél kevesebb hívójelet tartalmazó sor gyakran zaj. Csak meg van jelölve, soha nem törlődik: válasz előtt ellenőrizze.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ez a sor a korábban használt profilból való: csak a hívójelet veszi át, adás nem történik.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19999,6 +20003,14 @@ Indítja?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Ennek a profilnak a törlése…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>A Foxnak még folyamatban lévő QSO-i vannak: profilváltás előtt fejezze be őket, vagy nyomja meg a Visszaállítás gombot</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>A profil néhány QSO-ja még elküldésre vár a Wavelog, a QRZ.com vagy a Club Log felé: nem lesznek elküldve. A naplóban megmaradnak.</translation>
     </message>
     <message>
         <source>Rename profile</source>

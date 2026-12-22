@@ -3378,6 +3378,10 @@ Kļūda: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Aizdomīga rinda: meteoru izkliedes teksta režīmos (bez kļūdu pārbaudes) rinda ar mazāk nekā diviem izsaukuma signāliem bieži ir troksnis. Tā ir tikai atzīmēta, nekad netiek noņemta: pārbaudiet to pirms atbildes.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Šī rinda ir no iepriekš lietotā profila: tiek paņemts tikai izsaukuma signāls, nekas netiek raidīts.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19678,6 +19682,14 @@ Sākt?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Dzēst šo profilu…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox vēl ir nepabeigti QSO: pabeidziet tos vai nospiediet „Atiestatīt” pirms profila maiņas</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Daži šī profila QSO vēl gaida nosūtīšanu uz Wavelog, QRZ.com vai Club Log: tie netiks nosūtīti. Žurnālā tie paliek.</translation>
     </message>
     <message>
         <source>Rename profile</source>

@@ -2813,6 +2813,10 @@ Feil: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stasjoner som kaller meg, alltid synlige mens listen ruller: klikk for å vise linjen, dobbeltklikk for å svare</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Denne linjen er fra den forrige profilen: bare kallesignalet hentes, ingenting sendes.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ Dette kan ikke angres.</translation>
     <message>
         <source>Delete this profile…</source>
         <translation>Slett denne profilen…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox har fortsatt QSO-er i gang: fullfør dem, eller trykk på Tilbakestill, før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Noen av QSO-ene i profilen venter fortsatt på å bli sendt til Wavelog, QRZ.com eller Club Log: de blir ikke sendt. De blir værende i loggen.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

@@ -3404,6 +3404,10 @@ Fejl: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Mistænkelig linje: i meteorscatter-tekstmodes (uden fejlkontrol) er en linje med færre end to kaldesignaler ofte støj. Den markeres kun, fjernes aldrig: kontroller den, før du svarer.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Denne linje er fra den tidligere profil: kun kaldesignalet overtages, der sendes ikke noget.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -20967,6 +20971,14 @@ Start?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Slet denne profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox har stadig QSO&apos;er i gang: afslut dem, eller tryk på Nulstil, før skift af profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Nogle af profilens QSO&apos;er venter stadig på at blive sendt til Wavelog, QRZ.com eller Club Log: de bliver ikke sendt. De bliver i loggen.</translation>
     </message>
     <message>
         <source>Rename profile</source>

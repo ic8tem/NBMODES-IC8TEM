@@ -2813,6 +2813,10 @@ Villa: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stöðvar sem kalla í mig, haldast sýnilegar meðan listinn skrunar: smelltu til að sýna línuna, tvísmelltu til að svara</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Þessi lína er úr fyrra sniði: aðeins kallmerkið er tekið, ekkert er sent.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>Eyða þessu sniði…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox er enn með QSO í gangi: ljúktu þeim, eða ýttu á Endurstilla, áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Sum QSO sniðsins bíða enn eftir að vera send til Wavelog, QRZ.com eða Club Log: þau verða ekki send. Þau eru áfram í loggnum.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

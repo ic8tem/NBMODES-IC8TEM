@@ -2812,6 +2812,10 @@ Error: %2 - %3</source>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>나를 호출하는 국, 목록이 스크롤되어도 계속 표시됨: 클릭하면 해당 줄 표시, 더블클릭하면 응답</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>이 줄은 이전 프로필의 것입니다: 콜사인만 가져오며 아무것도 송신하지 않습니다.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17452,6 +17456,14 @@ This cannot be undone.</source>
     <message>
         <source>Delete this profile…</source>
         <translation>이 프로필 삭제…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox의 QSO가 아직 진행 중입니다: 프로필을 변경하기 전에 교신을 마치거나 &apos;초기화&apos;를 누르십시오</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>이 프로필의 일부 QSO가 아직 Wavelog, QRZ.com 또는 Club Log로 전송되기를 기다리고 있습니다: 전송되지 않습니다. 로그에는 남아 있습니다.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

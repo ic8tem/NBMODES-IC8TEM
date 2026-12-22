@@ -2814,6 +2814,10 @@ Chyba: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stanice, které mě volají, zůstávají viditelné i při posouvání seznamu: kliknutím zobrazíte řádek, dvojklikem odpovíte</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Tento řádek je z dříve používaného profilu: převezme se jen značka, nic se nevysílá.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17456,6 +17460,14 @@ Tuto akci nelze vrátit zpět.</translation>
     <message>
         <source>Delete this profile…</source>
         <translation>Smazat tento profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox má ještě rozpracovaná QSO: před změnou profilu je dokončete, nebo stiskněte „Resetovat“</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Některá QSO tohoto profilu ještě čekají na odeslání do Wavelog, QRZ.com nebo Club Log: odeslána nebudou. V logu zůstanou.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

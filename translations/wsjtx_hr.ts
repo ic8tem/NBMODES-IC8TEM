@@ -3391,6 +3391,10 @@ Pogreška: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Sumnjiv redak: u meteor scatter tekstualnim načinima rada (bez provjere pogrešaka) redak s manje od dva pozivna znaka često je šum. Samo je označen, nikad uklonjen: provjerite ga prije odgovora.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ovaj je redak iz prethodno korištenog profila: preuzima se samo pozivni znak, ništa se ne odašilje.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19806,6 +19810,14 @@ Pokrenuti?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Izbriši ovaj profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox još ima QSO-ove u tijeku: završite ih ili pritisnite „Poništi” prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Neki QSO-ovi ovog profila još čekaju slanje na Wavelog, QRZ.com ili Club Log: neće biti poslani. Ostaju u logu.</translation>
     </message>
     <message>
         <source>Rename profile</source>

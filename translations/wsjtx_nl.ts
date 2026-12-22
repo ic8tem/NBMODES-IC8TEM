@@ -2813,6 +2813,10 @@ Fout: %2 - %3</translation>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stations die mij roepen, blijven in beeld terwijl de lijst scrolt: klik om de regel te tonen, dubbelklik om te antwoorden</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Deze regel komt uit het vorige profiel: alleen de roepnaam wordt overgenomen, er wordt niets uitgezonden.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -17454,6 +17458,14 @@ Dit kan niet ongedaan worden gemaakt.</translation>
     <message>
         <source>Delete this profile…</source>
         <translation>Dit profiel verwijderen…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>De Fox heeft nog lopende QSO&apos;s: rond ze af, of druk op &apos;Resetten&apos;, voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Enkele QSO&apos;s van dit profiel wachten nog op verzending naar Wavelog, QRZ.com of Club Log: ze worden niet verzonden. Ze blijven in het log.</translation>
     </message>
     <message>
         <source>Profile: %1</source>

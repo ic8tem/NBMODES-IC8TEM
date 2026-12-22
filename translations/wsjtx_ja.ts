@@ -3407,6 +3407,10 @@ Error: %2 - %3</source>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ 疑わしい行: メテオスキャッタのテキストモード(エラーチェックなし)では、コールサインが2つ未満の行はしばしば雑音です。印が付くだけで削除はされません: 応答する前に確認してください。</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>この行は前のプロファイルのものです: コールサインだけを取り込み、送信はしません。</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -20841,6 +20845,14 @@ ALC は 設定 › 無線機 › リグのPWRとSWRを表示 の場合のみ読�
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>このプロファイルを削除…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox の QSO がまだ進行中です: プロファイルを変更する前に終えるか、「リセット」を押してください</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>このプロファイルの QSO の一部は、Wavelog、QRZ.com、Club Log への送信をまだ待っています: 送信されません。ログには残ります。</translation>
     </message>
     <message>
         <source>Rename profile</source>

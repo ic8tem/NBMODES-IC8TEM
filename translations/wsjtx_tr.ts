@@ -3388,6 +3388,10 @@ Hata: %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Şüpheli satır: meteor scatter metin modlarında (hata kontrolü yok) ikiden az çağrı işareti olan bir satır çoğu zaman gürültüdür. Yalnızca işaretlenir, asla silinmez: cevap vermeden önce kontrol edin.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Bu satır önceki profilden: yalnızca çağrı işareti alınır, yayın yapılmaz.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19799,6 +19803,14 @@ Başlatılsın mı?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Bu profili sil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox&apos;un hâlâ süren QSO&apos;ları var: profili değiştirmeden önce bitirin veya “Sıfırla” düğmesine basın</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Bu profilin bazı QSO&apos;ları hâlâ Wavelog, QRZ.com veya Club Log&apos;a gönderilmeyi bekliyor: gönderilmeyecekler. Logda kalırlar.</translation>
     </message>
     <message>
         <source>Rename profile</source>

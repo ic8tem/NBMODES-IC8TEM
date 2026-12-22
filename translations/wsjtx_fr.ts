@@ -3393,6 +3393,10 @@ Erreur : %2 - %3</translation>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Ligne suspecte : dans les modes texte meteor scatter (sans contrôle d'erreur) une ligne avec moins de deux indicatifs est souvent du bruit. Elle est seulement marquée, jamais supprimée : vérifiez-la avant de répondre.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Cette ligne vient du profil utilisé avant : seul l&apos;indicatif est repris, rien n&apos;est émis.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -19797,6 +19801,14 @@ Démarrer ?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Supprimer ce profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Le Fox a encore des QSO en cours : terminez-les, ou appuyez sur « Réinitialiser », avant de changer de profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Certains de ses QSO attendent encore d&apos;être envoyés à Wavelog, QRZ.com ou Club Log : ils ne seront pas envoyés. Ils restent dans le log.</translation>
     </message>
     <message>
         <source>Rename profile</source>

@@ -4084,6 +4084,10 @@ Errore: %2 - %3</translation>
         <source>Live activity is paused while earlier entries are visible.</source>
         <translation>L&apos;attività in tempo reale è in pausa mentre sono visibili le voci precedenti.</translation>
     </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Questa riga è del profilo usato prima: si prende solo il nominativo, non si trasmette niente.</translation>
+    </message>
 </context>
 <context>
     <name>EchoGraph</name>
@@ -22600,6 +22604,14 @@ Avvio?</translation>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Delete this profile…</source>
         <translation>Elimina questo profilo…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Il Fox ha ancora QSO in corso: finiscili, o premi «Ripristina», prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Alcuni suoi QSO aspettano ancora di andare a Wavelog, QRZ.com o Club Log: non saranno mandati. Restano nel log.</translation>
     </message>
     <message>
         <source>Rename profile</source>
