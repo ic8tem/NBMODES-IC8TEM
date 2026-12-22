@@ -133,9 +133,13 @@ private Q_SLOTS:
     s.setValue ("Configuration/CATSerialPort", "COM8");
     QVERIFY (!keepDial (rig, "FT8", rigOf (s), "FT8", 144174000ull));           // stesso modello, altra radio
     s.setValue ("Configuration/Rig", "None");
+    s.setValue ("Configuration/SoundInName", "USB Audio CODEC");
     auto const none = rigOf (s);
     s.setValue ("Configuration/CATSerialPort", "COM9");
-    QVERIFY (keepDial (none, "FT8", rigOf (s), "FT8", 14074000ull));            // senza CAT tutti e due
+    QVERIFY (keepDial (none, "FT8", rigOf (s), "FT8", 14074000ull));            // senza CAT tutti e due, stessa scheda audio
+    s.setValue ("Configuration/SoundInName", "2-USB Audio CODEC");
+    QVERIFY (!keepDial (none, "FT8", rigOf (s), "FT8", 14074000ull));           // altra scheda: un'altra radio
+    QVERIFY (!keepDial (rig, "FT8", none, "FT8", 14074000ull));                 // da una radio col CAT a una senza
   }
 
   void freeNames ()

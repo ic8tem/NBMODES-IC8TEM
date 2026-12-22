@@ -1384,7 +1384,8 @@ this profile** button or a double click on the name.
 | Radio, audio, SDR, cluster, servers for other programs | those of before are closed, those of the chosen profile are opened |
 | Decodes in Band activity and RX Frequency | they stay (the last 1000 lines of each pane); a line with the profile name marks the change |
 | Double click on a line from before the change | it takes only the callsign and **does not transmit**: that station was heard by the other radio. For the same reason the right button offers neither the call nor the spot |
-| Frequency | with the same radio and the same mode it stays where it is; otherwise the one of the chosen profile applies |
+| Frequency | with the same radio and the same mode it stays where it is. With another radio or another mode it works as when the program starts: the radio goes to the standard frequency of the mode, on the band it is on |
+| Frequency without CAT | with the same sound card and the same mode it stays where it is; otherwise the last one used in that profile applies |
 | Callsign and locator | those of the chosen profile |
 | Sub-profiles («Callsign and grid locator») | there is a single list for all; the tick goes to the one with the callsign of the chosen profile (if it is missing, it is added) |
 | Log file (ADIF) | the same for all, unless you chose another one in one profile |

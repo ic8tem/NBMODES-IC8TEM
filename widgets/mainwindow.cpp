@@ -2405,7 +2405,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   if(m_bFast9) m_bFastMode=true;
   ui->cbFast9->setChecked(m_bFast9 or m_bFastMode);
 
-  set_mode (m_mode);
+  // IC8TEM-Claude (22/12, voce 650): dopo un cambio di profilo con la stessa radio e lo stesso modo la radio resta dov'e'. Il cambio di
+  // modo dell'avvio aspettava la sua prima risposta e poi la portava sulla frequenza standard (da 14,0755 a 14,074)
+  set_mode (m_mode, nbm::fullprof::dialKept () ? ModeEntry::RetunePolicy::Preserve : ModeEntry::RetunePolicy::Working);
   ui->sbSubmode->setValue (vhf || m_mode == "Q65" || m_mode == "JT65" ? m_nSubMode : 0);   // voce 148: JT65 B/C senza VHF
   // IC8TEM-Claude (11/12, voce 270): lucchetti e fumetti di Q65 e JT65 quando pillole e tendine esistono gia'
   QTimer::singleShot (0, this, [this] {nbmExpRefresh (false);});

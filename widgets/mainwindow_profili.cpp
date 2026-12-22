@@ -624,7 +624,13 @@ void MainWindow::nbmFullOpen ()
   if (!h.valid) return;
   h.dialKept = nbm::fullprof::keepDial (h.rig, h.mode, nbm::fullprof::rigOf (*m_settings)
                                         , m_settings->value (QStringLiteral ("Common/Mode"), QStringLiteral ("FT8")).toString (), h.dial);
-  if (h.dialKept) m_settings->setValue (QStringLiteral ("Common/DialFreq"), h.dial);
+  if (h.dialKept)
+    {
+      m_settings->setValue (QStringLiteral ("Common/DialFreq"), h.dial);
+      // senza CAT la frequenza dell'avvio viene da qui (voce 448)
+      m_settings->setValue (QStringLiteral ("NBM/QrgNoCat/Freq"), h.dial.toLongLong ());
+      m_settings->setValue (QStringLiteral ("NBM/QrgNoCat/Mode"), h.mode);
+    }
   SwitchNotice::step (tr ("Reading the settings…"));
 }
 
@@ -671,6 +677,11 @@ void MainWindow::nbmFullPut ()
 void nbm::fullprof::hideNotice ()
 {
   SwitchNotice::done ();
+}
+
+bool nbm::fullprof::dialKept ()
+{
+  return handover ().dialKept;
 }
 
 // dalle Impostazioni: se cambiano nominativo o locatore, il profilo attivo li segue

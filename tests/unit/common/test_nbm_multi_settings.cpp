@@ -407,11 +407,17 @@ private slots:
       s.setValue ("MultiSettings/default/Configuration/MyCall", "K9XYZ");
     }
     MultiSettings ms {QString {}, ini_};
-    ms.select_configuration ("default");
+    {
+      Window w {&ms};
+      ms.select_configuration ("default");
+    }
     QVERIFY (!ms.exit ());
     QCOMPARE (call (ms), QStringLiteral ("K9XYZ"));
     QCOMPARE (onDisk ("MultiSettings/Default (2)/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
-    ms.select_configuration ("Default (2)");
+    {
+      Window w {&ms};
+      ms.select_configuration ("Default (2)");
+    }
     QVERIFY (!ms.exit ());
     QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
     QCOMPARE (onDisk ("MultiSettings/default/Configuration/MyCall").toString (), QStringLiteral ("K9XYZ"));

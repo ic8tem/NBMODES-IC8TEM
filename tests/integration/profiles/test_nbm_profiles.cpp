@@ -7,6 +7,7 @@
 //  - refusedWhileEnableTx: con Abilita TX acceso non si cambia; una finestra dice perche', radio e audio restano come sono.
 //  - decodesStay: le righe di Attivita' di banda e di Frequenza RX restano, in ordine e una volta sola, anche dopo due cambi.
 //  - frequencyStaysOnTheSameRadio: stessa radio e stesso modo, la frequenza non si muove; con un'altra radio vale la sua.
+//  - frequencyWithoutCat: senza CAT la radio e' la stessa se la scheda audio e' la stessa; con un'altra scheda vale la frequenza del profilo.
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
@@ -766,6 +767,28 @@ private Q_SLOTS:
     SAME (one.hz (), quint64 (14075500));   // la radio lasciata non si tocca
     CHECK (s.silent ());
     CHECK (s.close ());
+  }
+
+  void frequencyWithoutCat ()
+  {
+    QString const contest = QStringLiteral ("Contest"), six = QStringLiteral ("Sei metri");
+    Station s {QStringLiteral ("PROFNOCAT")};
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14075500),
+                    {{contest, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardA, 0, 7074000)},
+                     {six, profile (QStringLiteral ("IU8TSV"), QStringLiteral ("JN62"), kCardB, 0, 50315500)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    s.listen (8);   // la radio finta di Hamlib parte da 145 MHz e ci mette un attimo
+    CHECK (s.switchTo (contest).contains (QStringLiteral ("frequenza tenuta 14075500 Hz")));
+    s.listen (8);
+    CHECK (s.switchTo (six).contains (QStringLiteral ("frequenza del profilo 50315500 Hz")));
+    s.listen (8);
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    // nel .ini la frequenza con cui ogni profilo si e' chiuso
+    SAME (s.saved (Station::groupOf (kHome) + QStringLiteral ("Common/DialFreq")).toULongLong (), 14075500ull);
+    SAME (s.saved (Station::groupOf (contest) + QStringLiteral ("Common/DialFreq")).toULongLong (), 14075500ull);
+    SAME (s.saved (QStringLiteral ("Common/DialFreq")).toULongLong (), 50315500ull);
   }
 
   void oldConfigurationsFound ()

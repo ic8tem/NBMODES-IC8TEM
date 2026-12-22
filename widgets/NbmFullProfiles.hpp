@@ -41,6 +41,9 @@ namespace nbm
     // via l'avviso «Cambio profilo» (mainwindow_profili.cpp): sta sopra a tutto e coprirebbe un messaggio d'errore
     void hideNotice ();
 
+    // dopo un cambio con la stessa radio e lo stesso modo: la frequenza non si muove (mainwindow_profili.cpp)
+    bool dialKept ();
+
     // «MultiSettings/CurrentName» e «MultiSettings/<nome>»
     inline QString currentKey () {return QLatin1String (kRoot) + QLatin1Char ('/') + QLatin1String (kCurrentName);}
     inline QString groupOf (QString const& name) {return QLatin1String (kRoot) + QLatin1Char ('/') + name;}
@@ -191,12 +194,17 @@ namespace nbm
       return cut (light, 12) + QStringLiteral (" · ") + cut (full, 12);
     }
 
-    // quale radio e' e dove e' attaccata (gruppo Configuration)
+    // quale radio e' e dove e' attaccata (gruppo Configuration). Senza CAT le porte rimaste scritte non contano e il programma non sa
+    // quale radio ha davanti: e' la stessa se il suono arriva dalla stessa scheda
     inline QVariantMap rigOf (QSettings& s)
     {
       auto const rig = s.value (QStringLiteral ("Configuration/Rig")).toString ();
       QVariantMap r;
-      if (rig.isEmpty () || rig == QLatin1String ("None")) return r;   // senza CAT le porte rimaste scritte non contano
+      if (rig.isEmpty () || rig == QLatin1String ("None"))
+        {
+          r.insert (QStringLiteral ("SoundInName"), s.value (QStringLiteral ("Configuration/SoundInName")).toString ());
+          return r;
+        }
       r.insert (QStringLiteral ("Rig"), rig);
       for (auto const& k : {"CATSerialPort", "CATNetworkPort", "CATTCIPort", "CATUSBPort"})
         r.insert (QLatin1String (k), s.value (QLatin1String ("Configuration/") + QLatin1String (k)).toString ());
