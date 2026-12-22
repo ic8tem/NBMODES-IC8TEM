@@ -385,7 +385,8 @@ void MainWindow::nbmMenuTree ()
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,
-                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup")});
+                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup"),
+                          act ("nbmActQ65MultiFtol")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)

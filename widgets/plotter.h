@@ -102,6 +102,10 @@ public:
   // IC8TEM-Claude (11/12, voce 178, proposta FSK441 15): finestra DF vera del decoder MSHV (FSK441: toni 882-2205 Hz
   // ±400 Hz) al posto di quella F Tol di MSK144; lowHz = highHz = 0 la toglie
   void setNbmMsWindow (int lowHz, int highHz, QString const& caption);
+  // IC8TEM-Claude (22/12, voce 564, bozzetto Spettro approvato): Q65, FTOL multiplo. Finestre strette tratteggiate sulla
+  // frequenza RX (il plotter la sa gia') e su quelle dei chiamanti del Pile-up, larghe ±halfHz piu' il segnale, al
+  // posto di quella F Tol; halfHz = 0 le toglie. Ridisegna solo se qualcosa e' cambiato
+  void setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption);
   void setSuperFox(bool b);
   void setSuperHound(bool b);
   void setRxBand(QString band);
@@ -304,6 +308,9 @@ private:
   qint32  m_tol;
   int m_nbmMsLowHz {0}, m_nbmMsHighHz {0};   // voce 178
   QString m_nbmMsCaption;
+  QVector<int> m_nbmQ65CallerHz;   // voce 564
+  int m_nbmQ65HalfHz {0};
+  QString m_nbmQ65Caption;
   qint32  m_lastMouseX;
   qint32  m_lastPaintedX;
   qint32  m_j;

@@ -1,0 +1,133 @@
+// NBMODES-IC8TEM - Q65, FTOL multiplo a finestre strette: la parte della finestra principale (GPLv3)
+// IC8TEM-Claude (22/12, voce 564, ex 175/195 = proposta Q4 di studi/PROPOSTE-Q65.md; IC8TEM: «q65 avevo in testa di
+// creare un sistema per abbassare l'ftol al minimo e creare un ascolto multiplo di spettro audio spezzettato»): le
+// finestre le cerca il decoder (lib/qra/q65/q65_windows.f90, lib/q65_decode.f90). Qui sta solo quello che serve alla
+// finestra principale: tempo massimo, bit da passare al decoder, riga di riepilogo, frequenze dei chiamanti. Larghezza
+// e passo stanno in una tabella sola, quella del decoder (q65_window_plan.h). Funzioni pure: test_nbm_q65_windows.
+#ifndef NBM_Q65_WINDOWS_HPP
+#define NBM_Q65_WINDOWS_HPP
+
+#include <algorithm>
+#include <cstdio>
+#include <cstring>
+
+#include <QString>
+#include <QVector>
+
+#include "lib/qra/q65/q65_window_plan.h"
+
+namespace nbm
+{
+  namespace q65win
+  {
+    // chiave nel .ini; spento di serie: chi non lo accende non vede nessun cambiamento
+    inline char const * settingsKey () {return "NBM/Q65MultiFtol";}
+
+    // nexp_decode, bit liberi nel Q65: 16 = acceso, 17-23 = tempo massimo in decimi di secondo dall'inizio della
+    // decodifica (0 = senza limite). Li legge lib/decoder_engine.f90. Non i bit 8-15: li' jt9 in streaming e l'FST4
+    // mettono il livello del noise blanker, e le finestre si accenderebbero senza che nessuno le chieda (revisione)
+    constexpr int kOnFlag = 1 << 16;
+    constexpr int kTenthsShift = 17;
+    constexpr int kTenthsMax = 127;
+
+    // Fino a quando le finestre possono lavorare, in decimi di secondo dall'inizio della decodifica, compresa quella
+    // normale. La decodifica parte a 13,8 s nei 15 s, 27,6 nei 30 (28,8 con «Decode after EME delay»), 56,4 nei 60,
+    // 117,5 nei 120, 296,6 nei 300 (MainWindow::fixStop): se dopo tocca a me trasmettere, la risposta deve essere pronta
+    // prima dell'inizio del periodo (restano 1,2 | 2,4 o 1,2 | 3,6 | 2,5 | 3,4 s), con 0,2-0,4 s per la finestra
+    // principale. Solo in ascolto c'e' piu' tempo, ma si finisce molto prima della decodifica successiva. Un WAV aperto
+    // a mano non ha fretta: nessun limite, stesso risultato su ogni PC.
+    inline int maxTenths (int periodSeconds, bool emeDelay, bool txMayFollow, bool fromDisk = false)
+    {
+      if (fromDisk) return 0;
+      switch (periodSeconds)
+        {
+        case 15: return txMayFollow ? 10 : 40;
+        case 30: return txMayFollow ? (emeDelay ? 9 : 20) : 80;
+        case 60: return txMayFollow ? 32 : 120;
+        case 120: return txMayFollow ? 22 : 120;
+        case 300: return txMayFollow ? 30 : 120;
+        }
+      return 10;
+    }
+
+    // Nel periodo dopo puo' toccare a me trasmettere? Non basta guardare «Abilita TX»: a fine decodifica la TX la
+    // riaccende il programma, con la Multi Answer (prossimo della coda, o CQ), l'Aggancio e le attese W&R e W&P
+    // (revisione: li' la risposta partiva in ritardo, col tempo piu' lungo del solo ascolto)
+    inline bool txMayFollow (bool txOn, bool multiAnswer, bool callArm, bool waitFeatures, bool dxCall)
+    {
+      return txOn || multiAnswer || callArm || (waitFeatures && dxCall);
+    }
+
+    inline int decodeBits (int tenths)
+    {
+      return kOnFlag | (std::max (0, std::min (tenths, kTenthsMax)) << kTenthsShift);
+    }
+
+    // Riga di riepilogo del decoder, prima di <DecodeFinished>: finestre provate, saltate perche' il tempo era finito,
+    // tempo speso. Non e' una decodifica: va solo nel registro
+    struct Summary
+    {
+      int done {0};
+      int skipped {0};
+      int ms {0};
+    };
+
+    inline bool isSummary (char const * line)
+    {
+      return line && !std::strncmp (line, "<Q65Windows>", 12);
+    }
+
+    // «<Q65Windows> done=N skipped=M ms=T»; falso (e out com'era) se la riga e' rotta
+    inline bool parseSummary (char const * line, Summary * out)
+    {
+      if (!isSummary (line) || !out) return false;
+      Summary s;
+      int used {0};
+      if (std::sscanf (line, "<Q65Windows> done=%9d skipped=%9d ms=%9d%n", &s.done, &s.skipped, &s.ms, &used) != 3) return false;
+      if (s.done < 0 || s.skipped < 0 || s.ms < 0) return false;
+      for (auto const * rest = line + used; *rest; ++rest)
+        if (*rest != ' ' && *rest != '\r' && *rest != '\n') return false;
+      *out = s;
+      return true;
+    }
+
+    // Finestre dei chiamanti disegnate sulla cascata, oltre a quella di RX: con piu' di cosi' non si leggerebbe niente
+    constexpr int kMaxDrawnCallers = 24;
+
+    // Riga dell'elenco Pile-up (lib/get_q3list.f90, formato 1000: numero, punto, frequenza in 6 caratteri, nominativo...):
+    // la frequenza del chiamante, 0 se la riga non e' in quel formato
+    inline int callerHz (QString const& row)
+    {
+      if (row.size () < 9 || row.at (2) != QLatin1Char ('.')) return 0;
+      bool ok {false};
+      int const hz = row.mid (3, 6).trimmed ().toInt (&ok);
+      return ok && hz > 0 && hz < 6000 ? hz : 0;
+    }
+
+    // Le frequenze da segnare: al massimo kMaxDrawnCallers, i chiamanti sentiti da meno tempo (colonna delle ore), come
+    // fa il decoder che parte dai piu' recenti. L'elenco arriva invece in ordine di frequenza
+    template <class Rows> QVector<int> recentCallers (Rows const& rows)
+    {
+      struct Caller {int hz; double hours;};
+      QVector<Caller> found;
+      for (QString const& row : rows)
+        {
+          int const hz = callerHz (row);
+          if (!hz) continue;
+          bool ok {false};
+          double const hours = row.mid (28, 7).trimmed ().toDouble (&ok);
+          found.append (Caller {hz, ok ? hours : 1e6});
+        }
+      std::stable_sort (found.begin (), found.end (), [] (Caller const& a, Caller const& b) {return a.hours < b.hours;});
+      QVector<int> list;
+      for (auto const& caller : found)
+        {
+          if (list.size () >= kMaxDrawnCallers) break;
+          if (!list.contains (caller.hz)) list.append (caller.hz);
+        }
+      return list;
+    }
+  }
+}
+
+#endif

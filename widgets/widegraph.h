@@ -76,6 +76,7 @@ public:
   void   clearReferenceSpectrum(bool reference_spectrum_available);
   void   setTol(int n);
   void   setNbmMsWindow (int lowHz, int highHz, QString const& caption);   // IC8TEM-Claude (11/12, voce 178)
+  void   setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption);   // voce 564
   void   setSuperFox(bool b);
   void   setSuperHound(bool b);
   int    smoothYellow();

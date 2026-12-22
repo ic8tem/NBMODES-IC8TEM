@@ -1933,6 +1933,12 @@ private:
   void nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod);
   void nbmApplyQ65Preset (QString const& id);       // IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso
   void nbmQ65CheckSettings (bool always, QString const& head = {});   // voce 193: avvisi su TX, Max Drift, EME e F Tol
+  // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo a finestre strette (widgets/NbmQ65Windows.hpp)
+  bool nbmQ65MultiFtol () const;             // scelta accesa e in uso: solo in Q65 e senza «Single decode»
+  void nbmQ65WindowsView ();                 // scritta della scheda e finestre tratteggiate sulla cascata
+  bool nbmQ65WindowsSummary (QByteArray const& line);   // riga di riepilogo del decoder: vero se era quella
+  QAction * m_nbmQ65MultiAct {nullptr};
+  qint64 m_nbmQ65WindowsMs {0};              // tempo speso nelle finestre dalla decodifica in corso
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera
   int m_nbmLowRam {0};                        // 0 normale ... 3 massima riduzione
   qint64 m_nbmLowRamChanged {0};

@@ -108,6 +108,13 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Already off by default on PCs with fewer than 4 threads.")},
         {"q65_avg", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Averaging (Q65, JT65)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › AP and averaging"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 and JT65 only, every period"), 3, 3, false, false, false, {}, 0, nullptr, false},
+        // IC8TEM-Claude (22/12, voce 564): stima dal banco: con tanti segnali deboli costa meno di prima (60A a -27 dB: da 11
+        // a 4 s di CPU per periodo), con segnali forti o una stazione sola 1-2 s in piu' (x3 sul core lento, 60 s = 5-10 %);
+        // RAM uguale. Il tempo vero di ogni decodifica e' nel registro («Q65 finestre strette: ... ms»)
+        {"q65_multi", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 multiple FTOL (narrow windows)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening"),
+         5, 0, false, false, false, {}, 0,
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On a slow PC the last windows are skipped: they never delay your answer."), false},
 
         // --- decoder in piu' e fase tardiva ---
         {"late", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase (3rd decode)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › FT8/FT4 late phase"),

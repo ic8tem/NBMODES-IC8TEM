@@ -977,6 +977,12 @@ void WideGraph::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
   ui->widePlot->setNbmMsWindow (lowHz, highHz, caption);
 }
 
+// IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo
+void WideGraph::setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption)
+{
+  ui->widePlot->setNbmQ65Windows (callerHz, halfHz, caption);
+}
+
 void WideGraph::setTol(int n)                                         //setTol
 {
   ui->widePlot->setTol(n);

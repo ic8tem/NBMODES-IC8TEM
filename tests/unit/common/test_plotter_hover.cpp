@@ -139,6 +139,103 @@ private slots:
     QVERIFY (p.hoverLastRegion ().contains (QPoint {1000, 100}));
   }
 
+  // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo. Le colonne della cascata cambiate dalle finestre strette, a gruppi
+  // (inizio e larghezza in pixel), lontano dalla didascalia che sta in basso
+  static QVector<QPair<int, int>> changedColumns (QImage const& a, QImage const& b, int y)
+  {
+    QVector<QPair<int, int>> groups;
+    for (int x = 0; x < a.width (); ++x)
+      {
+        if (a.pixel (x, y) == b.pixel (x, y)) continue;
+        if (!groups.isEmpty () && groups.last ().first + groups.last ().second == x) ++groups.last ().second;
+        else groups << qMakePair (x, 1);
+      }
+    return groups;
+  }
+
+  void q65NarrowWindows ()
+  {
+    CPlotter p;
+    setup (p);
+    p.setMode ("Q65");
+    p.setSubMode (0);
+    p.setNsps (60., 6912);
+    p.setBinsPerPixel (3);         // 3500 Hz in 1600 pixel: RX e chiamanti dentro la cascata
+    p.setTol (1000);               // con 1000 Hz la finestra dell'F Tol non si disegna
+    double const hzPerPixel = p.fSpan () / p.breadth ();
+    double const signal = 65. * 12000. / 7200.;   // larghezza di un Q65-60A
+    QImage const none = full (p);
+    // accese senza chiamanti: solo RX, larga il segnale piu' la mezza larghezza per parte
+    p.setNbmQ65Windows ({}, 20, "FTOL multiplo");
+    auto const rx = changedColumns (none, full (p), 100);
+    QCOMPARE (rx.size (), 1);
+    QVERIFY2 (qAbs (rx[0].second * hzPerPixel - (signal + 40.)) <= 3. * hzPerPixel, qPrintable (QString::number (rx[0].second)));
+    // un chiamante a 700 Hz: una finestra uguale in piu', al suo posto; quello sulla frequenza RX non la raddoppia
+    p.setNbmQ65Windows ({700, 1500}, 20, "FTOL multiplo");
+    auto const two = changedColumns (none, full (p), 100);
+    QCOMPARE (two.size (), 2);
+    QCOMPARE (two[1], rx[0]);
+    QVERIFY (qAbs (two[0].second - two[1].second) <= 1);
+    QVERIFY (qAbs ((two[1].first - two[0].first) * hzPerPixel - 800.) <= 2. * hzPerPixel);
+    // fuori dalla cascata: niente
+    p.setNbmQ65Windows ({30000}, 20, "FTOL multiplo");
+    QImage const onlyRx = full (p);
+    QCOMPARE (changedColumns (none, onlyRx, 100), rx);
+    // chiamanti vicini a RX: le finestre si sovrappongono ma non si sommano (il centro di quella di RX resta uguale)
+    p.setNbmQ65Windows ({1460, 1470, 1480, 1520, 1530, 1540}, 20, "FTOL multiplo");
+    QImage const crowd = full (p);
+    int same = 0;
+    for (int x = rx[0].first; x < rx[0].first + rx[0].second; ++x) same += crowd.pixel (x, 100) == onlyRx.pixel (x, 100);
+    QVERIFY2 (same >= rx[0].second - 12, qPrintable (QString::number (same)));   // tranne i bordi tratteggiati (due per chiamante)
+    // spente: la cascata di prima
+    p.setNbmQ65Windows ({}, 0, {});
+    QCOMPARE (full (p), none);
+    // negli altri modi non si disegnano
+    p.setMode ("FT8");
+    p.setRxFreq (1500);
+    QImage const ft8 = full (p);
+    p.setNbmQ65Windows ({700}, 20, "FTOL multiplo");
+    p.setRxFreq (1500);
+    QCOMPARE (full (p), ft8);
+  }
+
+  // le stesse finestre ogni 2 s (il giro della finestra principale) non fanno ridisegnare niente
+  void q65SameWindowsCostNothing ()
+  {
+    struct Paints : QObject
+    {
+      int n {0};
+      bool eventFilter (QObject *, QEvent * e) override {if (e->type () == QEvent::Paint) ++n; return false;}
+    } paints;
+    CPlotter p;
+    setup (p);
+    p.setMode ("Q65");
+    p.setNsps (60., 6912);
+    p.setBinsPerPixel (3);
+    p.setNbmQ65Windows ({700, 900}, 5, "FTOL multiplo");
+    QCoreApplication::processEvents ();
+    p.installEventFilter (&paints);
+    p.setNbmQ65Windows ({700, 900}, 5, "FTOL multiplo");
+    QCoreApplication::processEvents ();
+    QCOMPARE (paints.n, 0);
+    p.setNbmQ65Windows ({700, 950}, 5, "FTOL multiplo");
+    QCoreApplication::processEvents ();
+    QCOMPARE (paints.n, 1);
+    // costo di un disegno con tutte le finestre che la finestra principale puo' passare
+    QVector<int> many;
+    for (int i = 0; i < 24; ++i) many << 300 + 100 * i;
+    QElapsedTimer t;
+    p.setNbmQ65Windows ({}, 0, {});
+    t.start ();
+    for (int i = 0; i < 50; ++i) p.DrawOverlay ();
+    double const plain = t.nsecsElapsed () / 1e6 / 50;
+    p.setNbmQ65Windows (many, 5, "FTOL multiplo");
+    t.start ();
+    for (int i = 0; i < 50; ++i) p.DrawOverlay ();
+    double const windows = t.nsecsElapsed () / 1e6 / 50;
+    qInfo ("MISURA voce 564, segni della cascata 1600x400: %.3f ms, con 25 finestre strette %.3f ms", plain, windows);
+  }
+
   void measure ()
   {
     CPlotter p;
