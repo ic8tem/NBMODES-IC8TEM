@@ -107,10 +107,11 @@ void MainWindow::nbmLateSnapshot (int samples)
   int const n = qBound (0, samples > 0 ? samples : m_ihsym * kHsymSamples, full);
   if (n < (m_mode == "FT4" ? 6 * 12000 : 12 * 12000)) return;
   m_nbmLateBuf = QVector<short> (dec_data.d2, dec_data.d2 + n);
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  qint64 const per = qint64 (m_TRperiod > 0 ? m_TRperiod * 1000 : 15000);
-  m_nbmLateUtc = QDateTime::fromMSecsSinceEpoch ((now / per) * per, Qt::UTC).toString ("hhmmss");
-  m_nbmLateSnapMs = now;
+  // IC8TEM-Claude (22/12, voce 590, controllo incrociato della 1.13): l'ora del periodo con l'orologio corretto, lo stesso
+  // del decoder principale. Con quello di Windows, e il PC avanti oltre 0,6 s, le righe (L) portavano l'ora del periodo
+  // dopo: la risposta del DX trovata qui fermava la mia TX e la spostava sopra di lui, e la Multi Answer la perdeva
+  m_nbmLateUtc = nbm::clockfix::periodUtc (nbmDecodeClockMs (), m_TRperiod);
+  m_nbmLateSnapMs = QDateTime::currentMSecsSinceEpoch ();   // solo per misurare quanto dura la decodifica finale
   m_nbmLateMode = m_mode;
   // 6/12 (revisione): la frequenza del periodo si fissa qui. Le fonti tardive arrivano nel periodo dopo, magari dopo
   // un cambio di banda: il filtro a priori (spento di serie dai 50 MHz) e la banda per PSKReporter sono di questo periodo
@@ -128,6 +129,7 @@ void MainWindow::nbmLateMaybeStart ()
   if (m_closing) return;   // voce 559: la finestra si chiude, niente decoder nuovi
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const finalMs = now - m_nbmLateSnapMs;
+  nbmLateHourLog (false);   // voce 516
   auto skip = [this] (QString const& why) {
       LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": saltata (" << why.toStdString () << ")");
       m_nbmLateBuf.clear ();
@@ -155,7 +157,7 @@ void MainWindow::nbmLateMaybeStart ()
   tmp.cd ("tardiva");
   // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
-  auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
+  auto const wav = tmp.filePath (nbm::clockfix::periodDate (nbmDecodeClockMs (), m_nbmLateUtc) + "_" + m_nbmLateUtc + ".wav");   // voce 590
   bool const ft4 = m_nbmLateMode == "FT4";
   if (!writeWav (wav, m_nbmLateBuf, ft4 ? 90000 : kLateSamples)) {skip ("non riesco a scrivere " + wav); return;}
   // 1.0.3: seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350 periodi del 1/12
@@ -222,6 +224,8 @@ void MainWindow::nbmLateMaybeStart ()
         }
       else if (m_nbmLateDecSkip > 0)
         --m_nbmLateDecSkip;
+      else if (!nbmLateDecodiumDue ())
+        ++m_nbmLateHour.decodiumSkipped;   // voce 516: nel registro una volta all'ora, non a ogni periodo
       else if (m_nbmLateDecProc && m_nbmLateDecProc->state () != QProcess::NotRunning)
         LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": Decodium ancora occupato col periodo prima, saltato");
       else
@@ -232,6 +236,8 @@ void MainWindow::nbmLateMaybeStart ()
               m_nbmLateDecProc->setProcessChannelMode (QProcess::SeparateChannels);
               // IC8TEM-Claude (4/12, risorse): nel Job Object dei decoder, per misurarne la CPU anche da finito
               nbm::trackChildProcess (m_nbmLateDecProc.data ());
+              connect (m_nbmLateDecProc.data (), &QProcess::started, this,   // voce 516
+                       [this] {m_nbmLateHour.decodium.add (m_nbmLateHour.decodiumClock.elapsed ());});
               // IC8TEM-Claude (4/12, log IK0NHT): nel registro di IK0NHT Decodium usciva a ogni periodo con
               // 0xC00000FD (stack overflow), 271 volte su 271, e non veniva mai fermato. Ora si contano gli errori
               // di fila (codice diverso da 0, crash, mancato avvio): al primo si scrive l'inizio dello stderr
@@ -299,6 +305,8 @@ void MainWindow::nbmLateMaybeStart ()
           UINT const oldErrMode = SetErrorMode (0);
           SetErrorMode (oldErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
 #endif
+          ++m_nbmLateHour.decodiumRun;
+          m_nbmLateHour.decodiumClock.start ();
           m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", wav});
           nbmPriorityLateChild (m_nbmLateDecProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
 #ifdef Q_OS_WIN
@@ -323,6 +331,8 @@ void MainWindow::nbmLateMaybeStart ()
     {
       m_nbmLateProc = new QProcess {this};
       nbm::trackChildProcess (m_nbmLateProc.data ());   // IC8TEM-Claude (4/12, risorse): CPU anche da finito
+      connect (m_nbmLateProc.data (), &QProcess::started, this,   // voce 516
+               [this] {m_nbmLateHour.beta8.add (m_nbmLateHour.beta8Clock.elapsed ());});
       connect (m_nbmLateProc.data (), QOverload<int, QProcess::ExitStatus>::of (&QProcess::finished), this,
                [this, proc = m_nbmLateProc.data ()] (int code, QProcess::ExitStatus st) {
                  // IC8TEM-Claude (18/12, voce 496, IC8TEM: «Riavvio da solo»): il decoder tardivo e' gia' un processo
@@ -360,6 +370,7 @@ void MainWindow::nbmLateMaybeStart ()
   UINT const oldLateErrMode = SetErrorMode (0);
   SetErrorMode (oldLateErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
 #endif
+  m_nbmLateHour.beta8Clock.start ();
   m_nbmLateProc->start (exe, args);
 #ifdef Q_OS_WIN
   SetErrorMode (oldLateErrMode);
@@ -369,12 +380,47 @@ void MainWindow::nbmLateMaybeStart ()
             << m_nbmLateSeen.size () << " righe note)");
 }
 
+// IC8TEM-Claude (22/12, voce 516, IC8TEM: «Sì, segnale»): Decodium solo quando serve (nbm::late::decodiumDue). Le righe
+// sono quelle del decoder principale, anche nascoste dai filtri. Il periodo e' quello della decodifica appena finita, non
+// m_nbmLateUtc: quello viene dall'ora del PC senza la correzione dell'orologio e, col PC avanti, e' gia' il periodo dopo
+// (il conto sarebbe sempre «vecchio»). In Fox le righe non passano dal conto: Decodium parte sempre
+bool MainWindow::nbmLateDecodiumDue () const
+{
+  auto const& start = m_activeJt9Decode.context.sequenceStart;
+  int const lines = nbm::late::mainLines (m_nbmStatKey, nbm::spie::periodKey (start), m_nbmStatN, m_nbmDecodeFinalPass);
+  bool const always = m_auto || m_transmitting || m_QSOProgress != CALLING || SpecOp::FOX == m_specOp
+    || !ui->dxCallEntry->text ().trimmed ().isEmpty ();
+  qint64 const ms = start.isValid () ? start.toMSecsSinceEpoch () : m_nbmLateSnapMs;
+  // mezzo secondo in piu': in FT4 l'inizio del periodo puo' essere arrotondato al secondo
+  return nbm::late::decodiumDue (lines, (ms + 500) / (m_nbmLateMode == "FT4" ? 7500 : 15000), always);
+}
+
+void MainWindow::nbmLateHourLog (bool closing)
+{
+  static QElapsedTimer const clock = [] {QElapsedTimer t; t.start (); return t;} ();
+  auto const line = m_nbmLateHour.take (clock.elapsed (), closing);
+  if (!line.isEmpty ()) LOG_INFO ("FASE TARDIVA, " << line.toStdString ());
+}
+
+// voce 516: riga gia' mostrata, uguale oppure con un nominativo che la fonte tardiva non sa risolvere («<...>»). Queste
+// si cercano solo fra le righe degli ultimi 30 s (periodo tardivo e passate anticipate): la tabella ne tiene fino a 4000
+bool MainWindow::nbmLateAlreadySeen (QString const& msg) const
+{
+  if (m_nbmLateSeen.contains (msg)) return true;
+  if (!msg.contains (QLatin1String ("..."))) return false;
+  qint64 const from = QDateTime::currentMSecsSinceEpoch () - 30000;
+  for (auto it = m_nbmLateSeen.cbegin (); it != m_nbmLateSeen.cend (); ++it)
+    if (it.value () >= from && nbm::late::sameUnresolved (msg, it.key ())) return true;
+  return false;
+}
+
 // IC8TEM-Claude (22/12, voce 559, IU1DOF): alla chiusura i due decoder tardivi si fermano a finestra intera. Prima li
 // cancellava ~QWidget, a membri gia' distrutti: finished() arrivava lo stesso e NBMODES andava in crash (vedi
 // NbmChildProcess.hpp). Da closeEvent e, per le uscite che non ci passano, dal distruttore
 void MainWindow::nbmLateShutdown ()
 {
   m_nbmLatePending = false;
+  nbmLateHourLog (true);   // voce 516: anche l'ora incompleta
   using namespace nbm::childproc;
   auto const beta8 = stopSilently (m_nbmLateProc.data ());
   auto const decodium = stopSilently (m_nbmLateDecProc.data ());
@@ -426,7 +472,7 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
   if (bandIdx >= 0)
   {
     auto const band = m_nbmLateBand[bandIdx].second;
-    auto const c = nbm::late::countBatch (rawLines, utc, [this] (QString const& m) {return m_nbmLateSeen.contains (m);},
+    auto const c = nbm::late::countBatch (rawLines, utc, [this] (QString const& m) {return nbmLateAlreadySeen (m);},
                                           band.first, band.second);
     if (nbm::late::foreignBatch (c))
       {
@@ -444,7 +490,7 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
       if (!m.hasMatch () || m.captured (1) != utc) continue;
       ++lines;
       auto const msg = lateNorm (m.captured (5));
-      if (m_nbmLateSeen.contains (msg)) {++known; continue;}
+      if (nbmLateAlreadySeen (msg)) {++known; continue;}
       QString why;
       if (!nbmLatePlausible (msg, &why))
         {
@@ -474,7 +520,8 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
         if (view == nbm::LineView::RxFrequencyOnly)
           {
             hideLeft = true;
-            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me o del DX, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me o del DX, nascosta dai filtri "
+                      << (nbmLateShowRight (DecodedText {l}) ? "solo in Attivita' di banda: " : "(Frequenza RX non la scrive): ") << l.toStdString ());
           }
       }
       // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT.
@@ -740,7 +787,21 @@ DecodeOutputPlan::RoutingDecision MainWindow::nbmLateRouting (DecodedText const&
 }
 
 // come nel percorso normale: niente finestra a destra durante il pounce o con Best S+P armato in FT4
+bool MainWindow::nbmRightClosed () const
+{
+  return pounce || (m_bestSP.armed () && m_mode == "FT4");
+}
+
 bool MainWindow::nbmLateShowRight (DecodedText const& dt) const
 {
-  return nbmLateRouting (dt).displayRight && !pounce && (!m_bestSP.armed () || m_mode != "FT4");
+  return nbmLateRouting (dt).displayRight && !nbmRightClosed ();
+}
+
+// IC8TEM-Claude (22/12, voce 576, revisione): riga per me che Frequenza RX non scrivera' (nbm::mineOnlyLeft)
+bool MainWindow::nbmMineOnlyLeft (DecodedText const& dt) const
+{
+  auto const routing = nbmLateRouting (dt);
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), m_config.my_callsign (), +baseOf),
+                            routing.displayRight, nbmRightClosed (), SpecOp::FOX == m_specOp);
 }

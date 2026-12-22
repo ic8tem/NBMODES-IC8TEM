@@ -1048,9 +1048,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
     {
       connect(m_soundInput, &AudioInputSource::error, this, &MainWindow::showSoundInError);
     }
-  // IC8TEM-Claude (20/12, voce 551): sul Mac l'errore non cancella la scheda scelta (si riapre da sola, per nome)
-  if (nbm::audiostall::invalidateInputOnError ())
-    connect(m_soundInput, &AudioInputSource::error, &m_config, &Configuration::invalidate_audio_input_device);
+  // IC8TEM-Claude (22/12, voce 571): WSJT-X qui cancellava anche la scheda scelta. Resta scelta, e si riapre da sola
+  // (nbmReconnectTick) cercata per nome
   // connect(m_soundInput, &AudioInputSource::status, this, &MainWindow::showStatusMessage);
   connect (&m_audioThread, &QThread::finished, m_soundInput, &QObject::deleteLater);
 
@@ -5093,7 +5092,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
         {
           auto const linePeriod = decodedtext.string ().left (6).trimmed ();
-          nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
+          nbmMaCollect (decodedtext, nbm::ma::lateLineStale (nbm::clockfix::nowMs (), m_TRperiod, linePeriod, m_nbmMaPeriod));   // voce 590: orologio corretto
         }
     }
   if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext);   // voce 555
@@ -5361,8 +5360,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       }
     }
     if (!m_tci_tx_audio) {
-      // IC8TEM-Claude (22/12, voce 551, terza revisione): sul Mac la scheda si cerca per nome: quella salvata, dopo uno stop o
-      // un cavo riattaccato, ha un numero vecchio e la prima TX falliva. Su Windows e Linux e' la stessa richiesta di prima
+      // IC8TEM-Claude (22/12, voce 551, terza revisione): la scheda si cerca per nome: quella salvata, dopo uno stop o un cavo
+      // riattaccato, ha un numero vecchio e la prima TX falliva
       if (transmit_sink_changed || m_config.restart_audio_output ()) nbmReopenTxCard ();
     }
     if (!was_monitoring && receive_source_changed && !m_tci_audio)
@@ -9999,6 +9998,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
         nbmTxSwitchHeard (decodedtext);                 // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
+        // voce 576 (revisione): chi chiama me si vede sempre. Se un filtro toglie la riga di qui e Frequenza RX non la
+        // scrive (W&P armato...), resta in Attivita' di banda. Cambia solo la vista
+        bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
 
         // insert blank line, but only if not filtered and no decodes
@@ -10010,7 +10012,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
           }
-          if (SpecOp::FOX != m_specOp && (!filtered or m_config.filters_for_Wait_and_Pounce_only()) && m_config.insert_blank ()) {
+          if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && m_config.insert_blank ()) {
             QString band;
             if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
               band = ' ' + decodeContext.band;
@@ -10047,7 +10049,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
         // show distance and bearing
         if (DecodeOutputPlan::shouldDisplayLeft(bAvgMsg, decodeContext.mode,
-                                                decodeContext.specOp, filtered,
+                                                decodeContext.specOp, hiddenLeft,
                                                 m_config.filters_for_Wait_and_Pounce_only())) {
           QString distance = calculateDistanceAndBearing(decodedtext);
           displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification);
@@ -10214,7 +10216,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                  bAvgMsg, for_us)) {
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 
-        if(!pounce && (!m_bestSP.armed () or m_mode!="FT4")) {
+        if (!nbmRightClosed ()) {
           // insert blank line when band was changed
           if (m_config.insert_blank () && SpecOp::FOX!=m_specOp && m_band_changed && (m_currentBandPeriod == nominalRxBand ())) {
             if (ui->actionUse_Dark_Style->isChecked()) {
@@ -12458,13 +12460,20 @@ bool MainWindow::startSoundcardInputStream ()
     {
       LOG_INFO ("Scheda audio: \"" << saved.deviceName ().toStdString ()
                 << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
-      if (nbm::audiostall::cardsByName ()) nbmReopenTxCard ();   // Mac: di solito e' lo stesso codec USB
+      nbmReopenTxCard ();   // di solito e' lo stesso codec USB
     }
-  // sul Mac una scheda che non c'e' non si apre: ogni 5 s erano un errore e tre righe di registro. La serie riguarda
-  // l'elenco e la apre quando torna. Con l'SDR acceso la partenza passa comunque da qui (SdrAudioInput::start)
-  if (!present && !saved.isNull () && nbm::audiostall::cardsByName ()
+  // una scheda che non c'e' non si apre: ogni 5 s erano un errore e tre righe di registro, e Windows, che va per numero,
+  // poteva aprirne un'altra (voce 571). La serie riguarda l'elenco e la apre quando torna. Con l'SDR acceso la partenza
+  // passa comunque da qui (SdrAudioInput::start)
+  if (!present && !saved.isNull ()
       && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()))
-    return false;
+    {
+      // voce 571: il flusso rimasto aperto si chiude adesso, una volta per serie. Su Windows puo' volerci fino a 5 s: meglio
+      // ora che quando la scheda torna o NBMODES si chiude. E spegnendo e riaccendendo il Monitor si riapriva col numero
+      // vecchio
+      if (!m_nbmAudioReconnect.retrying () || m_nbmAudioReconnect.attempts () <= 1) Q_EMIT stopAudioInputStream ();
+      return false;
+    }
   Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor

@@ -2522,6 +2522,7 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 ### What always passes
 
 - Lines **for you** (also with the base callsign: «IZ7NLJ» if you use «IZ7NLJ/P») and those of the **DX in progress** always pass the filters of the window.
+- If a **Hide** choice removes from Band Activity a station that calls you (for example because already worked), you see it in Rx Frequency. While W&P is armed that window stands still: then the line stays in Band Activity (from the version after 1.12.0).
 - Message type filters never hide messages with your callsign.
 - The **Bypass** button overrides all of them: with Bypass on, not even Only LoTW, Hide worked before, continents, territories, keywords and ignored stations hide anything, even if they stay ticked.
 - In the meteor scatter modes only countries apply (DXCC show only/hide); continents, grids, «only new» and «hide worked before» do not remove lines.
@@ -5142,7 +5143,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
 | Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
 
-**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
+**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 
@@ -5363,6 +5364,10 @@ with a small change so that it builds (`tools/decodium-jt9-patch.py`). It is not
 
 **Where you see it:** **Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)**. Lines found this way carry
 "(L)".
+
+**When it runs:** it is the source that loads the processor most. It runs when the main decoder has found at least 10
+lines; on a quiet band it runs in one period out of four. During a QSO, with transmission enabled or with a callsign in
+the DX Call box, it always runs.
 
 > **Windows 7.** The Decodium `jt9` is built with Qt6 and needs **Windows 10 or later**. On Windows 7 the late phase
 > works with the other two sources (beta8 and MSHV).
