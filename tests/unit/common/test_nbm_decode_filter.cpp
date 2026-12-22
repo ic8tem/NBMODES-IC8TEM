@@ -319,7 +319,9 @@ private Q_SLOTS:
     QVERIFY2 (skip.isValid (), qPrintable (skip.errorString ()));
     for (auto const * key : {"NBM/Filter/ForRxFrequency", "NBM/Filter/ForDecodes", "NBM/Filter/OnlyNew", "NBM/Filter/On"})
       QVERIFY2 (!skip.match (QString::fromLatin1 (key)).hasMatch (), key);
-    for (auto const * key : {"Common/RxFreq", "Common/TxFreq", "Common/DialFreq", "MainWindow/geometry"})
+    // RxFreq_old si riscrive a ogni cambio della frequenza RX: riempirebbe il registro
+    for (auto const * key : {"Common/RxFreq", "RxFreq_old", "Common/FST4W_RxFreq", "Common/TxFreq", "TxFreq_old", "Common/DialFreq",
+                             "MainWindow/geometry"})
       QVERIFY2 (skip.match (QString::fromLatin1 (key)).hasMatch (), key);
   }
 

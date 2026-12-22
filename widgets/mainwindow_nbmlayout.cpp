@@ -5185,7 +5185,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         h.reserve (skipped.size ());
         for (auto const& k : m_settings->allKeys ())
           {
-            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq$|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
+            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq(?!uency)|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
             auto it = skipped.constFind (k);
             if (it == skipped.cend ()) it = skipped.insert (k, skip.match (k).hasMatch ());
             if (it.value ()) continue;
