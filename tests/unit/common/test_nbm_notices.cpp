@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM, voce 581 (dai registri di IK0NHT): gli avvisi della barra di stato nascosta coprono una scritta che c'e' gia'.
 #include <QtTest>
+#include <QScrollBar>
 
 #include <QHBoxLayout>
 #include <QListWidget>
@@ -195,6 +196,30 @@ private:
     w.statusBar ()->showMessage ("uno", 60000);
     QTRY_VERIFY (w.strip (late)->isVisible ());
     QCOMPARE (w.shown (), 0);
+  }
+
+  // TCI caduto: lo stesso avviso ogni 5 s, coi secondi nuovi, e' una riga sola; l'elenco aperto non torna in cima
+  Q_SLOT void repeatedEveryFiveSeconds ()
+  {
+    Window581 w;
+    for (int i = 0; i < 19; ++i) w.statusBar ()->showMessage (QString {"avviso %1x"}.arg (i));
+    Window list {w.board, nullptr};
+    list.resize (300, 160);
+    list.show ();
+    auto * bar = list.findChild<QListWidget *> ()->verticalScrollBar ();
+    showRed (w.statusBar (), "TCI: 5 s", 6000);
+    QVERIFY (bar->maximum () > 0);
+    bar->setValue (bar->maximum ());
+    int const at = bar->value ();
+    for (int s = 10; s <= 60; s += 5)
+      {
+        w.now = w.now.addSecs (5);
+        showRed (w.statusBar (), QString {"TCI: %1 s"}.arg (s), 6000);
+      }
+    QCOMPARE (w.board->history ().size (), 20);
+    QCOMPARE (w.board->history ().first ().text, QString {"TCI: 60 s"});
+    QCOMPARE (w.board->history ().at (1).text, QString {"avviso 18x"});
+    QCOMPARE (bar->value (), at);
   }
 
   Q_SLOT void lastTwentyAndCountdownsOnce ()

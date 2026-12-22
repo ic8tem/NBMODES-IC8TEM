@@ -8,6 +8,7 @@
 #include <QMouseEvent>
 #include <QProgressBar>
 #include <QRegularExpression>
+#include <QScrollBar>
 #include <QStatusBar>
 #include <QStatusTipEvent>
 #include <QVBoxLayout>
@@ -160,10 +161,10 @@ namespace nbm
           return;
         }
       Notice const n {clock_ (), text, bar_ && bar_->property (kRed).toBool ()};
-      // un conto alla rovescia, o lo stesso rifiuto ripetuto mentre si vede ancora: una riga sola, con l'ora nuova
+      // un conto (ogni secondo, o ogni 5 s quello del TCI caduto), o lo stesso rifiuto ripetuto mentre si vede ancora: una riga sola, con l'ora nuova
       bool const countdown = active_ && !history_.isEmpty () && history_.first ().red == n.red
         && (history_.first ().text == text
-            || (sameButNumbers (history_.first ().text, text) && history_.first ().when.secsTo (n.when) <= 2));
+            || (sameButNumbers (history_.first ().text, text) && history_.first ().when.secsTo (n.when) <= 6));
       if (countdown) history_.first () = n;
       else history_.prepend (n);
       while (history_.size () > kKept) history_.removeLast ();
@@ -252,6 +253,7 @@ namespace nbm
 
     void Window::fill ()
     {
+      int const at = list_->verticalScrollBar ()->value ();   // chi legge un avviso vecchio resta dov'e'
       list_->clear ();
       if (!board_) return;
       for (auto const& n : board_->history ())
@@ -262,6 +264,8 @@ namespace nbm
           item->setForeground (QColor {Qt::black});
         }
       if (!list_->count ()) new QListWidgetItem {tr ("No notices yet."), list_};
+      list_->doItemsLayout ();
+      list_->verticalScrollBar ()->setValue (at);
     }
   }
 }
