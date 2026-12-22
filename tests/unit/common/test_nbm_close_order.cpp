@@ -61,6 +61,53 @@ private Q_SLOTS:
       }
   }
 
+  // voce 696 (IU1DOF, 22/12): l'aggiornamento si riavvia solo a mouse e tastiera fermi, e lo dice un minuto prima
+  void updateRestartIsAnnounced ()
+  {
+    using Say = closing::UpdateWait::Say;
+    closing::UpdateWait w;
+    QList<Say> said;
+    for (int i = 0; i < 5; ++i) said << w.step (true, 30000 + 20000 * i, false);
+    QCOMPARE (said, (QList<Say> {Say::Nothing, Say::Nothing, Say::Announce, Say::Nothing, Say::Nothing}));
+    QCOMPARE (w.step (true, 120000, false), Say::Restart);
+    // il mouse si muove dopo l'avviso: si toglie l'avviso e si riparte da capo
+    for (int i = 0; i < 3; ++i) w.step (true, 60000, false);
+    QCOMPARE (w.step (true, 3000, false), Say::Withdraw);
+    QCOMPARE (w.step (true, 3000, false), Say::Nothing);
+    QCOMPARE (w.ticks, 0);
+    // lo stesso se si accende la TX
+    for (int i = 0; i < 4; ++i) w.step (true, 60000, false);
+    QCOMPARE (w.step (false, 90000, false), Say::Withdraw);
+    // operatore al PC: mai
+    for (int i = 0; i < 50; ++i) QCOMPARE (w.step (true, 29999, false), Say::Nothing);
+    // non si sa da quanto e' fermo: conta solo la stazione, sempre con l'avviso
+    said.clear ();
+    for (int i = 0; i < 6; ++i) said << w.step (true, -1, false);
+    QCOMPARE (said.count (Say::Announce), 1);
+    QCOMPARE (said.last (), Say::Restart);
+    // MAP65 aperto: si prova senza annunciare; chiuso MAP65, prima l'avviso e poi un minuto intero
+    said.clear ();
+    for (int i = 0; i < 5; ++i) said << w.step (true, 60000, true);
+    QCOMPARE (said.count (Say::Nothing), 5);
+    QCOMPARE (w.step (true, 60000, false), Say::Announce);
+    QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    QCOMPARE (w.step (true, 60000, false), Say::Restart);
+
+    // riavvio fallito (disco pieno): si riprova dopo mezz'ora e di nuovo con l'avviso, mai in silenzio
+    w.failed ();
+    for (int i = 0; i < 90; ++i) QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    said.clear ();
+    for (int i = 0; i < 6; ++i) said << w.step (true, 60000, false);
+    QCOMPARE (said.count (Say::Announce), 1);
+    QCOMPARE (said.last (), Say::Restart);
+
+    auto const setup = body (source ("widgets/mainwindow_nbmlayout.cpp"), QStringLiteral ("void MainWindow::nbmSetupUpdater"));
+    int const ask = setup.indexOf (QStringLiteral ("m_nbmUpdateWait.step (idle, nbm::Updater::inputIdleMs (), silent)"));
+    QVERIFY (ask > 0);
+    QVERIFY (ask < setup.indexOf (QStringLiteral ("applyAndRestart (")));
+  }
+
   void whoIsAskedAndWhoIsTold ()
   {
     QVERIFY (closing::askOperator (false, false, true, true, true, false));

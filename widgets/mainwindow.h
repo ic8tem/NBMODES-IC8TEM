@@ -141,6 +141,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "JttyTransmitQueue.hpp"
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
+#include "widgets/NbmCloseOrder.hpp"   // voce 696: nbm::closing::UpdateWait
 #include "widgets/NbmBandSchedule.hpp"
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
@@ -1519,6 +1520,8 @@ private:
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
     int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
     bool answered {false};  // 18/12 (voce 499): rimesso in coda dalla tacca dopo avermi gia' risposto
+    bool clicked {false};   // voce 694: scelto dall'operatore: valgono le ripetizioni delle Impostazioni, non le prove della MA
+    bool calledMe {false};  // voce 695: mi stava chiamando: se un clic gli toglie il posto torna in coda
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1585,7 +1588,17 @@ private:
   bool nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
-  void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
+  // voci 693-695 (IU1DOF, 22/12): stazione scelta dall'operatore con la Multi Answer accesa
+  void nbmMaClickServe (QString const& call, bool txWasOff);
+  void nbmMaForgetChosen ();           // il bersaglio non c'e' piu' o l'ha scelto la MA
+  bool nbmMaChosenWaits (bool withQso) const;   // in coda c'e' un'altra stazione cliccata (withQso: o un QSO a meta')
+  void nbmMaTargetYields (QString const& forCall);   // il bersaglio che non mi ha mai risposto lascia il posto; se mi chiamava torna in coda
+  bool nbmMaChosenActive () const;     // il bersaglio e' scelto dall'operatore: contano le ripetizioni delle Impostazioni
+  bool nbmMaNextChosen ();             // ripetizioni finite: un'altra stazione cliccata aspetta? si passa a lei
+  void nbmMaChosenLeft ();
+  int nbmMaRepeatsShown () const;
+  QPair<int, int> nbmMaTargetTries () const;           // chiamate gia' contate e limite, da mostrare
+  void nbmMaQsoLogged (QString const& call, bool closedBefore = false, bool alone = false);   // voce 538: closedBefore dal contesto del QSO
   void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic);   // voce 538: QSO chiuso in aria
   // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, file della sessione e avviso a fine sessione
   bool nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode, QByteArray const& adif);
@@ -1766,6 +1779,9 @@ private:
   QHash<QString, QString> m_nbmMaToMe;       // W2: nel periodo, chi mi ha risposto (nominativo -> riga)
   QString m_nbmMaPeriod;
   QString m_nbmMaTarget;
+  NbmMaEntry m_nbmMaTargetEntry;       // voce 695: com'era in coda il bersaglio seriale
+  QString m_nbmMaChosen;               // voce 694: nominativo base dell'ultimo bersaglio scelto dall'operatore (vuoto = no)
+  bool m_nbmMaYield {false};           // voce 695: alla prossima decodifica chi non mi ha risposto lascia il posto
   int m_nbmMaTries {0};
   QString m_nbmMaTargetSince;          // 18/12 (voce 499): periodo in cui il bersaglio seriale e' stato preso
   bool m_nbmMaTargetAnswered {false};  // 18/12 (voce 499): il bersaglio seriale mi ha risposto (se no lo lascio dopo 3)
@@ -1829,8 +1845,11 @@ private:
     bool tx1 {false};      // 6/12 (IC8TEM): cliccato dall'operatore, mando il Tx1 (nominativo e locatore) finche' risponde
     QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
     bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
+    bool clicked {false};  // voce 694: scelto dall'operatore
+    NbmMaEntry entry;      // voce 695: com'era in coda, per rimettercelo se un clic gli toglie lo slot
   };
   QList<NbmMaSlot> m_nbmMaSlots;
+  int nbmMaSlotLimit (NbmMaSlot const& sl) const;   // voce 694: chiamate al massimo, da mostrare
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
   // IC8TEM-Claude (22/12, voce 553): registrazione chiesta da uno slot della MA (non dal pulsante dell'operatore); file
@@ -2805,7 +2824,7 @@ private:
   QString m_nbmBeepPeriod;
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
-  int m_nbmUpdateIdleTicks {0};
+  nbm::closing::UpdateWait m_nbmUpdateWait;   // voce 696: stazione, mouse e tastiera fermi da due minuti
   int m_nbmUpdateWaitTold {0};            // voci 631 e 671: che cosa si e' detto a video che si aspetta (nbm::Updater::Wait)
   bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
 

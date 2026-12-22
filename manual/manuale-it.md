@@ -239,6 +239,19 @@ Registrazione), spenta di serie: nel log va 144,174 MHz invece di 144,1762.
 
 Vedi «Le opzioni» nel capitolo **Multi Answer** e «Opzioni del QSO registrato» nel capitolo **Log e servizi in rete**.
 
+## Multi Answer: comandi tu quando clicchi
+
+Con la **Multi Answer** accesa la stazione che clicchi tu ha la precedenza (voci 693, 694 e 695, IU1DOF):
+
+- **Con la TX ferma** la prima trasmissione va subito a lei. Prima partiva un CQ.
+- **Se la Multi Answer sta chiamando uno che non ha mai risposto**, passa subito alla stazione cliccata. Un QSO già
+  avviato si finisce prima.
+- **Valgono le tue Ripetizioni senza risposta** (*Impostazioni › Generale*), non le 3 o 4 prove della Multi Answer. Alla
+  fine la TX si ferma; torna al CQ solo se hai acceso **poi CQ**.
+
+Per chi ti chiama non cambia niente. Inoltre, se cancelli il DX dopo la sua conferma, il QSO si registra e la Multi Answer
+non riaccende più la TX da sola (voce 697).
+
 ## Nessun QSO perso o doppio
 
 - **Alla chiusura** (voce 585): prima di chiudersi NBMODES registra i QSO finiti che aspettano ancora: quelli in coda,
@@ -496,6 +509,8 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 
 - **Controllo degli aggiornamenti** (voce 563, IK0NHT) 90 secondi dopo ogni avvio e poi ogni 24 ore; dopo un errore
   riprova dopo un'ora. Prima si faceva solo all'avvio e al massimo una volta al giorno.
+- **Riavvio annunciato** (voce 696, IU1DOF): dopo **Installa ora** NBMODES aspetta che per 2 minuti siano fermi, oltre
+  alla stazione, anche mouse e tastiera, e avvisa un minuto prima di riavviarsi. Vale dal prossimo aggiornamento.
 - **Impostazioni messe da parte** (voce 546, IU1DOF): prima di aggiornare NBMODES mette da parte le impostazioni e, se
   al primo avvio mancano, sono rovinate o senza nominativo, le rimette da solo. Dopo l'aggiornamento non parte mai una
   seconda copia vuota. Vale per gli aggiornamenti che partono dalla 1.13.0, quindi dal prossimo.
@@ -2641,7 +2656,7 @@ Nel riquadro **Comportamento**, sulla riga del watchdog, ci sono le regole che f
 | **Permetti la TX sulla stessa frequenza del DX** | FT8/FT4: se chiami il DX sulla sua frequenza e lui risponde a un altro, la TX continua. Spenta: la TX si ferma, come in WSJT-X e JTDX, per non coprire la stazione che il DX ha scelto (di solito trasmette proprio lì, nel tuo stesso periodo). Fox/Hound, contest, Caccia W&P+ e Multi Answer tengono lo stop. Chiesta da IK0NHT | accesa |
 | **CQ direzionali solo se per me** | le risposte automatiche ai CQ (Wait and Pounce, «CQ:») saltano i CQ direzionali non per te: un altro continente (CQ NA dall'Europa), CQ DX dal tuo continente, CQ con una frequenza (CQ 145). Il doppio clic resta sempre libero | accesa |
 
-Le ripetizioni e lo stop per DX non decodificato valgono in FT8, FT4 e FT2 con *Auto Seq* acceso; non con Multi Answer, Fox/Hound e contest. Lo stop per DX non decodificato viene da un'idea di JTDX 2.2.160; «poi attendi il DX…» è nato da una richiesta di IK0NHT.
+Le ripetizioni e lo stop per DX non decodificato valgono in FT8, FT4 e FT2 con *Auto Seq* acceso; non con Multi Answer, Fox/Hound e contest. Eccezione: con la Multi Answer le ripetizioni valgono per le stazioni che clicchi tu. Lo stop per DX non decodificato viene da un'idea di JTDX 2.2.160; «poi attendi il DX…» è nato da una richiesta di IK0NHT.
 
 **Esempio.** Chiami K1ABC con Ripetizioni senza risposta 4 e **poi CQ** spento. Dopo 4 chiamate intere senza risposta la TX si ferma, senza accendere la radio per la quinta, e K1ABC resta nel Nominativo DX: se lo senti di nuovo, premi Abilita TX. Se invece K1ABC sparisce del tutto dal waterfall (QSB, QRT), con **Ferma la TX se il DX non è decodificato per: 3** la TX si ferma già dopo 3 periodi in cui non lo decodifichi; con **poi attendi il DX…** spuntata NBMODES lo richiama da solo appena ricompare.
 
@@ -3488,7 +3503,7 @@ La scelta vale solo per quella stazione; la preferenza salvata non cambia. Le du
 - con il **tuo** nominativo composto o non standard il Tx1 è obbligatorio («Con il tuo nominativo (composto o non standard) il Tx1 è obbligatorio: non si può saltare.»);
 - in **Fox/Hound** i messaggi li decide il doppio clic;
 - nei **contest** (NA VHF, Field Day, RTTY, WW Digi, ARRL Digi, Q65 Pile-up) si parte dal rapporto; nel contest EU VHF si parte dal Tx1;
-- con la **Multi Answer** accesa il doppio clic mette la stazione in coda (vedi il capitolo Multi Answer).
+- con la **Multi Answer** accesa il doppio clic chiama subito la stazione, o la mette in coda se c'è un QSO avviato (vedi il capitolo Multi Answer).
 
 **Nominativi non standard.** Un nominativo composto (per esempio `PJ4/K1ABC`) o non standard si manda fra `< >`, come fa WSJT-X. Anche un QSO fra **due** nominativi non standard ora va fino in fondo, con la regola di MSHV (per esempio `IZ7NLJ/P` con `IK0NHT/QRP`): prima Tx1 e rapporto non si potevano comporre e il QSO si fermava. Vale fuori dai contest. Restano due limiti del protocollo, uguali in WSJT-X, MSHV e JTDX: un nominativo di più di 11 caratteri, e due nominativi entrambi non standard già di base quando uno dei due ha anche una barra (per esempio `/P`). In questi casi il QSO si ferma al rapporto.
 
@@ -3516,7 +3531,7 @@ C'è un limite che nessun programma può togliere: i simboli già trasmessi port
 - La scelta di una stazione in JTAlert o GridTracker vale come il doppio clic in NBMODES: nel tuo periodo di TX parte subito.
 - Un RR73 partito a **inizio** periodo è già nel log (vedi «Registrare il QSO»): se passi a un'altra stazione prima che finisca, controlla se il corrispondente l'ha ricevuto.
 - Con lo split («Rig» o «Fake It») la radio non cambia dial a metà trasmissione. Se la stazione nuova è troppo lontana in frequenza, per quel periodo resti sulla frequenza di prima e dal periodo dopo sei su quella giusta.
-- Con la **Multi Answer**, se è in aria il CQ e non hai QSO in corso, il doppio clic risponde già in quella TX. Con un QSO in corso la stazione va in coda, come sempre.
+- Con la **Multi Answer**, se è in aria il CQ e non hai QSO in corso, il doppio clic risponde già in quella TX. Se stai chiamando uno che non ha mai risposto, passa subito alla stazione cliccata. Con un QSO già avviato la stazione va in coda.
 
 **Messaggio cambiato da solo.** La fase tardiva (*Decodifica › Fase tardiva FT8/FT4*, accesa di serie) decodifica di nuovo l'audio durante il periodo dopo. A volte trova la risposta del DX quando la tua TX è già partita. NBMODES cambia da solo il messaggio in aria (per esempio dal rapporto all'RR73) solo se si decodifica ancora. Se è troppo tardi, nella barra di stato compare «Messaggio TX non cambiato: … parte al prossimo periodo di TX» e il messaggio nuovo va al giro dopo.
 
@@ -3530,7 +3545,7 @@ L'auto-sequenza funziona come in WSJT-X. NBMODES aggiunge queste regole.
 - L'interruttore è nelle **Opzioni Multi Answer…**: **L'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)**, accesa di serie. Vale anche con la Multi Answer spenta.
 - Non vale in Q65 e non con la Multi Answer a più slot.
 
-**Ripetizioni senza risposta.** In *Impostazioni › Generale*, **Ripetizioni senza risposta** (4 di serie, 0 = mai): dopo tante trasmissioni dello stesso messaggio senza risposta l'auto-sequenza si ferma; con **poi CQ** spuntato torna al CQ. Non vale con la Multi Answer, Fox/Hound e contest. Dettagli nel capitolo Impostazioni.
+**Ripetizioni senza risposta.** In *Impostazioni › Generale*, **Ripetizioni senza risposta** (4 di serie, 0 = mai): dopo tante trasmissioni dello stesso messaggio senza risposta l'auto-sequenza si ferma; con **poi CQ** spuntato torna al CQ. Con la Multi Answer vale solo per le stazioni che clicchi tu; non vale con Fox/Hound e contest. Dettagli nel capitolo Impostazioni.
 
 **Più risposte al tuo CQ: «CQ: DXCC+Dist».** Nella tendina **«CQ:»** la voce **CQ: DXCC+Dist** sceglie, fra chi risponde al tuo CQ nello stesso periodo:
 
@@ -3701,11 +3716,12 @@ Con la Multi Answer accesa si accettano anche le decodifiche incerte, se sono in
 
 Chi non ti chiama più da **16 periodi** (4 minuti in FT8, al massimo 30 minuti) esce dalla coda.
 
-**In che ordine.** La coda è divisa in tre gruppi, sempre in quest'ordine:
+**In che ordine.** La coda è divisa in quattro gruppi, sempre in quest'ordine:
 
 1. le stazioni che hai promosso con **«Rispondi subito»**;
 2. chi è **a metà QSO** (ti ha già mandato R+rapporto o RRR: gli manca solo il tuo RR73);
-3. tutti gli altri, secondo **Ordine della coda** nelle opzioni.
+3. le stazioni che hai **cliccato tu**;
+4. tutti gli altri, secondo **Ordine della coda** nelle opzioni.
 
 Le tre scelte di **Ordine della coda**:
 
@@ -3743,7 +3759,7 @@ Con «novità, poi il più lontano» l'ordine è:
 
 | Dove | Azione | Effetto |
 |---|---|---|
-| Attività di banda | doppio clic su una riga | la stazione va in coda; se non ti stava chiamando (per esempio un CQ), il QSO parte dal **Tx1**, o dal rapporto se Tx1 è saltato |
+| Attività di banda | doppio clic su una riga | la stazione si chiama subito, o va in coda se c'è un QSO già avviato; se non ti stava chiamando (per esempio un CQ), il QSO parte dal **Tx1**, o dal rapporto se Tx1 è saltato |
 | Attività di banda, con la TX ferma | doppio clic | vale come **Abilita TX** e azzera il watchdog |
 | elenco Multi Answer / coda della vista compatta | doppio clic su una riga della coda | **rispondi subito** |
 | elenco / coda | **Ctrl+clic** | la toglie dalla coda |
@@ -3751,6 +3767,8 @@ Con «novità, poi il più lontano» l'ordine è:
 | tacca o riga di uno slot | tasto destro | **Chiudi lo slot di …**, **Ripeti (le prove ripartono)**, **Rimetti in coda** |
 
 Con un solo slot, «Rispondi subito» risponde subito a quella stazione. Con più slot la stazione va **in cima alla coda** e prende il primo slot libero.
+
+**Quando clicchi tu** (dalla 1.13). Con la TX ferma la prima trasmissione va alla stazione cliccata, mai al CQ. Se la Multi Answer sta chiamando una stazione che non ha mai risposto, passa subito a quella cliccata; l'altra torna in coda se ti stava chiamando. Con più slot tutti occupati si libera quello di chi non ha mai risposto. Un QSO già avviato si finisce prima. Alla stazione cliccata si applicano le **Ripetizioni senza risposta** di *Impostazioni › Generale* (0 = mai): finite quelle la TX si ferma, oppure torna al CQ con **poi CQ** acceso. Se però aspetta un'altra stazione cliccata, o un QSO a metà, prima si serve quella; chi ti chiama e basta resta in coda. In Q65, nei contest e con *Auto Seq* spento restano le prove della Multi Answer.
 
 **Chi non risponde mai** (dalla 1.11.0). Chi preso dalla coda non risponde mai viene lasciato dopo **3 chiamate**; chi ha già risposto segue **Prove per slot prima di lasciarlo**. Se richiama, torna in coda.
 
@@ -3853,7 +3871,7 @@ Ogni scelta è nel registro dettagliato, nelle righe `MULTI ANSWER` (in coda, ri
 
 - **Ho messo 3 slot ma ne usa 1.** Controlla la riga di stato: «1 slot (limiti di LZ2HV, FT8 Activity o 1 scelto)». Sei in FT4, sopra 50 MHz, vicino a una frequenza dell'elenco o con FT8 Activity accesa.
 - **Una stazione non entra in coda.** È già lavorata sulla banda, oppure l'hai tolta tu prima. Fai doppio clic sulla sua riga per metterla in coda a mano.
-- **Il doppio clic non avvia il QSO.** Con la Multi Answer accesa il doppio clic mette in coda: la stazione aspetta il suo turno. Per passarle avanti usa «Rispondi subito».
+- **Il doppio clic non avvia il QSO.** C'è un QSO già avviato con un'altra stazione: quella cliccata aspetta che finisca. Per non aspettare usa «Rispondi subito».
 - **Dopo Ferma TX non riparte più.** È voluto: premi **Abilita TX**.
 - **Con più slot si apre una finestra Log QSO per ogni QSO.** Accendi **Registra automaticamente** e spegni **Solo in Contest**.
 - **Con più slot i corrispondenti deboli non ti sentono.** La potenza si divide: torna a 1 o 2 slot.
@@ -5946,6 +5964,7 @@ una fonte sola.
   installa niente.
   - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
     nessuna finestra di dialogo né **Log QSO** aperta, nessuna importazione di QSO in corso) per almeno **2 minuti** di fila.
+    Dalla 1.13 devono stare fermi anche **mouse e tastiera**; un minuto prima compare un avviso, e basta muovere il mouse per rimandare.
     Se **MAP65** o **QMAP** sono aperti dalla cartella di NBMODES, l'aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la stessa radio e
     gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette

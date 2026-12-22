@@ -49,6 +49,7 @@ namespace nbm
     QString statusText () const {return status_;}
     // pronto da installare: pacchetto verificato E confermato dall'operatore (voce 454)
     bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
+    bool launched () const {return launched_;}   // voce 696: lo script e' gia' partito, da qui non si riprova
 
     // voce 563 (IC8TEM: «Avvio e ogni 24 ore»): controllo 90 s dopo l'avvio e poi ogni 24 ore col programma acceso
     void start ();
@@ -70,6 +71,7 @@ namespace nbm
                         std::function<bool ()> const& keepGoing = {});
     static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
+    static qint64 inputIdleMs ();   // voce 696: ms da quando non si toccano mouse e tastiera, in tutto Windows (-1 = non si sa)
     static QStringList programsInUse (QString const& binDir);   // voce 631: MAP65 e QMAP aperti da questa cartella
     // IC8TEM-Claude (22/12, voce 671): che cosa aspetta la versione pronta, dopo un applyAndRestart falso
     enum class Wait {None, OtherWindows, Programs};

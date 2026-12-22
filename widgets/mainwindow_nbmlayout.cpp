@@ -12067,12 +12067,12 @@ void MainWindow::nbmRefreshCompactMa ()
             QString const step = sl.state == 0 ? (sl.tx1 ? QStringLiteral ("Tx1") : tr ("report"))
               : sl.state == 1 ? (sl.rcvd.isEmpty () ? QStringLiteral ("RR73") : sl.rcvd + QStringLiteral (" → RR73")) : tr ("closing");
             rows << Row {sl.call, hz, step, sl.tries, QStringLiteral ("slot:") + sl.call,
-                         nbm::ma::triesLimit (m_nbmMa.tries, nbm::ma::slotAnswered (sl))};
+                         nbmMaSlotLimit (sl)};   // voce 694
           }
       }
     else if (!m_nbmMaTarget.isEmpty ())
-      rows << Row {m_nbmMaTarget, txHz, tr ("report"), m_nbmMaTries, QStringLiteral ("slot:") + m_nbmMaTarget,
-                   nbm::ma::triesLimit (m_nbmMa.tries, m_nbmMaTargetAnswered)};
+      rows << Row {m_nbmMaTarget, txHz, tr ("report"), nbmMaTargetTries ().first, QStringLiteral ("slot:") + m_nbmMaTarget,
+                   nbmMaTargetTries ().second};
     QStringList sig;
     for (auto const& r : rows) sig << QStringLiteral ("%1|%2|%3|%4|%5").arg (r.call).arg (r.hz).arg (r.step).arg (r.tries).arg (r.max);
     auto * t = mk.maSlots.data ();
@@ -22356,10 +22356,19 @@ void MainWindow::nbmSetupUpdater ()
     ui->menuHelp->addAction (act);
   }
   // il riavvio avviene solo a stazione ferma: niente TX, Abilita TX spento, nessuna finestra
-  // di dialogo aperta, per almeno 2 minuti di fila (controllo ogni 20 s)
+  // di dialogo aperta, per almeno 2 minuti di fila (controllo ogni 20 s). Voce 696 (IU1DOF, 22/12: «ha crashato»): anche mouse e
+  // tastiera fermi, in tutto Windows, e un minuto prima l'avviso a video; basta muovere il mouse per rimandare
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
-      if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled () || m_nbmAutoTestRunning) {m_nbmUpdateIdleTicks = 0; return;}
+      auto const say = [this] (nbm::closing::UpdateWait::Say what) {
+          if (what == nbm::closing::UpdateWait::Say::Withdraw) nbmClearAlert (QStringLiteral ("updrestart"));
+          return what;
+        };
+      if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled () || m_nbmUpdater->launched () || m_nbmAutoTestRunning)
+        {
+          say (m_nbmUpdateWait.reset ());
+          return;
+        }
       // IC8TEM-Claude (22/12, voce 585): si aspetta anche che l'operatore chiuda la finestra Log QSO (non e' modale: prima
       // il riavvio la chiudeva come «Annulla» e il QSO, con quelli in coda, non andava nel log)
       bool const logWindow = m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ());
@@ -22370,21 +22379,33 @@ void MainWindow::nbmSetupUpdater ()
       if (logWindow && !m_nbmUpdateLogTold)
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiuda la finestra Log QSO");
       m_nbmUpdateLogTold = logWindow;
-      m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
-      if (m_nbmUpdateIdleTicks < 6) return;
-      m_nbmUpdateIdleTicks = 0;
+      // il riavvio che non puo' partire (altro NBMODES, MAP65 e QMAP aperti) si prova ma non si annuncia
+      bool const silent = idle && m_nbmUpdateWait.ticks >= 2
+        && (nbm::Updater::runningInstances () > 1 || !nbm::Updater::programsInUse (QCoreApplication::applicationDirPath ()).isEmpty ());
+      auto const what = say (m_nbmUpdateWait.step (idle, nbm::Updater::inputIdleMs (), silent));
+      if (what == nbm::closing::UpdateWait::Say::Announce)
+        {
+          LOG_INFO ("AGGIORNAMENTO: fra un minuto NBMODES si riavvia, se nessuno tocca mouse e tastiera");
+          nbmShowAlert (QStringLiteral ("updrestart"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Automatic updates"),
+                        tr ("In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.")
+                        .arg (m_nbmUpdater->stagedVersion ()), 90000);   // davanti a un guasto della radio gia' a video
+        }
+      if (what != nbm::closing::UpdateWait::Say::Restart) return;
       // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
       auto restartArgs = QCoreApplication::arguments ().mid (1);
       restartArgs.removeAll (QStringLiteral ("--force-setup"));
+      nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
       if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
           close ();
+          return;
         }
+      if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) m_nbmUpdateWait.failed ();   // voce 696
       // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
       // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
       // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
-      else if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
+      if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
         {
           m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
           if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));

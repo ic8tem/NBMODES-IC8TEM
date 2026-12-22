@@ -156,15 +156,22 @@ namespace nbm
       Advance,         // QSO in corso (bersaglio o campo DX): la MA va avanti adesso, come prima della voce 538
       Other            // un altro nominativo (finestra di un QSO vecchio, nominativo corretto a mano): non tocca la MA
     };
-    inline LoggedStep loggedStep (bool closedBefore, QString const& loggedCall, QString const& target, QString const& hisCall)
+    // alone (voce 697): registrato senza il mio 73 (voce 649), quando il QSO era gia' stato lasciato. Col DX cancellato non c'e'
+    // niente da chiudere: la MA aspettava un periodo in piu' e poi riaccendeva la TX col CQ
+    inline LoggedStep loggedStep (bool closedBefore, QString const& loggedCall, QString const& target, QString const& hisCall,
+                                  bool alone = false)
     {
       if (closedBefore) return LoggedStep::AlreadyClosed;
-      if (target.isEmpty () && hisCall.isEmpty ()) return LoggedStep::Advance;   // come prima: niente da confrontare
+      if (target.isEmpty () && hisCall.isEmpty ()) return alone ? LoggedStep::Other : LoggedStep::Advance;   // niente da confrontare
       auto const b = Radio::base_callsign (loggedCall);
       if ((!target.isEmpty () && Radio::base_callsign (target) == b) || (!hisCall.isEmpty () && Radio::base_callsign (hisCall) == b))
         return LoggedStep::Advance;
       return LoggedStep::Other;
     }
+
+    // voce 697: dopo un QSO si torna al CQ riaccendendo la TX, che il 73 ha spento. Un QSO registrato da solo non l'ha spenta
+    // lui: se e' spenta l'ha spenta l'operatore, e resta spenta
+    inline bool cqAfterLog (bool serving, bool alone, bool txOn) {return serving && (!alone || txOn);}
 
     // gruppo nella coda: «rispondi subito» (punteggio massimo), poi chi e' a meta' QSO con me, poi tutti gli altri
     template <class Entry>
@@ -277,6 +284,85 @@ namespace nbm
       int best = -1;
       for (int i = 0; i < q.size (); ++i)
         if (allowed (q[i]) && better (q, i, best)) best = i;
+      return best;
+    }
+
+    // voce 694 (IU1DOF, 22/12): il prossimo da servire. Chi e' stato scelto dall'operatore (clicked) va prima di chi mi chiama;
+    // solo un QSO gia' a meta' (R+rapporto, RRR) gli passa davanti
+    template <class Entry, class Pred>
+    int pickNext (QList<Entry> const& q, Pred allowed)
+    {
+      int const best = pickBest (q, allowed);
+      if (best < 0 || q[best].qso) return best;
+      int const chosen = pickBest (q, [&allowed] (Entry const& e) {return e.clicked && allowed (e);});
+      return chosen >= 0 ? chosen : best;
+    }
+
+    // voci 693 e 695 (IU1DOF, 22/12, IC8TEM: «Sì, tutte e quattro»): doppio clic su una stazione con la MA a uno slot. Prima
+    // finiva sempre in coda fino alla decodifica dopo: a TX ferma la TX accesa dal clic partiva col CQ, e chi non rispondeva
+    // si teneva la TX fino a prove finite
+    struct ClickFacts
+    {
+      bool ft {true};          // FT8 o FT4 (nel Q65 Pile-up solo il clic a TX ferma)
+      bool txWasOff {false};   // Abilita TX era spento: lo ha acceso questo clic
+      bool finishing {false};  // il mio RR73/73 e' in aria o deve ancora partire
+      bool busy {false};       // un bersaglio della MA, o un QSO dell'operatore
+      bool answered {false};   // quella stazione mi ha gia' risposto: QSO avviato
+      bool onAir {false};      // sto trasmettendo
+      bool cqOnAir {false};    // ... ed e' il CQ: il cambio lo fa la voce 555
+      bool hearsMe {true};     // la stazione cliccata non trasmette nel mio stesso periodo
+    };
+
+    enum class ClickStep
+    {
+      Queue,         // in coda: tocca a lei quando il QSO in corso e' finito
+      Now,           // la chiamo subito
+      AtNextDecode   // sto trasmettendo nel suo stesso periodo: prende il posto alla prossima decodifica
+    };
+
+    inline ClickStep clickStep (ClickFacts const& f)
+    {
+      if (f.finishing || (f.onAir && f.cqOnAir)) return ClickStep::Queue;
+      if (!f.ft) return f.txWasOff && !f.onAir ? ClickStep::Now : ClickStep::Queue;
+      if (f.busy && f.answered && !f.txWasOff) return ClickStep::Queue;
+      if (f.onAir && !f.hearsMe) return f.busy ? ClickStep::AtNextDecode : ClickStep::Queue;
+      return ClickStep::Now;
+    }
+
+    // voce 695: chi lascia il posto torna in coda come uno che mi chiama e basta: ne' «scelto» ne' «rispondi subito», se no
+    // passerebbe di nuovo davanti a chi e' stato cliccato dopo di lui
+    template <class Entry>
+    Entry backToQueue (Entry e)
+    {
+      e.clicked = false;
+      if (e.score == std::numeric_limits<int>::max ()) e.score = 0;
+      return e;
+    }
+
+    // voce 695, il cambio rimandato (ClickStep::AtNextDecode): solo con la TX accesa, se nel frattempo non mi ha risposto e se
+    // c'e' ancora una stazione cliccata che aspetta. Se no resta tutto com'e'
+    enum class Yield {Now, Later, Never};
+    inline Yield yieldStep (bool answered, bool chosenWaits, bool txOn)
+    {
+      return answered || !chosenWaits ? Yield::Never : txOn ? Yield::Now : Yield::Later;
+    }
+
+    // voce 694, ripetizioni finite: chi va servito prima di fermare la TX, un'altra stazione cliccata o un QSO a meta'
+    template <class Entry>
+    bool waitsForMe (Entry const& e) {return e.clicked || e.qso;}
+
+    // voce 695, slot simultanei tutti occupati: lo slot da liberare per chi e' stato cliccato (-1 = nessuno). Solo chi non mi
+    // ha mai risposto e non e' stato scelto dall'operatore; fra questi quello chiamato piu' volte
+    template <class Slot>
+    int slotToYield (QList<Slot> const& slotList)
+    {
+      int best = -1;
+      for (int i = 0; i < slotList.size (); ++i)
+        {
+          auto const& s = slotList[i];
+          if (s.clicked || s.answered || s.state != 0) continue;
+          if (best < 0 || s.tries > slotList[best].tries) best = i;
+        }
       return best;
     }
 
@@ -476,8 +562,12 @@ namespace nbm
 
     template <class Slot>
     SlotStep slotStep (Slot& sl, QString const& w, bool firstRun, bool finalPass, QString const& period, int maxTries,
-                       bool recentlyLoggedCall)
+                       bool recentlyLoggedCall, bool chosen = false)
     {
+      // voce 694: scelto dall'operatore (chosen), maxTries sono le ripetizioni delle Impostazioni, 0 = nessun limite
+      auto const over = [&sl, maxTries, chosen] {
+          return chosen ? maxTries > 0 && sl.tries >= maxTries : sl.tries >= triesLimit (maxTries, slotAnswered (sl));
+        };
       if (answeredNow (w, sl.state, sl.tx1, period, sl.since)) sl.answered = true;   // voce 499
       if (tx1Answered (sl, w)) return SlotStep::Keep;
       bool const roger = isRoger (w, sl.rFirst, sl.state);
@@ -501,7 +591,7 @@ namespace nbm
               return SlotStep::RogerLaterPass;
             }
           if (isReport (w)) sl.rcvd = w;
-          return sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+          return over () && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
         }
       if (sl.state == 2)
         {
@@ -517,7 +607,8 @@ namespace nbm
           return SlotStep::Keep;
         }
       if (sl.state == 0 && isReport (w)) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
-      return ++sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+      ++sl.tries;
+      return over () && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
     }
 
     // riga della fase tardiva (trovata dopo l'inizio della mia TX) per una stazione in uno slot
