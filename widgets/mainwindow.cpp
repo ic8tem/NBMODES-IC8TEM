@@ -1186,6 +1186,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
         m_activeReceiveAudio = block;
         m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
         m_nbmLastRxAudioMono = nbm::power::uptimeMs ();   // voce 495: per il controllo «nessun audio»
+        // voce 574: un blocco di soli zeri arriva ma non e' audio. Di solito bastano i primi campioni
+        if (nbm::audiostall::hasSound (block->samples.data (), int (block->samples.size ())))
+          m_nbmLastRxSoundMono = m_nbmLastRxAudioMono;
         dataSink (frames);
         m_activeReceiveAudio.reset ();
       }
@@ -9883,6 +9886,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
       }
     }
 
+      // voce 561: quello che nascondono i filtri, da solo. «Riduci decodifiche false» (qui sotto) e la verifica SuperFox
+      // accendono `filtered` anche con Bypass: valgono per Attivita' di banda, non per Frequenza RX
+      bool hiddenByFilters {false};
       applyExperimentalFT8Filter(decodedtext, filtered);
 
       processFoxSignals(decodedtext);
@@ -9928,7 +9934,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
-        if (!applyFiltering(decodedtext, filtered, &classification)) return;
+        bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
+        filtered = filtered || hiddenByFilters;
+        if (!goOn) return;
         nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
@@ -10147,7 +10155,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       }
 
       // voce 561 (IK0NHT): se scelto nella finestra Filtri, le righe nascoste in Attivita' di banda non vanno nemmeno qui
-      if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, filtered && !m_config.filters_for_Wait_and_Pounce_only (),
+      if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (),
                                                  bAvgMsg, for_us)) {
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 
@@ -17766,7 +17774,9 @@ void MainWindow::on_WSPRfreqSpinBox_valueChanged(int n)
 
 void MainWindow::on_sbFST4W_RxFreq_valueChanged(int n)
 {
-  m_wideGraph->setRxFreq(n);
+  // IC8TEM-Claude (22/12, voce 573, IK0NHT): questa casella sposta la cascata solo in FST4W. All'avvio si carica dopo
+  // RxFreq e la portava a 1500 Hz in ogni modo: il titolo di Frequenza RX diceva 1665 Hz, pannello e decoder erano a 1500
+  if (m_mode == "FST4W") m_wideGraph->setRxFreq(n);
   statusUpdate ();
 }
 

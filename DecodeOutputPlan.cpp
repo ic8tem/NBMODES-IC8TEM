@@ -369,6 +369,8 @@ namespace DecodeOutputPlan
   bool freeTextWithoutSender(DecodedText const& message)
   {
     if (classifyMessageKind (message) != MessageKind::FreeText) return false;
+    // il testo libero non puo' contenere «<»: «<PA9XYZ> DL1TST/P R-12» non e' standard, ma dice chi parla
+    if (message.message0 ().contains ('<')) return false;
     if (!message.isLowConfidence ()) return true;
     // il «?» della colonna 37 resta nel testo e basta lui a renderlo non standard: si rilegge la riga senza. Non si
     // guarda la forma delle parole, perche' anche «100W» e «2M» somigliano a un nominativo («TNX 100W 73»)

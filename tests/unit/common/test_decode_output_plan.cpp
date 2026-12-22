@@ -776,6 +776,48 @@ private slots:
     QCOMPARE(displayLeft, bool(expectedOutcomes & DisplayLeft));
   }
 
+  // voce 561, seconda revisione: processDecodeOutput fa decidere i filtri da soli (partendo da «non nascosta») e poi
+  // unisce quello che era gia' nascosto prima: vale solo se una riga gia' nascosta resta tale e il resto non cambia
+  void filtersDecideTheSameWhateverWasHiddenBefore()
+  {
+    DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
+    for (int options = 0; options < 64; ++options)
+      {
+        DecodeOutputPlan::KeywordFilterContext keyword;
+        keyword.mode = "FT8";
+        keyword.alwaysPass = options & 1;
+        keyword.passKeywords = QStringList {"W1AW"};
+        keyword.blacklistEnabled = options & 2;
+        keyword.blacklistKeywords = QStringList {"W1AW"};
+        keyword.whitelistEnabled = options & 4;
+        keyword.whitelistKeywords = QStringList {"K9XYZ"};
+        keyword.bypass = options & 8;
+        keyword.waitAndPounceOnly = options & 16;
+        keyword.pounce = options & 32;
+        keyword.respondPolicy = AutoRespondPolicy::MaxDistance;
+        auto const alone = DecodeOutputPlan::decideKeywordFilter(message, keyword);
+        keyword.alreadyFiltered = true;
+        auto const after = DecodeOutputPlan::decideKeywordFilter(message, keyword);
+        QVERIFY(after.filtered);
+        QCOMPARE(after.continueProcessing, alone.continueProcessing);
+        QCOMPARE(after.alwaysPassed, alone.alwaysPassed);
+        QCOMPARE(after.resetPounceScores, alone.resetPounceScores);
+
+        DecodeOutputPlan::VisibilityFilterContext visibility;
+        visibility.alwaysPassed = options & 1;
+        visibility.hideIgnored = options & 2;
+        visibility.ignoreList = "W1AW,";
+        visibility.hideWorkedToday = options & 4;
+        visibility.today = "2026-07-11";
+        visibility.txLog = "2026-07-11,12:34:56,W1AW,FN31";
+        visibility.bypass = options & 8;
+        bool const hidden = DecodeOutputPlan::decideVisibilityFilter(message, visibility).filtered;
+        QCOMPARE(hidden, !(options & 8) && (options & 6));
+        visibility.alreadyFiltered = true;
+        QVERIFY(DecodeOutputPlan::decideVisibilityFilter(message, visibility).filtered);
+      }
+  }
+
   void wordFilterUsesConfiguredSecondPayloadWord()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ DX W1AW FN31"};
@@ -837,6 +879,11 @@ private slots:
     QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("CQ DL1TST JO31", true)));
     QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("DL1TST <...> RR73")));
     QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("DL1TST <...> RR73", true)));
+    // nominativo fra parentesi e mittente «/P» con rapporto: non standard, ma non e' testo libero (il «<» non ci sta)
+    QCOMPARE(DecodeOutputPlan::classifyMessageKind (line ("<PA9XYZ> DL1TST/P R-12")),
+             DecodeOutputPlan::MessageKind::FreeText);
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("<PA9XYZ> DL1TST/P R-12")));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("<PA9XYZ> DL1TST/P R-12", true)));
   }
 
   void messageKindFiltersHideOnlyTheirKind()   // NBMODES-IC8TEM (4/12, filtri come JTDX)

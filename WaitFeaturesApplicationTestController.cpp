@@ -29,6 +29,7 @@
 #include "models/Bands.hpp"
 #include "ui_mainwindow.h"
 #include "widgets/mainwindow.h"
+#include "widgets/widegraph.h"
 
 extern dec_data_t& dec_data;
 extern int g_iptt;
@@ -220,6 +221,21 @@ bool WaitFeaturesApplicationTestController::enableTxIs (bool enabled) const
 
 bool WaitFeaturesApplicationTestController::run ()
 {
+  // IC8TEM-Claude (22/12, voce 573, IK0NHT): stesso ordine di readSettings (), prima Frequenza RX e poi la casella
+  // di FST4W: in FT8 la cascata, da cui leggono decoder e pannello, resta sulla frequenza del titolo
+  if (!startReception ("FT8", "the FST4W receive box leaves the FT8 receive frequency alone")) return false;
+  {
+    auto const fst4w = window_->ui->sbFST4W_RxFreq->value ();
+    window_->ui->RxFreqSpinBox->setValue (0);
+    window_->ui->RxFreqSpinBox->setValue (1665);
+    window_->ui->sbFST4W_RxFreq->setValue (0);
+    window_->ui->sbFST4W_RxFreq->setValue (1500);
+    auto const waterfall = window_->m_wideGraph->rxFreq ();
+    window_->ui->sbFST4W_RxFreq->setValue (fst4w);
+    if (!require (window_->ui->RxFreqSpinBox->value () == 1665 && waterfall == 1665,
+                  "Loading the FST4W receive frequency moved the FT8 waterfall and decoder.")) return false;
+  }
+
   if (!startReception ("FT8", "manual Enable Tx off resumes on a directed reply")) return false;
   window_->ui->autoButton->click ();
   if (!require (enableTxIs (true), "Enable Tx did not turn red when enabled.")) return false;

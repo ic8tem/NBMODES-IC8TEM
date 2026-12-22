@@ -304,12 +304,37 @@ private Q_SLOTS:
     return QString::fromUtf8 (f.readAll ()).simplified ();
   }
 
+  // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
+  // saltare conteneva «RxFreq» senza fine riga e saltava anche questa
+  void theChoiceIsWrittenInTheLog ()
+  {
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    QString const opening {QStringLiteral ("static QRegularExpression const skip {R\"(")};
+    int const at = layout.indexOf (opening);
+    QVERIFY (at >= 0);
+    int const from = at + opening.size ();
+    int const to = layout.indexOf (QStringLiteral (")\"};"), from);
+    QVERIFY (to > from);
+    QRegularExpression const skip {layout.mid (from, to - from)};
+    QVERIFY2 (skip.isValid (), qPrintable (skip.errorString ()));
+    for (auto const * key : {"NBM/Filter/ForRxFrequency", "NBM/Filter/ForDecodes", "NBM/Filter/OnlyNew", "NBM/Filter/On"})
+      QVERIFY2 (!skip.match (QString::fromLatin1 (key)).hasMatch (), key);
+    // RxFreq_old si riscrive a ogni cambio della frequenza RX: riempirebbe il registro
+    for (auto const * key : {"Common/RxFreq", "RxFreq_old", "Common/FST4W_RxFreq", "Common/TxFreq", "TxFreq_old", "Common/DialFreq",
+                             "MainWindow/geometry"})
+      QVERIFY2 (skip.match (QString::fromLatin1 (key)).hasMatch (), key);
+  }
+
   // I tre punti che scrivono una decodifica in Frequenza RX passano dalla regola: periodo, riga tardiva, AP confermata
   void everyDecodePathAsksTheRule ()
   {
     auto const main = source ("widgets/mainwindow.cpp");
     QVERIFY (main.contains ("if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, "
-                            "filtered && !m_config.filters_for_Wait_and_Pounce_only (), bAvgMsg, for_us)) {"));
+                            "hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (), bAvgMsg, for_us)) {"));
+    // seconda revisione: «Riduci decodifiche false» nasconde a sinistra anche con Bypass, ma non e' un filtro: a destra no
+    QVERIFY (main.contains ("bool hiddenByFilters {false}; applyExperimentalFT8Filter(decodedtext, filtered);"));
+    QVERIFY (main.contains ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification); "
+                            "filtered = filtered || hiddenByFilters; if (!goOn) return;"));
     QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
@@ -328,7 +353,8 @@ private Q_SLOTS:
             "&& DecodeOutputPlan::freeTextWithoutSender (decoded);",
           "line.hiddenByVisibility = hiddenByVisibility;",
           "if (nbmCqOnlyFilters ()) {",
-          "if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ()) { text.remove ('?');",
+          "if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ()) { text.remove ('?'); "
+            "words.replaceInStrings (QStringLiteral (\"?\"), QString {}); }",
           "line.hiddenByCqOnly = !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());",
           "return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});"})
       QVERIFY2 (body.contains (QString::fromLatin1 (what)), what);

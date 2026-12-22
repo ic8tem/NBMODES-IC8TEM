@@ -9,6 +9,8 @@
 #ifndef NBM_AUDIO_STALL_HPP
 #define NBM_AUDIO_STALL_HPP
 
+#include <algorithm>
+
 #include <QtGlobal>
 #include <QString>
 #include <QStringList>
@@ -46,6 +48,82 @@ namespace nbm
     {
       return prevCheckMs > 0 && now - prevCheckMs > kStallMs;
     }
+
+    // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT): i blocchi arrivano ma dentro non c'e' niente (radio spenta,
+    // canale virtuale vuoto, ingresso muto, Vol RX al minimo). Per decide () l'audio «arriva»: il 14/12 circa 110 periodi
+    // vuoti senza nessun avviso. Un blocco e' muto se tutti i suoi campioni stanno entro 2 unita' su 32767 (zeri, un valore
+    // fisso, o il ±1 dell'arrotondamento: nel registro «picco 0»)
+    inline bool hasSound (short const * samples, int count)
+    {
+      if (!samples || count <= 0) return false;
+      int low = samples[0], high = samples[0];
+      for (int i = 1; i < count; ++i)
+        {
+          low = std::min (low, int (samples[i]));
+          high = std::max (high, int (samples[i]));
+          if (high - low > 2) return true;
+        }
+      return false;
+    }
+
+    // Si avvisa dopo un periodo intero di silenzio, mai prima di 20 s: con due programmi sulla stessa radio la TX
+    // dell'altro puo' ammutolire un periodo. Conta solo il tempo di ascolto: la TX ferma il conto senza azzerarlo
+    // (chiamando CQ in FT8 si ascolta 15 s alla volta e l'avviso non arriverebbe mai), un suono lo azzera
+    static constexpr qint64 kSilentMinMs = 20000;
+
+    inline qint64 silentAfterMs (double trPeriodS)
+    {
+      return std::max (kSilentMinMs, qint64 (trPeriodS * 1000.) + 5000);
+    }
+
+    class Silence
+    {
+    public:
+      enum class Event {None, Silent, Back};
+
+      // un giro del controllo durante l'ascolto. lastSoundMs: ultimo blocco con un suono; flowing: i blocchi arrivano
+      Event check (qint64 now, qint64 lastSoundMs, bool flowing, double trPeriodS)
+      {
+        qint64 const step = prevMs_ > 0 ? now - prevMs_ : 0;
+        prevMs_ = now;
+        if (lastSoundMs > soundMs_)
+          {
+            soundMs_ = lastSoundMs;
+            lastSilentMs_ = silentMs_;
+            silentMs_ = 0;
+            bool const back = warned_;
+            warned_ = false;
+            return back ? Event::Back : Event::None;
+          }
+        // audio fermo del tutto (ha il suo avviso) o buco dello standby: non e' tempo ascoltato
+        if (!flowing || step <= 0 || step > kStallMs) return Event::None;
+        silentMs_ += step;
+        if (warned_ || silentMs_ < silentAfterMs (trPeriodS)) return Event::None;
+        warned_ = true;
+        return Event::Silent;
+      }
+
+      void pause () {prevMs_ = 0;}   // TX
+
+      // Monitor spento o file WAV: si riparte da capo. true = l'avviso era a video
+      bool reset ()
+      {
+        bool const was = warned_;
+        *this = Silence {};
+        return was;
+      }
+
+      bool warned () const {return warned_;}
+      qint64 silentMs () const {return silentMs_;}           // silenzio contato finora
+      qint64 lastSilentMs () const {return lastSilentMs_;}   // quanto e' durato quello finito con l'ultimo suono
+
+    private:
+      qint64 prevMs_ {0};
+      qint64 soundMs_ {0};
+      qint64 silentMs_ {0};
+      qint64 lastSilentMs_ {0};
+      bool warned_ {false};
+    };
 
     // la scheda da riaprire, cercata per nome: dopo un cavo USB staccato e riattaccato Windows le da' spesso un altro
     // numero, e la scheda salvata (col numero vecchio) non si apre piu' o apre un'altra scheda. exact: posizione della
