@@ -48,7 +48,8 @@ namespace nbm
           // Alt+lettera del titolo (Alt+F, Alt+A, Alt+P...): la barra la dava da sola ai suoi menu; ora apre «☰» su quel
           // sottomenu. Figlia della barra: come prima, vale solo quando la barra si vede
           auto const key = QKeySequence::mnemonic (a->text ());
-          if (key.isEmpty ()) continue;
+          // IC8TEM-Claude (22/12, voce 578): Alt+H ferma la TX in ogni lingua (NbmHaltKey.hpp), non apre «&Help» o «&Hilfe»
+          if (key.isEmpty () || key == QKeySequence {Qt::ALT + Qt::Key_H}) continue;
           auto * open = new QShortcut {key, bar};
           QObject::connect (open, &QShortcut::activated, root, [bar, root, a] {
               if (!a->isVisible ()) return;

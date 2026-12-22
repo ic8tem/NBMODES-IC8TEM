@@ -73,6 +73,7 @@
 #include <QDesktopServices>
 #include <QNetworkAccessManager> // TCI
 #include "NbmPskHeard.hpp"
+#include "NbmHaltKey.hpp"   // voce 578
 #include "NbmLocatorVote.hpp"
 #include "NbmPskValidate.hpp"
 #include "logbook/DirectedCq.hpp"
@@ -902,6 +903,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   registerMainWindowFocusControls();
   m_event_filter_ready = true;
   add_child_to_event_filter (this);
+  // IC8TEM-Claude (22/12, voce 578): Alt+H ferma la TX in ogni lingua e vista, anche mentre si scrive in un campo
+  new nbm::HaltKey {[this] {on_stopTxButton_clicked ();}, this};
   ui->dxGridEntry->setValidator (new MaidenheadLocatorValidator {this});
   ui->dxCallEntry->setValidator (new CallsignValidator {this});
   ui->jttyCallEntry->setValidator (new CallsignValidator {this});

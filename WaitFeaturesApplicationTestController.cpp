@@ -13,6 +13,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QEventLoop>
+#include <QKeyEvent>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QMouseEvent>
@@ -394,6 +395,18 @@ bool WaitFeaturesApplicationTestController::run ()
   if (!require (enableTxIs (false) && !window_->stopWCTimer.isActive ()
                 && !window_->m_waitCallAttempt,
                 "The replacement calling deadline did not complete its own attempt.")) return false;
+
+  // IC8TEM-Claude (22/12, voce 578): Alt+H ferma la TX anche col cursore in un campo, e nel campo non resta una «h»
+  if (!startReception ("FT8", "Alt+H halts the transmission from a text field")) return false;
+  record ("K1ABC W1AW -10");
+  if (!require (enableTxIs (true), "The reply before Alt+H did not enable transmission.")) return false;
+  {
+    QKeyEvent press {QEvent::KeyPress, Qt::Key_H, Qt::AltModifier, QStringLiteral ("h")};
+    QCoreApplication::sendEvent (window_->ui->dxCallEntry, &press);
+  }
+  if (!require (!window_->m_auto && !window_->ui->autoButton->isChecked ()
+                && window_->ui->dxCallEntry->text () == "W1AW",
+                "Alt+H in the DX Call field did not halt the transmission or typed a letter.")) return false;
 
   if (!startReception ("FT8", "Halt Tx cancels the old retry before rearming")) return false;
   record ("K1ABC W1AW -10");

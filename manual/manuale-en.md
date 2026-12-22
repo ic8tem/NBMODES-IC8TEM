@@ -5028,7 +5028,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Key | What it does |
 |---|---|
 | Esc | Stops TX, aborts the QSO and clears the next call |
-| Alt+H | Halt Tx |
+| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The exception is a window that blocks the program, such as Settings |
 | Alt+1 … Alt+6 | Switches at once to message Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Chooses message Tx1…Tx6 for the next transmission |
 | Alt+G | Generates the standard messages |
