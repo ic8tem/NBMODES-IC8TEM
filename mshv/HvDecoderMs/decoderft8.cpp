@@ -460,6 +460,9 @@ double DecoderFt8::BestIdtft8(double *dd,double f0,double dt,double idt,double c
             xdd[j]-=K_SUB*creal(cfr);
             t_dd[i]=xdd[j];
         }
+        // IC8TEM-Claude (22/12, voce 691): un segnale in ritardo (DT oltre +1,85 s) esce dai 15 s: qui restavano celle mai scritte
+        // e il ritocco del tempo dipendeva da quello che c'era prima in memoria
+        else t_dd[i]=0.0;
     }
     for (int i = 0; i < NMAX; ++i) xdd[i]=t_dd[i];
     //qDebug()<<"real="<<start_i<<stop_i;
