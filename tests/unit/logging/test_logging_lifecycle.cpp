@@ -4,12 +4,14 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QLockFile>
 #include <QRegularExpression>
 #include <QTemporaryDir>
 #include <QtTest>
 
 #include <boost/log/core.hpp>
 #include <boost/log/sources/severity_channel_logger.hpp>
+#include <chrono>
 #include <set>
 #include <thread>
 #include <vector>
@@ -105,6 +107,59 @@ private slots:
     QVERIFY (second.startsWith (first));
     QCOMPARE (second.count ("appended-session"), 1);
     QVERIFY (QDir {QDir {data_path_}.filePath ("logs")}.entryList (QDir::Files).isEmpty ());
+  }
+
+  // un secondo avvio non tocca il registro della prima istanza ancora aperta
+  void second_instance_leaves_the_log_alone ()
+  {
+    QByteArray const old {"[SYSLOG][2020-01-01 00:00:00.000000][info] riga vecchia\n"};
+    auto const path = QDir {data_path_}.filePath ("NBMODES-verbose.log");
+    auto const put = [&] {
+        QFile file {path};
+        QVERIFY (file.open (QIODevice::WriteOnly));
+        QCOMPARE (file.write (old), qint64 (old.size ()));
+      };
+    put ();
+    {
+      QLockFile first {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (first.tryLock (0));
+      auto const before = std::chrono::steady_clock::now ();
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+      // la prima puo' non aver ancora creato i suoi file di lavoro
+      QVERIFY (std::chrono::steady_clock::now () - before >= std::chrono::milliseconds {300});
+    }
+    QVERIFY (read_file (path).startsWith (old));
+    {
+      // la prima sta ancora archiviando: la seconda aspetta prima di aprire il registro
+      QLockFile first {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (first.tryLock (0));
+      auto const work = path + ".nuovo";
+      QVERIFY (QFile::copy (path, work));
+      bool opened = true;
+      put ();
+      std::thread archiving {[&] {
+          std::this_thread::sleep_for (std::chrono::milliseconds {400});
+          opened = read_file (path) != old;
+          QFile::remove (work);
+        }};
+      {
+        WSJTXLogging logging {config_path_, QDir {data_path_}};
+      }
+      archiving.join ();
+      QVERIFY (!opened);
+      QVERIFY (read_file (path) != old);
+    }
+    {
+      // rimasto dopo un crash, col nome di un altro computer (sul Mac cambia con la rete)
+      QFile leftover {QDir {data_path_}.filePath ("NBMODES-verbose.lock")};
+      QVERIFY (leftover.open (QIODevice::WriteOnly));
+      QVERIFY (leftover.write ("1\nnbmodes\naltro.local\n") > 0);
+    }
+    {
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+    }
+    QVERIFY (!read_file (path).contains ("riga vecchia"));
+    QVERIFY (!QFile::exists (QDir {data_path_}.filePath ("NBMODES-verbose.lock")));
   }
 
   void asynchronous_writers_flush_exactly_once ()

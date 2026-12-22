@@ -3,6 +3,7 @@
 #include <string>
 #include <exception>
 #include <iostream>
+#include <memory>
 #include <sstream>
 
 #include <boost/version.hpp>
@@ -27,6 +28,8 @@
 #endif
 #include <QDir>
 #include <QFile>
+#include <QLockFile>
+#include <QThread>
 #include <QTextStream>
 #include <QString>
 #include <QStandardPaths>
@@ -287,6 +290,11 @@ namespace
 #endif
 }
 
+namespace
+{
+  std::unique_ptr<QLockFile> rest_lock;   // il registro verboso e' di questa istanza: vedi il costruttore
+}
+
 // IC8TEM-Claude (4/12, IC8TEM: «non deve creare la cartella logs sul desktop, ma sempre e solo il verbose dove
 // c'e' il log»): NBMODES non legge piu' wsjtx_log_config.ini (la "modalita' diagnostica" di WSJT-X lo creava con i
 // file in Desktop/logs e toglieva NBMODES-verbose.log): sempre la configurazione predefinita, nella cartella dei dati.
@@ -301,7 +309,20 @@ WSJTXLogging::WSJTXLogging (QString const& configuration_file, QDir const& app_d
 {
   // IC8TEM-Claude (8/12, IC8TEM: «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo»): prima
   // che il registro apra il file; il riepilogo si scrive appena il registro e' pronto
-  QString const restSummary = nbm::restVerboseLog (app_data, nbm::readVerboseOptions (app_data), QDateTime::currentDateTime ());
+  // IC8TEM-Claude (22/12, voce 549): solo se il registro non e' di un'altra istanza. Questo punto viene prima del blocco
+  // dell'istanza: un secondo avvio (doppio clic mentre il primo sembra fermo) riscriveva il registro del primo. Il blocco
+  // resta per tutta la sessione; quello lasciato da un crash si toglie, removeStaleLockFile ci riesce solo se nessuno lo
+  // tiene
+  rest_lock.reset (new QLockFile {app_data.absoluteFilePath (QStringLiteral ("NBMODES-verbose.lock"))});
+  rest_lock->setStaleLockTime (0);
+  bool mine = rest_lock->tryLock (0) || rest_lock->error () != QLockFile::LockFailedError;
+  if (!mine && rest_lock->removeStaleLockFile ()) mine = rest_lock->tryLock (0);
+  QString restSummary;
+  if (mine) restSummary = nbm::restVerboseLog (app_data, nbm::readVerboseOptions (app_data), QDateTime::currentDateTime ());
+  // l'altra istanza forse sta ancora archiviando: su Mac e Linux cambierebbe il registro sotto a questa, che l'avesse gia'
+  // aperto. I suoi file di lavoro nascono dopo la lettura del primo MB: almeno 0,3 s si aspettano comunque
+  auto const log = app_data.absoluteFilePath (QStringLiteral ("NBMODES-verbose.log"));
+  for (int i = 0; !mine && (i < 6 || (i < 60 && nbm::verboserest::working (log))); ++i) QThread::msleep (50);
   auto core = logging::core::get ();
   // Catch relevant exceptions from logging.
   core->set_exception_handler
@@ -379,4 +400,5 @@ WSJTXLogging::~WSJTXLogging ()
   auto core = logging::core::get ();
   core->flush ();
   core->remove_all_sinks ();
+  rest_lock.reset ();
 }

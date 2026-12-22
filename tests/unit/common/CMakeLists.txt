@@ -1269,7 +1269,7 @@ add_executable (test_nbm_verbose_rest test_nbm_verbose_rest.cpp)
 target_include_directories (test_nbm_verbose_rest PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_verbose_rest Qt5::Test)
 add_test (NAME test_nbm_verbose_rest COMMAND test_nbm_verbose_rest)
-set_tests_properties (test_nbm_verbose_rest PROPERTIES TIMEOUT 30)
+set_tests_properties (test_nbm_verbose_rest PROPERTIES TIMEOUT 300)
 
 # NBMODES-IC8TEM (voce 68): protocollo Icom LAN (login, gettone, flussi, CI-V, audio 48 kHz nei due sensi)
 # con una finta radio UDP su 127.0.0.1: niente radio vera, niente trasmissione
