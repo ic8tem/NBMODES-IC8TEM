@@ -107,6 +107,7 @@ public:
   Q_SIGNAL void ui_language_preference_changed (QString const&) const;
 
   void select_tab (int);
+  int advanced_tab_index () const;   // voce 619: Avanzate cambia posto quando si aggiunge o si toglie una scheda
   void select_macros_tab ();   // IC8TEM-Claude (16/12, voce 427): scheda Macro (Strumenti › Macro MS ci arriva)
   void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
   // IC8TEM-Claude (4/12): alla prossima apertura delle Impostazioni parte la ricerca automatica del CAT

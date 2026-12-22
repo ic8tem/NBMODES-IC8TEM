@@ -1651,6 +1651,7 @@ void Configuration::set_ui_language_preference (QString const& language)
 }
 
 void Configuration::select_tab (int index) {m_->ui_->configuration_tabs->setCurrentIndex (index);}
+int Configuration::advanced_tab_index () const {return m_->ui_->configuration_tabs->indexOf (m_->ui_->advanced_tab);}   // voce 619
 void Configuration::select_frequencies_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->frequencies_tab);}
 void Configuration::select_macros_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->tx_macros_tab);}   // voce 427
 int Configuration::exec () {return m_->exec ();}

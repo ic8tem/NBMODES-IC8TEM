@@ -59,6 +59,7 @@ target_include_directories (test_configuration_radio PRIVATE
   ${CMAKE_BINARY_DIR}
   ${CMAKE_BINARY_DIR}/wsjt_qt_autogen/include
   ${CMAKE_BINARY_DIR}/wsjt_qt_autogen/include_$<CONFIG>)
+target_compile_definitions (test_configuration_radio PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 619: passi della guida
 target_link_libraries (test_configuration_radio wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Test tci_simulator)
 add_test (NAME test_configuration_radio COMMAND test_configuration_radio)

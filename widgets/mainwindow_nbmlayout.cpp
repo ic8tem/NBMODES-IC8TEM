@@ -15678,14 +15678,15 @@ void MainWindow::nbmReinitWizard ()
 {
   // #18 (3/12): ordine lineare richiesto Stazione -> Audio -> Radio -> Bande, poi Avanzate (opzionale)
   // e importazione del log (opzionale). Gli indici seguono le schede: General 0, Radio 1, Audio 2,
-  // Frequencies (Bande) 5, Advanced (Avanzate) 7.
+  // Frequencies (Bande) 5. IC8TEM-Claude (22/12, voce 619): il posto di Avanzate si chiede alle Impostazioni. Col 7 fisso si
+  // apriva Notifiche, da quando dopo Frequenze ci sono le schede nuove (QO-100, Notifiche).
   struct Step {int tab; QString title; QString text;};
   const QList<Step> steps = {
     {0, tr ("Callsign and locator"), tr ("Check your callsign and Maidenhead locator in the General tab.")},
     {2, tr ("Sound cards"), tr ("Check the input and output sound cards and the sample rate.")},
     {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
     {5, tr ("Bands and frequencies"), tr ("Check the working frequencies and the bands you use.")},
-    {7, tr ("Advanced (optional)"), tr ("Optional: advanced options — special operating activities, decoding and waterfall.")},
+    {m_config.advanced_tab_index (), tr ("Advanced (optional)"), tr ("Optional: advanced options — special operating activities, decoding and waterfall.")},
     {-1, tr ("Import your log"), tr ("Optional: import your QSOs from another logbook so \"worked before\" is right from the start. The source is only read, never changed.")},
   };
   int i = 0;

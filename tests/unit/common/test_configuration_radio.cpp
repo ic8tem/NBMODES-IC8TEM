@@ -388,6 +388,27 @@ private slots:
     QVERIFY (ui ().tci_tx_audio_check_box->isHidden ());
   }
 
+  // IC8TEM-Claude (22/12, voce 619): i passi della riconfigurazione guidata aprono la loro scheda. «Avanzate» apriva Notifiche
+  void guidedStepsOpenTheirPage ()
+  {
+    auto const& u = ui ();
+    auto * tabs = u.configuration_tabs;
+    QList<QWidget *> const pages {u.general_tab, u.audio_tab, u.radio_tab, u.frequencies_tab, u.advanced_tab};
+    QList<int> const steps {0, 2, 1, 5, configuration_->advanced_tab_index ()};
+    for (int i = 0; i < steps.size (); ++i)
+      {
+        configuration_->select_tab (steps[i]);
+        QCOMPARE (tabs->currentWidget (), pages[i]);
+      }
+    configuration_->select_tab (0);
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const code = QString::fromUtf8 (f.readAll ());
+    for (auto const * step : {"{0, tr (\"Callsign and locator\")", "{2, tr (\"Sound cards\")", "{1, tr (\"Radio and CAT\")",
+                              "{5, tr (\"Bands and frequencies\")", "{m_config.advanced_tab_index (), tr (\"Advanced (optional)\")"})
+      QVERIFY2 (code.contains (QString::fromLatin1 (step)), step);
+  }
+
   // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): la linguetta «Avvisi sonori» non c'e' piu', perche'
   // prometteva suoni che NBMODES non fa. Le scelte salvate da chi l'aveva usata restano nel file come sono, ma
   // l'interruttore generale non vale piu': contava un periodo nuovo a ogni riga e nessuno potrebbe piu' spegnerlo.

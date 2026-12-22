@@ -1346,12 +1346,10 @@ La guida ha sei passi. Ogni passo è una piccola finestra «Riconfigurazione gui
 | 2. Schede audio | schede audio in ingresso e in uscita, frequenza di campionamento | Audio |
 | 3. Radio e CAT | modello della radio, porta CAT, metodo del PTT | Radio |
 | 4. Bande e frequenze | frequenze di lavoro e bande che usi | Frequenze |
-| 5. Avanzate (facoltativo) | attività operative speciali, decodifica, display a cascata | Notifiche (vedi la nota sotto) |
+| 5. Avanzate (facoltativo) | attività operative speciali, decodifica, display a cascata | Avanzate |
 | 6. Importa il tuo log (facoltativo) | QSO da un altro log, per un «già lavorato» giusto | importazione ADIF |
 
-> **Nota sul passo 5.** Nella 1.10.0 il pulsante di questo passo apre la scheda **Notifiche** e non **Avanzate**
-> (le schede nuove, come QO-100, hanno spostato l'ordine). Una volta aperte le Impostazioni, fai clic tu sulla
-> linguetta **Avanzate**.
+Fino alla 1.12.0 il passo 5 apriva per errore la scheda **Notifiche**.
 
 Come si usa:
 

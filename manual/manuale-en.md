@@ -1087,11 +1087,10 @@ The guide has six steps. Each step is a small window «Guided reconfiguration �
 | 2. Sound cards | input and output sound cards, sample rate | Audio |
 | 3. Radio and CAT | radio model, CAT port, PTT method | Radio |
 | 4. Bands and frequencies | working frequencies and the bands you use | Frequencies |
-| 5. Advanced (optional) | special operating activities, decoding, waterfall | Notifications (see the note below) |
+| 5. Advanced (optional) | special operating activities, decoding, waterfall | Advanced |
 | 6. Import your log (optional) | QSOs from another log, for a correct «worked before» | ADIF import |
 
-> **Note on step 5.** In 1.10.0 the button of this step opens the **Notifications** tab and not **Advanced** (the new
-> tabs, such as QO-100, have shifted the order). Once the Settings are open, click the **Advanced** tab yourself.
+Up to 1.12.0 step 5 opened the **Notifications** tab by mistake.
 
 How to use it:
 
