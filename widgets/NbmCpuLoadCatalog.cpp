@@ -119,7 +119,7 @@ namespace nbm
         {"late_mshv", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: MSHV engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "only in the settings file (NBM/Late/Mshv)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on"), 15, 40, false, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Turned off, the engine already loaded stays in memory until the restart."), true, "late"},
-        {"late_decodium", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: Decodium engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "only in the settings file (NBM/Late/Decodium)"),
+        {"late_decodium", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: Decodium engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Decodium engine (SuperLDPC)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on and Windows 10 or later"), 30, 100, false, false, true,
          {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "It never runs on Windows 7."), true, "late"},
         {"jtdx_par", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX in parallel (comparison)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › Tests and comparisons"),

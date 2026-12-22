@@ -400,6 +400,85 @@ private slots:
     QVERIFY (h.take (2 * 3601 * 1000 + 120000, true).contains (QStringLiteral ("ultimi 2 minuti")));   // chiusura
     QVERIFY (h.take (2 * 3601 * 1000 + 120000, true).isEmpty ());   // chiamata due volte: una riga sola
   }
+  void decodiumChoiceFromSettings ()
+  {
+    using nbm::late::DecodiumChoice;
+    using nbm::late::decodiumChoice;
+    QCOMPARE (int (decodiumChoice (true, false)), int (DecodiumChoice::Automatic));   // di serie
+    QCOMPARE (int (decodiumChoice (true, true)), int (DecodiumChoice::Always));
+    QCOMPARE (int (decodiumChoice (false, false)), int (DecodiumChoice::Never));      // .ini di prima con false
+    QCOMPARE (int (decodiumChoice (false, true)), int (DecodiumChoice::Never));       // casella delle Impostazioni spenta
+  }
+
+  void trialTurnsOffBelowThreePercent ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const u = [] (int i) {return QStringLiteral ("%1").arg (i, 6, 10, QLatin1Char {'0'});};
+    // registro di IC8TEM: 30 righe a periodo, una sola in piu' in 10 periodi (0,3%)
+    for (int i = 0; i < 9; ++i)
+      {
+        t.begin (u (i), 30);
+        QVERIFY (!t.pass (u (i), i == 3 ? 1 : 0));
+      }
+    QCOMPARE (t.passes, 9);
+    QVERIFY (!t.off);
+    t.begin (u (9), 30);
+    QVERIFY (t.pass (u (9), 0));
+    QVERIFY (t.off);
+    QCOMPARE (t.own, 1);
+    QCOMPARE (t.lines, 301);
+    t.begin (u (10), 30);
+    QVERIFY (!t.pass (u (10), 30));   // gia' spento: lo si dice una volta sola e il conto resta fermo
+    QCOMPARE (t.passes, 10);
+  }
+
+  void trialKeepsAUsefulDecodium ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const u = [] (int i) {return QStringLiteral ("%1").arg (i, 6, 10, QLatin1Char {'0'});};
+    // 3 righe su 100 giuste giuste: non e' «sotto il 3%»
+    for (int i = 0; i < 10; ++i)
+      {
+        t.begin (u (i), i < 3 ? 9 : 10);
+        QVERIFY (!t.pass (u (i), i < 3 ? 1 : 0));
+      }
+    QCOMPARE (t.lines, 100);
+    QCOMPARE (t.percent (), 3.);
+    QVERIFY (!t.off);
+    t.begin (u (11), 10);             // il giudizio continua: un passaggio a vuoto e scende sotto
+    QVERIFY (t.pass (u (11), 0));
+  }
+
+  void trialCountsOnlyRealPasses ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const a = QStringLiteral ("174130");
+    auto const b = QStringLiteral ("174145");
+    for (int i = 0; i < 50; ++i)      // banda vuota: mai un passaggio, mai spento
+      {
+        t.begin (a, 0);
+        QVERIFY (!t.pass (a, 0));
+      }
+    QCOMPARE (t.passes, 0);
+    t.begin (a, 20);
+    QVERIFY (!t.pass (b, 1));         // altro periodo
+    QVERIFY (!t.pass (a, -1));        // lotto scartato
+    QCOMPARE (t.passes, 0);
+    t.other (a, 2);
+    t.other (b, 5);
+    t.pass (a, 1);
+    QCOMPARE (t.passes, 1);
+    QCOMPARE (t.lines, 23);           // 20 del principale, 2 delle altre fonti, 1 sua
+    t.pass (a, 1);                    // lo stesso periodo due volte: una sola
+    QCOMPARE (t.passes, 1);
+    t.begin (b, nbm::late::kLinesUnknown);
+    t.pass (b, 1);                    // quante righe c'erano non si sa
+    QCOMPARE (t.passes, 1);
+    t.begin (b, nbm::late::kLinesUnknown);
+    t.pass (b, 1, 9);                 // la finale e' arrivata nel frattempo
+    QCOMPARE (t.passes, 2);
+    QCOMPARE (t.lines, 33);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmLateBatch)

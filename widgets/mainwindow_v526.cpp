@@ -48,10 +48,10 @@ void MainWindow::nbmV526Setup ()
           if (!b) return;
           QString const row = QLatin1String {id};
           page->bind (row, Binding {
-              [this, b, decodium] {return decodium && m_nbmLateDecOff ? 0 : int (b->isChecked ());},
+              [this, b, decodium] {return decodium && nbmLateDecodiumOff () ? 0 : int (b->isChecked ());},
               [b] (int v) {if (b->isChecked () != (v != 0)) b->setChecked (v != 0);},
               true,
-              [this, b, decodium] {return b->isEnabled () && !(decodium && m_nbmLateDecOff);}});
+              [this, b, decodium] {return b->isEnabled () && !(decodium && nbmLateDecodiumOff ());}});
           connect (b, &QCheckBox::toggled, page, [page, row] {page->sourceChanged (row);});
         };
       box ("superfox", "NBM/SuperFoxProbe");

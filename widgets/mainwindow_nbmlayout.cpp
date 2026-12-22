@@ -5863,6 +5863,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
       });
     ui->menuDecode->addAction (m_nbmLateAct);
+    nbmLateDecodiumMenu ();   // voce 601
     // IC8TEM-Claude (11/12, voce 253, IC8TEM: «da 250 a 255», JTDX 2.2.160 «Use Rig Rx bw info»)
     {
       auto * rxbw = new QAction {tr ("FT8/FT4: decode only inside the radio RX filter"), this};

@@ -1691,6 +1691,7 @@ private:
   nbm::late::LateHour m_nbmLateHour;   // voce 516: periodi saltati e avvio dei processi, una riga all'ora
   // IC8TEM-Claude (4/12, log IK0NHT): errori di fila di Decodium, Decodium spento per la sessione,
   // stderr del primo errore gia' scritto nel registro
+  nbm::late::DecodiumTrial m_nbmLateTrial;   // voce 601: quanto trova Decodium in questa sessione
   int m_nbmLateDecFails {0};
   bool m_nbmLateDecOff {false};
   bool m_nbmLateDecErrTold {false};
@@ -2246,13 +2247,17 @@ private:
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
   bool nbmLateDecodiumDue () const;   // voce 516: Decodium in questo periodo serve?
+  int nbmLateMainLines () const;
+  bool nbmLateDecodiumOff () const;   // spento fino alla chiusura: errori, Windows vecchio, voce 601
+  void nbmLateDecodiumPass (QString const& utc, int own);   // voce 601
+  void nbmLateDecodiumMenu ();        // voce 601
   void nbmLateHourLog (bool closing);
   bool nbmLateAlreadySeen (QString const& msg) const;
   void nbmLateShutdown ();   // voce 559: ferma i decoder tardivi alla chiusura
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
   bool nbmLatePlausible (QString const& message, QString * why);
-  void nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
+  int nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
   // IC8TEM-Claude (5/12, filtro a priori): decodifiche a priori confermate da PSKReporter o dalla ripetizione
   void nbmApFilterSetup ();
   bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);

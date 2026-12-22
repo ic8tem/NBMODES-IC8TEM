@@ -101,6 +101,66 @@ inline bool decodiumDue (int righePrincipale, qint64 indicePeriodo, bool inQso =
   return (indicePeriodo + indicePeriodo / kDecodiumQuietEvery) % kDecodiumQuietEvery == 0;
 }
 
+// IC8TEM-Claude (22/12, voce 601, IC8TEM: «se dopo 10 passaggi in ft8 vedi che si trovi sotto il 3% di decodifiche medie in
+// ft8/ft4, lo abbandoni per la sessione in corso»). Scelta in Decodifica › Motore Decodium (SuperLDPC). NBM/Late/Decodium
+// spento, gia' salvato o dalla casella delle Impostazioni, vale «Mai»; NBM/Late/DecodiumAlways vale «Sempre».
+enum class DecodiumChoice {Automatic, Always, Never};
+
+inline DecodiumChoice decodiumChoice (bool enabled, bool always)
+{
+  if (!enabled) return DecodiumChoice::Never;
+  return always ? DecodiumChoice::Always : DecodiumChoice::Automatic;
+}
+
+constexpr int kTrialPasses = 10;     // passaggi prima di giudicare
+constexpr int kTrialMinPct = 3;      // sotto questa quota di righe solo sue si spegne fino alla chiusura
+
+// Rendimento di Decodium nella sessione, FT8 e FT4 insieme: righe trovate solo da lui su tutte le righe degli stessi periodi
+// (decoder principale piu' fase tardiva). Un periodo senza nessuna riga non e' un passaggio: non dice niente su di lui.
+// Registri veri del 7-20/12: si spegne in tutte le 39 sessioni con almeno 10 passaggi, quasi sempre al decimo.
+struct DecodiumTrial
+{
+  int passes {0};
+  int own {0};       // righe solo sue
+  int lines {0};     // tutte le righe dei periodi contati
+  bool off {false};
+
+  // parte la fase tardiva di un periodo (utc = hhmmss) con le righe del decoder principale (anche kLinesUnknown)
+  void begin (QString const& utc, int mainLines)
+  {
+    utc_ = utc;
+    main_ = mainLines;
+    others_ = 0;
+  }
+
+  // righe nuove di un'altra fonte tardiva nello stesso periodo
+  void other (QString const& utc, int n) {if (utc == utc_ && n > 0) others_ += n;}
+
+  // Decodium ha finito bene il periodo con ownLines righe solo sue; mainNow = righe del principale adesso, per il conto che
+  // alla partenza non era completo. Vero se si spegne con questo passaggio
+  bool pass (QString const& utc, int ownLines, int mainNow = kLinesUnknown)
+  {
+    if (off || utc != utc_ || ownLines < 0) return false;
+    int const main = main_ != kLinesUnknown ? main_ : mainNow;
+    utc_.clear ();                             // un passaggio per periodo
+    if (main == kLinesUnknown) return false;   // quante righe c'erano non si sa: non si giudica
+    int const all = main + others_ + ownLines;
+    if (all <= 0) return false;
+    ++passes;
+    own += ownLines;
+    lines += all;
+    off = passes >= kTrialPasses && own * 100 < kTrialMinPct * lines;
+    return off;
+  }
+
+  double percent () const {return lines ? 100. * own / lines : 0.;}
+
+private:
+  QString utc_;
+  int main_ {kLinesUnknown};
+  int others_ {0};
+};
+
 // voce 516: vero se la riga tardiva con un nominativo non risolto («<...> DL1ABC -12», gia' passata da lateNorm) e' la
 // stessa di una riga mostrata («9A670KC DL1ABC -12»). Un solo «...», al posto di un nominativo (mai di CQ, QRZ, DE)
 inline bool sameUnresolved (QString const& late, QString const& shown)

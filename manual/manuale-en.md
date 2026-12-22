@@ -2057,6 +2057,16 @@ In FT4 (7.5 s period) the chain is the same: normal decode and then late phase o
 
 **Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)**. It is **on by default**. It does not run on WAV files opened with **File › Open**.
 
+Just below, **Decode › Decodium engine (SuperLDPC)** decides when to use Decodium, the engine that needs the most CPU:
+
+| Choice | What it does |
+|---|---|
+| **Automatic** (default) | after 10 FT8 or FT4 periods NBMODES checks how many lines **only** Decodium found; below **3%** of all the lines of those periods it switches it off until the program is closed, and the PC stays more free |
+| **Always** | stays on even if it finds little |
+| **Never** | does not start; the same as clearing the box in **Settings › Advanced** |
+
+Periods with no lines at all do not count. When it is switched off, the **Automatic** item of the menu shows the percentage found. On a busy band this happens almost always: in the tests Decodium added less than one line in a hundred. To try it again choose **Always**, or close and reopen the program. The menu is grey if Windows is older than 10 or if the package does not contain Decodium (for example those for Mac and Linux).
+
 ### The filter against false decodes
 
 Before showing a late line NBMODES checks that it is believable:
@@ -2086,6 +2096,7 @@ The late phase must never steal time from the main decode. It skips by itself, o
 | the late phase took more than 10 s | pause of 4 periods |
 | Decodium is too slow | Decodium pauses for 4 periods |
 | Decodium exits with an error several times | Decodium is switched off until the program is closed |
+| Decodium in Automatic finds less than 3% more lines | Decodium is switched off until the program is closed |
 | the processor has only one thread | the late phase never starts |
 
 As soon as the PC is back in time it starts again by itself. In the detailed log the **FASE TARDIVA** lines tell each time what happened: «avviata» (started), «saltata (…)» (skipped), «nuova …» (new), «scartata dal filtro anti-falsi (…)» (discarded by the false-decode filter), «nascosta dai filtri» (hidden by the filters), and a summary with the new lines of the session.

@@ -2211,6 +2211,16 @@ In FT4 (periodo di 7,5 s) la catena è la stessa: decodifica normale e poi fase 
 
 **Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)**. È **accesa di serie**. Non gira sui file WAV aperti con **File › Apri**.
 
+Subito sotto, **Decodifica › Motore Decodium (SuperLDPC)** decide quando usare Decodium, il motore che consuma di più:
+
+| Scelta | Che cosa fa |
+|---|---|
+| **Automatico** (di serie) | dopo 10 periodi in FT8 o FT4 NBMODES guarda quante righe ha trovato **solo** Decodium; sotto il **3%** di tutte le righe di quei periodi lo spegne fino alla chiusura del programma, e il PC resta più libero |
+| **Sempre** | resta acceso anche se trova poco |
+| **Mai** | non parte; è lo stesso che togliere la spunta in **Impostazioni › Avanzate** |
+
+I periodi senza nessuna riga non contano. Quando si spegne, la voce **Automatico** del menu dice la percentuale trovata. Su banda affollata succede quasi sempre: nelle prove Decodium aggiungeva meno di una riga su cento. Per provarlo di nuovo scegli **Sempre**, oppure chiudi e riapri il programma. Il menu è grigio se Windows è precedente al 10 o se il pacchetto non contiene Decodium (per esempio quelli per Mac e Linux).
+
 ### Il filtro contro i falsi
 
 Prima di mostrare una riga tardiva NBMODES controlla che sia credibile:
@@ -2240,6 +2250,7 @@ La fase tardiva non deve mai rubare tempo alla decodifica principale. Si salta d
 | la fase tardiva ha impiegato più di 10 s | pausa di 4 periodi |
 | Decodium è troppo lento | Decodium fa una pausa di 4 periodi |
 | Decodium esce più volte con errore | Decodium si spegne fino alla chiusura del programma |
+| Decodium in Automatico trova meno del 3% di righe in più | Decodium si spegne fino alla chiusura del programma |
 | il processore ha un solo thread | la fase tardiva non parte mai |
 
 Appena il PC torna in tempo riparte da sola. Nel registro dettagliato le righe **FASE TARDIVA** dicono ogni volta cosa è successo: «avviata», «saltata (…)», «nuova …», «scartata dal filtro anti-falsi (…)», «nascosta dai filtri», e un riepilogo con le righe nuove della sessione.
