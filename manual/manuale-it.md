@@ -1986,7 +1986,7 @@ Altre caselle della scheda:
 
 **Vol RX e Vol TX.** I due cursori del volume sono nella scheda dei comandi della finestra principale (dove esattamente dipende dalla vista e dalla larghezza della finestra). Il valore in dB si può anche scrivere a mano. Vol RX regola il livello che arriva al decoder; Vol TX il livello mandato alla radio. Regola Vol TX in modo che l'ALC della radio si muova appena, o niente.
 
-**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 10 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna.
+**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 10 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
 
 **Potenza.** Accanto a Vol TX compare il cursore **Potenza** (0–100 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e cambiare la potenza RF. All'apertura della radio NBMODES legge la potenza e la mostra; la cambia soltanto quando muovi il cursore (un solo comando quando il cursore si ferma) e poi rilegge il valore preso davvero dalla radio. Con le radio che non la offrono (o con CAT «None», OmniRig, TCI) il cursore resta nascosto.
 
@@ -5169,7 +5169,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
 | Cosa succede | Dove guardare | Paragrafo |
 |---|---|---|
-| Nessuna decodifica, cascata vuota o nera | scheda Stato, riga Audio; riquadro «Nessun audio in ricezione» | Audio assente |
+| Nessuna decodifica, cascata vuota o nera | scheda Stato, riga Audio; riquadro «Nessun audio in ricezione» o «Audio di ricezione muto» | Audio assente |
 | Ricezione che si abbassa da sola, anche con altri programmi | scheda Stato, riga Audio | Ricezione che si abbassa da sola |
 | Poche decodifiche, DT tutti spostati | scritta «NTP» rossa in basso a destra; avviso «⚠ Orologio avanti/indietro…» | Orologio fuori tempo |
 | «Errore di controllo rig», frequenza che non cambia | riquadro rosso, scheda Stato, riga Radio | La radio non risponde (CAT) |
@@ -5187,6 +5187,8 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
 **Cosa si vede.** Dopo 10 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 12 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti).
 
+**Audio muto.** A volte la scheda funziona e manda dati, ma dentro non c'è nessun suono: la radio è spenta, il canale virtuale è quello sbagliato o vuoto, l'ingresso è silenziato in Windows oppure Vol RX è al minimo. In questo caso compare il riquadro **«Audio di ricezione muto»**, con la sorgente e da quanti secondi dura. Arriva dopo un periodo intero di ascolto senza suoni, mai prima di 20 s (65 s con i periodi da un minuto); il tempo in cui trasmetti non conta. La TX non viene fermata. Al primo suono il riquadro sparisce da solo. Il caso è venuto dal registro di IK0NHT.
+
 **Cosa controllare, in ordine:**
 
 1. **Monitor** deve essere acceso (pulsante verde). Senza Monitor non si riceve.
@@ -5195,6 +5197,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
    | Livello medio | Consiglio a video |
    |---|---|
+   | 0 dB, nessun suono | «muto: radio spenta, ingresso sbagliato o silenziato?» |
    | sotto 10 dB | «troppo basso: alza il livello del ricevitore o della scheda audio» |
    | 10-20 dB | «basso: un po' più di livello aiuterebbe» |
    | 20-45 dB | «OK» |

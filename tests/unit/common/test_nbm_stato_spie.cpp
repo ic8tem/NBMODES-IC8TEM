@@ -75,6 +75,19 @@ private Q_SLOTS:
     QCOMPARE (audioBand (46.f, 50.f, Clipped, false), int (High));
   }
 
+  // IC8TEM-Claude (22/12, voce 574, IK0NHT): audio tutto a zero: «muto», non «alza il livello»
+  void silentIsNotTooLow ()
+  {
+    QCOMPARE (audioBand (0.f, 0.f, -1), int (Silent));
+    QCOMPARE (audioBand (-12.f, 0.f, TooLow), int (Silent));    // solo ±1: media sotto zero
+    QCOMPARE (audioBand (9.f, 0.f, Low), int (Low));            // la media sta ancora scendendo (nel registro 9 dB, picco 0)
+    QCOMPARE (audioBand (5.f, 0.f, Low), int (TooLow));
+    QCOMPARE (audioBand (0.4f, 6.f, TooLow), int (TooLow));     // pochissimo, ma qualcosa c'e'
+    QCOMPARE (audioBand (0.4f, 6.f, Silent), int (TooLow));     // il primo suono la toglie subito
+    QCOMPARE (audioBand (30.f, 45.f, Silent), int (Ok));
+    QCOMPARE (audioBand (0.f, 0.f, Silent, true), int (Clipped));
+  }
+
   void clippedRecentlyWindow ()
   {
     qint64 const t = 1000000;

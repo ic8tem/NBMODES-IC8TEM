@@ -1184,6 +1184,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
         m_activeReceiveAudio = block;
         m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
         m_nbmLastRxAudioMono = nbm::power::uptimeMs ();   // voce 495: per il controllo «nessun audio»
+        // voce 574: un blocco di soli zeri arriva ma non e' audio. Di solito bastano i primi campioni
+        if (nbm::audiostall::hasSound (block->samples.data (), int (block->samples.size ())))
+          m_nbmLastRxSoundMono = m_nbmLastRxAudioMono;
         dataSink (frames);
         m_activeReceiveAudio.reset ();
       }

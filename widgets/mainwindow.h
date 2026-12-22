@@ -2609,6 +2609,8 @@ private:
   // IC8TEM-Claude (18/12, voce 495, generale): lo stesso, in ms dall'avvio del PC (nbm::power::uptimeMs): l'ora di
   // Windows la sposta la voce 476 e un salto avanti di 5 s sembrava audio fermo. Lo usa il controllo «nessun audio»
   qint64 m_nbmLastRxAudioMono {0};
+  // IC8TEM-Claude (22/12, voce 574): ultimo blocco con un suono dentro (non tutto a zero), stesso orologio
+  qint64 m_nbmLastRxSoundMono {0};
   // IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s, senza finestre, del CAT e della scheda audio
   nbm::Reconnect m_nbmCatReconnect;
   nbm::Reconnect m_nbmAudioReconnect;

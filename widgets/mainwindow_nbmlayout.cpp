@@ -559,6 +559,7 @@ struct MainWindow::NbmMockup
   QPointer<QSlider> rxGain;
   QPointer<QLabel> rxGainValue;   // O4 (9/12): valore dB sotto l'etichetta (doppio clic, rotella), non piu' casella
   bool noAudioWarned {false};
+  nbm::audiostall::Silence silence;   // IC8TEM-Claude (22/12, voce 574): l'audio arriva ma e' muto
   bool catMeterWarned {false};   // IC8TEM-Claude (5/12): avviso letture CAT mancanti, una volta per sessione
   qint64 monitorSince {0};
   QTimer * timer {nullptr};
@@ -7431,7 +7432,15 @@ void MainWindow::nbmRefreshMockup ()
   // la corregge da sola (NTP o DT medio) e un salto avanti di 5 s fermava la TX per «audio fermo».
   {
     qint64 const now = nbm::power::uptimeMs ();
-    if (!m_monitoring || m_diskData || m_transmitting) {mk.monitorSince = 0; return;}
+    if (!m_monitoring || m_diskData || m_transmitting)
+      {
+        mk.monitorSince = 0;
+        // voce 574: la TX ferma il conto del silenzio e basta; Monitor spento o file WAV lo azzerano e tolgono il riquadro
+        if (m_transmitting || m_tune || g_iptt == 1) mk.silence.pause ();
+        else if (mk.silence.reset () && mk.errorBanner && mk.errorBanner->text ().contains (tr ("Receive audio is silent")))
+          mk.errorBanner->hide ();
+        return;
+      }
     // IC8TEM-Claude (9/12, voce 98): solo per le foto di prova (NBM_TEST_GUI), NBM_GRAB_AUDIO_OK=1 niente riquadro
     // «nessun audio» (l'operatore che ha l'audio non lo vede: senza, la finestra di prova ha 50-130 px in meno)
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_GRAB_AUDIO_OK")) {mk.monitorSince = 0; return;}
@@ -7454,6 +7463,12 @@ void MainWindow::nbmRefreshMockup ()
     bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
     bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
     auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
+    auto const sourceName = [&] {
+      return sdr ? tr ("the SDR")
+        : m_tci_audio ? tr ("the radio's TCI audio")
+        : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
+                                        ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
+    };
     if (stall.stalled)
       {
         if (stall.restartSoundcard) m_nbmAudioReconnect.failed (now);
@@ -7461,10 +7476,7 @@ void MainWindow::nbmRefreshMockup ()
           {
             mk.noAudioWarned = true;
             QString const txOff = nbmAudioStalled (now - last);   // voce 495: TX ferma e «Abilita TX» spento
-            QString const source = sdr ? tr ("the SDR")
-              : m_tci_audio ? tr ("the radio's TCI audio")
-              : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
-                                              ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
+            QString const source = sourceName ();
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
                       << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
                       << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
@@ -7480,6 +7492,26 @@ void MainWindow::nbmRefreshMockup ()
         mk.noAudioWarned = false;
         LOG_INFO ("Audio in ricezione tornato");
         if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
+      }
+    // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT: circa 110 periodi vuoti il 14/12): i blocchi arrivano ma
+    // sono muti. Solo riquadro e registro: la TX non si tocca, la scheda e' viva e la radio puo' essere solo silenziata
+    using Hush = nbm::audiostall::Silence::Event;
+    auto const hush = mk.silence.check (now, m_nbmLastRxSoundMono, !stall.stalled, m_TRperiod);
+    if (hush == Hush::Silent)
+      {
+        qint64 const s = mk.silence.silentMs () / 1000;
+        LOG_WARN ("Audio in ricezione muto da " << s << " s (i blocchi arrivano, tutti a zero): sorgente "
+                  << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
+                  << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
+                  << (mk.rxGain ? mk.rxGain->value () : 0) << " dB, AGC " << (m_nbmRxAtten ? m_nbmRxAtten->value () : 0) << " dB");
+        nbmShowError (tr ("Receive audio is silent"),
+                      tr ("Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check that the radio is on, "
+                          "that the input is the right one and is not muted, and that Vol RX is not at minimum.").arg (sourceName ()).arg (s));
+      }
+    else if (hush == Hush::Back)
+      {
+        LOG_INFO ("Audio in ricezione tornato dopo " << mk.silence.lastSilentMs () / 1000 << " s di silenzio");
+        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("Receive audio is silent"))) mk.errorBanner->hide ();
       }
   }
 }
@@ -14448,13 +14480,14 @@ void MainWindow::nbmLevel (float db, float peakDb)
       bool const stateChange = st != mk.audioState;
       if (stateChange || !mk.statusAudio->text ().contains (QLatin1String (" dB</b>")))
         {
-          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025", "#d93025"};
+          static char const * const col[] = {"#d93025", "#d98a00", "#139650", "#d98a00", "#d93025", "#d93025", "#d93025"};
           QString const advice[] = {tr ("too low: raise the receiver or sound card level"),
                                     tr ("low: a little more level would help"),
                                     tr ("OK"),
                                     tr ("high: lower it a little"),
                                     tr ("too high: overload, lower the level"),
-                                    tr ("sound card input saturated: lower the radio or Windows recording level, not Vol RX")};
+                                    tr ("sound card input saturated: lower the radio or Windows recording level, not Vol RX"),
+                                    tr ("silent: radio off, wrong or muted input?")};   // voce 574
           mk.statusAudio->setText (QString {"<b style='color:%1'>● %2 dB</b> · %3"}.arg (col[st]).arg (int (a + 0.5)).arg (advice[st].toHtmlEscaped ()));
           if (stateChange && mk.audioState >= 0)
             LOG_INFO ("AUDIO livello " << int (a + 0.5) << " dB (picco " << int (peakDb + 0.5) << "): " << advice[st].toStdString ());

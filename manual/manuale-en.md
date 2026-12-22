@@ -1838,7 +1838,7 @@ Other boxes in the tab:
 
 **Vol RX and Vol TX.** The two volume sliders are in the controls card of the main window (where exactly depends on the view and on the window width). The dB value can also be typed by hand. Vol RX sets the level that reaches the decoder; Vol TX the level sent to the radio. Set Vol TX so that the radio's ALC barely moves, or not at all.
 
-**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 10 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back.
+**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 10 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back. If instead the audio arrives but is completely silent, the indicator says «silent: radio off, wrong or muted input?» and, after a whole period of listening (at least 20 s), the box **«Receive audio is silent»** appears.
 
 **Power.** Next to Vol TX the **Power** slider (0–100 %) appears only if the radio, connected via CAT through Hamlib, lets NBMODES read and change the RF power. When the radio is opened NBMODES reads the power and shows it; it changes it only when you move the slider (one single command when the slider stops) and then reads back the value the radio actually took. With radios that do not offer it (or with CAT «None», OmniRig, TCI) the slider stays hidden.
 
@@ -4818,7 +4818,7 @@ The check only reads: it does not change settings, does not open ports and does 
 
 | What happens | Where to look | Section |
 |---|---|---|
-| No decodes, waterfall empty or black | Status card, Audio row; «No receive audio» box | No audio |
+| No decodes, waterfall empty or black | Status card, Audio row; «No receive audio» or «Receive audio is silent» box | No audio |
 | Receive level that drops by itself, also with other programs | Status card, Audio row | Receive level that drops by itself |
 | Few decodes, all DTs shifted | red «NTP» text at the bottom right; «⚠ Clock ahead/behind…» warning | Clock out of time |
 | «Rig control error», frequency that does not change | red box, Status card, Radio row | The radio does not answer (CAT) |
@@ -4836,6 +4836,8 @@ The check only reads: it does not change settings, does not open ports and does 
 
 **What you see.** After 10 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 12 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit).
 
+**Silent audio.** Sometimes the card works and sends data, but there is no sound in it: the radio is off, the virtual channel is the wrong one or empty, the input is muted in Windows, or Vol RX is at minimum. In this case the box **«Receive audio is silent»** appears, with the source and for how many seconds it has lasted. It comes after a whole period of listening without sound, never before 20 s (65 s with one-minute periods); the time you spend transmitting does not count. TX is not stopped. The box disappears by itself at the first sound. The case came from IK0NHT's log.
+
 **What to check, in order:**
 
 1. **Monitor** must be on (green button). Without Monitor nothing is received.
@@ -4844,6 +4846,7 @@ The check only reads: it does not change settings, does not open ports and does 
 
    | Average level | Hint on screen |
    |---|---|
+   | 0 dB, no sound at all | «silent: radio off, wrong or muted input?» |
    | below 10 dB | «too low: raise the receiver or sound card level» |
    | 10-20 dB | «low: a little more level would help» |
    | 20-45 dB | «OK» |
