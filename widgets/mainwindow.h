@@ -1795,7 +1795,7 @@ private:
   QHash<QString, qint64> m_nbmTxSwitchHeard;    // chi mi ha confermato il QSO (RR73, RRR, 73) e quando
   QHash<QString, NbmHeldQso> m_nbmTxSwitchMaData;   // dati degli slot MA con l'RR73 in attesa di finire
   bool nbmTxSwitchConfirmed (QString const& call) const;
-  void nbmTxSwitchHeard (QString const& message);   // ogni riga decodificata: e' la conferma di un mio QSO?
+  void nbmTxSwitchHeard (DecodedText const& decode);   // ogni riga decodificata: e' la conferma di un mio QSO?
   void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
   void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
@@ -1822,7 +1822,7 @@ private:
   void nbmTxSwitchMaSlot (QString const& call);   // MA a slot: lo slot di call passa all'RR73 nell'onda in aria
   // voce 555: cambio in corsa scelto dall'operatore, in aria subito a qualunque secondo
   nbm::txswitch::Kind nbmTxSwitchInAir (QString const& previous, int const * oldTones, int const * newTones);
-  void nbmTxSwitchNewStation (QString const& previousCall, QString const& clickedMessage);
+  void nbmTxSwitchNewStation (QString const& previousCall, DecodedText const& clicked);
   void nbmTxSwitchMaClicked (QString const& call);
   void nbmTxSwitchTxEnded (bool halted);  // fine del periodo di TX: registra (o annulla dopo Halt) i QSO in attesa
   QPointer<QLabel> m_nbmMaStatus;

@@ -223,6 +223,18 @@ namespace
           || messageContainsCall(messageWords, snapshot.hisCall));
   }
 
+  // IC8TEM-Claude (22/12, voce 575): riga con «?» (Motore sensibile, o decodifica a priori incerta) che chiuderebbe un QSO.
+  // Col «?» in colonna 37 il messaggio non risulta standard: «EA8TST DL1TST 73 ... ?», di terzi, passava per un testo
+  // libero di saluto e chiudeva il mio QSO. Una riga dubbia non chiude e non registra mai da sola; se l'RR73 era vero il
+  // DX lo ripete. Il clic dell'operatore resta com'era.
+  bool isDoubtfulSignoff(DecodedText const& message, QStringList const& messageWords,
+                         QsoReactionSnapshot const& snapshot)
+  {
+    static QRegularExpression const signoff {"^(73|RR73|RRR)$"};
+    return message.isLowConfidence()
+      && (messageWords.indexOf(signoff) >= 0 || sameStation(messageWords.value(1), snapshot.baseCall));   // «IO RR73; B <DX> -10»
+  }
+
   bool isAcceptableFreeText73(DecodedText const& message, QStringList const& messageWords,
                               QsoReactionSnapshot const& snapshot)
   {
@@ -519,6 +531,13 @@ namespace DecodedMessageReaction
     EntryAnalysis const analysis = analyzeEntry(message, snapshot, plan);
     if (!analysis.continueProcessing) {
       plan.reason = analysis.reason;
+      return plan;
+    }
+
+    if (!isExplicitStationSelection(snapshot.selectionOrigin)
+        && isDoubtfulSignoff(message, analysis.messageWords, snapshot)) {
+      plan.effects.clear();
+      plan.reason = "uncertain decode never ends a QSO";
       return plan;
     }
 
@@ -946,6 +965,11 @@ namespace DecodedMessageReaction
     if (hasUnresolvedQsoCall(message, messageWords)
         && !sameStation(messageWords.value(1), snapshot.baseCall)) {
       plan.reason = "structured message has unresolved QSO calls";
+      return plan;
+    }
+
+    if (isDoubtfulSignoff(message, messageWords, snapshot)) {
+      plan.reason = "uncertain decode never ends a QSO";
       return plan;
     }
 

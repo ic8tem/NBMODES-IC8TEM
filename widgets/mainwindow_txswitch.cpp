@@ -246,7 +246,7 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
 
 // Voce 555: l'operatore ha scelto un'altra stazione con la TX in aria: il QSO nuovo non eredita i rapporti del vecchio
 // (il rapporto ricevuto vale solo se la riga cliccata lo portava a me; quello mandato lo riscrive guiUpdate)
-void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, QString const& clickedMessage)
+void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, DecodedText const& clicked)
 {
   if (m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
   auto const base = Radio::base_callsign (m_hisCall);
@@ -255,8 +255,8 @@ void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, QString con
   // si torna su una stazione lasciata poco fa: il rapporto che le avevo mandato (se ne mando un altro lo riscrive guiUpdate)
   auto const back = m_nbmTxSwitchSentRpt.value (base).forCall (base, now);
   // la riga cliccata e' la sua conferma, arrivata quando nel campo DX call c'era gia' un altro
-  auto const c = nbm::txswitch::confirmation (clickedMessage);
-  if (!back.isEmpty () && Radio::base_callsign (c.from) == base
+  auto const c = nbm::txswitch::confirmation (clicked.message ());
+  if (!clicked.isLowConfidence () && !back.isEmpty () && Radio::base_callsign (c.from) == base
       && Radio::base_callsign (c.to) == Radio::base_callsign (m_config.my_callsign ()))
     m_nbmTxSwitchHeard.insert (base, now);
   if (!m_transmitting || previousCall.isEmpty ())
@@ -265,7 +265,7 @@ void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, QString con
       return;
     }
   m_rptSent = back;
-  m_rptRcvd = nbm::txswitch::reportToMe (clickedMessage, m_config.my_callsign (), Radio::base_callsign (m_config.my_callsign ()));
+  m_rptRcvd = nbm::txswitch::reportToMe (clicked.message (), m_config.my_callsign (), Radio::base_callsign (m_config.my_callsign ()));
 }
 
 void MainWindow::nbmTxSwitchNoteReport (QString const& call)
@@ -400,8 +400,10 @@ bool MainWindow::nbmTxSwitchConfirmed (QString const& call) const
   return it != m_nbmTxSwitchHeard.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 120000;
 }
 
-void MainWindow::nbmTxSwitchHeard (QString const& message)
+void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
 {
+  if (decode.isLowConfidence ()) return;   // voce 575: una riga dubbia («?») non conferma e non registra
+  auto const message = decode.message ();
   if ((m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
   auto const c = nbm::txswitch::confirmation (message);
   if (c.from.isEmpty () || Radio::base_callsign (c.to) != Radio::base_callsign (m_config.my_callsign ())) return;

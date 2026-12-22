@@ -454,6 +454,95 @@ private slots:
     QCOMPARE(finalState(plan, snapshot).txMessage, expectedTx);
   }
 
+  // IC8TEM-Claude (22/12, voce 575): riga del Motore sensibile, «?» in colonna 37. Il messaggio non risulta standard e un
+  // «73» di terzi entro 25 Hz passava per testo libero di saluto: Tx5 e QSO chiuso. Una riga dubbia non chiude mai
+  void doubtfulSignoffNeverClosesQso_data()
+  {
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<QString>("suffix");
+    QTest::addColumn<bool>("closes");
+    QTest::newRow("third-party-73") << "EA8TST DL1TST 73" << "?" << false;
+    QTest::newRow("third-party-rr73") << "EA8TST DL1TST RR73" << "?" << false;
+    QTest::newRow("third-party-portable") << "EA8TST/P DL1TST 73" << "?" << false;
+    QTest::newRow("third-party-late") << "EA8TST DL1TST 73" << "? (L)" << false;
+    QTest::newRow("dx-to-other") << "K9XYZ W1AW RR73" << "?" << false;
+    QTest::newRow("free-text") << "TNX QSO 73" << "?" << false;
+    QTest::newRow("mine-73") << "K1ABC W1AW 73" << "?" << false;
+    QTest::newRow("mine-rr73") << "K1ABC W1AW RR73" << "?" << false;
+    QTest::newRow("mine-rr73-ap") << "K1ABC W1AW RR73" << "? a4" << false;
+    QTest::newRow("mine-rrr-ap") << "K1ABC W1AW RRR" << "? a3" << false;
+    QTest::newRow("mine-rr73-hash") << "K1ABC <W1AW/P> RR73" << "? a4" << false;
+    QTest::newRow("mine-dual-ap") << "K1ABC RR73; W2XX <W1AW> -10" << "? a3" << false;
+    // controprove: le righe sicure come prima
+    QTest::newRow("sure-third-party") << "EA8TST DL1TST 73" << "" << false;
+    QTest::newRow("sure-third-party-hash") << "<EA8/DL1TST> F5ABC 73" << "" << false;
+    QTest::newRow("sure-free-text") << "TNX QSO 73" << "" << true;
+    QTest::newRow("sure-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "" << true;
+    QTest::newRow("sure-rr73") << "K1ABC W1AW RR73" << "" << true;
+    QTest::newRow("sure-rrr") << "K1ABC W1AW RRR" << "" << true;
+    QTest::newRow("sure-ap") << "K1ABC W1AW RR73" << "  a4" << true;
+    QTest::newRow("sure-late") << "K1ABC W1AW RR73" << "  (L)" << true;
+    QTest::newRow("sure-hash") << "<K1ABC> W1AW/P RR73" << "" << true;
+    QTest::newRow("sure-dx-hash") << "K1ABC <W1AW/P> RR73" << "" << true;
+  }
+
+  void doubtfulSignoffNeverClosesQso()
+  {
+    QFETCH(QString, payload);
+    QFETCH(QString, suffix);
+    QFETCH(bool, closes);
+    DecodedText const line {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + suffix};
+    QCOMPARE(line.isLowConfidence(), suffix.startsWith('?'));
+    for (auto const progress : {QsoProgress::RogerReport, QsoProgress::Rogers}) {
+      auto snapshot = baseSnapshot();
+      snapshot.qsoProgress = progress;
+      snapshot.selectedTxMessage = progress == QsoProgress::Rogers ? 4 : 3;
+      snapshot.autoEnabled = true;
+      snapshot.autoSequenceEnabled = true;
+      snapshot.loggingEnabled = true;
+      snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+      auto const admission = DecodedMessageReaction::planAutoSequence(
+        line, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25, 50);
+      bool const admitted = hasEffect(admission, Effect::Kind::ProcessSyntheticMessageNow);
+      auto const reaction = DecodedMessageReaction::planProcessMessage(line, snapshot);
+      QCOMPARE(admitted && (finalState(reaction, snapshot).progress == QsoProgress::Signoff
+                            || hasEffect(reaction, Effect::Kind::RequestLogQso)), closes);
+      if (!closes) {
+        // anche se arriva al piano per altra via (Multi Answer, Caccia): niente chiusura, niente registro
+        QVERIFY(!line.isLowConfidence() || reaction.effects.isEmpty());
+        QVERIFY(!hasEffect(reaction, Effect::Kind::RequestLogQso));
+      }
+    }
+  }
+
+  // il 73 sicuro del DX dopo il mio RR73, e lo stesso con «?»
+  void sureFinal73AfterRogers()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::Rogers;
+    snapshot.selectedTxMessage = 4;
+    snapshot.loggingEnabled = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+    auto const line = [] (QString const& mark) {
+      return DecodedText {"060515 -10  0.3 1500 ~  " + QString {"K1ABC W1AW 73"}.leftJustified(36) + mark};
+    };
+    QVERIFY(hasEffect(DecodedMessageReaction::planProcessMessage(line(""), snapshot), Effect::Kind::RequestLogQso));
+    QVERIFY(DecodedMessageReaction::planProcessMessage(line("?"), snapshot).effects.isEmpty());
+  }
+
+  // la scelta dell'operatore non cambia: il suo clic su una riga dubbia vale come prima
+  void doubtfulSignoffClickAsBefore()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.selectedTxMessage = 3;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualRightPane;
+    snapshot.doubleClicked = true;
+    DecodedText const line {"060515 -10  0.3 1500 ~  " + QString {"K1ABC W1AW RR73"}.leftJustified(36) + "?"};
+    QVERIFY(line.isLowConfidence());
+    QCOMPARE(finalState(DecodedMessageReaction::planProcessMessage(line, snapshot), snapshot).txMessage, 5);
+  }
+
   // la sequenza vera di IW2DNI: RR73 con il 73 saltato (Tx6), doppio clic sull'RR73 (Tx5), poi l'RR73 del DX a un
   // altro: il Tx5 resta
   void skip73ThenDoubleClickThenDxToOther()

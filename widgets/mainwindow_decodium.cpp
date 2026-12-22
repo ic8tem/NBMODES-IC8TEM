@@ -505,7 +505,7 @@ void MainWindow::nbmWeakRr73PendingClear ()
 // alla partenza dell'RR73 normale); prima, a TX in corso, restava acceso e il periodo dopo l'auto-sequenza mandava il CQ.
 void MainWindow::nbmWeakRr73Collect (DecodedText const& d)
 {
-  if (m_nbmWeakRr73.left <= 0) return;
+  if (m_nbmWeakRr73.left <= 0 || d.isLowConfidence ()) return;   // voce 575: una riga dubbia non chiude il QSO
   if (!nbm::weakrr73::stopOnDecode (m_nbmWeakRr73, m_baseCall, d.message ().simplified ().split (QLatin1Char (' '), Qt::SkipEmptyParts)))
     return;
   LOG_INFO ("RR73 AI DEBOLI (voce 237): «" << d.message ().simplified ().toStdString () << "», niente RR73 in piu'");
