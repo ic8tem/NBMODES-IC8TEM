@@ -75,6 +75,10 @@ namespace nbm
       bool twoRows () const {return form_ == TwoRows;}
       int lines () const {return linesOf (form_);}   // righe di pulsanti e scritte della forma di adesso
       int unwrappedWidth () const {return twoRowsWidth ();}   // larghezza a cui sta su due righe, senza andare a capo
+      // IC8TEM-Claude (22/12, voce 562): posto stretto (riquadro Comandi della vista 1024): su due righe senza le scritte
+      // «Segnale» e «Righe»; se non basta va a capo come con setWrap. captionedWidth: quanto serve con le scritte
+      void setTight (bool on);
+      int captionedWidth () const;
       void sync ();
       Q_SIGNAL void moreRequested ();
       Q_SIGNAL void filtersMenuRequested (QPoint const& globalPos);
@@ -107,6 +111,7 @@ namespace nbm
       QToolButton * button_[8];
       Form form_ {TwoRows};
       bool wrap_ {false};
+      bool bare_ {false};              // due righe senza le scritte (setTight)
       quint32 hints_ {0};               // misure delle scritte all'ultimo sync (per updateGeometry)
     };
 

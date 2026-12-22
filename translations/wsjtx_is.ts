@@ -17009,6 +17009,21 @@ er þegar í CALL3.TXT, viltu skipta því út?</translation>
         <translation>RX: aðeins 2. (sléttatala)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: bæði</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 og FSK441: taka aðeins á móti í einu T/R tímabili þegar ekki er sent (fjölmenn svæði, sterkar óæskilegar stöðvar). Í útilokaða tímabilinu er ekkert afkóðað og MS skjárinn sýnir það grátt; smellur á MS skjáinn afkóðar það samt. Með Leyfa Tx á ræður röðin og tímabil hinnar stöðvarinnar er alltaf móttekið. Vistað fyrir hvern ham.</translation>

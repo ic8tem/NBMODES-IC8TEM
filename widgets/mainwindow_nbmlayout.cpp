@@ -583,6 +583,7 @@ struct MainWindow::NbmMockup
   QPointer<QComboBox> depth;
   QPointer<QWidget> qsoCard;
   QPointer<QLabel> errorBanner;
+  bool alertsHeld {false};      // prove: entrano solo gli avvisi «prova-…» (nbmDropAlerts)
   nbm::alerts::List alerts;     // IC8TEM-Claude (22/12, voce 594): avvisi attivi; errorBanner ne mostra uno
   QString alertsHtml;           // quello a video adesso (vuoto: riquadro nascosto)
   QString alertsKey;            // e la sua chiave, per «chiudi»
@@ -900,6 +901,7 @@ struct MainWindow::NbmMockup
   // voce 583: finestra bassa (nbmCompactLowFit, ordine in NbmCompactLow.hpp)
   int lowStep {0};                         // scalino di adesso (0 = niente ha ceduto)
   bool lowTight {false};                   // altezze intere messe come minimo
+  bool lowColMin {false};                  // colonna destra col minimo dell'ultimo scalino
   int lowCmdH {-1};                        // altezza del riquadro Comandi (-1 = quella di g19CmdSync)
   int lowHeardH {0}, lowMaH {0}, lowRxMin {0};
   bool lowDxOne {false}, lowDxBelow {false}, lowBusy {false}, lowAsked {false}, lowHooked {false};
@@ -8468,6 +8470,7 @@ void MainWindow::nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::
 {
   LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
   if (!m_nbmMock || !m_nbmMock->errorBanner) return;
+  if (m_nbmMock->alertsHeld && !key.startsWith (QLatin1String ("prova-"))) return;
   nbm::alerts::Alert a;
   a.key = key;
   a.rank = rank;
@@ -8529,9 +8532,10 @@ void MainWindow::nbmCloseShownAlert ()
   QTimer::singleShot (0, this, [this] {nbmRefreshAlerts ();});
 }
 
-void MainWindow::nbmDropAlerts ()
+void MainWindow::nbmDropAlerts (bool hold)
 {
   if (!m_nbmMock) return;
+  m_nbmMock->alertsHeld = hold;
   m_nbmMock->alerts.clearAll ();
   nbmRefreshAlerts ();
 }
@@ -11504,6 +11508,10 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
             }
           if (want && m.g19CmdInner)
             {
+              // voce 562: nella 1024 al 125% il riquadro e' largo circa 310 px e il blocco d'ascolto ne chiedeva 353: tutto il
+              // riquadro restava tagliato a destra. Senza le scritte «Segnale» e «Righe» ci sta; se no va a capo
+              if (auto * lb = qobject_cast<nbm::listen::Block *> (m.listenG19.data ()))
+                lb->setTight (nbm1024On () && lb->parentWidget () == m.g19CmdInner && lb->captionedWidth () > m.g19Cmd->viewport ()->width ());
               int const full = m.g19CmdInner->sizeHint ().height ();
               // voce 583: nella finestra bassa l'altezza la decide nbmCompactLowFit
               bool const lowH = m.lowCmdH >= 0 && !nbm1024On ();
@@ -11808,6 +11816,8 @@ void MainWindow::nbmCompactLowReset ()
 {
   if (!m_nbmMock || m_nbmMock->lowBusy) return;
   auto& mk = *m_nbmMock;
+  if (mk.lowColMin && mk.rightCol) mk.rightCol->setMinimumHeight (mk.g19RightMin.height ());
+  mk.lowColMin = false;
   if (!mk.lowTight && !mk.lowStep) return;
   mk.lowBusy = true;
   int const was = mk.lowStep;
@@ -11817,7 +11827,6 @@ void MainWindow::nbmCompactLowReset ()
   auto * stack = ui->controls_stack_widget;
   if (stack->maximumHeight () < QWIDGETSIZE_MAX) stack->setMinimumHeight (stack->maximumHeight () - 6);
   ui->rh_decodes_widget->setMinimumHeight (mk.lowRxMin);
-  if (mk.rightCol) mk.rightCol->setMinimumHeight (mk.g19RightMin.height ());
   if (was >= 3 && mk.listenG19) mk.listenG19->show ();
   if (was >= 4 && mk.compactFoot) mk.compactFoot->setVisible (mk.compactView);
   mk.lowStep = 0;
@@ -11902,11 +11911,20 @@ void MainWindow::nbmCompactLowFit ()
   // finestra alta: tutto alla sua altezza e il riquadro Comandi alto come prima, non si tocca niente
   int const natural = low::needNoCommands (0, in) + listsMore + (commands ? rs + areaH : 0)
     + (in.maOn ? std::max (0, rh->sizeHint ().height () - in.rxHead - low::rowsHeight (in.rxRows, in.rowPx)) : 0);
+  auto keep = [] (QWidget * w, int h) {if (w && w->minimumHeight () != h) w->setMinimumHeight (h);};
+  // mai piu' della colonna di adesso: la finestra non cresce da sola (es. passando al Fox)
+  int const colMin = std::max (mk.g19RightMin.height (), std::min (mk.rightCol->height (), low::need (low::lastStep, in) - in.foot + mg.top () + mg.bottom ()));
   if (step == 0 && in.colH >= natural)
     {
-      bool const was = mk.lowTight;
-      nbmCompactLowReset ();
-      if (was) nbmRefreshCompactMa ();   // tornano scheda, «Chi mi riceve» e altezza del riquadro Comandi
+      if (mk.lowTight)
+        {
+          nbmCompactLowReset ();
+          nbmRefreshCompactMa ();   // tornano scheda, «Chi mi riceve» e altezza del riquadro Comandi
+        }
+      // anche a finestra alta il minimo e' quello dell'ultimo scalino: con quello dei pezzi interi, passando in un colpo solo
+      // dalla finestra grande a 819x564 (1024x705 al 125%) la finestra si fermava a 573-623 px e usciva dallo schermo
+      keep (mk.rightCol, colMin);
+      mk.lowColMin = true;
       return;
     }
 
@@ -11919,9 +11937,8 @@ void MainWindow::nbmCompactLowFit ()
   if (listenHere && mk.listenG19->isHidden () != (step >= 3)) mk.listenG19->setVisible (step < 3);
   if (mk.compactFoot->isHidden () != (step >= 4)) mk.compactFoot->setVisible (step < 4);
   if (changed) nbmRefreshCompactMa ();   // scheda Multi Answer e «Chi mi riceve» secondo lo scalino
-  auto keep = [] (QWidget * w, int h) {if (w && w->minimumHeight () != h) w->setMinimumHeight (h);};
-  // mai piu' della colonna di adesso: la finestra non cresce da sola (es. passando al Fox)
-  keep (mk.rightCol, std::max (mk.g19RightMin.height (), std::min (mk.rightCol->height (), low::need (low::lastStep, in) - in.foot + mg.top () + mg.bottom ())));
+  keep (mk.rightCol, colMin);
+  mk.lowColMin = true;
   keep (rh, std::max (mk.lowRxMin, in.rxHead + low::rowsHeight (step >= low::lastStep ? in.rxMinRows : in.rxRows, in.rowPx)));
   keep (mk.g19Dx, step >= 1 ? in.dxOne : in.dxTwo);
   keep (stack, stack->maximumHeight ());
@@ -12730,8 +12747,9 @@ bool MainWindow::nbmApplyNormalFold ()
   mk.asideFolded = fold;
   // IC8TEM-Claude (17/12, voce 407, IC8TEM: «Allarga le decodifiche»): sotto 1100 px di larghezza i margini ai lati della
   // finestra si stringono (come gia' nella MSHV): a 1024 px la riga di Attivita' di banda arriva al locatore invece di
-  // finire con la barra orizzontale. La MSHV ha i suoi margini (nbmMshvTighten): li' non si tocca niente
-  if (!mk.mshvView && (mk.centralMarginsKept || ui->verticalLayout_6->contentsMargins ().left () > 0))   // margini a zero = MSHV (nbmMshvTighten): mai da ricordare
+  // finire con la barra orizzontale. La MSHV ha i suoi margini (nbmMshvTighten): li' non si tocca niente.
+  // IC8TEM-Claude (22/12, voce 562): neanche nella 1024, che li stringe allo stesso modo: tornavano a 11 px per lato
+  if (!mk.mshvView && !nbm1024On () && (mk.centralMarginsKept || ui->verticalLayout_6->contentsMargins ().left () > 0))   // margini a zero = MSHV (nbmMshvTighten): mai da ricordare
     {
       auto * cl = ui->verticalLayout_6;
       if (!mk.centralMarginsKept) {mk.centralMargins = cl->contentsMargins (); mk.centralMarginsKept = true;}
@@ -13103,7 +13121,10 @@ void MainWindow::nbmFitMainArrangement ()
                                              : QFontMetrics {f}.horizontalAdvance (QString {p->text ()}.remove (QLatin1Char ('&'))) + 24;
                   ++n;
                 }
-              return n ? s + 10 * (n - 1) : w->minimumSizeHint ().width ();   // contenitore: spaziatura e margini
+              if (qobject_cast<QAbstractButton *> (w)) return n ? s : w->minimumSizeHint ().width ();
+              // contenitore: spaziatura e margini, mai meno del suo minimo vero (voce 583: a «Accorda» mancava 1 px e la freccia
+              // della durata gli finiva sopra)
+              return std::max (n ? s + 10 * (n - 1) : 0, w->minimumSizeHint ().width ());
             };
           QList<QWidget *> btns;
           int btnHint = 0;
@@ -17163,6 +17184,7 @@ void MainWindow::nbmListenPlaceG19 (bool inCommands)
   else if (mk.listenG19->parentWidget () == home && to->indexOf (mk.listenG19) >= 0) return;
   if (auto * old = mk.listenG19->parentWidget ())
     if (old->layout ()) old->layout ()->removeWidget (mk.listenG19);
+  if (auto * lb = qobject_cast<nbm::listen::Block *> (mk.listenG19.data ()); lb && !inside) lb->setTight (false);
   to->insertWidget (inside ? 0 : side->indexOf (mk.g19Buttons) + 1, mk.listenG19);
   mk.listenG19->show ();
 }

@@ -17011,6 +17011,21 @@ jau yra CALL3.TXT, ar norite jį pakeisti?</translation>
         <translation>RX: tik 2-as (lyginis)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: abu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1-as</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2-as</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ir FSK441: priimti tik viename T/R periode, kai neperduodama (perpildytos vietovės, stiprios nepageidaujamos stotys). Neįtrauktame periode nieko nedekoduojama, o MS ekranas jį rodo pilkai; spustelėjus MS ekraną jis vis tiek dekoduojamas. Kai Įjungti TX įjungtas, sprendžia seka, o korespondento periodas visada priimamas. Įrašoma kiekvienam režimui.</translation>

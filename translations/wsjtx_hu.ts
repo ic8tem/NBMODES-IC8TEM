@@ -18149,6 +18149,21 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <translation>RX: csak 2. (páros)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: mindkettő</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 és FSK441: vétel csak az egyik T/R periódusban, amikor nem ad (zsúfolt területek, erős nem kívánt állomások). A kizárt periódusban semmi sem dekódolódik, és az MS kijelző szürkén mutatja; az MS kijelzőre kattintva mégis dekódolja. Bekapcsolt „TX engedélyezése” mellett a sorrend dönt, és az ellenállomás periódusa mindig vételre kerül. Üzemmódonként mentve.</translation>

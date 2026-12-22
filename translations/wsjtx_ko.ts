@@ -17007,6 +17007,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: 2번째(짝수)만</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 모두</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1번째</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2번째</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 및 FSK441: 송신하지 않을 때 하나의 T/R 주기에서만 수신합니다 (혼잡한 지역, 원치 않는 강한 국). 제외된 주기에는 아무것도 디코딩하지 않으며 MS 표시에 회색으로 나타납니다. MS 표시를 클릭하면 그래도 디코딩합니다. Enable Tx가 켜져 있으면 시퀀스가 결정하며 상대국의 주기는 항상 수신합니다. 모드마다 저장됩니다.</translation>

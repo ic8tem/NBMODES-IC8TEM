@@ -17017,6 +17017,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: الزوجية (الثانية) فقط</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: كلاهما</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: الأولى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: الثانية</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 وFSK441: الاستقبال في فترة T/R واحدة فقط عند عدم الإرسال (مناطق مزدحمة، محطات قوية غير مرغوبة). في الفترة المستبعدة لا يُفك ترميز أي شيء وتعرضها شاشة MS باللون الرمادي؛ والنقر على شاشة MS يفك ترميزها رغم ذلك. مع تشغيل تفعيل TX يقرر التسلسل، وتُستقبل فترة المحطة الأخرى دائماً. يُحفظ لكل وضع.</translation>

@@ -214,6 +214,11 @@ namespace nbm
     // contava ognuna con la sua e, con «Righe» piu' larga di «Segnale», la riga di «Altro (1)» restava qualche px sotto il vero
     int Block::twoRowsWidth () const
     {
+      return bare_ ? qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr)) : captionedWidth ();
+    }
+
+    int Block::captionedWidth () const
+    {
       int const caps = signal_ ? captionWidth () + line_[0]->spacing () : 0;
       return caps + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
     }
@@ -298,7 +303,7 @@ namespace nbm
         if (c)
           {
             c->setMinimumWidth (capsLeft ? cw : 0);
-            c->setVisible (form != OneRowBare);
+            c->setVisible (form != OneRowBare && !(bare_ && form == TwoRows));
           }
       int const sp = line_[0]->spacing ();
       if (form == OneRow || form == OneRowBare)
@@ -316,7 +321,7 @@ namespace nbm
           auto group = [&] (int at, QLabel * cap, int first) {
               if (form == TwoRows)
                 {
-                  if (cap) line_[at]->addWidget (cap);
+                  if (cap && !bare_) line_[at]->addWidget (cap);
                   for (int i = first; i < first + 4; ++i) line_[at]->addWidget (button_[i]);
                   return at + 1;
                 }
@@ -349,6 +354,14 @@ namespace nbm
       setSizePolicy (pol);
       if (testAttribute (Qt::WA_Resized) && fitting (width ()) != form_) arrange (fitting (width ()));
       updateGeometry ();
+    }
+
+    void Block::setTight (bool on)
+    {
+      if (bare_ == on) return;
+      bare_ = on;
+      arrange (testAttribute (Qt::WA_Resized) ? fitting (width ()) : TwoRows);
+      setWrap (on);
     }
 
     int Block::heightForWidth (int width) const

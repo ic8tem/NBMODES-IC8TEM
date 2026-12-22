@@ -17009,6 +17009,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: केवल दूसरी (सम)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: दोनों</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: पहली</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: दूसरी</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 और FSK441: जब प्रसारण न हो रहा हो तो केवल एक T/R अवधि में रिसीव करें (भीड़ वाले क्षेत्र, तेज़ अवांछित स्टेशन)। बाहर रखी अवधि में कुछ भी डिकोड नहीं होता और MS डिस्प्ले उसे धूसर दिखाता है; MS डिस्प्ले पर क्लिक करने से वह फिर भी डिकोड हो जाती है। Enable Tx चालू होने पर अनुक्रम तय करता है और दूसरे स्टेशन की अवधि हमेशा रिसीव होती है। हर मोड के लिए सहेजा जाता है।</translation>

@@ -17007,6 +17007,21 @@ sudah ada di CALL3.TXT, apakah Anda ingin menggantinya?</translation>
         <translation>RX: hanya ke-2 (genap)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: keduanya</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ke-1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: ke-2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 dan FSK441: terima hanya pada satu periode T/R saat tidak memancar (area padat, stasiun kuat yang tidak diinginkan). Pada periode yang dikecualikan tidak ada yang didekode dan tampilan MS menampilkannya abu-abu; klik pada tampilan MS tetap mendekodenya. Dengan Aktifkan Tx menyala, urutan QSO yang menentukan dan periode stasiun lawan selalu diterima. Disimpan untuk setiap mode.</translation>
