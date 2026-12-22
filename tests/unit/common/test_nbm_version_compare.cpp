@@ -456,24 +456,51 @@ private Q_SLOTS:
     QCOMPARE (channelAccepts (channel, current, tag, draft, pre), accepted);
   }
 
-  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»)
-  void startup_check ()
+  // IC8TEM-Claude (22/12, voce 563, IK0NHT; IC8TEM: «Avvio e ogni 24 ore»)
+  void check_due ()
   {
-    using nbm::version::startupCheckDue;
-    QDateTime const now {QDate {2026, 12, 17}, QTime {22, 0}, Qt::UTC};
-    QVERIFY (startupCheckDue ({}, now));                                   // mai controllato
-    QVERIFY (!startupCheckDue (now.addSecs (-60), now));                   // un minuto fa
-    QVERIFY (!startupCheckDue (now.addSecs (-19 * 3600), now));            // 19 ore fa
-    QVERIFY (!startupCheckDue (now.addSecs (-20 * 3600), now));            // esattamente 20 ore: non ancora
-    QVERIFY (startupCheckDue (now.addSecs (-20 * 3600 - 1), now));         // piu' di 20 ore
-    // margine (18/12): chi accende ogni giorno alla stessa ora (data scritta 90 s dopo l'avvio) controlla tutti i giorni
-    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600 + 120), now));
-    QVERIFY (startupCheckDue (now.addSecs (-24 * 3600), now));
-    QVERIFY (startupCheckDue (now.addDays (-30), now));
-    QVERIFY (startupCheckDue (now.addSecs (3600), now));                   // nel futuro: orologio spostato indietro
+    using nbm::version::checkDue;
+    // il caso di IK0NHT: ultimo controllo la mattina del 20/12, la 1.12.0 esce alle 11:21 UTC, NBMODES riaperto la sera
+    QDateTime const morning {QDate {2026, 12, 20}, QTime {8, 0}, Qt::UTC};
+    QDateTime const evening {QDate {2026, 12, 20}, QTime {18, 0}, Qt::UTC};
+    QVERIFY (checkDue (true, morning, evening));                           // con la regola del 17/12 taceva
+    QVERIFY (checkDue (true, evening.addSecs (-60), evening));             // all'avvio sempre
+    // programma acceso (giro ogni ora): solo dopo 24 ore dall'ultimo riuscito
+    QVERIFY (!checkDue (false, morning, evening));
+    QVERIFY (!checkDue (false, evening.addSecs (-23 * 3600), evening));    // 23° giro: non ancora
+    QVERIFY (checkDue (false, evening.addSecs (-24 * 3600 + 95), evening)); // 24° giro: data scritta 95 s dopo l'avvio
+    QVERIFY (checkDue (false, evening.addSecs (-24 * 3600 + 2), evening)); // e nei giorni dopo, 2 s dopo il giro
+    QVERIFY (checkDue (false, evening.addSecs (-24 * 3600), evening));
+    QVERIFY (checkDue (false, evening.addDays (-30), evening));
+    QVERIFY (checkDue (false, {}, evening));                               // mai riuscito, o errore (data tolta)
+    QVERIFY (checkDue (false, evening.addSecs (3600), evening));           // nel futuro: orologio spostato indietro
     // stesso istante in un altro fuso (ora legale, PC in UTC+1): conta l'istante, non l'ora scritta
-    QDateTime const rome = now.addSecs (-3600).toOffsetFromUtc (3600);
-    QVERIFY (!startupCheckDue (rome, now));
+    QVERIFY (!checkDue (false, evening.addSecs (-3600).toOffsetFromUtc (3600), evening));
+  }
+
+  // voce 563: la release 1.12.0 vera (api.github.com, 22/12; solo i campi che si leggono) vista dalla 1.11.0
+  void real_release_1120 ()
+  {
+    using nbm::version::pickRelease;
+    auto const asset = [] (char const * name, char const * id, char const * sha, char const * size) {
+      return QByteArray {"{\"name\":\"NBMODES-IC8TEM-1.12.0-"} + name + "\",\"url\":\"https://api.github.com/repos/ic8tem/NBMODES-IC8TEM/releases/assets/"
+        + id + "\",\"digest\":\"sha256:" + sha + "\",\"size\":" + size + "}";
+    };
+    QByteArray const list = "[{\"tag_name\":\"v1.12.0\",\"draft\":false,\"prerelease\":false,\"assets\":["
+      + asset ("macos-arm64.dmg", "1", "8eb7e1e80909", "86154464") + ','
+      + asset ("windows-x64-setup.exe", "2", "ea10c33d0d9b", "129021530") + ','
+      + asset ("windows-x64-update.nbmpkg", "3", "9805cfe739cd", "180245502") + ','
+      + asset ("windows-x64-update.nbmpkg2", "910324071", "9805cfe739cd", "180245502") + ','
+      + asset ("windows-x86-update.nbmpkg2", "910324599", "69059d9b6f85", "126837119")
+      + "]},{\"tag_name\":\"v1.11.0\",\"draft\":false,\"prerelease\":false,\"assets\":[]}]";
+    auto const x64 = pickRelease (list, "stabile", "1.11.0", "x64");
+    QCOMPARE (x64.version, QStringLiteral ("1.12.0"));
+    QVERIFY (x64.url.endsWith ("/910324071"));
+    QCOMPARE (x64.size, Q_INT64_C (180245502));
+    auto const x86 = pickRelease (list, "stabile", "1.11.0", "x86");
+    QCOMPARE (x86.version, QStringLiteral ("1.12.0"));
+    QVERIFY (x86.url.endsWith ("/910324599"));
+    QVERIFY (pickRelease (list, "stabile", "1.12.0", "x64").version.isEmpty ());
   }
 
   void last_check_text ()
@@ -487,7 +514,7 @@ private Q_SLOTS:
     QCOMPARE (lastCheckFromText (QStringLiteral ("2026-12-17T22:30:15+01:00")), t);
     QVERIFY (!lastCheckFromText ({}).isValid ());
     QVERIFY (!lastCheckFromText (QStringLiteral ("ieri")).isValid ());
-    QVERIFY (startupCheckDue (lastCheckFromText (QStringLiteral ("ieri")), t));   // data rovinata: si controlla
+    QVERIFY (checkDue (false, lastCheckFromText (QStringLiteral ("ieri")), t));   // data rovinata: si controlla
   }
 };
 

@@ -19432,13 +19432,13 @@ Later: you will be asked again at the next start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES 只查看 GitHub 上的正式发布版本，在启动时，每天最多一次，不使用任何令牌。安装包通过其 SHA-256 指纹进行校验；然后 NBMODES 询问“立即安装？”（发射时绝不询问），并在电台空闲时重新启动。</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES 只查看 GitHub 上的正式发布版本，在启动时以及之后每 24 小时一次，不使用任何令牌。安装包通过其 SHA-256 指纹进行校验；然后 NBMODES 询问“立即安装？”（发射时绝不询问），并在电台空闲时重新启动。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>开发版本：NBMODES 只查看 GitHub 上的开发发布版本（标记为 -dev），在启动时，每天最多一次，不使用任何令牌。安装包通过其 SHA-256 指纹进行校验；然后 NBMODES 询问“立即安装？”（发射时绝不询问），并在电台空闲时重新启动。</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>开发版本：NBMODES 只查看 GitHub 上的开发发布版本（标记为 -dev），在启动时以及之后每 24 小时一次，不使用任何令牌。安装包通过其 SHA-256 指纹进行校验；然后 NBMODES 询问“立即安装？”（发射时绝不询问），并在电台空闲时重新启动。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

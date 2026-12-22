@@ -20970,11 +20970,11 @@ void MainWindow::nbmUpdaterDialog ()
 #ifdef NBM_SVILUPPO
   // revisione 17/12: la build di sviluppo guarda le release -dev (canale «sviluppo»), non quelle ufficiali
   auto * help = new QLabel {tr ("Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), "
-                                "at start-up, at most once a day, without any token. The package is checked with its SHA-256 "
+                                "at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 "
                                 "fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when "
                                 "the station is idle."), &dlg};
 #else
-  auto * help = new QLabel {tr ("NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, "
+  auto * help = new QLabel {tr ("NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, "
                                 "without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks "
                                 "«Install now?» (never while transmitting) and restarts when the station is idle."), &dlg};
 #endif

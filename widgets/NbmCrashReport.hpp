@@ -19,6 +19,9 @@ namespace nbm
   {
     // registra il gestore; dir = cartella dei rapporti (creata qui), version = versione di NBMODES
     void install (QString const& dir, QString const& version);
+    // da qui in poi un crash scrive il rapporto e chiude il processo senza la finestra di errore di Windows (voce 559:
+    // alla chiusura del programma). Altrove non fa niente
+    void noDialogFromNow ();
     // completa i rapporti del crash precedente con le ultime righe del registro verboso; ritorna i file completati
     QStringList finalizePending (QString const& dir, QString const& verboseLog, int lines = 48);
     // rapporti completati a questo avvio (per l'avviso nella finestra principale)

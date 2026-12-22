@@ -18475,13 +18475,13 @@ Senare: du tillfrågas igen vid nästa start.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES tittar bara på de officiella utgåvorna på GitHub, vid start, högst en gång om dagen, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES tittar bara på de officiella utgåvorna på GitHub, vid start, och sedan var 24:e timme, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Utvecklingsversion: NBMODES tittar bara på utvecklingsutgåvorna på GitHub (märkta -dev), vid start, högst en gång om dagen, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Utvecklingsversion: NBMODES tittar bara på utvecklingsutgåvorna på GitHub (märkta -dev), vid start, och sedan var 24:e timme, utan någon token. Paketet kontrolleras med sitt SHA-256-fingeravtryck; sedan frågar NBMODES ”Installera nu?” (aldrig under sändning) och startar om när stationen är inaktiv.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

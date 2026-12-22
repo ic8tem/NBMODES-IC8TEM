@@ -2168,6 +2168,7 @@ private:
   void nbmLateSnapshot (int samples = 0);
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
+  void nbmLateShutdown ();   // voce 559: ferma i decoder tardivi alla chiusura
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
   bool nbmLatePlausible (QString const& message, QString * why);

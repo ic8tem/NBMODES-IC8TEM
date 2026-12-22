@@ -18489,13 +18489,13 @@ Hiljem: sinult küsitakse uuesti järgmisel käivitamisel.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES vaatab ainult ametlikke väljalaskeid GitHubis, käivitamisel, kõige rohkem kord päevas, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES vaatab ainult ametlikke väljalaskeid GitHubis, käivitamisel, ja seejärel iga 24 tunni järel, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Arendusversioon: NBMODES vaatab ainult arendusväljalaskeid GitHubis (sildiga -dev), käivitamisel, kõige rohkem kord päevas, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Arendusversioon: NBMODES vaatab ainult arendusväljalaskeid GitHubis (sildiga -dev), käivitamisel, ja seejärel iga 24 tunni järel, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

@@ -18,6 +18,8 @@
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 178): CW ID e QSY FSK441
 #include "NbmG7.hpp"
 #include "NbmGuiWatch.hpp"   // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
+#include "NbmChildProcess.hpp"   // voce 559
+#include "NbmCrashReport.hpp"    // voce 559
 #include "NbmHousekeeping.hpp"   // IC8TEM-Claude (18/12, voce 494 punto 3): disco quasi pieno, WAV vecchi
 #include <QFutureWatcher>
 #include <QStorageInfo>
@@ -3042,6 +3044,9 @@ MainWindow::~MainWindow()
 {
   nbm_all_box_open = nbm_tx_box_open = false;   // IC8TEM-Claude (17/12, voce 487): la finestra nuova puo' riavvisare
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
+  nbmLateShutdown ();     // voce 559: idem
+  nbm::childproc::stopSilently (&p1);
+  p3.disconnect ();       // user_hardware: ~QProcess lo ferma come prima, ma non avvisa piu' la finestra smontata
   m_footswitch.disconnect (this);
   m_footswitch.stop ();
   m_config.set_frequency_activity_provider ({});
@@ -6806,6 +6811,10 @@ void MainWindow::closeEvent(QCloseEvent * e)
   m_closing = true;
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
   nbm::guiwatch::disarm ();
+  // IC8TEM-Claude (22/12, voce 559, IU1DOF): un crash da qui in poi scrive il suo rapporto e finisce, senza la finestra di
+  // Windows «ha smesso di funzionare»: finche' resta aperta la copia vecchia e' viva, tiene il blocco dell'istanza e ferma
+  // lo script di aggiornamento. Non nel cambio di configurazione, dove questo stesso processo continua
+  if (!(m_multi_settings && m_multi_settings->restarting ())) nbm::crash::noDialogFromNow ();
   m_decoderBackend->prepareForClose ();
   drainJttyReceive();
   auto const active_run = PerformanceTrace::current_run ();
@@ -6894,6 +6903,12 @@ void MainWindow::closeEvent(QCloseEvent * e)
   int nh=100;
   int irow=-99;
   plotsave_(&sw,&nw,&nh,&irow);
+  {
+    PerformanceTrace::Phase late_shutdown {"late_decoder.shutdown"};
+    nbmLateShutdown ();   // voce 559
+    p1Timer.stop ();                      // revisione: startP1 non lo rilancia dopo
+    nbm::childproc::stopSilently (&p1);   // WSPR: wsprd e' un membro, stesso rischio
+  }
   {
     PerformanceTrace::Phase decoder_shutdown {"decoder.shutdown"};
     m_decoderBackend->shutdownAtClose ();
