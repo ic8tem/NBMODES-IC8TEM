@@ -9,6 +9,7 @@
 #include "Audio/NbmSdrInput.hpp"
 #include "Network/LinradPacket.hpp"
 #include "nbm_fake_tci.hpp"
+#include "widgets/NbmCloseOrder.hpp"
 
 #include <QAudioDeviceInfo>
 #include <QElapsedTimer>
@@ -351,6 +352,76 @@ private Q_SLOTS:
       }
     QVERIFY2 (s.errors.isEmpty (), qPrintable (s.errors.join ('\n')));
     QVERIFY2 (opening < MaxStopMs && closing < MaxStopMs, "fermo troppo a lungo");
+  }
+
+  // L'operatore cambia ricevitore mentre una ExtIO si sta aprendo: il secondo si apre solo quando lei se n'e' andata
+  void oneAtATime_data ()
+  {
+    QTest::addColumn<QString> ("name");
+    for (auto const& name : {"ExtIO a 32 bit", "ExtIO a 64 bit"}) QTest::newRow (name) << name;
+  }
+
+  void oneAtATime ()
+  {
+    QFETCH (QString, name);
+    auto const first = receiver (name), second = receiver ("SDRplay");
+    Station s {first.config};
+    QVERIFY (s.start ());
+    first.slow (1500);
+    s.mapOpen (true);
+    QTRY_VERIFY (!first.released ());
+    QCOMPARE (s.map65.live, 0);
+    auto const port = s.config["iqOutPort"];
+    s.config = second.config;
+    s.config["enabled"] = false;
+    s.config["iqOutHost"] = "127.0.0.1";
+    s.config["iqOutPort"] = port;
+    s.config["iqOutCenterHz"] = s.config["centerHz"];
+    s.mapOpen (true);
+    QElapsedTimer t;
+    for (t.start (); sdrplay ("Open") < 1 && t.elapsed () < 10000;) QTest::qWait (1);
+    QCOMPARE (sdrplay ("Open"), 1.0);
+    QVERIFY2 (first.released (), "due ricevitori aperti insieme");
+    QTRY_VERIFY_WITH_TIMEOUT (s.map65.live > 9600, 10000);
+    QVERIFY2 (s.errors.isEmpty (), qPrintable (s.errors.join ('\n')));
+  }
+
+  // NBMODES si chiude mentre il ricevitore si sta aprendo: se risponde lo lascia libero, se e' piantato esce lo stesso
+  void endsWhileOpening_data ()
+  {
+    QTest::addColumn<QString> ("name");
+    QTest::addColumn<int> ("ms");
+    for (auto const& name : {"SDRplay", "IC-7610", "ExtIO a 32 bit", "ExtIO a 64 bit"})
+      for (int const ms : {400, 6000}) QTest::newRow (qPrintable (QString {"%1, %2 ms"}.arg (name).arg (ms))) << name << ms;
+  }
+
+  void endsWhileOpening ()
+  {
+    QFETCH (QString, name);
+    QFETCH (int, ms);
+    auto const r = receiver (name);
+    QTRY_VERIFY_WITH_TIMEOUT (r.released (), 10000);
+    int const before = nbm::closing::abandonedThreads ();
+    QElapsedTimer t;
+    {
+      Station s {r.config};
+      QVERIFY (s.start ());
+      r.slow (ms);
+      s.mapOpen (true);
+      QTest::qWait (150);
+      QCOMPARE (s.map65.live, 0);
+      t.start ();
+    }
+    QVERIFY2 (t.elapsed () < nbm::closing::kAudioWaitMs, qPrintable (QString::number (t.elapsed ())));
+    if (ms < 1000)
+      {
+        QVERIFY (r.released ());
+        QCOMPARE (int (nbm::closing::abandonedThreads ()), before);
+      }
+    else if (!name.contains ("32")) QVERIFY (nbm::closing::abandonedThreads () > before);   // uscita diretta (main.cpp)
+    r.slow (0);
+    QVERIFY (nbm::SdrClosings::wait (nbm::SdrClosings::last (), 15000));
+    QTRY_VERIFY_WITH_TIMEOUT (r.released (), 10000);   // la ExtIO dentro NBMODES dorme anche in StopHW: ci mette 12 s
   }
 
   // Un ricevitore che non finisce di chiudersi (la sua DLL si e' piantata) non ne ferma un altro. Lui invece non si richiama:

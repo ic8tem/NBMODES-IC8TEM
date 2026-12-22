@@ -47,7 +47,6 @@ namespace nbm
         thread_ = std::thread {[this, p, exe = QDir::toNativeSeparators (program ()), earlier = SdrClosings::last ()] {
             SetThreadPriority (GetCurrentThread (), THREAD_PRIORITY_ABOVE_NORMAL);
             SdrClosings::wait (earlier, SdrClosings::WaitMs);
-            waitForPrevious ();
             if (leave_) return;
             if (!QFileInfo::exists (exe))
               gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again").arg (exe));
@@ -64,9 +63,12 @@ namespace nbm
         listener_ = nullptr;
       }
 
-      void stop (bool wait) override
+      void stop (bool opened) override
       {
         if (!thread_.joinable ()) return;
+        int const ms = opened ? closeMs_ : closeMs_ + 2000;   // il ponte si chiude da se' entro closeMs + 1000
+        QElapsedTimer t;
+        t.start ();
         HANDLE process = nullptr;
         {
           std::lock_guard<std::mutex> lock {mutex_};
@@ -74,19 +76,16 @@ namespace nbm
           process = process_.get ();
         }
         SetEvent (wake_.get ());
-        if (wait && process && WaitForSingleObject (process, DWORD (closeMs_)) != WAIT_OBJECT_0)
-          {
-            LOG_WARN ("ExtIO: la DLL non si chiude dopo " << closeMs_ << " ms, chiudo il ponte");
-            TerminateProcess (process, 3);
-            WaitForSingleObject (process, 500);
-          }
+        if (process) WaitForSingleObject (process, DWORD (ms));
         leave_ = true;
         SetEvent (wake_.get ());
         thread_.join ();
         command_.reset ();             // se non sapeva ancora di dover chiudere, lo capisce da qui
-        if (wait || !process_) return;
-        std::lock_guard<std::mutex> lock {previous ().mutex};
-        previous ().process = std::shared_ptr<void> {process_.release (), CloseHandle};
+        // anche quello che stava partendo proprio adesso: un secondo per chiudersi bene lo ha sempre
+        if (!process_ || WaitForSingleObject (process_.get (), DWORD (std::max<qint64> (1000, ms - t.elapsed ()))) == WAIT_OBJECT_0) return;
+        LOG_WARN ("ExtIO: la DLL non si chiude dopo " << ms << " ms, chiudo il ponte");
+        TerminateProcess (process_.get (), 3);
+        WaitForSingleObject (process_.get (), 500);
       }
 
       void setCenter (quint32 seq, double hz) override
@@ -116,40 +115,6 @@ namespace nbm
       {
         auto const forced = qEnvironmentVariable ("NBM_EXTIO32");   // per le prove
         return forced.isEmpty () ? QCoreApplication::applicationDirPath () + "/extio32/nbm-extio32.exe" : forced;
-      }
-
-      // Il ponte lasciato andare senza aspettarlo (stop (false)): finche' vive tiene la radio. Si chiude da solo entro
-      // NbmExtIoOpen::closeMs, ma se proprio non se ne va lo si termina
-      struct Previous
-      {
-        std::mutex mutex;
-        std::shared_ptr<void> process;
-      };
-      static Previous& previous () {static Previous p; return p;}
-
-      void waitForPrevious ()
-      {
-        std::shared_ptr<void> process;
-        {
-          std::lock_guard<std::mutex> lock {previous ().mutex};
-          process = previous ().process;
-        }
-        if (!process) return;
-        HANDLE const waits[] {process.get (), wake_.get ()};
-        QElapsedTimer t;
-        t.start ();
-        while (!leave_)
-          {
-            qint64 const left = closeMs_ + 2000 - t.elapsed ();
-            DWORD const event = left > 0 ? WaitForMultipleObjects (2, waits, FALSE, DWORD (left)) : DWORD (WAIT_TIMEOUT);
-            if (event == WAIT_OBJECT_0 + 1) continue;          // un comando: parte dopo il saluto
-            if (event != WAIT_OBJECT_0)
-              {
-                TerminateProcess (process.get (), 3);
-                WaitForSingleObject (process.get (), 500);
-              }
-            break;
-          }
       }
 
       // avvia il ponte e gli dice che cosa aprire; 0 = fatto, se no l'errore di Windows

@@ -700,6 +700,30 @@ private slots:
     QVERIFY (after <= before + 3);
   }
 
+  // voce 707: chiusa prima che il file della DLL sia letto, o appena partita. Non resta indietro niente, e poi si apre come sempre
+  void closesAtOnce ()
+  {
+    for (auto const& dll : {dll32, dll64})
+      {
+        Receiver r;
+        for (int i = 0; i < 30; ++i)
+          {
+            QVERIFY (r.begin (dll));
+            if (i % 3) QTest::qWait (i % 3 * 5);
+            r.b->close ();
+            QVERIFY (!r.b->opening ());
+          }
+        r.opened = 0;
+        QTest::qWait (50);
+        QCOMPARE (r.opened, 0);                                // le aperture lasciate non si fanno piu' sentire
+        QVERIFY2 (r.open (dll), qPrintable (r.error));
+        QVERIFY (r.inPlace ());
+        QVERIFY (r.warnings.isEmpty () && r.healths.empty ());
+      }
+    QVERIFY (closed (10000));
+    QTRY_COMPARE (nbm::closing::abandonedThreads ().load (), 0);
+  }
+
   void twoAtOnce ()                                            // due NBMODES aperti: nessun nome in comune
   {
     Receiver a, b;

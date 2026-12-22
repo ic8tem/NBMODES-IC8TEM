@@ -97,23 +97,22 @@ namespace nbm
         state_->listener = nullptr;
       }
 
-      void stop (bool wait) override
+      void stop (bool opened) override
       {
         if (!state_) return;
+        int const ms = opened ? closeMs_ : 4 * closeMs_;
         nbmExtIoHostPost (&state_->host, NbmExtIoCmdClose, 0, 0);
         bool done = false;
         {
           std::unique_lock<std::mutex> lock {state_->mutex};
-          done = state_->finished.wait_for (lock, std::chrono::milliseconds (wait ? closeMs_ : 0), [this] {return state_->done;});
+          done = state_->finished.wait_for (lock, std::chrono::milliseconds (ms), [this] {return state_->done;});
           state_->left = !done;
           if (!done) ++closing::abandonedThreads ();   // voce 707: se NBMODES finisce prima di lei, esce diretto (voce 652)
         }
         if (done) thread_.join ();
         else
           {
-            if (wait)
-              LOG_ERROR ("ExtIO: la DLL non si chiude dopo " << closeMs_
-                         << " ms, la lascio: per usarla ancora serve riavviare NBMODES");
+            LOG_ERROR ("ExtIO: la DLL non si chiude dopo " << ms << " ms, la lascio: per usarla ancora serve riavviare NBMODES");
             thread_.detach ();
           }
         state_.reset ();
@@ -143,7 +142,7 @@ namespace nbm
         std::mutex mutex;              // done e left
         std::condition_variable finished;
         bool done {false};
-        bool left {false};             // stop () non l'ha aspettata, o non basta: se n'andra' da sola
+        bool left {false};             // stop () s'e' stancata di aspettarla: se n'andra' da sola
       };
 
       // La callback ExtIO e' una sola, e gli ospiti vanno uno per volta: chi arriva aspetta che finisca quello di prima (una DLL
@@ -293,11 +292,10 @@ namespace nbm
           feeding_ = false;            // da qui niente piu' campioni a onSamples
         }
         if (link_) link_->mute ();
-        // chi non e' ancora partito, o e' gia' finito, non si aspetta
         if (link_ || looking_.joinable ())
-          SdrClosings::start (name (), [looking = std::move (looking_), link = std::move (link_), wait = !opening_ && !dead_] () mutable {
+          SdrClosings::start (name (), [looking = std::move (looking_), link = std::move (link_), opened = !opening_ && !dead_] () mutable {
               if (looking.joinable ()) looking.join ();
-              if (link) link->stop (wait);
+              if (link) link->stop (opened);
             });
         ctx_.reset ();                 // gli eventi ancora in coda si scartano
         opening_ = false;

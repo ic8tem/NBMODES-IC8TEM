@@ -106,8 +106,8 @@ namespace nbm
     // doppio clic dopo non mostrava niente. Di solito il filo finisce in pochi millesimi; se no si va avanti senza aspettarlo.
     constexpr int kAudioWaitMs = 5000;
 
-    // voce 707: di quei 5 s, quanti ne ha un ricevitore SDR per chiudersi, in un filo suo. Una DLL ExtIO se ne prende al massimo 3
-    // (NbmExtIoOpen::closeMs)
+    // voce 707: di quei 5 s, quanti ne ha un ricevitore SDR per chiudersi, in un filo suo. Una DLL ExtIO aperta se ne prende al massimo
+    // 3; una lasciata mentre si apriva puo' volerne di piu', e allora si esce diretti
     constexpr int kSdrWaitMs = 3500;
 
     // fili abbandonati cosi' e ancora vivi: con uno solo il processo non puo' finire per la strada normale (i distruttori

@@ -3,8 +3,8 @@
 // e' anche il thread dell'audio della radio e della trasmissione: aspettando li' una DLL si fermava tutto.
 //
 // Qui si tengono le chiusure in corso. Chi apre un ricevitore aspetta, nel suo thread, quelle cominciate prima: puo' essere lo
-// stesso apparecchio, anche con un altro motore (SDRplay e la sua DLL ExtIO). La fine di NBMODES le aspetta tutte. Fa eccezione
-// una DLL ExtIO lasciata mentre si apriva: chissa' quando torna. Si chiude da sola, e l'aspetta solo chi riapre una ExtIO.
+// stesso apparecchio, anche con un altro motore (SDRplay e la sua DLL ExtIO). La fine di NBMODES le aspetta tutte. Vale
+// anche per un ricevitore lasciato mentre si apriva: mai due insieme.
 #ifndef NBM_SDR_CLOSINGS_HPP
 #define NBM_SDR_CLOSINGS_HPP
 

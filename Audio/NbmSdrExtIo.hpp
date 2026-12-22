@@ -41,10 +41,9 @@ namespace nbm
       virtual ~Link () = default;
       virtual void start (Params const&, Listener *) = 0;   // non aspetta niente: il saluto, o l'errore (gone), arriva dopo
       virtual void mute () = 0;                        // il motore lascia; al piu' aspetta il messaggio che sta ricevendo
-      // Dopo mute (), in un thread a parte (voce 707). Con wait aspetta che la DLL si chiuda e lasci la radio, al piu' closeMs e
-      // mezzo secondo anche se si e' piantata. Senza (DLL che si sta ancora aprendo, o che non risponde) no: finisce da sola, e
-      // chi la riapre l'aspetta nel suo thread
-      virtual void stop (bool wait) = 0;
+      // Dopo mute (), in un thread a parte (voce 707): aspetta che la DLL si chiuda e lasci la radio, cosi' un altro motore non si
+      // apre insieme a lei. Al piu' closeMs; se non aveva finito di aprirsi (opened falso) di piu'
+      virtual void stop (bool opened) = 0;
       virtual void setCenter (quint32 seq, double hz) = 0;                   // non aspetta mai
       virtual void showGui (bool on) = 0;
     };
