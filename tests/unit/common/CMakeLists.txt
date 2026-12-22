@@ -2003,7 +2003,7 @@ add_executable (test_nbm_posix_signals test_nbm_posix_signals.cpp ${CMAKE_SOURCE
 target_include_directories (test_nbm_posix_signals PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_posix_signals Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_posix_signals COMMAND test_nbm_posix_signals)
-set_tests_properties (test_nbm_posix_signals PROPERTIES TIMEOUT 60)
+set_tests_properties (test_nbm_posix_signals PROPERTIES TIMEOUT 240)
 # IC8TEM-Claude (20/12, voce 551): pila dei thread di Qt (QThreadPool, QtConcurrent, QThread) sul Mac
 add_executable (test_nbm_qt_thread_stack test_nbm_qt_thread_stack.cpp)
 target_include_directories (test_nbm_qt_thread_stack PRIVATE ${CMAKE_SOURCE_DIR})

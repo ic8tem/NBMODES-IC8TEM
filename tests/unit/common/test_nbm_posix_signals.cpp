@@ -2,8 +2,9 @@
 // processo sul Mac e su Linux (widgets/NbmCrashReport.cpp).
 //  - SIGPIPE: senza ignoreBrokenPipe una scrittura su una pipe chiusa chiude il processo; con ignoreBrokenPipe la
 //    scrittura torna -1/EPIPE e il processo va avanti. I figli lanciati con QProcess restano col SIGPIPE di serie.
-//  - SIGTRAP (trappola di __builtin_trap: brk su Apple Silicon, ud2 = SIGILL su Intel): il gestore scrive crash-*.txt e
-//    il processo si chiude come senza gestore (non va avanti).
+//  - SIGTRAP (trappola di __builtin_trap: brk su Apple Silicon, ud2 = SIGILL su Intel) e SIGSYS: il gestore scrive
+//    crash-*.txt e il processo si chiude come senza gestore (non va avanti). Su Intel la trappola vera e' int3.
+//  - un guasto dentro il gestore stesso chiude il processo (su macOS un segnale bloccato si ripeteva senza fine).
 //  - eccezione C++ portata ad abort: il rapporto di SIGABRT contiene il testo dell'eccezione.
 // Le prove con il segnale vero girano in un processo figlio (questo stesso eseguibile con --probe <modo> <cartella>):
 // un processo che muore non chiude il test. Su Windows resta solo la prova pura del testo salvato.
@@ -50,6 +51,29 @@ namespace
         nbm::crash::install (QString::fromLocal8Bit (dir), QStringLiteral ("prova-551"));
         __builtin_trap ();
         return kTrapReturned;   // non si deve arrivare qui
+      }
+    if (!std::strcmp (mode, "raise-trap") || !std::strcmp (mode, "raise-sys"))
+      {
+        nbm::crash::install (QString::fromLocal8Bit (dir), QStringLiteral ("prova-551"));
+        ::raise (std::strcmp (mode, "raise-trap") ? SIGSYS : SIGTRAP);
+        return kTrapReturned;
+      }
+#if defined (__x86_64__) || defined (__i386__)
+    if (!std::strcmp (mode, "int3"))
+      {
+        nbm::crash::install (QString::fromLocal8Bit (dir), QStringLiteral ("prova-551"));
+        __asm__ volatile ("int3");   // ritornando dal gestore si andrebbe avanti: lo chiude il rilancio del segnale
+        return kTrapReturned;
+      }
+#endif
+    if (!std::strcmp (mode, "fault-inside"))
+      {
+        nbm::crash::install (QString::fromLocal8Bit (dir), QStringLiteral ("prova-551"));
+        nbm::crash::testInsideHandler ([] {
+            int volatile * volatile nowhere = nullptr;
+            *nowhere = 1;
+          });
+        std::abort ();
       }
     if (!std::strcmp (mode, "abort-exception"))
       {
@@ -162,6 +186,41 @@ private slots:
     QVERIFY2 (r.code == SIGTRAP || r.code == SIGILL, qPrintable (QString::number (r.code)));
     QVERIFY2 (r.report.contains (QStringLiteral ("SIGTRAP")) || r.report.contains (QStringLiteral ("SIGILL")),
               qPrintable (r.report));
+#endif
+  }
+
+  // revisione del 22/12: su Intel __builtin_trap e' SIGILL, gestito gia' prima: SIGTRAP e SIGSYS si provano a parte
+  void trapAndSysAreReportedToo ()
+  {
+#ifdef Q_OS_WIN
+    QSKIP ("gestore POSIX: solo macOS e Linux");
+#else
+    auto const trap = runProbe (QStringLiteral ("raise-trap"));
+    QCOMPARE (trap.status, QProcess::CrashExit);
+    QCOMPARE (trap.code, int (SIGTRAP));
+    QVERIFY2 (trap.report.contains (QStringLiteral ("SIGTRAP")), qPrintable (trap.report));
+    auto const sys = runProbe (QStringLiteral ("raise-sys"));
+    QCOMPARE (sys.status, QProcess::CrashExit);
+    QCOMPARE (sys.code, int (SIGSYS));
+    QVERIFY2 (sys.report.contains (QStringLiteral ("SIGSYS")), qPrintable (sys.report));
+#if defined (__x86_64__) || defined (__i386__)
+    auto const real = runProbe (QStringLiteral ("int3"));
+    QCOMPARE (real.status, QProcess::CrashExit);
+    QCOMPARE (real.code, int (SIGTRAP));
+    QVERIFY2 (real.report.contains (QStringLiteral ("SIGTRAP")), qPrintable (real.report));
+#endif
+#endif
+  }
+
+  void faultInsideTheHandlerStillEnds ()
+  {
+#ifdef Q_OS_WIN
+    QSKIP ("gestore POSIX: solo macOS e Linux");
+#else
+    // se il gestore gira senza fine runProbe lo ferma dopo 20 s e lo stato resta NormalExit
+    auto const r = runProbe (QStringLiteral ("fault-inside"));
+    QCOMPARE (r.status, QProcess::CrashExit);
+    QVERIFY2 (r.code == SIGSEGV || r.code == SIGBUS, qPrintable (QString::number (r.code)));
 #endif
   }
 

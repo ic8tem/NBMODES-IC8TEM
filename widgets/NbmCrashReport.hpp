@@ -39,6 +39,9 @@ namespace nbm
     void noteException (char const * what);
     char const * notedException ();   // per le prove: il testo salvato ("" se nessuno)
     void ignoreBrokenPipe ();
+    // IC8TEM-Claude (22/12, voce 551): solo per le prove (test_nbm_posix_signals): funzione chiamata dal gestore POSIX
+    // mentre scrive il rapporto, per provare che un guasto li' dentro chiude il processo invece di girare senza fine
+    void testInsideHandler (void (* f) ());
   }
 }
 
