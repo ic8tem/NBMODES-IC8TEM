@@ -3126,7 +3126,7 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Extras › FT8/FT4 in the menu</source>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
         <translation>Auto-sequenza FT8/FT4/FT2: dopo il tuo RR73 invia anche un 73 (come WSJT-X). Spento: il QSO finisce con RR73. Stessa scelta di Accessori › FT8/FT4 nel menu</translation>
     </message>
     <message>
@@ -7422,6 +7422,11 @@ Errore (%2):%3</translation>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started: the radio is not connected.</source>
         <translation>Trasmissione non partita: radio non collegata.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>Altri avvisi attivi: %1</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
@@ -14522,8 +14527,8 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Colori). Chi chiama te resta sempre visibile.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Registro e LoTW). Chi chiama te resta sempre visibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -17706,8 +17711,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*), un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;) o un locatore di 4 caratteri (JN70). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*), un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;) o un locatore di 4 caratteri (JN70). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Notifiche).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -18444,6 +18449,14 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12114"/>
         <source>backup server if the first does not answer</source>
         <translation>server di riserva se il primo non risponde</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; sottolineature gialle solo da PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Dopo due tentativi falliti sul primo server si usa quello di riserva. Il primo si riprova ogni 15 minuti, mai in trasmissione.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
@@ -22131,8 +22144,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Trasmette una portante (Tune) per al massimo 25 s e muove Vol TX finché l&apos;ALC della radio legge il valore voluto di Impostazioni › Varie. Serve una radio che manda l&apos;ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Trasmette una portante (Tune) per al massimo 25 s e muove Vol TX finché l&apos;ALC della radio legge il valore voluto di Impostazioni › Radio. Serve una radio che manda l&apos;ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -23497,6 +23510,42 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
         <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
         <translation>Ora %1, scelto in Impostazioni › Radio (spento sulle bande con transverter)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Motore Decodium (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Sempre</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Mai</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Sempre (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automatico (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Automatico (spento in questa sessione: %1% di righe in più)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Automatico (si spegne sotto il %1% di righe in più)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium vuole Windows 10 o successivo.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>Questo pacchetto non contiene Decodium.</translation>
     </message>
 </context>
 <context>
@@ -31428,8 +31477,32 @@ Il file rovinato è conservato come:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>chiuso dal server: un altro programma potrebbe usare %1 su questo cluster (usa un SSID, es. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>chiuso dal server: un altro programma potrebbe usare %1 su questo cluster (usa un SSID, es. %2)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>chiuso dal server</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>non risponde</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>non risponde (collegato, ma il server tace)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>il server rifiuta il collegamento: prova un altro cluster</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>collegamento perso: nessun dato dal server</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 non risponde: uso la riserva %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -31774,8 +31847,8 @@ Il file rovinato è conservato come:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Colori › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Registro e LoTW › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
     </message>
 </context>
 <context>
@@ -38318,7 +38391,7 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server UDP della scheda Segnalazioni (per esempio JTAlert, GridTracker e un log insieme, senza multicast). Indirizzo numerico o localhost, due punti e la porta.&lt;/p&gt;&lt;p&gt;Si usano solo quando il server UDP principale è impostato.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server UDP della scheda Segnalazione (per esempio JTAlert, GridTracker e un log insieme, senza multicast). Indirizzo numerico o localhost, due punti e la porta.&lt;/p&gt;&lt;p&gt;Si usano solo quando il server UDP principale è impostato.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
@@ -41252,6 +41325,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Usa il log di un altro programma per il già lavorato: il file viene solo letto, non si copia niente.</translation>
     </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Terzo motore della fase tardiva. Automatico: spento per questa sessione se dopo 10 periodi trova meno del 3% di righe in più.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41874,8 +41951,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Fase tardiva: motore MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>solo nel file delle impostazioni (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Impostazioni › Avanzate</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -41890,8 +41967,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Fase tardiva: motore Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>solo nel file delle impostazioni (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Impostazioni › Avanzate; ☰ › Decodifica › Motore Decodium (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -42018,8 +42095,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>FSK441: 2° decoder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Impostazioni › Generale; ☰ › Decodifica › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Impostazioni › Avanzate; ☰ › Decodifica › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

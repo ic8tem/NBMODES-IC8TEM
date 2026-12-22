@@ -4,7 +4,10 @@
 // staccato detto e ripresa da sola, risposta NG, nessun comando a un dispositivo che non e' la 7610. Niente radio.
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QFile>
 #include <QLibrary>
+#include <QScopeGuard>
+#include <QTemporaryDir>
 #include <QtTest>
 #include <cmath>
 
@@ -160,7 +163,7 @@ private Q_SLOTS:
     QVERIFY2 (peak < 1, qPrintable (QString::number (peak)));
     c["ch2DialHz"] = 14074000.0;                                   // controprova: in banda il tono c'e'
     sdr.setConfig (c);
-    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000 && peak > 100, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000 && peak > 100, 20000);   // PC carico: servivano 6,5 s
   }
 
   // NBMODES aperto prima di accendere la radio: niente errore, e quando la radio arriva l'I/Q parte da solo
@@ -179,7 +182,91 @@ private Q_SLOTS:
     QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 3000);
     QCOMPARE (errors, QStringList {});
     set_ (1, 0xfb, 0);
-    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 20000);           // 5 s di attesa e 1 s di audio: largo per un PC carico
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 40000);           // 5 s di attesa e 1 s di audio: largo per un PC carico
+  }
+
+  // voce 596: lo stesso con la sola FTD3XXWU.dll (driver WinUSB) e la radio accesa dopo da NBMODES (voce 413). Prima
+  // l'apertura falliva e nessuno riprovava
+  void radioSwitchedOnLaterWinUsb ()
+  {
+    QTemporaryDir dir;
+    QString const wu = dir.filePath (QStringLiteral ("FTD3XXWU.dll"));
+    QVERIFY (QFile::copy (QStringLiteral (FAKE_D3XX_DLL), wu));
+    QLibrary lib {wu};
+    QVERIFY2 (lib.load (), qPrintable (lib.errorString ()));
+    auto const set = reinterpret_cast<decltype (set_)> (lib.resolve ("FAKE_Set"));
+    QVERIFY (set);
+    set (0, 0xfb, 0);
+    {
+      nbm::SdrAudioInput sdr;
+      QStringList errors, warnings;
+      qint64 samples = 0;
+      connect (&sdr, &nbm::SdrAudioInput::sdrError, this, [&] (QString t) {errors << t;});
+      connect (&sdr, &nbm::SdrAudioInput::sdrWarning, this, [&] (QString t) {warnings << t;});
+      connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {samples += x.size ();});
+      auto c = config ();
+      c["device"] = wu;
+      sdr.setConfig (c);
+      sdr.setDial (14074000.0);
+      sdr.startSecondOnly ();
+      QTRY_COMPARE_WITH_TIMEOUT (warnings.size () + errors.size (), 1, 3000);
+      QCOMPARE (errors, QStringList {});
+      set (1, 0xfb, 0);
+      QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 40000);
+    }
+    lib.unload ();
+  }
+
+  // voce 596: FTD3XX.dll classica caricata a radio spenta, poi Windows da' alla radio il driver WinUSB, che la classica
+  // non vede: si passa da soli alla FTD3XXWU.dll accanto al programma. Senza quella DLL (Windows 7) lo si dice
+  void switchesToTheWinUsbDll_data ()
+  {
+    QTest::addColumn<bool> ("wuThere");
+    QTest::newRow ("FTD3XXWU.dll accanto al programma") << true;
+    QTest::newRow ("FTD3XXWU.dll che manca") << false;
+  }
+  void switchesToTheWinUsbDll ()
+  {
+    QFETCH (bool, wuThere);
+    QString const wu = QCoreApplication::applicationDirPath () + QStringLiteral ("/FTD3XXWU.dll");
+    if (QFile::exists (wu)) QSKIP ("c'e' gia' una FTD3XXWU.dll vera accanto alla prova");
+    QLibrary lib {wu};
+    auto const tidy = qScopeGuard ([&] {
+        qunsetenv ("NBM_TEST_USB_DRIVER");
+        if (lib.isLoaded ()) lib.unload ();
+        if (wuThere) QFile::remove (wu);
+      });
+    if (wuThere)
+      {
+        QVERIFY (QFile::copy (QStringLiteral (FAKE_D3XX_DLL), wu));
+        QVERIFY2 (lib.load (), qPrintable (lib.errorString ()));
+        reinterpret_cast<decltype (set_)> (lib.resolve ("FAKE_Set")) (1, 0xfb, 0);
+      }
+    set_ (0, 0xfb, 0);                                             // la classica non la vedra' mai
+    {
+      nbm::SdrAudioInput sdr;
+      QStringList errors, warnings;
+      qint64 samples = 0;
+      connect (&sdr, &nbm::SdrAudioInput::sdrError, this, [&] (QString t) {errors << t;});
+      connect (&sdr, &nbm::SdrAudioInput::sdrWarning, this, [&] (QString t) {warnings << t;});
+      connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {samples += x.size ();});
+      sdr.setConfig (config ());
+      sdr.setDial (14074000.0);
+      sdr.startSecondOnly ();
+      QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 3000);
+      QCOMPARE (errors, QStringList {});
+      qputenv ("NBM_TEST_USB_DRIVER", "WinUSB");
+      if (wuThere)
+        QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 45000);         // un tentativo per cambiare DLL, uno per aprire
+      else
+        {
+          QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 2, 15000);
+          QTest::qWait (6000);
+          QCOMPARE (warnings.size (), 2);                          // detto una volta sola
+          QCOMPARE (samples, qint64 (0));
+        }
+    }
+    QCOMPARE (misuse_ (), 0);
   }
 
   void refusedOrForeign_data ()

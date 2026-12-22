@@ -22,6 +22,32 @@ private Q_SLOTS:
     QVERIFY (f.accept ({}, {}, {}, {}, true));                        // continente sconosciuto: si mostra
   }
 
+  // voce 600: chi non ha un paese noto (marittimi mobili, prefissi nuovi) per AD1CCty e' di «UN», che non e' un continente:
+  // con i continenti scelti spariva. Paesi, quadrati e «solo nuovi» decidono come prima
+  void unknownCountryIsOfNoContinent ()
+  {
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains ("case Continent::SA: return \"SA\"; default: return \"UN\"; }"));
+    QVERIFY (source ("logbook/AD1CCty.cpp").contains (
+        "if (exact_search.endsWith (\"/MM\") || exact_search.endsWith (\"/AM\")) return {};"));
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    f.continents = {QStringLiteral ("EU"), QStringLiteral ("AS")};
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    QVERIFY (f.accept ("IM67", "UN", {}, {}, true));
+    QVERIFY (!f.accept ("FN31", "NA", "United States", "K", true));   // un continente non scelto si nasconde come prima
+    f.hideMyContinent = true;
+    f.myContinent = QStringLiteral ("UN");                            // il mio nominativo non riconosciuto
+    QVERIFY (f.accept ({}, "UN", {}, {}, true));
+    f.dxccYes = QStringList {"I"};
+    QVERIFY (!f.accept ({}, "UN", {}, {}, true));                     // «mostra solo» un paese: il suo non si sa
+    f.dxccYes.clear ();
+    f.gridNo = QStringList {"IM67"};
+    QVERIFY (!f.accept ("IM67", "UN", {}, {}, true));
+    f.gridNo.clear ();
+    f.onlyNew = true;
+    QVERIFY (!f.accept ({}, "UN", {}, {}, false));
+  }
+
   void offOrUnknownDoesNotHide ()
   {
     nbm::DecodeFilter f;
@@ -529,7 +555,15 @@ private Q_SLOTS:
     for (auto const * what : {
           "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
           "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
-          "if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;",
+          // voce 599: «passa sempre» in un punto solo, cosi' vale per la vista, per Frequenza RX e per la scelta di chi chiamare
+          "newOnBand, nbmIsMsMode (), id.abbreviated_name) || nbmAlwaysPassWord (decoded); }",
+          "bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const { if (!m_config.AlwaysPass ()) return false; "
+            "DecodeOutputPlan::KeywordFilterContext words; words.mode = m_mode; words.specOp = m_specOp; "
+            "words.filterBySecondWord = m_config.filters_for_word2 (); words.alwaysPass = true; "
+            "words.passKeywords = m_config.pass_keywords (); return DecodeOutputPlan::alwaysPasses (decoded, words); }",
+          "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
+            "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
+          "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
           "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "

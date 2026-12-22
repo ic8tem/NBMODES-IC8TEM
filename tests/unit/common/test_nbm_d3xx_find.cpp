@@ -247,6 +247,19 @@ private slots:
   }
 
   // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): driver che Windows ha dato alla porta [USB 2]
+  // voce 596: I/Q aperto a radio spenta, poi la radio arriva col suo driver
+  void dllForTheDriverThatShowsUpLater ()
+  {
+    QCOMPARE (waitStep (UsbDriver::NotSeen, false), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::NotSeen, true), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::WinUsb, false), WaitStep::LoadWu);
+    QCOMPARE (waitStep (UsbDriver::WinUsb, true), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::D3xx, false), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::D3xx, true), WaitStep::ClassicMissing);
+    QCOMPARE (waitStep (UsbDriver::NoDriver, true), WaitStep::Keep);      // Windows sta ancora mettendo il driver
+    QCOMPARE (waitStep (UsbDriver::Unknown, false), WaitStep::Keep);
+  }
+
   void usbDriverOfTheRadio ()
   {
     QCOMPARE (usbDriverOf (false, {}), UsbDriver::NotSeen);

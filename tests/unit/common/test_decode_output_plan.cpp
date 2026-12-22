@@ -818,6 +818,57 @@ private slots:
       }
   }
 
+  // voce 599: la finestra Filtri chiede solo se nella riga c'e' una parola di «passa sempre». Deve rispondere come il
+  // filtro delle parole chiave, che la usa anche lui
+  void alwaysPassWordsAlone_data()
+  {
+    QTest::addColumn<QString>("mode");
+    QTest::addColumn<QString>("line");
+    QTest::addColumn<QString>("word");
+    QTest::addColumn<bool>("anywhere");
+    QTest::addColumn<bool>("onlyCaller");
+
+    auto const ft8 = QStringLiteral ("060500 -10  0.3 1500 ~  ");
+    QTest::newRow("chi chiama CQ") << "FT8" << ft8 + "CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("inizio del nominativo") << "FT8" << ft8 + "CQ W1AW FN31" << "W1" << true << true;
+    QTest::newRow("CQ direzionale") << "FT8" << ft8 + "CQ DX W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("la stazione chiamata") << "FT8" << ft8 + "K9XYZ W1AW -10" << "K9XYZ" << true << false;
+    QTest::newRow("parola del messaggio") << "FT8" << ft8 + "CQ W1AW FN31" << "FN31" << true << false;
+    QTest::newRow("fra < >") << "FT8" << ft8 + "K9XYZ <PJ4/W1AW> RR73" << "PJ4/W1AW" << true << true;
+    QTest::newRow("MSK144") << "MSK144" << "060500 -10  0.3 1500 &  CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("altra stazione") << "FT8" << ft8 + "CQ W1AW FN31" << "K9XYZ" << false << false;
+    QTest::newRow("parola vuota") << "FT8" << ft8 + "CQ W1AW FN31" << "" << false << false;
+  }
+
+  void alwaysPassWordsAlone()
+  {
+    QFETCH(QString, mode);
+    QFETCH(QString, line);
+    QFETCH(QString, word);
+    QFETCH(bool, anywhere);
+    QFETCH(bool, onlyCaller);
+
+    DecodedText const message {line};
+    DecodeOutputPlan::KeywordFilterContext context;
+    context.mode = mode;
+    context.passKeywords = QStringList {word};
+    for (bool const caller : {false, true}) {
+      context.filterBySecondWord = caller;
+      context.alwaysPass = true;
+      context.specOp = SpecOp::NONE;
+      QCOMPARE(DecodeOutputPlan::alwaysPasses(message, context), caller ? onlyCaller : anywhere);
+      QCOMPARE(DecodeOutputPlan::decideKeywordFilter(message, context).alwaysPassed, caller ? onlyCaller : anywhere);
+      // come per le parole chiave: non vale nei contest e in Fox/Hound, ne' con la casella spenta
+      context.specOp = SpecOp::HOUND;
+      QVERIFY(!DecodeOutputPlan::alwaysPasses(message, context));
+      QVERIFY(!DecodeOutputPlan::decideKeywordFilter(message, context).alwaysPassed);
+      context.specOp = SpecOp::NONE;
+      context.alwaysPass = false;
+      QVERIFY(!DecodeOutputPlan::alwaysPasses(message, context));
+      QVERIFY(!DecodeOutputPlan::decideKeywordFilter(message, context).alwaysPassed);
+    }
+  }
+
   void wordFilterUsesConfiguredSecondPayloadWord()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ DX W1AW FN31"};

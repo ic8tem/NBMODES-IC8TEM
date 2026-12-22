@@ -267,6 +267,9 @@ QsoLogData MainWindow::captureLogQso ()
   data.contestName = m_config.Contest_Name ();
   data.individualContestName = m_config.Individual_Contest_Name ();
   data.superFox = m_config.superFox ();
+  // IC8TEM-Claude (22/12, voce 586): il segno della Multi Answer si prende con i dati, cosi' vale anche per i QSO che la
+  // voce 555 registra piu' tardi (fine TX, in sospeso) e per quelli chiusi con la MA spenta nel frattempo
+  data.nbmMa = nbm::malog::maQsoAtCapture (m_nbmMaOn, m_nbmMaSlotLogging);
   return data;
 }
 
@@ -357,7 +360,7 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
   // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»): con la MA
   // accesa e «Registra in automatico i QSO della Multi Answer» le sue registrazioni (fine QSO dell'auto-sequenza, slot che
   // chiude) non aprono la finestra Log QSO. Doppioni: restano le guardie di sopra (10 minuti, gia' registrato dalla MA)
-  data.nbmMa = m_nbmMaOn;
+  // voce 586: data.nbmMa e' gia' segnato da captureLogQso (qui un istante fa, stesso valore)
   data.nbmNoDialog = nbm::malog::noDialog (automatic, noDialog, data.nbmMa, automatic || m_nbmMaSlotLogging, m_nbmMa.autoLog);
   if (data.nbmNoDialog && !(automatic && noDialog))
     LOG_INFO ("LOG QSO " << data.call.toStdString () << ": Multi Answer, registrazione automatica senza finestra");

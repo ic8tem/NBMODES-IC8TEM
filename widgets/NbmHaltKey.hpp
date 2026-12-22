@@ -52,11 +52,13 @@ namespace nbm
     }
 
   private:
-    // Con una tastiera russa, greca o araba il tasto H arriva a Qt come «Р», «Η»...: il codice di Windows resta quello di H
+    // Con una tastiera russa, greca o araba il tasto H arriva a Qt come «Р», «Η»...: il codice di Windows resta quello di H.
+    // Con una lettera latina vale la lettera: nella tastiera azera quel codice e' della «N»
     static bool isH (QKeyEvent const& event)
     {
 #if defined (Q_OS_WIN)
-      if (event.nativeVirtualKey () == 0x48) return true;
+      bool const latin = event.key () >= Qt::Key_A && event.key () <= Qt::Key_Z;
+      if (!latin && event.nativeVirtualKey () == 0x48) return true;
 #endif
       return event.key () == Qt::Key_H;
     }

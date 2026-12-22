@@ -56,7 +56,7 @@ void MainWindow::nbmDecodiumSetup ()
     auto * act = new QAction {tr ("Calibrate ALC with Tune…"), this};
     act->setObjectName (QStringLiteral ("nbmActAlcCal"));
     act->setToolTip (tr ("Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio's ALC reads the "
-                         "target of Settings › Extras. Needs a radio that reports the ALC via CAT."));
+                         "target of Settings › Radio. Needs a radio that reports the ALC via CAT."));
     connect (act, &QAction::triggered, this, [this] {nbmAlcCalStart ();});
     ui->menuTools->addAction (act);
     m_nbmAlcCalTimer = new QTimer {this};

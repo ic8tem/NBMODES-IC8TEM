@@ -9375,8 +9375,8 @@ Sufixy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skryje značky, ktoré neodovzdali do LoTW v rámci nastaveného počtu dní (Nastavenia › Farby). Stanice, ktoré vás volajú, zostanú vždy viditeľné.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skryje značky, ktoré neodovzdali do LoTW v rámci nastaveného počtu dní (Nastavenia › Log a LoTW). Stanice, ktoré vás volajú, zostanú vždy viditeľné.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12638,8 +12638,8 @@ Nikdy sa nepriemerujú rôzne pingy ani periódy.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Jedna položka na riadok: značka (K1ABC), prefix s hviezdičkou (3Y*), entita DXCC v úvodzovkách ("Bouvet") alebo 4-znakový lokátor (JN70). Ich dekódovania dostanú farbu Hľadané alebo DXpedícia (Nastavenia › Farby).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Jedna položka na riadok: značka (K1ABC), prefix s hviezdičkou (3Y*), entita DXCC v úvodzovkách (&quot;Bouvet&quot;) alebo 4-znakový lokátor (JN70). Ich dekódovania dostanú farbu Hľadané alebo DXpedícia (Nastavenia › Oznámenia).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23398,8 +23398,8 @@ Po zatvorení druhej inštancie zvoľte Opakovať.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>zatvorené serverom: %1 možno na tomto clustri používa iný program (použite SSID, napr. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>zatvorené serverom: %1 možno na tomto clustri používa iný program (použite SSID, napr. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23619,8 +23619,8 @@ Po zatvorení druhej inštancie zvoľte Opakovať.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>V denníku nie je žiadne potvrdenie LoTW. Stiahnite si správu z LoTW (lotwreport.adi, s podrobnosťami QSL) a pridajte ju v Nastavenia › Farby › Zdroje histórie…: potvrdenia sa z nej načítajú bez dvojitého započítania QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>V denníku nie je žiadne potvrdenie LoTW. Stiahnite si správu z LoTW (lotwreport.adi, s podrobnosťami QSL) a pridajte ju v Nastavenia › Log a LoTW › Zdroje histórie…: potvrdenia sa z nej načítajú bez dvojitého započítania QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

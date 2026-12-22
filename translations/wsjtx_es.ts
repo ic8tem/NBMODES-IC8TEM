@@ -10203,8 +10203,8 @@ predefinida. La lista se puede modificar en &quot;Ajustes&quot; (F2).</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Una entrada por línea: un indicativo (K1ABC), un prefijo con asterisco (3Y*), una entidad DXCC entre comillas (&quot;Bouvet&quot;) o un locator de 4 caracteres (JN70). Sus decodificaciones toman el color de Buscado o DXpedición (Ajustes › Colores).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Una entrada por línea: un indicativo (K1ABC), un prefijo con asterisco (3Y*), una entidad DXCC entre comillas (&quot;Bouvet&quot;) o un locator de 4 caracteres (JN70). Sus decodificaciones toman el color de Buscado o DXpedición (Ajustes › Notificaciones).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -14555,8 +14555,8 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Oculta los indicativos que no han subido a LoTW en el número de días configurado (Ajustes › Colores). Las estaciones que le llaman siempre siguen visibles.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Oculta los indicativos que no han subido a LoTW en el número de días configurado (Ajustes › Log y LoTW). Las estaciones que le llaman siempre siguen visibles.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -20582,8 +20582,8 @@ Los QSO quedan en la cola y se envían cuando cambian las credenciales (desactiv
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Transmite una portadora (Tono TX) durante 25 s como máximo y mueve Vol TX hasta que el ALC de la radio marque el objetivo de Ajustes › Varios. Necesita una radio que indique el ALC por CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Transmite una portadora (Tono TX) durante 25 s como máximo y mueve Vol TX hasta que el ALC de la radio marque el objetivo de Ajustes › Radio. Necesita una radio que indique el ALC por CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -29764,8 +29764,8 @@ El archivo dañado se conserva como:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>cerrado por el servidor: puede que otro programa esté usando %1 en este cluster (use un SSID, p. ej. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>cerrado por el servidor: puede que otro programa esté usando %1 en este cluster (use un SSID, p. ej. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -30015,8 +30015,8 @@ El archivo dañado se conserva como:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>No hay confirmaciones de LoTW en el log. Descargue su informe de LoTW (lotwreport.adi, con detalles de QSL) y añádalo en Ajustes › Colores › Fuentes del historial…: las confirmaciones se leen de él sin contar dos veces los QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>No hay confirmaciones de LoTW en el log. Descargue su informe de LoTW (lotwreport.adi, con detalles de QSL) y añádalo en Ajustes › Log y LoTW › Fuentes del historial…: las confirmaciones se leen de él sin contar dos veces los QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -39704,8 +39704,8 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
         <translation>Fase tardía: motor MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>solo en el archivo de ajustes (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Ajustes › Avanzado</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39720,8 +39720,8 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
         <translation>Fase tardía: motor Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>solo en el archivo de ajustes (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Ajustes › Avanzado; ☰ › Decodificación › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39848,8 +39848,8 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
         <translation>FSK441: 2.º decodificador (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Ajustes › General; ☰ › Decodificación › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ajustes › Avanzado; ☰ › Decodificación › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

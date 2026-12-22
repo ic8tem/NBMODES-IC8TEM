@@ -9378,8 +9378,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>يخفي النداءات التي لم ترفع إلى LoTW خلال عدد الأيام المضبوط (الإعدادات › الألوان). المحطات التي تناديك تبقى ظاهرة دائماً.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>يخفي النداءات التي لم ترفع إلى LoTW خلال عدد الأيام المضبوط (الإعدادات › السجل وLoTW). المحطات التي تناديك تبقى ظاهرة دائماً.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12641,8 +12641,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>إدخال واحد في كل سطر: نداء (K1ABC)، أو بادئة مع نجمة (3Y*)، أو كيان DXCC بين علامتي تنصيص ("Bouvet") أو مربع من 4 أحرف (JN70). تأخذ فكوك ترميزها لون المطلوبين أو DXpedition (الإعدادات › الألوان).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>إدخال واحد في كل سطر: نداء (K1ABC)، أو بادئة مع نجمة (3Y*)، أو كيان DXCC بين علامتي تنصيص (&quot;Bouvet&quot;) أو مربع من 4 أحرف (JN70). تأخذ فكوك ترميزها لون المطلوبين أو DXpedition (الإعدادات › الإشعارات).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23404,8 +23404,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>أغلقه الخادم: قد يكون برنامج آخر يستخدم %1 على هذا الـ cluster (استخدم SSID، مثلاً %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>أغلقه الخادم: قد يكون برنامج آخر يستخدم %1 على هذا الـ cluster (استخدم SSID، مثلاً %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23625,8 +23625,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>لا يوجد تأكيد LoTW في السجل. نزّل تقريرك من LoTW (lotwreport.adi، مع تفاصيل QSL) وأضفه في الإعدادات › الألوان › مصادر السجل…: تُقرأ التأكيدات منه دون احتساب الاتصالات مرتين.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>لا يوجد تأكيد LoTW في السجل. نزّل تقريرك من LoTW (lotwreport.adi، مع تفاصيل QSL) وأضفه في الإعدادات › السجل وLoTW › مصادر السجل…: تُقرأ التأكيدات منه دون احتساب الاتصالات مرتين.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

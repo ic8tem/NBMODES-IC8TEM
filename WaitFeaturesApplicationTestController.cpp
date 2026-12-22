@@ -29,6 +29,7 @@
 #include "commons.h"
 #include "models/Bands.hpp"
 #include "ui_mainwindow.h"
+#include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/mainwindow.h"
 #include "widgets/widegraph.h"
 
@@ -557,6 +558,25 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
     record ("K1ABC W1AW R-10");
     if (!require (enableTxIs (true) && window_->m_ntx == 4,
                   "A filtered continent blocked the reply to a station calling me.")) return false;
+    // voci 599 e 600: «passa sempre» vince su paesi, quadrati e continenti; chi non ha un paese noto (qui il Sudafrica, che
+    // il cty.dat delle prove non ha) non e' di nessun continente
+    DecodedText const japan {"120000 -10  0.3 1900 ~  CQ JA7XYZ PM95"};
+    DecodedText const unknown {"120000 -10  0.3 1900 ~  CQ ZS6ABC KG33"};
+    window_->m_nbmFilter = withoutAsia;
+    window_->m_nbmFilter.forWaitPounce = true;
+    auto const words = window_->m_config.keyword_filters ();
+    auto withJapan = words;
+    withJapan.alwaysPass = true;
+    withJapan.pass = QStringList {"JA7XYZ"};
+    bool const japanHidden = window_->nbmFilterHides (japan) && window_->nbmFilterSkipsCall (japan, "prova 599");
+    bool const unknownShown = !window_->nbmFilterHides (unknown) && !window_->nbmFilterSkipsCall (unknown, "prova 600");
+    window_->m_config.set_keyword_filters (withJapan);
+    bool const japanShown = !window_->nbmFilterHides (japan) && !window_->nbmFilterSkipsCall (japan, "prova 599");
+    window_->m_config.set_keyword_filters (words);
+    if (!require (japanHidden && japanShown,
+                  "The always pass words did not win over the continents of the Filters window.")) return false;
+    if (!require (unknownShown,
+                  "Choosing continents hid a station whose country is unknown.")) return false;
   }
 
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;

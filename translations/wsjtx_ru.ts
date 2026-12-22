@@ -10502,8 +10502,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Скрывает позывные, не загружавшие логи в LoTW за заданное число дней (Настройки › Цвета). Станции, вызывающие вас, всегда остаются видимыми.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Скрывает позывные, не загружавшие логи в LoTW за заданное число дней (Настройки › Лог и LoTW). Станции, вызывающие вас, всегда остаются видимыми.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12268,8 +12268,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Одна запись на строку: позывной (K1ABC), префикс со звёздочкой (3Y*), территория DXCC в кавычках (&quot;Bouvet&quot;) или 4-символьный локатор (JN70). Их декодирования получают цвет Wanted или DXpedition (Настройки › Цвета).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Одна запись на строку: позывной (K1ABC), префикс со звёздочкой (3Y*), территория DXCC в кавычках (&quot;Bouvet&quot;) или 4-символьный локатор (JN70). Их декодирования получают цвет Wanted или DXpedition (Настройки › Уведомления).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -19625,8 +19625,8 @@ QSO остаются в очереди и будут отправлены, ко�
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Передаёт несущую (Настройка) не дольше 25 с и двигает Vol TX, пока ALC радио не покажет цель из Настройки › Разное. Нужно радио, сообщающее ALC через CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Передаёт несущую (Настройка) не дольше 25 с и двигает Vol TX, пока ALC радио не покажет цель из Настройки › Радио. Нужно радио, сообщающее ALC через CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -28617,8 +28617,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>закрыто сервером: возможно, другая программа использует %1 на этом кластере (используйте SSID, например %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>закрыто сервером: возможно, другая программа использует %1 на этом кластере (используйте SSID, например %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28868,8 +28868,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>В журнале нет подтверждений LoTW. Скачайте свой отчёт из LoTW (lotwreport.adi, с подробностями QSL) и добавьте его в Настройки › Цвета › Источники истории…: подтверждения читаются из него без двойного учёта QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>В журнале нет подтверждений LoTW. Скачайте свой отчёт из LoTW (lotwreport.adi, с подробностями QSL) и добавьте его в Настройки › Лог и LoTW › Источники истории…: подтверждения читаются из него без двойного учёта QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -38561,8 +38561,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>Поздняя фаза: движок MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>только в файле настроек (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Настройки › Дополнительно</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38577,8 +38577,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>Поздняя фаза: движок Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>только в файле настроек (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Настройки › Дополнительно; ☰ › Декодирование › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38705,8 +38705,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441: 2-й декодер (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Настройки › Общие; ☰ › Декодирование › Метеорное рассеяние</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Настройки › Дополнительно; ☰ › Декодирование › Метеорное рассеяние</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

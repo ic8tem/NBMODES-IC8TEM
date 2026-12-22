@@ -11706,8 +11706,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Slēpj izsaukuma signālus, kas nav augšupielādējuši LoTW iestatītajā dienu skaitā (Iestatījumi › Krāsas). Stacijas, kas sauc jūs, vienmēr paliek redzamas.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Slēpj izsaukuma signālus, kas nav augšupielādējuši LoTW iestatītajā dienu skaitā (Iestatījumi › Žurnāls un LoTW). Stacijas, kas sauc jūs, vienmēr paliek redzamas.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13376,8 +13376,8 @@ Nosūtiet Claude failu:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Viens ieraksts rindā: izsaukuma signāls (K1ABC), prefikss ar zvaigznīti (3Y*), DXCC teritorija pēdiņās (&quot;Bouvet&quot;) vai 4 rakstzīmju lokators (JN70). To dekodējumi saņem krāsu Meklētie vai DXpedition (Iestatījumi › Krāsas).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Viens ieraksts rindā: izsaukuma signāls (K1ABC), prefikss ar zvaigznīti (3Y*), DXCC teritorija pēdiņās (&quot;Bouvet&quot;) vai 4 rakstzīmju lokators (JN70). To dekodējumi saņem krāsu Meklētie vai DXpedition (Iestatījumi › Paziņojumi).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -19285,8 +19285,8 @@ QSO paliek rindā un tiek nosūtīti, kad mainās akreditācijas dati (izslēdzi
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX, līdz radio ALC rāda Iestatījumi › Dažādi mērķa vērtību. Vajag radio, kas paziņo ALC caur CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX, līdz radio ALC rāda Iestatījumi › Radio mērķa vērtību. Vajag radio, kas paziņo ALC caur CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -28108,8 +28108,8 @@ Bojātais fails ir saglabāts kā:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>serveris aizvēra savienojumu: iespējams, cita programma šajā klasterī izmanto %1 (izmantojiet SSID, piem., %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>serveris aizvēra savienojumu: iespējams, cita programma šajā klasterī izmanto %1 (izmantojiet SSID, piem., %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28436,8 +28436,8 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Žurnālā nav LoTW apstiprinājumu. Lejupielādējiet savu atskaiti no LoTW (lotwreport.adi, ar QSL informāciju) un pievienojiet to sadaļā Iestatījumi › Krāsas › Vēstures avoti…: apstiprinājumi tiek nolasīti no tās, neskaitot QSO divreiz.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Žurnālā nav LoTW apstiprinājumu. Lejupielādējiet savu atskaiti no LoTW (lotwreport.adi, ar QSL informāciju) un pievienojiet to sadaļā Iestatījumi › Žurnāls un LoTW › Vēstures avoti…: apstiprinājumi tiek nolasīti no tās, neskaitot QSO divreiz.</translation>
     </message>
 </context>
 <context>
@@ -38074,8 +38074,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>Vēlā fāze: MSHV dzinējs</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>tikai iestatījumu failā (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Iestatījumi › Papildu</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38090,8 +38090,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>Vēlā fāze: Decodium dzinējs</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>tikai iestatījumu failā (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38218,8 +38218,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>FSK441: 2. dekoders (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Iestatījumi › Vispārīgi; ☰ › Dekodēšana › Meteoru izkliede</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Meteoru izkliede</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

@@ -134,7 +134,7 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
   // NBMODES (bloccato sotto carico) e uno nuovo che non e' ancora partito: «si e' chiuso da solo: riavviato» diceva il
   // contrario. Nel riquadro rosso, che si vede in ogni vista; lo toglie il decoder pronto (nbmV496Setup)
   if (nbm::decrestart::retriesOnAutomaticRestart ())
-    nbmShowError (tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
+    nbmShowAlert (QStringLiteral ("decoder"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
   else
     showStatusMessage (tr ("Decoder closed by itself: restarted"));
   QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
@@ -450,17 +450,13 @@ void MainWindow::nbmDecoderMissingBar (QString const& file)
   if (file.isEmpty ())
     {
       if (m_nbmMissingLabel) m_nbmMissingLabel->hide ();
-      // il riquadro degli errori (widgets/mainwindow_nbmlayout.cpp, nbmErrorBanner) si chiude solo se dice ancora questo
-      auto * const banner = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"));
-      if (banner && banner->isVisible ()
-          && banner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("Decoder file missing").toHtmlEscaped ())))
-        banner->hide ();
+      nbmClearAlert (QStringLiteral ("decoderfile"));
       return;
     }
   if (!was)
-    nbmShowError (tr ("Decoder file missing"),
+    nbmShowAlert (QStringLiteral ("decoderfile"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Decoder file missing"),
                   tr ("Decoding is stopped until the file is back. The message window explains which file is missing "
-                      "and what to do."));
+                      "and what to do."), nbm::alerts::kFrontMs);
   if (!m_nbmMissingLabel)
     {
       m_nbmMissingLabel = new QLabel {this};
@@ -489,7 +485,7 @@ void MainWindow::nbmV496Setup ()
       if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo o il riavvio automatico");   // voce 551
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
-      if (nbm::decrestart::retriesOnAutomaticRestart ()) nbmHideErrorBanner (tr ("Decoder Error"));   // voce 551
+      if (nbm::decrestart::retriesOnAutomaticRestart ()) nbmClearAlert (QStringLiteral ("decoder"));   // voce 551
       if (!m_nbmMissingFile.isEmpty ())
         {
           LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");
