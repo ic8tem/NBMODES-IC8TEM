@@ -5561,7 +5561,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     // IC8TEM-Claude (11/12, revisione voce 13): dopo l'OK la sorgente SDR rilegge indirizzo e ricevitore del TCI e,
     // con l'audio di ricezione passato al TCI, riavvia a parte l'I/Q della banda larga (stopAudioInputStream l'aveva
     // chiuso con la scheda audio). Con la scheda audio e le stesse impostazioni SDR non riavvia niente.
-    nbmApplySdrConfig (false);
+    // Voce 669: se si sta trasmettendo lo fa nbmIqOutWatch appena la TX finisce
+    m_nbmIqApply = qMax (m_nbmIqApply, 1);
+    nbmIqOutApply ();
     // IC8TEM-Claude (11/12, voce 270): caselle «Abilita Q65/JT65 (sperimentale)» in Generale: lucchetti e fumetti
     // rifatti; se l'operatore ha rimesso il blocco sul modo in uso si torna a FT8
     nbmExpRefresh (true);
@@ -6159,7 +6161,7 @@ void MainWindow::stopWRTimeout()
   cancelWaitRetry(true);
   // IC8TEM-Claude (4/12, log 12:31 RC5F/RA1AIO): con Multi Answer acceso le prove le conta la MA; il timeout
   // delle funzioni Wait spegneva la TX dopo l'RR73 e la MA si fermava come dopo un Halt
-  if (m_nbmMaOn)
+  if (nbmMaServing ())   // voce 665: negli altri modi la MA non conta le prove e il timeout deve fermare la TX
     {
       LOG_INFO ("MULTI ANSWER: timeout Wait (risposta) ignorato, la TX resta accesa");
       return;
@@ -6175,7 +6177,7 @@ void MainWindow::stopWCTimeout()
   auto const attempt = m_waitCallAttempt;
   auto const owner = m_waitCallTimeoutOwner;
   cancelWaitRetry(false);
-  if (m_nbmMaOn)   // IC8TEM-Claude (4/12): come sopra, la MA ha le sue prove
+  if (nbmMaServing ())   // IC8TEM-Claude (4/12): come sopra, la MA ha le sue prove
     {
       LOG_INFO ("MULTI ANSWER: timeout Wait (chiamata) ignorato, la TX resta accesa");
       return;
@@ -8071,6 +8073,9 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(m_mode=="FT8") dec_data.params.lft8apon = ui->actionEnable_AP_FT8->isVisible () &&
       ui->actionEnable_AP_FT8->isChecked ();
   if(m_mode=="FT8") dec_data.params.napwid=50;
+  // IC8TEM-Claude (22/12, voce 664): «AP storico» vale per tutti e due i motori. Scritto solo nel blocco del multithread,
+  // chi l'ha spento (PC con pochi core) partiva con 0 e non aveva piu' le decodifiche a7, casella accesa o no
+  if(m_mode=="FT8") dec_data.params.nhint=m_hint ? 1 : 0;
   if(m_mode=="FT4") {
     dec_data.params.nmode=5;
   }
@@ -8118,7 +8123,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo a finestre strette (bit 16) con il suo tempo massimo (bit 17-23):
   // se dopo puo' toccare a me trasmettere, il decoder si ferma prima dell'inizio del periodo
   if(nbmQ65MultiFtol ()) {
-    bool const mayAnswer = nbm::q65win::txMayFollow (m_auto, m_nbmMaOn, m_nbmCallArm.armed (),
+    bool const mayAnswer = nbm::q65win::txMayFollow (m_auto, nbmMaServing (), m_nbmCallArm.armed (),
                                                      m_config.Wait_features_enabled (), !m_hisCall.isEmpty ());
     dec_data.params.nexp_decode |= nbm::q65win::decodeBits (
       nbm::q65win::maxTenths (int (m_TRperiod), m_config.decode_at_52s (), mayAnswer, m_diskData));
@@ -8186,7 +8191,6 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     //ft8md dec_data.params.lforcesync=ui->syncButton->isChecked() && m_mode=="FT8";
     dec_data.params.ndecoderstart=m_ft8DecoderStart;
     dec_data.params.nsecbandchanged=m_nsecBandChanged; m_nsecBandChanged=0;
-    dec_data.params.nhint=m_hint ? 1 : 0;
     dec_data.params.ndelay=m_delay;
     dec_data.params.nfqso=m_wideGraph->rxFreq();
     dec_data.params.ndepth=m_ndepth;
@@ -10739,6 +10743,9 @@ void MainWindow::nbmSpotWatchTick ()
 {
   bool const answered = m_nbmSpotWatch.tick (nbmRigDialTrue (), m_config.is_dummy_rig (), nbm::power::uptimeMs (),
                                              qRound64 (m_TRperiod * 1000.), m_freqNominalPeriod, m_operatingFrequency.rx ());
+  // IC8TEM-Claude (22/12, voce 670): radio accesa dopo NBMODES sulla stessa frequenza: nessun altro richiamava pskSetLocal, che
+  // a radio chiusa non fa niente, e gli spot partivano senza il mio nominativo e il mio locatore
+  if (answered) pskSetLocal (nominalRxBand ());
   // JTTY riceve di continuo: le righe portano la frequenza presa all'inizio, che ora si puo' prendere dalla radio
   if (answered && !m_config.is_dummy_rig () && m_mode == "JTTY") updateJttyReceiveContext ();
 }
@@ -11541,7 +11548,7 @@ void MainWindow::guiUpdate()
     endState.ownLogPath = SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
       || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ());
     // voce 553: «Registra in automatico i QSO della Multi Answer» registra anche con la registrazione spenta in Impostazioni
-    endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
+    endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog () || (nbmMaServing () && m_nbmMa.autoLog);
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
     if (endLog != nbm::logguard::EndLog::NotEnd && !m_tune) nbmTxSwitchMyFinal ();   // voce 649: il mio 73 parte, il log lo decide chi segue
@@ -12501,6 +12508,7 @@ void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
 void MainWindow::noteTxModeChange (QString const& mode)
 {
   if (mode != m_mode) endQsoRepeat (QsoRepeatEnd::Superseded);
+  if (mode != m_mode) m_nbmMaCqAfterQso = false;   // voce 665: il ritorno in CQ dopo un QSO vale solo nel modo di quel QSO
   if (m_mode == "JTTY" && mode != m_mode) {
     bool const resume = m_monitoring;
     // Drain the old stream before a timed mode can reuse reference-filter history.
@@ -13458,7 +13466,7 @@ DecodedMessageReaction::QsoReactionSnapshot MainWindow::qsoReactionSnapshot(
     if (m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
       snapshot.completion.logRequested = m_qsoCompletion->logState != QsoCompletion::LogState::None;
   }
-  snapshot.loggingEnabled = m_config.prompt_to_log() || m_config.autoLog() || (m_nbmMaOn && m_nbmMa.autoLog);   // voce 553
+  snapshot.loggingEnabled = m_config.prompt_to_log() || m_config.autoLog() || (nbmMaServing () && m_nbmMa.autoLog);   // voce 553
   snapshot.contestHintShown = m_contestModeHintShown;
   snapshot.ncccSprint = m_config.NCCC_Sprint();
   snapshot.tx73Count = m_nTx73;
@@ -18334,7 +18342,12 @@ void MainWindow::processBeaconActions (BeaconTx::Controller::Actions actions)
               && m_beaconTxController.tunePlanId () == action.planId)
             {
               setTuneEnabled (true, TxControlOrigin::Automatic);
-              tuneATU_Timer.start (2500);
+              if (m_tune) tuneATU_Timer.start (2500);
+              else   // voce 663: rifiutato (per esempio radio che non ha ancora dato la frequenza, voce 591)
+                {
+                  auto const refused = m_beaconTxController.tuneRefused (action.planId);
+                  followup.insert (followup.end (), refused.begin (), refused.end ());
+                }
             }
           break;
         case BeaconTx::ActionKind::RestoreAuto:

@@ -1326,6 +1326,7 @@ namespace nbm
     // finestra non si chiude dopo il primo (chiusura rimandata), il timer di MainWindow ci riproverebbe ogni 2 minuti
     // di stazione ferma, e ogni script riavvierebbe nbmodes.exe con NBMODES ancora aperto
     if (launched_) return false;
+    waiting_ = Wait::None;
     {
       // prima di tutto (anche prima di aspettare le altre finestre)
       // voce 454 seguito: la cartella pronta puo' essere rimasta in %TEMP% per giorni (pulizia di Windows, antivirus):
@@ -1368,6 +1369,7 @@ namespace nbm
     if (runningInstances () > 1)
       {
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
+        waiting_ = Wait::OtherWindows;
         return false;
       }
     // IC8TEM-Claude (22/12, voce 631): prima dello script e di PendingTries: l'attesa non conta come tentativo fallito e il
@@ -1377,6 +1379,7 @@ namespace nbm
       {
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiudano " << inUse.join (", ").toStdString () << " aperti dalla cartella di NBMODES");
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until MAP65 and QMAP are closed").arg (stagedVersion_));
+        waiting_ = Wait::Programs;
         return false;
       }
     // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): sui PC vecchi il disco e' piccolo. Senza spazio per la

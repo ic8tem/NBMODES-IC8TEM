@@ -22380,11 +22380,14 @@ void MainWindow::nbmSetupUpdater ()
           close ();
         }
       // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
-      else if (!m_nbmUpdateProgramsTold && !nbm::Updater::programsInUse (QCoreApplication::applicationDirPath ()).isEmpty ())
+      // Voce 671: si dice il motivo di adesso, una volta. Con un secondo NBMODES e MAP65 aperti usciva solo il primo motivo
+      // e, chiuso il secondo NBMODES, nessuno diceva piu' che si aspettava MAP65
+      else if (int (m_nbmUpdater->waiting ()) != m_nbmUpdateWaitTold)
         {
-          m_nbmUpdateProgramsTold = true;
-          nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
-                        m_nbmUpdater->statusText ());
+          m_nbmUpdateWaitTold = int (m_nbmUpdater->waiting ());
+          if (m_nbmUpdater->waiting () == nbm::Updater::Wait::None) nbmClearAlert (QStringLiteral ("updprograms"));
+          else nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                             m_nbmUpdater->statusText ());
         }
     });
   t->start (20000);

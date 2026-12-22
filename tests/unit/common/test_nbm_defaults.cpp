@@ -51,6 +51,20 @@ private Q_SLOTS:
       if (e.key.startsWith ("colore."))
         QVERIFY2 (typed (e.value).value<QColor> ().isValid (), qPrintable (e.key));
   }
+
+  // IC8TEM-Claude (22/12, voce 664): «AP storico» si mandava solo al decoder multithread: chi l'ha spento restava senza le
+  // decodifiche a7, casella accesa o no. Si scrive una volta, prima del blocco del multithread
+  void heardHistoryReachesBothEngines ()
+  {
+    QFile in {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (in.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const text = QString::fromUtf8 (in.readAll ());
+    QCOMPARE (text.count ("dec_data.params.nhint="), 1);
+    int const hint = text.indexOf ("dec_data.params.nhint=");
+    int const multithread = text.indexOf ("\n  if(m_mode==\"FT8\" && m_multithreadFT8)");
+    QVERIFY (multithread > 0 && hint < multithread);
+    QVERIFY (hint > text.indexOf ("void MainWindow::decode()"));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmDefaults)

@@ -305,6 +305,34 @@ private slots:
     reporter.sendReport(true);
   }
 
+  // IC8TEM-Claude (22/12, voce 670): radio accesa dopo NBMODES: gli spot partivano senza nominativo e locatore di chi riceve.
+  // Senza il nominativo aspettano in coda, poi partono
+  void waitsForTheStationCallsign()
+  {
+    QUdpSocket receiver;
+    QVERIFY(receiver.bind(QHostAddress {QHostAddress::LocalHost}, 0));
+    PSKReporter reporter {options(false, receiver.localPort())};
+    QVERIFY(addSpot(reporter, "QA1AAA"));
+    reporter.sendReport();
+    QTest::qWait(300);
+    reporter.sendReport();
+    QTest::qWait(100);
+    QVERIFY(!receiver.hasPendingDatagrams());
+    reporter.setLocalStation("K1ABC", "FN21", "N/A", "N/A");
+    QByteArray received;
+    QTRY_VERIFY_WITH_TIMEOUT(([&] {
+      reporter.sendReport();
+      while (receiver.hasPendingDatagrams()) {
+        QByteArray payload;
+        payload.resize(static_cast<int>(receiver.pendingDatagramSize()));
+        receiver.readDatagram(payload.data(), payload.size());
+        received += payload;
+      }
+      return received.contains("QA1AAA") && received.contains("K1ABC");
+    }()), 5000);
+    reporter.sendReport(true);
+  }
+
   // rete staccata col collegamento UDP gia' aperto: nessun segnale, solo una scrittura che non riesce. Su Mac e Linux basta
   // la porta chiusa (la prima scrittura fa rifiutare la seconda), su Windows si chiude il socket di nascosto
   void keepsTheSpotsTheNetworkDidNotTake()

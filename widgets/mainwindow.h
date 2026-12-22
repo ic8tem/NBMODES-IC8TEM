@@ -1580,7 +1580,7 @@ private:
   void nbmMaSplitSessionEnd (bool closing);
   static QString nbmMaSplitText (int qsos, QString const& nativeFile);   // voce 584
   void nbmMaSplitTellPrevious ();   // voce 584: file delle sessioni finite con una chiusura senza operatore
-  void nbmMaSplitBox (QString const& text, QString const& dir);
+  QMessageBox * nbmMaSplitBox (QString const& text, QString const& dir);
   void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
@@ -1825,7 +1825,8 @@ private:
   // ADIF della sessione MA col log diviso (vuoto finche' non c'e' un QSO) e quanti QSO ci sono andati
   bool m_nbmMaSlotLogging {false};
   QString m_nbmMaSplitFile;
-  int m_nbmMaSplitCount {0};
+  nbm::ma::LogTally m_nbmMaSplitTally;
+  QPointer<QMessageBox> m_nbmMaSplitEnd;   // voce 668: la finestra di fine sessione aperta
   QString m_nbmMaTxLines;       // voce 595: QSO divisi della Multi Answer come righe di wsjtx.log
   QString m_nbmMaTxAttached;    // voce 595: quelle gia' in fondo a txLog
   int m_nbmMaTxErased {0};      // voce 595: quante volte «Cancella il log TX» (una lettura partita prima non vale piu')
@@ -1842,6 +1843,9 @@ private:
   bool m_nbmMaPrevDriving {false};                     // 4/12: la MA trasmetteva nel periodo prima (passate successive)
   QSet<QString> m_nbmMaIgnored;                        // 4/12: tolti dall'operatore, non tornano in coda (fino a MA spenta)
   int nbmMaSlotsEffective () const;
+  // IC8TEM-Claude (22/12, voci 665-667): accesa E in un modo dove lavora (FT8, FT4, Q65 Pile-up). La scelta resta salvata
+  // cambiando modo: TX automatica, tempi del Q65 e log diviso guardano questa, non m_nbmMaOn
+  bool nbmMaServing () const {return m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp);}
   bool nbmMaMultiStep ();
   bool nbmMaMultiWave (char * msgsent, int * itone);
   bool nbmMaEchoTx ();   // 4/12: una riga TX per slot nella finestra RX/TX e in ALL.TXT
@@ -2780,7 +2784,7 @@ private:
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
-  bool m_nbmUpdateProgramsTold {false};   // voce 631: detto a video che si aspettano MAP65 e QMAP
+  int m_nbmUpdateWaitTold {0};            // voci 631 e 671: che cosa si e' detto a video che si aspetta (nbm::Updater::Wait)
   bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
 
   void nbmSetupUpdater ();

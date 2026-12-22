@@ -3342,7 +3342,8 @@ K1ABC is already in the log. In the next period, if W9XYZ sends `R-12`, he gets 
 **Log together or separate.** *Together*: Multi Answer QSOs go into the main log, UDP and the online logs like the
 others. *Separate*: they go only into an ADIF file of their own, one per Multi Answer session (from switching it on to
 switching it off), in the **MultiAnswer** folder next to the log (for example `multianswer_20261222_192715Z.adi`, UTC time
-of the first QSO). They do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
+of the first QSO). This applies to FT8, FT4 and Q65 Pile-up, where Multi Answer works: in the other modes, even if it stays
+on, QSOs go into the main log. The separate ones do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
 as worked, also after a restart and for the «worked today» choices. The FT8 Activity ADIF extract includes them. When you
 switch Multi Answer off (or close the program with Multi Answer on) a window
 tells how many QSOs there are and where the file is, with an **Open folder** button: import it into your logging

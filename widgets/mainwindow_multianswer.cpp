@@ -113,7 +113,7 @@ void MainWindow::nbmMaSet (bool on)
   else
     {
       m_nbmMaSplitFile.clear ();
-      m_nbmMaSplitCount = 0;
+      m_nbmMaSplitTally = {};
     }
   m_nbmMaOn = on;
   if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
@@ -572,6 +572,10 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
       break;
     }
   nbmMaQsoAdvance (m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall);
+  // voce 665: OK dato nella finestra Log QSO dopo un cambio di modo: il ritorno in CQ riguarda il modo del QSO, non quello di adesso
+  if (m_openLogQso && (m_openLogQso->data.mode != nbmLogModeNow ()
+                       || !nbm::ma::modeServed (m_openLogQso->data.mode, SpecOp::Q65_PILEUP == m_openLogQso->data.specOp)))
+    m_nbmMaCqAfterQso = false;
 }
 
 // IC8TEM-Claude (22/12, voce 595): «lavorate oggi/ieri» (W&P, Best S+P, Nascondi, Evidenzia) e le scelte del W&P che saltano
@@ -622,12 +626,12 @@ bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QStr
           return false;
         }
       m_nbmMaSplitFile = QDir {dir}.absoluteFilePath (nbm::malog::fileName (QDateTime::currentDateTimeUtc ()));
-      m_nbmMaSplitCount = 0;
+      m_nbmMaSplitTally = {};
       LOG_INFO ("MULTI ANSWER log diviso: file della sessione \"" << QDir::toNativeSeparators (m_nbmMaSplitFile).toStdString () << "\"");
     }
   if (!m_logBook.add (call, grid, band, mode, adif, m_nbmMaSplitFile)) return false;
-  ++m_nbmMaSplitCount;
-  LOG_INFO ("MULTI ANSWER log diviso: " << call.toStdString () << " nel file della sessione (" << m_nbmMaSplitCount << " QSO)");
+  ++m_nbmMaSplitTally.qsos;
+  LOG_INFO ("MULTI ANSWER log diviso: " << call.toStdString () << " nel file della sessione (" << m_nbmMaSplitTally.qsos << " QSO)");
   // revisione: QSO della sessione confermato dopo lo spegnimento della MA (finestra Log QSO rimasta aperta): l'avviso di
   // fine sessione e' gia' stato dato, si ridice subito dov'e' il file, se no l'operatore non sa dove sta quel QSO
   if (!m_nbmMaOn && !m_nbmLogAtClose) nbmMaSplitSessionEnd (false);   // voce 584: alla chiusura lo dice closeEvent
@@ -640,25 +644,33 @@ bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QStr
 // risposto «Si'» appena la finestra non c'e' piu', se no lo dice il prossimo avvio (nbmMaSplitTellPrevious)
 void MainWindow::nbmMaSplitSessionEnd (bool closing)
 {
-  if (m_nbmMaSplitFile.isEmpty () || m_nbmMaSplitCount <= 0) return;
+  if (m_nbmMaSplitFile.isEmpty () || !m_nbmMaSplitTally.news ()) return;
   auto const file = QDir::toNativeSeparators (m_nbmMaSplitFile);
   auto const dir = QFileInfo {m_nbmMaSplitFile}.absolutePath ();
-  LOG_INFO ("MULTI ANSWER fine sessione, log diviso: " << m_nbmMaSplitCount << " QSO nel file \"" << file.toStdString () << "\"");
-  int const n = m_nbmMaSplitCount;
-  m_nbmMaSplitCount = 0;   // detto una volta sola; un QSO confermato dopo va ancora nello stesso file
-  auto const text = nbmMaSplitText (n, file);
+  LOG_INFO ("MULTI ANSWER fine sessione, log diviso: " << m_nbmMaSplitTally.qsos << " QSO nel file \"" << file.toStdString () << "\"");
+  // detto una volta sola; un QSO confermato dopo va ancora nello stesso file, e si ridice il totale (voce 668)
+  auto const text = nbmMaSplitText (m_nbmMaSplitTally.qsos, file);
   if (closing)
     {
       auto const notice = nbm::malog::noticePath (m_config.writeable_data_dir ().absolutePath ());
-      if (!nbm::malog::addNotice (notice, m_nbmMaSplitFile, n))
+      if (!nbm::malog::addNotice (notice, m_nbmMaSplitFile, m_nbmMaSplitTally.notice ()))
         LOG_WARN ("MULTI ANSWER fine sessione: avviso per il prossimo avvio non scritto in \""
                   << QDir::toNativeSeparators (notice).toStdString () << "\"");
       if (nbm::closing::tellAtExit (m_nbmUserExit, m_multi_settings && m_multi_settings->restarting ()))
         nbm::malog::farewell () = {tr ("Multi Answer log"), text, tr ("Open folder"), tr ("Close"), dir, notice};
       return;
     }
+  m_nbmMaSplitTally.tell ();
   if (m_closing) return;
-  nbmMaSplitBox (text, dir);
+  // voce 668: la finestra dello stesso file ancora aperta si aggiorna, non se ne apre un'altra sopra
+  if (m_nbmMaSplitEnd && m_nbmMaSplitEnd->property ("nbmFile").toString () == file)
+    {
+      m_nbmMaSplitEnd->setText (text);
+      m_nbmMaSplitEnd->raise ();
+      return;
+    }
+  m_nbmMaSplitEnd = nbmMaSplitBox (text, dir);
+  m_nbmMaSplitEnd->setProperty ("nbmFile", file);
 }
 
 QString MainWindow::nbmMaSplitText (int qsos, QString const& nativeFile)
@@ -687,7 +699,7 @@ void MainWindow::nbmMaSplitTellPrevious ()
   QFile::remove (path);
 }
 
-void MainWindow::nbmMaSplitBox (QString const& text, QString const& dir)
+QMessageBox * MainWindow::nbmMaSplitBox (QString const& text, QString const& dir)
 {
   auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"), text, QMessageBox::NoButton, this};
   auto * open = box->addButton (tr ("Open folder"), QMessageBox::ActionRole);
@@ -697,6 +709,7 @@ void MainWindow::nbmMaSplitBox (QString const& text, QString const& dir)
   box->setAttribute (Qt::WA_DeleteOnClose);
   box->setModal (false);
   box->show ();
+  return box;
 }
 
 // IC8TEM-Claude (19/12, voce 538, DK5EW): richiesta di log automatica (73/RR73 dell'auto-sequenza) con la MA a uno slot:
@@ -718,7 +731,9 @@ void MainWindow::nbmMaQsoAdvance (QString const& call)
   m_nbmMaTarget.clear ();
   m_nbmMaTries = 0;
   m_nbmMaTxTo.clear ();   // IC8TEM-Claude (4/12, log IK0NHT): la TX al QSO chiuso non e' una prova
-  m_nbmMaCqAfterQso = true;
+  // voce 665: solo dove la MA lavora. In Q65 senza Pile-up e in JT65 il segno restava acceso e, tornati in FT8 sulla stessa
+  // frequenza, la TX si accendeva da sola e chiamava CQ, anche ore dopo
+  m_nbmMaCqAfterQso = nbmMaServing ();
   m_nbmMaCqDial = m_operatingFrequency.rx ();
   // l'RR73 (o il 73) resta in aria per tutto il periodo, poi si risponde al prossimo della coda
   // voce 196 (revisione): in Q65 EME l'RRR si ripete (voce 190) finche' arriva il 73: si aspettano le prove scelte
@@ -730,7 +745,11 @@ void MainWindow::nbmMaQsoAdvance (QString const& call)
 
 bool MainWindow::nbmMaComplete ()
 {
-  if (!nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp)) return false;   // voce 196: anche Q65 Pile-up (seriale)
+  if (!nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp))   // voce 196: anche Q65 Pile-up (seriale)
+    {
+      m_nbmMaCqAfterQso = false;   // voce 665
+      return false;
+    }
   if (m_mode == "Q65" && !m_nbmMaOn) return false;   // voce 196 (revisione): in Q65 niente W2 (prima non girava mai)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;   // voce 202: solo ascolto, niente coda ne' slot
   if (m_config.rig_listen_only ()) return false;            // voce 485: radio di un altro NBMODES

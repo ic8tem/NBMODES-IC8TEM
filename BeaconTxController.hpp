@@ -126,6 +126,8 @@ namespace BeaconTx
     Actions receiveCompleted ();
     Actions tuneStarted (TuneKind kind, PlanId planId = {});
     Actions tuneCompleted (PlanId planId);
+    // IC8TEM-Claude (22/12, voce 663): l'accordo automatico non e' partito (radio che si sta aprendo, solo ascolto)
+    Actions tuneRefused (PlanId planId);
     Actions txStartRequested ();
     Actions txStartResult (PlanId planId, bool accepted);
     Actions messageStarted (PlanId planId);

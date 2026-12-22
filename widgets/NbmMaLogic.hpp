@@ -31,6 +31,19 @@ namespace nbm
     // 10 minuti: un QSO registrato non si registra di nuovo (log 13:00-13:01 G4NSO)
     constexpr qint64 kRelogGuardMs = 600000;
 
+    // IC8TEM-Claude (22/12, voce 668): QSO nel file del log diviso (voce 553). Si dice sempre il totale, e solo se ce ne sono di
+    // nuovi: spegnendo la MA con degli RR73 in aria quelli si scrivono a fine TX, e l'avviso ripetuto diceva «1 QSO nel file»
+    struct LogTally
+    {
+      int qsos {0};
+      int told {0};
+      int noticed {0};
+      bool news () const {return qsos > told;}
+      int tell () {return told = qsos;}
+      // nbm::malog::addNotice somma: se la chiusura era gia' stata provata si aggiungono solo quelli dopo
+      int notice () {int const more = qsos - noticed; noticed = told = qsos; return more;}
+    };
+
     // IC8TEM-Claude (11/12, voce 196 = proposta Q3, IC8TEM: «Q3 mi serve per il pileup mode»): modi in cui la
     // Multi Answer serve la coda. Q65 solo in seriale (un segnale TX: gli slot simultanei restano dell'FT8) e senza
     // fase tardiva; il resto (prima chi e' a meta' QSO, N prove poi il successivo, chi e' nel log non entra) e' quello

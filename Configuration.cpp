@@ -1372,6 +1372,10 @@ private:
   QString tci_ports_[2];   // NBMODES-IC8TEM: indirizzo di TCI-client1 e TCI-client2
   int tci_client_index (QString const& rig) const {return rig.endsWith ('2') ? 1 : 0;}
   bool rig_active_;
+  // IC8TEM-Claude (22/12, voci 661 e 662): casella della taratura cambiata, con OK la radio si riapre. Prima si metteva
+  // rig_active_ falso con la radio ancora collegata: lo spegnimento del PTT a fine messaggio (o del Test PTT) si perdeva e
+  // la radio restava in trasmissione; col TCI restava a video l'avviso «la radio trasmette ma NBMODES no»
+  bool calibration_touched_ {false};
   bool rf_power_asked_ {false};   // NBMODES (voce 47): potenza RF gia' letta dopo l'apertura della radio
   bool tx_inhibit_active_ {false};
   bool tx_inhibit_status_forwarded_ {false};
@@ -8205,10 +8209,8 @@ void Configuration::impl::reject ()
     flex_dax_applied_ = false;
   }
 
-  // IC8TEM-Claude (22/12, voce 592, revisione): una casella della taratura cambiata (anche da initialize_models) mette
-  // rig_active_ falso senza fermare la radio. Con Annulla la taratura torna quella con cui la radio e' aperta: se la radio
-  // risponde ancora si tiene, se no resterebbe «chiusa» e dalla 591 la TX non partirebbe piu'
-  if (!rig_active_ && rig_answered_ && !rig_connections_.isEmpty ()) rig_active_ = true;
+  // con Annulla la taratura torna quella con cui la radio e' aperta (anche initialize_models tocca le caselle): non si riapre
+  calibration_touched_ = false;
 
   // check if the Transceiver instance changed, in which case we need
   // to re open any prior Transceiver type
@@ -10123,12 +10125,12 @@ void Configuration::impl::on_azel_path_select_push_button_clicked (bool /* check
 
 void Configuration::impl::on_calibration_intercept_spin_box_valueChanged (double)
 {
-  rig_active_ = false;          // force reset
+  calibration_touched_ = true;  // force reset
 }
 
 void Configuration::impl::on_calibration_slope_ppm_spin_box_valueChanged (double)
 {
-  rig_active_ = false;          // force reset
+  calibration_touched_ = true;  // force reset
 }
 
 void Configuration::impl::on_prompt_to_log_check_box_toggled (bool checked)
@@ -10831,7 +10833,9 @@ bool Configuration::impl::open_rig (bool force)
             });
           rig_connections_ << connect (rig.get (), &Transceiver::foreign_tx, this,       // voce 509
             [this, frequency_generation] (Transceiver::ForeignTxPhase phase) {
-              if (rig_active_ && frequency_generation == frequency_adapter_.generation ()) Q_EMIT self_->transceiver_foreign_tx (phase);
+              // la fine passa sempre (voce 662): toglie un avviso che senza resterebbe a video
+              if (phase == Transceiver::ForeignTxPhase::Ended
+                  || (rig_active_ && frequency_generation == frequency_adapter_.generation ())) Q_EMIT self_->transceiver_foreign_tx (phase);
             });
           rig_connections_ << connect (rig.get (), &Transceiver::failure, this,
             [this, frequency_generation] (QString const& reason) {
@@ -10891,6 +10895,7 @@ bool Configuration::impl::open_rig (bool force)
 
           ui_->test_CAT_push_button->setStyleSheet ({});
           rig_active_ = true;
+          calibration_touched_ = false;
           LOG_TRACE ("emitting startup_transceiver");
           nbm::cat::openTiming ().queued (++transceiver_command_number_);   // voce 556
           Q_EMIT start_transceiver (transceiver_command_number_); // start rig on its thread
@@ -10916,7 +10921,7 @@ bool Configuration::impl::open_rig (bool force)
 bool Configuration::impl::rig_restart_required (
   TransceiverFactory::ParameterPack const& rig_data, bool force) const
 {
-  return force || !rig_active_ || rig_data != saved_rig_params_;
+  return force || !rig_active_ || calibration_touched_ || rig_data != saved_rig_params_;
 }
 
 bool Configuration::impl::tx_inhibit_blocks_rig_restart (
@@ -11222,7 +11227,7 @@ void Configuration::impl::reproject_frequencies ()
 {
   frequency_adapter_.default_projection (
     {0, calibration_.intercept, calibration_.slope_ppm, !frequency_calibration_disabled_});
-  if (!rig_active_) return;
+  if (!rig_active_ || calibration_touched_) return;   // con la taratura cambiata a mano la radio si riapre: niente comandi adesso
   for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
     {
       auto const snapshot = frequency_adapter_.snapshot (path);

@@ -71,6 +71,9 @@ namespace nbm
     static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
     static QStringList programsInUse (QString const& binDir);   // voce 631: MAP65 e QMAP aperti da questa cartella
+    // IC8TEM-Claude (22/12, voce 671): che cosa aspetta la versione pronta, dopo un applyAndRestart falso
+    enum class Wait {None, OtherWindows, Programs};
+    Wait waiting () const {return waiting_;}
 
     Q_SIGNAL void stateChanged ();
     Q_SIGNAL void updateReady (QString const& version);
@@ -129,6 +132,7 @@ namespace nbm
     bool goodStartSeen_ {false};   // voce 454: primo controllo di avvio riuscito gia' passato
     bool refused_ {false};
     bool launched_ {false};        // voce 546: script di aggiornamento gia' lanciato da questo processo
+    Wait waiting_ {Wait::None};    // voce 671
   };
 }
 

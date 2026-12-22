@@ -263,7 +263,8 @@ QsoLogData MainWindow::captureLogQso ()
   data.superFox = m_config.superFox ();
   // IC8TEM-Claude (22/12, voce 586): il segno della Multi Answer si prende con i dati, cosi' vale anche per i QSO che la
   // voce 555 registra piu' tardi (fine TX, in sospeso) e per quelli chiusi con la MA spenta nel frattempo
-  data.nbmMa = nbm::malog::maQsoAtCapture (m_nbmMaOn, m_nbmMaSlotLogging);
+  // voce 667: non quelli fatti nei modi dove la MA non lavora (MSK144, JT65...): vanno nel log di sempre e nei log in rete
+  data.nbmMa = nbm::malog::maQsoAtCapture (nbmMaServing (), m_nbmMaSlotLogging);
   return data;
 }
 

@@ -1331,6 +1331,52 @@ private slots:
     QVERIFY (!noDialog (true, false, false, true, true));
   }
 
+  // IC8TEM-Claude (22/12, voce 668): MA spenta con 12 QSO gia' detti e due RR73 ancora in aria: l'ultimo avviso dice 14
+  // (prima ripartiva da zero: «1 QSO nel file»), e chiudendo il programma senza QSO nuovi non si dice piu' niente
+  void splitLogAlwaysTellsTheTotal ()
+  {
+    nbm::ma::LogTally t;
+    QVERIFY (!t.news ());
+    t.qsos = 12;
+    QVERIFY (t.news ());
+    QCOMPARE (t.tell (), 12);
+    QVERIFY (!t.news ());
+    ++t.qsos;
+    QVERIFY (t.news ());
+    QCOMPARE (t.tell (), 13);
+    ++t.qsos;
+    QCOMPARE (t.tell (), 14);
+    QVERIFY (!t.news ());
+    // chiusura dopo altri QSO: addNotice somma, quindi la prima volta il totale e poi solo i nuovi
+    ++t.qsos;
+    QVERIFY (t.news ());
+    QCOMPARE (t.notice (), 15);
+    QVERIFY (!t.news ());
+    t.qsos += 2;
+    QCOMPARE (t.notice (), 2);
+    QCOMPARE (t.notice (), 0);
+  }
+
+  // IC8TEM-Claude (22/12, voci 665-667): la MA resta accesa cambiando modo. In Q65 senza Pile-up, JT65, MSK144... non lavora:
+  // non deve accendere la TX (CQ partito da solo tornati in FT8), ne' accorciare i tempi del Q65, ne' prendersi i QSO nel
+  // log diviso. Chi decide queste cose guarda nbmMaServing, non il solo interruttore
+  void servesOnlyItsModes ()
+  {
+    for (auto const * mode : {"FT8", "FT4"}) QVERIFY2 (nbm::ma::modeServed (mode, false), mode);
+    QVERIFY (nbm::ma::modeServed ("Q65", true));
+    for (auto const * mode : {"Q65", "JT65", "MSK144", "JTTY", "WSPR"}) QVERIFY2 (!nbm::ma::modeServed (mode, false), mode);
+    auto const source = [] (char const * name) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String {name}};
+        return f.open (QIODevice::ReadOnly | QIODevice::Text) ? QString::fromUtf8 (f.readAll ()) : QString {};
+      };
+    auto const ma = source ("mainwindow_multianswer.cpp"), window = source ("mainwindow.cpp"), log = source ("mainwindow_qso.cpp");
+    QVERIFY (ma.contains ("m_nbmMaCqAfterQso = nbmMaServing ();") && !ma.contains ("m_nbmMaCqAfterQso = true"));
+    QVERIFY (window.contains ("txMayFollow (m_auto, nbmMaServing (),"));
+    QVERIFY (window.contains ("if (mode != m_mode) m_nbmMaCqAfterQso = false;"));
+    QVERIFY (log.contains ("maQsoAtCapture (nbmMaServing (), m_nbmMaSlotLogging)"));
+    QVERIFY (!source ("mainwindow_txswitch.cpp").contains ("nbmMa = m_nbmMaOn"));
+  }
+
   // IC8TEM-Claude (22/12, voce 586, controllo incrociato): QSO della MA registrato piu' tardi (voce 555: fine TX, in
   // sospeso dopo Halt o cambio di banda, conferma arrivata dopo) o con la MA spenta nel frattempo. Il segno si prende coi
   // dati: il QSO va nel file della sessione e, col log automatico della MA, senza finestra Log QSO

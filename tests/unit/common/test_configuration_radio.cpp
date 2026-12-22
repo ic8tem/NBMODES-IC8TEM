@@ -1064,8 +1064,8 @@ private slots:
     configuration_->transceiver_tune (false);
   }
 
-  // voce 592 (revisione): una casella della taratura toccata nelle Impostazioni segna la radio come chiusa senza fermarla.
-  // Dopo Annulla la radio deve tornare buona, se no la TX (voce 591) resterebbe ferma senza che nessuno la riapra
+  // voce 592 (revisione): dopo una casella della taratura toccata nelle Impostazioni e poi Annulla la radio deve restare buona,
+  // se no la TX (voce 591) resterebbe ferma senza che nessuno la riapra
   void calibrationTouchedThenCancelKeepsTheRadio ()
   {
     dialog ().data_mode_ = Configuration::data_mode_none;
@@ -1076,9 +1076,17 @@ private slots:
     QVERIFY (s.server.wait_for ([&] { return configuration_->rig_frequency_known (); }, 3000));
     dialog ().have_rig_ = true;
     dialog ().rig_changed_ = false;
+    // voce 661: si trasmette con le Impostazioni aperte e si tocca la taratura: la fine della TX deve arrivare lo stesso alla
+    // radio (prima il PTT spento si perdeva e, dopo Annulla, la radio restava in trasmissione)
+    configuration_->transceiver_ptt (true);
+    QVERIFY (s.server.wait_for ([&] { return s.activity.rigPtt; }, 3000));
     ui ().calibration_intercept_spin_box->setValue (ui ().calibration_intercept_spin_box->value () + 1.);
-    QVERIFY (!configuration_->is_transceiver_online ());
+    QVERIFY (configuration_->is_transceiver_online ());
+    QVERIFY (dialog ().rig_restart_required (dialog ().saved_rig_params_, false));   // con OK si riapre con la taratura nuova
+    configuration_->transceiver_ptt (false);
+    QVERIFY (s.server.wait_for ([&] { return !s.activity.rigPtt; }, 3000));
     dialog ().reject ();
+    QVERIFY (!dialog ().rig_restart_required (dialog ().saved_rig_params_, false));
     QVERIFY (configuration_->is_transceiver_online ());
     QVERIFY (!configuration_->rig_awaits_frequency ());
     QVERIFY (!s.server.client_disconnected ());

@@ -412,7 +412,7 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
   if (auto const owed = m_nbmTxSwitchOwed.take (Radio::base_callsign (m_hisCall))) m_nbmTxSwitchPending.noDialog = noDialog || owed->noDialog;
   m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
-  m_nbmTxSwitchData.nbmMa = m_nbmMaOn;   // voce 586: vale com'era adesso, non a fine TX
+  m_nbmTxSwitchData.nbmMa = nbmMaServing ();   // voce 586: vale com'era adesso, non a fine TX (667: solo dove la MA lavora)
   m_nbmTxSwitchContext = currentQsoCompletion ();
   LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString () << "» in aria, il QSO con "
             << m_hisCall.toStdString () << " si registra a fine periodo di TX" << (noDialog ? " senza finestra di conferma" : ""));
@@ -652,7 +652,7 @@ void MainWindow::nbmTxSwitchLogAlone (NbmHeldQso const& qso, nbm::txswitch::Left
   auto const& data = qso.data;
   auto const what = data.call + " " + qso.context->band + " " + data.mode + ", confermato alle " + data.dateTimeOff.toString ("HH:mm:ss");
   bool const sprint = data.mode == "FT4" && SpecOp::NA_VHF == data.specOp && m_config.NCCC_Sprint ();
-  bool const logging = m_config.prompt_to_log () || m_config.autoLog () || ((m_nbmMaOn || data.nbmMa) && m_nbmMa.autoLog);
+  bool const logging = m_config.prompt_to_log () || m_config.autoLog () || ((nbmMaServing () || data.nbmMa) && m_nbmMa.autoLog);
   LOG_INFO ("QSO IN SOSPESO: " << what.toStdString () << ", il mio 73 non e' partito (" << nbm::txswitch::leftBehindName (why) << "): "
             << (sprint ? "non lo registro qui, lo Sprint ha il suo registro"
                 : logging ? "lo registro coi dati della conferma" : "NON registrato, la registrazione e' spenta nelle Impostazioni"));
@@ -673,7 +673,7 @@ void MainWindow::nbmTxSwitchOweConfirmed ()
   nbm::txswitch::Before73 s;
   s.my73Due = true;
   s.confirmed = true;
-  s.logging = m_config.prompt_to_log () || m_config.autoLog () || ((m_nbmMaOn || held->data.nbmMa) && m_nbmMa.autoLog);
+  s.logging = m_config.prompt_to_log () || m_config.autoLog () || ((nbmMaServing () || held->data.nbmMa) && m_nbmMa.autoLog);
   s.logAsked = nbmTxSwitchLogAsked (held->context);
   // anche se il mio 73 e' gia' in aria, entrato a periodo iniziato: lo registra la fine della TX
   s.owed = nbmTxSwitchOwed () || (m_nbmTxSwitchPending.active () && Radio::base_callsign (m_nbmTxSwitchPending.call) == base);
