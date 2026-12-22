@@ -45,11 +45,17 @@ namespace nbm
   {
     if (!line.contains (QLatin1String (" RR73; "))) return {};
     static QRegularExpression const dual {R"((\S+) RR73; (\S+) <([^<>\s]+)>(?: +([+-]\d\d))?)"};
-    auto const me = addressBase (myCall);
     auto const m = dual.match (line);
-    if (me.isEmpty () || !m.hasMatch ()) return {};
-    bool const closing = addressBase (m.captured (1)) == me;
-    if (!closing && addressBase (m.captured (2)) != me) return {};
+    if (!m.hasMatch ()) return {};
+    // di VP2V/WE9G Fox e Multi Answer scrivono WE9G, ma con le parti lunghe uguali addressBase tiene VP2V: vale anche l'altra
+    auto const me = addressBase (myCall);
+    auto const parts = myCall.trimmed ().toUpper ().split ('/');
+    auto const mine = [&] (QString const& word) {
+        auto const base = addressBase (word);
+        return !me.isEmpty () && (base == me || (base.size () == me.size () && parts.contains (base)));
+      };
+    bool const closing = mine (m.captured (1));
+    if (!closing && !mine (m.captured (2))) return {};
     auto const dx = m.captured (3) == QLatin1String ("...") ? m.captured (3) : '<' + m.captured (3) + '>';
     auto const text = m.captured (closing ? 1 : 2) + ' ' + dx + ' ' + (closing ? QStringLiteral ("RR73") : m.captured (4));
     return line.replace (m.capturedStart (), m.capturedLength (), text.leftJustified (m.capturedLength ()));

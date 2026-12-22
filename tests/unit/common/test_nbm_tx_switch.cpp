@@ -748,6 +748,14 @@ private Q_SLOTS:
     QCOMPARE (get ("IC8TEM <PJ4/K1ABC> R-10", "K1ABC"), QString {"-10"});
     QCOMPARE (get ("IC8TEM K1ABC/P R+03", "K1ABC"), QString {"+03"});
     QVERIFY (get ("IC8TEM K1ABCD -03", "K1ABC").isEmpty ());
+    // prefisso e suffisso insieme: la base sta in mezzo. Stazione vera dei registri, in aria il 7, 15, 16 e 20/12
+    QCOMPARE (get ("IC8TEM <SV8/LB9CJ/P> -06", "LB9CJ"), QString {"-06"});
+    QCOMPARE (get ("IC8TEM <EA/F4HEX/M> R-11", "F4HEX"), QString {"-11"});
+    QVERIFY (get ("PA3BGQ <SV8/LB9CJ/P> -08", "LB9CJ").isEmpty ());
+    // JT65, JT9 e JT4: un DX composto risponde con «DE», senza il mio nominativo
+    QCOMPARE (get ("DE PJ4/K1ABC R-10", "K1ABC"), QString {"-10"});
+    QVERIFY (get ("DE PJ4/K1ABC R-10", "A33AA").isEmpty ());
+    QVERIFY (get ("DE PJ4/K1ABC R-10", "").isEmpty ());
     QCOMPARE (get ("IC8TEM/P K1ABC -03", "K1ABC"), QString {"-03"});
     QCOMPARE (get ("SP2LQR RR73; IC8TEM <EM35UARL> -04", "EM35UARL"), QString {"-04"});
     QCOMPARE (get ("<IC8TEM K1ABC> R+07", "K1ABC"), QString {"+07"});   // MSK144, messaggi brevi

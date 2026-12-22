@@ -5171,7 +5171,13 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
-      if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
+      if (lateForMyQso)
+        {
+          // le condizioni di planAutoSequence: in Fox, in Hound e senza Auto Seq o Abilita TX la riga si vede soltanto
+          auto const now = qsoReactionSnapshot ();
+          bool const drives = SpecOp::FOX != now.specOp && now.autoEnabled && now.autoSequenceEnabled;
+          LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, " << (drives ? "guida la sequenza: " : "solo mostrata: ") << decodedtext.message ().toStdString ());
+        }
       if (lateForMyQso) nbmRepeatNoteDecode (seqText.message ());   // risposta del DX: ripetizioni da capo
       // voci 250-251: anche le righe tardive dicono che il DX e' vivo; revisione 1.9.0: con la chiave del periodo, cosi'
       // una riga di un periodo gia' superato non riaccende «DX occupato» (vedi nbm::jtdxseq::noteBusy)

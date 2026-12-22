@@ -42,6 +42,11 @@ private Q_SLOTS:
     same ("<9A/IK0NHT> RR73; S54E <4S7KKG> -14", "IK0NHT", "<9A/IK0NHT> <4S7KKG> RR73");
     same ("<...> RR73; IC8TEM <A33AA> -08", "IC8TEM", "IC8TEM <A33AA> -08");   // l'altra stazione non e' risolta
     same ("IU0XBI 4S7KKG RR73", "IU0XBI", {});                    // messaggio normale: non si tocca
+    // il mio prefisso e' lungo quanto il nominativo: nella riga doppia c'e' solo il nominativo
+    same ("WE9G RR73; K1ABC <A33AA> -12", "VP2V/WE9G", "WE9G <A33AA> RR73");
+    same ("K1ABC RR73; WE9G <A33AA> -12", "VP2V/WE9G", "WE9G <A33AA> -12");
+    same ("K1ABC RR73; W1AW <A33AA> -12", "VP2V/WE9G", {});
+    same ("K1ABC RR73; HB9 <A33AA> -12", "HB9/IC8TEM", {});       // un prefisso corto non e' il mio nominativo
     // «?» del motore sensibile, ultimo carattere del testo
     QCOMPARE (nbm::dualLineForMe (head + dual.leftJustified (36) + "? a2", "S54E"), head + QString {"S54E <4S7KKG> -14"}.leftJustified (36) + "? a2");
     QCOMPARE (nbm::dualLineForMe (head + dual, "IU0XBI").trimmed (), head + "IU0XBI <4S7KKG> RR73");
