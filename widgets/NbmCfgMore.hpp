@@ -49,6 +49,8 @@ namespace nbm
     void bind (QString const& key, QVariant const& def, std::function<QVariant ()> get, std::function<void (QVariant const&)> set);
 
     void load ();
+    // dopo load (): per allineare lo stato attivo/disattivo dei controlli che dipendono da altri
+    Q_SIGNAL void loaded ();
     QStringList save ();   // chiavi cambiate (vuoto = niente da fare); un valore non valido (QVariant ()) toglie la chiave
 
     // dopo l'OK: allinea le QAction figlie di root che hanno la proprieta' "nbmKey" fra le chiavi cambiate (keys);

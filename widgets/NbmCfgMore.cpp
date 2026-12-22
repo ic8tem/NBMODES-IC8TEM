@@ -56,8 +56,22 @@ namespace nbm
     sb->setRange (min, max);
     if (!suffix.isEmpty ()) sb->setSuffix (suffix);
     if (!tip.isEmpty ()) sb->setToolTip (tip);
-    bind (key, def, [sb] {return QVariant {sb->value ()};},
-          [sb, min, max, def] (QVariant const& v) {bool ok = false; int const i = v.toInt (&ok); sb->setValue (qBound (min, ok ? i : def, max));});
+    // un valore del .ini fuori intervallo (messo a mano o da un'importazione) resta com'e' finche' non si tocca lo spin:
+    // un OK senza cambiamenti non deve riscriverlo
+    bind (key, def,
+          [sb] {
+            auto const raw = sb->property ("nbmRaw");
+            if (raw.isValid () && sb->value () == sb->property ("nbmRawShown").toInt ()) return raw;
+            return QVariant {sb->value ()};
+          },
+          [sb, min, max, def] (QVariant const& v) {
+            bool ok = false;
+            int const i = v.toInt (&ok);
+            sb->setValue (qBound (min, ok ? i : def, max));
+            bool const out = ok && (i < min || i > max);
+            sb->setProperty ("nbmRaw", out ? v : QVariant {});
+            sb->setProperty ("nbmRawShown", sb->value ());
+          });
     return sb;
   }
 
@@ -87,7 +101,13 @@ namespace nbm
     le->setObjectName (QStringLiteral ("nbmCfg_") + QString {key}.replace (QLatin1Char {'/'}, QLatin1Char {'_'}));
     if (!placeholder.isEmpty ()) le->setPlaceholderText (placeholder);
     if (!tip.isEmpty ()) le->setToolTip (tip);
-    bind (key, def, [le] {return QVariant {le->text ().trimmed ()};}, [le] (QVariant const& v) {le->setText (v.toString ());});
+    // svuotato dall'operatore: se c'e' un valore di serie la chiave si toglie (il programma torna al valore di serie)
+    bind (key, def,
+          [le, def] {
+            auto const t = le->text ().trimmed ();
+            return t.isEmpty () && !def.isEmpty () ? QVariant {} : QVariant {t};
+          },
+          [le] (QVariant const& v) {le->setText (v.toString ());});
     return le;
   }
 
@@ -98,12 +118,21 @@ namespace nbm
     cb->setObjectName (QStringLiteral ("nbmCfg_") + QString {key}.replace (QLatin1Char {'/'}, QLatin1Char {'_'}));
     for (auto const& it : items) cb->addItem (it.first, it.second);
     if (!tip.isEmpty ()) cb->setToolTip (tip);
-    bind (key, def, [cb] {return cb->currentData ();},
+    bind (key, def,
+          [cb] {
+            auto const raw = cb->property ("nbmRaw");
+            if (raw.isValid () && cb->currentIndex () == cb->property ("nbmRawShown").toInt ()) return raw;
+            return cb->currentData ();
+          },
           [cb, def] (QVariant const& v) {
             int at = -1;
             for (int i = 0; i < cb->count () && at < 0; ++i) if (cfgmore::same (cb->itemData (i), v)) at = i;
+            bool const listed = at >= 0;
             for (int i = 0; i < cb->count () && at < 0; ++i) if (cfgmore::same (cb->itemData (i), def)) at = i;
             cb->setCurrentIndex (qMax (0, at));
+            // valore fuori elenco: resta com'e' finche' l'operatore non sceglie altro
+            cb->setProperty ("nbmRaw", listed || !v.isValid () ? QVariant {} : v);
+            cb->setProperty ("nbmRawShown", cb->currentIndex ());
           });
     return cb;
   }
@@ -111,6 +140,7 @@ namespace nbm
   void CfgMore::load ()
   {
     for (auto const& b : binds_) b.set (settings_->value (b.key, b.def));
+    Q_EMIT loaded ();
   }
 
   QStringList CfgMore::save ()

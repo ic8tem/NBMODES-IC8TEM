@@ -2966,8 +2966,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Server TCI per gli altri programmi</translation>
     </message>
     <message>
-        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
-        <translation>I programmi che parlano TCI (log, pannelli, skimmer) si collegano qui: ricevono l&apos;audio RX e lo stato CAT (frequenza, modo, split, TX) e, se permesso, impostano la frequenza. Trasmissione e modo restano di NBMODES. Il server si accende da Strumenti, dove ci sono anche questi parametri.</translation>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>I programmi che parlano TCI (log, pannelli, skimmer) si collegano qui: ricevono l&apos;audio RX e lo stato CAT (frequenza, modo, split, TX) e, se permesso, impostano la frequenza. Trasmissione e modo restano di NBMODES. Il server si accende qui o da Strumenti.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>

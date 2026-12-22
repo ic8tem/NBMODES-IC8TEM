@@ -5,7 +5,6 @@
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
-#include "widgets/NbmResources.hpp"     // voce 526: nbm::cpuCount (SuperFox di serie)
 #include <QOperatingSystemVersion>       // voce 526: Decodium solo da Windows 10
 #include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
@@ -4538,8 +4537,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     // voce 525 seguito: i campi sono gli stessi della finestrina Strumenti › Server per gli altri programmi › Parametri
     auto * about = new QLabel {tr ("Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and "
                                    "the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. "
-                                   "Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these "
-                                   "parameters too.")};
+                                   "Transmission and mode stay with NBMODES. Turn the server on here or in Tools.")};   // voce 526: casella qui sotto
     about->setWordWrap (true);
     v->addWidget (about);
     nbm_tci_params_ = new nbm::TciServerParamsEditor;
@@ -6497,7 +6495,9 @@ void Configuration::impl::nbm_more_build ()
                             tr ("During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT"));
     auto * pw = m->check ("NBM/PowerWarn", false, tr ("Warn if power drops under half"),
                           tr ("During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables"));
-    full_row (ui_->gridLayout_25, hrow ({alc, alcw, pw}));
+    // due righe: tre caselle su una sola allargavano la linguetta Radio oltre uno schermo da 1024
+    full_row (ui_->gridLayout_25, alc);
+    full_row (ui_->gridLayout_25, hrow ({alcw, pw}));
     if (auto * box = take ("nbmExtrasAlcBox")) full_row (ui_->gridLayout_25, box);
   }
 
@@ -6534,6 +6534,7 @@ void Configuration::impl::nbm_more_build ()
     struct Edge {qint64 lo; qint64 hi;};
     auto edges = std::make_shared<QHash<QString, Edge>> ();
     auto custom = std::make_shared<QHash<QString, QString>> ();   // "basso alto" in Hz, vuoto = di serie
+    auto raw = std::make_shared<QHash<QString, QString>> ();      // valore letto dal .ini (anche non valido)
     for (int r = 0; r < bands_.rowCount (); ++r)
       {
         auto const name = bands_.data (bands_.index (r, 0)).toString ();
@@ -6574,11 +6575,15 @@ void Configuration::impl::nbm_more_build ()
         auto const name = it.key ();
         m->bind (QStringLiteral ("NBM/TxLimits/") + name, QVariant {},
                  [=] {
+                   // non toccato: resta il valore del .ini, anche se non valido (un OK senza cambiamenti non lo toglie)
+                   if (custom->value (name) == raw->value (name))
+                     return raw->value (name).isEmpty () ? QVariant {} : QVariant {raw->value (name)};
                    qint64 a {0}, b {0};
                    return parse (custom->value (name), a, b) ? QVariant {custom->value (name)} : QVariant {};
                  },
                  [=] (QVariant const& v) {
                    (*custom)[name] = v.toString ();
+                   (*raw)[name] = v.toString ();
                    if (band->currentText () == name) show ();
                  });
       }
@@ -6606,6 +6611,7 @@ void Configuration::impl::nbm_more_build ()
     ui_->formLayout_4->addRow (on);
     ui_->formLayout_4->addRow (tr ("Lock group:"), group);
     connect (on, &QCheckBox::toggled, group, &QWidget::setEnabled);
+    connect (m, &nbm::CfgMore::loaded, group, [on, group] {group->setEnabled (on->isChecked ());});
   }
 
   // ---- 5. Generale: fine del QSO (73 dopo RR73 e RR73 ai deboli), sotto Comportamento ----
@@ -6718,7 +6724,14 @@ void Configuration::impl::nbm_more_build ()
       port->setObjectName (QStringLiteral ("nbmCfg_NBM_Rotor_Port"));
       port->setRange (1, 65535);
       port->setGroupSeparatorShown (false);
-      m->bind (QStringLiteral ("NBM/Rotor/Port"), 12040, [port] {return QVariant {port->value ()};},
+      // senza chiave salvata la porta di serie dipende dal protocollo: un OK senza cambiamenti non deve scriverla
+      m->bind (QStringLiteral ("NBM/Rotor/Port"), QVariant {},
+               [this, port, proto] {
+                 bool const rotctld = proto->currentData ().toString () == QLatin1String {"rotctld"};
+                 if (!settings_->contains (QStringLiteral ("NBM/Rotor/Port")) && port->value () == (rotctld ? 4533 : 12040))
+                   return QVariant {};
+                 return QVariant {port->value ()};
+               },
                [port, proto] (QVariant const& v) {
                  bool ok = false;
                  int const p = v.toInt (&ok);
@@ -6752,6 +6765,7 @@ void Configuration::impl::nbm_more_build ()
                                                 tr ("Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth")));
       auto km_follow = [km, method] {km->setEnabled (method->currentData ().toString () == QLatin1String {"km"});};
       connect (method, QOverload<int>::of (&QComboBox::currentIndexChanged), km, km_follow);
+      connect (m, &nbm::CfgMore::loaded, km, km_follow);
       if (auto * v = qobject_cast<QBoxLayout *> (extras_page_->layout ()))
         {
           int at = v->count ();
@@ -6776,7 +6790,8 @@ void Configuration::impl::nbm_more_build ()
   {
     full_row (ui_->gridLayout_15, m->check ("NBM/HoundAuto", true, tr ("Automatic Hound when a Fox is heard"),
                                             tr ("In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.")));
-    full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", nbm::cpuCount () >= 4, tr ("Recognize SuperFox in normal FT8"),
+    full_row (ui_->gridLayout_15, m->check ("NBM/SuperFoxProbe", QThread::idealThreadCount () >= 4,   // = nbm::cpuCount (), che sta fuori dalla libreria
+                                            tr ("Recognize SuperFox in normal FT8"),
                                             tr ("In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.")));
   }
 

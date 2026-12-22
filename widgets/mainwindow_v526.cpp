@@ -109,7 +109,9 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
   if (auto * menu = findChild<QMenu *> (QStringLiteral ("nbmMenuWfDraw")))
     {
       int i = 0;
-      for (auto * a : menu->actions ()) if (a->isCheckable ()) CfgMore::tagValue (a, QStringLiteral ("NBM/GpuWaterfall"), i++);
+      // solo le tre voci del disegno: nello stesso menu c'e' anche la maschera delle portanti, spuntabile
+      for (auto * a : menu->actions ())
+        if (a->isCheckable () && i < 3) CfgMore::tagValue (a, QStringLiteral ("NBM/GpuWaterfall"), i++);
     }
   if (auto * menu = findChild<QMenu *> (QStringLiteral ("nbmMenuJt65Max")))
     {

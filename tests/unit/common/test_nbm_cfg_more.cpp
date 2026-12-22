@@ -10,11 +10,13 @@
 #include <QDialog>
 #include <QDoubleSpinBox>
 #include <QGroupBox>
+#include <QLineEdit>
 #include <QNetworkAccessManager>
 #include <QPushButton>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QStandardPaths>
+#include <QTabWidget>
 #include <QTemporaryDir>
 #include <memory>
 
@@ -140,6 +142,25 @@ private Q_SLOTS:
   void controlsAreInTheirTabs ()
   {
     loadConfiguration ();
+    // foto delle linguette come su uno schermo piccolo: NBM_TEST_PHOTOS=<cartella>, NBM_TEST_PHOTO_SIZE=LxA (area
+    // interna della finestra, di serie 1008x690 = schermo 1024x768 con barra delle applicazioni e cornice)
+    if (qEnvironmentVariableIsSet ("NBM_TEST_PHOTOS"))
+      {
+        auto const dir = qEnvironmentVariable ("NBM_TEST_PHOTOS");
+        auto const wh = qEnvironmentVariable ("NBM_TEST_PHOTO_SIZE", "1008x690").split (QLatin1Char {'x'});
+        dialog_->show ();
+        QTest::qWait (300);
+        dialog_->resize (wh.value (0).toInt (), wh.value (1).toInt ());
+        auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+        QVERIFY (tabs);
+        for (int i = 0; i < tabs->count (); ++i)
+          {
+            tabs->setCurrentIndex (i);
+            QTest::qWait (150);
+            dialog_->grab ().save (QString {"%1/tab_%2.png"}.arg (dir).arg (i, 2, 10, QChar {'0'}));
+          }
+        dialog_->hide ();
+      }
     auto w = [this] (char const * name) {return dialog_->findChild<QWidget *> (QLatin1String {name});};
     QVERIFY (inside (w ("nbmCfg_NBM_AlcAuto"), "radio_tab"));
     QVERIFY (inside (w ("nbmExtrasAlcBox"), "radio_tab"));
@@ -176,6 +197,43 @@ private Q_SLOTS:
     QCOMPARE (spy.at (0).at (0).toStringList (), QStringList {"NBM/AlcWarn"});
     QVERIFY (settings_->value ("NBM/AlcWarn").toBool ());
     QVERIFY (!settings_->contains ("Configuration/NBM/AlcWarn"));   // fuori dal gruppo Configuration
+  }
+
+  // OK senza cambiare niente: nessuna chiave della voce 526 scritta (anche col rotore rotctld senza porta salvata)
+  void plainOkWritesNothing ()
+  {
+    settings_->setValue ("NBM/Rotor/Proto", "rotctld");
+    // valori del .ini non validi o fuori elenco/intervallo: restano com'erano
+    settings_->setValue ("NBM/TxLimits/2m", "146000000 144000000");
+    settings_->setValue ("NBM/Jt65MaxDecodes", 12);
+    settings_->setValue ("NBM/RigctldPort", 900);
+    loadConfiguration ();
+    QSignalSpy spy {configuration_.get (), &Configuration::nbm_keys_changed};
+    dialog_->accept ();
+    dialog_->accept ();
+    QCOMPARE (spy.count (), 0);
+    for (auto const * k : {"NBM/Rotor/Port", "NBM/AlcAuto", "NBM/TxLock/Enabled", "NBM/TxLock/Group", "NBM/Fsk441CwId",
+                           "NBM/Send73AfterRr73", "NBM/FollowDx", "NBM/TciServer", "NBM/Theme", "NBM/NtpServer",
+                           "NBM/GpuWaterfall", "NBM/SuperFoxProbe", "NBM/Upload/Qrz"})
+      QVERIFY2 (!settings_->contains (QLatin1String {k}), k);
+    QStringList limits;
+    for (auto const& k : settings_->allKeys ()) if (k.startsWith ("NBM/TxLimits/")) limits << k;
+    QCOMPARE (limits, QStringList {"NBM/TxLimits/2m"});
+    QCOMPARE (settings_->value ("NBM/TxLimits/2m").toString (), QString {"146000000 144000000"});
+    QCOMPARE (settings_->value ("NBM/Jt65MaxDecodes").toInt (), 12);
+    QCOMPARE (settings_->value ("NBM/RigctldPort").toInt (), 900);
+    // campo svuotato con un valore di serie: la chiave si toglie (il programma torna a pool.ntp.org)
+    auto * ntp = dialog_->findChild<QLineEdit *> ("nbmCfg_NBM_NtpServer");
+    QVERIFY (ntp);
+    settings_->setValue ("NBM/NtpServer", "ntp1.inrim.it");
+    dialog_->reject ();
+    configuration_.reset ();
+    loadConfiguration ();
+    ntp = dialog_->findChild<QLineEdit *> ("nbmCfg_NBM_NtpServer");
+    QCOMPARE (ntp->text (), QString {"ntp1.inrim.it"});
+    ntp->clear ();
+    dialog_->accept ();
+    QVERIFY (!settings_->contains ("NBM/NtpServer"));
   }
 
   // limiti TX per banda: "basso alto" in Hz; «Banda di serie» toglie la chiave
