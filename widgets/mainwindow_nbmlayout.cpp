@@ -20350,7 +20350,7 @@ void MainWindow::nbmWideWatch ()
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::decodedRow, this,
                [this] (QString utc, double dialHz, int audioHz, int db, QString message, QString mode) {
-          if (!m_nbmFeeds) return;
+          if (!m_nbmFeeds || !nbmWideDialTrue ()) return;   // voce 596
           m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
           m_nbmFeeds->wideDecode (utc, dialHz, audioHz, db, message, mode);
         });
@@ -20365,7 +20365,7 @@ void MainWindow::nbmWideWatch ()
       // registro, al massimo una volta ogni 10 minuti per nominativo e banda. Niente TX: solo avvisi.
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->alerts ()) return;
+          if (!m_nbmWide || !m_nbmWide->alerts () || !nbmWideDialTrue ()) return;   // voce 596
           // revisione (CPU sui PC vecchi): con le regole DXCC spente e i Ricercati vuoti non c'e' niente da avvisare
           auto const& rules = nbm::notifyRules ();
           if (!(rules.desktopAtno || rules.desktopNewBand || rules.telegramAtno || rules.telegramNewBand)
@@ -20416,13 +20416,14 @@ void MainWindow::nbmWideWatch ()
                [this] (double rf, QString call, QString grid, QString mode, int db, bool dxSummit) {
           LOG_INFO ("Ascolto a banda larga: richiesta spot " << (dxSummit ? "DXSummit " : "cluster ") << call.toStdString ()
                     << " " << qint64 (rf) << " Hz " << mode.toStdString ());
-          nbmSpotDialog (call, grid, QString::number (db), mode, rf / 1000.0, dxSummit);
+          nbmSpotDialog (call, grid, QString::number (db), mode, rf / 1000.0, dxSummit, nbmWideDialTrue (false));   // voce 596
         });
       // IC8TEM-Claude (4/12, T2): segnalazione a PSK Reporter delle decodifiche a banda larga, solo con la casella della
       // finestra E l'opzione di PSK Reporter accese; stesse regole di pskPost (locatore o CQ, niente auto-spot)
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open ()   // voce 579: la frequenza e' dell'SDR, non del CAT
+          // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
@@ -20555,10 +20556,12 @@ void MainWindow::nbmApplyFeeds ()
   m_nbmFeeds->setAllWide (m_settings->value ("NBM/Feeds/AllWide", false).toBool (), m_config.writeable_data_dir ().absolutePath ());
 }
 
-void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
+void MainWindow::nbmDecodeStatsLine (DecodedText const& d, bool dialTrue)
 {
-  // voce 393: spot «DX de» anche delle decodifiche della radio (solo se il server cluster ha qualcuno collegato)
-  if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ())
+  // voce 393: spot «DX de» anche delle decodifiche della radio (solo se il server cluster ha qualcuno collegato).
+  // Voce 596: non con la frequenza solo ricordata; il secondo canale SDR ha la sua
+  if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ()
+      && (m_nbmFastFreqOverride ? nbmWideDialTrue () : dialTrue))
     {
       m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
       // revisione: message () ha gia' tolto le marche a priori, «?» e le righe tardive (L): si guardano sulla riga intera

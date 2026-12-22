@@ -203,6 +203,17 @@ namespace nbm
       return winUsb ? UsbDriver::WinUsb : other ? UsbDriver::Other : UsbDriver::NoDriver;
     }
 
+    // IC8TEM-Claude (22/12, voce 596, controllo incrociato con la 413): I/Q aperto con la radio ancora spenta (NBMODES la
+    // accende dopo). La DLL caricata allora puo' non essere quella del driver che Windows da' alla radio appena arriva: la
+    // classica non vede una radio WinUSB e la FTD3XXWU non vede una radio col driver FTDIBUS3. Mentre si aspetta:
+    enum class WaitStep {Keep, LoadWu, ClassicMissing};
+    inline WaitStep waitStep (UsbDriver d, bool usingWu)
+    {
+      if (d == UsbDriver::WinUsb && !usingWu) return WaitStep::LoadWu;
+      if (d == UsbDriver::D3xx && usingWu) return WaitStep::ClassicMissing;
+      return WaitStep::Keep;
+    }
+
     // riga di registro
     inline QString usbDriverLine (UsbDriver d, QString const& services)
     {
