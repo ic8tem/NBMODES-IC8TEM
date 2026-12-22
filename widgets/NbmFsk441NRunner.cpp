@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 210): motore FSK441 «N» nel programma (vedi NbmFsk441NRunner.hpp e NbmFsk441N.hpp)
 #include "NbmFsk441NRunner.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 #include <QElapsedTimer>
 #include <QtConcurrent/QtConcurrentRun>
@@ -14,7 +15,7 @@ namespace nbm
   Fsk441NRunner::~Fsk441NRunner ()
   {
     // il thread lavora su una copia dell'audio: si aspetta che finisca prima di togliere chi riceve il risultato
-    if (watcher_) watcher_->waitForFinished ();
+    if (watcher_) nbm::safeWait (*watcher_, "FSK441-N");   // voce 551: un errore gia' segnalato non si rilancia qui
   }
 
   void Fsk441NRunner::setEnabled (bool on)
@@ -146,7 +147,7 @@ namespace nbm
   void Fsk441NRunner::done ()
   {
     running_ = false;
-    auto const r = watcher_->result ();
+    auto const r = nbm::safeResult (*watcher_, decltype (watcher_->result ()) {}, "FSK441-N");   // voce 551
     int fresh = 0, dup = 0;
     if (on_)
       for (auto const& l : r.lines)

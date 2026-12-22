@@ -46,6 +46,7 @@ namespace nbm
     // IC8TEM-Claude (8/12): revisione dei locatori fissi (defaults/call3-fissi.txt): se cambia, CALL3.TXT si riscrive subito
     static QString fixedRevision () {return QStringLiteral ("NBMODES 2026-12-08");}
     bool busy () const {return busy_;}
+    bool outOfMemory () const {return outOfMemory_;}   // IC8TEM-Claude (22/12, voce 551): l'ultima fusione e' caduta
     void start ();
     // IC8TEM-Claude (18/12, voce 486, sessione generale): alla chiusura. Gli scaricamenti in corso si fermano (CALL3.TXT
     // non e' ancora toccato, si riprova al prossimo avvio); la riscrittura gia' partita no: writeFuture la da' a
@@ -60,6 +61,7 @@ namespace nbm
     QString path_;
     QString installed_;
     bool busy_ {false};
+    bool outOfMemory_ {false};
     bool stopped_ {false};               // voce 486: chiusura, niente piu' scaricamenti ne' riscrittura
     QPointer<QNetworkReply> reply_;      // voce 486: scaricamento in corso (per stopDownloads)
     QFuture<void> write_;                // voce 486: riscrittura di CALL3.TXT in corso (vuoto se non c'e')

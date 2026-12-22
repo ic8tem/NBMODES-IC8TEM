@@ -26288,6 +26288,16 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <translation>Intestazione o record ADIF incompleto</translation>
     </message>
     <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Memoria insufficiente per leggere il log: restano in uso i collegamenti già caricati, nuovo tentativo fra %1 min.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Memoria insufficiente per leggere il log: nuovo tentativo fra %1 min.</translation>
+    </message>
+    <message>
         <location filename="../logbook/WorkedBefore.cpp" line="892"/>
         <source>Unfinished tail not imported; end of file reached</source>
         <translation>Coda incompleta non importata; raggiunta la fine del file</translation>
@@ -30005,6 +30015,14 @@ Il file rovinato è conservato come:
     <message>
         <source>TCI server for other programs (ws://%1:%2, local network)</source>
         <translation>Server TCI per gli altri programmi (ws://%1:%2, rete locale)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>Memoria insufficiente</translation>
     </message>
 </context>
 <context>

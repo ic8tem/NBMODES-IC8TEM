@@ -174,6 +174,7 @@
 #include "widgets/NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)
 #include "widgets/NbmResources.hpp"
 #include "widgets/NbmMacMemory.hpp"   // IC8TEM-Claude (20/12, voce 551)
+#include "widgets/NbmSafeResult.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
@@ -1644,7 +1645,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // hook up save WAV file exit handling
   connect (&m_saveWAVWatcher, &QFutureWatcher<QString>::finished, this, [this] {
       // extract the promise from the future
-      auto const& result = m_saveWAVWatcher.future ().result ();
+      // voce 551: un errore nel thread (memoria finita) si legge come errore di scrittura, non chiude il programma
+      auto const result = nbm::safeResult (m_saveWAVWatcher, nbm::noMemoryText (), "Salvataggio del WAV");
       if (!result.isEmpty ())   // error
         {
           // IC8TEM-Claude (17/12, voce 487): con «Salva tutto» e il disco pieno o staccato l'errore torna a ogni
@@ -2192,7 +2194,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     using LowDisk = nbm::housekeeping::LowDisk;
     auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
     connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
-        auto const d = low_disk_watcher->result ();
+        auto const d = nbm::safeResult (*low_disk_watcher, LowDisk {}, "Controllo del disco");   // voce 551
         auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
         if (!d.low)
           {
@@ -3075,7 +3077,9 @@ MainWindow::~MainWindow()
   }
   {
     PerformanceTrace::Phase wav_save_wait {"wav_save.shutdown_wait"};
-    m_saveWAVSynchronizer.waitForFinished ();
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): uno alla volta e senza rilanciare l'errore di un salvataggio
+    // non riuscito (qui e' un distruttore: std::terminate). Si aspettano tutti, come prima
+    for (auto save : m_saveWAVSynchronizer.futures ()) nbm::safeWait (save, "Salvataggio del WAV");
   }
   m_saveWAVSynchronizer.clearFutures ();
   remove_child_from_event_filter (this);
@@ -22096,6 +22100,8 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       m_nbmCall3->setInstalledPath (m_config.data_dir ().absoluteFilePath ("CALL3.TXT"));   // IC8TEM-Claude (8/12)
       connect (m_nbmCall3, &nbm::Call3Updater::finished, this, [this] (bool ok, QString const& summary) {
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
+          if (m_nbmCall3->outOfMemory ()) m_nbmCall3NoMemory.start ();   // voce 551: vedi nbmDailyUpdates
+          else m_nbmCall3NoMemory.invalidate ();
           if (ok) m_settings->setValue ("NBM/Call3FixedRev", nbm::Call3Updater::fixedRevision ());
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
@@ -22131,11 +22137,19 @@ void MainWindow::nbmDailyUpdates ()
   // IC8TEM-Claude (8/12, IC8TEM: «procedi all'aggiornamento»): CALL3.TXT nuovo installato col programma ->
   // CALL3.TXT si riscrive una volta, anche con l'aggiornamento automatico spento
   bool const newFixed = m_settings->value ("NBM/Call3FixedRev").toString () != nbm::Call3Updater::fixedRevision ();
-  if (newFixed && (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ())) {nbmUpdateCall3 (false); return;}
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fusione non riuscita per la memoria: niente nuovo tentativo ogni
+  // ora (tre scaricamenti e lo stesso picco di memoria), si riprova dopo 24 ore. Dal menu si puo' sempre
+  bool const noMemory = m_nbmCall3NoMemory.isValid () && m_nbmCall3NoMemory.elapsed () < 24 * 3600 * 1000LL;
+  if (newFixed && (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()))
+    {
+      if (!noMemory) nbmUpdateCall3 (false);
+      return;
+    }
   if (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()) return;
   m_config.refresh_lotw_if_stale (24);
   auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
-  if (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
+  if (!noMemory && (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600))
+    nbmUpdateCall3 (false);
 }
 
 // NBMODES-IC8TEM: adattamento del decoder alla potenza del PC

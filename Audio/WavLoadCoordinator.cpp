@@ -6,6 +6,7 @@
 #include <QtConcurrent/QtConcurrentRun>
 
 #include "DecDataMutex.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 WavLoadCoordinator::WavLoadCoordinator (QObject * parent)
   : QObject {parent}
@@ -56,7 +57,7 @@ WavLoadCoordinator::Result WavLoadCoordinator::result () const
 
 void WavLoadCoordinator::waitForFinished ()
 {
-  watcher_.waitForFinished ();
+  nbm::safeWait (watcher_, "Lettura del WAV");   // voce 551: chiamata anche dal distruttore, handleFinished prende l'errore
 }
 
 void WavLoadCoordinator::handleFinished ()

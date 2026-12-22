@@ -313,9 +313,9 @@ namespace nbm
     auto * watcher = new QFutureWatcher<QPair<bool, QString>> {this};
     connect (watcher, &QFutureWatcher<QPair<bool, QString>>::finished, this, [this, watcher] {
         // IC8TEM-Claude (20/12, voce 551): la fusione tiene centinaia di MB per qualche secondo; se la memoria manca
-        // l'aggiornamento non riesce (si riprova il giorno dopo) invece di chiudere il programma
-        auto const r = nbm::safeResult (*watcher, qMakePair (false, QStringLiteral ("not enough memory")),
-                                        "Aggiornamento quotidiano di CALL3.TXT");
+        // l'aggiornamento non riesce (si riprova dopo 24 ore, MainWindow::nbmDailyUpdates) invece di chiudere il programma
+        auto const r = nbm::safeResult (*watcher, qMakePair (false, nbm::noMemoryText ()),
+                                        "Aggiornamento quotidiano di CALL3.TXT", &outOfMemory_);
         watcher->deleteLater ();
         busy_ = false;
         write_ = {};

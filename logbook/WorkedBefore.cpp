@@ -42,6 +42,7 @@
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
 #include "WorkedBeforeLoadState.hpp"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 #include "pimpl_impl.hpp"
 
 #include "moc_WorkedBefore.cpp"
@@ -1053,6 +1054,7 @@ namespace
     int files_expected {0};
     bool primary_absent {false};
     bool cancelled {false};
+    bool failed {false};   // IC8TEM-Claude (22/12, voce 551): lettura caduta (memoria), restano i QSO di prima
   };
 
   // IC8TEM-Claude T1 (4/12): il caricamento in background restituisce un puntatore
@@ -1356,15 +1358,27 @@ public:
     async_loader_ = QtConcurrent::run ([primary = path_, files = configuration_->supplemental_history_files (),
                                        folders = configuration_->supplemental_history_folders (), prefixes = &prefixes_,
                                        run = loader_run_, stop = &stop_requested_] {
-        // Baseline for the change check, taken before anything is read so that a
-        // write made during the load is noticed afterwards.
-        QHash<QString, file_signature> signatures;
-        signatures.insert (primary, signature_of (primary, true));
-        for (auto const& file : files) signatures.insert (file, signature_of (file));
-        // IC8TEM-Claude T1 (4/12): il load_result viene spostato (non copiato) in un
-        // oggetto condiviso; il futuro conserva solo il puntatore (vedi load_handle)
-        auto result = std::make_shared<load_result> (load_sources (primary, files, folders, prefixes, run, *stop));
-        result->signatures = signatures;
+        // IC8TEM-Claude (22/12, voce 551, seconda revisione): un'eccezione qui (std::bad_alloc: log grande e memoria
+        // presa da altri programmi) usciva da result () nello slot della finestra e chiudeva NBMODES. Ora la lettura
+        // risulta caduta: handle_loader_finished tiene i QSO di prima e riprova piu' tardi
+        load_handle result;
+        try
+          {
+            // Baseline for the change check, taken before anything is read so that a
+            // write made during the load is noticed afterwards.
+            QHash<QString, file_signature> signatures;
+            signatures.insert (primary, signature_of (primary, true));
+            for (auto const& file : files) signatures.insert (file, signature_of (file));
+            // IC8TEM-Claude T1 (4/12): il load_result viene spostato (non copiato) in un
+            // oggetto condiviso; il futuro conserva solo il puntatore (vedi load_handle)
+            result = std::make_shared<load_result> (load_sources (primary, files, folders, prefixes, run, *stop));
+            result->signatures = signatures;
+          }
+        catch (...)
+          {
+            result = std::make_shared<load_result> ();
+            result->failed = true;
+          }
         return result;
       });
     loader_watcher_.setFuture (async_loader_);
@@ -1392,6 +1406,12 @@ public:
   QString load_errors_;
   WorkedBeforeLoadState load_state_;
   PerformanceTrace::RunId loader_run_ {0};
+  // IC8TEM-Claude (22/12, voce 551): letture cadute di fila per la memoria e nuovo tentativo in attesa (intanto il controllo
+  // ogni 2 s tace); aggiunta in coda interrotta a meta'; log a cui appartengono i QSO in uso (vuoto = nessuno)
+  int failed_loads_ {0};
+  QTimer retry_timer_;
+  bool tail_failed_ {false};
+  QString worked_path_;
   // IC8TEM-Claude (4/12, T1 misura): durata e motivo dell'ultima ricarica completa, per la riga "T1 LOG"
   QElapsedTimer t1_load_timer_;
   QString t1_reload_reason_;
@@ -1405,16 +1425,30 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
            this, &WorkedBefore::handle_loader_finished);
   connect (configuration, &Configuration::supplemental_history_sources_changed, this, &WorkedBefore::reload);
   connect (QCoreApplication::instance (), &QCoreApplication::aboutToQuit, this, [this] {m_->request_stop ();});
+  // voce 551, terza revisione: un timer solo, che reload () ferma: prima ogni lettura caduta ne lasciava uno in corsa
+  m_->retry_timer_.setSingleShot (true);
+  connect (&m_->retry_timer_, &QTimer::timeout, this, [this] {
+      m_->t1_reload_reason_ = "nuovo tentativo dopo una lettura caduta per la memoria";
+      reload ();
+    });
   m_->poll_timer_ = new QTimer {this};
   connect (m_->poll_timer_, &QTimer::timeout, this, [this] {
       // A running load snapshots the sources when it starts, so changes made
       // meanwhile are noticed by the first check after it completes.
-      if (!m_->stopping () && !m_->load_state_.active () && !m_->poll_pending_) m_->start_poll ();
+      if (m_->stopping () || m_->load_state_.active () || m_->poll_pending_) return;
+      if (m_->retry_timer_.isActive ()) return;   // voce 551: se no una lettura caduta ripartirebbe ogni 2 s
+      if (m_->tail_failed_)
+        {
+          m_->t1_reload_reason_ = "aggiunta in coda interrotta dalla memoria";
+          reload ();
+          return;
+        }
+      m_->start_poll ();
     });
   connect (&m_->poll_watcher_, &QFutureWatcher<poll_result>::finished, this, [this] {
       m_->poll_pending_ = false;
       if (m_->stopping () || m_->load_state_.active ()) return;
-      auto const result = m_->poll_watcher_.result ();
+      auto const result = nbm::safeResult (m_->poll_watcher_, poll_result {}, "Controllo del log");   // voce 551
       if (poll_result::action::Reload == result.what)
         {
           // IC8TEM-Claude (4/12, T1 misura)
@@ -1439,7 +1473,11 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
                   reload ();
                   return;
                 }
-              for (auto const& entry : parsed.worked) insert_worked (m_->worked_, entry);
+              for (auto const& entry : parsed.worked)
+                {
+                  check_load_cancelled (m_->stop_requested_, "append");
+                  insert_worked (m_->worked_, entry);
+                }
               *known = result.current;
               // IC8TEM-Claude (4/12, T1 misura): via veloce, senza rileggere tutto il log
               LOG_INFO ("T1 LOG: via incrementale, " << parsed.imported_records << " QSO da " << result.appended.size ()
@@ -1447,6 +1485,14 @@ WorkedBefore::WorkedBefore (Configuration const * configuration)
             }
           catch (LoadCancelled const&)
             {
+            }
+          catch (...)
+            {
+              // IC8TEM-Claude (22/12, voce 551): memoria finita. Terza revisione: una parte dei QSO puo' essere gia'
+              // entrata, e il controllo dopo li rimetteva tutti (conteggi doppi). Si rilegge il log intero, al prossimo
+              // controllo: qui la memoria manca adesso
+              m_->tail_failed_ = true;
+              LOG_WARN ("Registro: aggiunta in coda non letta, memoria non sufficiente");
             }
         }
     });
@@ -1483,18 +1529,54 @@ void WorkedBefore::handle_loader_finished ()
       loaded = std::make_shared<load_result> ();
       loaded->errors.append (e.error ());
     }
+  catch (...)   // voce 551
+    {
+      loaded = std::make_shared<load_result> ();
+      loaded->failed = true;
+    }
   if (!loaded) loaded = std::make_shared<load_result> ();
   load_result& result = *loaded;
   if (result.cancelled) return;
-  for (auto const& entry : m_->added_during_load_) insert_worked (result.worked, entry);
-  m_->watched_ = result.signatures;
-  m_->worked_.swap (result.worked);
+  int retry_minutes {0};
+  if (result.failed)
+    {
+      // IC8TEM-Claude (22/12, voce 551, seconda revisione): restano in uso i QSO gia' letti (e quelli messi a log intanto,
+      // che add () mette anche li'). Si riprova dopo 1, 5 e poi ogni 15 minuti: rileggere tutto il log subito, con la
+      // memoria ancora piena, cadrebbe di nuovo
+      static constexpr int minutes[] {1, 5, 15};
+      retry_minutes = minutes[std::min (m_->failed_loads_, 2)];
+      ++m_->failed_loads_;
+      m_->retry_timer_.start (retry_minutes * 60 * 1000);
+      if (m_->worked_path_ == m_->path_)
+        result.errors.append (tr ("Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.").arg (retry_minutes));
+      else
+        {
+          // terza revisione: log cambiato o cancellato: i QSO in uso sono di quello di prima e non valgono piu' (e tengono
+          // memoria). Restano solo quelli messi a log dopo
+          worked_before_database_type {}.swap (m_->worked_);
+          for (auto const& entry : m_->added_during_load_) insert_worked (m_->worked_, entry);
+          m_->worked_path_ = m_->path_;
+          result.errors.append (tr ("Not enough memory to read the log: new attempt in %1 min.").arg (retry_minutes));
+        }
+    }
+  else
+    {
+      m_->failed_loads_ = 0;
+      for (auto const& entry : m_->added_during_load_) insert_worked (result.worked, entry);
+      m_->watched_ = result.signatures;
+      m_->worked_.swap (result.worked);
+      m_->worked_path_ = m_->path_;
+    }
   m_->state_cache_size_ = std::size_t (-1);   // IC8TEM-Claude (9/12, voce 56): log riletto (filtro cambiato), stati da rifare
   // IC8TEM-Claude T1 (4/12): dopo lo swap result.worked contiene il database precedente;
   // l'oggetto e' condiviso con l'archivio del futuro, che vive fino al prossimo
   // caricamento, quindi lo si libera subito qui (prima era liberato a fine funzione)
   worked_before_database_type {}.swap (result.worked);
   auto n = m_->worked_.size ();
+  if (result.failed)   // voce 551, terza revisione: «caricati 0 QSO da 0 file» diceva un'altra cosa
+    LOG_WARN ("T1 LOG: lettura caduta per la memoria dopo " << m_->t1_load_timer_.elapsed () << " ms, in uso " << n
+              << " voci, nuovo tentativo fra " << retry_minutes << " minuti");
+  else
   {
     // IC8TEM-Claude (4/12, T1 misura): una riga per ogni ricarica completa (dimensioni prese dal caricatore,
     // nessun accesso al disco qui); il totale comprende i file delle cartelle aggiuntive
@@ -1503,10 +1585,14 @@ void WorkedBefore::handle_loader_finished ()
               << QString::number (result.signatures.value (m_->path_).size / 1048576.0, 'f', 1) << " MB, totale "
               << QString::number (total_mb, 'f', 1) << " MB) in " << m_->t1_load_timer_.elapsed () << " ms, motivo: "
               << (m_->t1_reload_reason_.isEmpty () ? QString {"impostazioni o richiesta del programma"} : m_->t1_reload_reason_));
-    m_->t1_reload_reason_.clear ();
   }
+  m_->t1_reload_reason_.clear ();
   m_->load_errors_ = result.errors.join ('\n');
-  if (result.errors.isEmpty ())
+  if (result.failed)
+    {
+      m_->load_status_ = result.errors.last ();   // voce 551
+    }
+  else if (result.errors.isEmpty ())
     {
       m_->load_status_ = tr ("History loaded: %1 unique worked-before entries; %2 files loaded.").arg (n).arg (result.files_read);
     }
@@ -1571,6 +1657,8 @@ void WorkedBefore::reload ()
       m_->path_ = path;
       m_->added_during_load_.clear ();
     }
+  m_->retry_timer_.stop ();   // voce 551
+  m_->tail_failed_ = false;
   auto action = m_->load_state_.request_reload ();
   m_->load_status_ = tr ("Loading history… Previous results remain in use until loading completes.");
   m_->load_errors_.clear ();
@@ -1590,7 +1678,7 @@ WorkedBefore::~WorkedBefore ()
   disconnect (&m_->poll_watcher_, nullptr, this, nullptr);
   // The load worker borrows the prefix database and stop flag until it has exited.
   // The poll worker only works on copies, so a poll stuck on an unreachable drive is left to finish.
-  m_->async_loader_.waitForFinished ();
+  nbm::safeWait (m_->async_loader_, "Lettura del log");   // voce 551: un distruttore non deve rilanciare l'errore
 }
 
 QString const& WorkedBefore::path () const
@@ -1660,7 +1748,11 @@ bool WorkedBefore::erase_log ()
   bool const erased = !QFile::exists (m_->path_) || QFile::remove (m_->path_);
   if (!erased) LOG_ERROR ("Could not erase ADIF log file: " << m_->path_);
   lock.unlock ();
-  if (erased) m_->added_during_load_.clear ();
+  if (erased)
+    {
+      m_->added_during_load_.clear ();
+      m_->worked_path_.clear ();   // voce 551: i QSO in uso non sono piu' di questo log
+    }
   m_->t1_reload_reason_ = "log cancellato";   // IC8TEM-Claude (4/12, T1 misura)
   reload ();
   return erased;

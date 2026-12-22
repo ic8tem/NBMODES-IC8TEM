@@ -1916,6 +1916,7 @@ private:
   nbm::Call3Updater * m_nbmCall3 {nullptr};
   nbm::G7Locator * m_nbmG7 {nullptr};
   bool m_nbmCall3Interactive {false};
+  QElapsedTimer m_nbmCall3NoMemory;   // IC8TEM-Claude (22/12, voce 551): fusione di CALL3.TXT non riuscita per la memoria
   bool nbmIsLotwUser (QString const& call) const;
   void nbmEditIgnoreList ();
   void nbmUpdateCall3 (bool interactive);
