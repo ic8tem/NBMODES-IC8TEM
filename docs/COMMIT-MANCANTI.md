@@ -1306,7 +1306,7 @@ e, dove serve, sul PC vecchio).
 | 24 | ~~N5 decodifiche false nei modi MS~~ FATTA 8/12 (ramo locale `v24-false-ms`): regola, non rete; JTMS/FSK441/ISCAT/JT6M, righe sospette grigie con ⚠, mai tolte | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU — resto FATTO 10/12 nella voce 120 (ramo `v120-tci-robusto`, non unito; da provare con SDR vero) | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
-| 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
+| 42 | ~~R8 QMAP/MAP65 con I/Q TCI~~ FATTA 22/12 (voce 565, ramo `claude/v565-sdr-map65-qmap-78e48a`), insieme a SDRplay, ExtIO e IC-7610 — **da provare con i ricevitori veri** | lunga | `Audio/NbmIqOut.hpp`, `Audio/NbmSdrInput.*`, `widgets/NbmMap65Window.*`, `map65/`, `qmap/` |
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
 | 47 | ~~Slider di potenza via CAT~~ FATTA 9/12 (ramo locale `v47-potenza`): cursore «Potenza» accanto a Vol TX, solo se la radio offre RIG_LEVEL_RFPOWER; da collaudare con IC-7300/7610/9700 | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
@@ -2402,13 +2402,18 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     ROS con il CAT nativo; split sulla radio. **Nessuna famiglia nativa è stata provata con una radio vera**: prima di
     consigliarle, prova di ricezione e di PTT (carico fittizio) su IC-7300, TS-590 e FT-991.
 
-### 42. R8 QMAP/MAP65 con I/Q TCI
-- **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano).
-- **Situazione**: `qmap/` e `map65/` sono programmi separati di WSJT-X (in `CMakeLists.txt`, opzione
-  `WSJT_SKIP_QMAP`). QMAP legge solo Linrad UDP (`qmap/soundin.cpp` `inputUDP`, `Network/LinradPacket.hpp`); nessuno
-  dei due legge I/Q TCI.
-- **Dove intervenire**: ponte da `Audio/NbmSdrTci.cpp` al formato Linrad, oppure un ingresso nuovo in `qmap/soundin.cpp`.
-- **Dimensione**: lunga.
+### 42. R8 QMAP/MAP65 con I/Q TCI — FATTA il 22/12 (voce 565)
+- **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano); IC8TEM, 22/12: «poi ho ancora sempre da inserire sdrplay, le extio,
+  ic7610 per uso di map65 e qmap».
+- **Fatto**: SDRplay, DLL ExtIO (anche a 32 bit, col ponte), IC-7610 e TCI verso MAP65 e QMAP, da una finestra sola. Tabella e misure
+  in `docs/MAP65-QMAP-DA-SDR.md`.
+- **Manca la prova con i ricevitori veri**: lista per IC8TEM e IK0NHT nello stesso documento.
+- **QMAP solo su Windows a 64 bit**: gli altri pacchetti lo saltano (`WSJT_SKIP_QMAP=ON`). Per averlo su Windows 32, Linux e macOS
+  bisogna toglierlo dai quattro script, compilare e provare. Media; il pacchetto cresce di pochi MB, ma QMAP vuole 850 MB di RAM.
+- **Due polarizzazioni con l'RSPduo** (solo valutata, 22/12): si può. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, 2 MS/s
+  per ricevitore, e MAP65 legge già il formato Linrad con due ricevitori (nrx −2) e ha «Find Delta Phi». Mancano: il modo doppio nel
+  motore SDRplay, un secondo flusso in `IqBackend` e in `NbmIqOut` (stesso guadagno per i due canali), una casella nella finestra; QMAP
+  deve continuare a ricevere un canale solo. Stima: 2-3 giorni di lavoro, più la prova con un RSPduo e due antenne.
 
 ### 43. R9 IC-7610 Main+Sub insieme
 - **Fonte**: «doppia decodifica in UNA sola finestra (due pannelli, due decoder)».
@@ -2692,6 +2697,7 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 | S4 rtl_tcp | prova con una chiavetta vera |
 | S7 SDRangel | SDRangel vero |
 | S8 IC-7610 D3XX (codice verificato il 22/12, voce 557) | prova guidata di IK0NHT con la radio vera: I/Q dalla [USB 2], percentuale di I/Q ricevuta, cavo staccato, banda Sub scelta (con «CAT nativo» e «Icom LAN» 03 e 05 forse seguono il Sub: se è così, usare 25 00 e 26 00), split, DATA MOD. Restano: leggere il centro dell'I/Q dalla radio invece che dal CAT, più letture USB in coda se l'I/Q perde campioni, AGC via CAT con «CAT nativo» e «Icom LAN», avviso a video del secondo canale fuori banda (oggi solo nel registro) |
+| Voce 565, MAP65 e QMAP dall'SDR | SDRplay, una DLL ExtIO a 32 bit, IC-7610 (con e senza transverter) e SunSDR veri: lista in `docs/MAP65-QMAP-DA-SDR.md` |
 | F1 rotella | prova con rotella e touchpad |
 | L2a qtbase | prova a vista di OK/Annulla/Sì/No in it, de, zh, pt (i qtbase_*.qm ora sono in `translations/qtbase`, il pacchetto MSYS2 non serve più) |
 | X8 collaboratori | conferma GitHub di IC8TEM |
