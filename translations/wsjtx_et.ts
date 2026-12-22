@@ -28163,6 +28163,10 @@ Kahjustatud fail on säilitatud nimega:
         <source>Trusted for this session: %1</source>
         <translation>Usaldatud selles seansis: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Kui Bypass on sees, näidatakse kinni hoitud dekodeeringut kohe märgiga [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32624,6 +32628,38 @@ Raadiojaam ühendatakse uuesti, kui vajutad OK: kontrolli PTT-d enne saatmist.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Teadete filtrid</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (riiki ei leitud cty.dat-ist)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat-i ei loetud)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, ainult WAE: Filtrid kasutavad DXCC riiki)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrid on väljas ja muud filtrid on määratud: lülita need ise sisse</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter on JTDX-is väljas, kopeerimata kirjed: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>eiramise loendis on juba kutsungeid (%1): lülita „Peida › eiramise loend“ ise sisse</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES-is seda režiimi ei ole)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES alustab MSK144 alati %2 Hz pealt)</translation>
     </message>
 </context>
 <context>

@@ -169,6 +169,26 @@ private Q_SLOTS:
     QVERIFY (!f.accept ("JN70", "EU", "Italy", "I", false));                     // FT8: come prima
   }
 
+  // voce 644: la finestra dice «4 o 6 caratteri», ma nei messaggi ce ne sono 4: una voce a 6 in «mostra solo» toglieva tutti
+  void sixCharacterGrids ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    for (auto const& entry : {"KN05AB", "kn05ab", "KN05A*", "KN05*", "KN05", "KN0*", "K*"})
+      {
+        f.gridYes = QStringList {entry};
+        QVERIFY2 (f.accept ("KN05", "EU", "Romania", "YO", true), entry);
+        QVERIFY2 (!f.accept ("JN70", "EU", "Italy", "I", true), entry);
+        QVERIFY2 (f.accept ({}, "EU", "Italy", "I", true), entry);          // senza locatore nel messaggio si vede
+      }
+    f.gridYes.clear ();
+    f.gridNo = QStringList {"KN05AB", "JN61*"};                             // «nascondi» non toglie tutto il quadrato
+    QVERIFY (f.accept ("KN05", "EU", "Romania", "YO", true));
+    QVERIFY (!f.accept ("JN61", "EU", "Italy", "I", true));
+    f.gridNo = QStringList {"KN05"};
+    QVERIFY (!f.accept ("KN05", "EU", "Romania", "YO", true));
+  }
+
   void currentDxAlwaysPasses ()
   {
     auto const base = [] (QString const& c) {return c.section ('/', 0, 0);};
@@ -451,7 +471,15 @@ private Q_SLOTS:
     if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
     // i commenti non contano: una chiamata solo commentata non deve sembrare codice
     static QRegularExpression const comment {QStringLiteral ("(?:^|(?<=[\\s;{}),]))//[^\\n]*")};
-    return QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    auto code = QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    // voce 659: la mia eco dal satellite si vede sempre e salta i filtri. Qui si guarda la regola di tutte le altre righe
+    static QVector<QPair<QString, QString>> const echo {
+      {"= nbmEcho || applyFiltering", "= applyFiltering"},
+      {"filtered = !nbmEcho && (filtered || hiddenByFilters);", "filtered = filtered || hiddenByFilters;"},
+      {"keptLeft && !nbmEcho && nbmFilterHides", "keptLeft && nbmFilterHides"},
+      {"(nbmEcho || !nbmCqOnlyHides (decodedtext1))", "!nbmCqOnlyHides (decodedtext1)"}};
+    for (auto const& e : echo) code.replace (e.first, e.second);
+    return code;
   }
 
   // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
@@ -488,7 +516,7 @@ private Q_SLOTS:
     QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
-        "if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))"));
+        "bool const right = nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs);"));
     // voce 616: le parole chiave sanno se la riga e' per me o del DX in corso, nei due percorsi. Voce 617: il mittente
     QVERIFY (main.contains ("keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled) "
                             "&& (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext)); "
@@ -580,9 +608,17 @@ private Q_SLOTS:
                             "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
                             "<< l.toStdString ()); continue; }"));
     QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
+    // voce 643, revisione: la riga doppia per me dal mio DX non passa dagli elenchi; il rapporto ricevuto passa sempre dalla regola
+    // «per me e dal mio DX», mai da DecodedText::report
+    QVERIFY (late.contains ("if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () "
+                            "&& !nbmLatePlausible (msg, &why))"));
+    QVERIFY (main.contains ("? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {}; if (!dual.isEmpty ())"));
+    QVERIFY (!main.contains ("<([^>]+)>\\s*([+-]\\d+)?"));   // una regola sola per le righe doppie
+    QVERIFY (!main.contains (",m_rptRcvd)") && !main.contains (", m_rptRcvd)"));
+    QVERIFY (main.contains ("!nbmStar && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);"));
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
     QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
-                          "LOG_INFO (\"AP-filtro: confermata ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));
+                          "LOG_INFO (what << \" ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));   // voce 646: «what» dice se confermata o del Bypass
     QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) { if (!nbmCqOnlyHides (dt)) "
                          "ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod); ui->decodedTextBrowser->displayDecodedText (dt,"));
     // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
@@ -638,7 +674,7 @@ private Q_SLOTS:
     // (la regola e' in test_decode_output_plan)
     QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored); "
                             "if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX"));
-    QVERIFY (main.contains ("auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);"));
+    QVERIFY (main.contains ("auto_sequence (mine, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto snapshot = qsoReactionSnapshot(); if (noAutomaticAnswer) snapshot.autoReply = false;"));
   }

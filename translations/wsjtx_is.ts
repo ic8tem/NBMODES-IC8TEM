@@ -23104,6 +23104,10 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Treyst fyrir þessa lotu: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Þegar «Sniðganga» er virk er haldin afkóðun sýnd strax með merkinu [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -26999,6 +27003,38 @@ Talstöðin er tengd aftur þegar þú ýtir á OK: athugaðu PTT áður en þú
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Afrit: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land fannst ekki í cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ekki lesið)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, aðeins WAE: Síurnar nota DXCC landið)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>slökkt er á Síunum og aðrar síur eru stilltar: kveiktu á þeim handvirkt</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>slökkt er á síunni í JTDX, færslur sem voru ekki afritaðar: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>hunsunarlistinn inniheldur þegar kallmerki (%1): kveiktu handvirkt á «Fela › hunsunarlisti»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES er ekki með þennan ham)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES ræsir MSK144 alltaf frá %2 Hz)</translation>
     </message>
 </context>
 <context>

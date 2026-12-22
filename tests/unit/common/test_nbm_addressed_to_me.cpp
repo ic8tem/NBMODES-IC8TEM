@@ -30,17 +30,24 @@ private Q_SLOTS:
         for (auto const& mark : {"", "(L)", "a7 (L)"})
           QCOMPARE (nbm::dualLineForMe (line (text, mark), me), mine.isEmpty () ? QString {} : line (mine, mark));
       };
-    same (dual, "IU0XBI", "IU0XBI 4S7KKG RR73");
-    same (dual, "S54E/P", "S54E 4S7KKG -14");
+    same (dual, "IU0XBI", "IU0XBI <4S7KKG> RR73");
+    same (dual, "S54E/P", "S54E <4S7KKG> -14");
+    // revisione: un DX dal nominativo speciale fuori dalle <> diventa un testo libero e la sequenza non lo segue
+    same ("SP2LQR RR73; IC8TEM <EM35UARL> -04", "IC8TEM", "IC8TEM <EM35UARL> -04");
+    same ("IC8TEM RR73; SP2LQR <VP2V/WE9G> -04", "IC8TEM", "IC8TEM <VP2V/WE9G> RR73");
     same (dual, "4S7KKG", {});                                    // sono io che trasmetto
     same (dual, "IK0NHT", {});
     same (dual, "", {});
     same ("IU0XBI RR73; S54E <...> -14", "IU0XBI", "IU0XBI ... RR73");
-    same ("<9A/IK0NHT> RR73; S54E <4S7KKG> -14", "IK0NHT", "<9A/IK0NHT> 4S7KKG RR73");
+    same ("<9A/IK0NHT> RR73; S54E <4S7KKG> -14", "IK0NHT", "<9A/IK0NHT> <4S7KKG> RR73");
+    same ("<...> RR73; IC8TEM <A33AA> -08", "IC8TEM", "IC8TEM <A33AA> -08");   // l'altra stazione non e' risolta
     same ("IU0XBI 4S7KKG RR73", "IU0XBI", {});                    // messaggio normale: non si tocca
     // «?» del motore sensibile, ultimo carattere del testo
-    QCOMPARE (nbm::dualLineForMe (head + dual.leftJustified (36) + "? a2", "S54E"), head + QString {"S54E 4S7KKG -14"}.leftJustified (36) + "? a2");
-    QCOMPARE (nbm::dualLineForMe (head + dual, "IU0XBI").trimmed (), head + "IU0XBI 4S7KKG RR73");
+    QCOMPARE (nbm::dualLineForMe (head + dual.leftJustified (36) + "? a2", "S54E"), head + QString {"S54E <4S7KKG> -14"}.leftJustified (36) + "? a2");
+    QCOMPARE (nbm::dualLineForMe (head + dual, "IU0XBI").trimmed (), head + "IU0XBI <4S7KKG> RR73");
+    // solo il messaggio, come lo guarda la fase tardiva prima degli elenchi dei nominativi
+    QVERIFY (!nbm::dualLineForMe ("IC8TEM RR73; OH4JFN <A33AA> -18         a8 (L)", "IC8TEM/P").isEmpty ());
+    QVERIFY (nbm::dualLineForMe ("UN7GBX RR73; OH4JFN <A33AA> -18         a8 (L)", "IC8TEM").isEmpty ());
   }
 };
 

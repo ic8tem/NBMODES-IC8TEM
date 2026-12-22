@@ -28339,6 +28339,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>Доверенные в этом сеансе: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>При включённом Bypass задержанное декодирование показывается сразу, с отметкой [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32803,6 +32807,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Фильтры сообщений</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (страна не найдена в cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat не прочитан)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, только WAE: Фильтры учитывают страну DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Фильтры выключены, при этом заданы другие фильтры: включите их вручную</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>фильтр в JTDX выключен, не скопировано записей: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>в списке игнорируемых уже есть позывные (%1): включите «Скрыть › список игнорируемых» вручную</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (в NBMODES нет этого режима)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES всегда запускает MSK144 с %2 Гц)</translation>
     </message>
 </context>
 <context>

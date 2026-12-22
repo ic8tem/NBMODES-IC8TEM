@@ -28700,6 +28700,10 @@ Uszkodzony plik zachowano jako:
         <source>Trusted for this session: %1</source>
         <translation>Zaufane w tej sesji: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Gdy Bypass jest włączony, wstrzymane dekodowanie jest pokazywane od razu z oznaczeniem [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33164,6 +33168,38 @@ Radio zostanie ponownie połączone po naciśnięciu OK: sprawdź PTT przed nada
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Filtry wiadomości</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (nie znaleziono kraju w cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (nie odczytano cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tylko WAE: Filtry używają kraju DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtry są wyłączone, a ustawione są inne filtry: włącz je ręcznie</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtr w JTDX wyłączony, nieskopiowane wpisy: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>lista ignorowanych zawiera już znaki (%1): włącz ręcznie „Ukryj › lista ignorowanych”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nie ma tego trybu)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES zawsze uruchamia MSK144 od %2 Hz)</translation>
     </message>
 </context>
 <context>

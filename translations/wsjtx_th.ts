@@ -23102,6 +23102,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>เชื่อถือสำหรับเซสชันนี้: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>เมื่อเปิด «ข้าม» การถอดรหัสที่ค้างไว้จะแสดงทันทีพร้อมเครื่องหมาย [BYP]</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -26995,6 +26999,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>สำเนา: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ไม่พบประเทศใน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (ไม่ได้อ่าน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, เฉพาะ WAE: ตัวกรองใช้ประเทศตาม DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>ตัวกรองปิดอยู่และมีตัวกรองอื่นตั้งไว้: เปิด «ตัวกรอง» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>ตัวกรองใน JTDX ปิดอยู่ รายการที่ไม่ได้คัดลอก: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>รายการเพิกเฉยมีสัญญาณเรียกขานอยู่แล้ว (%1): เปิด «ซ่อน › รายการเพิกเฉย» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES ไม่มีโหมดนี้)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES เริ่ม MSK144 ที่ %2 Hz เสมอ)</translation>
     </message>
 </context>
 <context>

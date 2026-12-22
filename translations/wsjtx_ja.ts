@@ -29299,6 +29299,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>このセッションで信頼: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass がオンのとき、保留中のデコードはマーク [BYP] 付きですぐ表示されます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33757,6 +33761,38 @@ OK を押すと無線機が再接続されます: 送信前に PTT を確認し�
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>メッセージフィルタ</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (国が cty.dat に見つかりません)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat が読み込まれていません)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2、WAE のみ: フィルターは DXCC の国を使います)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>フィルターがオフで、他のフィルター条件が設定されています: フィルターを手動でオンにしてください</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX でフィルターがオフ、コピーしなかった項目: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>無視リストにはすでにコールサインがあります (%1): 「非表示 › 無視リスト」を手動でオンにしてください</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES にこのモードはありません)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES は MSK144 を常に %2 Hz で開始します)</translation>
     </message>
 </context>
 <context>

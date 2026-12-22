@@ -28113,6 +28113,10 @@ Den skadade filen har sparats som:
         <source>Trusted for this session: %1</source>
         <translation>Betrodda i denna session: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>När Bypass är på visas en kvarhållen avkodning direkt med markeringen [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32574,6 +32578,38 @@ Radion ansluts på nytt när du trycker på OK: kontrollera PTT innan du sänder
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Meddelandefilter</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (landet finns inte i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat har inte lästs)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, endast WAE: Filtren använder DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtren är av och andra filter är inställda: slå på dem själv</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter av i JTDX, poster som inte kopierats: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoreringslistan har redan anropssignaler (%1): slå själv på ”Dölj › ignoreringslista”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har inte detta läge)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES startar alltid MSK144 med %2 Hz)</translation>
     </message>
 </context>
 <context>

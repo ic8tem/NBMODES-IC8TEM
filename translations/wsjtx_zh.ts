@@ -29158,6 +29158,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>本次会话中信任:%1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass 开启时，暂扣的解码会立即显示，并带标记 [BYP]。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33616,6 +33620,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>消息过滤器</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1（在 cty.dat 中未找到该国家）</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1（未读取 cty.dat）</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1（%2，仅 WAE：过滤器使用 DXCC 国家）</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>过滤器已关闭，但已设置其他过滤条件：请手动开启过滤器</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX 中过滤器已关闭，未复制的条目：%1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>忽略列表中已有呼号（%1）：请手动开启“隐藏 › 忽略列表”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1（NBMODES 没有此模式）</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1（NBMODES 始终以 %2 Hz 启动 MSK144）</translation>
     </message>
 </context>
 <context>

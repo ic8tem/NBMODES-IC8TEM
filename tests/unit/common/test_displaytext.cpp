@@ -623,6 +623,176 @@ private slots:
     nbm::currentDxCall ().clear ();
   }
 
+  // voce 646: con Bypass le a priori non confermate si vedono grigie. Non prendono il posto di quella buona della stessa stazione,
+  // e quando arriva la conferma si tolgono senza toccare le righe accanto
+  void heldRowIsGreyAndLeavesOnConfirmation ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    auto const show = [&] (QString const& line, quint64 held = 0) {
+        display.setNbmHeldRow (held);
+        bool const shown = display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+        display.setNbmHeldRow (0);
+        return shown;
+      };
+    auto const grey = [] (QTextBlock const& b) {
+        QTextCursor c {b};
+        c.setPosition (b.position () + 12);
+        // stesso grigio delle righe dubbie, che pero' hanno il ⚠
+        return !b.text ().contains (QChar {0x26A0}) && c.charFormat ().foreground ().color () == QColor (0x9a, 0x9a, 0x9a);
+      };
+    auto const at = [&] (int n) {return display.document ()->findBlockByNumber (n);};
+
+    // 1) quella buona c'e' gia': la non confermata della stessa stazione (stesso periodo, stessa frequenza) va sotto, in grigio
+    QVERIFY (show ("060515 -12  0.3 1900 ~  CQ N5AAA EM12"));
+    QVERIFY (show ("060515 -24  0.3 1903 ~  W1XX N5AAA EM12                      a1  [BYP]", 7));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("CQ N5AAA EM12") && !grey (at (0)) && !DisplayText::nbmHeldRow (at (0)));
+    // la marca sta entro i 60 caratteri di serie del pannello, prima finiva alla colonna 65
+    QVERIFY (at (1).text ().contains ("[BYP]") && at (1).text ().indexOf ("[BYP]") < 50 && grey (at (1)));
+    QCOMPARE (DisplayText::nbmHeldRow (at (1)), quint64 (7));
+    // la riga dopo e' normale: colori e numero non si ereditano, e la regola «una riga per stazione» vale ancora per la buona
+    QVERIFY (show ("060515 -12  0.3 1901 ~  IK0NHT N5AAA -10"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("[BYP]") && at (1).text ().contains ("IK0NHT N5AAA -10"));
+    QVERIFY (!DisplayText::nbmHeldRow (at (1)) && !grey (at (1)));
+
+    // 2) riga doppia di una DXpedition in mezzo alle altre: due righi grigi, tutti e due col numero; via tutti e due
+    QVERIFY (show ("060515 -23  0.3  700 ~  K1ABC RR73; W9XYZ <KH1DX> -10        a8  [BYP]", 8));
+    QVERIFY (show ("060515 -10  0.3 1200 ~  IC8TEM W4ABC EM75"));   // mi chiama: rossa, con i suoi segni
+    QVERIFY (show ("060515 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 9));
+    QCOMPARE (display.document ()->blockCount (), 6);
+    QCOMPARE (DisplayText::nbmHeldRow (at (2)), quint64 (8));
+    QCOMPARE (DisplayText::nbmHeldRow (at (3)), quint64 (8));
+    QVERIFY (grey (at (2)) && grey (at (3)));
+    QVERIFY (at (2).text ().contains ("K1ABC <KH1DX> RR73") && at (2).text ().contains ("[BYP]"));   // la marca su tutti e due
+    QVERIFY (at (3).text ().contains ("W9XYZ <KH1DX> -10") && at (3).text ().contains ("[BYP]"));
+    int const above = at (1).userState (), below = at (4).userState ();
+    auto const belowFormat = at (4).blockFormat ();
+    QVERIFY (display.nbmRemoveHeldRow (8));
+    QCOMPARE (display.document ()->blockCount (), 4);
+    QVERIFY (at (1).text ().contains ("IK0NHT N5AAA -10") && at (2).text ().contains ("IC8TEM W4ABC EM75"));
+    QCOMPARE (at (1).userState (), above);
+    QCOMPARE (at (2).userState (), below);
+    QVERIFY (at (2).blockFormat () == belowFormat);
+    QVERIFY (!DisplayText::nbmHeldRow (at (1)) && !DisplayText::nbmHeldRow (at (2)));
+    QVERIFY (!display.nbmRemoveHeldRow (8));   // gia' tolta
+    QVERIFY (!display.nbmRemoveHeldRow (0));   // 0 = riga normale: mai
+
+    // 3) la prima riga del pannello, e l'ultima
+    QVERIFY (display.nbmRemoveHeldRow (7));
+    QCOMPARE (display.document ()->blockCount (), 3);
+    QVERIFY (at (0).text ().contains ("IK0NHT N5AAA -10"));
+    QCOMPARE (at (0).userState (), above);
+    int const last = at (1).userState ();
+    QVERIFY (display.nbmRemoveHeldRow (9));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (1).text ().contains ("IC8TEM W4ABC EM75"));
+    QCOMPARE (at (1).userState (), last);
+
+    // 4) sola nel pannello; poi pannello svuotato
+    display.clear ();
+    QVERIFY (show ("060530 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 10));
+    QVERIFY (display.nbmRemoveHeldRow (10));
+    QVERIFY (display.document ()->isEmpty ());
+    QVERIFY (show ("060530 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [PSK]"));
+    QVERIFY (!DisplayText::nbmHeldRow (at (0)) && !grey (at (0)));
+    QVERIFY (show ("060545 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 11));
+    display.clear ();
+    QVERIFY (!display.nbmRemoveHeldRow (11));
+
+    // anche quella confermata da PSK Reporter si aggiunge e non toglie quella buona; una riga normale prende il posto di quella buona,
+    // o di quella confermata se e' sola
+    display.clear ();
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-05"));
+    QVERIFY (show ("060600 -23  0.3 2128 ~  JY4CH IW8ELR JN70                     a9  [PSK]"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("IC8TEM IW8ELR R-05") && at (1).text ().contains ("[PSK]") && !grey (at (1)));
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-06"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("[PSK]") && at (1).text ().contains ("R-06"));
+    display.clear ();
+    QVERIFY (show ("060600 -23  0.3 2128 ~  JY4CH IW8ELR JN70                     a9  [PSK]"));
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-05"));
+    QCOMPARE (display.document ()->blockCount (), 1);
+    display.clear ();
+
+    // DXpedition con piu' messaggi insieme: via la grigia, la riga buona che arriva dopo non toglie quella dell'altra frequenza
+    QVERIFY (show ("060615 -10  0.3 1000 ~  K1ABC N5AAA -10"));
+    QVERIFY (show ("060615 -23  0.3 1060 ~  W9XYZ N5AAA R-12                     a3  [BYP]", 12));
+    QVERIFY (display.nbmRemoveHeldRow (12));
+    QVERIFY (show ("060615 -18  0.3 1060 ~  W9XYZ N5AAA R-12"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("K1ABC N5AAA -10") && at (1).text ().contains ("W9XYZ N5AAA R-12"));
+    // quello che esce col replay UDP: le colonne di WSJT-X, dove il messaggio comincia alla 24
+    auto const udp = DisplayText::nbmLineText (at (1));
+    QCOMPARE (udp.left (udp.indexOf (QChar::Nbsp)).mid (24).trimmed (), QString {"W9XYZ N5AAA R-12"});
+    display.clear ();
+
+    // 5) l'operatore legge le righe vecchie: togliere una riga piu' in alto o piu' in basso non gli sposta la vista
+    display.resize (420, 160);
+    display.show ();
+    for (int i = 0; i < 60; ++i)
+      QVERIFY (show (QString::asprintf ("0606%02d -12  0.3 %4d ~  CQ K%dAB%c EM12", i, 300 + 30 * i, i % 10, 'A' + i % 26) + (i == 5 || i == 58 ? "  a1  [BYP]" : ""),
+                     i == 5 ? 20 : i == 58 ? 21 : 0));
+    QApplication::processEvents ();
+    auto * const bar = display.verticalScrollBar ();
+    bar->triggerAction (QAbstractSlider::SliderPageStepSub);
+    bar->triggerAction (QAbstractSlider::SliderPageStepSub);
+    QApplication::processEvents ();
+    QVERIFY (bar->value () > 0 && bar->value () < bar->maximum ());
+    auto const reading = topVisibleLine (display);
+    QVERIFY (display.nbmRemoveHeldRow (20));
+    QApplication::processEvents ();
+    QCOMPARE (topVisibleLine (display), reading);
+    QVERIFY (display.nbmRemoveHeldRow (21));
+    QApplication::processEvents ();
+    QCOMPARE (topVisibleLine (display), reading);
+
+    // 6) la striscia «chi mi chiama»: anche li' la non confermata non toglie quella buona, e la confermata la sostituisce
+    display.clear ();
+    QVERIFY (show ("060700 -23  0.3  900 ~  IC8TEM F4ABC JN18                    a2  [BYP]", 30));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);              // da sola si vede
+    QVERIFY (show ("060715 -10  0.3  900 ~  IC8TEM F4ABC -05"));
+    QVERIFY (show ("060715 -24  0.3  904 ~  IC8TEM F4ABC RR73                    a4  [BYP]", 31));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+    QVERIFY (display.nbmCallsMe ().entries ().first ().text.contains ("F4ABC -05"));
+    style = nbm::WorkedStyle {};
+
+    // ne' il posto di un'altra stazione: tre posti in tutto
+    nbm::CallsMeList l;
+    auto const senders = [&l] {
+        QStringList s;
+        for (auto const& e : l.entries ()) s << e.sender + (e.held ? "?" : "");
+        return s.join (' ');
+      };
+    l.add ("a", "K1AAA", false, 1);
+    l.add ("b", "K2BBB", false, 1, true);
+    l.add ("c", "K3CCC", false, 1, true);
+    QCOMPARE (senders (), QString {"K3CCC? K2BBB? K1AAA"});    // c'e' posto: si vedono
+    l.add ("d", "K4DDD", false, 2);
+    QCOMPARE (senders (), QString {"K4DDD K3CCC? K1AAA"});     // chi chiama davvero prende il posto di una non confermata
+    l.add ("e", "K5EEE", false, 2);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});
+    l.add ("f", "K6FFF", false, 2, true);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});      // e tre che chiamano davvero restano tutti
+    l.add ("g", "K1AAA", false, 2, true);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});
+    l.clear ();
+    l.add ("h", "K6FFF", false, 3, true);
+    l.add ("i", "K6FFF/P", false, 3, true);
+    QCOMPARE (senders (), QString {"K6FFF/P?"});               // la piu' recente della stessa stazione
+    l.add ("l", "K6FFF", false, 3);
+    QCOMPARE (senders (), QString {"K6FFF"});                  // confermata
+  }
+
   // IC8TEM-Claude (8/12, schermo compatto): un periodo senza righe mostrate non lascia la sua riga grigia
   void emptyPeriodSeparatorReplaced ()
   {

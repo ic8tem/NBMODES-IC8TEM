@@ -773,7 +773,7 @@ namespace
             for (int g = 0; g < nbm::jtdxFull::GroupCount; ++g)
               {
                 Item it;
-                QStringList lines;
+                QStringList lines, advice;
                 int total = 0, different = 0;
                 for (auto const& c : res.changes)
                   {
@@ -794,6 +794,11 @@ namespace
                       }
                     if (changed) ++different;
                     lines << QString {"%1%2 = %3"}.arg (changed ? QString {"• "} : QString {"   "}, c.jtdxKey, c.jtdxText);
+                    if (!c.advice.isEmpty ())
+                      {
+                        lines << "      " + c.advice;
+                        if (!advice.contains (c.advice)) advice << c.advice;
+                      }
                   }
                 if (!total) continue;
                 it.keys = total;
@@ -805,6 +810,7 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                if (!advice.isEmpty ()) it.note = warn (advice.join ("; ")) + QStringLiteral (" · ") + it.note;   // voce 645, revisione
                 spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }

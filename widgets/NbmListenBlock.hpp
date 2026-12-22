@@ -36,6 +36,9 @@ namespace nbm
       void bind (Id id, QAction * holder, bool serie);
       // scelta non a due stati (tendina, numero): basta sapere se e' diversa da quella di serie
       void bindChoice (Id id, std::function<bool ()> differs);
+      // voce 646: un altro motivo, oltre al modo, per cui adesso l'opzione non ha effetto (vuoto = ha effetto)
+      void bindReason (Id id, std::function<QString ()> why);
+      QString reason (Id id) const;
       bool has (Id id) const;
       bool on (Id id) const;
       void set (Id id, bool on);
@@ -51,6 +54,7 @@ namespace nbm
         QPointer<QAbstractButton> box;
         QPointer<QAction> action;
         std::function<bool ()> differs;
+        std::function<QString ()> why;
         bool serie {false};
       };
       Item items_[IdCount];

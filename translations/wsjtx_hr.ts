@@ -28154,6 +28154,10 @@ Oštećena datoteka sačuvana je kao:
         <source>Trusted for this session: %1</source>
         <translation>Pouzdani u ovoj sesiji: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Kad je Bypass uključen, zadržano dekodiranje prikazuje se odmah s oznakom [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32618,6 +32622,38 @@ Radio se ponovno spaja kad pritisnete OK: provjerite PTT prije odašiljanja.</tr
         <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
         <source>Message filters</source>
         <translation>Filtri poruka</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (zemlja nije pronađena u cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nije pročitan)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, samo WAE: Filtri koriste DXCC zemlju)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtri su isključeni, a postavljeni su drugi filtri: uključite ih ručno</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtar je isključen u JTDX-u, unosi koji nisu kopirani: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>popis ignoriranih već sadrži pozivne znakove (%1): ručno uključite „Sakrij › popis ignoriranih”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nema ovaj način)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES uvijek pokreće MSK144 s %2 Hz)</translation>
     </message>
 </context>
 <context>

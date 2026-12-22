@@ -65,6 +65,9 @@ private Q_SLOTS:
     QCOMPARE (st.text.at (st.marker), QChar::Nbsp);
     st = style (QStringLiteral ("075430 -12  0.1 1484 ~  CQ LZ2ZD KN23") + QChar::Nbsp + QStringLiteral ("a7 (L) Bulgaria"), false);
     QVERIFY (st.text.endsWith (QStringLiteral ("Bulgaria a7 (L)")));
+    // voce 646: la marca delle a priori mostrate dopo sta subito dopo il pallino
+    st = style (QStringLiteral ("075430 -24  0.1 1484 ~  CQ LZ2ZD KN23") + QChar::Nbsp + QStringLiteral ("a1 [BYP] Bulgaria"), false);
+    QCOMPARE (st.text.mid (st.marker + 1), QStringLiteral ("[BYP] Bulgaria a1"));
   }
   // 8/12: «il pallino nel primo carattere utile dopo il rigo grigio»
   void markerAfterPeriodLine ()

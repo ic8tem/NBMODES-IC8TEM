@@ -23104,6 +23104,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>Αξιόπιστο για αυτή τη συνεδρία: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Με ενεργό το Bypass, μια κρατημένη αποκωδικοποίηση εμφανίζεται αμέσως με τη σήμανση [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -26999,6 +27003,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Αντίγραφα: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (η χώρα δεν βρέθηκε στο cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (το cty.dat δεν διαβάστηκε)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, μόνο WAE: τα Φίλτρα χρησιμοποιούν τη χώρα DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>τα Φίλτρα είναι ανενεργά και έχουν οριστεί άλλα φίλτρα: ενεργοποιήστε τα χειροκίνητα</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>φίλτρο ανενεργό στο JTDX, καταχωρίσεις που δεν αντιγράφηκαν: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>η λίστα αγνόησης έχει ήδη σήματα κλήσης (%1): ενεργοποιήστε χειροκίνητα το «Απόκρυψη › λίστα αγνόησης»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (το NBMODES δεν έχει αυτή τη λειτουργία)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (το NBMODES ξεκινά πάντα το MSK144 με %2 Hz)</translation>
     </message>
 </context>
 <context>

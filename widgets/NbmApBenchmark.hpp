@@ -84,8 +84,12 @@ namespace nbm
     bool grabWindow (QString const& png);
     ApFilterCore const& core () const {return core_;}
 
-    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[BIS]", "[MAN]", "[FID]", "[OFF]")
+    // riga da mostrare in Attivita' di banda con la marca della conferma ("[PSK]", "[BIS]", "[MAN]", "[FID]", "[OFF]"),
+    // oppure "[BYP]": ancora trattenuta, si vede solo perche' e' acceso Bypass (voce 646)
     Q_SIGNAL void released (nbm::ApEntry e, QString mark);
+    // voce 646: una riga gia' a schermo per il Bypass e' arrivata anche senza a priori nello stesso periodo: la riga buona la
+    // scrive il percorso normale, quella grigia si toglie
+    Q_SIGNAL void closed (quint64 id);
 
   private:
     void emitReleased (QList<ApEntry> const& list, QString const& mark, QString const& why);

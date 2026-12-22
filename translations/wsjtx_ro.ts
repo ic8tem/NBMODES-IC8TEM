@@ -23106,6 +23106,10 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <source>Trusted for this session: %1</source>
         <translation>De încredere pentru această sesiune: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Cu «Ocolire» pornită, o decodare reținută este afișată imediat cu marcajul [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27003,6 +27007,38 @@ Radioul se reconectează când apeși OK: verifică PTT-ul înainte de a transmi
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Copii: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (țară negăsită în cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat necitit)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, doar WAE: Filtrele folosesc țara DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrele sunt oprite și există alte filtre setate: activează-le manual</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtru oprit în JTDX, intrări necopiate: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>lista de ignorare are deja indicative (%1): activează manual «Ascunde › listă de ignorare»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nu are acest mod)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES pornește întotdeauna MSK144 de la %2 Hz)</translation>
     </message>
 </context>
 <context>

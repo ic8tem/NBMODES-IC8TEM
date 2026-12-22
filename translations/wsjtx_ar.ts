@@ -23112,6 +23112,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>موثوق لهذه الجلسة: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>عند تفعيل «تجاوز» يُعرض فك الترميز المحتجز فوراً مع العلامة [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27015,6 +27019,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>النسخ: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (الدولة غير موجودة في cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (لم يُقرأ cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2، WAE فقط: المرشحات تستخدم دولة DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>المرشحات متوقفة وهناك مرشحات أخرى مضبوطة: فعّل «المرشحات» يدوياً</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>المرشح متوقف في JTDX، الإدخالات التي لم تُنسخ: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>قائمة التجاهل تحتوي بالفعل على نداءات (%1): فعّل «إخفاء › قائمة التجاهل» يدوياً</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (هذا النمط غير موجود في NBMODES)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (يبدأ NBMODES نمط MSK144 دائماً من %2 Hz)</translation>
     </message>
 </context>
 <context>

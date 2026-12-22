@@ -23102,6 +23102,10 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Dipercaya untuk sesi ini: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Dengan Bypass aktif, dekode yang ditahan langsung ditampilkan dengan tanda [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -26995,6 +26999,38 @@ Radio dihubungkan ulang saat Anda menekan OK: periksa PTT sebelum memancar.</tra
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Salinan: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (negara tidak ditemukan di cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat tidak dibaca)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, hanya WAE: Filter memakai negara DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filter mati dan ada filter lain yang sudah diatur: aktifkan sendiri</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter mati di JTDX, entri yang tidak disalin: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>daftar abaikan sudah berisi tanda panggil (%1): aktifkan sendiri «Sembunyikan › daftar abaikan»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES tidak memiliki mode ini)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES selalu memulai MSK144 dari %2 Hz)</translation>
     </message>
 </context>
 <context>

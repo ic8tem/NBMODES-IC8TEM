@@ -80,7 +80,10 @@
   - **619**: riconfigurazione guidata: il passo 5 apriva Notifiche invece di Avanzate. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **620**: in sei lingue due pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **642**: la fase tardiva buttava via i CQ direzionali («CQ DX …», «CQ POTA …»). FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
-  - **643**: la fase tardiva buttava via le righe doppie delle DXpedition e gli scambi dei contest; la Multi Answer poteva mettere in coda la parola «RR73;». FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
+  - **643**: la fase tardiva buttava via le righe doppie delle DXpedition e gli scambi dei contest; la Multi Answer poteva mettere in coda la parola «RR73;». Seguito: rapporto ricevuto giusto nel log, DX speciali nelle righe doppie. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
+  - **644**: errori vecchi dei quattro manuali; nella finestra Filtri un quadrato di 6 caratteri in «mostra solo» nascondeva tutto. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb). HTML e PDF dei manuali, anche quelli del W&P, da rigenerare.
+  - **645**: importazione da JTDX: il perché dei valori scartati era solo in italiano; ora è in tutte le lingue. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
+  - **646**: Bypass non mostrava le decodifiche a priori trattenute; la riga «Trattieni le AP deboli» era grigia nei modi sbagliati. Seguito: righe trattenute in grigio, che non tolgono quelle buone. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **611** (bassa, sessione generale), dalla revisione della 590: Multi Answer, chiamata trovata dalla fase tardiva prima della fine del suo periodo (in FT4 quasi sempre: 6,2-7,4 s su 7,5): si rispondeva un giro dopo. FATTA il 22/12: la riga del periodo ancora in corso si serve subito, mai a TX accesa. Prova: test_nbm_multianswer_sim, lateLineBeforeItsPeriodEnds.
 - **Richieste di Felipe CE3SX** (22/12), approvate da IC8TEM («facciamo la richiesta 2, la richiesta 4 e le richieste per la cascade (Waterfall). tutto deve essere visibile in tutte le gui»), ramo `claude/v655-ce3sx-1ccddd`:
   - **656**: una banda tolta sparisce davvero, QO-100 compresa; un punto solo e una tabella per i pulsanti delle bande. FATTA il 22/12 (`test_nbm_band_visibility`, `test_nbm_choice_pill`).

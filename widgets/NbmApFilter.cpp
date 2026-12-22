@@ -446,6 +446,14 @@ namespace nbm
     return r;
   }
 
+  bool ApFilterCore::markSeen (quint64 id)
+  {
+    auto const it = entries_.find (id);
+    if (it == entries_.end () || it->seen) return false;
+    it->seen = true;
+    return true;
+  }
+
   QList<ApEntry> ApFilterCore::onPskAnswer (QSet<QString> const& active, QString const& band, qint64 queryMs, qint64 nowMs,
                                             bool complete, int coverS)
   {

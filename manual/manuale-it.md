@@ -330,6 +330,12 @@ principale** e il capitolo **Scorciatoie utili**.
 - **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 618, trovata in revisione). Con i filtri che nascondono
   molte righe spariva prima, a volte subito. Con **Riga vuota tra i periodi di decodifica** spenta non spariva più, e
   **Nuovo periodo in alto** non funzionava.
+- **Con Bypass si vedono anche le decodifiche a priori trattenute** (voce 646), in grigio con la marca **[BYP]**: sono
+  solo da leggere. Quando arriva la conferma resta solo la riga confermata, e nessuna toglie più dalla lista una riga
+  buona della stessa stazione. Nel pannello **Altro…** la riga **Trattieni le AP deboli non confermate** si può usare
+  anche in Q65, JT65 e FST4, e la soglia va da −30 a +30 dB. Vedi «Decodifiche a priori».
+- **Quadrati di 6 caratteri nei Filtri** (voce 644): «KN05AB» in **mostra solo** toglieva tutte le righe con un locatore,
+  anche quelle di KN05. Ora vale per tutto KN05.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
@@ -343,8 +349,12 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 - **La fase tardiva non butta più via i CQ direzionali** (voce 642, IK0NHT): «CQ DX», «CQ POTA» e simili si scartavano
   come messaggi sbagliati. Lo stesso per le righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e per gli
   scambi dei contest (voce 643). Nei suoi registri le righe perse così erano 43 in tre giorni. I nominativi devono essere
-  noti come prima. La Multi Answer ora legge bene le righe doppie: prima poteva mettere in coda la parola «RR73;». Vedi «FT8
-  e FT4 in tre tempi».
+  noti come prima. La Multi Answer ora legge bene le righe doppie: prima poteva mettere in coda la parola «RR73;». E se la
+  DXpedition ha un nominativo speciale (EM35UARL, VP2V/WE9G) la sequenza segue anche il rapporto per te scritto in una riga
+  doppia. Vedi «FT8 e FT4 in tre tempi».
+- **Il rapporto ricevuto nel log è quello giusto** (voce 643, trovata in revisione). Se la fase tardiva leggeva una riga
+  del tuo DX per un'altra stazione («R6NA A33AA +12»), nel log finiva il rapporto dell'altro; lo stesso con un doppio clic
+  su una riga così. Nei registri di IC8TEM è successo in 3 QSO su 283 ricontrollati.
 - **Motore sensibile** (voci 575 e 582): un 73, RR73 o RRR dubbio («?») di un'altra stazione non chiude più il tuo QSO;
   lo chiude solo se viene dal tuo DX ed è per te. Il doppio clic su una riga col «?» ora vale come su una riga sicura
   (prima non faceva niente, nemmeno su un CQ); le scelte automatiche continuano a scartarla. Vedi «Motore sensibile
@@ -1190,7 +1200,7 @@ Vedi i capitoli **Multi Answer** e **Caccia W&P+**.
 - **Vista JTDX**: CL, AutoTX e Tx/Rx Split.
 - **Filtri** (voce 86): tasto destro sul pulsante Filtri della compatta con le opzioni generali; pulsante **Locatori e DXCC…**; il DX in corso resta sempre visibile.
 - **Ripetizioni senza risposta**: casella «poi CQ»; spenta, la TX si ferma.
-- **Aggancio di un nominativo** (voce 90) e pulsante **W&P** in tutte le viste (voce 99), con la scelta **«CQ:»** anche nel menu (**☰ › Risposta ai CQ (CQ:)** e **Accessori › FT8/FT4 › Risposta ai CQ (CQ:)**, voce 101). Molte caselle che prima stavano solo nella scheda Opzioni ascolto sono anche nei menu Decodifica e Strumenti. Tutto spiegato nel **Manuale Wait and Pounce**.
+- **Aggancio di un nominativo** (voce 90) e pulsante **W&P** in tutte le viste (voce 99), con la scelta **«CQ:»** anche nel menu (**☰ › Automatismi › Risposta ai CQ (CQ:)**, voce 101). Molte caselle che prima stavano solo nella scheda Opzioni ascolto sono anche nei menu Decodifica e Strumenti. Tutto spiegato nel **Manuale Wait and Pounce**.
 - **Rispondi a tutti al mio CQ** (voce 133): spunta **Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)** nelle opzioni della Caccia W&P+ e nel menu, spenta all'inizio.
 - **Auto-sequenza**: a «MIOCALL DX R locatore» Tx4 risponde sempre RR73.
 - **Meteor scatter**: riconoscitore MS a priori (voce 23); righe sospette in grigio con ⚠ (voce 24).
@@ -1436,18 +1446,26 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 - i **paesi Wanted** di JTDX: ogni prefisso diventa il nome del paese dal cty.dat, anche le entità WAE (IS0 Sardegna,
   IT9 Sicilia); i prefissi con l'asterisco («*IT9», «*TA1») ora si riconoscono;
 - i filtri di JTDX che **nascondono** nominativi o paesi, ma solo se in JTDX erano accesi: i nominativi vanno
-  nell'**elenco esclusi** (con **Nascondi le stazioni dell'elenco esclusi** acceso), i paesi nella riga **nascondi** del **DXCC** nella finestra Filtri; le entità
+  nell'**elenco esclusi** (e si accende **Nascondi le stazioni dell'elenco esclusi**, ma solo se l'elenco era vuoto: se aveva già dei nominativi lo accendi tu), i paesi nella riga **nascondi** del **DXCC** nella finestra Filtri; le entità
   che sono solo WAE si scartano e il riepilogo lo dice;
 - «nascondi i messaggi trasmessi» di JTDX, che accende **Nascondi le TX interrotte**;
 - il numero di passate FT8 (da 1 a 3): vale `NFT8Passes` di JTDX (da rc8), oppure `NFT8Cycles` nei file delle versioni
   precedenti;
+- dal decoder, oltre alle passate: modo in uso (FT8, FT4…), profondità, numero di thread di FT8, **Sensibilità del
+  decoder** e **Sensibilità della frequenza RX QSO**, ricerca a banda larga del nominativo DX, duplicati FT8 nascosti,
+  **SWL**, **Decodifica dopo il ritardo EME** e decodifica solo dentro il filtro RX della radio (riga **JTDX:
+  Decodificatore** della tabella);
 - con l'audio TCI di JTDX si accendono insieme **Audio RX via TCI** e **Audio TX via TCI** (prima la radio non
   modulava).
 
 Non si prendono: password, token e chiavi; gli avvisi sonori, perché NBMODES non suona mai (vedi «Bip e avvisi sonori» nel
 capitolo **Colori, notifiche e filtri**); gli stati «Wanted»; il filtro di parole; «solo CQ», le bande a orario, le
-regole di risposta automatica, i profili contest e le impostazioni del decoder di JTDX. Nel registro dettagliato una riga dice quante chiavi c'erano nel
-file, quante sono state importate e quante ignorate.
+regole di risposta automatica, i profili contest e le altre impostazioni del decoder di JTDX (per esempio
+`Aggressive` e `nTrials`, che hanno una scala diversa). Nel registro dettagliato una riga dice quante chiavi c'erano nel
+file, quante sono state importate e quante ignorate. I valori scartati si leggono fermando il mouse sulla riga
+**Valori JTDX fuori dall'intervallo di NBMODES** della finestra; per i paesi c'è scritto anche il perché. Quello che devi
+accendere tu (i Filtri, l'elenco esclusi) è scritto col ⚠ nella riga del suo gruppo (dalla versione dopo la 1.12.0, nella
+lingua del programma).
 
 > **Attenzione:** se chiudi la finestra di benvenuto con **Più tardi**, i valori importati che dovevano finire nelle
 > Impostazioni vengono scartati.
@@ -2764,7 +2782,8 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 - **Grigio con ✓** = acceso, ma in questo modo senza effetto.
 - **NB2** è un pulsante solo: in FT8, FT4 e Q65 è «NB2 con e senza», in MSK144 «NB2 che risparmia i ping».
 - **Bypass** fa passare tutte le righe: accendendolo si spengono Filtri e CQ/73, e viceversa. Dalla 1.11.0 c'è anche
-  un pulsante **Bypass** nella testata di **Attività di banda**, in tutte le viste e sempre visibile (vedi «Filtri»).
+  un pulsante **Bypass** nella testata di **Attività di banda**, in tutte le viste e sempre visibile (vedi «Filtri»). Dalla versione
+  dopo la 1.12.0 fa vedere subito anche le decodifiche a priori trattenute, in grigio con la marca **[BYP]** (vedi «Decodifiche a priori»).
 - Il pulsante della profondità mostra la scelta in uso: **Veloce ▾**, **Normale ▾** o **Profondo ▾**.
 - **Clic destro su Filtri**: Finestra Filtri…, Solo stazioni LoTW, Nascondi già lavorati, Lavorato = gruppo di bande, Solo nuovi.
 - **Altro (n)**: apre il pannello; **n** dice quante scelte del pannello sono diverse da quelle di serie.
@@ -2809,13 +2828,14 @@ Prima di mostrare una riga tardiva NBMODES controlla che sia credibile:
 
 - il messaggio deve avere un formato normale: nominativi, locatore, rapporto, RR73/RRR/73, ma anche CQ direzionali («CQ DX», «CQ POTA»), righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e scambi dei contest. Un CQ con un numero («CQ 253») si scarta;
 - **ogni nominativo** deve essere noto: presente in ALLCALL7.TXT o CALL3.TXT, oppure sentito nell'ultima ora, oppure il tuo, oppure quello scritto nella casella **Nominativo DX** (anche nella forma base: se nella casella c'è IK0NHT/P vale anche IK0NHT, e viceversa);
-- una riga con un nominativo non risolto («<...>») viene scartata. In una riga doppia può restare non risolto solo chi trasmette.
+- una riga con un nominativo non risolto («<...>») viene scartata. In una riga doppia può restare non risolto solo chi trasmette;
+- una riga doppia con una parte **per te** passa sempre: l'altra stazione la sente la DXpedition e non tu, quindi può mancare dagli elenchi.
 
 Le righe tardive passano poi dagli stessi filtri delle righe normali (vedi «Filtri» più avanti). Una riga tardiva **per te** nascosta da un filtro di visibilità (per esempio già lavorati o LoTW) resta nascosta solo in Attività di banda: arriva comunque alla finestra Frequenza RX e alla Multi Answer.
 
 ### Cosa si vede
 
-Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva, anche dentro la riga doppia di una DXpedition), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
+Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva, anche dentro la riga doppia di una DXpedition), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). In **Hound** e in **Fox** no: lì una riga tardiva si vede soltanto. Se in Hound arriva così il tuo RR73, ferma la TX e registra il QSO tu. Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
 
 Nelle righe deboli (−20 dB o meno) il mittente viene confrontato con PSK Reporter: se risulta attivo, a fine riga compare **✓PSK**. È solo una conferma: un mittente che non è su PSK Reporter non viene mai scartato per questo.
 
@@ -3044,13 +3064,17 @@ Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. S
 - **Trattieni solo le decodifiche a priori più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
 - **Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)**: spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come senza filtro.
 
+Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: la riga **Trattieni le AP deboli non confermate** e la soglia accanto, da −30 a +30 dB. Nei modi senza AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia perché lì il filtro non fa niente: il fumetto dice il motivo.
+
 ### Cosa succede a una decodifica trattenuta
 
 1. Va solo in ALL.TXT: non arriva ad Attività di banda, Frequenza RX, auto-sequenza, Multi Answer, spot.
-2. Viene mostrata, con una marca a fine riga, appena è confermata:
+2. Viene mostrata, con una marca dopo il messaggio, appena è confermata:
    - **[PSK]**: il mittente risulta attivo su PSK Reporter sulla banda negli ultimi 5 minuti;
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
 3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer, delle stazioni negli slot) si mostrano **sempre subito**.
+4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass.
+5. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
 
@@ -3059,15 +3083,15 @@ La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le A
 - **Statistiche dall'avvio**: per modo e sigla, quante AP sono state confermate subito o più tardi da PSK Reporter, dalla ripetizione, quante sono in attesa o dubbie; **Azzera statistiche**.
 - **Decodifiche trattenute e dubbie** (con **Solo in attesa e dubbie**): selezioni una o più righe e
   - **Mostra le selezionate in Attività di banda**: escono con la marca **[MAN]** e non vanno mai all'auto-sequenza, all'Auto CQ o alla Multi Answer;
-  - **Fidati sempre del mittente (questa sessione)**: le righe selezionate escono con la marca **[FID]** e, fino alla chiusura del programma, le AP di quel mittente non vengono più trattenute.
+  - **Fidati sempre del mittente (questa sessione)**: le righe selezionate escono con la marca **[MAN]**, le altre dello stesso mittente ancora in attesa con **[FID]**; fino alla chiusura del programma le AP di quel mittente non vengono più trattenute.
 - Spegnendo il filtro le righe ancora trattenute escono con la marca **[OFF]**.
 
-**Esempio.** In FT8 sui 20 m arriva «CQ K1ABC FN42 a1» a −24 dB. Non la vedi subito: è in ALL.TXT. Due minuti dopo K1ABC risulta attivo su PSK Reporter e la riga compare in Attività di banda con **[PSK]**.
+**Esempio.** In FT8 sui 20 m arriva «CQ K1ABC FN42 a1» a −24 dB. Non la vedi subito: è in ALL.TXT. Due minuti dopo K1ABC risulta attivo su PSK Reporter e la riga compare in Attività di banda con **[PSK]**. Con **Bypass** acceso la vedi subito, grigia, con **[BYP]**.
 
 ### Errori comuni
 
-- «Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio alza la soglia (per esempio −24 dB) invece di spegnerlo.
-- Rispondere a una riga **[MAN]** aspettandosi l'auto-sequenza: le righe mostrate a mano non la avviano, chiama tu.
+- «Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio abbassa la soglia (per esempio −24 dB: ne trattiene meno) invece di spegnerlo.
+- Rispondere a una riga **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** o **[BYP]** aspettandosi l'auto-sequenza: queste righe si leggono soltanto, chiama tu.
 
 ## Nominativi composti e hash
 
@@ -3146,6 +3170,7 @@ Altri segni che puoi trovare sulla riga:
 | **(L)** | riga della fase tardiva |
 | **d** a fine riga | recuperata col drift |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | decodifica a priori confermata o mostrata a mano (vedi «Decodifiche a priori») |
+| **[BYP]**, riga grigia (rossa se chiama te) | decodifica a priori ancora trattenuta: la vedi solo perché è acceso Bypass |
 | **✓PSK** | mittente confermato attivo su PSK Reporter |
 
 Il **⚠** viene da una piccola rete che stima le decodifiche false. Il fumetto dice: «⚠ Decodifica dubbia: il controllo delle decodifiche false (N2) giudica questa riga probabilmente falsa…». Nei modi meteor scatter a testo il ⚠ segna una riga con meno di due nominativi, che spesso è rumore. La riga viene solo segnata, mai tolta: controllala prima di rispondere.
@@ -3157,7 +3182,7 @@ Nei temi scuri il testo normale è quasi bianco, per cui il grigio e il grassett
 - **Grigio** (colore «Altro messaggio standard», si cambia in Impostazioni › Notifiche):
   - il **tuo DX** (il nominativo nella casella DX) sta facendo QSO con un'altra stazione: le sue righe vanno in grigio, così vedi che è occupato e che non sono da cliccare;
   - con **Colore su tutte le righe** acceso, le righe di QSO fra altri (rapporti, R-xx, RR73) che non sono CQ o 73;
-  - le **decodifiche incerte** e quelle dubbie col ⚠ (queste hanno un grigio loro, non quello di «Altro messaggio standard»).
+  - le **decodifiche incerte**, quelle dubbie col ⚠ e quelle a priori ancora trattenute, con **[BYP]** (queste hanno un grigio loro, non quello di «Altro messaggio standard»).
 - **Grassetto**:
   - i messaggi **per te**, sempre su sfondo rosso con testo nero (dalla 1.11.0, in tutti i temi);
   - le righe con una **novità** (DXCC, quadrato, prefisso o nominativo nuovi): tutta la riga ha lo sfondo della novità.
@@ -3260,7 +3285,7 @@ In alto la pillola **Filtri accesi**. Poi:
 
 1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce** (spenta di serie; dalla versione dopo la 1.12.0, se è accesa, il W&P, il Best S+P e la Caccia W&P+ non chiamano le stazioni nascoste da questi filtri; se è spenta possono chiamare anche una stazione che non vedi in Attività di banda; chi chiama te, il DX in corso, la coda della Caccia, i Ricercati, l'aggancio e le parole di **passa sempre** non cambiano); **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto (dalla versione dopo la 1.12.0 anche per paesi, quadrati e continenti, e anche per le righe tardive e per quelle a priori confermate dopo); la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
 2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Una stazione di cui NBMODES non conosce il paese (marittimo mobile `/MM`, aereo `/AM`, prefisso nuovo) non è di nessun continente: queste pillole non la nascondono (dalla versione dopo la 1.12.0). Se non la vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**: con **Filtri accesi** e la pillola **cluster** vale anche per gli spot del cluster.
-3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
+3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»). Anche lo spazio separa le voci: un nome di più parole («San Marino», «EU Russia») non funziona e può prendere un altro paese («EU» è la Bielorussia). Scrivi il prefisso (T7, UA; K per gli Stati Uniti). Quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»; NBMODES ne guarda 4: una voce di 6 in **mostra solo** vale per tutto il suo quadrato, in **nascondi** non toglie niente). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
 4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** guarda solo l'inizio del nominativo di chi trasmette, in tutte e tre le liste. Anche quando **nascondi** o **mostra solo** le tolgono da Attività di banda, le righe per te si vedono sempre e quelle del DX in corso arrivano sempre all'auto-sequenza: vedi «Cosa passa sempre». **passa sempre** vince sulle altre due liste, sui territori, su **lavorati prima**, **nominativi <...>**, **DXCC sconosciuti** e **solo CQ/RR73/73**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound. In **passa sempre** scrivi nominativi interi. Per un prefisso, per esempio 9A, accendi anche **guarda solo il nominativo di chi chiama**: senza, passa anche DL9ABC. Non scriverci parole come «CQ»: passerebbero tutte le righe che le contengono, anche quelle nascoste da paesi e continenti.
 5. **Stazioni lavorate e ignorate**: una tabella con tre righe e tre colonne (**lavorati prima**, **lavorati oggi**, **elenco esclusi**):
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
@@ -3268,11 +3293,11 @@ In alto la pillola **Filtri accesi**. Poi:
    - **Evidenzia**: la riga si vede evidenziata; in più la pillola **lista bianca**.
 6. **Nascondi messaggi** (come JTDX): **liberi**, **contest** (CQ FD/RU/TEST e scambi di contest), **telemetria**; e nella riga sotto **nominativi <...>** (nominativo non risolto, non puoi rispondere), **DXCC sconosciuti** (spesso decodifiche false), **solo CQ/RR73/73** (chi è libero adesso o fra poco).
 7. **lavorati oggi vale anche per ieri (UTC)**.
-8. **Territori**: fino a quattro territori (nome del paese o una sua parte, come nell'elenco DXCC) da nascondere o evidenziare.
+8. **Territori**: fino a quattro territori da nascondere o evidenziare. Scrivi il nome come si legge a destra della riga in Attività di banda, o una sua parte, con le stesse maiuscole: «U.S.A.», «EU Russia», «Germany». «United States» o «italy» non funzionano.
 
-In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**. Dalla versione dopo la 1.12.0, sugli schermi bassi il contenuto si scorre con la rotella e questi pulsanti restano sempre in vista.
+In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla** (scarta le modifiche, tranne le pillole dei punti 5, 6 e 8 e quella della riga **Lavorati:**, che valgono subito al clic), **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**. Dalla versione dopo la 1.12.0, sugli schermi bassi il contenuto si scorre con la rotella e questi pulsanti restano sempre in vista.
 
-**Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, premi **OK** e accendi **Filtri accesi**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
+**Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, accendi **Filtri accesi** in alto a destra e premi **OK**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
 
 > **Perché vedo ancora degli europei in Frequenza RX?** Di serie quella finestra mostra chi trasmette sulla tua frequenza RX (entro 10 Hz) anche se i filtri lo nascondono in Attività di banda, come in JTDX. È utile per vedere chi chiama sopra il DX. Se non vuoi queste righe, accendi **anche Frequenza RX** nella finestra Filtri: spariscono anche lì le righe nascoste dai filtri, da **CQ/73** e dalle scelte **Nascondi**. Restano le righe per te, quelle del DX in corso e, mentre hai un DX in corso, il testo libero (per esempio «TNX 73 GL», che non contiene nominativi). Le **parole chiave** valgono in tutte e due le finestre anche con la pillola spenta, con le stesse eccezioni. Per le righe arrivate in ritardo (L) è così anche per gli altri filtri, tranne **CQ/73**.
 
@@ -3283,7 +3308,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 - Se una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX, e la ricevono anche l'auto-sequenza e la Multi Answer. Il W&P e «CQ: il primo» non la scelgono. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0; prima le parole chiave la buttavano via del tutto).
 - Una riga del **DX in corso** che non è per te (per esempio quando risponde a un altro), tolta nello stesso modo, in FT8, FT4 e FST4 si vede in Frequenza RX, perché la frequenza RX segue il DX (se spegni **La frequenza RX segue il DX se si sposta**, solo quando lui è entro 10 Hz dalla tua frequenza RX). In JT65, JT4 e JT9 si vede solo entro 10 Hz e senza le funzioni VHF. In Q65, in Hound e con il W&P armato non si vede. L'auto-sequenza la riceve sempre.
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
-- Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati.
+- Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati. Si vedono anche le decodifiche a priori trattenute, in grigio con **[BYP]** (vedi «Decodifiche a priori»).
 - Nei modi meteor scatter valgono solo i paesi (DXCC mostra solo/nascondi); continenti, quadrati, «solo nuovi» e «nascondi già lavorati» non tolgono righe.
 
 ### Solo stazioni LoTW
@@ -3329,7 +3354,7 @@ Accanto a **Ricercati** c'è anche la casella **Nascondi**:
 
 La scelta resta fra un avvio e l'altro; di serie è spenta.
 
-Nella stessa vista: **Risp. B4** acceso = rispondi anche alle stazioni già lavorate sulla banda (spento = «Ignora le stazioni lavorate prima sulla banda»); vale solo con W&P armato o TX accesa e l'elenco esclusi vince sempre.
+Nella stessa vista: **Risp. B4** acceso = rispondi anche alle stazioni già lavorate sulla banda (spento = «Ignora le stazioni lavorate prima sulla banda»); vale solo con W&P armato o TX accesa e con **Bypass** spento. La pillola **elenco esclusi** della riga **Ignora** (finestra Filtri), se è accesa, vince sempre su **Risp. B4**. Quella della riga **Nascondi** vince solo con **Bypass** spento e fuori dai modi meteor scatter. Di serie sono spente tutte e due.
 
 ### Filtri verso gli altri programmi (UDP)
 
@@ -4006,8 +4031,8 @@ resta in ascolto pulito; quando chiama qualcuno con Abilita TX la sequenza ripre
 
 Con **File › Salva ▸ Salva l'audio dei periodi decodificati**, in MSK144 NBMODES non salva il periodo intero ma un **WAV
 corto per ogni ping decodificato**: 1 s prima e 4 s dopo la decodifica (5 s in tutto; vicino al bordo del periodo la
-finestra si sposta per restare di 5 s). Due righe dello stesso ping finiscono in un solo file. **Salva tutto l'audio** e
-Alt+V salvano ancora il periodo intero. I nomi usano l'orologio corretto di NBMODES.
+finestra si sposta per restare di 5 s). Due righe dello stesso ping finiscono in un solo file. **Salva tutto l'audio**
+salva ancora il periodo intero. I nomi usano l'orologio corretto di NBMODES.
 
 ### Pulizia del segnale: ZAP e NB2
 
@@ -6073,7 +6098,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
 **Cosa si vede.** Dopo 5 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 6 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti). La TX si ferma e **Abilita TX** si spegne: quando l'audio torna lo riaccendi tu.
 
-**Audio muto.** A volte la scheda funziona e manda dati, ma dentro non c'è nessun suono: la radio è spenta o ha lo squelch chiuso, il cavo è staccato, il canale virtuale è quello sbagliato o vuoto, l'ingresso è silenziato in Windows, oppure Vol RX o AGC sono al minimo. Succede anche se Windows 10 o 11 non lascia usare il microfono ai programmi (Impostazioni di Windows, *Privacy › Microfono*: le app desktop devono poterlo usare). In questo caso compare il riquadro **«Audio di ricezione muto»**, con la sorgente e da quanti secondi dura. Arriva dopo un periodo intero di ascolto senza suoni, mai prima di 20 s (65 s con i periodi da un minuto); il tempo in cui trasmetti, o in cui la radio trasmette per un altro programma, non conta. La TX non viene fermata. Se nel riquadro c'è già un altro errore, per esempio quello del CAT, l'avviso si aggiunge sotto e non lo copre. Quando il suono torna l'avviso sparisce da solo; se lo chiudi tu, non ricompare fino al silenzio seguente. Il caso è venuto dal registro di IK0NHT.
+**Audio muto.** A volte la scheda funziona e manda dati, ma dentro non c'è nessun suono: la radio è spenta o ha lo squelch chiuso, il cavo è staccato, il canale virtuale è quello sbagliato o vuoto, l'ingresso è silenziato in Windows, oppure Vol RX o AGC sono al minimo. Succede anche se Windows 10 o 11 non lascia usare il microfono ai programmi (Impostazioni di Windows, *Privacy › Microfono*: le app desktop devono poterlo usare). In questo caso compare il riquadro **«Audio di ricezione muto»**, con la sorgente e da quanti secondi dura. Arriva dopo un periodo intero di ascolto senza suoni, mai prima di 20 s (65 s con i periodi da un minuto); il tempo in cui trasmetti, o in cui la radio trasmette per un altro programma, non conta. La TX non viene fermata. Se nel riquadro c'è già un errore più importante, per esempio quello del CAT, l'avviso aspetta: compare quando quello si risolve o lo chiudi, se l'audio è ancora muto. Intanto il suo titolo si legge fermando il mouse sul riquadro. Quando il suono torna l'avviso sparisce da solo; se lo chiudi tu, non ricompare fino al silenzio seguente. Il caso è venuto dal registro di IK0NHT.
 
 **Cosa controllare, in ordine:**
 
@@ -6202,7 +6227,7 @@ Controlla queste cause, dalla più frequente:
 
 ## Righe strane o in ritardo
 
-- **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
+- **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Per vedere subito quelle nuove accendi **Bypass**: escono in grigio con **[BYP]**. Quelle già trattenute si mostrano dalla finestra Benchmark a priori. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
 - **Righe con «(L)».** Vengono dalla fase tardiva, che rilegge l'audio durante il periodo dopo. Si cliccano come le altre.
 - **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile, se l'hai acceso: sono segnali che gli altri decoder non hanno letto. Un RR73, RRR o 73 col solo «?» chiude il QSO soltanto se è della stazione che stai lavorando e diretto a te. Se fai doppio clic tu su una riga con «?», NBMODES la tratta come una riga sicura; le scelte automatiche la ignorano. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
 - **Righe con «⚠».** Col mouse sopra, il fumetto spiega: in FT8/FT4 il controllo delle decodifiche false giudica la riga probabilmente falsa; nei modi meteor scatter a testo una riga con meno di due nominativi spesso è rumore. La riga viene solo segnata, mai tolta.

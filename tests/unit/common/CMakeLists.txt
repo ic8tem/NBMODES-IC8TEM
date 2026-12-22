@@ -1056,6 +1056,7 @@ endif ()
 # trattenuta/confermata/dubbia con orologio finto (niente rete ne' decoder)
 add_executable (test_nbm_ap_filter test_nbm_ap_filter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmApFilter.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPskConfirm.cpp)
 target_include_directories (test_nbm_ap_filter PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_ap_filter PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 646
 target_link_libraries (test_nbm_ap_filter Qt5::Test)
 add_test (NAME test_nbm_ap_filter COMMAND test_nbm_ap_filter)
 set_tests_properties (test_nbm_ap_filter PROPERTIES TIMEOUT 30)

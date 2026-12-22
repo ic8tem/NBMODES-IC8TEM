@@ -27573,7 +27573,7 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation>Display</translation>
+        <translation>Grafica</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
@@ -29074,7 +29074,7 @@ campo commenti.</translation>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Display). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Grafica). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>
@@ -31300,6 +31300,10 @@ Il file rovinato è conservato come:
         <location filename="../widgets/NbmApBenchmark.cpp" line="240"/>
         <source>Trusted for this session: %1</source>
         <translation>Fidati per questa sessione: %1</translation>
+    </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Con Bypass acceso una decodifica trattenuta si vede subito, con la marca [BYP].</translation>
     </message>
 </context>
 <context>
@@ -35882,6 +35886,38 @@ La radio si ricollega quando premi OK: controlla il PTT prima di trasmettere.</t
             <numerusform>%n diversa</numerusform>
             <numerusform>%n diverse</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (paese non trovato nel cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat non letto)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, solo WAE: i Filtri guardano il paese DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>i Filtri sono spenti e ci sono altri filtri impostati: accendili tu a mano</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtro spento in JTDX, voci non copiate: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>l&apos;elenco esclusi ha già dei nominativi (%1): accendi tu a mano «Nascondi › elenco esclusi»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES non ha questo modo)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES fa partire MSK144 sempre da %2 Hz)</translation>
     </message>
 </context>
 <context>

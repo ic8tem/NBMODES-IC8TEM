@@ -14,6 +14,7 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "widgets/NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "widgets/NbmLateBatch.hpp"   // voce 484
 #include "widgets/NbmChildProcess.hpp"   // voce 559
 #include "widgets/NbmCpuLoad.hpp"       // voce 602: weakPc
@@ -621,7 +622,10 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       auto const msg = lateNorm (m.captured (5));
       if (nbmLateAlreadySeen (msg)) {++known; continue;}
       QString why;
-      if (!nbmLatePlausible (msg, &why))
+      // voce 643, revisione: la riga doppia con una meta' per me passa sempre. L'altra stazione la sente il DX e non io, e puo'
+      // mancare dagli elenchi: «IC8TEM RR73; OH4JFN <A33AA> -18» si scartava per OH4JFN. Falsa non puo' essere: qui nessun
+      // decoder parte dal mio nominativo per una riga doppia (a priori c'e' solo in Hound, nella decodifica normale)
+      if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () && !nbmLatePlausible (msg, &why))
         {
           ++rejected;
           ++m_nbmLateRejected;

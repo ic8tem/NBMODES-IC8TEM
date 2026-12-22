@@ -38,8 +38,9 @@ namespace nbm
   }
 
   // IC8TEM-Claude (22/12, voce 643): riga doppia di una DXpedition, o di MSHV con piu' stazioni insieme: in «A RR73; B <LUI>
-  // -10» l'RR73 e' per A e il rapporto per B. Rende la riga del decoder col solo messaggio per me («A LUI RR73» o «B LUI
-  // -10») e «?», «a7» e «(L)» nelle loro colonne; vuota se la riga non e' doppia o non e' per me
+  // -10» l'RR73 e' per A e il rapporto per B. Rende la riga del decoder col solo messaggio per me («A <LUI> RR73» o «B <LUI>
+  // -10») e «?», «a7» e «(L)» nelle loro colonne; vuota se la riga non e' doppia o non e' per me. Revisione: LUI resta fra <>,
+  // se no «IC8TEM EM35UARL -04» e' un testo libero e la sequenza non lo segue; «...» (non risolto) resta come arriva
   inline QString dualLineForMe (QString line, QString const& myCall)
   {
     if (!line.contains (QLatin1String (" RR73; "))) return {};
@@ -49,7 +50,8 @@ namespace nbm
     if (me.isEmpty () || !m.hasMatch ()) return {};
     bool const closing = addressBase (m.captured (1)) == me;
     if (!closing && addressBase (m.captured (2)) != me) return {};
-    auto const text = m.captured (closing ? 1 : 2) + ' ' + m.captured (3) + ' ' + (closing ? QStringLiteral ("RR73") : m.captured (4));
+    auto const dx = m.captured (3) == QLatin1String ("...") ? m.captured (3) : '<' + m.captured (3) + '>';
+    auto const text = m.captured (closing ? 1 : 2) + ' ' + dx + ' ' + (closing ? QStringLiteral ("RR73") : m.captured (4));
     return line.replace (m.capturedStart (), m.capturedLength (), text.leftJustified (m.capturedLength ()));
   }
 }
