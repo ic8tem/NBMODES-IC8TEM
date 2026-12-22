@@ -2365,6 +2365,10 @@ Den tilbakestilte Hamlib brukes etter omstart</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ Dette kan ikke angres.</translation>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Ny profil: navn, kallesignal og lokator</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensasjon (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med og uten (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Også fra 50 MHz og opp (6 m, 4 m, 2 m og høyere)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-parametere…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Hold bare tilbake AP-dekodinger svakere enn dette</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Også fra 50 MHz og opp</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m og høyere</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP og midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyvalg på rad (hvis det er plass)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Siste varsler</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Ingen virkning i Fox og Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Når «Forbigå» er på, vises en holdt dekoding med en gang med merket [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Hold bare tilbake AP-dekodinger svakere enn</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Sletter profilen som er i bruk, etter en bekreftelse.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Viser Fil, Vis, Dekod og de andre menyene også ved siden av ☰ Meny når vinduet er bredt nok til alle.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoderen prøver sannsynlige meldinger, for eksempel dem med kallesignalet ditt.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Holder svake AP-dekodinger tilbake også fra 50 MHz og opp; av som standard.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Åpner mottaksvalgene, med nivået i dB som AP-dekodinger holdes tilbake under.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>De siste 20 korte varslene med klokkeslett: loggførte QSO-er, avslag, feil.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Profile in use</source>
         <translation>Profil i bruk</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>I FT4 er AP alltid på, unntatt med dybden «Rask».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Her er AP alltid på og kan ikke slås av.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>I JT65 trenger AP ett av disse: VHF-funksjoner, undermodus B eller C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>I FT4 er AP av med dybden «Rask» og i Fox eller Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Her er AP av og kan ikke slås på.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 har ingen AP-bryter.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med og uten (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensasjon (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekod › PC-effekt › Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Tilpass dekoderen til PC-ens ytelse</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekod › AP og midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Aktiver AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekod › Driftgjenoppretting (fra 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 sen fase</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyvalg på rad (hvis det er plass)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Av som standard. Fil, Vis, Dekod og de andre menyene også ved siden av ☰ Meny i den blå linjen, i normal visning og JTDX-visning. Hvis ikke alle får plass, blir bare ☰ Meny stående.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Mottaksvalg</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klikk: de siste varslene</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Siste varsler</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tid. Det nyeste står øverst; i rødt det som ble avslått eller mislyktes.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Ingen varsler ennå.</translation>
     </message>
 </context>
 </TS>

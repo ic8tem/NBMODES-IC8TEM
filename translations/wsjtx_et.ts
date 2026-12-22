@@ -2878,6 +2878,10 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>TCI-d rääkivad programmid (logiprogrammid, paneelid, skimmerid) ühenduvad siia: nad saavad RX-heli ja CAT-oleku (sagedus, režiim, split, TX) ning, kui lubatud, seavad sagedust. Saatmine ja režiim jäävad NBMODES-i juurde. Serveri lülitad sisse menüüs Tööriistad, kus on ka need parameetrid.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekooder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21206,6 +21210,62 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Serveri lülitad sisse ja välja menüüs Tööriistad › Serverid teistele programmidele. Samad parameetrid on menüüs Seaded › Raporteerimine.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompenseerimine (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidaatide vähendamine (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 koos ja ilma (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Ka alates 50 MHz (6 m, 4 m, 2 m ja kõrgemal)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parameetrid…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Hoia kinni ainult sellest nõrgemad AP dekodeeringud</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Ka alates 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ja kõrgemal</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ja mitme perioodi keskmistamine</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Mitme perioodi keskmistamine</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menüükirjed kõrvuti (kui ruumi on)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Viimased teated</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox ja Hound režiimis mõju puudub.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28317,6 +28377,14 @@ Kahjustatud fail on säilitatud nimega:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Kui Bypass on sees, näidatakse kinni hoitud dekodeeringut kohe märgiga [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Hoia kinni ainult AP dekodeeringud, mis on nõrgemad kui</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hoia kinni nõrgad kinnitamata AP dekodeeringud</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35327,6 +35395,14 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
         <source>none</source>
         <translation>puudub</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menüükirjed kõrvuti (kui ruumi on)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Vaikimisi väljas. Fail, Vaade, Dekodeeri ja teised ka ☰ Menüü kõrval sinisel ribal, tavavaates ja JTDX-vaates. Kui kõik ei mahu, jääb ainult ☰ Menüü.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36181,6 +36257,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc ja SD dekooder: alati sees</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Vastuvõtu valikud</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36191,6 +36271,30 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>No effect in %1.</source>
         <translation>Režiimis %1 pole mõju.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4-s on AP alati sees, välja arvatud sügavusega Kiire.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Siin on AP alati sees ja seda ei saa välja lülitada.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65-s vajab AP üht järgmistest: VHF funktsioonid, alamrežiim B või C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4-s on AP väljas sügavusega Kiire ning Fox- või Hound-režiimis.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Siin on AP väljas ja seda ei saa sisse lülitada.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>Režiimil %1 pole AP lülitit.</translation>
     </message>
 </context>
 <context>
@@ -37895,6 +37999,26 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCI serveri port, aadress, heli ja CAT. Kui server töötab, käivitub see ise uuesti.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Paneb menüüd Fail, Vaade, Dekodeeri ja teised ka ☰ Menüü kõrvale, kui aken on kõigi jaoks piisavalt lai.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekooder proovib tõenäolisi sõnumeid, näiteks sinu kutsungiga sõnumeid.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Hoiab nõrgad AP dekodeeringud kinni ka alates 50 MHz; vaikimisi väljas.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Avab vastuvõtu valikud koos tasemega dB-des, millest nõrgemad AP dekodeeringud kinni hoitakse.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Viimased 20 lühiteadet koos kellaajaga: logitud QSO-d, keeldumised, vead.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39075,6 +39199,64 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Soovitatav vanas arvutis: viirusetõrje või brauser ei pane enam dekodeeringuid hilinema.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 koos ja ilma (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompenseerimine (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidaatide vähendamine (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekodeerimine › Arvuti jõudlus › FT8 kandidaatide vähendamine (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Kohanda dekooder arvuti võimsusega</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekodeerimine › AP ja mitme perioodi keskmistamine</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Luba AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekodeerimine › Triivi taastamine (alates 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 hiline faas</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klõps: viimased teated</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Viimased teated</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC aeg. Uusim on ülal; punasega see, mis lükati tagasi või ebaõnnestus.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Teateid veel pole.</translation>
     </message>
 </context>
 </TS>

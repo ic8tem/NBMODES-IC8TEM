@@ -2877,6 +2877,10 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>支援 TCI 的程式（日誌、面板、skimmer）連到這裡：它們接收 RX 音訊和 CAT 狀態（頻率、模式、split、TX），並在允許時設定頻率。發射和模式仍由 NBMODES 控制。在「工具」中開啟伺服器，這些參數也在那裡。</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441：第二解碼器（N）</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21838,6 +21842,62 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>伺服器在 工具 › 供其他程式使用的伺服器 中開啟和關閉。相同的參數也在 設定 › 報告 中。</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc，AGC 補償（FT8）</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 候選精簡（CL）</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 有與無（FT8、FT4、Q65）</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz 及以上也啟用（6 公尺、4 公尺、2 公尺及以上）</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP 參數…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>僅暫扣弱於此值的 AP 解碼</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz 及以上也啟用</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 公尺、4 公尺、2 公尺及以上</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP 與多週期平均</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP（先驗）</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>多週期平均</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>選單項目橫向排列（如有空間）</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>最近通知</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>在 Fox 和 Hound 中無效。</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29037,6 +29097,14 @@ The damaged file is kept as:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Bypass 開啟時，暫扣的解碼會立即顯示，並帶標記 [BYP]。</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>僅暫扣弱於以下值的 AP 解碼</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>保留微弱未確認的 AP 解碼</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -36042,6 +36110,14 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>none</source>
         <translation>無</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>選單項目橫向排列（如有空間）</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>預設關閉。在一般檢視與 JTDX 檢視中，檔案、檢視、解碼等選單也顯示在藍色列的 ☰ 選單旁邊。如果放不下全部，則只保留 ☰ 選單。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36896,6 +36972,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc 與 SD 解碼器:一律開啟</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>接收選項</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36906,6 +36986,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>No effect in %1.</source>
         <translation>在 %1 中無效。</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>在 FT4 中 AP 一律開啟，解碼深度為「快速」時除外。</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>此處 AP 一律開啟，無法關閉。</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>在 JT65 中，AP 需要以下其中之一：VHF 功能、子模式 B 或 C、«Sh»。</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>在 FT4 中，解碼深度為「快速」時以及在 Fox 或 Hound 模式下，AP 關閉。</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>此處 AP 已關閉，無法開啟。</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 沒有 AP 開關。</translation>
     </message>
 </context>
 <context>
@@ -38610,6 +38714,26 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCI 伺服器的連接埠、位址、音訊和 CAT。伺服器開啟時會自動重新啟動。</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>視窗寬度足夠時，將檔案、檢視、解碼等選單也顯示在 ☰ 選單旁邊。</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP（先驗）：解碼器會嘗試可能出現的訊息，例如包含您呼號的訊息。</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>在 50 MHz 及以上也暫扣微弱的 AP 解碼；預設關閉。</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>開啟接收選項，其中可設定 dB 位準，低於該位準的 AP 解碼會被暫扣。</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>最近 20 則簡短通知及其時間：已記錄的 QSO、拒絕、錯誤。</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39790,6 +39914,64 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>建議在舊電腦上開啟:防毒軟體或瀏覽器不會再讓解碼延遲。</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 有與無（FT8、FT4、Q65）</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc，AGC 補償（FT8）</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 候選精簡（CL）</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › 解碼 › 電腦效能 › FT8 候選精簡（CL）</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>依電腦效能調整解碼器</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › 解碼 › AP 與多週期平均</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>啟用 AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › 解碼 › 漂移恢復（144 MHz 起）</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 後段</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>按一下：最近通知</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>最近通知</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC 時間。最新的在最上方；被拒絕或失敗的以紅色顯示。</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>尚無通知。</translation>
     </message>
 </context>
 </TS>

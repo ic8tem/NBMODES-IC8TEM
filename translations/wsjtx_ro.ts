@@ -2366,6 +2366,10 @@ Hamlib-ul readus va fi folosit după repornire</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: al 2-lea decodor (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17496,6 +17500,66 @@ Acțiunea nu poate fi anulată.</translation>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Profil nou: nume, indicativ și locator</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensare AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 cu și fără (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Și de la 50 MHz în sus (6 m, 4 m, 2 m și mai sus)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametri AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Reține doar decodările AP mai slabe decât această valoare</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Și de la 50 MHz în sus</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m și mai sus</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP și mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniuri unul lângă altul (dacă este loc)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimele notificări</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fără efect în Fox și Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23360,6 +23424,14 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Cu «Ocolire» pornită, o decodare reținută este afișată imediat cu marcajul [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Reține doar decodările AP mai slabe de</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27611,6 +27683,26 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Șterge profilul în uz, după o confirmare.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Pune Fișier, Vizualizare, Decodare și celelalte și lângă ☰ Meniu, când fereastra este destul de lată pentru toate.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): decodorul încearcă mesaje probabile, cum ar fi cele cu indicativul tău.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Reține decodările AP slabe și de la 50 MHz în sus; oprit implicit.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Deschide opțiunile de recepție, cu nivelul în dB sub care decodările AP sunt reținute.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Ultimele 20 de notificări scurte, cu ora lor: QSO-uri înregistrate, refuzuri, erori.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27628,6 +27720,116 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Profile in use</source>
         <translation>Profil în uz</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>În FT4 AP este mereu activ, cu excepția adâncimii «Rapid».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Aici AP este mereu activ și nu poate fi oprit.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>În JT65 AP are nevoie de una dintre acestea: funcții VHF, submod B sau C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>În FT4 AP este oprit cu adâncimea «Rapid» și în Fox sau Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Aici AP este oprit și nu poate fi pornit.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 nu are comutator AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 cu și fără (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensare AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decodare › Putere PC › Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adaptează decodorul la puterea PC-ului</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decodare › AP și mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Activează AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decodare › Recuperare derivă (de la 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Faza târzie FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniuri unul lângă altul (dacă este loc)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Oprit implicit. Fișier, Vizualizare, Decodare și celelalte și lângă ☰ Meniu în bara albastră, în vizualizările normală și JTDX. Dacă nu încap toate, rămâne doar ☰ Meniu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Opțiuni de recepție</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Clic: ultimele notificări</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimele notificări</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Ora UTC. Cea mai nouă este sus; cu roșu ce a fost refuzat sau a eșuat.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Nicio notificare încă.</translation>
     </message>
 </context>
 </TS>

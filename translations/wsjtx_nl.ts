@@ -2365,6 +2365,10 @@ De teruggezette Hamlib wordt na een herstart gebruikt</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2e decoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ Dit kan niet ongedaan worden gemaakt.</translation>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Nieuw profiel: naam, callsign en locator</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-compensatie (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 met en zonder (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Ook vanaf 50 MHz (6 m, 4 m, 2 m en hoger)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-parameters…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Alleen AP-decodes zwakker dan deze waarde vasthouden</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Ook vanaf 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m en hoger</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP en middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu&apos;s naast elkaar (als er ruimte is)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Laatste meldingen</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Geen effect in Fox en Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Met «Omzeilen» aan wordt een vastgehouden decode direct getoond met de markering [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Alleen AP-decodes vasthouden zwakker dan</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Verwijdert het profiel dat in gebruik is, na een bevestiging.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Zet Bestand, Beeld, Decoderen en de andere ook naast ☰ Menu, als het venster breed genoeg is voor allemaal.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): de decoder probeert waarschijnlijke berichten, zoals die met je callsign.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Houdt de zwakke AP-decodes ook vanaf 50 MHz vast; standaard uit.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Opent de ontvangstopties, met het niveau in dB waaronder AP-decodes worden vastgehouden.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>De laatste 20 korte meldingen met hun tijd: gelogde QSO&apos;s, weigeringen, fouten.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Profile in use</source>
         <translation>Profiel in gebruik</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>In FT4 staat AP altijd aan, behalve met de diepte «Snel».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Hier staat AP altijd aan en kan het niet worden uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>In JT65 heeft AP een van deze nodig: VHF-functies, submodus B of C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>In FT4 staat AP uit met de diepte «Snel» en in Fox of Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Hier staat AP uit en kan het niet worden ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 heeft geen AP-schakelaar.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 met en zonder (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-compensatie (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decoderen › PC-vermogen › FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>De decoder aanpassen aan de kracht van de pc</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decoderen › AP en middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP inschakelen</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decoderen › Driftherstel (vanaf 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 late phase</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu&apos;s naast elkaar (als er ruimte is)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Standaard uit. Bestand, Beeld, Decoderen en de andere ook naast ☰ Menu in de blauwe balk, in de normale en de JTDX-weergave. Als ze niet allemaal passen, blijft alleen ☰ Menu staan.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Ontvangstopties</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klik: de laatste meldingen</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Laatste meldingen</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tijd. De nieuwste staat bovenaan; in rood wat is geweigerd of mislukt.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Nog geen meldingen.</translation>
     </message>
 </context>
 </TS>

@@ -2876,6 +2876,10 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>TCI konuşan programlar (log programları, paneller, skimmer&apos;lar) buraya bağlanır: RX sesini ve CAT durumunu (frekans, mod, split, TX) alır ve izin verildiyse frekansı ayarlarlar. Gönderim ve mod NBMODES&apos;ta kalır. Sunucu Araçlar menüsünden açılır; bu parametreler de oradadır.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. çözücü (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21200,6 +21204,62 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Sunucu Araçlar › Diğer programlar için sunucular menüsünden açılıp kapatılır. Aynı parametreler Ayarlar › Raporlama içinde de bulunur.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC dengelemesi (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 açık ve kapalı (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz ve üstünde de (6 m, 4 m, 2 m ve üstü)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parametreleri…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Yalnızca bundan zayıf AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz ve üstünde de</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ve üstü</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ve birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menü öğeleri yan yana (yer varsa)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Son bildirimler</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox ve Hound modunda etkisi yoktur.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28286,6 +28346,14 @@ Bozuk dosya şu adla saklandı:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Bypass açıkken, bekletilen bir kod çözümü [BYP] işaretiyle hemen gösterilir.</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Yalnızca şundan zayıf AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35292,6 +35360,14 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <source>none</source>
         <translation>yok</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menü öğeleri yan yana (yer varsa)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Varsayılan olarak kapalı. Dosya, Görünüm, Kod Çöz ve diğerleri, normal ve JTDX görünümlerinde mavi çubukta ☰ Menü&apos;nün yanında da yer alır. Hepsi sığmazsa yalnızca ☰ Menü kalır.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36146,6 +36222,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc ve SD çözücü: her zaman açık</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Alış seçenekleri</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36156,6 +36236,30 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>No effect in %1.</source>
         <translation>%1 içinde etkisi yok.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4&apos;te AP, Hızlı derinliği dışında her zaman açıktır.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Burada AP her zaman açıktır ve kapatılamaz.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65&apos;te AP için şunlardan biri gerekir: VHF özellikleri, B veya C alt modu, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4&apos;te AP, Hızlı derinliğinde ve Fox veya Hound&apos;da kapalıdır.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Burada AP kapalıdır ve açılamaz.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 için AP anahtarı yok.</translation>
     </message>
 </context>
 <context>
@@ -37860,6 +37964,26 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCI sunucusunun portu, adresi, sesi ve CAT&apos;i. Sunucu açıksa kendiliğinden yeniden başlar.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Pencere hepsine yetecek kadar genişse Dosya, Görünüm, Kod Çöz ve diğerlerini ☰ Menü&apos;nün yanına da koyar.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): çözücü, çağrı işaretinizi içerenler gibi olası mesajları dener.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Zayıf AP çözümlerini 50 MHz ve üstünde de bekletir; varsayılan olarak kapalı.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>AP çözümlerinin hangi dB seviyesinin altında bekletileceğini de içeren alış seçeneklerini açar.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Saatleriyle son 20 kısa bildirim: loglanan QSO&apos;lar, retler, hatalar.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39040,6 +39164,64 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Eski bir PC'de önerilir: bir antivirüs veya tarayıcı artık çözümleri geciktirmez.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 açık ve kapalı (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC dengelemesi (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Kod Çöz › PC gücü › FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Kod çözücüyü PC&apos;nin gücüne uyarla</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Kod Çöz › AP ve birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP&apos;yi etkinleştir</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Kod Çöz › Kayma kurtarma (144 MHz&apos;den itibaren)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 geç aşama</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Tıklama: son bildirimler</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Son bildirimler</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC saati. En yenisi üsttedir; reddedilen veya başarısız olanlar kırmızıdır.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Henüz bildirim yok.</translation>
     </message>
 </context>
 </TS>

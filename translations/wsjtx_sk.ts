@@ -2366,6 +2366,10 @@ Vrátený Hamlib sa použije po reštarte</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekodér (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17496,6 +17500,66 @@ Toto sa nedá vrátiť späť.</translation>
         <source>New profile: name, callsign and grid locator</source>
         <translation>Nový profil: názov, značka a lokátor</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzácia AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Redukcia kandidátov FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 s ním aj bez neho (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Aj od 50 MHz vyššie (6 m, 4 m, 2 m a vyššie)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametre AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Pozdržať iba AP dekódovania slabšie ako táto úroveň</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Aj od 50 MHz vyššie</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m a vyššie</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP a priemerovanie viacerých periód</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Priemerovanie viacerých periód</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Položky menu vedľa seba (ak je dosť miesta)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Posledné oznámenia</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>V režimoch Fox a Hound nemá žiadny účinok.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23360,6 +23424,14 @@ Po zatvorení druhej inštancie zvoľte Opakovať.</translation>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Keď je zapnuté «Obísť», pozdržané dekódovanie sa zobrazí hneď, so značkou [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Pozdržať iba AP dekódovania slabšie ako</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27611,6 +27683,26 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Po potvrdení zmaže používaný profil.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Umiestni Súbor, Zobrazenie, Dekódovanie a ostatné aj vedľa ☰ Menu, keď je okno dosť široké pre všetky.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekodér skúša pravdepodobné správy, napríklad tie s vašou značkou.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Pozdrží slabé AP dekódovania aj od 50 MHz vyššie; predvolene vypnuté.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Otvorí možnosti príjmu s úrovňou v dB, pod ktorou sa AP dekódovania pozdržia.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Posledných 20 krátkych oznámení s časom: zalogované QSO, odmietnutia, chyby.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27628,6 +27720,116 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>Profile in use</source>
         <translation>Používaný profil</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Vo FT4 je AP vždy zapnuté, okrem hĺbky Rýchle.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Tu je AP vždy zapnuté a nedá sa vypnúť.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>V JT65 potrebuje AP jedno z týchto: funkcie VKV, submód B alebo C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Vo FT4 je AP vypnuté pri hĺbke Rýchle a v režime Fox alebo Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Tu je AP vypnuté a nedá sa zapnúť.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 nemá prepínač AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 s ním aj bez neho (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzácia AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Redukcia kandidátov FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekódovanie › Napájanie PC › Redukcia kandidátov FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Prispôsobiť dekodér výkonu PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekódovanie › AP a priemerovanie viacerých periód</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Povoliť AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekódovanie › Obnova driftu (od 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Neskorá fáza FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Položky menu vedľa seba (ak je dosť miesta)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Predvolene vypnuté. Súbor, Zobrazenie, Dekódovanie a ostatné aj vedľa ☰ Menu v modrom pruhu, v normálnom zobrazení a v zobrazení JTDX. Ak sa nezmestia všetky, zostane iba ☰ Menu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Možnosti príjmu</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Kliknutie: posledné oznámenia</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Posledné oznámenia</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Čas UTC. Najnovšie je hore; červenou to, čo bolo odmietnuté alebo zlyhalo.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Zatiaľ žiadne oznámenia.</translation>
     </message>
 </context>
 </TS>

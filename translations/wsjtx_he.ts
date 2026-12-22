@@ -2365,6 +2365,10 @@ Hamlib שהוחזר ישמש לאחר הפעלה מחדש</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: מפענח שני (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>פרופיל חדש: שם, אות קריאה ולוקטור</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, פיצוי AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 עם ובלי (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>גם מ-50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>פרמטרי AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>החזק רק פענוחי AP חלשים מערך זה</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>גם מ-50 MHz ומעלה</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP וממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>ממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>פריטי תפריט בשורה (אם יש מקום)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>הודעות אחרונות</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>אין השפעה ב-Fox וב-Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Choose Retry after closing the other instance.</source>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>כש-Bypass מופעל, פענוח מוחזק מוצג מיד עם הסימון [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>החזק רק פענוחי AP חלשים מ-</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>מוחק את הפרופיל שבשימוש, אחרי אישור.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>מציב את קובץ, תצוגה, פענוח והשאר גם ליד ☰ תפריט, כשהחלון רחב מספיק לכולם.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): המפענח מנסה הודעות סבירות, כמו אלה עם אות הקריאה שלך.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>מחזיק את פענוחי ה-AP החלשים גם מ-50 MHz ומעלה; כבוי כברירת מחדל.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>פותח את אפשרויות הקליטה, עם הרמה ב-dB שמתחתיה פענוחי AP מוחזקים.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>20 ההודעות הקצרות האחרונות עם השעה שלהן: QSO שנרשמו, דחיות, שגיאות.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Profile in use</source>
         <translation>הפרופיל שבשימוש</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>ב-FT4 ה-AP תמיד פועל, חוץ מאשר בעומק «מהיר».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>כאן ה-AP תמיד פועל ואי אפשר לכבות אותו.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>ב-JT65 ה-AP דורש אחד מאלה: תכונות VHF, תת-מצב B או C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>ב-FT4 ה-AP כבוי בעומק «מהיר» וב-Fox או Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>כאן ה-AP כבוי ואי אפשר להפעיל אותו.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>ל-%1 אין מתג AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 עם ובלי (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, פיצוי AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › פענוח › הספק המחשב › דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>התאם את המפענח לעוצמת המחשב</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › פענוח › AP וממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>הפעל AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › פענוח › שחזור drift (מ-144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>שלב מאוחר FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>פריטי תפריט בשורה (אם יש מקום)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>כבוי כברירת מחדל. קובץ, תצוגה, פענוח והשאר גם ליד ☰ תפריט בפס הכחול, בתצוגה הרגילה ובתצוגת JTDX. אם לא כולם נכנסים, נשאר רק ☰ תפריט.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>אפשרויות קליטה</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>לחיצה: ההודעות האחרונות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>הודעות אחרונות</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>שעת UTC. החדשה ביותר למעלה; באדום מה שנדחה או נכשל.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>אין עדיין הודעות.</translation>
     </message>
 </context>
 </TS>

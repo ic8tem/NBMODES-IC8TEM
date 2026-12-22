@@ -2923,6 +2923,10 @@ Nunca durante una transmisión, tras un error CAT o un cierre inesperado, ni mie
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>Los programas que hablan TCI (logs, paneles, skimmers) se conectan aquí: reciben el audio RX y el estado CAT (frecuencia, modo, split, TX) y, si se permite, ajustan la frecuencia. La transmisión y el modo siguen en NBMODES. El servidor se enciende en Herramientas, donde también están estos parámetros.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2.º decodificador (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22377,6 +22381,62 @@ Indicativo, SNR en dB, distancia o país, minutos atrás. ⧉ abre la lista comp
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>El servidor se enciende y se apaga en Herramientas › Servidores para otros programas. Los mismos parámetros están en Ajustes › Reportes.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensación de AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducción de candidatos FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 con y sin (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>También desde 50 MHz (6 m, 4 m, 2 m y superiores)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parámetros AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Retener solo las decodificaciones AP más débiles que este valor</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>También desde 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m y superiores</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP y promedio de varios periodos</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Promedio de varios periodos</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Entradas de menú en fila (si hay espacio)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Últimos avisos</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Sin efecto en Fox y Hound.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -29640,6 +29700,14 @@ El archivo dañado se conserva como:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Con Bypass activado, una decodificación retenida se muestra al momento con la marca [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Retener solo las decodificaciones AP más débiles que</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Retener las AP débiles no confirmadas</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -36649,6 +36717,14 @@ Pasa la radio a recepción a mano (o apágala) ahora.</translation>
         <source>none</source>
         <translation>ninguno</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Entradas de menú en fila (si hay espacio)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Desactivado por defecto. Archivo, Ver, Decodifica y los demás también junto a ☰ Menú en la barra azul, en la vista normal y en la vista JTDX. Si no caben todos, solo queda ☰ Menú.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -37503,6 +37579,10 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc y decodificador SD: siempre activos</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Opciones de recepción</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -37513,6 +37593,30 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
     <message>
         <source>No effect in %1.</source>
         <translation>Sin efecto en %1.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>En FT4 el AP está siempre activado, salvo con la profundidad Rápido.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Aquí el AP está siempre activado y no se puede desactivar.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>En JT65 el AP necesita una de estas opciones: funciones de VHF, submodo B o C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>En FT4 el AP está desactivado con la profundidad Rápido y en Fox o Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Aquí el AP está desactivado y no se puede activar.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 no tiene interruptor AP.</translation>
     </message>
 </context>
 <context>
@@ -39217,6 +39321,26 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>Puerto, dirección, audio y CAT del servidor TCI. Si el servidor está encendido, se reinicia solo.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Pone Archivo, Ver, Decodifica y los demás también junto a ☰ Menú, cuando la ventana es lo bastante ancha para todos.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): el decodificador prueba mensajes probables, como los que llevan tu indicativo.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Retiene las decodificaciones AP débiles también desde 50 MHz; desactivado por defecto.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Abre las opciones de recepción, con el nivel en dB por debajo del cual se retienen las decodificaciones AP.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Los últimos 20 avisos breves con su hora: QSO registrados, rechazos, errores.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -40397,6 +40521,64 @@ El cambio se guarda cuando pulsas OK en los Ajustes; Cancelar deja todo como est
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Recomendada en un PC antiguo: un antivirus o un navegador ya no retrasan las decodificaciones.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 con y sin (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensación de AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducción de candidatos FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decodificación › Potencia del PC › Reducción de candidatos FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adaptar el decodificador a la potencia del PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decodificación › AP y promedio de varios periodos</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Habilitar AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decodificación › Recuperación de deriva (desde 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Fase tardía FT8/FT4</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Clic: los últimos avisos</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Últimos avisos</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Hora UTC. El más reciente está arriba; en rojo, lo que se rechazó o falló.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Aún no hay avisos.</translation>
     </message>
 </context>
 </TS>

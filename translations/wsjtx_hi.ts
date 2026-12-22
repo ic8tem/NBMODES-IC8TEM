@@ -2365,6 +2365,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: दूसरा डिकोडर (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -17494,6 +17498,66 @@ This cannot be undone.</source>
         <source>New profile: name, callsign and grid locator</source>
         <translation>नई प्रोफ़ाइल: नाम, कॉलसाइन और लोकेटर</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC क्षतिपूर्ति (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 के साथ और बिना (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz से ऊपर भी (6 m, 4 m, 2 m और ऊपर)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP पैरामीटर…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>केवल इससे कमज़ोर AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz से ऊपर भी</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m और ऊपर</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP और कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>मेन्यू प्रविष्टियाँ एक पंक्ति में (यदि जगह हो)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>पिछली सूचनाएँ</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox और Hound में कोई असर नहीं।</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -23358,6 +23422,14 @@ Choose Retry after closing the other instance.</source>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>«बाईपास» चालू होने पर रोका गया डिकोड तुरंत [BYP] चिह्न के साथ दिखाया जाता है।</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>केवल इससे कमज़ोर AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27607,6 +27679,26 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>पुष्टि के बाद उपयोग की जा रही प्रोफ़ाइल हटाता है।</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>जब विंडो सबके लिए पर्याप्त चौड़ी हो, तो फ़ाइल, दृश्य, डिकोड और बाकी मेन्यू को ☰ मेन्यू के बगल में भी रखता है।</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): डिकोडर संभावित संदेशों को आज़माता है, जैसे वे जिनमें आपका कॉलसाइन हो।</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>कमज़ोर AP डिकोड 50 MHz से ऊपर भी रोकता है; डिफ़ॉल्ट रूप से बंद।</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>रिसीव विकल्प खोलता है, जिनमें dB में वह स्तर है जिससे नीचे AP डिकोड रोके जाते हैं।</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>पिछली 20 छोटी सूचनाएँ, समय सहित: लॉग किए गए QSO, अस्वीकृतियाँ, त्रुटियाँ।</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27624,6 +27716,116 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Profile in use</source>
         <translation>उपयोग की जा रही प्रोफ़ाइल</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 में AP हमेशा चालू रहता है, सिवाय «तेज़» गहराई के।</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>यहाँ AP हमेशा चालू रहता है और बंद नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 में AP के लिए इनमें से एक चाहिए: VHF सुविधाएँ, उप-मोड B या C, «Sh»।</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 में «तेज़» गहराई पर और Fox या Hound में AP बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>यहाँ AP बंद है और चालू नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 में AP का स्विच नहीं है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 के साथ और बिना (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC क्षतिपूर्ति (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › डिकोडिंग › PC शक्ति › FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>डिकोडर को PC की क्षमता के अनुसार ढालें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › डिकोडिंग › AP और कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP सक्षम करें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › डिकोडिंग › बहाव पुनर्प्राप्ति (144 MHz से)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 विलंबित चरण</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>मेन्यू प्रविष्टियाँ एक पंक्ति में (यदि जगह हो)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>डिफ़ॉल्ट रूप से बंद। सामान्य और JTDX दृश्यों में फ़ाइल, दृश्य, डिकोड और बाकी मेन्यू नीली पट्टी में ☰ मेन्यू के बगल में भी दिखते हैं। यदि सब न समाएँ, तो केवल ☰ मेन्यू रहता है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>रिसीव विकल्प</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>क्लिक: पिछली सूचनाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>पिछली सूचनाएँ</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC समय। सबसे नई सूचना सबसे ऊपर है; जो अस्वीकृत या विफल हुआ वह लाल रंग में।</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>अभी तक कोई सूचना नहीं।</translation>
     </message>
 </context>
 </TS>

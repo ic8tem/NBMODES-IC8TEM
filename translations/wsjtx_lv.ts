@@ -2886,6 +2886,10 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>Programmas, kas runā TCI (žurnāli, paneļi, skimeri), pieslēdzas šeit: tās saņem RX audio un CAT stāvokli (frekvence, režīms, split, TX) un, ja atļauts, iestata frekvenci. Raidīšana un režīms paliek NBMODES pārziņā. Serveri ieslēdz izvēlnē Rīki, kur ir arī šie parametri.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoders (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21081,6 +21085,62 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Serveri ieslēdz un izslēdz izvēlnē Rīki › Serveri citām programmām. Tie paši parametri ir Iestatījumi › Ziņošana.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensācija (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidātu retināšana (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 ar un bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Arī no 50 MHz (6 m, 4 m, 2 m un augstāk)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parametri…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Aizturēt tikai AP dekodējumus, kas vājāki par šo</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Arī no 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m un augstāk</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP un vairāku periodu vidējošana</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Vairāku periodu vidējošana</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Izvēlnes punkti vienā rindā (ja ir vieta)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Pēdējie paziņojumi</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox un Hound režīmā nav ietekmes.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28004,6 +28064,14 @@ Bojātais fails ir saglabāts kā:
     <message>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>Ja Bypass ir ieslēgts, aizturēts dekodējums tiek parādīts uzreiz ar atzīmi [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Aizturēt tikai AP dekodējumus, kas vājāki par</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Aizturēt vājus neapstiprinātus AP dekodējumus</translation>
     </message>
 </context>
 <context>
@@ -35019,6 +35087,14 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
         <source>none</source>
         <translation>nav</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Izvēlnes punkti vienā rindā (ja ir vieta)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Pēc noklusējuma izslēgts. Fails, Skats, Dekodēšana un pārējās izvēlnes arī blakus ☰ Izvēlne zilajā joslā, parastajā un JTDX skatā. Ja visas neietilpst, paliek tikai ☰ Izvēlne.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -35873,6 +35949,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc un SD dekoders: vienmēr ieslēgti</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Uztveršanas opcijas</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -35883,6 +35963,30 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>No effect in %1.</source>
         <translation>Nav efekta režīmā %1.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 režīmā AP vienmēr ir ieslēgts, izņemot ar dziļumu «Ātrs».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Šeit AP vienmēr ir ieslēgts, un to nevar izslēgt.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 režīmā AP vajag vienu no šiem: VHF funkcijas, apakšrežīmu B vai C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 režīmā AP ir izslēgts ar dziļumu «Ātrs» un Fox vai Hound režīmā.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Šeit AP ir izslēgts, un to nevar ieslēgt.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>Režīmam %1 nav AP slēdža.</translation>
     </message>
 </context>
 <context>
@@ -37587,6 +37691,26 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCI servera ports, adrese, audio un CAT. Ja serveris ir ieslēgts, tas pats restartējas.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Novieto Fails, Skats, Dekodēšana un pārējās izvēlnes arī blakus ☰ Izvēlne, ja logs ir pietiekami plats tām visām.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoders izmēģina ticamus ziņojumus, piemēram, tādus ar jūsu izsaukumu.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Aiztur vājos AP dekodējumus arī no 50 MHz; pēc noklusējuma izslēgts.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Atver uztveršanas opcijas, tostarp līmeni dB, zem kura AP dekodējumi tiek aizturēti.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Pēdējie 20 īsie paziņojumi ar laiku: reģistrētie QSO, atteikumi, kļūdas.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -38767,6 +38891,64 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Ieteicams vecā datorā: antivīruss vai pārlūks vairs neaizkavē dekodējumus.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 ar un bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensācija (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidātu retināšana (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekodēšana › Datora jauda › FT8 kandidātu retināšana (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Pielāgot dekoderu datora jaudai</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekodēšana › AP un vairāku periodu vidējošana</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Ieslēgt AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekodēšana › Dreifa atjaunošana (no 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vēlā fāze</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klikšķis: pēdējie paziņojumi</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Pēdējie paziņojumi</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC laiks. Jaunākais ir augšā; sarkanā krāsā ir tas, kas atteikts vai neizdevās.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Paziņojumu vēl nav.</translation>
     </message>
 </context>
 </TS>

@@ -2872,6 +2872,10 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>Program som talar TCI (loggböcker, paneler, skimmers) ansluter här: de tar emot RX-ljudet och CAT-status (frekvens, läge, split, TX) och ställer, om det tillåts, in frekvensen. Sändning och läge stannar hos NBMODES. Servern slås på under Verktyg, där även dessa parametrar finns.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2:a avkodare (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -21192,6 +21196,62 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Servern slås på och av under Verktyg › Servrar för andra program. Samma parametrar finns i Inställningar › Rapportering.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensering (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Gallring av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med och utan (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Även från 50 MHz (6 m, 4 m, 2 m och uppåt)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-parametrar…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Håll bara kvar AP-avkodningar svagare än detta</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Även från 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m och uppåt</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP och medelvärdesbildning av flera perioder</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Medelvärdesbildning av flera perioder</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyposter i rad (om det finns plats)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Senaste notiser</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Ingen effekt i Fox och Hound.</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -28267,6 +28327,14 @@ Den skadade filen har sparats som:
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
         <translation>När Bypass är på visas en kvarhållen avkodning direkt med markeringen [BYP].</translation>
     </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Håll bara kvar AP-avkodningar svagare än</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Håll kvar svaga obekräftade AP-avkodningar</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -35277,6 +35345,14 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
         <source>none</source>
         <translation>ingen</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyposter i rad (om det finns plats)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Av som standard. Arkiv, Visa, Avkoda och de andra även bredvid ☰ Meny i den blå raden, i normal vy och JTDX-vy. Om alla inte får plats blir bara ☰ Meny kvar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -36131,6 +36207,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc och SD-avkodare: alltid på</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Mottagningsalternativ</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -36141,6 +36221,30 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>No effect in %1.</source>
         <translation>Ingen effekt i %1.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>I FT4 är AP alltid på, utom med djupet Snabb.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Här är AP alltid på och kan inte stängas av.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>I JT65 kräver AP något av följande: VHF-funktioner, undermod B eller C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>I FT4 är AP av med djupet Snabb och i Fox eller Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Här är AP av och kan inte slås på.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 har ingen AP-brytare.</translation>
     </message>
 </context>
 <context>
@@ -37845,6 +37949,26 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>Port, adress, ljud och CAT för TCI-servern. Om servern är på startar den om av sig själv.</translation>
     </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Lägger Arkiv, Visa, Avkoda och de andra även bredvid ☰ Meny när fönstret är brett nog för alla.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): avkodaren provar sannolika meddelanden, till exempel de med din anropssignal.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Håller kvar svaga AP-avkodningar även från 50 MHz; av som standard.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Öppnar mottagningsalternativen, med nivån i dB under vilken AP-avkodningar hålls kvar.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>De senaste 20 korta notiserna med tid: loggade QSO:n, avvisanden, fel.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -39025,6 +39149,64 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Rekommenderas på en gammal dator: ett antivirusprogram eller en webbläsare gör inte längre avkodningarna sena.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med och utan (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensering (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Gallring av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Avkodning › Datorns kapacitet › Gallring av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Anpassa avkodaren efter datorns prestanda</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Avkodning › AP och medelvärdesbildning av flera perioder</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Aktivera AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Avkodning › Driftåterställning (från 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 sen fas</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klick: de senaste notiserna</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Senaste notiser</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tid. Den nyaste är överst; i rött det som avvisades eller misslyckades.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Inga notiser än.</translation>
     </message>
 </context>
 </TS>
