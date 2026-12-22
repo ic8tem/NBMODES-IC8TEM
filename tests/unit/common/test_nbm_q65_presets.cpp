@@ -3,12 +3,23 @@
 #include <QTest>
 
 #include "widgets/NbmQ65Presets.hpp"
+#include "widgets/NbmTrPeriodRoute.hpp"
 
 class TestNbmQ65Presets : public QObject
 {
   Q_OBJECT
 
 private slots:
+  // voce 558: periodo T/R con RX e TX del TCI separate
+  void period_route ()
+  {
+    using nbm::trperiod::route;
+    QVERIFY (route (false, false).modulator && route (false, false).detector && !route (false, false).tci);
+    QVERIFY (route (true, false).modulator && !route (true, false).detector && route (true, false).tci);
+    QVERIFY (!route (false, true).modulator && route (false, true).detector && route (false, true).tci);
+    QVERIFY (!route (true, true).modulator && !route (true, true).detector && route (true, true).tci);
+  }
+
   void presets_are_valid ()
   {
     using namespace nbm::q65preset;
