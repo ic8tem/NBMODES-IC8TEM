@@ -14,10 +14,13 @@
 //  - everyView: in ogni vista ☰ › Profili ha i profili completi, e su un portatile 1366x768 li ha anche un pulsante o la tendina a video.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
+//  - blockedRadioRestarts e stuckCloseRestarts: la chiusura del cambio si ferma (radio che non risponde piu', o altro oltre i 60 s
+//    della voce 652). NBMODES esce e riparte da solo, una volta sola, col profilo scelto e senza perdere niente. Solo su Windows.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
 #include <QtTest>
 
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QFileInfo>
 #include <QHostAddress>
@@ -35,6 +38,8 @@
 #include <QThread>
 #include <QVariantMap>
 #include <QVector>
+
+#include <functional>
 
 #ifdef Q_OS_WIN
 #include <qt_windows.h>
@@ -94,6 +99,9 @@ namespace
     QList<quint64> asked () const {QMutexLocker lock {&mutex_}; return asked_;}   // frequenze volute dal programma
     QString story () const {QMutexLocker lock {&mutex_}; return story_.join (QStringLiteral (", "));}
 
+    // da adesso non risponde piu', col collegamento aperto: una radio, o il suo programma, che si blocca
+    void mute () {QMutexLocker lock {&mutex_}; mute_ = true; story_ << QStringLiteral ("muta");}
+
     // l'operatore gira la manopola
     void turn (quint64 hz)
     {
@@ -126,7 +134,11 @@ namespace
         story_ << QStringLiteral ("collegata");
       }
       connect (client, &QTcpSocket::readyRead, client, [this, client] {
-          while (client->canReadLine ()) client->write (answer (QString::fromLatin1 (client->readLine ())).toLatin1 ());
+          while (client->canReadLine ())
+            {
+              auto const said = answer (QString::fromLatin1 (client->readLine ()));
+              if (!said.isEmpty ()) client->write (said.toLatin1 ());
+            }
         });
       connect (client, &QTcpSocket::disconnected, client, [this, client] {
           {
@@ -144,6 +156,7 @@ namespace
       auto const what = words.at (0).startsWith (QLatin1Char ('\\')) ? words.at (0).mid (1) : words.at (0);
       auto const value = words.value (1);
       QMutexLocker lock {&mutex_};
+      if (mute_) return {};
       if (QLatin1String ("f") == what)
         {
           ++reads_;
@@ -188,6 +201,7 @@ namespace
     int ptt_ {0};
     int reads_ {0};
     int tx_ {0};
+    bool mute_ {false};
     QString mode_ {QStringLiteral ("USB")};
     QList<quint64> asked_;
     QStringList story_;
@@ -243,6 +257,72 @@ namespace
       }
     return true;
   }
+
+  // i processi con questo nome avviati da «parent», anche se lui e' gia' finito; {0} = qui non si contano
+  QList<quint32> startedBy (qint64 parent, QString const& name)
+  {
+#ifdef Q_OS_WIN
+    HANDLE const all = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
+    if (INVALID_HANDLE_VALUE == all) return {0};
+    QList<quint32> found;
+    PROCESSENTRY32W one {};
+    one.dwSize = sizeof one;
+    for (BOOL more = Process32FirstW (all, &one); more; more = Process32NextW (all, &one))
+      if (one.th32ParentProcessID == DWORD (parent)
+          && 0 == QString::fromWCharArray (one.szExeFile).compare (name, Qt::CaseInsensitive)) found << one.th32ProcessID;
+    CloseHandle (all);
+    return found;
+#else
+    Q_UNUSED (parent);
+    Q_UNUSED (name);
+    return {0};
+#endif
+  }
+
+#ifdef Q_OS_WIN
+  // NBMODES ripartito da solo: lo ha avviato il programma di prima, non la prova. Comunque vada, alla fine non resta aperto
+  class Restarted
+  {
+  public:
+    Restarted (qint64 parent, QString const& name) : parent_ {parent}, name_ {name} {}
+    ~Restarted ()
+    {
+      count ();
+      for (auto const one : open_)
+        {
+          if (WAIT_OBJECT_0 != WaitForSingleObject (one, 0) && TerminateProcess (one, 1)) WaitForSingleObject (one, 10000);
+          CloseHandle (one);
+        }
+    }
+    Restarted (Restarted const&) = delete;
+    Restarted& operator= (Restarted const&) = delete;
+    // quanti, dall'inizio
+    int count ()
+    {
+      for (auto const pid : startedBy (parent_, name_))
+        if (!known_.contains (pid))
+          if (HANDLE const one = OpenProcess (SYNCHRONIZE | PROCESS_TERMINATE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid))
+            {
+              known_ << pid;   // il numero non si riusa finche' la prova lo tiene aperto
+              open_ << one;
+            }
+      return known_.size ();
+    }
+    bool running () const {return !open_.isEmpty () && WAIT_OBJECT_0 != WaitForSingleObject (open_.first (), 0);}
+    // finito da solo, senza errori
+    bool closed (int seconds) const
+    {
+      DWORD code {1};
+      return !open_.isEmpty () && WAIT_OBJECT_0 == WaitForSingleObject (open_.first (), seconds * 1000)
+        && GetExitCodeProcess (open_.first (), &code) && !code;
+    }
+  private:
+    qint64 parent_;
+    QString name_;
+    QList<quint32> known_;
+    QList<HANDLE> open_;
+  };
+#endif
 
   // il programma, coi suoi file e le sue radio. Da test_nbm_audio_card.cpp
   class Station
@@ -300,6 +380,7 @@ namespace
       environment.insert (QStringLiteral ("QT_PLUGIN_PATH"), QDir::toNativeSeparators (dir_.filePath (QStringLiteral ("plugins"))));
       environment.insert (QStringLiteral ("NBM_TEST_GUI"), QStringLiteral ("1"));
       environment.insert (QStringLiteral ("NBM_TEST_NO_TX"), QStringLiteral ("1"));
+      environment.insert (QStringLiteral ("NBM_GUI_WATCH_S"), QStringLiteral ("0"));   // il suo avviso e' di Windows: andrebbe a video
       environment.insert (QStringLiteral ("NBM_FAKE_AUDIO"), dir_.filePath (QStringLiteral ("schede")));
       environment.insert (QStringLiteral ("NBM_FAKE_CMD"), dir_.filePath (QStringLiteral ("comandi")));
       environment.insert (QStringLiteral ("NBM_FAKE_LOG"), dir_.filePath (QStringLiteral ("registro")));
@@ -311,7 +392,9 @@ namespace
       process_.setWorkingDirectory (program.absolutePath ());
       process_.start (program.absoluteFilePath (),
                       QStringList {QStringLiteral ("--test-mode"), QStringLiteral ("--rig-name"), name_} + arguments);
-      return process_.waitForStarted (30000);
+      bool const started = process_.waitForStarted (30000);
+      pid_ = process_.processId ();
+      return started;
     }
 
     bool start (QVariantMap const& inUse, Profiles const& others) {return prepare (inUse, others) && launch ();}
@@ -452,21 +535,18 @@ namespace
     // programmi con questo nome avviati da NBMODES e ancora aperti; -1 = qui non si contano
     int children (QString const& name) const
     {
-#ifdef Q_OS_WIN
-      HANDLE const all = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
-      if (INVALID_HANDLE_VALUE == all) return -1;
-      int found {0};
-      PROCESSENTRY32W one {};
-      one.dwSize = sizeof one;
-      for (BOOL more = Process32FirstW (all, &one); more; more = Process32NextW (all, &one))
-        if (one.th32ParentProcessID == DWORD (process_.processId ())
-            && 0 == QString::fromWCharArray (one.szExeFile).compare (name, Qt::CaseInsensitive)) ++found;
-      CloseHandle (all);
-      return found;
-#else
-      Q_UNUSED (name);
-      return -1;
-#endif
+      auto const found = startedBy (pid_, name);
+      return found.contains (0) ? -1 : found.size ();
+    }
+
+    qint64 pid () const {return pid_;}   // anche a programma finito
+    // il programma e' finito, da solo
+    bool gone (int seconds) {return QProcess::NotRunning == process_.state () || process_.waitForFinished (seconds * 1000);}
+    // i comandi gia' dati: un programma nuovo li rifarebbe tutti dall'inizio
+    void forget ()
+    {
+      commands_.clear ();
+      write (QStringLiteral ("comandi"), {});
     }
 
     // mai in aria: nessun PTT alle radio e nessuna scheda di trasmissione aperta
@@ -569,6 +649,7 @@ namespace
     QString ini_;
     QStringList commands_;
     QProcess process_;
+    qint64 pid_ {0};
   };
 }
 
@@ -657,7 +738,7 @@ private Q_SLOTS:
     QRegularExpression const refused {QRegularExpression::escape (kFull + QStringLiteral ("cambio a ") + kSecond)
                                       + QStringLiteral (" rifiutato: \\S")};
     CHECK (s.waitFor ([&] {return !s.verbose (position).filter (refused).isEmpty ();}, 30));
-    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.done (QStringLiteral ("rispondi ok")));
     CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, from));
     s.listen (3);
     // tutto com'era: stessa radio mai scollegata, stessa scheda mai riaperta
@@ -879,7 +960,7 @@ private Q_SLOTS:
     auto const position = s.verboseEnd ();
     CHECK (s.shows (QStringLiteral ("profilo ") + kSecond, QStringLiteral ("FINESTRA QMessageBox ")));
     CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + QStringLiteral ("cambio a %1 rifiutato: finestra Log QSO aperta").arg (kSecond)).isEmpty ();}, 30));
-    CHECK (s.shows (QStringLiteral ("ok"), QStringLiteral ("FINESTRA chiusa")));
+    CHECK (s.shows (QStringLiteral ("rispondi ok"), QStringLiteral ("FINESTRA chiusa")));
     CHECK (s.done (QStringLiteral ("aspetta LogQSO")));   // e' ancora li'
     CHECK (!s.adif ().contains (QStringLiteral ("K1ABC")));
 
@@ -964,8 +1045,11 @@ private Q_SLOTS:
       };
     CHECK (create (kSecond));
     auto const copy = s.savedProfile (kSecond);
-    for (auto i = a.cbegin (); i != a.cend (); ++i)
-      if (copy.value (i.key ()).toString () != i.value ().toString ()) QFAIL (qPrintable (i.key () + QStringLiteral (" non copiata")));
+    // com'e' adesso, non com'era all'avvio: con una prova compilata altrove NBM/SelfTestVersion e' un'altra e il programma l'aggiorna
+    for (auto const& key : a.keys ())
+      if (!copy.contains (key) || copy.value (key).toString () != s.saved (key)) QFAIL (qPrintable (key + QStringLiteral (" non copiata")));
+    SAME (copy.value (call).toString (), QStringLiteral ("IU8TST"));
+    SAME (copy.value (kUnknown).toString (), QStringLiteral ("IU8TST"));
     SAME (s.saved (current), kHome);
 
     // un nome gia' usato, anche con altre maiuscole, non passa: la finestra resta aperta
@@ -1061,6 +1145,75 @@ private Q_SLOTS:
     CHECK (mb.at (2) > 0 && mb.at (9) - mb.at (2) < 40);
     CHECK (s.silent ());
     CHECK (s.close ());
+  }
+
+  void blockedRadioRestarts () {closeThatStops (true);}
+  void stuckCloseRestarts () {closeThatStops (false);}
+
+private:
+  // si cambia profilo e la chiusura si ferma: sulla radio di prima, che non risponde piu', o dopo
+  void closeThatStops (bool onTheRadio)
+  {
+#ifdef Q_OS_WIN
+    FakeRig one {14074000}, two {50313000};
+    QVERIFY (one.port () && two.port ());
+    auto const a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000);
+    auto const b = profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, two.port (), 50313000);
+    Station s {onTheRadio ? QStringLiteral ("PROFMUTA") : QStringLiteral ("PROFFERMA"), {&one, &two}};
+    CHECK (s.start (a, {{kSecond, b}}));
+    Restarted restarted {s.pid (), QFileInfo {qEnvironmentVariable ("NBM_AUDIO_PROGRAM")}.fileName ()};
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 14074000));
+
+    if (onTheRadio) one.mute ();
+    else CHECK (s.done (QStringLiteral ("inceppa")));
+    int const from = s.log ().size ();
+    auto const position = s.verboseEnd ();
+    CHECK (s.done (QStringLiteral ("profilo ") + kSecond));
+    s.forget ();
+    QElapsedTimer clock;
+    clock.start ();
+    CHECK (s.gone (onTheRadio ? 60 : 100));
+    int const out = int (clock.elapsed ());
+
+    // ce n'e' uno nuovo, uno solo, col profilo scelto: la sua radio e la sua scheda
+    SAME (restarted.count (), 1);
+    auto const until = [&restarted] (std::function<bool ()> const& condition, int seconds) {
+        for (int i = 0; i < seconds * 4 && restarted.running (); ++i)
+          {
+            if (condition ()) return true;
+            QTest::qSleep (250);
+          }
+        return false;
+      };
+    CHECK (until ([&] {return s.count (kListening + kInputB, from) > 0;}, 120));
+    CHECK (until ([&] {return 1 == two.open () && two.reads () >= 5 && 50313000 == two.hz ();}, 90));
+    qInfo ("MISURA uscito dopo %d ms, di nuovo in ascolto dopo %d ms", out,
+           s.between (QStringLiteral ("COMANDO profilo "), kListening + kInputB, from));
+    auto const said = s.verbose (position);
+    SAME (said.filter (onTheRadio ? QStringLiteral ("non si e' fermato entro 10 s") : QStringLiteral ("Chiusura: non finita entro")).size (), 1);
+    SAME (said.filter (kFull + QStringLiteral ("chiusura bloccata, NBMODES riparte con ") + kSecond).size (), 1);
+    SAME (one.open (), 0);
+    SAME (restarted.count (), 1);
+    // il decoder di prima non resta aperto
+    CHECK (until ([&] {return 0 == s.children (QStringLiteral (NBM_DECODER_EXE ".exe"));}, 40));
+
+    // si chiude come sempre, e nel .ini ognuno ha le sue impostazioni
+    s.command (QStringLiteral ("chiudi"));
+    CHECK (restarted.closed (60));
+    CHECK (s.silent ());
+    SAME (s.saved (QStringLiteral ("MultiSettings/CurrentName")), kSecond);
+    for (auto const& key : {QStringLiteral ("Configuration/MyCall"), QStringLiteral ("Configuration/MyGrid"),
+                            QStringLiteral ("Configuration/CATNetworkPort"), QStringLiteral ("Configuration/SoundInName"), kUnknown})
+      {
+        SAME (s.saved (key), b.value (key).toString ());
+        SAME (s.saved (Station::groupOf (kHome) + key), a.value (key).toString ());
+      }
+#else
+    Q_UNUSED (onTheRadio);
+    QSKIP ("solo su Windows");
+#endif
   }
 };
 
