@@ -1469,7 +1469,7 @@ Dipende dalla vista che usi:
 | **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso, sempre visibile | dalla tendina o dal menu del pulsante |
 | **Vista JTDX** | la **pillola del profilo** nella barra blu in alto, come nella vista normale; se non c'è posto, un **pulsante col nome del profilo e «▾»** nella barra di stato in basso | dal menu della pillola o del pulsante |
 | **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio, e il pulsante col nome del profilo nella fascia in basso | dalla tendina o dal menu del pulsante |
-| **Vista 1024** | nessun pulsante: la vista tiene solo l'essenziale e nella fascia non c'è posto | da **☰ › Profili** |
+| **Vista 1024** | la tendina nella fascia in alto solo se c'è spazio (a 1024×768 non c'è); la fascia in basso, col pulsante, in questa vista non si vede | da **☰ › Profili**, o dalla tendina |
 | **Bande e modi a destra** | la pillola nella barra blu, come nella vista normale | dal menu della pillola |
 
 Sulla pillola e sul pulsante col nome il fumetto dice «Profilo: …» col profilo attivo; i nomi più lunghi di 14 caratteri sul pulsante sono accorciati.
