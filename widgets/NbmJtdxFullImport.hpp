@@ -40,7 +40,6 @@ namespace nbm
       TciAudio,    // JTDX ha una sola casella per l'audio TCI: in NBMODES vale per RX (TCIAudio) e TX (TCIAudioTX)
       FilterOn,    // voce 465: un filtro della finestra Filtri vale solo con i Filtri accesi: acceso -> anche NBM/Filter/On
       Wanted,      // voce 465: liste «Wanted» di JTDX (separate da virgole) -> voci dell'elenco Ricercati NBM/Wanted
-      Alert,       // voce 465: un avviso sonoro acceso accende anche l'interruttore generale alert_Enabled
       // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM alle domande 2 e 3)
       WantedCountry, // paesi Wanted di JTDX (prefissi S0, IS0, IT9, JD1/O) -> «"Nome"» del cty.dat, WAE comprese
       Switch,        // interruttore di una lista di JTDX: lo legge la conversione della lista, qui solo «usato»
@@ -122,11 +121,6 @@ namespace nbm
     {
       return {"NBM/Filter/Continents", "NBM/Filter/DxccYes", "NBM/Filter/DxccNo", "NBM/Filter/GridYes",
               "NBM/Filter/GridNo", "NBM/Filter/OnlyNew"};
-    }
-    inline QStringList otherAlertKeys ()
-    {
-      return {"Configuration/alert_CQ", "Configuration/alert_Continent", "Configuration/alert_ContinentOB",
-              "Configuration/alert_Wanted", "Configuration/alert_QSYmessage"};
     }
 
     enum Group {Station, Decoder, Waterfall, Operating, Filters, Logging, Radio, GroupCount};
@@ -240,18 +234,7 @@ namespace nbm
         {"Configuration/HideTxMessages", "NBM/HidePartialTx", Conv::Same, Operating},
         {"Configuration/countryPrefix", "NBM/PrefixBesideCountry", Conv::Same, Operating},
         {"Configuration/stateName", "Configuration/MapGridEntity", Conv::Same, Operating},
-        // IC8TEM-Claude (17/12, voce 465): avvisi sonori della scheda Alerts di JTDX rc9 = scheda «Avvisi sonori» di
-        // NBMODES (chiavi alert_* di WSJT-X, stesso significato, «OB» = sulla banda). Il prefisso nuovo (Px) non c'e'.
-        {"Configuration/AlertOnMyCall", "Configuration/alert_MyCall", Conv::Alert, Operating},
-        {"Configuration/AlertOnDXCall", "Configuration/alert_DXcall", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewDXCC", "Configuration/alert_DXCC", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewDXCCOB", "Configuration/alert_DXCCOB", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewGrid", "Configuration/alert_Grid", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewGridOB", "Configuration/alert_GridOB", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewCQZ", "Configuration/alert_CQZ", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewCQZOB", "Configuration/alert_CQZOB", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewITUZ", "Configuration/alert_ITUZ", Conv::Alert, Operating},
-        {"Configuration/AlertOnNewITUZOB", "Configuration/alert_ITUZOB", Conv::Alert, Operating},
+        // voce 597: gli avvisi sonori della scheda Alerts di JTDX (AlertOn...) non si portano, vedi neverImported
         {"WSPR Band Hopping/GrayLineDuration", "WSPR Band Hopping/GrayLineDuration", Conv::Same, Operating, 1, 120},
         // cambio banda automatico FT8/FT4: stesse chiavi e stessi tipi in NBMODES (le fasi del WSPR no: sono
         // maschere di bit legate all'elenco delle bande di ciascun programma)
@@ -361,6 +344,9 @@ namespace nbm
         "WideGraph/PlotWidth", "Configuration/FrequenciesForModes", "Configuration/Macros", "Common/Language",
         "Configuration/UseDarkStyle", "Common/Historyminutes", "MainWindow/vertSplitter"};
       if (exact.contains (key)) return true;
+      // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): gli avvisi sonori di JTDX. Dalla 465 finivano nella
+      // linguetta «Avvisi sonori», che non faceva suonare niente e non c'e' piu'
+      if (key.startsWith (QLatin1String ("Configuration/AlertOn"))) return true;
       auto const name = key.section ('/', -1);
       return name.startsWith (QLatin1String ("geometry")) || name == QLatin1String ("state")
         || key.startsWith (QLatin1String ("ShowQSOs/")) || key.startsWith (QLatin1String ("QSYMessageCreator/geometry"));
@@ -406,8 +392,8 @@ namespace nbm
       // si aggiungono all'elenco Ricercati di quel momento (importPending::apply); l'elenco di adesso evita i doppioni
       QStringList const wantedNow = current.value (QStringLiteral ("NBM/Wanted")).toStringList ();
       QStringList wanted = wantedNow;
-      // revisione 465: i Filtri e gli Avvisi hanno un interruttore generale; acceso a vuoto riaccenderebbe filtri o
-      // avvisi che l'operatore aveva preparato e poi spento. Si accende solo se non c'e' altro di impostato.
+      // revisione 465: i Filtri hanno un interruttore generale; acceso a vuoto riaccenderebbe filtri che l'operatore
+      // aveva preparato e poi spento. Si accende solo se non c'e' altro di impostato.
       auto anySet = [&current] (QStringList const& keys) {
           for (auto const& k : keys)
             {
@@ -421,8 +407,6 @@ namespace nbm
         };
       bool const filterOn = isTrue (current.value (QStringLiteral ("NBM/Filter/On")));
       bool const otherFilters = anySet (otherFilterKeys ());
-      bool const alertsOn = isTrue (current.value (QStringLiteral ("Configuration/alert_Enabled")));
-      bool const otherAlerts = anySet (otherAlertKeys ());
       auto const& t = table ();
       for (auto const& m : t)
         {
@@ -508,15 +492,6 @@ namespace nbm
                 {
                   if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
                   else c.nbm["NBM/Filter/On"] = true;
-                }
-              break;
-            case Conv::Alert:
-              // in JTDX ogni avviso vale da solo; in NBMODES gli avvisi suonano solo con «Avvisi accesi»
-              c.nbm[to] = isTrue (v);
-              if (isTrue (v) && !alertsOn)
-                {
-                  if (otherAlerts) r.skipped << key + ": " + QStringLiteral ("Avvisi spenti con altri avvisi impostati, accendili a mano");
-                  else c.nbm["Configuration/alert_Enabled"] = true;
                 }
               break;
             case Conv::Switch:

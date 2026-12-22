@@ -150,7 +150,7 @@ The chapters that follow tell what changed version by version, from the newest t
 
 # What is new in 1.13.0
 
-1.13.0 lets you change station on the fly in FT8, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the two changes you notice at once are the saved WAV files (read below) and the window arrangement at 1024×768.
+1.13.0 lets you change station on the fly in FT8, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the changes you notice at once are the saved WAV files (read below), the window arrangement at 1024×768 and, with the Filters on, a few more stations shown.
 
 ## How to move to 1.13.0 (read this first)
 
@@ -185,6 +185,8 @@ The NBMODES settings that lived in menus, in small windows, in the Extras tab or
 - **Log and LoTW**: TQSL.
 - **Audio**: receive level.
 - **Extras › Rotator**.
+
+The **Alert sounds** tab is gone (item 597): it promised sounds that NBMODES never makes. The saved choices stay in the settings file, with no effect.
 
 The menu entries stay where they were: the menu item and the box in the Settings are the same choice. If you press **OK** without changing anything, nothing is written.
 
@@ -227,7 +229,7 @@ See «Log and LoTW» in the **Settings** chapter.
 - **Normal view on Windows** (item 554): at 1366×768 RX Frequency goes from 6 to 8 lines; at 1024×768 Band Activity goes from 11 to 36 lines and RX Frequency from 11 to 6. To go back: **☰ › View › Main window arrangement › Classic**.
 - **Mac with a wide monitor** (item 548, IK0LYL): Band Activity stayed squeezed on the left. Now, if you push the divider against the limit, it widens. **☰ › View › Main window arrangement › Automatic** removes the width chosen this way.
 - **RX Frequency title** (item 573, IK0NHT): at start-up the title could show one frequency (1665 Hz) while lines and decoder worked on another (1500 Hz). Now it is the same.
-- **Alt+H halts transmission** (item 578, IK0NHT) in every language, view and window, even with a menu open or while you type in a field. Before, in English, German, Spanish and other languages it opened a menu. The only exception is a window that blocks the program and uses the H for itself, such as Settings › Radio. If a letter also belongs to a command, the command wins.
+- **Alt+H halts transmission** (item 578, IK0NHT) in every language, view and window, even with a menu open or while you type in a field. Before, in English, German, Spanish and other languages it opened a menu. The only exceptions are the Windows dialogs for choosing a file, and a window that blocks the program and uses the H for itself, such as Settings › Radio. If a letter also belongs to a command, the command wins.
 
 See «Normal view arrangement and small screens» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
@@ -236,6 +238,8 @@ See «Normal view arrangement and small screens» in the **The main window** cha
 - **Lighter late phase** (item 516, IW2DNI): Decodium, the heaviest engine, starts only if the main decoder has at least 10 lines, or one period in 4. With a QSO in progress, TX enabled or a callsign in the DX box it always starts. Checked on real logs: for IW2DNI Decodium's time drops by 48%, with 2 lines lost out of 19; on a crowded band by 5.5%, with 11 lines lost out of 1090. No lost line contained the operator's callsign. On Windows 7 nothing changes: there Decodium does not start.
 - **New pill «Rx Frequency too»** (item 561, IK0NHT) in the Filters window, **Applies to** row, off by default: the lines hidden in Band Activity disappear from RX Frequency too. Lines for you, those of the DX in progress and free text during a QSO stay.
 - **The «Wait and Pounce» pill now works** (item 576, IK0NHT): when it is on, W&P, Best S+P and Hunt W&P+ do not call the hidden stations. **only for W&P and CQ: First (everything is shown)** also applies to countries, grids, continents and late lines. Whoever calls you is shown even with W&P armed. If you do not touch the pills, the calls are the same as before.
+- **«always pass» also wins over countries, grids, continents and «only new»** (item 599, found during review), in the cluster spots too. Before, a station written there stayed hidden by those choices.
+- **With continents chosen you also see stations without a known country** (item 600, found during review): `/MM`, `/AM` and new prefixes. If you do not want them, switch on **unknown DXCC** in **Hide messages**.
 - **Sensitive engine** (items 575 and 582): a doubtful 73, RR73 or RRR («?») from another station no longer closes your QSO; it closes it only if it comes from your DX and is meant for you. A double click on a line with «?» now works as on a sure line (before it did nothing, not even on a CQ); the automatic choices still discard it.
 - **Q65 and JT65** (item 558, DK5EW), still experimental and off by default: the Q65 dB were wrong (MSHV was right). Average error in the tests from 2.4 to 1.0 dB, with F Tol 1000 from 9.2 to 1.0; the decoded lines do not change. JT65 sync-only lines («#», «##») no longer count among the decodes or in the average DT.
 - **EME Doppler** (item 558): without the DX grid, TX is no longer shifted with a made-up grid; Tx Shift reaches the radio; the noise temperature you typed is read. 60D and 60E stay as they are when moving from JT65 to Q65. Clear Avg is no longer lost, and changing band resets the Q65 averages. In EME your own 73 goes out once, then it goes back to CQ. With TCI and separate RX and TX, the T/R period is right just after the change of mode.
@@ -1038,12 +1042,11 @@ The other programs' files are first copied and then read from the copy: nothing 
 - the JTDX «hide transmitted messages», which turns on **Hide partially transmitted messages**;
 - the number of FT8 passes (from 1 to 3): `NFT8Passes` of JTDX counts (from rc8), or else `NFT8Cycles` in the files of
   older versions;
-- the JTDX alerts, which go into **Settings › Alert sounds** but today they do not play (see «Beeps and alert sounds» in
-  the **Colors, notifications and filters** chapter);
 - with the JTDX TCI audio, **TCI audio RX** and **TCI audio TX** are turned on together (before, the radio did not
   modulate).
 
-Not taken: passwords, tokens and keys; the «Wanted» states; the word filter; «CQ only», the timed bands, the automatic answer rules, the contest profiles and
+Not taken: passwords, tokens and keys; the sound alerts, because NBMODES never plays them (see «Beeps and alert sounds» in the
+**Colors, notifications and filters** chapter); the «Wanted» states; the word filter; «CQ only», the timed bands, the automatic answer rules, the contest profiles and
 the JTDX decoder settings. In the detailed log one line says how many keys were in the file, how many were imported and
 how many ignored.
 
@@ -2774,7 +2777,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 > **Beeps and alert sounds: NBMODES never plays them.**
 >
 > - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab never sound, by design: they stay for compatibility with the JTDX settings, and instead the log writes a line «BIP (senza suono…)» (beep, without sound).
-> - The **Settings › Alert sounds** tab (my callsign, DX, new DXCC, grid, zones…) **does not play** either today, not even with the **Enable Audio Alerts** button on: the alerts are only on the screen, with the colors of the lines. The choices of the tab stay saved, and since 1.11.0 the import from JTDX brings the JTDX ones there too. This is why the **Filters** window no longer has the «sound alerts» pill, which had no effect.
+> - The **Alert sounds** tab of the Settings **is gone** (from the version after 1.12.0): it promised sounds that NBMODES never makes. The choices saved in the past stay in the settings file, with no effect, and the import from JTDX no longer brings the sound alerts. New ones are shown with the colors of the lines; for new DXCCs there is also the desktop notification, without sound (below). For the same reason the **Filters** window no longer has the «sound alerts» pill.
 
 ### Desktop notification for DXCC
 
@@ -2815,7 +2818,7 @@ At the top the **Filters on** pill. Then:
 1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce** (off by default; from the version after 1.12.0, when it is on W&P, Best S+P and Hunt W&P+ do not call the stations hidden by these filters; when it is off they can also call a station you do not see in Band Activity; whoever calls you, the current DX, the hunt queue, the Wanted, the call lock and the **always pass** words do not change); **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything (from the version after 1.12.0 also for countries, grids and continents, and also for the late lines and the AP lines confirmed later); the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
 2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX). A station whose country NBMODES does not know (maritime mobile `/MM`, aircraft `/AM`, a new prefix) belongs to no continent: these pills do not hide it (from the version after 1.12.0). If you do not want it, switch on **unknown DXCC** in **Hide messages**.
 3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
-4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender. **always pass** wins over the other two lists, over the territories and over **worked before**; from the version after 1.12.0 it also wins over countries, grids, continents and «only new», for the cluster spots too (there the callsign counts). It does not win over the ignore list, **worked today**, **not on LoTW**, the free text, contest and telemetry messages, nor over **CQ/73**. It does not apply in contests and in Fox/Hound.
+4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender. **always pass** wins over the other two lists, over the territories, over **worked before**, **<...> calls**, **unknown DXCC** and **only CQ/RR73/73**; from the version after 1.12.0 it also wins over countries, grids, continents and «only new», for the cluster spots too (there the callsign counts). It does not win over the ignore list, **worked today**, **not on LoTW**, the free text, contest and telemetry messages, nor over **CQ/73**. It does not apply in contests and in Fox/Hound. Write callsigns or prefixes there, not words like «CQ»: every line that contains them would pass, even those hidden by countries and continents.
 5. **Worked and ignored stations**: a table with three rows and three columns (**worked before**, **worked today**, **ignore list**):
    - **Hide**: the line is not shown; in addition the **not on LoTW** pill;
    - **Ignore**: the line is shown, but the automatic answer (W&P, «CQ:») does not pick it. It applies in all modes; details in the **[Wait and Pounce manual](manual_wp-en.html)**;

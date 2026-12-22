@@ -388,6 +388,39 @@ private slots:
     QVERIFY (ui ().tci_tx_audio_check_box->isHidden ());
   }
 
+  // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): la linguetta «Avvisi sonori» non c'e' piu', perche'
+  // prometteva suoni che NBMODES non fa. Le scelte salvate da chi l'aveva usata restano nel file come sono, ma
+  // l'interruttore generale non vale piu': contava un periodo nuovo a ogni riga e nessuno potrebbe piu' spegnerlo.
+  void alertSoundsPageIsGoneAndItsKeysStay ()
+  {
+    auto * tabs = ui ().configuration_tabs;
+    QVERIFY (tabs->count () > 5);
+    QCOMPARE (tabs->indexOf (ui ().alerts_tab), -1);
+    QVERIFY (ui ().alerts_tab->isHidden ());
+    for (int i = 0; i < tabs->count (); ++i)
+      QVERIFY2 (!tabs->tabText (i).contains ("alert", Qt::CaseInsensitive), qPrintable (tabs->tabText (i)));
+
+    // le caselle nascoste continuano a leggere e a scrivere le chiavi: un OK nelle Impostazioni non le cambia
+    ui ().rig_combo_box->setCurrentText ("None");
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    ui ().pbAlerts->setChecked (true);
+    ui ().cbDXCC->setChecked (true);
+    dialog ().accept ();
+    QVERIFY (configuration_->alert_DXCC ());
+    QVERIFY (!configuration_->alert_Enabled ());
+    configuration_.reset ();
+    settings_->sync ();
+    QCOMPARE (settings_->value ("Configuration/alert_Enabled").toBool (), true);
+    QCOMPARE (settings_->value ("Configuration/alert_DXCC").toBool (), true);
+    QCOMPARE (settings_->value ("Configuration/alert_CQ").toBool (), false);
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    QCOMPARE (ui ().configuration_tabs->indexOf (ui ().alerts_tab), -1);
+    QVERIFY (ui ().pbAlerts->isChecked ());
+    QVERIFY (ui ().cbDXCC->isChecked ());
+    QVERIFY (!ui ().cbCQ->isChecked ());
+    QVERIFY (!configuration_->alert_Enabled ());   // anche per chi li aveva accesi in una versione di prima
+  }
+
   // IC8TEM-Claude (11/12, voce 41): elenco radio unico. Le configurazioni salvate con un nome che
   // c'e' gia' si leggono uguali (e si riscrivono uguali); i nomi di JTDX, di un Hamlib vecchio e di MSHV
   // vanno sulla voce giusta; i driver nativi ci sono una volta sola e non hanno lo stesso nome di Hamlib.
