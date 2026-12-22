@@ -7,8 +7,10 @@
 
 #include <QCoreApplication>
 #include <QLibrary>
+#include <QObject>
 #include <QStringList>
 #include <cmath>
+#include <memory>
 #include <vector>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -25,6 +27,7 @@ namespace nbm
       enum {RspDuoMode_Single_Tuner = 1};
       enum {Update_Dev_Fs = 0x00000001, Update_Tuner_Gr = 0x00008000, Update_Tuner_Frf = 0x00020000,
             Update_Ctrl_Agc = 0x01000000};
+      enum {Event_DeviceRemoved = 2, Event_DeviceFailure = 4};           // sdrplay_api_EventT; il secondo c'e' dalla 3.15
       struct DeviceT
       {
         char SerNo[64];
@@ -61,6 +64,7 @@ namespace nbm
       QString name () const override {return "sdrplay";}
       double sampleRate () const override {return rate_;}
       double centerHz () const override {return center_;}
+      bool stopped () const override {return gone_;}
 
       bool open (QVariantMap const& config, QString * error) override
       {
@@ -69,8 +73,7 @@ namespace nbm
         // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {
             if (error) *error = e;
-            if (apiOpen_) {close_ (); apiOpen_ = false;}
-            lib_.unload ();
+            close ();                    // anche il ricevitore gia' preso: rilasciarlo dopo voleva dire chiamare una DLL scaricata
             return false;
           };
         if (!loadLibrary ())
@@ -118,6 +121,7 @@ namespace nbm
         rx.ctrlParams.dcOffset.IQenable = 1;
         rx_ = p->rxChannelA;
         rate_ = out;
+        ctx_.reset (new QObject);
         sp::CallbackFnsT cb {&SdrplayBackend::stream, nullptr, &SdrplayBackend::event};
         if (init_ (dev_.dev, &cb, this) != sp::Success) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_Init: stream not started"));
         running_ = true;
@@ -129,6 +133,7 @@ namespace nbm
       void close () override
       {
         if (running_) {uninit_ (dev_.dev); running_ = false;}
+        ctx_.reset ();                   // l'avviso ancora in coda si scarta
         if (selected_) {lock_ (); release_ (&dev_); unlock_ (); selected_ = false;}
         if (apiOpen_) {close_ (); apiOpen_ = false;}
         lib_.unload ();
@@ -189,7 +194,22 @@ namespace nbm
         for (unsigned int i = 0; i < n; ++i) b[i] = {xi[i] / 32768.f, xq[i] / 32768.f};
         if (self->onSamples) self->onSamples (b.data (), int (n));
       }
-      static void event (int, int, void *, void *) {}
+      // IC8TEM-Claude (22/12, voce 632): cavo USB staccato o ricevitore guasto. Prima non lo sapeva nessuno: il flusso restava
+      // fermo e niente lo riapriva, nemmeno col cavo riattaccato. Thread dell'API: qui non si chiude, se ne parla in quello
+      // della sorgente, e lo riapre setConfig
+      static void event (int id, int, void *, void * ctx)
+      {
+        if (id != sp::Event_DeviceRemoved && id != sp::Event_DeviceFailure) return;
+        auto * self = static_cast<SdrplayBackend *> (ctx);
+        QMetaObject::invokeMethod (self->ctx_.get (), [self, id] {
+            if (self->gone_) return;
+            self->gone_ = true;
+            LOG_ERROR ("SDRplay: " << (id == sp::Event_DeviceRemoved ? "ricevitore staccato" : "ricevitore guasto"));
+            if (self->onHealth) self->onHealth (5, -1);
+            if (self->onWarning)
+              self->onWarning (QCoreApplication::translate ("nbm::SdrAudioInput", "the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again"));
+          }, Qt::QueuedConnection);
+      }
 
       QLibrary lib_;
       int (*open_) () {}; int (*close_) () {}; int (*apiVersion_) (float *) {};
@@ -203,8 +223,10 @@ namespace nbm
       sp::DeviceT dev_ {};
       sp::RxChannelHead * rx_ {nullptr};
       bool apiOpen_ {false}, selected_ {false}, running_ {false};
+      bool gone_ {false};
       double rate_ {0}, center_ {0};
       std::vector<std::complex<float>> buf_;
+      std::unique_ptr<QObject> ctx_;     // vive nel thread della sorgente
     };
 
     // controllo della disposizione dei campi rispetto alla specifica dell'API 3.15

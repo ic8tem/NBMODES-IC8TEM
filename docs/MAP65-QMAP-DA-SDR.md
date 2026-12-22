@@ -62,6 +62,17 @@ per banda; se è già nelle Impostazioni di NBMODES si riempie da solo. MAP65 e 
 NBMODES può stare sui 28 MHz della radio, sui 144 MHz col transverter nelle Impostazioni, o sui 144 MHz detti dalla radio stessa:
 provati tutti e tre, la frequenza esce giusta.
 
+Se nella finestra c'è un ricevitore diverso da quello di «Sorgente SDR in ricezione», finché MAP65 o QMAP è aperto vale per tutto
+NBMODES anche l'oscillatore della finestra (voce 636): con quello dell'altro ricevitore si restava sordi e «Fuori banda». Mentre
+NBMODES trasmette, a MAP65 e QMAP arriva silenzio al posto del proprio segnale, anche col transverter scritto solo nella finestra
+(voce 635).
+
+Dove sta l'IC-7610 NBMODES lo sa solo dal CAT. Finché la radio non risponde NBMODES non manda niente a MAP65 e QMAP e la finestra lo
+dice in rosso: MAP65 segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (è la regola della
+voce 579). Il ricevitore resta aperto e l'invio riparte da solo quando la radio risponde. Con la radio «None» vale la frequenza
+scritta in NBMODES: si manda, e la finestra avvisa che può essere sbagliata. Col TCI il centro lo dice il server (`dds`): si aspetta
+che arrivi.
+
 ## Le DLL ExtIO a 32 bit: il ponte
 
 Quasi tutte le DLL ExtIO sono a 32 bit, e un programma a 64 bit non le può caricare. NBMODES a 64 bit le apre con un piccolo
@@ -70,8 +81,8 @@ Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
 
 - Se la DLL va in errore si chiude solo il ponte: NBMODES resta aperto e lo dice. Per riprovare si preme di nuovo «Apri MAP65» o «Apri
   QMAP», anche se il programma è già aperto.
-- La DLL si apre e si chiude in secondo piano, anche quella a 64 bit: la ricezione e la trasmissione di NBMODES non aspettano. Se dopo
-  30 secondi non ha risposto NBMODES lo dice.
+- La DLL si apre in secondo piano, anche quella a 64 bit: la ricezione di NBMODES non aspetta. Se dopo 30 secondi non ha risposto
+  NBMODES lo dice. In chiusura invece si aspetta la DLL, fino a 3 secondi se è lenta: vedi «Quando si apre il ricevitore».
 - Se NBMODES si chiude, il ponte si chiude da solo entro mezzo secondo (al massimo 4 secondi se la DLL è bloccata).
 - Una DLL **a 64 bit** che si blocca resta bloccata dentro NBMODES: per riaprirla si riavvia NBMODES. Col ponte non serve.
 - A 2 MS/s il ponte usa meno dell'1 % di un core (i7-7700) e 7 MB di RAM. In prova nessun campione perso o fuori posto.
@@ -80,11 +91,31 @@ Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
 - Le regolazioni fatte nella finestra della DLL le salva la DLL, se lo sa fare: NBMODES non le conserva.
 - È un programma piccolo e senza firma: un antivirus può bloccarlo. NBMODES in quel caso dice che il ponte non è partito.
 
+## Quando si apre il ricevitore
+
+- **Solo se c'è chi ascolta** (voce 640): QMAP sulla porta 50004 o MAP65 sulla 50005, le porte con cui li apre la finestra. NBMODES
+  guarda quale programma tiene la porta: Windows può darle anche ad altri. MAP65 aperto a mano per Linrad sta di serie sulla 50004 e
+  non conta. QMAP sta sulla 50004 anche con Linrad: chi torna a Linrad toglie la spunta a «Manda l'I/Q». Chi ha acceso l'uscita nella
+  1.12 e non ha mai usato la finestra li apre a mano come prima, su una porta qualsiasi delle due. Su Linux e Mac non si può sapere di
+  chi è la porta: basta che sia occupata.
+- **Mai mentre NBMODES trasmette** (voce 634): aprire o chiudere un ricevitore può fermare l'audio della radio per qualche secondo, e
+  la trasmissione uscirebbe col buco. Si apre o si chiude appena finisce, e la finestra lo dice. In ricezione il buco è ancora
+  possibile, al massimo in quel periodo.
+- **Se il ricevitore si ferma** (voce 632: DLL caduta, cavo dell'SDRplay staccato) la finestra dice il motivo in rosso. «Apri MAP65» o
+  «Apri QMAP» lo riapre, anche a programma già aperto.
+- **Un MAP65 solo** (voce 639, Windows): se ce n'è già uno aperto a mano su un'altra porta il pulsante non ne apre un secondo. I due
+  si rovinerebbero le decodifiche a vicenda, perché usano lo stesso blocco di memoria.
+- MAP65 e QMAP aperti da qui non si tengono più la porta seriale della radio (Linux) né il registro di NBMODES (Windows): voce 641.
+
 ## Quello che torna a NBMODES
 
 QMAP scrive le sue decodifiche nella memoria condivisa `mem_qmap`: NBMODES le legge nel modo Q65 e le mostra in «Stazioni Attive».
 Provato coi programmi veri fino alla memoria condivisa: tutte le decodifiche di QMAP ci arrivano con la frequenza giusta (errore fra −2
 e +1 Hz). La riga in «Stazioni Attive» resta da guardare con NBMODES aperto. MAP65 non rimanda niente a NBMODES.
+
+Il clic su una stazione e Ctrl+clic nella cascata di QMAP portano la radio sulla frequenza giusta anche se NBMODES sta sui 28 MHz del
+transverter e l'oscillatore è scritto solo nella finestra (voci 633 e 638). Il secondo clic accende la TX solo se la radio ha
+accettato la frequenza (voce 637).
 
 ## Quanto campionamento, CPU e RAM
 
@@ -135,10 +166,11 @@ pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una
 **IC8TEM**
 
 1. **QMAP e Stazioni Attive**: NBMODES in Q65 e QMAP aperto dalla finestra; la stazione compare in *Accessori › Finestre › Stazioni
-   Attive*, col clic la radio va sulla frequenza giusta.
+   Attive*, con un clic solo la radio va sulla frequenza giusta. Il secondo clic trasmette.
 2. **SDRplay RSP1** sui 144 MHz (diretto e dopo il transverter 144/28): livello del rumore, riga dello zero fuori dalla cascata, nessun
    segnale doppio, rumore uguale fino al bordo della cascata a 192 kS/s, CPU del servizio SDRplay. NBMODES adesso chiede alla API i filtri
    per segnali larghi (`wideBandSignal = 1`), come fa SoapySDRPlay3: vale per tutti gli usi dell'SDRplay, anche la ricezione normale.
+   Poi staccare il cavo USB con MAP65 aperto: la finestra lo dice in rosso; riattaccato, «Apri MAP65» lo riapre.
 3. **SunSDR in TCI** a 192 e 384 kS/s: spostare il DDS e guardare che la finestra avvisi quando il centro non basta più.
 4. **Una DLL ExtIO a 32 bit** qualsiasi col suo ricevitore: apertura (certe DLL caricano prima il firmware), casella «Finestra della
    DLL», livello del rumore, cambio di campionamento, chiusura e riapertura (il driver non deve restare occupato), e NBMODES che resta
@@ -151,3 +183,4 @@ pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una
 2. **IC-7610 col transverter**: scrivere l'oscillatore e controllare la frequenza mostrata.
 3. **Sintonia**: spostare il Main di qualche centinaio di kHz (la frequenza mostrata non cambia), poi di oltre 914 kHz (avviso in rosso).
 4. **Doppler**: con la correzione di NBMODES accesa, la stazione resta ferma nella cascata di MAP65.
+5. **CAT scollegato**: MAP65 e QMAP non ricevono più niente e la finestra lo dice in rosso; ricollegato, riparte da solo.

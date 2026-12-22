@@ -5638,8 +5638,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
         // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
-        connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {showStatusWarning (text);},
-                 Qt::QueuedConnection);
+        connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {
+            showStatusWarning (text);
+            if (m_nbmMap65) m_nbmMap65->setSdrWarning (text);   // voce 632
+          }, Qt::QueuedConnection);
       }
     // IC8TEM-Claude (13/12, voce 381): Vista › Display MS, secondo canale (chiuso non si riapriva fino al riavvio)
     {
@@ -19961,9 +19963,16 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // voce 394 (F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65, spenta di serie
   // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): la prepara la sua finestra;
   // mentre si manda, anche il ricevitore e' quello scelto la'
-  auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough);
+  auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
   for (auto i = iqOut.cbegin (); i != iqOut.cend (); ++i) c[i.key ()] = i.value ();
   m_nbmIqOutHere = c["iqOutHost"].toString () == QLatin1String ("127.0.0.1");
+  m_nbmIqOutLo = c.value ("iqOutLoHz", c["loOffsetHz"]).toDouble ();   // voce 633
+  if (m_nbmIqOutWait != c["iqOutWait"].toBool ())
+    {
+      m_nbmIqOutWait = !m_nbmIqOutWait;
+      LOG_INFO ("MAP65 e QMAP: " << (m_nbmIqOutWait ? "la radio non risponde e la sua frequenza non si sa, l'I/Q dell'IC-7610 aspetta"
+                                                    : "l'I/Q dell'IC-7610 non aspetta piu' la radio"));
+    }
   m_nbmSdrBackend = c["backend"].toString ();
   m_nbmSdrDevice = c["device"].toString ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
@@ -20349,15 +20358,38 @@ void MainWindow::nbmSdrDialog ()
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): ogni 2 s (dal giro di mezzo
 // secondo). Il ricevitore si apre per l'uscita I/Q quando MAP65 o QMAP aspetta i dati su questo PC, e si chiude dieci secondi
-// dopo che li si e' chiusi tutti e due: riaprirne uno subito non deve riaprire anche il ricevitore
+// dopo che li si e' chiusi tutti e due: riaprirne uno subito non deve riaprire anche il ricevitore. Con l'IC-7610 conta anche
+// se la radio risponde (iqOutWait)
 void MainWindow::nbmIqOutWatch ()
 {
+  if (!nbmIqOutMayChange ()) return;
+  nbmIqOutApply ();
   if (++m_nbmIqTick % 4) return;
   int const before = m_nbmIqQuiet;
   m_nbmIqQuiet = IqQuietEnough;
-  if (!m_nbmIqOutHere || !m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
-  m_nbmIqQuiet = nbm::Map65Window::programListening (*m_settings) ? 0 : qMin (before + 1, int (IqQuietEnough));
-  if ((before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough)) nbmApplySdrConfig (false);
+  if (!m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
+  bool apply = false;
+  if (m_nbmIqOutHere)
+    {
+      m_nbmIqQuiet = nbm::Map65Window::programListening (*m_settings) ? 0 : qMin (before + 1, int (IqQuietEnough));
+      apply = (before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough);
+    }
+  auto const c = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
+  if (apply || c["iqOutWait"].toBool () != m_nbmIqOutWait) nbmApplySdrConfig (false);
+}
+
+// Voce 634: il ricevitore si apre e si chiude nel thread dell'audio, che e' anche quello dell'audio in uscita: mai durante la
+// trasmissione, come nbmReconnectTick. Quello che si chiede dalla finestra mentre si trasmette si fa appena finisce
+bool MainWindow::nbmIqOutMayChange () const {return !m_transmitting && !m_tune && g_iptt != 1;}
+
+void MainWindow::nbmIqOutApply ()
+{
+  if (!m_nbmIqApply || !nbmIqOutMayChange ()) return;
+  // l'SDR che va da solo lo riapre gia' setConfig: la scheda audio non riparte, e il periodo che si riceve resta intero
+  bool const restart = m_nbmIqApply > 1 && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+    && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
+  m_nbmIqApply = 0;
+  nbmApplySdrConfig (restart);
 }
 
 // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): Strumenti › MAP65 / QMAP
@@ -20373,17 +20405,19 @@ void MainWindow::nbmShowMap65Window ()
       env.programDir = QCoreApplication::applicationDirPath ();
       env.testMode = QStandardPaths::isTestModeEnabled ();
       env.q65Mode = [this] {return m_mode == "Q65";};
+      env.radioKnown = [this] {return nbmRigDialTrue ();};
+      env.radioByHand = [this] {return m_config.is_dummy_rig ();};
+      env.transmitting = [this] {return !nbmIqOutMayChange ();};
       env.launch = [] (QString const& program, QStringList const& args) {
-          bool const ok = QProcess::startDetached (program, args);
+          bool const ok = nbm::iqprograms::launch (program, args);   // voce 641
           LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));
           return ok;
         };
       m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
       m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
-      // l'SDR che va da solo lo riapre gia' setConfig: la scheda audio non riparte, e il periodo che si riceve resta intero
       connect (m_nbmMap65.data (), &nbm::Map65Window::applyConfig, this, [this] (bool reopen) {
-          nbmApplySdrConfig (reopen && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-                             && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());
+          m_nbmIqApply = qMax (m_nbmIqApply, reopen ? 2 : 1);
+          nbmIqOutApply ();
         });
       connect (m_nbmMap65.data (), &QDialog::finished, this, [this] {
           m_settings->setValue ("NBM/Map65/Geometry", m_nbmMap65->saveGeometry ());

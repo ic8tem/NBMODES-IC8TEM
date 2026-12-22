@@ -214,6 +214,39 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
   }
 
+  // un server TCI che non dice dove sta il ricevitore (dds): il centro della finestra e' quello che si vorrebbe, non quello
+  // vero, e MAP65 segnalerebbe frequenze sbagliate. Si aspetta
+  void tciWaitsForItsCentre ()
+  {
+    FakeTciServer server {192000, 20300.0};
+    server.dds0 = 0;                            // «dds:0,0»: come se non l'avesse detto
+    QVERIFY (server.listen ());
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    auto c = output (qmap, map65);
+    c["backend"] = "tci";
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 192000;
+    c["centerHz"] = 144125000.0;
+    c["tciTickMs"] = 100;
+    c["tciRetryMinMs"] = 200;
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (server.pairsSent > 192000, 15000);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q mandato senza sapere dov'e' il ricevitore");
+    QVERIFY (status.state != nbm::SdrAudioInput::IqOutSending);
+
+    server.dds0 = 144125700.0;
+    server.dropClient ();                       // si ricollega, e questa volta il server lo dice
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (qmap.toneRf () - 144146000.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 5000);
+  }
+
   // il DDS del SunSDR lontano dal centro chiesto, campionamento troppo basso, indirizzo che non e' un IP
   void statusSaysWhatIsWrong_data ()
   {
@@ -362,11 +395,75 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000), 10000);
     QVERIFY2 (std::abs (qmap.toneRf () - 144122200.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
 
+    // voce 635: la propria TX diventa silenzio in tutti e tre i casi, se no MAP65 la decodifica come una stazione
+    sdr.setTransmitting (true);
+    QTest::qWait (700);
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.iq.size () > 24000, 5000);
+    QCOMPARE (qmap.live, 0);
+    sdr.setTransmitting (false);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.live > 0, 5000);
+
     // la radio va lontano (oltre 914 kHz): fuori banda, e si torna da soli
     sdr.setDial (dial + 1080000.0);
     QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutOutOfBand), 5000);
     sdr.setDial (dial + 780000.0);
     QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 5000);
+  }
+
+  // finche' non si sa dov'e' la radio (CAT che non risponde) non parte niente: MAP65 segnala a PSK Reporter da solo, e
+  // sbaglierebbe frequenza. L'IC-7610 intanto resta aperta: riaprirla a ogni incertezza del CAT fermerebbe l'audio
+  void icomWaitsForTheRadio ()
+  {
+    using Sdr = nbm::SdrAudioInput;
+    QLibrary dll {QStringLiteral (FAKE_D3XX_DLL)};
+    QVERIFY2 (dll.load (), qPrintable (dll.errorString ()));
+    reinterpret_cast<void (*) (int, int, int)> (dll.resolve ("FAKE_Set")) (1, 0xfb, 0);
+    auto const opened = reinterpret_cast<int (*) ()> (dll.resolve ("FAKE_Opened"));
+    auto const commands = [&dll] {
+        std::vector<unsigned char> sent (65536);
+        return reinterpret_cast<int (*) (unsigned char *, int)> (dll.resolve ("FAKE_Commands")) (sent.data (), int (sent.size ()));
+      };
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    auto c = output (qmap, map65);
+    c["backend"] = "ic7610";
+    c["device"] = QStringLiteral (FAKE_D3XX_DLL);
+    c["rate"] = 192000;
+    c["iqOutWait"] = true;
+    sdr.setConfig (c);
+    sdr.setDial (144120000.0);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (opened (), 10000);
+    QTest::qWait (2000);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q mandato senza sapere dov'e' la radio");
+    QVERIFY (status.state != Sdr::IqOutSending);
+
+    c["iqOutWait"] = false;                      // la radio ha risposto
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (qmap.toneRf () - 144121500.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (Sdr::IqOutSending), 5000);
+    int const sentSoFar = commands ();
+
+    c["iqOutWait"] = true;                       // il CAT cade
+    sdr.setConfig (c);
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (Sdr::IqOutOff), 5000);
+    QTest::qWait (300);                          // i pacchetti gia' in viaggio
+    qmap.clear ();
+    map65.clear ();
+    QTest::qWait (1500);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q ancora mandato col CAT caduto");
+
+    c["iqOutWait"] = false;                      // e torna
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (map65.toneRf () - 144121500.0) < 2, qPrintable (QString::number (map65.toneRf (), 'f', 1)));
+    QVERIFY (opened ());
+    QCOMPARE (commands (), sentSoFar);           // ne' chiusa ne' riaperta: nessun comando alla radio
   }
 #endif
 
@@ -490,7 +587,11 @@ private Q_SLOTS:
     sdr.start (QAudioDeviceInfo {}, 1024, &detector, 4);
     sdr.suspend ();
     QTRY_VERIFY_WITH_TIMEOUT (!warnings.isEmpty (), 15000);
-    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutNoSamples), 6000);
+    // voce 632: il primo stato dopo l'avviso dice gia' che non arriva niente, anche se prima del guasto qualcosa era arrivato:
+    // con «in funzione» la finestra MAP65 e QMAP butterebbe via il motivo appena saputo
+    status.state = -1;
+    QTRY_VERIFY_WITH_TIMEOUT (status.state >= 0, 6000);
+    QCOMPARE (status.state, int (nbm::SdrAudioInput::IqOutNoSamples));
     qunsetenv ("NBM_FINTA_ORDINE");
     qmap.clear ();
     wide = 0;

@@ -153,6 +153,54 @@ private Q_SLOTS:
     QVERIFY (!txNotifyNeeded (sent, false));
   }
 
+  // voce 635: la propria TX da togliere dall'I/Q per MAP65 e QMAP
+  void own_transmission_in_the_output_data ()
+  {
+    QTest::addColumn<double> ("lo");
+    QTest::addColumn<double> ("shown");
+    QTest::addColumn<double> ("radio");
+    QTest::addColumn<bool> ("own");
+    QTest::newRow ("senza transverter") << 0.0 << 144.120e6 << 144.120e6 << true;
+    QTest::newRow ("transverter nelle Impostazioni") << 116.0e6 << 144.120e6 << 28.120e6 << true;
+    QTest::newRow ("transverter solo nella finestra") << 116.0e6 << 28.120e6 << 28.120e6 << true;
+    QTest::newRow ("FT8 sui 10 m, transverter fermo") << 116.0e6 << 28.074e6 << 28.074e6 << false;
+    QTest::newRow ("TX sui 20 m") << 116.0e6 << 14.074e6 << 14.074e6 << false;
+    QTest::newRow ("TX sui 6 m, SDR sui 2 m") << 0.0 << 50.313e6 << 50.313e6 << false;
+  }
+  void own_transmission_in_the_output ()
+  {
+    QFETCH (double, lo);
+    QFETCH (double, shown);
+    QFETCH (double, radio);
+    QTEST (txInOutput (144.125e6, lo, shown, radio), "own");
+  }
+
+  // voci 633 e 638: clic su una stazione che QMAP sente a 144,130 MHz, con l'oscillatore del transverter scritto nella sua finestra
+  void dial_for_a_qmap_station_data ()
+  {
+    QTest::addColumn<double> ("rf");
+    QTest::addColumn<double> ("lo");
+    QTest::addColumn<double> ("shown");
+    QTest::addColumn<double> ("asked");
+    QTest::newRow ("NBMODES sulla frequenza intermedia") << 144.130e6 << 116.0e6 << 28.120e6 << 28.130e6;
+    QTest::newRow ("transverter nelle Impostazioni: NBMODES sui 144 MHz") << 144.130e6 << 116.0e6 << 144.125e6 << 144.130e6;
+    QTest::newRow ("senza transverter") << 144.130e6 << 0.0 << 144.125e6 << 144.130e6;
+    QTest::newRow ("la radio e' su un'altra banda") << 144.130e6 << 116.0e6 << 14.074e6 << 144.130e6;
+    QTest::newRow ("oscillatore non tondo") << 432.080e6 << 404.0015e6 << 28.075e6 << 28.0785e6;
+    QTest::newRow ("3 cm, frequenza intermedia sui 144 MHz") << 10368.150e6 << 10224.0e6 << 144.150e6 << 144.150e6;
+    QTest::newRow ("oscillatore usato per correggere il quarzo") << 144.130e6 << 500.0 << 144.125e6 << 144.130e6;
+    QTest::newRow ("convertitore per le HF") << 50.190e6 << -125.0e6 << 50.200e6 << 50.190e6;
+    QTest::newRow ("frequenza della radio non nota") << 144.130e6 << 116.0e6 << 0.0 << 144.130e6;
+  }
+  void dial_for_a_qmap_station ()
+  {
+    QFETCH (double, rf);
+    QFETCH (double, lo);
+    QFETCH (double, shown);
+    QFETCH (double, asked);
+    QCOMPARE (dialFor (rf, lo, shown), asked);
+  }
+
   void digital_silence ()
   {
     QVector<short> x (12000, 5);

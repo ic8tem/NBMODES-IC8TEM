@@ -11,6 +11,7 @@
 #include <QStringList>
 #include <QVariantMap>
 #include <functional>
+#include "widgets/NbmIqPrograms.hpp"
 
 class QCheckBox;
 class QComboBox;
@@ -27,13 +28,20 @@ namespace nbm
   {
     Q_OBJECT
   public:
+    using PortOwner = std::function<bool (int port, QStringList const& programs)>;
     struct Env
     {
       std::function<double (double rfHz)> stationOffsetHz;   // transverter delle Impostazioni: radio - frequenza mostrata, 0 = non c'e'
       QString programDir;                                    // cartella di map65 e qmap, la stessa di nbmodes
       bool testMode {false};
       std::function<bool ()> q65Mode;                        // NBMODES e' in Q65
-      std::function<bool (QString const& program, QStringList const& args)> launch;   // vuota = QProcess::startDetached
+      std::function<bool ()> radioKnown;                     // si sa dov'e' la radio (voce 579), e quindi l'I/Q dell'IC-7610
+      std::function<bool ()> radioByHand;                    // radio «None»: la frequenza la mette l'operatore
+      std::function<bool ()> transmitting;                   // chi riceve applyConfig aspetta che finisca
+      // vuote = quelle di NbmIqPrograms.hpp
+      std::function<bool (QString const& program, QStringList const& args)> launch;
+      std::function<bool ()> map65Running;
+      PortOwner portOwnedBy;
     };
 
     Map65Window (QSettings * settings, Env env, QWidget * parent = nullptr);
@@ -41,20 +49,21 @@ namespace nbm
     void load ();                  // rilegge le impostazioni, che un'altra finestra puo' aver cambiato
 
     // La parte di nbm::SdrAudioInput::setConfig che serve all'uscita I/Q. Mentre si manda, il ricevitore e' quello di questa
-    // finestra; finito, la ricezione di NBMODES ritrova il suo. listening: vedi programListening
-    static QVariantMap sdrConfig (QSettings const& settings, bool listening);
-    // MAP65, QMAP o un altro programma di questo PC aspetta l'I/Q su una delle due porte. Se nessuno ascolta il ricevitore non
-    // si apre: lasciato acceso, a ogni avvio di NBMODES occupava ricevitore e CPU anche con i due programmi chiusi
-    static bool programListening (QSettings const& settings);
+    // finestra; finito, la ricezione di NBMODES ritrova il suo. listening: vedi programListening; radioKnown: vedi Env
+    static QVariantMap sdrConfig (QSettings const& settings, bool listening, bool radioKnown);
+    // MAP65 o QMAP aspetta l'I/Q su questo PC. Se nessuno ascolta il ricevitore non si apre: lasciato acceso, a ogni avvio di
+    // NBMODES occupava ricevitore e CPU anche con i due programmi chiusi
+    static bool programListening (QSettings const& settings, PortOwner const& ownedBy = iqprograms::portOwnedBy);
     static bool thisComputer (QString const& host);   // NBM/Sdr/IqOutHost: vuoto, localhost, 127.x o un indirizzo di questo PC
 
     // impostazioni salvate; reopen: ricevitore da riaprire anche se la configurazione e' la stessa di prima
     Q_SIGNAL void applyConfig (bool reopen);
 
-    // SdrAudioInput::iqOutStatus e sdrError
+    // SdrAudioInput::iqOutStatus, sdrError e sdrWarning
     Q_SLOT void setIqOutStatus (int state, QString const& receiver, double rateHz, double centerRfHz, double outRfHz,
                                 double noiseDb, int packets);
     Q_SLOT void setSdrError (QString const& message);
+    Q_SLOT void setSdrWarning (QString const& message);
 
   protected:
     bool event (QEvent *) override;
@@ -69,7 +78,7 @@ namespace nbm
       QLabel * state {nullptr};
       Phase phase {Idle};
       bool failed {false};
-      bool busy {false};           // la sua porta e' in uso
+      bool other {false};          // ce n'e' gia' uno aperto a mano, su un'altra porta
       QElapsedTimer since;         // dall'avvio
     };
     struct Status {int state {0}; QString receiver; double rateHz {0}, centerRfHz {0}, outRfHz {0}, noiseDb {0}; int packets {0};};
@@ -109,9 +118,11 @@ namespace nbm
     QLabel * status_;
     QTimer * saveTimer_;
     QTimer * watchTimer_;          // solo a finestra aperta
+    bool listening_ {false};       // programListening
     QString backend_;              // ricevitore mostrato
     Status last_;
-    QString error_;
+    QString error_;                // il ricevitore non si e' aperto
+    QString warning_;              // l'ultimo avviso del ricevitore: se non arrivano campioni il motivo e' questo
     bool loading_ {false};
   };
 }

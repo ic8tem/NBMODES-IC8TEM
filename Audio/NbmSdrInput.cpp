@@ -479,7 +479,10 @@ namespace nbm
     // tabelle da 512 KB sotto il mutex).
     {
       double const rf = LinradStream::roundCenter (config_.value ("iqOutCenterHz").toDouble ());   // voce 565: kHz interi
-      bool const on = config_.value ("iqOut").toBool () && rf > 0;
+      // MAP65 segnala da solo a PSK Reporter: si manda solo col centro vero. L'IC-7610 lo sa dal CAT (iqOutWait), il TCI dal
+      // dds del server; tutti gli altri lo decidono loro
+      bool const on = config_.value ("iqOut").toBool () && !config_.value ("iqOutWait").toBool ()
+        && backend_->centerKnown () && rf > 0;
       QString const key = on ? QString::number (qRound64 (backend_->sampleRate ())) : QString {};
       if (key != iqOutKey_ || rf != iqOutRf_)
         {
@@ -1058,7 +1061,9 @@ namespace nbm
     if (dt >= 500 || iqOutSent_ == IqOutOff)
       {
         int const state = iqOutState ();
-        if (state != IqOutOff) reportIqOut (state == IqOutSending && perSec <= 0 && !tx_ ? int (IqOutNoSamples) : state);
+        // voce 632: un motore fermo da solo lo e' subito, anche se nei due secondi prima qualche campione e' arrivato
+        bool const silent = backend_->stopped () || (perSec <= 0 && !tx_);
+        if (state != IqOutOff) reportIqOut (state == IqOutSending && silent ? int (IqOutNoSamples) : state);
       }
   }
 
@@ -1459,7 +1464,7 @@ namespace nbm
         iq.swap (pendingIq_);
       }
       // voce 565: a ogni giro, anche senza campioni (il silenzio lo mette LinradStream) e a Monitor spento
-      sendIqOut (iq, txMute && nbm::sdrcal::sameBand (iqOutRf_, dialRf_));
+      sendIqOut (iq, txMute && nbm::sdrcal::txInOutput (iqOutRf_, iqLo (), dialRf_, dialRf_ + radioShift_));
     }
     // IC8TEM-Claude (11/12, voce 13): senza canale principale (secondo canale, banda larga) nel registro non c'era
     // niente sul flusso: ora si contano i campioni I/Q ogni minuto e si scrive subito un minuto vuoto (flusso fermo),

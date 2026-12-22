@@ -5110,7 +5110,8 @@ alla volta: se ricevi già da un SDR, finché MAP65 o QMAP è aperto si usa quel
 2. Lascia il **Campionamento** proposto: è il più basso che basta.
 3. In **Banda** scegli la banda e controlla il **Centro**: MAP65 e QMAP ricevono circa 43 kHz sotto e sopra. Con un
    transverter scrivi il suo oscillatore (per esempio 116 MHz per il 144/28): ogni banda ricorda il suo.
-4. Premi **Apri MAP65** o **Apri QMAP**. Il ricevitore si apre insieme al programma e in basso compare «In funzione».
+4. Premi **Apri MAP65** o **Apri QMAP**. Il ricevitore si apre insieme al programma e in basso compare «In funzione». Se
+   NBMODES sta trasmettendo, si apre appena finisce.
 5. La prima volta scrivi il tuo nominativo e il tuo locatore: in MAP65 *Setup › Options*, in QMAP *File › Settings*.
 6. Se MAP65 e QMAP li usavi già, porta **Span** a **90** nella loro cascata: decodificano solo la banda che mostrano.
 
@@ -5143,6 +5144,9 @@ dopo. Per non mandare più niente togli la spunta a **Manda l'I/Q**.
 4. Tieni la banda **Main** della radio vicina al centro: la finestra dice quale frequenza e quanto puoi spostarti (circa
    900 kHz sotto e sopra). Se esci, la finestra lo scrive in rosso. La correzione Doppler che NBMODES dà alla radio è già nel
    conto.
+5. Il **CAT** deve essere collegato: solo da lì NBMODES sa dove sta la radio. Finché la radio non risponde MAP65 e QMAP non
+   ricevono niente, e la finestra lo dice in rosso: le frequenze sarebbero sbagliate, e anche gli spot che MAP65 manda da solo
+   a PSK Reporter. Senza CAT (radio **None**) conta la frequenza scritta in NBMODES: la radio deve stare lì.
 
 ### Radio TCI
 
@@ -5152,7 +5156,7 @@ kS/s fino a 146 kHz. A 96 kS/s deve stare sul centro.
 ### Quello che torna a NBMODES
 
 - **QMAP**: con NBMODES nel modo **Q65** le stazioni compaiono in *Accessori › Finestre › Stazioni Attive*; un clic porta la
-  radio sulla stazione. Gli spot a PSK Reporter hanno la frequenza dell'I/Q, anche se la radio è su un'altra banda. Il Q65 è
+  radio sulla stazione, anche se il transverter l'hai scritto solo qui. Gli spot a PSK Reporter hanno la frequenza dell'I/Q, anche se la radio è su un'altra banda. Il Q65 è
   spento di serie: si accende in *Impostazioni › Generale › Modi non ancora collaudati in aria*.
 - **MAP65** non rimanda niente a NBMODES: le sue righe si leggono nelle sue finestre.
 
@@ -5179,10 +5183,14 @@ NBMODES non può sapere se là sono aperti e manda sempre: alla fine togli la sp
   vuol dire che NBMODES lo sta usando per la ricezione principale o per la banda larga.
 - **«Pronto: il ricevitore si apre insieme a MAP65 o QMAP»**: non è un errore, manca solo il programma.
 - **Un errore del ricevitore in rosso**: sistema il cavo, la DLL o il driver e premi di nuovo **Apri MAP65** o **Apri QMAP**, anche se il
-  programma è già aperto: NBMODES riprova.
+  programma è già aperto: NBMODES riprova. Vale anche se il ricevitore si ferma mentre lavora, per esempio se si stacca il cavo.
+- **«MAP65 è già aperto, ma non da qui»**: ne hai già aperto uno a mano. Due insieme si rovinano le decodifiche: chiudilo e premi
+  di nuovo il pulsante.
 - **Il pulsante Apri QMAP è spento**: questa versione di NBMODES non ha QMAP, o l'oscillatore scritto è troppo alto per la banda.
 - **MAP65 o QMAP aperti ma cascata ferma**: controlla la riga in basso della finestra e, se li hai aperti a mano, che
-  l'ingresso sia dalla rete e la porta quella giusta.
+  l'ingresso sia dalla rete e la porta quella giusta: **50004** per QMAP, **50005** per MAP65. Con un'altra porta NBMODES non
+  apre il ricevitore.
+- **Usi anche Linrad**: togli la spunta a **Manda l'I/Q**, altrimenti appena apri QMAP è NBMODES a prendersi il ricevitore.
 
 Le guide di QMAP e MAP65 sono in *Aiuto › Guide rapide*.
 

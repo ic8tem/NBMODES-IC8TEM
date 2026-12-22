@@ -17,32 +17,25 @@
 #include <QLineEdit>
 #include <QLocale>
 #include <QNetworkInterface>
-#include <QProcess>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QScopedValueRollback>
 #include <QSettings>
 #include <QTimer>
-#include <QUdpSocket>
 #include <QVBoxLayout>
 #include <algorithm>
 #include <utility>
-#include <vector>
 #include "Audio/NbmIqNeeds.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmPopupOnlyCombo.hpp"
 #include "widgets/nbm_sdr_status.hpp"
-#if defined (Q_OS_WIN)
-#include <winsock2.h>
-#include <ws2tcpip.h>
-#include <iphlpapi.h>
-#endif
 
 namespace nbm
 {
   namespace
   {
     using iqneeds::mhz;
+    using iqprograms::portBusy;
 
     // MHz. Il centro contiene entro 40 kHz le frequenze Q65 di models/FrequencyList.cpp, che da 5,7 GHz in su stanno a .200
     struct Band {char const * key; char const * name; double from, to, center;};
@@ -98,38 +91,6 @@ namespace nbm
     }
     char const * const grey = "#8a93a3";
 
-#if defined (Q_OS_WIN)
-    template<typename Table, typename Get> bool inTable (Get get, int port)
-    {
-      ULONG size {0};
-      std::vector<char> room;
-      DWORD result = get (nullptr, &size, FALSE);
-      while (result == ERROR_INSUFFICIENT_BUFFER)
-        {
-          room.resize (size += 4096);
-          result = get (reinterpret_cast<Table *> (room.data ()), &size, FALSE);
-        }
-      if (result != NO_ERROR || room.empty ()) return false;
-      auto const& table = *reinterpret_cast<Table const *> (room.data ());
-      for (DWORD i = 0; i < table.dwNumEntries; ++i)
-        if (::ntohs (u_short (table.table[i].dwLocalPort)) == port) return true;
-      return false;
-    }
-#endif
-
-    // MAP65 e QMAP aprono la loro porta appena partiti: se e' in uso sono gia' aperti. Su Windows si legge l'elenco delle porte
-    // (1 ms) invece di provare ad aprirla: aprendola compare la domanda del firewall per NBMODES, col PC carico ci si ferma fino
-    // a 300 ms (misurato il 22/12) e, se capita mentre MAP65 parte, e' lui a trovarla occupata
-    bool portBusy (int port)
-    {
-#if defined (Q_OS_WIN)
-      return inTable<MIB_UDPTABLE> (::GetUdpTable, port) || inTable<MIB_UDP6TABLE> (::GetUdp6Table, port);
-#else
-      QUdpSocket socket;
-      return !socket.bind (quint16 (port), QUdpSocket::DontShareAddress);
-#endif
-    }
-
     // Porta di QMAP e porta di MAP65: mai la stessa, i pacchetti arriverebbero a uno solo dei due
     std::pair<int, int> ports (QSettings const& s)
     {
@@ -138,7 +99,7 @@ namespace nbm
     }
   }
 
-  QVariantMap Map65Window::sdrConfig (QSettings const& s, bool listening)
+  QVariantMap Map65Window::sdrConfig (QSettings const& s, bool listening, bool radioKnown)
   {
     auto const host = s.value ("NBM/Sdr/IqOutHost").toString ().trimmed ();
     bool const here = thisComputer (host), on = s.value ("NBM/Sdr/IqOut", false).toBool () && (listening || !here);
@@ -152,6 +113,10 @@ namespace nbm
                    // (guadagno, antenna) si apre a richiesta
                    {"extioSetRate", on}, {"extioShowGui", s.value ("NBM/Sdr/ExtioShowGui", false).toBool ()}};
     auto const backend = s.value ("NBM/Map65/Backend").toString ();
+    // l'I/Q dell'IC-7610 e' centrato dov'e' la radio, e lo dice solo il CAT. Finche' non risponde non si manda niente: MAP65
+    // segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (regola della voce 579)
+    c["iqOutWait"] = on && !radioKnown
+      && (backend.isEmpty () ? s.value ("NBM/Sdr/Backend").toString () : backend) == QLatin1String ("ic7610");
     if (!on || backend.isEmpty ()) return c;             // vuoto: uscita accesa nella 1.12, col ricevitore di NBM/Sdr/*
     double const lo = s.value ("NBM/Map65/LoMHz").toDouble () * 1e6;
     int const rate = s.value ("NBM/Map65/Rate", 192000).toInt ();
@@ -162,15 +127,25 @@ namespace nbm
     c["rate"] = rate;
     c["iqOutLoHz"] = lo;
     c["centerHz"] = double (qRound64 (center - lo));
-    // la correzione del quarzo e' quella dell'altro ricevitore
-    if (backend != s.value ("NBM/Sdr/Backend").toString ()) c["ppm"] = 0.0;
+    // correzione del quarzo e oscillatore di «Sorgente SDR in ricezione» sono dell'altro ricevitore. Voce 636: col suo oscillatore
+    // il secondo canale e la banda larga ascoltavano questo sulla frequenza sbagliata
+    if (backend != s.value ("NBM/Sdr/Backend").toString ())
+      {
+        c["ppm"] = 0.0;
+        c["loOffsetHz"] = lo;
+      }
     return c;
   }
 
-  bool Map65Window::programListening (QSettings const& settings)
+  // Voce 640: ognuno sulla porta con cui lo apre questa finestra. Una porta occupata non basta (50004 e 50005 Windows le da' anche a
+  // caso) e nemmeno MAP65 sulla 50004, dov'e' di serie per Linrad: il ricevitore si apriva, e Linrad lo trovava occupato. Con
+  // l'uscita accesa nella 1.12 MAP65 e QMAP si aprivano a mano, e vanno bene tutti e due su tutte e due le porte
+  bool Map65Window::programListening (QSettings const& settings, PortOwner const& ownedBy)
   {
     auto const p = ports (settings);
-    return portBusy (p.first) || portBusy (p.second);
+    QStringList qmap {QStringLiteral ("qmap")}, map65 {QStringLiteral ("map65")};
+    if (settings.value ("NBM/Map65/Backend").toString ().isEmpty ()) qmap = map65 = qmap + map65;
+    return ownedBy (p.first, qmap) || ownedBy (p.second, map65);
   }
 
   Map65Window::Map65Window (QSettings * settings, Env env, QWidget * parent)
@@ -180,7 +155,9 @@ namespace nbm
     , saveTimer_ {new QTimer {this}}
     , watchTimer_ {new QTimer {this}}
   {
-    if (!env_.launch) env_.launch = [] (QString const& program, QStringList const& args) {return QProcess::startDetached (program, args);};
+    if (!env_.launch) env_.launch = iqprograms::launch;
+    if (!env_.map65Running) env_.map65Running = [] {return iqprograms::map65Running ();};
+    if (!env_.portOwnedBy) env_.portOwnedBy = iqprograms::portOwnedBy;
     setObjectName (QStringLiteral ("nbmMap65Window"));
     setWindowTitle (tr ("MAP65 and QMAP from the SDR"));
     setWindowFlag (Qt::WindowContextHelpButtonHint, false);
@@ -538,6 +515,9 @@ namespace nbm
   void Map65Window::openProgram (Program& p)
   {
     p.failed = false;
+    // voce 639: un secondo MAP65 rovina le decodifiche del primo (stesso blocco di memoria) e vuole un altro giga e mezzo di RAM
+    p.other = &p == &programs_[0] && !portBusy (p.port) && env_.map65Running ();
+    if (p.other) return refreshPrograms ();
     if (!portBusy (p.port))
       {
         QStringList args {QStringLiteral ("--nbmodes-iq=%1").arg (p.port)};
@@ -549,7 +529,8 @@ namespace nbm
     if (!p.failed)
       {
         send_->setChecked (true);
-        commit (!error_.isEmpty ());
+        // voce 632: anche a programma gia' aperto. Un ricevitore che si e' fermato si riapre, uno che sta partendo no (setConfig)
+        commit (!error_.isEmpty () || last_.state == SdrAudioInput::IqOutNoSamples);
       }
     refreshPrograms ();
   }
@@ -580,11 +561,13 @@ namespace nbm
   void Map65Window::refreshPrograms ()
   {
     bool const here = !computer_->currentIndex ();
+    listening_ = here && programListening (*settings_, env_.portOwnedBy);
     for (auto& p : programs_)
       {
         bool const qmap = &p == &programs_[1];
-        bool const busy = p.busy = here && portBusy (p.port);
+        bool const busy = here && portBusy (p.port);
         bool const there = QFileInfo::exists (program (p));
+        p.other = p.other && !busy && env_.map65Running ();
         if (busy ? p.phase == Program::Starting : p.phase == Program::Running) p.phase = busy ? Program::Running : Program::Idle;
         if (p.phase == Program::Starting && p.since.elapsed () > 30000) p.phase = Program::Idle;
         p.open->setEnabled (here && there && p.phase != Program::Starting && ifHz () > 0);
@@ -599,6 +582,11 @@ namespace nbm
               t += QStringLiteral (". ") + tr ("Its stations arrive in «Active Stations» only with NBMODES in Q65");
           }
         else if (!there) t = qmap ? tr ("Not included: QMAP is only in the 64-bit Windows version") : tr ("Not included in this version");
+        else if (p.other)
+          {
+            color = sdrstatus::levelColor (sdrstatus::Level::Bad);
+            t = tr ("MAP65 is already open, but not from here: close it and press again");
+          }
         else if (p.failed)
           {
             color = sdrstatus::levelColor (sdrstatus::Level::Bad);
@@ -613,6 +601,7 @@ namespace nbm
   {
     last_ = {state, receiver, rateHz, centerRfHz, outRfHz, noiseDb, packets};
     if (state != SdrAudioInput::IqOutOff) error_.clear ();   // aperto: l'errore di prima non vale piu'
+    if (state != SdrAudioInput::IqOutNoSamples) warning_.clear ();
     // acceso o spento da un'altra parte (pagina del consumo di CPU)
     if (!saveTimer_->isActive () && send_->isChecked () != settings_->value ("NBM/Sdr/IqOut", false).toBool ()) load ();
     refreshStatus ();
@@ -624,6 +613,13 @@ namespace nbm
     refreshStatus ();
   }
 
+  // voce 632: la barra di stato, dove vanno gli avvisi, di solito e' nascosta: qui restava solo «In attesa dei campioni»
+  void Map65Window::setSdrWarning (QString const& message)
+  {
+    warning_ = message;
+    refreshStatus ();
+  }
+
   void Map65Window::refreshStatus ()
   {
     using sdrstatus::Level;
@@ -631,11 +627,21 @@ namespace nbm
     auto const * const ok = sdrstatus::levelColor (Level::Ok), * const wait = sdrstatus::levelColor (Level::Wait), * const bad = sdrstatus::levelColor (Level::Bad);
     if (!send_->isChecked ()) return say (grey, tr ("Off: it starts when you open MAP65 or QMAP."));
     if (hostText ().isEmpty ()) return say (bad, tr ("Write the IP address of the other computer, for example 192.168.1.20."));
-    if (last_.state == SdrAudioInput::IqOutOff && !computer_->currentIndex () && !programs_[0].busy && !programs_[1].busy)
+    if (last_.state == SdrAudioInput::IqOutOff && !computer_->currentIndex () && !listening_)
       return say (grey, tr ("Ready: the receiver opens together with MAP65 or QMAP."));
-    if (!error_.isEmpty ()) return say (bad, error_);
+    auto const failed = [&] (QString const& why) {
+        say (bad, computer_->currentIndex () ? why : why + (why.endsWith ('.') ? " " : ". ") + tr ("To try again press «Open MAP65» or «Open QMAP»."));
+      };
+    if (!error_.isEmpty ()) return failed (error_);
+    if (last_.state == SdrAudioInput::IqOutOff && env_.transmitting && env_.transmitting ())
+      return say (wait, tr ("NBMODES is transmitting: the receiver opens as soon as it ends."));
     double const lo = lo_->value () * 1e6;
-    bool const follows = backend_ == QLatin1String ("ic7610") || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    if (icom && env_.radioKnown && !env_.radioKnown ())   // iqOutWait in sdrConfig
+      return say (bad, tr ("The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP."));
+    // radio «None»: l'I/Q dell'IC-7610 parte, ma il centro e' solo la frequenza scritta in NBMODES
+    QString const blind = icom && env_.radioByHand && env_.radioByHand ()
+      ? ' ' + tr ("The radio is not connected (CAT): this frequency may be wrong.") : QString {};
     switch (last_.state)
       {
       case SdrAudioInput::IqOutSending:
@@ -649,7 +655,7 @@ namespace nbm
             : backend_ == QLatin1String ("extio") ? tr ("in the window of the DLL")
             : backend_ == QLatin1String ("rtl_tcp") || backend_ == QLatin1String ("spyserver") ? tr ("gain= in the address") : QString {};
           bool const low = last_.noiseDb < -90, high = last_.noiseDb > -35 && last_.noiseDb != 0;
-          if (where.isEmpty () || (!low && !high)) return say (ok, t);
+          if (where.isEmpty () || (!low && !high)) return say (blind.isEmpty () ? ok : wait, t + blind);
           return say (wait, t + ' ' + (low ? tr ("Noise too low: raise the gain of the receiver (%1).") : tr ("Noise too high: lower the gain of the receiver (%1).")).arg (where));
         }
       case SdrAudioInput::IqOutRateTooLow:
@@ -657,12 +663,13 @@ namespace nbm
       case SdrAudioInput::IqOutOutOfBand:
         if (follows)
           return say (bad, tr ("Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.")
-                           .arg (mhz (last_.centerRfHz - lo), mhz (last_.outRfHz - lo)).arg (qRound (last_.rateHz / 2e3 - 46)));
+                           .arg (mhz (last_.centerRfHz - lo), mhz (last_.outRfHz - lo)).arg (qRound (last_.rateHz / 2e3 - 46)) + blind);
         return say (bad, tr ("Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.")
                          .arg (mhz (last_.centerRfHz), mhz (last_.outRfHz)));
       case SdrAudioInput::IqOutBadAddress:
         return say (bad, tr ("The address of the other computer is not valid: write its IP address."));
       default:
+        if (!warning_.isEmpty ()) return failed (warning_);
         return say (wait, tr ("Waiting for the samples of the receiver…"));
       }
   }

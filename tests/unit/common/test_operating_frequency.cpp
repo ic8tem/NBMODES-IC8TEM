@@ -340,6 +340,27 @@ private slots:
     QCOMPARE (frequency.remembered (), rf);
   }
 
+  // voce 637: doppio clic in Stazioni Attive. Il secondo clic arriva quando la radio non ha ancora risposto al primo: la richiesta
+  // uguale viene respinta, ma la frequenza e' gia' quella della stazione (MainWindow::callSandP2 guarda questo). Se invece la
+  // radio la rifiuta resta quella di prima
+  void secondClickOnTheSameStation ()
+  {
+    Owner frequency {intermediate};
+    connectOwner (frequency);
+    IndependentRig rig;
+    Radio::Frequency const station = intermediate + 5000;
+    QVERIFY (frequency.requestNominal (station, std::ref (rig)));
+    QVERIFY (!frequency.requestNominal (station, std::ref (rig)));
+    QCOMPARE (frequency.rx (), station);
+    QCOMPARE (rig.commands.size (), 1);
+    rig.establish (frequency, 0);
+    QCOMPARE (frequency.rx (), station);
+
+    rig.accepted = false;
+    QVERIFY (!frequency.requestNominal (station + 5000, std::ref (rig)));
+    QCOMPARE (frequency.rx (), station);
+  }
+
   void acceptedRequestsAndTxReports ()
   {
     Owner frequency {rf};

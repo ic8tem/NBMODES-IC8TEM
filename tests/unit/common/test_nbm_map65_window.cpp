@@ -76,7 +76,7 @@ namespace
     QTemporaryDir dir;
     QSettings settings {dir.filePath ("a.ini"), QSettings::IniFormat};
     QStringList launched;
-    bool launchOk {true}, q65 {true}, testMode {false};
+    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false}, tx {false}, otherMap65 {false};
     double stationOffset {0};
     std::unique_ptr<Map65Window> w;
     std::unique_ptr<QSignalSpy> applied;
@@ -100,7 +100,7 @@ namespace
       return m;
     }
     // quello che riceve la sorgente SDR; listening: MAP65 o QMAP aperto
-    QVariant config (char const * key, bool listening = true) const {return Map65Window::sdrConfig (settings, listening).value (key);}
+    QVariant config (char const * key, bool listening = true) const {return Map65Window::sdrConfig (settings, listening, radio).value (key);}
 
     Map65Window& open ()
     {
@@ -109,10 +109,15 @@ namespace
       env.programDir = dir.path ();
       env.testMode = testMode;
       env.q65Mode = [this] {return q65;};
+      env.radioKnown = [this] {return radio;};
+      env.radioByHand = [this] {return byHand;};
+      env.transmitting = [this] {return tx;};
       env.launch = [this] (QString const& program, QStringList const& args) {
           launched << QFileInfo {program}.fileName () + ' ' + args.join (' ');
           return launchOk;
         };
+      env.map65Running = [this] {return otherMap65;};      // sul PC potrebbe essercene uno vero
+      env.portOwnedBy = owner;
       w.reset (new Map65Window {&settings, env});
       applied.reset (new QSignalSpy {w.get (), &Map65Window::applyConfig});
       w->show ();
@@ -138,6 +143,8 @@ namespace
     }
     QString status () const {return get<QLabel> ("nbmMap65Status")->text ();}
     QVariant sdr (QString const& name) const {return settings.value ("NBM/Sdr/" + name);}
+    // qui MAP65 e QMAP sono una porta aperta da questa stessa prova
+    static bool owner (int port, QStringList const&) {return nbm::iqprograms::portBusy (port);}
     int sampleRate () const {return get<QComboBox> ("nbmMap65Rate")->currentData ().toInt ();}
     QVariantMap all () const
     {
@@ -445,17 +452,59 @@ private Q_SLOTS:
     b.get<QCheckBox> ("nbmMap65Send")->setChecked (true);
     QTRY_VERIFY (b.sdr ("IqOut").toBool ());
     QVERIFY (b.status ().contains ("opens together with MAP65 or QMAP"));
-    QVERIFY (!Map65Window::programListening (b.settings));
+    QVERIFY (!Map65Window::programListening (b.settings, Bench::owner));
     QCOMPARE (b.config ("iqOut", false).toBool (), false);
     QVERIFY (!b.config ("backend", false).isValid ());                  // la ricezione di NBMODES ha il suo
     for (auto const * port : {"IqOutPort", "IqOutPort2"})
       {
         QUdpSocket program;
         QVERIFY (listenOn (program, b.sdr (port).toInt ()));
-        QVERIFY (Map65Window::programListening (b.settings));
+        QVERIFY (Map65Window::programListening (b.settings, Bench::owner));
+#if defined (Q_OS_WIN)
+        QVERIFY (!Map65Window::programListening (b.settings));          // voce 640: la porta e' di questa prova, non di MAP65 o QMAP
+#endif
         QTRY_VERIFY_WITH_TIMEOUT (b.status ().contains ("Waiting for the samples"), 4000);
       }
     QCOMPARE (b.config ("iqOut").toBool (), true);
+  }
+
+  // voce 640: chi si cerca su ogni porta. MAP65 aperto a mano per Linrad sta sulla 50004, quella di QMAP: li' non conta, se non
+  // per chi ha acceso l'uscita nella 1.12 e i programmi li apre a mano
+  void onlyMap65AndQmapOpenTheReceiver ()
+  {
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}}};
+    auto const opens = [&b] (int busyPort, QString const& program) {
+        return Map65Window::programListening (b.settings, [&] (int port, QStringList const& programs) {return port == busyPort && programs.contains (program);});
+      };
+    QVERIFY (opens (50004, "qmap") && opens (50005, "map65"));
+    QVERIFY (!opens (50004, "map65") && !opens (50005, "qmap"));
+    QVERIFY (!opens (50004, "chrome") && !opens (50005, "chrome"));
+    b.settings.remove ("NBM/Map65/Backend");
+    for (int port : {50004, 50005})
+      {
+        QVERIFY (opens (port, "qmap") && opens (port, "map65"));
+        QVERIFY (!opens (port, "chrome"));
+      }
+  }
+
+  // voce 639: MAP65 aperto a mano su un'altra porta, o con la scheda audio. Un secondo gli rovinerebbe le decodifiche
+  void aMap65OpenedByHand ()
+  {
+    Bench b;
+    b.otherMap65 = true;
+    b.open ();
+    auto * state = b.get<QLabel> ("nbmMap65Map65State");
+    QVERIFY (state->text ().contains ("Ready"));
+    b.button ("Open MAP65")->click ();
+    QVERIFY (b.launched.isEmpty ());
+    QVERIFY (state->text ().contains ("already open, but not from here"));
+    QVERIFY (!b.get<QCheckBox> ("nbmMap65Send")->isChecked ());
+    b.button ("Open QMAP")->click ();        // QMAP ha il suo blocco e la sua porta
+    QCOMPARE (b.launched.size (), 1);
+    b.otherMap65 = false;                    // chiuso
+    QTRY_VERIFY_WITH_TIMEOUT (state->text ().contains ("Ready"), 4000);
+    b.button ("Open MAP65")->click ();
+    QCOMPARE (b.launched.size (), 2);
   }
 
   // uscita gia' accesa nella 1.12: senza passare dalla finestra tutto resta come prima
@@ -474,10 +523,65 @@ private Q_SLOTS:
     QCOMPARE (b.config ("device").toString (), QString {"10.0.0.2:1234"});
     QCOMPARE (b.config ("rate").toInt (), 240000);
     QCOMPARE (b.config ("iqOutLoHz").toDouble (), 116e6);
-    QVERIFY (!b.config ("ppm").isValid ());  // stesso ricevitore: stessa correzione del quarzo
+    for (auto const * k : {"ppm", "loOffsetHz"}) QVERIFY2 (!b.config (k).isValid (), k);   // stesso ricevitore: stesso quarzo e oscillatore
     b.choose ("nbmMap65Receiver", "sdrplay");
     QTRY_COMPARE (b.config ("backend").toString (), QString {"sdrplay"});
     QCOMPARE (b.config ("ppm"), QVariant (0.0));
+    // voce 636: anche il secondo canale e la banda larga ascoltano questo ricevitore, col suo oscillatore e non con l'altro
+    QCOMPARE (b.config ("loOffsetHz").toDouble (), 116e6);
+    b.get<QDoubleSpinBox> ("nbmMap65Lo")->setValue (0);
+    QTRY_COMPARE (b.config ("iqOutLoHz").toDouble (), 0.0);
+    QCOMPARE (b.config ("loOffsetHz"), QVariant (0.0));
+    QVERIFY (!b.config ("loOffsetHz", false).isValid ());               // MAP65 e QMAP chiusi: la ricezione ha di nuovo il suo
+  }
+
+  // voce 632: il ricevitore si ferma con MAP65 aperto (DLL ExtIO in errore, cavo dell'SDRplay staccato). La finestra dice perche',
+  // e «Open MAP65» lo riapre anche se MAP65 e' gia' aperto
+  void aFallenReceiverOpensAgain ()
+  {
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "extio"}, {"NBM/Map65/Rate", 192000}, {"NBM/Sdr/IqOutHost", "127.0.0.1"}}};
+    QUdpSocket map65;
+    QVERIFY (listenOn (map65, b.sdr ("IqOutPort2").toInt ()));
+    b.open ();
+    auto const status = [&b] (int state) {b.w->setIqOutStatus (state, "ExtIO", 192000, 144.155e6, 144.125e6, -72, state == Sdr::IqOutSending ? 552 : 0);};
+    auto * open = b.button ("Open MAP65");
+    status (Sdr::IqOutSending);
+    open->click ();
+    QCOMPARE (b.applied->count (), 0);       // riceve: premere di nuovo non tocca niente
+    b.w->setSdrWarning ("the ExtIO DLL stopped working (error 0xc0000005): reopen the SDR source to try again");
+    QVERIFY (b.status ().contains ("Running"));
+    status (Sdr::IqOutNoSamples);
+    QVERIFY (b.status ().contains ("stopped working (error 0xc0000005)") && b.status ().contains ("press «Open MAP65»"));
+    open->click ();
+    QVERIFY (b.launched.isEmpty ());
+    QCOMPARE (b.applied->count (), 1);
+    QCOMPARE (b.applied->at (0).at (0).toBool (), true);
+    status (Sdr::IqOutSending);
+    QVERIFY (b.status ().contains ("Running"));
+    status (Sdr::IqOutNoSamples);            // l'avviso di prima non vale piu'
+    QVERIFY (b.status ().contains ("Waiting for the samples"));
+  }
+
+  // voce 634, regola del progetto: mentre si trasmette il ricevitore non si apre e non si chiude, ne' da solo ne' dalla finestra
+  void neverWhileTransmitting ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const all = QString::fromUtf8 (f.readAll ());
+    auto const body = [&all] (QString const& name) {
+        auto const from = all.indexOf (name);
+        return from < 0 ? QString {} : all.mid (from, all.indexOf ("\n}", from) - from);
+      };
+    auto const may = body ("bool MainWindow::nbmIqOutMayChange () const");
+    for (auto const * busy : {"m_transmitting", "m_tune", "g_iptt"}) QVERIFY2 (may.contains (busy), busy);
+    for (auto const * name : {"void MainWindow::nbmIqOutWatch ()", "void MainWindow::nbmIqOutApply ()"})
+      {
+        auto const b = body (name);
+        int const rule = b.indexOf ("!nbmIqOutMayChange ()"), change = b.indexOf ("nbmApplySdrConfig (");
+        QVERIFY2 (rule > 0 && change > rule, name);
+      }
+    auto const window = body ("void MainWindow::nbmShowMap65Window ()");
+    QVERIFY (window.contains ("nbmIqOutApply ()") && !window.contains ("nbmApplySdrConfig ("));
   }
 
   void savesByItself ()
@@ -605,6 +709,13 @@ private Q_SLOTS:
     QVERIFY (has ({"&lt;no&gt; device"}, bad));
     status (Sdr::IqOutNoSamples);
     QVERIFY (has ({"Waiting for the samples"}, wait));
+    b.tx = true;                             // aperto mentre si trasmette: si aspetta la fine
+    QVERIFY (has ({"Waiting for the samples"}, wait));
+    status (Sdr::IqOutOff);
+    QVERIFY (has ({"NBMODES is transmitting", "opens as soon as it ends"}, wait));
+    status (Sdr::IqOutSending);
+    QVERIFY (has ({"Running"}, ok));
+    b.tx = false;
 
     // TCI e IC-7610: il centro e' quello della radio, si dice dove metterla (qui col transverter a 116 MHz)
     b.choose ("nbmMap65Receiver", "tci");
@@ -613,9 +724,52 @@ private Q_SLOTS:
     QVERIFY (has ({"the radio is on 28.300 MHz", "Tune it to 28.125 MHz", "at most 50 kHz"}, bad));
     status (Sdr::IqOutSending, -140, 552);   // col TCI il livello e' quello della radio: niente avviso
     QVERIFY (has ({"noise -140 dB"}, ok));
+    b.radio = false;                         // il centro lo dice il server TCI, il CAT non c'entra
+    status (Sdr::IqOutSending, -72, 552);
+    QVERIFY (has ({"Running"}, ok));
+    // IC-7610 col CAT che non risponde: dove sta la radio non si sa e non si manda niente
+    b.choose ("nbmMap65Receiver", "ic7610");
+    status (Sdr::IqOutOff);
+    QVERIFY (has ({"The radio does not answer (CAT)", "sends nothing"}, bad));
+    b.radio = b.byHand = true;               // radio «None»: la frequenza la mette l'operatore
+    status (Sdr::IqOutSending, -72, 552, 1920000);
+    QVERIFY (has ({"Running", "The radio is not connected (CAT)"}, wait));
+    status (Sdr::IqOutOutOfBand, 0, 0, 1920000, 160.1e6);
+    QVERIFY (has ({"Out of band", "The radio is not connected (CAT)"}, bad));
+    b.byHand = false;
+    status (Sdr::IqOutSending, -72, 552, 1920000);
+    QVERIFY (has ({"Running"}, ok) && !b.status ().contains ("CAT"));
 
     b.get<QCheckBox> ("nbmMap65Send")->setChecked (false);
     QVERIFY (b.status ().contains ("Off: it starts"));
+  }
+
+  // finche' la radio non dice dov'e' l'I/Q dell'IC-7610 aspetta: MAP65 segnala a PSK Reporter da solo, e di serie. Gli altri
+  // ricevitori la loro frequenza la sanno da soli
+  void onlyTheIcomWaitsForTheRadio ()
+  {
+    QTemporaryDir t;
+    QSettings s {t.filePath ("a.ini"), QSettings::IniFormat};
+    auto const waits = [&s] (bool listening, bool radioKnown) {
+        auto const c = Map65Window::sdrConfig (s, listening, radioKnown);
+        return c.contains ("iqOutWait") && c.value ("iqOutWait").toBool ();
+      };
+    s.setValue ("NBM/Sdr/IqOut", true);
+    s.setValue ("NBM/Sdr/Backend", "ic7610");    // uscita accesa nella 1.12: il ricevitore e' quello normale
+    QVERIFY (waits (true, false) && !waits (true, true));
+    for (auto const * other : {"sdrplay", "extio", "tci", "rtl_tcp", "spyserver", "soundiq"})
+      {
+        s.setValue ("NBM/Map65/Backend", other);
+        QVERIFY2 (!waits (true, false), other);
+      }
+    s.setValue ("NBM/Sdr/Backend", "sdrplay");
+    s.setValue ("NBM/Map65/Backend", "ic7610");
+    QVERIFY (waits (true, false) && !waits (true, true));
+    QVERIFY (!waits (false, false));             // ne' MAP65 ne' QMAP aperti: non c'e' niente da mandare
+    s.setValue ("NBM/Sdr/IqOutHost", "192.168.1.20");
+    QVERIFY (waits (false, false));              // su un altro PC non si sa se ascoltano: si manda sempre, ma non alla cieca
+    s.setValue ("NBM/Sdr/IqOut", false);
+    QVERIFY (!waits (true, false));
   }
 
   void whatTheReceiverNeeds ()
