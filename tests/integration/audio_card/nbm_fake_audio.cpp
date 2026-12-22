@@ -134,6 +134,14 @@ namespace
     auto * button = station->findChild<QToolButton *> (QStringLiteral ("nbmProfStatusBtn"));
     return fullProfiles (button ? button->menu () : nullptr);
   }
+  // il menu di un pulsante dei profili che si vede: «▾» in basso, o la pillola della barra blu; nullptr = non e' uno di quelli
+  QMenu * profileMenu (QWidget * widget)
+  {
+    if (!widget->objectName ().startsWith (QLatin1String ("nbmProf")) || widget->visibleRegion ().isEmpty ()) return nullptr;
+    if (auto * tool = qobject_cast<QToolButton *> (widget)) return tool->menu ();
+    auto * pill = qobject_cast<QPushButton *> (widget);
+    return pill ? pill->menu () : nullptr;
+  }
   QString namesOf (QList<QAction *> const& profiles)
   {
     QStringList names;
@@ -219,10 +227,9 @@ namespace
         QStringList places;
         for (auto * widget : QApplication::allWidgets ())
           {
-            if (auto * button = qobject_cast<QToolButton *> (widget))
+            if (auto * menu = profileMenu (widget))
               {
-                if (button->objectName ().startsWith (QLatin1String ("nbmProf")) && button->menu () && !button->visibleRegion ().isEmpty ())
-                  places << button->objectName () + QLatin1Char ('=') + namesOf (fullProfiles (button->menu ()));
+                places << widget->objectName () + QLatin1Char ('=') + namesOf (fullProfiles (menu));
               }
             else if (auto * list = qobject_cast<QComboBox *> (widget))   // la tendina della fascia in alto
               {
