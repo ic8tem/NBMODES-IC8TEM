@@ -65,6 +65,25 @@
   - **670** (media, dalla 522): radio accesa dopo NBMODES: gli spot a PSK Reporter partivano senza nominativo e locatore di chi riceve. Prova: `test_pskreporter_transport` waitsForTheStationCallsign.
   - **671** (bassa, dalla 631): con un secondo NBMODES e MAP65 aperti l'avviso dell'aggiornamento diceva solo il primo motivo. Ora dice quello di adesso. Prova: `test_nbm_update_restart`.
 - **672** (media, sessione generale, dal controllo voce per voce del 22/12): unendo due rami, git incollava due testi vicini delle traduzioni in un solo messaggio e il primo usciva in inglese: 67 testi in 22 lingue, 8 in italiano. FATTA il 22/12, con gli 11 testi della ricerca nel manuale (voce 498) mai tradotti e tre testi col nome o il posto sbagliato (voci 553 e 615). Prova: `test_nbm_defaults` translationsKeepOneTextPerMessage.
+- **673-681**, dal controllo voce per voce delle 526-641 (22/12), DA FARE per la 1.13:
+  - **673** (alta, alla 550): `CALL3.TXT` e `CALL3-imparati.txt` non si riscrivono se in quel momento non si riescono a leggere.
+  - **674** (alta, alla 558): JT65 con OOO/RO e Q65 Pile-up, nel log i rapporti del QSO di prima.
+  - **675** (alta per l'Echo, alla 558): Echo ripartito a Monitor spento, il controllo della TX usa le correzioni volute e non quelle date alla radio.
+  - **676** (media, alla 558): deep search JT65, si leggono solo i primi 10.000 nominativi di CALL3.
+  - **677** (media, alla 558, circa un giorno): Multi Answer nel Q65 Pile-up in EME, quattro punti. Se non fa in tempo va nella 1.14.
+  - **678** (bassa, dalla 536): la larghezza di Attività di banda si perde partendo dalla vista MSHV.
+  - **679** (media, alla 526): le voci del rotore aprono il riquadro «Rotore» delle Impostazioni; casella per spegnere l'AGC automatico via CAT (`NBM/AgcAutoCat`).
+  - **680** (bassa, sessione generale): prove di guardia mancanti.
+  - **681** (bassa, alla 549): «Segnala problema» lento con un registro grande; «Remove Lock File» su Mac e Linux toglie il blocco anche a un NBMODES aperto.
+- **682-689**, trovate dalla revisione della 561 (22/12, elenco completo nella nota di consegna), DA FARE per la 1.13, le basse se c'è tempo:
+  - **682** (media): il rinvio di tutte le decodifiche a JTAlert e GridTracker non parte se l'ultima riga decodificata era nascosta (`replayDecodes`).
+  - **683** (media): Hound, l'RR73 della Fox letto solo dalla fase tardiva si vede ma non ferma la TX e non registra il QSO.
+  - **684** (media): con Bypass una parola chiave azzera lo stesso i punteggi del W&P. Decisione di IC8TEM: «bypass supera tutte le filtrazioni a prescindere».
+  - **685** (media): Filtri, «Territori» vuole il nome breve con le maiuscole esatte; «DXCC» si divide anche agli spazi, quindi «EU Russia» prende la Bielorussia.
+  - **686** (bassa): Q65, le medie non passano dai filtri prima della risposta automatica; «CQ: nessuno» guarda la parola sbagliata.
+  - **687** (bassa): aiuto F3, lettere sbagliate in quasi tutte le lingue tradotte.
+  - **688** (bassa): percorsi sbagliati in due testi, caselle «anche bip» che non suonano mai (da togliere), fumetti dell'importazione troppo lunghi.
+  - **689** (bassa, sessione generale): nei PDF dei manuali i collegamenti al manuale W&P sono rotti.
 - **Richieste di IC8TEM su Decodium nella fase tardiva** (22/12), alla 558:
   - **601** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`): scelta Automatico / Sempre / Mai in Decodifica › Motore Decodium (SuperLDPC); in Automatico si spegne fino alla chiusura se dopo 10 periodi trova da solo meno del 3% delle righe. Resta la prova in aria.
   - **602** FATTA il 22/12 (stesso ramo, `test_nbm_late_batch`): sui PC lenti Decodium salta i primi 4 periodi dopo l'avvio. Resta la prova su un PC vecchio.
@@ -114,7 +133,7 @@
 
 - **551**, stabilità sul Mac con altri programmi aperti (20-22/12, ramo `claude/v551-mac-processi-15b246`). FATTA, un commit per causa: elenco in REQUISITI. Da provare su un Mac vero. **Per IK0LYL nessuna causa è dimostrata**: la più probabile resta la pila dei thread di MSHV, la cui correzione (voce 545) non è nella 1.12.0 pubblicata. Tre difetti che fanno cadere il programma sono invece dimostrati su Windows (il codice è lo stesso su ogni sistema) e corretti: (1) due decoder di MSHV attivi insieme (fase tardiva, secondo canale SDR, WideWatch, QO-100) condividevano piani e buffer FFT, e un cambio di modo in uno faceva cadere l'altro, 3 volte su 3; nei modi MS bastava anche un decoder solo, cambiando modo durante la sua decodifica; (2) la tabella dei nominativi abbreviati di MSHV, comune a tutti i decoder, non aveva lucchetto: due thread insieme, 5 cadute su 5; (3) i piani FFTW del Fortran senza lucchetti, come nel programma per Mac: 3 cadute su 3. Con un solo decoder in FT8, come usa IK0LYL, i primi due non si presentano; il terzo riguarda la decodifica MSK144, la decodifica veloce JT9 e i WAV a 11025 Hz. Restano aperti:
   - **Prove su Mac e Linux mai ancora eseguite**: girano nei workflow dei pacchetti, dopo il caricamento (13 in `nbmodes-macos.yml`, 9 in `nbmodes-linux.yml`: se una fallisce il pacchetto resta). Il primo giro è la prossima compilazione. `build-macos.yml` non può farle: si ferma alla configurazione (FFTW solo in singola precisione, avvisi di Clang come errori). Su Windows le parti che valgono solo per Mac e Linux (segnali, SIGPIPE, pila dei thread) sono saltate.
-  - **Decisione per IC8TEM**: tenere spenta di serie sul Mac la fase tardiva di MSHV (come fa JTDX, che non l'ha). Meno rischio e meno CPU, qualche riga in meno.
+  - **DECISO da IC8TEM il 22/12**: «mshv non lo devi spegnere mai». La fase tardiva di MSHV resta accesa di serie anche sul Mac.
   - **Decoder bloccato**: se non si lascia chiudere entro circa 8 s (Mac molto carico), o se la memoria condivisa non si prepara, NBMODES si chiude ancora, con un messaggio. L'avvio lento invece ora si riprova, con attese di 30, 60 e 120 s.
   - **Decoder di MSHV a più thread** (`SetThrLevel`, oggi mai usato): `end_decN_`, `have_decN_` e `_f0N_` sono comuni a tutti i decoder. Da rendere di ognuno prima di accenderlo.
   - **Scheda audio USB sparita (cavo o stop)**: nel sorgente di Qt 5.15.18 la chiusura della ricezione sul Mac aspetta la scheda senza limite, e la riapertura ogni 5 s o al risveglio ci passava. Ora una scheda che non consegna più si chiude senza aspettarla; se era viva ma il Mac era in ritardo, si riapre alla ricezione dopo. La prova automatica copre la regola, non la scheda vera: sul Mac staccare il cavo USB con Monitor acceso, aspettare 10 s, riattaccarlo, poi chiudere NBMODES.
