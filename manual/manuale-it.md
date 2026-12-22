@@ -388,6 +388,30 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 Vedi «Aggiornamenti automatici» nel capitolo **Strumenti di controllo** e «Il vecchio menu «Profili» (Configurazioni)»
 nel capitolo **Installazione e primo avvio**.
 
+## Motore Decodium: Automatico, Sempre o Mai
+
+Nuovo menu **☰ › Decodifica › Motore Decodium (SuperLDPC)** con tre scelte (voce 601, IC8TEM). Decodium è il motore
+della fase tardiva che consuma di più.
+
+- **Automatico** (di serie): dopo 10 periodi in FT8 o FT4 NBMODES conta le righe trovate **solo** da Decodium. Se sono
+  meno del **3%** di tutte le righe di quei periodi, lo spegne fino alla chiusura del programma. La voce del menu dice
+  la percentuale trovata.
+- **Sempre**: resta acceso anche se trova poco.
+- **Mai**: non parte, come togliere la spunta in **Impostazioni › Avanzate**.
+- **Sui PC lenti** (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15 secondi) Decodium salta i primi **4 periodi**
+  dopo l'avvio, così NBMODES finisce di aprirsi senza il suo primo caricamento addosso (voce 602).
+
+Vedi «FT8 e FT4 in tre tempi» nel capitolo **Decodifica**.
+
+## Aircraft scatter: il calcolo solo dove serve
+
+Il calcolo degli aerei resta facoltativo e spento di serie. Da acceso ora lavora solo dai **2 metri (144 MHz) in su** e
+mai su **QO-100** (voce 603, IC8TEM). Su un'altra banda va in pausa da solo: niente richieste in rete, niente calcolo,
+niente avvisi né pallini nella chat KST. Tornando dai 2 metri in su riparte da solo. La tua scelta non cambia e la voce
+del menu dice quando è in pausa e perché. In **6 e 4 metri** fino alla 1.12.0 calcolava: dalla 1.13 no.
+
+Vedi «Aircraft scatter» nel capitolo **VHF: tropo, aerei, chat e rotore**.
+
 <!-- voci 584-604: le aggiunge la sessione generale qui sopra -->
 
 ## Ringraziamenti
@@ -2544,7 +2568,7 @@ La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle 
   - **Correggi da solo l'orologio usato da NBMODES** (accesa di serie): corregge l'ora usata da NBMODES, da NTP o dal DT delle decodifiche. L'orologio di Windows non cambia. Vedi «Correzione automatica dell'orologio».
   - **Disegno della cascata:** **Automatico (GPU se adatta)** (di serie), **Sempre con la GPU**, **Sempre con la CPU**. Cambialo solo se la cascata va a scatti (vedi «Vista › Aspetto»).
   - **Secondo decoder FSK441 (N), opzionale** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
-  - **Fase tardiva: motore MSHV** e **Fase tardiva: motore Decodium** (accese di serie): si usano solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va solo da Windows 10 in poi. Spegnerle fa risparmiare CPU sui PC vecchi.
+  - **Fase tardiva: motore MSHV** e **Fase tardiva: motore Decodium** (accese di serie): si usano solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va solo da Windows 10 in poi; quando usarlo (Automatico, Sempre o Mai) si sceglie in **☰ › Decodifica › Motore Decodium (SuperLDPC)**, e «Mai» è come togliere questa spunta. Spegnerle fa risparmiare CPU sui PC vecchi.
 - **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
 - **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
 
