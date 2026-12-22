@@ -29577,8 +29577,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>サーバーにより切断されました: 別のプログラムがこのクラスターで %1 を使用している可能性があります (SSID を使用してください。例: %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>サーバーにより切断されました: 別のプログラムがこのクラスターで %1 を使用している可能性があります (SSID を使用してください。例: %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

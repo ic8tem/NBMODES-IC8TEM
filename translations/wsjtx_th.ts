@@ -23394,8 +23394,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>ถูกปิดโดยเซิร์ฟเวอร์: อาจมีโปรแกรมอื่นใช้ %1 บนคลัสเตอร์นี้อยู่ (ใช้ SSID เช่น %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>ถูกปิดโดยเซิร์ฟเวอร์: อาจมีโปรแกรมอื่นใช้ %1 บนคลัสเตอร์นี้อยู่ (ใช้ SSID เช่น %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

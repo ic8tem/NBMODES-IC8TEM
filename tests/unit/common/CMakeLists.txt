@@ -1994,6 +1994,16 @@ target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::N
 add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
 set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 506, IW2DNI): tentativi, riserva e silenzio del client DX cluster con server finti su 127.0.0.1
+add_executable (test_nbm_cluster_retry test_nbm_cluster_retry.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_cluster_retry PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_cluster_retry wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
+add_test (NAME test_nbm_cluster_retry COMMAND test_nbm_cluster_retry)
+set_tests_properties (test_nbm_cluster_retry PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 300)
+
 # IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
 add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
 target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})

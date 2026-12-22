@@ -23398,8 +23398,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

@@ -23394,8 +23394,8 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>ditutup oleh server: program lain mungkin sedang memakai %1 di cluster ini (gunakan SSID, mis. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>ditutup oleh server: program lain mungkin sedang memakai %1 di cluster ini (gunakan SSID, mis. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

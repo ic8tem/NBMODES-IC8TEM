@@ -22805,7 +22805,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

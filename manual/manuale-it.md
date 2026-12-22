@@ -4333,6 +4333,17 @@ mette nel 2° periodo e accende lo sked del display MS.
    server risponde.
 2. Apri **Accessori › Chat & Cluster ▸ DX cluster…** (finestra separata).
 
+**Se il server non risponde** (dalla 1.13). Un server che accetta il collegamento e poi tace vale come uno che non
+risponde. NBMODES riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti, mai in trasmissione; appena il server risponde si
+riparte da capo.
+
+- Con un **server di riserva**, dopo due tentativi falliti si passa a quello. Il principale si riprova ogni 15 minuti e,
+  quando risponde, si torna lì da soli. Se il principale blocca gli accessi per un po’, si passa subito alla riserva.
+- Dopo 10 minuti senza dati NBMODES manda una riga vuota; se in 2 minuti non arriva niente, chiude e si ricollega.
+- La riga **Rete** del riquadro Stato dice la causa: **rosso** per cluster principale, PSK Reporter, UDP, TCI e rigctld;
+  **arancione** per gli altri servizi (per esempio DM4X) e quando lavora la riserva. **Riconnetti** riprova subito,
+  anche DM4X.
+
 ### La finestra
 
 - Filtri **Bande** (HF, 6 m, 4 m, 2 m, 70 cm, 23 cm) e **Modi** (FT8, MSK144, Q65, CW/SSB); casella **solo nuovi
@@ -4372,7 +4383,8 @@ nominativo e «-7».
 
 - Chi ti spotta viene **sottolineato in giallo subito**, per 30 minuti.
 - Il locatore a 6 caratteri che chi spotta dichiara di sé corregge CALL3.TXT.
-- Collegamento atteso fino a 60 s, nuovi tentativi da 60 s in su.
+- Collegamento atteso fino a 60 s; nuovi tentativi dopo 1, 2, 4, 8 e poi ogni 15 minuti (dalla 1.13). Se DM4X tace, le
+  sottolineature gialle arrivano solo da PSK Reporter.
 
 ## Chi mi sente e avviso tropo/Es
 

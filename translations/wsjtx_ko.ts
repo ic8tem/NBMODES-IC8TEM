@@ -23394,8 +23394,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

@@ -3931,6 +3931,12 @@ If the last message of the chosen station contains a sked request (for example �
 1. **Accessories › Chat & Cluster ▸ DX cluster settings…**: **Server** (host:port, with **Add server…**), **Callsign**, **Password** (only in the system keychain), **Startup commands**, **automatic reconnection**, **backup server if the first does not answer**, **Enable DXSummit spotting**. **Test connection** tells you whether the server answers.
 2. Open **Accessories › Chat & Cluster ▸ DX cluster…** (separate window).
 
+**If the server does not answer** (since 1.13). A server that accepts the connection and then stays silent counts as one that does not answer. NBMODES tries again after 1, 2, 4, 8 and then every 15 minutes, never while transmitting; as soon as the server answers the count starts over.
+
+- With a **backup server**, after two failed attempts that one is used. The main server is tried again every 15 minutes and, when it answers, NBMODES goes back to it by itself. If the main server blocks logins for a while, the backup one is used at once.
+- After 10 minutes without data NBMODES sends an empty line; if nothing arrives within 2 minutes it closes and connects again.
+- The **Network** row of the Status box gives the cause: **red** for the main cluster, PSK Reporter, UDP, TCI and rigctld; **orange** for the other services (for example DM4X) and while the backup server is in use. **Reconnect** tries again at once, DM4X included.
+
 ### The window
 
 - **Bands** filters (HF, 6 m, 4 m, 2 m, 70 cm, 23 cm) and **Modes** filters (FT8, MSK144, Q65, CW/SSB); **only new grids/DXCC** box.
@@ -3963,7 +3969,7 @@ The **DM4X** cluster (dm4x.ddns.net:8500) forwards the PSK Reporter spots. NBMOD
 
 - Whoever spots you is **underlined in yellow at once**, for 30 minutes.
 - The 6-character locator that the spotter declares for himself corrects CALL3.TXT.
-- Connection awaited up to 60 s, new attempts from 60 s up.
+- Connection awaited up to 60 s; new attempts after 1, 2, 4, 8 and then every 15 minutes (since 1.13). If DM4X is silent, the yellow underlines come only from PSK Reporter.
 
 ## Who hears me and tropo/Es alert
 

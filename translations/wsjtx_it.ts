@@ -18451,6 +18451,14 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>server di riserva se il primo non risponde</translation>
     </message>
     <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; sottolineature gialle solo da PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Dopo due tentativi falliti sul primo server si usa quello di riserva. Il primo si riprova ogni 15 minuti, mai in trasmissione.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11868"/>
         <source>disconnected</source>
         <translation>scollegato</translation>
@@ -31469,8 +31477,32 @@ Il file rovinato è conservato come:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>chiuso dal server: un altro programma potrebbe usare %1 su questo cluster (usa un SSID, es. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>chiuso dal server: un altro programma potrebbe usare %1 su questo cluster (usa un SSID, es. %2)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>chiuso dal server</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>non risponde</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>non risponde (collegato, ma il server tace)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>il server rifiuta il collegamento: prova un altro cluster</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>collegamento perso: nessun dato dal server</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 non risponde: uso la riserva %2</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

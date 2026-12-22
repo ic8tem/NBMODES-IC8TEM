@@ -28311,8 +28311,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>закрито сервером: можливо, інша програма використовує %1 на цьому кластері (використайте SSID, напр. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>закрито сервером: можливо, інша програма використовує %1 на цьому кластері (використайте SSID, напр. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

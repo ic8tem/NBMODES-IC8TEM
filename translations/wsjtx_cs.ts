@@ -23398,8 +23398,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
