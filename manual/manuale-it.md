@@ -505,7 +505,10 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 - **Più leggero** (voci 550 e 566, IC8TEM), misurato sul PC di sviluppo contro la 1.12.0: dopo la prima TX in FT8 la
   finestra impegna circa 50 MB di memoria in meno e il decoder circa 90; con Attività di banda piena una riga nuova
   costa un decimo della CPU; l'aggiornamento di CALL3 arriva a 190 MB invece di 610; il decoder MSHV della fase
-  tardiva usa circa il 20% di CPU in meno, con le stesse righe.
+  tardiva usa circa il 30% di CPU in meno, con le stesse righe. Su Windows ogni thread del decoder impegna solo la
+  memoria che usa: con 4 thread il massimo scende da 162 a 135 MB.
+- **CALL3.TXT al sicuro** (voce 673): se un antivirus o un altro programma lo tiene occupato, l'aggiornamento non lo
+  riscrive più e riprova la volta dopo. Prima potevano sparire i nominativi messi a mano.
 - **Registro dettagliato più corto** (voce 522, IW2DNI): lo stato della radio si scrive solo quando cambia qualcosa
   (da 7482 a 2073 righe su quattro registri veri) e gli spot a PSK Reporter in una riga per invio. Senza rete gli spot
   aspettano e partono quando la rete torna.
