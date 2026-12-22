@@ -54,15 +54,53 @@ namespace nbm
         }
     }
 
-    // la lettera e' gia' di Alt+H, di un pulsante della finestra («&Stop») o di una voce di menu (Alt+X)?
+    // la lettera e' gia' di Alt+H o di una voce di menu (Alt+X)?
     inline bool letterTaken (QWidget * window, QKeySequence const& key)
     {
       if (key == QKeySequence {Qt::ALT + Qt::Key_H}) return true;
-      for (auto * b : window->findChildren<QAbstractButton *> ())
-        if (b->window () == window && QKeySequence::mnemonic (b->text ()) == key) return true;
       for (auto * a : window->findChildren<QAction *> ()) if (a->shortcuts ().contains (key)) return true;
       return false;
     }
+
+    // La lettera di un menu e' anche di un pulsante («&Stop» e «&Strumenti»): con due scorciatoie uguali accese Qt non ne fa
+    // scattare nessuna. Quella del menu resta spenta finche' il pulsante si puo' premere: in WSPR Cancella, Ricerca e
+    // Log QSO sono nascosti e la lettera apre di nuovo il menu
+    class YieldToButtons final
+      : public QObject
+    {
+    public:
+      YieldToButtons (QShortcut * open, QWidget * window)
+        : QObject {open}
+        , open_ {open}
+      {
+        for (auto * b : window->findChildren<QAbstractButton *> ())
+          if (b->window () == window && QKeySequence::mnemonic (b->text ()) == open->key ())
+            {
+              buttons_ << b;
+              b->installEventFilter (this);
+            }
+        refresh ();
+      }
+
+      void refresh ()
+      {
+        bool usable = false;
+        for (auto const& b : buttons_) usable = usable || (b && b->isVisible () && b->isEnabled ());
+        open_->setEnabled (!usable);
+      }
+
+    protected:
+      bool eventFilter (QObject *, QEvent * event) override
+      {
+        auto const type = event->type ();
+        if (QEvent::Show == type || QEvent::Hide == type || QEvent::EnabledChange == type) refresh ();
+        return false;
+      }
+
+    private:
+      QShortcut * open_;
+      QList<QPointer<QAbstractButton>> buttons_;
+    };
 
     // sposta tutte le voci della barra, nello stesso ordine, in un menu nuovo con 'title'; 'first' (Automatismi) va in
     // testa, con una riga sotto. Nella barra resta solo il menu nuovo. 'usedNow': la lettera ora serve a un comando della
@@ -89,8 +127,9 @@ namespace nbm
           if (key.isEmpty () || given.contains (key) || letterTaken (bar->window (), key)) continue;
           given << key;
           auto * open = new QShortcut {key, bar};
+          auto * yield = new YieldToButtons {open, bar->window ()};
           int const letter = key[0] & ~int (Qt::KeyboardModifierMask);
-          auto const go = [bar, root, a, open = QPointer<QShortcut> {open}, letter, usedNow] {
+          auto const go = [bar, root, a, open = QPointer<QShortcut> {open}, yield, letter, usedNow] {
               if (usedNow && usedNow (letter))
                 {
                   // il tasto va dov'e' il cursore, come se il menu non l'avesse; senza testo, cosi' un campo non lo scrive.
@@ -99,7 +138,7 @@ namespace nbm
                   QKeyEvent press {QEvent::KeyPress, letter, Qt::AltModifier};
                   auto * focus = QApplication::focusWidget ();
                   QApplication::sendEvent (focus ? focus : bar->window (), &press);
-                  if (open) open->setEnabled (true);
+                  if (open) yield->refresh ();
                   return;
                 }
               if (!a->isVisible ()) return;

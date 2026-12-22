@@ -95,6 +95,14 @@ namespace nbm
       return false;
     }
 
+    // IC8TEM-Claude (22/12, voce 600): con i continenti scelti sparivano anche le stazioni senza paese noto (marittimi
+    // mobili, prefissi nuovi che cty.dat non ha ancora): AD1CCty::continent dice «UN», che non e' fra i sette. La scelta dei
+    // continenti non le tocca; chi non le vuole ha «Nascondi messaggi: DXCC sconosciuto»
+    static bool continentKnown (QString const& continent)
+    {
+      return !continent.isEmpty () && continent.compare (QLatin1String {"UN"}, Qt::CaseInsensitive) != 0;
+    }
+
     // true = la riga si mostra. grid puo' essere vuoto (messaggio senza locatore):
     // in quel caso i filtri sui quadrati "si" non la scartano.
     // countriesOnly (voce 145, modi meteor scatter): valgono solo DXCC si'/no
@@ -109,13 +117,10 @@ namespace nbm
               || (!dxccShortName.isEmpty () && dxccMatches (list, dxccShortName, {}));
         };
       if (!enabled) return true;
-      if (!countriesOnly)
+      if (!countriesOnly && continentKnown (continent))
         {
-          if (hideMyContinent && !myContinent.isEmpty () && !continent.isEmpty ()
-              && continent.compare (myContinent, Qt::CaseInsensitive) == 0)
-            return false;
-          if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
-            return false;
+          if (hideMyContinent && continent.compare (myContinent, Qt::CaseInsensitive) == 0) return false;
+          if (!continents.isEmpty () && !continents.contains (continent.toUpper ())) return false;
         }
       if (!dxccYes.isEmpty () && !inList (dxccYes, dxccYesNames)) return false;
       if (inList (dxccNo, dxccNoNames)) return false;

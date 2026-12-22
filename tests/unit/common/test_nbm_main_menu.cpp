@@ -16,6 +16,7 @@
 #include <QVBoxLayout>
 #include <QXmlStreamReader>
 
+#include "HelpText.hpp"
 #include "widgets/NbmHaltKey.hpp"
 #include "widgets/NbmMainMenu.hpp"
 
@@ -153,8 +154,10 @@ namespace
     : QMainWindow
   {
     QString mode {"FT8"};
-    QStringList keys;
+    QStringList keys;                       // arrivate alla finestra
+    QStringList fieldKeys;                  // arrivate al campo
     QLineEdit * field {new QLineEdit {"K1ABC"}};
+    QWidget * strip {new QWidget};          // la striscia dei pulsanti: in WSPR si nasconde tutta
     QList<QPushButton *> buttons;
     QPushButton * stop {nullptr};
     QMenu * root {nullptr};
@@ -165,7 +168,10 @@ namespace
       auto * page = new QWidget;
       auto * box = new QVBoxLayout {page};
       box->addWidget (field);
-      for (auto const& text : commands) {buttons << new QPushButton {text}; box->addWidget (buttons.last ());}
+      field->installEventFilter (this);
+      box->addWidget (strip);
+      auto * row = new QVBoxLayout {strip};
+      for (auto const& text : commands) {buttons << new QPushButton {text}; row->addWidget (buttons.last ());}
       stop = buttons.first ();
       setCentralWidget (page);
       for (auto const& title : titles) menuBar ()->addMenu (title)->addAction (title + " 1");
@@ -201,6 +207,16 @@ namespace
     {
       if (Qt::AltModifier == e->modifiers () && Qt::Key_Alt != e->key ()) keys << QKeySequence {e->key ()}.toString ();
       QMainWindow::keyPressEvent (e);
+    }
+
+    bool eventFilter (QObject * o, QEvent * event) override
+    {
+      if (field == o && QEvent::KeyPress == event->type ())
+        {
+          auto const& e = *static_cast<QKeyEvent *> (event);
+          if (Qt::AltModifier == e.modifiers () && Qt::Key_Alt != e.key ()) fieldKeys << QKeySequence {e.key ()}.toString ();
+        }
+      return QMainWindow::eventFilter (o, event);
     }
   };
 }
@@ -344,6 +360,53 @@ private:
     QCOMPARE (QStringList {buttons.keys ()}, (QStringList {"EraseButton", "logQSOButton", "lookupButton", "stopButton"}));
   }
 
+  // il tasto arriva dov'e' il cursore: Alt+J e Alt+K di JTTY li prende il campo del testo, non la finestra. Tornati in un
+  // modo che non usa la lettera, il menu si apre di nuovo
+  Q_SLOT void theKeyReachesTheFieldAndTheMenuComesBack ()
+  {
+    LetterWindow x {{"&Accessori", "A&juda"}};
+    QVERIFY (x.activate ());
+    x.mode = "Q65";
+    QCOMPARE (x.opened (Qt::Key_A), QString {});
+    QCOMPARE (x.fieldKeys, QStringList {"A"});
+    x.mode = "JTTY";
+    QCOMPARE (x.opened (Qt::Key_J), QString {});
+    QCOMPARE (x.fieldKeys, (QStringList {"A", "J"}));
+    x.mode = "FT8";
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+    QCOMPARE (x.opened (Qt::Key_J), QString {"A&juda"});
+  }
+
+  // in WSPR Cancella, Ricerca e Log QSO sono nascosti: in francese Alt+E («&Effacer» e «Aid&e») torna al menu
+  Q_SLOT void aHiddenButtonGivesTheLetterBack ()
+  {
+    LetterWindow x {{"&File", "Aid&e"}, {"&Stop", "&Effacer"}};
+    QVERIFY (x.activate ());
+    auto * erase = x.buttons.at (1);
+    QSignalSpy erased {erase, &QPushButton::clicked};
+    QCOMPARE (x.opened (Qt::Key_E), QString {});
+    QTRY_COMPARE (erased.size (), 1);
+    x.strip->hide ();
+    QCOMPARE (x.opened (Qt::Key_E), QString {"Aid&e"});
+    x.strip->show ();
+    QCOMPARE (x.opened (Qt::Key_E), QString {});
+    QTRY_COMPARE (erased.size (), 2);
+    erase->setEnabled (false);
+    QCOMPARE (x.opened (Qt::Key_E), QString {"Aid&e"});
+    erase->setEnabled (true);
+    QCOMPARE (x.opened (Qt::Key_E), QString {});
+    QTRY_COMPARE (erased.size (), 3);
+  }
+
+  // l'aiuto F3 prometteva quattro lettere che in NBMODES non ci sono: Decode, Monitor, Enable TX e Tune
+  Q_SLOT void theHelpNamesOnlyRealLetters ()
+  {
+    auto const help = Radio::HelpText::keyboardShortcuts ();
+    for (auto const * gone : {"Alt+D", "Alt+M", "Alt+N", "Alt+T"}) QVERIFY2 (!help.contains (gone), gone);
+    for (auto const * kept : {"Alt+C", "Alt+E", "Alt+H", "Alt+S", "Alt+Z", "Shift+D", "Ctrl+Shift+R"}) QVERIFY2 (help.contains (kept), kept);
+    QCOMPARE (help.count ("<tr>"), help.count ("</tr>"));
+  }
+
   // le parole vere di ogni traduzione: in nessuna lingua un menu si apre al posto di un comando, e Alt+H ferma sempre la TX
   Q_SLOT void inEveryLanguageTheCommandWins_data ()
   {
@@ -383,16 +446,18 @@ private:
     auto const check = [&] (int letter) {
       QString menu;
       for (auto const& t : titles) if (menu.isEmpty () && letterOf (t) == letter) menu = t;
-      bool button = false;
-      for (auto const& t : texts) button = button || letterOf (t) == letter;
+      int button = 0;   // due pulsanti con la stessa lettera (tedesco «&Löschen» e «QSO &loggen»): non ne scatta nessuno
+      for (auto const& t : texts) button += letterOf (t) == letter;
       bool const own = nbm::mainmenu::windowUses (letter, x.mode);
+      // Qt non preme di nuovo un pulsante finche' lo mostra ancora premuto (100 ms)
+      for (auto * b : x.buttons) QTRY_VERIFY (!b->isDown ());
       halts = pressed = 0;
       x.keys.clear ();
       auto const opened = x.opened (Qt::Key (letter), x.stop);
       auto const what = QString {"%1 Alt+%2: menu «%3», pulsanti %4, tasti «%5», TX fermata %6"}.arg (x.mode).arg (QChar (letter))
         .arg (opened).arg (pressed).arg (x.keys.join (' ')).arg (halts);
       bool const good = Qt::Key_H == letter ? opened.isEmpty () && 1 == halts && !pressed && x.keys.isEmpty ()
-        : button ? opened.isEmpty () && !halts
+        : button ? opened.isEmpty () && !halts && (1 == button) == (1 == pressed)
         : own ? opened.isEmpty () && !halts && 1 == x.keys.size ()
         : opened == menu && !halts;
       QVERIFY2 (good, qPrintable (what));
@@ -429,6 +494,32 @@ private:
         QCOMPARE (nbm::mainmenu::windowUses (key, "FT8"), mode.isEmpty ());
       }
     QCOMPARE (letters.join (""), QString {"ABCGHORXZ"});
+  }
+
+  // le stesse lettere scritte a mano, con J e K che in JTTY prende MainWindow::eventFilter
+  Q_SLOT void theLettersOfEachMode ()
+  {
+    auto const used = [] (char const * mode) {
+      QString all;
+      for (int key = Qt::Key_A; key <= Qt::Key_Z; ++key) if (nbm::mainmenu::windowUses (key, mode)) all += QChar (key);
+      return all;
+    };
+    QCOMPARE (used ("FT8"), QString {"CGORZ"});
+    QCOMPARE (used ("Q65"), QString {"ACGORZ"});
+    QCOMPARE (used ("FT4"), QString {"BCGORZ"});
+    QCOMPARE (used ("JTTY"), QString {"CGJKORZ"});
+  }
+
+  // senza l'ultimo argomento di collapse la regola non c'e' piu', e nessun'altra prova se ne accorge
+  Q_SLOT void theRealWindowPassesItsLetters ()
+  {
+    auto const text = source ("widgets/mainwindow_nbmlayout.cpp").simplified ();
+    int const from = text.indexOf ("void MainWindow::nbmBuildMainMenu ()");
+    QVERIFY (from >= 0);
+    auto const body = text.mid (from, text.indexOf (" void MainWindow::", from + 1) - from);
+    QVERIFY (body.contains ("nbm::mainmenu::collapse (mb, automation, tr (\"☰ Menu\"), [this] (int key) { "
+                            "return isActiveWindow () && nbm::mainmenu::windowUses (key, m_mode) "
+                            "&& ((Qt::Key_J != key && Qt::Key_K != key) || ui->Tx_Message->hasFocus ()); });"));
   }
 };
 
