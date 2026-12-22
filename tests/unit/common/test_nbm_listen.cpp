@@ -238,6 +238,40 @@ private slots:
       QVERIFY (b->geometry ().right () < block.width ());
   }
 
+  // IC8TEM-Claude (23/12, voce 567): a 1024x768 nella vista normale «AP» portava il blocco su due righe e toglieva due righe a
+  // Frequenza RX. Prima delle due righe si stringono i margini; la forma dipende solo dalla larghezza, non da quella di prima
+  void one_row_with_tight_margins_before_two ()
+  {
+    Hub hub;
+    QWidget window;
+    window.resize (1600, 200);
+    Block block {&hub, {}, true, &window};
+    window.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&window));
+    auto const buttons = block.findChildren<QToolButton *> ();
+    QCOMPARE (buttons.size (), 9);
+    auto tight = [&] {return buttons.first ()->property ("nbmTight").toBool ();};
+    QHash<int, int> seen;
+    int narrow = 0, height = 0;
+    auto sweep = [&] (int width) {
+        block.resize (width, 60);
+        block.sync ();
+        int const now = (block.twoRows () ? 2 : 0) + (tight () ? 1 : 0);
+        if (seen.contains (width)) return seen[width] == now;
+        seen[width] = now;
+        if (now == 0) height = block.sizeHint ().height ();
+        if (now == 1) ++narrow;
+        bool good = now != 1 || block.sizeHint ().height () == height;   // stretta, ma alta come una riga
+        for (auto * b : buttons)
+          if (b->isVisibleTo (&block)) good = good && b->geometry ().right () < width && b->width () >= b->sizeHint ().width ();
+        return good;
+      };
+    int const from = block.captionedWidth () * 3, to = block.minimumSizeHint ().width ();
+    for (int w = from; w >= to; --w) QVERIFY2 (sweep (w), qPrintable (QString::number (w)));
+    for (int w = to; w <= from; ++w) QVERIFY2 (sweep (w), qPrintable (QString::number (w)));
+    QCOMPARE (narrow, 9 * 6);   // 3 px per lato e per pulsante
+  }
+
   // IC8TEM-Claude (19/12, voce 536, IK0NHT: «le opzioni di ascolto si possono anche allungare verso il basso»): nella colonna Stato
   // il blocco va a capo e cresce in altezza invece di chiedere larghezza; i pulsanti restano interi
   void wraps_down_instead_of_asking_width ()
