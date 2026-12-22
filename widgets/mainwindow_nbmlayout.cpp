@@ -195,6 +195,7 @@
 #include "NbmKstDialog.hpp"
 #include "NbmStrips.hpp"
 #include "NbmTheme.hpp"
+#include "NbmScreenFit.hpp"   // voce 561, seguito: finestra Filtri sugli schermi bassi
 #include "Audio/RxGain.hpp"
 #include "displaytext.h"
 #include <QSettings>
@@ -17085,10 +17086,19 @@ void MainWindow::nbmFilterDialog ()
   // Le chiavi salvate restano quelle di WSJT-X (Configuration::keyword_filters / set_keyword_filters).
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("Filters: DXCC, grids, continents"));
-  dlg.setMinimumWidth (940);
-  auto * v = new QVBoxLayout {&dlg};
+  // IC8TEM-Claude (22/12, voce 561, seguito): il contenuto scorre, Annulla e OK restano fermi in fondo. La finestra e' alta
+  // circa 750 px (920 con lo stile degli schermi grandi): sugli schermi da 768 e da 1600x900 i pulsanti finivano sotto la
+  // barra di Windows. Dove c'e' posto non si vede nessuna barra di scorrimento
+  auto * outer = new QVBoxLayout {&dlg};
+  outer->setSpacing (10);
+  outer->setContentsMargins (0, 0, 0, 14);
+  auto * scroll = new QScrollArea {&dlg};
+  scroll->setFrameShape (QFrame::NoFrame);
+  scroll->setWidgetResizable (true);
+  auto * page = new QWidget {scroll};
+  auto * v = new QVBoxLayout {page};
   v->setSpacing (10);
-  v->setContentsMargins (16, 14, 16, 14);
+  v->setContentsMargins (16, 14, 16, 0);
   auto const kw = m_config.keyword_filters ();
   {
     auto * head = new QHBoxLayout;
@@ -17109,15 +17119,21 @@ void MainWindow::nbmFilterDialog ()
                                             "QPushButton#nbmFilterOnPill:checked {background: #15803d; color: #ffffff; border: 1px solid #22c55e;}"));
   static_cast<QHBoxLayout *> (v->itemAt (0)->layout ())->addWidget (filtersOn);
 
-  auto pillButton = [] (QString const& text, QWidget * parent) {
+  // IC8TEM-Claude (10/12, voce 114, foto): accesa la pillola e' in grassetto (NbmTheme, font-weight 600) e
+  // la prima lettera si tagliava («ıascondi il mio continente»): la larghezza minima si misura sul grassetto.
+  // Voce 561, seguito: col carattere e i margini veri del foglio di stile, piu' piccoli sugli schermi piccoli
+  auto const pillWidth = [] (QPushButton * b) {
+      b->ensurePolished ();
+      QFont bold {b->font ()};
+      bold.setWeight (QFont::DemiBold);
+      auto const text = [b] (QFont const& f) {return QFontMetrics {f}.size (Qt::TextShowMnemonic, b->text ()).width ();};
+      return b->sizeHint ().width () + qMax (0, text (bold) - text (b->font ())) + 4;
+    };
+  auto pillButton = [&] (QString const& text, QWidget * parent) {
       auto * b = new QPushButton {text, parent};
       b->setCheckable (true);
       b->setProperty ("nbmPill", true);
-      // IC8TEM-Claude (10/12, voce 114, foto): accesa la pillola e' in grassetto (NbmTheme, font-weight 600) e
-      // la prima lettera si tagliava («ıascondi il mio continente»): la larghezza minima si misura sul grassetto
-      QFont bold {b->font ()};
-      bold.setWeight (QFont::DemiBold);
-      b->setMinimumWidth (QFontMetrics {bold}.horizontalAdvance (QString {text}.replace ("&&", "&")) + 30);
+      b->setMinimumWidth (pillWidth (b));
       return b;
     };
 
@@ -17200,7 +17216,7 @@ void MainWindow::nbmFilterDialog ()
   for (auto const& c : {"EU", "AF", "AS", "NA", "SA", "OC", "AN"})
     {
       auto * b = pillButton (c, contBox);
-      b->setMinimumWidth (46);
+      b->setMinimumWidth (qMax (b->minimumWidth (), nbm::isSmallScreen () ? 40 : 46));
       b->setChecked (chosen.isEmpty () || chosen.contains (c));
       conts << b;
       contRow->addWidget (b);
@@ -17299,13 +17315,11 @@ void MainWindow::nbmFilterDialog ()
     // le voci del vecchio menu Decodifica › Filtri, in stile YA-NEC (1/12): due schede con una tabella di
     // pillole da accendere al posto delle lunghe caselle. «Nascondi per continente» non c'e' piu': lo fanno
     // le pillole dei continenti qui sopra (le vecchie voci si spengono all'Applica).
-    auto pill = [] (QAction * a, QString const& text, QWidget * parent) {
-        auto * b = new QPushButton {text, parent};
-        b->setCheckable (true);
-        b->setProperty ("nbmPill", true);
+    auto pill = [&] (QAction * a, QString const& text, QWidget * parent) {
+        auto * b = pillButton (text, parent);
         b->setChecked (a->isChecked ());
         b->setToolTip (a->text ().remove ('&'));
-        b->setMinimumWidth (qMax (40, b->sizeHint ().width () + 8));
+        b->setMinimumWidth (qMax (40, b->minimumWidth ()));
         QObject::connect (b, &QPushButton::toggled, a, [a] (bool on) {if (a->isChecked () != on) a->trigger ();});
         return b;
       };
@@ -17402,7 +17416,10 @@ void MainWindow::nbmFilterDialog ()
   note->setWordWrap (true);
   note->setObjectName ("nbmMuted");
   v->addWidget (note);
+  scroll->setWidget (page);
+  outer->addWidget (scroll, 1);
   auto * buttons = new QHBoxLayout;
+  buttons->setContentsMargins (16, 0, 16, 0);
   auto * reset = new QPushButton {tr ("Reset"), &dlg};
   auto * cancel = new QPushButton {tr ("Cancel"), &dlg};
   auto * apply = new QPushButton {tr ("OK"), &dlg};
@@ -17411,7 +17428,7 @@ void MainWindow::nbmFilterDialog ()
   buttons->addStretch (1);
   buttons->addWidget (cancel);
   buttons->addWidget (apply);
-  v->addLayout (buttons);
+  outer->addLayout (buttons);
   connect (reset, &QPushButton::clicked, &dlg, [&] {
       for (auto * b : conts) b->setChecked (true);
       for (auto * e : {dxYes, dxNo, grYes, grNo, kwHide.second, kwOnly.second, kwPass.second}) e->clear ();
@@ -17423,10 +17440,21 @@ void MainWindow::nbmFilterDialog ()
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
   // voce 561: sugli schermi da 1280 e 1366 la finestra si apriva a 940 px e le pillole di «Si applica a» si coprivano.
-  // Il minimo e' quello che chiede il contenuto, senza uscire dallo schermo
-  dlg.ensurePolished ();
-  if (auto * s = screen ())
-    dlg.setMinimumWidth (qMax (940, qMin (v->minimumSize ().width (), s->availableGeometry ().width () - 16)));
+  // Il minimo e' quello che chiede il contenuto, senza uscire dallo schermo (cornice: 8 px per lato e barra del titolo)
+  {
+    for (auto * w : dlg.findChildren<QWidget *> ()) w->ensurePolished ();   // il foglio di stile cambia margini e caratteri
+    v->invalidate ();
+    QSize content {qMax (940, v->minimumSize ().width ()), v->minimumSize ().height ()};
+    if (v->hasHeightForWidth ()) content.setHeight (qMax (content.height (), v->heightForWidth (content.width ())));
+    int const fixed = outer->spacing () + buttons->sizeHint ().height () + outer->contentsMargins ().bottom ();
+    QSize room {content.width (), content.height () + fixed};
+    if (auto * s = screen ())
+      room = s->availableGeometry ().size () - QSize {16, dlg.style ()->pixelMetric (QStyle::PM_TitleBarHeight, nullptr, &dlg) + 16};
+    auto const size = nbm::screenfit::scrollingDialog (content, fixed, room,
+                                                       dlg.style ()->pixelMetric (QStyle::PM_ScrollBarExtent, nullptr, scroll->verticalScrollBar ()));
+    dlg.setMinimumWidth (size.width ());
+    dlg.resize (size);
+  }
   if (qEnvironmentVariableIsSet ("NBM_FILTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   // prova a vista senza schermo (come NBM_SETTINGS_GRAB): NBM_FILTER_GRAB=<file.png> salva la finestra e la chiude
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_GRAB"))

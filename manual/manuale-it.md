@@ -283,6 +283,9 @@ Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La fi
   negli spot del cluster. Prima una stazione scritta lì restava nascosta da quelle scelte.
 - **Con i continenti scelti si vede anche chi non ha un paese noto** (voce 600, trovata in revisione): `/MM`, `/AM` e
   prefissi nuovi. Se non li vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**.
+- **La finestra Filtri sta sempre nello schermo** (voce 561, IK0NHT): sugli schermi alti 768 o 800 punti e a 1600×900
+  **Annulla** e **OK** finivano sotto la barra delle applicazioni. Ora restano in vista e il resto si scorre con la
+  rotella. Le pillole non si tagliano più in nessuna lingua.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
@@ -3108,7 +3111,7 @@ In alto la pillola **Filtri accesi**. Poi:
 7. **lavorati oggi vale anche per ieri (UTC)**.
 8. **Territori**: fino a quattro territori (nome del paese o una sua parte, come nell'elenco DXCC) da nascondere o evidenziare.
 
-In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**.
+In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**. Dalla versione dopo la 1.12.0, sugli schermi bassi il contenuto si scorre con la rotella e questi pulsanti restano sempre in vista.
 
 **Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, premi **OK** e accendi **Filtri accesi**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
 
