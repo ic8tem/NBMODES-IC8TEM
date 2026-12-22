@@ -32641,6 +32641,38 @@ O rádio é reconectado quando você clica em OK: confira o PTT antes de transmi
         <source>Message filters</source>
         <translation>Filtros de mensagens</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (país não encontrado no cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat não lido)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, só WAE: os Filtros usam o país DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>os Filtros estão desligados e há outros filtros definidos: ligue-os manualmente</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtro desligado no JTDX, entradas não copiadas: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>a lista de ignorados já tem indicativos (%1): ligue manualmente “Ocultar › lista de ignorados”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (o NBMODES não tem este modo)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (o NBMODES sempre inicia o MSK144 com %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

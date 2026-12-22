@@ -1083,7 +1083,7 @@ The other programs' files are first copied and then read from the copy: nothing 
 - the JTDX **Wanted countries**: each prefix becomes the country name from cty.dat, also the WAE entities (IS0 Sardinia,
   IT9 Sicily); the prefixes with the asterisk («*IT9», «*TA1») are now recognized;
 - the JTDX filters that **hide** callsigns or countries, but only if they were on in JTDX: the callsigns go into the
-  **Ignore List** (with **Hide stations from Ignore List** on), the countries into the **DXCC** «hide» row of the
+  **Ignore List** (and **Hide stations from Ignore List** is turned on, but only if the list was empty: if it already had callsigns, you turn it on yourself), the countries into the **DXCC** «hide» row of the
   Filters; the entities that are only WAE are dropped and the summary says so;
 - the JTDX «hide transmitted messages», which turns on **Hide partially transmitted messages**;
 - the number of FT8 passes (from 1 to 3): `NFT8Passes` of JTDX counts (from rc8), or else `NFT8Cycles` in the files of
@@ -1093,8 +1093,10 @@ The other programs' files are first copied and then read from the copy: nothing 
 
 Not taken: passwords, tokens and keys; the sound alerts, because NBMODES never plays them (see «Beeps and alert sounds» in the
 **Colors, notifications and filters** chapter); the «Wanted» states; the word filter; «CQ only», the timed bands, the automatic answer rules, the contest profiles and
-the JTDX decoder settings. In the detailed log one line says how many keys were in the file, how many were imported and
-how many ignored.
+the other JTDX decoder settings (for example `Aggressive` and `nTrials`, which have a different scale). In the detailed
+log one line says how many keys were in the file, how many were imported and
+how many ignored. To read why a value was dropped, rest the mouse on the **JTDX values out of range for NBMODES** row of the window
+(since the version after 1.12.0 in the language of the program).
 
 > **Warning:** if you close the welcome window with **Later**, the imported values that were meant to go into the
 > Settings are discarded.

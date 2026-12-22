@@ -27000,6 +27000,38 @@ Radioen kobles til på nytt når du trykker OK: sjekk PTT før du sender.</trans
         <source>Copies: %1</source>
         <translation>Kopier: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land ikke funnet i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ikke lest)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, bare WAE: Filtrene bruker DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrene er av, og andre filtre er satt: slå dem på selv</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter av i JTDX, oppføringer som ikke er kopiert: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoreringslisten har allerede kallesignaler (%1): slå på «Skjul › ignoreringsliste» selv</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har ikke denne modusen)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES starter alltid MSK144 med %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

@@ -27004,6 +27004,38 @@ Po stisku OK se rádio znovu připojí: před vysíláním zkontrolujte PTT.</tr
         <source>Copies: %1</source>
         <translation>Kopie: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (země nenalezena v cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nenačten)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, jen WAE: Filtry používají zemi DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtry jsou vypnuty a jsou nastaveny jiné filtry: zapněte je ručně</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtr je v JTDX vypnutý, nezkopírované položky: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>seznam ignorovaných již obsahuje značky (%1): ručně zapněte «Skrýt › seznam ignorovaných»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES tento režim nemá)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES vždy spouští MSK144 s %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

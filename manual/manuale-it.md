@@ -1353,7 +1353,7 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 - i **paesi Wanted** di JTDX: ogni prefisso diventa il nome del paese dal cty.dat, anche le entità WAE (IS0 Sardegna,
   IT9 Sicilia); i prefissi con l'asterisco («*IT9», «*TA1») ora si riconoscono;
 - i filtri di JTDX che **nascondono** nominativi o paesi, ma solo se in JTDX erano accesi: i nominativi vanno
-  nell'**elenco esclusi** (con **Nascondi le stazioni dell'elenco esclusi** acceso), i paesi nella riga **nascondi** del **DXCC** nella finestra Filtri; le entità
+  nell'**elenco esclusi** (e si accende **Nascondi le stazioni dell'elenco esclusi**, ma solo se l'elenco era vuoto: se aveva già dei nominativi lo accendi tu), i paesi nella riga **nascondi** del **DXCC** nella finestra Filtri; le entità
   che sono solo WAE si scartano e il riepilogo lo dice;
 - «nascondi i messaggi trasmessi» di JTDX, che accende **Nascondi le TX interrotte**;
 - il numero di passate FT8 (da 1 a 3): vale `NFT8Passes` di JTDX (da rc8), oppure `NFT8Cycles` nei file delle versioni
@@ -1363,8 +1363,10 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 
 Non si prendono: password, token e chiavi; gli avvisi sonori, perché NBMODES non suona mai (vedi «Bip e avvisi sonori» nel
 capitolo **Colori, notifiche e filtri**); gli stati «Wanted»; il filtro di parole; «solo CQ», le bande a orario, le
-regole di risposta automatica, i profili contest e le impostazioni del decoder di JTDX. Nel registro dettagliato una riga dice quante chiavi c'erano nel
-file, quante sono state importate e quante ignorate.
+regole di risposta automatica, i profili contest e le altre impostazioni del decoder di JTDX (per esempio
+`Aggressive` e `nTrials`, che hanno una scala diversa). Nel registro dettagliato una riga dice quante chiavi c'erano nel
+file, quante sono state importate e quante ignorate. Il perché di ogni valore scartato si legge fermando il mouse sulla riga
+**Valori JTDX fuori dall'intervallo di NBMODES** della finestra (dalla versione dopo la 1.12.0 nella lingua del programma).
 
 > **Attenzione:** se chiudi la finestra di benvenuto con **Più tardi**, i valori importati che dovevano finire nelle
 > Impostazioni vengono scartati.

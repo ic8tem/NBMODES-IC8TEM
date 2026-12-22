@@ -26192,6 +26192,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (country not found in cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat not read)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE only: the Filters use the DXCC country)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>the Filters are off and other filters are set: switch them on yourself</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter off in JTDX, entries not copied: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES does not have this mode)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES always starts MSK144 from %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

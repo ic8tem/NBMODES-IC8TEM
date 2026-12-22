@@ -33065,6 +33065,38 @@ Das Funkgerät wird beim Drücken von OK neu verbunden: vor dem Senden die PTT p
         <source>Message filters</source>
         <translation>Nachrichtenfilter</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (Land nicht in cty.dat gefunden)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nicht gelesen)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, nur WAE: die Filter verwenden das DXCC-Land)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>die Filter sind aus und es sind andere Filter gesetzt: „Filter an“ bitte selbst einschalten</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>Filter in JTDX aus, nicht kopierte Einträge: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>die Ignorierliste enthält bereits Rufzeichen (%1): „Ausblenden › Ignorierliste“ bitte selbst einschalten</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES hat diesen Modus nicht)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES startet MSK144 immer mit %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

@@ -26996,6 +26996,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>สำเนา: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ไม่พบประเทศใน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (ไม่ได้อ่าน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, เฉพาะ WAE: ตัวกรองใช้ประเทศตาม DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>ตัวกรองปิดอยู่และมีตัวกรองอื่นตั้งไว้: เปิด «ตัวกรอง» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>ตัวกรองใน JTDX ปิดอยู่ รายการที่ไม่ได้คัดลอก: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>รายการเพิกเฉยมีสัญญาณเรียกขานอยู่แล้ว (%1): เปิด «ซ่อน › รายการเพิกเฉย» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES ไม่มีโหมดนี้)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES เริ่ม MSK144 ที่ %2 Hz เสมอ)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

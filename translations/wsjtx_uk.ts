@@ -32496,6 +32496,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>Фільтри повідомлень</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (країну не знайдено в cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat не прочитано)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, лише WAE: «Фільтри» враховують країну DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>«Фільтри» вимкнено, а інші фільтри задано: увімкніть їх вручну</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>фільтр у JTDX вимкнено, не скопійовано записів: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>у списку ігнорованих уже є позивні (%1): увімкніть «Сховати › список ігнорованих» вручну</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (у NBMODES немає цього режиму)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES завжди запускає MSK144 з %2 Гц)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

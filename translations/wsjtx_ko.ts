@@ -26996,6 +26996,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>복사: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (국가가 cty.dat에 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat 읽지 않음)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE만 해당: 필터는 DXCC 국가를 사용합니다)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>필터가 꺼져 있고 다른 필터 조건이 설정되어 있습니다: 필터를 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX에서 필터가 꺼져 있음, 복사하지 않은 항목: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>무시 목록에 이미 호출부호가 있습니다 (%1): «숨기기 › 무시 목록»을 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES에는 이 모드가 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES는 MSK144를 항상 %2 Hz로 시작함)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

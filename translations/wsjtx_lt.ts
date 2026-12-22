@@ -27004,6 +27004,38 @@ Paspaudus OK radijas prijungiamas iš naujo: prieš perduodami patikrinkite PTT.
         <source>Copies: %1</source>
         <translation>Kopijos: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (šalis nerasta cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat neperskaitytas)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tik WAE: Filtrai naudoja DXCC šalį)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrai išjungti, o kiti filtrai nustatyti: įjunkite juos rankiniu būdu</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX filtras išjungtas, nenukopijuoti įrašai: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoravimo sąraše jau yra šaukinių (%1): įjunkite „Slėpti › ignoravimo sąrašas“ rankiniu būdu</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES neturi šio režimo)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES visada pradeda MSK144 nuo %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

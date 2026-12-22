@@ -27000,6 +27000,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>עותקים: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (המדינה לא נמצאה ב-cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat לא נקרא)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE בלבד: המסננים משתמשים במדינת ה-DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>המסננים כבויים ומוגדרים מסננים אחרים: הפעל ידנית את «מסננים»</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>המסנן כבוי ב-JTDX, רשומות שלא הועתקו: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ברשימת ההתעלמות כבר יש אותות קריאה (%1): הפעל ידנית את «הסתר › רשימת התעלמות»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (מצב זה אינו קיים ב-NBMODES)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES מתחיל תמיד את MSK144 מ-%2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

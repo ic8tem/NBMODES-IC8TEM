@@ -53,7 +53,7 @@ private slots:
     QCOMPARE (target (r, "Common/Mode").toString (), QString {"MSK144"});
     r = mshvFull::convert (read ("mod_identifaer=10\n"));  // PI4: NBMODES non lo ha
     QVERIFY (!target (r, "Common/Mode").isValid ());
-    QVERIFY (skippedKey (r, "mod_identifaer"));
+    QVERIFY (r.skipped.contains ("mod_identifaer: PI4 (NBMODES does not have this mode)"));   // voce 645
   }
 
   void depthKeepsOtherBits ()
@@ -80,7 +80,7 @@ private slots:
   {
     auto const r = mshvFull::convert (read ("getdftol_all=MSK144=100#FT8=200#JT65A=5000#Q65A=100\n"));
     QVERIFY (!target (r, "Ftol_MSK144").isValid ());
-    QVERIFY (skippedKey (r, "getdftol_all"));
+    QVERIFY (r.skipped.contains ("getdftol_all: MSK144=100 (NBMODES always starts MSK144 from 500 Hz)"));   // voce 645: testo da tradurre
     QCOMPARE (target (r, "Ftol_SF").toInt (), 200);
     QCOMPARE (target (r, "Ftol_Q65").toInt (), 100);
     QVERIFY (!target (r, "Ftol_JT65").isValid ());   // 5000 fuori intervallo

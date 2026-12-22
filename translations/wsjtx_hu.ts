@@ -32757,6 +32757,38 @@ Az OK megnyomásakor a rádió újracsatlakozik: adás előtt ellenőrizze a PTT
         <source>Message filters</source>
         <translation>Üzenetszűrők</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (az ország nem található a cty.dat-ban)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (a cty.dat nincs beolvasva)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, csak WAE: a Szűrők a DXCC-országot használják)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>a Szűrők ki vannak kapcsolva, és más szűrők is be vannak állítva: kapcsolja be őket kézzel</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>a szűrő ki van kapcsolva a JTDX-ben, át nem másolt bejegyzések: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>a mellőzési listán már vannak hívójelek (%1): kapcsolja be kézzel az „Elrejtés › mellőzési lista” opciót</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (az NBMODES nem ismeri ezt a módot)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (az NBMODES mindig %2 Hz-ről indítja az MSK144-et)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

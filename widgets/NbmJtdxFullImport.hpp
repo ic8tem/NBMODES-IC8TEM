@@ -11,6 +11,7 @@
 #ifndef NBM_JTDX_FULL_IMPORT_HPP
 #define NBM_JTDX_FULL_IMPORT_HPP
 
+#include <QCoreApplication>
 #include <QList>
 #include <QRegularExpression>
 #include <QSet>
@@ -100,20 +101,29 @@ namespace nbm
           int const i = table ? cty::find (*table, e) : -1;
           if (i < 0)
             {
-              if (dropped) *dropped << e + (table && !table->isEmpty () ? QStringLiteral (" (paese non trovato nel cty.dat)")
-                                                                        : QStringLiteral (" (cty.dat non letto)"));
+              // IC8TEM-Claude (22/12, voce 645): i motivi si leggono nella finestra dell'importazione, nella lingua del programma
+              if (dropped) *dropped << (table && !table->isEmpty ()
+                                        ? QCoreApplication::translate ("nbm::SettingsImportDialog", "%1 (country not found in cty.dat)")
+                                        : QCoreApplication::translate ("nbm::SettingsImportDialog", "%1 (cty.dat not read)")).arg (e);
               continue;
             }
           auto const& ent = table->entities[i];
           if (!asName && ent.wae)
             {
-              if (dropped) *dropped << e + QStringLiteral (" (%1, solo WAE: i Filtri guardano il paese DXCC)").arg (ent.name);
+              if (dropped) *dropped << QCoreApplication::translate ("nbm::SettingsImportDialog",
+                                                                    "%1 (%2, WAE only: the Filters use the DXCC country)").arg (e, ent.name);
               continue;
             }
           auto const out = asName ? QString {'"' + ent.name + '"'} : ent.primary.toUpper ();
           if (!list.contains (out, Qt::CaseInsensitive)) list << out;
         }
       return list;
+    }
+
+    inline QString filtersOffText ()
+    {
+      return QCoreApplication::translate ("nbm::SettingsImportDialog",
+                                          "the Filters are off and other filters are set: switch them on yourself");
     }
 
     // revisione 465: chiavi di NBMODES che l'interruttore generale riaccenderebbe (servono in «current» a convert)
@@ -490,7 +500,7 @@ namespace nbm
               c.nbm[to] = isTrue (v);
               if (isTrue (v) && !filterOn)
                 {
-                  if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
+                  if (otherFilters) r.skipped << key + ": " + filtersOffText ();
                   else c.nbm["NBM/Filter/On"] = true;
                 }
               break;
@@ -513,7 +523,8 @@ namespace nbm
                 if (!isTrue (jtdx.value (sw)))
                   {
                     // in JTDX la lista c'e' ma il filtro e' spento: in NBMODES nasconderebbe subito, quindi non si copia
-                    r.skipped << key + ": " + QStringLiteral ("filtro spento in JTDX, %1 voci non copiate")
+                    r.skipped << key + ": " + QCoreApplication::translate ("nbm::SettingsImportDialog",
+                                                                           "filter off in JTDX, entries not copied: %1")
                                                 .arg (next.size () - nowList.size () + dropped.size ());
                     continue;
                   }
@@ -525,13 +536,15 @@ namespace nbm
                 if (calls && !isTrue (current.value (QStringLiteral ("Common/HideIgnored"))))
                   {
                     if (nowList.isEmpty ()) c.nbm["Common/HideIgnored"] = true;
-                    else r.skipped << key + ": " + QStringLiteral ("elenco ignorati gia' in uso (%1): accendi a mano «Nascondi › elenco ignorati»")
-                                                     .arg (nowList.size ());
+                    else r.skipped << key + ": "
+                      + QCoreApplication::translate ("nbm::SettingsImportDialog",
+                                                     "the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself")
+                          .arg (nowList.size ());
                   }
                 else if (!calls && !filterOn)   // voce 461: mai per il filtro nominativi (Nascondi gia' acceso)
                   {
                     // come «nascondi il mio continente»: DXCC no vale solo coi Filtri accesi
-                    if (otherFilters) r.skipped << key + ": " + QStringLiteral ("Filtri spenti con altri filtri impostati, accendili a mano");
+                    if (otherFilters) r.skipped << key + ": " + filtersOffText ();
                     else c.nbm["NBM/Filter/On"] = true;
                   }
                 break;

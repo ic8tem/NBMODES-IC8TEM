@@ -33890,6 +33890,38 @@ Radioen forbindes igen, når du trykker OK: kontroller PTT før du sender.</tran
         <source>Message filters</source>
         <translation>Meddelelsesfiltre</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land ikke fundet i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ikke læst)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, kun WAE: Filtrene bruger DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrene er slået fra, og andre filtre er indstillet: slå dem selv til</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter slået fra i JTDX, ikke kopierede poster: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignorelisten har allerede kaldesignaler (%1): slå selv »Skjul › ignoreliste« til</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har ikke denne mode)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES starter altid MSK144 med %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

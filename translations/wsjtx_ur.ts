@@ -27000,6 +27000,38 @@ OK دبانے پر ریڈیو دوبارہ جوڑا جاتا ہے: ٹرانسم�
         <source>Copies: %1</source>
         <translation>کاپیاں: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ملک cty.dat میں نہیں ملا)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat پڑھی نہیں گئی)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2، صرف WAE: فلٹرز DXCC ملک استعمال کرتے ہیں)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>فلٹرز آف ہیں اور دوسرے فلٹرز سیٹ ہیں: «فلٹرز» خود آن کریں</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX میں فلٹر آف ہے، کاپی نہ ہونے والے اندراجات: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>نظرانداز فہرست میں پہلے سے کال سائنز ہیں (%1): «چھپائیں › نظرانداز فہرست» خود آن کریں</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES میں یہ موڈ نہیں ہے)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES ہمیشہ MSK144 کو %2 Hz سے شروع کرتا ہے)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

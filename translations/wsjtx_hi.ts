@@ -27000,6 +27000,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>प्रतियाँ: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (देश cty.dat में नहीं मिला)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat पढ़ी नहीं गई)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, केवल WAE: फ़िल्टर DXCC देश का उपयोग करते हैं)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>फ़िल्टर बंद हैं और अन्य फ़िल्टर सेट हैं: «फ़िल्टर» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX में फ़िल्टर बंद है, कॉपी न की गई प्रविष्टियाँ: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>अनदेखा सूची में पहले से कॉलसाइन हैं (%1): «छिपाएँ › अनदेखा सूची» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES में यह मोड नहीं है)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES MSK144 को हमेशा %2 Hz से शुरू करता है)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

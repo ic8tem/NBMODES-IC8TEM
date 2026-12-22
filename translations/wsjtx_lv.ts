@@ -32314,6 +32314,38 @@ Rācija tiek pievienota no jauna, kad nospiežat OK: pirms raidīšanas pārbaud
         <source>Message filters</source>
         <translation>Ziņojumu filtri</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (valsts nav atrasta cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nav nolasīts)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tikai WAE: Filtri izmanto DXCC valsti)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtri ir izslēgti, un ir iestatīti citi filtri: ieslēdziet tos manuāli</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX filtrs ir izslēgts, nenokopētie ieraksti: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignorēto sarakstā jau ir izsaukuma signāli (%1): ieslēdziet «Slēpt › ignorēto saraksts» manuāli</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (programmā NBMODES nav šī režīma)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES vienmēr sāk MSK144 ar %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>

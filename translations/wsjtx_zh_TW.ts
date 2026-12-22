@@ -33340,6 +33340,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>訊息過濾</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1（在 cty.dat 中找不到該國家）</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1（未讀取 cty.dat）</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1（%2，僅 WAE：過濾器使用 DXCC 國家）</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>過濾器已關閉，但已設定其他過濾條件：請手動開啟過濾器</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX 中過濾器已關閉，未複製的項目：%1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>忽略清單中已有呼號（%1）：請手動開啟「隱藏 › 忽略清單」</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1（NBMODES 沒有此模式）</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1（NBMODES 一律以 %2 Hz 啟動 MSK144）</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
