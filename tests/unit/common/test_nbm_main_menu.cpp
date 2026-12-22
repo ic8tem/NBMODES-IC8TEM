@@ -2,9 +2,14 @@
 // testa, nessuna voce persa o doppia, scorciatoie dei sottomenu che scattano ancora (widgets/NbmMainMenu.hpp).
 
 #include <QtTest>
+#include <QFile>
 #include <QHash>
+#include <QLineEdit>
 #include <QMainWindow>
+#include <QPushButton>
+#include <QRegularExpression>
 #include <QToolButton>
+#include <QVBoxLayout>
 
 #include "widgets/NbmMainMenu.hpp"
 
@@ -52,6 +57,60 @@ namespace
       w.activateWindow ();
       w.setFocus ();
       return QTest::qWaitForWindowActive (&w);
+    }
+  };
+
+  // voce 578: una finestra che, come quella di NBMODES, usa da se' alcune lettere Alt+ (keyPressEvent), con un campo, il
+  // pulsante «&Stop» e una voce con la scorciatoia Alt+X
+  struct LetterWindow final
+    : QMainWindow
+  {
+    QString mode {"FT8"};
+    QStringList keys;
+    QLineEdit * field {new QLineEdit {"K1ABC"}};
+    QPushButton * stop {new QPushButton {"&Stop"}};
+    QMenu * root {nullptr};
+    QAction * decodeAll {nullptr};
+
+    explicit LetterWindow (QStringList const& titles)
+    {
+      auto * page = new QWidget;
+      auto * box = new QVBoxLayout {page};
+      box->addWidget (field);
+      box->addWidget (stop);
+      setCentralWidget (page);
+      for (auto const& title : titles) menuBar ()->addMenu (title)->addAction (title + " 1");
+      decodeAll = menuBar ()->actions ().first ()->menu ()->addAction ("Decode all");
+      decodeAll->setShortcut (QKeySequence {"Alt+X"});
+      root = nbm::mainmenu::collapse (menuBar (), nullptr, "☰ Menu",
+                                      [this] (int key) {return nbm::mainmenu::windowUses (key, mode);});
+      nbm::mainmenu::bindShortcuts (this, root);
+    }
+
+    bool activate ()
+    {
+      show ();
+      activateWindow ();
+      field->setFocus ();
+      return QTest::qWaitForWindowActive (this);
+    }
+
+    // titolo del menu aperto da Alt+lettera, vuoto se non si apre niente; poi lo chiude
+    QString opened (Qt::Key key)
+    {
+      QTest::keyClick (field, key, Qt::AltModifier);
+      QTest::qWait (20);
+      auto const title = root->isVisible () && root->activeAction () ? root->activeAction ()->text () : QString {};
+      if (root->activeAction () && root->activeAction ()->menu ()) root->activeAction ()->menu ()->hide ();
+      root->hide ();
+      field->setFocus ();
+      return title;
+    }
+
+    void keyPressEvent (QKeyEvent * e) override
+    {
+      if (Qt::AltModifier == e->modifiers () && Qt::Key_Alt != e->key ()) keys << QKeySequence {e->key ()}.toString ();
+      QMainWindow::keyPressEvent (e);
     }
   };
 }
@@ -139,6 +198,75 @@ private:
     QTest::keyClick (&x.w, Qt::Key_T, Qt::ControlModifier);
     QCOMPARE (direct.size (), 2);
     QCOMPARE (nested.size (), 2);
+  }
+
+  // voce 578: in tedesco «&Zubehör» prendeva Alt+Z (riavvio del decoder fermo), in olandese «&Bestand» Alt+B (Best S+P,
+  // solo in FT4), in italiano «&Accessori» Alt+A (stazioni attive, solo in Q65)
+  Q_SLOT void aCommandOfTheWindowKeepsItsLetter ()
+  {
+    LetterWindow x {{"&Zubehör", "&Bestand", "&Accessori", "&Kiegészítők", "&Vista"}};
+    QVERIFY (x.activate ());
+    QCOMPARE (x.opened (Qt::Key_Z), QString {});
+    QCOMPARE (x.keys, QStringList {"Z"});
+    QCOMPARE (x.opened (Qt::Key_B), QString {"&Bestand"});
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+    QCOMPARE (x.opened (Qt::Key_K), QString {"&Kiegészítők"});
+    x.mode = "FT4";
+    QCOMPARE (x.opened (Qt::Key_B), QString {});
+    x.mode = "Q65";
+    QCOMPARE (x.opened (Qt::Key_A), QString {});
+    x.mode = "JTTY";
+    QCOMPARE (x.opened (Qt::Key_K), QString {});
+    QCOMPARE (x.keys, (QStringList {"Z", "B", "A", "K"}));
+    QCOMPARE (x.opened (Qt::Key_V), QString {"&Vista"});
+    QCOMPARE (x.field->text (), QString {"K1ABC"});
+  }
+
+  Q_SLOT void aButtonOrAnEntryKeepsItsLetter ()
+  {
+    LetterWindow x {{"&File", "&Strumenti", "E&xtras", "&Help"}};
+    QVERIFY (x.activate ());
+    QSignalSpy stopped {x.stop, &QPushButton::clicked};
+    QSignalSpy decoded {x.decodeAll, &QAction::triggered};
+    QCOMPARE (x.opened (Qt::Key_S), QString {});
+    QTRY_COMPARE (stopped.size (), 1);
+    QCOMPARE (x.opened (Qt::Key_X), QString {});
+    QCOMPARE (decoded.size (), 1);
+    QCOMPARE (x.opened (Qt::Key_H), QString {});
+    QCOMPARE (x.opened (Qt::Key_F), QString {"&File"});
+  }
+
+  // in italiano «&Accessori» e «&Aiuto»: dalla voce 400 Alt+A non apriva nessuno dei due
+  Q_SLOT void twoMenusWithTheSameLetterTakeTurns ()
+  {
+    LetterWindow x {{"&File", "&Accessori", "&Aiuto"}};
+    QVERIFY (x.activate ());
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Aiuto"});
+    QCOMPARE (x.opened (Qt::Key_A), QString {"&Accessori"});
+  }
+
+  // windowUses deve conoscere tutte le lettere Alt+ di MainWindow::keyPressEvent: chi ne aggiunge una la scriva anche li'
+  Q_SLOT void theLettersOfTheMainWindowAreAllKnown ()
+  {
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (file.open (QIODevice::ReadOnly));
+    auto const source = QString::fromUtf8 (file.readAll ());
+    auto const from = source.indexOf ("switch(e->key())", source.indexOf ("void MainWindow::keyPressEvent"));
+    auto const to = source.indexOf ("QMainWindow::keyPressEvent (e);", from);
+    QVERIFY (from > 0 && to > from);
+    QStringList letters;
+    for (auto const& part : source.mid (from, to - from).split ("case Qt::Key_"))
+      {
+        if (part.size () < 2 || ':' != part.at (1) || !part.contains ("Qt::AltModifier")) continue;
+        letters << part.left (1);
+        auto const mode = QRegularExpression {R"re(m_mode=="(\w+)" && e->modifiers\(\) & Qt::AltModifier)re"}.match (part).captured (1);
+        int const key = part.at (0).unicode ();
+        if (Qt::Key_H == key || Qt::Key_X == key) continue;   // Alt+H: NbmHaltKey.hpp; Alt+X: una voce di menu
+        QVERIFY2 (nbm::mainmenu::windowUses (key, mode.isEmpty () ? QString {"FT8"} : mode), qPrintable (part.left (1)));
+        QCOMPARE (nbm::mainmenu::windowUses (key, "FT8"), mode.isEmpty ());
+      }
+    QCOMPARE (letters.join (""), QString {"ABCGHORXZ"});
   }
 };
 

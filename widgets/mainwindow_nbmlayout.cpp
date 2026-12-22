@@ -13943,7 +13943,8 @@ void MainWindow::nbmBuildMainMenu ()
           automation->addMenu (m_nbmDxpedMenu);
         }
     };
-  auto * root = nbm::mainmenu::collapse (mb, automation, tr ("☰ Menu"));
+  auto * root = nbm::mainmenu::collapse (mb, automation, tr ("☰ Menu"),
+                                         [this] (int key) {return nbm::mainmenu::windowUses (key, m_mode);});   // voce 578
   nbm::mainmenu::bindShortcuts (this, root);
   connect (root, &QMenu::aboutToShow, this, fill);
   connect (automation, &QMenu::aboutToShow, this, fill);

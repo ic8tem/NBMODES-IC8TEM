@@ -5064,6 +5064,9 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Alt+Z | Restarts the stuck decoder |
 | Ctrl+O | Opens a WAV file |
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
+| Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
+
+**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 

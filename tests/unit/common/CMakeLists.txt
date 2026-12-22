@@ -1812,6 +1812,7 @@ set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
 # persa o doppia, scorciatoie dei sottomenu
 add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
 target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
 set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
