@@ -529,13 +529,14 @@ namespace nbm
     // il 15/12 A33AA mi aveva dato +11, poi la riga tardiva «R6NA A33AA +12 (L)» e nel log c'e' +12
     inline QString reportFromDx (QString const& message, QString const& myCall, QString const& myBase, QString const& dxBase)
     {
-      auto const is = [] (QString const& call, QString const& base) {
-          return !base.isEmpty () && (call == base || call.startsWith (base + '/') || call.endsWith ('/' + base));
-        };
+      // la base puo' stare anche in mezzo: SV8/LB9CJ/P
+      auto const is = [] (QString const& call, QString const& base) {return !base.isEmpty () && call.split ('/').contains (base);};
       auto msg = message.mid (message.indexOf (QLatin1String ("; ")) + 1);   // messaggio composto: vale la seconda parte
       auto const w = msg.remove ('<').remove ('>').split (' ', Qt::SkipEmptyParts);
       if (!dxBase.isEmpty () && !is (w.value (1), dxBase)) return {};
-      return reportToMe (message, is (w.value (0), myBase) ? w.value (0) : myCall, myBase);
+      // modi a 72 bit: un DX composto mi risponde con «DE PJ4/K1ABC R-10», come nella decodifica normale
+      bool const mine = is (w.value (0), myBase) || (!dxBase.isEmpty () && w.value (0) == QLatin1String ("DE"));
+      return reportToMe (message, mine ? w.value (0) : myCall, myBase);
     }
 
     // Voce 555: frequenza audio dell'onda rifatta a TX in corso. Con lo split («Rig» o «Fake It») il programma tiene

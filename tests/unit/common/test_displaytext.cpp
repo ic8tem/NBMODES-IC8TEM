@@ -731,6 +731,14 @@ private slots:
     QVERIFY (show ("060615 -18  0.3 1060 ~  W9XYZ N5AAA R-12"));
     QCOMPARE (display.document ()->blockCount (), 2);
     QVERIFY (at (0).text ().contains ("K1ABC N5AAA -10") && at (1).text ().contains ("W9XYZ N5AAA R-12"));
+    // CQ, RR73 e 73 col mittente non riconosciuto: la marca e la sigla a priori restano come sulle altre righe
+    for (auto const * text : {"CQ <...> KN12", "IC8TEM <...> RR73", "W9XYZ <...> 73", "IC8TEM <...> -12"})
+      {
+        QVERIFY (show ("060620 -24  0.3 1800 ~  " + QString {text}.leftJustified (36) + " a2  [BYP]", 13));
+        auto const row = display.document ()->lastBlock ().text ();
+        QVERIFY2 (row.contains ("[BYP]") && row.contains ("a2"), qPrintable (row));
+        QVERIFY (display.nbmRemoveHeldRow (13));
+      }
     // quello che esce col replay UDP: le colonne di WSJT-X, dove il messaggio comincia alla 24
     auto const udp = DisplayText::nbmLineText (at (1));
     QCOMPARE (udp.left (udp.indexOf (QChar::Nbsp)).mid (24).trimmed (), QString {"W9XYZ N5AAA R-12"});
@@ -791,6 +799,74 @@ private slots:
     QCOMPARE (senders (), QString {"K6FFF/P?"});               // la piu' recente della stessa stazione
     l.add ("l", "K6FFF", false, 3);
     QCOMPARE (senders (), QString {"K6FFF"});                  // confermata
+  }
+
+  // voce 646, revisione: una riga scritta sotto una FT8 non ne eredita le colonne compatte. Nel replay UDP la WSPR usciva su
+  // 14,000000 MHz col nominativo «0», e il doppio clic su «SuperFox ...» leggeva «K1 RAA KH1Z -12»
+  void rowBelowACompactOneKeepsItsColumns ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    auto const show = [&] (QString const& line, char const * mode) {
+        return display.displayDecodedText (DecodedText {line}, "IC8TEM", mode, true, logbook, "20m");
+      };
+    QVERIFY (show ("060515 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
+    display.insertText ("0608  -23   0.3   14.097100    0   K1ABC         FN42     23");
+    display.insertText ("SuperFox 060530 -12  K1RAA KH1Z -12");
+    QVERIFY (show ("060530 -23  0.3  700 ~  K1ABC RR73; W9XYZ <KH1DX> -10", "FT8"));
+    QVERIFY (show ("060530   5 12.3 1500 &  CQ K1ABC FN42", "MSK144"));
+    QVERIFY (show ("0606  -5  0.3 1000 @  CQ K1ABC FN42", "JT9"));
+    auto const first = display.document ()->firstBlock ();
+    QVERIFY (DisplayText::nbmLineText (first) != first.text ());   // la FT8 e' compattata e si rilegge allargata
+    QCOMPARE (DisplayText::nbmLineText (first).mid (24, 13), QString {"CQ N5AAA EM12"});
+    int n = 0;
+    for (auto b = first.next (); b.isValid (); b = b.next (), ++n) QCOMPARE (DisplayText::nbmLineText (b), b.text ());
+    QCOMPARE (n, 6);
+    // e sotto quelle la FT8 torna compattata
+    QVERIFY (show ("060545 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
+    QCOMPARE (DisplayText::nbmLineText (display.document ()->lastBlock ()).mid (24, 13), QString {"CQ N5AAA EM12"});
+  }
+
+  // voce 646, revisione: con «Nuovo periodo in alto» le grigie che si tolgono stanno sopra la vista: il periodo in corso non si sposta
+  void currentPeriodStaysOnTopWhenHeldRowsLeave ()
+  {
+    createConfiguration (true);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.resize (520, 220);
+    display.show ();
+    auto const show = [&] (QString const& line, quint64 held = 0) {
+        display.setNbmHeldRow (held);
+        bool const shown = display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+        display.setNbmHeldRow (0);
+        return shown;
+      };
+    for (int p = 0; p < 4; ++p)
+      {
+        auto const time = QString::asprintf ("0605%02d", 15 * p);
+        display.nbmPeriodLine (time + " -12", 15.0);
+        display.insertLineSpacer ("------ " + time + " ------");
+        for (int i = 0; i < 7; ++i)
+          QVERIFY (show (time + QString::asprintf (" -12  0.3 %4d ~  CQ K%d%cBC EM12", 300 + 100 * i, i, 'A' + p)));
+        if (p < 3)
+          QVERIFY (show (time + QString::asprintf (" -24  0.3 1500 ~  CQ N0%cBX EM12                        a1  [BYP]", 'A' + p), 40 + p));
+        QApplication::processEvents ();
+      }
+    QVERIFY2 (topVisibleLine (display).contains ("060545"), qPrintable (topVisibleLine (display)));
+    for (int p = 0; p < 3; ++p)
+      {
+        QVERIFY (display.nbmRemoveHeldRow (40 + p));
+        QVERIFY (show (QString::asprintf ("0605%02d -24  0.3 1500 ~  CQ N0%cBX EM12                        a1  [PSK]", 15 * p, 'A' + p)));
+        QApplication::processEvents ();
+        QVERIFY2 (topVisibleLine (display).contains ("------ 060545"), qPrintable (topVisibleLine (display)));
+      }
   }
 
   // IC8TEM-Claude (8/12, schermo compatto): un periodo senza righe mostrate non lascia la sua riga grigia

@@ -137,7 +137,8 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   for (auto * const pane : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) pane->setNbmHeldRow (held ? e.id : 0);
   if (view == nbm::LineView::Everywhere)
     {
-      if (!nbmCqOnlyHides (dt)) ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);   // voce 597: come le tardive
+      if (!nbmCqOnlyHides (dt) && e.startsPeriod (QDateTime::currentMSecsSinceEpoch ()))
+        ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);   // voce 597: come le tardive
       ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                   m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
     }

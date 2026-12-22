@@ -1459,8 +1459,9 @@ set_tests_properties (test_nbm_native_cat PROPERTIES TIMEOUT 120)
 
 # IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria (fase tardiva) - decisioni pure di widgets/NbmTxSwitch.hpp
 # sui toni veri di ft8code/ft4code
-add_executable (test_nbm_tx_switch test_nbm_tx_switch.cpp)
-target_include_directories (test_nbm_tx_switch PRIVATE ${CMAKE_SOURCE_DIR})
+add_executable (test_nbm_tx_switch test_nbm_tx_switch.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
+target_include_directories (test_nbm_tx_switch PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_compile_definitions (test_nbm_tx_switch PRIVATE UDP_STATIC_DEFINE)
 target_link_libraries (test_nbm_tx_switch Qt5::Test)
 add_test (NAME test_nbm_tx_switch COMMAND test_nbm_tx_switch)
 set_tests_properties (test_nbm_tx_switch PROPERTIES TIMEOUT 30)

@@ -930,7 +930,8 @@ bool DisplayText::nbmRemoveHeldRow (quint64 id)
   auto first = last;
   while (first.previous ().isValid () && nbmHeldRow (first.previous ()) == id) first = first.previous ();
 
-  auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
+  // con «Nuovo periodo in alto» la vista comincia dal periodo in corso: tolta una riga dei periodi prima, resta dov'e'
+  auto const preserve_view = decodesFromTop () || (stickyScrollEnabled () && !following_live_activity_);
   QTextCursor view_anchor;
   int anchor_offset {0};
   if (preserve_view)
@@ -1314,6 +1315,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     else bf.clearProperty (kNbmToMeProperty);
     if (m_nbmHeldId) bf.setProperty (kNbmHeldProperty, m_nbmHeldId);   // voce 646; altrimenti la erediterebbe dalla riga sopra
     else bf.clearProperty (kNbmHeldProperty);
+    // idem: sotto una riga FT8 una WSPR, MSK144, SuperFox o doppia si rileggeva con uno spazio in piu' (replay UDP, doppio clic)
+    if (!m_nbmCompact) bf.clearProperty (kNbmCompactProperty);
     if (bf != cursor.blockFormat ()) cursor.setBlockFormat (bf);
   }
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo col colore della notifica e riga compattata
@@ -1522,7 +1525,8 @@ QString DisplayText::appendWorkedB4 (QString message, DecodeClassification const
                                      QString extra, QString const& state, bool entityMismatch)
 {
   auto const entity_view = m_config->include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-  if (!classification.worked || !classification.entity) return message;
+  // voce 646, revisione: col mittente non riconosciuto («IC8TEM <...> RR73») restano la marca [BYP] e la sigla a priori
+  if (!classification.worked || !classification.entity) return m_bDisplayPoints ? message : leftJustifyAppendage (message, extra);
   auto const& looked_up = *classification.entity;
   if (classification.workedOnBand && classification.workedOnBand->call) m_points = 0;
   message = message.trimmed ();

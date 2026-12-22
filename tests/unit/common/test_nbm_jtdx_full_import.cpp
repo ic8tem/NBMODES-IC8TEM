@@ -244,6 +244,19 @@ private Q_SLOTS:
     QVERIFY (res.unavailable.contains ("MainWindow/ShowWanted"));
   }
 
+  // voce 645, revisione: la nota «accendili tu a mano» si legge nella riga, per intero e anche se il gruppo e' gia' uguale
+  void adviceIsReadInTheRow ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmSettingsImport.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const window = QString::fromUtf8 (f.readAll ()).simplified ();
+    QVERIFY (window.contains ("it.advice = warn (advice.join (\"; \")); it.note = it.advice + QStringLiteral (\" · \") + it.note;"));
+    QVERIFY (window.contains ("tr (\"same value\") + (it.advice.isEmpty () ? QString {} : QStringLiteral (\" · \") + it.advice);"));
+    QVERIFY (window.contains ("if (it.same () ? !it.advice.isEmpty () : !it.importable || it.note.startsWith (QString {\"⚠\"})) c3->setForeground (orange);"));
+    // le altezze seguono la finestra: prima una nota di quattro righi si vedeva tagliata al primo
+    QVERIFY (window.contains ("table->verticalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);"));
+  }
+
   // voce 645: perche' una chiave non entra si legge nella finestra dell'importazione. Erano sei testi solo in italiano: ora ogni
   // lingua ha i suoi, con gli stessi segnaposto
   void voce645ReasonsInEveryLanguage ()

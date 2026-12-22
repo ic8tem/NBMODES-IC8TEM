@@ -338,6 +338,7 @@ namespace
     QVariant nbmValue;
     QVariantMap pending;     // IC8TEM-Claude (10/12, voce 122): chiavi NBMODES applicate al prossimo avvio
     QString detail;          // elenco completo, nel fumetto della riga
+    QString advice;          // voce 645, revisione: che cosa deve accendere l'operatore; si legge anche col gruppo gia' uguale
     bool importable {true};
     bool safe {false};
     int keys {1};            // IC8TEM-Claude (17/12, voce 465): chiavi del file di origine portate dalla riga (registro)
@@ -810,7 +811,11 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
-                if (!advice.isEmpty ()) it.note = warn (advice.join ("; ")) + QStringLiteral (" · ") + it.note;   // voce 645, revisione
+                if (!advice.isEmpty ())   // voce 645, revisione
+                  {
+                    it.advice = warn (advice.join ("; "));
+                    it.note = it.advice + QStringLiteral (" · ") + it.note;
+                  }
                 spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }
@@ -1274,6 +1279,8 @@ namespace nbm
     table->setSelectionMode (QAbstractItemView::NoSelection);
     table->setEditTriggers (QAbstractItemView::NoEditTriggers);
     table->setWordWrap (true);
+    // voce 645, revisione: contate una volta sola, prima di mostrare la finestra, le altezze tagliavano le note lunghe al primo rigo
+    table->verticalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);
     table->horizontalHeader ()->setSectionResizeMode (QHeaderView::Interactive);
     table->horizontalHeader ()->setStretchLastSection (true);
     v->addWidget (table, 1);
@@ -1312,11 +1319,12 @@ namespace nbm
             c0->setData (Qt::UserRole, i);
             auto * c1 = new QTableWidgetItem {it.oldText};
             auto * c2 = new QTableWidgetItem {it.newText};
-            auto * c3 = new QTableWidgetItem {it.same () ? nbm::SettingsImportDialog::tr ("same value") : it.note};
+            auto const same = nbm::SettingsImportDialog::tr ("same value") + (it.advice.isEmpty () ? QString {} : QStringLiteral (" · ") + it.advice);
+            auto * c3 = new QTableWidgetItem {it.same () ? same : it.note};
             for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
             if (!it.detail.isEmpty ()) for (auto * c : {c0, c1, c2, c3}) c->setToolTip (it.detail);   // voce 122
             if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
-            else if (!it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
+            if (it.same () ? !it.advice.isEmpty () : !it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
             table->setItem (i, 0, c0);
             table->setItem (i, 1, c1);
             table->setItem (i, 2, c2);
