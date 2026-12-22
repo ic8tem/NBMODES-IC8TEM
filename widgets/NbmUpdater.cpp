@@ -1153,7 +1153,10 @@ namespace nbm
         "NBMODES %1 is downloaded and verified (SHA-256).\n\n"
         "Install now? NBMODES restarts with the same radio as soon as you are not transmitting "
         "and Enable Tx is off for 2 minutes.\n\n"
-        "Later: you will be asked again at the next start.").arg (stagedVersion_), dlg};
+        "Later: you will be asked again at the next start.").arg (stagedVersion_)
+        // voce 696: frase a parte, cosi' le altre lingue tengono la traduzione della domanda
+        + QStringLiteral ("\n\n") + QCoreApplication::translate ("MainWindow",
+        "Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts."), dlg};
     text->setWordWrap (true);
     l->addWidget (text);
     auto * row = new QHBoxLayout;
@@ -1283,6 +1286,19 @@ namespace nbm
     return n;
 #else
     return 1;
+#endif
+  }
+
+  qint64 Updater::inputIdleMs ()
+  {
+#ifdef Q_OS_WIN
+    LASTINPUTINFO last;
+    last.cbSize = sizeof last;
+    last.dwTime = 0;
+    if (!GetLastInputInfo (&last)) return -1;
+    return qint64 (DWORD (GetTickCount () - last.dwTime));   // giusto anche quando il contatore riparte da zero (49 giorni)
+#else
+    return -1;
 #endif
   }
 

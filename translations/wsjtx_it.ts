@@ -16328,6 +16328,16 @@ Installo ora? NBMODES si riavvia con la stessa radio appena non trasmetti e Abil
 Più tardi: te lo richiedo al prossimo avvio.</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Devono essere fermi anche mouse e tastiera: NBMODES ti avvisa un minuto prima di riavviarsi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Fra un minuto NBMODES si chiude e si riavvia da solo con la versione %1. Muovi il mouse per rimandare.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="441"/>
         <source>Install now</source>
         <translation>Installa ora</translation>

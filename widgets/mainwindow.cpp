@@ -5331,6 +5331,7 @@ void MainWindow::nbmProfSwapGuards ()
   // nominativo nuovo a chi aveva chiamato il vecchio
   m_nbmMaQueue.clear ();
   m_nbmMaTarget.clear ();
+  nbmMaForgetChosen ();   // voce 694
   m_nbmMaTries = 0;
   m_nbmMaTxTo.clear ();
   m_nbmMaLeft.clear ();
@@ -11043,7 +11044,7 @@ void MainWindow::guiUpdate()
       rc.txEnabled = m_auto;
       rc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
       rc.tune = m_tune;
-      rc.multiAnswer = m_nbmMaOn;
+      rc.multiAnswer = m_nbmMaOn && !nbmMaChosenActive ();   // voce 694: per chi ha cliccato l'operatore la regola vale
       rc.specialOperation = SpecOp::NONE != m_specOp;
       rc.mode = m_mode;
       rc.ntx = m_ntx;
@@ -11181,9 +11182,14 @@ void MainWindow::guiUpdate()
     // TX sta per partire, prima del blocco fra istanze e del PTT, e si ferma li'. Il clic a periodo iniziato (voce 555) non conta
     auto const nbmRepeatsOver = [&] {
         if (nbmLateClick || m_nbmRepeatCount <= 0) return false;
-        auto const rc = nbmRepeatContext ();
+        auto rc = nbmRepeatContext ();
+        // voce 694: se aspetta un'altra stazione cliccata si passa a lei, anche con «poi CQ», senza un CQ in mezzo
+        bool const thenCq = rc.thenCq;
+        if (thenCq && nbmMaChosenActive () && nbmMaChosenWaits (true)) rc.thenCq = false;
         nbm::repeat::State const rs {m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs, m_nbmRepeatText};
         if (!nbm::repeat::wouldStop (rc, expandTxMacros (txMsg), QDateTime::currentMSecsSinceEpoch (), m_TRperiod, rs)) return false;
+        if (nbmMaNextChosen ()) return true;
+        if (thenCq) return false;
         nbmRepeatLimitStop (m_nbmRepeatMsg, rc.maxRepeats);
         return true;
       };
@@ -11824,6 +11830,7 @@ void MainWindow::guiUpdate()
       else if (outcome == nbm::repeat::Outcome::BackToCq)
         {
           LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: torno al CQ");
+          if (nbmMaChosenActive ()) nbmMaChosenLeft ();   // voce 694: la MA va avanti con la coda
           ui->dxCallEntry->clear ();
           ui->dxGridEntry->clear ();
           genStdMsgs (m_rpt);
@@ -13760,11 +13767,17 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
           m_nbmHuntTarget.clear ();
           m_nbmHuntTries = 0;
         }
+      else if (maTarget && nbmMaChosenActive () && !nbmMaChosenWaits (true) && !m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ())
+        {
+          LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " (cliccato dall'operatore) e' in QSO con un altro: TX fermata, niente CQ");
+          keep.commit ();   // voce 694: come a Multi Answer spenta
+        }
       else if (maTarget)
         {
           LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " e' in QSO con un altro: lo lascio, torno al CQ / alla coda");
           m_nbmMaLeft.insert (dxBase, QDateTime::currentMSecsSinceEpoch ());
           m_nbmMaTarget.clear ();
+          nbmMaForgetChosen ();   // voce 694
           m_nbmMaTries = 0;
           m_nbmMaTxTo.clear ();
           ui->dxCallEntry->clear ();
@@ -14964,7 +14977,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
     }
   nbmHuntQsoLogged (m_openLogQso ? m_openLogQso->data.call : call);   // Caccia W&P+: conto dei QSO, fase di ascolto
   // voce 538: col segno del QSO (chiuso in aria dalla MA) dalla richiesta di log aperta, non dal nominativo
-  nbmMaQsoLogged (call, m_openLogQso && m_openLogQso->context && m_openLogQso->context->nbmMaClosed); // Multi Answer: il prossimo della coda dopo l'RR73
+  nbmMaQsoLogged (call, m_openLogQso && m_openLogQso->context && m_openLogQso->context->nbmMaClosed, m_openLogQso && m_openLogQso->nbmAlone); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
   nbmMissedCqLogged (call, m_config.bands ()->find (dial_freq));   // IC8TEM-Claude (10/12, voce 183): non piu' «perso»
   auto const request = m_openLogQso;

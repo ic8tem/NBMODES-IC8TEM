@@ -214,6 +214,19 @@ See «When transmission starts» in the **Making a QSO** chapter.
 
 See «The options» in the **Multi Answer** chapter and «Options for the logged QSO» in the **Log and network services** chapter.
 
+## Multi Answer: your click decides
+
+With **Multi Answer** on, the station you click comes first (items 693, 694 and 695, IU1DOF):
+
+- **With TX off** the first transmission goes to that station at once. Before, a CQ went out.
+- **If Multi Answer is calling a station that has never answered**, it moves to the clicked station at once. A QSO
+  already started is finished first.
+- **Your own Repeats without answer apply** (*Settings › General*), not the 3 or 4 tries of Multi Answer. At the end TX
+  stops; it goes back to CQ only if **then CQ** is on.
+
+Nothing changes for the stations that call you. Also, if you clear the DX after its confirmation, the QSO is logged and
+Multi Answer no longer turns TX back on by itself (item 697).
+
 ## No QSO lost or logged twice
 
 - **On closing** (item 585): before closing, NBMODES logs the finished QSOs that are still waiting: those in the queue, those the other station confirmed while your last message was on the air, and the one in a **Log QSO** window left open (if you do not want it in the log, press **Cancel** in that window before closing).
@@ -301,6 +314,11 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. QMAP comes only with the 64-bit Windows version. So far it has been tried without a real radio.
 
 See «MAP65 and QMAP from the SDR» in the **SDR and wideband listening** chapter.
+
+## Restart after an update
+
+- **Announced restart** (item 696, IU1DOF): after **Install now** NBMODES waits until the station, the mouse and the
+  keyboard have been still for 2 minutes, and warns you one minute before it restarts. It applies from the next update.
 
 ## Mac and Linux
 
@@ -2273,7 +2291,7 @@ In the **Behavior** box, on the watchdog row, there are the rules that stop or c
 | **Allow TX on the same frequency as the DX** | FT8/FT4: if you call the DX on their own frequency and they answer someone else, TX goes on. Off: TX stops, as in WSJT-X and JTDX, so as not to cover the station the DX has chosen (it usually transmits right there, in your same period). Fox/Hound, contests, W&P+ Hunt and Multi Answer keep the stop. Asked for by IK0NHT | on |
 | **Directed CQ only if for me** | automatic replies to CQs (Wait and Pounce, «CQ:») skip directed CQs not meant for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). Double-click always stays free | on |
 
-The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Auto Seq* on; not with Multi Answer, Fox/Hound and contests. The stop for an undecoded DX comes from an idea in JTDX 2.2.160; «then wait for the DX…» was born from a request by IK0NHT.
+The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Auto Seq* on; not with Multi Answer, Fox/Hound and contests. Exception: with Multi Answer the repeats apply to the stations you click. The stop for an undecoded DX comes from an idea in JTDX 2.2.160; «then wait for the DX…» was born from a request by IK0NHT.
 
 **Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 full calls without an answer TX stops, without keying the radio for the fifth, and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
 
@@ -3118,7 +3136,7 @@ The choice applies only to that station; the saved preference does not change. T
 - with **your** compound or nonstandard callsign Tx1 is required («Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped.»);
 - in **Fox/Hound** the double-click decides the messages;
 - in **contests** (NA VHF, Field Day, RTTY, WW Digi, ARRL Digi, Q65 Pile-up) you start from the report; in the EU VHF contest you start from Tx1;
-- with **Multi Answer** on, the double-click puts the station in the queue (see the Multi Answer chapter).
+- with **Multi Answer** on, the double-click calls the station at once, or puts it in the queue if a QSO has already started (see the Multi Answer chapter).
 
 **Nonstandard callsigns.** A compound callsign (for example `PJ4/K1ABC`) or a nonstandard one is sent between `< >`, as WSJT-X does. A QSO between **two** nonstandard callsigns now also goes through to the end, with the MSHV rule (for example `IZ7NLJ/P` with `IK0NHT/QRP`): before, Tx1 and the report could not be composed and the QSO stopped. This applies outside contests. Two limits of the protocol remain, the same in WSJT-X, MSHV and JTDX: a callsign longer than 11 characters, and two callsigns that are both nonstandard already in their basic form when one of them also has a slash (for example `/P`). In these cases the QSO stops at the report.
 
@@ -3146,7 +3164,7 @@ There is a limit no program can remove: the symbols already sent carried the old
 - Picking a station in JTAlert or GridTracker counts as a double click in NBMODES: in your TX period it starts at once.
 - An RR73 that went out at the **start** of the period is already in the log (see «Logging the QSO»): if you move to another station before it ends, check whether the other operator received it.
 - With split («Rig» or «Fake It») the radio does not change its dial in the middle of a transmission. If the new station is too far away in frequency, you stay on the previous frequency for that period and are on the right one from the next.
-- With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. With a QSO in progress the station goes into the queue, as always.
+- With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. If you are calling a station that has never answered, it moves to the clicked one at once. With a QSO already started the station goes into the queue.
 
 **Message changed by the program.** The late phase (*Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)*, on by default) decodes the audio again during the following period. Sometimes it finds the DX's answer when your TX has already started. NBMODES changes the message on air by itself (for example from the report to RR73) only if it can still be decoded. If it is too late, the status bar shows «Tx message not changed: … it goes out in the next Tx period» and the new message goes out on the next round.
 
@@ -3160,7 +3178,7 @@ The auto-sequence works as in WSJT-X. NBMODES adds these rules.
 - The switch is in **Multi Answer options…**: **Auto-sequence follows who answers after I changed call (like JTDX)**, on by default. It also applies with Multi Answer off.
 - It does not apply in Q65 and not with Multi Answer with several slots.
 
-**Repeats without an answer.** In *Settings › General*, **Repeats without answer:** (4 by default, 0 = never): after that many transmissions of the same message without an answer the auto-sequence stops; with **then CQ** ticked it goes back to CQ. It does not apply with Multi Answer, Fox/Hound and contests. Details in the Settings chapter.
+**Repeats without an answer.** In *Settings › General*, **Repeats without answer:** (4 by default, 0 = never): after that many transmissions of the same message without an answer the auto-sequence stops; with **then CQ** ticked it goes back to CQ. With Multi Answer it applies only to the stations you click; it does not apply with Fox/Hound and contests. Details in the Settings chapter.
 
 **Several answers to your CQ: «CQ: DXCC+Dist».** In the **«CQ:»** drop-down the item **CQ: DXCC+Dist** chooses, among the stations answering your CQ in the same period:
 
@@ -3331,11 +3349,12 @@ With Multi Answer on, uncertain decodes are also accepted, if they are addressed
 
 A station that has not called you for **16 periods** (4 minutes in FT8, at most 30 minutes) leaves the queue.
 
-**In what order.** The queue is divided into three groups, always in this order:
+**In what order.** The queue is divided into four groups, always in this order:
 
 1. stations you promoted with **«Answer now»**;
 2. stations **half-way through a QSO** (they have already sent you R+report or RRR: they only need your RR73);
-3. all the others, according to **Queue order** in the options.
+3. the stations **you clicked**;
+4. all the others, according to **Queue order** in the options.
 
 The three choices of **Queue order**:
 
@@ -3373,7 +3392,7 @@ With «new ones, then the farthest» the order is:
 
 | Where | Action | Effect |
 |---|---|---|
-| Band Activity | double-click on a line | the station goes into the queue; if it was not calling you (for example a CQ), the QSO starts from **Tx1**, or from the report if Tx1 is skipped |
+| Band Activity | double-click on a line | the station is called at once, or goes into the queue if a QSO has already started; if it was not calling you (for example a CQ), the QSO starts from **Tx1**, or from the report if Tx1 is skipped |
 | Band Activity, with TX stopped | double-click | works as **Enable Tx** and resets the watchdog |
 | Multi Answer list / queue of the compact view | double-click on a queue row | **answer now** |
 | list / queue | **Ctrl+click** | removes it from the queue |
@@ -3381,6 +3400,8 @@ With «new ones, then the farthest» the order is:
 | mark or slot row | right-click | **Close the slot of …**, **Repeat (tries start again)**, **Back to the queue** |
 
 With one slot, «Answer now» answers that station at once. With several slots the station goes **to the top of the queue** and takes the first free slot.
+
+**When you click** (since 1.13). With TX off the first transmission goes to the clicked station, never to a CQ. If Multi Answer is calling a station that has never answered, it moves to the clicked one at once; the other goes back into the queue if it was calling you. With several slots, all busy, the slot of a station that has never answered is freed. A QSO already started is finished first. The clicked station follows **Repeats without answer** in *Settings › General* (0 = never): after those TX stops, or goes back to CQ with **then CQ** on. If another clicked station or a half-finished QSO is waiting, it is served first; stations that are just calling stay in the queue. In Q65, in contests and with *Auto Seq* off the tries of Multi Answer still apply.
 
 **Who never answers** (since 1.11.0). A station taken from the queue that never answers is left after **3 calls**; one that has already answered follows **Tries per slot before leaving it**. If it calls again, it goes back into the queue.
 
@@ -3481,7 +3502,7 @@ Every choice is in the detailed log, in the `MULTI ANSWER` lines (queued, answer
 
 - **I set 3 slots but it uses 1.** Check the status line: «1 slot (LZ2HV limits, FT8 Activity or 1 chosen)». You are in FT4, above 50 MHz, near a frequency in the list or with FT8 Activity on.
 - **A station does not enter the queue.** It is already worked on the band, or you removed it earlier. Double-click its line to queue it by hand.
-- **The double-click does not start the QSO.** With Multi Answer on the double-click queues the station: it waits for its turn. To move it ahead use «Answer now».
+- **The double-click does not start the QSO.** A QSO with another station has already started: the clicked one waits until it ends. To avoid waiting use «Answer now».
 - **After Halt Tx it does not start again.** This is intended: press **Enable Tx**.
 - **With several slots a Log QSO window opens for every QSO.** Switch on **Log automatically** and switch off **Contesting only**.
 - **With several slots weak stations do not hear you.** The power is shared: go back to 1 or 2 slots.
@@ -5342,7 +5363,8 @@ to one source only.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    or **Log QSO** window open, no QSO import running) for at least **2 minutes** in a row. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
+    or **Log QSO** window open, no QSO import running) for at least **2 minutes** in a row. Since 1.13 the **mouse and
+    keyboard** must be still too; a notice appears one minute before, and moving the mouse is enough to postpone. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
     Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as

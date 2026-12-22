@@ -44,6 +44,50 @@ namespace nbm
         && !s.logWindow && !s.logQueue && !s.importing;
     }
 
+    // voce 696 (IU1DOF, 22/12: «ha crashato», era il riavvio dell'aggiornamento mentre era al PC): si riavvia solo se per due
+    // minuti sono fermi la stazione, il mouse e la tastiera, e un minuto prima lo si dice a video. Un passo ogni 20 s
+    struct UpdateWait
+    {
+      enum class Say {Nothing, Announce, Withdraw, Restart};
+      int ticks {0};
+      bool told {false};
+      int pause {0};   // passi da saltare dopo un tentativo fallito
+
+      // il riavvio non e' partito (disco pieno, cartella non scrivibile): si riprova dopo mezz'ora, e di nuovo con l'avviso
+      void failed () {pause = 90;}
+
+      // inputIdleMs: da quanto non si toccano mouse e tastiera (< 0 = non si sa). silent: il riavvio non puo' partire (MAP65,
+      // un altro NBMODES...): si prova lo stesso, per dire che cosa si aspetta, ma senza annunciarlo
+      Say step (bool idle, long long inputIdleMs, bool silent)
+      {
+        if (!idle || (inputIdleMs >= 0 && inputIdleMs < 30000)) return reset ();
+        if (pause > 0)
+          {
+            --pause;
+            return Say::Nothing;
+          }
+        ++ticks;
+        if (!told && !silent && ticks >= 3)
+          {
+            told = true;
+            ticks = 3;
+            return Say::Announce;
+          }
+        if (ticks < 6) return Say::Nothing;
+        ticks = 0;
+        told = false;
+        return Say::Restart;
+      }
+
+      Say reset ()
+      {
+        bool const was = told;
+        ticks = 0;
+        told = false;
+        return was ? Say::Withdraw : Say::Nothing;
+      }
+    };
+
     // la domanda «Vuoi chiudere?»: mai mentre Windows si spegne (ferma tutto: dopo pochi secondi Windows uccide il
     // processo e si perdono i QSO in sospeso e le impostazioni)
     inline bool askOperator (bool alreadyClosing, bool confirmed, bool valid, bool visible, bool interactive, bool windowsSession)

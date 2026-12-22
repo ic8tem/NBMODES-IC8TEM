@@ -292,7 +292,8 @@ void MainWindow::nbmV655Check (QString const& file)
                   // Multi Answer: una stazione cliccata, che non mi chiama
                   if (m_nbmMaAct) m_nbmMaAct->setChecked (true);
                   doubleClickOnCall (QStringLiteral ("120000 -10  0.2 1500 ~  CQ OK1ABC JN79"), QStringLiteral ("OK1ABC"), Qt::NoModifier, QStringLiteral ("OK1ABC"));
-                  check (QStringLiteral ("Multi Answer, in coda"), m_nbmMaOn && m_nbmMaQueue.size () == 1, QStringLiteral ("%1 in coda").arg (m_nbmMaQueue.size ()));
+                  check (QStringLiteral ("Multi Answer, in coda"), m_nbmMaOn && (m_nbmMaQueue.size () == 1 || m_nbmMaTarget == QLatin1String ("OK1ABC")),   // voce 693: a TX ferma si serve subito
+                         QStringLiteral ("%1 in coda").arg (m_nbmMaQueue.size ()));
                   nbmMaAnswerNow (0, QStringLiteral ("prova"));
                 }
              << [=] {

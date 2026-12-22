@@ -468,7 +468,10 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
     // un'altra cosa e non si spegne; la Multi Answer va avanti solo se era ancora il suo
     if (request.nbmAlone) {
       if (!m_nbmMaTarget.isEmpty () && Radio::base_callsign (m_nbmMaTarget) == Radio::base_callsign (request.data.call))
-        nbmMaQsoClosed (request.data.call, context.get (), request.automatic);
+        {
+          nbmMaQsoClosed (request.data.call, context.get (), request.automatic);
+          m_nbmMaCqAfterQso = nbm::ma::cqAfterLog (m_nbmMaCqAfterQso, true, m_auto);   // voce 697
+        }
       return;
     }
     if (!context->defersClear () && !nbmMaSlots) {
