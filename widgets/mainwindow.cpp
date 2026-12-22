@@ -2009,6 +2009,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
           && m_openLogQso->context->logState == QsoCompletion::LogState::Pending)
         m_openLogQso->context->logState = m_openLogQso->context->confirmedAt.isValid ()
           ? QsoCompletion::LogState::Declined : QsoCompletion::LogState::None;
+      if (result != QDialog::Accepted)
+        {
+          // voce 587: l'operatore ha detto no: questo QSO non torna dal sospeso
+          m_openLogQso->context->nbmDeclined = true;
+          m_nbmTxSwitchOwed.take (Radio::base_callsign (m_openLogQso->data.call));
+        }
       m_openLogQso.reset ();
     }
     logQSOTimer.start (0);
@@ -12892,6 +12898,8 @@ void MainWindow::handleDecodeSelection(
   setBestSPArmed (false);
   m_bMyCallStd=stdCall(m_config.my_callsign()); //ft8md
   m_bHisCallStd=stdCall(m_hisCall); //ft8md
+  // voce 587: clic su un altro prima del mio 73 a chi ha gia' chiuso, anche a TX ferma; qui l'ora di inizio e' ancora la sua
+  nbmTxSwitchOweConfirmed ();
   set_dateTimeQSO(-1); // reset our QSO start time
   if(m_mode=="FST4W") {
     MessageBox::information_message (this,
@@ -17531,6 +17539,7 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                  << " mode: " << mode << " message: \"" << message_text << '"'
                  << " low confidence: " << low_confidence << " modifiers: " << unsigned (modifiers));
     }
+  if (plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted) nbmTxSwitchOweConfirmed ();   // voce 587
   applyQsoReactionPlan (plan, message);
   tx_watchdog (false);
   QApplication::alert (this);

@@ -439,6 +439,7 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
       nbmMaRefresh ();
       return;
     }
+  nbmTxSwitchOweConfirmed ();   // voce 587: il QSO di prima, se lui ha gia' chiuso e il mio 73 non e' partito
   auto const e = m_nbmMaQueue.takeAt (row);
   m_nbmMaTarget = e.call;
   m_nbmMaTries = 0;
@@ -674,6 +675,7 @@ bool MainWindow::nbmMaComplete ()
         }
     }
 
+  if (!m_nbmMaOn || nbmMaSlotsEffective () > 1) m_nbmMaWait73Ms = 0;   // voce 587: l'attesa vale solo a uno slot
   if (!m_nbmMaOn) return false;
   if (nbmMaSlotsEffective () > 1) return nbmMaMultiStep ();
   // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
@@ -722,6 +724,21 @@ bool MainWindow::nbmMaComplete ()
   bool const workingTarget = !m_nbmMaTarget.isEmpty ()
     && Radio::base_callsign (ui->dxCallEntry->text ()) == Radio::base_callsign (m_nbmMaTarget);
   bool gaveUpNow = false;   // IC8TEM-Claude (4/12, revisione): bersaglio lasciato in questo passaggio
+  // voce 587: il corrispondente ha chiuso e il mio 73 deve ancora partire (dopo, l'auto-sequenza e' gia' al Tx6 o il
+  // bersaglio e' chiuso da nbmMaQsoClosed): prima il 73, poi il prossimo della coda
+  bool my73Due = m_QSOProgress == SIGNOFF && m_ntx == 5 && workingTarget;
+  if (m_QSOProgress == SIGNOFF && m_ntx == 5 && m_nbmMaTarget.isEmpty () && nbmTxSwitchConfirmed (m_hisCall))
+    {
+      auto const context = currentQsoCompletion ();   // QSO cominciato prima di accendere la MA: mai adottato
+      my73Due = context->logState == QsoCompletion::LogState::None && !context->nbmMaClosed;
+    }
+  bool const waited73 = m_nbmMaWait73Ms > 0;
+  if (nbm::ma::waitForMy73 (my73Due, m_auto, m_nbmMaWait73Ms, now, period))
+    {
+      if (!waited73) LOG_INFO ("MULTI ANSWER " << m_hisCall.toStdString () << " ha chiuso: prima parte il mio 73, poi il prossimo della coda (" << m_nbmMaQueue.size () << ")");
+      nbmMaRefresh ();
+      return true;
+    }
   // QSO in corso con il bersaglio: prove senza risposta (senza re-iniettare nulla)
   if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
@@ -774,6 +791,7 @@ bool MainWindow::nbmMaComplete ()
     });
   if (best >= 0)
     {
+      if (my73Due) nbmTxSwitchOweConfirmed ();   // voce 587: 73 mai partito, il QSO confermato va nel log lo stesso
       auto const e = m_nbmMaQueue.takeAt (best);
       m_nbmMaTarget = e.call;
       m_nbmMaTries = 0;

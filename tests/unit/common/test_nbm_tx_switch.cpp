@@ -274,6 +274,22 @@ private Q_SLOTS:
     QVERIFY (owed.ready ({}, 9000).isEmpty ());
   }
 
+  // Voce 587: RR73 suo arrivato, il mio 73 rimandato al periodo dopo, e intanto un clic su un altro
+  void confirmedQsoIsOwedBeforeMy73 ()
+  {
+    Before73 const ok {true, true, true, false, false};
+    QVERIFY (oweBefore73 (ok));
+    auto s = ok; s.my73Due = false; QVERIFY (!oweBefore73 (s));
+    s = ok; s.confirmed = false; QVERIFY (!oweBefore73 (s));   // Tx5 scelto a mano: lui non ha chiuso
+    s = ok; s.logging = false; QVERIFY (!oweBefore73 (s));     // registrazione spenta: come alla partenza del 73
+    s = ok; s.logAsked = true; QVERIFY (!oweBefore73 (s));     // gia' registrato, o finestra annullata
+    s = ok; s.owed = true; QVERIFY (!oweBefore73 (s));
+    // si passa a un altro: va nel log; se invece il 73 parte, lo registra guiUpdate e qui non resta niente
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", false, true, 1000, "qso"});
+    QCOMPARE (owed.ready ("W2XYZ", 2000).size (), 1);
+  }
+
   // Voce 555: TX tagliata prima della fine dei simboli dati = RR73 non arrivato
   void cutTxDoesNotLog ()
   {

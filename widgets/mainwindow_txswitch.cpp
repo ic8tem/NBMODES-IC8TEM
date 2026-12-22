@@ -132,6 +132,7 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
       break;
     case nbm::txswitch::Kind::TooLate:
       m_restart = false;
+      nbmTxSwitchOweConfirmed ();   // voce 587: il 73 aspetta il prossimo periodo, il QSO confermato non si perde
       statusBar ()->showMessage (tr ("Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period")
                                  .arg (t, 0, 'f', 1), 8000);
       break;
@@ -429,6 +430,28 @@ void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
       for (auto& sl : m_nbmMaSlots) if (Radio::base_callsign (sl.call) == base) sl.logged = true;
       nbmTxSwitchLogHeld (e->data, true, e->noDialog);
     }
+}
+
+// Voce 587 (controllo incrociato, 22/12): ha gia' mandato RR73 (o 73) e il mio 73 deve ancora partire. Il QSO si registra alla
+// partenza del 73: messo in sospeso adesso, coi suoi dati, va nel log anche se intanto si passa a un'altra stazione.
+// Quando il 73 parte intero nbmTxSwitchSettle lo toglie e la registrazione e' quella di sempre
+void MainWindow::nbmTxSwitchOweConfirmed ()
+{
+  if ((m_mode != "FT8" && m_mode != "FT4") || m_tune || m_ntx != 5 || m_QSOProgress != SIGNOFF || m_hisCall.isEmpty ()
+      || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
+      || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ())
+      || (m_nbmMaOn && nbmMaSlotsEffective () > 1))
+    return;
+  auto const context = currentQsoCompletion ();
+  nbm::txswitch::Before73 s;
+  s.my73Due = true;
+  s.confirmed = nbmTxSwitchConfirmed (m_hisCall);
+  s.logging = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
+  s.logAsked = context->logState != QsoCompletion::LogState::None || context->nbmMaClosed || context->nbmDeclined;
+  s.owed = nbmTxSwitchOwed ();
+  if (!nbm::txswitch::oweBefore73 (s)) return;
+  LOG_INFO ("QSO IN SOSPESO: " << m_hisCall.toStdString () << " ha gia' chiuso, il mio 73 deve ancora partire");
+  nbmTxSwitchOwe (false);
 }
 
 void MainWindow::nbmTxSwitchOwe (bool rr73)

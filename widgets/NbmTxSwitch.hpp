@@ -242,6 +242,20 @@ namespace nbm
       return signoffCut (k, signoff) || (signoff && (startedLate || (inAir && k == Kind::Same && wasCut)));
     }
 
+    // Voce 587: lui ha gia' chiuso (RR73, RRR, 73) e il mio 73 non e' ancora partito: il QSO si mette in sospeso adesso?
+    struct Before73
+    {
+      bool my73Due {false};      // Tx5 scelto, stato SIGNOFF
+      bool confirmed {false};    // la sua conferma e' arrivata
+      bool logging {false};      // qualche registrazione e' accesa
+      bool logAsked {false};     // log gia' chiesto, fatto o rifiutato, o QSO gia' chiuso dalla Multi Answer
+      bool owed {false};         // gia' in sospeso
+    };
+    inline bool oweBefore73 (Before73 const& s)
+    {
+      return s.my73Due && s.confirmed && s.logging && !s.logAsked && !s.owed;
+    }
+
     // Voce 555: registrazione in attesa della fine del periodo di TX (RR73/73 entrato in aria a periodo iniziato).
     // Se il messaggio in aria cambia ancora l'attesa si annulla (nbmTxSwitchInAir): quell'RR73 non e' mai finito. Se
     // cambia solo il campo DX call l'RR73 finisce lo stesso: si registra coi dati presi quando l'attesa e' nata, mai

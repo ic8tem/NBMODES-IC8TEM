@@ -1733,6 +1733,7 @@ private:
   int m_nbmMaQsos {0};
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
+  qint64 m_nbmMaWait73Ms {0};   // voce 587: uno slot, da quando si aspetta la partenza del mio 73
   QAction * m_nbmMaAct {nullptr};
   // IC8TEM-Claude (19/12, voce 524, IC8TEM: «multi answer potrebbe anche non vedersi, metti tickbox e menu per farlo
   // sparire e riapparire»): la scheda Multi Answer si nasconde (Vista › Scheda Multi Answer e la casella «Mostra» nella
@@ -1831,6 +1832,7 @@ private:
   bool nbmTxSwitchConfirmed (QString const& call) const;
   void nbmTxSwitchHeard (DecodedText const& decode);   // ogni riga decodificata: e' la conferma di un mio QSO?
   void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
+  void nbmTxSwitchOweConfirmed ();           // voce 587: confermato da lui, ma il mio 73 non e' ancora partito
   void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
   void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
