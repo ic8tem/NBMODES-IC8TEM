@@ -3779,12 +3779,20 @@ posizioni degli aerei e ti avvisa un po' prima che si apra la finestra.
 ### Come si usa
 
 1. Metti il **nominativo** e il **locatore** del DX nelle caselle DX.
-2. Stai sui 50 MHz o più (in HF è spento); di solito l'aircraft scatter si usa dai 144 MHz in su.
+2. Stai dai **2 metri (144 MHz) in su**. Sotto e su **QO-100** il calcolo è in pausa.
 3. Accendi **Accessori › Aircraft scatter ▸ Aircraft scatter (finestre ADS-B verso il DX)**.
 4. Ogni 30 secondi NBMODES legge gli aerei da **airplanes.live**; se non risponde per 2 minuti passa a **OpenSky**
    (anonimo, con limiti ridotti; con **«Inserisci credenziali OpenSky»** metti client ID e secret, salvati solo nel
    portachiavi di sistema).
 5. Quando un aereo sta per entrare nel volume comune si apre **«Aircraft scatter: finestra in arrivo»**.
+
+### Quando va in pausa da solo (1.13)
+
+Il calcolo degli aerei è facoltativo e di serie è spento. Se lo accendi lavora solo dai 2 metri in su, QO-100 escluso.
+Quando passi su un'altra banda si ferma da solo: niente richieste in rete, niente calcolo, niente avvisi né pallini nella
+chat KST. Quando torni dai 2 metri in su riparte da solo e dopo un secondo rilegge gli aerei. La tua scelta non cambia: se
+l'hai spento resta spento. La voce del menu dice quando è in pausa e perché. In **6 e 4 metri** fino alla 1.12.0 calcolava:
+dalla 1.13 no.
 
 ### Cosa si vede nell'avviso
 
@@ -3816,7 +3824,7 @@ terra liscia 4/3.
 
 Le posizioni degli aerei si chiedono, nell'ordine, ad **airplanes.live**, alla fonte di riserva **VHF e Superiori** e a
 **OpenSky**; ogni richiesta aspetta al massimo 20 secondi. Le richieste partono solo con l'aircraft scatter acceso, da
-50 MHz in su e con i due locatori (il tuo e quello del DX).
+144 MHz in su (QO-100 escluso) e con i due locatori (il tuo e quello del DX).
 
 - **☰ › Accessori › Aircraft scatter › Dati aerei (scambio con i servizi)…** mostra ogni scambio con i servizi: colonne
   Servizio, Richiesta, HTTP, Tempo, Byte, Limite rimasto ed Errore, e le schede **Tabella di controllo** (per ogni aereo:

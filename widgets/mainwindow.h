@@ -2223,6 +2223,11 @@ private:
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();
   void nbmAircraftPoll ();
+  // IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100, in pausa da solo altrove
+  bool nbmAircraftActive () const;
+  void nbmAircraftBandSync ();
+  void nbmAircraftStop ();
+  void nbmAircraftMenuText ();
   void nbmLiveTropoOffer ();   // G4 popup 3
   void nbmModeButtonsDialog ();   // pulsanti dei modi (come MSHV)
   void nbmApplyHiddenBands ();   // IC8TEM-Claude (9/12, voce 18): NBM/HiddenBands su pillole e tendina compatta/MSHV

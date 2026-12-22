@@ -18677,6 +18677,26 @@ Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei 
         <translation>Aircraft scatter (finestre ADS-B verso il DX)</translation>
     </message>
     <message>
+        <source>paused below 144 MHz</source>
+        <translation>in pausa sotto i 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>in pausa su QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>In pausa: su questa banda il calcolo degli aerei non serve. Riparte da solo da 144 MHz in su.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>In pausa: su QO-100 il calcolo degli aerei non serve. Riparte da solo sulle altre bande da 144 MHz in su.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Il calcolo degli aerei funziona da 144 MHz in su e non su QO-100: su questa banda non ci sono finestre da mandare.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
         <source>Aircraft scatter: send the windows to the DX (KST)…</source>
         <translation>Aircraft scatter: invio finestre al DX (KST)…</translation>
@@ -38733,8 +38753,12 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Airscatter è spento (Accessori › Aircraft scatter): nessuno scambio.</translation>
     </message>
     <message>
-        <source>Aircraft scatter works from 50 MHz up: no exchange on this band.</source>
-        <translation>Airscatter funziona da 50 MHz in su: nessuno scambio su questa banda.</translation>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Airscatter funziona da 144 MHz in su: nessuno scambio su questa banda.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Airscatter è in pausa su QO-100: nessuno scambio.</translation>
     </message>
     <message>
         <source>My locator is missing (Settings): no exchange.</source>
@@ -41697,8 +41721,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>☰ › Accessori › Aircraft scatter</translation>
     </message>
     <message>
-        <source>every 30 s, only from 50 MHz up</source>
-        <translation>ogni 30 s, solo da 50 MHz in su</translation>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>ogni 30 s, solo da 144 MHz in su e non su QO-100</translation>
     </message>
     <message>
         <source>Update CALL3.TXT and LoTW every day</source>
