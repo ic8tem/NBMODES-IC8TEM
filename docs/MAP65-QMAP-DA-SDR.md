@@ -1,0 +1,153 @@
+# MAP65 e QMAP da un ricevitore SDR (voce 565)
+
+IC8TEM, 22/12: «poi ho ancora sempre da inserire sdrplay, le extio, ic7610 per uso di map65 e qmap».
+
+NBMODES riceve l'I/Q dal ricevitore, ne prende 96 kHz attorno alla frequenza scelta e li manda a MAP65 e a QMAP nel formato
+di rete di Linrad. Tutto si sceglie da un posto solo: *Strumenti › MAP65 / QMAP dall'SDR…*.
+
+Quella finestra ha le sue impostazioni (`NBM/Map65/*`): la sorgente SDR della ricezione normale (`NBM/Sdr/*`) non cambia mai. Il
+ricevitore si apre quando MAP65 o QMAP è aperto e si chiude circa 10 secondi dopo che sono stati chiusi tutti e due; la scheda
+audio della radio intanto non si ferma. NBMODES apre un ricevitore alla volta: chi riceve già da un SDR, mentre MAP65 o QMAP è
+aperto usa quello scelto nella finestra.
+
+**Nessun ricevitore vero è stato collegato.** «Provato» vuol dire: ricevitore finto (con le DLL o i server finti dei test),
+segnali Q65 e JT65 generati, motore vero di NBMODES, rete vera, programmi veri. Lo si è fatto solo su Windows a 64 bit; sugli
+altri sistemi il codice è lo stesso, ma la prova la devono fare i tester.
+
+## La tabella vera
+
+| Ricevitore | Windows 64 bit (provato) | Windows 32 bit (da provare) | Linux (da provare) | macOS (da provare) |
+|---|---|---|---|---|
+| **SDRplay** (tutta la famiglia RSP) | MAP65 sì, QMAP sì. Serve la API SDRplay 3.x | MAP65 sì, con la API a 32 bit. QMAP non c'è | MAP65 sì, con la API 3.x per Linux. QMAP non c'è | MAP65 sì, con la API 3.x per Mac. QMAP non c'è |
+| **DLL ExtIO** | MAP65 sì, QMAP sì. DLL a 64 bit diretta, a 32 bit col ponte `nbm-extio32.exe` | MAP65 sì, DLL a 32 bit diretta. QMAP non c'è | no: le ExtIO sono DLL di Windows | no |
+| **IC-7610** ([USB 2]) | MAP65 sì, QMAP sì. Serve il pacchetto USB I/Q di Icom | MAP65 sì, stesso pacchetto. QMAP non c'è | MAP65 sì, solo PC x86_64. QMAP non c'è | MAP65 sì, con la libreria del sito FTDI. QMAP non c'è |
+| **TCI** (SunSDR, ExpertSDR) | MAP65 sì, QMAP sì | MAP65 sì. QMAP non c'è | MAP65 sì. QMAP non c'è | MAP65 sì. QMAP non c'è |
+
+- **MAP65** è in tutti gli installatori, accanto a NBMODES. **QMAP** è solo in quello di Windows a 64 bit: gli altri lo
+  saltano (`WSJT_SKIP_QMAP=ON`) dalla prima versione, senza un motivo scritto.
+- Prima della voce 565 i due programmi si potevano aprire solo dalla cartella di installazione, senza un collegamento.
+- Per la stessa strada passano anche rtl_tcp (chiavette RTL-SDR), SpyServer e le schede audio stereo, da 96 kS/s in su.
+  KiwiSDR e SDRangel no: sono troppo stretti.
+
+## Cosa non andava prima
+
+L'uscita I/Q esisteva dalla voce 394, ma non era mai stata provata con i decoder veri. Il verso dello spettro era giusto per
+tutti e due i programmi. Non andavano:
+
+| Difetto | Effetto | Ora |
+|---|---|---|
+| Guadagno fisso | con un ricevitore dal rumore basso (IC-7610, TCI) MAP65 perdeva tutti i Q65 e i misuratori stavano a 0 dB | livello automatico sul rumore, fermo durante il minuto |
+| Tempi | ricevitore fermo o pacchetti persi spostavano tutto il resto del minuto: nessuna decodifica | si resta in passo con l'orologio e quello che manca è silenzio. Lo fanno anche MAP65 e QMAP quando perdono pacchetti |
+| Centro non a kHz interi | MAP65 e QMAP mostravano le stazioni fino a 500 Hz fuori posto | centro sempre al kHz intero |
+| Riga dello zero dell'SDR | cadeva in mezzo alle stazioni | il ricevitore si mette da solo con lo zero fuori dai 90 kHz |
+| Campionamento a 96 kS/s | bastava un centro non al kHz intero per restare «fuori banda» | tolleranza di 2 kHz |
+| Una porta sola | con due programmi aperti i pacchetti arrivavano a uno solo | due porte: 50004 per QMAP, 50005 per MAP65 |
+| Monitor spento | l'uscita si fermava | continua |
+| Correzione Doppler (IC-7610) | la radio si sposta e MAP65 e QMAP mostravano le stazioni spostate della correzione | se ne tiene conto |
+| Ritorno da QMAP | i MHz si prendevano dalla radio: con la radio su un'altra banda, spot e clic sbagliati | si prendono dall'uscita I/Q |
+
+## Quanto si vede
+
+Aperti da NBMODES per la prima volta, MAP65 e QMAP mostrano 90 kHz. Decodificano solo la banda che mostrano: se «Span» era già
+salvato più stretto (di serie è 60 kHz) resta com'era, e va portato a 90 a mano.
+
+NBMODES manda la banda intera fino a 46 kHz dal centro. MAP65 ha decodificato segnali fino a ±43,6 kHz. QMAP ne decodifica da
+−44 a +43 kHz: è un limite suo, uguale con Linrad.
+
+## Transverter
+
+L'IC-7610 riceve fino a 60 MHz: per i 144 MHz e oltre serve il transverter. L'SDRplay ci arriva diretto. L'oscillatore del
+transverter (frequenza vera − frequenza della radio, per esempio 116 MHz per il 144/28) si scrive nella finestra, una volta
+per banda; se è già nelle Impostazioni di NBMODES si riempie da solo. MAP65 e QMAP ricevono la frequenza vera. Con l'IC-7610
+NBMODES può stare sui 28 MHz della radio, sui 144 MHz col transverter nelle Impostazioni, o sui 144 MHz detti dalla radio stessa:
+provati tutti e tre, la frequenza esce giusta.
+
+## Le DLL ExtIO a 32 bit: il ponte
+
+Quasi tutte le DLL ExtIO sono a 32 bit, e un programma a 64 bit non le può caricare. NBMODES a 64 bit le apre con un piccolo
+programma a 32 bit, `extio32\nbm-extio32.exe` (16 KB, scritto per NBMODES), che gli passa l'I/Q in locale, senza rete e senza file.
+Non c'è niente da scegliere: NBMODES guarda la DLL e decide da solo.
+
+- Se la DLL va in errore si chiude solo il ponte: NBMODES resta aperto e lo dice. Per riprovare si preme di nuovo «Apri MAP65» o «Apri
+  QMAP», anche se il programma è già aperto.
+- La DLL si apre e si chiude in secondo piano, anche quella a 64 bit: la ricezione e la trasmissione di NBMODES non aspettano. Se dopo
+  30 secondi non ha risposto NBMODES lo dice.
+- Se NBMODES si chiude, il ponte si chiude da solo entro mezzo secondo (al massimo 4 secondi se la DLL è bloccata).
+- Una DLL **a 64 bit** che si blocca resta bloccata dentro NBMODES: per riaprirla si riavvia NBMODES. Col ponte non serve.
+- A 2 MS/s il ponte usa meno dell'1 % di un core (i7-7700) e 7 MB di RAM. In prova nessun campione perso o fuori posto.
+- Formati: interi a 8, 16, 24 e 32 bit e virgola mobile a 32 bit. I tipi 1, 2 e 4 (le ExtIO che usano la scheda audio) no: per quelle
+  si sceglie «Scheda audio stereo».
+- Le regolazioni fatte nella finestra della DLL le salva la DLL, se lo sa fare: NBMODES non le conserva.
+- È un programma piccolo e senza firma: un antivirus può bloccarlo. NBMODES in quel caso dice che il ponte non è partito.
+
+## Quello che torna a NBMODES
+
+QMAP scrive le sue decodifiche nella memoria condivisa `mem_qmap`: NBMODES le legge nel modo Q65 e le mostra in «Stazioni Attive».
+Provato coi programmi veri fino alla memoria condivisa: tutte le decodifiche di QMAP ci arrivano con la frequenza giusta (errore fra −2
+e +1 Hz). La riga in «Stazioni Attive» resta da guardare con NBMODES aperto. MAP65 non rimanda niente a NBMODES.
+
+## Quanto campionamento, CPU e RAM
+
+I due programmi usano 90 kHz: 192 kS/s bastano e lasciano fuori la riga dello zero. La finestra propone il valore più basso che
+basta. Lavoro dell'uscita I/Q di NBMODES su un i7-7700, un solo core:
+
+| Campionamento | CPU dell'uscita I/Q |
+|---|---|
+| 96 kS/s | 1,8 % |
+| 192 kS/s | 2,3 % |
+| 384 kS/s | 2,7 % |
+| 1,92 MS/s (IC-7610, fisso) | 5,9 % |
+| 2,4 MS/s | 7,4 % |
+
+A 192 kS/s la fetta per i due programmi sta fra +2 e +92 kHz dal centro del ricevitore, che arriva a ±96. Se il filtro del ricevitore
+taglia prima del bordo, le stazioni da quella parte arrivano più deboli: in quel caso basta scegliere 384 kS/s.
+
+**Catena intera coi programmi veri**: ricevitore finto, NBMODES, rete, MAP65 e QMAP aperti insieme. PC di prova i7-7700 tenuto al 100 %
+da altre compilazioni; CPU media in percentuale di un solo core.
+
+| Catena | MAP65 | QMAP | NBMODES |
+|---|---|---|---|
+| TCI a 192 kS/s | 6 messaggi su 6, 14 % | 6 su 6, 17 % | 2,5 % |
+| TCI a 384 kS/s | 9 su 9, 13 % | 9 su 9, 16 % | 5,6 % |
+| 1,92 MS/s, due soli core per tutti | 12 su 12, 15 % | 9 su 9, 23 % | 8 % |
+| 1,92 MS/s, due soli core occupati anche da altri programmi | 8 su 8, 12 % | **4 su 6**, 19 % | 8 % |
+
+- Nessun pacchetto perso (185.763 nelle due prove TCI).
+- **RAM**: MAP65 1,27 GB, QMAP 0,85 GB, la parte di NBMODES 38 MB.
+- **Decodifica**: MAP65 usa un core intero per 10-15 secondi, dal secondo 52; QMAP da 1 a 6 secondi, quattro volte al minuto.
+- QMAP smette di decodificare dopo un certo tempo di orologio: se i processori sono già pieni perde stazioni (ultima riga).
+
+**PC con 2 core e 4 GB: un programma alla volta.** Un processore di 10 anni fa fa lo stesso lavoro nel doppio del tempo o più: è un conto,
+non una prova fatta su quel PC.
+
+## Due polarizzazioni con l'RSPduo (solo valutata)
+
+Si può fare. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, fino a 2 MS/s per ricevitore, e MAP65 sa già leggere due
+ricevitori dalla rete di Linrad e trovare la fase («Find Delta Phi»). Mancano: il modo doppio nel motore SDRplay, un secondo flusso
+fino all'uscita I/Q (stesso guadagno per i due canali) e una casella nella finestra; QMAP deve continuare a riceverne uno solo.
+Stima: 2-3 giorni di lavoro, più la prova con un RSPduo e un'antenna a due polarizzazioni.
+
+## Da provare con i ricevitori veri
+
+Nessuna di queste prove trasmette. Per ognuna: aprire MAP65 o QMAP dalla finestra, guardare la riga in basso («In funzione», rumore,
+pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una stazione nota.
+
+**IC8TEM**
+
+1. **QMAP e Stazioni Attive**: NBMODES in Q65 e QMAP aperto dalla finestra; la stazione compare in *Accessori › Finestre › Stazioni
+   Attive*, col clic la radio va sulla frequenza giusta.
+2. **SDRplay RSP1** sui 144 MHz (diretto e dopo il transverter 144/28): livello del rumore, riga dello zero fuori dalla cascata, nessun
+   segnale doppio, rumore uguale fino al bordo della cascata a 192 kS/s, CPU del servizio SDRplay. NBMODES adesso chiede alla API i filtri
+   per segnali larghi (`wideBandSignal = 1`), come fa SoapySDRPlay3: vale per tutti gli usi dell'SDRplay, anche la ricezione normale.
+3. **SunSDR in TCI** a 192 e 384 kS/s: spostare il DDS e guardare che la finestra avvisi quando il centro non basta più.
+4. **Una DLL ExtIO a 32 bit** qualsiasi col suo ricevitore: apertura (certe DLL caricano prima il firmware), casella «Finestra della
+   DLL», livello del rumore, cambio di campionamento, chiusura e riapertura (il driver non deve restare occupato), e NBMODES che resta
+   aperto se si stacca il cavo. Se si può, anche su Windows 7 e con la versione a 32 bit di NBMODES.
+5. **MAP65 e QMAP insieme** su un PC vecchio: i processori non devono restare al 100 % per tutto il minuto.
+
+**IK0NHT**
+
+1. **IC-7610 dalla [USB 2]** in 50 MHz: MAP65 e QMAP aperti, frequenza di un beacon o di un generatore, percentuale di I/Q ricevuta nel registro.
+2. **IC-7610 col transverter**: scrivere l'oscillatore e controllare la frequenza mostrata.
+3. **Sintonia**: spostare il Main di qualche centinaio di kHz (la frequenza mostrata non cambia), poi di oltre 914 kHz (avviso in rosso).
+4. **Doppler**: con la correzione di NBMODES accesa, la stazione resta ferma nella cascata di MAP65.

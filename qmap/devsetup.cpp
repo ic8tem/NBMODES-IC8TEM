@@ -42,6 +42,17 @@ void DevSetup::initDlg()
   ui.otherUrlBox->setText(m_otherUrl);
   if(m_w3szUrl) ui.w3szBut->setChecked(true);
   else ui.otherBut->setChecked(true);
+
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES
+  // l'ingresso lo decide NBMODES: si vede ma non si cambia, e OK non tocca i valori dell'operatore
+  if (NbmIqLaunch::current().active()) {
+    ui.sbPort->setRange(1, 65535);              // il campo va da 20000 a 51000: OK cambierebbe una porta fuori da li'
+    ui.sbPort->setValue(m_udpPort);
+    for (QWidget* w : std::initializer_list<QWidget*> {ui.sbPort, ui.cbIqRate, ui.faddEntry, ui.fCalSpinBox, ui.sb_dB}) {
+      w->setEnabled(false);
+      w->setToolTip("Set by NBMODES-IC8TEM for this run");
+    }
+  }
 }
 
 //------------------------------------------------------- accept()

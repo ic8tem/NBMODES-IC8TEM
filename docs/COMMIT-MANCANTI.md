@@ -26,16 +26,21 @@
 - **Dal controllo incrociato delle voci unite** (22/12, sette revisori e due verifiche; ogni difetto confermato due volte). Da correggere prima della 1.13, nel terzo giro di prova:
   - **584** (alta, alla 559): Chiusura con la Multi Answer a log diviso: la finestra di fine sessione ferma la chiusura e la stazione continua a trasmettere; se NBMODES si chiude da solo nessuno dice dov'è il file. DA FARE.
   - **585** (media, alla 559): Chiusura, cambio di configurazione e riavvio per aggiornamento: si perdono i QSO tenuti in sospeso o nella finestra Log QSO. DA FARE.
+  - **584** (alta, alla 553): Chiusura con la Multi Answer a log diviso: la finestra di fine sessione ferma la chiusura e la stazione continua a trasmettere; se NBMODES si chiude da solo nessuno dice dov'è il file. FATTA (dalla 559), per il terzo giro di prova.
+  - **585** (media, alla 553): Chiusura, cambio di configurazione e riavvio per aggiornamento: si perdono i QSO tenuti in sospeso o nella finestra Log QSO. FATTA (dalla 559, insieme alla 584), per il terzo giro di prova.
   - **586** (media, alla 553): Log diviso: i QSO della Multi Answer registrati in ritardo finiscono nel log di sempre, nei servizi in rete e con la finestra aperta. DA FARE.
-  - **587** (alta, alla 555): Multi Answer a uno slot: col mio 73 rimandato, o con la coda piena, si passa al prossimo e il QSO già confermato non va nel log. DA FARE.
-  - **588** (media, alla 555): Conferma trovata solo dalla fase tardiva, o trattenuta dal filtro a priori: il QSO in sospeso non si chiude mai. DA FARE.
-  - **589** (bassa, alla 555): Cambio in corsa, cose piccole: ora di inizio vecchia, QSO due volte in coda, risposta da JTAlert o GridTracker, «rispondi subito» su una riga col «?». DA FARE.
+  - **587** (alta, alla 555): Multi Answer a uno slot: col mio 73 rimandato, o con la coda piena, si passa al prossimo e il QSO già confermato non va nel log. **FATTA il 22/12**: prima parte il mio 73, poi il prossimo della coda (limite di 4 periodi); se intanto si passa a un altro il QSO confermato si registra. Prove: `test_nbm_multianswer_sim`, `test_nbm_tx_switch`.
+  - **588** (media, alla 555): Conferma trovata solo dalla fase tardiva, o trattenuta dal filtro a priori: il QSO in sospeso non si chiude mai. **FATTA il 22/12**: le righe tardive arrivano ai QSO in sospeso e il filtro a priori non trattiene la loro conferma. Prova: `test_nbm_tx_switch`.
+  - **589** (bassa, alla 555): Cambio in corsa, cose piccole: ora di inizio vecchia, QSO due volte in coda, risposta da JTAlert o GridTracker, «rispondi subito» su una riga col «?». **FATTA il 22/12**: tutti e sei i punti. Prove: `test_nbm_log_guard`, `test_qso_reaction`.
   - **590** (alta, sessione generale): Orologio del PC avanti e corretto da NBMODES: le righe della fase tardiva portavano l'ora del periodo dopo; la TX si fermava a metà e poi andava sopra il DX, e la Multi Answer perdeva le risposte. **FATTA il 22/12**: `nbm::clockfix::periodUtc` e `periodDate` (ora e data del file della fase tardiva con l'orologio corretto), confronti della Multi Answer con lo stesso orologio. Prova: `test_nbm_clockfix`, `latePhaseKeepsThePeriodOfTheAudio`.
   - **591** (media, alla 556): Radio che si sta collegando: PTT in coda che parte sulla frequenza della radio e non su quella mostrata; TX «a vuoto» registrata come vera; Monitor che si riaccende da solo. DA FARE.
   - **592** (media, alla 556): Test CAT riuscito e poi Annulla: la radio resta chiusa, senza riconnessione né avviso. DA FARE.
   - **593** (media, alla 551; il punto JTTY alla 561): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
   - **594** (bassa, alla 562): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
   - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. DA FARE.
+  - **593** (media, alla 551): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
+  - **594** (bassa, alla 561): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
+  - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. FATTA il 22/12 (ramo claude/v560-adif-altro-programma-f244eb).
   - **596** (bassa, alla 557): Spot a PSK Reporter sulla banda sbagliata (I/Q diretto dell'IC-7610, copia in solo ascolto, TCI caduto); I/Q che non parte con la radio accesa da NBMODES. FATTA il 22/12 (dalla 557), per il terzo giro di prova.
 - **Trovati dalla 561 lavorando sulle segnalazioni di IK0NHT** (22/12), alla 561:
   - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. DA FARE.
@@ -83,6 +88,9 @@
 
 - **Zone oscure decise da IC8TEM il 18/12 sera** (3 giri di 4 domande, «per la 1.12 fammi 3 giri di 4 domande per zone oscure»):
   - **509** TX non chiesto (TCI, dopo la 508): avviso a schermo dopo 10 s «La radio è in TX ma NBMODES non trasmette» e stop mandato da NBMODES dopo **20 s** (IC8TEM: «opzione A con sblocco a 20sec»), scritto nel registro; un MOX breve a mano resta libero.
+  - **510** radio in USB con DATA nelle Impostazioni: NBMODES rimette DATA come per gli altri modi sbagliati (voce 497: riga «MODO RADIO:», fumetto, al massimo 2 tentativi in 10 minuti).
+  - **511** radio fuori da tutte le bande (es. 14,400 MHz) con MA o Caccia: si fermano TX, MA e Caccia dopo 10 s con un messaggio; passaggi veloci sul bordo esclusi; transverter, split e QO-100 esclusi come oggi (voce 499).
+  - **512** FATTA il 22/12 per la 1.13 (sessione della voce 553, prova `test_nbm_log_guard`). QSO doppio dopo un riavvio: all'avvio si leggono solo le ultime righe del log ADIF per i QSO degli ultimi 10 minuti (voce 497).
   - **510** radio in USB con DATA nelle Impostazioni: NBMODES rimette DATA come per gli altri modi sbagliati (voce 497: riga «MODO RADIO:», fumetto, al massimo 2 tentativi in 10 minuti). FATTA il 22/12 (dalla 557), per il terzo giro di prova.
   - **511** radio fuori da tutte le bande (es. 14,400 MHz) con MA o Caccia: si fermano TX, MA e Caccia dopo 10 s con un messaggio; passaggi veloci sul bordo esclusi; transverter, split e QO-100 esclusi come oggi (voce 499). FATTA il 22/12 (dalla 557), per il terzo giro di prova.
   - **512** QSO doppio dopo un riavvio: all'avvio si leggono solo le ultime righe del log ADIF per i QSO degli ultimi 10 minuti (voce 497).
@@ -97,9 +105,11 @@
   - **515** (alta) TCI con split «Rig»: al cambio di banda ExpertSDR spegne lo split da solo e NBMODES chiude la radio («Errore di controllo rig»), perche' `mysleep5` non aspetta la risposta quando `tci_timer5_` e' gia' attivo (TCITransceiver.cpp). Aspettare davvero fino a 500 ms (QEventLoop locale come in `do_ptt`), ripetere una volta `split_enable:rx,true`; in `do_stop` e all'avvio `split_enable` col numero del ricevitore; con Fake It/Nessuno spegnere subito lo split rimasto acceso. Dopo la caduta la radio resta in LSB e NBMODES non rimette DIGU (0 decodifiche sulla banda nuova): se il controllo del modo e' stato ceduto solo per la chiusura, alla riconnessione tornare a Managed e chiamare `prepare_radio_mode()` una volta. Legenda del registro «Modo della radio: stato» da correggere (Configuration.cpp ~10121).
   - **516** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`), per la 1.13. (alta, PC vecchi) Decodium nella fase tardiva e' il motore piu' caro e a banda tranquilla trova quasi niente: funzione pura `decodiumDue (righePrincipale, indicePeriodo)` in `NbmLateBatch.hpp` (vero se il principale ha almeno 10 righe, oppure un periodo su 4), conto delle righe col controllo del periodo vecchio (`nbm::spie::countIsStale`), una riga di registro all'ora con i periodi saltati. Insieme: righe tardive con «<...>» uguali a righe gia' mostrate contate come gia' viste, non scartate; misura oraria dell'avvio dei due processi tardivi.
   - **517** (media) Importazione QSO nel thread della finestra: decodifica ferma e TX saltata a meta' QSO. `importQsos` in `QtConcurrent::run` con `QFutureWatcher`, voce di menu spenta e testo nella barra di stato; con QSO in corso o TX abilitata chiedere prima.
+  - **518** (media) FATTA il 22/12 per la 1.13 (ramo `claude/v549-mac-ik0lyl`). Pacchetto di supporto: aggiungere i `crash-*.txt` degli ultimi 7 giorni (al massimo 5) e il `.dmp` piu' recente sotto i 4 MB; in system-info.txt «crash negli ultimi 7 giorni: N».
+  - **517** (media) FATTA il 22/12 per la 1.13 (sessione della voce 553, prova `test_nbm_import_dupes`). Importazione QSO nel thread della finestra: decodifica ferma e TX saltata a meta' QSO. `importQsos` in `QtConcurrent::run` con `QFutureWatcher`, voce di menu spenta e testo nella barra di stato; con QSO in corso o TX abilitata chiedere prima.
   - **518** (media) Pacchetto di supporto: aggiungere i `crash-*.txt` degli ultimi 7 giorni (al massimo 5) e il `.dmp` piu' recente sotto i 4 MB; in system-info.txt «crash negli ultimi 7 giorni: N».
   - **519** (media) FATTA il 22/12 con la voce 549 (correzione 1). Rotazione del registro verboso: se `remove`/`rename` falliscono il blocco resta scritto due volte negli archivi del giorno e il file attuale non si sostituisce (restVerboseLog). Annotare la dimensione degli archivi e riportarli indietro (`QFile::resize`), oppure scrivere in .tmp e unire dopo; orari UTC.
-  - **520** (media) Stop per ripetizioni senza risposta: oggi e' scritto «motivo di arresto 2 (watchdog)» e parte un PTT a vuoto prima dello stop. Decidere prima del PTT con una funzione pura `wouldStop` in `NbmAutoSeqRepeat.hpp`; nel registro «watchdog (limite di ripetizioni)» con un flag in MainWindow (non toccare `TxStopReason`, usato nelle diagnostiche e in JTTY). Facoltativo: non contare le chiamate fatte mentre il DX manda un rapporto a un altro (il watchdog resta il tetto).
+  - **520** FATTA il 22/12 (ramo `claude/v555-cambio-in-corsa-d19e81`, per la 1.13; dettagli in REQUISITI). (media) Stop per ripetizioni senza risposta: oggi e' scritto «motivo di arresto 2 (watchdog)» e parte un PTT a vuoto prima dello stop. Decidere prima del PTT con una funzione pura `wouldStop` in `NbmAutoSeqRepeat.hpp`; nel registro «watchdog (limite di ripetizioni)» con un flag in MainWindow (non toccare `TxStopReason`, usato nelle diagnostiche e in JTTY). Facoltativo: non contare le chiamate fatte mentre il DX manda un rapporto a un altro (il watchdog resta il tetto).
   - **521** (media) Messaggi TCI chiari: dopo 3 «Connessione TCI chiusa durante l'avvio» di fila «il server TCI su host:porta accetta e chiude subito: controlla la porta in ExpertSDR o se un altro programma la usa»; «SDR non acceso» con la frase di Start/Power; con l'audio dal TCI e il TCI giu' niente secondo riquadro «Nessun audio», solo «anche l'audio arriva dal TCI: torna da solo». Con la TX rimandata dopo un doppio clic tardivo, «TX tra N s» sul pulsante e niente effetto da un secondo doppio clic sulla stessa riga.
   - **522** (bassa) Registro verboso piu' leggero e una misura: la riga TransceiverState `#:` solo quando cambia qualcosa oltre a potenza/ROS/ALC (29% delle righe di IW2DNI) con un riepilogo a fine TX; una sola riga tardiva a periodo se non c'e' niente di nuovo; AP-filtro solo trattenuta/confermata/dubbia; trace di PSKReporter riassunte. Misura «MEMORIA: +N MB in <fase>» sopra i 50 MB attorno ad acceptQSO e alla «via completa» di CALL3 (picco di +245 MB dopo il LOG QSO di AC9C alle 06:02:59). PSK Reporter: con il DNS giu' niente socket nuovo per ogni spot per 30-60 s e spot accodati non buttati.
   - **523** (sessione a parte, 19/12; assegnata a IW2DNI e IK0NHT) IC8TEM: «ci sono ancora vuoti, assegna sessione per risolverli». Schermata di IW2DNI 09:13 UTC, 1.11.0, vista normale, finestra circa 1346x975 su schermo 1920x1080 (foto in NBMODES-build/foto-segnalazioni/vuoti-iw2dni-19dic-0913.png): colonna destra (Stato, Code e liste, Opzioni ascolto) con circa 260 px vuoti in fondo, mentre Frequenza RX e' schiacciata a 3 righe.
@@ -1381,7 +1391,7 @@ e, dove serve, sul PC vecchio).
 | 24 | ~~N5 decodifiche false nei modi MS~~ FATTA 8/12 (ramo locale `v24-false-ms`): regola, non rete; JTMS/FSK441/ISCAT/JT6M, righe sospette grigie con ⚠, mai tolte | lunga | `tools/mshv_ms/`, `widgets/displaytext.cpp`, `widgets/NbmFalseDecode.*` |
 | 36 | V12 TCI robusto come JTDX-VU — resto FATTO 10/12 nella voce 120 (ramo `v120-tci-robusto`, non unito; da provare con SDR vero) | lunga | `Transceiver/TCITransceiver.cpp`, `widgets/mainwindow.cpp` `handle_transceiver_failure` |
 | 41 | R6 elenco radio unificato e driver nativi | lunga | `Transceiver/TransceiverFactory.cpp` |
-| 42 | R8 QMAP/MAP65 con I/Q TCI — stima del tracker: settimane | lunga | `qmap/`, `map65/`, `Audio/NbmSdrTci.cpp` |
+| 42 | ~~R8 QMAP/MAP65 con I/Q TCI~~ FATTA 22/12 (voce 565, ramo `claude/v565-sdr-map65-qmap-78e48a`), insieme a SDRplay, ExtIO e IC-7610 — **da provare con i ricevitori veri** | lunga | `Audio/NbmIqOut.hpp`, `Audio/NbmSdrInput.*`, `widgets/NbmMap65Window.*`, `map65/`, `qmap/` |
 | 43 | R9 IC-7610 Main+Sub insieme | lunga | `Audio/NbmSdrIcomD3xx.cpp`, `widgets/mainwindow_nbmlayout.cpp` `nbmSecondChannel` |
 | 44 | S3/S4/S6 + SpyServer/KiwiSDR: altre sorgenti SDR | lunga | `Audio/NbmSdrInput.*`, `CMake/Sources.cmake` |
 | 47 | ~~Slider di potenza via CAT~~ FATTA 9/12 (ramo locale `v47-potenza`): cursore «Potenza» accanto a Vol TX, solo se la radio offre RIG_LEVEL_RFPOWER; da collaudare con IC-7300/7610/9700 | media | `Transceiver/HamlibTransceiver.cpp`, `Transceiver/Transceiver.hpp`, `Configuration.cpp` |
@@ -2477,13 +2487,18 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
     ROS con il CAT nativo; split sulla radio. **Nessuna famiglia nativa è stata provata con una radio vera**: prima di
     consigliarle, prova di ricezione e di PTT (carico fittizio) su IC-7300, TS-590 e FT-991.
 
-### 42. R8 QMAP/MAP65 con I/Q TCI
-- **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano).
-- **Situazione**: `qmap/` e `map65/` sono programmi separati di WSJT-X (in `CMakeLists.txt`, opzione
-  `WSJT_SKIP_QMAP`). QMAP legge solo Linrad UDP (`qmap/soundin.cpp` `inputUDP`, `Network/LinradPacket.hpp`); nessuno
-  dei due legge I/Q TCI.
-- **Dove intervenire**: ponte da `Audio/NbmSdrTci.cpp` al formato Linrad, oppure un ingresso nuovo in `qmap/soundin.cpp`.
-- **Dimensione**: lunga.
+### 42. R8 QMAP/MAP65 con I/Q TCI — FATTA il 22/12 (voce 565)
+- **Fonte**: «QMAP/MAP65 con IQ TCI (EME 10 GHz)» (nel piano); IC8TEM, 22/12: «poi ho ancora sempre da inserire sdrplay, le extio,
+  ic7610 per uso di map65 e qmap».
+- **Fatto**: SDRplay, DLL ExtIO (anche a 32 bit, col ponte), IC-7610 e TCI verso MAP65 e QMAP, da una finestra sola. Tabella e misure
+  in `docs/MAP65-QMAP-DA-SDR.md`.
+- **Manca la prova con i ricevitori veri**: lista per IC8TEM e IK0NHT nello stesso documento.
+- **QMAP solo su Windows a 64 bit**: gli altri pacchetti lo saltano (`WSJT_SKIP_QMAP=ON`). Per averlo su Windows 32, Linux e macOS
+  bisogna toglierlo dai quattro script, compilare e provare. Media; il pacchetto cresce di pochi MB, ma QMAP vuole 850 MB di RAM.
+- **Due polarizzazioni con l'RSPduo** (solo valutata, 22/12): si può. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, 2 MS/s
+  per ricevitore, e MAP65 legge già il formato Linrad con due ricevitori (nrx −2) e ha «Find Delta Phi». Mancano: il modo doppio nel
+  motore SDRplay, un secondo flusso in `IqBackend` e in `NbmIqOut` (stesso guadagno per i due canali), una casella nella finestra; QMAP
+  deve continuare a ricevere un canale solo. Stima: 2-3 giorni di lavoro, più la prova con un RSPduo e due antenne.
 
 ### 43. R9 IC-7610 Main+Sub insieme
 - **Fonte**: «doppia decodifica in UNA sola finestra (due pannelli, due decoder)».
@@ -2767,6 +2782,7 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 | S4 rtl_tcp | prova con una chiavetta vera |
 | S7 SDRangel | SDRangel vero |
 | S8 IC-7610 D3XX (codice verificato il 22/12, voce 557) | prova guidata di IK0NHT con la radio vera: I/Q dalla [USB 2], percentuale di I/Q ricevuta, cavo staccato, banda Sub scelta (con «CAT nativo» e «Icom LAN» 03 e 05 forse seguono il Sub: se è così, usare 25 00 e 26 00), split, DATA MOD. Restano: leggere il centro dell'I/Q dalla radio invece che dal CAT, più letture USB in coda se l'I/Q perde campioni, AGC via CAT con «CAT nativo» e «Icom LAN», avviso a video del secondo canale fuori banda (oggi solo nel registro) |
+| Voce 565, MAP65 e QMAP dall'SDR | SDRplay, una DLL ExtIO a 32 bit, IC-7610 (con e senza transverter) e SunSDR veri: lista in `docs/MAP65-QMAP-DA-SDR.md` |
 | F1 rotella | prova con rotella e touchpad |
 | L2a qtbase | prova a vista di OK/Annulla/Sì/No in it, de, zh, pt (i qtbase_*.qm ora sono in `translations/qtbase`, il pacchetto MSYS2 non serve più) |
 | X8 collaboratori | conferma GitHub di IC8TEM |

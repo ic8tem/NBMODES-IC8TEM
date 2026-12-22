@@ -272,6 +272,7 @@ namespace nbm
   bool confirmExit (QWidget * parent, QString const& extraQuestion, bool * extraAnswer)
   {
     QDialog d {parent};
+    d.setObjectName (QStringLiteral ("nbmConfirmExit"));   // voce 584: un Close via UDP la trova e la chiude
     d.setWindowTitle (QObject::tr ("Closing the program"));
     d.setModal (true);
     auto v = new QVBoxLayout {&d};

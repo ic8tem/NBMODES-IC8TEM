@@ -213,6 +213,16 @@ namespace nbm
       s.sinceMs = nowMs;
     }
 
+    // voce 520: nell'ultimo periodo di ricezione il DX lavorava un altro (la chiamata non e' una ripetizione senza
+    // risposta). Un DX a slot multipli lavora sempre qualcuno: per lui le ripetizioni si contano come prima
+    inline bool workingOther (BusyState const& s, QString const& dxBase, qint64 nowMs, double trPeriod)
+    {
+      if (dxBase.isEmpty () || s.dx != dxBase || multiSlot (s, nowMs, trPeriod)) return false;
+      // conta il periodo della riga, non quando e' arrivata: una riga tardiva del giro prima non vale per questo
+      qint64 const sinceMs = s.period >= 0 ? (nowMs % 86400000 - 1000 * qint64 (s.period) + 86400000) % 86400000 : nowMs - s.sinceMs;
+      return sinceMs < qint64 (2000.0 * trPeriod);
+    }
+
     // all'ora della TX: true = salta questo periodo (Abilita TX resta acceso)
     inline bool holdTx (BusyState const& s, bool enabled, QString const& dxBase, int ntx, bool txEnabled, bool autoSeq,
                         bool multiAnswer, bool specialOperation, QString const& mode, qint64 nowMs, double trPeriod)

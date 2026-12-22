@@ -29,6 +29,9 @@ void MainWindow::nbmApFilterSetup ()
       if (!m_nbmMaTarget.isEmpty ()) c.qsoCalls << m_nbmMaTarget;
       for (auto const& sl : m_nbmMaSlots)
         if (!sl.call.isEmpty ()) c.qsoCalls << sl.call;
+      // IC8TEM-Claude (22/12, voce 588): anche chi ha un QSO in sospeso (il mio RR73 o 73 interrotto): la sua conferma lo chiude
+      if (m_nbmTxSwitchPending.active ()) c.qsoCalls << m_nbmTxSwitchPending.call;
+      c.qsoCalls << m_nbmTxSwitchOwed.bases ();
       return c;
     };
   connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {nbmApShowReleased (e, mark);});

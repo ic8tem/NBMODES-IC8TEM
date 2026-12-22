@@ -67,6 +67,13 @@ namespace nbm
       return !automatic || !recentlyLogged (logged, call, band, mode, nowMs);
     }
 
+    // voce 589: due richieste di log (chiave e ora di fine) sono lo stesso QSO? recentlyLogged vede solo i QSO gia' scritti
+    // nel log: una richiesta ancora in coda, o con la finestra Log QSO aperta, sfuggiva e il QSO si registrava due volte
+    inline bool sameQso (QString const& keyA, qint64 endMsA, QString const& keyB, qint64 endMsB)
+    {
+      return keyA == keyB && qAbs (endMsA - endMsB) < kWindowMs;
+    }
+
     // il messaggio che parte contiene il mio RR73 (non «73» da solo, non «RRR»)
     inline bool carriesRr73 (QStringList const& msgParts)
     {

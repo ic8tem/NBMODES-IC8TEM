@@ -372,6 +372,19 @@ if (WSJT_ENABLE_TESTS)
   add_test (NAME test_map65_q65_handoff COMMAND test_map65_q65_handoff)
   set_tests_properties (test_map65_q65_handoff PROPERTIES TIMEOUT 180)
 
+  # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): dal ricevitore finto (con
+  # il campionamento, il rumore e i guai di IC-7610, SDRplay, ExtIO e TCI) alla rete e al decoder vero di MAP65
+  find_package (Qt5Test 5 REQUIRED)     # quello di tests/ vale solo la' dentro
+  add_executable (test_nbm_iq_map65 ${CMAKE_SOURCE_DIR}/tests/unit/map65/test_nbm_iq_map65.cpp)
+  set_target_properties (test_nbm_iq_map65 PROPERTIES AUTOMOC ON)
+  target_include_directories (test_nbm_iq_map65 PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/map65
+    ${CMAKE_CURRENT_BINARY_DIR})
+  target_link_libraries (test_nbm_iq_map65 PRIVATE m65impl Qt5::Test Qt5::Network Qt5::Multimedia)
+  foreach (receiver IN ITEMS ic7610 sdrplay2M extio192k tci384k tci96k)
+    add_test (NAME test_nbm_iq_map65_${receiver} COMMAND test_nbm_iq_map65 receives:${receiver})
+    set_tests_properties (test_nbm_iq_map65_${receiver} PROPERTIES ENVIRONMENT "OMP_NUM_THREADS=1" TIMEOUT 300)
+  endforeach ()
+
 endif ()
 
 if (WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)

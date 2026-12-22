@@ -107,6 +107,7 @@ void MainWindow::synchronizeOperatingBandState (FrequencyChangeIntent intent)
   applyOperatingBandPlan (plan, state, context);
   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola con MA o Caccia accese
   nbmBandKnobObserve (intent != FrequencyChangeIntent::Observation);
+  nbmAircraftBandSync ();   // IC8TEM-Claude (22/12, voce 603): aerei in pausa sotto i 2 m e su QO-100
 }
 
 void MainWindow::completeBandReportingTransition (quint64 identity)

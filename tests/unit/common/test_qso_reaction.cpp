@@ -625,6 +625,22 @@ private slots:
     }
   }
 
+  // voce 589: la riga dubbia di chi mi chiama, scelta dalla coda della Multi Answer (nbmMaReplyTo toglie il «?»)
+  void doubtfulCallerFromTheMultiAnswerQueue()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::Calling;
+    snapshot.selectedTxMessage = 6;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::AutomaticSelection;
+    snapshot.doubleClicked = true;
+    DecodedText const line {"060515 -10  0.3 1500 ~  " + QString {"K1ABC DL1TST JO31"}.leftJustified(36) + "?"};
+    QVERIFY(textEffect(DecodedMessageReaction::planProcessMessage(line, snapshot), Effect::Kind::SetDxCall).isEmpty());
+    auto const plan = DecodedMessageReaction::planProcessMessage(DecodedMessageReaction::withoutDoubtMark(line), snapshot);
+    QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::Reacted);
+    QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), QString {"DL1TST"});
+    QCOMPARE(finalState(plan, snapshot).txMessage, 2);
+  }
+
   // il suo clic su un RR73 dubbio del DX vale come prima
   void doubtfulSignoffClickAsBefore()
   {

@@ -1,0 +1,50 @@
+// NBMODES-IC8TEM - ordine della chiusura del programma (GPLv3)
+//
+// IC8TEM-Claude (22/12, voci 584 e 585, dal controllo incrociato di 553, 555, 559 e 563):
+//  - alla chiusura prima i QSO (senza finestre), poi TX, radio e tutto il resto; le finestre che aspettano l'operatore solo
+//    dopo un «Si'» suo, a TX ferma. L'avviso sul file della Multi Answer divisa esce a programma gia' smontato (main.cpp);
+//  - chiusura chiesta da un altro programma, dall'aggiornamento, da un cambio di configurazione o da Windows che si spegne:
+//    nessuna finestra; il file si dice nel registro verboso e al prossimo avvio;
+//  - il riavvio dell'aggiornamento aspetta che la finestra Log QSO sia chiusa e la coda vuota.
+// Solo decisioni pure, cosi' si provano senza la finestra principale (test_nbm_close_order).
+#ifndef NBM_CLOSE_ORDER_HPP
+#define NBM_CLOSE_ORDER_HPP
+
+namespace nbm
+{
+  namespace closing
+  {
+    struct Station
+    {
+      bool transmitting {false};
+      bool autoTx {false};
+      bool tune {false};
+      bool ptt {false};
+      bool modalWindow {false};
+      bool closing {false};
+      bool logWindow {false};   // finestra Log QSO aperta (non e' modale: activeModalWidget non la vede)
+      bool logQueue {false};    // QSO in coda per il log
+    };
+
+    inline bool idleForUpdate (Station const& s)
+    {
+      return !s.transmitting && !s.autoTx && !s.tune && !s.ptt && !s.modalWindow && !s.closing
+        && !s.logWindow && !s.logQueue;
+    }
+
+    // la domanda «Vuoi chiudere?»: mai mentre Windows si spegne (ferma tutto: dopo pochi secondi Windows uccide il
+    // processo e si perdono i QSO in sospeso e le impostazioni)
+    inline bool askOperator (bool alreadyClosing, bool confirmed, bool valid, bool visible, bool interactive, bool windowsSession)
+    {
+      return !alreadyClosing && !confirmed && valid && visible && interactive && !windowsSession;
+    }
+
+    // dove sta il file della Multi Answer divisa: subito a chi ha risposto «Si'», se no al prossimo avvio
+    inline bool tellAtExit (bool operatorSaidYes, bool restarting)
+    {
+      return operatorSaidYes && !restarting;
+    }
+  }
+}
+
+#endif
