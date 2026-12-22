@@ -1699,7 +1699,9 @@ void CPlotter::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
   m_nbmMsHighHz = highHz;
   m_nbmMsCaption = caption;
   DrawOverlay ();
-  update ();
+  // IC8TEM-Claude (22/12, voce 648, dalla 564): con la cascata sulla GPU update () non ridisegna la vista GL, e la finestra MS
+  // restava quella di prima fino alla riga dopo (con Monitor spento, per sempre)
+  refresh ();
 }
 
 void CPlotter::setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption)
