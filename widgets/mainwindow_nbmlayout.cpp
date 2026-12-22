@@ -5544,6 +5544,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         group->addAction (a);
         connect (a, &QAction::triggered, this, [this, d] {
             m_settings->setValue ("NBM/WavKeepDays", d);
+            m_settings->remove ("NBM/WavKeepSince");   // voce 514: scelta dell'operatore, vale subito
             LOG_INFO ("WAV salvati: conservati " << (d ? QString::number (d) + " giorni" : QString {"per sempre"}));
             nbmPruneSavedWav ();
           });
@@ -18873,6 +18874,7 @@ void MainWindow::nbmPruneSavedWav ()
 {
   int const days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
   if (days <= 0) return;
+  if (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ())) return;   // voce 514
   auto const dir = m_config.save_directory ();
   auto const limit = QDateTime::currentDateTime ().addDays (-days);
   int removed = 0, kept = 0;

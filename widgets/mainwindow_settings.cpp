@@ -26,6 +26,7 @@
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
 #include "widgets/NbmApFilter.hpp"   // voce 541: valore di serie di «Abilita AP»
+#include "widgets/NbmSavedFiles.hpp"   // voce 514: giorni di serie dei WAV salvati
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
 #include "widgets/NbmFirstStartWindow.hpp"      // IC8TEM-Claude (17/12, voce 456): ingrandita al primo avvio
 #include <QStatusBar>
@@ -451,6 +452,11 @@ void MainWindow::readSettings()
   if (m_mode=="JT65") m_bShMsgs=m_settings->value("ShMsgs_JT65",false).toBool();
   if (m_mode=="JT4") m_bShMsgs=m_settings->value("ShMsgs_JT4",false).toBool();
 
+  // IC8TEM-Claude (22/12, voce 514): fuori dal gruppo [Common], dove li leggono il menu File e la pulizia
+  if (nbm::savedfiles::applyDefaultKeepDays (*m_settings, QDate::currentDate ()))
+    LOG_INFO ("WAV salvati: conservati " << int (nbm::savedfiles::defaultKeepDays) << " giorni, come da manuale"
+              << (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ()) ? "; profilo gia' in uso: la pulizia parte da domani" : ""));
+
   m_settings->beginGroup("Common");
   ui->cb160m->setChecked(m_settings->value("bh_160m", false).toBool());
   ui->cb80m->setChecked(m_settings->value("bh_80m", false).toBool());
@@ -539,9 +545,8 @@ void MainWindow::readSettings()
       m_settings->setValue("SaveNone", false);
       m_settings->setValue("SaveDecoded", false);
       m_settings->setValue("SaveAll", true);
-      if (m_settings->value("NBM/WavKeepDays", 0).toInt() == 0) m_settings->setValue("NBM/WavKeepDays", 7);
       m_settings->setValue("NBM/WavOnByDefault", true);
-      LOG_INFO ("WAV: registrazione attivata di partenza (Salva tutto, conservati 7 giorni)");
+      LOG_INFO ("WAV: registrazione attivata di partenza (Salva tutto)");   // voce 514: i giorni sono scritti prima del gruppo
     }
   ui->actionNone->setChecked(m_settings->value("SaveNone",false).toBool());
   ui->actionSave_decoded->setChecked(m_settings->value("SaveDecoded",false).toBool());

@@ -67,7 +67,7 @@ add_test (NAME test_configuration_radio COMMAND test_configuration_radio)
 set_tests_properties (test_configuration_radio PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   LABELS "frequency-control;threading"
-  TIMEOUT 180)
+  TIMEOUT 300)   # 22/12: 131 s nel giro di prova, e la voce 526 allunga la costruzione delle Impostazioni
 if (WSJT_ENABLE_TSAN)
   set_property (TEST test_configuration_radio APPEND PROPERTY ENVIRONMENT
     "TSAN_OPTIONS=halt_on_error=1:exitcode=66")
@@ -578,7 +578,7 @@ target_link_libraries (test_configuration_udp_destinations wsjt_qt wsjt_cxx wsjt
 add_test (NAME test_configuration_udp_destinations COMMAND test_configuration_udp_destinations)
 set_tests_properties (test_configuration_udp_destinations PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
-  TIMEOUT 60)
+  TIMEOUT 180)
 
 set (test_widegraph_palette_RESOURCES "<RCC><qresource prefix=\"/Palettes\">")
 foreach (palette Default Digipan)

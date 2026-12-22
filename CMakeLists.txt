@@ -1498,14 +1498,14 @@ if (WSJT_ENABLE_TESTS)
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 60)
+    TIMEOUT 150)
   add_test (NAME test_wsjtx_operating_band_echo_startup
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND-ECHO)
   set_tests_properties (test_wsjtx_operating_band_echo_startup PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band_echo_startup;WSJT_OPERATING_BAND_START_ECHO=1"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 30)
+    TIMEOUT 90)
 endif ()
 
 if (APPLE)

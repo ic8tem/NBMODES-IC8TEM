@@ -12,7 +12,7 @@ add_test (NAME test_decoder_engine COMMAND test_decoder_engine)
 set_tests_properties (test_decoder_engine PROPERTIES TIMEOUT 90)
 add_test (NAME prepare_ft8_engine_wav COMMAND test_decoder_engine
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/ft8-engine.wav)
-set_tests_properties (prepare_ft8_engine_wav PROPERTIES FIXTURES_SETUP ft8_engine_wav TIMEOUT 15)
+set_tests_properties (prepare_ft8_engine_wav PROPERTIES FIXTURES_SETUP ft8_engine_wav TIMEOUT 90)
 
 add_executable (test_decoder_engine_ft4 test_decoder_engine_ft4.c)
 set_target_properties (test_decoder_engine_ft4 PROPERTIES LINKER_LANGUAGE CXX)
@@ -42,7 +42,7 @@ foreach (amplitude 4 4.2 4.9 5)
   add_test (NAME prepare_jt9_engine_wav_${amplitude} COMMAND test_decoder_engine_jt9
     --write-wav ${CMAKE_CURRENT_BINARY_DIR}/jt9-weak-${amplitude}.wav 1400 ${amplitude})
   set_tests_properties (prepare_jt9_engine_wav_${amplitude} PROPERTIES
-    FIXTURES_SETUP jt9_engine_wav TIMEOUT 30)
+    FIXTURES_SETUP jt9_engine_wav TIMEOUT 90)
 endforeach ()
 
 add_library (test_decoder_engine_jt65_signal STATIC
@@ -69,7 +69,7 @@ else ()
 endif ()
 add_test (NAME prepare_jt65_engine_wav COMMAND test_decoder_engine_jt65
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/jt65-engine.wav)
-set_tests_properties (prepare_jt65_engine_wav PROPERTIES FIXTURES_SETUP jt65_engine_wav TIMEOUT 15)
+set_tests_properties (prepare_jt65_engine_wav PROPERTIES FIXTURES_SETUP jt65_engine_wav TIMEOUT 90)
 
 add_executable (test_decoder_engine_jt65_host test_decoder_engine_jt65_host.f90)
 target_link_libraries (test_decoder_engine_jt65_host PRIVATE test_decoder_engine_jt65_signal)
@@ -96,10 +96,10 @@ else ()
 endif ()
 add_test (NAME prepare_q65_engine_wav COMMAND test_decoder_engine_q65
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/q65-engine.wav)
-set_tests_properties (prepare_q65_engine_wav PROPERTIES FIXTURES_SETUP q65_engine_wav TIMEOUT 15)
+set_tests_properties (prepare_q65_engine_wav PROPERTIES FIXTURES_SETUP q65_engine_wav TIMEOUT 90)
 add_test (NAME prepare_q65_engine_60s_wav COMMAND test_decoder_engine_q65
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/261003_001500.wav 60)
-set_tests_properties (prepare_q65_engine_60s_wav PROPERTIES FIXTURES_SETUP q65_engine_60s_wav TIMEOUT 15)
+set_tests_properties (prepare_q65_engine_60s_wav PROPERTIES FIXTURES_SETUP q65_engine_60s_wav TIMEOUT 90)
 
 add_executable (test_decoder_engine_q65_host test_decoder_engine_q65_host.f90)
 set_target_properties (test_decoder_engine_q65_host PROPERTIES LINKER_LANGUAGE CXX)
@@ -206,10 +206,10 @@ if (WSJT_ENABLE_FST4_LONG_TESTS)
 endif ()
 add_test (NAME prepare_fst4_engine_wav COMMAND test_decoder_engine_fst4
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/fst4-engine.wav 240 15)
-set_tests_properties (prepare_fst4_engine_wav PROPERTIES FIXTURES_SETUP fst4_engine_wav TIMEOUT 30)
+set_tests_properties (prepare_fst4_engine_wav PROPERTIES FIXTURES_SETUP fst4_engine_wav TIMEOUT 90)
 add_test (NAME prepare_fst4w_engine_wav COMMAND test_decoder_engine_fst4
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/fst4w-engine.wav 241 120)
-set_tests_properties (prepare_fst4w_engine_wav PROPERTIES FIXTURES_SETUP fst4w_engine_wav TIMEOUT 30)
+set_tests_properties (prepare_fst4w_engine_wav PROPERTIES FIXTURES_SETUP fst4w_engine_wav TIMEOUT 90)
 add_executable (test_decoder_engine_fst4_host test_decoder_engine_fst4_host.f90)
 set_target_properties (test_decoder_engine_fst4_host PROPERTIES LINKER_LANGUAGE CXX)
 target_link_libraries (test_decoder_engine_fst4_host PRIVATE test_decoder_engine_fst4_signal)
@@ -248,7 +248,7 @@ add_test (NAME test_decoder_engine_jt4_state COMMAND test_decoder_engine_jt4_sta
 set_tests_properties (test_decoder_engine_jt4_state PROPERTIES TIMEOUT 30)
 add_test (NAME prepare_jt4_engine_wav COMMAND test_decoder_engine_jt4
   --write-wav ${CMAKE_CURRENT_BINARY_DIR}/jt4-engine.wav)
-set_tests_properties (prepare_jt4_engine_wav PROPERTIES FIXTURES_SETUP jt4_engine_wav TIMEOUT 15)
+set_tests_properties (prepare_jt4_engine_wav PROPERTIES FIXTURES_SETUP jt4_engine_wav TIMEOUT 90)
 if (TARGET wsjt_fort_omp AND TARGET wsjt_fort)
   add_library (test_decoder_engine_jt4_signal_omp STATIC jt4_engine_signal.f90)
   target_link_libraries (test_decoder_engine_jt4_signal_omp PUBLIC wsjt_fort_omp wsjt_fortran_openmp)

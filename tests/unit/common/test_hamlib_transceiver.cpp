@@ -745,15 +745,29 @@ private:
   // IC8TEM-Claude (22/12, trovato dalla 557): senza Q_SLOT queste quattro prove non giravano mai
   Q_SLOT void powerOnAtStartupOnlyWhenAsked ()
   {
+    // IC8TEM-Claude (22/12, voce 413): prima volta che gira (mancava Q_SLOT). Hamlib 4.7.2 in rig_open rimette a 0
+    // auto_power_on se la radio risponde di essere gia' accesa, e la radio finta risponde cosi': qui all'apertura e'
+    // spenta, come nel caso vero, e dopo e' accesa
+    static int asked;
+    auto const off_then_on = [] (RIG *, powerstat_t * status) -> int
+      {
+        *status = asked++ ? RIG_POWER_ON : RIG_POWER_OFF;
+        return RIG_OK;
+      };
     {
+      asked = 0;
       RigFixture fixture {RIG_VFO_A};
       QVERIFY (fixture.registered);
+      fixture.caps.get_powerstat = off_then_on;
       fixture.start ();
       QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
       QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 0);
+      QVERIFY (asked > 0);
     }
+    asked = 0;
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
+    fixture.caps.get_powerstat = off_then_on;
     fixture.start (false, rig__power);
     QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 1);
