@@ -1696,12 +1696,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Адрес и порт сервера TCI для этой конфигурации.
+        <translation>Адрес и порт сервера TCI для этого профиля.
 Пусто = localhost:40001.
 ExpertSDR3 / SunSDR: порт 40001; Thetis: порт 50001.
 Добавьте #2, чтобы использовать второй приёмник (например, localhost:40001#2).
@@ -20020,6 +20020,144 @@ ALC считывается только при Настройки › Радио
         <translation>Удалить этот профиль…</translation>
     </message>
     <message>
+        <source>Rename profile</source>
+        <translation>Переименовать профиль</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Новый профиль — копия используемого сейчас.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Переключиться на него сейчас, затем выбрать его радио и звук в Настройках</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Имя не может содержать / или \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Работает антенный тюнер: дождитесь окончания перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer работает с несколькими станциями: дождитесь окончания или выключите его перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Выключите Охоту W&amp;P+ перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Выключите ожидание позывного перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Идёт импорт QSO: дождитесь окончания перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Закройте открытое окно перед сменой профиля</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Смена профиля: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Отключение радио и звука…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Открытие профиля…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Чтение настроек…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Запуск радио и звука…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Профили: радио, звук и настройки</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>У каждого профиля свои радио, звук и настройки, а также свои позывной и локатор.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Используется</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Аудиовход</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Переключиться на этот профиль</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Новый…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Переименовать…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Используемый профиль нельзя удалить: сначала переключитесь на другой.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Не удаётся записать файл настроек: ничего не изменено.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Удалить профиль %1 вместе с его радио, звуком и всеми настройками?
+Это нельзя отменить.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Нет профиля с именем %1. Программа открыла последний использованный: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 или QMAP всё ещё открыт, но профиль %1 не подаёт на него сигнал.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Позывной и локатор</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Радио, звук и настройки</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Новый, переименовать, удалить…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Радио, звук и настройки: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Профиль: позывной и локатор либо радио, звук и настройки; декодирования остаются</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Профиль</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Имя профиля</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Профиль 1</translation>
@@ -20276,8 +20414,8 @@ ALC считывается только при Настройки › Радио
         <translation>В %1 настройки не найдены</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 значений будут применены при следующем запуске NBMODES (пароли, положения окон, другие конфигурации, папки, порты радио, звуковые карты, позывной и локатор не затрагиваются). Продолжить?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 значений будут применены при следующем запуске NBMODES (пароли, положения окон, другие профили, папки, порты радио, звуковые карты, позывной и локатор не затрагиваются). Продолжить?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -27018,8 +27156,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Изменения вступят в силу после перезапуска NBMODES. Общая настройка для всех конфигураций станции в этом экземпляре.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Изменения вступят в силу после перезапуска NBMODES. Общая настройка для всех профилей в этом экземпляре.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -27038,8 +27176,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять «Позывной DX» и «Локатор»: при следующем запуске они будут пустыми. Смена конфигурации перезапускает программу, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;При выходе не сохранять «Позывной DX» и «Локатор»: при следующем запуске они будут пустыми. Переход на профиль со своими радио, звуком и настройками снова открывает окно, поэтому они очищаются и в этом случае.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27867,8 +28005,8 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <translation>Выключать радио при закрытии</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Когда вы закрываете NBMODES и подтверждаете выход, выключать радио через CAT. Никогда во время передачи или при разрешённом TX, после ошибки CAT или сбоя, при перезапуске CAT, при смене конфигурации или обновлении, а также пока NBMODES делит радио (сервер Rigctl или TCI). Hamlib и родной CAT на последовательном или USB-порту; не TCI и не сетевые радио. По умолчанию выключено.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Когда вы закрываете NBMODES и подтверждаете выход, выключать радио через CAT. Никогда во время передачи или при разрешённом TX, после ошибки CAT или сбоя, при перезапуске CAT, при смене профиля или обновлении, а также пока NBMODES делит радио (сервер Rigctl или TCI). Hamlib и родной CAT на последовательном или USB-порту; не TCI и не сетевые радио. По умолчанию выключено.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34333,13 +34471,13 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Используемая конфигурация: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Используемый профиль: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Конфигурация, запрошенная через --config: %1 (не применяется в --view-cfg)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Профиль, запрошенный через --config: %1 (не применяется в --view-cfg)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34471,8 +34609,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Используемая конфигурация</translation>
+        <source>Profile in use</source>
+        <translation>Используемый профиль</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37570,6 +37708,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Удаляет используемый профиль после подтверждения.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Два вида профилей: только позывной и локатор либо радио, звук и все настройки.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Эти профили сразу меняют только позывной и локатор: радио, звук и настройки остаются как есть.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Эти профили меняют всё: радио, звук, настройки, позывной и локатор. Окно закроется и через несколько секунд откроется снова.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Использует позывной и локатор этого профиля. Радио и звук не меняются.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Список профилей с радио, звуком и настройками: создание, переименование и удаление.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Меняет радио, звук и все настройки на те, что в этом профиле. Декодирования на экране остаются.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

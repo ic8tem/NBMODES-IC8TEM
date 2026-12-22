@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>כתובת ויציאה של שרת ה-TCI עבור תצורה זו.
+        <translation>כתובת ויציאה של שרת ה-TCI עבור פרופיל זה.
 ריק = localhost:40001.
 ExpertSDR3 / SunSDR: יציאה 40001; Thetis: יציאה 50001.
 הוסף #2 כדי להשתמש במקלט השני (למשל localhost:40001#2).
@@ -17233,6 +17233,240 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>משדר-משיב מהפך: יש לשדר את ה-uplink ב-LSB (קבע את הגדרות › רדיו › מצב ל-“ללא” והעבר את ה-VFO של TX ל-LSB/LSB-D במכשיר), אחרת טוני ה-FT8 מגיעים הפוכים.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>שנה שם פרופיל</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>הפרופיל החדש הוא עותק של הפרופיל שבשימוש.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>עבור אליו עכשיו, ולאחר מכן בחר את הרדיו והשמע שלו בהגדרות</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>השם לא יכול להכיל / או \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>טיונר האנטנה פועל: המתן עד שיסיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>כרגע Multi Answer עובד עם כמה תחנות: המתן עד שיסיים, או כבה אותו, לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>כבה את ציד W&amp;P+ לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>כבה את נעילת הקריאה לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>מתבצע ייבוא QSO: המתן עד שיסתיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>סגור את החלון הפתוח לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>מחליף פרופיל: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>סוגר את הרדיו ואת השמע…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>פותח את הפרופיל…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>קורא את ההגדרות…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>מפעיל את הרדיו ואת השמע…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>פרופילים: רדיו, שמע והגדרות</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>לכל פרופיל יש רדיו, שמע והגדרות משלו, וגם אות קריאה ולוקטור משלו.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>בשימוש</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>כניסת שמע</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>עבור לפרופיל זה</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>חדש…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>שנה שם…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>לא ניתן למחוק את הפרופיל שבשימוש: עבור תחילה לפרופיל אחר.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>לא ניתן לכתוב לקובץ ההגדרות: שום דבר לא השתנה.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>למחוק את הפרופיל %1, עם הרדיו, השמע וכל ההגדרות שלו?
+לא ניתן לבטל פעולה זו.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>אין פרופיל בשם %1. התוכנה פתחה את האחרון שהיה בשימוש: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>התוכנה MAP65 או QMAP עדיין פתוחה, אבל הפרופיל %1 לא שולח אליה שום אות.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>אות קריאה ולוקטור</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>רדיו, שמע והגדרות</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>חדש, שנה שם, מחק…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>רדיו, שמע והגדרות: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>פרופיל: אות קריאה ולוקטור, או רדיו, שמע והגדרות; הפענוחים נשארים</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>פרופיל</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>שם הפרופיל</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 ערכים יוחלו בהפעלה הבאה של NBMODES (סיסמאות, מיקומי חלונות, פרופילים אחרים, תיקיות, פורטים של הרדיו, כרטיסי קול, אות קריאה ולוקטור לא ישתנו). להמשיך?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>פרופיל חדש</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>עריכת פרופיל</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>לוקטור</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>הזן שם.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>השם הזה כבר בשימוש.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>הזן אות קריאה תקין.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>הזן לוקטור כמו JN35 או JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>הפסק לשדר לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>כבה את אפשר Tx ואת כוונון לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>יש QSO בעיצומו: סיים אותו או נקה את DX Call לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>סגור את חלון רשום QSO לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>רשום את ה-QSO שהסתיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>פרופילים</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>השינויים שלך לא נשמרו.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>מחק פרופיל</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>למחוק את הפרופיל %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>מחק…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>פרופיל חדש…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>ערוך פרופיל זה…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>מחק פרופיל זה…</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>פרופיל: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>פרופיל 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>פרופיל חדש: שם, אות קריאה ולוקטור</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20001,8 +20235,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>השינויים נכנסים לתוקף אחרי הפעלה מחדש של WSJT-X. משותף לכל תצורות התחנה במופע זה.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>השינויים נכנסים לתוקף אחרי הפעלה מחדש של NBMODES. משותף לכל הפרופילים במופע זה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20384,8 +20618,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביציאה, אל תשמור את DX Call ואת DX Grid: הם ריקים בהפעלה הבאה. החלפת תצורה מפעילה מחדש את התוכנה, ולכן הם מתרוקנים גם אז.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביציאה, אל תשמור את DX Call ואת DX Grid: הם ריקים בהפעלה הבאה. מעבר לפרופיל עם רדיו, שמע והגדרות משלו פותח מחדש את החלון, ולכן הם מתרוקנים גם אז.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22725,6 +22959,10 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בטל (ביטול) או החל (אישור) את שינויי התצורה, כולל&lt;/p&gt;&lt;p&gt;איפוס ממשק הרדיו והחלת שינויים בכרטיס הקול&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כשאתה סוגר את NBMODES ומאשר את היציאה, הרדיו נכבה דרך CAT. לעולם לא בזמן שידור או כש-TX מאופשר, אחרי שגיאת CAT או קריסה, כש-CAT מופעל מחדש, בהחלפת פרופיל או בעדכון, או בזמן ש-NBMODES משתף את הרדיו (שרת Rigctl או TCI). Hamlib ו-CAT מובנה בפורט טורי או USB; לא TCI ולא מכשירי רדיו ברשת. כבוי כברירת מחדל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27266,6 +27504,63 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ לחיצה כפולה על צבע כדי לערוך אותו.&lt;/p&gt;&lt;p&gt;לחיצה ימנית להוספה או מחיקה של צבעים.&lt;/p&gt;&lt;p&gt;הצבעים למעלה מייצגים אותות חלשים&lt;/p&gt;&lt;p&gt;והצבעים למטה מייצגים אותות&lt;/p&gt;&lt;p&gt;חזקים. אפשר עד 256 צבעים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>שני סוגי פרופילים: רק אות קריאה ולוקטור, או רדיו, שמע וכל ההגדרות.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>פרופילים אלה משנים רק את אות הקריאה והלוקטור, מיד: הרדיו, השמע וההגדרות נשארים כמו שהם.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>פרופילים אלה משנים הכול: רדיו, שמע, הגדרות, אות קריאה ולוקטור. החלון נסגר ונפתח שוב תוך כמה שניות.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>משתמש באות הקריאה ובלוקטור של פרופיל זה. הרדיו והשמע לא משתנים.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>רשימת הפרופילים עם רדיו, שמע והגדרות: ליצור, לשנות שם או למחוק.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>מחליף את הרדיו, השמע וכל ההגדרות לאלה של פרופיל זה. הפענוחים שעל המסך נשארים.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>יוצר פרופיל נוסף, למשל לעבודה ניידת או לאות קריאה מיוחד.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>משנה את השם ואת אות הקריאה של הפרופיל שבשימוש.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>מוחק את הפרופיל שבשימוש, אחרי אישור.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>הפרופיל שבשימוש: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>הפרופיל שהתבקש עם --config: %1 (לא מוחל על ידי --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>הפרופיל שבשימוש</translation>
     </message>
 </context>
 </TS>

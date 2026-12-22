@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresa și portul serverului TCI pentru această configurație.
+        <translation>Adresa și portul serverului TCI pentru acest profil.
 Gol = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Adaugă #2 pentru a folosi al doilea receptor (de ex. localhost:40001#2).
@@ -17235,6 +17235,240 @@ este deja în CALL3.TXT, vrei să-l înlocuiești?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Transponder inversor: uplink-ul trebuie transmis în LSB (setează Setări › Radio › Mod pe „Niciunul” și pune VFO-ul TX în LSB/LSB-D pe radio), altfel tonurile FT8 ajung inversate.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Redenumește profilul</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Noul profil este o copie a celui în uz.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Comută la el acum, apoi alege radioul și audio-ul lui în Setări</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Numele nu poate conține / sau \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Tunerul de antenă lucrează: așteaptă să termine înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer lucrează cu câteva stații: așteaptă să termine, sau oprește-l, înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Oprește Hunt W&amp;P+ înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Oprește blocarea indicativului înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Se importă QSO-uri: așteaptă să se termine înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Închide fereastra deschisă înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Se schimbă profilul: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Se deconectează radioul și audio-ul…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Se deschide profilul…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Se citesc setările…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Se pornesc radioul și audio-ul…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiluri: radio, audio și setări</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Fiecare profil are radioul, audio-ul și setările lui, precum și indicativul și locatorul lui.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>În uz</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Intrare audio</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Comută la acest profil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nou…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Redenumește…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profilul în uz nu poate fi șters: comută mai întâi la altul.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Fișierul de setări nu poate fi scris: nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Ștergi profilul %1, cu radioul, audio-ul și toate setările lui?
+Acțiunea nu poate fi anulată.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Nu există niciun profil cu numele %1. Programul a deschis ultimul profil folosit: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 sau QMAP este încă deschis, dar profilul %1 nu îi trimite niciun semnal.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Indicativ și locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio și setări</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nou, redenumește, șterge…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio și setări: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: indicativ și locator, sau radio, audio și setări; decodările rămân</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Numele profilului</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 valori vor fi aplicate la următoarea pornire a NBMODES (parolele, pozițiile ferestrelor, celelalte profiluri, dosarele, porturile radioului, plăcile de sunet, indicativul și locatorul nu sunt atinse). Continui?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Profil nou</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Editează profilul</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Introdu un nume.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Acest nume este deja folosit.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Introdu un indicativ valid.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Introdu un locator precum JN35 sau JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Oprește transmisia înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Oprește Activează Tx și Tune înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Un QSO este în curs: termină-l sau șterge indicativul DX înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Închide fereastra Log QSO înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Înregistrează QSO-ul terminat înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profiluri</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Modificările tale nu au fost salvate.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Șterge profilul</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Ștergi profilul %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Șterge…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Profil nou…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Editează acest profil…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Șterge acest profil…</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Profil nou: nume, indicativ și locator</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20003,8 +20237,8 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Modificările se aplică după repornirea WSJT-X. Comune tuturor configurațiilor de stație din această instanță.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Modificările se aplică după repornirea NBMODES. Comune tuturor profilurilor din această instanță.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20386,8 +20620,8 @@ perioada liniștită în care se face decodarea.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La ieșire nu păstra Indicativul DX și Grila DX: sunt goale la pornirea următoare. Schimbarea configurației repornește programul, deci sunt golite și atunci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La ieșire nu păstra Indicativul DX și Grila DX: sunt goale la pornirea următoare. Comutarea la un profil cu radio, audio și setări proprii deschide din nou fereastra, deci sunt golite și atunci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22727,6 +22961,10 @@ Clic dreapta pentru opțiunile de inserare și ștergere.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Renunță (Anulare) sau aplică (OK) modificările configurației, inclusiv&lt;/p&gt;&lt;p&gt;resetarea interfeței radio și aplicarea oricăror modificări ale plăcii de sunet&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Când închizi NBMODES și confirmi ieșirea, oprește radioul prin CAT. Niciodată în timpul unei transmisii sau cu Tx activat, după o eroare CAT sau o cădere a programului, când CAT repornește, când schimbi profilul sau actualizezi, ori cât timp NBMODES partajează radioul (server Rigctl sau TCI). Hamlib și CAT nativ pe port serial sau USB; nu pentru TCI sau radiouri în rețea. Oprit implicit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27270,6 +27508,63 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dublu clic pe o culoare pentru a o edita.&lt;/p&gt;&lt;p&gt;Clic dreapta pentru a insera sau șterge culori.&lt;/p&gt;&lt;p&gt;Culorile de sus reprezintă semnale slabe&lt;/p&gt;&lt;p&gt;iar culorile de jos reprezintă semnale&lt;/p&gt;&lt;p&gt;puternice. Poți avea până la 256 de culori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Două feluri de profiluri: doar indicativ și locator, sau radio, audio și toate setările.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Aceste profiluri schimbă doar indicativul și locatorul, imediat: radioul, audio-ul și setările rămân cum sunt.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Aceste profiluri schimbă tot: radioul, audio-ul, setările, indicativul și locatorul. Fereastra se închide și se deschide din nou în câteva secunde.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Folosește indicativul și locatorul acestui profil. Radioul și audio-ul nu se schimbă.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Lista profilurilor cu radio, audio și setări: creează, redenumește sau șterge unul.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Schimbă radioul, audio-ul și toate setările cu cele ale acestui profil. Decodările de pe ecran rămân.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Creează un alt profil, de exemplu pentru portabil sau pentru un indicativ special.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Schimbă numele și indicativul profilului în uz.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Șterge profilul în uz, după o confirmare.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil în uz: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil cerut cu --config: %1 (--view-cfg nu îl aplică)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profil în uz</translation>
     </message>
 </context>
 </TS>

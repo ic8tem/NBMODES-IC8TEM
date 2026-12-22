@@ -1729,12 +1729,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>此配置所用 TCI 服务器的地址和端口.
+        <translation>此配置文件所用 TCI 服务器的地址和端口.
 留空 = localhost:40001.
 ExpertSDR3 / SunSDR: 端口 40001; Thetis: 端口 50001.
 添加 #2 可使用第二接收机 (例如 localhost:40001#2).
@@ -20749,6 +20749,144 @@ Start?</source>
         <translation>删除此配置文件…</translation>
     </message>
     <message>
+        <source>Rename profile</source>
+        <translation>重命名配置文件</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>新配置文件是当前配置文件的副本。</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>立即切换到它，然后在设置中选择其电台和音频</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>名称不能包含 / 或 \。</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>天线调谐器正在工作：更换配置文件前请等待其完成</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer 正在与一些电台通联：更换配置文件前请等待其完成或将其关闭</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>更换配置文件前请关闭狩猎 W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>更换配置文件前请关闭呼号守候</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>正在导入 QSO：更换配置文件前请等待其完成</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>更换配置文件前请关闭已打开的窗口</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>正在更换配置文件：%1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>正在断开电台和音频…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>正在打开配置文件…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>正在读取设置…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>正在启动电台和音频…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>配置文件：电台、音频和设置</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>每个配置文件都有自己的电台、音频和设置，以及自己的呼号和网格定位。</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>正在使用</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>音频输入</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>切换到此配置文件</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>新建…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>重命名…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>无法删除正在使用的配置文件：请先切换到其他配置文件。</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>无法写入设置文件：未做任何更改。</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>删除配置文件 %1 及其电台、音频和所有设置？
+此操作无法撤销。</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>没有名为 %1 的配置文件。程序已打开上次使用的配置文件：%2。</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 或 QMAP 仍然打开，但配置文件 %1 不会向其发送任何信号。</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>呼号和网格定位</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>电台、音频和设置</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>新建、重命名、删除…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>电台、音频和设置：%1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>配置文件：呼号和网格定位，或电台、音频和设置；解码保留</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>配置文件</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>配置文件名称</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>配置文件 1</translation>
@@ -21005,8 +21143,8 @@ Start?</source>
         <translation>在 %1 中未找到设置</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 个值将在 NBMODES 下次启动时应用（密码、窗口位置、其他配置、文件夹、电台端口、声卡、呼号和网格不受影响）。继续吗？</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 个值将在 NBMODES 下次启动时应用（密码、窗口位置、其他配置文件、文件夹、电台端口、声卡、呼号和网格不受影响）。继续吗？</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -27716,8 +27854,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>重启 WSJT-X 后生效。本实例中的所有电台配置共用此设置。</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>重启 NBMODES 后生效。本实例中的所有配置文件共用此设置。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -27736,8 +27874,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;退出时不保留 DX 呼号和 DX 网格: 下次启动时它们为空。切换配置会重启程序，因此那时也会清空。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;退出时不保留 DX 呼号和 DX 网格: 下次启动时它们为空。切换到拥有自己的电台、音频和设置的配置文件会重新打开窗口，因此那时也会清空。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -28686,8 +28824,8 @@ Right click for insert and delete options.</source>
         <translation>关闭软件时关闭电台</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当您关闭 NBMODES 并确认退出时，通过 CAT 关闭电台。在发射期间或已启用发射时、CAT 出错或崩溃后、CAT 重启时、切换配置或更新时，或 NBMODES 共享电台时（Rigctl 或 TCI 服务器）绝不执行。适用于串口或 USB 端口上的 Hamlib 和原生 CAT；不适用于 TCI 或网络电台。默认关闭。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;当您关闭 NBMODES 并确认退出时，通过 CAT 关闭电台。在发射期间或已启用发射时、CAT 出错或崩溃后、CAT 重启时、切换配置文件或更新时，或 NBMODES 共享电台时（Rigctl 或 TCI 服务器）绝不执行。适用于串口或 USB 端口上的 Hamlib 和原生 CAT；不适用于 TCI 或网络电台。默认关闭。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -35144,13 +35282,13 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>正在使用的配置：%1</translation>
+        <source>Profile in use: %1</source>
+        <translation>正在使用的配置文件：%1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>用 --config 请求的配置：%1（--view-cfg 不会应用）</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>用 --config 请求的配置文件：%1（--view-cfg 不会应用）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -35282,8 +35420,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>正在使用的配置</translation>
+        <source>Profile in use</source>
+        <translation>正在使用的配置文件</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -38381,6 +38519,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>确认后删除当前配置文件。</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>两种配置文件：仅呼号和网格，或电台、音频和所有设置。</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>这些配置文件只更改呼号和网格，立即生效：电台、音频和设置保持不变。</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>这些配置文件会更改全部内容：电台、音频、设置、呼号和网格。窗口会关闭，几秒钟后重新打开。</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>使用此配置文件的呼号和网格。电台和音频不变。</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>包含电台、音频和设置的配置文件列表：新建、重命名或删除。</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>将电台、音频和所有设置更改为此配置文件的内容。屏幕上的解码保留。</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

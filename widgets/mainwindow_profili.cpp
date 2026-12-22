@@ -233,7 +233,7 @@ namespace
     auto * name = new QLineEdit {nbm::fullprof::shown (renaming), &d};
     name->setMaxLength (nbm::fullprof::kMaxName);
     name->setMinimumWidth (260);
-    form->addRow (QCoreApplication::translate ("MainWindow", "Name"), name);
+    form->addRow (QCoreApplication::translate ("MainWindow", "Profile name"), name);
     QCheckBox * go {nullptr};
     if (now)
       {
@@ -447,7 +447,7 @@ void MainWindow::nbmFullDialog ()
   list->setObjectName (QStringLiteral ("nbmFullProfilesList"));
   list->setRootIsDecorated (false);
   list->setAllColumnsShowFocus (true);
-  list->setHeaderLabels ({tr ("Name"), tr ("In use"), tr ("Callsign"), tr ("Radio"), tr ("Audio input")});
+  list->setHeaderLabels ({tr ("Profile name"), tr ("In use"), tr ("Callsign"), tr ("Radio"), tr ("Audio input")});
   auto button = [&d] (QString const& text, char const * name) {
       auto * b = new QPushButton {text, &d};
       b->setObjectName (QLatin1String (name));

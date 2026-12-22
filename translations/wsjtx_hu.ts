@@ -2030,12 +2030,12 @@ Alkalmazzam őket?</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>A TCI szerver címe és portja ehhez a konfigurációhoz.
+        <translation>A TCI szerver címe és portja ehhez a profilhoz.
 Üres = localhost:40001.
 ExpertSDR3 / SunSDR: 40001-es port; Thetis: 50001-es port.
 A második vevő használatához írja hozzá: #2 (pl. localhost:40001#2).
@@ -20001,6 +20001,144 @@ Indítja?</translation>
         <translation>Ennek a profilnak a törlése…</translation>
     </message>
     <message>
+        <source>Rename profile</source>
+        <translation>Profil átnevezése</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Az új profil a használatban lévő profil másolata.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Váltás rá most, majd a rádió és a hang kiválasztása a Beállításokban</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>A név nem tartalmazhat / vagy \ karaktert.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Az antennahangoló működik: profilváltás előtt várja meg, amíg befejezi</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>A Multi Answer állomásokkal forgalmaz: profilváltás előtt várja meg, amíg befejezi, vagy kapcsolja ki</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Profilváltás előtt kapcsolja ki a W&amp;P+ vadászatot</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Profilváltás előtt kapcsolja ki a hívójel-figyelést</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO-k importálása folyik: profilváltás előtt várja meg, amíg befejeződik</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Profilváltás előtt zárja be a nyitott ablakot</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Profilváltás folyamatban: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>A rádió és a hang leállítása…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>A profil megnyitása…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>A beállítások beolvasása…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>A rádió és a hang indítása…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profilok: rádió, hang és beállítások</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Minden profilnak saját rádiója, hangja és beállításai vannak, valamint saját hívójele és lokátora.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Használatban</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hangbemenet</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Váltás erre a profilra</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Új…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Átnevezés…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>A használatban lévő profil nem törölhető: előbb váltson egy másikra.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>A beállításfájl nem írható: semmi sem változott.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Törli a(z) %1 profilt a rádiójával, a hangjával és az összes beállításával együtt?
+Ez nem vonható vissza.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Nincs %1 nevű profil. A program a legutóbb használtat nyitotta meg: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>A MAP65 vagy a QMAP még nyitva van, de a(z) %1 profil nem küld neki jelet.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Hívójel és lokátor</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Rádió, hang és beállítások</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Új, átnevezés, törlés…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Rádió, hang és beállítások: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: hívójel és lokátor, vagy rádió, hang és beállítások; a dekódolások megmaradnak</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profil neve</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>1. profil</translation>
@@ -20257,8 +20395,8 @@ Indítja?</translation>
         <translation>Nem találhatók beállítások itt: %1</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 érték lesz alkalmazva az NBMODES következő indításakor (a jelszavak, ablakpozíciók, más konfigurációk, mappák, rádióportok, hangkártyák, hívójel és lokátor érintetlenek maradnak). Folytatja?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 érték lesz alkalmazva az NBMODES következő indításakor (a jelszavak, ablakpozíciók, más profilok, mappák, rádióportok, hangkártyák, hívójel és lokátor érintetlenek maradnak). Folytatja?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -26686,8 +26824,8 @@ Jobb klikk a beillesztési és törlési lehetőségekhez.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>A módosítások a WSJT-X újraindítása után lépnek életbe. Ebben a példányban minden állomáskonfigurációra érvényes.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>A módosítások az NBMODES újraindítása után lépnek életbe. Ebben a példányban minden profilra érvényes.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -26706,8 +26844,8 @@ Jobb klikk a beillesztési és törlési lehetőségekhez.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kilépéskor a DX hívójel és a DX lokátor nem marad meg: a következő indításkor üresek. A konfiguráció váltása újraindítja a programot, így ekkor is kiürülnek.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kilépéskor a DX hívójel és a DX lokátor nem marad meg: a következő indításkor üresek. Ha saját rádióval, hanggal és beállításokkal rendelkező profilra vált, az ablak újra megnyílik, így ekkor is kiürülnek.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27828,8 +27966,8 @@ Kattintás, SHIFT+kattintás és CTRL+kattintás az elemek kijelöléséhez</tra
         <translation>Rádió kikapcsolása bezáráskor</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amikor bezárja az NBMODES-t és megerősíti a kilépést, kikapcsolja a rádiót CAT-en keresztül. Soha adás közben vagy engedélyezett TX mellett, CAT hiba vagy összeomlás után, a CAT újraindulásakor, konfigurációváltáskor vagy frissítéskor, illetve amíg az NBMODES megosztja a rádiót (Rigctl vagy TCI szerver). Hamlib és natív CAT soros vagy USB-porton; TCI vagy hálózati rádiók nem. Alapértelmezés szerint ki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Amikor bezárja az NBMODES-t és megerősíti a kilépést, kikapcsolja a rádiót CAT-en keresztül. Soha adás közben vagy engedélyezett TX mellett, CAT hiba vagy összeomlás után, a CAT újraindulásakor, profilváltáskor vagy frissítéskor, illetve amíg az NBMODES megosztja a rádiót (Rigctl vagy TCI szerver). Hamlib és natív CAT soros vagy USB-porton; TCI vagy hálózati rádiók nem. Alapértelmezés szerint ki.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34286,13 +34424,13 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Használatban lévő konfiguráció: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Használatban lévő profil: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>A --config kapcsolóval kért konfiguráció: %1 (a --view-cfg nem alkalmazza)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>A --config kapcsolóval kért profil: %1 (a --view-cfg nem alkalmazza)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34424,8 +34562,8 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Használatban lévő konfiguráció</translation>
+        <source>Profile in use</source>
+        <translation>Használatban lévő profil</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37523,6 +37661,30 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Törli a használatban lévő profilt, megerősítés után.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Kétféle profil: csak hívójel és lokátor, vagy rádió, hang és az összes beállítás.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Ezek a profilok csak a hívójelet és a lokátort változtatják meg, azonnal: a rádió, a hang és a beállítások nem változnak.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Ezek a profilok mindent megváltoztatnak: a rádiót, a hangot, a beállításokat, a hívójelet és a lokátort. Az ablak bezárul, és néhány másodperc múlva újra megnyílik.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Ennek a profilnak a hívójelét és lokátorát használja. A rádió és a hang nem változik.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>A rádiót, hangot és beállításokat tartalmazó profilok listája: létrehozás, átnevezés vagy törlés.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Ennek a profilnak a rádiójára, hangjára és összes beállítására vált. A képernyőn lévő dekódolások megmaradnak.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

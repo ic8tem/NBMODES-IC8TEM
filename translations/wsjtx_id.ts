@@ -1563,12 +1563,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Alamat dan port server TCI untuk konfigurasi ini.
+        <translation>Alamat dan port server TCI untuk profil ini.
 Kosong = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Tambahkan #2 untuk memakai penerima kedua (mis. localhost:40001#2).
@@ -17231,6 +17231,240 @@ sudah ada di CALL3.TXT, apakah Anda ingin menggantinya?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Transponder pembalik: uplink harus dipancarkan dalam LSB (atur Pengaturan › Radio › Mode ke “Tidak ada” dan pasang VFO TX di LSB/LSB-D pada radio), jika tidak nada FT8 tiba terbalik.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Ganti nama profil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Profil baru adalah salinan profil yang sedang dipakai.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Beralih ke profil itu sekarang, lalu pilih radio dan audionya di Pengaturan</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Nama tidak boleh berisi / atau \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Tuner antena sedang bekerja: tunggu sampai selesai sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer sedang mengontak beberapa stasiun: tunggu sampai selesai, atau matikan, sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Matikan Hunt W&amp;P+ sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Matikan kunci panggilan sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO sedang diimpor: tunggu sampai selesai sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Tutup jendela yang terbuka sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Sedang mengganti profil: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Menutup radio dan audio…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Membuka profil…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Membaca pengaturan…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Memulai radio dan audio…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profil: radio, audio, dan pengaturan</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Setiap profil punya radio, audio, dan pengaturan sendiri, serta tanda panggil dan lokator sendiri.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Dipakai</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Masukan audio</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Beralih ke profil ini</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Baru…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Ganti nama…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profil yang sedang dipakai tidak dapat dihapus: beralihlah dulu ke profil lain.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>File pengaturan tidak dapat ditulis: tidak ada yang diubah.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Hapus profil %1, beserta radio, audio, dan semua pengaturannya?
+Tindakan ini tidak dapat dibatalkan.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Tidak ada profil bernama %1. Program membuka profil yang terakhir dipakai: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 atau QMAP masih terbuka, tetapi profil %1 tidak mengirim sinyal apa pun ke program itu.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Tanda panggil dan lokator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio, dan pengaturan</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Baru, ganti nama, hapus…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio, dan pengaturan: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: tanda panggil dan lokator, atau radio, audio, dan pengaturan; dekode tetap ada</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Nama profil</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 nilai akan diterapkan saat NBMODES dijalankan berikutnya (kata sandi, posisi jendela, profil lain, folder, port radio, kartu suara, tanda panggil, dan lokator tidak diubah). Lanjutkan?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Profil baru</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Edit profil</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Masukkan nama.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Nama itu sudah dipakai.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Masukkan tanda panggil yang valid.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Masukkan lokator seperti JN35 atau JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Hentikan pemancaran sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Matikan Aktifkan Tx dan Tune sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO sedang berlangsung: selesaikan, atau kosongkan Tanda panggil DX, sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Tutup jendela Catat QSO sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Catat QSO yang sudah selesai sebelum mengganti profil</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Perubahan Anda tidak disimpan.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Hapus profil</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Hapus profil %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Hapus…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Profil baru…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Edit profil ini…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Hapus profil ini…</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Profil baru: nama, tanda panggil, dan lokator</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19999,8 +20233,8 @@ Contoh: radio di 144 MHz untuk menampilkan 10368 MHz -&gt; offset -10224 MHz.</t
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Perubahan berlaku setelah WSJT-X dimulai ulang. Dipakai bersama oleh semua konfigurasi stasiun di instans ini.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Perubahan berlaku setelah NBMODES dimulai ulang. Dipakai bersama oleh semua profil di instans ini.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20382,8 +20616,8 @@ periode senyap saat dekode dilakukan.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saat keluar, jangan simpan Tanda panggil DX dan Grid DX: keduanya kosong pada mulai berikutnya. Mengganti konfigurasi memulai ulang program, jadi saat itu keduanya juga dikosongkan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saat keluar, jangan simpan Tanda panggil DX dan Grid DX: keduanya kosong pada mulai berikutnya. Beralih ke profil dengan radio, audio, dan pengaturan sendiri membuka ulang jendela, jadi saat itu keduanya juga dikosongkan.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22723,6 +22957,10 @@ Klik kanan untuk opsi sisip dan hapus.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Buang (Batal) atau terapkan (OK) perubahan konfigurasi termasuk&lt;/p&gt;&lt;p&gt;mereset antarmuka radio dan menerapkan perubahan kartu suara&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Saat Anda menutup NBMODES dan mengonfirmasi keluar, radio dimatikan via CAT. Tidak pernah selama pemancaran atau saat TX aktif, setelah kesalahan CAT atau crash, saat CAT dimulai ulang, saat mengganti profil atau memperbarui program, atau selama NBMODES berbagi radio (server Rigctl atau TCI). Hamlib dan CAT bawaan pada port serial atau USB; bukan TCI atau radio jaringan. Mati secara default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27262,6 +27500,63 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Klik ganda sebuah warna untuk mengeditnya.&lt;/p&gt;&lt;p&gt;Klik kanan untuk menyisipkan atau menghapus warna.&lt;/p&gt;&lt;p&gt;Warna di bagian atas mewakili sinyal lemah&lt;/p&gt;&lt;p&gt;dan warna di bagian bawah mewakili sinyal&lt;/p&gt;&lt;p&gt;kuat. Anda dapat memiliki hingga 256 warna.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dua jenis profil: hanya tanda panggil dan lokator, atau radio, audio, dan semua pengaturan.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Profil-profil ini hanya mengganti tanda panggil dan lokator, langsung: radio, audio, dan pengaturan tidak berubah.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Profil-profil ini mengganti semuanya: radio, audio, pengaturan, tanda panggil, dan lokator. Jendela ditutup lalu dibuka lagi dalam beberapa detik.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Memakai tanda panggil dan lokator profil ini. Radio dan audio tidak berubah.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Daftar profil dengan radio, audio, dan pengaturan: buat, ganti nama, atau hapus profil.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Mengganti radio, audio, dan semua pengaturan dengan milik profil ini. Dekode di layar tetap ada.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Membuat profil lain, misalnya untuk operasi portabel atau tanda panggil khusus.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Mengubah nama dan tanda panggil profil yang sedang dipakai.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Menghapus profil yang sedang dipakai, setelah konfirmasi.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil yang sedang dipakai: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil yang diminta dengan --config: %1 (tidak diterapkan oleh --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profil yang sedang dipakai</translation>
     </message>
 </context>
 </TS>

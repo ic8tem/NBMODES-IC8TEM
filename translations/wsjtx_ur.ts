@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>اس کنفیگریشن کے لیے TCI سرور کا پتہ اور پورٹ۔
+        <translation>اس پروفائل کے لیے TCI سرور کا پتہ اور پورٹ۔
 خالی = localhost:40001۔
 ExpertSDR3 / SunSDR: پورٹ 40001؛ Thetis: پورٹ 50001۔
 دوسرا ریسیور استعمال کرنے کے لیے #2 لگائیں (مثلاً localhost:40001#2)۔
@@ -17233,6 +17233,240 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>الٹا ٹرانسپونڈر: اپ لنک LSB میں ٹرانسمٹ ہونا چاہیے (Settings › Radio › Mode کو “None” پر سیٹ کریں اور رگ پر TX VFO کو LSB/LSB-D میں رکھیں)، ورنہ FT8 ٹونز الٹے پہنچیں گے۔</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>پروفائل کا نام بدلیں</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>نیا پروفائل استعمال میں موجود پروفائل کی کاپی ہے۔</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>ابھی اس پر جائیں، پھر ترتیبات میں اس کا ریڈیو اور آڈیو منتخب کریں</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>نام میں / یا \ نہیں ہو سکتا۔</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>اینٹینا ٹیونر کام کر رہا ہے: پروفائل بدلنے سے پہلے اس کے ختم ہونے کا انتظار کریں</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer کچھ اسٹیشنز سے رابطے میں ہے: پروفائل بدلنے سے پہلے اس کے ختم ہونے کا انتظار کریں یا اسے بند کریں</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے Hunt W&amp;P+ بند کریں</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے کال لاک بند کریں</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSOs درآمد ہو رہے ہیں: پروفائل بدلنے سے پہلے درآمد ختم ہونے کا انتظار کریں</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے کھلی ہوئی ونڈو بند کریں</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>پروفائل بدل رہا ہے: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>ریڈیو اور آڈیو منقطع ہو رہے ہیں…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>پروفائل کھل رہا ہے…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>ترتیبات پڑھی جا رہی ہیں…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>ریڈیو اور آڈیو شروع ہو رہے ہیں…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>پروفائلز: ریڈیو، آڈیو اور ترتیبات</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>ہر پروفائل کا اپنا ریڈیو، آڈیو اور ترتیبات ہیں، اور اپنا کال سائن اور لوکیٹر بھی ہے۔</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>استعمال میں</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>آڈیو ان پٹ</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>اس پروفائل پر جائیں</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>نیا…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>نام بدلیں…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>استعمال میں موجود پروفائل حذف نہیں ہو سکتا: پہلے کسی دوسرے پروفائل پر جائیں۔</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>ترتیبات کی فائل لکھی نہیں جا سکتی: کچھ نہیں بدلا۔</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>پروفائل %1 کو اس کے ریڈیو، آڈیو اور تمام ترتیبات سمیت حذف کریں؟
+یہ عمل واپس نہیں ہو سکتا۔</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>اس نام کا کوئی پروفائل نہیں: %1۔ پروگرام نے آخری استعمال شدہ پروفائل کھولا: %2۔</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 یا QMAP ابھی تک کھلا ہے، مگر پروفائل %1 اسے کوئی سگنل نہیں بھیجتا۔</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>کال سائن اور لوکیٹر</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>ریڈیو، آڈیو اور ترتیبات</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>نیا، نام بدلیں، حذف کریں…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>ریڈیو، آڈیو اور ترتیبات: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>پروفائل: کال سائن اور لوکیٹر، یا ریڈیو، آڈیو اور ترتیبات؛ ڈی کوڈز باقی رہتے ہیں</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>پروفائل</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>پروفائل کا نام</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>اگلی بار NBMODES شروع کرنے پر %1 قدریں لاگو ہوں گی (پاس ورڈز، ونڈوز کی پوزیشنیں، دوسرے پروفائلز، فولڈرز، ریڈیو پورٹس، ساؤنڈ کارڈز، کال سائن اور لوکیٹر نہیں بدلتے)۔ جاری رکھیں؟</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>نیا پروفائل</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>پروفائل میں ترمیم</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>لوکیٹر</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>نام درج کریں۔</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>یہ نام پہلے سے استعمال میں ہے۔</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>درست کال سائن درج کریں۔</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>لوکیٹر درج کریں، جیسے JN35 یا JN35ab۔</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے ٹرانسمٹ روکیں</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے Enable Tx اور ٹیون بند کریں</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>ایک QSO جاری ہے: پروفائل بدلنے سے پہلے اسے مکمل کریں یا DX Call صاف کریں</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے Log QSO ونڈو بند کریں</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>پروفائل بدلنے سے پہلے مکمل شدہ QSO لاگ کریں</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>پروفائلز</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>آپ کی تبدیلیاں محفوظ نہیں ہوئیں۔</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>پروفائل حذف کریں</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>پروفائل %1 حذف کریں؟</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>حذف کریں…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>نیا پروفائل…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>اس پروفائل میں ترمیم کریں…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>یہ پروفائل حذف کریں…</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>پروفائل: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>پروفائل 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>نیا پروفائل: نام، کال سائن اور لوکیٹر</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20001,8 +20235,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>تبدیلیاں WSJT-X دوبارہ شروع کرنے کے بعد مؤثر ہوں گی۔ اس انسٹینس میں تمام اسٹیشن کنفیگریشنز میں مشترک۔</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>تبدیلیاں NBMODES دوبارہ شروع کرنے کے بعد مؤثر ہوں گی۔ اس انسٹینس کے تمام پروفائلز میں مشترک۔</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20384,8 +20618,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;باہر نکلتے وقت DX Call اور DX Grid نہ رکھیں: اگلے آغاز پر یہ خالی ہوں گے۔ کنفیگریشن بدلنے سے پروگرام دوبارہ شروع ہوتا ہے، اس لیے تب بھی یہ خالی ہو جاتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;باہر نکلتے وقت DX Call اور DX Grid نہ رکھیں: اگلے آغاز پر یہ خالی ہوں گے۔ اپنے ریڈیو، آڈیو اور ترتیبات والے پروفائل پر جانے سے ونڈو دوبارہ کھلتی ہے، اس لیے تب بھی یہ خالی ہو جاتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22725,6 +22959,10 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کنفیگریشن کی تبدیلیاں رد (Cancel) یا لاگو (OK) کریں، بشمول&lt;/p&gt;&lt;p&gt;ریڈیو انٹرفیس کو ری سیٹ کرنا اور ساؤنڈ کارڈ کی کوئی بھی تبدیلی لاگو کرنا&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;جب آپ NBMODES بند کریں اور باہر نکلنے کی تصدیق کریں تو CAT کے ذریعے ریڈیو بند کریں۔ کبھی نہیں: ٹرانسمٹ کے دوران یا TX فعال ہونے پر، CAT کی خرابی یا کریش کے بعد، CAT کے دوبارہ شروع ہونے پر، پروفائل بدلتے یا اپ ڈیٹ کرتے وقت، یا جب NBMODES ریڈیو شیئر کر رہا ہو (Rigctl یا TCI سرور)۔ سیریل یا USB پورٹ پر Hamlib اور بلٹ ان CAT؛ TCI یا نیٹ ورک ریڈیو نہیں۔ بطور طے شدہ بند۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27266,6 +27504,63 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;کسی رنگ میں ترمیم کے لیے اس پر ڈبل کلک کریں۔&lt;/p&gt;&lt;p&gt;رنگ داخل یا حذف کرنے کے لیے دائیں کلک کریں۔&lt;/p&gt;&lt;p&gt;اوپر کے رنگ کمزور سگنلز کو ظاہر کرتے ہیں&lt;/p&gt;&lt;p&gt;اور نیچے کے رنگ طاقتور&lt;/p&gt;&lt;p&gt;سگنلز کو۔ آپ 256 رنگ تک رکھ سکتے ہیں۔&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>پروفائلز کی دو قسمیں: صرف کال سائن اور لوکیٹر، یا ریڈیو، آڈیو اور تمام ترتیبات۔</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>یہ پروفائلز صرف کال سائن اور لوکیٹر فوراً بدلتے ہیں: ریڈیو، آڈیو اور ترتیبات جوں کی توں رہتی ہیں۔</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>یہ پروفائلز سب کچھ بدلتے ہیں: ریڈیو، آڈیو، ترتیبات، کال سائن اور لوکیٹر۔ ونڈو بند ہو کر چند سیکنڈ میں دوبارہ کھل جاتی ہے۔</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>اس پروفائل کا کال سائن اور لوکیٹر استعمال کرتا ہے۔ ریڈیو اور آڈیو نہیں بدلتے۔</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>ریڈیو، آڈیو اور ترتیبات والے پروفائلز کی فہرست: بنائیں، نام بدلیں یا حذف کریں۔</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>ریڈیو، آڈیو اور تمام ترتیبات کو اس پروفائل کے مطابق بدلتا ہے۔ اسکرین پر موجود ڈی کوڈز باقی رہتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>ایک اور پروفائل بناتا ہے، مثلاً پورٹیبل یا خصوصی کال سائن کے لیے۔</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>استعمال میں موجود پروفائل کا نام اور کال سائن بدلتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>تصدیق کے بعد استعمال میں موجود پروفائل حذف کرتا ہے۔</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>استعمال میں موجود پروفائل: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>پروفائل جو --config سے مانگا گیا: %1 (--view-cfg اسے لاگو نہیں کرتا)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>استعمال میں موجود پروفائل</translation>
     </message>
 </context>
 </TS>

@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresa a port serveru TCI pro tuto konfiguraci.
+        <translation>Adresa a port serveru TCI pro tento profil.
 Prázdné = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Přidejte #2 pro použití druhého přijímače (např. localhost:40001#2).
@@ -17235,6 +17235,240 @@ je již v CALL3.TXT, chcete jej nahradit?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertující transpondér: uplink se musí vysílat v LSB (nastavte Nastavení › Rádio › Mód na “Žádný” a přepněte VFO TX v transceiveru na LSB/LSB-D), jinak tóny FT8 dorazí obráceně.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Přejmenovat profil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Nový profil je kopií právě používaného profilu.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Přepnout na něj hned a potom vybrat jeho rádio a zvuk v Nastavení</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Název nesmí obsahovat / ani \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Anténní tuner právě ladí: před změnou profilu počkejte, až skončí</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer právě pracuje s některými stanicemi: před změnou profilu počkejte, až skončí, nebo jej vypněte</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Před změnou profilu vypněte Lovit W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Před změnou profilu vypněte zámek značky</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Importují se QSO: před změnou profilu počkejte, až import skončí</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Před změnou profilu zavřete otevřené okno</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Změna profilu: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Zavírání rádia a zvuku…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Otevírání profilu…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Načítání nastavení…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Spouštění rádia a zvuku…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profily: rádio, zvuk a nastavení</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Každý profil má vlastní rádio, zvuk a nastavení a také vlastní značku a lokátor.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Používá se</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Zvukový vstup</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Přepnout na tento profil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nový…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Přejmenovat…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Používaný profil nelze smazat: nejprve přepněte na jiný.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Do souboru nastavení nelze zapsat: nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Smazat profil %1 s jeho rádiem, zvukem a veškerým nastavením?
+Tuto akci nelze vrátit zpět.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Profil s názvem %1 neexistuje. Program otevřel naposledy použitý: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 nebo QMAP je stále otevřený, ale profil %1 mu neposílá žádný signál.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Značka a lokátor</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Rádio, zvuk a nastavení</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nový, přejmenovat, smazat…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Rádio, zvuk a nastavení: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: značka a lokátor, nebo rádio, zvuk a nastavení; dekódování zůstávají</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Název profilu</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 hodnot se použije při příštím spuštění NBMODES (hesla, pozice oken, jiné profily, složky, porty rádia, zvukové karty, značka a lokátor se nemění). Pokračovat?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nový profil</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Upravit profil</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Zadejte název.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Tento název se už používá.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Zadejte platnou značku.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Zadejte lokátor, například JN35 nebo JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Před změnou profilu zastavte vysílání</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Před změnou profilu vypněte Povolit Tx a Ladění</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Probíhá QSO: před změnou profilu je dokončete nebo vymažte značku DX</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Před změnou profilu zavřete okno Zapsat QSO</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Před změnou profilu zapište dokončené QSO</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profily</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Vaše změny nebyly uloženy.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Smazat profil</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Smazat profil %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Smazat…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nový profil…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Upravit tento profil…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Smazat tento profil…</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nový profil: název, značka a lokátor</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20003,8 +20237,8 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Změny se projeví po restartu WSJT-X. Sdíleno mezi konfiguracemi stanic v této instanci.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Změny se projeví po restartu NBMODES. Sdíleno mezi všemi profily v této instanci.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20386,8 +20620,8 @@ v tiché periodě, kdy probíhá dekódování.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při ukončení neuchovávat Značku DX a Lokátor DX: při dalším spuštění jsou prázdné. Přepnutí konfigurace restartuje program, takže se vyprázdní i tehdy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při ukončení neuchovávat Značku DX a Lokátor DX: při dalším spuštění jsou prázdné. Přepnutí na profil s vlastním rádiem, zvukem a nastavením znovu otevře okno, takže se vyprázdní i tehdy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22727,6 +22961,10 @@ Pravým kliknutím zobrazíte volby vložení a smazání.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zahodit (Zrušit) nebo použít (OK) změny konfigurace včetně&lt;/p&gt;&lt;p&gt;resetu rozhraní rádia a použití změn zvukové karty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Když zavřete NBMODES a potvrdíte ukončení, rádio se vypne přes CAT. Nikdy během vysílání nebo s povoleným Tx, po chybě CAT nebo pádu programu, při restartu CAT, při změně profilu nebo aktualizaci, ani když NBMODES sdílí rádio (server Rigctl nebo TCI). Hamlib a vestavěné CAT na sériovém nebo USB portu; ne TCI ani síťová rádia. Ve výchozím stavu vypnuto.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27270,6 +27508,63 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dvojklikem na barvu ji upravíte.&lt;/p&gt;&lt;p&gt;Pravým kliknutím barvy vložíte nebo smažete.&lt;/p&gt;&lt;p&gt;Barvy nahoře představují slabé signály&lt;/p&gt;&lt;p&gt;a barvy dole představují silné&lt;/p&gt;&lt;p&gt;signály. Můžete mít až 256 barev.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dva druhy profilů: jen značka a lokátor, nebo rádio, zvuk a veškeré nastavení.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Tyto profily mění jen značku a lokátor, a to hned: rádio, zvuk a nastavení zůstávají, jak jsou.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Tyto profily mění všechno: rádio, zvuk, nastavení, značku i lokátor. Okno se zavře a za několik sekund se znovu otevře.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Použije značku a lokátor tohoto profilu. Rádio a zvuk se nezmění.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Seznam profilů s rádiem, zvukem a nastavením: vytvoření, přejmenování nebo smazání.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Změní rádio, zvuk a veškeré nastavení podle tohoto profilu. Dekódování na obrazovce zůstanou.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Vytvoří další profil, například pro portable nebo speciální značku.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Změní název a značku používaného profilu.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Po potvrzení smaže používaný profil.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Používaný profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil požadovaný pomocí --config: %1 (--view-cfg jej nepoužije)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Používaný profil</translation>
     </message>
 </context>
 </TS>

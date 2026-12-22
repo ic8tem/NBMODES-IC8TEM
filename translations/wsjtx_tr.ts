@@ -1912,12 +1912,12 @@ Geri alınan Hamlib yeniden başlatmadan sonra kullanılacak</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Bu yapılandırma için TCI sunucusunun adresi ve portu.
+        <translation>Bu profil için TCI sunucusunun adresi ve portu.
 Boş = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 İkinci alıcıyı kullanmak için #2 ekleyin (ör. localhost:40001#2).
@@ -19801,6 +19801,144 @@ Başlatılsın mı?</translation>
         <translation>Bu profili sil…</translation>
     </message>
     <message>
+        <source>Rename profile</source>
+        <translation>Profili yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Yeni profil, kullanımdaki profilin bir kopyasıdır.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Şimdi ona geç, sonra telsizini ve sesini Ayarlar&apos;da seç</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Ad / veya \ içeremez.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Anten tuneri çalışıyor: profili değiştirmeden önce bitmesini bekleyin</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer bazı istasyonlarla çalışıyor: profili değiştirmeden önce bitmesini bekleyin veya kapatın</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Profili değiştirmeden önce Av W&amp;P+ özelliğini kapatın</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Profili değiştirmeden önce çağrı işareti beklemeyi kapatın</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO&apos;lar içe aktarılıyor: profili değiştirmeden önce bitmesini bekleyin</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Profili değiştirmeden önce açık pencereyi kapatın</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Profil değiştiriliyor: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Telsiz ve ses bağlantısı kesiliyor…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Profil açılıyor…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Ayarlar okunuyor…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Telsiz ve ses başlatılıyor…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiller: telsiz, ses ve ayarlar</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Her profilin kendi telsizi, sesi ve ayarları, ayrıca kendi çağrı işareti ve lokatörü vardır.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Kullanımda</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ses girişi</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Bu profile geç</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Yeni…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Yeniden adlandır…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Kullanımdaki profil silinemez: önce başka bir profile geçin.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>%1 profili telsizi, sesi ve tüm ayarlarıyla birlikte silinsin mi?
+Bu işlem geri alınamaz.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1 adlı bir profil yok. Program son kullanılanı açtı: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 veya QMAP hâlâ açık, ama %1 profili ona hiç sinyal göndermiyor.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Çağrı işareti ve lokatör</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Telsiz, ses ve ayarlar</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Yeni, yeniden adlandır, sil…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Telsiz, ses ve ayarlar: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: çağrı işareti ve lokatör ya da telsiz, ses ve ayarlar; çözümler kalır</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profil adı</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profil 1</translation>
@@ -20057,8 +20195,8 @@ Başlatılsın mı?</translation>
         <translation>%1 içinde ayar bulunamadı</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>NBMODES'in bir sonraki açılışında %1 değer uygulanacak (parolalar, pencere konumları, diğer yapılandırmalar, klasörler, telsiz portları, ses kartları, çağrı işareti ve lokatöre dokunulmaz). Devam edilsin mi?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES&apos;in bir sonraki açılışında %1 değer uygulanacak (parolalar, pencere konumları, diğer profiller, klasörler, telsiz portları, ses kartları, çağrı işareti ve lokatöre dokunulmaz). Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -24702,8 +24840,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu kopyadaki tüm istasyon yapılandırmaları için ortaktır.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu kopyadaki tüm profiller için ortaktır.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -25074,8 +25212,8 @@ diğer kullanıcıları etkilemez.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Çağrı İşareti ve DX Lokatör saklanmaz: bir sonraki açılışta boş olurlar. Yapılandırma değiştirmek programı yeniden başlatır, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Çağrı İşareti ve DX Lokatör saklanmaz: bir sonraki açılışta boş olurlar. Kendi telsizi, sesi ve ayarları olan bir profile geçmek pencereyi yeniden açar, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27672,8 +27810,8 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <translation>Kapanışta telsizi kapat</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES'i kapatıp çıkışı onayladığınızda telsizi CAT üzerinden kapat. Asla yayın sırasında veya TX etkinken, bir CAT hatası veya çökme sonrasında, CAT yeniden başlarken, yapılandırma değiştirilirken veya güncellenirken, ya da NBMODES telsizi paylaşırken (Rigctl veya TCI sunucusu). Seri veya USB porttaki Hamlib ve yerel CAT; TCI veya ağ telsizleri değil. Varsayılan olarak kapalı.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES&apos;i kapatıp çıkışı onayladığınızda telsizi CAT üzerinden kapat. Asla yayın sırasında veya TX etkinken, bir CAT hatası veya çökme sonrasında, CAT yeniden başlarken, profil değiştirilirken veya güncellenirken, ya da NBMODES telsizi paylaşırken (Rigctl veya TCI sunucusu). Seri veya USB porttaki Hamlib ve yerel CAT; TCI veya ağ telsizleri değil. Varsayılan olarak kapalı.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34119,13 +34257,13 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Kullanımdaki yapılandırma: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Kullanımdaki profil: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>--config ile istenen yapılandırma: %1 (--view-cfg tarafından uygulanmaz)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config ile istenen profil: %1 (--view-cfg tarafından uygulanmaz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34257,8 +34395,8 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Kullanımdaki yapılandırma</translation>
+        <source>Profile in use</source>
+        <translation>Kullanımdaki profil</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37356,6 +37494,30 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Kullanımdaki profili bir onaydan sonra siler.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>İki tür profil var: yalnızca çağrı işareti ve lokatör ya da telsiz, ses ve tüm ayarlar.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Bu profiller yalnızca çağrı işaretini ve lokatörü hemen değiştirir: telsiz, ses ve ayarlar olduğu gibi kalır.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Bu profiller her şeyi değiştirir: telsiz, ses, ayarlar, çağrı işareti ve lokatör. Pencere kapanır ve birkaç saniye içinde yeniden açılır.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Bu profilin çağrı işaretini ve lokatörünü kullanır. Telsiz ve ses değişmez.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Telsiz, ses ve ayarları içeren profillerin listesi: oluşturun, yeniden adlandırın veya silin.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Telsizi, sesi ve tüm ayarları bu profildekilerle değiştirir. Ekrandaki çözümler kalır.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>
