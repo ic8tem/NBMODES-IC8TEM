@@ -2,6 +2,7 @@
 
 #include <QString>
 #include <QNetworkReply>
+#include <QPointer>
 
 #include "moc_NetworkAccessManager.cpp"
 
@@ -31,8 +32,10 @@ void NetworkAccessManager::filter_SSL_errors (QNetworkReply * reply, QList<QSslE
   // HTTPS partono da sole (G7VRD, PSKReporter, filtro AP, log); su Windows 7 con certificati radice vecchi ognuna
   // apriva la sua domanda modale sopra la precedente. Una sola alla volta: le altre richieste, finche' l'utente non ha
   // risposto, falliscono come con "Abort" (nessuna eccezione nuova accettata senza chiedere)
-  static bool box_open = false;
-  if (new_errors.size () && box_open)
+  // IC8TEM-Claude (23/12, voce 698): la domanda non ferma piu' il programma (copriva Halt TX, e le richieste automatiche
+  // tornano anche a stazione incustodita). Questa richiesta quindi fallisce; dopo «Ignore» le prossime passano
+  static QPointer<QMessageBox> box;
+  if (new_errors.size () && box)
     {
       // revisione: nel registro quale richiesta e' andata persa (i servizi che non riprovano da soli si rifanno a mano)
       qWarning ("SSL: richiesta %s non fatta, c'e' gia' una domanda aperta sui certificati",
@@ -41,21 +44,25 @@ void NetworkAccessManager::filter_SSL_errors (QNetworkReply * reply, QList<QSslE
     }
   if (new_errors.size ())
     {
-      struct Open {Open () {box_open = true;} ~Open () {box_open = false;}} open;
       QString certs;
       for (auto const& cert : reply->sslConfiguration ().peerCertificateChain ())
         {
           certs += cert.toText () + '\n';
         }
-      if (MessageBox::Ignore == MessageBox::query_message (parent_widget_
-                                                           , tr ("Network SSL/TLS Errors")
-                                                           , message, certs
-                                                           , MessageBox::Abort | MessageBox::Ignore))
-        {
+      box = new MessageBox {MessageBox::Question, tr ("Network SSL/TLS Errors"), MessageBox::Abort | MessageBox::Ignore
+                            , parent_widget_};
+      box->setAttribute (Qt::WA_DeleteOnClose);
+      box->setAttribute (Qt::WA_ShowWithoutActivating);   // non ruba la tastiera a chi sta scrivendo
+      box->setInformativeText (message + QStringLiteral ("\n\n")
+                               + tr ("This request was not made. After \"Ignore\" the next ones go through: if you asked for it yourself, repeat it."));
+      box->setDetailedText (certs);
+      box->setDefaultButton (MessageBox::Abort);
+      connect (box.data (), &QMessageBox::finished, this, [this, new_errors] (int button) {
           // accumulate new SSL error exceptions that have been allowed
-          allowed_ssl_errors_.append (new_errors);
-          reply->ignoreSslErrors (allowed_ssl_errors_);
-        }
+          if (MessageBox::Ignore == button) allowed_ssl_errors_.append (new_errors);
+        });
+      box->setModal (false);
+      box->show ();
     }
   else
     {

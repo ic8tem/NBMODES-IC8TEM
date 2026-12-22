@@ -279,6 +279,7 @@ class MMTTYIF;
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 #include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 #include "widgets/NbmImport.hpp"   // voce 517: nbm::ImportResult dell'importazione in un thread a parte
+#include "widgets/NbmFileAlert.hpp"   // voce 698: guasti di file senza finestre
 #include "widgets/NbmTxIdle.hpp"   // voce 699: niente TX a vuoto o inattesa
 
 class MainWindow
@@ -3800,6 +3801,10 @@ private:
   // tacciono l'Aggancio, Wait & Reply, lo Sprint NCCC, l'Hound e i Reply via UDP
   void nbmFaultTxHold ();
   void nbmFaultTxHoldEnd ();
+  // IC8TEM-Claude (23/12, voce 698): un file che NBMODES scrive da solo non si scrive: riquadro rosso, la TX continua
+  void nbmFileProblem (QString const& file, QString const& title, QString const& text);
+  void nbmFileOk (QString const& file);
+  nbm::FileAlerts m_nbmFileAlerts;
   void nbmFaultTxHeldNote (char const * what);
   bool m_nbmFaultTxHeld {false};
   bool beginDecode(

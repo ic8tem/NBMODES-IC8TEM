@@ -37,6 +37,7 @@ public slots:
   void accept();
 
 signals:
+  void nbmProblem (QString const& title, QString const& text);   // voce 698: da far sapere, senza aspettare un OK
   void acceptQSO (QDateTime const& QSO_date_off, QString const& call, QString const& grid
                   , Radio::Frequency dial_freq, QString const& mode
                   , QString const& rpt_sent, QString const& rpt_received

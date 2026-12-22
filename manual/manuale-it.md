@@ -603,6 +603,11 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
   c'è, il PTT non sale più. Se si ferma a trasmissione partita (cavo USB staccato), NBMODES ferma la TX dopo circa 6
   secondi, anche col Tune. Se la radio non risponde più, la TX si ferma e non riparte finché la radio non torna. In tutti
   questi casi la riaccendi tu con **Abilita TX**.
+- **Meno finestre davanti a Ferma TX** (voce 698): se un file non si scrive (disco pieno, file aperto in un altro
+  programma) o l'elenco LoTW non si scarica, compare un riquadro rosso invece di una finestra, e la trasmissione continua.
+  Quasi tutti spariscono da soli quando il file torna a scriversi. Se `wsjtx.log` dà errore il QSO va lo stesso nel log
+  ADIF e nei log esterni. Se non si scrive neanche il log ADIF, la riga del QSO resta nel registro verboso. La domanda sui
+  certificati di rete non ferma più il programma: quella richiesta non viene fatta e, dopo **Ignora**, passano le prossime.
 - **Decoder MSHV e lavori in sottofondo** (voce 551): due decoder MSHV insieme non fanno più cadere il programma al
   cambio di modo, e un errore del decoder MSHV fa perdere solo quel periodo. Un errore nei lavori in sottofondo (log,
   WAV, CALL3, locatori…) o un disco pieno non chiudono più NBMODES.

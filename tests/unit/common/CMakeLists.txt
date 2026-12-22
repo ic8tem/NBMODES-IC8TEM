@@ -2279,6 +2279,13 @@ target_compile_definitions (test_nbm_tx_idle PRIVATE NBM_SOURCE_DIR="${CMAKE_SOU
 target_link_libraries (test_nbm_tx_idle Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_tx_idle COMMAND test_nbm_tx_idle)
 set_tests_properties (test_nbm_tx_idle PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (23/12, voce 698): guasti di file e di registrazione senza finestre (widgets/NbmFileAlert.hpp)
+add_executable (test_nbm_file_alert test_nbm_file_alert.cpp)
+target_include_directories (test_nbm_file_alert PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_file_alert PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_file_alert Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_file_alert COMMAND test_nbm_file_alert)
+set_tests_properties (test_nbm_file_alert PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo (widgets/NbmTxDefer.hpp, NbmWaitButton.hpp) e audio dal
 # TCI con il TCI giu' (widgets/NbmTciAudioNote.hpp)
 add_executable (test_nbm_tx_defer test_nbm_tx_defer.cpp)

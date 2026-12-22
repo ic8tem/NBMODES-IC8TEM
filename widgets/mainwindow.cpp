@@ -603,8 +603,6 @@ QString m_hisCall0 = "";
 QString earlyDecodes = "";  //ft8md
 
 // IC8TEM-Claude (17/12, voce 487): avvisi modali aperti (uno alla volta, vedi write_all); azzerati in ~MainWindow
-static bool nbm_all_box_open = false;
-static bool nbm_tx_box_open = false;
 QSharedMemory mem_qmap;                     //Memory segment to be shared (optionally) with QMAP
 QMapDecodeBlock qmapcom {};
 QMapSharedMemory * ipc_qmap {nullptr};
@@ -1248,6 +1246,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
   // setup the log QSO dialog
   connect (m_logDlg.data (), &LogQSO::acceptQSO, this, &MainWindow::acceptQSO);
+  // IC8TEM-Claude (23/12, voce 698): i guai della registrazione automatica nel riquadro rosso, senza fermare niente
+  connect (m_logDlg.data (), &LogQSO::nbmProblem, this, [this] (QString const& title, QString const& text) {
+      if (!m_nbmMock) nbmRefuse (title + QStringLiteral (": ") + text, 10000);   // senza disposizione NBM non c'e' il riquadro
+      nbmShowAlert (QStringLiteral ("logdlg"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, title, text, nbm::alerts::kFrontMs);
+    });
   connect (this, &MainWindow::finished, m_logDlg.data (), &LogQSO::close);
 
   // hook up the log book
@@ -1545,7 +1548,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     });
 
   connect (&m_config.lotw_users (), &LotWUsers::LotW_users_error, this, [this] (QString const& reason) {
-      MessageBox::warning_message (this, tr ("Error Loading LotW Users Data"), reason);
+      nbmFileProblem (QStringLiteral ("lotw"), tr ("Error Loading LotW Users Data"), reason);   // voce 698: torna ogni ora
     }, Qt::QueuedConnection);
 
   set_dateTimeQSO(-1);
@@ -1705,16 +1708,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
       if (!result.isEmpty ())   // error
         {
           // IC8TEM-Claude (17/12, voce 487): con «Salva tutto» e il disco pieno o staccato l'errore torna a ogni
-          // periodo; l'avviso modale si apriva dentro il gestore e il successivo gli si apriva sopra. Uno alla volta
-          static bool nbm_wav_box_open = false;
-          LOG_WARN ("WAV: " << result.toStdString ());
-          if (!nbm_wav_box_open)
-            {
-              nbm_wav_box_open = true;
-              MessageBox::critical_message (this, tr("Error Writing WAV File"), result);
-              nbm_wav_box_open = false;
-            }
+          // periodo. Dal 23/12 (voce 698) riquadro rosso: la finestra copriva Halt TX
+          nbmFileProblem (QStringLiteral ("wav"), tr("Error Writing WAV File"), result);
         }
+      else nbmFileOk (QStringLiteral ("wav"));
     });
 
   // Hook up working frequencies.
@@ -3176,7 +3173,6 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
-  nbm_all_box_open = nbm_tx_box_open = false;   // IC8TEM-Claude (17/12, voce 487): la finestra nuova puo' riavvisare
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   nbmLateShutdown ();     // voce 559: idem
   nbm::childproc::stopSilently (&p1);
@@ -3494,8 +3490,8 @@ void MainWindow::save_wave_file(QString const& name, int samples, Frequency freq
 {
   int const sample_capacity = static_cast<int> (sizeof (dec_data.d2) / sizeof (dec_data.d2[0]));
   if (samples <= 0 || samples > sample_capacity) {
-    MessageBox::critical_message (this, tr ("Error Writing WAV File"),
-                                  tr ("%1.wav: invalid sample count %2").arg (name).arg (samples));
+    nbmFileProblem (QStringLiteral ("wav"), tr ("Error Writing WAV File"),   // voce 698: qui a ogni periodo
+                    tr ("%1.wav: invalid sample count %2").arg (name).arg (samples));
     return;
   }
 
@@ -4392,7 +4388,9 @@ void MainWindow::dataSink(qint64 frames)
         int nbfo=1500;
         double f0m1500=m_operatingFrequency.rx ()/1000000.0 + nbfo - 1500;
         int err = savec2_(c2name.constData (),&nsec,&f0m1500, (FCL)c2name.size());
-        if (err!=0) MessageBox::warning_message (this, tr ("Error saving c2 file"), c2name);
+        // voce 698: la finestra fermava anche la decodifica di questo periodo
+        if (err!=0) nbmFileProblem (QStringLiteral ("c2"), tr ("Error saving c2 file"), QString::fromLocal8Bit (c2name));
+        else nbmFileOk (QStringLiteral ("c2"));
       }
     }
     if(m_mode=="WSPR") {
@@ -6283,11 +6281,11 @@ void MainWindow::writeStatusFiles ()
   if (!nbm::status_file::writeAtomic (wsjtxPath, lines.wsjtx, &error)) {
     m_lastStatusFileText.clear ();
     if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-    MessageBox::warning_message (this, tr ("Status File Error")
-                                 , tr ("Cannot open \"%1\" for writing: %2")
-                                 .arg (wsjtxPath).arg (error));
+    nbmFileProblem (QStringLiteral ("status"), tr ("Status File Error")   // voce 698: a ogni cambio di DX
+                    , tr ("Cannot open \"%1\" for writing: %2").arg (wsjtxPath).arg (error));
     return;
   }
+  nbmFileOk (QStringLiteral ("status"));
   auto const nbmodesPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::nbmodesFileName ());
   if (!nbm::status_file::writeAtomic (nbmodesPath, text, &error)) {
     m_lastStatusFileText.clear ();
@@ -15081,11 +15079,17 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
                 << m_logBook.path ().toStdString () << "\"");
-      memory.reset ();   // voce 522: l'avviso resta aperto anche ore, col resto del programma che lavora
-      // voce 585: alla chiusura nessuna finestra; il QSO resta almeno nel registro verboso, da ricopiare
-      if (m_nbmLogAtClose) LOG_WARN ("LOG QSO alla chiusura, riga ADIF da aggiungere a mano: " << ADIF.toStdString ());
-      else MessageBox::warning_message (this, tr ("Log file error"),
-                                        tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
+      // voce 585: il QSO resta almeno nel registro verboso, da ricopiare. Dal 23/12 (voce 698) sempre, non solo alla chiusura,
+      // e senza finestra: copriva Halt TX, e fino all'OK il QSO non andava neanche in UDP, QRZ, Club Log e gli altri log
+      LOG_WARN ("LOG QSO, riga ADIF da aggiungere a mano: " << ADIF.toStdString ());
+      if (!m_nbmLogAtClose)
+        {
+          auto const why = tr ("QSO with %1 is NOT in the log: cannot write to \"%2\". Its ADIF line is in the verbose log, to add it by hand.")
+            .arg (call, m_logBook.path ());
+          if (!m_nbmMock) nbmRefuse (why, 10000);
+          nbmShowAlert (QStringLiteral ("logqso-") + call, nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Log file error"),
+                        why, nbm::alerts::kFrontMs);
+        }
     }
   else
     {
@@ -18327,10 +18331,10 @@ void MainWindow::WSPR_history(Frequency dialFreq, int ndecodes)
 #endif
       ;
     f.close();
+    nbmFileOk (QStringLiteral ("wspr"));
   } else {
-    MessageBox::warning_message (this, tr ("File Error")
-                                 , tr ("Cannot open \"%1\" for append: %2")
-                                 .arg (f.fileName ()).arg (f.errorString ()));
+    nbmFileProblem (QStringLiteral ("wspr"), tr ("File Error")   // voce 698: a ogni periodo e a ogni TX del beacon
+                    , tr ("Cannot open \"%1\" for append: %2").arg (f.fileName ()).arg (f.errorString ()));
   }
 }
 
@@ -19242,22 +19246,11 @@ void MainWindow::write_transmit_entry (QString const& file_name)
 #endif
         ;
       f.close();
+      nbmFileOk (file_name);
     }
   else
-    {
-      auto const& message = tr ("Cannot open \"%1\" for append: %2")
-        .arg (f.fileName ()).arg (f.errorString ());
-      // IC8TEM-Claude (17/12, voce 487): un solo avviso aperto alla volta (vedi write_all)
-      LOG_WARN ("Registro: " << message.toStdString ());
-      if (!nbm_tx_box_open)
-        {
-          nbm_tx_box_open = true;
-          QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-              MessageBox::warning_message (this, tr ("Log File Error"), message);
-              nbm_tx_box_open = false;
-            });
-        }
-    }
+    nbmFileProblem (file_name, tr ("Log File Error"),   // voci 487 e 698: come write_all
+                    tr ("Cannot open \"%1\" for append: %2").arg (f.fileName ()).arg (f.errorString ()));
 }
 
 void MainWindow::readWidebandDecodes()
@@ -20469,8 +20462,9 @@ void MainWindow::writeFoxTxMsgs() {
 #endif
       ;
     f.close();
+    nbmFileOk (QStringLiteral ("fox"));
   } else {
-    MessageBox::warning_message (this, tr("File Open Error"),
+    nbmFileProblem (QStringLiteral ("fox"), tr("File Open Error"),   // voce 698: siamo dentro la preparazione della TX
       tr("Cannot open \"%1\" for append: %2").arg(f.fileName()).arg(f.errorString()));
   }
 }
@@ -20705,21 +20699,15 @@ void MainWindow::write_all(QString txRx, QString message,
       ;
     out.flush ();
     f.flush ();
+    nbmFileOk (QStringLiteral ("alltxt"));
   } else {
     auto const& message2 = tr ("Cannot open \"%1\" for append: %2")
         .arg (f.fileName ()).arg (f.errorString ());
     // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): write_all si
     // chiama per ogni riga decodificata; con ALL.TXT bloccato (antivirus, editor) partiva un avviso modale per riga,
     // uno sopra l'altro (ogni exec annidato fa partire il singleShot seguente): decine di finestre per periodo e un
-    // programma che sembra fermo. Ora un solo avviso aperto alla volta; gli altri casi vanno nel registro.
-    LOG_WARN ("ALL.TXT: " << message2.toStdString ());
-    if (!nbm_all_box_open)
-      {
-        nbm_all_box_open = true;
-        QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-          MessageBox::warning_message(this, tr ("Log File Error"), message2);
-          nbm_all_box_open = false; });
-      }
+    // programma che sembra fermo. Dal 23/12 (voce 698) nessuna finestra: riquadro rosso, al piu' uno al minuto nel registro
+    nbmFileProblem (QStringLiteral ("alltxt"), tr ("Log File Error"), message2);
   }
  }
 }

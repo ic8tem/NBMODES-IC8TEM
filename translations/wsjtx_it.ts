@@ -23826,6 +23826,11 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>TX non avviata: la radio non risponde.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>Il QSO con %1 NON è nel log: non riesco a scrivere in &quot;%2&quot;. La sua riga ADIF è nel registro verboso, da aggiungere a mano.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
         <translation>La scheda audio di uscita si è fermata durante la trasmissione: trasmissione fermata. Controlla il suo cavo, poi premi Abilita TX.</translation>
@@ -25462,6 +25467,11 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>Errori di rete SSL/TLS</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Questa richiesta non è stata fatta. Dopo &quot;Ignora&quot; le prossime passano: se l&apos;avevi chiesta tu, ripetila.</translation>
     </message>
 </context>
 <context>
