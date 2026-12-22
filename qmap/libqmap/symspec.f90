@@ -82,6 +82,10 @@ subroutine symspec(k,ndiskdat,nb,nbslider,nfsample,    &
      k1=k1+kstep
   enddo
 
+! IC8TEM-Claude (22/12, voce 565): se la prima chiamata del minuto arriva tardi (PC occupato, pacchetti persi) il conto
+! degli spettri andava avanti di uno e leggeva campioni non ancora arrivati: qui si aspetta la chiamata dopo
+  if(int(ts+hsym)+npts-1.gt.k) go to 999
+
   ts=ts+hsym
   ja=ts                               !Index of first sample
   jb=ja+npts-1                        !Last sample

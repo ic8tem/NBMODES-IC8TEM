@@ -108,8 +108,8 @@ QString MainWindow::nbmDivBand () const
 // usa davvero la sorgente (rtl_tcp: indirizzo predefinito se il campo e' vuoto; TCI: anche il controllo della radio)
 bool MainWindow::nbmDivRemoteSecondNow () const
 {
-  auto const backend = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
-  auto const device = m_settings->value ("NBM/Sdr/Device").toString ();
+  auto const backend = m_nbmSdrBackend;   // voce 565: quello in uso, anche mentre MAP65 e QMAP ne usano un altro
+  auto const device = m_nbmSdrDevice;
   QString host = device;
   if (backend == QLatin1String ("rtl_tcp"))
     host = nbm::rtltcp::parseDevice (device).host;
@@ -147,7 +147,7 @@ void MainWindow::nbmDivBrakeLog (DecodedText const& d)
   bool const toMe = !me.isEmpty () && Radio::base_callsign (msg.section (QLatin1Char (' '), 0, 0)) == me;
   if (!cq && !toMe) return;
   LOG_INFO ("Doppio ascolto (voce 450): risposta automatica bloccata, riga solo S da un ricevitore lontano ("
-            << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << msg);
+            << m_nbmSdrBackend << "): " << msg);
 }
 
 // cambio di modo: i periodi aperti si chiudono col passo vecchio
@@ -228,7 +228,7 @@ bool MainWindow::nbmDivRefuseUdpReply (QString const& hms, QString const& msg)
   m_nbmDivGuard.prune (nowMs ());   // righe vecchie anche col secondo canale fermo da ore (revisione 16/12, punto 5)
   if (!m_nbmDivGuard.blockReply (nowMs (), hms, msg)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): Reply UDP da un altro programma bloccato, riga solo S da un ricevitore lontano ("
-            << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << hms << " " << msg.simplified ());
+            << m_nbmSdrBackend << "): " << hms << " " << msg.simplified ());
   showStatusMessage (tr ("UDP reply refused: the line was heard only by the remote SDR"));
   return true;
 }
@@ -238,7 +238,7 @@ bool MainWindow::nbmDivRefuseUdpFreeText (QString const& text)
   m_nbmDivGuard.prune (nowMs ());
   if (!m_nbmDivGuard.blockFreeText (nowMs (), text)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): Free Text UDP da un altro programma bloccato, stazione sentita solo da un "
-            "ricevitore lontano (" << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << text.simplified ());
+            "ricevitore lontano (" << m_nbmSdrBackend << "): " << text.simplified ());
   showStatusMessage (tr ("UDP free text refused: the station was heard only by the remote SDR"));
   return true;
 }
@@ -250,7 +250,7 @@ bool MainWindow::nbmDivRefuseUdpDxCall (QString const& call)
   m_nbmDivGuard.prune (nowMs ());
   if (!m_nbmDivGuard.remoteOnlyCall (nowMs (), call)) return false;
   LOG_INFO ("Doppio ascolto (voce 450): DX call via UDP (Configure) da un altro programma non applicato, stazione sentita "
-            "solo da un ricevitore lontano (" << m_settings->value ("NBM/Sdr/Backend").toString () << "): " << call.simplified ());
+            "solo da un ricevitore lontano (" << m_nbmSdrBackend << "): " << call.simplified ());
   showStatusMessage (tr ("UDP DX call refused: the station was heard only by the remote SDR"));
   return true;
 }

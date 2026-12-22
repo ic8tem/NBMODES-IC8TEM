@@ -1,0 +1,11 @@
+; IC8TEM-Claude (22/12, voce 565): DLL ExtIO finta a 32 bit coi nomi decorati di __stdcall (come una fatta con Visual C++ senza
+; file .def) e le sole funzioni obbligatorie (extio_finta32.c con FINTA_POVERA)
+LIBRARY extio_finta32_povera.dll
+EXPORTS
+"_CloseHW@0"=CloseHW@0
+"_InitHW@12"=InitHW@12
+"_OpenHW@0"=OpenHW@0
+"_SetCallback@4"=SetCallback@4
+"_SetHWLO@4"=SetHWLO@4
+"_StartHW@4"=StartHW@4
+"_StopHW@0"=StopHW@0

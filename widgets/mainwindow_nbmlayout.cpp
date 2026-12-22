@@ -219,6 +219,7 @@
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
 #include "widgets/NbmWideWatch.hpp"
+#include "widgets/NbmMap65Window.hpp"
 #include "widgets/NbmBandDrag.hpp"         // voce 548: maniglia di Attivita' di banda spinta contro il limite (IK0LYL, Mac)
 #include "widgets/NbmWideFeeds.hpp"        // voce 393: uscite per gli altri programmi
 #include "Decoder/DecoderAnnotations.hpp"
@@ -5600,7 +5601,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // IC8TEM-Claude (10/12, voce 115): i canali che l'SDR non riceve si dicono nella finestra (prima: saltati in silenzio)
         connect (sdr, &nbm::SdrAudioInput::wideBand, this, [this] (QList<int> out, double lo, double hi) {
             // IC8TEM-Claude (13/12, voce 380, punto 6): col TCI il centro e' il DDS della radio, il consiglio lo dice
-            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbm::wide::centreBy (m_settings->value ("NBM/Sdr/Backend").toString ()));   // voce 557: anche l'IC-7610
+            if (m_nbmWide) m_nbmWide->setBandCheck (out, lo, hi, nbm::wide::centreBy (m_nbmSdrBackend));   // voce 557: anche l'IC-7610
           }, Qt::QueuedConnection);
         // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q e correzioni automatiche nella finestra a banda larga
         connect (sdr, &nbm::SdrAudioInput::streamHealth, this, [this] (int code, int detail) {
@@ -5623,6 +5624,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             nbmRefreshSdrStatusRow ();
           }, Qt::QueuedConnection);
         connect (sdr, &nbm::SdrAudioInput::sdrError, this, &MainWindow::nbmShowSdrError, Qt::QueuedConnection);
+        // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): uscita I/Q. Il
+        // centro serve anche senza la finestra: e' quello che da' i MHz alle stazioni di QMAP (qmapBaseHz)
+        connect (sdr, &nbm::SdrAudioInput::iqOutStatus, this,
+                 [this] (int state, QString receiver, double rate, double center, double out, double noise, int packets) {
+            bool const sending = state == nbm::SdrAudioInput::IqOutSending || state == nbm::SdrAudioInput::IqOutNoSamples;
+            m_nbmIqOutHz = sending && m_nbmIqOutHere ? Frequency (out) : Frequency (0);
+            if (m_nbmMap65) m_nbmMap65->setIqOutStatus (state, receiver, rate, center, out, noise, packets);
+          }, Qt::QueuedConnection);
         // IC8TEM-Claude (16/12, voce 44b S7): avvisi del motore (KiwiSDR pieno, password sbagliata, tempo scaduto,
         // ritardo alto) nella barra di stato in rosso, senza popup (i server pubblici rifiutano spesso)
         connect (sdr, &nbm::SdrAudioInput::sdrWarning, this, [this] (QString text) {showStatusWarning (text);},
@@ -5709,6 +5718,18 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
               QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
           }
+        nbmIqOutWatch ();
+        // voce 565: dove sta davvero la radio rispetto alla frequenza mostrata (l'I/Q dell'IC-7610 e' centrato li'): transverter
+        // delle Impostazioni e correzione Doppler che la radio ha davvero. Quella voluta no: a Monitor spento torna a 0 e la radio
+        // resta dov'era, e MAP65 e QMAP mostravano tutto fuori posto
+        double const shift = double (qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()))
+          + (m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0);
+        if (shift != m_nbmSdrShift)
+          {
+            m_nbmSdrShift = shift;
+            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift));
+          }
       });
     t->start ();
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
@@ -5730,6 +5751,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuTools->addAction (act);
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_WIDE_DEMO"))
       QTimer::singleShot (4000, this, [this] {nbmWideWatch ();});
+  }
+
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»)
+  {
+    auto * act = new QAction {tr ("MAP65 / QMAP from the SDR…"), this};
+    act->setObjectName (QStringLiteral ("nbmActMap65Qmap"));
+    connect (act, &QAction::triggered, this, [this] {nbmShowMap65Window ();});
+    ui->menuTools->addAction (act);
   }
 
   // Doppia passata MSK144: WSJT-X e MSHV sullo stesso audio del periodo; ogni riga in Band activity porta (W),
@@ -7645,7 +7674,8 @@ void MainWindow::nbmRefreshMockup ()
       && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
     // Revisione del 12/12: il riavvio resta con la regola di prima (SDR acceso = niente riavvio), perche' col doppio
-    // ascolto SdrAudioInput::start chiuderebbe e riaprirebbe anche l'I/Q del secondo canale a ogni tentativo.
+    // ascolto SdrAudioInput::start chiudeva e riapriva anche l'I/Q del secondo canale a ogni tentativo (dal 22/12, voce 565,
+    // un I/Q che arriva resta aperto).
     bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
     bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
     auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
@@ -19596,6 +19626,7 @@ void MainWindow::nbmShowSdrError (QString const& message)
 {
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   m_nbmSdrError = message;
+  if (m_nbmMap65) m_nbmMap65->setSdrError (message);   // voce 565
   // revisione: una riga sola nel registro (nbmShowError scrive gia' la sua)
   if (m_automated_test)
     LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
@@ -19696,10 +19727,13 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["ppm"] = m_settings->value ("NBM/Sdr/Ppm", 0.0).toDouble ();
   c["txPause"] = m_settings->value ("NBM/Sdr/TxPause", true).toBool ();
   // voce 394 (F19 di JTSkimmer): uscita I/Q a 96 kHz per QMAP/MAP65, spenta di serie
-  c["iqOut"] = m_settings->value ("NBM/Sdr/IqOut", false).toBool ();
-  c["iqOutCenterHz"] = m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble () * 1e6;
-  c["iqOutHost"] = m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ();
-  c["iqOutPort"] = m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ();
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): la prepara la sua finestra;
+  // mentre si manda, anche il ricevitore e' quello scelto la'
+  auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough);
+  for (auto i = iqOut.cbegin (); i != iqOut.cend (); ++i) c[i.key ()] = i.value ();
+  m_nbmIqOutHere = c["iqOutHost"].toString () == QLatin1String ("127.0.0.1");
+  m_nbmSdrBackend = c["backend"].toString ();
+  m_nbmSdrDevice = c["device"].toString ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -19797,9 +19831,11 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non
   // parte, quindi «Ricevi dall'SDR» qui non conta: l'SDR serve solo per secondo canale e banda larga.
   bool const wideOn = !c.value ("wideDials").toList ().isEmpty () || c["iqOut"].toBool ();   // voce 394: anche l'uscita I/Q
-  if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
+  // voce 565: a Monitor spento MAP65 e QMAP ricevono lo stesso (se la sorgente audio e' gia' partita ci pensa lei)
+  bool const iqAlone = !m_monitoring && c["iqOut"].toBool () && c["iqOutCenterHz"].toDouble () > 0;
+  if (iqAlone || nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
     {
-      if (c["enabled"].toBool () || c["ch2FollowDial"].toBool ())   // voce 396: anche col doppio ascolto
+      if (m_tci_audio && (c["enabled"].toBool () || c["ch2FollowDial"].toBool ()))   // voce 396: anche col doppio ascolto
         LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga o l'uscita I/Q" : "il secondo canale"));
       QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
     }
@@ -19815,7 +19851,7 @@ void MainWindow::nbmSdrDialog ()
   form->addRow (enabled);
   auto * backend = new QComboBox;
   QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
-                                 {"extio", tr ("ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)")},
+                                 {"extio", tr ("ExtIO DLL (32 or 64 bit)")},
                                  // IC8TEM-Claude (19/12, voce 537, IK0NHT): la DLL va della stessa larghezza del programma; File o DLL = file o cartella
                                  {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)")},
                                  {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
@@ -19871,7 +19907,7 @@ void MainWindow::nbmSdrDialog ()
   updateTciNote ();
   auto * lo = new QDoubleSpinBox;
   lo->setDecimals (6);
-  lo->setRange (-6000.0, 6000.0);
+  lo->setRange (-30000.0, 50000.0);   // voce 565: con 6000 l'LNB del QO-100 (9750) si salvava sbagliato a ogni OK
   lo->setSuffix (" MHz");
   lo->setValue (m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble () / 1e6);
   form->addRow (tr ("Transverter offset (RF − IF)"), lo);
@@ -19977,31 +20013,17 @@ void MainWindow::nbmSdrDialog ()
   txPause->setToolTip (tr ("With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods "
                            "are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100."));
   form->addRow (txPause);
-  // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer, F19): uscita I/Q per QMAP/MAP65
-  auto * iqOut = new QCheckBox {tr ("I/Q output for QMAP/MAP65, centre (MHz)")};
-  iqOut->setChecked (m_settings->value ("NBM/Sdr/IqOut", false).toBool ());
-  iqOut->setToolTip (tr ("Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the "
-                         "network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency "
-                         "(with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). "
-                         "At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s."));
-  auto * iqCenter = new QDoubleSpinBox;
-  iqCenter->setRange (0.1, 11000.0);
-  iqCenter->setDecimals (3);
-  iqCenter->setValue (m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble ());
-  auto * iqHost = new QLineEdit {m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ()};
-  iqHost->setToolTip (tr ("IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)"));
-  iqCenter->setToolTip (tr ("Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)"));
-  auto * iqPort = new QSpinBox;
-  iqPort->setRange (1024, 65535);
-  iqPort->setValue (m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ());
-  {
-    auto * row = new QHBoxLayout;
-    row->addWidget (iqOut);
-    row->addWidget (iqCenter);
-    row->addWidget (iqHost);
-    row->addWidget (iqPort);
-    form->addRow (row);
-  }
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): l'uscita I/Q per MAP65 e
+  // QMAP (voce 394, prima quattro campi qui) ha la sua finestra, che la prima volta propone il ricevitore scelto qui
+  bool toMap65 = false;
+  auto * map65 = new QPushButton {tr ("MAP65 / QMAP…")};
+  map65->setAutoDefault (false);
+  map65->setToolTip (tr ("Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP"));
+  connect (map65, &QPushButton::clicked, &d, [&] {toMap65 = true; d.accept ();});
+  auto * map65Row = new QHBoxLayout;
+  map65Row->addWidget (map65);
+  map65Row->addStretch ();
+  form->addRow (tr ("I/Q output"), map65Row);
   auto * lna = new QSpinBox;
   lna->setRange (0, 27);
   lna->setValue (m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ());
@@ -20073,10 +20095,6 @@ void MainWindow::nbmSdrDialog ()
   m_settings->setValue ("NBM/Sdr/NbSmartDb", nbDb->value ());       // voce 392
   m_settings->setValue ("NBM/Sdr/Ppm", ppm->value ());
   m_settings->setValue ("NBM/Sdr/TxPause", txPause->isChecked ());
-  m_settings->setValue ("NBM/Sdr/IqOut", iqOut->isChecked ());       // voce 394
-  m_settings->setValue ("NBM/Sdr/IqOutCenterMHz", iqCenter->value ());
-  m_settings->setValue ("NBM/Sdr/IqOutHost", iqHost->text ().trimmed ().isEmpty () ? QStringLiteral ("127.0.0.1") : iqHost->text ().trimmed ());
-  m_settings->setValue ("NBM/Sdr/IqOutPort", iqPort->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayLna", lna->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayGr", gr->value ());
   m_settings->setValue ("NBM/Sdr/SdrplayAgc", agc->isChecked ());
@@ -20086,11 +20104,62 @@ void MainWindow::nbmSdrDialog ()
   if (enabled->isChecked () && !m_config.rig_name ().isEmpty () && m_config.rig_name () != "None")
     {
       nbmDualSameFreqPopup ();   // popup 7: SDR e radio insieme sulla stessa frequenza?
-      return;
     }
-  m_settings->setValue ("NBM/Sdr/SameFreq", false);
-  nbmListenRefresh ();
-  nbmApplySdrConfig (true);
+  else
+    {
+      m_settings->setValue ("NBM/Sdr/SameFreq", false);
+      nbmListenRefresh ();
+      nbmApplySdrConfig (true);
+    }
+  if (m_nbmMap65) m_nbmMap65->load ();   // voce 565: mai usata, propone il ricevitore di adesso
+  if (toMap65) nbmShowMap65Window ();
+}
+
+// IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): ogni 2 s (dal giro di mezzo
+// secondo). Il ricevitore si apre per l'uscita I/Q quando MAP65 o QMAP aspetta i dati su questo PC, e si chiude dieci secondi
+// dopo che li si e' chiusi tutti e due: riaprirne uno subito non deve riaprire anche il ricevitore
+void MainWindow::nbmIqOutWatch ()
+{
+  if (++m_nbmIqTick % 4) return;
+  int const before = m_nbmIqQuiet;
+  m_nbmIqQuiet = IqQuietEnough;
+  if (!m_nbmIqOutHere || !m_settings->value ("NBM/Sdr/IqOut").toBool ()) return;
+  m_nbmIqQuiet = nbm::Map65Window::programListening (*m_settings) ? 0 : qMin (before + 1, int (IqQuietEnough));
+  if ((before < IqQuietEnough) != (m_nbmIqQuiet < IqQuietEnough)) nbmApplySdrConfig (false);
+}
+
+// IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): Strumenti › MAP65 / QMAP
+// dall'SDR. Nasce al primo clic; chiudendola l'I/Q continua finche' MAP65 o QMAP e' aperto
+void MainWindow::nbmShowMap65Window ()
+{
+  if (!m_nbmMap65)
+    {
+      nbm::Map65Window::Env env;
+      env.stationOffsetHz = [this] (double rf) {
+          return m_config.stations () ? double (m_config.stations ()->offset (Frequency (rf))) : 0.0;
+        };
+      env.programDir = QCoreApplication::applicationDirPath ();
+      env.testMode = QStandardPaths::isTestModeEnabled ();
+      env.q65Mode = [this] {return m_mode == "Q65";};
+      env.launch = [] (QString const& program, QStringList const& args) {
+          bool const ok = QProcess::startDetached (program, args);
+          LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));
+          return ok;
+        };
+      m_nbmMap65 = new nbm::Map65Window {m_settings, env, this};
+      m_nbmMap65->restoreGeometry (m_settings->value ("NBM/Map65/Geometry").toByteArray ());
+      // l'SDR che va da solo lo riapre gia' setConfig: la scheda audio non riparte, e il periodo che si riceve resta intero
+      connect (m_nbmMap65.data (), &nbm::Map65Window::applyConfig, this, [this] (bool reopen) {
+          nbmApplySdrConfig (reopen && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+                             && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());
+        });
+      connect (m_nbmMap65.data (), &QDialog::finished, this, [this] {
+          m_settings->setValue ("NBM/Map65/Geometry", m_nbmMap65->saveGeometry ());
+        });
+    }
+  m_nbmMap65->show ();
+  m_nbmMap65->raise ();
+  m_nbmMap65->activateWindow ();
 }
 
 // D5: una pillola FSK441/JTMS/ISCAT/JT6M porta la radio in MSK144 e il display MS nel modo MSHV

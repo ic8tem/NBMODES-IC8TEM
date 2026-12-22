@@ -131,7 +131,7 @@ Le voci già al 100% in codifica **e** consegnate sono considerate chiuse e tolt
 | G5 | Impostazioni in stile bozzetto | 0% | bozzetto da disegnare | — |
 | U7 | «Mi chiama» nel riquadro TX | 0% | bozzetto da approvare | — |
 | R6 | elenco radio unificato + driver nativi | 80% (voce 41, 11/12, ramo `v41-radio`) | prova delle tre famiglie native con radio vere (nessuna provata in aria) | 1.7.3-v41 (prova) |
-| R8 | QMAP/MAP65 (I/Q TCI) | 0% | — | — |
+| R8 | QMAP/MAP65 (I/Q TCI, SDRplay, ExtIO, IC-7610) | 90% (voce 565, 22/12) | prova con i ricevitori veri (nessuno provato in aria) | — |
 | R9 | IC-7610 Main+Sub insieme | 0% | — | — |
 | L2b | lingue extra (set YA-NEC/YAEC, fino a 37) | 0% | dopo L2a | — |
 | L4 | manuale in tutte le lingue | 0% | — | — |
@@ -280,7 +280,7 @@ Release = quanta parte e' gia' in una versione di collaudo pronta da scaricare (
 | N5 decodifiche false nei modi MS | 15% | 0% | servono registrazioni vere dei modi MS con false decodifiche; in 1.0.1 se arrivano i WAV |
 | G5 Impostazioni nello stile dei bozzetti | 0% | 0% | il bozzetto non esiste: va disegnato |
 | R6 elenco radio WSJT-X+JTDX+MSHV, driver nativi | 80% | 0% | voce 41 (11/12): elenco con motore, alias JTDX/MSHV, CAT nativo Icom CI-V, Kenwood/Elecraft, Yaesu NEWCAT; provati solo su radio finte |
-| R8 QMAP/MAP65 con I/Q TCI | 0% | 0% | nel piano |
+| R8 QMAP/MAP65 con I/Q TCI | 90% | 0% | voce 565 (22/12): provato senza radio, server TCI finto, motore vero di NBMODES e programmi veri: a 192 e 384 kS/s MAP65 15 messaggi su 15 e QMAP 15 su 15, frequenza giusta entro 2 Hz, nessun pacchetto perso; 10% = prova con un SunSDR vero |
 | R9 IC-7610 Main+Sub insieme | 0% | 0% | nel piano |
 | L2 le 37 lingue di YA-NEC | 0% | 0% | da fare |
 | L4 riscrittura completa del manuale in tutte le lingue | 0% | 0% | da fare |
@@ -420,7 +420,7 @@ Le piccole differenze decodificati/offerti sono i bordi della prova, non periodi
 | #18 | wizard di re-inizializzazione a step — FATTO (a1c51f3 + 8e5513640, 1.3.0) | 100% | 100% | no | no |
 | G5 | finestra Impostazioni nello stile del bozzetto | 0% | 0% | no | no |
 | R6 | elenco radio (WSJT-X + JTDX + MSHV, driver nativi) | 0% | 0% | no | no |
-| R8 | QMAP/MAP65 | 0% | 0% | sì³ | no |
+| R8 | QMAP/MAP65 (voce 565, 22/12) | 0% | 90% | sì³ | no |
 | R9 | IC-7610 Main+Sub insieme | 0% | 0% | sì³ | no |
 | L2a | lingue dai sorgenti WSJT-X + JTDX + MSHV (attuale): JTDX importato il 4/12 (9047d929d), compilato nella 1.3.4-local; lupdate protetto 5b49ed13b; MSHV senza voci compatibili | 70% | 90% | no | no |
 | L2b | ulteriori lingue (set YA-NEC/YAEC, fino a 37) | 0% | 0% | no | no |
@@ -484,7 +484,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 |------|----------|-------------|
 | Finestra principale e bozzetti (G1-G18) | tutte fatte tranne G5 (Impostazioni nello stile, bozzetto mancante), G4 popup 3 e 9, G19 da chiarire | 90% |
 | Colori delle decodifiche (C1-C12) | tutte | 100% |
-| Radio, audio, TCI (R1-R10) | mancano R6 (elenco radio WSJT-X+JTDX+MSHV, driver nativi), R8 (QMAP/MAP65), R9 (IC-7610 Main+Sub insieme) | 70% |
+| Radio, audio, TCI (R1-R10) | mancano R6 (elenco radio WSJT-X+JTDX+MSHV, driver nativi), R9 (IC-7610 Main+Sub insieme); R8 (QMAP/MAP65) fatto il 22/12, voce 565 | 75% |
 | Multi Answer MSHV (M1-M4) | solo M3 FT8 Activity; M1, M2, M4 nella rc5 | 25% |
 | Bande (B1-B2) | 5/40/70 MHz e crossband da chiarire; coppie RX/TX | 0% |
 | Errori, log, avvio (E1-E5, A3) | tutte | 100% |
@@ -517,7 +517,7 @@ Percentuali = quanta parte della funzione e' scritta, compilata e provata almeno
 9. W1 prova in aria della Caccia; C13 prova a vista delle 4 voci nuove in Notifiche (Show DX tolta, non identificata)
 10. G5 Impostazioni nello stile dei bozzetti (il bozzetto va disegnato)
 12. N6, T3, T4 ascolto e segnalazione a banda larga
-13. R6 elenco radio e driver nativi; R9 IC-7610 Main+Sub; R8 QMAP/MAP65
+13. R6 elenco radio e driver nativi; R9 IC-7610 Main+Sub; ~~R8 QMAP/MAP65~~ (fatto il 22/12, voce 565)
 14. S3, S4, S6 altre sorgenti SDR
 15. L2 traduzioni nelle 37 lingue di YA-NEC; L4 manuale riscritto in tutte le lingue
 15b. G19 vista compatta per istanze affiancate (bozzetto Istanze-compatte approvato 6/12), dopo le traduzioni
@@ -751,7 +751,7 @@ Ritrovati rileggendo la conversazione compattata; aggiunti qui per non perderli:
 | R6 | Elenco radio = WSJT-X + JTDX + MSHV; driver nativi MSHV / Icom LAN | FATTO IN PARTE 11/12 (voce 41, ramo `v41-radio`): Icom LAN era la voce 68. Impostazioni › Radio: accanto a ogni nome il motore (Hamlib, CAT nativo, Icom LAN, TCI, OmniRig, DX Lab, HRD); nomi di JTDX 159/160 e di Hamlib vecchi portati sulla voce giusta (all'avvio e nell'importazione), nomi di MSHV solo nell'importazione e non spuntati; nessun doppione, i nomi già salvati non cambiano. Tre radio nuove «Icom CI-V (native)», «Kenwood/Elecraft (native)», «Yaesu NEWCAT (native)»: CAT sulla seriale senza Hamlib, modello riconosciuto dalla radio, ritorno in RX riletto dalla radio, split solo «Simula». I sorgenti CAT di MSHV non sono nel progetto: i driver sono scritti di nuovo dai manuali CAT pubblici. Test `test_nbm_native_cat` (radio finte), `test_configuration_radio` (savedRigNamesReadUnchangedAndAliasesResolve, unifiedRigListHasNoDuplicatesAndShowsEngines). Mancano: FlexRadio/PowerSDR/Thetis, Ten-Tec, Alinco, Xiegu e le altre famiglie native di MSHV; nessuna famiglia nativa provata con una radio vera |
 | R7 | Server rigctld e TCI verso altri programmi | FATTO rc4a (Strumenti: server rigctld su 127.0.0.1:4532, provato con rigctl -m 2 di Hamlib 4.7; server TCI 1.9 su ws://127.0.0.1:41001, provato con un client WebSocket: saluto, frequenza in lettura/scrittura, modo; PTT in sola lettura in entrambi) |
 | R9 | IC-7610: decodifica di due bande insieme (Main e Sub, audio USB sinistro/destro o due flussi LAN). Scelta del 29/11: doppia decodifica in UNA sola finestra (due pannelli, due decoder) – opzione da tenere in conto, versione da decidere | IN PIANO |
-| R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | NEL PIANO (non subito) |
+| R8 | QMAP/MAP65 con IQ TCI (EME 10 GHz) | FATTO 22/12 (voce 565), da provare con la radio vera: provato senza radio, server TCI finto, motore vero di NBMODES e programmi veri: a 192 e 384 kS/s MAP65 15 messaggi su 15 e QMAP 15 su 15, frequenza giusta entro 2 Hz, nessun pacchetto perso. Da *Strumenti › MAP65 / QMAP dall'SDR…*, insieme a SDRplay, ExtIO e IC-7610; tabella in `docs/MAP65-QMAP-DA-SDR.md` |
 
 ## Multi Answer (MSHV)
 Pianificazione approvata da IC8TEM il 29/11: la sezione M va nella **rc5**, dopo l'approvazione del bozzetto M4, TRANNE l'opzione FT8 Activity (M3, M3b) che IC8TEM vuole nella **rc4** (29/11).
@@ -1694,3 +1694,4 @@ Breve, DA FARE, al «vai» di IC8TEM (non compilare prima) (voce 425, 14/12, vis
 - Media, FATTA il 22/12 per la 1.13 (voce 587, numero della sessione generale, ramo `claude/v555-cambio-in-corsa-d19e81`), dal controllo incrociato delle voci unite. Multi Answer a uno slot: col mio 73 rimandato, o con l'RR73 arrivato in tempo e altri in coda, si passava al prossimo; il 73 non partiva e il QSO confermato non andava nel log. Ora si aspetta la partenza del 73 (`nbm::ma::waitForMy73`, al massimo 4 periodi e solo con Abilita TX acceso). Se prima del 73 si passa a un'altra stazione (clic, JTAlert, «rispondi subito») il QSO già chiuso dal corrispondente va in sospeso coi suoi dati e si registra (`nbmTxSwitchOweConfirmed`, `nbm::txswitch::oweBefore73`); non torna se l'operatore ha annullato la finestra Log QSO. Prove: `test_nbm_multianswer_sim`, `test_nbm_tx_switch`.
 - Breve, FATTA il 22/12 per la 1.13 (voce 588, numero della sessione generale, ramo `claude/v555-cambio-in-corsa-d19e81`), dal controllo incrociato delle voci unite. La conferma (RR73, RRR, 73) trovata solo dalla fase tardiva chiude il QSO in sospeso (`nbm::txswitch::lateLineConfirms`: prima la condizione era sempre falsa); il filtro a priori non trattiene le righe di chi ha un QSO in sospeso (`OwedLogs::bases`). Prova: `test_nbm_tx_switch`.
 - Breve, FATTA il 22/12 per la 1.13 (voce 589, numero della sessione generale, ramo `claude/v555-cambio-in-corsa-d19e81`), dal controllo incrociato delle voci unite. L'ora di inizio presa per uno slot non resta al QSO dopo; lo stesso QSO non entra due volte nella coda del log in automatico (`nbm::logguard::sameQso`) e la TX si ferma come dopo la registrazione; la scelta da JTAlert o GridTracker vale come il doppio clic (partenza subito, rapporti giusti); una riga col «?» nella coda della Multi Answer riceve risposta, e se una riga non si può seguire la TX non parte col messaggio di prima. Prove: `test_nbm_log_guard`, `test_qso_reaction`.
+- Lunga, FATTA il 22/12 per la versione dopo la 1.12.0 (Voce 565, numero della sessione generale, ramo claude/v565-sdr-map65-qmap-78e48a, unito con la voce 557), IC8TEM: «poi ho ancora sempre da inserire sdrplay, le extio, ic7610 per uso di map65 e qmap: questo è un altro commit che puoi aprire in una nuova sessione». MAP65 e QMAP ricevono da NBMODES 96 kHz di I/Q del ricevitore scelto, senza Linrad: SDRplay, DLL ExtIO, IC-7610 [USB 2], TCI. (1) L'uscita I/Q della voce 394 è stata provata per la prima volta con i decoder veri dei due programmi (segnali Q65 e JT65 generati, ricevitore finto): il verso dello spettro era giusto; corretti il livello (automatico sul rumore, fermo durante il minuto: col guadagno fisso l'IC-7610 perdeva tutti i Q65), i tempi (in passo con l'orologio, silenzio al posto di quello che manca, anche dentro MAP65 e QMAP), il centro al kHz intero, la riga dello zero fuori dai 90 kHz, i 96 kS/s, due porte (50004 QMAP, 50005 MAP65), l'invio anche con Monitor spento, la correzione Doppler e il transverter nel conto della frequenza, i MHz giusti per gli spot e il clic delle Stazioni Attive che tornano da QMAP. (2) Le DLL ExtIO a 32 bit (quasi tutte; segnalazione di IK0NHT) si aprono anche dal NBMODES a 64 bit con un programma ponte, `extio32\nbm-extio32.exe`, che parte e si chiude da solo: se la DLL si blocca, NBMODES resta aperto. (3) Finestra unica *Strumenti › MAP65 / QMAP dall'SDR…*, con le sue impostazioni: la ricezione normale non cambia, e il ricevitore si apre solo mentre MAP65 o QMAP è aperto. Dentro: ricevitore, campionamento più basso che basta, banda, centro, oscillatore del transverter per ogni banda, che cosa manca da installare (NBMODES non scarica niente), pulsanti «Apri MAP65» e «Apri QMAP» già impostati sulla rete (opzione `--nbmodes-iq=PORTA`: le impostazioni dell'operatore nei due programmi restano com'erano). (4) R8: col server TCI finto, a 192 e 384 kS/s, i programmi veri hanno decodificato tutto (MAP65 15 su 15, QMAP 15 su 15, frequenza entro 2 Hz, nessun pacchetto perso). (5) PC vecchi, 2 core: la catena intera decodifica tutto su due soli core di un i7-7700 (MAP65 15 % di un core, QMAP 23 %, NBMODES 8 % a 1,92 MS/s e 2,5 % a 192 kS/s); RAM MAP65 1,27 GB, QMAP 0,85 GB, NBMODES 38 MB in più: con 2 core e 4 GB conviene un programma alla volta. Con i processori già pieni di altro QMAP ha perso 2 messaggi su 6. Corretta anche una chiusura improvvisa di MAP65 con la scala dello schermo al 200 % o più. QMAP resta solo nel pacchetto di Windows a 64 bit. RSPduo con due polarizzazioni solo valutato (`docs/COMMIT-MANCANTI.md`, voce 42). Tabella per ricevitore e sistema, misure e lista delle prove per IC8TEM e IK0NHT in `docs/MAP65-QMAP-DA-SDR.md`. **Nessun ricevitore vero collegato.** Test: `test_nbm_iq_out`, `test_nbm_iq_out_sdr`, `test_nbm_iq_map65`, `test_nbm_iq_qmap`, `test_linrad_sequence`, `test_nbm_extio_bridge`, `test_nbm_map65_window`, `test_nbm_iq_launch`. Revisione avversaria fatta.

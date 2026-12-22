@@ -268,6 +268,7 @@ namespace nbm
         {"nbmActMissedCq", QT_TRANSLATE_NOOP ("NbmMenuTips", "CQs heard while you were busy, to call them back."), nullptr, false, false},
         {"nbmActCrossband", QT_TRANSLATE_NOOP ("NbmMenuTips", "Transmit on one band and receive on another: satellites and split."), nullptr, false, false},
         {"nbmActHfWide", QT_TRANSLATE_NOOP ("NbmMenuTips", "With an SDR listens to FT8 and FT4 on several HF bands together. Receive only."), nullptr, false, false},
+        {"nbmActMap65Qmap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set."), nullptr, false, false},
         {"nbmActStation", QT_TRANSLATE_NOOP ("NbmMenuTips", "Rotator, power and SWR of your station in one window."), nullptr, false, false},
         {"nbmActRotator", QT_TRANSLATE_NOOP ("NbmMenuTips", "Turns the antenna with PstRotator or rotctld: click a decode to point it there."), nullptr, false, true},
         {"nbmActMsHot", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows where to point the antenna for meteor scatter at this hour."), nullptr, false, false},

@@ -82,7 +82,7 @@ Everything else is IC8TEM's work, written since 26 November 2026, mostly with th
 
 - A radio with **CAT** (serial or USB port, Hamlib, native Icom/Kenwood/Yaesu CAT, TCI, Icom LAN), or without CAT, with PTT only or with VOX.
 - A **sound card** (or the one inside the radio), or audio over TCI or over the Icom network.
-- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 64-bit or 32-bit ExtIO DLL matching NBMODES, rtl_tcp, KiwiSDR and SpyServer over the network, I/Q WAV file). Transmission always stays on the radio.
+- Alternatively, for receive only: an **SDR** (SDRplay, IC-7610 I/Q port, TCI I/Q, 32-bit or 64-bit ExtIO DLL, rtl_tcp, KiwiSDR and SpyServer over the network, I/Q WAV file). Transmission always stays on the radio.
 - **Internet** is not required: it is used for the NTP clock, PSK Reporter, cluster, chat, updates and log upload.
 
 ### Tips for old PCs
@@ -3807,7 +3807,7 @@ An SDR (software defined receiver) receives a whole piece of the band, not just 
 | **Reception from the SDR** | the SDR takes the place of the sound card; TX always stays on the radio | File › SDR receive source… |
 | **Dual listening** | radio and SDR listen together, on the same frequency or on two different frequencies | File › SDR receive source… and the «Decoders» button |
 | **HF wideband listening** | decodes many FT8/FT4/FT2 channels together to find where the DX stations are working | Tools › HF wide listening (SDR)… |
-| **I/Q output** | sends 96 kHz of I/Q to QMAP or MAP65 for EME | File › SDR receive source… |
+| **MAP65 and QMAP** | sends the I/Q to the two programs for wideband EME and opens them already set | Tools › MAP65 / QMAP from the SDR… |
 
 None of these functions transmits: with the SDR you only receive.
 
@@ -3825,7 +3825,7 @@ In the **Source** drop-down list you find:
 | Source (start of the name on screen) | What to type in «File or DLL» | Notes |
 |---|---|---|
 | **I/Q WAV file (I left, Q right)** | the WAV file (**Browse…** button) | to test without an SDR, with a recording |
-| **ExtIO DLL** | the ExtIO DLL | Windows only; the DLL must have the same architecture as NBMODES (64 or 32 bit, see below) |
+| **ExtIO DLL** | the ExtIO DLL | Windows only; 32 or 64 bit (see below) |
 | **SDRplay RSP (SDRplay API 3.x)** | nothing | needs the SDRplay API, installed separately; below it there are **LNA state**, **gain reduction** and **AGC** |
 | **TCI I/Q (ExpertSDR, SunSDR…)** | the address, for example `localhost:40001` | empty = the same TCI server as the radio |
 | **IC-7610 direct, [USB 2] I/Q port** | nothing (automatic search), or the FTD3XX.dll or its folder | needs the FTDI D3XX driver and an **FTD3XX.dll with the same bits as NBMODES** (64 or 32 bit, see below) |
@@ -3852,10 +3852,11 @@ listening these sources always count as a **remote receiver** (see «Dual listen
 **Calibrate…** button does not use the ppm correction. None of the three has been tested with a real server yet: tell
 IC8TEM how it goes.
 
-**The ExtIO DLL must have the same architecture as NBMODES (1.11.0).** 64-bit NBMODES loads 64-bit ExtIO DLLs; 32-bit
-NBMODES loads **32-bit ExtIO DLLs** (almost all the ones made for HDSDR), and the IC-7610 direct also works in 32 bit. A
-DLL of the wrong architecture gives a clear message («this ExtIO DLL is 64-bit and this NBMODES is 32-bit…»). If you
-only have 32-bit ExtIO DLLs, install 32-bit NBMODES. The 32-bit version has not yet been tested with a real SDR.
+**32-bit and 64-bit ExtIO DLLs (1.13.0).** Almost all the ExtIO DLLs made for HDSDR are 32-bit. The 64-bit NBMODES opens them with
+a small program of its own, `extio32\nbm-extio32.exe`, which starts and closes by itself; it loads the 64-bit ones directly. You
+do not have to choose anything: type the DLL in **File or DLL** and NBMODES looks at its type. The 32-bit NBMODES opens only 32-bit
+DLLs. Leave the DLL in its folder: it often needs the files next to it. If the DLL hangs or crashes, NBMODES stays open and says so
+in the status bar; if it does not answer, after 30 seconds. It has not yet been tested with a real DLL: tell IC8TEM how it goes.
 
 **IC-7610 direct: the FTD3XX.dll must have the same bits as NBMODES (1.12.0).** Icom's USB I/Q package is made for
 HDSDR, which is 32-bit: it puts a **32-bit** FTD3XX.dll in the HDSDR folder. 64-bit NBMODES cannot use it. What to do
@@ -3968,7 +3969,7 @@ is not checked, so no false reds appear.
 - **«Receive from the SDR» has no effect with TCI audio.** If **TCI audio RX** is ticked in *Settings › Audio*, the
   audio comes from the radio, not from the SDR. A red box says so and offers three ways: **Enable dual listening**,
   *Tools › HF wide listening (SDR)*, or untick «TCI audio RX».
-- **ExtIO of the wrong architecture**: a 32-bit ExtIO does not load in 64-bit NBMODES (and a 64-bit one not in 32-bit NBMODES). Install the NBMODES of the same architecture as the DLL, or use SDRangel or another source.
+- **64-bit ExtIO with the 32-bit NBMODES**: it cannot be opened. Install the 64-bit NBMODES, or use the 32-bit DLL.
 - **«SDR source error»**: the SDR did not open. The red box gives the reason and adds «Check File › SDR receive source.
   The sound card is not involved.»
 - **No audio**: after 10 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
@@ -4268,33 +4269,105 @@ With two or three modes every channel is decoded in each of them: the load adds 
 FT8. If the PC cannot keep up, the status line says «… N periods skipped: too many channels for this PC». Remove a few
 channels, or go from FT8+FT4 to a single mode.
 
-## I/Q output for QMAP and MAP65
+## MAP65 and QMAP from the SDR
 
 ### What it is for
 
-It sends **96 kHz of I/Q** around a frequency in the **Linrad** network format. This way **QMAP** or **MAP65** decode
-Q65 and JT65 on EME from the same SDR, without Linrad. The idea comes from **JTSkimmer** by VE3NEA; the network format is
-Linrad's (SM5BSZ).
+**MAP65** and **QMAP** are the two WSJT-X programs for wideband EME: they decode all the stations in 90 kHz at once. MAP65
+reads JT65 and Q65, QMAP reads Q65. NBMODES receives the I/Q from your SDR and passes it to them, without Linrad. The
+receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 2]) or a **TCI** radio; rtl_tcp, SpyServer
+and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
+the one of **Linrad** (SM5BSZ).
+
+MAP65 is in all the NBMODES installers. **QMAP is only in the 64-bit Windows one.**
 
 ### Where it is
 
-«SDR receive source» window, **I/Q output for QMAP/MAP65, centre (MHz)** row: the box, the center (default 144.125), the
-address of the PC with QMAP/MAP65 (default 127.0.0.1, that is this PC) and the port (default 50004). It is **off by
-default**.
+**Tools › MAP65 / QMAP from the SDR…** It also opens from the **MAP65 / QMAP…** button of *File › SDR receive source…*.
+Everything is in one window: receiver, band and the two buttons that open the programs already set.
+
+What you choose here is only for MAP65 and QMAP: the normal reception of NBMODES stays as it is. But NBMODES opens one receiver
+at a time: if you already receive from an SDR, the one chosen here is used as long as MAP65 or QMAP is open.
 
 ### Steps
 
-1. Check that the SDR covers the wanted frequency (with a transverter, type its offset in the **Transverter offset**
-   field).
-2. Tick **I/Q output for QMAP/MAP65** and type the center (for example 144.125, or 1296.065 with a transverter).
-3. Press **OK**.
-4. In QMAP or MAP65 choose input from the network, port 50004, and leave their frequency offset at 0 (QMAP at 96000 Hz).
+1. In **Receiver** choose yours. The line below says if something is missing (the SDRplay API, the DLL, the driver) and
+   where to get it: NBMODES downloads and installs nothing by itself.
+2. Leave the proposed **Sample rate**: it is the lowest that is enough.
+3. In **Band** choose the band and check the **Centre**: MAP65 and QMAP receive about 43 kHz below and above. With a
+   transverter type its oscillator (for example 116 MHz for a 144/28 one): every band remembers its own.
+4. Press **Open MAP65** or **Open QMAP**. The receiver opens together with the program and the bottom line says «Running».
+5. The first time, type your call and grid in MAP65 (*Setup › Options*) or QMAP (*File › Settings*).
+6. If you already used MAP65 and QMAP, set **Span** to **90** in their waterfall: they decode only the band they show.
 
-> **Old PCs.** It costs a few CPU points with the SDR at 2.4 MS/s, much more at 10 MS/s. With 192 kS/s the SDR's center
-> line falls inside the 96 kHz sent.
+MAP65 and QMAP show the real frequency, also with a transverter: leave their offset at 0. The receiver stays on as long as one of
+the two programs is open, also with this window closed or with *Monitor* off, and turns itself off about 10 seconds later. To
+send nothing at all, clear the **Send the I/Q** box.
 
-**Common mistake.** The address field needs an IP address (for example 192.168.1.30) or `localhost`, not the name of the
-PC: with a name the output does not start and the detailed log writes «indirizzo non valido» (invalid address).
+### SDRplay
+
+1. Install the **SDRplay API 3.x** from the sdrplay.com site. Close SDRuno and the other programs that use the receiver.
+2. Choose **SDRplay RSP**, 192 kS/s. The SDRplay reaches 144, 432 and 1296 MHz by itself: leave the transverter at 0.
+3. If the bottom line says «Noise too low» or «Noise too high», change LNA and gain reduction in *File › SDR receive
+   source…*: they take effect as soon as you press OK.
+
+### Receivers with an ExtIO DLL (Windows only)
+
+1. Choose **ExtIO DLL** and with **Browse…** point to the DLL of the maker (for example `ExtIO_….dll` of HDSDR). Leave it in
+   its folder: it often needs the files next to it.
+2. **Both 32-bit and 64-bit DLLs** work. Almost all are 32-bit: the 64-bit NBMODES opens them with a small program of its
+   own, `nbm-extio32.exe`, and you do not have to do anything.
+3. **DLL window** opens the window of the DLL, where you set the gain and the antenna.
+
+### IC-7610
+
+1. Install the Icom USB I/Q package and the right FTD3XX.dll, as explained in **SDR sources**. HDSDR must be closed.
+2. Choose **IC-7610 ([USB 2] port)**. The sample rate is fixed.
+3. The IC-7610 receives only HF and 50 MHz. For 50 MHz nothing else is needed. **144 MHz and above need a transverter**:
+   type its oscillator (if it is already in the *Settings* of NBMODES you find it filled in). NBMODES can stay on the frequency of
+   the radio (28 MHz) or on the real one (144 MHz): MAP65 and QMAP always show the real one.
+4. Keep the **Main** band of the radio near the centre: the window tells the frequency and how far you can go (about
+   900 kHz below and above). If you go outside, the window says it in red. The Doppler correction that NBMODES gives to the radio is
+   already taken into account.
+
+### TCI radio
+
+The centre is the one of the radio (DDS) and NBMODES does not move it. At 192 kS/s the DDS can be up to 50 kHz away from the
+centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
+
+### What comes back to NBMODES
+
+- **QMAP**: with NBMODES in **Q65**, the stations appear in *Accessories › Windows › Active Stations*; a click takes the
+  radio to the station. The spots to PSK Reporter have the frequency of the I/Q, even if the radio is on another band. Q65 is
+  off by default: enable it in *Settings › General › Modes not yet tested on the air*.
+- **MAP65** sends nothing back to NBMODES: read its lines in its own windows.
+
+### Level
+
+NBMODES keeps the noise always at the same level, the one MAP65 and QMAP work best with. To measure the noise of Sun and
+Moon tick **Fixed level**: the gain stays as it is and the meters of the two programs follow the real noise.
+
+### Another PC
+
+In **Computer** choose **Another one, IP address:** and type the address (for example 192.168.1.20, not the name of the PC).
+On that PC open the programs yourself and choose the input from the network at 96000 Hz: port **50004** for QMAP, **50005**
+for MAP65. Here NBMODES cannot know if they are open over there and always sends: when you have finished, clear the **Send the
+I/Q** box.
+
+> **Old PCs.** NBMODES needs little CPU for the I/Q output (on an i7 about 2 % of one core at 192 kS/s, 6 % with the
+> IC-7610). MAP65 and QMAP are the heavy ones: MAP65 takes about 1.3 GB of RAM, QMAP 0.85 GB, and each uses a whole core
+> while decoding. With 4 GB of RAM or only two cores open **one at a time**.
+
+### Common mistakes
+
+- **«Out of band»**: the receiver is far from the chosen band. With the IC-7610 and TCI tune the radio; with the others it
+  means that NBMODES is using it for the main reception or for the wideband listening.
+- **«Ready: the receiver opens together with MAP65 or QMAP»**: it is not an error, only the program is missing.
+- **A receiver error in red**: fix the cable, the DLL or the driver and press **Open MAP65** or **Open QMAP** again, even if the
+  program is already open: NBMODES tries again.
+- **The Open QMAP button is off**: this version of NBMODES has no QMAP, or the oscillator you typed is too high for the band.
+- **MAP65 or QMAP open but the waterfall does not move**: check the bottom line of the window and, if you opened them by
+  hand, that the input is the network and the port is the right one.
 
 The QMAP and MAP65 guides are in *Help › Quick start guides*.
 
@@ -5588,7 +5661,7 @@ taken as it is.
 | noise blanker threshold | same window, "Noise blanker" … "threshold" |
 | mode column, colours and alerts of wideband listening | **Tools › HF wide listening (SDR)…** |
 | DX cluster server, UDP and decode file | same window, **"Send to other programs:"** (`widgets/NbmSpotFormat.hpp`, `widgets/NbmWideFeeds.hpp`) |
-| I/Q output for QMAP and MAP65 | **File › SDR receive source…**, check box **"I/Q output for QMAP/MAP65, centre (MHz)"** (`Audio/NbmIqOut.hpp`) |
+| MAP65 and QMAP from the SDR | **Tools › MAP65 / QMAP from the SDR…** (`widgets/NbmMap65Window.cpp`, `Audio/NbmIqOut.hpp`) |
 | MSK144 on the wideband channels | wideband frequencies, for example "50.260 MSK144" (MSHV decoder) |
 
 **Item 380** (13/12, TCI I/Q at 96 kHz) also took JTSkimmer as inspiration: the second channel and the wideband channels

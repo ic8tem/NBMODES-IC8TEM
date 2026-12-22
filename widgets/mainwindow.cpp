@@ -9549,7 +9549,7 @@ void MainWindow::callSandP2(int n)
     if(w.size() < 7) return;
     if(!bCtrl) {                          //Do not reset m_operatingFrequency.rx () if CTRL was down
       double kHz=w[1].toDouble();
-      int nMHz=m_operatingFrequency.rx ()/1000000;
+      int nMHz=qmapBaseHz ()/1000000;
       frequency_changed = requestNominalFrequencyChange (
         (nMHz*1000 + kHz)* 1000, FrequencyRequestOrigin::User);
     }
@@ -9633,7 +9633,7 @@ void MainWindow::qmapCallSandP(QMapDecodeRecord const& record, bool doubleClick)
     ui->autoButton->click();
   }
 
-  int nMHz=m_operatingFrequency.rx ()/1000000;
+  int nMHz=qmapBaseHz ()/1000000;
   Frequency const frequency = (nMHz*1000 + record.scheduledFrequencyKHz)*1000;
   bool const frequency_changed = requestNominalFrequencyChange (
     frequency, FrequencyRequestOrigin::User);
@@ -11752,7 +11752,7 @@ void MainWindow::guiUpdate()
     if(qmap_batchComplete) m_fetched=0;
     if(qmap_requestedKHz>0) {
       requestNominalFrequencyChange (
-        (m_operatingFrequency.rx ()/1000000)*1000000 + 1000*qmap_requestedKHz,
+        qmapBaseHz () + 1000*qmap_requestedKHz,
         FrequencyRequestOrigin::Automatic);
     }
   } else {
@@ -18802,7 +18802,7 @@ void MainWindow::readWidebandDecodes()
       bool bCQ=record->cq;
 //      m_EMECall[dxcall].ready2call=(bCQ or line.contains(" 73") or line.contains(" RR73"));
       m_EMECall[dxcall].ready2call=(bCQ);
-      Frequency frequency = (m_operatingFrequency.rx ()/1000000) * 1000000 + int(fsked*1000.0);
+      Frequency frequency = qmapBaseHz () + int(fsked*1000.0);
       bool bFromDisk=qmapcom.nQDecoderDone==2;
       if(!bFromDisk && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
           && (m_EMECall[dxcall].grid4.contains(MainWindow::grid_regexp)  or bCQ)) {
@@ -18884,7 +18884,16 @@ void MainWindow::displayQ65ActiveStations()
 // Use the nominal RX band for Q65 Active Stations worked checks.
 QString MainWindow::activeStationsBand() const
 {
-  return nominalRxBand ();
+  return m_nbmIqOutHz > 0 ? m_config.bands ()->find (qmapBaseHz ()) : nominalRxBand ();
+}
+
+// IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): QMAP dice solo i kHz, e i
+// MHz si prendevano dalla radio. Se l'I/Q glielo manda NBMODES dal suo ricevitore, i MHz sono quelli dell'uscita I/Q: con la
+// radio su un'altra banda gli spot a PSK Reporter e il clic su una stazione andavano sulla frequenza sbagliata.
+auto MainWindow::qmapBaseHz () const -> Frequency
+{
+  Frequency const hz = m_nbmIqOutHz > 0 ? m_nbmIqOutHz : m_operatingFrequency.rx ();
+  return hz / 1000000 * 1000000;
 }
 
 // Q65 "QSOs:" = different stations worked on this band (ADIF log and history

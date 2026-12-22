@@ -52,7 +52,10 @@ QString map65SettingsFile(QString const& appDir, QString const& dataDir)
 {
   QString settingsFile = QDir {dataDir}.absoluteFilePath("map65.ini");
   QString legacySettingsFile = QDir {appDir}.absoluteFilePath("map65.ini");
-  if (!QFile::exists(settingsFile) && QFile::exists(legacySettingsFile)) {
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): con --test-mode il
+  // vecchio map65.ini accanto al programma non si copia, le prove partono sempre dalle loro cartelle
+  if (!QStandardPaths::isTestModeEnabled()
+      && !QFile::exists(settingsFile) && QFile::exists(legacySettingsFile)) {
     if (QFile::copy(legacySettingsFile, settingsFile)) {
       QFile::setPermissions(settingsFile, QFile::ReadOwner | QFile::WriteOwner
                             | QFile::ReadGroup | QFile::ReadOther);
