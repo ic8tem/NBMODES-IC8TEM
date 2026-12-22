@@ -18168,6 +18168,21 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>RX: только 2-й (чётный)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: оба</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1-й</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2-й</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 и FSK441: принимать только в одном периоде T/R, когда нет передачи (людные места, сильные мешающие станции). В исключённом периоде ничего не декодируется, и окно MS показывает его серым; щелчок по окну MS всё равно его декодирует. При включённом «Разреш. TX» решает последовательность, и период корреспондента всегда принимается. Сохраняется для каждого режима.</translation>

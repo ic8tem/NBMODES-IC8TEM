@@ -17828,6 +17828,21 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>RX: tikai 2. (pāra)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: abi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 un FSK441: kad neraidāt, uztvert tikai vienā T/R periodā (pārpildītas vietas, spēcīgas nevēlamas stacijas). Izslēgtajā periodā nekas netiek dekodēts, un MS displejs to rāda pelēku; klikšķis uz MS displeja to tomēr dekodē. Ja Iespējot Tx ir ieslēgts, izlemj secība, un korespondenta periods vienmēr tiek uztverts. Saglabā katram režīmam atsevišķi.</translation>

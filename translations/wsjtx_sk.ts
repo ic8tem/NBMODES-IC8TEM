@@ -17011,6 +17011,21 @@ už je v CALL3.TXT, chcete ho nahradiť?</translation>
         <translation>RX: iba 2. (párna)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: obe</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 a FSK441: prijímať iba v jednej perióde T/R, keď nevysielate (preplnené oblasti, silné nežiaduce stanice). Vo vylúčenej perióde sa nič nedekóduje a displej MS ju zobrazí sivou; kliknutím na displej MS sa aj tak dekóduje. So zapnutým Povoliť TX rozhoduje sekvencia a perióda protistanice sa prijíma vždy. Ukladá sa pre každý mód.</translation>

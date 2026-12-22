@@ -17009,6 +17009,21 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <translation>RX: alleen 2e (even)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: beide</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1e</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2e</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 en FSK441: alleen in één T/R-periode ontvangen wanneer je niet zendt (drukke gebieden, sterke ongewenste stations). In de uitgesloten periode wordt niets gedecodeerd en de MS-weergave toont die grijs; een klik op de MS-weergave decodeert hem toch. Met TX inschakelen aan beslist de sequentie en wordt de periode van het andere station altijd ontvangen. Per modus opgeslagen.</translation>

@@ -137,6 +137,16 @@ void MainWindow::nbmSyncRxPeriodCombos ()
   for (auto const& cb : m_nbmRxPeriodCombos)
     {
       if (!cb) continue;
+      // IC8TEM-Claude (22/12, voce 562): nella fascia della vista 1024 scritte corte. Al 125% in MSK144 mancavano 31 px e «TX
+      // 2nd/even» e questa si tagliavano; le scritte intere restano nelle altre viste, la spiegazione nel suggerimento
+      bool const shortText = nbm1024On () && cb->property ("nbmRxPeriodInBar").toBool ();
+      if (cb->property ("nbmRxPeriodShort").toBool () != shortText)
+        {
+          cb->setProperty ("nbmRxPeriodShort", shortText);
+          cb->setItemText (cb->findData (int (nbm::rxperiod::Both)), shortText ? tr ("RX: both") : tr ("RX: both periods"));
+          cb->setItemText (cb->findData (int (nbm::rxperiod::FirstOnly)), shortText ? tr ("RX: 1st") : tr ("RX: 1st (odd) only"));
+          cb->setItemText (cb->findData (int (nbm::rxperiod::SecondOnly)), shortText ? tr ("RX: 2nd") : tr ("RX: 2nd (even) only"));
+        }
       int const i = cb->findData (v);
       if (i >= 0 && cb->currentIndex () != i) {QSignalBlocker b {cb.data ()}; cb->setCurrentIndex (i);}
       // scelta attiva: sfondo ambra, cosi' si vede che un periodo non si riceve

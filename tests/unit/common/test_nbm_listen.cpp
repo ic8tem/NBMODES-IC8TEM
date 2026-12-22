@@ -3,6 +3,7 @@
 #include <QActionGroup>
 #include <QCheckBox>
 #include <QFile>
+#include <QLabel>
 #include <QPushButton>
 #include <QToolButton>
 #include <QtTest/QtTest>
@@ -271,6 +272,39 @@ private slots:
     // a capo e di nuovo largo: torna su due righe
     block.resize (two, block.heightForWidth (two));
     QTRY_VERIFY (block.twoRows ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 562): riquadro Comandi della vista 1024 al 125%: due righe senza le scritte prima di andare a
+  // capo, e poi di nuovo com'era
+  void tight_drops_captions_before_wrapping ()
+  {
+    Hub hub;
+    QWidget window;
+    window.resize (1000, 400);
+    Block block {&hub, {}, true, &window};
+    int const two = block.minimumSizeHint ().width ();
+    QCOMPARE (block.captionedWidth (), two);
+    window.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&window));
+    block.setTight (true);
+    int const bare = block.unwrappedWidth ();
+    QVERIFY (bare < two);
+    QCOMPARE (block.captionedWidth (), two);   // chi decide se stringere vede sempre la stessa misura
+    QVERIFY (block.minimumSizeHint ().width () <= bare);
+    block.resize (bare, block.heightForWidth (bare));
+    QTRY_VERIFY (block.twoRows ());
+    for (auto * l : block.findChildren<QLabel *> ())
+      QVERIFY (!l->isVisibleTo (&block));
+    for (auto * b : block.findChildren<QToolButton *> ())
+      if (b->isVisibleTo (&block))
+        QVERIFY (b->geometry ().right () < block.width () && b->width () >= b->sizeHint ().width ());
+    block.setTight (false);
+    QCOMPARE (block.minimumSizeHint ().width (), two);
+    QVERIFY (!block.hasHeightForWidth ());
+    block.resize (two, 80);
+    QTRY_VERIFY (block.twoRows ());
+    for (auto * l : block.findChildren<QLabel *> ())
+      QVERIFY (l->isVisibleTo (&block));
   }
 
   void panel_shows_and_sets_the_same_state ()

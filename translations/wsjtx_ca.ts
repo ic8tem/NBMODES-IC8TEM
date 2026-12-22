@@ -18331,6 +18331,21 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>RX: només 2n (parell)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: tots dos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1r</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2n</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 i FSK441: rep només en un període T/R quan no transmets (zones concorregudes, estacions fortes no desitjades). Al període exclòs no es descodifica res i la pantalla MS el mostra en gris; un clic a la pantalla MS el descodifica igualment. Amb Activa TX activat decideix la seqüència i el període de l'altra estació sempre es rep. Es desa per a cada mode.</translation>

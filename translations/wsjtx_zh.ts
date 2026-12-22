@@ -18897,6 +18897,21 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>接收：仅第 2 个（偶数）</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 全部</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 第 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 第 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 和 FSK441：不发射时只在一个 T/R 周期接收（拥挤地区、不需要的强电台）。在排除的周期中不进行解码，MS 显示中该周期显示为灰色；单击 MS 显示仍可解码。启用发射开启时由序列决定，并始终接收对方电台的周期。按模式分别保存。</translation>

@@ -17954,6 +17954,21 @@ Lõpuajal (või programmi sulgemisel) küsitakse, kas soovid saatmiseks logi ADI
         <translation>RX: ainult 2. (paaris)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: mõlemad</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ja FSK441: kui ei saada, võta vastu ainult ühes T/R perioodis (rahvarohked piirkonnad, tugevad soovimatud jaamad). Välja jäetud perioodis ei dekodeerita midagi ja MS-ekraan näitab seda hallina; klõps MS-ekraanil dekodeerib selle siiski. Kui Luba Tx on sees, otsustab järjestus ja teise jaama periood võetakse alati vastu. Salvestatakse iga režiimi jaoks eraldi.</translation>

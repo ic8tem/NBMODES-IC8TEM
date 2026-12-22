@@ -18991,6 +18991,21 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>RX: 第 2 (偶数) のみ</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 両方</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 第 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 第 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 と FSK441: 送信していないとき、1 つの送受信ピリオドだけで受信します (混雑した場所、強い不要局)。除外したピリオドでは何もデコードされず、MS 表示ではグレーで表示されます。MS 表示をクリックすれば、それでもデコードします。「送信許可」がオンのときはシーケンスに従い、相手局のピリオドは常に受信します。モードごとに保存されます。</translation>

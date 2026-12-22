@@ -17947,6 +17947,21 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>RX : seulement 2e (paire)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX : les deux</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX : 1re</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX : 2e</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 et FSK441 : recevoir dans une seule période T/R quand on n'émet pas (zones encombrées, stations fortes indésirables). Dans la période exclue rien n'est décodé et l'affichage MS l'indique en grisé ; un clic sur l'affichage MS la décode quand même. Avec « Activer Tx » activé, c'est la séquence qui décide et la période de l'autre station est toujours reçue. Enregistré pour chaque mode.</translation>

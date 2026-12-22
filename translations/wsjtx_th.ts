@@ -17007,6 +17007,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: เฉพาะคาบที่ 2 (คู่)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ทั้งสอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ที่ 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: ที่ 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 และ FSK441: รับเฉพาะในคาบ T/R เดียวเมื่อไม่ได้ส่ง (พื้นที่หนาแน่น สถานีแรงที่ไม่ต้องการ) ในคาบที่ยกเว้นจะไม่ถอดรหัสอะไรเลย และจอแสดง MS จะแสดงคาบนั้นเป็นสีเทา คลิกที่จอแสดง MS เพื่อถอดรหัสคาบนั้นได้อยู่ดี เมื่อเปิดใช้ TX ลำดับ QSO เป็นตัวกำหนด และคาบของอีกสถานีจะถูกรับเสมอ จดจำแยกตามแต่ละโหมด</translation>

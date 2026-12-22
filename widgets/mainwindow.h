@@ -2085,7 +2085,7 @@ private:
   // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
   void nbmClearAlert (QString const& key, bool retry = false);
   void nbmCloseShownAlert ();                // «chiudi» dell'operatore
-  void nbmDropAlerts ();                     // solo per le prove: riquadro vuoto
+  void nbmDropAlerts (bool hold = false);    // solo per le prove: riquadro vuoto; hold: gli avvisi veri restano fuori
   void nbmRefreshAlerts ();
   // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
   bool nbmGuiWatchTxHeld ();

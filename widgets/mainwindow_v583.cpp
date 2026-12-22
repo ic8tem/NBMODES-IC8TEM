@@ -2,7 +2,9 @@
 // IC8TEM-Claude (22/12, voce 583, IC8TEM: «nessun pulsante e nessuna casella sotto la sua altezza leggibile»): prova senza
 // schermo della vista compatta con la finestra bassa, solo con NBM_TEST_GUI (ctest test_wsjtx_compact_low_*). La vista e'
 // in MainWindow::nbmCompactLowFit (mainwindow_nbmlayout.cpp), l'ordine in cui cedono i pezzi in NbmCompactLow.hpp.
-// L'altezza giusta di ogni pulsante e casella e' quella misurata nella finestra alta (1920x1000), dove tutto ci sta; a
+// L'altezza giusta di ogni pulsante e casella e' quella che il pezzo chiede nella finestra alta (1920x1000), dove tutto ci
+// sta. Non quella che ha li': nella riga di «Accorda» i pulsanti si allungano a 21 px quanto la sua freccia, e «Nominativo DX»
+// quanto l'etichetta accanto, ma interi sono alti 18 (secondo giro della 1.13); a
 // ogni misura di NBM_CLOW_SIZES (LxA separate da virgola) nessuno puo' essere piu' basso, tagliato o sopra un altro, i
 // comandi TX ci sono sempre e il riquadro Comandi non finisce a meta' di una riga. Tornando alta la finestra ogni pezzo
 // deve ritrovarsi dov'era, al punto. Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore.
@@ -23,6 +25,7 @@
 #include <QFontMetricsF>
 #include <QHash>
 #include <QLineEdit>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QTextDocument>
 #include <QTextStream>
@@ -75,11 +78,20 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
         {
           st->places[mode] = now;
           auto& h = st->right[mode];
+          // gia' schiacciato qui: sotto non lo direbbe nessuno. Fuori Tx1-Tx6, che la compatta tiene da sempre 2-3 px piu'
+          // bassi di quanto chiedono (tre righe nell'altezza messa da nbmApplyCompactSide): da rivedere a parte
+          QStringList low;
+          static QRegularExpression const txRow {QStringLiteral ("^txb?[1-6]$")};
           for (auto it = now.cbegin (); it != now.cend (); ++it)
             {
               auto const k = name (it.key ());
-              h[k] = h.contains (k) ? std::min (h[k], it.value ().height ()) : it.value ().height ();
+              int const full = std::min (it.value ().height (), it.key ()->sizeHint ().height ());
+              h[k] = h.contains (k) ? std::min (h[k], full) : full;
+              int const want = std::min (it.key ()->sizeHint ().height (), it.key ()->maximumHeight ());
+              if (!txRow.match (k).hasMatch () && controls ().contains (it.key ()) && it.value ().height () < want - 1)
+                low << QStringLiteral ("%1 alto %2, ne vuole %3").arg (k).arg (it.value ().height ()).arg (want);
             }
+          check (mode + QStringLiteral (" alta, pezzi interi"), low.isEmpty (), low.join (QStringLiteral ("; ")));
           auto * dx = byName ("nbmG19Dx");
           check (mode + QStringLiteral (" alta"), now.size () > 20 && dx && dx->minimumHeight () == 0 && ui->label_4->isVisible (),
                  QStringLiteral ("%1 pezzi misurati, niente ha ceduto").arg (now.size ()));
@@ -161,14 +173,17 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
   auto resizeTo = [this] (int w, int h) {return [this, w, h] {resize (w, h);};};
   *steps << [this, act] {
       if (isMaximized ()) showNormal ();
-      nbmDropAlerts ();   // avvisi del collaudo
+      // avvisi del collaudo, e poi quelli veri del PC di prova (senza scheda audio «Nessun audio» arriva a meta' prova): il
+      // riquadro abbassava di 36 px tutta la colonna fra una misura e l'altra. Qui entrano solo i «prova-…»
+      nbmDropAlerts (true);
       ui->dxCallEntry->setText (QStringLiteral ("IK0NHT"));
       ui->dxGridEntry->setText (QStringLiteral ("JN61"));
       resize (1920, 1000);
       act ("nbmActViewCompact");
     };
   auto round = [=] (QString const& mode) {
-      *steps << resizeTo (1920, 1000) << [tall, mode] {tall (mode, false);};
+      // un passo in piu': col PC carico, 1,3 s dopo il cambio di modo la colonna si assestava ancora (20 px, una volta su sette)
+      *steps << resizeTo (1920, 1000) << [] {} << [tall, mode] {tall (mode, false);};
       for (auto const& s : sizes)
         *steps << resizeTo (s.width (), s.height ()) << [low, mode, s] {low (mode, s.width (), s.height (), false);};
       *steps << resizeTo (1920, 1000) << [tall, mode] {tall (mode, true);};
@@ -199,11 +214,10 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
   auto text = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && !b->isHidden () ? b->text () : QString {};};
   auto tallness = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && b->isVisible () ? b->height () : 0;};
   auto high = std::make_shared<int> (0);
-  // chiavi proprie: quelle vere le toglie il programma (radio che risponde, Monitor spento). Il secondo ha il rango di
-  // «nessun audio»: l'ingresso muto del PC di prova rimette il suo «audio muto» e qui coprirebbe
+  // chiavi proprie: quelle vere le toglie il programma (radio che risponde, Monitor spento)
   *steps << [act] {act ("nbmActViewCompact");}
          << [this, cat] {
-              nbmDropAlerts ();
+              nbmDropAlerts (true);
               nbmShowAlert (QStringLiteral ("prova-cat"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, cat, QStringLiteral ("prova"), 0, true);
             }
          << [this, tallness, high, mute] {
@@ -216,7 +230,8 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
                      && *high > 0 && tallness () == *high, QStringLiteral ("alto %1, da solo %2").arg (tallness ()).arg (*high));
               nbmClearAlert (QStringLiteral ("prova-cat"));
               check (QStringLiteral ("avvisi, torna l'audio muto"), text ().contains (mute) && !text ().contains (cat), text ());
-              nbmShowError (QStringLiteral ("Risposta"), QStringLiteral ("prova"));
+              nbmShowAlert (QStringLiteral ("prova-risposta"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, QStringLiteral ("Risposta"),
+                            QStringLiteral ("prova"), nbm::alerts::kFrontMs);   // come nbmShowError
               check (QStringLiteral ("avvisi, risposta a un gesto"), text ().contains (QStringLiteral ("Risposta")), text ());
               if (auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"))) QMetaObject::invokeMethod (b, "linkActivated", Q_ARG (QString, QStringLiteral ("close")));
             }
