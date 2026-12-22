@@ -135,8 +135,8 @@ public:
   // fissa prima di creare la finestra, vale per i pannelli creati dopo
   static void setNbmMaxLines (int lines) {s_nbmMaxLines = lines;}
   static int nbmMaxLines () {return s_nbmMaxLines;}
-  // IC8TEM-Claude (22/12, voce 650, IT9RWB e IZ5MMT; IC8TEM: «le decodifiche a video restano»): il cambio di profilo completo
-  // ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero dal pannello vecchio a quello nuovo.
+  // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
+  // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
   // nbmPutLines: il documento diventa del pannello; in fondo la riga di separazione; torna le righe rimesse
   QTextDocument * nbmTakeLines (int maxLines);

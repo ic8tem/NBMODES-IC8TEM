@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB): profili completi (radio, audio e
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): profili completi (radio, audio e
 // impostazioni). Qui le regole pure: elenco dei profili nel .ini, nomi, cause del rifiuto, frequenza, --config con --rig-name.
 #include <QtTest>
 #include <QFile>

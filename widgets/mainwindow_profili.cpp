@@ -11,7 +11,7 @@
 //     JTDX e compatta: pulsante nella barra di stato (voce 440).
 //   - Niente cambio durante la TX.
 //
-// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB con la voce 437; IC8TEM: «dobbiamo invece
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB (voce 437); IC8TEM: «dobbiamo invece
 // tornare anche al cambio di impostazioni delle radio, come era originariamente wsjt-x. se vuoi, puoi fare due tipi di profili»):
 //   - Nello stesso menu, sotto «Nominativo e locatore», il gruppo «Radio, audio e impostazioni»: i profili completi, che sono le
 //     Configurazioni di WSJT-X (MultiSettings, regole in NbmFullProfiles.hpp). Un clic sul nome cambia; una finestra sola per

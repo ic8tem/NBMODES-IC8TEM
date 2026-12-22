@@ -1,6 +1,6 @@
-# IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS): i profili completi (radio, audio e tutte le
-# impostazioni) su NBMODES vero, con le schede audio finte di ../audio_card e due radio finte, che stanno dentro la prova e rispondono
-# come rigctld. Offscreen, niente radio vera, niente TX e nessuna scheda vera aperta
+# IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): i profili completi (radio, audio e
+# tutte le impostazioni) su NBMODES vero, con le schede audio finte di ../audio_card e due radio finte, che stanno dentro la prova
+# e rispondono come rigctld. Offscreen, niente radio vera, niente TX e nessuna scheda vera aperta
 find_package (Qt5Test 5 REQUIRED)
 find_package (Qt5Network 5 REQUIRED)
 set (CMAKE_AUTOMOC ON)

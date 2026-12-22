@@ -1,6 +1,6 @@
 // NBMODES-IC8TEM - profili completi: radio, audio e tutte le impostazioni (GPLv3)
 //
-// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB con la voce 437; IC8TEM: «un sistema
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB (voce 437); IC8TEM: «un sistema
 // di profili pesante che cambi impostazioni del programma, radio, audio, etc..»): sono le Configurazioni di WSJT-X
 // (MultiSettings). Il profilo in uso sta in cima al .ini, gli altri in [MultiSettings] <nome>/...; il cambio chiude e
 // riapre la finestra nello stesso programma. Qui solo decisioni pure e lettura del .ini, cosi' si provano senza la
