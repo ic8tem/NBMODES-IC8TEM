@@ -591,8 +591,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay、IC-7610、TCI I/Q、ExtIO(プログラムと同じアーキテクチャ: 64ビット版では64ビット、32ビット版では32ビット)は NBMODES-IC8TEM が制御します。その他の SDR は SDRangel(F4EXB, GPLv3、同梱されない別プログラム)経由。SDRplay API、FTDI D3XX ドライバ、ExtIO DLL は同梱されません: 各メーカーからインストールしてください。</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay、IC-7610、TCI I/Q、ExtIO(32ビットまたは64ビットのDLL)は NBMODES-IC8TEM が制御します。その他の SDR は SDRangel(F4EXB, GPLv3、同梱されない別プログラム)経由。SDRplay API、FTDI D3XX ドライバ、ExtIO DLL は同梱されません: 各メーカーからインストールしてください。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -19921,8 +19921,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO DLL、プログラムと同じアーキテクチャ(64ビット版では64ビット、32ビット版では32ビット)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL(32ビットまたは64ビット)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>

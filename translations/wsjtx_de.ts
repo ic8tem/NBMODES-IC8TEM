@@ -580,8 +580,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q und ExtIO (gleiche Architektur wie das Programm: 64 Bit mit der 64-Bit-Version, 32 Bit mit der 32-Bit-Version), gesteuert von NBMODES-IC8TEM; die anderen SDRs über SDRangel (F4EXB, GPLv3), ein separates, nicht enthaltenes Programm. SDRplay API, FTDI-D3XX-Treiber und ExtIO-DLLs sind nicht enthalten: sie werden von ihren Herstellern installiert.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q und ExtIO (DLL mit 32 oder 64 Bit), gesteuert von NBMODES-IC8TEM; die anderen SDRs über SDRangel (F4EXB, GPLv3), ein separates, nicht enthaltenes Programm. SDRplay API, FTDI-D3XX-Treiber und ExtIO-DLLs sind nicht enthalten: sie werden von ihren Herstellern installiert.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -19319,8 +19319,8 @@ Freier Split: es wird keine TX-Frequenz an das Funkgerät gesendet, von Hand abs
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO-DLL, gleiche Architektur wie das Programm (64 Bit mit der 64-Bit-Version, 32 Bit mit der 32-Bit-Version)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO-DLL (32 oder 64 Bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>

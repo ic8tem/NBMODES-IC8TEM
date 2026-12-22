@@ -1487,7 +1487,8 @@ else ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})
 if (WIN32)
-  target_link_libraries (wsjtx advapi32 psapi setupapi)   # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610
+  # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565)
+  target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32)
 endif ()
 
 if (WSJT_ENABLE_TSAN)

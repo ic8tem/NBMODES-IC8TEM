@@ -170,7 +170,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 
 //--------------------------------------------------------------- MainWindow
 namespace nbm {class PskHeard; class PskValidate; class WsprMemory; class WsprHeard; class RigctlServer; class TciServer; class ClusterClient; struct ClusterSpot; class PingDisplay; class MshvEngine; class WideWatch; class WideFeeds; class KstChat; class KstDialog; struct KstUser; struct KstStationRow;}
-namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow;}
+namespace nbm {class WhoHearsMe; class TropoAlert; class Rotator; class LogUpload; class LogBatchUpload; class DxSummit; class StationWindow; class Map65Window;}
 namespace nbm {class ApFilterService; struct ApEntry;}   // IC8TEM-Claude (5/12, filtro a priori)
 namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (16/12, voce 410)
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
@@ -1033,6 +1033,7 @@ private:
   void refreshQmapActiveStations(QDateTime const& nowUtc);
   void displayQ65ActiveStations();
   QString activeStationsBand() const;
+  Frequency qmapBaseHz () const;
   void showQ65QsoCount();
   void configActiveStations();
   bool sfox_tx();
@@ -2136,7 +2137,16 @@ private:
   void nbmSdrTxNotify ();
   int m_nbmSdrTxSent {-1};
   double m_nbmSdrDial {0};
-  double m_nbmSdrShift {0};            // voce 565: correzione Doppler data alla radio, per l'I/Q dell'IC-7610
+  double m_nbmSdrShift {0};            // voce 565: radio meno frequenza mostrata (transverter, Doppler), per l'I/Q dell'IC-7610
+  Frequency m_nbmIqOutHz {0};          // voce 565: centro dell'I/Q che NBMODES sta mandando a QMAP su questo PC, 0 = nessuna uscita
+  QString m_nbmSdrBackend, m_nbmSdrDevice;   // voce 565: ricevitore in uso (NBM/Sdr/*, o quello della finestra MAP65 e QMAP mentre manda l'I/Q)
+  QPointer<nbm::Map65Window> m_nbmMap65;   // voce 565: finestra MAP65 e QMAP, creata al primo uso
+  void nbmShowMap65Window ();
+  void nbmIqOutWatch ();
+  enum {IqQuietEnough = 5};
+  int m_nbmIqQuiet {IqQuietEnough};    // giri di nbmIqOutWatch senza MAP65 ne' QMAP in ascolto
+  int m_nbmIqTick {0};
+  bool m_nbmIqOutHere {true};          // l'I/Q va a questo PC
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
   static QString nbmModeFamily (QString const& mode);

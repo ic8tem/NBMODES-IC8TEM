@@ -138,8 +138,7 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " FFTW &mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &mdash; Boost Software License 1.0;"
          " QCustomPlot &mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &mdash; Colin Duquesnoy, MIT (images CC BY 4.0);"
          " Inter fonts &mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.") + br
-    + QCoreApplication::translate ("CAboutDlg", "SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit"
-         " with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through"
+    + QCoreApplication::translate ("CAboutDlg", "SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through"
          " SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs"
          " are not included: they are installed from their makers.") + br
     + QCoreApplication::translate ("CAboutDlg", "Data: cty.dat &mdash; AD1C; CALL3.TXT &mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and"

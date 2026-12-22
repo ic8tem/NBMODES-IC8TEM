@@ -552,8 +552,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ve ExtIO (programla aynı mimari: 64 bit sürümle 64 bit, 32 bit sürümle 32 bit) NBMODES-IC8TEM tarafından kontrol edilir; diğer SDR'ler, dahil olmayan ayrı bir program olan SDRangel (F4EXB, GPLv3) üzerinden. SDRplay API, FTDI D3XX sürücüsü ve ExtIO DLL'leri dahil değildir: üreticilerinden kurulur.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ve ExtIO (32 veya 64 bit DLL) NBMODES-IC8TEM tarafından kontrol edilir; diğer SDR'ler, dahil olmayan ayrı bir program olan SDRangel (F4EXB, GPLv3) üzerinden. SDRplay API, FTDI D3XX sürücüsü ve ExtIO DLL'leri dahil değildir: üreticilerinden kurulur.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -18879,8 +18879,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO DLL, programla aynı mimari (64 bit sürümle 64 bit, 32 bit sürümle 32 bit)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32 veya 64 bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
