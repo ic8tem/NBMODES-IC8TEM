@@ -103,6 +103,16 @@ namespace nbm
       return want < now ? want : 0;
     }
 
+    // IC8TEM-Claude (22/12, voce 562, foto in MSK144 coi comandi aperti): altezza del riquadro Comandi. Tutto il contenuto
+    // (full) se sotto la testata di Frequenza RX restano kCommandsRxRows righe, se no quello che resta (il riquadro scorre).
+    // others: le altre parti della colonna con i loro spazi, senza Frequenza RX e senza il riquadro
+    constexpr int kCommandsRxRows = 5;
+
+    inline int commandsHeight (int full, int colH, int headH, int others, double rowPx)
+    {
+      return std::max (0, std::min (full, colH - headH - others - textHeightFor (kCommandsRxRows, rowPx)));
+    }
+
     struct Cell
     {
       int row, col;

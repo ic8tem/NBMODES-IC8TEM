@@ -577,7 +577,7 @@ IC8TEM: «potresti usare una sorta di tabella percentuale con delle righe fittiz
 ## Voce 406b (16/12): due difetti della vista già presenti prima della 406, DA FARE
 
 - In FT8 a 1024x768 e 1280x720, vista MSHV, la tendina «CQ: nessuno» resta alta 2 pixel sotto «Auto Seq» (scheda stretta: i due comandi vanno in colonna, `mk.seqLayout`, ma la riga tiene l'altezza di uno). Già tentati senza esito: `invalidate ()` sulla riga dei comandi e altezza minima sulla tendina.
-- Passando dalla MSHV alla vista compatta (1024x768, MSK144), «Stop», «Ignora» e «Caccia W&P+» del riquadro Comandi si schiacciano; entrando nella compatta direttamente sono interi. Succede uguale con l'eseguibile di prima della 406.
+- CORRETTO il 22/12 con la voce 562 (il riquadro scorre invece di schiacciarsi), da rivedere in foto. Passando dalla MSHV alla vista compatta (1024x768, MSK144), «Stop», «Ignora» e «Caccia W&P+» del riquadro Comandi si schiacciano; entrando nella compatta direttamente sono interi. Succede uguale con l'eseguibile di prima della 406.
 
 ## Voci 418-425 e punti della 405 (13-14/12): richieste dopo la 1.10.0, rinumerate dalla sessione generale il 15/12, DA FARE, al «vai» di IC8TEM (non compilare prima)
 
