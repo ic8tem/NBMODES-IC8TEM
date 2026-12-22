@@ -4637,7 +4637,8 @@ at a time: if you already receive from an SDR, the one chosen here is used as lo
 2. Leave the proposed **Sample rate**: it is the lowest that is enough.
 3. In **Band** choose the band and check the **Centre**: MAP65 and QMAP receive about 43 kHz below and above. With a
    transverter type its oscillator (for example 116 MHz for a 144/28 one): every band remembers its own.
-4. Press **Open MAP65** or **Open QMAP**. The receiver opens together with the program and the bottom line says «Running».
+4. Press **Open MAP65** or **Open QMAP**. The receiver opens together with the program and the bottom line says «Running». If
+   NBMODES is transmitting, it opens as soon as the transmission ends.
 5. The first time, type your call and grid in MAP65 (*Setup › Options*) or QMAP (*File › Settings*).
 6. If you already used MAP65 and QMAP, set **Span** to **90** in their waterfall: they decode only the band they show.
 
@@ -4682,7 +4683,7 @@ centre, at 384 kS/s up to 146 kHz. At 96 kS/s it must be on the centre.
 ### What comes back to NBMODES
 
 - **QMAP**: with NBMODES in **Q65**, the stations appear in *Accessories › Windows › Active Stations*; a click takes the
-  radio to the station. The spots to PSK Reporter have the frequency of the I/Q, even if the radio is on another band. Q65 is
+  radio to the station, even if you typed the transverter only here. The spots to PSK Reporter have the frequency of the I/Q, even if the radio is on another band. Q65 is
   off by default: enable it in *Settings › General › Modes not yet tested on the air*.
 - **MAP65** sends nothing back to NBMODES: read its lines in its own windows.
 
@@ -4708,10 +4709,15 @@ I/Q** box.
   means that NBMODES is using it for the main reception or for the wideband listening.
 - **«Ready: the receiver opens together with MAP65 or QMAP»**: it is not an error, only the program is missing.
 - **A receiver error in red**: fix the cable, the DLL or the driver and press **Open MAP65** or **Open QMAP** again, even if the
-  program is already open: NBMODES tries again.
+  program is already open: NBMODES tries again. The same goes for a receiver that stops while working, for example if its cable is
+  unplugged.
+- **«MAP65 is already open, but not from here»**: you have already opened one by hand. Two of them spoil each other's decodes: close
+  it and press the button again.
 - **The Open QMAP button is off**: this version of NBMODES has no QMAP, or the oscillator you typed is too high for the band.
 - **MAP65 or QMAP open but the waterfall does not move**: check the bottom line of the window and, if you opened them by
-  hand, that the input is the network and the port is the right one.
+  hand, that the input is the network and the port is the right one: **50004** for QMAP, **50005** for MAP65. With another port
+  NBMODES does not open the receiver.
+- **You also use Linrad**: clear the **Send the I/Q** box, otherwise as soon as you open QMAP it is NBMODES that takes the receiver.
 
 The QMAP and MAP65 guides are in *Help › Quick start guides*.
 
