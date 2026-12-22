@@ -73,8 +73,7 @@ namespace nbm
         // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {
             if (error) *error = e;
-            if (apiOpen_) {close_ (); apiOpen_ = false;}
-            lib_.unload ();
+            close ();                    // anche il ricevitore gia' preso: rilasciarlo dopo voleva dire chiamare una DLL scaricata
             return false;
           };
         if (!loadLibrary ())

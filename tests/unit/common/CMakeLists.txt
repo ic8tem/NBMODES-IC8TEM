@@ -1008,6 +1008,18 @@ if (WIN32)
   add_dependencies (test_nbm_iq_out_sdr ftd3xx_finta)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
   target_link_libraries (test_nbm_iq_out_sdr setupapi)
+  # IC8TEM-Claude (22/12, voce 632): il motore SDRplay con un'API finta: parametri, tono alla frequenza giusta, cavo staccato e
+  # ripresa. Ha il nome di quella vera, perche' il motore la cerca cosi': sta in una cartella sua, se no la troverebbero le altre prove
+  add_library (sdrplay_finta SHARED nbm_fake_sdrplay.cpp)
+  set_target_properties (sdrplay_finta PROPERTIES PREFIX "" OUTPUT_NAME sdrplay_api
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/sdrplay_finta")
+  add_executable (test_nbm_sdrplay test_nbm_sdrplay.cpp ${NBM_SDR_INPUT_SOURCES})
+  add_dependencies (test_nbm_sdrplay sdrplay_finta)
+  target_compile_definitions (test_nbm_sdrplay PRIVATE FAKE_SDRPLAY_DLL="$<TARGET_FILE:sdrplay_finta>")
+  target_include_directories (test_nbm_sdrplay PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_sdrplay wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
+  add_test (NAME test_nbm_sdrplay COMMAND test_nbm_sdrplay)
+  set_tests_properties (test_nbm_sdrplay PROPERTIES TIMEOUT 300)
 endif ()
 
 # IC8TEM-Claude (22/12, voce 565): il motore ExtIO con DLL finte (extio_finta32.c): a 32 bit col ponte nbm-extio32.exe (nomi
