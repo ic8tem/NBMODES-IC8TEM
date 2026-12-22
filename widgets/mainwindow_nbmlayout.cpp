@@ -6053,7 +6053,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   auto const c = classifyDecode (dt, m_mode, nominalRxBand (), m_logBook, &m_config.lotw_users ());
                   bool f = false;
                   if (!applyFiltering (dt, f, &c)) continue;
-                  displayDecodedTextLine (dt, line, QString {}, false, 0.f, false, c);
+                  displayDecodedTextLine (dt, line, QString {}, false, 0.f, false, c, nbmFilterHides (dt));
                   bool pw = false, pd = false;
                   applyHighlighting (dt, b, true, pw, pd, &c);
                 }
@@ -16859,6 +16859,21 @@ bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const
     && DecodeOutputPlan::freeTextWithoutSender (decoded);
 }
 
+// «CQ/73» toglie questa riga da Attivita' di banda? Lo stesso testo che decide a sinistra (displayDecodedTextLine): «Nascondi
+// informazioni AP» toglie il «?» («QRZ?»)
+bool MainWindow::nbmCqOnlyHides (DecodedText const& decoded) const
+{
+  if (!nbmCqOnlyFilters ()) return false;
+  QString text = decoded.string ();
+  QStringList words = decoded.messageWords ();
+  if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ())
+    {
+      text.remove ('?');
+      words.replaceInStrings (QStringLiteral ("?"), QString {});
+    }
+  return !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());
+}
+
 // IC8TEM-Claude (22/12, voce 561, IK0NHT): gli stessi filtri di Attivita' di banda anche in Frequenza RX, se scelto.
 // hiddenByVisibility: i filtri fuori dalla finestra Filtri (gia' lavorati, LoTW, territori...), gia' calcolati da chi
 // chiama. Cambia solo la vista: ALL.TXT, auto-sequenza, Multi Answer e UDP non passano di qui
@@ -16871,18 +16886,7 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   line.freeTextInQso = nbmFreeTextInQso (decoded);
   line.hiddenByVisibility = hiddenByVisibility;
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();   // voce 576
-  if (nbmCqOnlyFilters ())
-    {
-      // lo stesso testo che decide a sinistra (displayDecodedTextLine): «Nascondi informazioni AP» toglie il «?» («QRZ?»)
-      QString text = decoded.string ();
-      QStringList words = decoded.messageWords ();
-      if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ())
-        {
-          text.remove ('?');
-          words.replaceInStrings (QStringLiteral ("?"), QString {});
-        }
-      line.hiddenByCqOnly = !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());
-    }
+  line.hiddenByCqOnly = nbmCqOnlyHides (decoded);
   return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});
 }
 

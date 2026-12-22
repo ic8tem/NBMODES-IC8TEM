@@ -109,8 +109,11 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   // IC8TEM-Claude (17/12, voce 460, IC8TEM: «Filtrare davvero»): anche la riga AP confermata passa da «Solo CQ/73»,
   // come le righe normali (prima il valore di serie false la mostrava sempre)
   if (view == nbm::LineView::Everywhere)
-    ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
-                                                m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
+    {
+      if (!nbmCqOnlyHides (dt)) ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);   // voce 597: come le tardive
+      ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
+                                                  m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
+    }
   if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))   // voce 561
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());

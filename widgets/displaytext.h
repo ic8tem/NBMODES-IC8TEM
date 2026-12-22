@@ -5,6 +5,7 @@
 #include <QTextEdit>
 #include <QTextBlock>
 #include <QTextFormat>
+#include <QElapsedTimer>
 #include <QFont>
 #include <QHash>
 #include <QPair>
@@ -75,21 +76,35 @@ namespace nbm
     QList<CallsMeEntry> m_entries;
   };
 
+  // inizio, in millisecondi del giorno, del periodo in cui cade l'ora di una riga (callsMeLineSecs). L'ora e' troncata al secondo
+  // (FT4: 074607 = 07:46:07,5), percio' si guarda la fine di quel secondo
+  qint64 periodStartMs (int secs, double trPeriod);
+
   // IC8TEM-Claude (22/12, voce 597, seguito): la prima riga di ogni periodo, una volta sola. Prima il periodo lo contava la
   // riga vuota: mai con «Riga vuota tra i periodi di decodifica» spenta; una volta per ogni riga nascosta dai filtri, fino
   // alla prima visibile, con la scelta accesa (di serie). La striscia «chi mi chiama» restava ferma o spariva subito
   class PeriodStart
   {
   public:
-    static constexpr int kLateSecs {600};   // una riga piu' vecchia, fino a qui, e' arrivata tardi: non comincia un periodo
-    bool operator () (int secs)             // secondi del giorno dell'ora in testa alla riga (callsMeLineSecs)
+    // secs: ora in testa alla riga (callsMeLineSecs). Conta il periodo della radio: il secondo canale puo' averne uno piu' corto, e i
+    // suoi ping e clic portano l'ora di adesso
+    bool operator () (int secs, double trPeriod) {return at (secs, trPeriod, m_since.isValid () ? m_since.elapsed () : 0);}
+    // sinceMs: tempo vero passato dall'ultimo periodo contato. Una riga piu' vecchia, fino a lateMs, e' arrivata tardi e non comincia
+    // un periodo. Se e' passato davvero piu' tempo si riparte da li': orologio rimesso indietro, ricevitore riacceso il giorno dopo
+    bool at (int secs, double trPeriod, qint64 sinceMs)
     {
-      if (secs < 0 || (m_now >= 0 && (m_now - secs + 86400) % 86400 < kLateSecs)) return false;
-      m_now = secs;
+      if (secs < 0) return false;
+      auto const start = periodStartMs (secs, trPeriod);
+      if (m_now >= 0 && sinceMs < lateMs (trPeriod) && (m_now - start + kDayMs) % kDayMs < lateMs (trPeriod)) return false;
+      m_now = start;
+      m_since.start ();
       return true;
     }
+    static qint64 lateMs (double trPeriod) {return qMax<qint64> (120000, qint64 (2000 * trPeriod));}   // almeno due periodi
   private:
-    int m_now {-1};
+    static constexpr qint64 kDayMs {86400000};
+    qint64 m_now {-1};
+    QElapsedTimer m_since;
   };
 
   // IC8TEM-Claude (9/12, voce 40, bozzetto MiChiama A): righe di chi mi chiama sotto il riquadro «TX 00/30»
@@ -153,8 +168,8 @@ public:
   void new_period ();
   // voce 597, seguito: la prima riga di un periodo, una volta sola. nbmPeriodHeard: di ogni riga ricevuta, anche se poi i filtri
   // la tolgono (la striscia «chi mi chiama» dura 4 periodi); nbmPeriodLine: di una riga che si vede (la vista si sposta)
-  void nbmPeriodHeard (QString const& line);
-  void nbmPeriodLine (QString const& line);
+  void nbmPeriodHeard (QString const& line, double trPeriod);
+  void nbmPeriodLine (QString const& line, double trPeriod);
   // IC8TEM-Claude (19/12, voce 533): controllo di Attivita' di banda (ogni 15 s dal timer; pubblico per le prove)
   void nbmCheckBandActivity ();
   void setNbmBandActivityChecks (bool on, bool timer = true);

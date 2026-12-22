@@ -646,25 +646,35 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                   "The Q65 answer to my CQ was wrong: " + hiddenPartner + " while hidden, " + shownPartner + " after.")) return false;
   }
 
-  // voce 597, seguito: la striscia «chi mi chiama» resta 4 periodi. Qui i filtri nascondono tutte le altre righe: con la riga
-  // vuota accesa ognuna contava come un periodo, con la riga vuota spenta i periodi non si contavano mai
+  // voce 597: la striscia «chi mi chiama» resta 4 periodi, comunque i filtri tolgano le altre righe. Con la riga vuota accesa ogni riga
+  // tolta da «Nascondi» contava come un periodo; con la riga vuota spenta, o con le parole chiave, i periodi non si contavano. Un
+  // periodo tutto nascosto non scrive niente in Attivita' di banda, nemmeno il separatore
   {
+    enum class By {FiltersWindow, HideAsia, ShowOnly};
     QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    auto * const hideAsia = window_->ui->actionHideAS;
+    bool const wasHidden = hideAsia->isChecked ();
+    auto const words = window_->m_config.keyword_filters ();
+    auto onlyW1 = words;
+    onlyW1.whitelisted = true;
+    onlyW1.white = QStringList {"W1AW"};
     auto const inStrip = [this] {
       auto const& callers = window_->ui->decodedTextBrowser->nbmCallsMe ().entries ();
       return std::any_of (callers.begin (), callers.end (), [] (nbm::CallsMeEntry const& e) {return e.sender == "W1AW";});
     };
-    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
-      if (!startReception ("FT8", blank ? "a caller stays in the strip for four periods, blank line on"
-                                        : "a caller stays in the strip for four periods, blank line off")) return false;
-      if (!setOption ("insert_blank_check_box", blank)) return false;
+    auto const hiddenPeriods = [&] (By by, bool blank, int hour) {
+      if (!startReception ("FT8", QString {"a caller stays in the strip for four periods, blank line %1, hidden by %2"}
+                                    .arg (blank ? "on" : "off").arg (int (by)))) return false;
       window_->m_nbmFilter = nbm::DecodeFilter {};
-      window_->m_nbmFilter.enabled = true;
+      window_->m_nbmFilter.enabled = by == By::FiltersWindow;
       window_->m_nbmFilter.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
-      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {blank ? 20 : 18, 0}, Qt::UTC};
+      hideAsia->setChecked (by == By::HideAsia);
+      window_->m_config.set_keyword_filters (by == By::ShowOnly ? onlyW1 : words);
+      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {hour, 0}, Qt::UTC};
       if (!nextReception ()) return false;
       record ("K1ABC W1AW R-10");
       if (!require (inStrip (), "A station calling me did not reach the strip.")) return false;
+      auto const written = window_->ui->decodedTextBrowser->toPlainText ();
       for (int period = 1; period <= nbm::CallsMeList::kKeepPeriods; ++period) {
         if (!nextReception ()) return false;
         for (auto const * call : {"JA1ABC", "JA2ABC", "JA3ABC", "JA4ABC", "JA5ABC"})
@@ -672,7 +682,18 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
         if (!require (inStrip () == (period < nbm::CallsMeList::kKeepPeriods),
                       QString {"The strip was wrong after %1 periods of hidden lines."}.arg (period))) return false;
       }
+      return require (window_->ui->decodedTextBrowser->toPlainText () == written,
+                      "Hidden periods wrote something in Band Activity.");
+    };
+    int hour = 13;
+    bool good = true;
+    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
+      good = good && setOption ("insert_blank_check_box", blank);
+      for (By const by : {By::FiltersWindow, By::HideAsia, By::ShowOnly}) good = good && hiddenPeriods (by, blank, hour++);
     }
+    hideAsia->setChecked (wasHidden);
+    window_->m_config.set_keyword_filters (words);
+    if (!good) return false;
   }
 
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;

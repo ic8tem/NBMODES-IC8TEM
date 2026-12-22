@@ -948,7 +948,8 @@ private:
   bool pendingCqAutoRespondIntent() const;
   void displayDecodedTextLine(const DecodedText& dt, const QByteArray& line_read, const QString& distance,
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
-                              DecodeClassification const& classification);
+                              DecodeClassification const& classification,
+                              bool hiddenByFilters);
   QString calculateDistanceAndBearing(const DecodedText& dt);
   void processSuperHoundVerification(const DecodedText& dt);
 
@@ -2564,6 +2565,7 @@ private:
   bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
   bool nbmFreeTextInQso (DecodedText const&) const;       // testo libero con un DX in corso: puo' essere suo
   bool nbmFilterHides (DecodedText const&);               // voce 576: la finestra Filtri toglie la riga dalla vista
+  bool nbmCqOnlyHides (DecodedText const&) const;         // «CQ/73» toglie la riga da Attivita' di banda
   bool nbmAlwaysPassWord (DecodedText const&) const;      // voce 599: nella riga c'e' una parola di «passa sempre»
   bool nbmAlwaysPassCall (QString const& call) const;     // voce 599: ... o nel nominativo di uno spot del cluster
   bool nbmFilterSkipsCall (DecodedText const&, char const * who);   // voce 576: ... e da chi si chiama da solo

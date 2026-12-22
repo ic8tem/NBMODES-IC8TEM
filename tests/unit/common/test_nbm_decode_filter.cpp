@@ -429,8 +429,6 @@ private Q_SLOTS:
     auto const main = source ("widgets/mainwindow.cpp");
     auto const late = source ("widgets/mainwindow_late.cpp");
     QVERIFY (main.contains ("bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);"));
-    QVERIFY (main.contains ("if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) "
-                            "&& m_config.insert_blank ()) {"));
     QVERIFY (main.contains ("DecodeOutputPlan::shouldDisplayLeft(bAvgMsg, decodeContext.mode, decodeContext.specOp, hiddenLeft, "
                             "m_config.filters_for_Wait_and_Pounce_only())"));
     // la stessa condizione chiude la finestra e fa tenere la riga a sinistra
@@ -513,14 +511,16 @@ private Q_SLOTS:
           "line.freeTextInQso = nbmFreeTextInQso (decoded);",
           "line.hiddenByVisibility = hiddenByVisibility;",
           "line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();",
-          "if (nbmCqOnlyFilters ()) {",
-          "if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ()) { text.remove ('?'); "
-            "words.replaceInStrings (QStringLiteral (\"?\"), QString {}); }",
-          "line.hiddenByCqOnly = !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());",
+          "line.hiddenByCqOnly = nbmCqOnlyHides (decoded);",
           "return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});"})
       QVERIFY2 (body.contains (QString::fromLatin1 (what)), what);
     // la pillola: spenta di serie, letta, salvata, spenta da «Ripristina»; e la finestra di sinistra usa la stessa CQ/73
     for (auto const * what : {
+          "bool MainWindow::nbmCqOnlyHides (DecodedText const& decoded) const { if (!nbmCqOnlyFilters ()) return false; "
+            "QString text = decoded.string (); QStringList words = decoded.messageWords (); "
+            "if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ()) { text.remove ('?'); "
+            "words.replaceInStrings (QStringLiteral (\"?\"), QString {}); } "
+            "return !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ()); }",
           "f.forRxFrequency = m_settings->value (\"NBM/Filter/ForRxFrequency\", false).toBool ();",
           "fRx->setChecked (m_settings->value (\"NBM/Filter/ForRxFrequency\", false).toBool ());",
           "fRx->setChecked (false);",
@@ -539,17 +539,28 @@ private Q_SLOTS:
   void periodsAreCountedApartFromTheBlankLine ()
   {
     auto const main = source ("widgets/mainwindow.cpp");
-    int const heard = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);");
+    int const heard = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read, decodeContext.trPeriod);");
     int const filters = main.indexOf ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);");
-    int const line = main.indexOf ("if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ())) "
-                                   "ui->decodedTextBrowser->nbmPeriodLine (line_read);");
+    // la vista si sposta, e il separatore si scrive, solo per una riga che si vedra': contano anche la finestra Filtri e «CQ/73»
+    int const line = main.indexOf ("bool const keptLeft = !hiddenLeft || m_config.filters_for_Wait_and_Pounce_only (); "
+                                   "bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1); "
+                                   "bool const writtenLeft = keptLeft && !hiddenByWindow && !nbmCqOnlyHides (decodedtext1); "
+                                   "if (!decodeContext.diskData && writtenLeft) "
+                                   "ui->decodedTextBrowser->nbmPeriodLine (line_read, decodeContext.trPeriod);");
     int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
     QVERIFY (heard > 0 && heard < filters && filters < line && line < blank);
-    int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);");
+    QVERIFY (main.indexOf ("if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {", blank) > 0);
+    QVERIFY (main.contains ("bDisplayPoints, classification, hiddenByWindow);"));
+    QVERIFY (main.contains ("if (hiddenByFilters) return; bool displayed;"));
+    int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);");
     int const fastFilters = main.indexOf ("auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);");
-    int const fast = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);");
+    int const fast = main.indexOf ("bool const writtenLeft = !nbmCqOnlyHides (decodedtext); "
+                                   "if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);");
+    // anche una riga tardiva o a priori confermata puo' essere la prima che si vede del suo periodo
+    QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains ("ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);"));
     int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
     QVERIFY (fastHeard > 0 && fastHeard < fastFilters && fastFilters < fast && fast < fastBlank);
+    QVERIFY (main.indexOf ("if (m_config.insert_blank () && writtenLeft) {", fastBlank) > 0);
     for (int const from : {blank, fastBlank})
       QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
   }
@@ -562,7 +573,7 @@ private Q_SLOTS:
     auto const late = source ("widgets/mainwindow_late.cpp");
     auto const ap = source ("widgets/mainwindow_apfilter.cpp");
     // la vista: righe normali, meteor scatter, tardive, a priori confermate
-    QVERIFY (main.contains ("if (nbmFilterHides (decodedtext)) return; bool displayed;"));
+    QVERIFY (main.contains ("bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1);"));
     QVERIFY (main.contains ("bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);"));
     QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
     QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
@@ -572,7 +583,8 @@ private Q_SLOTS:
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
     QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
                           "LOG_INFO (\"AP-filtro: confermata ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));
-    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) ui->decodedTextBrowser->displayDecodedText (dt,"));
+    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) { if (!nbmCqOnlyHides (dt)) "
+                         "ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod); ui->decodedTextBrowser->displayDecodedText (dt,"));
     // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
     for (auto const * text : {&main, &late, &ap})
       {
