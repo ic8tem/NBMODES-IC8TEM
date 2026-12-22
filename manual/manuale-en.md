@@ -232,6 +232,7 @@ See «Log and LoTW» in the **Settings** chapter.
 - **Alt+H halts transmission** (item 578, IK0NHT) in every language, view and window, even with a menu open or while you type in a field. Before, in English, German, Spanish and other languages it opened a menu. The only exceptions are the Windows dialogs for choosing a file or a folder, and a window that blocks the program and uses the H for itself, such as Settings › Radio. If a letter also belongs to a command, the command wins.
 - **Buttons with the same letter** (item 620): in German, Greek, Polish, Danish, Swedish and Brazilian Portuguese two buttons of the main window had the same Alt letter, and neither of them worked. In Czech and Indonesian one had the H, which halts transmission. Now each has its own.
 - **A band you turn off really disappears, QO-100 included** (item 656, CE3SX): in *View › Mode and band buttons…* the pill you had just turned off stayed blue, as if it were still on, and the QO-100 button stayed on the screen even when unticked. Now QO-100 is turned on and off like any other band, in every view. With **Use QO-100** off, the QO-100 button is no longer there: to have it anyway, turn on its pill.
+- **«Clear DX» button in every view** (item 655, CE3SX): it was only in the JTDX view. It is next to the DX callsign and locator and empties callsign, locator and reports; where there is little room it becomes «× DX» or «×», with the name in the tooltip. **F4** and a right-click on **DX Call** do the same. If you are transmitting, the message on the air is completed.
 - **A skipped Tx1 stays skipped** (item 658, CE3SX), like **SkipTx1** in JTDX: with a double-click on **Tx1** the QSO starts from the report, but Tx1 could come back by itself (with Multi Answer, when leaving Hound, when changing contest or callsign), and with the NBMODES themes you could not see that it was skipped. Now the choice stays, also after **Esc** and after a restart, until you undo it, and every view shows it: the word «Tx1» is struck out. You also find it in **☰ › Automation › Skip Tx1: QSOs start with the report**.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
@@ -3000,6 +3001,14 @@ Example: you are **IK0NHT** (JN61) and on 20 m FT8 you hear `CQ K1ABC FN42`.
 
 **Send 73 after RR73** (*Accessories › FT8/FT4*, on by default). When it is on, a 73 goes out after the DX's RR73, as usual. When it is off (as in MSHV) the QSO is logged at the RR73 and transmission stops without the 73. It applies to FT8, FT4, FT2 and Q65, not to the special activities and not with Multi Answer.
 
+## Removing the DX: «Clear DX»
+
+**Clear DX** is next to the DX callsign and locator, in every view (since 1.13.0). Where there is little room the button is shorter, «× DX» or just «×»: the tooltip gives its name. It empties **callsign**, **locator** and **reports** and goes back to the CQ (Tx6; in Hound to Tx1). The **F4** key and a **right-click on DX Call** do the same.
+
+- **If a QSO was in progress**, Enable Tx is turned off. A message already on the air is completed, not cut in the middle. To stop transmitting at once there is **Esc**, which clears the DX too.
+- **With Multi Answer and one slot** the station is dropped and the next one in the queue is served; if it calls you again it comes back like any other. **With several slots** the QSOs in the slots go on: the button only empties the box.
+- **It is not «Erase»**, which clears the Rx Frequency window.
+
 ## Calling CQ, step by step
 
 1. Click the **Tx6** button (the message `CQ IK0NHT JN61`).
@@ -5640,7 +5649,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Shift+F1 | Copyright notice |
 | F2 | Settings (if you are at the end of the period, they open at the start of the next period) |
 | F3 | Keyboard shortcuts |
-| F4 | Clears DX Call, DX Grid and the Tx1-Tx4 messages |
+| F4 | Clear DX: empties DX Call, DX Grid, the reports and the Tx1-Tx4 messages |
 | F5 | Special mouse commands |
 | F6 / Shift+F6 | Opens the next WAV file / decodes all the remaining files in the folder |
 
@@ -5699,7 +5708,8 @@ The most used commands (the full list is in **Help › Special mouse commands**)
 
 - **waterfall**: click = RX frequency; right click = TX frequency; right double click = both;
 - **decoded line**: double click = answers the station; with **Alt** held down the double click does not turn TX on;
-- **Enable Tx**: right click = call lock (W&P), the station in DX Call is called as soon as it is decoded.
+- **Enable Tx**: right click = call lock (W&P), the station in DX Call is called as soon as it is decoded;
+- **DX Call** (the button): right click = Clear DX, like the F4 key.
 
 
 # Code provenance: who did what

@@ -1029,6 +1029,10 @@ private:
   void nbmSetTx1Wanted (bool wanted, char const * where);
   void nbmMaSkipTx1 ();
   QAction * nbmSkipTx1Action ();
+  // IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista
+  QWidget * nbmBuildDxHead ();
+  void nbmClearDx (char const * where);
+  bool nbmMaReleaseDx (QString const& call);
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» / «Chiama col rapporto (Tx2)»
   void nbmInstallCallMenu ();
   void nbmCallWithFirstTx (QString const& line, bool leftPane, int tx);
@@ -2924,6 +2928,7 @@ private:
   bool    m_tx1_enabled_preference {true};   // scelta dell'operatore (falso = Tx1 saltato): cambia solo in nbmSetTx1Wanted
   QString m_nbmTx1Mode;             // voce 658: modo e attivita' speciale dell'ultima nbmApplyTx1
   int     m_nbmTx1SpecOp {-1};
+  bool    m_nbmDxClearedInTx {false};   // voce 655: DX tolto a trasmissione partita, il messaggio in aria finisce
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
   QString m_nbmRr73Partner;   // IC8TEM-Claude (8/12, O1): DX (base) che ha mandato «R + locatore»: Tx4 = RR73
   QString m_nbmQsoReportFirstCall;   // IC8TEM-Claude (5/12, revisione): DX (base) del QSO aperto con «Chiama col rapporto (Tx2)»

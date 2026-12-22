@@ -277,6 +277,9 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   rapporto, ma Tx1 poteva tornare da solo (con la Multi Answer, uscendo da Hound, cambiando contest o nominativo) e coi temi
   di NBMODES non si vedeva se era saltato. Ora la scelta resta anche dopo **Esc** e al riavvio, finché non la togli tu, e si
   vede in ogni vista: la scritta «Tx1» è barrata. La trovi anche in **☰ › Automatismi › Salta Tx1: i QSO partono dal rapporto**.
+- **Pulsante «Pulisci DX» in tutte le viste** (voce 655, CE3SX): c'era solo nella vista JTDX. Sta accanto a nominativo e
+  locatore del DX e svuota nominativo, locatore e rapporti; dove manca il posto diventa «× DX» o «×», col nome nel fumetto.
+  **F4** e il clic destro su **Nominativo DX** fanno lo stesso. Se stai trasmettendo, il messaggio in aria finisce.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
 principale** e il capitolo **Scorciatoie utili**.
@@ -3299,6 +3302,14 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 **Invia 73 dopo RR73** (*Accessori › FT8/FT4*, accesa di serie; a video la voce può comparire in inglese, «Send 73 after RR73»). Accesa, dopo l'RR73 del DX parte un 73, come al solito. Spenta (come in MSHV) il QSO si registra all'RR73 e la trasmissione si ferma senza il 73. Vale in FT8, FT4, FT2 e Q65, non nelle attività speciali e non con la Multi Answer.
 
+## Togliere il DX: «Pulisci DX»
+
+**Pulisci DX** sta accanto a nominativo e locatore del DX, in ogni vista (dalla 1.13.0). Dove il posto è poco il pulsante è più corto, «× DX» o solo «×»: il fumetto dice il nome. Svuota **nominativo**, **locatore** e **rapporti** e si torna al CQ (Tx6; in Hound al Tx1). Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.
+
+- **Se un QSO era in corso**, Abilita TX si spegne. Un messaggio già in aria finisce, non si taglia a metà. Per fermare subito la trasmissione c'è **Esc**, che pulisce anche il DX.
+- **Con la Multi Answer a uno slot** la stazione viene lasciata e si passa alla prossima in coda; se ti richiama rientra come tutte. **Con più slot** i QSO negli slot vanno avanti: il pulsante svuota solo la casella.
+- **Non è «Cancella»**, che pulisce la finestra Frequenza RX.
+
 ## Chiamare CQ, passo per passo
 
 1. Fai clic sul pulsante del **Tx6** (il messaggio `CQ IK0NHT JN61`).
@@ -6165,7 +6176,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Maiusc+F1 | Avviso sul copyright |
 | F2 | Impostazioni (se sei a fine periodo, si aprono all'inizio del periodo dopo) |
 | F3 | Scorciatoie da tastiera |
-| F4 | Svuota Nominativo DX, Locatore DX e i messaggi Tx1-Tx4 |
+| F4 | Pulisci DX: svuota Nominativo DX, Locatore DX, i rapporti e i messaggi Tx1-Tx4 |
 | F5 | Comandi speciali mouse |
 | F6 / Maiusc+F6 | Apre il file WAV successivo / decodifica tutti i file rimasti nella cartella |
 
@@ -6224,7 +6235,8 @@ I comandi più usati (l'elenco completo è in **Aiuto › Comandi speciali mouse
 
 - **cascata**: clic = frequenza RX; tasto destro = frequenza TX; doppio clic destro = tutte e due;
 - **riga decodificata**: doppio clic = risponde alla stazione; con **Alt** premuto il doppio clic non accende la TX;
-- **Abilita TX**: tasto destro = aggancio (W&P), la stazione nel Nominativo DX viene chiamata appena è decodificata.
+- **Abilita TX**: tasto destro = aggancio (W&P), la stazione nel Nominativo DX viene chiamata appena è decodificata;
+- **Nominativo DX** (il pulsante): tasto destro = Pulisci DX, come il tasto F4.
 
 
 # Provenienza del codice: chi ha fatto cosa
