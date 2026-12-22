@@ -59,6 +59,47 @@ private Q_SLOTS:
     QCOMPARE (banners, 2);
   }
 
+  // voce 593: la scheda manca (radio spenta) e si cerca ogni 5 s; l'elenco, che su Windows pesa, si legge solo quando serve
+  void missingCardIsReadOnlyWhenNeeded ()
+  {
+    QString const codec {"USB Audio CODEC"};
+    QString const off {"|Line In|Webcam|"}, back {"|Line In|USB Audio CODEC|Webcam|"};   // numeri delle schede per Windows
+    nbm::audiostall::MissingCard m;
+    // un tentativo ogni 5 s: quante volte si legge l'elenco, e quando
+    auto const run = [&] (qint64 from, qint64 to, QString const& cards, QString const& name) {
+        QList<qint64> read;
+        for (qint64 t = from; t < to; t += 5000)
+          if (m.lookNow (name, cards, t))
+            {
+              m.listed (name, false, cards, t);
+              read << t;
+            }
+        return read;
+      };
+    // la prima volta subito, poi finche' il driver si assesta, poi ogni 30 s
+    QCOMPARE (run (100000, 180000, off, codec), (QList<qint64> {100000, 105000, 110000, 140000, 170000}));
+    // radio spenta tutto il giorno: due letture al minuto invece di dodici
+    QVERIFY (run (180000, 180000 + 86400000, off, codec).size () <= 2880);
+    // la radio si accende: i numeri cambiano e si guarda al primo tentativo, poi ancora per 15 s
+    qint64 const on = 90000000;
+    QCOMPARE (run (on, on + 25000, back, codec), (QList<qint64> {on, on + 5000, on + 10000}));
+    // cambia la scheda scelta: si guarda subito
+    QVERIFY (m.lookNow ("Line In", back, on + 25000));
+    // trovata: da qui si legge a ogni apertura, come sempre
+    m.listed (codec, true, back, on + 30000);
+    QVERIFY (m.lookNow (codec, back, on + 30001));
+    // sparita di nuovo: il conto riparte
+    m.listed (codec, false, off, on + 40000);
+    QCOMPARE (run (on + 45000, on + 65000, off, codec), (QList<qint64> {on + 45000, on + 50000}));
+    // senza i numeri (Mac e Linux) si legge sempre
+    nbm::audiostall::MissingCard n;
+    for (qint64 t = 0; t < 600000; t += 5000)
+      {
+        QVERIFY (n.lookNow (codec, {}, t));
+        n.listed (codec, false, {}, t);
+      }
+  }
+
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): la scheda resta scelta, la serie di riavvii continua, e il riquadro
   // rosso tornava ogni 5 s, anche dopo «chiudi»
   void inputErrorIsShownOncePerSeries ()

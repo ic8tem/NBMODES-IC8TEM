@@ -2828,11 +2828,18 @@ private:
   void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
   void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
   void nbmReopenAfterResume ();
-  // IC8TEM-Claude (22/12, voci 551 e 571): schede audio cercate per nome, anche quella di trasmissione
-  static QAudioDeviceInfo nbmPresentDevice (QAudioDeviceInfo const& saved, QAudio::Mode mode, bool * present);
+  // IC8TEM-Claude (22/12, voci 551, 571 e 593): schede audio cercate per nome, anche quella di trasmissione e quella che
+  // mancava all'avvio
+  QString nbmCardName (QAudio::Mode mode) const;
+  bool nbmRxFromCard () const;
+  bool nbmCardNumbersChanged (QAudio::Mode mode);
+  void nbmResumeRxAudio ();
+  QAudioDeviceInfo nbmPresentDevice (QAudio::Mode mode, bool * present);
   bool nbmReopenTxCard ();
   bool nbmTxAboutToStart () const;
   bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita o da ricercare: si cerca ogni 5 s
+  bool m_nbmRxByName {false};                 // scheda in errore o assente: la prossima apertura la cerca per nome
+  bool m_nbmRxClosed {false};                 // ingresso chiuso perche' la scheda non c'e'
   qint64 m_nbmTxCardCheckMs {0};
   nbm::resume::Detector m_nbmResume;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)

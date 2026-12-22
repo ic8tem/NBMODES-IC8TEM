@@ -241,6 +241,50 @@ namespace nbm
         if (names.at (i).compare (wanted, Qt::CaseInsensitive) == 0) return i;
       return -1;
     }
+
+    // IC8TEM-Claude (22/12, voce 593): ogni quanto leggere l'elenco delle schede finche' quella scelta manca. Su Windows una
+    // lettura costa 13-20 ms di CPU e, col PC carico, tiene ferma la finestra da 0,1 a 0,5 s (misurato il 22/12); ogni 5 s,
+    // con la radio spenta tutto il giorno, si sentirebbe. Sapere quale scheda ha quale numero (cards) costa molto meno e
+    // cambia quando una compare: l'elenco si legge per kSettleMs da quando manca o da quando i numeri cambiano (il driver si
+    // assesta), poi solo ogni kRelistMs. cards nulla: non si sa (Mac e Linux), si legge sempre
+    class MissingCard
+    {
+    public:
+      static constexpr qint64 kSettleMs = 15000;
+      static constexpr qint64 kRelistMs = 30000;
+
+      // vero = conviene leggere l'elenco adesso
+      bool lookNow (QString const& name, QString const& cards, qint64 now)
+      {
+        if (!missing_ || cards.isNull () || name != name_) return true;
+        if (cards != cards_)
+          {
+            cards_ = cards;
+            changedMs_ = now;
+          }
+        return now - changedMs_ < kSettleMs || now - listedMs_ >= kRelistMs;
+      }
+
+      // esito della lettura fatta adesso; cards: i numeri presi prima di leggere
+      void listed (QString const& name, bool present, QString const& cards, qint64 now)
+      {
+        if (!present && (!missing_ || name != name_))
+          {
+            cards_ = cards;
+            changedMs_ = now;
+          }
+        name_ = name;
+        missing_ = !present;
+        listedMs_ = now;
+      }
+
+    private:
+      QString name_;
+      bool missing_ {false};
+      QString cards_;
+      qint64 changedMs_ {0};
+      qint64 listedMs_ {0};
+    };
   }
 }
 

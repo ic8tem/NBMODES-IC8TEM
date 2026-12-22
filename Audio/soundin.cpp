@@ -127,7 +127,7 @@ void SoundInput::start(QAudioDeviceInfo const& device, int framesPerBuffer, Audi
     {
       // NBMODES: prima si tornava indietro in silenzio e la ricezione restava muta
       // il riquadro rosso della finestra principale avvisa dopo 10 s senza audio
-      LOG_ERROR ("Audio input: no sound card selected (device is null), receive audio not started");
+      LOG_ERROR ("Audio input: no sound card selected, or the selected one is not there (device is null), receive audio not started");
       return;
     }
 
@@ -228,6 +228,10 @@ void SoundInput::resume ()
     }
   if (m_stream)
     {
+      // IC8TEM-Claude (22/12, voce 571): stream fermo per un errore, per esempio il cavo staccato. start () lo riaprirebbe, su
+      // Windows per numero, che puo' essere ormai di un'altra scheda. La finestra principale ha avuto l'errore e la cerca per nome
+      auto const failure = m_stream->error ();
+      if (QAudio::NoError != failure && QAudio::UnderrunError != failure) return;
 //      m_stream->resume ();
       m_stream->start (m_sink);  // better stop and restart audio (fixes issues on Linux and macOS)
       if (checkStream ())

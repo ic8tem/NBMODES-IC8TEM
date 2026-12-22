@@ -751,6 +751,7 @@ static bool nbm_is_tci_rig (QString const& name)
 namespace
 {
   int const nbm_rig_engine_role = Qt::UserRole + 41;
+  int const nbm_missing_card_role = Qt::UserRole + 42;   // voce 593: nome della scheda audio che manca
 
   QString nbm_rig_engine_text (nbm::rigs::Engine e)
   {
@@ -883,8 +884,10 @@ private:
   void read_settings ();
   void write_settings ();
 
-  void find_audio_devices ();
+  void find_audio_devices (bool input = true, bool output = true);
   QAudioDeviceInfo find_audio_device (QAudio::Mode, QComboBox *, QString const& device_name);
+  void add_missing_card (QComboBox *, QString const& device_name);   // voce 593
+  bool audio_appeared (QAudioDeviceInfo const&, QAudio::Mode);   // voce 593
   void nbm_apply_prefill ();
   QVariantMap nbm_prefill_;
   void load_audio_devices (QAudio::Mode, QComboBox *, QAudioDeviceInfo *);
@@ -1665,6 +1668,14 @@ bool Configuration::is_active () const {return m_->isVisible ();}
 QAudioDeviceInfo const& Configuration::audio_input_device () const {return m_->audio_input_device_;}
 AudioDevice::Channel Configuration::audio_input_channel () const {return m_->audio_input_channel_;}
 QAudioDeviceInfo const& Configuration::audio_output_device () const {return m_->audio_output_device_;}
+QString Configuration::nbm_saved_audio_name (QAudio::Mode mode) const   // voce 593
+{
+  if (m_->tci_for (mode)) return {};
+  SettingsGroup g {m_->settings_, "Configuration"};
+  auto const name = m_->settings_->value (QAudio::AudioInput == mode ? "SoundInName" : "SoundOutName").toString ();
+  return "TCI audio" == name ? QString {} : name;
+}
+bool Configuration::nbm_audio_appeared (QAudioDeviceInfo const& device, QAudio::Mode mode) {return m_->audio_appeared (device, mode);}
 AudioDevice::Channel Configuration::audio_output_channel () const {return m_->audio_output_channel_;}
 bool Configuration::restart_audio_input () const {return m_->restart_sound_input_device_;}
 bool Configuration::restart_audio_output () const {return m_->restart_sound_output_device_;}
@@ -3530,7 +3541,10 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       tci_tx_audio_ = checked;
       load_audio_devices (QAudio::AudioOutput, ui_->sound_output_combo_box, &next_audio_output_device_);
       next_audio_output_device_ = QAudioDeviceInfo {};
-      find_audio_devices ();
+      {
+        SettingsGroup g {settings_, "Configuration"};   // voce 593: togliendo la spunta torna la scheda salvata, se c'era
+        if (checked || settings_->value ("SoundOutName").toString () != "TCI audio") find_audio_devices (false, true);
+      }
       if (is_tci_ && checked) ui_->sound_output_channel_combo_box->setCurrentIndex (0);
     });
   connect (ui_->PWR_and_SWR_check_box, &QCheckBox::toggled, this, &Configuration::impl::stop_test_ptt);
@@ -5975,14 +5989,17 @@ void Configuration::impl::read_settings ()
 #endif
 }
 
-void Configuration::impl::find_audio_devices ()
+// IC8TEM-Claude (22/12, voce 593): input, output = le direzioni da guardare. set_rig_invariants, che gira anche a ogni OK, e le
+// caselle dell'audio TCI guardavano tutte e due, da fuori del gruppo e quindi coi nomi vuoti: con l'audio TCI in una sola
+// direzione la scheda dell'altra diventava nulla e il suo canale Mono
+void Configuration::impl::find_audio_devices (bool input, bool output)
 {
   //
   // retrieve audio input device
   //
   auto saved_name = settings_->value ("SoundInName").toString ();
   if (tci_for (QAudio::AudioInput)) saved_name = "TCI audio";  // TCI
-  if (next_audio_input_device_.deviceName () != saved_name || next_audio_input_device_.isNull ())
+  if (input && (next_audio_input_device_.deviceName () != saved_name || next_audio_input_device_.isNull ()))
     {
       next_audio_input_device_ = find_audio_device (QAudio::AudioInput, ui_->sound_input_combo_box, saved_name);
       next_audio_input_channel_ = AudioDevice::fromString (settings_->value ("AudioInputChannel", "Mono").toString ());
@@ -5994,7 +6011,7 @@ void Configuration::impl::find_audio_devices ()
   //
   saved_name = settings_->value("SoundOutName").toString();
   if (tci_for (QAudio::AudioOutput)) saved_name = "TCI audio";  // TCI
-  if (next_audio_output_device_.deviceName () != saved_name || next_audio_output_device_.isNull ())
+  if (output && (next_audio_output_device_.deviceName () != saved_name || next_audio_output_device_.isNull ()))
     {
       next_audio_output_device_ = find_audio_device (QAudio::AudioOutput, ui_->sound_output_combo_box, saved_name);
       next_audio_output_channel_ = AudioDevice::fromString (settings_->value ("AudioOutputChannel", "Mono").toString ());
@@ -6088,12 +6105,22 @@ void Configuration::impl::write_settings ()
   settings_->setValue ("PTTport", rig_params_.ptt_port);
   settings_->setValue ("SaveDir", save_directory_.absolutePath ());
   settings_->setValue ("AzElDir", azel_directory_.absolutePath ());
+  // IC8TEM-Claude (22/12, voce 593): scelta una scheda che adesso non c'e' (importata da un altro programma): si salvano il suo
+  // nome e il suo canale, se no NBMODES cercava e riapriva quella di prima
+  auto const save_missing = [this] (QComboBox const * combo_box, char const * direction, AudioDevice::Channel channel) {
+      auto const name = combo_box->currentData (nbm_missing_card_role).toString ();
+      if (name.isEmpty ()) return;
+      settings_->setValue (QString {"Sound%1Name"}.arg (direction), name);
+      settings_->setValue (QString {"Audio%1putChannel"}.arg (direction), AudioDevice::toString (channel));
+    };
   if (!audio_input_device_.isNull ()) {
       settings_->setValue ("SoundInName", audio_input_device_.deviceName ());
       settings_->setValue ("AudioInputChannel", AudioDevice::toString (audio_input_channel_));
   } else if (tci_for (QAudio::AudioInput)) {
     settings_->setValue ("SoundInName", "TCI audio");
     settings_->setValue ("AudioInputChannel", "TCI audio");
+  } else {
+    save_missing (ui_->sound_input_combo_box, "In", audio_input_channel_);
   }
   if (!audio_output_device_.isNull ()) {
     settings_->setValue ("SoundOutName", audio_output_device_.deviceName ());
@@ -6101,6 +6128,8 @@ void Configuration::impl::write_settings ()
   } else if (tci_for (QAudio::AudioOutput)) {
     settings_->setValue ("SoundOutName", "TCI audio");
     settings_->setValue ("AudioOutputChannel", "TCI audio");
+  } else {
+    save_missing (ui_->sound_output_combo_box, "Out", audio_output_channel_);
   }
   settings_->setValue ("Type2MsgGen", QVariant::fromValue (type_2_msg_gen_));
   settings_->setValue ("MonitorOFF", monitor_off_at_startup_);
@@ -6401,7 +6430,7 @@ void Configuration::impl::set_rig_invariants ()
   if (tci_sr_row_) tci_sr_row_->setVisible (is_tci_);   // voce 254
 //  ui_->refresh_push_button->setVisible(is_tci_);
   if (is_tci_ && (tci_audio_ || tci_tx_audio_)) {
-    find_audio_devices ();
+    find_audio_devices (tci_audio_, tci_tx_audio_);   // voce 593: la scheda dell'altra direzione non si tocca
     if (tci_audio_) ui_->sound_input_channel_combo_box->setCurrentIndex (0);
     if (tci_tx_audio_) ui_->sound_output_channel_combo_box->setCurrentIndex (0);
   }
@@ -8148,15 +8177,23 @@ void Configuration::impl::reject ()
     }
 
   initialize_models ();		// reverts to settings as at exec ()
-  // voce 280: initialize_models non ricarica le schede se il nome salvato non è cambiato
-  if (flex_dax_applied_)
-    {
-      SettingsGroup g {settings_, "Configuration"};
-      next_audio_input_device_ = QAudioDeviceInfo {};
-      next_audio_output_device_ = QAudioDeviceInfo {};
-      find_audio_devices ();
-      flex_dax_applied_ = false;
-    }
+  // voce 280: initialize_models non ricarica le schede se il nome salvato non è cambiato. IC8TEM-Claude (22/12, voce 593): vale
+  // anche per una scheda scelta nella tendina, o importata da un altro programma, e poi annullata: restava li' e la
+  // salvava l'OK della volta dopo
+  {
+    SettingsGroup g {settings_, "Configuration"};
+    auto const other = [this] (QAudio::Mode mode, QComboBox const * combo_box, QString const& key) {
+        auto const missing = combo_box->currentData (nbm_missing_card_role).toString ();
+        return flex_dax_applied_
+          || (!tci_for (mode) && (missing.isEmpty () ? combo_box->currentText () : missing) != settings_->value (key).toString ());
+      };
+    bool const input = other (QAudio::AudioInput, ui_->sound_input_combo_box, "SoundInName");
+    bool const output = other (QAudio::AudioOutput, ui_->sound_output_combo_box, "SoundOutName");
+    if (input) next_audio_input_device_ = QAudioDeviceInfo {};
+    if (output) next_audio_output_device_ = QAudioDeviceInfo {};
+    if (input || output) find_audio_devices ();
+    flex_dax_applied_ = false;
+  }
 
   // IC8TEM-Claude (22/12, voce 592, revisione): una casella della taratura cambiata (anche da initialize_models) mette
   // rig_active_ falso senza fermare la radio. Con Annulla la taratura torna quella con cui la radio e' aperta: se la radio
@@ -9342,7 +9379,10 @@ void Configuration::impl::on_tci_audio_check_box_clicked(bool checked)
   tci_audio_ = checked;
   load_audio_devices (QAudio::AudioInput, ui_->sound_input_combo_box, &next_audio_input_device_);
   next_audio_input_device_ = QAudioDeviceInfo {};
-  find_audio_devices ();
+  {
+    SettingsGroup g {settings_, "Configuration"};   // voce 593: come sopra per l'uscita
+    if (checked || settings_->value ("SoundInName").toString () != "TCI audio") find_audio_devices (true, false);
+  }
   if (is_tci_ && checked) ui_->sound_input_channel_combo_box->setCurrentIndex (0);
 }
 
@@ -11750,13 +11790,43 @@ QAudioDeviceInfo Configuration::impl::find_audio_device (QAudio::Mode mode, QCom
             }
         }
       // insert a place holder for the not found device
-      if(!tci_for (mode)) combo_box->insertItem (0, device_name + " (" + tr ("Not found", "audio device missing") + ")", QVariant::fromValue (audio_info_type {}));
+      if(!tci_for (mode)) add_missing_card (combo_box, device_name);
       else {
           combo_box->insertItem (0, "TCI audio", QVariant::fromValue (audio_info_type {}));
       }
       combo_box->setCurrentIndex (0);
     }
   return {};
+}
+
+// IC8TEM-Claude (22/12, voce 593): la voce di una scheda scelta che adesso non c'e'. Il testo e' tradotto: il nome sta nei dati
+void Configuration::impl::add_missing_card (QComboBox * combo_box, QString const& device_name)
+{
+  combo_box->insertItem (0, device_name + " (" + tr ("Not found", "audio device missing") + ")", QVariant::fromValue (audio_info_type {}));
+  combo_box->setItemData (0, device_name, nbm_missing_card_role);
+}
+
+// IC8TEM-Claude (22/12, voce 593): la scheda salvata, assente quando NBMODES si e' aperto, adesso c'e'. Nella tendina delle
+// Impostazioni c'era «NOME (Not found)» senza scheda dietro: rimasta li', il primo OK l'avrebbe tolta di nuovo. A finestra
+// aperta non si tocca niente: decide l'operatore, e chi chiama riprova
+bool Configuration::impl::audio_appeared (QAudioDeviceInfo const& device, QAudio::Mode mode)
+{
+  bool const input = QAudio::AudioInput == mode;
+  auto& current = input ? audio_input_device_ : audio_output_device_;
+  if (device.isNull () || !current.isNull () || tci_for (mode) || isVisible ()) return false;
+  current = device;
+  (input ? next_audio_input_device_ : next_audio_output_device_) = device;
+  auto * combo_box = input ? ui_->sound_input_combo_box : ui_->sound_output_combo_box;
+  auto * channel_combo_box = input ? ui_->sound_input_channel_combo_box : ui_->sound_output_channel_combo_box;
+  auto const at = combo_box->currentIndex ();
+  if (at >= 0 && combo_box->itemData (at).value<audio_info_type> ().first.isNull ()) combo_box->removeItem (at);
+  QList<QVariant> channel_counts;
+  for (auto n : device.supportedChannelCounts ()) channel_counts << n;
+  combo_box->insertItem (0, device.deviceName (), QVariant::fromValue (audio_info_type {device, channel_counts}));
+  combo_box->setCurrentIndex (0);
+  update_audio_channels (combo_box, 0, channel_combo_box, !input);
+  channel_combo_box->setCurrentIndex (input ? audio_input_channel_ : audio_output_channel_);
+  return true;
 }
 
 // load the available audio devices into the selection combo box
@@ -11766,6 +11836,8 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
   using std::back_inserter;
 
   QString selected_device_name = combo_box->currentText(); // Get the currently selected item text
+  QString const missing_card = combo_box->currentData (nbm_missing_card_role).toString ();   // voce 593, in fondo
+  QVariant const selected_data = combo_box->currentData ();
   combo_box->clear();
 
   Q_EMIT self_->enumerating_audio_devices();
@@ -11778,8 +11850,8 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     combo_box->addItem ("TCI audio", channel_counts);
       return;
   }
+  auto const devices = QAudioDeviceInfo::availableDevices (mode);
   if (sortAlphabetically_) {
-    auto const& devices = QAudioDeviceInfo::availableDevices(mode);
     int current_index = -1;
     // Use a vector to store device names and associated audio_info_type
     std::vector<std::pair<QString, audio_info_type>> device_items;
@@ -11818,9 +11890,7 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
       }
     }
   } else {
-    Q_EMIT self_->enumerating_audio_devices ();
     int current_index = -1;
-    auto const& devices = QAudioDeviceInfo::availableDevices (mode);
     Q_FOREACH (auto const& p, devices) {
       // qDebug () << "Configuration::impl::load_audio_devices: input:" << (QAudio::AudioInput == mode) << "name:" << p.deviceName () << "preferred format:" << p.preferredFormat () << "endians:" << p.supportedByteOrders () << "codecs:" << p.supportedCodecs () << "channels:" << p.supportedChannelCounts () << "rates:" << p.supportedSampleRates () << "sizes:" << p.supportedSampleSizes () << "types:" << p.supportedSampleTypes ();
 
@@ -11836,6 +11906,24 @@ void Configuration::impl::load_audio_devices(QAudio::Mode mode, QComboBox * comb
     }
     combo_box->setCurrentIndex (current_index);
   }
+  // IC8TEM-Claude (22/12, voce 593): scheda scelta assente, dall'avvio o sparita dopo (radio spenta): resta la sua voce «NOME
+  // (Not found)», scelta. Aprendo la tendina ordinata si passava da soli alla prima dell'elenco, e l'OK dopo la salvava al
+  // posto della sua
+  if (device->isNull () || combo_box->findText (device->deviceName ()) < 0)
+    {
+      QString const keep = missing_card.isEmpty () ? selected_device_name : missing_card;   // quella che si vedeva
+      int at = keep.isEmpty () ? -1 : combo_box->findText (keep);
+      if (at < 0 && (!missing_card.isEmpty () || (!device->isNull () && keep == device->deviceName ())))
+        {
+          bool present = false;
+          for (auto const& p : devices) present = present || p.deviceName () == keep;
+          // presente ma fuori dall'elenco (su Linux una scheda occupata, magari da NBMODES, o nascosta dal filtro): voce di prima
+          if (present && missing_card.isEmpty ()) combo_box->insertItem (0, keep, selected_data);
+          else add_missing_card (combo_box, keep);
+          at = 0;
+        }
+      if (at >= 0) combo_box->setCurrentIndex (at);
+    }
   // IC8TEM-Claude (16/12, voce 449, IW1ACL): il popup accorcia i nomi lunghi, il fumetto della voce li mostra interi
   nbm::audiolist::setFullNameTooltips (combo_box);
 }

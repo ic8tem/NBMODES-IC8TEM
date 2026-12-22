@@ -1,0 +1,375 @@
+// NBMODES-IC8TEM - schede audio finte per le prove (GPLv3)
+// IC8TEM-Claude (22/12, voci 571 e 593): plugin audio di Qt caricato da NBMODES vero (QT_PLUGIN_PATH). Le schede stanno in un
+// file che la prova riscrive (NBM_FAKE_AUDIO), una per riga: «in 3 USB Audio CODEC», «out 5 USB Audio CODEC»; «guasto 3» = la
+// scheda d'ingresso numero 3 da' un errore. Come su Windows (sorgente di Qt 5.15) la scheda si apre per NUMERO, il nome non
+// conta, e un cavo staccato non da' errori: i dati si fermano e basta. Ogni elenco letto e ogni scheda aperta va nel
+// registro (NBM_FAKE_LOG), insieme al riquadro rosso e alle finestre che compaiono. NBM_FAKE_CMD: comandi della prova alla
+// finestra principale, uno per riga. Nessuna scheda vera viene toccata.
+#include <QtMultimedia/qaudiosystem.h>
+#include <QtMultimedia/qaudiosystemplugin.h>
+
+#include <QAbstractButton>
+#include <QAction>
+#include <QApplication>
+#include <QComboBox>
+#include <QDateTime>
+#include <QDialog>
+#include <QDialogButtonBox>
+#include <QFile>
+#include <QIODevice>
+#include <QLabel>
+#include <QMessageBox>
+#include <QMutex>
+#include <QPushButton>
+#include <QStringList>
+#include <QThread>
+#include <QTimer>
+
+namespace
+{
+  QStringList linesOf (char const * variable)
+  {
+    QFile file {qEnvironmentVariable (variable)};
+    if (!file.open (QIODevice::ReadOnly)) return {};
+    return QString::fromUtf8 (file.readAll ()).split (QLatin1Char ('\n'), Qt::SkipEmptyParts);
+  }
+
+  void note (QString const& text)
+  {
+    static QMutex mutex;
+    QMutexLocker lock {&mutex};
+    QFile file {qEnvironmentVariable ("NBM_FAKE_LOG")};
+    if (!file.open (QIODevice::WriteOnly | QIODevice::Append)) return;
+    file.write ((QString::number (QDateTime::currentMSecsSinceEpoch ()) + QLatin1Char (' ')
+                 + QString {text}.replace (QLatin1Char ('\n'), QLatin1String (" / ")) + QLatin1Char ('\n')).toUtf8 ());
+  }
+
+  struct Card
+  {
+    int number;
+    QString name;
+  };
+
+  QList<Card> cardsNow (QAudio::Mode mode)
+  {
+    QString const kind = QAudio::AudioInput == mode ? QStringLiteral ("in ") : QStringLiteral ("out ");
+    QList<Card> cards;
+    for (auto const& line : linesOf ("NBM_FAKE_AUDIO"))
+      if (line.startsWith (kind))
+        {
+          auto const rest = line.mid (kind.size ()).trimmed ();
+          auto const space = rest.indexOf (QLatin1Char (' '));
+          cards << Card {rest.left (space).toInt (), rest.mid (space + 1)};
+        }
+    return cards;
+  }
+
+  // la scheda che ha questo numero adesso; vuoto = nessuna
+  QString nameAt (QAudio::Mode mode, int number)
+  {
+    for (auto const& card : cardsNow (mode)) if (card.number == number) return card.name;
+    return {};
+  }
+
+  int numberIn (QByteArray const& handle) {return handle.left (handle.indexOf ('|')).toInt ();}
+}
+
+class FakeInfo final
+  : public QAbstractAudioDeviceInfo
+{
+  Q_OBJECT
+
+public:
+  explicit FakeInfo (QByteArray const& handle) : name_ {QString::fromUtf8 (handle.mid (handle.indexOf ('|') + 1))} {}
+  QAudioFormat preferredFormat () const override
+  {
+    QAudioFormat format;
+    format.setSampleRate (48000);
+    format.setChannelCount (1);
+    format.setSampleSize (16);
+    format.setSampleType (QAudioFormat::SignedInt);
+    format.setCodec (QStringLiteral ("audio/pcm"));
+    return format;
+  }
+  bool isFormatSupported (QAudioFormat const&) const override {return true;}
+  QString deviceName () const override {return name_;}
+  QStringList supportedCodecs () override {return {QStringLiteral ("audio/pcm")};}
+  QList<int> supportedSampleRates () override {return {48000};}
+  QList<int> supportedChannelCounts () override {return {1, 2};}
+  QList<int> supportedSampleSizes () override {return {16};}
+  QList<QAudioFormat::Endian> supportedByteOrders () override {return {QAudioFormat::LittleEndian};}
+  QList<QAudioFormat::SampleType> supportedSampleTypes () override {return {QAudioFormat::SignedInt};}
+
+private:
+  QString name_;
+};
+
+class FakeInput final
+  : public QAbstractAudioInput
+{
+  Q_OBJECT
+
+public:
+  explicit FakeInput (QByteArray const& handle)
+    : number_ {numberIn (handle)}
+  {
+    timer_.setInterval (85);
+    connect (&timer_, &QTimer::timeout, this, &FakeInput::deliver);
+  }
+
+  void start (QIODevice * sink) override
+  {
+    sink_ = sink;
+    auto const name = nameAt (QAudio::AudioInput, number_);
+    note (QStringLiteral ("RX APERTA %1 %2").arg (number_).arg (name.isEmpty () ? QStringLiteral ("(nessuna)") : name));
+    if (name.isEmpty ())
+      {
+        become (QAudio::StoppedState, QAudio::OpenError);
+        return;
+      }
+    first_ = true;
+    timer_.start ();
+    become (QAudio::ActiveState, QAudio::NoError);
+  }
+  QIODevice * start () override {return nullptr;}   // NBMODES da' sempre lui il ricevitore dei dati
+  void stop () override
+  {
+    timer_.stop ();
+    become (QAudio::StoppedState, QAudio::NoError);
+  }
+  void reset () override {stop ();}
+  void suspend () override
+  {
+    timer_.stop ();
+    become (QAudio::SuspendedState, QAudio::NoError);
+  }
+  void resume () override
+  {
+    if (QAudio::SuspendedState != state_) return;
+    timer_.start ();
+    become (QAudio::ActiveState, QAudio::NoError);
+  }
+  int bytesReady () const override {return 0;}
+  int periodSize () const override {return 8192;}
+  void setBufferSize (int value) override {buffer_ = value;}
+  int bufferSize () const override {return buffer_;}
+  void setNotifyInterval (int value) override {notify_ = value;}
+  int notifyInterval () const override {return notify_;}
+  qint64 processedUSecs () const override {return processed_;}
+  qint64 elapsedUSecs () const override {return processed_;}
+  QAudio::Error error () const override {return error_;}
+  QAudio::State state () const override {return state_;}
+  void setFormat (QAudioFormat const& format) override {format_ = format;}
+  QAudioFormat format () const override {return format_;}
+  void setVolume (qreal) override {}
+  qreal volume () const override {return 1.;}
+
+private:
+  void deliver ()
+  {
+    if (linesOf ("NBM_FAKE_AUDIO").contains (QStringLiteral ("guasto %1").arg (number_)))
+      {
+        note (QStringLiteral ("RX GUASTO %1").arg (number_));
+        timer_.stop ();
+        become (QAudio::StoppedState, QAudio::IOError);
+        return;
+      }
+    auto const name = nameAt (QAudio::AudioInput, number_);
+    if (name.isEmpty ()) return;
+    if (first_) note (QStringLiteral ("RX AUDIO %1 %2").arg (number_).arg (name));
+    first_ = false;
+    QByteArray block (8192, '\0');
+    auto * samples = reinterpret_cast<qint16 *> (block.data ());
+    for (int i = 0; i < 4096; ++i)
+      {
+        seed_ = seed_ * 1103515245u + 12345u;
+        samples[i] = qint16 (int ((seed_ >> 16) % 2001u) - 1000);   // rumore: tutti zeri sarebbe «audio muto»
+      }
+    processed_ += 85333;
+    if (sink_) sink_->write (block);
+  }
+  void become (QAudio::State state, QAudio::Error error)
+  {
+    bool const errorIsNew = error != error_, stateIsNew = state != state_;
+    error_ = error;
+    state_ = state;
+    if (errorIsNew) Q_EMIT errorChanged (error);
+    if (stateIsNew) Q_EMIT stateChanged (state);
+  }
+
+  int number_;
+  QTimer timer_ {this};
+  QIODevice * sink_ {nullptr};
+  QAudioFormat format_;
+  QAudio::State state_ {QAudio::StoppedState};
+  QAudio::Error error_ {QAudio::NoError};
+  int buffer_ {0};
+  int notify_ {1000};
+  qint64 processed_ {0};
+  quint32 seed_ {1};
+  bool first_ {true};
+};
+
+// una TX non deve partire mai: basta scriverlo
+class FakeOutput final
+  : public QAbstractAudioOutput
+{
+  Q_OBJECT
+
+public:
+  explicit FakeOutput (QByteArray const& handle) : number_ {numberIn (handle)} {}
+  void start (QIODevice *) override {opened ();}
+  QIODevice * start () override {opened (); return nullptr;}
+  void stop () override {become (QAudio::StoppedState);}
+  void reset () override {become (QAudio::StoppedState);}
+  void suspend () override {become (QAudio::SuspendedState);}
+  void resume () override {become (QAudio::ActiveState);}
+  int bytesFree () const override {return buffer_;}
+  int periodSize () const override {return 8192;}
+  void setBufferSize (int value) override {buffer_ = value;}
+  int bufferSize () const override {return buffer_;}
+  void setNotifyInterval (int value) override {notify_ = value;}
+  int notifyInterval () const override {return notify_;}
+  qint64 processedUSecs () const override {return 0;}
+  qint64 elapsedUSecs () const override {return 0;}
+  QAudio::Error error () const override {return QAudio::NoError;}
+  QAudio::State state () const override {return state_;}
+  void setFormat (QAudioFormat const& format) override {format_ = format;}
+  QAudioFormat format () const override {return format_;}
+
+private:
+  void opened ()
+  {
+    note (QStringLiteral ("TX APERTA %1 %2").arg (number_).arg (nameAt (QAudio::AudioOutput, number_)));
+    become (QAudio::ActiveState);
+  }
+  void become (QAudio::State state)
+  {
+    if (state == state_) return;
+    state_ = state;
+    Q_EMIT stateChanged (state);
+  }
+
+  int number_;
+  QAudioFormat format_;
+  QAudio::State state_ {QAudio::StoppedState};
+  int buffer_ {16384};
+  int notify_ {1000};
+};
+
+// nel thread della finestra: scrive nel registro quello che vede l'operatore ed esegue i comandi della prova
+class Driver final
+  : public QObject
+{
+  Q_OBJECT
+
+public:
+  Driver ()
+  {
+    connect (&timer_, &QTimer::timeout, this, &Driver::look);
+    timer_.start (100);
+  }
+
+private:
+  void look ()
+  {
+    QString banner, window;
+    for (auto * widget : QApplication::allWidgets ())
+      if (auto * label = qobject_cast<QLabel *> (widget))
+        if (QLatin1String ("nbmErrorBanner") == label->objectName () && !label->isHidden ()) banner = label->text ();
+    if (banner != banner_) note (banner.isEmpty () ? QStringLiteral ("RIQUADRO via") : QStringLiteral ("RIQUADRO ") + banner);
+    banner_ = banner;
+    auto * modal = QApplication::activeModalWidget ();
+    if (modal) window = QString::fromLatin1 (modal->metaObject ()->className ()) + QLatin1Char (' ') + modal->windowTitle ();
+    if (auto * box = qobject_cast<QMessageBox *> (modal)) window += QStringLiteral (": ") + box->text () + QLatin1Char (' ') + box->informativeText ();
+    if (window != window_) note (window.isEmpty () ? QStringLiteral ("FINESTRA chiusa") : QStringLiteral ("FINESTRA ") + window);
+    window_ = window;
+
+    auto const commands = linesOf ("NBM_FAKE_CMD");
+    if (done_ >= commands.size ()) return;
+    auto const words = commands.at (done_).split (QLatin1Char (' '));
+    bool const ok = QLatin1String ("ok") == words.at (0);
+    if (ok || QLatin1String ("annulla") == words.at (0))
+      {
+        // pulsante della finestra aperta: finche' non c'e' si aspetta (le Impostazioni possono aspettare la fine del periodo)
+        auto * box = modal ? modal->findChild<QDialogButtonBox *> () : nullptr;
+        QAbstractButton * const button = box ? box->button (ok ? QDialogButtonBox::Ok : QDialogButtonBox::Cancel) : nullptr;
+        if (!button) return;
+        ++done_;
+        for (auto const * name : {"sound_input_combo_box", "sound_output_combo_box"})
+          if (auto * combo = modal->findChild<QComboBox *> (QLatin1String (name))) note (QStringLiteral ("SCELTA ") + combo->currentText ());
+        note (QStringLiteral ("COMANDO ") + words.at (0));
+        QTimer::singleShot (0, button, &QAbstractButton::click);
+        return;
+      }
+    bool const browse = QLatin1String ("tendine") == words.at (0), choose = QLatin1String ("scegli") == words.at (0);
+    if (browse || choose)
+      {
+        // come chi apre le due tendine delle schede per guardare e le richiude con Esc, o ne sceglie un'altra
+        if (!modal) return;
+        for (auto const * name : {"sound_input_combo_box", "sound_output_combo_box"})
+          if (auto * combo = modal->findChild<QComboBox *> (QLatin1String (name)))
+            {
+              combo->showPopup ();
+              if (choose) combo->setCurrentIndex (combo->findText (commands.at (done_).section (QLatin1Char (' '), 1)));
+              combo->hidePopup ();
+            }
+      }
+    ++done_;
+    note (QStringLiteral ("COMANDO ") + commands.at (done_ - 1));
+    if (QLatin1String ("pronta") == words.at (0) || browse || choose) return;
+    for (auto * top : QApplication::topLevelWidgets ())
+      {
+        if (QLatin1String ("azione") == words.at (0))
+          {
+            if (auto * action = top->findChild<QAction *> (words.value (1)))
+              {
+                QTimer::singleShot (0, action, &QAction::trigger);
+                return;
+              }
+          }
+        else if (QLatin1String ("clic") == words.at (0))
+          {
+            if (auto * button = top->findChild<QAbstractButton *> (words.value (1)))
+              {
+                QTimer::singleShot (0, button, &QAbstractButton::click);
+                return;
+              }
+          }
+        else if (QLatin1String ("chiudi") == words.at (0) && QLatin1String ("MainWindow") == QLatin1String (top->metaObject ()->className ()))
+          {
+            QTimer::singleShot (0, top, [top] {top->close ();});
+            return;
+          }
+      }
+    note (QStringLiteral ("COMANDO non trovato"));
+  }
+
+  QTimer timer_ {this};
+  QString banner_;
+  QString window_;
+  int done_ {0};
+};
+
+class FakePlugin final
+  : public QAudioSystemPlugin
+{
+  Q_OBJECT
+  Q_PLUGIN_METADATA (IID QAudioSystemFactoryInterface_iid FILE "nbm_fake_audio.json")
+
+public:
+  QList<QByteArray> availableDevices (QAudio::Mode mode) const override
+  {
+    static Driver * driver {nullptr};
+    if (!driver && qApp && QThread::currentThread () == qApp->thread ()) driver = new Driver;
+    note (QAudio::AudioInput == mode ? QStringLiteral ("ELENCO in") : QStringLiteral ("ELENCO out"));
+    QList<QByteArray> handles;
+    for (auto const& card : cardsNow (mode)) handles << QByteArray::number (card.number) + '|' + card.name.toUtf8 ();
+    return handles;
+  }
+  QAbstractAudioInput * createInput (QByteArray const& device) override {return new FakeInput {device};}
+  QAbstractAudioOutput * createOutput (QByteArray const& device) override {return new FakeOutput {device};}
+  QAbstractAudioDeviceInfo * createDeviceInfo (QByteArray const& device, QAudio::Mode) override {return new FakeInfo {device};}
+};
+
+#include "nbm_fake_audio.moc"
