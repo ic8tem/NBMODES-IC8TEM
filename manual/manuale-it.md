@@ -2636,7 +2636,7 @@ Nel pannello **Altro…** ci sono anche **Solo stazioni LoTW** e **Nascondi già
 
 In alto la pillola **Filtri accesi**. Poi:
 
-1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce**, **avvisi sonori**; **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
+1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce**, **avvisi sonori**; **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto; la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
 2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX).
 3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
 4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente.
@@ -2648,9 +2648,11 @@ In alto la pillola **Filtri accesi**. Poi:
 7. **lavorati oggi vale anche per ieri (UTC)**.
 8. **Territori**: fino a quattro territori (nome del paese o una sua parte, come nell'elenco DXCC) da nascondere o evidenziare.
 
-In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi» e «nascondi il mio continente» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**.
+In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**.
 
 **Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, premi **OK** e accendi **Filtri accesi**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
+
+> **Perché vedo ancora degli europei in Frequenza RX?** Di serie quella finestra mostra chi trasmette sulla tua frequenza RX (entro 10 Hz) anche se i filtri lo nascondono in Attività di banda, come in JTDX. È utile per vedere chi chiama sopra il DX. Se non vuoi queste righe, accendi **anche Frequenza RX** nella finestra Filtri: spariscono anche lì le righe nascoste dai filtri, da **CQ/73** e dalle scelte **Nascondi**. Restano le righe per te, quelle del DX in corso e, mentre hai un DX in corso, il testo libero (per esempio «TNX 73 GL», che non contiene nominativi). Le **parole chiave** valgono sempre in tutte e due le finestre. Per le righe arrivate in ritardo (L) è così anche per gli altri filtri, tranne **CQ/73**.
 
 ### Cosa passa sempre
 

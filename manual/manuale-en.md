@@ -2474,7 +2474,7 @@ The **More…** panel also has **Only LoTW stations** and **Hide worked before**
 
 At the top the **Filters on** pill. Then:
 
-1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce**, **sound alerts**; **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything. In the **Worked:** row there is the band group pill.
+1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce**, **sound alerts**; **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything; the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
 2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX).
 3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
 4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender.
@@ -2486,9 +2486,11 @@ At the top the **Filters on** pill. Then:
 7. **worked today also counts for yesterday (UTC)**.
 8. **Territories**: up to four territories (country name or a part of it, as in the DXCC list) to hide or highlight.
 
-At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes emptied; keywords, «only new» and «hide my continent» off), **Cancel**, **OK**. The ignore list is edited in **File › Lists and databases › Edit ignore list...**.
+At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes emptied; keywords, «only new», «hide my continent» and «Rx Frequency too» off), **Cancel**, **OK**. The ignore list is edited in **File › Lists and databases › Edit ignore list...**.
 
 **Example.** You are IZ7NLJ, in FT8 on 20 m in the evening, and you are looking only for North America. In the Filters window you leave on only the NA pill, press **OK** and switch on **Filters on**. European stations disappear from Band Activity but stay in ALL.TXT. If a European station calls you, its line is shown anyway.
+
+> **Why do I still see Europeans in Rx Frequency?** By default that window shows whoever transmits on your Rx frequency (within 10 Hz), even if the filters hide them in Band Activity, as in JTDX. It is useful to see who is calling on top of the DX. If you do not want these lines, switch on **Rx Frequency too** in the Filters window: the lines hidden by the filters, by **CQ/73** and by the **Hide** choices disappear there too. The lines for you, those of the DX in progress and, while you have a DX in progress, free text (for example «TNX 73 GL», which contains no callsign) stay. **Keywords** always work in both windows. For the lines that arrive late (L) this is also true for the other filters, except **CQ/73**.
 
 ### What always passes
 
