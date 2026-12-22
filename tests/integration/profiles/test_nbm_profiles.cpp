@@ -11,7 +11,7 @@
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
-//  - everyView: in ogni vista ☰ › Profili ha i profili completi, e a finestra normale li ha anche un pulsante o la tendina a video.
+//  - everyView: in ogni vista ☰ › Profili ha i profili completi, e su un portatile 1366x768 li ha anche un pulsante o la tendina a video.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
@@ -906,6 +906,10 @@ private Q_SLOTS:
                            {QStringLiteral ("Compatta"), with ({QStringLiteral ("Compact")})},
                            {QStringLiteral ("JTDX"), with ({QStringLiteral ("Jtdx")})},
                            {QStringLiteral ("MSHV"), with ({QStringLiteral ("Mshv")})}};
+#ifdef Q_OS_WIN
+    // coi caratteri veri: con quelli finti di offscreen le scritte sono piu' larghe e la tendina della MSHV cedeva anche a 1366 punti
+    if (!qEnvironmentVariableIsSet ("QT_QPA_FONTDIR")) qputenv ("QT_QPA_FONTDIR", "C:/Windows/Fonts");
+#endif
     Station s {QStringLiteral ("PROFVISTE")};
     CHECK (s.start (with ({}), others));
     CHECK (s.wait (kListening + kInputA, 120));
@@ -920,19 +924,17 @@ private Q_SLOTS:
         QStringList expected;
         for (auto const& one : QStringList {kHome} + others.keys ()) expected << (one == name ? one + QLatin1Char ('*') : one);
         expected.sort ();
-        // la finestra si apre piccola come lo schermo finto: li' la compatta nasconde la fascia in basso (voce 583) e la 1024 non ce
-        // l'ha mai (voce 528), quindi basta il menu; a misura normale serve anche un pulsante o la tendina
-        for (bool const normal : {false, true})
+        // una finestra a tutto schermo a 1024x768 e una a 1366x768. A 1024 punti la MSHV e la 1024, che non hanno la fascia in basso
+        // (voci 440 e 528), possono non avere posto nemmeno per la tendina: resta ☰ › Profili
+        for (auto const& size : {QStringLiteral ("1024 705"), QStringLiteral ("1366 705")})
           {
-            if (normal)
-              {
-                CHECK (s.done (QStringLiteral ("misura 1366 900")));
-                s.listen (2);   // i pezzi che avevano ceduto tornano
-              }
+            CHECK (s.done (QStringLiteral ("misura ") + size));
+            s.listen (2);   // i pezzi cedono il posto o tornano
             auto const places = s.places ();
-            qInfo ("vista %s%s: %s", qPrintable (name), normal ? " a 1366x900" : "", qPrintable (places.keys ().join (QLatin1Char (' '))));
+            qInfo ("vista %s a %s: %s", qPrintable (name), qPrintable (size), qPrintable (places.keys ().join (QLatin1Char (' '))));
+            bool const tight = size.startsWith (QLatin1String ("1024")) && (QStringLiteral ("MSHV") == name || QStringLiteral ("1024") == name);
             CHECK (places.contains (QStringLiteral ("menu")));
-            CHECK (!normal || places.size () > 1);
+            CHECK (tight || places.size () > 1);
             for (auto const& names : places) SAME (names, expected);
           }
       }
