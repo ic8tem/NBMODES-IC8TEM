@@ -266,6 +266,7 @@ class MMTTYIF;
 #include "NbmGpuLeakGuard.hpp"   // voce 481
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 #include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
+#include "widgets/NbmImport.hpp"   // voce 517: nbm::ImportResult dell'importazione in un thread a parte
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -2071,6 +2072,9 @@ private:
   QString nbmTxSecsText () const;   // IC8TEM-Claude (7/12): «TX 00/30» / «TX 15/45»
   int nbmShownAudioDb () const;   // IC8TEM-Claude (12/12, voce 390): dB della spia audio come nel riquadro Stato
   QPointer<nbm::LogWindow> m_nbmLogWindow;   // IC8TEM-Claude (7/12): finestra Log come MSHV-IC8TEM
+  // IC8TEM-Claude (22/12, voce 517): importazione dei QSO in corso (una alla volta) e segno di fermata per la chiusura
+  QFutureWatcher<nbm::ImportResult> * m_nbmImportWatch {nullptr};
+  std::shared_ptr<std::atomic_bool> m_nbmImportStop;
   void nbmApplyWorkedStyle ();
   nbm::PskHeard * m_nbmPsk {nullptr};
   nbm::PskValidate * m_nbmPskVal {nullptr};   // #9 validazione su richiesta
@@ -2699,7 +2703,9 @@ private:
   void nbmFirstRun ();                        // popup di primo avvio
   void nbmImportQsosDialog (int kind);
   // IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma, dal menu e come proposta a chi parte senza log
-  void nbmImportQsosFrom (int kind, QString const& path);   // kind: nbm::ImportKind
+  // IC8TEM-Claude (22/12, voce 517): in un thread a parte; done gira nella finestra a importazione finita (anche fallita)
+  void nbmImportQsosFrom (int kind, QString const& path, std::function<void ()> done = {});   // kind: nbm::ImportKind
+  void nbmImportStopAndWait ();   // voce 517: alla chiusura, l'importazione smette prima di scrivere
   void nbmOtherAdifWindow (bool proposal, QWidget * over = nullptr);
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
   void nbmSyncGridColors (); // colori «quadrato/DXCC nuovo» della finestra Locatori dai colori decodifiche

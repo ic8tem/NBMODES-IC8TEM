@@ -15473,6 +15473,25 @@ Il dettaglio è nel log verboso (righe COLLAUDO).</translation>
         <translation>Importazione QSO</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Un'importazione di QSO è già in corso: aspetta che finisca</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>C'è un QSO in corso o la TX è abilitata.
+
+L'importazione lavora in sottofondo e non ferma decodifica e TX, ma su un PC lento può durare un po'. Importo adesso?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>Importazione dei QSO da %1…</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10271"/>
         <source>Import failed:
 %1</source>
@@ -24605,6 +24624,16 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmImport.cpp" line="97"/>
         <source>No QSO table found in the database</source>
         <translation>Nessuna tabella di QSO trovata nel database</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Importazione fermata perché NBMODES si chiude: non è stato scritto niente.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>Il log di NBMODES è usato da un altro programma: non è stato scritto niente, riprova.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmImport.cpp" line="207"/>

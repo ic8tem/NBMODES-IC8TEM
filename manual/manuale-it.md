@@ -4655,7 +4655,7 @@ Nel menu **File › Log** ci sono anche alcune voci prese da MSHV:
 | Apri la cartella delle copie del log | Open the log copies folder | apre `log-copies` |
 | Apri la cartella dei rapporti di crash | Open the crash reports folder | apre `CrashReports` |
 
-Per importare un log intero da un altro programma usa **File › Log › Importa QSO**.
+Per importare un log intero da un altro programma usa **File › Log › Importa QSO**. L'importazione lavora in sottofondo: la decodifica e la TX vanno avanti, il menu resta spento e la barra di stato dice da dove si sta importando finché non arriva il riepilogo. Con un QSO in corso o **Abilita TX** acceso NBMODES chiede prima. Un QSO registrato intanto resta nel log; se chiudi il programma a metà, l'importazione si ferma senza scrivere niente.
 
 ### Opzioni del QSO registrato
 
