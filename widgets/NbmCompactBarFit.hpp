@@ -173,6 +173,8 @@ namespace nbm
 
       // voce 562: proprieta' della fascia messa dalla vista 1024 (vedi Widths::keepLevelBar)
       static char const * keepLevelBarProperty () {return "nbmKeepLevelBar";}
+      // voce 562: livello audio e Vol TX sono sulla riga dei secondi, non nella fascia (vista 1024 con la fascia piena)
+      static char const * levelBelowProperty () {return "nbmLevelBelow";}
 
       Plan const& last () const {return last_;}
       Widths const& widths () const {return widths_;}

@@ -64,6 +64,7 @@
 #include <QTextLayout>
 #include <QTimer>
 #include <QToolButton>
+#include <QScrollArea>
 
 #include "Logger.hpp"
 #include "NbmCompactBarFit.hpp"
@@ -174,6 +175,10 @@ struct MainWindow::Nbm1024 final : QObject
   QPointer<QToolButton> more;               // «Altro…»
   QPointer<QAction> tuneAct, decodeAct, holdAct, commandsAct;
   bool dxFitAsked {false};
+  // voce 562: riga dei secondi con livello audio e Vol TX accanto, quando la fascia e' piena
+  QPointer<QWidget> bar, below, level, levelDb;
+  bool belowOn {false}, barFitAsked {false};
+  int commandsRoom {0};                    // voce 562: posto per il riquadro Comandi (nbm1024Arrange)
   bool commandsOpen {false};                // voce 562: riquadro Comandi aperto (NBM/Layout/View1024Commands)
   int keepId {0};                           // voce 562: ultimo nbm1024KeepHeight chiesto (i precedenti non contano piu')
   QPointer<QWidget> rightCol;               // colonna destra (per il ricalcolo quando cambia altezza)
@@ -205,6 +210,11 @@ struct MainWindow::Nbm1024 final : QObject
       {
         dxFitAsked = true;
         QTimer::singleShot (0, mw, [this] {dxFitAsked = false; if (mw->nbm1024FitDx ()) mw->nbm1024Arrange (true);});
+      }
+    if (on && o == bar && !barFitAsked && (e->type () == QEvent::LayoutRequest || e->type () == QEvent::Resize))
+      {
+        barFitAsked = true;
+        QTimer::singleShot (0, mw, [this] {barFitAsked = false; mw->nbm1024FitBar ();});
       }
     return QObject::eventFilter (o, e);
   }
@@ -339,6 +349,10 @@ void MainWindow::nbm1024Enter ()
   s.grid = byName ("nbmCompactGrid");
   s.tune = byName ("nbmTuneBox");
   s.wp = byName ("nbmCompactWp");
+  s.bar = bar;
+  s.level = byName ("nbmCompactLevel");
+  if (!s.levelDb && !s.belowOn && s.level && bar->layout ())   // l'etichetta dei dB, subito dopo la barretta
+    if (auto * it = bar->layout ()->itemAt (bar->layout ()->indexOf (s.level) + 1)) s.levelDb = qobject_cast<QLabel *> (it->widget ());
 
   if (first)
     {
@@ -392,7 +406,7 @@ void MainWindow::nbm1024Enter ()
           s.volSlider = d;
           s.volValue = val;
         }
-      if (bl->indexOf (s.vol) < 0)
+      if (!s.belowOn && bl->indexOf (s.vol) < 0)
         {
           int at = -1;
           if (auto * g = findChild<QWidget *> (QStringLiteral ("nbmCompactGrid"))) at = bl->indexOf (g);
@@ -533,6 +547,8 @@ void MainWindow::nbm1024Enter ()
   s.rightCol = ui->rh_decodes_widget ? ui->rh_decodes_widget->parentWidget () : nullptr;
   if (s.rightCol && first) s.rightCol->installEventFilter (&s);
   if (first) dxW->installEventFilter (&s);
+  if (first) bar->installEventFilter (&s);
+  QTimer::singleShot (0, this, [this] {nbm1024FitBar ();});
   nbm1024FitDx ();
   s.txColumn = true;
   nbmRefreshCompactMa ();   // voce 562: riquadro Comandi gia' aperto o chiuso prima dei conti dell'altezza (finisce con nbm1024Enforce)
@@ -590,6 +606,7 @@ void MainWindow::nbm1024Arrange (bool force)
   if (auto * note = findChild<QWidget *> (QStringLiteral ("nbmHiddenNote")))
     if (note->isVisibleTo (this) && side->isAncestorOf (note)) in.dxH += note->sizeHint ().height () + std::max (0, in.gap);
   // voce 562: riquadro Comandi aperto, alto quanto il suo contenuto (se manca posto cede lui, fino a due righe)
+  int const noCommandsH = in.dxH;
   if (s.commands && !s.commands->isHidden ())
     in.dxH += std::min (s.commands->maximumHeight (), s.commands->sizeHint ().height ()) + std::max (0, in.gap);
   in.rowPx = rowPitch (ui->decodedTextBrowser2);
@@ -597,6 +614,13 @@ void MainWindow::nbm1024Arrange (bool force)
   if (in.rowPx <= 0) in.rowPx = 15.86;
   in.wasColumn = s.txColumn;
   auto const c = nbm::v1024::column (in);
+  // il sizeHint di Frequenza RX (QTextEdit) toglieva altezza al riquadro Comandi: qui se la prende come minimo
+  s.commandsRoom = nbm::v1024::commandsHeight (QWIDGETSIZE_MAX, in.colH, in.headH, noCommandsH + c.txH + in.btnH + 4 * in.gap, in.rowPx);
+  if (s.commands && !s.commands->isHidden ())
+    {
+      int const minH = std::min (s.commands->maximumHeight (), s.commandsRoom);
+      if (s.commands->minimumHeight () != minH) s.commands->setMinimumHeight (minH);
+    }
   if (!force && c.txColumn == s.txColumn && ui->controls_stack_widget->maximumHeight () >= c.txH) return;
   s.txColumn = c.txColumn;
   QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
@@ -613,9 +637,9 @@ void MainWindow::nbm1024Arrange (bool force)
     }
   if (c.txColumn) tg->setColumnStretch (1, 1);
   else {tg->setColumnStretch (1, 1); tg->setColumnStretch (3, 1);}
-  // riquadro alto quanto le righe (piu' il margine della pila di schede, come la compatta)
-  int const extra = std::max (0, s.stackMin.height () - nbm::v1024::txHeight (3, in.txRowH, 6));
-  int const h = c.txH + std::min (extra, 8);
+  // riquadro alto quanto le righe piu' gli 8 px di margine della pila di schede, come la compatta (voce 562, foto a
+  // 1920x1000: il margine si contava dalle righe della compatta, col carattere piu' grande calava e tagliava il bordo di Tx6)
+  int const h = c.txH + 8;
   ui->controls_stack_widget->setMinimumHeight (h);
   ui->controls_stack_widget->setMaximumHeight (h + 4);
   // revisione: la compatta limita la scheda dei messaggi a tre righe (nbmCapTxTabs): in colonna sei righe si accavallavano
@@ -676,6 +700,85 @@ int MainWindow::nbm1024RightWidth (int total)
   return nbm::v1024::rxColumnWidth (total, fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40., m_nbm1024->rightCol->minimumWidth ());
 }
 
+// IC8TEM-Claude (22/12, voce 562, foto al 125% in MSK144): nella fascia l'orologio copriva la frequenza, «TX 2nd/even» e
+// «RX: entrambi i periodi» erano tagliati e il livello audio non c'era, neanche in FT8. A 819 px i pezzi essenziali, anche
+// con le cifre piccole, sono piu' larghi della finestra. Solo allora livello audio e Vol TX vanno accanto alla barra dei
+// secondi, che e' larga e quasi vuota. Tornano nella fascia quando ci starebbero con un margine (niente avanti e indietro)
+void MainWindow::nbm1024FitBar ()
+{
+  if (!nbm1024On () || !m_nbm1024->bar) return;
+  auto& s = *m_nbm1024;
+  auto * bl = s.bar->layout ();
+  if (!bl || !s.vol || !s.level || s.bar->width () < 300) return;   // fascia non ancora disposta
+  nbm::compactbar::Fitter * fit = nullptr;
+  for (auto * c : s.bar->children ()) if ((fit = dynamic_cast<nbm::compactbar::Fitter *> (c))) break;
+  if (!fit) return;
+  fit->fit ();
+  if (!s.belowOn)
+    {
+      if (fit->last ().hideLevel || fit->last ().need > s.bar->width ()) nbm1024BarBelow (true);
+    }
+  else if (bl->sizeHint ().width () + s.level->width () + s.vol->sizeHint ().width () + 2 * 10 + 24 <= s.bar->width ())
+    nbm1024BarBelow (false);
+}
+
+void MainWindow::nbm1024BarBelow (bool below)
+{
+  auto& s = *m_nbm1024;
+  auto * per = findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop"));
+  auto * bl = s.bar ? qobject_cast<QBoxLayout *> (s.bar->layout ()) : nullptr;
+  if (!per || !bl || !s.level || !s.vol || s.belowOn == below) return;
+  auto * col = ui->verticalLayout_6;
+  bool const perShown = !per->isHidden ();
+  if (below)
+    {
+      int const at = col->indexOf (per);
+      if (at < 0) return;
+      if (!s.below)
+        {
+          s.below = new QWidget {ui->centralWidget};
+          s.below->setObjectName (QStringLiteral ("nbm1024Below"));
+          auto * h = new QHBoxLayout {s.below};
+          h->setContentsMargins (0, 0, 4, 0);
+          h->setSpacing (6);
+        }
+      auto * h = static_cast<QHBoxLayout *> (s.below->layout ());
+      s.belowOn = true;
+      s.bar->setProperty (nbm::compactbar::Fitter::levelBelowProperty (), true);
+      col->removeWidget (per);
+      for (QWidget * w : {s.level.data (), s.levelDb.data (), s.vol.data ()}) if (w) bl->removeWidget (w);
+      h->addWidget (per, 1);
+      h->addWidget (s.level, 0, Qt::AlignVCenter);
+      if (s.levelDb) h->addWidget (s.levelDb);
+      h->addWidget (s.vol);
+      col->insertWidget (at, s.below, 0);
+      s.below->show ();
+    }
+  else
+    {
+      int const at = col->indexOf (s.below);
+      auto * h = s.below->layout ();
+      s.belowOn = false;
+      s.bar->setProperty (nbm::compactbar::Fitter::levelBelowProperty (), false);
+      for (QWidget * w : {per, s.level.data (), s.levelDb.data (), s.vol.data ()}) if (w) h->removeWidget (w);
+      col->removeWidget (s.below);
+      s.below->hide ();
+      col->insertWidget (at, per, 0);
+      int i = s.wp ? bl->indexOf (s.wp) : -1;   // prima di W&P, com'erano
+      if (i < 0) i = bl->count ();
+      bl->insertWidget (i, s.level, 0, Qt::AlignVCenter);
+      if (s.levelDb) bl->insertWidget (i + 1, s.levelDb);
+      int const g = s.grid ? bl->indexOf (s.grid) : -1;
+      bl->insertWidget (g >= 0 ? g + 1 : bl->count (), s.vol);
+    }
+  per->setVisible (perShown);   // cambiando genitore Qt li nasconde: si rimettono com'erano
+  if (s.on) s.vol->show ();
+  LOG_INFO ("Vista 1024: livello audio e Vol TX " << (below ? "sulla riga dei secondi (fascia piena)" : "di nuovo nella fascia")
+            << ", fascia " << s.bar->width () << " px");
+  nbmRefreshCompactBar ();   // il livello lo mostra lei
+  nbm1024Arrange (true);
+}
+
 // IC8TEM-Claude (22/12, voce 562, foto al 125% in MSK144): «Az: 143 B: 164 El: 30 276 km» accanto a DX era tagliato dai due lati.
 // Se i pezzi della riga non ci stanno, azimut e km vanno sotto. Il conto non dipende da dove sta adesso: niente avanti e indietro
 bool MainWindow::nbm1024FitDx ()
@@ -697,6 +800,11 @@ bool MainWindow::nbm1024FitDx ()
   if (below) g->addWidget (ui->labAz, 1, 0, 1, 5);
   else g->addWidget (ui->labAz, 0, 4);
   return true;
+}
+
+int MainWindow::nbm1024CommandsHeight (int full) const
+{
+  return nbm1024On () ? std::min (full, m_nbm1024->commandsRoom) : 0;
 }
 
 bool MainWindow::nbm1024CommandsOpen () const
@@ -760,6 +868,7 @@ void MainWindow::nbm1024Release ()
   s.rebuild = false;
   s.on = false;
   s.settle.stop ();
+  if (s.belowOn) nbm1024BarBelow (false);
   if (s.vol)
     {
       if (auto * l = layoutOf (s.vol)) l->removeWidget (s.vol);
@@ -877,17 +986,42 @@ void MainWindow::nbm1024Check (QString const& file)
               {
                 if (x->width () < bl->itemAt (i)->minimumSize ().width () || x->x () < right || x->geometry ().right () >= bar->width ())
                   bad << QStringLiteral ("%1 x=%2 w=%3 min=%4").arg (x->objectName ()).arg (x->x ()).arg (x->width ()).arg (bl->itemAt (i)->minimumSize ().width ());
+                if (auto * cb = qobject_cast<QComboBox *> (x))
+                  if (cb->fontMetrics ().horizontalAdvance (cb->currentText ()) + 20 > cb->width ())
+                    bad << QStringLiteral ("«%1» tagliato in %2 px").arg (cb->currentText ()).arg (cb->width ());
                 right = x->geometry ().right ();
               }
       check (when + QStringLiteral (", fascia"), bar && bar->isVisible () && bad.isEmpty (), bad.isEmpty () ? QStringLiteral ("%1 px usati").arg (right) : bad.join (QStringLiteral ("; ")));
       auto * level = findChild<QWidget *> (QStringLiteral ("nbmCompactLevel"));
-      check (when + QStringLiteral (", livello audio"), level && level->isVisible (), QStringLiteral ("barretta nella fascia"));
+      check (when + QStringLiteral (", livello audio"), level && level->isVisible () && level->visibleRegion ().boundingRect ().size () == level->size ()
+             && m_nbm1024->vol && m_nbm1024->vol->isVisible () && m_nbm1024->vol->width () >= m_nbm1024->vol->minimumSizeHint ().width (),
+             m_nbm1024->belowOn ? QStringLiteral ("con Vol TX sulla riga dei secondi") : QStringLiteral ("con Vol TX nella fascia"));
       // comandi: visibili, dentro la finestra, scritta intera, nessuno sopra un altro
       QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, ui->autoButton, ui->stopTxButton, ui->monitorButton,
                              ui->logQSOButton, m_nbm1024->more, ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6,
                              ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6, findChild<QWidget *> (QStringLiteral ("nbmG19Auto"))};
-      if (commands) must << ui->rptSpinBox << ui->sbFtol << ui->sbTR;
       bad.clear ();
+      if (commands)
+        {
+          // riquadro Comandi: ogni comando intero (se il riquadro scorre, dopo averlo portato in vista). «Stop», «Ignora» e
+          // «Caccia W&P+» si schiacciavano a pochi pixel
+          auto * area = qobject_cast<QScrollArea *> (m_nbm1024->commands.data ());
+          int n = 0;
+          for (auto * x : area && area->widget () ? area->widget ()->findChildren<QWidget *> () : QList<QWidget *> {})
+            {
+              if (!x->isVisible () || !(qobject_cast<QAbstractButton *> (x) || qobject_cast<QAbstractSpinBox *> (x) || qobject_cast<QComboBox *> (x))) continue;
+              area->ensureWidgetVisible (x, 0, 0);
+              ++n;
+              if (x->height () < x->fontMetrics ().height () - 2 || x->visibleRegion ().boundingRect ().height () < x->height ())
+                bad << QStringLiteral ("riquadro: %1 alto %2, visibile %3").arg (x->objectName ()).arg (x->height ()).arg (x->visibleRegion ().boundingRect ().height ());
+            }
+          for (QWidget * x : {static_cast<QWidget *> (ui->rptSpinBox), static_cast<QWidget *> (ui->sbFtol), static_cast<QWidget *> (ui->sbTR)})
+            if (!area || !area->isAncestorOf (x) || !x->isVisible ()) bad << x->objectName () + QStringLiteral (" non e' nel riquadro");
+          check (when + QStringLiteral (", riquadro Comandi"), n >= 8 && bad.isEmpty (),
+                 bad.isEmpty () ? QStringLiteral ("%1 comandi interi, alto %2 su %3").arg (n).arg (area ? area->height () : 0)
+                                    .arg (area && area->widget () ? area->widget ()->height () : 0) : bad.join (QStringLiteral ("; ")));
+          bad.clear ();
+        }
       QList<QPair<QWidget *, QRect>> rects;
       for (auto * x : must)
         {
@@ -915,7 +1049,7 @@ void MainWindow::nbm1024Check (QString const& file)
       QFontMetricsF const fm {ui->decodedTextBrowser2->contentFont ()};
       double const chars = (ui->decodedTextBrowser2->viewport ()->width () - 8) / (fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40.);
       double const bandChars = (ui->decodedTextBrowser->viewport ()->width () - 8) / (fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40.);
-      check (when + QStringLiteral (", righe"), band >= minBand && rx >= 8,
+      check (when + QStringLiteral (", righe"), band >= minBand && rx >= (commands ? nbm::v1024::kCommandsRxRows : 8),
              QStringLiteral ("Attivita' di banda %1 da %2 caratteri, Frequenza RX %3 da %4 caratteri").arg (band).arg (bandChars, 0, 'f', 1).arg (rx).arg (chars, 0, 'f', 1));
       check (when + QStringLiteral (", larghezza"), chars >= 47 || width () < 1024, QStringLiteral ("Frequenza RX %1 caratteri").arg (chars, 0, 'f', 1));
     };

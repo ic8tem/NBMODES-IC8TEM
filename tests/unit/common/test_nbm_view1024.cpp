@@ -125,6 +125,14 @@ private Q_SLOTS:
     QCOMPARE (v::keepHeight (900, 850, 515, 0), 850);    // schermo ignoto
   }
 
+  void commandsHeight ()
+  {
+    // 1024x705: ci sta tutto; 125% (colonna 480): quello che resta sopra 5 righe di Frequenza RX; colonna minuscola: niente
+    QCOMPARE (v::commandsHeight (205, 631, 26, 240, 15.86), 205);
+    QCOMPARE (v::commandsHeight (205, 480, 26, 200, 15.86), 480 - 26 - 200 - v::textHeightFor (v::kCommandsRxRows, 15.86));
+    QCOMPARE (v::commandsHeight (205, 200, 26, 240, 15.86), 0);
+  }
+
   // ogni Tx ha il suo posto, nessuna cella usata due volte, nelle due forme
   void txCellsUnique ()
   {
