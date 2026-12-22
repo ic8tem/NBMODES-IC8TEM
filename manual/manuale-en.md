@@ -2065,7 +2065,9 @@ Just below, **Decode › Decodium engine (SuperLDPC)** decides when to use Decod
 | **Always** | stays on even if it finds little |
 | **Never** | does not start; the same as clearing the box in **Settings › Advanced** |
 
-Periods with no lines at all do not count. When it is switched off, the **Automatic** item of the menu shows the percentage found. On a busy band this happens almost always: in the tests Decodium added less than one line in a hundred. To try it again choose **Always**, or close and reopen the program. The menu is grey if Windows is older than 10 or if the package does not contain Decodium (for example those for Mac and Linux).
+Periods with no lines at all do not count. When it is switched off, the **Automatic** item of the menu shows the percentage found. On a busy band this happens almost always: in the tests Decodium added less than one line in a hundred. To try it again, also after errors, choose **Always**, or close and reopen the program. In Fox mode nothing is counted and Decodium stays on. The menu is grey if Windows is older than 10 or if the package does not contain Decodium (for example those for Mac and Linux).
+
+On slow PCs (2 cores, 4 GB of RAM, or a window that took more than 15 seconds to appear) Decodium skips the first **4 periods** after the start and begins later: its first loading is the longest, and this way NBMODES finishes opening without that extra load.
 
 ### The filter against false decodes
 

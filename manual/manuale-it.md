@@ -2219,7 +2219,9 @@ Subito sotto, **Decodifica › Motore Decodium (SuperLDPC)** decide quando usare
 | **Sempre** | resta acceso anche se trova poco |
 | **Mai** | non parte; è lo stesso che togliere la spunta in **Impostazioni › Avanzate** |
 
-I periodi senza nessuna riga non contano. Quando si spegne, la voce **Automatico** del menu dice la percentuale trovata. Su banda affollata succede quasi sempre: nelle prove Decodium aggiungeva meno di una riga su cento. Per provarlo di nuovo scegli **Sempre**, oppure chiudi e riapri il programma. Il menu è grigio se Windows è precedente al 10 o se il pacchetto non contiene Decodium (per esempio quelli per Mac e Linux).
+I periodi senza nessuna riga non contano. Quando si spegne, la voce **Automatico** del menu dice la percentuale trovata. Su banda affollata succede quasi sempre: nelle prove Decodium aggiungeva meno di una riga su cento. Per provarlo di nuovo, anche dopo gli errori, scegli **Sempre**, oppure chiudi e riapri il programma. In modo Fox il conto non si fa e Decodium resta acceso. Il menu è grigio se Windows è precedente al 10 o se il pacchetto non contiene Decodium (per esempio quelli per Mac e Linux).
+
+Sui PC lenti (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15 secondi) Decodium salta i primi **4 periodi** dopo l'avvio e parte dopo: il suo primo caricamento è il più lungo, e così NBMODES finisce di aprirsi senza averlo addosso.
 
 ### Il filtro contro i falsi
 

@@ -20575,6 +20575,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
   auto const key = d.string ().left (6).trimmed ();
   if (key != m_nbmStatKey)
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = key;
       m_nbmStatN = 0;
       m_nbmStatShown = 0;
@@ -20625,6 +20626,7 @@ void MainWindow::nbmDecodeStatsDone ()
   if ((m_mode == "FT8" || m_mode == "FT4")
       && nbm::spie::countIsStale (m_nbmStatKey, nbm::spie::periodKey (m_nbmStatDecodedPeriod)))
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
       m_nbmStatN = 0;
       m_nbmStatShown = 0;

@@ -449,6 +449,16 @@ private slots:
     QVERIFY (t.pass (u (11), 0));
   }
 
+  void startPauseOnSlowPcs ()
+  {
+    using nbm::late::decodiumStartPause;
+    QCOMPARE (decodiumStartPause (true, 3000), 4);      // 2 core o 4 GB
+    QCOMPARE (decodiumStartPause (false, 24768), 4);    // registro di IC8TEM: finestra dopo 25 s
+    QCOMPARE (decodiumStartPause (false, 8791), 0);     // la mediana
+    QCOMPARE (decodiumStartPause (false, 15000), 0);
+    QCOMPARE (decodiumStartPause (false, 0), 0);        // non misurato
+  }
+
   void trialCountsOnlyRealPasses ()
   {
     nbm::late::DecodiumTrial t;
@@ -478,6 +488,17 @@ private slots:
     t.pass (b, 1, 9);                 // la finale e' arrivata nel frattempo
     QCOMPARE (t.passes, 2);
     QCOMPARE (t.lines, 33);
+    t.begin (b, nbm::late::kLinesUnknown);   // PC lento: Decodium finisce quando il principale conta gia' il periodo dopo
+    t.mainDone (a, 40);
+    t.mainDone (b, 12);
+    t.mainDone (b, 99);                      // vale il primo, quello intero
+    t.pass (b, 0);
+    QCOMPARE (t.passes, 3);
+    QCOMPARE (t.lines, 45);
+    t.begin (b, 10);
+    t.mainDone (b, 99);                      // conto gia' noto alla partenza
+    t.pass (b, 0);
+    QCOMPARE (t.lines, 55);
   }
 };
 

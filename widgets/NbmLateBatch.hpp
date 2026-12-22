@@ -136,6 +136,10 @@ struct DecodiumTrial
   // righe nuove di un'altra fonte tardiva nello stesso periodo
   void other (QString const& utc, int n) {if (utc == utc_ && n > 0) others_ += n;}
 
+  // il conto del principale passa a un altro periodo: n e' quello intero del periodo utc. Serve quando la fase tardiva e'
+  // partita dopo una passata anticipata (PC lento) e Decodium finisce a periodo nuovo gia' cominciato
+  void mainDone (QString const& utc, int n) {if (utc == utc_ && main_ == kLinesUnknown) main_ = n;}
+
   // Decodium ha finito bene il periodo con ownLines righe solo sue; mainNow = righe del principale adesso, per il conto che
   // alla partenza non era completo. Vero se si spegne con questo passaggio
   bool pass (QString const& utc, int ownLines, int mainNow = kLinesUnknown)
@@ -160,6 +164,18 @@ private:
   int main_ {kLinesUnknown};
   int others_ {0};
 };
+
+// IC8TEM-Claude (22/12, voce 602, IC8TEM: «puoi disabilitarlo per 4 periodi e poi farlo partire dopo»): sui PC lenti (2 core
+// o 4 GB, oppure finestra apparsa dopo piu' di 15 s) Decodium salta i primi 4 periodi. Non lo si carica insieme al programma,
+// ma il suo primo avvio legge dal disco 150 MB di DLL: nei registri veri dura in mediana 0,9 s piu' dei seguenti, oltre 1 s
+// in 14 sessioni su 34 e fino a 24 s, mentre il log dell'operatore si sta ancora leggendo.
+constexpr int kStartPausePeriods = 4;
+constexpr qint64 kSlowStartMs = 15000;
+
+inline int decodiumStartPause (bool weakPc, qint64 startupMs)
+{
+  return weakPc || startupMs > kSlowStartMs ? kStartPausePeriods : 0;
+}
 
 // voce 516: vero se la riga tardiva con un nominativo non risolto («<...> DL1ABC -12», gia' passata da lateNorm) e' la
 // stessa di una riga mostrata («9A670KC DL1ABC -12»). Un solo «...», al posto di un nominativo (mai di CQ, QRZ, DE)

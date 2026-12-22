@@ -16,6 +16,8 @@
 #include "widgets/NbmPskValidate.hpp"
 #include "widgets/NbmLateBatch.hpp"   // voce 484
 #include "widgets/NbmChildProcess.hpp"   // voce 559
+#include "widgets/NbmCpuLoad.hpp"       // voce 602: weakPc
+#include "widgets/NbmHostDialogs.hpp"   // voce 602: totalRamMB
 #include "widgets/NbmG7.hpp"          // voce 486: CALL3 dall'indice dei locatori
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
@@ -236,6 +238,16 @@ void MainWindow::nbmLateMaybeStart ()
   if (!nbmLateDecodiumOff () && m_settings->value ("NBM/Late/Decodium", true).toBool ())
     {
       QString const dexe = decodiumExe ();
+      // voce 602: PC lento, il primo avvio si rimanda di 4 periodi (una volta sola, alla prima fase tardiva)
+      if (!m_nbmLateDecStartSeen && !dexe.isEmpty ())
+        {
+          m_nbmLateDecStartSeen = true;
+          bool const weak = nbm::cpuload::weakPc (nbm::cpuCount (), double (nbm::totalRamMB ()));
+          m_nbmLateDecSkip = nbm::late::decodiumStartPause (weak, m_nbmStartupMs);
+          if (m_nbmLateDecSkip > 0)
+            LOG_INFO ("FASE TARDIVA: PC piccolo o avvio lungo (" << nbm::cpuCount () << " core, " << nbm::totalRamMB () << " MB, finestra apparsa in "
+                      << m_nbmStartupMs << " ms): Decodium parte fra " << m_nbmLateDecSkip << " periodi");
+        }
       if (dexe.isEmpty ())
         {
           static bool told = false;
@@ -462,6 +474,12 @@ void MainWindow::nbmLateDecodiumMenu ()
       connect (a, &QAction::triggered, this, [this, c] {
           m_settings->setValue ("NBM/Late/Decodium", c != DecodiumChoice::Never);
           m_settings->setValue ("NBM/Late/DecodiumAlways", c == DecodiumChoice::Always);
+          // revisione: «Sempre» fa riprovare anche dopo i tre errori di fila (altri tre e si spegne di nuovo)
+          if (c == DecodiumChoice::Always && decodiumSystemOk ())
+            {
+              m_nbmLateDecOff = false;
+              m_nbmLateDecFails = 0;
+            }
           LOG_INFO ("FASE TARDIVA: Motore Decodium " << (c == DecodiumChoice::Never ? "Mai" : c == DecodiumChoice::Always ? "Sempre" : "Automatico")
                     << " dal menu Decodifica");
         });
@@ -475,7 +493,8 @@ void MainWindow::nbmLateDecodiumMenu ()
       auto const c = nbm::late::decodiumChoice (m_settings->value ("NBM/Late/Decodium", true).toBool (),
                                                 m_settings->value ("NBM/Late/DecodiumAlways", false).toBool ());
       (c == DecodiumChoice::Never ? never : c == DecodiumChoice::Always ? always : automatic)->setChecked (true);
-      automatic->setText (m_nbmLateTrial.off
+      always->setText (m_nbmLateDecOff ? tr ("Always (off in this session: errors)") : tr ("Always"));
+      automatic->setText (m_nbmLateDecOff ? tr ("Automatic (off in this session: errors)") : m_nbmLateTrial.off
                           ? tr ("Automatic (off in this session: %1% more lines)").arg (QLocale {}.toString (m_nbmLateTrial.percent (), 'f', 1))
                           : tr ("Automatic (turns off below %1% more lines)").arg (nbm::late::kTrialMinPct));
     };

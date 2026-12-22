@@ -23430,6 +23430,14 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <translation>Mai</translation>
     </message>
     <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Sempre (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automatico (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
         <source>Automatic (off in this session: %1% more lines)</source>
         <translation>Automatico (spento in questa sessione: %1% di righe in più)</translation>
     </message>
