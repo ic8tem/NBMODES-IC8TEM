@@ -211,6 +211,16 @@ namespace nbm
     return filter.hidesLines (line.onlyForPounce) && !accepts ();
   }
 
+  // IC8TEM-Claude (22/12, voci 599 e 600): uno spot si toglie dall'elenco del cluster? Solo coi Filtri accesi (Bypass li spegne)
+  // e la pillola «cluster». accepts () = passa paesi, quadrati e continenti. Chi non ha un paese (/MM, prefisso nuovo) non e' di
+  // nessun continente: lo toglie «DXCC sconosciuti». alwaysPass () = una parola di «passa sempre», che vince su tutto
+  template<typename Accepts, typename AlwaysPass>
+  bool hidesClusterSpot (DecodeFilter const& filter, bool noCountry, bool hideUnknownDxcc, Accepts accepts, AlwaysPass alwaysPass)
+  {
+    if (!filter.enabled || !filter.forCluster) return false;
+    return ((noCountry && hideUnknownDxcc) || !accepts ()) && !alwaysPass ();
+  }
+
   // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a
   // priori confermata dopo. Le stesse regole delle righe normali: prima qui «solo per W&P» non valeva, e una a priori
   // confermata che chiamava me spariva del tutto se una scelta «Nascondi» la toglieva da Attivita' di banda

@@ -611,10 +611,15 @@ private Q_SLOTS:
             "words.passKeywords = m_config.pass_keywords (); return DecodeOutputPlan::alwaysPasses (decoded, words); }",
           "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
             "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
-          "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
-          // voce 600: i continenti non tolgono chi non ha un paese; nel cluster lo fa «DXCC sconosciuti», come nelle decodifiche
-          "if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty () && m_nbmHideUnknownDxcc "
-            "&& m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx)) continue;",
+          // voci 599 e 600: gli spot del cluster (la regola e' in hiddenClusterSpots)
+          "if (nbm::hidesClusterSpot (m_nbmFilter, looked_up.dxcc.name.isEmpty (), "
+            "m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked (), [&] {return m_nbmFilter.accept (grid.left (4), "
+            "QString {AD1CCty::continent (looked_up.continent)}, looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false, "
+            "looked_up.dxcc.abbreviated_name);}, [&] {return nbmAlwaysPassCall (dx);})) continue;",
+          // l'elenco si aggiorna subito, non al prossimo spot: Filtri accesi o spenti, finestra Filtri, filtri tolti
+          "(m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? \"si'\" : \"no\") << \")\"); nbmClusterRefresh ();",
+          "<< \", solo W&P/CQ primo \" << out.waitPounceOnly << \", oggi e ieri \" << out.twoDays); nbmClusterRefresh (); }",
+          "m_nbmFilterBox->setChecked (false);} nbmClusterRefresh ();",
           "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "
@@ -626,6 +631,9 @@ private Q_SLOTS:
       QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
     // «avvisi sonori mai» (IC8TEM, 5/12): la pillola non poteva fare niente e non c'e' piu'
     QVERIFY (!layout.contains ("sound alerts"));
+    // gli altri due modi di cambiare i filtri del cluster: «DXCC sconosciuti» e «solo nuovi»
+    QVERIFY (main.contains ("connect (m_nbmHideUnknownDxcc, &QAction::toggled, this, &MainWindow::nbmClusterRefresh);"));
+    QVERIFY (source ("widgets/mainwindow_nbmlisten.cpp").contains ("m_nbmFilter.onlyNew = on; nbmClusterRefresh ();"));
     // voce 616 (revisione): in Q65 con le medie una riga nascosta o «Ignora» non ha risposta automatica, da nessuna delle due strade
     // (la regola e' in test_decode_output_plan)
     QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored); "
@@ -633,6 +641,34 @@ private Q_SLOTS:
     QVERIFY (main.contains ("auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto snapshot = qsoReactionSnapshot(); if (noAutomaticAnswer) snapshot.autoReply = false;"));
+  }
+
+  // voci 599 e 600: che cosa sparisce dall'elenco del cluster
+  void hiddenClusterSpots ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    bool passes {false};   // una parola di «passa sempre»
+    auto const hidden = [&] (bool noCountry, bool hideUnknown, bool accepted) {
+        return nbm::hidesClusterSpot (f, noCountry, hideUnknown, [=] {return accepted;}, [&] {return passes;});
+      };
+    QVERIFY (f.forCluster);                       // di serie la pillola «cluster» e' accesa
+    QVERIFY (!hidden (false, false, true));
+    QVERIFY (hidden (false, false, false));       // un continente non scelto
+    QVERIFY (!hidden (true, false, true));        // K1ABC/MM: di nessun continente, resta
+    QVERIFY (hidden (true, true, true));          // ... se non e' acceso «DXCC sconosciuti»
+    QVERIFY (!hidden (false, true, true));
+    passes = true;
+    QVERIFY (!hidden (false, false, false));
+    QVERIFY (!hidden (true, true, true));
+    passes = false;
+    f.forCluster = false;
+    QVERIFY (!hidden (false, false, false));
+    QVERIFY (!hidden (true, true, true));
+    f.forCluster = true;
+    f.enabled = false;                            // anche con Bypass, che spegne i Filtri
+    QVERIFY (!hidden (false, false, false));
+    QVERIFY (!hidden (true, true, true));
   }
 
 };

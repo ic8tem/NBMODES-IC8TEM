@@ -17937,16 +17937,12 @@ void MainWindow::nbmClusterRefresh ()
                        band.toLower ());
       bool const isNew = !countryB4 || (!grid.isEmpty () && !gridB4);
       if (onlyNew && !isNew) continue;
-      if (m_nbmFilter.enabled && m_nbmFilter.forCluster
-          && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                                  looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
-                                  looked_up.dxcc.abbreviated_name)
-          && !nbmAlwaysPassCall (dx))   // voce 599
-        continue;
-      // IC8TEM-Claude (22/12, voce 600, seguito): i continenti non tolgono chi non ha un paese (/MM, prefisso nuovo). Lo fa
-      // «DXCC sconosciuti», come nelle decodifiche
-      if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty ()
-          && m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx))
+      if (nbm::hidesClusterSpot (m_nbmFilter, looked_up.dxcc.name.isEmpty (),
+                                 m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked (),
+                                 [&] {return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
+                                                                 looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
+                                                                 looked_up.dxcc.abbreviated_name);},
+                                 [&] {return nbmAlwaysPassCall (dx);}))
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
