@@ -1,6 +1,7 @@
 #include "soundin.h"
 #include "commons.h"
 #include "Network/LinradPacket.hpp"
+#include "Network/NbmIqLaunch.hpp"
 #include "Network/LinradSequence.hpp"
 #include <math.h>
 #include <complex>
@@ -363,7 +364,10 @@ void SoundInThread::setPeriod(int n)
 void SoundInThread::inputUDP()
 {
   udpSocket = new QUdpSocket();
-  if(!udpSocket->bind(m_udpPort,QUdpSocket::ShareAddress) )
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES si
+  // ascolta solo questo computer, cosi' Windows non chiede il permesso del firewall
+  auto const address = NbmIqLaunch::current().active() ? QHostAddress::LocalHost : QHostAddress::Any;
+  if(!udpSocket->bind(address,m_udpPort,QUdpSocket::ShareAddress) )
   {
     emit error(tr("UDP Socket bind failed."));
     return;
@@ -414,6 +418,7 @@ void SoundInThread::inputUDP()
       ntr0=ntr;
       int const lost = sequence.missing (b.iblk);
       if (lost < 0) continue;                      // pacchetto ripetuto o in ritardo
+      if (LinradSequence::early (ms % (1000 * m_TRperiod), m_rate, k)) continue;
 
       if(m_monitoring) {
         m_nrx=b.nrx;

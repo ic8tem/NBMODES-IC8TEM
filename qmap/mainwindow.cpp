@@ -97,6 +97,11 @@ MainWindow::MainWindow(QWidget *parent) :
   ui->actionSave_decoded->setActionGroup(saveGroup);
 
   setWindowTitle (branded_program_title () + QString {"  -  %1 kHz IQ"}.arg (qmap_runtime::activeRateHz () / 1000));
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES con
+  // --nbmodes-iq=PORTA (Network/NbmIqLaunch.hpp)
+  if (NbmIqLaunch::current ().active ()) {
+    setWindowTitle (branded_program_title () + "  -  " + NbmIqLaunch::current ().title ());
+  }
 
   connect(&soundInThread, SIGNAL(readyForFFT(int)), this, SLOT(dataSink(int)));
   connect(&soundInThread, SIGNAL(error(QString)), this, SLOT(showSoundInError(QString)));
@@ -135,7 +140,7 @@ MainWindow::MainWindow(QWidget *parent) :
   mem_qmap.setKey (qmap_decode_ipc::shared_memory_key ());
   if(!mem_qmap.attach()) {
     if(!mem_qmap.create(memSize)) {
-      msgBox("Unable to create shared memory segment mem_qmap.");
+      startupNotice("Unable to create shared memory segment mem_qmap.");
     }
   }
   auto const mappedSize = mem_qmap.isAttached ()
@@ -238,6 +243,12 @@ MainWindow::MainWindow(QWidget *parent) :
     stream.flush();
     g.close();
   }
+  if (NbmIqLaunch::current ().active ()) {      // voce 565: NBMODES manda gia' la frequenza vera
+    for (QWidget * w : std::initializer_list<QWidget *> {ui->fAddComboBox, ui->pbSet, ui->pbAdd}) {
+      w->setEnabled (false);
+      w->setToolTip ("Set by NBMODES-IC8TEM for this run");
+    }
+  }
 
   if(ui->actionLinrad->isChecked()) on_actionLinrad_triggered();
   if(ui->actionCuteSDR->isChecked()) on_actionCuteSDR_triggered();
@@ -265,6 +276,11 @@ MainWindow::MainWindow(QWidget *parent) :
 MainWindow::~MainWindow()
 {
   writeSettings();
+  if (NbmIqLaunch::current ().active ()) {
+    m_wide_graph_window.reset ();       // voce 565: salva le sue voci adesso, poi torna la larghezza dell'operatore
+    QSettings settings {m_settings_filename, QSettings::IniFormat};
+    m_operatorSpan.putBack (settings);
+  }
   all_done_();
 
   if (ipc_wsjtx && mem_qmap.isAttached () && mem_qmap.lock ()) {
@@ -322,12 +338,18 @@ void MainWindow::writeSettings()
   settings.setValue("Also30",m_bAlso30);
   settings.setValue("w3szUrl",m_w3szUrl);  //liveCQ
   settings.setValue("otherUrl",m_otherUrl);  //liveCQ
+  m_operatorInput.putBack(settings);         // voce 565: mai i valori di un avvio da NBMODES
 }
 
 //---------------------------------------------------------- readSettings()
 void MainWindow::readSettings()
 {
   QSettings settings(m_settings_filename, QSettings::IniFormat);
+  // voce 565: a 96 kHz lo spettro arriva a 90 kHz; una larghezza maggiore e' di un altro campionamento e resta nel .ini
+  if (NbmIqLaunch::current ().active ()
+      && settings.value ("WideGraph/FreqSpan").toInt () > qmap_runtime::maxSpanKHz (qmap_runtime::activeRateHz ())) {
+    m_operatorSpan.remember (settings, {"WideGraph/FreqSpan"});
+  }
   {
     SettingsGroup g {&settings, "MainWindow"};
     restoreGeometry(settings.value("geometry").toByteArray());
@@ -349,6 +371,17 @@ void MainWindow::readSettings()
   m_udpPort = settings.value("UDPport",50004).toInt();
   m_iqRate = settings.value("IQRate",qmap_runtime::BASELINE_RATE).toInt();
   if(!qmap_runtime::isSupportedRate(m_iqRate)) m_iqRate=qmap_runtime::BASELINE_RATE;
+  // voce 565: per questo avvio l'ingresso lo decide NBMODES; i valori dell'operatore li rimette writeSettings
+  if (NbmIqLaunch::current ().active ()) {
+    m_operatorInput.remember (settings, {"NetworkInput", "UDPport", "IQRate", "Fadd", "Fcal", "Scale_dB"});
+    m_network = true;
+    m_udpPort = NbmIqLaunch::current ().port;
+    m_iqRate = qmap_runtime::BASELINE_RATE;
+    m_fAdd = 0;                              // NBMODES manda gia' la frequenza vera
+    soundInThread.setFadd (m_fAdd);
+    m_fCal = 0;
+    m_dB = 0;
+  }
   soundInThread.setScale(m_dB);
   soundInThread.setPort(m_udpPort);
   ui->actionCuteSDR->setChecked(settings.value(
@@ -525,7 +558,13 @@ void MainWindow::dataSink(int k)
 }
 
 void MainWindow::showSoundInError(const QString& errorMsg)
- {QMessageBox::critical(this, tr("Error in SoundIn"), errorMsg);}
+{
+  QString text = errorMsg;
+  if (NbmIqLaunch::current ().active ())     // voce 565: dire quale porta e che cosa fare
+    text += QString {"\nThe I/Q from NBMODES-IC8TEM can't be received: UDP port %1 can't be opened.\n"
+                     "Another copy of QMAP may be using it: close it and open QMAP again."}.arg (m_udpPort);
+  QMessageBox::critical(this, tr("Error in SoundIn"), text);
+}
 
 void MainWindow::showStatusMessage(const QString& statusMsg)
  {statusBar()->showMessage(statusMsg);}
@@ -785,6 +824,14 @@ void MainWindow::msgBox(QString t)                             //msgBox
 {
   msgBox0.setText(t);
   msgBox0.exec();
+}
+
+// voce 565: una finestra all'avvio ferma la ricezione finche' qualcuno non da' OK; aperto da NBMODES l'avviso va in una
+// riga in basso
+void MainWindow::startupNotice (QString t)
+{
+  if (NbmIqLaunch::current ().active ()) statusBar ()->showMessage (t, 30000);
+  else msgBox (t);
 }
 
 void MainWindow::on_actionAstro_Data_triggered()             //Display Astro

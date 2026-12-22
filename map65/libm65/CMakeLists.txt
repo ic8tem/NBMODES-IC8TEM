@@ -374,6 +374,7 @@ if (WSJT_ENABLE_TESTS)
 
   # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): dal ricevitore finto (con
   # il campionamento, il rumore e i guai di IC-7610, SDRplay, ExtIO e TCI) alla rete e al decoder vero di MAP65
+  find_package (Qt5Test 5 REQUIRED)     # quello di tests/ vale solo la' dentro
   add_executable (test_nbm_iq_map65 ${CMAKE_SOURCE_DIR}/tests/unit/map65/test_nbm_iq_map65.cpp)
   set_target_properties (test_nbm_iq_map65 PROPERTIES AUTOMOC ON)
   target_include_directories (test_nbm_iq_map65 PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/map65

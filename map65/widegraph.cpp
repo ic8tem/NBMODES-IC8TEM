@@ -12,6 +12,7 @@
 #include "ui_widegraph.h"
 #include "globals.h"
 #include "sample_rates.h"
+#include "Network/NbmIqLaunch.hpp"
 
 extern int g_sampleRate;
 
@@ -43,7 +44,9 @@ WideGraph::WideGraph (QString const& settings_filename, QWidget * parent)
   ui->widePlot->setPlotGain(settings.value("PlotGain", 0).toInt());
   ui->zeroSpinBox->setValue(ui->widePlot->getPlotZero());
   ui->gainSpinBox->setValue(ui->widePlot->getPlotGain());
-  int n = settings.value("FreqSpan",60).toInt();
+  // IC8TEM-Claude (22/12, voce 565): aperto da NBMODES parte da tutta la banda che riceve (90 kHz). Con 60 le stazioni oltre
+  // i 30 kHz dal centro non si decodificavano; il valore salvato dall'operatore resta il suo
+  int n = settings.value("FreqSpan", NbmIqLaunch::current().active() ? 90 : 60).toInt();
   int w = settings.value("PlotWidth",1000).toInt();
   // Widen the range first: the spinbox's UI-defined maximum would clamp a
   // saved span above 190 kHz.

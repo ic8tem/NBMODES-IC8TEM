@@ -49,6 +49,30 @@ private Q_SLOTS:
     QCOMPARE (s.missing (30000), 0);
   }
 
+  // MAP65 e QMAP aperti, si chiude NBMODES e parte un programma che manda sempre lo stesso numero: dopo un secondo si torna
+  // a ricevere (prima si restava sordi per sempre)
+  void another_sender_with_a_fixed_number ()
+  {
+    LinradSequence s;
+    std::uint16_t b = 100;
+    for (int i = 0; i < 100; ++i) s.missing (b++);
+    int refused = 0;
+    for (int i = 0; i < 2000; ++i) refused += s.missing (150) < 0;
+    QVERIFY2 (refused >= 500 && refused < 560, qPrintable (QString::number (refused)));
+  }
+
+  // il programma fermo due secondi a cavallo del minuto: quello che era in coda non sposta il minuto nuovo
+  void queue_from_the_minute_before ()
+  {
+    int k = 0;
+    for (int i = 0; i < 1100; ++i)                        // due secondi di pacchetti letti in un colpo, un secondo dopo lo zero
+      if (!LinradSequence::early (1000, 96000, k)) k += 174;
+    QVERIFY2 (k >= 120000 && k < 120400, qPrintable (QString::number (k)));      // un quarto di secondo avanti, non uno
+    QVERIFY (!LinradSequence::early (0, 96000, 0));
+    QVERIFY (!LinradSequence::early (30000, 96000, 30 * 96000 + 9600));
+    QVERIFY (LinradSequence::early (30000, 96000, 31 * 96000));
+  }
+
   void fill_stops_at_the_clock ()
   {
     QCOMPARE (LinradSequence::fill (3, 10000, 174, 96000, 900000), 3);
