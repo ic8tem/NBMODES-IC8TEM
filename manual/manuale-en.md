@@ -137,7 +137,7 @@ The manual exists in 21 languages. If your language has no manual, the English o
 
 In this manual commands are written as they appear in English: *Menu › Submenu › Item*. Example: **File › Log › Log…** means: open the File menu, then the Log submenu, then click the «Log…» item.
 
-- **Since 1.11.0 there is a single menu, ☰, in every view.** In the normal and JTDX views the bar at the top has only **☰ Menu** (the words File, View, Decode… are no longer there); in the compact and MSHV views it is the **☰** button of the top strip. **Ctrl+Shift+M** opens it in every view. Inside you find, at the top, **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC) and then, as before, **File**, **View**, **Decode**, **Accessories**, **Tools**, **Profiles** and **Help**. When the manual writes **File › Log › Log…** it means **☰ › File › Log › Log…**. The keyboard shortcuts (also Alt+letter) stay the same.
+- **Since 1.11.0 there is a single menu, ☰, in every view.** In the normal and JTDX views the bar at the top has only **☰ Menu** (the words File, View, Decode… are no longer there); in the compact and MSHV views it is the **☰** button of the top strip. **Ctrl+Shift+M** opens it in every view. Inside you find, at the top, **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC) and then, as before, **File**, **View**, **Decode**, **Accessories**, **Tools**, **Profiles** and **Help**. When the manual writes **File › Log › Log…** it means **☰ › File › Log › Log…**. The keyboard shortcuts stay the same. From the version after 1.12.0 only a few Alt+letters of the menus change: if the same letter belongs to a command, the command wins, and Alt+H always halts the TX (tables in **Useful shortcuts**).
 - If you stop the mouse on a menu item a **tooltip** appears: it says what the item does, whether it makes you transmit and why it is grey. You turn them off with **☰ › View › Menu tooltips** (on by default).
 - The language is chosen in **Settings › General**, «Display» box, **Language (requires restart):** field, or at start-up with `--language <code>` (for example `nbmodes.exe --language it`), which takes precedence. There are 37 translation files (English has two, American and British); Arabic, Hebrew and Urdu are read from right to left. The standard buttons (OK, Cancel, Yes, No) are translated where Qt has the translation.
 - If you use another language the names change, but the position of the commands stays the same.
@@ -5105,7 +5105,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Key | What it does |
 |---|---|
 | Esc | Stops TX, aborts the QSO and clears the next call |
-| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The only exception is a window that blocks the program and uses the H for itself, such as Settings › Radio (the «Hardware» choice) |
+| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The exceptions are the Windows dialogs for choosing a file or a folder, and a window that blocks the program and uses the H for itself, such as Settings › Radio (the «Hardware» choice) |
 | Alt+1 … Alt+6 | Switches at once to message Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Chooses message Tx1…Tx6 for the next transmission |
 | Alt+G | Generates the standard messages |
@@ -5143,7 +5143,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
 | Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
 
-**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
+**If the letter of a menu also belongs to a command or to a button, the menu leaves it to them** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 

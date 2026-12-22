@@ -1,12 +1,13 @@
 #include "HelpText.hpp"
 #include <QCoreApplication>
+#include <QRegularExpression>
 
 namespace Radio
 {
 
 QString HelpText::keyboardShortcuts()
 {
-    return QCoreApplication::translate("MainWindow", R"(<table cellspacing=1>
+    auto table = QCoreApplication::translate("MainWindow", R"(<table cellspacing=1>
   <tr><td><b>Esc      </b></td><td>Stop Tx, abort QSO, clear next-call queue</td></tr>
   <tr><td><b>F1       </b></td><td>Online User's Guide (Alt: transmit Tx6)</td></tr>
   <tr><td><b>Shift+F1  </b></td><td>Copyright Notice</td></tr>
@@ -57,6 +58,9 @@ QString HelpText::keyboardShortcuts()
   <tr><td><b>Alt+Z    </b></td><td>Clear hung decoder status</td></tr>
 
 </table>)");
+    // IC8TEM-Claude (22/12, voce 578): in NBMODES i pulsanti Decode, Monitor, Enable TX e Tune non hanno la lettera Alt+.
+    // Le quattro righe si tolgono qui, non dal testo: cosi' restano buone le traduzioni della tabella
+    return table.remove (QRegularExpression {R"(\s*<tr><td><b>Alt\+[DMNT]\s*</b></td>.*?</tr>)"});
 }
 
 QString HelpText::specialMouseCommands()

@@ -14496,7 +14496,12 @@ void MainWindow::nbmBuildMainMenu ()
         }
     };
   auto * root = nbm::mainmenu::collapse (mb, automation, tr ("☰ Menu"),
-                                         [this] (int key) {return nbm::mainmenu::windowUses (key, m_mode);});   // voce 578
+                                         [this] (int key) {
+      // voce 578: il comando vale col cursore in questa finestra (non nella Caccia o in Info nominativo), J e K di JTTY
+      // solo dal testo da trasmettere. Se il comando non puo' partire, la lettera apre il menu
+      return isActiveWindow () && nbm::mainmenu::windowUses (key, m_mode)
+        && ((Qt::Key_J != key && Qt::Key_K != key) || ui->Tx_Message->hasFocus ());
+    });
   nbm::mainmenu::bindShortcuts (this, root);
   connect (root, &QMenu::aboutToShow, this, fill);
   connect (automation, &QMenu::aboutToShow, this, fill);
