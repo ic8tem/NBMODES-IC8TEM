@@ -2052,9 +2052,9 @@ Nel riquadro **Comportamento**, sulla riga del watchdog, ci sono le regole che f
 
 Le ripetizioni e lo stop per DX non decodificato valgono in FT8, FT4 e FT2 con *Auto Seq* acceso; non con Multi Answer, Fox/Hound e contest. Lo stop per DX non decodificato viene da un'idea di JTDX 2.2.160; «poi attendi il DX…» è nato da una richiesta di IK0NHT.
 
-**Esempio.** Chiami K1ABC con Ripetizioni senza risposta 4 e **poi CQ** spento. Dopo 4 chiamate senza risposta la TX si ferma e K1ABC resta nel Nominativo DX: se lo senti di nuovo, premi Abilita TX. Se invece K1ABC sparisce del tutto dal waterfall (QSB, QRT), con **Ferma la TX se il DX non è decodificato per: 3** la TX si ferma già dopo 3 periodi in cui non lo decodifichi; con **poi attendi il DX…** spuntata NBMODES lo richiama da solo appena ricompare.
+**Esempio.** Chiami K1ABC con Ripetizioni senza risposta 4 e **poi CQ** spento. Dopo 4 chiamate intere senza risposta la TX si ferma, senza accendere la radio per la quinta, e K1ABC resta nel Nominativo DX: se lo senti di nuovo, premi Abilita TX. Se invece K1ABC sparisce del tutto dal waterfall (QSB, QRT), con **Ferma la TX se il DX non è decodificato per: 3** la TX si ferma già dopo 3 periodi in cui non lo decodifichi; con **poi attendi il DX…** spuntata NBMODES lo richiama da solo appena ricompare.
 
-> **Ripetizioni o DX non decodificato?** «Ripetizioni senza risposta» conta le tue chiamate senza risposta, anche se il DX si sente benissimo (magari risponde ad altri). «Ferma la TX se il DX non è decodificato» si accorge invece di un DX che non si sente più.
+> **Ripetizioni o DX non decodificato?** «Ripetizioni senza risposta» conta le tue chiamate senza risposta, anche se il DX si sente benissimo. Le chiamate (Tx1 e Tx2) fatte mentre il DX lavora un'altra stazione non contano: riprendi il conto quando è libero, e il limite resta il watchdog. Contano invece se il watchdog è spento o se il DX lavora più stazioni insieme (Multi Answer, Fox). «Ferma la TX se il DX non è decodificato» si accorge invece di un DX che non si sente più.
 
 Altre caselle utili del riquadro **Comportamento**:
 
@@ -2843,6 +2843,8 @@ C'è un limite che nessun programma può togliere: i simboli già trasmessi port
 - Un **RR73** o un **73** messo in aria a periodo iniziato va nel log alla **fine del periodo di TX**.
 - Se il messaggio si interrompe (premi **Ferma TX** o passi a un'altra stazione) conta la conferma del corrispondente. Se ti ha già mandato RR73, RRR o 73, il QSO è completo e si registra lo stesso, coi suoi dati. Se non ti ha ancora confermato, il tuo RR73 interrotto non si registra; se la conferma arriva nei 10 minuti dopo, si registra in quel momento.
 - Se lo metti in aria troppo tardi per essere decodificato, il messaggio intero parte al periodo dopo e il QSO si registra allora.
+- Se il corrispondente ha già chiuso con RR73 e il tuo 73 deve ancora partire, il QSO non si perde: se intanto scegli un'altra stazione si registra lo stesso. La **Multi Answer** a uno slot manda prima il tuo 73 e poi passa al prossimo della coda.
+- La scelta di una stazione in JTAlert o GridTracker vale come il doppio clic in NBMODES: nel tuo periodo di TX parte subito.
 - Un RR73 partito a **inizio** periodo è già nel log (vedi «Registrare il QSO»): se passi a un'altra stazione prima che finisca, controlla se il corrispondente l'ha ricevuto.
 - Con lo split («Rig» o «Fake It») la radio non cambia dial a metà trasmissione. Se la stazione nuova è troppo lontana in frequenza, per quel periodo resti sulla frequenza di prima e dal periodo dopo sei su quella giusta.
 - Con la **Multi Answer**, se è in aria il CQ e non hai QSO in corso, il doppio clic risponde già in quella TX. Con un QSO in corso la stazione va in coda, come sempre.

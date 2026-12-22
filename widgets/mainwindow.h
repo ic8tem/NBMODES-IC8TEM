@@ -1557,7 +1557,7 @@ private:
   QSet<QString> m_nbmLotwConfirmed;
   bool m_nbmLotwConfirmedValid {false};
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
-  void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
+  bool nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
@@ -1736,6 +1736,7 @@ private:
   int m_nbmMaQsos {0};
   bool m_nbmMaHeardTarget {false};
   qint64 m_nbmMaHoldUntil {0};
+  qint64 m_nbmMaWait73Ms {0};   // voce 587: uno slot, da quando si aspetta la partenza del mio 73
   QAction * m_nbmMaAct {nullptr};
   // IC8TEM-Claude (19/12, voce 524, IC8TEM: «multi answer potrebbe anche non vedersi, metti tickbox e menu per farlo
   // sparire e riapparire»): la scheda Multi Answer si nasconde (Vista › Scheda Multi Answer e la casella «Mostra» nella
@@ -1837,6 +1838,8 @@ private:
   bool nbmTxSwitchConfirmed (QString const& call) const;
   void nbmTxSwitchHeard (DecodedText const& decode);   // ogni riga decodificata: e' la conferma di un mio QSO?
   void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
+  void nbmNoteLastPlan (DecodedMessageReaction::QsoReactionPlan const& plan);
+  void nbmTxSwitchOweConfirmed ();           // voce 587: confermato da lui, ma il mio 73 non e' ancora partito
   void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
   void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
@@ -2879,7 +2882,10 @@ private:
   QString m_nbmRepeatMsg;      // IC8TEM-Claude (5/12 notte): ultimo messaggio trasmesso e quante volte di fila
   int m_nbmRepeatCount {0};
   qint64 m_nbmRepeatLastMs {0};  // ora dell'ultima TX contata (solo ripetizioni di fila)
-  void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0;}
+  QString m_nbmRepeatText;       // voce 520: testo della casella Tx di quella TX (per decidere lo stop prima del PTT)
+  bool m_nbmRepeatLimitStop {false};   // voce 520: lo stop in corso viene dal limite di ripetizioni (solo per il registro)
+  void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0; m_nbmRepeatText.clear ();}
+  void nbmRepeatLimitStop (QString const& message, int repeats);
   // IC8TEM-Claude (6/12, voce 9b): QSO random nei modi MS, rinuncia dopo N minuti senza ping del corrispondente
   QString m_nbmMsQsoCall;        // nominativo del QSO in corso (base)
   qint64 m_nbmMsQsoStartMs {0};  // prima TX verso di lui

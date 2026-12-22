@@ -332,6 +332,27 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
         nbmMaQsoClosed (data.call, context.get (), true);
         return;
       }
+    // IC8TEM-Claude (22/12, voce 589, controllo incrociato): lo stesso QSO e' gia' in coda per il log con un altro contesto
+    // (era in sospeso dopo un cambio in corsa e lo stesso «73» del corrispondente lo ha confermato un attimo fa)
+    auto const same = [&] (QsoLogRequest const& r) {
+        return nbm::logguard::sameQso (nbm::logguard::key (r.data.call, m_config.bands ()->find (r.data.dialFreq), r.data.mode),
+                                       r.data.dateTimeOff.toMSecsSinceEpoch (),
+                                       nbm::logguard::key (data.call, band, data.mode), data.dateTimeOff.toMSecsSinceEpoch ());
+      };
+    if (automatic && ((m_openLogQso && same (*m_openLogQso))
+                      || std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), same)))
+      {
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
+                  << " gia' in coda per il log: niente seconda registrazione automatica");
+        // il QSO e' finito lo stesso: come dopo la registrazione la TX automatica si ferma (se no partiva un CQ) e la Multi
+        // Answer va avanti; dopo la reazione in corso, come processLogRequests
+        QsoLogRequest done;
+        done.data = std::move (data);
+        done.context = context;
+        done.automatic = true;
+        QTimer::singleShot (0, this, [this, done] {applyLogCompletionEffects (done);});
+        return;
+      }
   }
   // IC8TEM-Claude (22/12, voce 553, DK5EW: «automatic logging for not confirming each single QSO in Multi?»): con la MA
   // accesa e «Registra in automatico i QSO della Multi Answer» le sue registrazioni (fine QSO dell'auto-sequenza, slot che

@@ -1904,9 +1904,9 @@ In the **Behavior** box, on the watchdog row, there are the rules that stop or c
 
 The repeats and the stop for an undecoded DX apply in FT8, FT4 and FT2 with *Auto Seq* on; not with Multi Answer, Fox/Hound and contests. The stop for an undecoded DX comes from an idea in JTDX 2.2.160; «then wait for the DX…» was born from a request by IK0NHT.
 
-**Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 calls without an answer TX stops and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
+**Example.** You call K1ABC with Repeats without answer 4 and **then CQ** off. After 4 full calls without an answer TX stops, without keying the radio for the fifth, and K1ABC stays in the DX Call: if you hear him again, press Enable TX. If instead K1ABC disappears completely from the waterfall (QSB, QRT), with **Stop TX if the DX is not decoded for: 3** TX already stops after 3 periods in which you do not decode him; with **then wait for the DX…** ticked NBMODES calls him again by itself as soon as he reappears.
 
-> **Repeats or undecoded DX?** «Repeats without answer» counts your calls without an answer, even if the DX is heard very well (maybe answering others). «Stop TX if the DX is not decoded» instead notices a DX that is no longer heard.
+> **Repeats or undecoded DX?** «Repeats without answer» counts your calls without an answer, even if the DX is heard very well. Calls (Tx1 and Tx2) made while the DX is working another station are not counted: the count goes on when he is free, and the watchdog remains the limit. They do count if the watchdog is off or if the DX works several stations at once (Multi Answer, Fox). «Stop TX if the DX is not decoded» instead notices a DX that is no longer heard.
 
 Other useful boxes in the **Behavior** box:
 
@@ -2682,6 +2682,8 @@ There is a limit no program can remove: the symbols already sent carried the old
 - An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**.
 - If the message is interrupted (you press **Halt Tx** or move to another station), what counts is the other station's confirmation. If it has already sent you RR73, RRR or 73, the QSO is complete and is logged anyway, with its own data. If it has not confirmed yet, your interrupted RR73 is not logged; if the confirmation arrives within the next 10 minutes, it is logged at that moment.
 - If you put it on air too late to be decoded, the whole message goes out in the next period and the QSO is logged then.
+- If the other station has already closed with RR73 and your 73 still has to go out, the QSO is not lost: if you pick another station in the meantime it is logged anyway. **Multi Answer** with one slot sends your 73 first and then moves on to the next in the queue.
+- Picking a station in JTAlert or GridTracker counts as a double click in NBMODES: in your TX period it starts at once.
 - An RR73 that went out at the **start** of the period is already in the log (see «Logging the QSO»): if you move to another station before it ends, check whether the other operator received it.
 - With split («Rig» or «Fake It») the radio does not change its dial in the middle of a transmission. If the new station is too far away in frequency, you stay on the previous frequency for that period and are on the right one from the next.
 - With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. With a QSO in progress the station goes into the queue, as always.

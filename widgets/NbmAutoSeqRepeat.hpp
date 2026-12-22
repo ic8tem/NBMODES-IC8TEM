@@ -9,6 +9,10 @@
 // - NUOVO (voce 101): non vale mentre l'aggancio del tasto destro su Abilita TX (voce 90) chiama il suo DX. Li' conta il
 //   watchdog (IC8TEM: «passi in trasmissione per un numero di volte pari al watchdog»): con 4 ripetizioni la chiamata si
 //   fermava dopo 5 TX invece di 12 (watchdog 6 min in FT8), e con «poi CQ» cancellava il DX e passava al CQ.
+// IC8TEM-Claude (22/12, voce 520, dal registro di IW2DNI, IC8TEM: «Sì, segnale»):
+// - lo stop si decide PRIMA del PTT (wouldStop): l'ultima ripetizione permessa va in aria intera, quella dopo non accende
+//   la radio. Prima la TX in piu' partiva e si fermava subito (PTT a vuoto e una riga Tx mai trasmessa nel registro);
+// - le chiamate (Tx1, Tx2) fatte mentre il DX lavora un altro non si contano (dxBusy); il watchdog resta il tetto.
 #pragma once
 
 #include <QString>
@@ -29,6 +33,7 @@ namespace nbm
       QString mode;
       int ntx {1};                 // messaggio scelto (1..6)
       bool callArmCalling {false};  // voce 90: l'aggancio sta chiamando questo DX (conta il watchdog)
+      bool dxBusy {false};         // voce 520: il DX sta lavorando un altro (solo col watchdog acceso, che resta il tetto)
     };
 
     enum class Outcome
@@ -48,17 +53,37 @@ namespace nbm
         && !c.callArmCalling;
     }
 
-    // stato del conto (in MainWindow: m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs)
+    // stato del conto (in MainWindow: m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs, m_nbmRepeatText)
     struct State
     {
       QString message;
       int count {0};
       qint64 lastMs {0};
-      void reset () {message.clear (); count = 0; lastMs = 0;}
+      QString text;                // voce 520: testo della casella Tx (macro sostituite) da cui viene il messaggio: prima del
+                                   // PTT il messaggio in aria non c'e' ancora
+      void reset () {message.clear (); count = 0; lastMs = 0; text.clear ();}
     };
 
-    // all'inizio di ogni TX (g_iptt passa a 1). Su Stop e BackToCq il conto e' gia' azzerato.
-    inline Outcome onTxStart (Context const& c, QString const& message, qint64 nowMs, double trPeriod, State & s)
+    // voce 520: solo mentre lo chiamo (Tx1, Tx2); dal Tx3 il QSO con me e' avviato e le ripetizioni si contano tutte
+    inline bool callNotCounted (Context const& c) {return c.dxBusy && (c.ntx == 1 || c.ntx == 2);}
+
+    inline bool consecutive (State const& s, qint64 nowMs, double trPeriod)
+    {
+      return s.lastMs > 0 && nowMs - s.lastMs < qint64 (2500.0 * trPeriod);
+    }
+
+    // voce 520: subito prima del PTT. true = le ripetizioni permesse sono gia' andate in aria tutte: la TX non parte e si
+    // ferma. Con «poi CQ» e' sempre falso: la TX parte lo stesso, col CQ (onTxStart). Non tocca il conto.
+    inline bool wouldStop (Context const& c, QString const& text, qint64 nowMs, double trPeriod, State const& s)
+    {
+      return !c.thenCq && !callNotCounted (c) && applies (c, text) && !s.text.isEmpty () && text.simplified () == s.text
+        && consecutive (s, nowMs, trPeriod) && s.count >= c.maxRepeats;
+    }
+
+    // all'inizio di ogni TX (g_iptt passa a 1). Su Stop e BackToCq il conto e' gia' azzerato. Lo Stop qui resta solo come
+    // rete: due testi diversi nella casella che danno lo stesso messaggio in aria sfuggono a wouldStop.
+    inline Outcome onTxStart (Context const& c, QString const& message, qint64 nowMs, double trPeriod, State & s,
+                              QString const& text = {})
     {
       if (!applies (c, message))
         {
@@ -66,10 +91,10 @@ namespace nbm
           return Outcome::NotApplicable;
         }
       auto const bare = message.simplified ();
-      bool const consecutive = s.lastMs > 0 && nowMs - s.lastMs < qint64 (2500.0 * trPeriod);
-      if (bare == s.message && consecutive) ++s.count;
-      else {s.message = bare; s.count = 1;}
+      if (bare != s.message || !consecutive (s, nowMs, trPeriod)) {s.message = bare; s.count = 0;}
+      if (!callNotCounted (c)) ++s.count;
       s.lastMs = nowMs;
+      s.text = text.simplified ();
       if (s.count > c.maxRepeats)
         {
           s.reset ();
