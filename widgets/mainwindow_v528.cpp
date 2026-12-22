@@ -12,6 +12,10 @@
 //    Ferma TX, Monitor / Auto, Log QSO e «Altro…» (Accorda, Decodifica, Cancella, Blocca Freq Tx, Genera messaggi).
 // Va nei menu o nelle finestre a parte: spettro, Multi Answer, riquadro Comandi (opzioni d'ascolto, Tx/Rx Hz, Rapporto),
 // Vol RX, W&P e Locatori/DXCC (menu ☰), fascia in basso.
+// IC8TEM-Claude (22/12, voce 562, IC8TEM: «commit ik5aeq: versione gui 1024 migliorare»): il riquadro Comandi si apre da
+// «Altro…» (o dalla scritta «Attivi e non visibili qui») sotto i pulsanti: Tx/Rx Hz, Rapporto, F Tol, T/R, risposta al CQ e
+// CQ selettivo; la colonna destra e' larga quanto una riga intera di Frequenza RX; la fascia sta sempre dentro la finestra
+// (in MSK144 l'orologio copriva la frequenza); cambiando vista la finestra non cresce.
 //
 // Tutto sta in questo file, perche' altre voci (527, 529, 530) toccano widgets/mainwindow_nbmlayout.cpp: li' ci sono solo
 // gli agganci (cerca «voce 528»). I widget della compatta si trovano per nome (findChild), senza toccare NbmMockup.
@@ -25,12 +29,22 @@
 #include "ui_mainwindow.h"
 
 #include <algorithm>
+#include <functional>
+#include <memory>
 
 #include <QAbstractTextDocumentLayout>
 #include <QAction>
 #include <QActionGroup>
 #include <QBoxLayout>
+#include <QComboBox>
+#include <QCoreApplication>
 #include <QEvent>
+#include <QFile>
+#include <QGuiApplication>
+#include <QLineEdit>
+#include <QSpinBox>
+#include <QTextStream>
+#include <QScreen>
 #include <QResizeEvent>
 #include <QFontMetrics>
 #include <QFontMetricsF>
@@ -52,6 +66,7 @@
 #include <QToolButton>
 
 #include "Logger.hpp"
+#include "NbmCompactBarFit.hpp"
 #include "NbmView1024.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmWheelGuard.hpp"
@@ -157,7 +172,10 @@ struct MainWindow::Nbm1024 final : QObject
   QPointer<QSlider> volSlider;
   QPointer<QLabel> volValue;
   QPointer<QToolButton> more;               // «Altro…»
-  QPointer<QAction> tuneAct, decodeAct, holdAct;
+  QPointer<QAction> tuneAct, decodeAct, holdAct, commandsAct;
+  bool dxFitAsked {false};
+  bool commandsOpen {false};                // voce 562: riquadro Comandi aperto (NBM/Layout/View1024Commands)
+  int keepId {0};                           // voce 562: ultimo nbm1024KeepHeight chiesto (i precedenti non contano piu')
   QPointer<QWidget> rightCol;               // colonna destra (per il ricalcolo quando cambia altezza)
   QList<QPointer<QWidget>> hid;             // nascosti dalla vista: tornano visibili uscendo
   QSize stackMin, stackMax;                 // misure del riquadro Tx1-Tx6 della compatta
@@ -182,6 +200,12 @@ struct MainWindow::Nbm1024 final : QObject
     if (on && o == rightCol && e->type () == QEvent::Resize)
       if (static_cast<QResizeEvent *> (e)->oldSize ().height () != static_cast<QResizeEvent *> (e)->size ().height ())
         QTimer::singleShot (0, mw, [m = mw] {m->nbm1024Arrange (false);});
+    // voce 562: riga DX piu' stretta o azimut e km piu' lunghi (MSK144: anche B ed El)
+    if (on && o == dxW && !dxFitAsked && (e->type () == QEvent::LayoutRequest || e->type () == QEvent::Resize))
+      {
+        dxFitAsked = true;
+        QTimer::singleShot (0, mw, [this] {dxFitAsked = false; if (mw->nbm1024FitDx ()) mw->nbm1024Arrange (true);});
+      }
     return QObject::eventFilter (o, e);
   }
 };
@@ -222,6 +246,9 @@ void MainWindow::nbm1024Setup ()
             }
           if (m_nbm1024->on)
             {
+              // voce 562: altezza di adesso, prima che l'altra vista la faccia crescere. I tentativi partono a cambio finito (il
+              // cambio blocca per secondi: i timer armati qui scadevano tutti insieme, prima dell'assestamento)
+              QTimer::singleShot (0, this, [this, h = height ()] {nbm1024KeepHeight (h);});
               m_nbm1024->rebuild = true;   // scelta dell'operatore: la colonna della compatta si rifa' da capo
               nbm1024Release ();
             }
@@ -231,10 +258,13 @@ void MainWindow::nbm1024Setup ()
         });
     }
   m_nbm1024->act = a;
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V1024_CHECK"))
+    QTimer::singleShot (6000, this, [this] {nbm1024Check (qEnvironmentVariable ("NBM_V1024_CHECK"));});
   connect (a, &QAction::triggered, this, [this] {
       bool const was = m_settings->value ("NBM/Layout/View1024", false).toBool ();
       m_settings->setValue ("NBM/Layout/View1024", true);
       if (!was) LOG_INFO ("Vista 1024 accesa dall'operatore");
+      int const before = height ();   // voce 562: la compatta, entrando, chiede piu' altezza per un attimo (705 -> 756)
       auto * compactToggle = findChild<QAction *> (QStringLiteral ("nbmActCompact"));
       bool const inCompact = compactToggle ? compactToggle->isChecked () : false;
       // la compatta, alla prima volta, apre lo Spettro sotto la finestra (voce 60): su 1024x768 finirebbe sulla barra
@@ -243,6 +273,7 @@ void MainWindow::nbm1024Setup ()
         m_settings->setValue ("NBM/Layout/CompactSpectrumPlaced", true);
       if (!inCompact && compactToggle) compactToggle->setChecked (true);   // la compatta, poi nbm1024AfterCompact
       else nbm1024AfterCompact ();
+      if (!was) nbm1024KeepHeight (before);
       nbmSyncViewActions ();
     });
 }
@@ -280,7 +311,11 @@ void MainWindow::nbm1024BeforeCompactOff (bool forget)
       m_settings->setValue ("NBM/Layout/View1024", false);
       LOG_INFO ("Vista 1024 spenta con la vista compatta");
     }
-  if (m_nbm1024 && m_nbm1024->on) nbm1024Release ();
+  if (m_nbm1024 && m_nbm1024->on)
+    {
+      if (forget) QTimer::singleShot (0, this, [this, h = height ()] {nbm1024KeepHeight (h);});   // voce 562: Ctrl+Maiusc+P
+      nbm1024Release ();
+    }
 }
 
 void MainWindow::nbm1024Enter ()
@@ -335,7 +370,8 @@ void MainWindow::nbm1024Enter ()
           d->setSingleStep (src->singleStep ());
           d->setPageStep (src->pageStep ());
           d->setValue (src->value ());
-          d->setFixedWidth (90);
+          d->setMinimumWidth (60);   // voce 562: cede 30 px quando la fascia e' piena (MSK144)
+          d->setMaximumWidth (90);
           d->setToolTip (src->toolTip ());
           auto * val = new QLabel {v};
           val->setObjectName (QStringLiteral ("nbmMuted"));
@@ -364,6 +400,8 @@ void MainWindow::nbm1024Enter ()
         }
       s.vol->show ();
     }
+  bar->setProperty (nbm::compactbar::Fitter::keepLevelBarProperty (), true);   // voce 562: la barretta del livello resta
+  s.commandsOpen = m_settings->value ("NBM/Layout/View1024Commands", false).toBool ();
   // IC8TEM-Claude (19/12, voce 528 dopo l'unione della 527): qui c'era un segnaposto della barra dei secondi (striscia di
   // 6 px con i conti copiati dalla 527). Ora la barra e' quella della 527 sotto la fascia della compatta (nbmPeriodBarTop,
   // stessi conti nbm::periodbar e stessa scritta delle altre viste): una barra sola sullo schermo
@@ -420,6 +458,15 @@ void MainWindow::nbm1024Enter ()
           s.more->setSizePolicy (QSizePolicy::Expanding, QSizePolicy::Fixed);
           s.more->setToolTip (tr ("Tune, Decode, Erase, Hold Tx Freq and Generate standard messages"));
           auto * m = new QMenu {s.more};
+          // IC8TEM-Claude (22/12, voce 562, IK5AEQ): in MSK144 F Tol, T/R e Rapporto (e in FT8 Tx/Rx Hz, risposta al CQ e CQ
+          // selettivo) non si potevano cambiare senza uscire dalla vista
+          s.commandsAct = m->addAction (tr ("Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ"));
+          s.commandsAct->setObjectName (QStringLiteral ("nbm1024CommandsAct"));
+          s.commandsAct->setCheckable (true);
+          s.commandsAct->setToolTip (tr ("Shows the Commands box of the compact view under the buttons; RX frequency gets shorter"));
+          connect (s.commandsAct.data (), &QAction::triggered, this, [this] (bool on) {nbm1024SetCommands (on);});
+          if (m_nbmMaAct) m->addAction (m_nbmMaAct);   // la stessa voce del menu ☰ › Automazione
+          m->addSeparator ();
           s.tuneAct = m->addAction (ui->tuneButton->text ());
           s.tuneAct->setCheckable (true);
           connect (s.tuneAct.data (), &QAction::triggered, this, [this] {ui->tuneButton->click ();});   // come il clic su Accorda
@@ -437,6 +484,7 @@ void MainWindow::nbm1024Enter ()
           connect (m, &QMenu::aboutToShow, this, [this] {
               if (!m_nbm1024) return;
               auto& z = *m_nbm1024;
+              if (z.commandsAct) {z.commandsAct->setEnabled (nbm1024CanOpenCommands ()); z.commandsAct->setChecked (z.commandsOpen && nbm1024CanOpenCommands ());}
               if (z.tuneAct) {z.tuneAct->setChecked (ui->tuneButton->isChecked ()); z.tuneAct->setEnabled (ui->tuneButton->isEnabled ());}
               if (z.decodeAct) {z.decodeAct->setChecked (ui->DecodeButton->isChecked ()); z.decodeAct->setEnabled (ui->DecodeButton->isEnabled ());}
               if (z.holdAct)
@@ -484,13 +532,19 @@ void MainWindow::nbm1024Enter ()
     }
   s.rightCol = ui->rh_decodes_widget ? ui->rh_decodes_widget->parentWidget () : nullptr;
   if (s.rightCol && first) s.rightCol->installEventFilter (&s);
+  if (first) dxW->installEventFilter (&s);
+  nbm1024FitDx ();
   s.txColumn = true;
+  nbmRefreshCompactMa ();   // voce 562: riquadro Comandi gia' aperto o chiuso prima dei conti dell'altezza (finisce con nbm1024Enforce)
   nbm1024Arrange (true);
   nbm1024Enforce ();
   if (first)
     {
       LOG_INFO ("Vista 1024 applicata (finestra " << width () << "x" << height () << ")");
       s.lastRows.clear ();
+      // voce 562: avvio gia' in questa vista, mai piu' alta dello schermo (la finestra si apre dopo)
+      QTimer::singleShot (0, this, [this, id = s.keepId] {if (m_nbm1024->keepId == id) nbm1024KeepHeight (0);});
+      nbmRefreshCompactBar ();
     }
   nbmFitMainArrangementSoon ();
   // righe a disposizione assestata, nel registro verboso (si conta l'area vera dei due pannelli)
@@ -535,6 +589,9 @@ void MainWindow::nbm1024Arrange (bool force)
   // a Frequenza RX come quella della riga DX
   if (auto * note = findChild<QWidget *> (QStringLiteral ("nbmHiddenNote")))
     if (note->isVisibleTo (this) && side->isAncestorOf (note)) in.dxH += note->sizeHint ().height () + std::max (0, in.gap);
+  // voce 562: riquadro Comandi aperto, alto quanto il suo contenuto (se manca posto cede lui, fino a due righe)
+  if (s.commands && !s.commands->isHidden ())
+    in.dxH += std::min (s.commands->maximumHeight (), s.commands->sizeHint ().height ()) + std::max (0, in.gap);
   in.rowPx = rowPitch (ui->decodedTextBrowser2);
   if (in.rowPx <= 0) in.rowPx = rowPitch (ui->decodedTextBrowser);
   if (in.rowPx <= 0) in.rowPx = 15.86;
@@ -580,8 +637,9 @@ void MainWindow::nbm1024Enforce ()
       w->hide ();
       if (!s.hid.contains (w)) s.hid << w;
     };
-  for (QWidget * w : {s.maBox.data (), s.commands.data (), s.vital.data (), s.foot.data (), s.grid.data (), s.tune.data ()})
+  for (QWidget * w : {s.maBox.data (), s.vital.data (), s.foot.data (), s.grid.data (), s.tune.data ()})
     hide (w);
+  if (!s.commandsOpen) hide (s.commands);   // voce 562
   hide (ui->DecodeButton);
   hide (ui->EraseButton);
   hide (ui->label_4);   // «Locatore»: il campo accanto a DX basta (prima foto: i campi tagliati)
@@ -608,6 +666,91 @@ void MainWindow::nbm1024Enforce ()
     }
 }
 
+// IC8TEM-Claude (22/12, voce 562, IK5AEQ, foto a 1024x705): una riga FT8 finiva con «…» in Frequenza RX (300 px, 36
+// caratteri) e ad Attivita' di banda avanzavano ~240 px vuoti. Larghezza di serie; il divisore si trascina come prima e la
+// scelta dell'operatore vale sempre
+int MainWindow::nbm1024RightWidth (int total)
+{
+  if (!nbm1024On () || !m_nbm1024->rightCol) return 0;
+  QFontMetricsF const fm {ui->decodedTextBrowser2->contentFont ()};
+  return nbm::v1024::rxColumnWidth (total, fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40., m_nbm1024->rightCol->minimumWidth ());
+}
+
+// IC8TEM-Claude (22/12, voce 562, foto al 125% in MSK144): «Az: 143 B: 164 El: 30 276 km» accanto a DX era tagliato dai due lati.
+// Se i pezzi della riga non ci stanno, azimut e km vanno sotto. Il conto non dipende da dove sta adesso: niente avanti e indietro
+bool MainWindow::nbm1024FitDx ()
+{
+  if (!nbm1024On () || !m_nbm1024->dxW) return false;
+  QWidget * const dxW = m_nbm1024->dxW;
+  auto * g = qobject_cast<QGridLayout *> (dxW->layout ());
+  int const at = g ? g->indexOf (ui->labAz) : -1;
+  if (at < 0 || dxW->width () <= 0) return false;
+  auto const m = g->contentsMargins ();
+  int need = m.left () + m.right () + ui->labAz->sizeHint ().width ();
+  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry)})
+    need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
+  bool const below = need > dxW->width () && !ui->labAz->text ().isEmpty ();
+  int r = 0, c = 0, rs = 0, cs = 0;
+  g->getItemPosition (at, &r, &c, &rs, &cs);
+  if ((r == 1) == below) return false;
+  g->removeWidget (ui->labAz);
+  if (below) g->addWidget (ui->labAz, 1, 0, 1, 5);
+  else g->addWidget (ui->labAz, 0, 4);
+  return true;
+}
+
+bool MainWindow::nbm1024CommandsOpen () const
+{
+  return nbm1024On () && m_nbm1024->commandsOpen;
+}
+
+bool MainWindow::nbm1024CanOpenCommands () const
+{
+  auto const op = m_config.special_op_id ();
+  return nbm1024On () && op != SpecOp::FOX && !(m_mode == "Q65" && op == SpecOp::Q65_PILEUP);
+}
+
+void MainWindow::nbm1024SetCommands (bool on)
+{
+  if (!nbm1024CanOpenCommands () || m_nbm1024->commandsOpen == on) return;
+  auto& s = *m_nbm1024;
+  s.commandsOpen = on;
+  m_settings->setValue ("NBM/Layout/View1024Commands", on);
+  LOG_INFO ("Vista 1024: riquadro Comandi " << (on ? "aperto" : "chiuso") << " dall'operatore (" << m_mode << ")");
+  if (on)
+    {
+      s.hid.removeAll (s.commands);
+      // il blocco d'ascolto, nascosto nella colonna, va in cima al riquadro (nbmListenPlaceG19): li' si vede
+      if (auto * listen = findChild<QWidget *> (QStringLiteral ("nbmListenBlock")))
+        if (s.hid.removeAll (QPointer<QWidget> {listen}) > 0) listen->show ();
+    }
+  nbmRefreshCompactMa ();     // mostra o nasconde il riquadro (g19CmdSync), poi nbm1024Enforce
+  nbmRefreshHiddenNote ();    // la scritta «Attivi e non visibili qui» se ne va, o torna
+  nbm1024Arrange (true);
+}
+
+// IC8TEM-Claude (22/12, voce 562): cambiando vista i widget passano da un posto all'altro e per un attimo la somma dei minimi
+// supera lo schermo: la finestra cresceva (705 -> 756 entrando, 753-931 uscendo) e restava cosi', oltre i 768 px. A
+// disposizione assestata torna all'altezza di prima (before; 0 = solo dentro lo schermo). Se l'operatore sta
+// ridimensionando, decide lui
+void MainWindow::nbm1024KeepHeight (int before)
+{
+  if (!m_nbm1024) return;
+  int const id = ++m_nbm1024->keepId;
+  for (int ms : {0, 400, 1200})
+    QTimer::singleShot (ms, this, [this, before, id] {
+        if (!m_nbm1024 || m_nbm1024->keepId != id || !isVisible () || isMaximized () || isFullScreen () || isMinimized ()) return;
+        if (QGuiApplication::mouseButtons () != Qt::NoButton) {++m_nbm1024->keepId; return;}
+        int const screenH = screen () ? screen ()->availableGeometry ().height () - (frameGeometry ().height () - height ()) : 0;
+        int const minH = std::max (minimumHeight (), minimumSizeHint ().height ());
+        int const want = nbm::v1024::keepHeight (height (), before, minH, screenH);
+        if (want <= 0) return;
+        LOG_INFO ("Vista 1024: altezza della finestra " << height () << " -> " << want << " px (prima del cambio di vista "
+                  << before << ", schermo " << screenH << ", minimo " << minH << ")");
+        resize (width (), want);
+      });
+}
+
 // fuori dalla vista: tutto torna com'era nella compatta (poi, se si esce anche dalla compatta, ci pensa lei)
 void MainWindow::nbm1024Release ()
 {
@@ -631,6 +774,10 @@ void MainWindow::nbm1024Release ()
           w->show ();
       }
   s.hid.clear ();
+  // voce 562: W&P e Locatori tornano nel conto della fascia (inView); se non ci stanno li fa cedere di nuovo lei
+  if (auto * bar = findChild<QWidget *> (QStringLiteral ("nbmCompactBar")))
+    bar->setProperty (nbm::compactbar::Fitter::keepLevelBarProperty (), false);
+  if (s.grid) s.grid->show ();
   // DX, pulsanti e Tx1-Tx6 nella forma della compatta presa entrando
   if (s.more)
     {
@@ -687,4 +834,138 @@ void MainWindow::nbm1024Release ()
   nbmWaitPounceSync ();
   nbm1024SyncAction ();
   LOG_INFO ("Vista 1024 tolta: widget tornati come nella vista compatta" << (rebuild ? " (colonna rifatta)" : ""));
+}
+
+// IC8TEM-Claude (22/12, voce 562, IK5AEQ): prova senza schermo, solo con NBM_TEST_GUI (ctest test_wsjtx_view1024_*). A
+// NBM_V1024_SIZE (di serie 1024x705: 1024x768 meno barra delle applicazioni, titolo e bordi) sceglie le viste dal menu come
+// l'operatore e controlla: finestra non cresciuta, fascia senza pezzi schiacciati, comandi interi e non uno sull'altro,
+// righe delle decodifiche, F Tol e T/R raggiungibili in MSK144. Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore
+void MainWindow::nbm1024Check (QString const& file)
+{
+  int w = 1024, h = 705;
+  auto const sz = qEnvironmentVariable ("NBM_V1024_SIZE").split (QLatin1Char ('x'));
+  if (sz.size () == 2 && sz[0].toInt () > 0 && sz[1].toInt () > 0) {w = sz[0].toInt (); h = sz[1].toInt ();}
+  int const minBand = qEnvironmentVariableIsSet ("NBM_V1024_ROWS") ? qEnvironmentVariableIntValue ("NBM_V1024_ROWS") : 30;
+  m_settings->setValue ("NBM/Layout/View1024Commands", false);   // una prova morta a meta' non cambia la successiva
+  if (isMaximized ()) showNormal ();
+  resize (w, h);
+  ui->dxCallEntry->setText (QStringLiteral ("IK0NHT"));
+  ui->dxGridEntry->setText (QStringLiteral ("JN61"));
+  auto lines = std::make_shared<QStringList> ();
+  auto errors = std::make_shared<int> (0);
+  auto check = [lines, errors] (QString const& what, bool ok, QString const& detail) {
+      if (!ok) ++*errors;
+      *lines << (ok ? QStringLiteral ("OK     ") : QStringLiteral ("ERRORE ")) + what + QStringLiteral (": ") + detail;
+    };
+  auto act = [this] (char const * name) {if (auto * a = findChild<QAction *> (QString::fromLatin1 (name))) a->trigger ();};
+  auto size = [this, w, h, check] (QString const& when, bool in1024 = true) {
+      check (when + QStringLiteral (", misura"), height () <= h && width () <= w, QStringLiteral ("%1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
+      check (when + QStringLiteral (", vista"), nbm1024On () == in1024, in1024 ? QStringLiteral ("1024") : QStringLiteral ("un'altra"));
+    };
+  auto view = [this, check, minBand] (QString const& when, bool commands) {
+      if (auto * banner = findChild<QWidget *> (QStringLiteral ("nbmErrorBanner"))) banner->hide ();   // avvisi del collaudo
+      nbm1024Arrange (true);
+      for (int i = 0; i < 3; ++i) QCoreApplication::processEvents (QEventLoop::ExcludeUserInputEvents);
+      // fascia: nessun pezzo piu' stretto del suo minimo, nessuno sopra il vicino, livello audio e frequenza ci sono
+      QStringList bad;
+      int right = 0;
+      auto * bar = findChild<QWidget *> (QStringLiteral ("nbmCompactBar"));
+      if (auto * bl = bar ? bar->layout () : nullptr)
+        for (int i = 0; i < bl->count (); ++i)
+          if (auto * x = bl->itemAt (i)->widget ())
+            if (!x->isHidden ())
+              {
+                if (x->width () < bl->itemAt (i)->minimumSize ().width () || x->x () < right || x->geometry ().right () >= bar->width ())
+                  bad << QStringLiteral ("%1 x=%2 w=%3 min=%4").arg (x->objectName ()).arg (x->x ()).arg (x->width ()).arg (bl->itemAt (i)->minimumSize ().width ());
+                right = x->geometry ().right ();
+              }
+      check (when + QStringLiteral (", fascia"), bar && bar->isVisible () && bad.isEmpty (), bad.isEmpty () ? QStringLiteral ("%1 px usati").arg (right) : bad.join (QStringLiteral ("; ")));
+      auto * level = findChild<QWidget *> (QStringLiteral ("nbmCompactLevel"));
+      check (when + QStringLiteral (", livello audio"), level && level->isVisible (), QStringLiteral ("barretta nella fascia"));
+      // comandi: visibili, dentro la finestra, scritta intera, nessuno sopra un altro
+      QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, ui->autoButton, ui->stopTxButton, ui->monitorButton,
+                             ui->logQSOButton, m_nbm1024->more, ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6,
+                             ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6, findChild<QWidget *> (QStringLiteral ("nbmG19Auto"))};
+      if (commands) must << ui->rptSpinBox << ui->sbFtol << ui->sbTR;
+      bad.clear ();
+      QList<QPair<QWidget *, QRect>> rects;
+      for (auto * x : must)
+        {
+          if (!x) {bad << QStringLiteral ("manca un comando"); continue;}
+          QRect const r {x->mapTo (this, QPoint {}), x->size ()};
+          auto * b = qobject_cast<QAbstractButton *> (x);
+          bool const text = !b || b->fontMetrics ().horizontalAdvance (QString {b->text ()}.remove (QLatin1Char ('&'))) + 4 <= b->width ();
+          bool const tall = x->height () >= x->fontMetrics ().height ();
+          if (!x->isVisible () || !rect ().contains (r) || x->visibleRegion ().boundingRect ().size () != x->size () || !text || !tall)
+            bad << QStringLiteral ("%1 %2x%3 a %4,%5 visibile %6x%7").arg (x->objectName ()).arg (r.width ()).arg (r.height ()).arg (r.x ()).arg (r.y ())
+                     .arg (x->visibleRegion ().boundingRect ().width ()).arg (x->visibleRegion ().boundingRect ().height ());
+          for (auto const& o : rects)
+            if (o.second.intersects (r)) bad << x->objectName () + QStringLiteral (" sopra ") + o.first->objectName ();
+          rects << qMakePair (x, r);
+        }
+      // azimut e km interi (le scritte di un QLabel si tagliano senza avviso)
+      ui->labAz->ensurePolished ();
+      if (ui->labAz->text ().isEmpty () || ui->labAz->sizeHint ().width () > ui->labAz->width () || !ui->labAz->isVisible ())
+        bad << QStringLiteral ("azimut «%1» largo %2, posto %3").arg (ui->labAz->text ()).arg (ui->labAz->sizeHint ().width ()).arg (ui->labAz->width ());
+      check (when + QStringLiteral (", comandi"), bad.isEmpty (), bad.isEmpty () ? QStringLiteral ("%1 interi").arg (must.size ()) : bad.join (QStringLiteral ("; ")));
+      // righe
+      double pitch = rowPitch (ui->decodedTextBrowser);
+      if (pitch <= 0) pitch = 15.86;
+      int const band = wholeRows (ui->decodedTextBrowser, pitch), rx = wholeRows (ui->decodedTextBrowser2, pitch);
+      QFontMetricsF const fm {ui->decodedTextBrowser2->contentFont ()};
+      double const chars = (ui->decodedTextBrowser2->viewport ()->width () - 8) / (fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40.);
+      double const bandChars = (ui->decodedTextBrowser->viewport ()->width () - 8) / (fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40.);
+      check (when + QStringLiteral (", righe"), band >= minBand && rx >= 8,
+             QStringLiteral ("Attivita' di banda %1 da %2 caratteri, Frequenza RX %3 da %4 caratteri").arg (band).arg (bandChars, 0, 'f', 1).arg (rx).arg (chars, 0, 'f', 1));
+      check (when + QStringLiteral (", larghezza"), chars >= 47 || width () < 1024, QStringLiteral ("Frequenza RX %1 caratteri").arg (chars, 0, 'f', 1));
+    };
+  auto steps = std::make_shared<QList<std::function<void ()>>> ();
+  *steps << [act] {act ("nbmActView1024");}
+         << [size, view] {size (QStringLiteral ("FT8 1024")); view (QStringLiteral ("FT8 1024"), false);}
+         << [this] {QTimer::singleShot (0, this, [this] {ui->actionMSK144->trigger ();});}   // una modale non ferma la prova
+         << [this, size, view, check] {
+              size (QStringLiteral ("MSK144 1024"));
+              view (QStringLiteral ("MSK144 1024"), false);
+              auto * note = findChild<QToolButton *> (QStringLiteral ("nbmHiddenNote"));
+              bool const shown = note && note->isVisible ();
+              if (shown) note->click ();
+              check (QStringLiteral ("MSK144, clic su «Attivi e non visibili qui»"), shown && nbm1024CommandsOpen (), note ? note->text () : QStringLiteral ("manca la scritta"));
+            }
+         << [this, size, view, check] {
+              size (QStringLiteral ("MSK144 con i comandi"));
+              view (QStringLiteral ("MSK144 con i comandi"), true);
+              auto * note = findChild<QWidget *> (QStringLiteral ("nbmHiddenNote"));
+              check (QStringLiteral ("MSK144 con i comandi, scritta"), !note || !note->isVisible (), QStringLiteral ("nascosta"));
+              nbm1024SetCommands (false);
+            }
+         << [this] {QTimer::singleShot (0, this, [this] {ui->actionFT8->trigger ();});}
+         << [size, view] {size (QStringLiteral ("di nuovo FT8")); view (QStringLiteral ("di nuovo FT8"), false);}
+         << [act] {act ("nbmActViewNormal");}
+         << [size, act] {size (QStringLiteral ("poi normale"), false); act ("nbmActView1024");}
+         << [size, act] {size (QStringLiteral ("poi 1024")); act ("nbmActViewCompact");}
+         << [this, size, check] {
+              size (QStringLiteral ("poi compatta"), false);
+              auto * grid = findChild<QWidget *> (QStringLiteral ("nbmCompactGrid"));
+              check (QStringLiteral ("poi compatta, Locatori"), grid && (!grid->isHidden () || nbm::compactbar::Fitter::yielded (grid)), QStringLiteral ("di nuovo nella fascia"));
+            };
+  auto next = std::make_shared<std::function<void (int)>> ();
+  *next = [this, file, steps, next, lines, errors] (int i) {
+      if (i < steps->size ())
+        {
+          (*steps)[i] ();
+          QTimer::singleShot (2200, this, [next, i] {(*next) (i + 1);});
+          return;
+        }
+      *lines << QStringLiteral ("errori: %1").arg (*errors);
+      QFile f {file};
+      if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+        {
+          QTextStream ts {&f};
+          ts.setCodec ("UTF-8");
+          for (auto const& l : *lines) ts << l << '\n';
+        }
+      LOG_INFO ("Prova voce 562 (vista 1024) scritta in " << file.toStdString ());
+      QCoreApplication::exit (*errors ? 1 : 0);
+    };
+  QTimer::singleShot (500, this, [next] {(*next) (0);});
 }

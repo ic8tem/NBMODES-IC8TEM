@@ -1426,6 +1426,25 @@ if (WSJT_ENABLE_TESTS)
       PROCESSORS 1
       TIMEOUT 90)
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 562, IK5AEQ): Vista 1024 a 1024x705 (1024x768 meno barra delle applicazioni e titolo), in
+  # italiano e in tedesco, e in scala 125% (819x558 punti: li' le 30 righe non ci possono stare)
+  foreach (_nbm_1024 IN ITEMS "it;1024x705;30;1;it" "de;1024x705;30;1;de" "125;819x558;22;1.25;it")
+    list (GET _nbm_1024 0 _nbm_1024_name)
+    list (GET _nbm_1024 1 _nbm_1024_size)
+    list (GET _nbm_1024 2 _nbm_1024_rows)
+    list (GET _nbm_1024 3 _nbm_1024_scale)
+    list (GET _nbm_1024 4 _nbm_1024_lang)
+    add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
+    set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 180)
+    if (WIN32)   # senza caratteri le misure offscreen non valgono (test_nbm_compact_bar_fit, voce 562)
+      set_property (TEST test_wsjtx_view1024_${_nbm_1024_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES

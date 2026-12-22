@@ -1236,6 +1236,7 @@ that moves the pills; in the table it is listed with the views because it change
 |---|---|---|
 | **Normal view** | everyday use, one screen for NBMODES | full menus, pills, decode windows and command card, card column on the right |
 | **Compact view** | two NBMODES side by side on one screen, small screens | a single command row instead of menus and pills, Band activity at full height, narrow right column |
+| **1024 view (essential FT8)** | 1024×768 screens | Band activity at full height; on the right RX frequency, DX call, Tx1-Tx6 and six buttons. **More…** has Tune, Decode, Erase, Hold Tx Freq and **Mode commands**, which opens Tx/Rx Hz, report, F Tol, T/R, CQ reply and selective CQ under the buttons. A click on «⚠ Active, not shown here» opens them too |
 | **MSHV view** | people coming from MSHV, meteor scatter | single window: strip at the top, meteor scatter display (or spectrum) inside the window, decodes side by side, commands below |
 | **JTDX view** | people coming from JTDX | Band activity on the left at full height, commands above and below RX Frequency, narrow column on the right with power, Tune, Monitor and Halt |
 | **Bands and modes on the right** («column») | wide, short screens | like the normal view, but the pills are in a column on the right edge instead of at the top |

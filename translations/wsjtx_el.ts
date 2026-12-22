@@ -5954,6 +5954,18 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Εντολές τρόπου: Tx/Rx Hz, αναφορά, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Εμφανίζει το πλαίσιο εντολών της συμπαγούς προβολής κάτω από τα κουμπιά· η Συχνότητα RX γίνεται πιο κοντή</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Κλικ για εμφάνιση των εντολών εδώ, κάτω από τα κουμπιά.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>

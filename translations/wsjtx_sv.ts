@@ -6609,6 +6609,26 @@ Fel: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Lägets kommandon: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Visar den kompakta vyns kommandoruta under knapparna; RX-frekvens blir kortare</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klicka för att visa kommandona här, under knapparna.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mer…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-vy (FT8, det viktigaste)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ljudingångens nivå på WSJT-X-skalan, medelvärde över några sekunder. Bäst på ett tyst band: cirka 20–45 dB. Rött: för låg (svaga signaler går förlorade) eller för hög (överstyrning, avkodningar går förlorade för alla).</translation>

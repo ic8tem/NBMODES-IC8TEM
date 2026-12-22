@@ -6554,6 +6554,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>模式指令：Tx/Rx Hz、報告、F Tol、T/R、CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>在按鈕下方顯示精簡檢視的指令框；接收頻率視窗會變短</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>點擊可在此處（按鈕下方）顯示指令。</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>更多…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 檢視（FT8 精簡）</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <location filename="../widgets/mainwindow.cpp" line="5358"/>

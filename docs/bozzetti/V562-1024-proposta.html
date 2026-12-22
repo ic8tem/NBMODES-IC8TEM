@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Voce 562 — Vista 1024: prima e dopo</title>
+<!--
+  IC8TEM-Claude (22/12, voce 562, IC8TEM: «commit ik5aeq: versione gui 1024 migliorare»). Tre schermi 1024x768 a scala 1:1, in MSK144
+  (il modo dove la vista di oggi ha piu' difetti): la 1.12.0, la vista corretta (A) e la proposta con Accorda e la riga dei
+  comandi del modo sempre in vista (B). Stile e righe di esempio da V528-1024-proposta.html.
+-->
+<style>
+  :root { --row: 15.86px; --back: #f0f0f0; --frame: #2c384f; --pill: #fbfbfd; --pillb: #b9c2d3; --head: #e6e8f0;
+          --line: #d5dcea; --cq: #c06060; --cqtx: #000; --oth: #a7aa9c; --me: #ff6666; --sel: #ffff00; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f4f5f8; }
+  body { font-family: "Segoe UI", Tahoma, sans-serif; font-size: 12px; color: #111; }
+    .screen { position: relative; width: 1024px; height: 768px; overflow: hidden; background: #3a6ea5; }
+  .abs { position: absolute; }
+  /* barra del titolo di Windows (finestra massimizzata) */
+  .title { left: 0; top: 0; width: 1024px; height: 22px; background: linear-gradient(#dbe6f4, #c4d5ea); border-bottom: 1px solid #8ea6c6;
+           font-size: 12px; line-height: 21px; padding-left: 26px; color: #000; }
+  .title .ico { position: absolute; left: 5px; top: 3px; width: 16px; height: 16px; background: #1f6fd0; border-radius: 3px; }
+  .title .btns { position: absolute; right: 0; top: 0; height: 20px; display: flex; }
+  .title .btns span { width: 27px; height: 20px; text-align: center; font-size: 11px; line-height: 19px; color: #222; }
+  .title .btns span.x { width: 45px; background: #c75050; color: #fff; }
+  /* barra delle applicazioni */
+  .task { left: 0; top: 728px; width: 1024px; height: 40px; background: linear-gradient(#2a3d55, #1b2a3d); border-top: 1px solid #5b7393; }
+  .task .start { position: absolute; left: 6px; top: 4px; width: 52px; height: 32px; border-radius: 16px; background: radial-gradient(#7fb6ff, #1f5fb3); }
+  .task .app { position: absolute; left: 66px; top: 3px; width: 56px; height: 34px; border: 1px solid #8fb0d8; background: rgba(255,255,255,.18); border-radius: 3px; }
+  .task .clk { position: absolute; right: 10px; top: 4px; color: #fff; font-size: 12px; text-align: center; line-height: 16px; }
+  /* area del programma */
+  .client { left: 0; top: 22px; width: 1024px; height: 706px; background: var(--back); }
+  .btn { position: absolute; height: 20px; border: 1px solid var(--pillb); border-radius: 4px; background: var(--pill);
+         font-size: 10.67px; line-height: 18px; text-align: center; white-space: nowrap; overflow: hidden; }
+  .btn.big { height: 20px; font-weight: 600; }
+  .btn.on-y { background: var(--sel); border-color: #b5b500; }
+  .btn.on-g { background: #00ff00; border-color: #20a020; }
+  .btn.red { background: #ffd2d2; border-color: #d08080; }
+  .combo::after { content: " ▾"; font-size: 9px; }
+  .edit { position: absolute; height: 18px; border: 1px solid #9aa8c0; background: #fff; border-radius: 3px; font-size: 10.67px;
+          line-height: 16px; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+  .edit.cur { border: 2px solid #1f6fd0; line-height: 14px; background: #eef5ff; }
+  .lab { position: absolute; font-size: 10.67px; line-height: 18px; white-space: nowrap; }
+  .lab.b { font-weight: 700; }
+  .freq { position: absolute; height: 26px; border: 1px solid #555; background: #fff; border-radius: 4px; font-family: "Courier New", monospace;
+          font-weight: 700; font-size: 21.33px; line-height: 24px; text-align: center; }
+  .clock { position: absolute; height: 26px; border: 1px solid #555; background: #2e300c; color: #7fe0ff; border-radius: 4px;
+           font-family: "Courier New", monospace; font-weight: 700; font-size: 20px; line-height: 24px; text-align: center; }
+  .slot { position: absolute; height: 26px; border: 1px solid #7a9a7a; background: #d8e8d0; border-radius: 4px; font-weight: 700;
+          font-size: 13.33px; line-height: 24px; text-align: center; }
+  .meter { position: absolute; height: 10px; border: 1px solid #8a98b0; background: #e8ecf2; }
+  .meter i { display: block; height: 8px; background: linear-gradient(90deg, #22b14c 0 70%, #e8c000 70% 88%, #e03030 88%); }
+  .slider { position: absolute; height: 18px; }
+  .slider::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 3px; background: #c8d0dc; border-radius: 2px; }
+  .slider b { position: absolute; top: 2px; width: 9px; height: 14px; background: #1f6fd0; border-radius: 2px; }
+  /* barra dei secondi (voce 527) */
+  .secbar { position: absolute; height: 6px; background: #dde3ee; border-top: 1px solid #c8d0dc; }
+  .secbar i { position: absolute; left: 0; top: 0; bottom: 0; background: #f08a00; }
+  .secbar u { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.25); }
+  /* pannelli delle decodifiche */
+  .panel { position: absolute; border: 1px solid var(--line); background: var(--head); border-radius: 4px; overflow: hidden; }
+  .panel .ph { position: absolute; left: 0; right: 0; top: 0; height: 20px; font-weight: 700; font-size: 12px; line-height: 20px; padding-left: 7px; }
+  .panel .ph .btn { top: 1px; height: 18px; line-height: 16px; font-weight: 400; color: #888; }
+  .panel .txt { position: absolute; left: 0; right: 0; top: 20px; bottom: 0; background: #fff; border-top: 1px solid var(--line); overflow: hidden; }
+  .panel .sb { position: absolute; right: 0; top: 0; bottom: 0; width: 14px; background: #eceff4; border-left: 1px solid #dde2ea; }
+  .panel .sb i { position: absolute; left: 3px; right: 3px; bottom: 4px; height: 60px; background: #b8c2d2; border-radius: 3px; }
+  .doc { position: absolute; left: 4px; top: 4px; right: 18px; font-family: "Courier New", monospace; font-size: 13.333px; line-height: var(--row);
+         white-space: pre; }
+  .doc div { height: var(--row); overflow: hidden; }
+  .doc .cq { background: var(--cq); }
+  .doc .oth { background: var(--oth); }
+  .doc .me { background: var(--me); font-weight: 700; }
+  .doc .tx { background: var(--sel); }
+  .doc .sep { color: #555; }
+  .doc span.w { display: inline-block; }
+
+  main { width: 1024px; margin: 0 auto; padding: 24px 0 60px; font-size: 15px; line-height: 22px; }
+  h1 { font-size: 26px; line-height: 32px; margin: 0 0 8px; }
+  h2 { font-size: 19px; margin: 40px 0 4px; }
+  main p { margin: 0 0 8px; max-width: 820px; }
+  p.n { font-weight: 700; }
+  .screen { font-size: 12px; line-height: normal; }
+</style>
+</head>
+<body>
+<main>
+<h1>Vista 1024 di IK5AEQ: prima e dopo</h1>
+<p>Schermo 1024x768 con la barra delle applicazioni, in MSK144. Le righe sono di esempio, le misure quelle del programma.</p>
+<section><h2>Prima (1.12.0)</h2><p>L’orologio copre la frequenza, manca il livello dell’audio, Vol TX sta sopra il suo valore. Le righe di Frequenza RX sono tagliate. F Tol, T/R e Rapporto non si possono cambiare.</p><p class="n" data-n="prima"></p><div class="screen" id="prima"></div></section>
+<section><h2>A. Difetti corretti, stessi pulsanti</h2><p>La fascia è intera e Frequenza RX mostra la riga completa, larga come nella Variante A già scelta. F Tol, T/R, Rapporto e CQ selettivo si aprono con un clic sulla scritta arancione o da «Altro…».</p><p class="n" data-n="dopo"></p><div class="screen" id="dopo"></div></section>
+<section><h2>B. Come A, con Accorda e i comandi del modo sempre in vista</h2><p>Accorda è accanto a Log QSO. F Tol, T/R, Rapporto e Rx stanno in una riga fissa sopra i pulsanti, solo nei modi che li usano.</p><p class="n" data-n="conB"></p><div class="screen" id="conB"></div></section>
+</main>
+<script>
+const ROW = 15.86;
+const ME = 'IC8TEM';
+const msgs = [
+  ['CQ W1AW FN31', 'cq', 'U.S.A.'], ['CQ DX UA0ABC PO02', 'cq', 'Asiatic Russia'], ['CQ NA VE3/DL1ABCD/P', 'oth', 'Canada'],
+  ['<PJ4/K1ABC> W9XYZ R-12', '', 'U.S.A.'], ['CQ ZS6ABC KG33', 'cq', 'South Africa'], ['LU1ABC PY2XYZ/P GG66', '', 'Brazil'],
+  ['CQ 3D2AG RH91', 'cq', 'Fiji'], ['<VP2V/W9ABC> OH2BH RR73', 'oth', 'Finland'], ['CQ POTA KH6/KL7ABC/P', 'oth', 'Hawaii   ▲ POTA'],
+  ['JA1AAA VK3UM QF22', '', 'Australia'], [ME + ' HB9JOE -15', 'me', 'Switzerland'] ];
+function bandLines (n, withTx) {
+  // FT8: io trasmetto a :00/:30, le decodifiche arrivano nei periodi :15/:45 (nessuna riga di separazione, come nel programma)
+  const per = ['120345', '120415', '120445', '120515', '120545'];
+  const nxt = ['120400', '120430', '120500', '120530', '120600'];
+  const call = ['IC8TEM HB9JOE -15', 'IC8TEM HB9JOE RR73', 'IC8TEM SP9HWY JO90', 'IC8TEM DL1ABC JO62', 'IC8TEM HB9JOE -15'];
+  const tx = ['HB9JOE IC8TEM JN70', 'HB9JOE IC8TEM R-12', 'HB9JOE IC8TEM 73', 'CQ IC8TEM JN70', 'HB9JOE IC8TEM R-12'];
+  const out = [];
+  for (let p = per.length - 1; p >= 0 && out.length < n + 12; --p) {
+    const t = per[p], blk = [];
+    msgs.forEach((m, i) => {
+      const db = String(-(8 + i)).padStart(3, ' ');
+      const df = m[1] === 'me' ? (call[p].includes('HB9JOE') ? '1500' : String(1497 + 7 * p)) : String(300 + 230 * i).padStart(4, ' ');
+      const head = t + ' ' + db + '  0.1 ' + df + ' ~  ';
+      const txt = m[1] === 'me' ? call[p] : m[0];
+      const land = m[1] !== 'me' ? m[2] : txt.includes('HB9JOE') ? 'Switzerland' : txt.includes('SP9HWY') ? 'Poland' : 'Fed. Rep. of Germany';
+      blk.push({cls: m[1], text: (head + txt).padEnd(50, ' ') + ' ' + land});
+    });
+    if (withTx) blk.push({cls: 'tx', text: nxt[p] + '  Tx      1500 ~  ' + tx[p]});
+    out.unshift(...blk);
+  }
+  return out.slice(out.length - n);
+}
+function rxLines (n) {
+  const qso = [
+    {text: '120345 -14  0.1 1500 ~  CQ HB9JOE JN47', cls: 'cq'},
+    {text: '120400  Tx      1500 ~  HB9JOE IC8TEM JN70', cls: 'tx'},
+    {text: '120415 -15  0.1 1500 ~  IC8TEM HB9JOE -15', cls: 'me'},
+    {text: '120430  Tx      1500 ~  HB9JOE IC8TEM R-12', cls: 'tx'},
+    {text: '120445 -13  0.1 1502 ~  IC8TEM HB9JOE RR73', cls: 'me'},
+    {text: '120500  Tx      1500 ~  HB9JOE IC8TEM 73', cls: 'tx'},
+    {text: '120515 -18  0.1 1497 ~  IC8TEM SP9HWY JO90', cls: 'me'},
+    {text: '120530  Tx      1500 ~  CQ IC8TEM JN70', cls: 'tx'},
+    {text: '120545 -15  0.1 1500 ~  IC8TEM HB9JOE -15', cls: 'me'}];
+  const older = [
+    {text: '115815 -18  0.0 1497 ~  CQ EA3XYZ JN11', cls: 'cq'}, {text: '115830  Tx      1500 ~  EA3XYZ IC8TEM JN70', cls: 'tx'},
+    {text: '115845 -16  0.0 1497 ~  IC8TEM EA3XYZ -16', cls: 'me'}, {text: '115900  Tx      1500 ~  EA3XYZ IC8TEM R-10', cls: 'tx'},
+    {text: '115915 -16  0.0 1497 ~  IC8TEM EA3XYZ RR73', cls: 'me'}, {text: '115930  Tx      1500 ~  EA3XYZ IC8TEM 73', cls: 'tx'},
+    {text: '120015 -20  0.1 1511 ~  SP9HWY OK1ABC JO60', cls: ''}, {text: '120045 -12  0.1 1489 ~  CQ F5ABC JN18', cls: 'cq'},
+    {text: '120115 -17  0.1 1492 ~  F5ABC DL1ABC JO62', cls: ''}, {text: '120145 -19  0.1 1508 ~  CQ OE3ABC JN88', cls: 'cq'}];
+  const out = [];
+  // periodi piu' vecchi: lo stesso gruppo, ogni volta 10 minuti prima (ordine dell'ora sempre crescente)
+  const back = (hms, k) => { let x = +hms.slice(0, 2) * 3600 + +hms.slice(2, 4) * 60 + +hms.slice(4) - 600 * k;
+    return [x / 3600 | 0, (x % 3600) / 60 | 0, x % 60].map(v => String(v).padStart(2, '0')).join(''); };
+  for (let k = 0; out.length + qso.length < n; ++k) out.unshift(...older.map(o => ({cls: o.cls, text: back(o.text.slice(0, 6), k) + o.text.slice(6)})));
+  return out.concat(qso).slice(-n);
+}
+function panel (x, y, w, h, title, lines, opts = {}) {
+  const p = document.createElement('div');
+  p.className = 'panel'; p.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  const right = opts.right || '';
+  p.innerHTML = `<div class="ph">${title}${right}<span class="btn" style="right:4px;width:62px">Cancella</span></div>
+    <div class="txt"><div class="sb"><i></i></div><div class="doc"></div></div>`;
+  const doc = p.querySelector('.doc');
+  const rows = Math.floor((h - 20 - 2 - 8) / ROW); // testata 20 px, cornice 1+1 px, margine del documento 4+4 px
+  const L = lines(rows);
+  L.forEach(l => { const d = document.createElement('div'); d.textContent = l.text; d.className = l.sep ? 'sep' : (l.cls || ''); doc.appendChild(d); });
+  const cw = (w - 2 - 8 - 14) / 8.0;               // Courier New 10 pt: 8 px a carattere
+  p.dataset.rows = rows; p.dataset.cols = Math.floor(cw);
+  // righe colorate solo fino al testo, come nel programma
+  doc.querySelectorAll('div').forEach(d => { if (d.className && d.className !== 'sep') { const s = document.createElement('span'); s.className = 'w ' + d.className; s.textContent = d.textContent; d.textContent = ''; d.className = ''; d.appendChild(s); } });
+  return p;
+}
+
+let C;   // area del programma in cui si disegna
+function add (html) { C.insertAdjacentHTML('beforeend', html); }
+function addEl (el) { C.appendChild(el); return el; }
+// fascia in alto: rotta = come la 1.12.0 in MSK144 (orologio sulla frequenza, niente livello audio)
+function bar (o) {
+  const f = o.msk ? '144,360 000' : '14,074 000', mode = o.msk ? 'MSK144' : 'FT8', T = o.msk ? 30 : 15;
+  let h = `<span class="btn combo" style="left:4px;top:5px;width:30px">☰</span><span class="btn combo" style="left:38px;top:5px;width:50px">${o.msk ? '2 m' : '20 m'}</span>
+    <span class="btn combo" style="left:92px;top:5px;width:66px">${mode}</span><div class="freq" style="left:162px;top:2px;width:154px">${f}</div>`;
+  if (o.rotta) h += `<div class="clock" style="left:262px;top:2px;width:112px">12:06:07</div><div class="slot" style="left:378px;top:2px;width:76px">TX 00/30</div>
+    <span class="btn combo" style="left:460px;top:5px;width:150px">RX: entrambi i periodi</span>
+    <span class="lab" style="left:620px;top:6px">Vol TX</span><div class="slider" style="left:656px;top:6px;width:96px"><b style="left:76px"></b></div><span class="lab" style="left:726px;top:6px">−2,0 dB</span>`;
+  else {
+    const x = o.msk ? 116 : 0;
+    h += `<div class="clock" style="left:320px;top:2px;width:104px">12:06:07</div><div class="slot" style="left:428px;top:2px;width:72px">TX 00/30</div>
+    ${o.msk ? '<span class="btn combo" style="left:504px;top:5px;width:112px">RX: entrambi</span>' : ''}
+    <span class="lab" style="left:${508 + x}px;top:6px">Audio</span><div class="meter" style="left:${542 + x}px;top:10px;width:64px"><i style="width:62%"></i></div>
+    ${o.msk ? '' : '<span class="lab" style="left:612px;top:6px">42 dB</span>'}
+    <span class="lab" style="left:${o.msk ? 730 : 656}px;top:6px">Vol TX</span><div class="slider" style="left:${o.msk ? 768 : 694}px;top:6px;width:80px"><b style="left:60px"></b></div>
+    <span class="lab" style="left:${o.msk ? 854 : 780}px;top:6px">−2,0 dB</span><span class="lab" style="left:${o.msk ? 912 : 850}px;top:6px;color:#2a7a2a">● radio ok</span>`;
+  }
+  h += `<div class="secbar" style="left:4px;top:30px;width:1016px;height:16px"><i style="width:${Math.round(1016 * 7 / T)}px"></i></div><span class="lab" style="left:440px;top:29px;font-weight:700">12:06:07 UTC · 1° pari · 7 s</span>`;
+  add(h);
+}
+function tx (x, y, w) {
+  ['HB9JOE IC8TEM JN70', 'HB9JOE IC8TEM -12', 'HB9JOE IC8TEM R-12', 'HB9JOE IC8TEM RR73', 'HB9JOE IC8TEM 73', 'CQ IC8TEM JN70'].forEach((m, i) => add(`
+    <span class="edit${i === 2 ? ' cur' : ''}" style="left:${x}px;top:${y + 21 * i}px;width:${w - 56}px">${m}</span><span class="lab" style="left:${x + w - 52}px;top:${y + 21 * i}px;font-size:13px">${i === 2 ? '◉' : '○'}</span>
+    <span class="btn" style="left:${x + w - 32}px;top:${y + 21 * i}px;width:32px">Tx ${i + 1}</span>`));
+}
+function buttons (x, y, w, rows) {
+  rows.forEach((r, k) => { const bw = (w - 4 * (r.length - 1)) / r.length;
+    r.forEach((b, i) => add(`<span class="btn ${b[1] || ''}" style="left:${x + i * (bw + 4)}px;top:${y + 23 * k}px;width:${bw}px">${b[0]}</span>`)); });
+}
+function modeRow (x, y, w) {
+  add(`<span class="lab" style="left:${x}px;top:${y}px">F Tol</span><span class="edit" style="left:${x + 30}px;top:${y}px;width:56px">500 ⇅</span>
+   <span class="lab" style="left:${x + 94}px;top:${y}px">T/R</span><span class="edit" style="left:${x + 116}px;top:${y}px;width:52px">30 s ⇅</span>
+   <span class="lab" style="left:${x + 176}px;top:${y}px">Rapporto</span><span class="edit" style="left:${x + 224}px;top:${y}px;width:46px">-3 ⇅</span>
+   <span class="lab" style="left:${x + 278}px;top:${y}px">Rx</span><span class="edit" style="left:${x + 294}px;top:${y}px;width:${w - 294}px">1500 Hz ⇅</span>`);
+}
+// o: {w: larghezza della colonna destra, msk, rotta, accorda: Accorda in vista, riga: F Tol, T/R, Rapporto, Rx in vista}
+function screen (id, o) {
+  const host = document.getElementById(id);
+  host.innerHTML = `<div class="title abs"><span class="ico"></span>NBMODES-IC8TEM — vista 1024<div class="btns"><span>—</span><span>❐</span><span class="x">✕</span></div></div>
+    <div class="client abs"></div><div class="task abs"><span class="start"></span><span class="app"></span><div class="clk">12:06<br>22/12/2026</div></div>`;
+  C = host.querySelector('.client');
+  bar(o);
+  const x = 1020 - o.w, foot = 706 - 4 - 46, extra = (o.riga ? 23 : 0) + (o.nota ? 18 : 0), txY = foot - extra - 130, dxY = txY - 23;
+  const conv = t => o.msk ? t.replace(/ ~  /, ' &  ') : t;
+  const band = addEl(panel(4, 48, x - 10, 654, 'Attività di banda', n => bandLines(n, false).map(l => ({...l, text: conv(l.text)}))));
+  const rx = addEl(panel(x, 48, o.w, dxY - 52, 'Frequenza RX', n => rxLines(n).map(l => ({...l, text: conv(l.text)}))));
+  // riga piu' lunga del pannello: «…» come nel programma (setNbmElideLines)
+  [band, rx].forEach(p => p.querySelectorAll('.doc div').forEach(d => { const s = d.firstChild, c = +p.dataset.cols, t = d.textContent; if (t.length > c) { if (s.nodeType === 1) s.textContent = t.slice(0, c - 1) + '…'; else d.textContent = t.slice(0, c - 1) + '…'; } }));
+  add(`<span class="btn on-y" style="left:${x}px;top:${dxY}px;width:40px">DX</span><span class="edit" style="left:${x + 44}px;top:${dxY}px;width:96px;font-weight:700">HB9JOE</span>
+    <span class="edit" style="left:${x + 144}px;top:${dxY}px;width:62px">JN47EG</span><span class="lab" style="left:${x + 214}px;top:${dxY}px">Az: 335 870 km</span>`);
+  tx(x, txY, o.w);
+  if (o.riga) modeRow(x, foot - 23 - (o.nota ? 18 : 0), o.w);
+  if (o.nota) add(`<span class="lab" style="left:${x}px;top:${foot - 18}px;color:#a05000">⚠ Attivi e non visibili qui: F Tol 500 · T/R 30 s</span>`);
+  const second = [['☑ Auto'], ['Log QSO'], ['Altro… ▾']];
+  if (o.accorda) second.splice(2, 0, ['Accorda']);
+  buttons(x, foot, o.w, [[['Abilita TX', 'on-y'], ['Ferma TX'], ['Monitor', 'on-g']], second]);
+  const n = document.querySelector('[data-n="' + id + '"]');
+  if (n) n.textContent = band.dataset.rows + ' righe in Attività di banda (' + band.dataset.cols + ' caratteri), ' + rx.dataset.rows + ' in Frequenza RX (' + rx.dataset.cols + ' caratteri)';
+}
+screen('prima', {w: 316, msk: true, rotta: true, nota: true});
+screen('dopo', {w: 403, msk: true, nota: true});
+screen('conB', {w: 403, msk: true, accorda: true, riga: true});
+</script>
+</body>
+</html>

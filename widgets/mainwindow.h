@@ -2330,6 +2330,13 @@ private:
   void nbm1024Arrange (bool force);       // Tx1-Tx6 in colonna o in griglia secondo l'altezza
   void nbm1024Enforce ();                 // fine di nbmRefreshCompactMa / nbmRefreshCompactBar
   void nbm1024Release ();
+  bool nbm1024FitDx ();                   // voce 562: azimut e km accanto a DX o, se non ci stanno, sotto (vero = cambiato)
+  int nbm1024RightWidth (int total);      // voce 562: colonna destra larga quanto una riga di Frequenza RX (0 = altra vista)
+  bool nbm1024CommandsOpen () const;      // voce 562: riquadro Comandi della compatta aperto nella vista 1024
+  bool nbm1024CanOpenCommands () const;   // no in Fox e Q65 Pile-up (li' il riquadro non si mostra mai)
+  void nbm1024SetCommands (bool on);
+  void nbm1024Check (QString const& file);   // voce 562: prova senza schermo (ctest test_wsjtx_view1024_*)
+  void nbm1024KeepHeight (int before);    // voce 562: la finestra non cresce cambiando vista
   QMenu * m_nbmAccMenu {nullptr};      // menù «Accessories»: contenitore dei sottomenù accessori (3/12)
   QMenu * m_nbmEmeMenu {nullptr};      // Accessori ▸ EME (dati astronomici, Echo Graph, finestra/chat/temperature EME)
   QMenu * m_nbmAircraftMenu {nullptr}; // Accessori ▸ Aircraft scatter

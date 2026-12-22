@@ -6578,6 +6578,26 @@ Hiba(%2): %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Az üzemmód parancsai: Tx/Rx Hz, riport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>A gombok alatt megjeleníti a kompakt nézet parancsmezőjét; az RX frekvencia panel rövidebb lesz</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Kattintson a parancsok megjelenítéséhez itt, a gombok alatt.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Továbbiak…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-es nézet (alap FT8)</translation>
+    </message>
+    <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   by K1JT</translation>
     </message>

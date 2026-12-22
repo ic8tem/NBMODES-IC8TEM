@@ -6673,6 +6673,26 @@ Error(%2): %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>モードの操作: Tx/Rx Hz、レポート、F Tol、T/R、CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>コンパクト表示の操作ボックスをボタンの下に表示します。受信周波数の欄は短くなります</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>クリックすると、ここ（ボタンの下）に操作を表示します。</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>その他…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 表示（FT8 基本）</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <location filename="../widgets/mainwindow.cpp" line="5358"/>

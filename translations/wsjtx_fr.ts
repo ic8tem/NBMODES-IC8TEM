@@ -6621,6 +6621,26 @@ Erreur : %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Commandes du mode : Tx/Rx Hz, report, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Affiche sous les boutons le cadre des commandes de la vue compacte ; Fréquence RX devient plus courte</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Cliquez pour afficher les commandes ici, sous les boutons.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Plus…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Vue 1024 (FT8 essentiel)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Niveau d&apos;entrée audio sur l&apos;échelle WSJT-X, moyenné sur quelques secondes. Idéal sur une bande calme : environ 20-45 dB. Rouge : trop bas (signaux faibles perdus) ou trop haut (saturation, décodages perdus pour tous).</translation>
