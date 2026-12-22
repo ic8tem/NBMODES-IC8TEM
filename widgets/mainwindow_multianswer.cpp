@@ -899,6 +899,7 @@ int MainWindow::nbmMaSlotsEffective () const
 
 void MainWindow::nbmMaLogSlot (NbmMaSlot const& sl)
 {
+  m_nbmTxSwitchOwed.take (Radio::base_callsign (sl.call));   // voce 555: registrato qui, niente piu' in sospeso
   // come il Fox: si registra quando parte l'RR73
   m_hisCall = sl.call;
   m_hisGrid = sl.grid;
@@ -925,6 +926,8 @@ bool MainWindow::nbmMaMultiStep ()
       if (!m_nbmMaSlots.isEmpty () || !m_nbmMaTxMsgs.isEmpty ())
         LOG_INFO ("MULTI ANSWER (MAP) TX ferma (Halt, watchdog o errore): lascio " << m_nbmMaSlots.size ()
                   << " slot, alla riabilitazione si riparte dal CQ");
+      nbmTxSwitchMaDrop ();   // voce 555: chi aveva gia' confermato va nel registro (il watchdog non passa da requestTxStop)
+      nbmTxSwitchFlushOwed ({});
       m_nbmMaSlots.clear ();
       m_nbmMaTxMsgs.clear ();
       nbmMaRefresh ();

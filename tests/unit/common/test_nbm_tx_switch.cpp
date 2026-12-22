@@ -246,6 +246,20 @@ private Q_SLOTS:
     QVERIFY (!owed.heard ("JA1XYZ", 700000));      // piu' di 10 minuti dopo: e' un altro QSO
   }
 
+  // Lui ripete l'RR73 mentre il mio 73 tagliato sta per ripartire intero: non si registra ora (spegnerebbe la TX)
+  void repeatedConfirmationKeepsMy73Going ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", false, false, 1000, "K1ABC", true});
+    QVERIFY (!owed.heard ("K1ABC", 16000, true));
+    QVERIFY (owed.contains ("K1ABC"));
+    QCOMPARE (owed.ready ({}, 31000, 30000).size (), 1);      // se il 73 non riparte: confermato, si registra
+    owed.add ({"K1ABC", false, true, 1000, "K1ABC", true});
+    QVERIFY (owed.heard ("K1ABC", 16000, false));             // TX spenta: si registra subito
+    owed.add ({"K1ABC", true, false, 1000, "K1ABC", false});
+    QVERIFY (owed.heard ("K1ABC", 16000, true));              // era il mio RR73: il suo 73 chiude
+  }
+
   // Caso 3: RR73 poi 73 alla stessa stazione, o il messaggio intero al periodo dopo: un QSO solo
   void oneLogPerQso ()
   {

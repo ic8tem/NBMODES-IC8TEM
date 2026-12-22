@@ -1805,7 +1805,8 @@ private:
   void nbmTxSwitchMaCapture (NbmMaSlot const& slot);
   void nbmTxSwitchMaOwe (NbmMaSlot const& slot, bool sent);   // slot col mio RR73 interrotto (sent) o mai partito
   void nbmTxSwitchMaDrop ();                 // TX ferma: gli RR73 della MA ancora da mandare non partono piu'
-  nbm::txswitch::SentReport m_nbmTxSwitchPrevRpt;   // rapporto mandato alla stazione lasciata con un cambio in corsa
+  QHash<QString, nbm::txswitch::SentReport> m_nbmTxSwitchSentRpt;   // ultimo rapporto andato in aria, per nominativo base
+  void nbmTxSwitchNoteReport (QString const& call);   // m_rptSent e' appena andato in aria per call
   qint64 m_nbmTxSwitchPeriodMs {0};       // inizio del periodo della TX con registrazioni in attesa
   QList<NbmMaSlot> m_nbmTxSwitchMaNext;   // slot MA all'RR73 deciso troppo tardi per questa TX: si registrano quando parte intero
   void nbmTxSwitchMaFreshTx ();           // parte una TX nuova: registra gli slot il cui RR73 va in aria dall'inizio
@@ -1829,7 +1830,7 @@ private:
   void nbmHuntSet (bool on, QString const& why = {});
   void nbmHuntUpdate ();
   void nbmHuntQueueAdd (QString const& call);
-  void nbmHuntQsoLogged ();
+  void nbmHuntQsoLogged (QString const& logged);
   // IC8TEM-Claude (9/12, voce 90): aggancio di un nominativo col tasto destro su Abilita TX (mainwindow_nbmcallarm.cpp)
   void nbmCallArmSetup ();
   void nbmCallArmToggle ();

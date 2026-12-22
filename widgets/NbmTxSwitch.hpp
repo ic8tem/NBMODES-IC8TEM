@@ -127,7 +127,7 @@ namespace nbm
       return ft4 ? 2.0 : 4.0;
     }
 
-    // rapporto mandato alla stazione appena lasciata: se l'operatore ci torna entro 10 minuti e chiude con RR73 (che non
+    // rapporto mandato a una stazione: se l'operatore ci torna entro 10 minuti e chiude con RR73 (che non
     // porta il rapporto) nel registro deve restare quello vero
     struct SentReport
     {
@@ -295,6 +295,7 @@ namespace nbm
         bool confirmed {false};
         qint64 atMs {0};
         Data data;
+        bool is73 {false};        // l'ultimo messaggio finale era il mio 73, non l'RR73
       };
 
       void add (Entry e)
@@ -320,9 +321,14 @@ namespace nbm
         return std::any_of (m_list.cbegin (), m_list.cend (), [&base] (Entry const& e) {return e.base == base;});
       }
 
-      // e' arrivata la sua conferma: la voce da registrare adesso, se c'e' (non oltre 10 minuti dopo)
-      std::optional<Entry> heard (QString const& base, qint64 nowMs)
+      // e' arrivata la sua conferma: la voce da registrare adesso, se c'e' (non oltre 10 minuti dopo). stillSending = la TX
+      // e' accesa verso di lui: il mio 73 tagliato sta per ripartire intero e lo registra quello (registrare adesso
+      // spegnerebbe la TX), la voce resta segnata come confermata
+      std::optional<Entry> heard (QString const& base, qint64 nowMs, bool stillSending = false)
       {
+        if (stillSending)
+          for (auto& x : m_list)
+            if (x.base == base && x.is73) {x.confirmed = true; return {};}
         auto e = take (base);
         if (e && nowMs - e->atMs >= 600000) return {};
         return e;
