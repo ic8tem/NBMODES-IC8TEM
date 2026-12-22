@@ -7455,6 +7455,11 @@ Errore (%2):%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>La radio resta in USB e non accetta DATA: trasmissione fermata. Se la tua radio non ha il modo DATA, scegli USB in Impostazioni, Radio, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>The radio was in %1: NBMODES put it back in %2.</source>
         <translation>La radio era in %1: NBMODES l&apos;ha riportata in %2.</translation>
     </message>

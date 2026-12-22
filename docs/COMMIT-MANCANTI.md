@@ -64,7 +64,7 @@
 
 - **Zone oscure decise da IC8TEM il 18/12 sera** (3 giri di 4 domande, «per la 1.12 fammi 3 giri di 4 domande per zone oscure»):
   - **509** TX non chiesto (TCI, dopo la 508): avviso a schermo dopo 10 s «La radio è in TX ma NBMODES non trasmette» e stop mandato da NBMODES dopo **20 s** (IC8TEM: «opzione A con sblocco a 20sec»), scritto nel registro; un MOX breve a mano resta libero.
-  - **510** radio in USB con DATA nelle Impostazioni: NBMODES rimette DATA come per gli altri modi sbagliati (voce 497: riga «MODO RADIO:», fumetto, al massimo 2 tentativi in 10 minuti).
+  - **510** radio in USB con DATA nelle Impostazioni: NBMODES rimette DATA come per gli altri modi sbagliati (voce 497: riga «MODO RADIO:», fumetto, al massimo 2 tentativi in 10 minuti). FATTA il 22/12 (dalla 557), per il terzo giro di prova.
   - **511** radio fuori da tutte le bande (es. 14,400 MHz) con MA o Caccia: si fermano TX, MA e Caccia dopo 10 s con un messaggio; passaggi veloci sul bordo esclusi; transverter, split e QO-100 esclusi come oggi (voce 499).
   - **512** QSO doppio dopo un riavvio: all'avvio si leggono solo le ultime righe del log ADIF per i QSO degli ultimi 10 minuti (voce 497).
   - **506** cluster che tace: attese crescenti 1, 2, 4, 8 e poi ogni 15 minuti, riga Rete «DM4X non risponde: sottolineature solo da PSK Reporter», da capo appena il server manda qualcosa; riga Rete **arancione** per un servizio secondario (DM4X) con la causa, rosso solo per cluster principale, PSK Reporter, UDP, TCI/rigctld, verde da sola alla ripresa; **riserva pronta di serie** (server scelto da IC8TEM, modificabile), usata solo quando il principale tace; dalla riserva si riprova il principale **ogni 15 minuti** (IC8TEM: «ogni 15min controllo»), mai durante la TX.

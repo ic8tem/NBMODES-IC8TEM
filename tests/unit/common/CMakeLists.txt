@@ -2192,8 +2192,9 @@ add_test (NAME test_nbm_mem_guard COMMAND test_nbm_mem_guard)
 set_tests_properties (test_nbm_mem_guard PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): radio in un modo sbagliato con Abilita TX acceso, «Rimetto io il modo giusto»
 add_executable (test_nbm_rig_mode_fix test_nbm_rig_mode_fix.cpp)
+# voce 510 (USB al posto di DATA): anche con RadioModePolicy.hpp e Transceiver/NbmIcomCiv.hpp
 target_include_directories (test_nbm_rig_mode_fix PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_rig_mode_fix Qt5::Core Qt5::Test)
+target_link_libraries (test_nbm_rig_mode_fix wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_rig_mode_fix COMMAND test_nbm_rig_mode_fix)
 set_tests_properties (test_nbm_rig_mode_fix PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): ALL.TXT «Un file al mese» (widgets/NbmAllTxtFiles.hpp)

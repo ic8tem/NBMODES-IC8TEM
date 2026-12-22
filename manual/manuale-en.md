@@ -241,6 +241,7 @@ Full description in the **Colors, notifications and filters** chapter.
 - **CAT COM port gone** (item 499): if the radio's port disappears (cable pulled out) and then comes back, NBMODES reconnects by itself; TX stays off until you turn it on again.
 - **Band changed with the radio's knob** (item 499): with Multi Answer or Hunt W&P+ on, both stop.
 - **Wrong radio mode** (item 497): if the radio is on a wrong mode, NBMODES puts it right by itself.
+  This includes a radio in USB when Settings say DATA (item 510).
 - **Test CAT in a listen-only copy** (item 491): it stays red and the message says «Radio already in use», because the test cannot be done from that copy.
 
 ## Log
@@ -4647,6 +4648,9 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 
 - **32-bit version with little memory** (item 497): it frees memory and warns only once.
 - **Wrong radio mode** (item 497): NBMODES puts it right by itself.
+- **Radio in USB with DATA in Settings** (item 510): with Enable Tx on, NBMODES puts the radio back in DATA, at most
+  twice in 10 minutes; then it stops transmitting and tells you. If your radio has no DATA mode, choose USB in
+  **Settings, Radio**. To go on phone, turn Enable Tx off first.
 - **ALL.TXT** (item 497): one file per month.
 - **Duplicate QSO** (item 497): it is logged anyway, with a warning.
 - **Disk almost full** (item 494): with less than 500 MB free NBMODES deletes the saved WAV files older than one day (never those of the last day); the verbose logs do not exceed 200 MB in all.

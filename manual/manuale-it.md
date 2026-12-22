@@ -325,6 +325,7 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
   ricollega da solo; la TX resta spenta finché non la riaccendi tu.
 - **Banda cambiata dalla manopola della radio** (voce 499): con Multi Answer o Caccia W&P+ accese, si fermano entrambe.
 - **Modo della radio sbagliato** (voce 497): se la radio risulta su un modo sbagliato, NBMODES lo rimette a posto da solo.
+  Vale anche per la radio in USB quando nelle Impostazioni c'è DATA (voce 510).
 - **Test CAT in una copia in solo ascolto** (voce 491): resta rosso e il messaggio dice «Radio già in uso», perché da
   quella copia la prova non si può fare.
 
@@ -4997,6 +4998,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 
 - **Versione a 32 bit con poca memoria** (voce 497): libera memoria e avvisa una volta sola.
 - **Modo della radio sbagliato** (voce 497): NBMODES lo rimette a posto da solo.
+- **Radio in USB con DATA nelle Impostazioni** (voce 510): con Abilita TX acceso NBMODES rimette la radio in DATA, al
+  massimo due volte in 10 minuti; poi ferma la trasmissione e avvisa. Se la tua radio non ha il modo DATA, scegli USB in
+  **Impostazioni, Radio**. Per andare in fonia spegni prima Abilita TX.
 - **ALL.TXT** (voce 497): un file al mese.
 - **QSO doppio** (voce 497): si registra lo stesso, con un avviso.
 - **Disco quasi pieno** (voce 494): con meno di 500 MB liberi NBMODES cancella i WAV salvati più vecchi di un giorno
