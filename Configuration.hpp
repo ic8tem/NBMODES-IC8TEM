@@ -655,6 +655,8 @@ public:
   Q_SIGNAL void extras_changed () const;
   // IC8TEM-Claude (20/12, voce 526): chiavi NBM/ cambiate nelle linguette (nbm::CfgMore); MainWindow allinea menu e valori
   Q_SIGNAL void nbm_keys_changed (QStringList const& keys) const;
+  // voce 526 (22/12): i controlli NBMODES delle linguette sono nati (alla prima apertura delle Impostazioni)
+  Q_SIGNAL void nbm_settings_built () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)
