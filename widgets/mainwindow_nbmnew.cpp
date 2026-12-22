@@ -234,7 +234,8 @@ void MainWindow::nbmSetupNewFeatures ()
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, m_settings->value ("NBM/Upload/Qrz", false).toBool ());
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
     connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, this, [this] (QString s, bool ok, QString d) {
-        showStatusMessage (tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d)));
+        auto const line = tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d));
+        if (ok) showStatusMessage (line); else showStatusRefusal (line);
       });
     // IC8TEM-Claude (10/12, voce 152, idea di IK2JUB): credenziali rifiutate o servizio che chiede di fermarsi:
     // un solo avviso, non modale (si puo' essere in aria), e nessun altro tentativo fino a credenziali nuove
@@ -319,7 +320,7 @@ void MainWindow::nbmSetupNewFeatures ()
           {
             nbmNetProblem (QStringLiteral ("Wavelog"), msg);
             LOG_WARN ("WAVELOG: invio non riuscito, in coda " << left << ": " << msg.toStdString ());
-            showStatusMessage (tr ("Wavelog: upload failed, %1 QSO queued — %2").arg (left).arg (msg));
+            showStatusRefusal (tr ("Wavelog: upload failed, %1 QSO queued — %2").arg (left).arg (msg));
           }
       });
     if (m_nbmWavelogQueue->pending () > 0)

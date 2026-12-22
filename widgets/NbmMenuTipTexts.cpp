@@ -338,6 +338,7 @@ namespace nbm
         {"nbmActAdaptComputer", QT_TRANSLATE_NOOP ("NbmMenuTips", "Suggests the best settings for processor, memory and screen of this PC."), nullptr, false, false},
         {"nbmActResources", QT_TRANSLATE_NOOP ("NbmMenuTips", "How much memory and processor NBMODES is using now."), nullptr, false, false},
         {"nbmActUpdates", QT_TRANSLATE_NOOP ("NbmMenuTips", "Checks for a new version and lets you choose when to install it. Needs the Internet."), nullptr, false, false},
+        {"nbmActNotices", QT_TRANSLATE_NOOP ("NbmMenuTips", "The last 20 short notices with their time: QSOs logged, refusals, errors."), nullptr, false, false},   // voce 581
         {"nbmActReport", QT_TRANSLATE_NOOP ("NbmMenuTips", "Writes to IC8TEM a fault or an idea."), nullptr, false, false},
         {"nbmActSupportBundle", QT_TRANSLATE_NOOP ("NbmMenuTips", "Collects logs and settings in one file to send for help, without passwords."), nullptr, false, false},
         {"nbmActSplashAgain", QT_TRANSLATE_NOOP ("NbmMenuTips", "The start screen, switched off with \"Do not show this again\", appears again at the next start."), nullptr, false, false},

@@ -73,7 +73,7 @@ void MainWindow::nbmWaitPounceClick ()
           QPointer<QWidget> at = ui->autoButton;
           for (auto const& b : s_wpButtons)
             if (b && b->isVisible ()) {at = b.data (); break;}
-          statusBar ()->showMessage (QString {where}.replace (QLatin1Char ('\n'), QLatin1Char (' ')), 8000);
+          nbmRefuse (QString {where}.replace (QLatin1Char ('\n'), QLatin1Char (' ')), 8000);
           QTimer::singleShot (100, this, [at, where] {
               if (at) QToolTip::showText (at->mapToGlobal (QPoint {0, at->height ()}), where, at, QRect {}, 5000);
             });
@@ -86,7 +86,7 @@ void MainWindow::nbmWaitPounceClick ()
           // voce 101: prima il clic non faceva niente, senza dire perche'
           LOG_INFO ("Wait and Pounce non acceso: Abilita TX e' acceso");
           auto const message = tr ("Wait & Pounce: turn Enable Tx off first.");
-          statusBar ()->showMessage (message, 5000);
+          nbmRefuse (message, 5000);
           QToolTip::showText (ui->autoButton->mapToGlobal (QPoint {0, ui->autoButton->height ()}), message,
                               ui->autoButton, QRect {}, 5000);
         }

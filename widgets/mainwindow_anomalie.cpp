@@ -251,7 +251,7 @@ bool MainWindow::nbmNoRigTxNote (bool front)
 {
   if (!m_config.rig_awaits_frequency ()) return false;   // voce 591: la stessa domanda che ferma la TX
   m_nbmNoRigTxShown = true;
-  showStatusMessage (tr ("Transmission not started: the radio is not connected."));
+  showStatusRefusal (tr ("Transmission not started: the radio is not connected."));
   // voce 594: davanti al guasto del CAT solo quando risponde a un comando, non a ogni ripetizione dei 30 s
   nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
                 m_config.is_transceiver_online () && m_rigState.online () && !m_rigState.frequency ()

@@ -425,6 +425,13 @@ public:
   void showSoundOutError(TxEvidence::TxOutputError const& error);
   void showStatusMessage(const QString& statusMsg);
   void showStatusWarning(const QString& statusMsg);
+  void showStatusRefusal (QString const& statusMsg);         // voce 581: un rifiuto o un errore, in rosso
+  void nbmRefuse (QString const& text, int ms = 0);          // voce 581: lo stesso, con la durata
+  void nbmNoticesSetup ();
+  void nbmNoticesAddFoot ();                                 // la riga di stato della compatta nasce al primo uso
+  void nbmShowNotices ();
+  QPointer<QObject> m_nbmNotices;                            // nbm::notices::Board
+  QPointer<QDialog> m_nbmNoticesWindow;
   // JTTY text submission is asynchronous. The returned request id is completed
   // by accepted/rejected signals; accepted means queued for backend transmit,
   // not finished on RF. Graceful external OFF commands should stop submitting

@@ -99,7 +99,7 @@ void MainWindow::nbmSetTx1Wanted (bool wanted, char const * where)
   if (!nbm::tx1::canChoose (f))
     {
       // eccezioni: la scelta salvata resta quella di prima e torna a valere dopo
-      showStatusMessage (f.contestReport ? tr ("Not available in this contest mode: QSOs start with the report.")
+      showStatusRefusal (f.contestReport ? tr ("Not available in this contest mode: QSOs start with the report.")
                          : f.contestLocator ? tr ("Not available in EU VHF contest mode: QSOs start with Tx1.")
                          : SpecOp::HOUND == m_specOp ? tr ("Not available in Fox/Hound mode: the double-click decides the messages.")
                          : tr ("Tx1 is required with your callsign (compound or nonstandard): it cannot be skipped."));

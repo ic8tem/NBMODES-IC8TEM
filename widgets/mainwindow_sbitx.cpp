@@ -91,14 +91,14 @@ void MainWindow::nbmMissedCqOpen ()
           // stesso modo della riga, come il doppio clic su una riga vecchia dell'Attivita' di banda
           if (mode != m_mode)
             {
-              statusBar ()->showMessage (tr ("Missed CQs: that CQ was heard in %1, now the mode is %2").arg (mode, m_mode), 5000);
+              nbmRefuse (tr ("Missed CQs: that CQ was heard in %1, now the mode is %2").arg (mode, m_mode), 5000);
               return;
             }
           // IC8TEM-Claude (11/12, voce 183, revisione): anche la banda (la finestra la mostra; il DX e il messaggio
           // verrebbero preparati come se la stazione fosse sulla banda di adesso)
           if (band != m_currentBandPeriod)
             {
-              statusBar ()->showMessage (tr ("Missed CQs: that CQ was heard on %1, now the band is %2").arg (band, m_currentBandPeriod), 5000);
+              nbmRefuse (tr ("Missed CQs: that CQ was heard on %1, now the band is %2").arg (band, m_currentBandPeriod), 5000);
               return;
             }
           DecodedText const d {line};
@@ -187,18 +187,18 @@ void MainWindow::nbmTxGapApply ()
   // correzioni): in simplex il segnale salterebbe di frequenza a meta' trasmissione
   if (m_transmitting || !ui->TxFreqSpinBox->isEnabled ())
     {
-      statusBar ()->showMessage (tr ("TX in the free gap: not while transmitting"), 5000);
+      nbmRefuse (tr ("TX in the free gap: not while transmitting"), 5000);
       return;
     }
   int const width = nbm::txgap::signalWidthHz (m_mode);
   if (!width || SpecOp::FOX == m_specOp)
     {
-      statusBar ()->showMessage (tr ("TX in the free gap: only in FT8 and FT4 (not as Fox)"), 5000);
+      nbmRefuse (tr ("TX in the free gap: only in FT8 and FT4 (not as Fox)"), 5000);
       return;
     }
   if (!m_nbmTxGap.periods ())
     {
-      statusBar ()->showMessage (tr ("TX in the free gap: no decodes yet on this band"), 5000);
+      nbmRefuse (tr ("TX in the free gap: no decodes yet on this band"), 5000);
       return;
     }
   // Hound: si chiama il Fox sopra i 1000 Hz
@@ -208,7 +208,7 @@ void MainWindow::nbmTxGapApply ()
   if (!p.ok)
     {
       LOG_INFO ("TX NEL BUCO LIBERO: nessun tratto libero largo almeno " << width << " Hz, la TX resta a " << cur << " Hz");
-      statusBar ()->showMessage (tr ("TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz").arg (width).arg (cur), 5000);
+      nbmRefuse (tr ("TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz").arg (width).arg (cur), 5000);
       return;
     }
   LOG_INFO ("TX NEL BUCO LIBERO (richiesta dell'operatore): TX da " << cur << " a " << p.txHz << " Hz, buco "

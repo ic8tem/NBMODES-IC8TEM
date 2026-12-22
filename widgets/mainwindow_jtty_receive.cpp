@@ -200,7 +200,7 @@ void MainWindow::initializeJttyReceive()
   m_jttyReceive = std::make_shared<JttyReceiveState>();
   m_jttyReceive->recording.setErrorHandler([this](QString const& error) {
     LOG_WARN("JTTY recording stopped: " << error.toStdString());
-    statusBar()->showMessage(tr("JTTY recording stopped: %1. Change the save setting to retry.").arg(error));
+    nbmRefuse(tr("JTTY recording stopped: %1. Change the save setting to retry.").arg(error));
   });
 }
 
@@ -594,7 +594,7 @@ void MainWindow::restartJttyReception()
     m_detector->endContinuousReception(JttyReceiveReason::InputError);
     m_config.transceiver_receive_discontinuity(JttyReceiveReason::InputError);
   }
-  statusBar()->showMessage(tr("JTTY receive audio was lost; decoding restarted."));
+  nbmRefuse(tr("JTTY receive audio was lost; decoding restarted."));
 }
 
 void MainWindow::pumpJttyReceive()
@@ -653,7 +653,7 @@ void MainWindow::pumpJttyReceive()
         if (!state.contexts.contains(event.context)) {
           if (event.context) {
             LOG_WARN("JTTY operating context expired before input could be processed");
-            statusBar()->showMessage(tr("JTTY receive audio was lost; decoding restarted."));
+            nbmRefuse(tr("JTTY receive audio was lost; decoding restarted."));
           }
           continue;
         }
@@ -728,7 +728,7 @@ void MainWindow::pumpJttyReceive()
               ? state.liveMailbox == sourceMailbox
               : event.session == state.liveSpan.id) finishJttyReception();
         if (event.kind == JttyReceiveEvent::Kind::Gap)
-          statusBar()->showMessage(tr("JTTY receive audio was lost; decoding restarted."));
+          nbmRefuse(tr("JTTY receive audio was lost; decoding restarted."));
       }
       continue;
     }
@@ -771,7 +771,7 @@ void MainWindow::startJttyReview(quint64 reception, qint64 sample, bool picked)
   initializeJttyReceive();
   auto& state = *m_jttyReceive;
   if (state.disk) {
-    statusBar()->showMessage(tr("Wait for the recording to finish decoding before reviewing it."));
+    nbmRefuse(tr("Wait for the recording to finish decoding before reviewing it."));
     return;
   }
   cancelJttyReview();
@@ -791,7 +791,7 @@ void MainWindow::startJttyReview(quint64 reception, qint64 sample, bool picked)
     auto const firstAvailable = state.history.first(reception);
     auto const endAvailable = state.history.end(reception);
     if (firstAvailable < 0 || sample <= firstAvailable || sample > endAvailable || !state.spans.contains(reception)) {
-      statusBar()->showMessage(tr("Audio for this waterfall row is no longer available."));
+      nbmRefuse(tr("Audio for this waterfall row is no longer available."));
       finishDecodeUi();
       return;
     }

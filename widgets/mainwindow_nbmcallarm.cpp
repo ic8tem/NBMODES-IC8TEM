@@ -212,7 +212,7 @@ void MainWindow::nbmCallArmToggle ()
     }
   else
     {
-      statusBar ()->showMessage (tr ("Call lock: type a callsign in the DX Call field first, then right-click Enable Tx"), 5000);
+      nbmRefuse (tr ("Call lock: type a callsign in the DX Call field first, then right-click Enable Tx"), 5000);
       QToolTip::showText (ui->autoButton->mapToGlobal (QPoint {0, ui->autoButton->height ()}),
                           tr ("Type a callsign in the DX Call field first"), ui->autoButton);
     }

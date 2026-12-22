@@ -494,7 +494,7 @@ void MainWindow::nbmPowerWarnFeed (Transceiver::TransceiverState const& s)
   else if (k == nbm::mshvset::PowerWarn::LowPower)
     {
       LOG_WARN ("Avviso potenza: " << s.power () / 1000. << " W contro " << m_nbmLastTxPeakMw / 1000. << " W della TX prima");
-      statusBar ()->showMessage (tr ("Power %1 W, under half of the last transmission (%2 W): check antenna and cables")
+      nbmRefuse (tr ("Power %1 W, under half of the last transmission (%2 W): check antenna and cables")
                                    .arg (s.power () / 1000., 0, 'f', 0).arg (m_nbmLastTxPeakMw / 1000., 0, 'f', 0), 15000);
     }
 }

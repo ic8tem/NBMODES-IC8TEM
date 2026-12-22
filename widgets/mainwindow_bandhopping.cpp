@@ -148,7 +148,7 @@ void MainWindow::bandHopping(bool user_requested)
   if (hop_index < 0)
     {
       startIndex = 0;
-      showStatusMessage (tr ("Band hopping has no selected frequencies."));
+      showStatusRefusal (tr ("Band hopping has no selected frequencies."));
       return;
     }
 
