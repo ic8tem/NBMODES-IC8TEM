@@ -3,6 +3,7 @@
 // un'IC-7610 sintetica (tono a +1500 Hz dal centro, risposte CI-V della guida Icom) e i comandi FAKE_* per la prova
 // (cavo staccato, risposta NG, altro dispositivo). Non si installa.
 #include <windows.h>
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdint>
@@ -24,11 +25,43 @@ namespace
   std::atomic<int> plugged {1}, answer {0xfb}, foreign {0}, iqOn {0}, opened {0}, misuse {0};
   std::mutex mutex;
   std::vector<unsigned char> commands;     // tutto quello scritto sulla pipe 0x02
-  std::vector<unsigned char> stream;       // byte I/Q non ancora letti
   bool replyPending = false;
-  double phase = 0;
   int handle = 0;
   uint32_t constexpr IoError = 4, Timeout = 19;
+
+  // I/Q in tempo reale: 1,92 MS/s di 4 byte. Un periodo del tono (1500 Hz) sono 1280 campioni, e si copia da li': il
+  // dispositivo finto non costa CPU
+  double constexpr BytesPerMs = 7680;
+  uint32_t constexpr Period = 1280 * 4;
+  uint64_t sent = 0;                       // byte dati dall'apertura
+  double clockMs = 0, clockSent = 0;       // orologio e byte da cui si contano i tempi
+
+  unsigned char const * tone ()
+  {
+    static std::vector<unsigned char> const bytes = [] {
+        std::vector<unsigned char> b;
+        for (int i = 0; i < 1280; ++i)
+          {
+            double const phase = 2 * 3.14159265358979323846 * (i + 1) / 1280;
+            for (double v : {std::cos (phase), std::sin (phase)})
+              {
+                int const s = int (v * 8000);
+                b.push_back (s & 0xff);
+                b.push_back ((s >> 8) & 0xff);
+              }
+          }
+        return b;
+      } ();
+    return bytes.data ();
+  }
+
+  double nowMs ()
+  {
+    LARGE_INTEGER f, t;
+    QueryPerformanceFrequency (&f);
+    QueryPerformanceCounter (&t);
+    return 1000.0 * double (t.QuadPart) / double (f.QuadPart);
+  }
 }
 
 API void FAKE_Set (int isPlugged, int answerByte, int isForeign)
@@ -64,6 +97,8 @@ API uint32_t __stdcall FT_Create (void * arg, uint32_t flags, void ** h)
 {
   if (!plugged || arg || flags != 0x10 || opened) return 3;
   opened = 1;
+  sent = 0;                                // da capo, se no l'apertura dopo scambierebbe I e Q
+  clockMs = 0;
   *h = &handle;
   return 0;
 }
@@ -98,22 +133,23 @@ API uint32_t __stdcall FT_ReadPipe (void * h, unsigned char pipe, unsigned char 
       return 0;
     }
   if (!iqOn) {Sleep (50); return Timeout;}
-  // tempo reale: 1,92 MS/s per 4 byte; una lettura ogni volta 3 byte piu' corta, cosi' i gruppi I/Q si spezzano
+  // una lettura ogni volta 3 byte piu' corta, cosi' i gruppi I/Q si spezzano. Su un PC carico si recupera, fino a mezzo secondo
   uint32_t const want = n - 3;
-  Sleep (want / 7680);
-  while (stream.size () < want)
+  double ahead = clockMs + (double (sent + want) - clockSent) / BytesPerMs - nowMs ();
+  if (ahead < -500)
     {
-      phase += 2 * 3.14159265358979323846 * 1500.0 / 1920000.0;
-      if (phase > 6.283185307179586) phase -= 6.283185307179586;
-      for (double v : {std::cos (phase), std::sin (phase)})
-        {
-          int const s = int (v * 8000);
-          stream.push_back (s & 0xff);
-          stream.push_back ((s >> 8) & 0xff);
-        }
+      clockMs = nowMs ();
+      clockSent = double (sent);
+      ahead = want / BytesPerMs;
     }
-  std::memcpy (p, stream.data (), want);
-  stream.erase (stream.begin (), stream.begin () + want);
+  if (ahead >= 1) Sleep (DWORD (ahead));
+  for (uint32_t i = 0; i < want;)
+    {
+      uint32_t const at = uint32_t ((sent + i) % Period), k = std::min (Period - at, want - i);
+      std::memcpy (p + i, tone () + at, k);
+      i += k;
+    }
+  sent += want;
   *done = want;
   return 0;
 }

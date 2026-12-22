@@ -1235,6 +1235,60 @@ private slots:
     QCOMPARE (nbm::ma::loggedStep (false, "DL3DCW", "PA3CWS", "PA3CWS"), S::Other);
   }
 
+  // --- voce 587 (controllo incrociato 22/12): un solo slot, prima il mio 73 e poi il prossimo della coda -------------
+
+  // Una MA a uno slot in FT8 con K1ABC in corso e W2XYZ in coda. A t=0 comincia la mia TX di R-10; l'RR73 di K1ABC arriva
+  // a rr73Ms. Passate della decodifica a ogni periodo; il 73 parte all'inizio del mio periodo seguente (my73Leaves) e
+  // alla partenza il QSO va nel log e il bersaglio si libera, come guiUpdate. Restituisce i passi in ordine
+  static QStringList serialSignoff (qint64 rr73Ms, bool my73Leaves, bool txOn = true)
+  {
+    qint64 const T0 = 1000000000000, period = 15000;
+    qint64 const my73At = rr73Ms < 1 * period ? 2 * period : (rr73Ms / (2 * period) + 1) * 2 * period;
+    QStringList out;
+    qint64 since = 0;
+    bool due = false, next = false;
+    for (qint64 t = 0; t <= 10 * period && !next; t += 500)
+      {
+        if (t == rr73Ms) due = true;
+        if (my73Leaves && due && t == my73At) {out << "73 K1ABC" << "log K1ABC"; due = false;}
+        if (t < rr73Ms || t % period != 14000) continue;   // passata finale: gira nbmMaComplete
+        if (nbm::ma::waitForMy73 (due, txOn, since, T0 + t, period)) {out << "attesa"; continue;}
+        out << "rispondo W2XYZ"; next = true;
+      }
+    return out;
+  }
+
+  void my73BeforeTheNextInQueue ()
+  {
+    // RR73 a 6 s della mia TX (trovato dalla fase tardiva, «troppo tardi» per il cambio in corsa): 73 al periodo dopo
+    auto const late = serialSignoff (6000, true);
+    QVERIFY (late.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (late.indexOf ("log K1ABC") >= 0);
+    QVERIFY (late.indexOf ("rispondo W2XYZ") > late.indexOf ("log K1ABC"));
+    // RR73 in tempo, nella passata finale del suo periodo: lo stesso
+    auto const onTime = serialSignoff (28500, true);
+    QVERIFY (onTime.indexOf ("73 K1ABC") >= 0);
+    QVERIFY (onTime.indexOf ("rispondo W2XYZ") > onTime.indexOf ("log K1ABC"));
+  }
+
+  void my73WaitHasALimit ()
+  {
+    // il 73 non parte mai (finestra aperta, altro programma in TX): non si resta fermi
+    auto const never = serialSignoff (6000, false);
+    QCOMPARE (never.last (), QString {"rispondo W2XYZ"});
+    QCOMPARE (never.count ("attesa"), 4);
+    // Abilita TX spento: niente da aspettare
+    QCOMPARE (serialSignoff (6000, false, false), QStringList {"rispondo W2XYZ"});
+    // l'attesa di un QSO non accorcia quella del QSO dopo
+    qint64 since = 0;
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1000000, 15000));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1059000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (true, true, since, 1060000, 15000));
+    QVERIFY (!nbm::ma::waitForMy73 (false, true, since, 1060000, 15000));
+    QCOMPARE (since, qint64 (0));
+    QVERIFY (nbm::ma::waitForMy73 (true, true, since, 1090000, 15000));
+  }
+
   // --- voce 553 (DK5EW 22/12, decisione di IC8TEM): log automatico della MA e log unito o diviso -------------------
 
   void maAutoLogSkipsDialogOnlyForMa ()

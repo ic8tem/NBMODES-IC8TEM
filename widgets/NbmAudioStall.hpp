@@ -123,7 +123,12 @@ namespace nbm
     // canale virtuale vuoto, ingresso muto, Vol RX al minimo). Per decide () l'audio «arriva»: il 14/12 circa 110 periodi
     // vuoti senza nessun avviso. Un blocco e' muto se tutti i suoi campioni stanno entro 2 unita' su 32767 (zeri, un valore
     // fisso, o il ±1 dell'arrotondamento: nel registro «picco 0»)
-    inline bool hasSound (short const * samples, int count)
+    static constexpr int kSoundSpan = 2;
+    // revisione: con l'avviso gia' dato serve un suono piu' forte. Una scheda a 16 bit con la radio spenta ha il suo rumore
+    // (0,7-0,95 unita' efficaci, 89 dB dichiarati): i blocchi passano da ±1 a ±3 e il riquadro andava e veniva da solo
+    static constexpr int kLoudSpan = 6;
+
+    inline bool hasSound (short const * samples, int count, int span = kSoundSpan)
     {
       if (!samples || count <= 0) return false;
       int low = samples[0], high = samples[0];
@@ -131,7 +136,7 @@ namespace nbm
         {
           low = std::min (low, int (samples[i]));
           high = std::max (high, int (samples[i]));
-          if (high - low > 2) return true;
+          if (high - low > span) return true;
         }
       return false;
     }
@@ -149,37 +154,53 @@ namespace nbm
     class Silence
     {
     public:
-      enum class Event {None, Silent, Back};
+      // Silent: il silenzio e' diventato un avviso; Back: e' tornato un suono; Stopped: i blocchi non arrivano piu'
+      enum class Event {None, Silent, Back, Stopped};
 
-      // un giro del controllo durante l'ascolto. lastSoundMs: ultimo blocco con un suono; flowing: i blocchi arrivano
-      Event check (qint64 now, qint64 lastSoundMs, bool flowing, double trPeriodS)
+      // un giro del controllo durante l'ascolto. lastSoundMs e lastLoudMs: ultimo blocco con un suono (kSoundSpan) e con
+      // un suono piu' forte (kLoudSpan), che conta ad avviso gia' dato; flowing: i blocchi arrivano
+      Event check (qint64 now, qint64 lastSoundMs, qint64 lastLoudMs, bool flowing, double trPeriodS)
       {
         qint64 const step = prevMs_ > 0 ? now - prevMs_ : 0;
         prevMs_ = now;
-        if (lastSoundMs > soundMs_)
+        qint64 const heard = warned_ ? lastLoudMs : lastSoundMs;
+        if (heard > soundMs_)
           {
-            soundMs_ = lastSoundMs;
+            soundMs_ = heard;
             lastSilentMs_ = silentMs_;
-            silentMs_ = 0;
-            bool const back = warned_;
-            warned_ = false;
-            return back ? Event::Back : Event::None;
+            return over () ? Event::Back : Event::None;
           }
-        // audio fermo del tutto (ha il suo avviso) o buco dello standby: non e' tempo ascoltato
-        if (!flowing || step <= 0 || step > kStallMs) return Event::None;
+        // audio fermo del tutto: ha il suo avviso, che prende il posto di questo. Se poi i blocchi tornano ancora muti si
+        // conta da capo e si avvisa di nuovo (revisione: il conto restava «gia' avvisato» e il riquadro non tornava piu')
+        if (!flowing) return over () ? Event::Stopped : Event::None;
+        if (step <= 0 || step > kStallMs) return Event::None;   // buco dello standby: non e' tempo ascoltato
         silentMs_ += step;
         if (warned_ || silentMs_ < silentAfterMs (trPeriodS)) return Event::None;
         warned_ = true;
         return Event::Silent;
       }
 
+      // il riquadro degli errori e' uno solo: se un altro errore copre o porta via l'avviso, chi chiama lo rimette finche'
+      // dura il silenzio. Chiuso dall'operatore invece non torna, fino al silenzio seguente
+      bool wanted () const {return warned_ && !closed_;}
+      void closed () {closed_ = warned_;}
+
       void pause () {prevMs_ = 0;}   // TX
 
-      // Monitor spento o file WAV: si riparte da capo. true = l'avviso era a video
+      // Monitor spento o file WAV: si riparte da capo. true = c'era un avviso
       bool reset ()
       {
         bool const was = warned_;
         *this = Silence {};
+        return was;
+      }
+
+      // la sorgente di adesso (scheda audio, TCI, SDR): il silenzio di quella di prima non vale piu'. true = c'era un avviso
+      bool source (QString const& name)
+      {
+        if (name == source_) return false;
+        bool const was = reset ();
+        source_ = name;
         return was;
       }
 
@@ -188,11 +209,21 @@ namespace nbm
       qint64 lastSilentMs () const {return lastSilentMs_;}   // quanto e' durato quello finito con l'ultimo suono
 
     private:
+      bool over ()   // fine del silenzio; true = c'era un avviso
+      {
+        bool const was = warned_;
+        silentMs_ = 0;
+        warned_ = closed_ = false;
+        return was;
+      }
+
       qint64 prevMs_ {0};
       qint64 soundMs_ {0};
       qint64 silentMs_ {0};
       qint64 lastSilentMs_ {0};
+      QString source_;
       bool warned_ {false};
+      bool closed_ {false};
     };
 
     // la scheda da riaprire, cercata per nome: dopo un cavo USB staccato e riattaccato Windows le da' spesso un altro

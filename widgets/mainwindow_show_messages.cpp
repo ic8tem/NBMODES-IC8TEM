@@ -55,7 +55,10 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
     updateJttySendButton ();
   }
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-  nbmShowError (tr ("Error in Sound Output"), errorMsg);
+  // voce 594: scheda che manca: l'avviso resta in elenco finche' non la si ritrova (nbmReconnectTick)
+  if (back) nbmShowError (tr ("Error in Sound Output"), errorMsg);
+  else nbmShowAlert (QStringLiteral ("soundout"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State,
+                     tr ("Error in Sound Output"), errorMsg, nbm::alerts::kFrontMs);
   MessageBox::critical_message (this, tr ("Error in Sound Output"), errorMsg);
 }
 

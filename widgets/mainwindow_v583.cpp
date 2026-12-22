@@ -199,7 +199,8 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
   auto text = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && !b->isHidden () ? b->text () : QString {};};
   auto tallness = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && b->isVisible () ? b->height () : 0;};
   auto high = std::make_shared<int> (0);
-  // chiavi proprie: quelle vere le toglie il programma (radio che risponde, Monitor spento)
+  // chiavi proprie: quelle vere le toglie il programma (radio che risponde, Monitor spento). Il secondo ha il rango di
+  // «nessun audio»: l'ingresso muto del PC di prova rimette il suo «audio muto» e qui coprirebbe
   *steps << [act] {act ("nbmActViewCompact");}
          << [this, cat] {
               nbmDropAlerts ();
@@ -207,7 +208,7 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
             }
          << [this, tallness, high, mute] {
               *high = tallness ();
-              nbmShowAlert (QStringLiteral ("prova-muto"), nbm::alerts::Rank::Silent, nbm::alerts::Kind::State, mute, QStringLiteral ("prova"));
+              nbmShowAlert (QStringLiteral ("prova-muto"), nbm::alerts::Rank::NoAudio, nbm::alerts::Kind::State, mute, QStringLiteral ("prova"));
             }
          << [this, check, text, tallness, high, cat, mute] {
               auto const s = text ();

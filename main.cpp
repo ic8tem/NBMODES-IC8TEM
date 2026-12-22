@@ -48,6 +48,8 @@
 #include <QMetaType>
 #include <QPushButton>
 #include <QMessageBox>
+#include <QDesktopServices>
+#include <QUrl>
 #include <QProgressDialog>
 
 #include "ExceptionCatchingApplication.hpp"
@@ -60,6 +62,7 @@
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: nome dell'applicazione (normale o COLLAUDO)
 #include "widgets/NbmGpu.hpp"
 #include "widgets/NbmHostDialogs.hpp"   // voce 481 A14: nbm::totalRamMB
+#include "logbook/NbmMaLogFile.hpp"     // voce 584: nbm::malog::farewell
 #include "widgets/NbmPanelLines.hpp"
 #include "widgets/displaytext.h"
 #include <cstring>
@@ -588,6 +591,35 @@ namespace
       }
     return false;
   }
+}
+
+namespace
+{
+  // IC8TEM-Claude (22/12, voce 584): file della Multi Answer divisa, detto a chi ha risposto «Si'» alla chiusura. Si dichiara
+  // prima del blocco dell'istanza e della memoria del decoder, cosi' il suo distruttore gira dopo i loro: radio e TX chiuse,
+  // finestra principale distrutta, tutto salvato, e NBMODES si puo' gia' riaprire mentre l'avviso resta a video
+  struct NbmFarewellAtExit
+  {
+    ~NbmFarewellAtExit ()
+    {
+      auto const bye = nbm::malog::farewell ();
+      if (bye.text.isEmpty ()) return;
+      try
+        {
+          QSqlDatabase::database (QLatin1String (QSqlDatabase::defaultConnection), false).close ();
+          QFile::remove (bye.noticeFile);   // prima della finestra: un NBMODES riaperto intanto puo' scriverne uno suo
+          QMessageBox box {QMessageBox::Information, bye.title, bye.text, QMessageBox::NoButton, nullptr};
+          auto * open = box.addButton (bye.openLabel, QMessageBox::ActionRole);
+          auto * close = box.addButton (bye.closeLabel, QMessageBox::RejectRole);
+          box.setDefaultButton (close);
+          box.setEscapeButton (close);
+          box.setTextInteractionFlags (Qt::TextSelectableByMouse);
+          box.exec ();
+          if (box.clickedButton () == open) QDesktopServices::openUrl (QUrl::fromLocalFile (bye.dir));
+        }
+      catch (...) {}
+    }
+  };
 }
 
 int main(int argc, char *argv[])
@@ -1499,6 +1531,7 @@ int main(int argc, char *argv[])
       Q_ASSERT (temp_dir.exists ()); // sanity check
 
       // disallow multiple instances with same instance key
+      NbmFarewellAtExit nbm_farewell;   // voce 584: prima di instance_lock e decoderSession
       auto const instance_lock_path = temp_dir.absoluteFilePath (a.applicationName () + ".lock");
       QLockFile instance_lock {instance_lock_path};
       instance_lock.setStaleLockTime (0);

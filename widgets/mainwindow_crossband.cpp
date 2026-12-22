@@ -45,6 +45,7 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
   m_nbmXband = on ? p : nbm::crossband::Profile {};
   m_nbmXbandRxCorr = on ? nbmQo100RxCorrection (corr) : 0;   // IC8TEM-Claude (9/12, QO-100): radio sulla salita
   m_nbmXbandLastRefusal.clear ();
+  nbmAircraftBandSync ();   // IC8TEM-Claude (22/12, voce 603): coppia QO-100 accesa o spenta senza cambiare frequenza
   if (!on && !wasOn)
     {
       // spento e prima spento (avvio normale): nessun effetto, nemmeno sul registro

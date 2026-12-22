@@ -312,6 +312,11 @@ MainWindow::MainWindow(QWidget *parent) :
   }
 
   setWindowTitle (branded_program_title ());
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): aperto da NBMODES con
+  // --nbmodes-iq=PORTA (Network/NbmIqLaunch.hpp)
+  if (NbmIqLaunch::current ().active ()) {
+    setWindowTitle (windowTitle () + "  -  " + NbmIqLaunch::current ().title ());
+  }
   qDebug() << "MAINWINDOW about to start soundInThread SIGNAL/SLOT connections";
 
   connect(&soundInThread, SIGNAL(readyForFFT(int)),
@@ -404,7 +409,7 @@ MainWindow::MainWindow(QWidget *parent) :
 
   PaError paerr=Pa_Initialize();                    //Initialize Portaudio
   if(paerr!=paNoError) {
-    msgBox("Unable to initialize PortAudio.");
+    startupNotice("Unable to initialize PortAudio.");
   }
   QFile quitFile(m_appDir + "/.quit");
   quitFile.remove();
@@ -460,6 +465,14 @@ MainWindow::MainWindow(QWidget *parent) :
   soundInThread.setPort(m_udpPort);
   if(!m_xpol) soundInThread.setNrx(1);
   if(m_xpol) soundInThread.setNrx(2);
+  if(NbmIqLaunch::current().active()) {
+    // voce 565: la frequenza del centro la manda NBMODES, un "Force Center Freq" rimasto segnato la sposterebbe
+    soundInThread.setForceCenterFreqBool(false);
+    if (auto* force = m_wide_graph_window->findChild<QCheckBox*>("cbFcenter")) {
+      force->setEnabled(false);
+      force->setToolTip("The center frequency comes from NBMODES-IC8TEM");
+    }
+  }
   if(m_network or m_paInDevice >= 0) {
     soundInThread.start(QThread::HighestPriority);
     m_soundInDevice = m_network ? -1 : m_paInDevice;
@@ -485,7 +498,7 @@ MainWindow::MainWindow(QWidget *parent) :
   m_wide_graph_window->m_mult570Tx=m_mult570Tx;
   m_wide_graph_window->m_cal570=m_cal570;
   m_wide_graph_window->m_TxOffset=m_TxOffset;
-  if(m_initIQplus) m_wide_graph_window->initIQplus();
+  if(m_initIQplus and !NbmIqLaunch::current().active()) m_wide_graph_window->initIQplus();
 
   loadWorkedLog();
 
@@ -542,6 +555,11 @@ MainWindow::~MainWindow()
   if (stdoutReaderThread.joinable())
       stdoutReaderThread.join();
   writeSettings();
+  if (NbmIqLaunch::current().active()) {
+    m_wide_graph_window.reset();        // voce 565: salva le sue voci adesso, poi torna la larghezza dell'operatore
+    QSettings settings(m_settings_filename, QSettings::IniFormat);
+    m_operatorSpan.putBack(settings);
+  }
   fftwf_export_wisdom_to_filename (QDir {m_dataDir}.absoluteFilePath ("map65_wisdom.dat").toLocal8Bit ());
   bool stopped = !soundInThread.isRunning() || stopSoundIn(false);
   if (soundOutThread.isRunning()) {
@@ -1026,6 +1044,7 @@ void MainWindow::writeSettings()
   settings.setValue("spotPSK",m_spot_to_psk_reporter);
   settings.setValue("PSKReporterTCPIP",m_psk_reporter_tcpip);
   settings.setValue("FTol",m_tol);
+  m_operatorInput.putBack(settings);    // voce 565: mai i valori di un avvio da NBMODES
 	settings.endGroup();
   }
   
@@ -1044,6 +1063,11 @@ void MainWindow::readSettings()
 {
   QSettings settings(m_settings_filename, QSettings::IniFormat);
   auto const pskReporterSettings = readMap65PSKReporterSettings(settings);
+  // voce 565: a 96 kHz lo spettro arriva a 90 kHz; una larghezza maggiore e' di un altro campionamento e resta nel .ini
+  if (NbmIqLaunch::current().active()
+      && settings.value("WideGraph/FreqSpan").toInt() > maxFreqSpanKHz(g_sampleRate)) {
+    m_operatorSpan.remember(settings, {"WideGraph/FreqSpan"});
+  }
   {
     SettingsGroup g {&settings, "MainWindow"};
     restoreGeometry(settings.value("geometry").toByteArray());
@@ -1111,6 +1135,25 @@ void MainWindow::readSettings()
   m_initIQplus = settings.value("InitIQplus",false).toBool();
   m_bIQxt = settings.value("IQxt",false).toBool();
   m_udpPort = settings.value("UDPport",50004).toInt();
+  // voce 565: per questo avvio l'ingresso lo decide NBMODES; i valori dell'operatore li rimette writeSettings
+  if (NbmIqLaunch::current().active()) {
+    m_operatorInput.remember(settings, {"NetworkInput", "UDPport", "FSam96000", "Fadd", "Fcal", "Scale_dB",
+                                        "IQswap", "ApplyIQcal", "Xpol", "XpolX"});
+    m_network = true;
+    m_udpPort = NbmIqLaunch::current().port;
+    m_fs96000 = 1;
+    m_fAdd = 0;                         // NBMODES manda gia' la frequenza vera
+    soundInThread.setFadd(m_fAdd);
+    m_fCal = 0;
+    m_dB = 0;
+    m_IQswap = false;
+    m_applyIQcal = 0;
+    m_xpol = m_xpolx = false;
+    ui->actionFind_Delta_Phi->setEnabled(false);
+    ui->actionApply_IQ_Calibration->setChecked(false);
+    ui->actionApply_IQ_Calibration->setEnabled(false);
+    ui->actionAdjust_IQ_Calibration->setEnabled(false);
+  }
   soundInThread.setSwapIQ(m_IQswap);
   soundInThread.setScale(m_dB);
   soundInThread.setPort(m_udpPort);
@@ -1593,13 +1636,19 @@ void MainWindow::findSavedDevices()
   m_paInDevice = inFound ? in : -1;
   m_paOutDevice = outFound ? out : -1;
   if (!missing.isEmpty())
-    msgBox(QString("The saved %1 %2 not found.\nChoose %3 in Setup > Options > I/O Devices.")
+    startupNotice(QString("The saved %1 %2 not found.\nChoose %3 in Setup > Options > I/O Devices.")
            .arg(missing.join(" and the saved "), missing.size() > 1 ? "were" : "was",
                 missing.size() > 1 ? "them" : "one"));
 }
 
 void MainWindow::showSoundInError(const QString& errorMsg)
- {QMessageBox::critical(this, tr("Error in SoundIn"), errorMsg);}
+{
+  QString text = errorMsg;
+  if (NbmIqLaunch::current().active())  // voce 565: dire quale porta e che cosa fare
+    text += QString("\nThe I/Q from NBMODES-IC8TEM can't be received: UDP port %1 can't be opened.\n"
+                    "Another copy of MAP65 may be using it: close it and open MAP65 again.").arg(m_udpPort);
+  QMessageBox::critical(this, tr("Error in SoundIn"), text);
+}
 
 void MainWindow::showStatusMessage(const QString& statusMsg)
  {statusBar()->showMessage(statusMsg);}
@@ -2030,6 +2079,19 @@ void MainWindow::msgBox(QString t)                             //msgBox
 {
   msgBox0.setText(t);
   msgBox0.exec();
+}
+
+// voce 565: una finestra all'avvio ferma la ricezione finche' qualcuno non da' OK; aperto da NBMODES l'avviso va in una
+// riga in basso
+void MainWindow::startupNotice(QString t)
+{
+  if (!NbmIqLaunch::current().active()) {
+    msgBox(t);
+    return;
+  }
+  QString text = statusBar()->currentMessage();
+  if (!text.isEmpty()) text += "  ";
+  statusBar()->showMessage(text + t.replace('\n', ' '), 30000);
 }
 
 void MainWindow::stub()                                        //stub()
@@ -2792,7 +2854,8 @@ void MainWindow::guiUpdate()
   if(nsec != m_sec0) {                                     //Once per second
 //    qDebug() << "A" << nsec%60 << m_mode65 << m_modeQ65 << m_modeTx;
     soundInThread.setForceCenterFreqMHz(m_wide_graph_window->m_dForceCenterFreq);
-    soundInThread.setForceCenterFreqBool(m_wide_graph_window->m_bForceCenterFreq);
+    if(!NbmIqLaunch::current().active())       // voce 565: la frequenza la manda NBMODES
+      soundInThread.setForceCenterFreqBool(m_wide_graph_window->m_bForceCenterFreq);
 
     if(m_pctZap>30.0 and !m_transmitting) {
       lab4->setStyleSheet("QLabel{background-color: #ff0000}");

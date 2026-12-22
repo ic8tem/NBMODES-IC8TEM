@@ -158,8 +158,8 @@ namespace nbm
         {"wide", 3, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "HF wide listening (SDR)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › HF wide listening"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period of every channel; with «Fill» up to a whole old core"), 25, 40, false, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.")},
-        {"iq_out", 3, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "I/Q output for QMAP/MAP65"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › File › SDR receive source…"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always while the SDR receives"), 2, 1, false, false, false, {}, 0, nullptr},
+        {"iq_out", 3, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "I/Q output for QMAP/MAP65"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › MAP65 / QMAP from the SDR…"),
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "while MAP65 or QMAP is open"), 2, 1, false, false, false, {}, 0, nullptr},
         {"tci_server", 3, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "TCI server for other programs"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › Servers for other programs"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "only while a program is connected"), 0.5, 1, false, false, false, {}, 0, nullptr},
         {"rigctld", 3, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "rigctld server for other programs"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › Servers for other programs"),
@@ -183,7 +183,7 @@ namespace nbm
         {"tx_calls_me", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Stations calling me under the TX box"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › View"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always, 4 times a second"), 0.5, 0, false, false, false, {}, 0, nullptr},
         {"aircraft", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Aircraft scatter"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Accessories › Aircraft scatter"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every 30 s, only from 50 MHz up"), 0.3, 1, false, true, false, {}, 0, nullptr},
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every 30 s, only from 144 MHz up and not on QO-100"), 0.3, 1, false, true, false, {}, 0, nullptr},
 
         // --- rete, log e file ---
         {"call3_daily", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Update CALL3.TXT and LoTW every day"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › File › Lists and databases"),

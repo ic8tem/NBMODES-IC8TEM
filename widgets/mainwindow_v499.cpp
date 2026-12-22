@@ -6,6 +6,7 @@
 #include "ui_mainwindow.h"
 #include "Configuration.hpp"
 #include "models/Bands.hpp"
+#include "models/StationList.hpp"
 
 #include <functional>
 #include <memory>
@@ -204,7 +205,7 @@ void MainWindow::nbmBandKnobObserve (bool nbmodesRequest)
           m_nbmBandKnobAskedMs = 0;
           m_nbmBandKnob.moved (now, band, txBand);
         }
-      return;
+      return;   // voce 511: se la frequenza chiesta e' fuori da tutte le bande lo dice la lettura della radio che segue
     }
   // senza CAT (radio None, solo ascolto, radio non in linea) nessuna manopola: la banda di lavoro segue e basta
   bool const cat = m_config.is_transceiver_online () && !m_config.is_dummy_rig () && m_rigState.online ();
@@ -212,6 +213,46 @@ void MainWindow::nbmBandKnobObserve (bool nbmodesRequest)
   using Act = nbm::ma::BandKnobGuard::Act;
   if (m_nbmBandKnob.observe (now, band, txBand, active) == Act::Wait && !m_nbmBandKnobTimer.isActive ())
     m_nbmBandKnobTimer.start ();
+  nbmOutOfBandCheck ();
+}
+
+// IC8TEM-Claude (22/12, voce 511): a ogni lettura della radio, e una volta al secondo finche' resta fuori da tutte le bande
+void MainWindow::nbmOutOfBandCheck ()
+{
+  bool const active = !m_closing && (m_nbmMaOn || m_nbmHuntOn) && m_config.is_transceiver_online ()
+    && !m_config.is_dummy_rig () && m_rigState.online ();
+  auto const& dial = m_operatingFrequency.snapshot ();
+  bool outside = false;
+  // quasi sempre la radio e' su una banda: gli offset si guardano solo se non lo e'
+  if (active && dial.rx && m_config.bands ()->find (dial.rx).isEmpty ())
+    {
+      nbm::oob::Offsets offsets;
+      for (auto const& s : m_config.stations ()->station_list ()) offsets << qMakePair (s.band_name_, qint64 (s.offset_));
+      outside = nbm::oob::outside (dial.rx, !dial.pendingRx && !dial.recoveryRequired, m_nbmXbandOn, offsets,
+                                   [this] (quint64 f) {return m_config.bands ()->find (Frequency (f));});
+    }
+  using Act = nbm::oob::Guard::Act;
+  auto const act = m_nbmOutOfBand.check (QDateTime::currentMSecsSinceEpoch (), active, outside, nbmRigBusy (),
+                                         m_nbmRxReadings, m_config.cat_reports_changes_only ());
+  if (act != Act::Wait) m_nbmOutOfBandTimer.stop ();
+  else if (!m_nbmOutOfBandTimer.isActive ())
+    {
+      if (!m_nbmOutOfBandTimer.interval ())
+        {
+          m_nbmOutOfBandTimer.setInterval (1000);
+          connect (&m_nbmOutOfBandTimer, &QTimer::timeout, this, [this] {nbmOutOfBandCheck ();});
+        }
+      m_nbmOutOfBandTimer.start ();
+    }
+  if (act != Act::Stop) return;
+  QString const mhz = QString::number (double (dial.rx) / 1.e6, 'f', 3);
+  LOG_WARN ("BANDA: la radio e' da " << nbm::oob::Guard::kStopMs / 1000 << " s su " << mhz.toStdString ()
+            << " MHz, fuori da tutte le bande, con " << (m_nbmMaOn ? "Multi Answer" : "")
+            << (m_nbmMaOn && m_nbmHuntOn ? " e " : "") << (m_nbmHuntOn ? "Caccia W&P+" : "")
+            << " accese: TX fermata, Multi Answer e Caccia spente");
+  nbmMaHuntStop (tr ("radio outside every band"));
+  nbmV497Tip (tr ("The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. "
+                  "Go back to a band and turn them on again.").arg (mhz));
 }
 
 void MainWindow::nbmBandKnobConfirm ()
@@ -240,6 +281,18 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
             << (hunt ? "Caccia W&P+" : "") << " accese: " << (txOn ? "TX fermata, " : "")
             << (ma ? "Multi Answer spenta" : "") << (ma && hunt ? ", " : "") << (hunt ? "Caccia spenta" : "")
             << ", coda della banda vecchia svuotata (" << queued << " chiamate e slot)");
+  nbmMaHuntStop (tr ("band changed on the radio"));
+  showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
+                         "the old band cleared. Turn them on again on the new band.").arg (from, to));
+}
+
+// TX, Multi Answer e Caccia fermate e coda svuotata: banda cambiata dalla manopola (voce 499) o radio fuori da tutte le
+// bande (voce 511)
+void MainWindow::nbmMaHuntStop (QString const& huntWhy)
+{
+  bool const ma = m_nbmMaOn;
+  bool const hunt = m_nbmHuntOn;
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   if (txOn) requestTxStop (TxEvidence::TxStopReason::UserHalt);
   // nbmMaSet (false) svuota coda, slot, bersaglio, prove, lasciati, ignorati e messaggi della TX; qui anche le
@@ -258,11 +311,9 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
   m_nbmMaHeardTarget = false;
   m_nbmMaCqAfterQso = false;
   m_nbmMaPrevDriving = false;
-  if (hunt) nbmHuntSet (false, tr ("band changed on the radio"));
+  if (hunt) nbmHuntSet (false, huntWhy);
   m_nbmHuntCallers.clear ();
   if (ma) nbmMaRefresh ();
-  showStatusMessage (tr ("The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of "
-                         "the old band cleared. Turn them on again on the new band.").arg (from, to));
 }
 
 // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (widgets/NbmIniBackup.hpp).

@@ -276,6 +276,7 @@
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
+#include "widgets/NbmRigModeFix.hpp"     // IC8TEM-Claude (22/12, voce 510): lettura di USB con DATA nelle Impostazioni
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
@@ -915,6 +916,9 @@ private:
   void send_transceiver (MODE = Transceiver::UNK);
   bool prepare_radio_mode ();
   void handle_mode_status (Transceiver::ModeStatus const&, unsigned);
+  void apply_mode_status (Transceiver::ModeStatus const&, unsigned);
+  bool hold_usb_reading (Transceiver::ModeStatus const&, unsigned);   // voce 510
+  void check_usb_reading ();
   void notify_mode_control (RadioModePolicy::State);
   enum class TestPttState { Idle, Preparing, Active };
   void set_test_ptt_state (TestPttState, QString const& status = {});
@@ -1219,6 +1223,11 @@ private:
   FrequencyAdapter frequency_adapter_;
   RadioModePolicy radio_mode_policy_;
   MODE observed_mode_ = Transceiver::UNK;   // IC8TEM-Claude (18/12, voce 497): ultimo modo letto dal CAT
+  // IC8TEM-Claude (22/12, voce 510): USB letto dalla radio in DATA, da confermare (nbm::rigmode::UsbHold)
+  nbm::rigmode::UsbHold usb_hold_;
+  QTimer * usb_hold_timer_ {nullptr};
+  unsigned usb_hold_sequence_ {0};
+  quint64 usb_hold_generation_ {0};
   TestPttState test_ptt_state_ = TestPttState::Idle;
   Frequency observed_rx_frequency_ = 0;
   bool deferred_frequency_retry_scheduled_ = false;
@@ -2082,6 +2091,11 @@ void Configuration::outgoing_dials (Frequency * rx, Frequency * tx) const
 bool Configuration::is_dummy_rig () const
 {
   return m_->rig_is_dummy_;
+}
+
+bool Configuration::cat_reports_changes_only () const
+{
+  return m_->is_tci_ || m_->rig_params_.rig_name.startsWith (QLatin1String {"OmniRig"});
 }
 
 bool Configuration::is_tci () const
@@ -10911,6 +10925,57 @@ bool Configuration::impl::prepare_radio_mode ()
 
 void Configuration::impl::handle_mode_status (Transceiver::ModeStatus const& status,
                                                unsigned sequence)
+{
+  if (!hold_usb_reading (status, sequence)) apply_mode_status (status, sequence);
+}
+
+// IC8TEM-Claude (22/12, voce 510): vero = USB letto da una radio che era in DATA, tenuto da parte finche' non e' confermato
+bool Configuration::impl::hold_usb_reading (Transceiver::ModeStatus const& status, unsigned sequence)
+{
+  bool const was_pending = usb_hold_.pending ();
+  bool const usb = status.kind == Transceiver::ModeStatusKind::Observed && status.mode == Transceiver::USB;
+  bool const held = usb_hold_.reading (
+    configured_mode () == Transceiver::DIG_U, usb,
+    radio_mode_policy_.ready () && radio_mode_policy_.has_prepared (), QDateTime::currentMSecsSinceEpoch (),
+    RigFrequencyChangePolicy::nominal_qsy_locked (frequency_change_activity ()));
+  if (!held)
+    {
+      if (was_pending)
+        {
+          usb_hold_timer_->stop ();
+          LOG_INFO ("MODO RADIO: USB non confermato (modo riletto o rimandato alla radio): non conta");
+        }
+      return false;
+    }
+  usb_hold_sequence_ = sequence;
+  usb_hold_generation_ = frequency_adapter_.generation ();
+  if (!usb_hold_timer_)
+    {
+      usb_hold_timer_ = new QTimer {this};
+      usb_hold_timer_->setInterval (500);
+      connect (usb_hold_timer_, &QTimer::timeout, this, [this] {check_usb_reading ();});
+    }
+  usb_hold_timer_->start ();
+  LOG_INFO ("MODO RADIO: letto USB con DATA nelle Impostazioni, aspetto la conferma");
+  return true;
+}
+
+void Configuration::impl::check_usb_reading ()
+{
+  // radio chiusa o riaperta, o impostazioni cambiate nel frattempo: la lettura non vale piu'
+  if (usb_hold_generation_ != frequency_adapter_.generation () || !rig_active_
+      || configured_mode () != Transceiver::DIG_U) usb_hold_.clear ();
+  if (usb_hold_.confirmed (QDateTime::currentMSecsSinceEpoch (),
+                           RigFrequencyChangePolicy::nominal_qsy_locked (frequency_change_activity ()),
+                           is_tci_ || cached_rig_state_.mode () == Transceiver::USB))
+    {
+      usb_hold_timer_->stop ();
+      apply_mode_status ({Transceiver::USB, Transceiver::ModeStatusKind::Observed}, usb_hold_sequence_);
+    }
+  else if (!usb_hold_.pending ()) usb_hold_timer_->stop ();
+}
+
+void Configuration::impl::apply_mode_status (Transceiver::ModeStatus const& status, unsigned sequence)
 {
   auto const previous = radio_mode_policy_.state ();
   radio_mode_policy_.configure (configured_mode ());

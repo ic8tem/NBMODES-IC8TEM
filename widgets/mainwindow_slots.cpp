@@ -141,6 +141,8 @@ void MainWindow::on_autoButton_clicked (bool checked)
 
 bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent) const
 {
+  // voce 584 (revisione): uscita confermata: niente (Aggancio, Reply UDP, Wait) riaccende la TX mentre si salva l'estratto
+  if (m_closing || m_nbmExitConfirmed) return false;
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
   // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;

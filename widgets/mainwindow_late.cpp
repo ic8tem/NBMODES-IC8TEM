@@ -381,9 +381,8 @@ void MainWindow::nbmLateMaybeStart ()
 }
 
 // IC8TEM-Claude (22/12, voce 516, IC8TEM: «Sì, segnale»): Decodium solo quando serve (nbm::late::decodiumDue). Le righe
-// sono quelle del decoder principale, anche nascoste dai filtri. Il periodo e' quello della decodifica appena finita, non
-// m_nbmLateUtc: quello viene dall'ora del PC senza la correzione dell'orologio e, col PC avanti, e' gia' il periodo dopo
-// (il conto sarebbe sempre «vecchio»). In Fox le righe non passano dal conto: Decodium parte sempre
+// sono quelle del decoder principale, anche nascoste dai filtri. Il periodo e' quello della decodifica appena finita
+// (m_nbmStatDecodedPeriod qui e' ancora quello prima). In Fox le righe non passano dal conto: Decodium parte sempre
 bool MainWindow::nbmLateDecodiumDue () const
 {
   auto const& start = m_activeJt9Decode.context.sequenceStart;
@@ -509,7 +508,7 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
         // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me;
         // lista nera/bianca e Filtri la scartano sempre.
         // IC8TEM-Claude (22/12, voce 576): vale anche «solo per W&P e CQ: il primo (si vede tutto)», e la riga del DX in
-        // corso va a destra come quella per me (nbm::lineView, la stessa delle a priori confermate)
+        // corso, se e' sulla frequenza RX, va a destra come quella per me (nbm::lineView, la stessa delle a priori confermate)
         auto const view = nbmLineView (DecodedText {l});
         if (view == nbm::LineView::Nowhere)
           {
@@ -797,11 +796,13 @@ bool MainWindow::nbmLateShowRight (DecodedText const& dt) const
   return nbmLateRouting (dt).displayRight && !nbmRightClosed ();
 }
 
-// IC8TEM-Claude (22/12, voce 576, revisione): riga per me che Frequenza RX non scrivera' (nbm::mineOnlyLeft)
-bool MainWindow::nbmMineOnlyLeft (DecodedText const& dt) const
+// IC8TEM-Claude (22/12, voce 576, revisione): riga per me che Frequenza RX non scrivera' (nbm::mineOnlyLeft). Con le due
+// liste QO-100 quella finestra e' nascosta: scrive, ma non si vede. 'rightNotUsed': da dove si chiama non ci passa mai
+bool MainWindow::nbmMineOnlyLeft (DecodedText const& dt, bool rightNotUsed) const
 {
   auto const routing = nbmLateRouting (dt);
   auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
   return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), m_config.my_callsign (), +baseOf),
-                            routing.displayRight, nbmRightClosed (), SpecOp::FOX == m_specOp);
+                            routing.displayRight, rightNotUsed || nbmRightClosed () || !ui->rh_decodes_widget->isVisibleTo (this),
+                            SpecOp::FOX == m_specOp);
 }
