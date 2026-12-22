@@ -65,7 +65,6 @@ build() {
     -DWSJT_GENERATE_DOCS=OFF \
     -DWSJT_SKIP_MANPAGES=ON \
     -DWSJT_BUILD_UTILS=OFF \
-    -DWSJT_SKIP_QMAP=ON \
     -DWSJT_SKIP_BUNDLE_FIXUP=ON \
     -DNBM_WERROR=OFF
   cmake --build build
@@ -85,6 +84,9 @@ package() {
   find "$pkgdir$_prefix/qt5/lib" \( -name '*.prl' -o -name '*.la' -o -name '*.a' \) -delete
   printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
   DESTDIR="$pkgdir" cmake --install build
+  # voce 706: MAP65 e QMAP accanto a nbmodes, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
+  local p
+  for p in map65 qmap; do [ -x "$pkgdir$_prefix/bin/$p" ] || { echo "manca $p nel pacchetto" >&2; return 1; }; done
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete

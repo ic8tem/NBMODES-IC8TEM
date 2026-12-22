@@ -325,7 +325,7 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 
 ## MAP65 and QMAP from your SDR
 
-NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. QMAP comes only with the 64-bit Windows version. So far it has been tried without a real radio.
+NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. So far it has been tried without a real radio. QMAP is now in all the installers: before, it was only in the 64-bit Windows one (item 706).
 
 See «MAP65 and QMAP from the SDR» in the **SDR and wideband listening** chapter.
 
@@ -4922,7 +4922,8 @@ receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 
 and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
 the one of **Linrad** (SM5BSZ).
 
-MAP65 is in all the NBMODES installers. **QMAP is only in the 64-bit Windows one.**
+MAP65 and QMAP are in all the NBMODES installers: 64-bit and 32-bit Windows, Linux and Mac. On 32-bit Windows, Linux and Mac
+QMAP is new in this version: if you use it, let us know how it went.
 
 ### Where it is
 
@@ -5015,7 +5016,8 @@ I/Q** box.
   unplugged.
 - **«MAP65 is already open, but not from here»**: you have already opened one by hand. Two of them spoil each other's decodes: close
   it and press the button again.
-- **The Open QMAP button is off**: this version of NBMODES has no QMAP, or the oscillator you typed is too high for the band.
+- **The Open MAP65 or Open QMAP button is off**: the oscillator you typed is too high for the band, or the program is missing from
+  the NBMODES folder and the line next to it says so: install NBMODES again.
 - **MAP65 or QMAP open but the waterfall does not move**: check the bottom line of the window and, if you opened them by
   hand, that the input is the network and the port is the right one: **50004** for QMAP, **50005** for MAP65. With another port
   NBMODES does not open the receiver.

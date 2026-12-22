@@ -581,7 +581,7 @@ namespace nbm
             if (qmap && env_.q65Mode && !env_.q65Mode ())
               t += QStringLiteral (". ") + tr ("Its stations arrive in «Active Stations» only with NBMODES in Q65");
           }
-        else if (!there) t = qmap ? tr ("Not included: QMAP is only in the 64-bit Windows version") : tr ("Not included in this version");
+        else if (!there) t = tr ("Not found in the NBMODES folder");   // voce 706: MAP65 e QMAP sono in tutti i pacchetti
         else if (p.other)
           {
             color = sdrstatus::levelColor (sdrstatus::Level::Bad);

@@ -18,16 +18,57 @@ altri sistemi il codice è lo stesso, ma la prova la devono fare i tester.
 
 | Ricevitore | Windows 64 bit (provato) | Windows 32 bit (da provare) | Linux (da provare) | macOS (da provare) |
 |---|---|---|---|---|
-| **SDRplay** (tutta la famiglia RSP) | MAP65 sì, QMAP sì. Serve la API SDRplay 3.x | MAP65 sì, con la API a 32 bit. QMAP non c'è | MAP65 sì, con la API 3.x per Linux. QMAP non c'è | MAP65 sì, con la API 3.x per Mac. QMAP non c'è |
-| **DLL ExtIO** | MAP65 sì, QMAP sì. DLL a 64 bit diretta, a 32 bit col ponte `nbm-extio32.exe` | MAP65 sì, DLL a 32 bit diretta. QMAP non c'è | no: le ExtIO sono DLL di Windows | no |
-| **IC-7610** ([USB 2]) | MAP65 sì, QMAP sì. Serve il pacchetto USB I/Q di Icom | MAP65 sì, stesso pacchetto. QMAP non c'è | MAP65 sì, solo PC x86_64. QMAP non c'è | MAP65 sì, con la libreria del sito FTDI. QMAP non c'è |
-| **TCI** (SunSDR, ExpertSDR) | MAP65 sì, QMAP sì | MAP65 sì. QMAP non c'è | MAP65 sì. QMAP non c'è | MAP65 sì. QMAP non c'è |
+| **SDRplay** (tutta la famiglia RSP) | MAP65 sì, QMAP sì. Serve la API SDRplay 3.x | MAP65 sì, QMAP sì, con la API a 32 bit | MAP65 sì, QMAP sì, con la API 3.x per Linux | MAP65 sì, QMAP sì, con la API 3.x per Mac |
+| **DLL ExtIO** | MAP65 sì, QMAP sì. DLL a 64 bit diretta, a 32 bit col ponte `nbm-extio32.exe` | MAP65 sì, QMAP sì, DLL a 32 bit diretta | no: le ExtIO sono DLL di Windows | no |
+| **IC-7610** ([USB 2]) | MAP65 sì, QMAP sì. Serve il pacchetto USB I/Q di Icom | MAP65 sì, QMAP sì, stesso pacchetto | MAP65 sì, QMAP sì, solo PC x86_64 | MAP65 sì, QMAP sì, con la libreria del sito FTDI |
+| **TCI** (SunSDR, ExpertSDR) | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì | MAP65 sì, QMAP sì |
 
-- **MAP65** è in tutti gli installatori, accanto a NBMODES. **QMAP** è solo in quello di Windows a 64 bit: gli altri lo
-  saltano (`WSJT_SKIP_QMAP=ON`) dalla prima versione, senza un motivo scritto.
+- **MAP65 e QMAP** sono in tutti gli installatori, accanto a NBMODES. Fino alla 1.12.0 QMAP c'era solo in quello di Windows a 64
+  bit: gli altri lo saltavano (`WSJT_SKIP_QMAP=ON`) dalla prima versione, senza un motivo scritto. Vedi «QMAP in tutti i pacchetti».
 - Prima della voce 565 i due programmi si potevano aprire solo dalla cartella di installazione, senza un collegamento.
 - Per la stessa strada passano anche rtl_tcp (chiavette RTL-SDR), SpyServer e le schede audio stereo, da 96 kS/s in su.
   KiwiSDR e SDRangel no: sono troppo stretti.
+
+## QMAP in tutti i pacchetti (voce 706)
+
+IC8TEM ha chiesto QMAP anche nei pacchetti di Windows a 32 bit, Linux, Arch e Mac. Non c'era un ostacolo: WSJT-X lo compila già per
+Linux e Mac. Solo a 32 bit su Windows non risulta provato da nessuno. **Quei pacchetti si compilano solo su GitHub, il giorno della
+pubblicazione**: fino ad allora vale quello che si è potuto controllare qui, su Windows.
+
+| Dubbio | Controllo fatto il 22/12 | Esito |
+|---|---|---|
+| Codice a 32 bit | compilati a 32 bit i 61 file Fortran e i 31 C++ di QMAP | nessun errore e nessun avviso |
+| Memoria in comune fra C++ e Fortran, e con NBMODES (`mem_qmap`) | confrontati i posti dei dati a 32 e a 64 bit | uguali |
+| 850 MB di RAM in un programma a 32 bit | programma di prova a 32 bit con gli stessi 679 MB fissi, più altri 170 | parte, e avanzano 1,2 GB di indirizzi (3,3 su Windows a 64 bit) |
+| Decoder senza OpenMP: in quei pacchetti QMAP usa quella variante, in quello a 64 bit no | `test_nbm_iq_qmap` rifatto con la variante senza OpenMP, cinque ricevitori finti, a 64 bit | 15 messaggi su 15. Manca il blocco di OpenMP sulla preparazione delle FFT, ma non serve: la cascata prepara le sue al primo spettro, prima che parta il decoder |
+| Avvio | QMAP coi sorgenti di adesso aperto come fa NBMODES, su Windows a 64 bit e senza schermo | in ascolto dopo un secondo |
+| Pila del decoder: il Mac dà 512 KB, Windows 2 MB | decoder provato con pile sempre più piccole | gliene bastano 208 KB. Ora ne ha 16 MB, come NBMODES (voce 551) |
+| Librerie | elenco di quelle che usa | nessuna nuova: sono già nei pacchetti per NBMODES e MAP65 |
+
+**Di quanto crescono.** Stima: QMAP per Windows a 64 bit compresso col metodo di ogni pacchetto; per Linux e Mac in proporzione a MAP65
+nei pacchetti della 1.9.0. La misura vera esce dalla run.
+
+| Pacchetto | QMAP in più |
+|---|---|
+| Windows 64 bit, installatore e aggiornamento | niente: c'era già |
+| Windows 32 bit, installatore (104,5 MB nella 1.12.0) | 0,6 MB |
+| Windows 32 bit, aggiornamento (126,8 MB; limite 209,7) | 0,8 MB |
+| Linux .deb / AppImage | 0,4 / 0,5 MB |
+| Arch .pkg.tar.zst / portatile | 0,4 / 0,5 MB |
+| Mac .dmg | 0,5 MB |
+
+**Da guardare nelle run**, il giorno della pubblicazione. I pacchetti si caricano prima delle prove: ci sono anche se una prova è rossa.
+
+1. La compilazione. Se manca MAP65 o QMAP la run si ferma prima di fare il pacchetto.
+2. Passi «Prove di QMAP su Linux» e «Prove di QMAP sul Mac»; per la 32 bit la fine di «Prove a 32 bit con Wine». Il QMAP del pacchetto si
+   apre come fa NBMODES e deve mettersi in ascolto (`.github/scripts/prova-avvio-qmap.sh`); poi cinque ricevitori finti fino al suo
+   decoder vero, pacchetti di rete persi, opzioni di avvio e memoria in comune. Per Arch c'è solo la compilazione.
+3. Se nella 32 bit manca solo «W1AW W9XYZ» e il registro dice «decoder» oltre 16000 ms, non è un guasto: QMAP dopo 16 secondi smette di
+   cercare, e quella macchina è lenta.
+
+**Se in un sistema non va** e non c'è tempo: in quello script rimettere `-DWSJT_SKIP_QMAP=ON` nelle opzioni di CMake (nella 32 bit in due
+punti), togliere `qmap` dal suo controllo di presenza e le prove di QMAP, e correggere la tabella qui sopra e il manuale. La finestra si
+regola da sola: senza il programma il pulsante resta spento.
 
 ## Cosa non andava prima
 
@@ -176,6 +217,11 @@ pacchetti al secondo: devono essere circa 552) e confrontare la frequenza di una
    DLL», livello del rumore, cambio di campionamento, chiusura e riapertura (il driver non deve restare occupato), e NBMODES che resta
    aperto se si stacca il cavo. Se si può, anche su Windows 7 e con la versione a 32 bit di NBMODES.
 5. **MAP65 e QMAP insieme** su un PC vecchio: i processori non devono restare al 100 % per tutto il minuto.
+
+**Chi ha Windows a 32 bit, Linux o Mac** (voce 706)
+
+1. **Apri QMAP** dalla finestra: si apre e la riga accanto dice «Aperto», la cascata si muove, le stazioni si decodificano e, con NBMODES in
+   Q65, compaiono in *Stazioni Attive*. Guardare anche la RAM: circa 850 MB.
 
 **IK0NHT**
 
