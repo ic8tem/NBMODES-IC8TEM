@@ -1144,6 +1144,12 @@ void LiveAudioTestController::maybeFinishJtty ()
     checkJttyReviewAndStatus ();
     return;
   }
+  // IC8TEM-Claude (22/12, dalla revisione della voce 574): senza, dopo 5 s la finestra dava «nessun audio» e fermava la TX
+  if (!m_window->liveAudioTestRxAudioSeen ())
+    {
+      fail (tr ("The window did not notice that JTTY receive audio was arriving."));
+      return;
+    }
   auto const messagesAppearInOrder = [this] (QString const& text) {
     int offset = 0;
     for (auto const& message : m_expectedJtty)

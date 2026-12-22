@@ -358,6 +358,8 @@ public:
   {
     return m_startup_rig_reported && m_rigState.online() && m_rigState.frequency();
   }
+  // IC8TEM-Claude (22/12, dalla revisione della voce 574): la finestra sa che l'audio arriva e che dentro c'e' un suono
+  bool liveAudioTestRxAudioSeen () const {return m_nbmLastRxAudioMono > 0 && m_nbmLastRxLoudMono > 0;}
   bool startLiveAudioTestJttyWav(QString const& path);
   QString checkLiveAudioTestJttyMailboxOverflow();
   QString checkLiveAudioTestJttyDrain();
@@ -1618,10 +1620,12 @@ private:
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
   bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
-  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text);
+  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny = false);
   void nbmClearErrorBesideCat (char const * key);
   bool nbmCatErrorShown (QString const& html) const;
   void nbmAudioWarningAgain ();
+  void nbmRxAudioSeen (short const * samples, int count);   // voce 574: un blocco di ricezione e' arrivato
+  void nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard);
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
   nbm::spotgate::PeriodWatch m_nbmSpotWatch;
   bool m_nbmWsprDialKnown {false};
@@ -1686,7 +1690,7 @@ private:
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
   bool nbmLateShowRight (DecodedText const&) const;
   bool nbmRightClosed () const;                         // voce 576: Frequenza RX non scrive (W&P armato, Best S+P in FT4)
-  bool nbmMineOnlyLeft (DecodedText const&) const;      // voce 576: per me, e Frequenza RX non la scrive
+  bool nbmMineOnlyLeft (DecodedText const&, bool rightNotUsed = false) const;   // voce 576: per me, e Frequenza RX non la scrive
   QPointer<nbm::MshvEngine> m_nbmLateMshv;
   QStringList m_nbmLateMshvLines;
   QString m_nbmLateMshvUtc;
@@ -2741,8 +2745,10 @@ private:
   // IC8TEM-Claude (18/12, voce 495, generale): lo stesso, in ms dall'avvio del PC (nbm::power::uptimeMs): l'ora di
   // Windows la sposta la voce 476 e un salto avanti di 5 s sembrava audio fermo. Lo usa il controllo «nessun audio»
   qint64 m_nbmLastRxAudioMono {0};
-  // IC8TEM-Claude (22/12, voce 574): ultimo blocco con un suono dentro (non tutto a zero), stesso orologio
+  // IC8TEM-Claude (22/12, voce 574): ultimo blocco con un suono dentro (non tutto a zero) e con un suono piu' forte del
+  // rumore della scheda (nbm::audiostall::kLoudSpan), stesso orologio
   qint64 m_nbmLastRxSoundMono {0};
+  qint64 m_nbmLastRxLoudMono {0};
   // IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s, senza finestre, del CAT e della scheda audio
   nbm::Reconnect m_nbmCatReconnect;
   nbm::Reconnect m_nbmAudioReconnect;

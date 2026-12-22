@@ -1423,6 +1423,7 @@ set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): audio di ricezione fermo (5 s, una riga per buco, scheda ritrovata per nome)
 add_executable (test_nbm_audio_stall test_nbm_audio_stall.cpp)
 target_include_directories (test_nbm_audio_stall PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_audio_stall PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 574: chi segna l'audio
 target_link_libraries (test_nbm_audio_stall Qt5::Test)
 add_test (NAME test_nbm_audio_stall COMMAND test_nbm_audio_stall)
 set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)

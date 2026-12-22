@@ -1,5 +1,7 @@
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): audio di ricezione fermo
 #include <QtTest>
+#include <QFile>
+#include <QRegularExpression>
 #include <QVector>
 #include "widgets/NbmAudioStall.hpp"
 #include "widgets/NbmReconnect.hpp"
@@ -215,20 +217,20 @@ private Q_SLOTS:
     int warned = 0;
     qint64 at = 0;
     for (qint64 t = 1000; t <= 120000; t += 500)
-      if (s.check (t, 0, true, 15.) == Silence::Event::Silent) {++warned; at = t;}
+      if (s.check (t, 0, 0, true, 15.) == Silence::Event::Silent) {++warned; at = t;}
     QCOMPARE (warned, 1);
     QCOMPARE (at, qint64 {21000});                        // 20 s dopo il primo controllo
     QVERIFY (s.warned ());
     QCOMPARE (s.silentMs (), qint64 {119000});
     // torna un suono: una volta sola «tornato», con la durata; poi si riparte da zero
-    QVERIFY (s.check (120500, 120400, true, 15.) == Silence::Event::Back);
+    QVERIFY (s.check (120500, 120400, 120400, true, 15.) == Silence::Event::Back);
     QCOMPARE (s.lastSilentMs (), qint64 {119000});
     QCOMPARE (s.silentMs (), qint64 {0});
-    QVERIFY (s.check (121000, 120900, true, 15.) == Silence::Event::None);
+    QVERIFY (s.check (121000, 120900, 120900, true, 15.) == Silence::Event::None);
     // il silenzio seguente avvisa di nuovo, dopo altri 20 s
     warned = 0;
     for (qint64 t = 121500; t <= 150000; t += 500)
-      if (s.check (t, 120900, true, 15.) == Silence::Event::Silent) {++warned; at = t;}
+      if (s.check (t, 120900, 120900, true, 15.) == Silence::Event::Silent) {++warned; at = t;}
     QCOMPARE (warned, 1);
     QCOMPARE (at, qint64 {141000});
   }
@@ -238,7 +240,7 @@ private Q_SLOTS:
     Silence s;
     for (qint64 t = 1000; t <= 600000; t += 500)
       // un blocco su quaranta ha un suono: ogni 20 s, mai 20 s interi di silenzio
-      QVERIFY (s.check (t, t - t % 20000 + 1, true, 15.) == Silence::Event::None);
+      QVERIFY (s.check (t, t - t % 20000 + 1, t - t % 20000 + 1, true, 15.) == Silence::Event::None);
     QVERIFY (!s.warned ());
   }
 
@@ -250,7 +252,7 @@ private Q_SLOTS:
     for (int period = 0; period < 6 && !at; ++period)
       {
         for (qint64 const end = t + 15000; t < end; t += 500)
-          if (s.check (t, 0, true, 15.) == Silence::Event::Silent) at = t;
+          if (s.check (t, 0, 0, true, 15.) == Silence::Event::Silent) at = t;
         for (qint64 const end = t + 15000; t < end; t += 500) s.pause ();
       }
     QCOMPARE (at, qint64 {1000 + 15000 + 15000 + 5500});  // nel secondo periodo di ascolto
@@ -260,18 +262,137 @@ private Q_SLOTS:
   {
     Silence s;
     // i blocchi non arrivano proprio: lo dice l'avviso della voce 495, qui non si conta
-    for (qint64 t = 1000; t <= 60000; t += 500) QVERIFY (s.check (t, 0, false, 15.) == Silence::Event::None);
+    for (qint64 t = 1000; t <= 60000; t += 500) QVERIFY (s.check (t, 0, 0, false, 15.) == Silence::Event::None);
     QCOMPARE (s.silentMs (), qint64 {0});
     // standby di un'ora fra due controlli: non e' un'ora di silenzio
-    QVERIFY (s.check (3660000, 0, true, 15.) == Silence::Event::None);
+    QVERIFY (s.check (3660000, 0, 0, true, 15.) == Silence::Event::None);
     QCOMPARE (s.silentMs (), qint64 {0});
     // Monitor spento: si riparte, e si sa se il riquadro era a video
-    for (qint64 t = 3660500; t <= 3690000; t += 500) s.check (t, 0, true, 15.);
+    for (qint64 t = 3660500; t <= 3690000; t += 500) s.check (t, 0, 0, true, 15.);
     QVERIFY (s.warned ());
     QVERIFY (s.reset ());
     QVERIFY (!s.warned ());
     QVERIFY (!s.reset ());
-    QVERIFY (s.check (3700000, 0, true, 15.) == Silence::Event::None);
+    QVERIFY (s.check (3700000, 0, 0, true, 15.) == Silence::Event::None);
+  }
+
+  // revisione: una TX di 3 s sta sotto il passo massimo di 5 s: senza pause () veniva contata come silenzio
+  void shortTransmissionIsNotSilence ()
+  {
+    Silence s;
+    s.check (1000, 0, 0, true, 15.);
+    s.check (3000, 0, 0, true, 15.);
+    QCOMPARE (s.silentMs (), qint64 {2000});
+    s.pause ();
+    s.check (6000, 0, 0, true, 15.);
+    QCOMPARE (s.silentMs (), qint64 {2000});
+    s.check (8000, 0, 0, true, 15.);
+    QCOMPARE (s.silentMs (), qint64 {4000});
+    // Monitor spento e riacceso: il conto riparte da zero, non dall'avviso di prima
+    s.reset ();
+    s.check (10000, 0, 0, true, 15.);
+    QCOMPARE (s.silentMs (), qint64 {0});
+  }
+
+  // revisione: radio spenta e scheda col suo rumore: blocchi da ±1 e da ±3 mescolati. Ad avviso dato il riquadro resta;
+  // lo toglie solo un suono piu' forte
+  void noiseOfTheCardDoesNotToggle ()
+  {
+    QVector<short> b (3456, 0);
+    b[100] = 3; b[200] = -3;
+    QVERIFY (hasSound (b.constData (), b.size ()));
+    QVERIFY (!hasSound (b.constData (), b.size (), kLoudSpan));
+    b[300] = 4;
+    QVERIFY (hasSound (b.constData (), b.size (), kLoudSpan));
+
+    Silence s;
+    qint64 t = 1000;
+    for (; t <= 21000; t += 2000) s.check (t, 0, 0, true, 15.);
+    QVERIFY (s.warned ());
+    for (; t <= 120000; t += 2000) QVERIFY (s.check (t, t - 100, 0, true, 15.) == Silence::Event::None);
+    QVERIFY (s.warned ());
+    QVERIFY (s.check (t, t - 100, t - 100, true, 15.) == Silence::Event::Back);
+    // finito l'avviso basta di nuovo il suono piu' piccolo per azzerare il conto
+    for (qint64 const end = t + 100000; t < end; t += 2000) QVERIFY (s.check (t, t - 100, 0, true, 15.) == Silence::Event::None);
+    QVERIFY (!s.warned ());
+  }
+
+  // revisione: muto, poi blocchi fermi (cavo, TCI: ha il suo avviso), poi blocchi ancora muti: si avvisa di nuovo
+  void silentAgainAfterAStop ()
+  {
+    Silence s;
+    qint64 t = 1000;
+    int warned = 0;
+    for (; t <= 41000; t += 2000) if (s.check (t, 0, 0, true, 15.) == Silence::Event::Silent) ++warned;
+    QCOMPARE (warned, 1);
+    QVERIFY (s.check (t, 0, 0, false, 15.) == Silence::Event::Stopped);   // il riquadro «muto» lascia il posto
+    QVERIFY (!s.wanted ());
+    for (qint64 const end = t + 14000; t < end;) QVERIFY (s.check (t += 2000, 0, 0, false, 15.) == Silence::Event::None);
+    QCOMPARE (s.silentMs (), qint64 {0});
+    qint64 const restart = t;
+    qint64 at = 0;
+    for (qint64 const end = t + 60000; t < end;) if (s.check (t += 2000, 0, 0, true, 15.) == Silence::Event::Silent) {++warned; at = t;}
+    QCOMPARE (warned, 2);
+    QCOMPARE (at - restart, qint64 {20000});
+  }
+
+  // revisione: un altro errore nello stesso riquadro lo copriva per sempre. L'avviso resta voluto finche' dura il silenzio;
+  // chiuso dall'operatore non torna, ma il silenzio seguente avvisa di nuovo
+  void wantedUntilClosedOrOver ()
+  {
+    Silence s;
+    s.closed ();                                           // nessun avviso: non conta
+    qint64 t = 1000;
+    for (; t < 21000; t += 2000) {s.check (t, 0, 0, true, 15.); QVERIFY (!s.wanted ());}
+    for (; t <= 61000; t += 2000) {s.check (t, 0, 0, true, 15.); QVERIFY (s.wanted ());}
+    s.closed ();
+    for (; t <= 91000; t += 2000) {s.check (t, 0, 0, true, 15.); QVERIFY (!s.wanted ());}
+    QVERIFY (s.warned ());
+    QVERIFY (s.check (t, t - 100, t - 100, true, 15.) == Silence::Event::Back);
+    QVERIFY (!s.wanted ());
+    qint64 const sound = t - 100;
+    for (qint64 const end = t + 30000; t < end;) s.check (t += 2000, sound, sound, true, 15.);
+    QVERIFY (s.wanted ());
+  }
+
+  // IC8TEM-Claude (22/12, dalla revisione della voce 574): JTTY riceve per una strada sua (JttyReceiveMailbox) e l'audio che
+  // arrivava di li' non lo segnava nessuno: «nessun audio» dopo 5 s, TX fermata, scheda riaperta ogni 5 s. Tutte e due le
+  // strade devono passare da nbmRxAudioSeen, l'unica che segna l'ora (il risveglio dallo standby la mette ad adesso)
+  void everyReceivePathIsNoted ()
+  {
+    auto const body = [] (char const * file, QString const& from, QString const& to) {
+      QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String (file)};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return QString {};
+      auto text = QString::fromUtf8 (f.readAll ());
+      text.remove (QRegularExpression {QStringLiteral ("//[^\\n]*")});   // un richiamo commentato non conta
+      int const at = text.indexOf (from);
+      return at < 0 ? QString {} : text.mid (at, text.indexOf (to, at) - at);
+    };
+    auto const timed = body ("mainwindow.cpp", QStringLiteral ("live_data_sink = [this]"), QStringLiteral ("dataSink (frames);"));
+    QVERIFY2 (timed.contains (QStringLiteral ("nbmRxAudioSeen (block->samples.data ()")), qPrintable (timed.left (200)));
+    auto const jtty = body ("mainwindow_jtty_receive.cpp", QStringLiteral ("void MainWindow::pumpJttyReceive()"), QStringLiteral ("\n}\n"));
+    QVERIFY2 (jtty.contains (QStringLiteral ("nbmRxAudioSeen (event.samples.data ()")), qPrintable (jtty.left (200)));
+  }
+
+  // revisione: scelta un'altra scheda, muta anche lei: l'avviso di prima (col nome vecchio) va via e si riconta
+  void anotherCardStartsAgain ()
+  {
+    Silence s;
+    QVERIFY (!s.source (QStringLiteral ("Microfono (USB Audio CODEC)")));
+    qint64 t = 1000;
+    for (; t <= 31000; t += 2000)
+      {
+        QVERIFY (!s.source (QStringLiteral ("Microfono (USB Audio CODEC)")));
+        s.check (t, 0, 0, true, 15.);
+      }
+    QVERIFY (s.warned ());
+    QVERIFY (s.source (QStringLiteral ("Line In (Realtek)")));
+    QVERIFY (!s.warned ());
+    QVERIFY (!s.source (QStringLiteral ("Line In (Realtek)")));
+    qint64 const from = t;
+    qint64 at = 0;
+    for (; t <= 80000; t += 2000) if (s.check (t, 0, 0, true, 15.) == Silence::Event::Silent) at = t;
+    QCOMPARE (at - from, qint64 {20000});
   }
 };
 

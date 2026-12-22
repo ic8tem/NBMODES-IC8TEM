@@ -15269,8 +15269,12 @@ Due copie sulla stessa porta mescolano i loro dati nel programma che li riceve. 
         <translation>Audio di ricezione muto</translation>
     </message>
     <message>
-        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check that the radio is on, that the input is the right one and is not muted, and that Vol RX is not at minimum.</source>
-        <translation>L&apos;audio arriva (sorgente: %1) ma è muto da %2 s: non si può decodificare niente. Controlla che la radio sia accesa, che l&apos;ingresso sia quello giusto e non sia silenziato, e che il Vol RX non sia al minimo.</translation>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>L&apos;audio arriva (sorgente: %1) ma è muto da %2 s: non si può decodificare niente. Controlla la radio (accesa, squelch aperto), il cavo, l&apos;ingresso (quello giusto, non silenziato) e che Vol RX e AGC non siano al minimo.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Guarda anche nelle impostazioni di sistema, Privacy › Microfono: i programmi devono poterlo usare.</translation>
     </message>
     <message>
         <source>MS display from the mockup coming: for now the fast graph opens</source>
@@ -18211,10 +18215,10 @@ Le parole chiave valgono sempre in tutte e due le finestre.</translation>
     <message>
         <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
 Off: they can also call stations you do not see in Band Activity.
-Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted and the call lock do not change.</source>
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
         <translation>Wait and Pounce, Best S+P e Caccia W&amp;P+ non chiamano le stazioni nascoste da questi filtri (paesi, quadrati, continenti, solo nuovi).
 Spenta: possono chiamare anche stazioni che non vedi in Attività di banda.
-Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei Ricercati e l&apos;aggancio non cambiano.</translation>
+Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei Ricercati, l&apos;aggancio e le parole di «passa sempre» non cambiano.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
