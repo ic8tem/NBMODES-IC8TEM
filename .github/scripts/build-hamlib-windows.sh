@@ -25,6 +25,8 @@ apply_patch () {
 }
 apply_patch hamlib-funcube-windows-hid.patch
 apply_patch hamlib-windows-precise-time.patch
+# Voce 566: nell'attesa della radio sulla porta COM si dorme invece di girare a vuoto (meta' della CPU in RX)
+apply_patch hamlib-windows-serial-wait.patch
 python3 "$script_dir/tests/test_hamlib_funcube_patch.py" hamlib-src
 cd hamlib-src
 ./bootstrap
@@ -39,5 +41,9 @@ gcc -DNDEBUG -Iinclude lib/precise_time.c \
   "$script_dir/tests/test_hamlib_precise_time.c" \
   -lwinpthread -o test-hamlib-precise-time.exe
 ./test-hamlib-precise-time.exe
+gcc -DNDEBUG -O2 -I. -Iinclude -Ilib -Isrc -DTERMIOS_C='"lib/termios.c"' \
+  "$script_dir/tests/test_hamlib_serial_wait.c" src/sleep.c \
+  -lwinmm -lwinpthread -o test-hamlib-serial-wait.exe
+./test-hamlib-serial-wait.exe
 make -j"$(nproc)"
 make install-strip

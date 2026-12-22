@@ -1,6 +1,7 @@
 #include "NbmStrips.hpp"
 #include "NbmPopupOnlyCombo.hpp"   // voce 407: le tendine della riga unica cambiano solo dall elenco aperto
 #include "NbmHeaderFit.hpp"        // voce 478: cosa sta nella barra blu, secondo la larghezza
+#include "NbmChoicePill.hpp"       // voce 656: showBandNow
 #include "Logger.hpp"
 
 #include <QAction>
@@ -467,6 +468,8 @@ namespace nbm
         if (pills[i]->isChecked () || (selected_ && selected_ (pills[i]))) current = i;
       }
     if (c->currentIndex () != current) c->setCurrentIndex (current);
+    // voce 656: una banda tolta non torna nell elenco nemmeno se e' quella in uso; la tendina chiusa dice comunque dove sei
+    if (bandNow_ && (c == bandCombo_ || c == hdrBand_)) showBandNow (c, current < 0 ? bandNow_ () : QString {});
     return !same;
   }
 

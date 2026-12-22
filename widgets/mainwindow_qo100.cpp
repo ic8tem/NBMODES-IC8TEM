@@ -134,7 +134,7 @@ void MainWindow::nbmQo100Setup ()
 // dalle Impostazioni (o all'avvio): coppia crossband, SDR, liste
 void MainWindow::nbmQo100Apply (bool fromSettings)
 {
-  check_button_color ();   // pillola QO-100
+  nbmApplyHiddenBands ();   // pillola QO-100, in ogni vista (voce 656)
   bool const on = nbmQo100Enabled ();
   auto const decode = m_settings->value ("NBM/Qo100/Decode", "FT8+FT4").toString ();
   auto const profile = m_settings->value ("NBM/Crossband/Profile").toString ();

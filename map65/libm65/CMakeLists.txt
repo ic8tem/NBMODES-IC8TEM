@@ -376,7 +376,8 @@ if (WSJT_ENABLE_TESTS)
   # il campionamento, il rumore e i guai di IC-7610, SDRplay, ExtIO e TCI) alla rete e al decoder vero di MAP65
   find_package (Qt5Test 5 REQUIRED)     # quello di tests/ vale solo la' dentro
   add_executable (test_nbm_iq_map65 ${CMAKE_SOURCE_DIR}/tests/unit/map65/test_nbm_iq_map65.cpp)
-  set_target_properties (test_nbm_iq_map65 PROPERTIES AUTOMOC ON)
+  # MAP65 si compila in C++14; il ricevitore finto usa Audio/RxGain.hpp, che vuole il C++17 del programma
+  set_target_properties (test_nbm_iq_map65 PROPERTIES AUTOMOC ON CXX_STANDARD 17)
   target_include_directories (test_nbm_iq_map65 PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/map65
     ${CMAKE_CURRENT_BINARY_DIR})
   target_link_libraries (test_nbm_iq_map65 PRIVATE m65impl Qt5::Test Qt5::Network Qt5::Multimedia)

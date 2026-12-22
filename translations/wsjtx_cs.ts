@@ -6403,7 +6403,7 @@ Chyba: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>Vy&amp;hledat</translation>
+        <translation>Vyh&amp;ledat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
@@ -17015,6 +17015,21 @@ je již v CALL3.TXT, chcete jej nahradit?</translation>
         <translation>RX: pouze 2. (sudé)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: obě</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 a FSK441: přijímat jen v jedné periodě T/R, když nevysíláte (přeplněné oblasti, silné nežádoucí stanice). Ve vyloučené periodě se nic nedekóduje a displej MS ji zobrazí šedě; kliknutím na displej MS ji přesto dekódujete. Při zapnutém Povolit Tx rozhoduje sekvence a perioda protistanice se přijímá vždy. Ukládá se pro každý mód.</translation>
@@ -23341,6 +23356,10 @@ Po zavření druhé instance zvolte Opakovat.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Důvěryhodné pro tuto relaci: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Když je Bypass zapnutý, zadržené dekódování se zobrazí hned, se značkou [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27238,6 +27257,38 @@ Po stisku OK se rádio znovu připojí: před vysíláním zkontrolujte PTT.</tr
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Kopie: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (země nenalezena v cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nenačten)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, jen WAE: Filtry používají zemi DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtry jsou vypnuty a jsou nastaveny jiné filtry: zapněte je ručně</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtr je v JTDX vypnutý, nezkopírované položky: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>seznam ignorovaných již obsahuje značky (%1): ručně zapněte «Skrýt › seznam ignorovaných»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES tento režim nemá)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES vždy spouští MSK144 s %2 Hz)</translation>
     </message>
 </context>
 <context>

@@ -17011,6 +17011,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: เฉพาะคาบที่ 2 (คู่)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ทั้งสอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ที่ 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: ที่ 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 และ FSK441: รับเฉพาะในคาบ T/R เดียวเมื่อไม่ได้ส่ง (พื้นที่หนาแน่น สถานีแรงที่ไม่ต้องการ) ในคาบที่ยกเว้นจะไม่ถอดรหัสอะไรเลย และจอแสดง MS จะแสดงคาบนั้นเป็นสีเทา คลิกที่จอแสดง MS เพื่อถอดรหัสคาบนั้นได้อยู่ดี เมื่อเปิดใช้ TX ลำดับ QSO เป็นตัวกำหนด และคาบของอีกสถานีจะถูกรับเสมอ จดจำแยกตามแต่ละโหมด</translation>
@@ -23337,6 +23352,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>เชื่อถือสำหรับเซสชันนี้: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>เมื่อเปิด «ข้าม» การถอดรหัสที่ค้างไว้จะแสดงทันทีพร้อมเครื่องหมาย [BYP]</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27230,6 +27249,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>สำเนา: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ไม่พบประเทศใน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (ไม่ได้อ่าน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, เฉพาะ WAE: ตัวกรองใช้ประเทศตาม DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>ตัวกรองปิดอยู่และมีตัวกรองอื่นตั้งไว้: เปิด «ตัวกรอง» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>ตัวกรองใน JTDX ปิดอยู่ รายการที่ไม่ได้คัดลอก: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>รายการเพิกเฉยมีสัญญาณเรียกขานอยู่แล้ว (%1): เปิด «ซ่อน › รายการเพิกเฉย» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES ไม่มีโหมดนี้)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES เริ่ม MSK144 ที่ %2 Hz เสมอ)</translation>
     </message>
 </context>
 <context>

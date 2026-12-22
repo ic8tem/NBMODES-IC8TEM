@@ -225,9 +225,10 @@ If this check fails, inspect the `hamlib_branch` setting in
 `.github/workflows/ci.yml` before continuing.
 
 Windows CI applies compatibility patches from the WSJT-X checkout before
-building Hamlib. These fix FUNcube Windows HID handling and a clock-selection
+building Hamlib. These fix FUNcube Windows HID handling, a clock-selection
 check that otherwise prevents Hamlib 4.7.2 from building with current MSYS2
-UCRT64 packages. Apply the same patches below.
+UCRT64 packages, and a busy loop that uses a CPU core while waiting for a rig
+on a serial port. Apply the same patches below.
 
 [source,bash]
 ----
@@ -237,10 +238,12 @@ git clone --depth 1 --branch "$HAMLIB_BRANCH" \
 cd hamlib-src
 git apply --check \
   ../src/.github/patches/hamlib-funcube-windows-hid.patch \
-  ../src/.github/patches/hamlib-windows-precise-time.patch
+  ../src/.github/patches/hamlib-windows-precise-time.patch \
+  ../src/.github/patches/hamlib-windows-serial-wait.patch
 git apply \
   ../src/.github/patches/hamlib-funcube-windows-hid.patch \
-  ../src/.github/patches/hamlib-windows-precise-time.patch
+  ../src/.github/patches/hamlib-windows-precise-time.patch \
+  ../src/.github/patches/hamlib-windows-serial-wait.patch
 ----
 
 If cloning or either patch command fails, stop and check the selected Hamlib
@@ -455,10 +458,12 @@ git -C ../src show HEAD:.github/patches/hamlib-funcube-windows-hid.patch \
   > funcube.patch
 git -C ../src show HEAD:.github/patches/hamlib-windows-precise-time.patch \
   > precise-time.patch
+git -C ../src show HEAD:.github/patches/hamlib-windows-serial-wait.patch \
+  > serial-wait.patch
 ----
 
-Stop if either export fails. On a fresh, unpatched Hamlib source checkout,
-use `funcube.patch` and `precise-time.patch` as the inputs to both
+Stop if any export fails. On a fresh, unpatched Hamlib source checkout,
+use `funcube.patch`, `precise-time.patch` and `serial-wait.patch` as the inputs to both
 `git apply --check` and `git apply` in the Hamlib section, then continue the
 build. These exports contain the patches from `HEAD`, without any uncommitted
 patch edits.

@@ -85,6 +85,15 @@ private slots:
     QVERIFY (from > 0 && wait > from);
     QVERIFY (script > wait);
     QVERIFY (tries > wait);
+    // voce 671: ogni attesa dice anche qual e', se no la finestra principale parla solo della prima
+    for (auto const& w : {qMakePair (QStringLiteral ("until the other NBMODES windows are closed"), QStringLiteral ("Wait::OtherWindows")),
+                          qMakePair (QStringLiteral ("until MAP65 and QMAP are closed"), QStringLiteral ("Wait::Programs"))})
+      {
+        int const said = text.indexOf (w.first, from), reason = text.indexOf (w.second, from);
+        QVERIFY2 (said > 0 && reason > said && reason < text.indexOf (QStringLiteral ("return false;"), said), qPrintable (w.second));
+      }
+    int const reset = text.indexOf (QStringLiteral ("waiting_ = Wait::None;"), from);
+    QVERIFY (reset > from && reset < wait);
   }
 
   // le variabili non restano ai processi figli

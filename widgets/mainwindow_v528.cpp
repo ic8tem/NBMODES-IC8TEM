@@ -272,6 +272,8 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbm1024Check (qEnvironmentVariable ("NBM_V1024_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_CLOW_CHECK"))   // voce 583
     QTimer::singleShot (6000, this, [this] {nbmCompactLowCheck (qEnvironmentVariable ("NBM_CLOW_CHECK"));});
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V655_CHECK"))   // voci 655-658
+    QTimer::singleShot (6000, this, [this] {nbmV655Check (qEnvironmentVariable ("NBM_V655_CHECK"));});
   connect (a, &QAction::triggered, this, [this] {
       bool const was = m_settings->value ("NBM/Layout/View1024", false).toBool ();
       m_settings->setValue ("NBM/Layout/View1024", true);
@@ -359,6 +361,7 @@ void MainWindow::nbm1024Enter ()
   if (first)
     {
       nbmCompactLowReset ();   // voce 583: la forma da ricordare e' quella intera della compatta
+      nbmSyncRxPeriodCombos ();   // voce 562: «RX: entrambi» nella fascia
       s.dxSnap.take (qobject_cast<QGridLayout *> (dxW->layout ()));
       s.btnSnap.take (qobject_cast<QGridLayout *> (bw->layout ()));
       s.txSnap.take (ui->gridLayout_6);
@@ -454,14 +457,16 @@ void MainWindow::nbm1024Enter ()
   resize (ui->DX_Call_Button, -1, txH);
   resize (ui->dxCallEntry, -1, txH);
   resize (ui->dxGridEntry, -1, txH);
+  resize (findChild<QWidget *> (QStringLiteral ("nbmClearDx")), -1, txH);
   resize (findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop")), -1, 16);
   resize (dxW, -1, -1);   // voce 562: solo per rimettere uscendo le misure che cambia nbm1024Arrange
   resize (bw, -1, -1);
   if (auto * dg = qobject_cast<QGridLayout *> (dxW->layout ()))
     {
-      QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->label_4, ui->dxGridEntry, ui->labAz};
+      // voce 655: dopo il locatore «Pulisci DX» (nbmDxHead, con l'etichetta «Locatore» nascosta)
+      QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, findChild<QWidget *> (QStringLiteral ("nbmDxHead")), ui->labAz};
       for (auto * w : row) if (w) dg->removeWidget (w);
-      for (int c = 0; c < 5; ++c) dg->setColumnStretch (c, c == 1 || c == 3 ? 1 : 0);
+      for (int c = 0; c < 5; ++c) dg->setColumnStretch (c, c == 1 || c == 2 ? 1 : 0);
       for (int i = 0; i < 5; ++i) if (row[i]) dg->addWidget (row[i], 0, i);
     }
   // pulsanti: Abilita TX, Ferma TX, Monitor / Auto, Log QSO, Altro…; Accorda, Decodifica e Cancella nel menu «Altro…»
@@ -678,6 +683,21 @@ void MainWindow::nbm1024Enforce ()
   for (QWidget * w : {s.maBox.data (), s.vital.data (), s.foot.data (), s.grid.data (), s.tune.data ()})
     hide (w);
   if (!s.commandsOpen) hide (s.commands);   // voce 562
+  // voce 562: «F Tol» e' allineata alla scheda dei comandi (130 px): nel riquadro Comandi stretto basta la sua scritta
+  int const tolW = m_frequencyToleranceLabel ? m_frequencyToleranceLabel->fontMetrics ().horizontalAdvance (m_frequencyToleranceLabel->text ()) + 6 : 0;
+  if (s.commandsOpen && tolW > 0 && m_frequencyToleranceLabel->minimumWidth () > tolW
+      && s.commands && s.commands->isAncestorOf (m_frequencyToleranceLabel))
+    {
+      bool known = false;
+      for (auto& z : s.sized)
+        if (z.w == m_frequencyToleranceLabel)
+          {
+            known = true;
+            z.min = m_frequencyToleranceLabel->minimumSize ();   // carattere cambiato nella 1024: uscendo vale la misura nuova
+          }
+      if (!known) s.sized.append ({m_frequencyToleranceLabel, m_frequencyToleranceLabel->minimumSize (), m_frequencyToleranceLabel->maximumSize ()});
+      m_frequencyToleranceLabel->setMinimumWidth (tolW);
+    }
   hide (ui->DecodeButton);
   hide (ui->EraseButton);
   hide (ui->label_4);   // «Locatore»: il campo accanto a DX basta (prima foto: i campi tagliati)
@@ -805,8 +825,9 @@ bool MainWindow::nbm1024FitDx ()
   if (at < 0 || dxW->width () <= 0) return false;
   auto const m = g->contentsMargins ();
   int need = m.left () + m.right () + ui->labAz->sizeHint ().width ();
-  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry)})
-    need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
+  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry),
+                      findChild<QWidget *> (QStringLiteral ("nbmClearDx"))})
+    if (w) need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
   bool const below = need > dxW->width () && !ui->labAz->text ().isEmpty ();
   int r = 0, c = 0, rs = 0, cs = 0;
   g->getItemPosition (at, &r, &c, &rs, &cs);
@@ -956,6 +977,7 @@ void MainWindow::nbm1024Release ()
           nbmApplyCompactSide (true);
           nbmFitMainArrangementSoon ();
         }
+  nbmSyncRxPeriodCombos ();   // voce 562: di nuovo la scritta intera
   nbmWaitPounceSync ();
   nbm1024SyncAction ();
   LOG_INFO ("Vista 1024 tolta: widget tornati come nella vista compatta" << (rebuild ? " (colonna rifatta)" : ""));
@@ -990,7 +1012,7 @@ void MainWindow::nbm1024Check (QString const& file)
       check (when + QStringLiteral (", vista"), nbm1024On () == in1024, in1024 ? QStringLiteral ("1024") : QStringLiteral ("un'altra"));
     };
   auto view = [this, check, minBand] (QString const& when, bool commands) {
-      nbmDropAlerts ();   // avvisi del collaudo
+      nbmDropAlerts (true);   // avvisi del collaudo; quelli veri del PC di prova restano fuori (nbmCompactLowCheck)
       nbm1024Arrange (true);
       for (int i = 0; i < 3; ++i) QCoreApplication::processEvents (QEventLoop::ExcludeUserInputEvents);
       // fascia: nessun pezzo piu' stretto del suo minimo, nessuno sopra il vicino, livello audio e frequenza ci sono
@@ -1009,13 +1031,15 @@ void MainWindow::nbm1024Check (QString const& file)
                     bad << QStringLiteral ("«%1» tagliato in %2 px").arg (cb->currentText ()).arg (cb->width ());
                 right = x->geometry ().right ();
               }
+      auto const mg = ui->verticalLayout_6->contentsMargins ();
+      if (mg.left () + mg.right () > 0) bad << QStringLiteral ("margini di lato %1 e %2 px, la vista li vuole a zero").arg (mg.left ()).arg (mg.right ());
       check (when + QStringLiteral (", fascia"), bar && bar->isVisible () && bad.isEmpty (), bad.isEmpty () ? QStringLiteral ("%1 px usati").arg (right) : bad.join (QStringLiteral ("; ")));
       auto * level = findChild<QWidget *> (QStringLiteral ("nbmCompactLevel"));
       check (when + QStringLiteral (", livello audio"), level && level->isVisible () && level->visibleRegion ().boundingRect ().size () == level->size ()
              && m_nbm1024->vol && m_nbm1024->vol->isVisible () && m_nbm1024->vol->width () >= m_nbm1024->vol->minimumSizeHint ().width (),
              m_nbm1024->belowOn ? QStringLiteral ("con Vol TX sulla riga dei secondi") : QStringLiteral ("con Vol TX nella fascia"));
       // comandi: visibili, dentro la finestra, scritta intera, nessuno sopra un altro
-      QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, ui->autoButton, ui->stopTxButton, ui->monitorButton,
+      QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, findChild<QWidget *> (QStringLiteral ("nbmClearDx")), ui->autoButton, ui->stopTxButton, ui->monitorButton,
                              ui->logQSOButton, m_nbm1024->more, ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6,
                              ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6, findChild<QWidget *> (QStringLiteral ("nbmG19Auto"))};
       bad.clear ();
@@ -1028,7 +1052,9 @@ void MainWindow::nbm1024Check (QString const& file)
           for (auto * x : area && area->widget () ? area->widget ()->findChildren<QWidget *> () : QList<QWidget *> {})
             {
               if (!x->isVisible () || !(qobject_cast<QAbstractButton *> (x) || qobject_cast<QAbstractSpinBox *> (x) || qobject_cast<QComboBox *> (x))) continue;
-              area->ensureWidgetVisible (x, 0, 0);
+              // tutto il comando: ensureWidgetVisible porta in vista solo il cursore di una casella, e ne restavano fuori 2-3 px
+              QPoint const at = x->mapTo (area->widget (), QPoint {});
+              area->ensureVisible (at.x (), at.y () + x->height () / 2, 0, x->height () / 2 + 1);
               ++n;
               auto * b = qobject_cast<QAbstractButton *> (x);
               if (b && b->fontMetrics ().horizontalAdvance (QString {b->text ()}.remove (QLatin1Char ('&'))) + 4 > b->width ())

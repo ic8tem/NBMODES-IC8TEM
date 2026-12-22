@@ -1,0 +1,258 @@
+diff --git a/lib/termios.c b/lib/termios.c
+--- a/lib/termios.c
++++ b/lib/termios.c
+@@ -45,6 +45,8 @@ static char datestr[64];
+ | This file was taken from rxtx-2.1-7 and adapted for Hamlib.
+ --------------------------------------------------------------------------*/
+ #include <windows.h>
++#include <mmsystem.h>
++#include <stdlib.h>
+ #include <stdio.h>
+ #include <errno.h>
+ #include <time.h>
+@@ -802,6 +804,13 @@ int win32_serial_close(int fd)
+ 
+     if (index->sis) { free(index->sis); }
+ 
++    if (index->sleeping_wait) { timeEndPeriod(1); }
++
++    if (index->raised_thread == GetCurrentThreadId())
++    {
++        SetThreadPriority(GetCurrentThread(), index->old_priority);
++    }
++
+     /* had problems with strdup
+     if ( index->filename ) free( index->filename );
+     */
+@@ -1342,6 +1351,87 @@ static int check_port_capabilities(struct termios_list *index)
+ 
+ }
+ 
++/* 1: win32_serial_select() sleeps while it waits for the rig.
++ * 0: HAMLIB_SERIAL_BUSY_WAIT=1 asks for the old wait, that polls in a busy loop.
++ * Exported so that an application can tell this library from a stock one. */
++int win32_serial_wait_sleeps(void)
++{
++    const char *busy = getenv("HAMLIB_SERIAL_BUSY_WAIT");
++
++    return !busy || !*busy || !strcmp(busy, "0");
++}
++
++/* Windows 11 drops the 1 ms timer of programs with a minimized or hidden window,
++ * unless they opt out. Returns 0 if it may do so. */
++static int keep_fine_timer(void)
++{
++    struct { ULONG Version, ControlMask, StateMask; } throttling = { 1, 4, 0 };
++    /* PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION is 4 */
++    RTL_OSVERSIONINFOW version = { sizeof(version) };
++    LONG (WINAPI *get_version)(RTL_OSVERSIONINFOW *) = (void *) GetProcAddress(
++                GetModuleHandleA("ntdll.dll"), "RtlGetVersion");
++    BOOL (WINAPI *set_information)(HANDLE, int, void *, DWORD) = (void *) GetProcAddress(
++                GetModuleHandleA("kernel32.dll"), "SetProcessInformation");
++
++    if (!get_version || get_version(&version) != 0)
++    {
++        return 0;
++    }
++
++    if (version.dwBuildNumber < 22000)
++    {
++        return 1;
++    }
++
++    return set_information
++           && set_information(GetCurrentProcess(), 4 /* ProcessPowerThrottling */,
++                              &throttling, sizeof(throttling));
++}
++
++/* At the same priority as programs that keep the CPU busy, the end of each Sleep()
++ * puts the thread at the back of the queue: an answer would be seen 50 ms late or
++ * more, and PTT with it. The priority stays up between waits: lowering it gives the
++ * CPU away as well. */
++static void wake_on_time(void)
++{
++    if (GetThreadPriority(GetCurrentThread()) < THREAD_PRIORITY_HIGHEST)
++    {
++        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
++    }
++}
++
++/* Sleep(1) lasts up to 15.6 ms unless the timer runs at 1 ms: ask for that as long
++ * as the port is open. Returns 0, for the old busy wait, if it does not work. */
++static int start_fine_timer(void)
++{
++    LARGE_INTEGER frequency, asleep, woken;
++    int i;
++
++    if (!keep_fine_timer() || timeBeginPeriod(1) != TIMERR_NOERROR)
++    {
++        return 0;
++    }
++
++    QueryPerformanceFrequency(&frequency);
++    Sleep(1); /* ends at a timer tick, anywhere from now */
++
++    /* One short sleep is enough: on a busy computer some of them are long */
++    for (i = 0; i < 10; i++)
++    {
++        QueryPerformanceCounter(&asleep);
++        Sleep(1);
++        QueryPerformanceCounter(&woken);
++
++        if ((woken.QuadPart - asleep.QuadPart) * 1000 < 5 * frequency.QuadPart)
++        {
++            return 1;
++        }
++    }
++
++    timeEndPeriod(1);
++    return 0;
++}
++
+ /*----------------------------------------------------------
+ serial_open()
+ 
+@@ -1437,6 +1527,24 @@ int win32_serial_open(const char *filename, int flags, ...)
+         report("serial_open: test\n");
+     }
+ 
++    if (win32_serial_wait_sleeps())
++    {
++        int priority = GetThreadPriority(GetCurrentThread());
++
++        wake_on_time();
++        index->sleeping_wait = start_fine_timer();
++
++        if (!index->sleeping_wait)
++        {
++            SetThreadPriority(GetCurrentThread(), priority);
++        }
++        else if (priority < THREAD_PRIORITY_HIGHEST)
++        {
++            index->raised_thread = GetCurrentThreadId();
++            index->old_priority = priority;
++        }
++    }
++
+     LEAVE("serial_open");
+     return (index->fd);
+ }
+@@ -3699,6 +3807,73 @@ Serial_select()
+    comments:
+ ----------------------------------------------------------*/
+ #ifndef __LCC__
++/* Wait for received data like the busy loop in win32_serial_select(), without
++ * using a CPU core. Returns 1 with data in the queue, 0 on timeout, -1 on error. */
++static int wait_rx_sleeping(struct termios_list *index, COMSTAT *Stat,
++                            int timeout_usec)
++{
++    LARGE_INTEGER frequency, asleep, woken, now;
++    double left = timeout_usec; /* us */
++    int long_sleeps = 0;
++
++    if (timeout_usec <= 0)
++    {
++        return 0;
++    }
++
++    if (Stat->cbInQue == 0)
++    {
++        wake_on_time(); /* rigctld serves each client from its own thread */
++    }
++
++    QueryPerformanceFrequency(&frequency);
++
++    while (left > 0)
++    {
++        double slept, polling;
++
++        if (Stat->cbInQue != 0)
++        {
++            return 1;
++        }
++
++        QueryPerformanceCounter(&asleep);
++
++        if (long_sleeps < 16)
++        {
++            Sleep(1);
++        }
++        else
++        {
++            hl_usleep(1000); /* the timer got coarse with the port open */
++        }
++
++        QueryPerformanceCounter(&woken);
++
++        if (ClearErrors(index, Stat) == 0)
++        {
++            return -1;
++        }
++
++        QueryPerformanceCounter(&now);
++        slept = (woken.QuadPart - asleep.QuadPart) * 1e6 / frequency.QuadPart;
++        polling = (now.QuadPart - woken.QuadPart) * 1e6 / frequency.QuadPart;
++
++        if (long_sleeps < 16)
++        {
++            long_sleeps = slept > 5000 ? long_sleeps + 1 : 0;
++        }
++
++        /* The busy loop takes 1 ms off the timeout at every turn, whatever the
++         * turn lasted: it waits longer than asked for, and slow rigs may rely on
++         * that. So count how many of its turns, 1 ms plus ClearCommError(), fit
++         * in this one, and leave out the time spent waiting for a CPU. */
++        left -= 1000 * ((slept < 2000 ? slept : 2000) + polling) / (1000 + polling);
++    }
++
++    return Stat->cbInQue != 0;
++}
++
+ int  win32_serial_select(int  n,  fd_set  *readfds,  fd_set  *writefds,
+                          fd_set *exceptfds, struct timeval *timeout)
+ {
+@@ -3767,6 +3942,23 @@ int  win32_serial_select(int  n,  fd_set  *readfds,  fd_set  *writefds,
+         int timeout_usec = timeout ? timeout->tv_sec * 1000000 + timeout->tv_usec :
+                            INT_MAX;
+ 
++        if (index->sleeping_wait)
++        {
++            ret = wait_rx_sleeping(index, &Stat, timeout_usec);
++
++            if (ret < 0)
++            {
++                goto fail;
++            }
++
++            if (ret > 0)
++            {
++                goto end;
++            }
++
++            goto timeout;
++        }
++
+         while (timeout_usec > 0)
+         {
+             SNPRINTF(message, sizeof(message), "wait for data in read buffer%d\n",
+diff --git a/lib/win32termios.h b/lib/win32termios.h
+--- a/lib/win32termios.h
++++ b/lib/win32termios.h
+@@ -138,6 +138,9 @@ struct termios_list
+     OVERLAPPED wol;
+     OVERLAPPED sol;
+     int fd;
++    int sleeping_wait;          /* 1 ms timer held, select() sleeps */
++    unsigned long raised_thread; /* that opened the port, at old_priority */
++    int old_priority;
+     struct termios_list *next;
+     struct termios_list *prev;
+ };
+@@ -150,6 +153,7 @@ int win32_serial_write(int fd, const char *Str, int length);
+ int win32_serial_ioctl(int fd, int request, ... );
+ int win32_serial_fcntl(int fd, int command, ...);
+ struct termios_list *win32_serial_find_port(int);
++__declspec(dllexport) int win32_serial_wait_sleeps(void);
+ /*
+  * lcc winsock.h conflicts
+  */

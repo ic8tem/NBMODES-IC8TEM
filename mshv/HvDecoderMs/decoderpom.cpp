@@ -95,7 +95,8 @@ void HvThr::four2a_c2c(double complex *a,double complex *a1,fftw_plan *pc,int &c
 
     for (int i = 0; i < nfft; ++i) a1[i]=a[i];
 
-    if (nfft<=NSMALL)
+    // IC8TEM-Claude (22/12, voce 566, punto 7): la copia di riserva serve solo mentre si crea il piano (puo' scrivere in a1)
+    if (!found_plan && nfft<=NSMALL)
     {
         int jz=nfft;
         if (iform==0) jz=nfft/2;//iform==0 no in c2c
@@ -118,7 +119,7 @@ void HvThr::four2a_c2c(double complex *a,double complex *a1,fftw_plan *pc,int &c
         cpc++;  //qDebug()<<"c2c====="<<cpc<<nfft;
     }
 
-    if (nfft<=NSMALL)
+    if (!found_plan && nfft<=NSMALL)
     {
         int jz=nfft;
         if (iform==0) jz=nfft/2;//iform==0 no in c2c
@@ -148,13 +149,13 @@ void HvThr::four2a_d2c(double complex *a,double complex *a1,double *d,double *d1
 
     int cfft = nfft;
     if (iform==0) cfft = nfft/2;
-    for (int i = 0; i < nfft; ++i)
-    {
-        if (i<cfft) a1[i]=a[i];
-        d1[i]=d[i];
-    }
+    // IC8TEM-Claude (22/12, voce 566, punto 7): da reale a complesso (iform 0) a1 e' solo l'uscita e la FFT non tocca
+    // l'ingresso d1: niente copia di a in a1 prima, ne' di d1 in d dopo
+    bool const r2c = iform==0;
+    if (!r2c) for (int i = 0; i < cfft; ++i) a1[i]=a[i];
+    for (int i = 0; i < nfft; ++i) d1[i]=d[i];
 
-    if (nfft<=NSMALL)
+    if (!found_plan && !r2c && nfft<=NSMALL)
     {
         for (int i = 0; i<cfft; ++i) aa[i]=a1[i];
     }
@@ -175,17 +176,14 @@ void HvThr::four2a_d2c(double complex *a,double complex *a1,double *d,double *d1
         cpd++;  //qDebug()<<"d2c="<<cpd<<nfft;
     }
 
-    if (nfft<=NSMALL)
+    if (!found_plan && !r2c && nfft<=NSMALL)
     {
         for (int i = 0; i<cfft; ++i) a1[i]=aa[i];
     }
 
     fftw_execute(pd[z]);
-    for (int i = 0; i < nfft; ++i)
-    {
-        if (i<cfft) a[i]=a1[i];
-        d[i]=d1[i];
-    }
+    for (int i = 0; i < cfft; ++i) a[i]=a1[i];
+    if (!r2c) for (int i = 0; i < nfft; ++i) d[i]=d1[i];
 }
 #define NPLIM 20 // reset if > 20 JTMS
 void HvThr::DestroyPlans(fftw_plan *pc,int &cpc,fftw_plan *pd,int &cpd,bool imid)
@@ -1085,6 +1083,19 @@ void PomFt::twkfreq1(double complex *ca,int npts,double fsample,double *a,double
     int x0=0.5*(npts);//x0=0.5*(npts+1)
     double s=2.0/(double)npts;//s=2.0/npts
     if (fsample==0.0) fsample=0.00000001;//2.76
+    // IC8TEM-Claude (22/12, voce 566, punto 3): con a[1]-a[4] a zero (sempre cosi' nell'FT8) il passo di fase e' lo stesso
+    // per tutti i campioni: seno e coseno una volta sola, stessi bit in uscita
+    if (a[1]==0.0 && a[2]==0.0 && a[3]==0.0 && a[4]==0.0)
+    {
+        double dphi=a[0] * (twopi/fsample);
+        double complex wstep=cos(dphi)+sin(dphi)*I;
+        for (int i =0; i<npts; ++i)
+        {
+            w=w*wstep;
+            cb[i]=w*ca[i];
+        }
+        return;
+    }
     for (int i =0; i<npts; ++i)
     {//do i=1,npts
         double x=s*(i-x0);//x=s*(i-x0)
@@ -1950,7 +1961,7 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
                 sum += (int)cw[Nm_ft8_174_91_[i][x]-1];//hv-1
             synd[i]= sum;
             //if( mod(synd(i),2) .ne. 0 ) ncheck=ncheck+1
-            if ( fmod(synd[i],2) != 0 ) ncheck++;
+            if ( synd[i] & 1 ) ncheck++;   // voce 566, punto 6: intero, niente fmod
             //!   if( mod(synd(i),2) .ne. 0 ) write(*,*) 'check ',i,' unsatisfied'
         }
 
@@ -2044,7 +2055,7 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
         //! send messages from check nodes to variable nodes
         for (int i = 0; i < M; ++i)
         {//do i=1,M
-            for (int x = 0; x < 7; ++x)////tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)
+            for (int x = 0; x < nrw_ft8_174_91[i]; ++x)////tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)   (voce 566, punto 6: il settimo si legge solo se c'e')
                 tanhtoc_[i][x]=tanh(-toc_[i][x]/2.0);
         }
 

@@ -87,6 +87,7 @@ namespace nbm
     Q_SIGNAL void profileHeaderChanged (bool inHeader);
     int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
     void setSelectedTest (std::function<bool (QWidget const *)> test) {selected_ = std::move (test);}   // banda corrente
+    void setBandNow (std::function<QString ()> name) {bandNow_ = std::move (name);}   // voce 656: banda in uso, per la tendina
     // pulsante «Stato» della barra in alto: apre e piega la colonna Stato sulle finestre piccole
     QPushButton * asideButton () const {return asideButton_;}
     Q_SIGNAL void asideToggled (bool shown);
@@ -142,6 +143,7 @@ namespace nbm
     QComboBox * hdrMode_ {nullptr};
     QComboBox * hdrBand_ {nullptr};
     std::function<bool (QWidget const *)> selected_;
+    std::function<QString ()> bandNow_;
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;
     QWidget * headerLeft_;

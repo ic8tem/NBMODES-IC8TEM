@@ -17015,6 +17015,21 @@ este deja în CALL3.TXT, vrei să-l înlocuiești?</translation>
         <translation>RX: doar a doua (pară)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ambele</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 și FSK441: recepție doar într-o singură perioadă T/R când nu transmiți (zone aglomerate, stații puternice nedorite). În perioada exclusă nu se decodează nimic, iar afișajul MS o arată în gri; un clic pe afișajul MS o decodează oricum. Cu Activează Tx pornit decide secvența, iar perioada celeilalte stații este recepționată întotdeauna. Salvat pentru fiecare mod.</translation>
@@ -23341,6 +23356,10 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <source>Trusted for this session: %1</source>
         <translation>De încredere pentru această sesiune: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Cu «Ocolire» pornită, o decodare reținută este afișată imediat cu marcajul [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27238,6 +27257,38 @@ Radioul se reconectează când apeși OK: verifică PTT-ul înainte de a transmi
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Copii: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (țară negăsită în cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat necitit)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, doar WAE: Filtrele folosesc țara DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrele sunt oprite și există alte filtre setate: activează-le manual</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtru oprit în JTDX, intrări necopiate: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>lista de ignorare are deja indicative (%1): activează manual «Ascunde › listă de ignorare»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nu are acest mod)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES pornește întotdeauna MSK144 de la %2 Hz)</translation>
     </message>
 </context>
 <context>

@@ -484,7 +484,12 @@ namespace
       appendBoolEffect(plan, QsoReactionEffect::Kind::SetRestart, true);
     }
     if (snapshot.autoSequenceEnabled && !snapshot.doubleClicked && snapshot.mode != "FT4") return;
-    if (snapshot.quickCall && snapshot.doubleClicked) {
+    if (snapshot.quickCall && snapshot.doubleClicked && snapshot.automaticReplyHeld
+        && snapshot.selectionOrigin == DecodedMessageReaction::SelectionOrigin::Udp) {
+      // IC8TEM-Claude (22/12, voce 651): come dopo la ROS alta (voce 396), un programma che risponde da solo ai CQ prende il
+      // nominativo e basta: con la scheda audio caduta rimetteva la radio in TX senza nessuno davanti
+      plan.heldAfterFault = true;
+    } else if (snapshot.quickCall && snapshot.doubleClicked) {
       QsoReactionEffect effect;
       effect.kind = QsoReactionEffect::Kind::SetAutoEnabled;
       effect.boolValue = true;
@@ -1068,16 +1073,18 @@ namespace DecodedMessageReaction
     }
 
     bool const fullDuplexBlocked = fastPolicy && snapshot.fullDuplexEnabled && snapshot.txing;
-    bool const reply = direct && fields.exchange != "73" && !fullDuplexBlocked
+    bool const answers = direct && fields.exchange != "73" && !fullDuplexBlocked
       && ((snapshot.waitFeaturesEnabled && !snapshot.autoButtonChecked) || nccc);
+    bool const reply = answers && !snapshot.automaticReplyHeld;   // voce 651
 
-    if (reply && slowPolicy && snapshot.specOp == SpecOp::HOUND
+    if (answers && slowPolicy && snapshot.specOp == SpecOp::HOUND
         && (message.mid(4, 2).contains("15") || message.mid(4, 2).contains("45"))) {
       plan.disposition = ReactionDisposition::IgnoreDecode;
       plan.reason = "hound ignores slow decode from wrong time slot";
       return plan;
     }
 
+    plan.heldAfterFault = answers && !reply;
     if (reply) {
       appendEffect(plan, QsoReactionEffect::Kind::ResetWatchdog);
       appendEffect(plan, QsoReactionEffect::Kind::ProcessAutomaticSelectionNow);

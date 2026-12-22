@@ -23,6 +23,8 @@ class QSettings;
 class QSlider;
 class QCheckBox;
 class QLabel;
+class QMenu;
+class QPushButton;
 namespace nbm {class FlowLayout;}
 class Configuration;
 
@@ -38,6 +40,7 @@ public:
   Q_SIGNAL void nbmShowMain ();
   void setGpuRendering (bool on);   // NBMODES-IC8TEM
   CPlotter * nbmPlotter () const;   // IC8TEM-Claude (10/12, voce 185): maschera delle portanti fisse
+  QList<QAction *> nbmLookActions () const;   // IC8TEM-Claude (22/12, voce 657): «Linee e ora», anche per ☰ › Vista
   bool gpuRendering () const;
 
 public:
@@ -138,6 +141,12 @@ private:
   QSlider * m_nbmSpeed {nullptr};
   // IC8TEM-Claude (16/12, voce 426, IK3JLT: «non si riesce a stringerlo»): testata che va a capo e `Scale' come in JTDX
   void nbmFitHeader (int width);
+  // IC8TEM-Claude (22/12, voce 657, CE3SX): «Linee e ora», linee RX e TX intere o solo in alto e ora a sinistra o a destra
+  void nbmBuildLook (QWidget * head);
+  void nbmLookChanged ();
+  QMenu * m_nbmLook {nullptr};
+  QPushButton * m_nbmLookBtn {nullptr};
+  bool m_barsOnTop {false};
   QCheckBox * m_nbmScale {nullptr};
   bool m_bScale {false};
   bool m_nbmControlsReady {false};

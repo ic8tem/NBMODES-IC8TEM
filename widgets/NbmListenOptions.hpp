@@ -40,7 +40,8 @@ namespace nbm
       switch (id)
         {
         case Depth: return depth;
-        case Sensitive: case LatePhase: case ApFilter: case RigRxFilter: return ft;
+        case Sensitive: case LatePhase: case RigRxFilter: return ft;
+        case ApFilter: return {"FT8", "FT4", "Q65", "JT65", "FST4"};   // voce 646: dove il decoder segna a1...a9 e q1...q5
         case Rc9Jtdx: case B8Extra:   // voce 439: solo FT8 multithread
         case ApHistory: case ReduceFalse: case Drift: case DriftMax: case CandThin: case Agcc: case HideDupes: return ft8;
         case Fsk441SecondDecoder: case NoClicks: return fsk;

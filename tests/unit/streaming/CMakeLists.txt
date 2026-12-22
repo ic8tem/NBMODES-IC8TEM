@@ -483,8 +483,9 @@ if (WSJT_BUILD_UTILS)
     list (APPEND streaming_msk144_rows modeChangeKeepsTheDecoderState)
   endif ()
 endif ()
-set (streaming_msk144_environment)
-set (streaming_msk144_timeout 300)
+# IC8TEM-Claude (22/12, terzo giro di prove): da sole 156 e 197 s, col PC carico oltre i 300 s di ctest e di QtTest
+set (streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=900000")
+set (streaming_msk144_timeout 900)
 # Sanitizer builds decode several times slower and leave out the parity sweeps; CI's
 # sanitizer legs also build without WSJT_BUILD_UTILS, so there only placement and the
 # phase_eq errors run.
@@ -492,7 +493,7 @@ if (WSJT_ENABLE_TSAN OR WSJT_ENABLE_ASAN_UBSAN)
   list (REMOVE_ITEM streaming_msk144_rows recording120500MatchesTheGui recording120800MatchesTheGui
     simulatedSignalsMatchTheGui modeChangeKeepsTheDecoderState)
   set (streaming_msk144_timeout 1200)
-  list (APPEND streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=1200000")
+  set (streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=1200000")
 endif ()
 if (WSJT_ENABLE_TSAN)
   list (APPEND streaming_msk144_environment "TSAN_OPTIONS=${wsjt_tsan_fortran_options}")

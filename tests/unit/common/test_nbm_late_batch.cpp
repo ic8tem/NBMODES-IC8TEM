@@ -380,6 +380,54 @@ private slots:
     QVERIFY (!same ("9A6T K1ABC <...>", "9A6T K1ABC"));
   }
 
+  // voci 642 e 643 (IK0NHT): i nominativi che il filtro anti-falsi cerca negli elenchi; le altre parole della riga al loro
+  // posto non lo sono. Righe vere dei registri di IK0NHT e di IC8TEM, tranne quelle dei contest
+  void callsignsToCheck_data ()
+  {
+    QTest::addColumn<QStringList> ("calls");
+    auto const row = [] (char const * message, QStringList const& calls) {QTest::newRow (message) << calls;};
+    row ("CQ DX MI7XHT IO64", {"MI7XHT"});
+    row ("CQ RU IK5AFJ JN53", {"IK5AFJ"});
+    row ("CQ CERT LU4OC FG75", {"LU4OC"});
+    row ("CQ ASIA K3RA FM19", {"K3RA"});
+    row ("CQ DX AM150H", {"AM150H"});
+    row ("CQ WWFF JL1IOC/P QM08", {"JL1IOC/P"});
+    row ("SP2LQR RR73; SP9IML <...> -06", {"SP2LQR", "SP9IML"});
+    row ("IU0XBI RR73; S54E <4S7KKG> -14", {"IU0XBI", "S54E"});
+    row ("SV1AVT RR73; F4IOE <EM35UARL> -04     a7", {"SV1AVT", "F4IOE"});
+    row ("K1ABC W9XYZ 3A EMA", {"K1ABC", "W9XYZ"});              // Field Day
+    row ("K1ABC W9XYZ R 17B EMA", {"K1ABC", "W9XYZ"});
+    row ("TU; K1ABC W9XYZ 579 PA", {"K1ABC", "W9XYZ"});          // RTTY Roundup
+    row ("K1ABC W9XYZ 589 0013", {"K1ABC", "W9XYZ"});
+    row ("<G4ABC> <PA9XYZ> 570007 JO22DB", {"G4ABC", "PA9XYZ"}); // VHF europei
+    // come prima
+    row ("CQ RA9UFJ NO33", {"RA9UFJ"});
+    row ("QRZ IK0NHT", {"IK0NHT"});
+    row ("DE IK0NHT JN61", {"IK0NHT"});
+    row ("SV2CWV JA2JBT -16", {"SV2CWV", "JA2JBT"});
+    row ("9A1CCB GJ0KYZ RR73", {"9A1CCB", "GJ0KYZ"});
+    row ("IK1WGX JR5JAQ JN44", {"IK1WGX", "JR5JAQ"});
+    row ("EA5GQB/P M8SFC R-13", {"EA5GQB/P", "M8SFC"});
+    // dopo la direzione e dopo «RR73;» deve esserci un nominativo: la parola resta da cercare, e lì la riga si scarta
+    row ("CQ DX RR73", {"RR73"});
+    row ("CQ DX", {"DX"});
+    row ("SP2LQR RR73;", {"SP2LQR", "RR73;"});
+    row ("SP2LQR RR73; JN61", {"SP2LQR", "JN61"});
+    row ("TU; K1ABC 579", {"K1ABC", "579"});
+    row ("CQ 253 TI8AGV JK77", {"253", "TI8AGV"});               // con un numero: falsa
+    row ("CQ ZL4DXX/7 AB12", {"ZL4DXX/7"});
+    row ("TNX 73 GL", {"TNX", "73"});
+  }
+
+  void callsignsToCheck ()
+  {
+    QFETCH (QStringList, calls);
+    auto const w = nbm::late::lateNorm (QString::fromUtf8 (QTest::currentDataTag ())).split (' ');
+    QStringList got;
+    for (int i = 0; i < w.size (); ++i) if (!nbm::late::notACallsign (w, i)) got << w[i];
+    QCOMPARE (got, calls);
+  }
+
   void hourlyLine ()
   {
     nbm::late::LateHour h;

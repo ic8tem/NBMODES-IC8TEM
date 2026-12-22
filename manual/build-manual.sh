@@ -34,6 +34,10 @@ for L in $LANGS; do
   # HTML per la stampa (CSS completo) e PDF A4
   pandoc "$SRC" -f markdown+ascii_identifiers -t html5 -s --toc --toc-depth=2 --number-sections \
     --css=print.css --embed-resources --standalone -o "$TMPD/nbm_manual_print_$L.html"
+  # IC8TEM-Claude (22/12, voce 689): nel PDF il collegamento al manuale W&P (manual_wp-<lingua>.html) non porta da nessuna
+  # parte e mostra la cartella del PC dove si e' fatta la stampa: resta il testo, senza collegamento
+  node -e 'const fs=require("fs"),f=process.argv[1];fs.writeFileSync(f,fs.readFileSync(f,"utf8").replace(/<a\s+href="manual_wp-[^"]*"[^>]*>([\s\S]*?)<\/a>/g,(m,x)=>x))' \
+    "$TMPD/nbm_manual_print_$L.html"
   if [ -n "$CHROME" ]; then
     rm -f NBMODES-manuale-$L.pdf
     "$CHROME" --headless --disable-gpu --no-sandbox --no-pdf-header-footer \

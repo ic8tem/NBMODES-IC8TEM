@@ -18153,6 +18153,21 @@ A záró időpontban (vagy a program bezárásakor) megkérdezzük, kéred-e a n
         <translation>RX: csak 2. (páros)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: mindkettő</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 és FSK441: vétel csak az egyik T/R periódusban, amikor nem ad (zsúfolt területek, erős nem kívánt állomások). A kizárt periódusban semmi sem dekódolódik, és az MS kijelző szürkén mutatja; az MS kijelzőre kattintva mégis dekódolja. Bekapcsolt „TX engedélyezése” mellett a sorrend dönt, és az ellenállomás periódusa mindig vételre kerül. Üzemmódonként mentve.</translation>
@@ -22778,6 +22793,8 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>a CPU rajzolja: kevesebb mint 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>a CPU rajzolja: kevesebb mint 6 GB RAM</translation>
@@ -28433,6 +28450,10 @@ A sérült fájl ezen a néven maradt meg:
         <source>Trusted for this session: %1</source>
         <translation>Megbízható ebben a munkamenetben: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bekapcsolt Bypass mellett a visszatartott dekódolás azonnal megjelenik a [BYP] jelöléssel.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32892,6 +32913,38 @@ Az OK megnyomásakor a rádió újracsatlakozik: adás előtt ellenőrizze a PTT
         <source>Message filters</source>
         <translation>Üzenetszűrők</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (az ország nem található a cty.dat-ban)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (a cty.dat nincs beolvasva)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, csak WAE: a Szűrők a DXCC-országot használják)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>a Szűrők ki vannak kapcsolva, és más szűrők is be vannak állítva: kapcsolja be őket kézzel</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>a szűrő ki van kapcsolva a JTDX-ben, át nem másolt bejegyzések: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>a mellőzési listán már vannak hívójelek (%1): kapcsolja be kézzel az „Elrejtés › mellőzési lista” opciót</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (az NBMODES nem ismeri ezt a módot)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (az NBMODES mindig %2 Hz-ről indítja az MSK144-et)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -34072,6 +34125,8 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>olvashatatlan válasz</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34387,6 +34442,8 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH hozzáférés elutasítva: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

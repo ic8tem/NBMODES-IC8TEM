@@ -22,7 +22,8 @@ class TestDecodeOutputPlan final
     ScoringPounce = 1 << 6,
     NonScoringPounce = 1 << 7,
     HideIgnored = 1 << 8,
-    HideWorkedToday = 1 << 9
+    HideWorkedToday = 1 << 9,
+    MineOrDx = 1 << 10
   };
 
   enum FilterOutcome
@@ -661,7 +662,6 @@ private slots:
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
     DecodeOutputPlan::KeywordFilterContext context;
-    context.mode = "FT8";
     context.blacklistEnabled = true;
     context.blacklistKeywords = QStringList {"W1AW"};
 
@@ -719,6 +719,19 @@ private slots:
            "blacklist matched");
     addRow("rejected message does not reset scoring pounce", Blacklist | ScoringPounce,
            KeywordFiltered | FinallyFiltered, "blacklist matched");
+    // voce 616: per me o del DX in corso, si toglie solo da Attivita' di banda; «filtered» la tiene fuori dal W&P
+    addRow("mine, blacklist", Blacklist | MineOrDx,
+           KeywordFiltered | FinallyFiltered | ContinueProcessing, "blacklist matched");
+    addRow("mine, whitelist miss", Whitelist | MineOrDx,
+           KeywordFiltered | FinallyFiltered | ContinueProcessing, "whitelist did not match");
+    addRow("mine does not reset scoring pounce", Blacklist | MineOrDx | ScoringPounce,
+           KeywordFiltered | FinallyFiltered | ContinueProcessing, "blacklist matched");
+    addRow("mine, wait-and-pounce only: as before", Blacklist | MineOrDx | WaitAndPounceOnly | ScoringPounce,
+           KeywordFiltered | FinallyFiltered | ContinueProcessing | ResetPounceScores | DisplayLeft,
+           "blacklist matched");
+    addRow("mine, bypass: as before", Blacklist | MineOrDx | Bypass | ScoringPounce,
+           ContinueProcessing | ResetPounceScores | DisplayLeft, "blacklist matched");
+    addRow("mine, no list matches", MineOrDx, ContinueProcessing | DisplayLeft);
   }
 
   void filterPrecedenceMatrix()
@@ -730,7 +743,6 @@ private slots:
 
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
     DecodeOutputPlan::KeywordFilterContext keywordContext;
-    keywordContext.mode = "FT8";
     keywordContext.alreadyFiltered = options & InitiallyFiltered;
     keywordContext.alwaysPass = options & AlwaysPass;
     keywordContext.passKeywords = QStringList {"W1AW"};
@@ -740,6 +752,7 @@ private slots:
     keywordContext.whitelistKeywords = QStringList {"K9XYZ"};
     keywordContext.bypass = options & Bypass;
     keywordContext.waitAndPounceOnly = options & WaitAndPounceOnly;
+    keywordContext.alwaysShown = options & MineOrDx;
     keywordContext.pounce = options & (ScoringPounce | NonScoringPounce);
     keywordContext.respondPolicy = options & ScoringPounce
       ? AutoRespondPolicy::MaxDistance : AutoRespondPolicy::First;
@@ -781,10 +794,9 @@ private slots:
   void filtersDecideTheSameWhateverWasHiddenBefore()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
-    for (int options = 0; options < 64; ++options)
+    for (int options = 0; options < 128; ++options)
       {
         DecodeOutputPlan::KeywordFilterContext keyword;
-        keyword.mode = "FT8";
         keyword.alwaysPass = options & 1;
         keyword.passKeywords = QStringList {"W1AW"};
         keyword.blacklistEnabled = options & 2;
@@ -795,6 +807,7 @@ private slots:
         keyword.waitAndPounceOnly = options & 16;
         keyword.pounce = options & 32;
         keyword.respondPolicy = AutoRespondPolicy::MaxDistance;
+        keyword.alwaysShown = options & 64;   // voce 616
         auto const alone = DecodeOutputPlan::decideKeywordFilter(message, keyword);
         keyword.alreadyFiltered = true;
         auto const after = DecodeOutputPlan::decideKeywordFilter(message, keyword);
@@ -822,27 +835,38 @@ private slots:
   // filtro delle parole chiave, che la usa anche lui
   void alwaysPassWordsAlone_data()
   {
-    QTest::addColumn<QString>("mode");
     QTest::addColumn<QString>("line");
     QTest::addColumn<QString>("word");
     QTest::addColumn<bool>("anywhere");
     QTest::addColumn<bool>("onlyCaller");
 
     auto const ft8 = QStringLiteral ("060500 -10  0.3 1500 ~  ");
-    QTest::newRow("chi chiama CQ") << "FT8" << ft8 + "CQ W1AW FN31" << "W1AW" << true << true;
-    QTest::newRow("inizio del nominativo") << "FT8" << ft8 + "CQ W1AW FN31" << "W1" << true << true;
-    QTest::newRow("CQ direzionale") << "FT8" << ft8 + "CQ DX W1AW FN31" << "W1AW" << true << true;
-    QTest::newRow("la stazione chiamata") << "FT8" << ft8 + "K9XYZ W1AW -10" << "K9XYZ" << true << false;
-    QTest::newRow("parola del messaggio") << "FT8" << ft8 + "CQ W1AW FN31" << "FN31" << true << false;
-    QTest::newRow("fra < >") << "FT8" << ft8 + "K9XYZ <PJ4/W1AW> RR73" << "PJ4/W1AW" << true << true;
-    QTest::newRow("MSK144") << "MSK144" << "060500 -10  0.3 1500 &  CQ W1AW FN31" << "W1AW" << true << true;
-    QTest::newRow("altra stazione") << "FT8" << ft8 + "CQ W1AW FN31" << "K9XYZ" << false << false;
-    QTest::newRow("parola vuota") << "FT8" << ft8 + "CQ W1AW FN31" << "" << false << false;
+    QTest::newRow("chi chiama CQ") << ft8 + "CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("inizio del nominativo") << ft8 + "CQ W1AW FN31" << "W1" << true << true;
+    QTest::newRow("CQ direzionale") << ft8 + "CQ DX W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("la stazione chiamata") << ft8 + "K9XYZ W1AW -10" << "K9XYZ" << true << false;
+    QTest::newRow("parola del messaggio") << ft8 + "CQ W1AW FN31" << "FN31" << true << false;
+    QTest::newRow("fra < >") << ft8 + "K9XYZ <PJ4/W1AW> RR73" << "PJ4/W1AW" << true << true;
+    QTest::newRow("MSK144") << "060500 -10  0.3 1500 &  CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("altra stazione") << ft8 + "CQ W1AW FN31" << "K9XYZ" << false << false;
+    QTest::newRow("parola vuota") << ft8 + "CQ W1AW FN31" << "" << false << false;
+    // voce 617: le righe che si leggevano male. Il nominativo di chi chiama e' lo stesso con le due scelte
+    QTest::newRow("CQ POTA") << ft8 + "CQ POTA W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("la sigla del CQ non e' un nominativo") << ft8 + "CQ POTA W1AW FN31" << "POTA" << true << false;
+    QTest::newRow("CQ 260, MSK144") << "060500 -10  0.3 1500 &  CQ 260 W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("CQ in JT65") << "0605 -10  0.3 1500 #  CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("CQ in Q65-60") << "1621 -24  2.8  697 :  CQ W1AW FN31" << "W1AW" << true << true;
+    QTest::newRow("CQ in FST4-60") << "0058  16  0.4 1331 `  CQ K9KFR EN71" << "K9KFR" << true << true;
+    QTest::newRow("il locatore non e' un nominativo") << "0058  16  0.4 1331 `  CQ K9KFR EN71" << "EN71" << true << false;
+    QTest::newRow("doppia di una spedizione") << ft8 + "K1ABC RR73; W9XYZ <KH7Z> -08" << "KH7Z" << true << true;
+    QTest::newRow("doppia, uno dei chiamati") << ft8 + "K1ABC RR73; W9XYZ <KH7Z> -08" << "W9XYZ" << true << false;
+    QTest::newRow("RTTY Roundup con TU;") << ft8 + "TU; K1ABC W9XYZ 579 PA" << "W9XYZ" << true << true;
+    QTest::newRow("prefisso davanti") << ft8 + "CQ F/W1AW JN18" << "F/W1AW" << true << true;
+    QTest::newRow("testo senza mittente") << ft8 + "TNX" << "TNX" << true << false;
   }
 
   void alwaysPassWordsAlone()
   {
-    QFETCH(QString, mode);
     QFETCH(QString, line);
     QFETCH(QString, word);
     QFETCH(bool, anywhere);
@@ -850,7 +874,6 @@ private slots:
 
     DecodedText const message {line};
     DecodeOutputPlan::KeywordFilterContext context;
-    context.mode = mode;
     context.passKeywords = QStringList {word};
     for (bool const caller : {false, true}) {
       context.filterBySecondWord = caller;
@@ -873,7 +896,6 @@ private slots:
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ DX W1AW FN31"};
     DecodeOutputPlan::KeywordFilterContext context;
-    context.mode = "FT8";
     context.filterBySecondWord = true;
     context.blacklistEnabled = true;
     context.blacklistKeywords = QStringList {"W1AW"};
@@ -907,6 +929,23 @@ private slots:
     QVERIFY(decision.filtered);
     QCOMPARE(decision.reason, QString {"ignore-list filter"});
     QCOMPARE(continentLookups, 0);
+  }
+
+  // voce 616 (revisione): chi e' nascosto o «Ignora» non ha risposta automatica al mio CQ, ma un QSO si finisce
+  void hiddenCallersGetNoAutomaticAnswer()
+  {
+    auto const line = [] (char const * text) {
+      return DecodedText {QString {"120000 -10  0.3 1500 :  %1"}.arg (QString::fromLatin1 (text))};
+    };
+    for (auto const * text : {"K1ABC W9XYZ EN37", "K1ABC W9XYZ -10", "K1ABC <W9XYZ/P> +05", "K1ABC W9XYZ", "W9XYZ/P K1ABC"})
+      {
+        QVERIFY2(!DecodeOutputPlan::withoutAutomaticAnswer (line (text), false, false), text);
+        QVERIFY2(DecodeOutputPlan::withoutAutomaticAnswer (line (text), true, false), text);
+        QVERIFY2(DecodeOutputPlan::withoutAutomaticAnswer (line (text), false, true), text);
+      }
+    for (auto const * text : {"K1ABC W9XYZ R-10", "K1ABC W9XYZ R+05", "K1ABC W9XYZ R EN37", "K1ABC W9XYZ RRR", "K1ABC W9XYZ RR73",
+                              "K1ABC W9XYZ 73", "K1ABC W9XYZ R-10                      ?"})
+      QVERIFY2(!DecodeOutputPlan::withoutAutomaticAnswer (line (text), true, true), text);
   }
 
   // voce 561: il testo libero del DX non dice chi parla; una riga incerta («?» in colonna 37) il mittente ce l'ha

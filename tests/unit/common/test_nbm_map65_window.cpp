@@ -582,6 +582,17 @@ private Q_SLOTS:
       }
     auto const window = body ("void MainWindow::nbmShowMap65Window ()");
     QVERIFY (window.contains ("nbmIqOutApply ()") && !window.contains ("nbmApplySdrConfig ("));
+    // voce 669: anche la pagina CPU LOAD e l'OK delle Impostazioni, che si possono premere in TX
+    auto const piece = [] (char const * file, QString const& first, QString const& last) {
+        QFile s {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String {file}};
+        if (!s.open (QIODevice::ReadOnly | QIODevice::Text)) return QString {};
+        auto const text = QString::fromUtf8 (s.readAll ());
+        int const from = text.indexOf (first);
+        return from < 0 ? QString {} : text.mid (from, text.indexOf (last, from) - from);
+      };
+    for (auto const& p : {piece ("mainwindow_cpuload.cpp", "key (\"iq_out\"", "\n"),
+                          piece ("mainwindow.cpp", "revisione voce 13): dopo l'OK la sorgente SDR rilegge", "nbmExpRefresh (true)")})
+      QVERIFY2 (p.contains ("nbmIqOutApply ()") && !p.contains ("nbmApplySdrConfig ("), qPrintable (p.left (200)));
   }
 
   void savesByItself ()

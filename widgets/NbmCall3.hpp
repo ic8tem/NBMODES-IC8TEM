@@ -52,7 +52,33 @@ namespace nbm
     // IC8TEM-Claude (8/12): revisione dei locatori fissi (defaults/call3-fissi.txt): se cambia, CALL3.TXT si riscrive subito
     static QString fixedRevision () {return QStringLiteral ("NBMODES 2026-12-08");}
     bool busy () const {return busy_;}
+    // IC8TEM-Claude (22/12, voce 566, sezione 3, punto 1): se le tre fonti sono le stesse dell'ultima fusione, il file resta
+    // com'e': niente 187 MB di picco e 15-30 s di CPU per riscriverlo uguale. L'impronta comprende i locatori fissi e il
+    // CALL3.TXT del programma, mai quello dell'utente: del suo si guarda la prima riga (l'ora dell'ultima fusione, che
+    // G7VRD non tocca), cosi' una copia vecchia o un altro file rimesso al suo posto si rifa'. previousKey vuota =
+    // fusione intera. previousSize: grandezza dopo l'ultima fusione, se il file si e' ristretto si rifa'
+    void setLastMerge (QString const& previousKey, qint64 previousSize) {lastKey_ = previousKey; lastSize_ = previousSize;}
+    static QString sourcesKey (QList<QByteArray> const& data, QString const& installed);   // vuota se manca una fonte
+    static QString mergeKey (QString const& sources, QByteArray const& call3);            // con la prima riga del file
+    static bool sameAsLast (QString const& key, QString const& lastKey, qint64 size, qint64 lastSize)
+    {
+      return !key.isEmpty () && key == lastKey && lastSize > 0 && size >= lastSize - lastSize / 10;
+    }
+    bool unchanged () const {return unchanged_;}      // l'ultimo aggiornamento non ha riscritto il file
+    QString mergedKey () const {return mergedKey_;}
+    qint64 mergedSize () const {return mergedSize_;}
     bool outOfMemory () const {return outOfMemory_;}   // IC8TEM-Claude (22/12, voce 551): l'ultima fusione e' caduta
+    // il lavoro nel thread a parte: fonti scaricate -> CALL3.TXT. Anche per le prove (voce 673)
+    struct Outcome
+    {
+      bool ok {false};
+      QString text {};
+      bool unchanged {false};   // voce 566
+      QString key {};
+      qint64 size {0};
+    };
+    static Outcome mergeFiles (QString const& path, QString const& installed, QList<QByteArray> const& data,
+                               QString const& lastKey = {}, qint64 lastSize = 0);
     void start ();
     // IC8TEM-Claude (18/12, voce 486, sessione generale): alla chiusura. Gli scaricamenti in corso si fermano (CALL3.TXT
     // non e' ancora toccato, si riprova al prossimo avvio); la riscrittura gia' partita no: writeFuture la da' a
@@ -68,6 +94,9 @@ namespace nbm
     QString installed_;
     bool busy_ {false};
     bool outOfMemory_ {false};
+    QString lastKey_, mergedKey_;        // voce 566
+    qint64 lastSize_ {0}, mergedSize_ {0};
+    bool unchanged_ {false};
     bool stopped_ {false};               // voce 486: chiusura, niente piu' scaricamenti ne' riscrittura
     QPointer<QNetworkReply> reply_;      // voce 486: scaricamento in corso (per stopDownloads)
     QFuture<void> write_;                // voce 486: riscrittura di CALL3.TXT in corso (vuoto se non c'e')

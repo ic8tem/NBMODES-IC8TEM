@@ -82,7 +82,8 @@ bool MainWindow::updateRepeatTransmission (QStringList const& words)
   if (m_qsoCompletion && (!m_qsoCompletion->matches (
         m_hisCall, m_mode, nominalRxBand (), m_TRperiod)
       || (!eligible && (m_qsoCompletion->phase != QsoCompletion::Phase::Ordinary
-          || (m_ntx <= 3 && m_qsoCompletion->logState != QsoCompletion::LogState::None)))))
+          || (m_ntx <= 3 && (m_qsoCompletion->logState != QsoCompletion::LogState::None
+                             || m_qsoCompletion->nbmDeclined))))))   // voce 649: QSO nuovo, il «no» era per quello di prima
     endQsoRepeat (QsoRepeatEnd::Superseded);
   if (!eligible) return false;
 
@@ -262,7 +263,8 @@ QsoLogData MainWindow::captureLogQso ()
   data.superFox = m_config.superFox ();
   // IC8TEM-Claude (22/12, voce 586): il segno della Multi Answer si prende con i dati, cosi' vale anche per i QSO che la
   // voce 555 registra piu' tardi (fine TX, in sospeso) e per quelli chiusi con la MA spenta nel frattempo
-  data.nbmMa = nbm::malog::maQsoAtCapture (m_nbmMaOn, m_nbmMaSlotLogging);
+  // voce 667: non quelli fatti nei modi dove la MA non lavora (MSK144, JT65...): vanno nel log di sempre e nei log in rete
+  data.nbmMa = nbm::malog::maQsoAtCapture (nbmMaServing (), m_nbmMaSlotLogging);
   return data;
 }
 
@@ -337,6 +339,17 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
     MessageBox::warning_message (this, tr ("Warning:  DX Call field is empty."));
     if ((m_specOp == SpecOp::NA_VHF || m_specOp == SpecOp::WW_DIGI) && m_config.autoLog ()) return;
   }
+  // voce 649: l'operatore ha gia' annullato la finestra aperta senza il mio 73: adesso il 73 parte, non si richiede
+  if (automatic && context->nbmAloneDeclined) {
+    LOG_INFO ("LOG QSO " << m_hisCall.toStdString () << ": finestra gia' annullata dall'operatore, non si riapre");
+    nbmMaQsoClosed (m_hisCall, context.get (), true);   // per la MA a uno slot il QSO e' finito
+    return;
+  }
+  // voce 649: registrato a mano, il QSO confermato non aspetta piu' (se non e' un altro QSO con la stessa stazione)
+  if (auto const * const w = m_nbmTxSwitchConfirmedQso.waiting ())
+    if (!automatic && Radio::base_callsign (m_hisCall) == m_nbmTxSwitchConfirmedQso.base ()
+        && !nbmTxSwitchAnotherQso (*w->context, nbmTxSwitchPlace ()))
+      m_nbmTxSwitchConfirmedQso.settle ();
   auto data = captureLogQso ();
   // IC8TEM-Claude (9/12, V11, IC8TEM: «lo stesso nominativo, banda e modo entro 10 minuti si registra una volta sola;
   // il pulsante Log QSO registra sempre»): le registrazioni automatiche (RR73 mio, 73 dell'altro, Hound, ...) di un
@@ -373,6 +386,25 @@ void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
         done.context = context;
         done.automatic = true;
         QTimer::singleShot (0, this, [this, done] {applyLogCompletionEffects (done);});
+        return;
+      }
+    // IC8TEM-Claude (22/12, voce 649): il QSO confermato si e' registrato da solo (o la sua finestra Log QSO e' aperta) e
+    // l'operatore preme Log QSO per lo stesso: niente doppione. Premendo di nuovo si registra lo stesso (V11, voce 497)
+    auto const alone = [&same] (QsoLogRequest const& r) {return r.nbmAlone && same (r);};
+    if (!automatic && ((m_openLogQso && alone (*m_openLogQso))
+                       || std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), alone)))
+      {
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << ": registrazione gia' in corso, era confermato senza il mio 73");
+        if (m_openLogQso) waitingFor (); else showStatusMessage (tr ("Log QSO: this QSO is already being logged"));
+        return;
+      }
+    if (!automatic && nbm::logguard::alreadyLoggedAlone (m_nbmLogGuard, m_nbmLoggedAlone, data.call, band, data.mode,
+                                                         QDateTime::currentMSecsSinceEpoch ()))
+      {
+        m_nbmLoggedAlone.remove (nbm::logguard::key (data.call, band, data.mode));
+        LOG_INFO ("LOG QSO " << data.call.toStdString () << " " << band.toStdString () << " " << data.mode.toStdString ()
+                  << ": pulsante Log QSO, ma il QSO confermato e' gia' nel log da solo: non si registra due volte (di nuovo il pulsante = si')");
+        showStatusMessage (tr ("Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway").arg (data.call));
         return;
       }
   }
@@ -432,6 +464,16 @@ void MainWindow::applyLogCompletionEffects (QsoLogRequest const& request)
     // nbmMaMultiStep all'RR73 e la TX resta sua: niente «ferma la TX dopo il log» (prima a coda vuota
     // la TX restava spenta e il CQ non ripartiva; con altri in coda ripartiva solo a periodo iniziato)
     bool const nbmMaSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
+    // IC8TEM-Claude (22/12, voce 649): QSO registrato senza il mio 73 (scelto il CQ, passati 2 minuti): la TX di adesso e' gia'
+    // un'altra cosa e non si spegne; la Multi Answer va avanti solo se era ancora il suo
+    if (request.nbmAlone) {
+      if (!m_nbmMaTarget.isEmpty () && Radio::base_callsign (m_nbmMaTarget) == Radio::base_callsign (request.data.call))
+        {
+          nbmMaQsoClosed (request.data.call, context.get (), request.automatic);
+          m_nbmMaCqAfterQso = nbm::ma::cqAfterLog (m_nbmMaCqAfterQso, true, m_auto);   // voce 697
+        }
+      return;
+    }
     if (!context->defersClear () && !nbmMaSlots) {
       DecodedMessageReaction::applyAutoTxStopAfterLogging (
         m_mode, nbmRepeatTx (), send_rr73_for_tx4 (), [this] {

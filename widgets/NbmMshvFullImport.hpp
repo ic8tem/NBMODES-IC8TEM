@@ -11,6 +11,7 @@
 #ifndef NBM_MSHV_FULL_IMPORT_HPP
 #define NBM_MSHV_FULL_IMPORT_HPP
 
+#include <QCoreApplication>
 #include <QDate>
 #include <QMap>
 #include <QSet>
@@ -165,12 +166,13 @@ namespace nbm
             {
               mode = modeNames ()[idx];
               auto const t = modeTarget (mode);
-              if (t.mode.isEmpty ()) skip ("mod_identifaer", mode + " (NBMODES does not have this mode)");
+              // IC8TEM-Claude (22/12, voce 645): i motivi, qui e per F Tol, nella lingua del programma come quelli di JTDX
+              if (t.mode.isEmpty ()) skip ("mod_identifaer", QCoreApplication::translate ("nbm::SettingsImportDialog", "%1 (NBMODES does not have this mode)").arg (mode));
               else
                 {
                   QVariantMap m {{"Common/Mode", t.mode}};
                   if (!t.subKey.isEmpty ()) m[t.subKey] = t.sub;
-                  add ("mod_identifaer", Decoder, m, t.msPill ? mode + " -> MSK144 (MS pill)" : mode);
+                  add ("mod_identifaer", Decoder, m, t.msPill ? mode + " -> MSK144 (MS)" : mode);
                 }
             }
           else skip ("mod_identifaer", val ("mod_identifaer"));
@@ -246,7 +248,8 @@ namespace nbm
           QStringList t;
           auto const msk = perMode (val ("getdftol_all"), "MSK144");
           if (!msk.isEmpty () && msk.toInt () != kMsk144FtolMax)
-            r.skipped << QString {"getdftol_all: MSK144=%1 (NBMODES always starts MSK144 from %2 Hz)"}.arg (msk).arg (kMsk144FtolMax);
+            r.skipped << "getdftol_all: " + QCoreApplication::translate ("nbm::SettingsImportDialog", "%1 (NBMODES always starts MSK144 from %2 Hz)")
+                                               .arg ("MSK144=" + msk).arg (kMsk144FtolMax);
           for (auto const& p : {qMakePair (QString {"FT8"}, QString {"Ftol_SF"}), qMakePair (QString {"JT65A"}, QString {"Ftol_JT65"}),
                                 qMakePair (QString {"Q65A"}, QString {"Ftol_Q65"})})
             {
@@ -307,7 +310,7 @@ namespace nbm
           else
             {
               used.insert ("tx_watchdog_parms");
-              r.unavailable << "tx_watchdog_parms (" + val ("tx_watchdog_parms") + "): watchdog counted in TX periods";
+              r.unavailable << "tx_watchdog_parms = " + val ("tx_watchdog_parms");   // voce 645, revisione: era in inglese
             }
         }
       if (has ("vd_rx_tx_freq") || has ("static_tx_parms"))

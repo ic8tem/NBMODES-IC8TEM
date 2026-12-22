@@ -325,6 +325,7 @@ void MainWindow::nbmMaHuntStop (QString const& huntWhy)
   m_nbmMaWaveMsgs.clear ();
   nbmTxSwitchMaDrop ();           // voce 555
   m_nbmMaTarget.clear ();
+  nbmMaForgetChosen ();   // voce 694
   m_nbmMaTxTo.clear ();
   m_nbmMaHeardTarget = false;
   m_nbmMaCqAfterQso = false;

@@ -46,6 +46,13 @@ namespace nbm
       items_[id].differs = std::move (differs);
     }
 
+    void Hub::bindReason (Id id, std::function<QString ()> why)
+    {
+      items_[id].why = std::move (why);
+    }
+
+    QString Hub::reason (Id id) const {return items_[id].why ? items_[id].why () : QString {};}
+
     bool Hub::has (Id id) const {return items_[id].box || items_[id].action;}
 
     bool Hub::on (Id id) const
@@ -214,6 +221,11 @@ namespace nbm
     // contava ognuna con la sua e, con «Righe» piu' larga di «Segnale», la riga di «Altro (1)» restava qualche px sotto il vero
     int Block::twoRowsWidth () const
     {
+      return bare_ ? qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr)) : captionedWidth ();
+    }
+
+    int Block::captionedWidth () const
+    {
       int const caps = signal_ ? captionWidth () + line_[0]->spacing () : 0;
       return caps + qMax (rowWidth (BDepth, BAgcc, nullptr), rowWidth (BFilters, BMore, nullptr));
     }
@@ -298,7 +310,7 @@ namespace nbm
         if (c)
           {
             c->setMinimumWidth (capsLeft ? cw : 0);
-            c->setVisible (form != OneRowBare);
+            c->setVisible (form != OneRowBare && !(bare_ && form == TwoRows));
           }
       int const sp = line_[0]->spacing ();
       if (form == OneRow || form == OneRowBare)
@@ -316,7 +328,7 @@ namespace nbm
           auto group = [&] (int at, QLabel * cap, int first) {
               if (form == TwoRows)
                 {
-                  if (cap) line_[at]->addWidget (cap);
+                  if (cap && !bare_) line_[at]->addWidget (cap);
                   for (int i = first; i < first + 4; ++i) line_[at]->addWidget (button_[i]);
                   return at + 1;
                 }
@@ -349,6 +361,14 @@ namespace nbm
       setSizePolicy (pol);
       if (testAttribute (Qt::WA_Resized) && fitting (width ()) != form_) arrange (fitting (width ()));
       updateGeometry ();
+    }
+
+    void Block::setTight (bool on)
+    {
+      if (bare_ == on) return;
+      bare_ = on;
+      arrange (testAttribute (Qt::WA_Resized) ? fitting (width ()) : TwoRows);
+      setWrap (on);
     }
 
     int Block::heightForWidth (int width) const
@@ -554,11 +574,11 @@ namespace nbm
       QString const mode = hub_->mode ();
       for (auto const& l : lines_)
         {
-          bool const applies = listen::applies (l.row.id, mode);
+          QString const why = listen::applies (l.row.id, mode) ? hub_->reason (l.row.id) : whyNot (l.row.id, mode);
           // la riga grigia resta cliccabile, come oggi nei menu: dice solo che qui non ha effetto
-          QString const css = applies ? QString {} : QStringLiteral ("color: #8a919a;");
-          QString const tip = applies ? l.row.tip
-              : whyNot (l.row.id, mode) + (l.row.tip.isEmpty () ? QString {} : QStringLiteral ("\n\n") + l.row.tip);
+          QString const css = why.isEmpty () ? QString {} : QStringLiteral ("color: #8a919a;");
+          QString const tip = why.isEmpty () ? l.row.tip
+              : why + (l.row.tip.isEmpty () ? QString {} : QStringLiteral ("\n\n") + l.row.tip);
           QWidget * const w = l.box ? static_cast<QWidget *> (l.box) : static_cast<QWidget *> (l.name);
           if (w->styleSheet () != css) w->setStyleSheet (css);
           w->setToolTip (tip);

@@ -7001,7 +7001,7 @@ Czerwony — może wystąpić przesterowanie
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Wyszukaj</translation>
+        <translation>Wysz&amp;ukaj</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
@@ -18488,6 +18488,21 @@ O godzinie końca (lub przy zamykaniu programu) zostaniesz zapytany, czy chcesz 
         <translation>RX: tylko 2. (parzysty)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: oba</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 i FSK441: odbiór tylko w jednym okresie T/R, gdy nie nadajesz (zatłoczone okolice, silne niepożądane stacje). W wykluczonym okresie nic nie jest dekodowane, a wyświetlacz MS pokazuje go wyszarzonego; kliknięcie wyświetlacza MS mimo to go dekoduje. Przy włączonym Włącz TX decyduje sekwencja, a okres drugiej stacji jest zawsze odbierany. Zapisywane dla każdego trybu.</translation>
@@ -23115,6 +23130,8 @@ Znak, SNR w dB, odległość lub kraj, ile minut temu. ⧉ otwiera pełną list�
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>rysowany przez CPU: mniej niż 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>rysowany przez CPU: mniej niż 6 GB RAM</translation>
@@ -28833,6 +28850,10 @@ Uszkodzony plik zachowano jako:
         <source>Trusted for this session: %1</source>
         <translation>Zaufane w tej sesji: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Gdy Bypass jest włączony, wstrzymane dekodowanie jest pokazywane od razu z oznaczeniem [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33298,6 +33319,38 @@ Radio zostanie ponownie połączone po naciśnięciu OK: sprawdź PTT przed nada
         <source>Message filters</source>
         <translation>Filtry wiadomości</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (nie znaleziono kraju w cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (nie odczytano cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tylko WAE: Filtry używają kraju DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtry są wyłączone, a ustawione są inne filtry: włącz je ręcznie</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtr w JTDX wyłączony, nieskopiowane wpisy: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>lista ignorowanych zawiera już znaki (%1): włącz ręcznie „Ukryj › lista ignorowanych”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nie ma tego trybu)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES zawsze uruchamia MSK144 od %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -34478,6 +34531,8 @@ Przełącz teraz radio ręcznie na odbiór (lub je wyłącz).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>nieczytelna odpowiedź</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34795,6 +34850,8 @@ Przełącz teraz radio ręcznie na odbiór (lub je wyłącz).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>Dostęp do HamQTH odrzucony: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

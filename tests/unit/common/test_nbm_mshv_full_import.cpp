@@ -51,9 +51,10 @@ private slots:
     QCOMPARE (target (r, "SubMode_Q65").toInt (), 2);
     r = mshvFull::convert (read ("mod_identifaer=2\n"));   // FSK441 -> MSK144 + pillola
     QCOMPARE (target (r, "Common/Mode").toString (), QString {"MSK144"});
+    QCOMPARE (r.changes.first ().mshvText, QString {"FSK441 -> MSK144 (MS)"});   // voce 645, revisione: era «(MS pill)» in ogni lingua
     r = mshvFull::convert (read ("mod_identifaer=10\n"));  // PI4: NBMODES non lo ha
     QVERIFY (!target (r, "Common/Mode").isValid ());
-    QVERIFY (skippedKey (r, "mod_identifaer"));
+    QVERIFY (r.skipped.contains ("mod_identifaer: PI4 (NBMODES does not have this mode)"));   // voce 645
   }
 
   void depthKeepsOtherBits ()
@@ -80,7 +81,7 @@ private slots:
   {
     auto const r = mshvFull::convert (read ("getdftol_all=MSK144=100#FT8=200#JT65A=5000#Q65A=100\n"));
     QVERIFY (!target (r, "Ftol_MSK144").isValid ());
-    QVERIFY (skippedKey (r, "getdftol_all"));
+    QVERIFY (r.skipped.contains ("getdftol_all: MSK144=100 (NBMODES always starts MSK144 from 500 Hz)"));   // voce 645: testo da tradurre
     QCOMPARE (target (r, "Ftol_SF").toInt (), 200);
     QCOMPARE (target (r, "Ftol_Q65").toInt (), 100);
     QVERIFY (!target (r, "Ftol_JT65").isValid ());   // 5000 fuori intervallo
@@ -123,7 +124,7 @@ private slots:
     auto const r = mshvFull::convert (read ("tx_watchdog_parms=2#20#6\n"));
     QVERIFY (!target (r, "Configuration/TxWatchdog").isValid ());
     QCOMPARE (r.unavailable.size (), 1);
-    QVERIFY (r.unavailable[0].startsWith ("tx_watchdog_parms"));
+    QCOMPARE (r.unavailable[0], QString {"tx_watchdog_parms = 2#20#6"});   // voce 645, revisione: niente inglese
   }
 
   void networkAndLog ()

@@ -7688,7 +7688,7 @@ Gult när det är för lågt</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Slå upp</translation>
+        <translation>S&amp;lå upp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
@@ -17944,6 +17944,21 @@ Vid sluttiden (eller när du stänger programmet) får du frågan om du vill ha 
         <translation>RX: endast 2:a (jämn)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: båda</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1:a</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2:a</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 och FSK441: ta emot endast i en T/R-period när du inte sänder (trånga områden, starka oönskade stationer). I den uteslutna perioden avkodas ingenting och MS-displayen visar den gråtonad; ett klick på MS-displayen avkodar den ändå. Med Aktivera Tx på bestämmer sekvensen och motstationens period tas alltid emot. Sparas för varje mod.</translation>
@@ -22444,6 +22459,8 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>ritas av CPU:n: mindre än 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>ritas av CPU:n: mindre än 6 GB RAM</translation>
@@ -28246,6 +28263,10 @@ Den skadade filen har sparats som:
         <source>Trusted for this session: %1</source>
         <translation>Betrodda i denna session: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>När Bypass är på visas en kvarhållen avkodning direkt med markeringen [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32708,6 +32729,38 @@ Radion ansluts på nytt när du trycker på OK: kontrollera PTT innan du sänder
         <source>Message filters</source>
         <translation>Meddelandefilter</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (landet finns inte i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat har inte lästs)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, endast WAE: Filtren använder DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtren är av och andra filter är inställda: slå på dem själv</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter av i JTDX, poster som inte kopierats: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoreringslistan har redan anropssignaler (%1): slå själv på ”Dölj › ignoreringslista”</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har inte detta läge)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES startar alltid MSK144 med %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -33889,6 +33942,8 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
     <message>
         <source>unreadable answer</source>
         <translation>oläsligt svar</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34205,6 +34260,8 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH-åtkomst avvisad: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

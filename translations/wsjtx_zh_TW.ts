@@ -18591,6 +18591,21 @@ At the end time (or when you close the program) you are asked whether you want t
         <translation>RX：僅第 2 個（偶數）</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 全部</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 第 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 第 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 與 FSK441：未發送時只在一個 T/R 週期接收（擁擠地區、強烈的不需要電台）。在排除的週期中不會解碼，MS 顯示會以灰色呈現；在 MS 顯示上按一下仍可解碼。開啟「啟用發送」時由序列決定，且一定會接收對方電台的週期。每個模式各自儲存。</translation>
@@ -23212,6 +23227,8 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>由 CPU 繪製:RAM 少於 3 GB</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>由 CPU 繪製:RAM 少於 6 GB</translation>
@@ -29016,6 +29033,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>本次工作階段中信任:%1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass 開啟時，暫扣的解碼會立即顯示，並帶標記 [BYP]。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33475,6 +33496,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Message filters</source>
         <translation>訊息過濾</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1（在 cty.dat 中找不到該國家）</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1（未讀取 cty.dat）</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1（%2，僅 WAE：過濾器使用 DXCC 國家）</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>過濾器已關閉，但已設定其他過濾條件：請手動開啟過濾器</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX 中過濾器已關閉，未複製的項目：%1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>忽略清單中已有呼號（%1）：請手動開啟「隱藏 › 忽略清單」</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1（NBMODES 沒有此模式）</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1（NBMODES 一律以 %2 Hz 啟動 MSK144）</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -34655,6 +34708,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <source>unreadable answer</source>
         <translation>無法讀取的回應</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34970,6 +35025,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH 存取被拒:%1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

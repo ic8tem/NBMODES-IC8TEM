@@ -79,7 +79,6 @@ namespace DecodeOutputPlan
 
   struct KeywordFilterContext
   {
-    QString mode;
     SpecialOperatingActivity specOp {SpecialOperatingActivity::NONE};
     bool alreadyFiltered {false};
     bool filterBySecondWord {false};
@@ -93,6 +92,11 @@ namespace DecodeOutputPlan
     bool bypass {false};
     bool pounce {false};
     AutoRespondPolicy respondPolicy {AutoRespondPolicy::None};
+    // IC8TEM-Claude (22/12, voce 616; regola della voce 114: i messaggi per me non si nascondono MAI): la riga e' per me o
+    // del DX in corso (nbm::alwaysShown), o e' testo libero durante un QSO («TNX 73 GL»). «nascondi» e «mostra solo» la
+    // buttavano via: ne' Frequenza RX, ne' Multi Answer, ne' auto-sequenza. Ora fanno come le scelte «Nascondi»: la tolgono
+    // solo da Attivita' di banda
+    bool alwaysShown {false};
   };
 
   struct KeywordFilterDecision
@@ -223,6 +227,10 @@ namespace DecodeOutputPlan
   // IC8TEM-Claude (22/12, voce 561): testo libero che non dice chi parla («TNX 73 GL»). Una riga incerta, col «?» in coda
   // («EA8TST DL1TST R-12   ?»), risulta non standard ma il mittente c'e': qui non conta come testo libero
   bool freeTextWithoutSender(DecodedText const& message);
+  // IC8TEM-Claude (22/12, voce 616, revisione): mentre chiamo CQ, chi un filtro nasconde o «Ignora» esclude non ha risposta
+  // automatica, in nessun modo. Chi continua il QSO (R-10, RRR, RR73, 73) si': il mio RR73 puo' essersi perso, e la stazione appena
+  // messa a registro e' gia' fra le «lavorate prima»
+  bool withoutAutomaticAnswer(DecodedText const& message, bool filtered, bool ignored);
   bool shouldDisplayLeft(bool averaged, QString const& mode, SpecialOperatingActivity specOp,
                          bool filtered, bool filtersForWaitAndPounceOnly);
   RoutingDecision decideRouting(DecodedText const& originalMessage, DecodedText const& displayMessage,

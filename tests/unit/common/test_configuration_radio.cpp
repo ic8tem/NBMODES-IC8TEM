@@ -395,6 +395,27 @@ private slots:
     QVERIFY (ui ().tci_tx_audio_check_box->isHidden ());
   }
 
+  // IC8TEM-Claude (22/12, voce 619): i passi della riconfigurazione guidata aprono la loro scheda. «Avanzate» apriva Notifiche
+  void guidedStepsOpenTheirPage ()
+  {
+    auto const& u = ui ();
+    auto * tabs = u.configuration_tabs;
+    QList<QWidget *> const pages {u.general_tab, u.audio_tab, u.radio_tab, u.frequencies_tab, u.advanced_tab};
+    QList<int> const steps {0, 2, 1, 5, configuration_->advanced_tab_index ()};
+    for (int i = 0; i < steps.size (); ++i)
+      {
+        configuration_->select_tab (steps[i]);
+        QCOMPARE (tabs->currentWidget (), pages[i]);
+      }
+    configuration_->select_tab (0);
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlayout.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const code = QString::fromUtf8 (f.readAll ());
+    for (auto const * step : {"{0, tr (\"Callsign and locator\")", "{2, tr (\"Sound cards\")", "{1, tr (\"Radio and CAT\")",
+                              "{5, tr (\"Bands and frequencies\")", "{m_config.advanced_tab_index (), tr (\"Advanced (optional)\")"})
+      QVERIFY2 (code.contains (QString::fromLatin1 (step)), step);
+  }
+
   // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): la linguetta «Avvisi sonori» non c'e' piu', perche'
   // prometteva suoni che NBMODES non fa. Le scelte salvate da chi l'aveva usata restano nel file come sono, ma
   // l'interruttore generale non vale piu': contava un periodo nuovo a ogni riga e nessuno potrebbe piu' spegnerlo.
@@ -407,25 +428,34 @@ private slots:
     for (int i = 0; i < tabs->count (); ++i)
       QVERIFY2 (!tabs->tabText (i).contains ("alert", Qt::CaseInsensitive), qPrintable (tabs->tabText (i)));
 
-    // le caselle nascoste continuano a leggere e a scrivere le chiavi: un OK nelle Impostazioni non le cambia
-    ui ().rig_combo_box->setCurrentText ("None");
-    dialog ().rig_params_ = dialog ().gather_rig_data ();
-    ui ().pbAlerts->setChecked (true);
-    ui ().cbDXCC->setChecked (true);
-    dialog ().accept ();
-    QVERIFY (configuration_->alert_DXCC ());
-    QVERIFY (!configuration_->alert_Enabled ());
-    configuration_.reset ();
-    settings_->sync ();
-    QCOMPARE (settings_->value ("Configuration/alert_Enabled").toBool (), true);
-    QCOMPARE (settings_->value ("Configuration/alert_DXCC").toBool (), true);
-    QCOMPARE (settings_->value ("Configuration/alert_CQ").toBool (), false);
-    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
-    QCOMPARE (ui ().configuration_tabs->indexOf (ui ().alerts_tab), -1);
-    QVERIFY (ui ().pbAlerts->isChecked ());
-    QVERIFY (ui ().cbDXCC->isChecked ());
-    QVERIFY (!ui ().cbCQ->isChecked ());
-    QVERIFY (!configuration_->alert_Enabled ());   // anche per chi li aveva accesi in una versione di prima
+    // le caselle nascoste continuano a leggere e a scrivere le 16 chiavi: un OK nelle Impostazioni non ne cambia nessuna
+    auto& d = dialog ();
+    QStringList const keys {"CQ", "MyCall", "DXCC", "DXCCOB", "Grid", "GridOB", "Continent", "ContinentOB", "CQZ", "CQZOB",
+                            "ITUZ", "ITUZOB", "DXcall", "Wanted", "QSYmessage", "Enabled"};
+    auto const saved = [] (QString const& key) {return "Configuration/alert_" + key;};
+    for (int const odd : {0, 1})   // ogni chiave una volta accesa e una volta spenta
+      {
+        for (int i = 0; i < keys.size (); ++i) settings_->setValue (saved (keys[i]), i % 2 == odd);
+        d.read_settings ();
+        d.initialize_models ();
+        QCOMPARE (ui ().pbAlerts->isChecked (), odd == 1);
+        QVERIFY (!configuration_->alert_Enabled ());   // anche per chi li aveva accesi in una versione di prima
+        for (auto const& key : keys) settings_->remove (saved (key));   // le deve riscrivere l'OK
+        for (QComboBox * audio : std::initializer_list<QComboBox *> {
+                 ui ().sound_input_combo_box, ui ().sound_input_channel_combo_box, ui ().sound_output_combo_box})
+          if (audio->currentIndex () < 0) audio->addItem ("Test");
+        ui ().rig_combo_box->setCurrentText ("None");
+        d.rig_params_ = d.gather_rig_data ();
+        d.setResult (QDialog::Rejected);
+        d.accept ();                          // e' l'OK a scriverle, non la prova
+        QCOMPARE (d.result (), int (QDialog::Accepted));
+        for (int i = 0; i < keys.size (); ++i)
+          {
+            QVERIFY2 (settings_->contains (saved (keys[i])), qPrintable (keys[i]));
+            QVERIFY2 (settings_->value (saved (keys[i])).toBool () == (i % 2 == odd), qPrintable (keys[i]));
+          }
+        QCOMPARE (tabs->indexOf (ui ().alerts_tab), -1);
+      }
   }
 
   // IC8TEM-Claude (11/12, voce 41): elenco radio unico. Le configurazioni salvate con un nome che
@@ -1034,8 +1064,8 @@ private slots:
     configuration_->transceiver_tune (false);
   }
 
-  // voce 592 (revisione): una casella della taratura toccata nelle Impostazioni segna la radio come chiusa senza fermarla.
-  // Dopo Annulla la radio deve tornare buona, se no la TX (voce 591) resterebbe ferma senza che nessuno la riapra
+  // voce 592 (revisione): dopo una casella della taratura toccata nelle Impostazioni e poi Annulla la radio deve restare buona,
+  // se no la TX (voce 591) resterebbe ferma senza che nessuno la riapra
   void calibrationTouchedThenCancelKeepsTheRadio ()
   {
     dialog ().data_mode_ = Configuration::data_mode_none;
@@ -1046,9 +1076,17 @@ private slots:
     QVERIFY (s.server.wait_for ([&] { return configuration_->rig_frequency_known (); }, 3000));
     dialog ().have_rig_ = true;
     dialog ().rig_changed_ = false;
+    // voce 661: si trasmette con le Impostazioni aperte e si tocca la taratura: la fine della TX deve arrivare lo stesso alla
+    // radio (prima il PTT spento si perdeva e, dopo Annulla, la radio restava in trasmissione)
+    configuration_->transceiver_ptt (true);
+    QVERIFY (s.server.wait_for ([&] { return s.activity.rigPtt; }, 3000));
     ui ().calibration_intercept_spin_box->setValue (ui ().calibration_intercept_spin_box->value () + 1.);
-    QVERIFY (!configuration_->is_transceiver_online ());
+    QVERIFY (configuration_->is_transceiver_online ());
+    QVERIFY (dialog ().rig_restart_required (dialog ().saved_rig_params_, false));   // con OK si riapre con la taratura nuova
+    configuration_->transceiver_ptt (false);
+    QVERIFY (s.server.wait_for ([&] { return !s.activity.rigPtt; }, 3000));
     dialog ().reject ();
+    QVERIFY (!dialog ().rig_restart_required (dialog ().saved_rig_params_, false));
     QVERIFY (configuration_->is_transceiver_online ());
     QVERIFY (!configuration_->rig_awaits_frequency ());
     QVERIFY (!s.server.client_disconnected ());

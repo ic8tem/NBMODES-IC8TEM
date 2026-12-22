@@ -3,6 +3,7 @@
 #include <QActionGroup>
 #include <QCheckBox>
 #include <QFile>
+#include <QLabel>
 #include <QPushButton>
 #include <QToolButton>
 #include <QtTest/QtTest>
@@ -34,6 +35,9 @@ private slots:
     QVERIFY (applies (Bypass, "JT6M") && applies (WorkedByGroup, "FSK441"));
     QVERIFY (!applies (HideWorked, "ISCAT") && applies (HideWorked, "FT4"));
     QVERIFY (applies (Rc9Jtdx, "FT8") && !applies (Rc9Jtdx, "FT4") && !applies (B8Extra, "MSK144"));
+    // voce 646: le righe a priori ci sono anche in Q65 (q1...q5), JT65 e FST4: li' la riga era grigia per sbaglio
+    for (auto const& mode : {"FT8", "FT4", "Q65", "JT65", "FST4"}) QVERIFY2 (applies (ApFilter, mode), mode);
+    for (auto const& mode : {"MSK144", "FSK441", "JT9", "WSPR"}) QVERIFY2 (!applies (ApFilter, mode), mode);
     QCOMPARE (blockNb2 ("MSK144"), Nb2Pings);
     QCOMPARE (blockNb2 ("FT8"), Nb2);
   }
@@ -273,6 +277,39 @@ private slots:
     QTRY_VERIFY (block.twoRows ());
   }
 
+  // IC8TEM-Claude (22/12, voce 562): riquadro Comandi della vista 1024 al 125%: due righe senza le scritte prima di andare a
+  // capo, e poi di nuovo com'era
+  void tight_drops_captions_before_wrapping ()
+  {
+    Hub hub;
+    QWidget window;
+    window.resize (1000, 400);
+    Block block {&hub, {}, true, &window};
+    int const two = block.minimumSizeHint ().width ();
+    QCOMPARE (block.captionedWidth (), two);
+    window.show ();
+    QVERIFY (QTest::qWaitForWindowExposed (&window));
+    block.setTight (true);
+    int const bare = block.unwrappedWidth ();
+    QVERIFY (bare < two);
+    QCOMPARE (block.captionedWidth (), two);   // chi decide se stringere vede sempre la stessa misura
+    QVERIFY (block.minimumSizeHint ().width () <= bare);
+    block.resize (bare, block.heightForWidth (bare));
+    QTRY_VERIFY (block.twoRows ());
+    for (auto * l : block.findChildren<QLabel *> ())
+      QVERIFY (!l->isVisibleTo (&block));
+    for (auto * b : block.findChildren<QToolButton *> ())
+      if (b->isVisibleTo (&block))
+        QVERIFY (b->geometry ().right () < block.width () && b->width () >= b->sizeHint ().width ());
+    block.setTight (false);
+    QCOMPARE (block.minimumSizeHint ().width (), two);
+    QVERIFY (!block.hasHeightForWidth ());
+    block.resize (two, 80);
+    QTRY_VERIFY (block.twoRows ());
+    for (auto * l : block.findChildren<QLabel *> ())
+      QVERIFY (l->isVisibleTo (&block));
+  }
+
   void panel_shows_and_sets_the_same_state ()
   {
     Hub hub;
@@ -291,6 +328,37 @@ private slots:
     QVERIFY (!row->isChecked ());
     auto * zap = panel.findChild<QCheckBox *> (QStringLiteral ("nbmListenRow%1").arg (int (Zap)));
     QVERIFY (zap->toolTip ().contains ("FT8") && zap->isEnabled ());
+  }
+
+  // voce 646: dai 50 MHz in su «Trattieni le AP deboli» di serie non fa niente anche in FT8: la riga e' grigia e dice perche'
+  void a_row_can_be_grey_for_another_reason ()
+  {
+    Hub hub;
+    QCheckBox ap;
+    hub.bind (ApFilter, &ap, true);
+    bool vhf = false;
+    hub.bindReason (ApFilter, [&vhf] {return vhf ? QStringLiteral ("dai 50 MHz") : QString {};});
+    hub.setMode ("FT8");
+    Panel panel {&hub, {{Group::Decoding, ApFilter, "AP", "", "aiuto", true}}, {}};
+    panel.show ();
+    auto * row = panel.findChild<QCheckBox *> (QStringLiteral ("nbmListenRow%1").arg (int (ApFilter)));
+    QVERIFY (row);
+    QCOMPARE (row->toolTip (), QString {"aiuto"});
+    QVERIFY (row->styleSheet ().isEmpty ());
+    vhf = true;
+    hub.refresh ();
+    QCOMPARE (row->toolTip (), QString {"dai 50 MHz\n\naiuto"});
+    QVERIFY (!row->styleSheet ().isEmpty () && row->isEnabled ());
+    vhf = false;
+    hub.refresh ();
+    QVERIFY (row->styleSheet ().isEmpty ());
+    hub.setMode ("MSK144");                                    // il modo vince: dice dove vale
+    QVERIFY (row->toolTip ().contains ("Q65"));
+
+    // la soglia e' la stessa della finestra Benchmark: prima qui andava da -24 a 0
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_nbmlisten.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    QVERIFY (f.readAll ().contains ("spin->setRange (nbm::kApHoldMinDb, nbm::kApHoldMaxDb);"));
   }
 };
 

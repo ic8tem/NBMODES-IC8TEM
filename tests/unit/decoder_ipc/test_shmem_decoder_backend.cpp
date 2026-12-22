@@ -184,7 +184,13 @@ void TestShmemDecoderBackend::launchesTheWorkerOnTheSession ()
     QFile file {harness.directory.filePath ("arguments")};
     return file.open (QIODevice::ReadOnly) ? file.readAll () : QByteArray {};
   };
-  QTRY_VERIFY_WITH_TIMEOUT (recorded ().endsWith ("OMP_STACKSIZE=10M\n"), 20000);
+  // IC8TEM-Claude (22/12, voce 566): su Windows la pila dei thread e' quella scritta nell'exe (prenotata, non impegnata)
+#ifdef Q_OS_WIN
+  QByteArray const stack {"OMP_STACKSIZE="};
+#else
+  QByteArray const stack {"OMP_STACKSIZE=10M"};
+#endif
+  QTRY_VERIFY_WITH_TIMEOUT (recorded ().endsWith (stack + '\n'), 20000);
   auto const program = QDir::toNativeSeparators (QStringLiteral (SHMEM_WORKER_DIRECTORY)).toLocal8Bit ();
   auto const path = QDir::toNativeSeparators (harness.directory.path ()).toLocal8Bit ();
   auto const threads = QByteArray::number (qMin (qMax (QThread::idealThreadCount () - 1, 1), 3));
@@ -192,7 +198,7 @@ void TestShmemDecoderBackend::launchesTheWorkerOnTheSession ()
     "-s", harness.key.toLocal8Bit (),
     "--ipc-lock", harness.session.workerLockPath ().toLocal8Bit (),
     "-w", "1", "-m", threads, "-e", program, "-a", path, "-t", path, "-r", path,
-    "OMP_STACKSIZE=10M", ""};
+    stack, ""};
   QCOMPARE (recorded ().split ('\n'), expected);
 }
 

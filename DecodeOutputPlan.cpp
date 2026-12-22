@@ -314,17 +314,16 @@ namespace DecodeOutputPlan
     return decision;
   }
 
-  // la parola che decide con «guarda solo il nominativo di chi chiama»
-  static QString callerWord(QString const& text, QString const& mode)
+  // la parola che decide con «guarda solo il nominativo di chi chiama». IC8TEM-Claude (22/12, voce 617): il mittente lo legge
+  // DecodedText, come nel resto del programma. Prima qui si contavano colonne e parole, e usciva «POTA» da «CQ POTA W1AW FN31»,
+  // il locatore dai CQ in Q65 e FST4 da 60 s in su (ora di 4 cifre: il messaggio comincia due colonne prima) e «579» da
+  // «TU; K1ABC W9XYZ 579 PA». Da un testo libero puo' uscire una parola qualunque («73» da «TNX 73 GL»), come prima
+  static QString callerWord(DecodedText const& message)
   {
-    int const payloadOffset = mode == "FT8" || mode == "FT4"
-      || mode == "Q65" || mode == "FST4" ? 24 : 22;
-    auto const words = text.mid(payloadOffset).split(" ", SkipEmptyParts);
-    if (words.size() < 2) return "___";
-    if (words[1].length() == 2 && words[1].contains(QRegularExpression {"\\w\\w"}))
-      return words.size() > 2 ? words[2] : "___";
-    if (text.contains(";")) return words.size() > 3 ? words[3] : "___";
-    return words[1];
+    QString call;
+    QString grid;
+    message.deCallAndGrid(call, grid);
+    return call;
   }
 
   bool alwaysPasses(DecodedText const& message, KeywordFilterContext const& context)
@@ -332,7 +331,7 @@ namespace DecodeOutputPlan
     if (!context.alwaysPass || context.specOp != SpecOp::NONE) return false;
     QString const text = message.string().replace("<", "").replace(">", "");
     return context.filterBySecondWord
-      ? MessageFilter::startsWithAny(callerWord(text, context.mode), context.passKeywords)
+      ? MessageFilter::startsWithAny(callerWord(message), context.passKeywords)
       : MessageFilter::containsAny(text, context.passKeywords);
   }
 
@@ -347,7 +346,7 @@ namespace DecodeOutputPlan
     bool blacklistMatch = false;
     bool whitelistMiss = false;
     if (context.filterBySecondWord) {
-      selectedWord = callerWord(text, context.mode);
+      selectedWord = callerWord(message);
       blacklistMatch = MessageFilter::startsWithAny(selectedWord, context.blacklistKeywords);
       whitelistMiss = !MessageFilter::startsWithAny(selectedWord, context.whitelistKeywords);
     } else {
@@ -371,11 +370,12 @@ namespace DecodeOutputPlan
     }
     if (rejectedByList) {
       if (!context.bypass) decision.filtered = true;
-      if (!context.waitAndPounceOnly && !context.bypass) {
+      bool const seesAll = context.waitAndPounceOnly || context.bypass;
+      if (!seesAll && !context.alwaysShown) {   // voce 616: la riga per me o del DX in corso continua, «filtered»
         decision.continueProcessing = false;
         return decision;
       }
-      if (shouldResetScores(context)) decision.resetPounceScores = true;
+      if (seesAll && shouldResetScores(context)) decision.resetPounceScores = true;
     }
     return decision;
   }
@@ -391,6 +391,13 @@ namespace DecodeOutputPlan
     QString line = message.string ();
     line.replace (line.lastIndexOf ('?'), 1, ' ');
     return classifyMessageKind (DecodedText {line}) == MessageKind::FreeText;
+  }
+
+  bool withoutAutomaticAnswer(DecodedText const& message, bool filtered, bool ignored)
+  {
+    if (!filtered && !ignored) return false;
+    static QRegularExpression const continuesQso {QStringLiteral ("^(?:R|RO|R[-+]\\d+|RRR|RR73|73)$")};
+    return !continuesQso.match (parseDecodedMessage (message.message ()).exchange).hasMatch ();
   }
 
   MessageKind classifyMessageKind(DecodedText const& message)

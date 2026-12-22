@@ -150,7 +150,16 @@ if (NBM_BUNDLE_VENDOR_DRIVERS)
       install (FILES "${_nbm_drv}/ftdi-d3xx/windows-x86/FTD3XXWU.dll" DESTINATION ${CMAKE_INSTALL_BINDIR})
     endif ()
     install (FILES "${_nbm_drv}/ftdi-d3xx/LICENCE-FTDI-D3XX.txt" "${_nbm_drv}/LEGGIMI.md" DESTINATION drivers)
-    install (DIRECTORY "${_nbm_drv}/icom-ic7610-usb-iq" "${_nbm_drv}/icom-cp210x" DESTINATION drivers)
+    if (_nbm_drv_bits EQUAL 64)
+      # IC8TEM-Claude (22/12, voce 566): il pacchetto a 64 bit gira solo su Windows a 64 bit: senza i driver a 32 bit
+      # pesa 13 MB in meno. Quello a 32 bit li tiene tutti, perche' gira anche su Windows a 64 bit
+      install (DIRECTORY "${_nbm_drv}/icom-ic7610-usb-iq" "${_nbm_drv}/icom-cp210x" DESTINATION drivers
+        PATTERN "setup32.exe" EXCLUDE
+        PATTERN "CP210xVCPInstaller_x86.exe" EXCLUDE
+        PATTERN "x86" EXCLUDE)
+    else ()
+      install (DIRECTORY "${_nbm_drv}/icom-ic7610-usb-iq" "${_nbm_drv}/icom-cp210x" DESTINATION drivers)
+    endif ()
   elseif (NOT APPLE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64|i[3-6]86|x86)$")
     if (_nbm_drv_bits EQUAL 64)
       set (_nbm_ftd3xx_so "${_nbm_drv}/ftdi-d3xx/linux-x86_64/libftd3xx.so.1.1.8")

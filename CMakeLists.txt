@@ -1472,6 +1472,56 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_compact_low_${_nbm_clow_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (Esc, Hound, modi, Multi Answer, ogni vista e tema) e
+  # c'e' ancora al riavvio, con le stesse impostazioni
+  foreach (_nbm_tx1 IN ITEMS tx1 riavvio)
+    add_test (NAME test_wsjtx_tx1_${_nbm_tx1}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-TX1)
+    set_tests_properties (test_wsjtx_tx1_${_nbm_tx1} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=${_nbm_tx1};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/tx1-${_nbm_tx1}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_tx1"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_tx1_${_nbm_tx1} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  set_tests_properties (test_wsjtx_tx1_tx1 PROPERTIES FIXTURES_SETUP tx1_saltato)
+  set_tests_properties (test_wsjtx_tx1_riavvio PROPERTIES FIXTURES_REQUIRED tx1_saltato)
+  # IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista e tema, con le misure di ogni vista, a 1024x705
+  # (1024x768 meno barra delle applicazioni e titolo) in tedesco e in scala 125%; trasmissione in corso e Multi Answer
+  foreach (_nbm_cdx IN ITEMS "viste;;1;it" "1024;1024x705;1;de" "125;819x564;1.25;it")
+    list (GET _nbm_cdx 0 _nbm_cdx_name)
+    list (GET _nbm_cdx 1 _nbm_cdx_size)
+    list (GET _nbm_cdx 2 _nbm_cdx_scale)
+    list (GET _nbm_cdx 3 _nbm_cdx_lang)
+    add_test (NAME test_wsjtx_clear_dx_${_nbm_cdx_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLEARDX-${_nbm_cdx_name} --language ${_nbm_cdx_lang})
+    set_tests_properties (test_wsjtx_clear_dx_${_nbm_cdx_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_cdx_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=dx;NBM_V655_SIZE=${_nbm_cdx_size};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/clear-dx-${_nbm_cdx_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_clear_dx_${_nbm_cdx_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_clear_dx_${_nbm_cdx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, CE3SX), in ogni vista, chiara e scura. Voce 657: linee RX e TX e ora della cascata si scelgono da li'.
+  # Voce 656: una banda tolta con la sua pillola, QO-100 compresa, sparisce da pulsanti e tendine; messa si vede
+  foreach (_nbm_ce3sx IN ITEMS "waterfall_lines;cascata" "band_pills;bande")
+    list (GET _nbm_ce3sx 0 _nbm_ce3sx_name)
+    list (GET _nbm_ce3sx 1 _nbm_ce3sx_part)
+    add_test (NAME test_wsjtx_${_nbm_ce3sx_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VISTE-${_nbm_ce3sx_part})
+    set_tests_properties (test_wsjtx_${_nbm_ce3sx_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=${_nbm_ce3sx_part};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/viste-${_nbm_ce3sx_part}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_${_nbm_ce3sx_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_${_nbm_ce3sx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX
@@ -1549,8 +1599,15 @@ if ((NOT WSJT_BUILD_FORTRAN_OPENMP) OR APPLE)
 else ()
   wsjt_link_fortran_openmp (wsjtx)
   if (WIN32)
-    set_property (TARGET wsjtx APPEND_STRING PROPERTY
-      LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    else ()
+      # IC8TEM-Claude (22/12, voce 566): a 32 bit 512 MB prenotati per l'heap toglievano un quarto degli indirizzi (2 GB)
+      # a tutto il resto; senza, l'heap cresce a pezzi secondo il bisogno
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000")
+    endif ()
   endif ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})

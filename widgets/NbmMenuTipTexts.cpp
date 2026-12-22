@@ -98,6 +98,7 @@ namespace nbm
         {"actionWide_Waterfall", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the large window with waterfall and spectrum."), nullptr, false, false},
         {"actionFast_Graph", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows the pings of the meteor scatter modes (MSK144, FSK441…)."), nullptr, false, false},
         {"nbmActMsDisplay2", QT_TRANSLATE_NOOP ("NbmMenuTips", "A second meteor scatter display, for the second receive channel."), nullptr, false, false},
+        {"nbmMenuWfLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period."), nullptr, true, false},
         {"nbmActSpectrumControls", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the gain, zero and speed controls of the spectrum."), nullptr, false, false},
         {"nbmActCallInfo", QT_TRANSLATE_NOOP ("NbmMenuTips", "Panel with what is known about the chosen callsign."), nullptr, false, false},
         {"nbmMenuQsy", QT_TRANSLATE_NOOP ("NbmMenuTips", "Messages to agree with the DX on another frequency."), nullptr, false, false},

@@ -17832,6 +17832,21 @@ Beigu laikā (vai aizverot programmu) tev jautās, vai vēlies žurnāla ADIF iz
         <translation>RX: tikai 2. (pāra)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: abi</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 un FSK441: kad neraidāt, uztvert tikai vienā T/R periodā (pārpildītas vietas, spēcīgas nevēlamas stacijas). Izslēgtajā periodā nekas netiek dekodēts, un MS displejs to rāda pelēku; klikšķis uz MS displeja to tomēr dekodē. Ja Iespējot Tx ir ieslēgts, izlemj secība, un korespondenta periods vienmēr tiek uztverts. Saglabā katram režīmam atsevišķi.</translation>
@@ -22327,6 +22342,8 @@ Zvana signāls, SNR dB, attālums vai valsts, minūtes atpakaļ. ⧉ atver pilno
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>zīmē CPU: mazāk nekā 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>zīmē CPU: mazāk nekā 6 GB RAM</translation>
@@ -27984,6 +28001,10 @@ Bojātais fails ir saglabāts kā:
         <source>Trusted for this session: %1</source>
         <translation>Uzticami šajā sesijā: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Ja Bypass ir ieslēgts, aizturēts dekodējums tiek parādīts uzreiz ar atzīmi [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -32449,6 +32470,38 @@ Rācija tiek pievienota no jauna, kad nospiežat OK: pirms raidīšanas pārbaud
         <source>Message filters</source>
         <translation>Ziņojumu filtri</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (valsts nav atrasta cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nav nolasīts)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tikai WAE: Filtri izmanto DXCC valsti)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtri ir izslēgti, un ir iestatīti citi filtri: ieslēdziet tos manuāli</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX filtrs ir izslēgts, nenokopētie ieraksti: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignorēto sarakstā jau ir izsaukuma signāli (%1): ieslēdziet «Slēpt › ignorēto saraksts» manuāli</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (programmā NBMODES nav šī režīma)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES vienmēr sāk MSK144 ar %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -33630,6 +33683,8 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
     <message>
         <source>unreadable answer</source>
         <translation>nesalasāma atbilde</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -33947,6 +34002,8 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH piekļuve atteikta: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

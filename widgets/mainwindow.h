@@ -89,6 +89,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateBatch.hpp"    // voce 516
+#include "widgets/NbmWavPrune.hpp"   // voce 566: pulizia dei WAV salvati in sottofondo
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
 #include "widgets/NbmLateBatch.hpp"    // voce 522: nbm::late::PeriodLine
 #include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
@@ -140,6 +141,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "JttyTransmitQueue.hpp"
 #include "QsoProgress.hpp"
 #include "widgets/NbmMultiAnswer.hpp"
+#include "widgets/NbmCloseOrder.hpp"   // voce 696: nbm::closing::UpdateWait
 #include "widgets/NbmBandSchedule.hpp"
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
@@ -190,6 +192,7 @@ namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, v
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
+namespace nbm {namespace tx1 {struct Facts;}}   // IC8TEM-Claude (22/12, voce 658)
 namespace Ui {
 class MainWindow;
 }
@@ -951,7 +954,8 @@ private:
   bool pendingCqAutoRespondIntent() const;
   void displayDecodedTextLine(const DecodedText& dt, const QByteArray& line_read, const QString& distance,
                               bool haveFSpread, float fSpread, bool bDisplayPoints,
-                              DecodeClassification const& classification);
+                              DecodeClassification const& classification,
+                              bool hiddenByFilters);
   QString calculateDistanceAndBearing(const DecodedText& dt);
   void processSuperHoundVerification(const DecodedText& dt);
 
@@ -1014,13 +1018,23 @@ private:
                                     QString const& diagnostic);
   void astroUpdate ();
   void writeAllTxt(QString message);
-  void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance);
+  void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance, bool noAutomaticAnswer = false);
   void trim_view (bool b);
   void foxTest();
   void setColorHighlighting();
   void chkFT4();
   bool elide_tx1_not_allowed () const;
   void toggle_tx1_enabled_preference ();
+  // IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato, widgets/mainwindow_v655.cpp
+  nbm::tx1::Facts nbmTx1Facts () const;
+  void nbmApplyTx1 ();
+  void nbmSetTx1Wanted (bool wanted, char const * where);
+  void nbmMaSkipTx1 ();
+  QAction * nbmSkipTx1Action ();
+  // IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista
+  QWidget * nbmBuildDxHead ();
+  void nbmClearDx (char const * where);
+  bool nbmMaReleaseDx (QString const& call);
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» / «Chiama col rapporto (Tx2)»
   void nbmInstallCallMenu ();
   void nbmCallWithFirstTx (QString const& line, bool leftPane, int tx);
@@ -1272,7 +1286,8 @@ private:
   int m_rx_audio_buffer_frames_active {0};    // size the capture stream was last opened with
   bool m_rx_audio_buffer_restart_pending {false};
   int m_tx_audio_buffer_frames;
-  QThread m_audioThread;
+  // voce 652: nello heap: un filo fermo nel driver della scheda si abbandona, e ~QThread col filo vivo chiuderebbe NBMODES con un errore
+  QThread& m_audioThread {*new QThread};
 
   qint64  m_msErase;
   qint64  m_secBandChanged;
@@ -1506,6 +1521,8 @@ private:
     int path {0};      // 10/12 (voce 200): tratta aperta 0-100 (nbm::ma::pathScore), solo spareggio; 0 = spento
     int trendAdj {0};  // IC8TEM-Claude (10/12, voce 182): bonus/malus dell'andamento dell'SNR (nbm::ma::SnrTrend)
     bool answered {false};  // 18/12 (voce 499): rimesso in coda dalla tacca dopo avermi gia' risposto
+    bool clicked {false};   // voce 694: scelto dall'operatore: valgono le ripetizioni delle Impostazioni, non le prove della MA
+    bool calledMe {false};  // voce 695: mi stava chiamando: se un clic gli toglie il posto torna in coda
   };
   // IC8TEM-Claude (9/12, voce 7): Hound automatico con la coda del Fox (mainwindow_houndauto.cpp)
   void nbmHoundAutoSetup ();
@@ -1572,14 +1589,24 @@ private:
   bool nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
-  void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
+  // voci 693-695 (IU1DOF, 22/12): stazione scelta dall'operatore con la Multi Answer accesa
+  void nbmMaClickServe (QString const& call, bool txWasOff);
+  void nbmMaForgetChosen ();           // il bersaglio non c'e' piu' o l'ha scelto la MA
+  bool nbmMaChosenWaits (bool withQso) const;   // in coda c'e' un'altra stazione cliccata (withQso: o un QSO a meta')
+  void nbmMaTargetYields (QString const& forCall);   // il bersaglio che non mi ha mai risposto lascia il posto; se mi chiamava torna in coda
+  bool nbmMaChosenActive () const;     // il bersaglio e' scelto dall'operatore: contano le ripetizioni delle Impostazioni
+  bool nbmMaNextChosen ();             // ripetizioni finite: un'altra stazione cliccata aspetta? si passa a lei
+  void nbmMaChosenLeft ();
+  int nbmMaRepeatsShown () const;
+  QPair<int, int> nbmMaTargetTries () const;           // chiamate gia' contate e limite, da mostrare
+  void nbmMaQsoLogged (QString const& call, bool closedBefore = false, bool alone = false);   // voce 538: closedBefore dal contesto del QSO
   void nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic);   // voce 538: QSO chiuso in aria
   // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, file della sessione e avviso a fine sessione
   bool nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode, QByteArray const& adif);
   void nbmMaSplitSessionEnd (bool closing);
   static QString nbmMaSplitText (int qsos, QString const& nativeFile);   // voce 584
   void nbmMaSplitTellPrevious ();   // voce 584: file delle sessioni finite con una chiusura senza operatore
-  void nbmMaSplitBox (QString const& text, QString const& dir);
+  QMessageBox * nbmMaSplitBox (QString const& text, QString const& dir);
   void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
@@ -1753,6 +1780,9 @@ private:
   QHash<QString, QString> m_nbmMaToMe;       // W2: nel periodo, chi mi ha risposto (nominativo -> riga)
   QString m_nbmMaPeriod;
   QString m_nbmMaTarget;
+  NbmMaEntry m_nbmMaTargetEntry;       // voce 695: com'era in coda il bersaglio seriale
+  QString m_nbmMaChosen;               // voce 694: nominativo base dell'ultimo bersaglio scelto dall'operatore (vuoto = no)
+  bool m_nbmMaYield {false};           // voce 695: alla prossima decodifica chi non mi ha risposto lascia il posto
   int m_nbmMaTries {0};
   QString m_nbmMaTargetSince;          // 18/12 (voce 499): periodo in cui il bersaglio seriale e' stato preso
   bool m_nbmMaTargetAnswered {false};  // 18/12 (voce 499): il bersaglio seriale mi ha risposto (se no lo lascio dopo 3)
@@ -1816,15 +1846,19 @@ private:
     bool tx1 {false};      // 6/12 (IC8TEM): cliccato dall'operatore, mando il Tx1 (nominativo e locatore) finche' risponde
     QString since;         // 18/12 (voce 499): periodo in cui l'ho preso dalla coda
     bool answered {false}; // 18/12 (voce 499): mi ha risposto almeno una volta (se no lo lascio dopo 3 prove)
+    bool clicked {false};  // voce 694: scelto dall'operatore
+    NbmMaEntry entry;      // voce 695: com'era in coda, per rimettercelo se un clic gli toglie lo slot
   };
   QList<NbmMaSlot> m_nbmMaSlots;
+  int nbmMaSlotLimit (NbmMaSlot const& sl) const;   // voce 694: chiamate al massimo, da mostrare
   bool m_nbmMaCqAfterQso {false};   // 4/12 collaudo passo 4: QSO seriale chiuso dalla MA, a coda vuota si torna in CQ con la TX
   quint64 m_nbmMaCqDial {0};         // frequenza della radio a quel QSO: cambiata la banda, niente CQ automatico
   // IC8TEM-Claude (22/12, voce 553): registrazione chiesta da uno slot della MA (non dal pulsante dell'operatore); file
   // ADIF della sessione MA col log diviso (vuoto finche' non c'e' un QSO) e quanti QSO ci sono andati
   bool m_nbmMaSlotLogging {false};
   QString m_nbmMaSplitFile;
-  int m_nbmMaSplitCount {0};
+  nbm::ma::LogTally m_nbmMaSplitTally;
+  QPointer<QMessageBox> m_nbmMaSplitEnd;   // voce 668: la finestra di fine sessione aperta
   QString m_nbmMaTxLines;       // voce 595: QSO divisi della Multi Answer come righe di wsjtx.log
   QString m_nbmMaTxAttached;    // voce 595: quelle gia' in fondo a txLog
   int m_nbmMaTxErased {0};      // voce 595: quante volte «Cancella il log TX» (una lettura partita prima non vale piu')
@@ -1841,6 +1875,9 @@ private:
   bool m_nbmMaPrevDriving {false};                     // 4/12: la MA trasmetteva nel periodo prima (passate successive)
   QSet<QString> m_nbmMaIgnored;                        // 4/12: tolti dall'operatore, non tornano in coda (fino a MA spenta)
   int nbmMaSlotsEffective () const;
+  // IC8TEM-Claude (22/12, voci 665-667): accesa E in un modo dove lavora (FT8, FT4, Q65 Pile-up). La scelta resta salvata
+  // cambiando modo: TX automatica, tempi del Q65 e log diviso guardano questa, non m_nbmMaOn
+  bool nbmMaServing () const {return m_nbmMaOn && nbm::ma::modeServed (m_mode, SpecOp::Q65_PILEUP == m_specOp);}
   bool nbmMaMultiStep ();
   bool nbmMaMultiWave (char * msgsent, int * itone);
   bool nbmMaEchoTx ();   // 4/12: una riga TX per slot nella finestra RX/TX e in ALL.TXT
@@ -1866,13 +1903,19 @@ private:
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso
   void nbmTxSwitchCancelHeld ();             // il messaggio che lo chiudeva e' stato sostituito in aria
   void nbmTxSwitchAutoCq (bool onAir);       // ritorno AUTOMATICO al CQ: in aria solo finche' si decodifica (onAir false: mai)
-  struct NbmHeldQso {QsoLogData data; std::shared_ptr<QsoCompletion> context;};
+  // atConfirmation: dati presi quando lui ha confermato (voce 649): l'ora di fine e' quella
+  struct NbmHeldQso {QsoLogData data; std::shared_ptr<QsoCompletion> context; bool atConfirmation {false};};
   nbm::txswitch::OwedLogs<NbmHeldQso> m_nbmTxSwitchOwed;   // QSO col messaggio finale interrotto (regola in NbmTxSwitch.hpp)
   QHash<QString, qint64> m_nbmTxSwitchHeard;    // chi mi ha confermato il QSO (RR73, RRR, 73) e quando
   nbm::txswitch::ConfirmedQso<NbmHeldQso> m_nbmTxSwitchConfirmedQso;   // voce 621: il QSO del campo DX call, coi dati di quando lui ha confermato
   QString nbmTxSwitchPlace () const {return m_mode + '|' + nominalRxBand ();}   // voce 621: dove si fa un QSO, «FT8|20m»
   bool nbmTxSwitchKeepConfirmed (QString const& base, bool signoff, QString const& linePlace);
   bool nbmTxSwitchLogAsked (std::shared_ptr<QsoCompletion> const& context) const;
+  void nbmTxSwitchLeftBehind (bool closing = false);   // voce 649: il QSO confermato non aspetta piu' il mio 73? Nel log adesso
+  void nbmTxSwitchLogAlone (NbmHeldQso const& qso, nbm::txswitch::LeftBehind why);
+  void nbmTxSwitchMyFinal ();                   // voce 649: parte il mio messaggio finale, il QSO confermato non aspetta piu'
+  bool nbmTxSwitchAnotherQso (QsoCompletion const& held, QString const& place) const;
+  QSet<QString> m_nbmLoggedAlone;               // voce 649: chiavi (NbmLogGuard) dei QSO registrati cosi'
   bool nbmTxSwitchLogElsewhere ();              // voce 621: parte il mio 73, ma la banda e' cambiata dopo la conferma
   NbmHeldQso nbmTxSwitchCaptureDx ();           // voce 621: dati e contesto del QSO in corso, senza cambiarlo
   QHash<QString, NbmHeldQso> m_nbmTxSwitchMaData;   // dati degli slot MA con l'RR73 in attesa di finire
@@ -2050,6 +2093,8 @@ private:
   void nbmEditIgnoreList ();
   void nbmUpdateCall3 (bool interactive);
   void nbmDailyUpdates ();
+  void nbmDailyFiles ();   // voce 566: CALL3.TXT ed elenco LoTW
+  bool m_nbmCall3Whole {false};   // voce 566: la prossima fusione di CALL3.TXT si fa anche a fonti uguali
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
   // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
@@ -2092,7 +2137,7 @@ private:
   // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
   void nbmClearAlert (QString const& key, bool retry = false);
   void nbmCloseShownAlert ();                // «chiudi» dell'operatore
-  void nbmDropAlerts ();                     // solo per le prove: riquadro vuoto
+  void nbmDropAlerts (bool hold = false);    // solo per le prove: riquadro vuoto; hold: gli avvisi veri restano fuori
   void nbmRefreshAlerts ();
   // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
   bool nbmGuiWatchTxHeld ();
@@ -2318,6 +2363,12 @@ private:
   void nbmSaveFamilyWindows (QString const& family);
   void nbmRestoreFamilyWindows (QString const& family);
   void nbmPruneSavedWav ();
+  // IC8TEM-Claude (22/12, voce 566, punto 2): la pulizia gira in un thread suo, una alla volta e mai insieme a quella del
+  // disco quasi pieno (voce 494)
+  nbm::savedfiles::Pruner m_nbmWavPruner;
+  QFutureWatcher<nbm::savedfiles::Pruned> * m_nbmWavPruneWatch {nullptr};
+  bool m_nbmWavPruneAgain {false};                   // scelta nuova nel menu durante una pulizia: si rifa' con quella
+  QFutureWatcherBase * m_nbmLowDiskWatch {nullptr};
   bool configureModeSetup (QString const& mode);
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();
@@ -2330,6 +2381,13 @@ private:
   void nbmLiveTropoOffer ();   // G4 popup 3
   void nbmModeButtonsDialog ();   // pulsanti dei modi (come MSHV)
   void nbmApplyHiddenBands ();   // IC8TEM-Claude (9/12, voce 18): NBM/HiddenBands su pillole e tendina compatta/MSHV
+  // IC8TEM-Claude (22/12, voce 656): i pulsanti di banda, dalla tabella di widgets/NbmBandVisibility.hpp
+  QVector<QPushButton *> const& nbmBandPills ();
+  void nbmRefreshBandPills ();              // quali si vedono e con che colore (da check_button_color)
+  QString nbmBandNow () const;              // banda in uso, scritta come sulla sua pillola
+  QVector<QPushButton *> m_nbmBandPills;
+  struct NbmBandShown;
+  std::shared_ptr<NbmBandShown> m_nbmBandShown;
   // rc5: collaudo automatico completo (widgets/mainwindow_autotest.cpp)
   struct NbmAutoTest;
   std::shared_ptr<NbmAutoTest> m_nbmAuto;
@@ -2360,6 +2418,7 @@ private:
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
   bool nbmLatePlausible (QString const& message, QString * why);
+  void nbmTakeReport (DecodedText const& line);   // voce 643, revisione
   int nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
   // IC8TEM-Claude (5/12, filtro a priori): decodifiche a priori confermate da PSKReporter o dalla ripetizione
   void nbmApFilterSetup ();
@@ -2473,6 +2532,7 @@ private:
   int nbmCompactLowSnap (int room, int minH) const;
   int nbmG19CommandsMin (int full) const;
   void nbmCompactLowCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_compact_low_*)
+  void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
@@ -2610,7 +2670,9 @@ private:
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
   bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
+  bool nbmFreeTextInQso (DecodedText const&) const;       // testo libero con un DX in corso: puo' essere suo
   bool nbmFilterHides (DecodedText const&);               // voce 576: la finestra Filtri toglie la riga dalla vista
+  bool nbmCqOnlyHides (DecodedText const&) const;         // «CQ/73» toglie la riga da Attivita' di banda
   bool nbmAlwaysPassWord (DecodedText const&) const;      // voce 599: nella riga c'e' una parola di «passa sempre»
   bool nbmAlwaysPassCall (QString const& call) const;     // voce 599: ... o nel nominativo di uno spot del cluster
   bool nbmFilterSkipsCall (DecodedText const&, char const * who);   // voce 576: ... e da chi si chiama da solo
@@ -2774,8 +2836,8 @@ private:
   QString m_nbmBeepPeriod;
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
-  int m_nbmUpdateIdleTicks {0};
-  bool m_nbmUpdateProgramsTold {false};   // voce 631: detto a video che si aspettano MAP65 e QMAP
+  nbm::closing::UpdateWait m_nbmUpdateWait;   // voce 696: stazione, mouse e tastiera fermi da due minuti
+  int m_nbmUpdateWaitTold {0};            // voci 631 e 671: che cosa si e' detto a video che si aspetta (nbm::Updater::Wait)
   bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
 
   void nbmSetupUpdater ();
@@ -2862,6 +2924,7 @@ private:
   void nbmResumeRxAudio ();
   QAudioDeviceInfo nbmPresentDevice (QAudio::Mode mode, bool * present);
   bool nbmReopenTxCard ();
+  void nbmCheckTxCard ();                     // sparita o numeri cambiati: si cerca di nuovo (ogni 5 s e subito prima del PTT)
   bool nbmTxAboutToStart () const;
   bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita o da ricercare: si cerca ogni 5 s
   bool m_nbmRxByName {false};                 // scheda in errore o assente: la prossima apertura la cerca per nome
@@ -2900,7 +2963,10 @@ private:
   bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
   bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
-  bool    m_tx1_enabled_preference {true};
+  bool    m_tx1_enabled_preference {true};   // scelta dell'operatore (falso = Tx1 saltato): cambia solo in nbmSetTx1Wanted
+  QString m_nbmTx1Mode;             // voce 658: modo e attivita' speciale dell'ultima nbmApplyTx1
+  int     m_nbmTx1SpecOp {-1};
+  bool    m_nbmDxClearedInTx {false};   // voce 655: DX tolto a trasmissione partita, il messaggio in aria finisce
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
   QString m_nbmRr73Partner;   // IC8TEM-Claude (8/12, O1): DX (base) che ha mandato «R + locatore»: Tx4 = RR73
   QString m_nbmQsoReportFirstCall;   // IC8TEM-Claude (5/12, revisione): DX (base) del QSO aperto con «Chiama col rapporto (Tx2)»
@@ -3632,6 +3698,19 @@ private:
       DecodeOperatingContext const& context) const;
   bool activeDecodeOperatingContextMatchesCurrent() const;
   void failDecoderStartup(QString const& reason);
+  void nbmDecoderLostStopTx ();   // IC8TEM-Claude (22/12, voce 604): decoder fuori uso, TX ferma (widgets/mainwindow_v496.cpp)
+  bool m_nbmDecoderLost {false};  // voce 604: da li' alla chiusura niente riaccende la TX (canEnableAutoTx, setTuneEnabled)
+  // IC8TEM-Claude (22/12, voce 651): messaggi di guasto che bloccano la finestra (NbmTxMessage.hpp, mainwindow_v496.cpp)
+  void nbmMessageStopTx (QString const& title);
+  bool nbmTxOnOrStarting () const;
+  bool nbmTxHeldByMessage () const;
+  int m_nbmTxMessages {0};        // quanti ne sono aperti: finche' ce n'e' uno la TX non si accende
+  // terza revisione: anche senza messaggio. Un guasto o lo standby ha spento la TX: finche' l'operatore non la riaccende
+  // tacciono l'Aggancio, Wait & Reply, lo Sprint NCCC, l'Hound e i Reply via UDP
+  void nbmFaultTxHold ();
+  void nbmFaultTxHoldEnd ();
+  void nbmFaultTxHeldNote (char const * what);
+  bool m_nbmFaultTxHeld {false};
   bool beginDecode(
       DecodeOwner owner, decoder_params_t const * diagnosticParams = nullptr,
       DecodeOperatingContext const * diagnosticContext = nullptr);

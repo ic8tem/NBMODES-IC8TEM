@@ -6279,7 +6279,7 @@ Kesalahan: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation>&amp;Hapus</translation>
+        <translation>Hap&amp;us</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>
@@ -17011,6 +17011,21 @@ sudah ada di CALL3.TXT, apakah Anda ingin menggantinya?</translation>
         <translation>RX: hanya ke-2 (genap)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: keduanya</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ke-1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: ke-2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 dan FSK441: terima hanya pada satu periode T/R saat tidak memancar (area padat, stasiun kuat yang tidak diinginkan). Pada periode yang dikecualikan tidak ada yang didekode dan tampilan MS menampilkannya abu-abu; klik pada tampilan MS tetap mendekodenya. Dengan Aktifkan Tx menyala, urutan QSO yang menentukan dan periode stasiun lawan selalu diterima. Disimpan untuk setiap mode.</translation>
@@ -23337,6 +23352,10 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Dipercaya untuk sesi ini: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Dengan Bypass aktif, dekode yang ditahan langsung ditampilkan dengan tanda [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27230,6 +27249,38 @@ Radio dihubungkan ulang saat Anda menekan OK: periksa PTT sebelum memancar.</tra
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Salinan: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (negara tidak ditemukan di cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat tidak dibaca)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, hanya WAE: Filter memakai negara DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filter mati dan ada filter lain yang sudah diatur: aktifkan sendiri</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter mati di JTDX, entri yang tidak disalin: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>daftar abaikan sudah berisi tanda panggil (%1): aktifkan sendiri «Sembunyikan › daftar abaikan»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES tidak memiliki mode ini)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES selalu memulai MSK144 dari %2 Hz)</translation>
     </message>
 </context>
 <context>

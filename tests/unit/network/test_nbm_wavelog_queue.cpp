@@ -10,6 +10,7 @@
 #include <QTimer>
 
 #include "Network/Cloudlog.hpp"
+#include "Network/NbmWavelogKey.hpp"
 #include "widgets/NbmWavelogQueue.hpp"
 
 namespace
@@ -195,6 +196,23 @@ private:
     QTest::qWait (100);
     QCOMPARE (nam.payloads.size (), sent);
     QCOMPARE (q.pending (), 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 604, IK0LYL su Mac): all'avvio il portachiavi si apre solo se Wavelog ha un indirizzo; se
+  // manca si apre con le Impostazioni, una volta sola
+  Q_SLOT void keychainAtStartOnlyWithAnAddress ()
+  {
+    nbm::WavelogKey never;   // mai configurato
+    QVERIFY (!never.atStart (QString {}));
+    QVERIFY (!never.atStart (QStringLiteral ("  ")));
+    QVERIFY (never.atSettings ());    // la casella mostra la chiave salvata, se c'e'
+    QVERIFY (!never.atSettings ());   // gia' letta
+
+    nbm::WavelogKey used;
+    QVERIFY (used.atStart (QStringLiteral ("https://wavelog.test")));
+    QVERIFY (!used.atSettings ());
+
+    QVERIFY (!nbm::WavelogKey {}.atSettings ());   // chiave ancora nel .ini, o nessun portachiavi: niente da leggere
   }
 };
 

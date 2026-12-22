@@ -17013,6 +17013,21 @@ finnes allerede i CALL3.TXT, vil du erstatte den?</translation>
         <translation>RX: bare 2. (partall)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: begge</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 og FSK441: motta bare i én T/R-periode når du ikke sender (travle områder, sterke uønskede stasjoner). I den utelatte perioden dekodes ingenting, og MS-visningen viser den grået ut; et klikk på MS-visningen dekoder den likevel. Med Aktiver Tx på bestemmer sekvensen, og motstasjonens periode mottas alltid. Lagres for hver modus.</translation>
@@ -23339,6 +23354,10 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Klarert for denne økten: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Når «Forbigå» er på, vises en holdt dekoding med en gang med merket [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27234,6 +27253,38 @@ Radioen kobles til på nytt når du trykker OK: sjekk PTT før du sender.</trans
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>Kopier: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land ikke funnet i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ikke lest)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, bare WAE: Filtrene bruker DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrene er av, og andre filtre er satt: slå dem på selv</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter av i JTDX, oppføringer som ikke er kopiert: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoreringslisten har allerede kallesignaler (%1): slå på «Skjul › ignoreringsliste» selv</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har ikke denne modusen)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES starter alltid MSK144 med %2 Hz)</translation>
     </message>
 </context>
 <context>

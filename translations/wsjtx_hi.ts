@@ -17013,6 +17013,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: केवल दूसरी (सम)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: दोनों</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: पहली</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: दूसरी</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 और FSK441: जब प्रसारण न हो रहा हो तो केवल एक T/R अवधि में रिसीव करें (भीड़ वाले क्षेत्र, तेज़ अवांछित स्टेशन)। बाहर रखी अवधि में कुछ भी डिकोड नहीं होता और MS डिस्प्ले उसे धूसर दिखाता है; MS डिस्प्ले पर क्लिक करने से वह फिर भी डिकोड हो जाती है। Enable Tx चालू होने पर अनुक्रम तय करता है और दूसरे स्टेशन की अवधि हमेशा रिसीव होती है। हर मोड के लिए सहेजा जाता है।</translation>
@@ -23339,6 +23354,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>इस सत्र के लिए विश्वसनीय: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«बाईपास» चालू होने पर रोका गया डिकोड तुरंत [BYP] चिह्न के साथ दिखाया जाता है।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27234,6 +27253,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>प्रतियाँ: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (देश cty.dat में नहीं मिला)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat पढ़ी नहीं गई)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, केवल WAE: फ़िल्टर DXCC देश का उपयोग करते हैं)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>फ़िल्टर बंद हैं और अन्य फ़िल्टर सेट हैं: «फ़िल्टर» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX में फ़िल्टर बंद है, कॉपी न की गई प्रविष्टियाँ: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>अनदेखा सूची में पहले से कॉलसाइन हैं (%1): «छिपाएँ › अनदेखा सूची» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES में यह मोड नहीं है)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES MSK144 को हमेशा %2 Hz से शुरू करता है)</translation>
     </message>
 </context>
 <context>

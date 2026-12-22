@@ -17011,6 +17011,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: 2번째(짝수)만</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 모두</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1번째</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2번째</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 및 FSK441: 송신하지 않을 때 하나의 T/R 주기에서만 수신합니다 (혼잡한 지역, 원치 않는 강한 국). 제외된 주기에는 아무것도 디코딩하지 않으며 MS 표시에 회색으로 나타납니다. MS 표시를 클릭하면 그래도 디코딩합니다. Enable Tx가 켜져 있으면 시퀀스가 결정하며 상대국의 주기는 항상 수신합니다. 모드마다 저장됩니다.</translation>
@@ -23337,6 +23352,10 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
         <source>Trusted for this session: %1</source>
         <translation>이 세션에서 신뢰함: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«우회»가 켜져 있으면 보류된 디코딩이 [BYP] 표시와 함께 즉시 나타납니다.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27230,6 +27249,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>복사: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (국가가 cty.dat에 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat 읽지 않음)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE만 해당: 필터는 DXCC 국가를 사용합니다)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>필터가 꺼져 있고 다른 필터 조건이 설정되어 있습니다: 필터를 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX에서 필터가 꺼져 있음, 복사하지 않은 항목: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>무시 목록에 이미 호출부호가 있습니다 (%1): «숨기기 › 무시 목록»을 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES에는 이 모드가 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES는 MSK144를 항상 %2 Hz로 시작함)</translation>
     </message>
 </context>
 <context>

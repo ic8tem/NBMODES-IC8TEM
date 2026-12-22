@@ -30,6 +30,15 @@ namespace nbm
       return hook;
     }
 
+    // voce 652, terza revisione: chiamata da closeEvent appena la chiusura e' decisa; main scrive il foglietto (noteClosing).
+    // Fino alla fine di closeEvent la finestra puo' restare ferma parecchi secondi (radio, importazione, decoder): chi faceva
+    // doppio clic in quel momento leggeva «non risponde», e il pulsante di serie uccideva una copia che si chiudeva bene
+    inline std::function<void ()>& closingStarted ()
+    {
+      static std::function<void ()> hook;
+      return hook;
+    }
+
     // cio' che si sa del processo scritto nel file di blocco
     struct LockOwner
     {
@@ -40,11 +49,56 @@ namespace nbm
       int windows = -1;           // finestre visibili del processo; -1 = non si sa (fuori da Windows)
       bool responds = false;      // almeno una finestra visibile risponde entro 2 s
       qint64 ageMs = -1;          // da quanto e' partito il processo; -1 = non si sa
+      bool saidClosing = false;   // voce 652: l'ha scritto lui, chiudendosi (noteClosing)
     };
+
+    // IC8TEM-Claude (22/12, voce 652): fuori da Windows non si vede se l'altra copia ha finestre, e una rimasta viva dopo la
+    // chiusura sembrava «gia' aperta»: il messaggio proponeva una seconda istanza. Ora, chiudendosi, NBMODES lo scrive
+    // accanto al blocco (il suo PID): chi arriva dopo sa che quella copia si sta chiudendo. Vale anche su Windows nei primi
+    // 90 s (kYoungMs), e nel cambio di configurazione finche' la finestra nuova non c'e': senza, dopo 15 s una copia sana
+    // passava per bloccata. Lo toglie main, a finestra mostrata e all'uscita
+    inline QString closingNotePath (QString const& lockPath) {return lockPath + QStringLiteral (".chiusura");}
+
+    inline void forgetClosing (QString const& lockPath) {QFile::remove (closingNotePath (lockPath));}
+
+    inline bool saidClosing (QString const& lockPath, qint64 pid)
+    {
+      QFile f {closingNotePath (lockPath)};
+      bool ok = false;
+      return pid > 0 && f.open (QIODevice::ReadOnly) && f.read (32).trimmed ().toLongLong (&ok) == pid && ok;
+    }
+
+    // lo chiamano closeEvent e aboutToQuit: la seconda volta non si riscrive, se no chi aspetta puo' trovarlo vuoto
+    inline bool noteClosing (QString const& lockPath, qint64 pid)
+    {
+      if (saidClosing (lockPath, pid)) return true;
+      QFile f {closingNotePath (lockPath)};
+      return f.open (QIODevice::WriteOnly | QIODevice::Truncate) && f.write (QByteArray::number (pid)) > 0;
+    }
+
+    // seconda revisione: il blocco e' di questo computer? Sul Mac sempre: la cartella temporanea e' sua, e il nome del computer
+    // cambia con la rete. Una copia rimasta viva senza finestre, col nome di prima, sembrava di un altro computer e «gia'
+    // aperta» (il blocco di una morta lo toglie QLockFile, che guarda l'identificativo del computer e non il nome)
+#ifdef Q_OS_MACOS
+    constexpr bool kTempIsLocal = true;
+#else
+    constexpr bool kTempIsLocal = false;
+#endif
+    inline bool sameComputer (QString const& lockHost, QString const& ourHost, bool tempIsLocal = kTempIsLocal)
+    {
+      return tempIsLocal || lockHost.isEmpty () || lockHost == ourHost;
+    }
 
     // revisione: una copia partita da meno di 90 s puo' non avere ancora finestre (PC lento, doppio clic sull'icona):
     // non e' mai «bloccata», si fa la domanda di sempre
     constexpr qint64 kYoungMs = 90000;
+
+    // voce 652: chi ha aspettato la chiusura della copia di prima (fino a 80 s) e' partito da un pezzo, ma comincia ad aprirsi
+    // quando prende il blocco: si conta da li'. -1 = non si sa
+    inline qint64 openingAgeMs (qint64 processMs, qint64 lockMs)
+    {
+      return lockMs >= 0 && lockMs < processMs ? lockMs : processMs;
+    }
 
     enum class LockVerdict
     {
@@ -58,6 +112,9 @@ namespace nbm
     {
       if (!o.infoKnown || !o.sameHost) return LockVerdict::Running;   // non si puo' guardare: come prima
       if (!o.alive || !o.sameProgram) return LockVerdict::Orphan;
+      // voce 652. Col foglietto una finestra che si vede ma non risponde e' un resto della chiusura: quelle secondarie (cluster,
+      // log, chat) restano a video finche' ~MainWindow non le cancella
+      if (o.saidClosing && (o.windows <= 0 || !o.responds)) return LockVerdict::Closing;
       if (o.ageMs >= 0 && o.ageMs < kYoungMs) return LockVerdict::Running;
       if (o.windows < 0) return LockVerdict::Running;                 // finestre non note: non si decide al posto suo
       if (o.windows == 0) return LockVerdict::Closing;
@@ -65,15 +122,34 @@ namespace nbm
     }
 
     // dopo l'attesa della chiusura: se e' ancora vivo senza finestre, e' bloccato nella chiusura
-    inline LockVerdict afterWait (LockOwner const& o)
+    // voce 652, seconda revisione: anche al clic su «Chiudi la copia bloccata», che puo' arrivare dopo minuti. said = aveva il
+    // foglietto prima. Se e' cambiato non e' bloccata: sparito, la finestra e' tornata (cambio di configurazione) ed e' aperta;
+    // comparso, ha appena cominciato a chiudersi e la si aspetta
+    inline LockVerdict afterWait (LockOwner const& o, bool said)
     {
       auto const v = judge (o);
-      return v == LockVerdict::Closing ? LockVerdict::Hung : v;
+      if (v != LockVerdict::Closing && v != LockVerdict::Hung) return v;
+      if (said == o.saidClosing) return LockVerdict::Hung;
+      return said ? LockVerdict::Running : LockVerdict::Closing;
     }
 
     // quanto si aspetta che una copia senza finestre finisca di chiudersi da sola (la chiusura normale aspetta la
     // radio fino a 10 s, piu' il salvataggio)
     constexpr int kClosingWaitMs = 15000;
+
+    // voce 652, revisione: una copia che ha scritto il foglietto finisce di sicuro entro il limite di tutta la chiusura
+    // (nbm::closing::kWholeMs), e di solito in pochi secondi. Dopo 15 s si proponeva di ucciderla mentre su un disco lento
+    // stava ancora finendo bene. Chi non vuole aspettare ha il pulsante. Terza revisione: prima di quel limite ci sono i testi
+    // JTTY da leggere e la radio da spegnere (5 s l'uno); solo un'importazione di QSO puo' durare di piu'
+    constexpr int kSaidClosingWaitMs = 80000;
+    inline int closingWaitMs (LockOwner const& o) {return o.saidClosing ? kSaidClosingWaitMs : kClosingWaitMs;}
+
+    // voce 652: «gia' aperto» quando non si sa se l'altra copia ha finestre: il messaggio dice anche che cosa fare se non se
+    // ne vede nessuna
+    inline bool mayHaveNoWindow (LockOwner const& o)
+    {
+      return o.infoKnown && o.sameHost && o.alive && o.sameProgram && o.windows <= 0;
+    }
 
     // nome del processo uguale al nostro (Windows: maiuscole e minuscole non contano; si confronta il solo nome)
     inline bool sameProgramName (QString const& ownerPath, QString const& ourPath)

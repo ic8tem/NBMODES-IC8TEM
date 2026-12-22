@@ -88,6 +88,8 @@ QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 /* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
 QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
 QWidget#nbmHeader QPushButton::menu-indicator { image: none; width: 0px; }
+/* IC8TEM-Claude (22/12, voce 657): "Linee e ora" basso come la tavolozza, se no cresce la riga dello Spettro dentro la vista MSHV */
+QWidget#nbmHeader QPushButton#nbmSpectrumLook { padding: 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 1px 6px 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox:hover { background: @barbtn@; }
 QWidget#nbmHeader QComboBox::drop-down { border: 0; width: 16px; }
@@ -107,6 +109,11 @@ QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
 QLabel#nbmCycleSlot[nbmNow="true"] { border: 2px solid @accent@; }
 QLineEdit[nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
+/* voce 658 (CE3SX): Tx1 saltato si riconosce in ogni vista (nbm::tx1::show); fore2 perche' «saltato» (testo segnaposto) esce a
+   meta' forza; se e' lo stesso il prossimo messaggio («Chiama con il locatore») resta il riquadro blu */
+QPushButton#txb1[nbmSkipped="true"] { color: @muted@; }
+QLineEdit#tx1[nbmSkipped="true"] { color: @fore2@; background: transparent; border: 1px dashed @muted@; }
+QLineEdit#tx1[nbmSkipped="true"][nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
 QLabel#nbmBoxed { border: 1px solid @border@; border-radius: 4px; padding: 3px 8px; background: @card@; }
 QPushButton#nbmHopCell { background: @card@; border: 1px solid @border@; border-radius: 0; padding: 0; color: white; min-width: 34px; }
 QPushButton#nbmHopCell:checked { background: #1e6fd0; border-color: #1e6fd0; }
@@ -200,10 +207,17 @@ QDialog QToolButton::menu-indicator, QMainWindow QToolButton::menu-indicator { i
 QDialog QToolButton::menu-button, QMainWindow QToolButton::menu-button { border: 0; width: 18px; }
 QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
+/* IC8TEM-Claude (22/12, voce 656, IC8TEM: «se io clicco su una pillola delle bande, essa non si spegne del tutto, e rimane
+   visibile»): la pillola appena spenta ha il fuoco e il mouse sopra, e le due regole qui sopra la lasciavano blu. Spenta e'
+   spenta: del fuoco e del mouse resta solo il bordo */
+QDialog QPushButton[nbmPill="true"]:!checked { background-color: @pill@; color: @pillfore@; }
+QDialog QPushButton[nbmPill="true"]:focus { border: 1px solid @accent@; }
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ): finestra principale piu' compatta (vedi sopra, pulsanti nbmBig); i campi hanno gia'
    1 px interno sopra e sotto: minimo 18 px e niente margine verticale. Ai QToolButton Qt aggiunge 3 px DOPO il minimo:
    minimo 15 px (15 + 3 + bordo = 20). Tutti 20 px con un carattere da 13-14 px (prova test_nbm_button_height) */
 QMainWindow QPushButton { min-height: 16px; padding: 1px 6px; }
+/* voce 655: «Pulisci DX» accanto a «Locatore», stretto (stessi conti in NbmFitButton.hpp) */
+QMainWindow QPushButton#nbmClearDx { padding-left: 5px; padding-right: 5px; }
 QMainWindow QPushButton[nbmPill="true"] { min-height: 16px; padding: 1px 8px; }
 QMainWindow QToolButton { min-height: 15px; padding: 0px 6px; }
 QMainWindow QToolButton[popupMode="2"] { padding-right: 18px; }

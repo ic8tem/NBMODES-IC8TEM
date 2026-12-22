@@ -6,6 +6,7 @@
 #include <memory>
 #include <vector>
 
+#include "widgets/NbmLogGuard.hpp"
 #include "widgets/NbmTxSwitch.hpp"
 
 using namespace nbm::txswitch;
@@ -45,6 +46,7 @@ namespace
   {
     QString band;
     std::shared_ptr<bool> asked;   // registrazione chiesta (QsoCompletion::logState)
+    qint64 atMs {0};               // voce 649: ora della conferma
   };
 
   struct SimStation
@@ -55,6 +57,11 @@ namespace
     bool signoff {false};          // Tx5 scelto, stato SIGNOFF
     bool my73InAir {false};        // entrato a periodo iniziato: si registra a fine TX
     qint64 now {1000000};
+    QString dx {"K1ABC"};          // voce 649: campo DX call
+    bool cq {false};               // Tx6
+    qint64 loggedAt {0};
+    QHash<QString, qint64> guard;  // nominativo, banda e modo dei QSO nel log (m_nbmLogGuard)
+    QSet<QString> alone;
     ConfirmedQso<SimQso> confirmed;
     OwedLogs<SimQso> owed;
     QStringList log;
@@ -62,12 +69,54 @@ namespace
     void sendReport () {report = {"K1ABC", "R-10", now, place};}
     bool rr73 ()
     {
+      std::optional<SimQso> before;
+      if (auto const * const w = confirmed.waiting ()) before = *w;
       bool const kept = confirmed.heard ("K1ABC", now, signoff, report.samePlace ("K1ABC", place, now)
-                                         , [this] {return SimQso {place, context};});
+                                         , [this] {return SimQso {place, context, now};});
       signoff = true;
+      auto const * const w = confirmed.waiting ();
+      if (before && (!w || w->asked != before->asked) && !*before->asked) writeAlone (*before);
       return kept;
     }
     void write (SimQso const& q) {if (!*q.asked) {*q.asked = true; log << q.band;}}
+    // nbmTxSwitchLogHeld: la guardia dei 10 minuti con la banda e il modo della conferma
+    void writeAlone (SimQso const& q)
+    {
+      auto const band = q.band.section ('|', 1), mode = q.band.section ('|', 0, 0);
+      if (!nbm::logguard::allowLog (guard, true, "K1ABC", band, mode, now)) return;
+      write (q);
+      loggedAt = q.atMs;
+      alone << nbm::logguard::key ("K1ABC", band, mode);
+      nbm::logguard::noteLogged (guard, "K1ABC", band, mode, now);
+    }
+    // un giro di guiUpdate (nbmTxSwitchLeftBehind)
+    LeftBehind tick (bool closing = false)
+    {
+      auto const * const held = confirmed.waiting ();
+      if (!held) return LeftBehind::No;
+      if (*held->asked || (dx == "K1ABC" && *context && !anotherQsoHere (held->band, place, report.place))) {confirmed.settle (); return LeftBehind::No;}
+      auto const why = leftBehind ({confirmed.base (), dx, cq, owed.contains ("K1ABC") || my73InAir, closing, confirmed.ageMs (now)});
+      if (why == LeftBehind::No) return why;
+      auto const q = *held;
+      confirmed.settle ();
+      writeAlone (q);
+      return why;
+    }
+    void wait (qint64 ms) {for (qint64 const end = now + ms; now < end; now += 1000) tick (); tick ();}
+    // pulsante Log QSO
+    bool button ()
+    {
+      auto const band = place.section ('|', 1), mode = place.section ('|', 0, 0);
+      if (nbm::logguard::alreadyLoggedAlone (guard, alone, dx, band, mode, now))
+        {
+          alone.remove (nbm::logguard::key (dx, band, mode));
+          return false;
+        }
+      if (confirmed.waiting () && !anotherQsoHere (confirmed.waiting ()->band, place, report.place)) confirmed.settle ();
+      logByHand ();
+      nbm::logguard::noteLogged (guard, dx, band, mode, now);
+      return true;
+    }
     void logByHand () {*context = true; log << place;}
     void change (QString const& to) {place = to; context = std::make_shared<bool> (false);}
     void oweConfirmed ()
@@ -82,7 +131,13 @@ namespace
     // parte il mio 73 (guiUpdate, nbmTxSwitchLogElsewhere): dove va nel log
     void my73Starts ()
     {
-      auto const * const held = confirmed.of ("K1ABC", now);
+      if (auto const * const w = confirmed.waiting ())   // nbmTxSwitchMyFinal
+        {
+          auto const q = *w;
+          confirmed.settle ();
+          if (anotherQsoHere (q.band, place, report.place) && !*q.asked) writeAlone (q);
+        }
+      auto const * const held = confirmed.of ("K1ABC", now, 600000);
       if (held && closesElsewhere (held->band, place, report.place)) {if (!*context) write (*held);}
       else write ({place, context});
     }
@@ -491,6 +546,143 @@ private Q_SLOTS:
     QCOMPARE (moved.log, QStringList {"FT8|20m"});
   }
 
+  // Voce 649: RR73 ricevuto e il mio 73 mai partito: il QSO va nel log quando il sospeso verrebbe buttato via, coi dati di allora
+  void confirmedQsoIsNeverLost ()
+  {
+    auto const confirmed = [] {SimStation s; s.sendReport (); s.rr73 (); s.now += 5000; return s;};
+
+    auto expired = confirmed ();
+    auto const at = expired.now - 5000;
+    expired.wait (110000);
+    QVERIFY (expired.log.isEmpty ());                 // il 73 puo' ancora partire
+    expired.wait (10000);
+    QCOMPARE (expired.log, QStringList {"FT8|20m"});
+    QCOMPARE (expired.loggedAt, at);                  // ora della conferma, non di adesso
+    expired.wait (300000);
+    QCOMPARE (expired.log.size (), 1);
+
+    auto cq = confirmed ();
+    cq.cq = true;
+    QCOMPARE (cq.tick (), LeftBehind::CqChosen);
+    QCOMPARE (cq.log, QStringList {"FT8|20m"});
+
+    auto cleared = confirmed ();
+    cleared.change ("FT4|40m");                       // col cambio di modo o di banda il DX si puo' cancellare
+    cleared.dx.clear ();
+    cleared.cq = true;
+    QCOMPARE (cleared.tick (), LeftBehind::DxCleared);
+    QCOMPARE (cleared.log, QStringList {"FT8|20m"});
+
+    auto other = confirmed ();
+    other.dx = "W2XYZ";                               // scritto a mano, nessun clic
+    QCOMPARE (other.tick (), LeftBehind::OtherDx);
+    QCOMPARE (other.log, QStringList {"FT8|20m"});
+
+    auto closing = confirmed ();                      // 73 non ancora scelto (Auto Seq spento): chiude
+    closing.signoff = false;
+    closing.close ();
+    QCOMPARE (closing.tick (true), LeftBehind::Closing);
+    QCOMPARE (closing.log, QStringList {"FT8|20m"});
+
+    // la stessa stazione conferma sulla banda nuova mentre il primo QSO aspetta ancora: due QSO, nessuno perso
+    auto twice = confirmed ();
+    twice.change ("FT8|15m");
+    twice.signoff = false;
+    twice.now += 60000;
+    twice.sendReport ();
+    twice.rr73 ();
+    QCOMPARE (twice.log, QStringList {"FT8|20m"});
+    twice.cq = true;
+    twice.tick ();
+    QCOMPARE (twice.log, (QStringList {"FT8|20m", "FT8|15m"}));
+
+    // idem, ma il secondo lo chiudo io (il mio RR73) o lo registro a mano prima che il primo scada
+    auto mine = confirmed ();
+    mine.change ("FT8|15m");
+    mine.sendReport ();
+    mine.my73Starts ();
+    QCOMPARE (mine.log, (QStringList {"FT8|20m", "FT8|15m"}));
+    auto hand = confirmed ();
+    hand.change ("FT8|15m");
+    hand.sendReport ();
+    QVERIFY (hand.button ());
+    hand.wait (130000);
+    QCOMPARE (hand.log, (QStringList {"FT8|15m", "FT8|20m"}));
+  }
+
+  // Voce 649: quando il 73 parte, o il QSO e' gia' nel log, non si aggiunge niente
+  void confirmedQsoIsNotDoubled ()
+  {
+    SimStation normal;
+    normal.sendReport ();
+    normal.rr73 ();
+    normal.my73Starts ();
+    normal.cq = true;                                 // guiUpdate torna al Tx6 appena parte il 73
+    normal.wait (200000);
+    QCOMPARE (normal.log, QStringList {"FT8|20m"});
+
+    SimStation byHand;                                // registrato a mano, poi DX cancellato
+    byHand.sendReport ();
+    byHand.rr73 ();
+    QVERIFY (byHand.button ());
+    byHand.dx.clear ();
+    byHand.wait (200000);
+    QCOMPARE (byHand.log.size (), 1);
+
+    SimStation retyped;                               // idem, ma il nominativo riscritto ha un contesto nuovo
+    retyped.sendReport ();
+    retyped.rr73 ();
+    retyped.context = std::make_shared<bool> (false);
+    QVERIFY (retyped.button ());
+    retyped.context = std::make_shared<bool> (false);
+    retyped.dx.clear ();
+    retyped.tick ();
+    QCOMPARE (retyped.log.size (), 1);
+
+    SimStation moved;                                 // banda cambiata, pulsante, e il log cancella il DX call
+    moved.sendReport ();
+    moved.rr73 ();
+    moved.change ("FT8|15m");
+    QVERIFY (moved.button ());
+    moved.context = std::make_shared<bool> (false);
+    moved.dx.clear ();
+    moved.tick ();
+    QCOMPARE (moved.log.size (), 1);
+
+    SimStation after;                                 // registrato da solo, poi il pulsante: fermo la prima volta
+    after.sendReport ();
+    after.rr73 ();
+    after.cq = true;
+    after.tick ();
+    after.now += 20000;
+    QVERIFY (!after.button ());
+    QCOMPARE (after.log.size (), 1);
+    QVERIFY (after.button ());                        // premuto di nuovo registra sempre (V11)
+    QCOMPARE (after.log.size (), 2);
+
+    SimStation later;                                 // registrato da solo sui 20 m, il 73 parte dopo sui 15 m
+    later.sendReport ();
+    later.rr73 ();
+    later.change ("FT8|15m");
+    later.wait (150000);
+    later.my73Starts ();
+    QCOMPARE (later.log, QStringList {"FT8|20m"});
+  }
+
+  // Voce 649: chi lo registra gia' (in sospeso, 73 in aria) ha la precedenza; alla chiusura no
+  void leftBehindReasons ()
+  {
+    Waiting73 const ok {"K1ABC", "K1ABC", false, false, false, 5000};
+    QCOMPARE (leftBehind (ok), LeftBehind::No);
+    auto s = ok; s.ageMs = kConfirmedMs; QCOMPARE (leftBehind (s), LeftBehind::Expired);
+    s = ok; s.cq = true; QCOMPARE (leftBehind (s), LeftBehind::CqChosen);
+    s.covered = true; QCOMPARE (leftBehind (s), LeftBehind::No);
+    s.closing = true; QCOMPARE (leftBehind (s), LeftBehind::CqChosen);
+    s = ok; s.closing = true; QCOMPARE (leftBehind (s), LeftBehind::Closing);
+    s = ok; s.dxBase.clear (); QCOMPARE (leftBehind (s), LeftBehind::DxCleared);
+    s = ok; s.dxBase = "W2XYZ"; s.cq = true; QCOMPARE (leftBehind (s), LeftBehind::OtherDx);
+  }
+
   // Voce 588: la fase tardiva accende insieme i due segni (mainwindow_late.cpp); il secondo canale SDR solo il suo
   void lateConfirmationIsHeard ()
   {
@@ -535,6 +727,40 @@ private Q_SLOTS:
     QVERIFY (reportToMe ("IC8TEM JA1XYZ PM95", "IC8TEM", "IC8TEM").isEmpty ());
     QVERIFY (reportToMe ("IC8TEM JA1XYZ RR73", "IC8TEM", "IC8TEM").isEmpty ());
     QVERIFY (reportToMe ("", "IC8TEM", "IC8TEM").isEmpty ());
+  }
+
+  // voce 643, revisione: il rapporto ricevuto cambia solo con una riga per me che viene dal mio DX. Righe dei registri di IC8TEM
+  void reportOnlyFromMyDx ()
+  {
+    auto const get = [] (char const * message, char const * dx) {return reportFromDx (message, "IC8TEM", "IC8TEM", dx);};
+    QCOMPARE (get ("IC8TEM A33AA +11", "A33AA"), QString {"+11"});
+    QVERIFY (get ("R6NA A33AA +12", "A33AA").isEmpty ());        // 15/12, tardiva: nel log c'e' +12
+    QCOMPARE (get ("IC8TEM W0LGQ -14", "W0LGQ"), QString {"-14"});
+    QVERIFY (get ("KB3DQI W0LGQ -09", "W0LGQ").isEmpty ());      // 8/12, tardiva: nel log c'e' -09
+    QVERIFY (get ("IK0PEA JA1JQM R-26", "JA1JQM").isEmpty ());   // 10/12, doppio clic: nel log di R0CBI c'e' -26 e non -08
+    QVERIFY (get ("IC8TEM W1XYZ -05", "A33AA").isEmpty ());      // per me, ma da un altro
+    QCOMPARE (get ("IC8TEM W1XYZ -05", ""), QString {"-05"});    // nessun QSO in corso
+    // righe doppie: il rapporto e' per la seconda stazione
+    QVERIFY (get ("IC8TEM RR73; S54E <4S7KKG> -14", "4S7KKG").isEmpty ());
+    QVERIFY (get ("R6ON RR73; RA7A <A33AA> +08", "A33AA").isEmpty ());
+    QCOMPARE (get ("SP2LQR RR73; IC8TEM <4S7KKG> -08", "4S7KKG"), QString {"-08"});
+    // nominativi composti: conta quello base
+    QCOMPARE (get ("IC8TEM <PJ4/K1ABC> R-10", "K1ABC"), QString {"-10"});
+    QCOMPARE (get ("IC8TEM K1ABC/P R+03", "K1ABC"), QString {"+03"});
+    QVERIFY (get ("IC8TEM K1ABCD -03", "K1ABC").isEmpty ());
+    // prefisso e suffisso insieme: la base sta in mezzo. Stazione vera dei registri, in aria il 7, 15, 16 e 20/12
+    QCOMPARE (get ("IC8TEM <SV8/LB9CJ/P> -06", "LB9CJ"), QString {"-06"});
+    QCOMPARE (get ("IC8TEM <EA/F4HEX/M> R-11", "F4HEX"), QString {"-11"});
+    QVERIFY (get ("PA3BGQ <SV8/LB9CJ/P> -08", "LB9CJ").isEmpty ());
+    // JT65, JT9 e JT4: un DX composto risponde con «DE», senza il mio nominativo
+    QCOMPARE (get ("DE PJ4/K1ABC R-10", "K1ABC"), QString {"-10"});
+    QVERIFY (get ("DE PJ4/K1ABC R-10", "A33AA").isEmpty ());
+    QVERIFY (get ("DE PJ4/K1ABC R-10", "").isEmpty ());
+    QCOMPARE (get ("IC8TEM/P K1ABC -03", "K1ABC"), QString {"-03"});
+    QCOMPARE (get ("SP2LQR RR73; IC8TEM <EM35UARL> -04", "EM35UARL"), QString {"-04"});
+    QCOMPARE (get ("<IC8TEM K1ABC> R+07", "K1ABC"), QString {"+07"});   // MSK144, messaggi brevi
+    QVERIFY (get ("IC8TEM A33AA RR73", "A33AA").isEmpty ());
+    QVERIFY (get ("IC8TEM", "A33AA").isEmpty ());
   }
 
   // Voce 555: split «Fake It»: a meta' TX il dial non si muove, l'audio non deve uscire dalla banda passante

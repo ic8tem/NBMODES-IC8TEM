@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — Wait and Pounce"
-subtitle: "Dedicated manual · version 1.9.0 · December 2026"
+subtitle: "Dedicated manual · version 1.13.0 · December 2026"
 lang: en
 toc-title: "Contents"
 ---
@@ -9,7 +9,7 @@ toc-title: "Contents"
 
 **Wait and Pounce** (W&P) means: you listen to the band, wait for an interesting station to call **CQ** and answer it at once. It is the way of working of those who hunt DX and new countries instead of calling CQ.
 
-NBMODES-IC8TEM 1.9.0 has four commands that work this way. They look alike, but they are not the same thing:
+NBMODES-IC8TEM has four commands that work this way. They look alike, but they are not the same thing:
 
 | Command | What it waits for | Enable Tx | Modes | How many times |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ This manual explains mainly the **W&P button**, then the options that go with it
 
 > **Do not mix up W&P and Multi Answer.** **Multi Answer** is for when **you call CQ** and many answer: it queues them and works them one after the other (or together, in slots). W&P is the opposite: **the other station** calls CQ and you answer. Hunt W&P+ and Multi Answer cannot be on together: turning one on turns the other off.
 
-> **A note on names.** Commands are written as they appear in English: *Menu › Submenu › Item*. In another language the names change but the position stays the same. The general manual is in **Help › NBMODES manual…**.
+> **A note on names.** Commands are written as they appear in English: *Menu › Submenu › Item*. In another language the names change but the position stays the same. Since 1.11.0 all the menus are inside **☰**: «Accessories › …» means «☰ › Accessories › …». The general manual is in **☰ › Help › NBMODES manual…**.
 
 # Before you start
 
@@ -33,9 +33,9 @@ Check these settings once. The default value is in brackets.
 3. **Auto Seq** on (in the JTDX view it is called **AutoTX**). Without Auto Seq the **«CQ:»** drop-down disappears and W&P chooses nobody.
 4. **«CQ:»** other than *CQ: None* (*CQ: None*). It is the rule W&P uses to choose whom to call: see the chapter «The choice: the CQ: drop-down».
 5. **Tx watchdog** (*6 minutes*), in **Settings › General** and, in the normal view, in the command row at the bottom. It stops transmitting if you touch nothing for that time.
-6. Optional, also in **Settings › General**, in the row below the watchdog: **Stop TX if the DX is not decoded for** (*never*), **Pause while the DX works another station** (*off*), **Directed CQ only if for me** (*on*). They are explained in the chapter «Options that work with W&P».
+6. Optional, also in **Settings › General**, below the watchdog: **Stop TX if the DX is not decoded for** (*never*), **Pause while the DX works another station** (*off*), **Directed CQ only if for me** (*on*). They are explained in the chapter «Options that work with W&P».
 
-In 1.9.0 **Q65 and JT65 are off by default** (not yet tested on the air): to use them, W&P included, unlock them in *Settings › General › Modes not yet tested on the air*.
+**Q65 and JT65 are off by default** (not yet tested on the air): to use them, W&P included, unlock them in *Settings › General › Modes not yet tested on the air*.
 
 # The W&P button
 
@@ -44,15 +44,15 @@ In 1.9.0 **Q65 and JT65 are off by default** (not yet tested on the air): to use
 It is a single command: the button is the same in every view and the menu item has the same check mark. On in one view, it is on everywhere.
 
 - **Normal view**: bottom right, in the command row, just before **Hunt W&P+** and its ⚙.
-- **Compact view** and **MSHV view**: in the top strip.
+- **Compact view** and **MSHV view**: in the top strip; if the window is narrow the button disappears: use the menu. In the **1024 view** (since 1.12.0) there is no button: use the menu.
 - **JTDX view**: to the right of **SkipTx1**, together with **DXCC…**; if the window is narrow the two buttons move below the button grid.
-- **Menu**: in the **☰** menu, after Multi Answer and Hunt W&P+, and in **Accessories › FT8/FT4 › Wait and Pounce**. Next to it is the **Answer to CQ (CQ:)** choice, useful in the compact, MSHV and JTDX views, where the «CQ:» drop-down is not visible.
+- **Menu**: in **☰ › Automation › Wait and Pounce**, after Multi Answer and Hunt W&P+, and in **Accessories › FT8/FT4 › Wait and Pounce**. Next to it is the **Answer to CQ (CQ:)** choice, useful where the «CQ:» drop-down is not visible, for example in the JTDX and 1024 views.
 
 The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST4, Q65, MSK144** (also the MSHV MS modes: MSKMS, FSK441, JTMS, ISCAT, JT6M), **JT65, JT9**. In WSPR, FST4W, Echo and JT4 it is hidden.
 
 ![Normal view, right after the choice: W&P (green) next to Hunt W&P+ and its ⚙; W&P took the CQ of F5RXL from the WSJT-X sample file, Tx1 is ready and Enable Tx is red. Taken in test mode, without transmitting (Italian interface).](wp-img/wp-scelto-normale.png){width=640}
 
-![The ☰ menu: at the top Multi Answer, Hunt W&P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface).](wp-img/wp-menu.png){width=420}
+![The ☰ menu up to 1.10.0: at the top Multi Answer, Hunt W&P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface). Since 1.11.0 these items are in the Automation submenu.](wp-img/wp-menu.png){width=420}
 
 ![JTDX view: W&P and DXCC… to the right of SkipTx1; higher up the Wanted box (Hunt W&P+) and AutoTX; on the left 1 QSO and Ans. B4 (Italian interface).](wp-img/wp-vista-jtdx.png){width=640}
 
@@ -74,7 +74,7 @@ W&P is **single-shot**: it answers one CQ and then turns off. To wait for the ne
 
 | Situation at the click | Result |
 |---|---|
-| «CQ: None» | stays off; a tooltip asks you to choose another «CQ:» item. In the views where the drop-down is not visible, the warning appears on the W&P button and in the status bar, with the menu path (**☰ › Answer to CQ (CQ:)**) |
+| «CQ: None» | stays off; a tooltip asks you to choose another «CQ:» item. In the views where the drop-down is not visible, the warning appears on the W&P button (on Enable Tx, if the button is not visible) and, in the JTDX view, also in the status bar, with the menu path (**☰ › Automation › Answer to CQ (CQ:)**) |
 | Enable Tx on | stays off; warning «Wait & Pounce: turn Enable Tx off first.» |
 | Enable Wait features off, or Fox mode | button grey, it does not turn on |
 | W&P already on | it turns off |
@@ -89,7 +89,7 @@ W&P is **single-shot**: it answers one CQ and then turns off. To wait for the ne
 - a **double click** on a line: your choice wins over W&P's;
 - typing by hand in the **DX Call** box;
 - a click on one of the **Tx1–Tx6** messages or on the radio buttons next to them;
-- **Alt+G** (generate messages) or **Ctrl+L** (log lookup) with a DX Call typed;
+- **Alt+G** (generate messages) or **Ctrl+L** (looks up the locator in `CALL3.TXT`) with a DX Call typed;
 - **Stop** of the receiver (Monitor off);
 - a line selected by another program through UDP (for example JTAlert);
 - switching **Enable Wait features** off.
@@ -98,7 +98,7 @@ The **right click on Enable Tx**, which armed W&P in WSJT-X 3.3, is the **call l
 
 # The choice: the «CQ:» drop-down
 
-The **«CQ:»** drop-down (in the normal view next to Auto Seq; in the other views in **☰ › Answer to CQ (CQ:)** and **Accessories › FT8/FT4 › Answer to CQ (CQ:)**) tells W&P **which** CQ to take. **Alt+C** also changes it, moving to the next item.
+The **«CQ:»** drop-down (in the normal view next to Auto Seq; in every view also in **☰ › Automation › Answer to CQ (CQ:)** and **Accessories › FT8/FT4 › Answer to CQ (CQ:)**) tells W&P **which** CQ to take. **Alt+C** also changes it, moving to the next item (in a few languages, Italian among them, that key presses a button instead). Without the mouse there is also the menu (**Ctrl+Shift+M**), or **F6**, which moves to the next item if the box **Alternate F1-F6 bindings** in **Settings › General** is on (but then F1–F5 transmit).
 
 | Item | Whom W&P chooses | Whom it skips |
 |---|---|---|
@@ -115,7 +115,7 @@ The same drop-down also applies when **you call CQ** with Auto Seq: if several s
 
 ## Lines W&P never takes
 
-- lines **hidden** or **ignored** by the filters (**Filters** window, *Hide* and *Ignore* rows). The filters by **country (DXCC), grids, continents and only new** of the same window count for W&P, Best S+P and the Hunt only if the pill **Wait and Pounce** (or **only for W&P and CQ: First**) is on, and never for the **always pass** words; when both are off, as by default, W&P can also call a station that those filters hide (the pill works from the version after 1.12.0: before, it had no effect). The continents do not hide a station whose country NBMODES does not know (`/MM`, `/AM`, a new prefix), so W&P can call it: if you do not want it, switch on **unknown DXCC** in the Filters window. **Ignore stations worked before on band** applies when W&P is armed or Enable Tx is on: a station already worked on the band is not called (from 1.10.0 in every mode; in 1.9.0 only in MSK144). In the JTDX view the **Ans. B4** button is the opposite of this box (on = answer also stations worked before). The **ignored** list always applies; *Ignore* does not apply to whoever answers your CQ when Hunt's «answer all» is on;
+- lines **hidden** or **ignored** by the filters (**Filters** window, *Hide* and *Ignore* rows). The filters by **country (DXCC), grids, continents and only new** of the same window count for W&P, Best S+P and the Hunt only if the pill **Wait and Pounce** (or **only for W&P and CQ: First**) is on, and never for the **always pass** words; when both are off, as by default, W&P can also call a station that those filters hide (the pill works from the version after 1.12.0: before, it had no effect). The continents do not hide a station whose country NBMODES does not know (`/MM`, `/AM`, a new prefix), so W&P can call it: if you do not want it, switch on **unknown DXCC** in the Filters window (it has no effect in the meteor scatter modes). **Ignore stations worked before on band** applies when W&P is armed or Enable Tx is on: a station already worked on the band is not called (from 1.10.0 in every mode; in 1.9.0 only in MSK144). In the JTDX view the **Ans. B4** button is the opposite of this box (on = answer also stations worked before). The **ignore list** applies only if its pill is on in the *Ignore* row or in the *Hide* row (by default both are off). With **Bypass** on, the pills of the *Hide* row and **Ignore stations worked before on band** do not count; in the meteor scatter modes the *Hide* row never counts. The **ignore list** pill of the *Ignore* row always counts. The **worked before** and **worked today** pills of both rows do not apply to whoever answers your CQ when Hunt's «answer all» is on;
 - **directed CQs not for you**, if *Directed CQ only if for me* is on (it is by default);
 - lines of the **late phase** (with **(L)** in the annotation column): they arrive when the period has already begun and only drive the QSO in progress;
 - doubtful meteor scatter lines (with **?** or **\***) and FSK441 free-text messages;
@@ -193,8 +193,8 @@ With the **Remove an entry from the Wanted list when its QSO is logged** box (*o
 
 **Hunt W&P+** (ideas from the WSJT-Z forks, rewritten) is W&P «always on»: it chooses by itself whom to call among the CQs, calls it, answers who calls you, calls CQ when nobody is there, counts the QSOs. It works **only in FT8 and FT4**.
 
-- It is turned on with the **Hunt W&P+** button (normal view, next to W&P; green dot = on), from **☰ › Hunt W&P+**, and in the JTDX view with the **Wanted** box.
-- Options: the **⚙** button next to it, or **☰ › Hunt W&P+ options…**.
+- It is turned on with the **Hunt W&P+** button (normal view, next to W&P; green dot = on), from **☰ › Automation › Hunt W&P+**, and in the JTDX view with the **Wanted** box.
+- Options: the **⚙** button next to it, or **☰ › Automation › Hunt W&P+ options…**.
 - While it is on, a status line shows the target, the criterion, the QSOs of the session, Auto CQ and listening.
 
 ![The Hunt W&P+ options (⚙). In the picture «When I call CQ, answer everyone» is on for the test: by default it is off (Italian interface).](wp-img/caccia-opzioni.png){width=420}
@@ -208,7 +208,7 @@ With the **Remove an entry from the Wanted list when its QSO is logged** box (*o
 | **Farthest first** | off | orders by distance instead of signal; on its own it also calls stations that are not new |
 | **Same score: first the path most open now** | on | only a tie-break (UTC time, band, distance, day/night at both ends) |
 | **Answer who calls me** | on | whoever answers your CQ comes right after the queue, without the continent and novelty filters |
-| **When I call CQ, answer everyone (also already in the log, on this or other bands)** | off | whoever answers your CQ is served even if already in the log; the «worked before» and «worked today» filters do not drop the answer. Hunting the CQs of others does not change. Same item in **☰** and **Accessories › FT8/FT4** |
+| **When I call CQ, answer everyone (also already in the log, on this or other bands)** | off | whoever answers your CQ is served even if already in the log; the «worked before» and «worked today» filters do not drop the answer. Hunting the CQs of others does not change. Same item in **☰ › Automation** and **Accessories › FT8/FT4** |
 | **LoTW users only** | off | calls only LoTW users |
 | **Only DXCC not confirmed on LoTW** | off | confirmations read from the log; if the log has none, the filter does not apply |
 | **Stations hearing me first (PSKReporter) 📶** | on | whoever heard you on PSK Reporter moves forward |
@@ -301,10 +301,10 @@ W&P was already off (it turns off after the choice): to wait for another CQ pres
 # Common mistakes and FAQ
 
 **I press W&P and it stays off.**
-Check, in this order: «CQ:» must not be *CQ: None*; **Enable Tx** must be off; **Enable Wait features** on; you must not be in **Fox** mode. The tooltip and the status bar say which one is missing.
+Check, in this order: «CQ:» must not be *CQ: None*; **Enable Tx** must be off; **Enable Wait features** on; you must not be in **Fox** mode. A tooltip says which one is missing.
 
 **I cannot see the W&P button.**
-You are in a mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there it is hidden. The command is back in the **☰** menu when you return to FT8/FT4.
+Either you are in a mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there it is hidden, and it comes back in FT8/FT4. Or you are in the **1024 view**, or in the compact or MSHV view with a narrow window: there use **☰ › Automation › Wait and Pounce**.
 
 **W&P is green but calls nobody.**
 - **Auto Seq** off: the «CQ:» drop-down disappears and no choice is made.

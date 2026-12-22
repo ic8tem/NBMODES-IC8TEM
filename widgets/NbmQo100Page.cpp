@@ -118,6 +118,7 @@ namespace nbm
     auto * sat = new QGroupBox {tr ("Satellite"), this};
     auto * sl = new QGridLayout {sat};
     enabled_ = new QCheckBox {tr ("Use QO-100 (narrowband transponder)"), sat};
+    enabled_->setObjectName (QStringLiteral ("nbmQo100Use"));   // voce 656: Configuration ci aggancia la casella della banda
     sl->addWidget (enabled_, 0, 0, 1, 2);
     start_ = new QComboBox {sat};
     start_->addItem (tr ("FT8 and FT4 · %1").arg (mhz (nbm::qo100::kDigital, 3)), "FT8+FT4");

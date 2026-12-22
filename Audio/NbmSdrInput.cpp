@@ -261,7 +261,9 @@ namespace nbm
     // la sorgente audio e' gia' partita (scheda o SDR): se cambia il motore la si riavvia
     if (lastSink_ && !cardStays && (changed || (again && sdrMain_)))
       {
-        start (lastDevice_, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
+        // voce 610: tornando dall'SDR alla scheda qui non se ne apre nessuna: quella dell'ultima partenza puo' mancare, e il suo
+        // numero essere di un'altra. La apre per nome MainWindow (nbmApplySdrConfig)
+        start (QAudioDeviceInfo {}, lastFrames_, lastSink_.data (), lastDownSample_, lastChannel_);
         if (wasSuspended) suspend ();
       }
     else if (cardStays ? changed || again || missing : backend_ && !sdrMain_ && (!lastSink_ || again))
@@ -554,7 +556,6 @@ namespace nbm
                              AudioDevice * sink, unsigned downSampleFactor,
                              AudioDevice::Channel channel)
   {
-    lastDevice_ = device;
     lastFrames_ = framesPerBuffer;
     lastSink_ = sink;
     lastDownSample_ = downSampleFactor;
@@ -566,14 +567,15 @@ namespace nbm
         bool const goesOn = iqGoesOn ();
         if (!goesOn) stopSdr ();
         card_->start (device, framesPerBuffer, sink, downSampleFactor, channel);
-        if (goesOn)
-          {
-            QMutexLocker lock {&mutex_};
-            suspended_ = false;
-          }
+        {
+          // voce 607: sempre, anche se adesso l'SDR non serve: restava «in pausa» dal Monitor spento, e il secondo canale o la
+          // banda larga accesi dopo non ricevevano. Chi vuole la ricezione ferma chiama suspend () subito dopo
+          QMutexLocker lock {&mutex_};
+          suspended_ = false;
+        }
         // popup 7: ricezione principale dalla radio, l'SDR solo per il secondo canale. Voce 565: se non si e' aperto non ci si
         // riprova a ogni giro della scheda; l'operatore lo riprova dalla sua finestra (setConfig)
-        else if (iqOnlyNeeded () && QDateTime::currentMSecsSinceEpoch () - failMs_ > 60000) startSdr (nullptr, false);
+        if (!goesOn && iqOnlyNeeded () && QDateTime::currentMSecsSinceEpoch () - failMs_ > 60000) startSdr (nullptr, false);
         return;
       }
     card_->stop ();
@@ -589,7 +591,7 @@ namespace nbm
   bool SdrAudioInput::iqGoesOn () const
   {
     return backend_ && !sdrMain_ && iqOnlyNeeded () && !backend_->stopped ()
-      && (backend_->opening () || QDateTime::currentMSecsSinceEpoch () - iqSeenMs_ < 10000);
+      && (backend_->opening () || backend_->keepsTrying () || QDateTime::currentMSecsSinceEpoch () - iqSeenMs_ < 10000);
   }
 
   void SdrAudioInput::openFailed (QString const& name, QString const& why)

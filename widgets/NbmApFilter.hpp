@@ -118,7 +118,15 @@ namespace nbm
     // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli di questa soglia (dB);
     // 100 = tutte (prove automatiche). Il programma usa NBM/ApFilter/HoldBelowSnr, predefinito -22.
     int holdBelowSnr {100};
+    // IC8TEM-Claude (22/12, voce 646, IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga
+    // trattenuta si vede subito, in grigio con la marca [BYP]. Per tutto il resto resta trattenuta: niente sequenza,
+    // risposte e spot finche' non e' confermata
+    bool bypass {false};
   };
+
+  // voce 646: la stessa soglia nella finestra Benchmark e nel pannello «Altro» (li' andava da -24 a 0)
+  constexpr int kApHoldMinDb = -30;
+  constexpr int kApHoldMaxDb = 30;
 
   struct ApEntry
   {
@@ -131,6 +139,10 @@ namespace nbm
     ApOutcome outcome {ApOutcome::Waiting};
     QString reason;
     bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
+    bool seen {false};         // voce 646: mandata a schermo, in grigio, per il Bypass
+    // voce 597, seguito: puo' essere la prima riga che si vede del suo periodo. Confermata dopo piu' di un minuto no: con «Nuovo
+    // periodo in alto» la vista ripartirebbe da lei, e il periodo in corso sparirebbe
+    bool startsPeriod (qint64 nowMs) const {return nowMs - heldMs < 60000;}
   };
 
   struct ApCounts
@@ -191,6 +203,8 @@ namespace nbm
     QMap<QString, ApCounts> perTag () const {return perTag_;}   // "FT8 a1" -> conteggi
     QList<ApEntry> listed () const;                               // in attesa, dubbie e mostrate a mano (recenti prima)
     ApEntry const * entry (quint64 id) const;
+    // voce 646: la trattenuta va a schermo per il Bypass. Vero solo la prima volta (Bypass si puo' accendere fra due passate)
+    bool markSeen (quint64 id);
     quint64 revision () const {return rev_;}                    // cambia a ogni riga trattenuta o decisa
     static qint64 repeatWindowMs (int periodS) {return qint64 (periodS) * 2500;}   // due periodi e mezzo
 

@@ -14,6 +14,7 @@
 #include "widgets/NbmMshvEngine.hpp"
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
+#include "widgets/NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "widgets/NbmLateBatch.hpp"   // voce 484
 #include "widgets/NbmChildProcess.hpp"   // voce 559
 #include "widgets/NbmCpuLoad.hpp"       // voce 602: weakPc
@@ -621,7 +622,10 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       auto const msg = lateNorm (m.captured (5));
       if (nbmLateAlreadySeen (msg)) {++known; continue;}
       QString why;
-      if (!nbmLatePlausible (msg, &why))
+      // voce 643, revisione: la riga doppia con una meta' per me passa sempre. L'altra stazione la sente il DX e non io, e puo'
+      // mancare dagli elenchi: «IC8TEM RR73; OH4JFN <A33AA> -18» si scartava per OH4JFN. Falsa non puo' essere: qui nessun
+      // decoder parte dal mio nominativo per una riga doppia (a priori c'e' solo in Hound, nella decodifica normale)
+      if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () && !nbmLatePlausible (msg, &why))
         {
           ++rejected;
           ++m_nbmLateRejected;
@@ -635,8 +639,8 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // a destra, alla MA e all'auto-sequenza); resta nascosta solo in Attivita' di banda
       bool hideLeft = false;
       {
-        // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me;
-        // lista nera/bianca e Filtri la scartano sempre.
+        // revisione: le scelte «Nascondi» (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me. Dal 22/12 (voce
+        // 616) anche le parole chiave, che prima la scartavano; la finestra Filtri non tocca mai le righe per me.
         // IC8TEM-Claude (22/12, voce 576): vale anche «solo per W&P e CQ: il primo (si vede tutto)», e la riga del DX in
         // corso, se e' sulla frequenza RX, va a destra come quella per me (nbm::lineView, la stessa delle a priori confermate)
         auto const view = nbmLineView (DecodedText {l});
@@ -677,9 +681,10 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
       if (m_nbmPskVal)
         {
-          auto const f = parseDecodedMessage (msg);
           DecodedText const snrDt {l};
-          if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign () && snrDt.snr () <= -20)
+          auto const f = parseDecodedMessage (snrDt.message ());   // voce 643: la riga intera, in quella doppia chi trasmette e' la quarta parola
+          if (!f.cq && !f.sender.isEmpty () && f.sender != QLatin1String ("...") && f.sender != m_config.my_callsign ()
+              && snrDt.snr () <= -20)
             {
               // IC8TEM-Claude (9/12, voce 12): mittente gia' nell'elenco PSKReporter fresco della banda (risposta
               // del filtro a priori): confermata subito, nessuna richiesta in piu' per nominativo
@@ -871,8 +876,6 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   if (w.size () < 2) {*why = "messaggio corto"; return false;}
   if (message.contains ("...")) {*why = "nominativo non risolto"; return false;}
   static QRegularExpression const callRe {R"(^[A-Z0-9]{1,3}/?[A-Z0-9]*\d[A-Z0-9/]*$)"};
-  static QRegularExpression const gridRe {R"(^[A-R]{2}\d\d$)"};
-  static QRegularExpression const rptRe {R"(^R?[+-]\d\d$|^(RR73|RRR|73)$)"};
   // IC8TEM-Claude (12/12, IC8TEM: «per call composti parlo di 6W/IK2HKT oppure 7O73T oppure DL50SANTA»): un DX non
   // standard che non è in ALLCALL7/CALL3 e che non ho ancora decodificato (preso dal cluster o scritto a mano) faceva
   // scartare come «nominativo sconosciuto» proprio le righe tardive del mio QSO. Il nominativo nella casella DX lo
@@ -884,9 +887,7 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   for (int i = 0; i < w.size (); ++i)
     {
       auto const& x = w[i];
-      if (i == 0 && (x == "CQ" || x == "QRZ" || x == "DE")) continue;
-      if (i == 2 && (gridRe.match (x).hasMatch () || rptRe.match (x).hasMatch ())) continue;
-      if (i >= 2 && x.size () <= 4 && !x.contains (QRegularExpression {"\\d"})) continue;   // CQ DX / CQ EU ...
+      if (nbm::late::notACallsign (w, i)) continue;   // voci 642 e 643: CQ, direzione, «RR73;», locatore, rapporto, scambio
       if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;

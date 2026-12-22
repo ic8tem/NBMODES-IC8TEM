@@ -18335,6 +18335,21 @@ A l&apos;hora de final (o en tancar el programa) se&apos;t pregunta si vols l&ap
         <translation>RX: només 2n (parell)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: tots dos</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1r</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2n</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 i FSK441: rep només en un període T/R quan no transmets (zones concorregudes, estacions fortes no desitjades). Al període exclòs no es descodifica res i la pantalla MS el mostra en gris; un clic a la pantalla MS el descodifica igualment. Amb Activa TX activat decideix la seqüència i el període de l'altra estació sempre es rep. Es desa per a cada mode.</translation>
@@ -22965,6 +22980,8 @@ Indicatiu, SNR en dB, distància o país, minuts enrere. ⧉ obre la llista comp
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>dibuixat per la CPU: menys de 3 GB de RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>dibuixat per la CPU: menys de 6 GB de RAM</translation>
@@ -28713,6 +28730,10 @@ El fitxer malmès es conserva com a:
         <source>Trusted for this session: %1</source>
         <translation>De confiança en aquesta sessió: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Amb el Bypass activat, una descodificació retinguda es mostra de seguida amb la marca [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -33175,6 +33196,38 @@ La ràdio es torna a connectar quan prems D&apos;acord: comprova el PTT abans de
         <source>Message filters</source>
         <translation>Filtres de missatges</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (país no trobat a cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat no llegit)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, només WAE: els Filtres fan servir el país DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>els Filtres estan desactivats i hi ha altres filtres configurats: activa&apos;ls tu a mà</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtre desactivat a JTDX, entrades no copiades: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>la llista d&apos;ignorats ja té indicatius (%1): activa tu a mà «Amaga › llista d&apos;ignorats»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES no té aquest mode)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES sempre inicia MSK144 amb %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -34355,6 +34408,8 @@ Passa ara la ràdio a recepció a mà (o apaga-la).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>resposta il·legible</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34671,6 +34726,8 @@ Passa ara la ràdio a recepció a mà (o apaga-la).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>Accés a HamQTH rebutjat: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

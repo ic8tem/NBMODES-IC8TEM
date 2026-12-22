@@ -65,6 +65,15 @@ namespace nbm
       return QRegularExpression {"^" + re + (p.contains ('*') ? "$" : ".*$")}.match (g).hasMatch ();
     }
 
+    // IC8TEM-Claude (22/12, voce 644): i messaggi portano 4 caratteri. «KN05AB» in «mostra solo» non trovava mai niente e
+    // toglieva tutti: vale per il suo quadrato, come negli elenchi dei colori. In «nascondi» no: toglierebbe tutto KN05
+    static bool gridShown (QString const& pattern, QString const& grid)
+    {
+      auto const square = pattern.left (4);
+      return gridMatches (pattern, grid)
+          || (pattern.size () > 4 && !square.contains ('*') && square.compare (grid, Qt::CaseInsensitive) == 0);
+    }
+
     static bool dxccMatches (QStringList const& list, QString const& name, QString const& prefix)
     {
       for (auto const& e : list)
@@ -130,7 +139,7 @@ namespace nbm
           if (!gridYes.isEmpty ())
             {
               bool any {false};
-              for (auto const& p : gridYes) any = any || gridMatches (p, grid);
+              for (auto const& p : gridYes) any = any || gridShown (p, grid);
               if (!any) return false;
             }
           for (auto const& p : gridNo) if (gridMatches (p, grid)) return false;
@@ -168,22 +177,17 @@ namespace nbm
   }
 
   // IC8TEM-Claude (10/12, voce 114, regola ferma di IC8TEM: i messaggi per me non si nascondono MAI).
-  // La riga e' per me se contiene il mio nominativo (com'era prima) o una parola che, senza <> e senza
-  // prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P» vede anche «K1ABC IC8TEM -10» e «<IC8TEM>».
+  // La riga e' per me se una sua parola, senza <> e senza prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P»
+  // vede anche «K1ABC IC8TEM -10» e «<IC8TEM>». Dal 22/12 (voce 616, revisione) si guardano solo parole intere: a «K1AB»
+  // passavano come sue anche le righe di «K1ABC» e «OK1AB».
   inline bool addressedToMe (QString const& message, QString const& myCall,
                              QString (*baseOf) (QString const&))
   {
-    auto const me = myCall.trimmed ().toUpper ();
-    if (me.isEmpty ()) return false;
-    if (message.toUpper ().contains (me)) return true;
-    auto const myBase = baseOf (me);
+    auto const myBase = baseOf (myCall.trimmed ().toUpper ());
     if (myBase.isEmpty ()) return false;
-    static QRegularExpression const brackets {"[<>]"};
-    for (auto word : message.toUpper ().split (' ', Qt::SkipEmptyParts))
-      {
-        word.remove (brackets);
-        if (!word.isEmpty () && baseOf (word) == myBase) return true;
-      }
+    static QRegularExpression const notCall {"[^A-Z0-9/]+"};   // spazi, <>, «;», «?»
+    for (auto const& word : message.toUpper ().split (notCall, Qt::SkipEmptyParts))
+      if (baseOf (word) == myBase) return true;
     return false;
   }
 
@@ -216,13 +220,23 @@ namespace nbm
     return filter.hidesLines (line.onlyForPounce) && !accepts ();
   }
 
+  // IC8TEM-Claude (22/12, voci 599 e 600): uno spot si toglie dall'elenco del cluster? Solo coi Filtri accesi (Bypass li spegne)
+  // e la pillola «cluster». accepts () = passa paesi, quadrati e continenti. Chi non ha un paese (/MM, prefisso nuovo) non e' di
+  // nessun continente: lo toglie «DXCC sconosciuti». alwaysPass () = una parola di «passa sempre», che vince su tutto
+  template<typename Accepts, typename AlwaysPass>
+  bool hidesClusterSpot (DecodeFilter const& filter, bool noCountry, bool hideUnknownDxcc, Accepts accepts, AlwaysPass alwaysPass)
+  {
+    if (!filter.enabled || !filter.forCluster) return false;
+    return ((noCountry && hideUnknownDxcc) || !accepts ()) && !alwaysPass ();
+  }
+
   // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a
   // priori confermata dopo. Le stesse regole delle righe normali: prima qui «solo per W&P» non valeva, e una a priori
   // confermata che chiamava me spariva del tutto se una scelta «Nascondi» la toglieva da Attivita' di banda
   enum class LineView {Everywhere, RxFrequencyOnly, Nowhere};
   struct LineFacts
   {
-    bool keywordRejected {false};      // parole chiave: la riga si scarta
+    bool keywordRejected {false};      // parole chiave: la riga si scarta (mai le righe alwaysShown, voce 616)
     bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
     bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
     bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»

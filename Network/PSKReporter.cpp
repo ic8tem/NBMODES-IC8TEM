@@ -291,6 +291,14 @@ void PSKReporter::impl::send_report (bool send_residue)
       return;
     }
 
+  // IC8TEM-Claude (22/12, voce 670): senza il nominativo di chi riceve uno spot non serve: aspetta in coda setLocalStation.
+  // Il limite e' per chi il nominativo non l'ha mai scritto
+  if (rx_call_.isEmpty ())
+    {
+      while (spots_.size () > MAX_PENDING_SPOTS / 4) spots_.dequeue ();
+      return;
+    }
+
   auto flush = flushing () || send_residue;
   if (!spots_.size () && !flush && !send_descriptors_)
     {

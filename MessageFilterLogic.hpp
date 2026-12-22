@@ -51,6 +51,7 @@ public:
 
         bool pounce {false};
         AutoRespondPolicy respondPolicy {AutoRespondPolicy::None};
+        bool alwaysShown {false};   // voce 616: riga per me o del DX in corso, le parole chiave non la scartano
     };
 
     struct FilterResult {

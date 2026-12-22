@@ -144,6 +144,7 @@ void MainWindow::nbmListenSetup ()
                               "with many countries worked it can hide almost everything"), [this] (bool on) {
       m_settings->setValue ("NBM/Filter/OnlyNew", on);
       m_nbmFilter.onlyNew = on;
+      nbmClusterRefresh ();   // voce 600
       LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento"));
     });
   if (m_nbmApf)
@@ -193,6 +194,12 @@ void MainWindow::nbmListenSetup ()
   hub->bind (ApHistory, box ("nbmApHistoryBox"), true);
   hub->bind (ApFilter, m_nbmApfAct, true);
   if (m_nbmApf) hub->bindChoice (ApFilter, [this] {return !m_nbmApf->enabled () || m_nbmApf->holdBelow () != -22;});
+  // IC8TEM-Claude (22/12, voce 646): dai 50 MHz in su il filtro di serie non vale; la frase e' quella della finestra Benchmark
+  hub->bindReason (ApFilter, [this] {
+      return m_operatingFrequency.rx () >= Radio::Frequency (nbm::kApFilterVhfHz) && !nbm::apFilterVhf ()
+        ? QCoreApplication::translate ("nbm::ApBenchmark", "Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.")
+        : QString {};
+    });
   hub->bind (ReduceFalse, ui->actionReduce_false_decodes, false);
   hub->bind (Drift, box ("nbmDriftBox"), false);
   hub->bindChoice (DriftMax, [this] {return nbmDriftMax () != 5;});
@@ -330,7 +337,7 @@ void MainWindow::nbmListenOpenPanel ()
         {
           auto& r = row (Group::Decoding, ApFilter, tr ("Hold weak unconfirmed AP decodes"), tr ("AP lines"), true);
           auto * spin = new QSpinBox;
-          spin->setRange (-24, 0);
+          spin->setRange (nbm::kApHoldMinDb, nbm::kApHoldMaxDb);   // voce 646: come nella finestra Benchmark
           spin->setSuffix (QStringLiteral (" dB"));
           spin->setToolTip (tr ("Only a-priori decodes weaker than this are held"));
           connect (spin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int db) {

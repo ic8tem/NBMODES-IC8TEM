@@ -148,6 +148,8 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): da nessuna origine
   if (m_config.rig_listen_only ()) return false;
+  // voci 604 e 651: un messaggio di guasto aspetta l'operatore e Halt TX non si puo' premere (NbmTxMessage.hpp)
+  if (nbmTxHeldByMessage ()) return false;
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
@@ -229,6 +231,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   // fanno eccezione solo le pause della Caccia stessa e la fine normale del QSO (che ripristinano il valore).
   // Conta solo il passaggio accesa -> spenta: un «spegni» a TX gia' spenta non blocca una pausa della Caccia.
   if (!checked && m_auto) m_nbmHuntTxBlocked = true;
+  if (checked) nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): riaccesa, le risposte automatiche tornano
   if (!checked) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): Enable TX spento, le ripetizioni ripartono da capo
   if (!checked) nbmTxDeferEnd ("Abilita TX spento");   // voce 521
   m_config.transceiver_tune (false);  // reset rig tuning
@@ -586,6 +589,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
   };
   if (checked && wait_and_call_arming_eligible (waitContext)) {
       wait_and_call = true;       // toggle Wait & Call on when allowed
+      // IC8TEM-Claude (22/12, voce 651): armato dopo un guasto: se il DX lo chiama direttamente risponde Wait & Reply
+      nbmFaultTxHoldEnd ();
   } else {
       wait_and_call = false;      // toggle Wait & Call off in any other case
       ui->DX_Call_Button->setChecked (false);
@@ -618,6 +623,11 @@ void MainWindow::on_tuneButton_clicked (bool checked)
 
 void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
 {
+  if (checked && nbmTxHeldByMessage ())   // voci 604 e 651: come in canEnableAutoTx; il pedale funziona anche con un messaggio aperto
+    {
+      ui->tuneButton->setChecked (false);
+      return;
+    }
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Tune non si accende
   if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
     {
@@ -1036,12 +1046,11 @@ void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)
     HoldTxFreqStatus = ui->cbHoldTxFreq->isChecked();  // save state of the Hold Tx Freq checkbox
     m_config.setSpecial_Hound();
     ui->tx1->setVisible(true);
-    ui->tx1->setEnabled(true);
-    ui->txb1->setEnabled(true);
   } else {
     m_config.setSpecial_None();
   }
   m_specOp=m_config.special_op_id();
+  nbmApplyTx1 ();   // voce 658: Hound usa sempre Tx1; uscendo, anche col ritorno automatico, torna la scelta dell'operatore
   set_mode ("FT8", policy);
   check_button_color();
 }
@@ -1078,8 +1087,7 @@ void MainWindow::on_q65Button_clicked()
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
       // Pileup temporarily skips Tx1; the current callsign can require it on exit.
-      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658
     }
     on_actionQ65_triggered();
 }

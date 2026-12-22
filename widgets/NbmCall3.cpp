@@ -1,9 +1,12 @@
 #include "NbmCall3.hpp"
+#include "NbmCall3Files.hpp"   // voce 673
 #include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QDataStream>
 #include <QCoreApplication>
+#include <QCryptographicHash>   // voce 566
 #include <QDateTime>
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
@@ -617,68 +620,108 @@ namespace nbm
       });
   }
 
+  QString Call3Updater::sourcesKey (QList<QByteArray> const& data, QString const& installed)
+  {
+    if (data.size () != sources ().size ()) return {};
+    QCryptographicHash hash {QCryptographicHash::Sha1};
+    for (auto const& d : data)
+      {
+        if (d.isEmpty ()) return {};   // una fonte non scaricata: si fonde come sempre
+        hash.addData (QByteArray::number (d.size ()) + '|');
+        hash.addData (d);
+      }
+    QFileInfo const fi {installed};
+    return QStringLiteral ("1|%1|%2|%3|%4").arg (fixedRevision ()).arg (fi.exists () ? fi.size () : -1)
+      .arg (fi.exists () ? fi.lastModified ().toMSecsSinceEpoch () : -1).arg (QString::fromLatin1 (hash.result ().toHex ()));
+  }
+
+  QString Call3Updater::mergeKey (QString const& sources, QByteArray const& call3)
+  {
+    if (sources.isEmpty ()) return {};
+    return sources + '|' + QString::fromLatin1 (call3.left (qMax (0, call3.indexOf ('\n'))).trimmed ());
+  }
+
+  auto Call3Updater::mergeFiles (QString const& path, QString const& installed, QList<QByteArray> const& data,
+                                 QString const& lastKey, qint64 lastSize) -> Outcome
+  {
+    auto const key = sourcesKey (data, installed);
+    {
+      QFile f {path};
+      QByteArray first;
+      if (f.open (QIODevice::ReadOnly)) first = f.read (1000);
+      auto const now = mergeKey (key, first);
+      if (sameAsLast (now, lastKey, f.size (), lastSize)) return Outcome {true, {}, true, now, lastSize};
+    }
+    // IC8TEM-Claude (22/12, voce 673): un file che c'e' ma adesso non si legge non e' un file vuoto. Senza le sue righe la
+    // fusione cancellerebbe i nominativi messi a mano: ci si ferma qui e si riprova la volta dopo
+    auto const unreadable = [] (QString const& file) {
+      return Outcome {false, QCoreApplication::translate ("nbm::Call3Updater", "%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.")
+                      .arg (QDir::toNativeSeparators (file))};
+    };
+    QByteArray previous, learned;
+    if (!call3files::readWhole (path, &previous)) return unreadable (path);
+    auto const learnedPath = QFileInfo {path}.absolutePath () + "/CALL3-imparati.txt";
+    if (!call3files::readWhole (learnedPath, &learned)) return unreadable (learnedPath);
+    // CALL3.TXT installato col programma: il suo blocco // [NBMODES-FISSI] e' la fonte dei locatori fissi
+    QByteArray installedBytes, fixed;
+    if (!installed.isEmpty () && QFileInfo {installed} != QFileInfo {path})
+      {
+        if (!call3files::readWhole (installed, &installedBytes)) return unreadable (installed);
+        bool in = false;
+        // IC8TEM-Claude (11/12, voce 180 = T1 #11): riga per riga, senza la lista di tutte le righe (split)
+        for (int start = 0, n = installedBytes.size (); start <= n; )
+          {
+            int e = installedBytes.indexOf ('\n', start);
+            if (e < 0) e = n;
+            auto const t = QByteArray::fromRawData (installedBytes.constData () + start, e - start).trimmed ();
+            start = e + 1;
+            if (t.startsWith (kFixed)) {in = true; continue;}
+            if (t.startsWith ("// [")) in = false;
+            if (in) {fixed += t; fixed += '\n';}
+          }
+      }
+    auto const r = merge (sources (), data, previous, learned, fixed, installedBytes);
+    if (!r.ok) return Outcome {false, r.summary};
+    if (!previous.isEmpty ())
+      {
+        QFileInfo fi {path};
+        auto const bak = fi.absolutePath () + '/' + fi.completeBaseName () + ".bak";
+        QFile::remove (bak);
+        QFile::copy (path, bak);
+      }
+    QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
+    QSaveFile out {path};
+    if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
+      return Outcome {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
+    return Outcome {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary),
+                    false, mergeKey (key, r.text.left (1000)), r.text.size ()};
+  }
+
   void Call3Updater::done ()
   {
     // unione e scrittura in un thread a parte: con un milione di nominativi servono alcuni secondi
     auto const path = path_;
     auto const installed = installed_;
     auto const data = data_;
+    auto const lastKey = lastKey_;
+    auto const lastSize = lastSize_;
     data_.clear ();
-    auto * watcher = new QFutureWatcher<QPair<bool, QString>> {this};
-    connect (watcher, &QFutureWatcher<QPair<bool, QString>>::finished, this, [this, watcher] {
+    auto * watcher = new QFutureWatcher<Outcome> {this};
+    connect (watcher, &QFutureWatcher<Outcome>::finished, this, [this, watcher] {
         // IC8TEM-Claude (20/12, voce 551): la fusione tiene centinaia di MB per qualche secondo; se la memoria manca
         // l'aggiornamento non riesce (si riprova dopo 24 ore, MainWindow::nbmDailyUpdates) invece di chiudere il programma
-        auto const r = nbm::safeResult (*watcher, qMakePair (false, nbm::noMemoryText ()),
+        auto const r = nbm::safeResult (*watcher, Outcome {false, nbm::noMemoryText ()},
                                         "Aggiornamento quotidiano di CALL3.TXT", &outOfMemory_);
         watcher->deleteLater ();
         busy_ = false;
         write_ = {};
-        Q_EMIT finished (r.first, r.second);
+        unchanged_ = r.unchanged;
+        mergedKey_ = r.key;
+        mergedSize_ = r.size;
+        Q_EMIT finished (r.ok, r.text);
       });
-    watcher->setFuture (QtConcurrent::run ([path, installed, data] () -> QPair<bool, QString> {
-        QByteArray previous;
-        {
-          QFile f {path};
-          if (f.open (QIODevice::ReadOnly)) previous = f.readAll ();
-        }
-        QByteArray learned;
-        {
-          QFile f {QFileInfo {path}.absolutePath () + "/CALL3-imparati.txt"};
-          if (f.open (QIODevice::ReadOnly)) learned = f.readAll ();
-        }
-        // CALL3.TXT installato col programma: il suo blocco // [NBMODES-FISSI] e' la fonte dei locatori fissi
-        QByteArray installedBytes, fixed;
-        if (!installed.isEmpty () && QFileInfo {installed} != QFileInfo {path})
-          {
-            QFile f {installed};
-            if (f.open (QIODevice::ReadOnly)) installedBytes = f.readAll ();
-            bool in = false;
-            // IC8TEM-Claude (11/12, voce 180 = T1 #11): riga per riga, senza la lista di tutte le righe (split)
-            for (int start = 0, n = installedBytes.size (); start <= n; )
-              {
-                int e = installedBytes.indexOf ('\n', start);
-                if (e < 0) e = n;
-                auto const t = QByteArray::fromRawData (installedBytes.constData () + start, e - start).trimmed ();
-                start = e + 1;
-                if (t.startsWith (kFixed)) {in = true; continue;}
-                if (t.startsWith ("// [")) in = false;
-                if (in) {fixed += t; fixed += '\n';}
-              }
-          }
-        auto const r = merge (sources (), data, previous, learned, fixed, installedBytes);
-        if (!r.ok) return {false, r.summary};
-        if (!previous.isEmpty ())
-          {
-            QFileInfo fi {path};
-            auto const bak = fi.absolutePath () + '/' + fi.completeBaseName () + ".bak";
-            QFile::remove (bak);
-            QFile::copy (path, bak);
-          }
-        QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
-        QSaveFile out {path};
-        if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
-          return {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
-        return {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary)};
+    watcher->setFuture (QtConcurrent::run ([path, installed, data, lastKey, lastSize] {
+        return mergeFiles (path, installed, data, lastKey, lastSize);
       }));
     write_ = QFuture<void> {watcher->future ()};   // voce 486: per la chiusura (G7Locator::flushAtClose)
   }

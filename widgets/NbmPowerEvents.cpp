@@ -127,6 +127,12 @@ namespace nbm
 
     bool systemEventsInstalled () {return g_rootPort != MACH_PORT_NULL;}
   }
+
+  // la chiave con cui Qt toglie la stessa domanda dalle sue prove (qtbase, src/testlib/qtestutil_macos.mm)
+  void noReopenQuestion ()
+  {
+    CFPreferencesSetAppValue (CFSTR ("ApplePersistenceIgnoreState"), kCFBooleanTrue, kCFPreferencesCurrentApplication);
+  }
 }
 #else
 namespace nbm
@@ -137,6 +143,10 @@ namespace nbm
     bool systemEventsInstalled () {return false;}
   }
 }
+#endif
+
+#ifndef Q_OS_MACOS
+namespace nbm {void noReopenQuestion () {}}
 #endif
 
 #if defined (Q_OS_LINUX) || defined (Q_OS_MACOS)

@@ -119,6 +119,7 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
       updateRadioModeStatus ();
       return;
     }
+    nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): in JTTY Abilita TX non c'e', la TX la riaccende questo
     setXIT (ui->TxFreqSpinBox->value ());
     m_jttyLiveEntryArmed = true;
     // IC8TEM-Claude (20/12, voce 544): da WSJT-X 15de7da (revisione di pulsanti ed etichette)
@@ -226,6 +227,7 @@ void MainWindow::commitJttyLiveEntry()
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
       if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
+      nbmFaultTxHoldEnd ();   // voce 651, come in setJttyPttEnabled
       setXIT (ui->TxFreqSpinBox->value ());
     }
     m_jttyAutoAdvanceIdleTimer.stop ();
@@ -573,6 +575,7 @@ void MainWindow::enqueueJttySegments(
 {
   if (m_mode != "JTTY" || m_closing || jttyDrainInProgress()
       || m_config.radio_mode_yielded () || segments.isEmpty()
+      || nbmTxHeldByMessage ()   // voce 651
       || nbmNoRigBlocksTx ()) {   // voce 591: anche i testi di N1MM e MMTTY
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);
     return;
@@ -653,8 +656,11 @@ void MainWindow::execute_jtty_tones(qint64 requestId, QString const& message,
 
   bool const newSession = !m_jttyTxLifecycle.active ();
   if (newSession) {
-    auto const backend = m_tci_audio ? JttyTxLifecycle::Backend::Tci
-                                     : JttyTxLifecycle::Backend::Local;
+    // IC8TEM-Claude (22/12, voce 654, trovata dalla 551): conta la strada della TRASMISSIONE, come in tutti gli altri modi
+    // (guiUpdate, stopTx, transmit). Con m_tci_audio, che dice da dove si riceve, chi riceve dalla scheda e trasmette dal
+    // TCI mandava il JTTY a una scheda del PC e non alla radio, e chi fa il contrario lo mandava al TCI
+    auto const backend = m_tci_tx_audio ? JttyTxLifecycle::Backend::Tci
+                                        : JttyTxLifecycle::Backend::Local;
     auto const epoch = m_jttyTxLifecycle.begin (backend);
     if (!epoch.isValid ()) {
       Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);

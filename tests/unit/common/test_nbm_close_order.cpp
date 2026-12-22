@@ -1,11 +1,16 @@
 // NBMODES-IC8TEM - voci 584 e 585: chiusura del programma con la Multi Answer a log diviso e coi QSO in sospeso.
 // Le decisioni sono provate per intero; l'ordine dentro closeEvent si legge dal sorgente (MainWindow non si apre qui).
 #include <QtTest>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QThread>
+#include <atomic>
 
 #include "logbook/NbmMaLogFile.hpp"
+#include "widgets/NbmCloseGuard.hpp"
 #include "widgets/NbmCloseOrder.hpp"
+#include "widgets/NbmInstanceLock.hpp"
 #include "widgets/NbmTxSwitch.hpp"
 
 using namespace nbm;
@@ -54,6 +59,53 @@ private Q_SLOTS:
         one.*flag = true;
         QVERIFY (!closing::idleForUpdate (one));
       }
+  }
+
+  // voce 696 (IU1DOF, 22/12): l'aggiornamento si riavvia solo a mouse e tastiera fermi, e lo dice un minuto prima
+  void updateRestartIsAnnounced ()
+  {
+    using Say = closing::UpdateWait::Say;
+    closing::UpdateWait w;
+    QList<Say> said;
+    for (int i = 0; i < 5; ++i) said << w.step (true, 30000 + 20000 * i, false);
+    QCOMPARE (said, (QList<Say> {Say::Nothing, Say::Nothing, Say::Announce, Say::Nothing, Say::Nothing}));
+    QCOMPARE (w.step (true, 120000, false), Say::Restart);
+    // il mouse si muove dopo l'avviso: si toglie l'avviso e si riparte da capo
+    for (int i = 0; i < 3; ++i) w.step (true, 60000, false);
+    QCOMPARE (w.step (true, 3000, false), Say::Withdraw);
+    QCOMPARE (w.step (true, 3000, false), Say::Nothing);
+    QCOMPARE (w.ticks, 0);
+    // lo stesso se si accende la TX
+    for (int i = 0; i < 4; ++i) w.step (true, 60000, false);
+    QCOMPARE (w.step (false, 90000, false), Say::Withdraw);
+    // operatore al PC: mai
+    for (int i = 0; i < 50; ++i) QCOMPARE (w.step (true, 29999, false), Say::Nothing);
+    // non si sa da quanto e' fermo: conta solo la stazione, sempre con l'avviso
+    said.clear ();
+    for (int i = 0; i < 6; ++i) said << w.step (true, -1, false);
+    QCOMPARE (said.count (Say::Announce), 1);
+    QCOMPARE (said.last (), Say::Restart);
+    // MAP65 aperto: si prova senza annunciare; chiuso MAP65, prima l'avviso e poi un minuto intero
+    said.clear ();
+    for (int i = 0; i < 5; ++i) said << w.step (true, 60000, true);
+    QCOMPARE (said.count (Say::Nothing), 5);
+    QCOMPARE (w.step (true, 60000, false), Say::Announce);
+    QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    QCOMPARE (w.step (true, 60000, false), Say::Restart);
+
+    // riavvio fallito (disco pieno): si riprova dopo mezz'ora e di nuovo con l'avviso, mai in silenzio
+    w.failed ();
+    for (int i = 0; i < 90; ++i) QCOMPARE (w.step (true, 60000, false), Say::Nothing);
+    said.clear ();
+    for (int i = 0; i < 6; ++i) said << w.step (true, 60000, false);
+    QCOMPARE (said.count (Say::Announce), 1);
+    QCOMPARE (said.last (), Say::Restart);
+
+    auto const setup = body (source ("widgets/mainwindow_nbmlayout.cpp"), QStringLiteral ("void MainWindow::nbmSetupUpdater"));
+    int const ask = setup.indexOf (QStringLiteral ("m_nbmUpdateWait.step (idle, nbm::Updater::inputIdleMs (), silent)"));
+    QVERIFY (ask > 0);
+    QVERIFY (ask < setup.indexOf (QStringLiteral ("applyAndRestart (")));
   }
 
   void whoIsAskedAndWhoIsTold ()
@@ -137,6 +189,205 @@ private Q_SLOTS:
     QVERIFY (!layout.contains (QStringLiteral ("m_nbmImportWatch->result ()")));
     QVERIFY (!layout.contains (QStringLiteral ("m_nbmImportWatch->waitForFinished ()")));
     QVERIFY (!source ("widgets/mainwindow_qso.cpp").contains (QStringLiteral ("watch->result ()")));
+  }
+
+  // voce 652: il filo dell'audio fermo nel driver non tiene piu' acceso NBMODES senza finestre
+  void aStuckThreadIsLeftBehind ()
+  {
+    std::atomic<bool> go {false};
+    auto * stuck = QThread::create ([&go] {while (!go) QThread::msleep (5);});   // come una chiamata del driver che non torna
+    stuck->start ();
+    QElapsedTimer t;
+    t.start ();
+    QVERIFY (!stuck->wait (300));
+    QVERIFY (t.elapsed () >= 250 && t.elapsed () < 5000);
+    go = true;
+    QVERIFY (stuck->wait (10000));
+    delete stuck;
+    QVERIFY (closing::kAudioWaitMs >= 4000 && closing::kAudioWaitMs <= 10000);   // un SDR si prende fino a 3 s
+  }
+
+  // voce 652, revisione: tutta la chiusura ha un limite, non solo l'audio
+  void theWholeCloseHasALimit ()
+  {
+    auto * guard = new closing::Guard;   // mai distrutto, come quello vero: il suo filo puo' dormire ancora
+    static std::atomic<int> late;
+    late = 0;
+    QVERIFY (guard->start (100));                 // nessuno ha detto che cosa fare: niente
+    QTest::qWait (300);
+    guard->whenLate ([] {++late;});
+    QVERIFY (guard->start (150));
+    QCOMPARE (int (late), 0);
+    QTRY_COMPARE_WITH_TIMEOUT (int (late), 1, 5000);
+    QTest::qWait (300);
+    QCOMPARE (int (late), 1);                     // una volta sola
+    QVERIFY (guard->start (200));                 // la finestra torna (cambio di configurazione), o c'e' un messaggio
+    guard->stop ();
+    QTest::qWait (500);
+    QCOMPARE (int (late), 1);
+    QVERIFY (guard->start (100));
+    QVERIFY (guard->start (600));                 // da capo: conta solo l'ultimo
+    QTest::qWait (300);
+    QCOMPARE (int (late), 1);
+    QTRY_COMPARE_WITH_TIMEOUT (int (late), 2, 5000);
+
+    // piu' di una chiusura lenta ma buona, e chi arriva dopo aspetta abbastanza da vederla finire (piu' i 2 s dell'uscita)
+    QVERIFY (closing::kWholeMs >= 45000 && closing::kWholeMs <= 90000);
+    // terza revisione: il foglietto nasce in closeEvent, prima dei testi JTTY e della radio da spegnere (5 s l'uno)
+    QVERIFY (instance::kSaidClosingWaitMs >= closing::kWholeMs + 15000);
+    QVERIFY (closing::kPoolWaitMs < closing::kWholeMs);
+  }
+
+  // voce 652, seconda revisione: prima di uscire si lasciano i blocchi (istanza, radio). Un disco fermo non trattiene l'uscita
+  void theLocksAreLeftFirst ()
+  {
+    auto * guard = new closing::Guard;
+    static std::atomic<int> left, seen;
+    static std::atomic<bool> go;
+    left = 0;
+    seen = -1;
+    go = false;
+    guard->release ("istanza", [] {++left;});
+    guard->release ("radio", [] {++left;});
+    guard->release ("altro", [] {left += 100;});
+    guard->release ("altro", {});                 // chi lo possiede lo distrugge: non si tocca piu'
+    guard->whenLate ([] {seen = int (left);});
+    QVERIFY (guard->start (100));
+    QTRY_COMPARE_WITH_TIMEOUT (int (seen), 2, 5000);
+
+    seen = -1;
+    guard->release ("fermo", [] {while (!go) QThread::msleep (5);});
+    QVERIFY (guard->start (100));
+    QTRY_VERIFY_WITH_TIMEOUT (seen >= 0, 10000);
+    go = true;
+    QTRY_COMPARE_WITH_TIMEOUT (int (left), 4, 5000);
+  }
+
+  void whenTheExitIsDirect ()
+  {
+    QVERIFY (!closing::exitDirect (0, 0, true));   // la chiusura di sempre
+    QVERIFY (closing::exitDirect (1, 0, true));    // MSHV ancora in decodifica (voce 551)
+    QVERIFY (closing::exitDirect (0, 1, true));    // filo dell'audio abbandonato
+    QVERIFY (closing::exitDirect (0, 0, false));   // un lavoro in sottofondo che non finisce
+    QCOMPARE (int (closing::abandonedThreads ()), 0);
+  }
+
+  // l'ordine vero, letto dai sorgenti
+  void theAudioWaitHasALimit ()
+  {
+    auto const window = source ("widgets/mainwindow.cpp");
+    auto const end = body (window, QStringLiteral ("MainWindow::~MainWindow"));
+    QVERIFY (!end.isEmpty ());
+    QVERIFY2 (!end.contains (QStringLiteral ("m_audioThread.wait ()")), "nessuna attesa senza limite");
+    int const quit = end.indexOf (QStringLiteral ("m_audioThread.quit ()"));
+    int const wait = end.indexOf (QStringLiteral ("m_audioThread.wait (nbm::closing::kAudioWaitMs)"));
+    QVERIFY (quit > 0 && wait > quit);
+    QVERIFY (end.indexOf (QStringLiteral ("abandonedThreads ()")) > wait);
+    // ~QThread con il filo vivo chiude il programma con un errore: l'oggetto sta nello heap
+    QVERIFY (source ("widgets/mainwindow.h").contains (QStringLiteral ("QThread& m_audioThread {*new QThread};")));
+
+    // closeEvent: QSO e importazione scritti, poi parte il limite di tutta la chiusura; impostazioni sul disco prima delle attese
+    auto const close = body (window, QStringLiteral ("void MainWindow::closeEvent"));
+    int previous = -1;
+    for (auto const& step : {QStringLiteral ("nbmLogHeldQsosNow ()"), QStringLiteral ("m_closing = true;"),
+                             // la chiusura e' decisa: lo si scrive prima delle attese, anche al cambio di configurazione (fuori
+                             // dall'if di noDialogFromNow): senza, chi arrivava dopo dava per bloccata una copia sana
+                             QStringLiteral ("restarting ())) nbm::crash::noDialogFromNow ();"),
+                             QStringLiteral ("\n  if (auto const& note = nbm::instance::closingStarted ()) note ();"),
+                             QStringLiteral ("drainJttyReceive()"),
+                             QStringLiteral ("m_config.transceiver_offline ()"), QStringLiteral ("nbmImportStopAndWait ()"),
+                             QStringLiteral ("nbm::closing::guard ().start ()"),
+                             QStringLiteral ("m_nbmUdpPortsLock.reset ()"), QStringLiteral ("writeSettings ()"),
+                             QStringLiteral ("m_config.save_settings_now ()"), QStringLiteral ("nbmLateShutdown ()"),
+                             QStringLiteral ("shutdownAtClose ()")})
+      {
+        int const at = close.indexOf (step, previous + 1);
+        QVERIFY2 (at > previous, qPrintable (step));
+        previous = at;
+      }
+    // le finestre che si chiudono dopo salvano la loro posizione: sul disco prima della prima attesa del distruttore
+    int const sync = end.indexOf (QStringLiteral ("m_settings->sync ()"));
+    QVERIFY (sync > 0 && sync < end.indexOf (QStringLiteral ("waitForFinished ()")) && sync < quit);
+  }
+
+  void theEndOfMain ()
+  {
+    auto const main = source ("main.cpp");
+    int const late = main.indexOf (QStringLiteral ("nbm::closing::guard ().whenLate ("));
+    int const note = main.indexOf (QStringLiteral ("nbm::instance::noteClosing ("));
+    int const run = main.indexOf (QStringLiteral ("result = a.exec();"));
+    int const loop = main.lastIndexOf (QStringLiteral ("      do\n"), run);
+    int const back = main.indexOf (QStringLiteral ("nbm::closing::guard ().stop ();"), loop);
+    int const forget = main.indexOf (QStringLiteral ("nbm::instance::forgetClosing (instance_lock_path)"), loop);
+    int const window = main.indexOf (QStringLiteral ("MainWindow w("), loop);
+    QVERIFY (late > 0 && note > late && loop > note);
+    // cambio di configurazione: il limite si ferma subito, il foglietto resta finche' la finestra nuova non c'e'
+    QVERIFY (back > loop && window > back && forget > window && run > forget);
+    // lo scrive closeEvent appena la chiusura e' decisa, e aboutToQuit per le altre strade
+    int const started = main.indexOf (QStringLiteral ("nbm::instance::closingStarted () = nbm_note_closing;"));
+    QVERIFY (started > note && started < loop);
+    int const quitting = main.indexOf (QStringLiteral ("&QCoreApplication::aboutToQuit, nbm_note_closing)"));
+    QVERIFY (quitting > note && quitting < loop);
+
+    int const pool = main.indexOf (QStringLiteral ("waitForDone (nbm::closing::kPoolWaitMs)"));
+    int const fft = main.indexOf (QStringLiteral ("fftwf_cleanup ()"), pool);
+    int const held = main.indexOf (QStringLiteral ("nbm::closing::exitDirect (0,"), pool);
+    int const direct = main.indexOf (QStringLiteral ("nbm::closing::exitDirect (nbm::MshvEngine"));
+    QVERIFY (pool > run && held > pool && fft > held && direct > fft);
+    QVERIFY2 (!main.contains (QStringLiteral ("waitForFinished ()")), "alla fine nessuna attesa senza limite");
+
+    // l'avviso della Multi Answer divisa aspetta l'operatore: il limite si ferma prima
+    auto const bye = body (main, QStringLiteral ("~NbmFarewellAtExit ()"));
+    int const stop = bye.indexOf (QStringLiteral ("nbm::closing::guard ().stop ()"));
+    QVERIFY (stop > 0 && stop < bye.indexOf (QStringLiteral ("box.exec ()")));
+
+    // il foglietto dell'altra copia non si tocca: lo toglie solo chi ha preso il blocco
+    QVERIFY (main.contains (QStringLiteral ("~NbmClosingNote () {if (ours) nbm::instance::forgetClosing (path);}")));
+    int const locked = main.indexOf (QStringLiteral ("nbm_closing_note.ours = true;"));
+    QVERIFY (locked > main.indexOf (QStringLiteral ("while (!instance_lock.tryLock ())")) && locked < late);
+
+    // a tempo scaduto si lasciano anche i blocchi, e non si toccano piu' quando chi li possiede li distrugge
+    int const given = main.indexOf (QStringLiteral ("nbm::closing::guard ().release (\"istanza\", [&instance_lock"));
+    int const taken = main.indexOf (QStringLiteral ("nbm::closing::guard ().release (\"istanza\", {})"));
+    QVERIFY (given > locked && taken > given && taken < late);
+    // voce 650: se si stava cambiando profilo NBMODES non sparisce: tolto il blocco, riparte con quello scelto, una volta sola
+    auto const letGo = main.mid (given, taken - given);
+    int const relaunch = letGo.indexOf (QStringLiteral ("if (multi_settings.restarting ()) nbm_restart_with ("));
+    QVERIFY (relaunch > letGo.indexOf (QStringLiteral ("nbm::instance::forgetClosing (instance_lock_path);")));
+    int const forced = main.indexOf (QStringLiteral ("nbm::instance::beforeForcedExit () = [&instance_lock"));
+    QVERIFY (forced > locked && main.mid (forced, given - forced).contains (QStringLiteral ("if (switching) nbm_restart_with (")));
+    QVERIFY (main.contains (QStringLiteral ("if (done.exchange (true)) return;")));
+    auto const config = source ("Configuration.cpp");
+    QVERIFY (config.contains (QStringLiteral ("nbm::closing::guard ().release (\"radio\", [this]")));
+    auto const gone = body (config, QStringLiteral ("Configuration::impl::~impl ()"));
+    int const written = gone.lastIndexOf (QStringLiteral ("write_settings ();"));
+    QVERIFY (written > 0 && gone.indexOf (QStringLiteral ("nbm::closing::guard ().release (\"radio\", {})")) > written);
+
+    // chi ha aspettato la chiusura di un'altra copia si apre da quando prende il blocco
+    QVERIFY (body (main, QStringLiteral ("nbm::instance::LockOwner probe_lock_owner")).contains (QStringLiteral ("openingAgeMs (")));
+    // col foglietto e' quasi sempre una copia sana: Invio non la uccide
+    QVERIFY (body (main, QStringLiteral ("BusyLock ask_about_stuck_copy"))
+             .contains (QStringLiteral ("box.setDefaultButton (said ? cancel_button : close_button);")));
+
+    // seconda revisione: il foglietto sparito o comparso nel frattempo conta, e una copia che si sta chiudendo si aspetta
+    auto const busy = body (main, QStringLiteral ("BusyLock resolve_busy_lock"));
+    QVERIFY (busy.contains (QStringLiteral ("nbm::instance::afterWait (owner, said)")));
+    int const retry = busy.indexOf (QStringLiteral ("if (!waited && nbm::instance::judge (owner)"));
+    QVERIFY (retry > 0 && retry < busy.indexOf (QStringLiteral ("ask_about_stuck_copy (")));
+    // terza revisione: con due doppi clic il blocco puo' essere passato all'altro NBMODES nuovo, che non e' bloccato
+    int const other = busy.indexOf (QStringLiteral ("if (pid != holder) return BusyLock::Retry;"));
+    QVERIFY (other > retry && other < busy.indexOf (QStringLiteral ("ask_about_stuck_copy (")));
+
+    // «chiudi la copia bloccata»: si guarda di nuovo prima di ucciderla
+    auto const ask = body (main, QStringLiteral ("BusyLock ask_about_stuck_copy"));
+    int const again = ask.indexOf (QStringLiteral ("probe_lock_owner ("));
+    QVERIFY (again > ask.indexOf (QStringLiteral ("box.exec ()")) && again < ask.indexOf (QStringLiteral ("terminate_owner (")));
+    QVERIFY (ask.contains (QStringLiteral ("nbm::instance::afterWait (now, said)")));
+    // il consiglio c'e' in tutti e due i messaggi «gia' aperto»
+    QCOMPARE (main.count (QStringLiteral ("no_window_hint (")), 4);   // dichiarazione, funzione e i due messaggi
+    // e si legge anche su uno schermo piccolo: la scritta di QInputDialog da sola non va a capo
+    int const second = main.indexOf (QStringLiteral ("QInputDialog second;"));
+    QVERIFY (second > 0 && main.mid (second, 1800).contains (QStringLiteral ("label->setWordWrap (true);")));
   }
 
   void noticeSurvivesTheRestart ()

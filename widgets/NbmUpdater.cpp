@@ -1153,7 +1153,10 @@ namespace nbm
         "NBMODES %1 is downloaded and verified (SHA-256).\n\n"
         "Install now? NBMODES restarts with the same radio as soon as you are not transmitting "
         "and Enable Tx is off for 2 minutes.\n\n"
-        "Later: you will be asked again at the next start.").arg (stagedVersion_), dlg};
+        "Later: you will be asked again at the next start.").arg (stagedVersion_)
+        // voce 696: frase a parte, cosi' le altre lingue tengono la traduzione della domanda
+        + QStringLiteral ("\n\n") + QCoreApplication::translate ("MainWindow",
+        "Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts."), dlg};
     text->setWordWrap (true);
     l->addWidget (text);
     auto * row = new QHBoxLayout;
@@ -1286,6 +1289,19 @@ namespace nbm
 #endif
   }
 
+  qint64 Updater::inputIdleMs ()
+  {
+#ifdef Q_OS_WIN
+    LASTINPUTINFO last;
+    last.cbSize = sizeof last;
+    last.dwTime = 0;
+    if (!GetLastInputInfo (&last)) return -1;
+    return qint64 (DWORD (GetTickCount () - last.dwTime));   // giusto anche quando il contatore riparte da zero (49 giorni)
+#else
+    return -1;
+#endif
+  }
+
   QStringList Updater::programsInUse (QString const& binDir)
   {
     QVector<updrestart::RunningProgram> running;
@@ -1326,6 +1342,7 @@ namespace nbm
     // finestra non si chiude dopo il primo (chiusura rimandata), il timer di MainWindow ci riproverebbe ogni 2 minuti
     // di stazione ferma, e ogni script riavvierebbe nbmodes.exe con NBMODES ancora aperto
     if (launched_) return false;
+    waiting_ = Wait::None;
     {
       // prima di tutto (anche prima di aspettare le altre finestre)
       // voce 454 seguito: la cartella pronta puo' essere rimasta in %TEMP% per giorni (pulizia di Windows, antivirus):
@@ -1368,6 +1385,7 @@ namespace nbm
     if (runningInstances () > 1)
       {
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
+        waiting_ = Wait::OtherWindows;
         return false;
       }
     // IC8TEM-Claude (22/12, voce 631): prima dello script e di PendingTries: l'attesa non conta come tentativo fallito e il
@@ -1377,6 +1395,7 @@ namespace nbm
       {
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiudano " << inUse.join (", ").toStdString () << " aperti dalla cartella di NBMODES");
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until MAP65 and QMAP are closed").arg (stagedVersion_));
+        waiting_ = Wait::Programs;
         return false;
       }
     // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): sui PC vecchi il disco e' piccolo. Senza spazio per la

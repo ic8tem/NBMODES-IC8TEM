@@ -36,6 +36,9 @@ namespace nbm
       void bind (Id id, QAction * holder, bool serie);
       // scelta non a due stati (tendina, numero): basta sapere se e' diversa da quella di serie
       void bindChoice (Id id, std::function<bool ()> differs);
+      // voce 646: un altro motivo, oltre al modo, per cui adesso l'opzione non ha effetto (vuoto = ha effetto)
+      void bindReason (Id id, std::function<QString ()> why);
+      QString reason (Id id) const;
       bool has (Id id) const;
       bool on (Id id) const;
       void set (Id id, bool on);
@@ -51,6 +54,7 @@ namespace nbm
         QPointer<QAbstractButton> box;
         QPointer<QAction> action;
         std::function<bool ()> differs;
+        std::function<QString ()> why;
         bool serie {false};
       };
       Item items_[IdCount];
@@ -75,6 +79,10 @@ namespace nbm
       bool twoRows () const {return form_ == TwoRows;}
       int lines () const {return linesOf (form_);}   // righe di pulsanti e scritte della forma di adesso
       int unwrappedWidth () const {return twoRowsWidth ();}   // larghezza a cui sta su due righe, senza andare a capo
+      // IC8TEM-Claude (22/12, voce 562): posto stretto (riquadro Comandi della vista 1024): su due righe senza le scritte
+      // «Segnale» e «Righe»; se non basta va a capo come con setWrap. captionedWidth: quanto serve con le scritte
+      void setTight (bool on);
+      int captionedWidth () const;
       void sync ();
       Q_SIGNAL void moreRequested ();
       Q_SIGNAL void filtersMenuRequested (QPoint const& globalPos);
@@ -107,6 +115,7 @@ namespace nbm
       QToolButton * button_[8];
       Form form_ {TwoRows};
       bool wrap_ {false};
+      bool bare_ {false};              // due righe senza le scritte (setTight)
       quint32 hints_ {0};               // misure delle scritte all'ultimo sync (per updateGeometry)
     };
 

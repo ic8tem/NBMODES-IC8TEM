@@ -4,11 +4,16 @@
 // grid_data.bin) e sul CALL3.TXT di serie. Misura anche la memoria impegnata: picco e quella che resta (riga «MISURA»).
 #include <QtTest>
 #include <QDataStream>
+#include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QFileInfo>
+#include <QHash>
 #include <QRandomGenerator>
+#include <QTemporaryDir>
 
 #include "widgets/NbmCall3.hpp"
+#include "widgets/NbmCall3Files.hpp"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -116,6 +121,50 @@ namespace
   }
 }
 
+namespace
+{
+  // tiene un file in modo che gli altri non lo leggano: su Windows aperto senza condivisione (come un antivirus; con
+  // 'replaceable' resta permesso sostituirlo), altrove senza permessi. held () falso = da root si legge lo stesso
+  class Hold
+  {
+  public:
+    explicit Hold (QString const& path, bool replaceable = false) : path_ {path}
+    {
+#ifdef _WIN32
+      h_ = CreateFileW (reinterpret_cast<wchar_t const *> (QDir::toNativeSeparators (path).utf16 ()), GENERIC_READ,
+                        replaceable ? FILE_SHARE_DELETE : 0, nullptr, OPEN_EXISTING, 0, nullptr);
+#else
+      Q_UNUSED (replaceable);
+      QFile::setPermissions (path, QFileDevice::Permissions {});
+#endif
+    }
+    ~Hold ()
+    {
+#ifdef _WIN32
+      if (h_ != INVALID_HANDLE_VALUE) CloseHandle (h_);
+#else
+      QFile::setPermissions (path_, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+#endif
+    }
+    bool held () const {QFile f {path_}; return !f.open (QIODevice::ReadOnly);}
+  private:
+    Q_DISABLE_COPY (Hold)
+    QString path_;
+#ifdef _WIN32
+    HANDLE h_ {INVALID_HANDLE_VALUE};
+#endif
+  };
+
+  void put (QString const& path, QByteArray const& text)
+  {
+    QFile f {path};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    QCOMPARE (f.write (text), qint64 (text.size ()));
+  }
+
+  QByteArray get (QString const& path) {QFile f {path}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {"?"};}
+}
+
 class TestNbmCall3Merge : public QObject
 {
   Q_OBJECT
@@ -197,6 +246,98 @@ private slots:
 #ifdef _WIN32
     QVERIFY (m1.peak - m0.now < 0.6 * (m3.peak - m2.now));
 #endif
+  }
+
+  // IC8TEM-Claude (22/12, voce 566): fonti uguali all'ultima fusione = file non toccato; ogni differenza = fusione intera
+  Q_SLOT void sameSourcesSkipTheMerge ()
+  {
+    QTemporaryDir dir;
+    auto const installed = dir.filePath ("CALL3.TXT");
+    QFile f {installed};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write ("IC8TEM,JN70CN,,,\n");
+    f.close ();
+    QList<QByteArray> const data {"uno", "due", "tre"};
+    auto const key = Call3Updater::sourcesKey (data, installed);
+    QVERIFY (!key.isEmpty ());
+    QCOMPARE (Call3Updater::sourcesKey (data, installed), key);
+    // la prima riga di CALL3.TXT (ora della fusione): un'altra copia rimessa al suo posto si rifa'
+    auto const merged = Call3Updater::mergeKey (key, "// riscritto il 2026-12-22 18:31 UTC\nIC8TEM,JN70CN,,,\n");
+    QCOMPARE (Call3Updater::mergeKey (key, "// riscritto il 2026-12-22 18:31 UTC\r\nIK0NHT,JN61,,,\n"), merged);
+    QVERIFY (Call3Updater::mergeKey (key, "// riscritto il 2026-12-21 18:31 UTC\nIC8TEM,JN70CN,,,\n") != merged);
+    QVERIFY (Call3Updater::mergeKey ({}, "// riscritto il 2026-12-22 18:31 UTC\n").isEmpty ());
+    QVERIFY (Call3Updater::sameAsLast (key, key, 1000, 1000));
+    QVERIFY (Call3Updater::sameAsLast (key, key, 1200, 1000));       // G7VRD ha aggiunto locatori
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 0, 1000));         // file sparito
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 800, 1000));       // file accorciato
+    QVERIFY (!Call3Updater::sameAsLast (key, {}, 1000, 1000));       // prima volta, menu, 30 giorni
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 1000, 0));
+    QVERIFY (Call3Updater::sourcesKey ({"uno", "due", "tre!"}, installed) != key);
+    QVERIFY (Call3Updater::sourcesKey ({"un", "odue", "tre"}, installed) != key);
+    auto const missing = Call3Updater::sourcesKey ({"uno", {}, "tre"}, installed);
+    QVERIFY (missing.isEmpty ());                                    // una fonte non scaricata
+    QVERIFY (!Call3Updater::sameAsLast (missing, missing, 1000, 1000));
+    QVERIFY (f.open (QIODevice::Append));
+    f.write ("IK0NHT,JN61,,,\n");
+    f.close ();
+    QVERIFY (Call3Updater::sourcesKey (data, installed) != key);     // programma aggiornato
+  }
+
+  // IC8TEM-Claude (22/12, voce 673): un file che c'e' ma non si legge non e' vuoto: niente si riscrive, con un errore chiaro
+  Q_SLOT void unreadableFilesAreNotRewritten ()
+  {
+    QTemporaryDir dir;
+    auto const call3 = dir.filePath ("CALL3.TXT"), bak = dir.filePath ("CALL3.bak");
+    auto const learned = dir.filePath ("CALL3-imparati.txt"), installed = dir.filePath ("installato.txt");
+    QRandomGenerator g {673};
+    QByteArray const mine {"// CALL3.TXT\n// [LIVETROPOVHF-MANUALI] voci inserite a mano\nIC8TEM,JN70CN,,,\n// [LIVETROPOVHF-FONTI]\n"};
+    auto const before = mine + lines (g, 500);
+    QByteArray const learnedBefore {"IK0NHT,JN61ES,2026-12-20\n"};
+    put (call3, before);
+    put (bak, "copia di prima\n");
+    put (learned, learnedBefore);
+    put (installed, lines (g, 90000));
+    QList<QByteArray> const data {lines (g, 80000), {}, {}};
+
+    for (auto const& file : {call3, learned, installed})
+      for (bool const replaceable : {false, true})
+        {
+          {
+            Hold const hold {file, replaceable};
+            if (!hold.held ()) QSKIP ("qui il file si legge comunque (root)");
+            auto const r = Call3Updater::mergeFiles (call3, installed, data);
+            QVERIFY (!r.ok);
+            QVERIFY2 (r.text.contains (QFileInfo {file}.fileName ()) && r.text.contains ("cannot be read now"), qPrintable (r.text));
+          }
+          QCOMPARE (get (call3), before);
+          QCOMPARE (get (learned), learnedBefore);
+          QCOMPARE (get (bak), QByteArray {"copia di prima\n"});
+        }
+
+    // CALL3-imparati.txt: si riprova, poi si rinuncia senza scrivere
+    QHash<QString, QString> const news {{"IK0NHT", "IK0NHT,JN61FV,2026-12-22"}, {"IW2DNI", "IW2DNI,JN45,2026-12-22"}};
+    {
+      Hold const hold {learned, true};
+      QElapsedTimer t;
+      t.start ();
+      QVERIFY (!nbm::call3files::addLearned (learned, news, 3, 50));
+      QVERIFY (t.elapsed () >= 90);
+    }
+    QCOMPARE (get (learned), learnedBefore);
+
+    // liberi: tutto come sempre, e i nominativi a mano restano
+    QVERIFY (nbm::call3files::addLearned (learned, news, 3, 50));
+    auto const after = get (learned);
+    QVERIFY (after.contains ("IK0NHT,JN61FV") && !after.contains ("JN61ES") && after.contains ("IW2DNI,JN45"));
+    auto const r = Call3Updater::mergeFiles (call3, installed, data);
+    QVERIFY2 (r.ok, qPrintable (r.text));
+    QVERIFY (get (call3).contains ("\nIC8TEM,JN70CN,"));
+    QCOMPARE (get (bak), before);
+
+    // un file che manca va bene: si crea
+    QVERIFY (QFile::remove (learned) && QFile::remove (call3));
+    QVERIFY (nbm::call3files::addLearned (learned, news, 1, 0));
+    QVERIFY (Call3Updater::mergeFiles (call3, installed, data).ok);
   }
 };
 

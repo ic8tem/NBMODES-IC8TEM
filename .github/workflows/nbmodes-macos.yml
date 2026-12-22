@@ -321,6 +321,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier it.ic8tem.nbmodes" "$APP/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleName ${APP_NAME}" "$APP/Contents/Info.plist" || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${NBM_VERSION}" "$APP/Contents/Info.plist" || true
+          # voce 604: su un macOS troppo vecchio il messaggio di Apple («richiede macOS 10.13 o piu' recente») e non un crash
+          /usr/libexec/PlistBuddy -c "Add :LSMinimumSystemVersion string ${DEPLOYMENT_TARGET}" "$APP/Contents/Info.plist"
           ls -la "$APP/Contents/MacOS"
           test -x "$APP/Contents/MacOS/jt9"
           echo "app=$APP" >> "$GITHUB_OUTPUT"
@@ -408,6 +410,7 @@ jobs:
           echo "Dati del bundle a posto: $(ls "$DATA" | wc -l | tr -d ' ') file in Contents/Resources/wsjtx, ALLCALL7.TXT $righe righe"
 
       - name: Pacchetto .dmg
+        id: dmg
         run: |
           set -euo pipefail
           APP="${{ steps.stage.outputs.app }}"
@@ -415,18 +418,71 @@ jobs:
           rm -rf "$D" && mkdir -p "$D" out
           cp -R "$APP" "$D/"
           ln -s /Applications "$D/Applications"
-          cat > "$D/LEGGIMI - README.txt" <<EOF
+          # voce 604: istruzioni per ogni macOS (fonte: support.apple.com/102445 e guida mh40616 dalla 10.13 alla 27; il
+          # clic destro non basta piu' da macOS 15, developer.apple.com/news/?id=saqachfa). Solo ASCII: TextEdit non
+          # indovina la codifica di un .txt
+          cat > "$D/LEGGIMI PRIMA - READ ME FIRST.txt" <<EOF
           NBMODES-IC8TEM ${NBM_VERSION} per macOS (${ARCH}, macOS ${DEPLOYMENT_TARGET} o successivo)
+          [English below]
 
-          Installazione: trascina NBMODES-IC8TEM.app nella cartella Applicazioni.
-          Il programma non e' firmato con un certificato Apple: al primo avvio fai clic destro
-          sull'app > Apri > Apri. Se macOS dice che l'app e' danneggiata, dal Terminale:
+          INSTALLAZIONE
+          Trascina NBMODES-IC8TEM nella cartella Applicazioni e aprilo da li', non da questo disco.
+          Se c'e' gia' una versione vecchia conferma "Sostituisci": le impostazioni restano.
+
+          PRIMA APERTURA
+          Il programma non ha il certificato di Apple, quindi macOS blocca la prima apertura di ogni
+          versione scaricata. Non e' un guasto: va autorizzato una volta.
+
+          macOS 15 (Sequoia) e successivi, anche 26 e 27
+            1. Apri NBMODES-IC8TEM con un doppio clic. Nell'avviso premi "Fine", non "Sposta nel Cestino".
+            2. Menu Apple > Impostazioni di Sistema > Privacy e Sicurezza: scorri fino a Sicurezza.
+            3. Premi "Apri comunque" e conferma con la password del Mac.
+            Il pulsante resta circa un'ora: se non c'e', ripeti dal punto 1.
+
+          macOS da 10.13 a 14 (Sonoma)
+            1. Nel Finder, in Applicazioni, clic destro (o Ctrl e clic) su NBMODES-IC8TEM > Apri.
+            2. Nell'avviso premi "Apri".
+            Se "Apri" non c'e', premi "Apri comunque" in Preferenze di Sistema > Sicurezza e Privacy >
+            Generali (macOS 13 e 14: Impostazioni di Sistema > Privacy e Sicurezza).
+
+          Se macOS dice che l'app e' danneggiata, scarica di nuovo il .dmg. Se lo dice ancora, dal Terminale:
             xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
 
-          Install: drag NBMODES-IC8TEM.app to the Applications folder.
-          The app is not signed with an Apple certificate: the first time, right-click the app
-          > Open > Open. If macOS says the app is damaged, run in Terminal:
+          MICROFONO
+          Per macOS anche la scheda audio della radio e' un microfono: quando chiede il permesso rispondi
+          di si', altrimenti NBMODES non riceve niente. Per cambiarlo dopo: Privacy e Sicurezza > Microfono
+          (fino a macOS 12: Sicurezza e Privacy > Privacy > Microfono).
+          Dopo un aggiornamento macOS puo' chiederlo di nuovo.
+          ------------------------------------------------------------------------------------------
+
+          INSTALL
+          Drag NBMODES-IC8TEM to the Applications folder and open it from there, not from this disk.
+          If an older version is already there choose "Replace": your settings are kept.
+
+          FIRST START
+          The app has no Apple certificate, so macOS blocks the first start of every version you
+          download. Nothing is broken: you have to allow it once.
+
+          macOS 15 (Sequoia) and later, 26 and 27 included
+            1. Double-click NBMODES-IC8TEM. In the warning press "Done", not "Move to Trash".
+            2. Apple menu > System Settings > Privacy & Security: scroll down to Security.
+            3. Press "Open Anyway" and confirm with your Mac password.
+            The button stays for about an hour: if it is not there, start again from step 1.
+
+          macOS 10.13 to 14 (Sonoma)
+            1. In the Finder, in Applications, right-click (or Control-click) NBMODES-IC8TEM > Open.
+            2. In the warning press "Open".
+            If "Open" is not there, press "Open Anyway" in System Preferences > Security & Privacy >
+            General (macOS 13 and 14: System Settings > Privacy & Security).
+
+          If macOS says the app is damaged, download the .dmg again. If it still says so, in Terminal:
             xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
+
+          MICROPHONE
+          For macOS the sound card of your radio is a microphone too: when it asks for permission
+          answer yes, otherwise NBMODES receives nothing. To change it later: Privacy & Security > Microphone
+          (up to macOS 12: Security & Privacy > Privacy > Microphone).
+          After an update macOS may ask again.
 
           https://github.com/ic8tem/NBMODES-IC8TEM
           EOF
@@ -453,6 +509,25 @@ jobs:
         run: |
           .github/scripts/verify-macos-artifacts.sh \
             --target "$DEPLOYMENT_TARGET" --arch "$ARCH" "${{ steps.stage.outputs.app }}"
+
+      # IC8TEM-Claude (22/12, voce 604, IC8TEM: «i riscontri avuti da ik0lyl sono preoccupanti perché nbmodes non parte
+      # [...] non lo uso il mac quindi non posso capire bene»): fin qui nessun passo avviava NBMODES sul Mac, e il blocco
+      # con il registro enorme l'ha trovato IK0LYL. L'app si copia dal .dmg in Applicazioni e parte davvero, in modo prova
+      # (niente radio, niente TX, niente rete): primo avvio, senza registro, con un registro da 300 MB. Per entrambe le
+      # architetture; DOPO il caricamento, cosi' il pacchetto resta anche se fallisce. Le foto delle finestre, con il
+      # messaggio di blocco di macOS, sono negli artefatti «avvio-macos-...»
+      - name: Prova di avvio vera (voce 604)
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        timeout-minutes: 15
+        run: bash .github/scripts/prova-avvio-mac.sh "out/${APP_NAME}-${NBM_VERSION}-macos-${ARCH}.dmg" "${RUNNER_TEMP}/avvio"
+
+      - name: Foto e registri della prova di avvio
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: avvio-macos-${{ matrix.arch }}
+          path: ${{ runner.temp }}/avvio
+          if-no-files-found: ignore
 
       # IC8TEM-Claude (22/12, voce 549, IK0LYL su Mac: NBMODES chiuso di colpo, jt9 rimasto vivo che blocca il riavvio,
       # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le

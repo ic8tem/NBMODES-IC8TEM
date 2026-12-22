@@ -7,6 +7,7 @@
 #include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSplashScreen>
 #include "Logger.hpp"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmTrPeriodRoute.hpp"
@@ -129,6 +130,7 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
 {
   auto const current = [this, &plan] {return m_operatingBandController.current (plan.revision);};
   if (plan.rxBandChanged) endQsoRepeat (QsoRepeatEnd::Superseded);
+  if (plan.rxBandChanged) nbmListenRefresh ();   // voce 646: il filtro a priori dai 50 MHz in su di serie non vale
   // voce 558: le medie Q65 di una banda non si sommano a quelle della banda nuova
   if (plan.rxBandChanged && context.mode == "Q65") m_q65ClearAveragesPending = true;
   if (plan.rxChanged)
@@ -370,6 +372,8 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
                  QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
                }
            });
+  // voce 604: non modale, la schermata d'avvio (sempre in primo piano per 20 s) la copriva
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   box->show ();
   box->raise ();
 }

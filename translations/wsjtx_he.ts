@@ -17013,6 +17013,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: רק שני (זוגי)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: שתיהן</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ראשון</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: שני</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ו-FSK441: קלוט רק בתקופת T/R אחת כשלא משדרים (אזורים צפופים, תחנות חזקות לא רצויות). בתקופה המוחרגת לא מפוענח דבר ותצוגת MS מציגה אותה באפור; לחיצה על תצוגת MS מפענחת אותה בכל זאת. כאשר «אפשר TX» פעיל הרצף קובע, ותקופת התחנה השנייה נקלטת תמיד. נשמר לכל מצב.</translation>
@@ -23339,6 +23354,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>מהימן לסשן זה: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>כש-Bypass מופעל, פענוח מוחזק מוצג מיד עם הסימון [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -27234,6 +27253,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <location filename="../widgets/NbmSettingsImport.cpp" line="1458"/>
         <source>Copies: %1</source>
         <translation>עותקים: %1</translation>
+    </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (המדינה לא נמצאה ב-cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat לא נקרא)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE בלבד: המסננים משתמשים במדינת ה-DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>המסננים כבויים ומוגדרים מסננים אחרים: הפעל ידנית את «מסננים»</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>המסנן כבוי ב-JTDX, רשומות שלא הועתקו: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ברשימת ההתעלמות כבר יש אותות קריאה (%1): הפעל ידנית את «הסתר › רשימת התעלמות»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (מצב זה אינו קיים ב-NBMODES)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES מתחיל תמיד את MSK144 מ-%2 Hz)</translation>
     </message>
 </context>
 <context>
