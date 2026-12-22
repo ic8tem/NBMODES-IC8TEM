@@ -63,6 +63,8 @@ nei pacchetti della 1.9.0. La misura vera esce dalla run.
 2. Passi «Prove di QMAP su Linux» e «Prove di QMAP sul Mac»; per la 32 bit la fine di «Prove a 32 bit con Wine». Il QMAP del pacchetto si
    apre come fa NBMODES e deve mettersi in ascolto (`.github/scripts/prova-avvio-qmap.sh`); poi cinque ricevitori finti fino al suo
    decoder vero, pacchetti di rete persi, opzioni di avvio e memoria in comune. Per Arch c'è solo la compilazione.
+3. Se nella 32 bit manca solo «W1AW W9XYZ» e il registro dice «decoder» oltre 16000 ms, non è un guasto: QMAP dopo 16 secondi smette di
+   cercare, e quella macchina è lenta.
 
 **Se in un sistema non va** e non c'è tempo: in quello script rimettere `-DWSJT_SKIP_QMAP=ON` nelle opzioni di CMake (nella 32 bit in due
 punti), togliere `qmap` dal suo controllo di presenza e le prove di QMAP, e correggere la tabella qui sopra e il manuale. La finestra si

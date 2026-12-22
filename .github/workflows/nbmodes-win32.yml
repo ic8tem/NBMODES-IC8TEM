@@ -416,7 +416,8 @@ jobs:
           # niente Mono e Gecko: chiederebbero di scaricarli e non servono a prove da console. err+module: una DLL
           # mancante si legge nel registro; QT_FORCE_STDERR_LOGGING: i messaggi di Qt su stderr e non nel debugger
           export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine32" WINEDEBUG=-all,err+module WINEDLLOVERRIDES="mscoree,mshtml="
-          export QT_FORCE_STDERR_LOGGING=1
+          # Wine non passa ai programmi le variabili QT_*, a meno che si chiamino WINEQT_*
+          export QT_FORCE_STDERR_LOGGING=1 WINEQT_FORCE_STDERR_LOGGING=1
           wine wineboot --init
           wineserver -w
           # DLL di Qt, Boost e del runtime di gcc dal sysroot di MXE
@@ -433,8 +434,9 @@ jobs:
           done
           # voce 706: il QMAP del pacchetto si apre come fa NBMODES, con le sole DLL che ha accanto (WINEPATH vuoto)
           qmap="$(find build/_CPack_Packages -type f -path '*/bin/qmap.exe' | head -n 1)"
-          # qui non c'e' uno schermo: si usa la piattaforma finta di Qt che c'e' nel pacchetto
+          # qui non c'e' uno schermo: si usa la piattaforma finta di Qt che c'e' nel pacchetto, detta come argomento
+          # perche' Wine a QMAP non passa QT_QPA_PLATFORM
           finta=offscreen; [ -f "$(dirname "$qmap")/platforms/qoffscreen.dll" ] || finta=minimal
-          WINEPATH='' QT_QPA_PLATFORM="$finta" bash .github/scripts/prova-avvio-qmap.sh wine "$qmap" || ko=1
+          WINEPATH='' bash .github/scripts/prova-avvio-qmap.sh wine "$qmap" -platform "$finta" || ko=1
           wineserver -k || true
           exit $ko
