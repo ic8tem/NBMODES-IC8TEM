@@ -633,10 +633,13 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
     notW9.blacklisted = true;
     notW9.black = QStringList {"W9XYZ"};
     window_->m_config.set_keyword_filters (notW9);
+    // con le funzioni VHF spente, come qui, il programma nasconde da solo «Abilita Media»: la si rimette prima di ogni riga
+    averaging->setVisible (true);
     record ("K1ABC W9XYZ EN37");
     QString const hiddenPartner = window_->m_hisCall;
     window_->m_config.set_keyword_filters (words);
     bool const next = nextReception ();
+    averaging->setVisible (true);
     if (next) record ("K1ABC W9XYZ EN37");
     QString const shownPartner = window_->m_hisCall;
     averaging->setChecked (wasChecked);
