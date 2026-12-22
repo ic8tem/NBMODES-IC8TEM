@@ -602,7 +602,7 @@ private Q_SLOTS:
     QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
     QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
-                          "LOG_INFO (\"AP-filtro: confermata ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));
+                          "LOG_INFO (what << \" ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));   // voce 646: «what» dice se confermata o del Bypass
     QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) { if (!nbmCqOnlyHides (dt)) "
                          "ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod); ui->decodedTextBrowser->displayDecodedText (dt,"));
     // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
