@@ -7455,8 +7455,23 @@ Errore (%2):%3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>La radio resta in USB e non accetta DATA: trasmissione fermata. Se la tua radio non ha il modo DATA, scegli USB in Impostazioni, Radio, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>The radio was in %1: NBMODES put it back in %2.</source>
         <translation>La radio era in %1: NBMODES l&apos;ha riportata in %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>radio fuori da tutte le bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>La radio è su %1 MHz, fuori da tutte le bande radioamatoriali: trasmissione, Multi Answer e Caccia fermate. Torna su una banda e riaccendile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>

@@ -924,6 +924,25 @@ private slots:
     QVERIFY (!s.wrongThread);
   }
 
+  // voce 510: una sola lettura sbagliata di USB, corretta da quella dopo: il controllo del modo resta a NBMODES
+  void singleUsbReadingIsIgnored ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_data;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (configuration_->prepare_radio_mode ());
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready (); }, 3000));
+    auto const writes = s.modeWrites ();
+    s.selectMode (QStringLiteral ("usb"));
+    QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 1000));
+    s.selectMode (QStringLiteral ("digu"));
+    QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 5000));
+    QVERIFY (configuration_->radio_mode_ready ());
+    QCOMPARE (s.modeWrites (), writes);
+  }
+
   void yieldedModeSurvivesCatRestart_data ()
   {
     QTest::addColumn<QString> ("externalMode");
@@ -942,7 +961,13 @@ private slots:
     QVERIFY (configuration_->prepare_radio_mode ());
     QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready (); }, 3000));
     s.selectMode (externalMode);
-    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 3000));
+    // voce 510: USB con DATA nelle Impostazioni vale solo dopo 3 s senza altre letture, gli altri modi subito
+    if (externalMode == QLatin1String {"usb"})
+      {
+        QVERIFY (!s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 1500));
+        QVERIFY (configuration_->radio_mode_ready ());
+      }
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_yielded (); }, 8000));
     s.appliedRx += 1000;
     s.server.send_text (QString {"vfo:0,0,%1"}.arg (s.appliedRx));
     auto const externalDial = s.appliedRx;
