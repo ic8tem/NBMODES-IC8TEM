@@ -479,7 +479,6 @@ program jt9
   ntol=cli_tolerance(mode,ntol,have_ntol)
   nexp_decode=cli_exp_decode(mode,nexp_decode,nexp_decode_set)
 
-  allocate(wav_samples(NMAX))
   nflatten=0
   ! -a is checked as wsprd checks it, before timer.out opens there, so an
   ! unusable one gets wsprd's message and status 1, as wsprd gives.
@@ -536,10 +535,16 @@ program jt9
      ! Oltre quel punto nessuno legge, quindi il contenuto non conta e quelle pagine
      ! restano non toccate. Per tutti gli altri modi (lunghi, MSK144, JT9+JT65...)
      ! si azzera tutto come prima: nessun cambio di decodifica.
+     ! IC8TEM-Claude (22/12, voce 566, punto 9): e si prende solo quella memoria, non 43 MB per ogni file FT8 o FT4.
+     ! Un file dopo piu' lungo la fa riprendere.
      wav_zero_samples=NMAX
      if(mode.eq.8 .or. mode.eq.5) then
         wav_zero_samples=min(NMAX,max(read_plan%sample_count,180000))
      endif
+     if (allocated(wav_samples)) then
+        if (size(wav_samples) < wav_zero_samples) deallocate(wav_samples)
+     end if
+     if (.not. allocated(wav_samples)) allocate(wav_samples(wav_zero_samples))
      wav_samples(1:wav_zero_samples)=0   ! Fixed-window decoders and gates need silence beyond this file.
      do iblk=1,read_plan%block_count
         k0=(iblk-1)*kstep
@@ -641,7 +646,7 @@ program jt9
 contains
 
   subroutine stop_wav_error()
-    deallocate(wav_samples)
+    if (allocated(wav_samples)) deallocate(wav_samples)
     stop 2
   end subroutine stop_wav_error
 
