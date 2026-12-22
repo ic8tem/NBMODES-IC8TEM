@@ -67,7 +67,7 @@
   - **620**: in sei lingue due pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **611** (bassa, sessione generale), dalla revisione della 590: Multi Answer, chiamata trovata dalla fase tardiva prima della fine del suo periodo (in FT4 quasi sempre: 6,2-7,4 s su 7,5): si rispondeva un giro dopo. FATTA il 22/12: la riga del periodo ancora in corso si serve subito, mai a TX accesa. Prova: test_nbm_multianswer_sim, lateLineBeforeItsPeriodEnds.
 - **Richieste di Felipe CE3SX** (22/12), approvate da IC8TEM («facciamo la richiesta 2, la richiesta 4 e le richieste per la cascade (Waterfall). tutto deve essere visibile in tutte le gui»), ramo `claude/v655-ce3sx-1ccddd`:
-  - **656**: una banda tolta sparisce davvero, QO-100 compresa; un punto solo e una tabella per i pulsanti delle bande. FATTA il 22/12 (`test_nbm_band_visibility`, `test_nbm_choice_pill`).
+  - **656**: una banda tolta sparisce davvero, QO-100 compresa; un punto solo e una tabella per i pulsanti delle bande. FATTA il 22/12 (`test_nbm_band_visibility`, `test_nbm_choice_pill`, `test_wsjtx_band_pills`).
   - **658**: Tx1 saltato col doppio clic resta saltato, anche dopo Esc, come «SkipTx1» di JTDX, e si vede in ogni vista. FATTA il 22/12 (`test_nbm_tx1_choice`, `test_wsjtx_tx1_tx1`, `test_wsjtx_tx1_riavvio`).
   - **655**: pulsante «Pulisci DX» in tutte le viste, non solo in quella JTDX. FATTA il 22/12 (`test_nbm_fit_button`, `test_wsjtx_clear_dx_viste`, `_1024`, `_125`).
   - **657**: cascata, righe verde e rossa solo in alto e ora a destra, a scelta. FATTA il 22/12 (`test_widegraph_look`, `test_wsjtx_waterfall_lines`).

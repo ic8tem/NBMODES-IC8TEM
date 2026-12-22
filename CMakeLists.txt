@@ -1505,8 +1505,9 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_clear_dx_${_nbm_cdx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
-  # IC8TEM-Claude (22/12, CE3SX), in ogni vista, chiara e scura. Voce 657: linee RX e TX e ora della cascata si scelgono da li'
-  foreach (_nbm_ce3sx IN ITEMS "waterfall_lines;cascata")
+  # IC8TEM-Claude (22/12, CE3SX), in ogni vista, chiara e scura. Voce 657: linee RX e TX e ora della cascata si scelgono da li'.
+  # Voce 656: una banda tolta con la sua pillola, QO-100 compresa, sparisce da pulsanti e tendine; messa si vede
+  foreach (_nbm_ce3sx IN ITEMS "waterfall_lines;cascata" "band_pills;bande")
     list (GET _nbm_ce3sx 0 _nbm_ce3sx_name)
     list (GET _nbm_ce3sx 1 _nbm_ce3sx_part)
     add_test (NAME test_wsjtx_${_nbm_ce3sx_name}
