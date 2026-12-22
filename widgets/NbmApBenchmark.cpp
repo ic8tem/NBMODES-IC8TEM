@@ -49,7 +49,7 @@ namespace nbm
 
   ApBenchmark::ApBenchmark (QWidget * parent)
     : QDialog {parent}
-    , enabled_ {new QCheckBox {tr ("Hold a-priori decodes until confirmed (PSKReporter in the last 5 minutes or the same message in a later period)"), this}}
+    , enabled_ {new QCheckBox {tr ("Hold weak unconfirmed AP decodes"), this}}
     , onlyOpen_ {new QCheckBox {tr ("Only waiting and doubtful"), this}}
     , totals_ {new QLabel {this}}
     , psk_ {new QLabel {this}}
@@ -74,7 +74,7 @@ namespace nbm
     {
       // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli della soglia (predefinita -22 dB)
       auto * row = new QHBoxLayout;
-      auto * lab = new QLabel {tr ("Hold only a-priori decodes weaker than"), this};
+      auto * lab = new QLabel {tr ("Hold only AP decodes weaker than"), this};
       holdBelow_ = new QSpinBox {this};
       holdBelow_->setRange (kApHoldMinDb, kApHoldMaxDb);
       holdBelow_->setSuffix (QStringLiteral (" dB"));
@@ -324,7 +324,7 @@ namespace nbm
     vhf_ = on;
     setApFilterVhf (on);
     if (settings_) settings_->setValue (QStringLiteral ("NBM/ApFilter/Vhf"), on);
-    LOG_INFO ("AP-filtro: dai 50 MHz in su " << (on ? "acceso" : "spento") << " dalla finestra Benchmark a priori");
+    LOG_INFO ("AP-filtro: dai 50 MHz in su " << (on ? "acceso" : "spento") << " dall'operatore");
     // spento dall'operatore: come l'interruttore spento, ma solo per le trattenute dai 50 MHz in su (revisione:
     // quelle HF ancora in attesa dopo un cambio di banda restano trattenute)
     if (!on && enabled_)
@@ -332,7 +332,7 @@ namespace nbm
                                       QDateTime::currentMSecsSinceEpoch (),
                                       [] (ApDecode const& x) {return x.dialHz >= kApFilterVhfHz;}),
                     QStringLiteral ("[OFF]"), QStringLiteral ("filtro spento dai 50 MHz in su"));
-    refreshSoon ();
+    refreshWindow ();
     Q_EMIT settingsChanged ();   // voce 646: nel pannello «Altro» la riga e' grigia dove il filtro non vale
   }
 
@@ -444,6 +444,7 @@ namespace nbm
   void ApFilterService::refreshWindow ()
   {
     if (!window_ || !window_->isVisible ()) return;
+    window_->setVhf (vhf_);   // voce 567: cambiata dal menu AP o dal pannello «Altro»
     window_->setThreshold (holdBelow_);   // voce 646: cambiata dal pannello «Altro» a finestra gia' creata
     window_->refresh (core_, fakeStatus_ ? fake_ : query_->status (), enabled_, QDateTime::currentMSecsSinceEpoch ());
   }

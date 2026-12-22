@@ -2716,7 +2716,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // IC8TEM-Claude (7/12, IC8TEM: «per ft8/ft4 mi serve», JTDX 2.2.160 rc9 «AGCc»): compensazione AGC del FT8.
     // Corregge i livelli di inizio e fine periodo abbassati dall'AGC della radio (segnali forti, fine della propria
     // trasmissione); se la differenza e' sotto 2 dB il decoder la lascia stare. Spenta di serie come in JTDX.
-    m_nbmAgcc = new QAction {tr ("FT8 AGC compensation"), this};
+    m_nbmAgcc = new QAction {tr ("AGCc, AGC compensation (FT8)"), this};
     m_nbmAgcc->setObjectName (QStringLiteral ("nbmActAgcc"));
     m_nbmAgcc->setCheckable (true);
     m_nbmAgcc->setToolTip (tr ("As in JTDX (AGCc): evens out the start and end of the FT8 period when the radio's AGC lowered them (strong signals, end of your own transmission). Leave it off if the radio's AGC is off."));
@@ -2730,7 +2730,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // (60%, 40%, 25% dei candidati prima di togliere sensibilita' e cicli), oppure un valore fisso per PC lenti
     if (auto * m = menu_of (ui->actionDeepestDecode))
       {
-        auto * sub = m->addMenu (tr ("FT8 candidate thinning (slow PCs)"));
+        auto * sub = m->addMenu (tr ("FT8 candidate thinning (CL)"));
         sub->setObjectName (QStringLiteral ("nbmMenuThinning"));   // IC8TEM-Claude (5/12, menu ad albero)
         sub->setToolTip (tr ("Fewer FT8 candidates per pass, chosen by sync strength and distance from DT 0. On 40 test periods: 40% = 13% less time for 0.2% fewer decodes; 25% = 26% less time for 0.9% fewer."));
         sub->setToolTipsVisible (true);
@@ -8087,6 +8087,12 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   // NBMODES-IC8TEM: profondità ridotta se il PC non ce la fa (FT4, FT8 a un solo thread e, dalla voce 191, Q65)
   if (nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ()))
     depth = (depth & ~7) | nbm::depth_at (depth & 7, m_nbmLoad.level ());
+  if (m_nbmDepthMode != m_mode || m_nbmDepthSent != (depth & 7))   // voce 567: in FT4 da qui dipende l'AP
+    {
+      m_nbmDepthMode = m_mode;
+      m_nbmDepthSent = depth & 7;
+      nbmListenRefresh ();
+    }
   if (!ui->actionInclude_averaging->isVisible ()) depth &= ~16;
   if (!ui->actionInclude_correlation->isVisible ()) depth &= ~32;
   if (!ui->actionEnable_AP_DXcall->isVisible ()) depth &= ~64;

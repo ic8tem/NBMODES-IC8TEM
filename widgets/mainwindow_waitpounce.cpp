@@ -291,7 +291,7 @@ void MainWindow::nbmWaitPounceSetup ()
       connect (a, &QAction::toggled, b, [b] (bool on) {if (b->isChecked () != on) b->setChecked (on);});
       connect (b, &QCheckBox::toggled, a, [a] (bool on) {QSignalBlocker k {a}; a->setChecked (on);});
     };
-  mirror ("nbmNb2Box", "nbmActNb2", tr ("Noise blanker NB2 (with and without)"));
+  mirror ("nbmNb2Box", "nbmActNb2", tr ("NB2 with and without (FT8, FT4, Q65)"));
   mirror ("nbmDriftBox", "nbmActDriftRecovery", tr ("Drift recovery (from 144 MHz)"));
   mirror ("nbmApHistoryBox", "nbmActApHistory", tr ("AP history"));
   mirror ("nbmFiltersOnBox", "nbmActFiltersOn", tr ("Filters on"));

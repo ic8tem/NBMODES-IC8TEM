@@ -4021,7 +4021,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     dl->setSpacing (8);
     {
       // D4: noise blanker NB2 "con e senza" (FT8): un passaggio in piu' sull'audio senza impulsi
-      auto * nb = new QCheckBox {tr ("Noise blanker NB2 (with and without)"), c};
+      auto * nb = new QCheckBox {tr ("NB2 with and without (FT8, FT4, Q65)"), c};
       nb->setObjectName (QStringLiteral ("nbmNb2Box"));   // voce 99: anche nel menu (Decodifica)
       nb->setToolTip (tr ("FT8: after the normal decode, impulses (sparks, power lines, ignition) are blanked "
                           "in a copy of the audio and decoded again; only new messages are added.")
@@ -4173,7 +4173,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         m_nbmMock->asideGrid->setProperty ("nbmHomeAt", l->indexOf (gw));
         m_nbmWinMenu->addAction (nbmGridAction ());   // Accessori ▸ Finestre (voce 99: la stessa azione del menu ☰)
       }
-      auto * act = new QAction {tr ("Filters: DXCC, grids, continents…"), this};
+      auto * act = new QAction {tr ("Filters window…"), this};
       act->setObjectName (QStringLiteral ("nbmActFilters"));   // IC8TEM-Claude (5/12, menu ad albero)
       connect (act, &QAction::triggered, this, [this] {nbmFilterDialog (); nbmListenRefresh ();});
       ui->menuTools->addAction (act);
@@ -5936,7 +5936,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     nbmMaCardSetup ();   // IC8TEM-Claude (19/12, voce 524): Vista › Scheda Multi Answer (mainwindow_v524.cpp)
     connect (m_wideGraph.data (), &WideGraph::nbmMarkClicked, this, &MainWindow::nbmMaMarkClicked);
     // D9 (1/12 20:20): FT8 in tre tempi, fase tardiva sullo stesso audio nel periodo successivo
-    m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)"), this};
+    m_nbmLateAct = new QAction {tr ("FT8/FT4 late phase"), this};
     m_nbmLateAct->setObjectName (QStringLiteral ("nbmActLatePhase"));
     m_nbmLateAct->setCheckable (true);
     m_nbmLateAct->setToolTip (tr ("After the final decode, the same audio is decoded again during the next period by a "
@@ -17334,7 +17334,7 @@ void MainWindow::nbmFilterDialog ()
   fWp->setToolTip (tr ("Wait and Pounce, Best S+P and Hunt W&P+ do not call the stations hidden by these filters (countries, grids, continents, only new).\n"
                        "Off: they can also call stations you do not see in Band Activity.\n"
                        "Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change."));
-  auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
+  auto * onlyNew = check (tr ("Only new DXCC or grids on the band"), "NBM/Filter/OnlyNew", false);
   og->addStretch (1);
   optV->addLayout (og);
   // dalla linguetta di WSJT-X: «filtri solo per Wait and Pounce, CQ: il primo...» (FiltersForWaitAndPounceOnly)

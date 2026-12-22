@@ -187,6 +187,11 @@ namespace nbm
         {"actionStartLate", QT_TRANSLATE_NOOP ("NbmMenuTips", "Waits longer: hears also stations whose clock is late."), nullptr, false, false},
         {"actionFT8WidebandDXCallSearch", QT_TRANSLATE_NOOP ("NbmMenuTips", "Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency."), nullptr, false, false},
         {"nbmMenuAp", QT_TRANSLATE_NOOP ("NbmMenuTips", "Help for weak signals: information already known (AP) and summing of several periods."), nullptr, false, false},
+        // voce 567
+        {"nbmActApHeading", QT_TRANSLATE_NOOP ("NbmMenuTips", "AP (a priori): the decoder tries messages that are likely, such as those with your callsign."), nullptr, false, false},
+        {"nbmActAvgHeading", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sums several periods of the same message to bring out very weak signals."), nullptr, false, false},
+        {"nbmActApVhf", QT_TRANSLATE_NOOP ("NbmMenuTips", "Holds the weak AP decodes also from 50 MHz up; off by default."), nullptr, false, false},
+        {"nbmActApParams", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the receive options, with the level in dB below which AP decodes are held."), nullptr, false, false},
         {"nbmActApHistory", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses the stations heard before to decode them again when weaker."), nullptr, false, false},
         {"nbmActApFilter", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows a weak AP decode only when a second one confirms it: fewer false lines."), nullptr, false, false},
         {"actionEnable_AP_FT8", QT_TRANSLATE_NOOP ("NbmMenuTips", "Uses what is already known (your callsign, the DX) to decode weaker signals."), nullptr, false, false},

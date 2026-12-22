@@ -223,10 +223,10 @@ private slots:
   {
     Hub hub;
     QWidget window;   // come nel programma, il blocco sta dentro un'altra finestra
-    window.resize (1000, 200);
+    window.resize (1600, 200);
     Block block {&hub, {}, true, &window};
     QVERIFY (block.twoRows ());   // parte stretto: non allarga la colonna che lo ospita
-    block.resize (900, 60);
+    block.resize (1500, 60);
     window.show ();
     QVERIFY (QTest::qWaitForWindowExposed (&window));
     QTRY_VERIFY (!block.twoRows ());
@@ -270,7 +270,7 @@ private slots:
     QTRY_VERIFY (block.lines () > 2);
     QVERIFY (inside ());
     block.resize (least, block.heightForWidth (least));
-    QTRY_COMPARE (block.lines (), 10);   // un pulsante per riga, con le scritte sopra
+    QTRY_COMPARE (block.lines (), 11);   // un pulsante per riga, con le scritte sopra (voce 567: nove pulsanti)
     QVERIFY (inside ());
     // a capo e di nuovo largo: torna su due righe
     block.resize (two, block.heightForWidth (two));
@@ -285,8 +285,8 @@ private slots:
     QWidget window;
     window.resize (1000, 400);
     Block block {&hub, {}, true, &window};
-    int const two = block.minimumSizeHint ().width ();
-    QCOMPARE (block.captionedWidth (), two);
+    int const two = block.captionedWidth (), least = block.minimumSizeHint ().width ();
+    QVERIFY (least < two);   // voce 567: senza le scritte prima di chiedere larghezza
     window.show ();
     QVERIFY (QTest::qWaitForWindowExposed (&window));
     block.setTight (true);
@@ -302,12 +302,86 @@ private slots:
       if (b->isVisibleTo (&block))
         QVERIFY (b->geometry ().right () < block.width () && b->width () >= b->sizeHint ().width ());
     block.setTight (false);
-    QCOMPARE (block.minimumSizeHint ().width (), two);
+    QCOMPARE (block.minimumSizeHint ().width (), least);
     QVERIFY (!block.hasHeightForWidth ());
     block.resize (two, 80);
     QTRY_VERIFY (block.twoRows ());
     for (auto * l : block.findChildren<QLabel *> ())
       QVERIFY (l->isVisibleTo (&block));
+  }
+
+  // IC8TEM-Claude (22/12, voce 567, IK0NHT: «attivare e disattivare la priori con un click»)
+  void ap_says_what_the_decoder_does ()
+  {
+    auto const none = ApSpecial::None, fox = ApSpecial::Fox, hound = ApSpecial::Hound;
+    QVERIFY (apUse ("FT8", none, true, false, true, false) == ApUse::Switch);
+    QVERIFY (apUse ("FT8", hound, false, false, false, false) == ApUse::AlwaysOn);   // ft8b.f90: Hounds always use AP
+    QVERIFY (apUse ("FT8", fox, false, false, true, false) == ApUse::AlwaysOn);
+    QVERIFY (apUse ("FT8", fox, false, false, false, false) == ApUse::Off);          // decoder standard: ncontest 6 no
+    QVERIFY (apUse ("FT4", none, false, false, true, false) == ApUse::AlwaysOn);
+    QVERIFY (apUse ("FT4", none, false, false, true, true) == ApUse::Off);           // Veloce
+    QVERIFY (apUse ("JT65", none, false, true, true, false) == ApUse::Switch);
+    QVERIFY (apUse ("JT65", none, false, false, true, false) == ApUse::Off);
+    QVERIFY (apUse ("Q65", none, false, false, true, false) == ApUse::NoSwitch);
+    for (auto const * mode : {"FT8", "FT4", "JT65", "Q65"})
+      for (auto const use : {ApUse::Switch, ApUse::AlwaysOn, ApUse::Off, ApUse::NoSwitch})
+        QCOMPARE (whyAp (use, mode).isEmpty (), use == ApUse::Switch);
+  }
+
+  void ap_button_drives_the_action_of_the_mode ()
+  {
+    Hub hub;
+    QAction ft8 {nullptr}, jt65 {nullptr};
+    for (auto * a : {&ft8, &jt65}) a->setCheckable (true);
+    ft8.setChecked (true);
+    auto use = ApUse::Switch;
+    hub.bind (ApFt8, &ft8, true);
+    hub.bind (ApJt65, &jt65, false);
+    hub.bindAp ([&use] {return use;});
+    hub.setMode ("FT8");
+    Block block {&hub, {}, true};
+    QCOMPARE (state (block, "nbmListenAp"), QString {"on"});
+    button (block, "nbmListenAp")->click ();
+    QVERIFY (!ft8.isChecked () && !jt65.isChecked ());
+    QCOMPARE (state (block, "nbmListenAp"), QString {"off"});
+    ft8.setChecked (true);   // dal menu: il pulsante segue
+    QCOMPARE (state (block, "nbmListenAp"), QString {"on"});
+    hub.setMode ("JT65");
+    QCOMPARE (state (block, "nbmListenAp"), QString {"off"});
+    button (block, "nbmListenAp")->click ();
+    QVERIFY (jt65.isChecked () && ft8.isChecked ());
+    // acceso senza interruttore: grigio con la spunta, e il clic non cambia l'impostazione salvata
+    ft8.setChecked (false);
+    use = ApUse::AlwaysOn;
+    hub.setMode ("FT4");
+    QCOMPARE (state (block, "nbmListenAp"), QString {"greyon"});
+    QVERIFY (button (block, "nbmListenAp")->toolTip ().contains ("FT4"));
+    button (block, "nbmListenAp")->click ();
+    QVERIFY (!ft8.isChecked () && button (block, "nbmListenAp")->isChecked ());
+    use = ApUse::NoSwitch;
+    hub.setMode ("Q65");
+    QCOMPARE (state (block, "nbmListenAp"), QString {"grey"});
+    button (block, "nbmListenAp")->click ();
+    QVERIFY (!ft8.isChecked () && jt65.isChecked () && !button (block, "nbmListenAp")->isChecked ());
+    QCOMPARE (hub.othersChanged (), 0);   // sta nel blocco: non conta in «Altro (n)»
+    // la riga di «Altro…» e' lo stesso comando
+    use = ApUse::Switch;
+    hub.setMode ("FT8");
+    Panel panel {&hub, {{Group::Decoding, ApDecode, "Enable AP", "FT8, JT65", "", true}}, {}};
+    auto * row = panel.findChild<QCheckBox *> (QStringLiteral ("nbmListenRow%1").arg (int (ApDecode)));
+    row->click ();
+    QVERIFY (row->isChecked () && ft8.isChecked ());
+    QCOMPARE (state (block, "nbmListenAp"), QString {"on"});
+  }
+
+  void ap_right_click_asks_for_its_menu ()
+  {
+    Hub hub;
+    Block block {&hub, {}, true};
+    QSignalSpy ap {&block, &Block::apMenuRequested}, filters {&block, &Block::filtersMenuRequested};
+    Q_EMIT button (block, "nbmListenAp")->customContextMenuRequested (QPoint {1, 1});
+    QCOMPARE (ap.count (), 1);
+    QCOMPARE (filters.count (), 0);
   }
 
   void panel_shows_and_sets_the_same_state ()

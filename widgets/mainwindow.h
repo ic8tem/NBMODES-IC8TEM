@@ -1616,6 +1616,8 @@ private:
   // D9 fase tardiva FT8
   QAction * m_nbmLateAct {nullptr};
   nbm::listen::Hub * m_nbmListen {nullptr};        // voce 410
+  QString m_nbmDepthMode;                           // voce 567: modo e profondita' dell'ultima decodifica, gia' ridotta
+  int m_nbmDepthSent {0};                           //           da «Adatta il decoder»: il pulsante AP dice il vero
   QPointer<nbm::listen::Panel> m_nbmListenPanel;
   QAction * m_nbmSensAct {nullptr};
   QAction * m_nbmRc9Act {nullptr};      // voce 439
@@ -1627,6 +1629,7 @@ private:
   QAction * m_nbmNoClicksAct {nullptr};
   QAction * m_nbmOnlyNewAct {nullptr};
   QAction * m_nbmApfAct {nullptr};
+  QAction * m_nbmApVhfAct {nullptr};   // voce 567: filtro a priori anche dai 50 MHz in su
   QVector<short> m_nbmLateBuf;
   QString m_nbmLateUtc;
   // IC8TEM-Claude (17/12, voce 484, revisione): banda audio (nfa, nfb in Hz) decodificata dal principale nei periodi

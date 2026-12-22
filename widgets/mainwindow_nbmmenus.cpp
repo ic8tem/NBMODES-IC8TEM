@@ -367,11 +367,29 @@ void MainWindow::nbmMenuTree ()
                               ui->menuDecoding_cycles->menuAction (), ui->menuQSO_RX_freq_sensitivity->menuAction (),
                               ui->menuDecoder_sensitivity->menuAction (), ui->menuDecoder_start->menuAction (), SEP,
                               ui->actionFT8WidebandDXCallSearch});
-  auto * decAp = newSub (ui->menuDecode, "nbmMenuAp", tr ("AP and averaging"));
+  auto * decAp = newSub (ui->menuDecode, "nbmMenuAp", tr ("AP and averaging of several periods"));   // voce 567, IK0NHT: «media di cosa, boh»
   // IC8TEM-Claude (16/12, voce 410, tabella approvata da IC8TEM: NBMODES-build/memoria/voce-410-gruppi-e-menu.md): AP
   // storico e filtro a priori in «AP e media»; «Meteor scatter», «Pulizia del segnale» e «Righe da mostrare» nuovi
-  place (decAp, {act ("nbmActApHistory"), act ("nbmActApFilter"), ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
-                 ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  // IC8TEM-Claude (22/12, voce 567, IK0NHT; bozzetto approvato docs/bozzetti/V567-568-proposta.html): due gruppi col titolo
+  // (una voce spenta in grassetto, come nei Profili). Il titolo delle medie si vede solo se ne segue almeno una
+  auto heading = [this] (char const * name, QString const& text) {
+      auto * a = new QAction {text, this};
+      a->setObjectName (QLatin1String {name});
+      a->setEnabled (false);
+      auto f = a->font ();
+      f.setBold (true);
+      a->setFont (f);
+      return a;
+    };
+  auto * apHead = heading ("nbmActApHeading", tr ("AP (a priori)"));
+  auto * avgHead = heading ("nbmActAvgHeading", tr ("Averaging of several periods"));
+  place (decAp, {apHead, ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, act ("nbmActApFilter"), act ("nbmActApVhf"),
+                 ui->actionHide_AP_info, act ("nbmActApHistory"), act ("nbmActApParams"), SEP,
+                 avgHead, ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  connect (decAp, &QMenu::aboutToShow, avgHead, [this, avgHead] {
+      avgHead->setVisible (ui->actionInclude_averaging->isVisible () || ui->actionInclude_correlation->isVisible ()
+                           || ui->actionAuto_Clear_Avg->isVisible ());
+    });
   auto * decMs = newSub (ui->menuDecode, "nbmMenuMs", tr ("Meteor scatter"));
   place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
   auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
