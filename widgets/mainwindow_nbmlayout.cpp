@@ -18628,6 +18628,7 @@ void MainWindow::nbmSetupAircraft ()
       nbmAircraftMenuText ();
       // voce 603: acceso in una banda non adatta resta in pausa e parte da solo quando si va dai 2 m in su
       if (!nbmAircraftActive ()) {nbmAircraftStop (); return;}   // voce 174: niente calcolo per una tabella che non lo usa
+      m_nbmLtAskedNow = false;   // voce 628: riaccesa dall'operatore, la domanda si puo' rifare
       nbmLiveTropoOffer ();
       st->lastOk = QDateTime {};   // i 2 minuti della riserva contano da adesso, non da prima della pausa
       st->timer->start ();
@@ -22215,6 +22216,9 @@ void MainWindow::nbmLiveTropoOffer ()
         m_nbmLt.reset (new nbm::LiveTropoData {chosen});
       return;
     }
+  // IC8TEM-Claude (22/12, voce 628): una domanda sola per sessione. La chiamano il timer d'avvio e ogni passaggio dai 2 m
+  // in su, anche mentre la finestra e' gia' aperta: se ne aprivano due e quella chiusa con la X cancellava il «Si'»
+  if (m_nbmLtAskedNow) return;
   auto dir = nbm::LiveTropoData::findDir ();
   if (dir.isEmpty ()) {LOG_INFO ("LIVETROPOVHF: cartella Dati non trovata (" << nbm::LiveTropoData::candidateDirs ().join (", ").toStdString () << ")"); return;}
   auto describe = [] (QString const& d) {
@@ -22234,6 +22238,8 @@ void MainWindow::nbmLiveTropoOffer ()
   auto info = describe (dir);
   if (!info.first.valid ()) return;
 
+  m_nbmLtAskedNow = true;
+  LOG_INFO ("LIVETROPOVHF: domanda all'operatore");
   QDialog dlg {this};
   dlg.setWindowTitle (tr ("LIVETROPOVHF data found"));
   auto * v = new QVBoxLayout {&dlg};
