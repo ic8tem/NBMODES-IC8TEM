@@ -89,6 +89,53 @@ inline QStringList beta8Args (bool ft4, QString const& myCall, QString const& my
   return args;
 }
 
+// IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): fino a quattro righe a periodo («avviata» e una per
+// fonte) anche quando non c'era niente di nuovo. Ora una sola, quella di «avviata», scritta alla partenza: se NBMODES si
+// chiude di colpo si vede che la fase tardiva era partita (cosi' si e' trovato il crash di IU1DOF, voce 559). Se era in
+// corso o gia' finita senza novita' si capisce dall'ora, coi tempi del periodo prima che la riga porta in coda: tempi e
+// righe delle fonti senza novita', e quelle senza esito. La fonte che ha novita' scrive subito la sua riga, come prima.
+class PeriodLine
+{
+public:
+  // parte un periodo con queste fonti: la riga da scrivere
+  QString begin (QString const& utc, QString const& intro, QStringList const& sources)
+  {
+    auto const before = outcome ();
+    utc_ = utc;
+    waiting_ = sources;
+    return QStringLiteral ("FASE TARDIVA %1: avviata (%2; %3)%4").arg (utc, intro, sources.join (QStringLiteral (", ")), before);
+  }
+
+  // una fonte ha finito: quiet = «5590 ms, 11 righe» se non ha trovato niente di nuovo, vuoto se ha gia' scritto la sua
+  // riga. Rende una riga da scrivere solo se il suo periodo e' gia' chiuso
+  QString done (QString const& utc, QString const& source, QString const& quiet)
+  {
+    if (utc != utc_ || !waiting_.removeOne (source))
+      return quiet.isEmpty () ? QString {}
+                              : QStringLiteral ("FASE TARDIVA %1 (%2): %3, niente di nuovo").arg (utc, source, quiet);
+    if (!quiet.isEmpty ()) quiet_ << QStringLiteral ("%1 (%2)").arg (source, quiet);
+    return {};
+  }
+
+  // esito non ancora scritto: «; prima, 080515: niente di nuovo da MSHV (3721 ms, 9 righe); senza esito Decodium». Una
+  // volta sola; vuoto se tutte le fonti hanno gia' scritto la loro riga
+  QString outcome ()
+  {
+    QString text;
+    if (!quiet_.isEmpty ()) text += QStringLiteral (": niente di nuovo da ") + quiet_.join (QStringLiteral (", "));
+    if (!waiting_.isEmpty ()) text += (text.isEmpty () ? QStringLiteral (": ") : QStringLiteral ("; "))
+                                + QStringLiteral ("senza esito ") + waiting_.join (QStringLiteral (", "));
+    quiet_.clear ();
+    waiting_.clear ();
+    return text.isEmpty () ? text : QStringLiteral ("; prima, ") + utc_ + text;
+  }
+
+private:
+  QString utc_;
+  QStringList waiting_;
+  QStringList quiet_;
+};
+
 }}
 
 #endif

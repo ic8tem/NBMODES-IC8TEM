@@ -79,6 +79,42 @@ namespace nbm
     return -1.;
   }
 
+  // IC8TEM-Claude (22/12, voce 522)
+  QString memoryStepText (double beforeMB, double peakMB, double afterMB, QString const& phase)
+  {
+    double const top = std::max (peakMB, afterMB);
+    if (beforeMB < 0 || afterMB < 0 || top - beforeMB < 50.) return {};
+    return QStringLiteral ("MEMORIA: +%1 MB in %2 (tutto il programma: da %3 a %4 MB, alla fine %5 MB)")
+      .arg (qRound (top - beforeMB)).arg (phase).arg (qRound (beforeMB)).arg (qRound (top)).arg (qRound (afterMB));
+  }
+
+  MemoryStep::MemoryStep (char const * phase)
+    : phase_ {phase}
+    , before_ {ownCommitMB ()}
+    , peak_ {before_}
+  {
+  }
+
+  MemoryStep::~MemoryStep ()
+  {
+    try   // anche a memoria finita: da un distruttore non deve uscire niente
+      {
+        auto const line = text ();
+        if (!line.isEmpty ()) LOG_INFO (line.toStdString ());
+      }
+    catch (...) {}
+  }
+
+  void MemoryStep::sample ()
+  {
+    peak_ = std::max (peak_, ownCommitMB ());
+  }
+
+  QString MemoryStep::text () const
+  {
+    return memoryStepText (before_, peak_, ownCommitMB (), QString::fromUtf8 (phase_));
+  }
+
   QStringList ResourceAlarm::update (ResourceShare const& s)
   {
     QStringList out;

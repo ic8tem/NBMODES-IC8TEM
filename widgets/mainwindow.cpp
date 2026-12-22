@@ -1335,6 +1335,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_psk_Reporter, &PSKReporter::errorOccurred, this, [this] (QString const& r) {
       nbmNetProblem (QStringLiteral ("PSK Reporter"), r);
     });
+  // voce 522 (revisione): ora si ricollega da solo, la riga Rete non deve restare rossa
+  connect (&m_psk_Reporter, &PSKReporter::networkOk, this, [this] {nbmNetOk (QStringLiteral ("PSK Reporter"));});
   connect (m_messageClient, &MessageClient::free_text, [this] (QString const& text, bool send) {
       if (!MainWindow::message_alphabet.exactMatch (text)) {
         qWarning () << "Ignoring UDP FreeText request with invalid message characters";
@@ -14522,6 +14524,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
                             , QString const& satmode
                             , QString const& freqRx, QByteArray const& ADIF)
 {
+  std::optional<nbm::MemoryStep> memory {std::in_place, "registrazione del QSO"};   // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12: +245 MB)
   // IC8TEM-Claude (4/12, log IK0NHT): il log verboso non diceva mai se un QSO era stato registrato.
   // "automatico" = finestra di log mai mostrata (AutoLog), "no" = l'operatore ha premuto OK.
   LOG_INFO ("LOG QSO " << call.toStdString () << " " << grid.toStdString ()
@@ -14577,6 +14580,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
                 << m_logBook.path ().toStdString () << "\"");
+      memory.reset ();   // voce 522: l'avviso resta aperto anche ore, col resto del programma che lavora
       MessageBox::warning_message (this, tr ("Log file error"),
                                    tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }

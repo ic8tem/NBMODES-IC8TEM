@@ -1248,9 +1248,13 @@ add_test (NAME test_nbm_logbook COMMAND test_nbm_logbook)
 set_tests_properties (test_nbm_logbook PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (13/12): la finestra Log vera su un log finto (QSO fatti a finestra aperta, copie, scritture non riuscite)
 add_executable (test_nbm_log_window test_nbm_log_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLogWindow.cpp
-  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp)
+  ${CMAKE_SOURCE_DIR}/widgets/NbmImport.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)   # voce 522: nbm::MemoryStep
 target_include_directories (test_nbm_log_window PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_log_window wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Sql Qt5::Widgets Qt5::Test Boost::log_setup)
+if (WIN32)
+  target_link_libraries (test_nbm_log_window psapi)
+endif ()
 add_test (NAME test_nbm_log_window COMMAND test_nbm_log_window)
 set_tests_properties (test_nbm_log_window PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 120)
 
@@ -1271,9 +1275,13 @@ set_tests_properties (test_nbm_locator_vote PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (16/12, voce 419): «Ricerca» oltre il milione di righe di CALL3.TXT (indice, lettura completa, file cambiato)
 add_executable (test_nbm_call3_lookup test_nbm_call3_lookup.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmG7.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp   # voce 522: nbm::MemoryStep
   ${CMAKE_SOURCE_DIR}/widgets/NbmNetLearn.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_call3_lookup PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
 target_link_libraries (test_nbm_call3_lookup wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent Boost::log_setup)
+if (WIN32)
+  target_link_libraries (test_nbm_call3_lookup psapi)
+endif ()
 # IC8TEM-Claude (17/12, voce 486): lettura veloce confrontata con quella di prima anche sul CALL3.TXT di serie
 target_compile_definitions (test_nbm_call3_lookup PRIVATE NBM_CALL3_SOURCE="${CMAKE_SOURCE_DIR}/CALL3.TXT")
 add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)

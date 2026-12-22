@@ -834,6 +834,22 @@ private slots:
     QVERIFY (apWidePass (g2, down, sc, "CQ K1ABC FN42", {}, "120030", 15, kBand, t + 30000, &why));
   }
 
+  // IC8TEM-Claude (22/12, voce 522): nel registro solo le righe di cui il filtro si e' occupato davvero
+  void onlyRealOutcomesAreLogged ()
+  {
+    ApFilterCore core;
+    ApContext ctx;
+    ctx.holdBelowSnr = -22;
+    auto strong = ft8 (QStringLiteral ("120000"), 1200, QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("a1"));
+    strong.snr = -10;     // sopra la soglia: mostrata, il filtro non c'entra
+    auto const shown = core.onDecode (strong, ctx, 1000);
+    QCOMPARE (shown.action, ApResult::Action::Show);
+    QVERIFY (!apWorthALine (shown.outcome));
+    for (auto o : {ApOutcome::Waiting, ApOutcome::ShownActive, ApOutcome::ConfirmedPsk, ApOutcome::ConfirmedRepeat, ApOutcome::QsoExempt,
+                   ApOutcome::Trusted, ApOutcome::Doubtful, ApOutcome::ReleasedByHand})
+      QVERIFY2 (apWorthALine (o), qPrintable (apOutcomeName (o)));
+  }
+
   void sharedCacheIsOne ()
   {
     pskConfirmCache ().clear ();

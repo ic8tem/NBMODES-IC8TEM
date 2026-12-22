@@ -8274,6 +8274,7 @@ void MainWindow::nbmNetReconnect ()
   LOG_INFO ("Rete: Riconnetti (" << QStringList {m_nbmNetIssues.keys ()}.join (", ").toStdString () << ")");
   m_nbmNetIssues.clear ();
   // stessa ricerca del server UDP del vecchio «Riprova»; PSK Reporter riapre la connessione al prossimo spot
+  m_psk_Reporter.retryNow ();   // voce 522
   m_messageClient->set_server (m_config.udp_server_name (), m_config.udp_interface_names ());
   // IC8TEM-Claude (7/12, voce 30 seconda parte): i server rigctld e TCI accesi ma non partiti riprovano la porta;
   // il cluster si ricollega se doveva essere collegato

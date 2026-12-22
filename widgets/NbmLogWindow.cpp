@@ -5,6 +5,7 @@
 #include "NbmLogBook.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
+#include "NbmResources.hpp"   // voce 522: nbm::MemoryStep
 #include "logbook/WorkedBefore.hpp"
 
 #include <QApplication>
@@ -214,9 +215,12 @@ namespace nbm
     loadedSize_ = info.exists () ? info.size () : -1;
     loadedTime_ = info.lastModified ();
     QFile f {path_};
+    // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12): 4 s dopo ogni QSO, con un log grande decine di MB insieme
+    nbm::MemoryStep memory {"rilettura della finestra Log"};
     QString text;
     if (f.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (f.readAll ());
     auto const b = nbm::logbook::parse (text);
+    memory.sample ();
     header_ = b.header;
     records_ = b.records;
     loaded_ = records_;

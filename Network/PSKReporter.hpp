@@ -30,10 +30,12 @@ public:
   ~PSKReporter ();
 
   void reconnect ();
+  // IC8TEM-Claude (22/12, voce 522): «Riconnetti»: al prossimo spot si riprova, senza aspettare i 30-60 s dopo un errore
+  void retryNow ();
 
   void setLocalStation (QString const& call, QString const& grid, QString const& antenna, QString const& rigInformation);
 
-  // Returns false if accepting the spot required dropping an older pending spot.
+  // Returns false if accepting the spot required dropping an older pending spot (only the first time until the next send).
   bool addRemoteStation (QString const& call, QString const& grid, Radio::Frequency freq, QString const& mode, int snr, QDateTime spotTime);
 
   //
@@ -46,6 +48,7 @@ public:
   bool eclipse_active(QDateTime now);
 
   Q_SIGNAL void errorOccurred (QString const& reason);
+  Q_SIGNAL void networkOk ();   // IC8TEM-Claude (22/12, voce 522): invio riuscito (in UDP: accettato dalla rete del PC)
 
 private:
   class impl;

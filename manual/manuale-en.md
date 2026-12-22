@@ -2088,7 +2088,7 @@ The late phase must never steal time from the main decode. It skips by itself, o
 | Decodium exits with an error several times | Decodium is switched off until the program is closed |
 | the processor has only one thread | the late phase never starts |
 
-As soon as the PC is back in time it starts again by itself. In the detailed log the **FASE TARDIVA** lines tell each time what happened: «avviata» (started), «saltata (…)» (skipped), «nuova …» (new), «scartata dal filtro anti-falsi (…)» (discarded by the false-decode filter), «nascosta dai filtri» (hidden by the filters), and a summary with the new lines of the session.
+As soon as the PC is back in time it starts again by itself. In the detailed log the **FASE TARDIVA** lines tell each time what happened: «avviata» (started), «saltata (…)» (skipped), «nuova …» (new), «scartata dal filtro anti-falsi (…)» (discarded by the false-decode filter), «nascosta dai filtri» (hidden by the filters), and a summary with the new lines of the session. Since 1.13 a period with nothing new takes a single line, the «avviata» one, which also says how the previous period ended: which decoders found nothing new and how long they took.
 
 > **Windows 7 and 8**: Decodium needs Qt6 and therefore Windows 10 or later. On Windows 7 it is not even launched (a log line says so, only once) and the late phase continues with beta8 and MSHV.
 
@@ -4472,6 +4472,11 @@ messages.
   With CAT control, spots are sent only once the radio has answered and given its frequency: with the radio off or
   disconnected NBMODES reports nothing, so that it does not send the frequency used last time. Right after the radio
   connects it may skip about one period. The same applies to WSPRnet. Without CAT (rig **None**) the band you choose counts.
+  If the PC has no network, since 1.13 the spots wait (the last 2048) and leave when it comes back: NBMODES tries again
+  every 30-60 seconds, or at once with **Reconnect** in the **Network** row of the **Status** card. If you change callsign or
+  locator in the meantime, the waiting ones are dropped: the previous station had heard them. With the router on but no
+  Internet NBMODES does not notice it and those spots are lost; with **Use TCP/IP connection** (from the next start) it
+  does, in a few minutes.
 - **PSK Reporter map** (at the bottom of the **Tools** menu): opens in the browser the map of who has heard your callsign
   in the last 15 minutes, on the current band and mode. You need your callsign in the Settings.
 - **Accessories › Windows › Who hears me (PSK Reporter)…**: the table of the countries that received you in the last half
@@ -4553,6 +4558,11 @@ After 1.12.0 (item 549) a very large log no longer slows down the start: the old
 file. An archive file too large for the 200 MB limit is shortened, keeping its end, instead of being deleted whole. On
 **macOS and Linux**, up to 1.12.0 the log behaved as if «Radio CAT in detail» were always on: now the choice works as on
 Windows. CAT errors are always written.
+
+Since 1.13 the log is lighter. The radio state is written only when something changes (frequency, mode, split, PTT…);
+power, SWR and ALC are in a single line at the end of the transmission. The spots for PSK Reporter are in one line for each
+sending. On Windows and Mac, if the memory grows by more than 50 MB while a QSO is logged, the Log window is read again or
+CALL3.TXT is updated, a `MEMORIA` line says so.
 
 > **Old PCs.** Leave «Radio CAT in detail» off: it writes every question to the radio and the file grows quickly. Switch
 > it on only to study a radio problem, then switch it off.

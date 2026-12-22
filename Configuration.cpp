@@ -275,6 +275,7 @@
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
+#include "Transceiver/NbmRigStateLog.hpp"  // IC8TEM-Claude (22/12, voce 522): riga «#:» solo quando cambia qualcosa
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
@@ -1358,6 +1359,7 @@ private:
   bool have_rig_;
   bool rig_changed_;
   TransceiverState cached_rig_state_;
+  nbm::RigStateLog rig_state_log_;   // voce 522
   int rig_resolution_;          // see Transceiver::resolution signal
   CalibrationParams calibration_;
   bool frequency_calibration_disabled_; // not persistent
@@ -11279,7 +11281,11 @@ void Configuration::impl::handle_leavingSettings ()
 void Configuration::impl::handle_transceiver_update (TransceiverState const& state,
                                                      unsigned sequence_number)
 {
-  LOG_TRACE ("#: " << sequence_number << ' ' << state);
+  // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12): non a ogni lettura di potenza, ROS e ALC
+  if (rig_state_log_.worthALine (state, sequence_number, cached_rig_state_.ptt () || cached_rig_state_.tune ()))
+    LOG_TRACE ("#: " << sequence_number << ' ' << state);
+  auto const tx_meters = rig_state_log_.finishedTx ();
+  if (!tx_meters.isEmpty ()) LOG_TRACE (tx_meters.toStdString ());
 
   // only follow rig on some information, ignore other stuff
   cached_rig_state_.online (state.online ());
@@ -11549,6 +11555,8 @@ void Configuration::impl::handle_transceiver_failure (QString const& reason)
 void Configuration::impl::close_rig (bool failed)
 {
   nbm::guiwatch::setTxRequested (false);   // IC8TEM-Claude (17/12, voce 487, revisione): radio chiusa, niente PTT chiesto
+  auto const tx_meters = rig_state_log_.closed ();   // voce 522 (revisione): radio caduta in TX
+  if (!tx_meters.isEmpty ()) LOG_TRACE (tx_meters.toStdString ());
   set_test_ptt_state (TestPttState::Idle);
   frequency_adapter_.new_connection ();
   deferred_frequency_retry_scheduled_ = false;

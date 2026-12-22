@@ -2242,7 +2242,7 @@ La fase tardiva non deve mai rubare tempo alla decodifica principale. Si salta d
 | Decodium esce più volte con errore | Decodium si spegne fino alla chiusura del programma |
 | il processore ha un solo thread | la fase tardiva non parte mai |
 
-Appena il PC torna in tempo riparte da sola. Nel registro dettagliato le righe **FASE TARDIVA** dicono ogni volta cosa è successo: «avviata», «saltata (…)», «nuova …», «scartata dal filtro anti-falsi (…)», «nascosta dai filtri», e un riepilogo con le righe nuove della sessione.
+Appena il PC torna in tempo riparte da sola. Nel registro dettagliato le righe **FASE TARDIVA** dicono ogni volta cosa è successo: «avviata», «saltata (…)», «nuova …», «scartata dal filtro anti-falsi (…)», «nascosta dai filtri», e un riepilogo con le righe nuove della sessione. Dalla 1.13 un periodo senza novità occupa una riga sola, quella di «avviata», che dice anche com'è finito il periodo prima: quali decoder non hanno trovato niente di nuovo e quanto ci hanno messo.
 
 > **Windows 7 e 8**: Decodium richiede Qt6 e quindi Windows 10 o successivo. Su Windows 7 non viene nemmeno lanciato (lo dice una riga del registro, una volta sola) e la fase tardiva continua con beta8 e MSHV.
 
@@ -4807,6 +4807,11 @@ chiave non compare mai nei messaggi.
   Se usi il CAT, gli spot partono solo quando la radio ha risposto e ha dato la sua frequenza: con la radio spenta o
   scollegata NBMODES non segnala nulla, per non mandare la frequenza dell'ultima volta. Appena la radio si collega può
   saltare circa un periodo. Vale anche per WSPRnet. Senza CAT (radio **None**) conta la banda che scegli tu.
+  Se il PC è senza rete, dalla 1.13 gli spot aspettano (gli ultimi 2048) e partono quando torna: NBMODES riprova ogni
+  30-60 secondi, o subito con **Riconnetti** nella riga **Rete** della scheda Stato. Se intanto cambi nominativo o
+  locatore, quelli in attesa si scartano: li aveva sentiti la stazione di prima. Con il router acceso ma senza Internet
+  NBMODES non se ne accorge e quegli spot si perdono; con **Usa la connessione TCP/IP** (dal prossimo avvio) se ne accorge in
+  qualche minuto.
 - **Mappa PSK Reporter** (in fondo al menu **Strumenti**): apre nel browser la mappa di chi ha ascoltato il tuo
   nominativo negli ultimi 15 minuti, sulla banda e sul modo attuali. Serve il nominativo nelle Impostazioni.
 - **Accessori › Finestre › Chi mi ascolta (PSK Reporter)…**: la tabella dei paesi che ti hanno ricevuto nell'ultima mezz'ora;
@@ -4889,6 +4894,11 @@ Dopo la 1.12.0 (voce 549) un registro molto grande non rallenta più l'avvio: la
 file solo. Un file d'archivio troppo grande per il tetto dei 200 MB si accorcia, tenendone la fine, invece di sparire
 intero. Su **macOS e Linux** fino alla 1.12.0 il registro si comportava come se «CAT della radio in dettaglio» fosse
 sempre acceso: ora la scelta vale come su Windows. Gli errori del CAT si scrivono sempre.
+
+Dalla 1.13 il registro è più leggero. Lo stato della radio si scrive solo quando cambia qualcosa (frequenza, modo, split,
+PTT…); potenza, ROS e ALC stanno in una riga sola a fine trasmissione. Gli spot per PSK Reporter stanno in una riga per
+ogni invio. Su Windows e Mac, se la memoria sale di oltre 50 MB mentre si registra un QSO, si rilegge la finestra Log o si
+aggiorna CALL3.TXT, una riga `MEMORIA` lo dice.
 
 > **PC vecchi.** Lascia spento «CAT della radio in dettaglio»: scrive ogni domanda alla radio e il file cresce in fretta.
 > Accendilo solo per studiare un problema della radio, poi spegnilo.

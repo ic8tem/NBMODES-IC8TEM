@@ -72,7 +72,7 @@ std::ostream& operator << (std::ostream& os, Transceiver::TransceiverState const
     << "; TUNE: " << s.tune_
     << "; TX_SESSION: " << s.tx_request_.session_id.value ()
     << "; TX_GENERATION: " << s.tx_request_.generation.value ()
-    << ")\n";
+    << ")";   // IC8TEM-Claude (22/12, voce 522): senza a capo, nel registro lasciava una riga vuota dopo ogni stato
 }
 
 ENUM_QDATASTREAM_OPS_IMPL (Transceiver, MODE);
