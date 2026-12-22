@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QRegularExpression>
 #include <QTemporaryDir>
+#include <QThread>
 #include <QtTest>
 
 #include <boost/log/core.hpp>
@@ -175,6 +176,32 @@ Format="%Message%"
     QVERIFY (output.contains ("rotation-record:99 "));
     QVERIFY (!output.contains ("rotation-record:0 "));
     QVERIFY (output.contains ("Log Finish"));
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, IC8TEM: «sembra che più programmi aperti sul mac mandino in crisi nbmodes, e non va
+  // bene»): il file del registro non si puo' aprire (qui al suo posto c'e' una cartella; col disco pieno e' lo stesso).
+  // Prima l'errore usciva dal thread del registro e il processo finiva li'
+  void unopenable_file_does_not_end_the_process ()
+  {
+    auto const path = QDir {data_path_}.filePath ("wsjtx_syslog.log");
+    QVERIFY (QDir {}.mkpath (path));
+    {
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+      // il thread del registro (Windows) deve avere il tempo di partire e di prendere la riga: se no la scrive flush () alla
+      // chiusura, e li' l'errore era preso anche prima (la prova passava col difetto)
+      QThread::msleep (500);
+      LOG_ERROR ("lost-record");
+      QThread::msleep (500);
+      LOG_ERROR ("another-lost-record");
+    }
+    QVERIFY (QDir {path}.exists ());
+    // tolta la cartella il registro riprende
+    QVERIFY (QDir {path}.removeRecursively ());
+    {
+      WSJTXLogging logging {config_path_, QDir {data_path_}};
+      LOG_ERROR ("back-to-normal");
+    }
+    QCOMPARE (read_file (path).count ("back-to-normal"), 1);
   }
 
   void malformed_configuration_falls_back ()
