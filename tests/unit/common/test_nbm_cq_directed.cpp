@@ -144,7 +144,8 @@ private slots:
     int const g19 = src.indexOf (QStringLiteral ("g->addWidget (m_nbmCqDirCombo, 2, 1);"));
     QVERIFY2 (hunt > 0 && g19 > hunt && g19 - hunt < 1200, "compatta");
     QVERIFY2 (src.contains (QStringLiteral ("if (take (m_nbmCqDirCombo.data ()))")), "compatta");
-    QString const split = body (src, QStringLiteral ("void MainWindow::nbmSetCardCompact (int level)"));
+    // voce 554: la lista dei pulsanti che vanno a capo sta in nbmCmdOrder, non più dentro nbmSetCardCompact
+    QString const split = body (src, QStringLiteral ("QList<QWidget *> MainWindow::nbmCmdOrder () const"));
     int const sMacro = split.indexOf (QStringLiteral ("\"nbmMsMacrosButton\""));
     int const sCombo = split.indexOf (QStringLiteral ("m_nbmCqDirCombo.data ()"));
     int const sLog = split.indexOf (QStringLiteral ("ui->logQSOButton"), sMacro);
