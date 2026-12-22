@@ -448,11 +448,18 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
   m_nbmMaTargetSince = m_nbmMaPeriod;
   m_nbmMaTargetAnswered = e.qso || e.answered;
   m_nbmMaTxTo.clear ();
+  bool const cqAfterQso = m_nbmMaCqAfterQso;
   m_nbmMaCqAfterQso = false;
   LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (" << how.toStdString () << ")");
   {
     QScopedValueRollback<bool> op {m_nbmMaOperatorStep, true};   // voce 555: scelta dell'operatore, in aria subito
-    nbmMaReplyTo (e);
+    if (!nbmMaReplyTo (e))
+      {
+        m_nbmMaTarget.clear ();
+        m_nbmMaCqAfterQso = cqAfterQso;
+        nbmMaRefresh ();
+        return;   // voce 589: niente TX col messaggio di prima
+      }
   }
   if (!m_auto && !m_tx_watchdog && !m_nbmMaHalt) auto_tx_mode (true);
   nbmMaRefresh ();
@@ -462,7 +469,9 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
 // IC8TEM-Claude (6/12, IC8TEM: «devi partire dal messaggio tx1 e non dal tx2»): cliccata dall'operatore e non mi
 // chiamava: Tx1 anche con la preferenza Tx1 spenta (come «Chiama con il locatore (Tx1)» dal menu del tasto destro).
 // Il campo Tx1 si abilita solo mentre si applica la reazione, poi torna com'era.
-void MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
+// Voce 589: la riga entrata in coda col «?» del Motore sensibile si legge come sicura (chi mi chiama si accetta con la MA
+// accesa, 4/12); prima si scartava e partiva il messaggio vecchio. Falso = la stazione non e' diventata il DX.
+bool MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
 {
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
   // 6/12 (revisione): un «Chiama col rapporto (Tx2)» di un QSO precedente non vale per la stazione nuova
@@ -471,8 +480,11 @@ void MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
   bool const restoreTx1 = e.tx1 && !ui->tx1->isEnabled ();
   if (restoreTx1) ui->tx1->setEnabled (true);
   if (e.tx1) LOG_INFO ("MULTI ANSWER " << e.call.toStdString () << " cliccato dall'operatore: parto dal Tx1");
-  processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+  processSyntheticMessage (DecodedMessageReaction::withoutDoubtMark (DecodedText {e.line}), DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
   if (restoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
+  bool const taken = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (e.call);
+  if (!taken) LOG_WARN ("MULTI ANSWER " << e.call.toStdString () << ": la sua riga non si puo' seguire, lo salto («" << e.line.trimmed ().toStdString () << "»)");
+  return taken;
 }
 
 void MainWindow::nbmMaTxStarted (qint64 atMs)
@@ -669,7 +681,7 @@ bool MainWindow::nbmMaComplete ()
               m_nbmMaTargetSince = m_nbmMaPeriod; m_nbmMaTargetAnswered = true;   // voce 499: mi ha risposto
             }
           QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
-          processSyntheticMessage (DecodedText {m_nbmMaToMe.value (best)}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+          processSyntheticMessage (DecodedMessageReaction::withoutDoubtMark (DecodedText {m_nbmMaToMe.value (best)}), DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
           nbmMaRefresh ();
           return true;
         }
@@ -798,10 +810,18 @@ bool MainWindow::nbmMaComplete ()
       m_nbmMaTargetSince = m_nbmMaPeriod;            // voce 499
       m_nbmMaTargetAnswered = e.qso || e.answered;   // a meta' QSO (R+rapporto/RRR): vale l'impostazione
       m_nbmMaTxTo.clear ();
+      bool const cqAfterQso = m_nbmMaCqAfterQso;
       m_nbmMaCqAfterQso = false;
       LOG_INFO ("MULTI ANSWER rispondo a " << e.call.toStdString () << " (" << e.snr << " dB, " << e.km << " km"
                 << (e.tag.isEmpty () ? std::string {} : ", " + e.tag.toStdString ()) << "), in coda " << m_nbmMaQueue.size ());
-      nbmMaReplyTo (e);
+      if (!nbmMaReplyTo (e))
+        {
+          // voce 589: resta com'era, alla prossima passata tocca al prossimo della coda (o al CQ)
+          m_nbmMaTarget.clear ();
+          m_nbmMaCqAfterQso = cqAfterQso;
+          nbmMaRefresh ();
+          return true;
+        }
       if (!m_auto) auto_tx_mode (true);
       nbmMaRefresh ();
       return true;

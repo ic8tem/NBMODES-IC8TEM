@@ -13548,15 +13548,20 @@ void MainWindow::processMessage(DecodedText const& message, Qt::KeyboardModifier
   if (nbmFsk441Active () && nbmFsk441Pick (message.string ())) return;
   auto const snapshot = qsoReactionSnapshot(modifiers, selection_origin);
   auto const plan = DecodedMessageReaction::planProcessMessage(message, snapshot);
-  // voce 156 (revisione): l'avviso del doppio clic vale solo se il piano ha preso il DX (non per un 73 finale,
-  // un testo libero, una riga che non chiede risposta) e dice se Abilita TX era chiesto
+  nbmNoteLastPlan (plan);
+  applyQsoReactionPlan(plan, message);
+}
+
+// voce 156 (revisione): l'avviso del doppio clic vale solo se il piano ha preso il DX (non per un 73 finale,
+// un testo libero, una riga che non chiede risposta) e dice se Abilita TX era chiesto
+void MainWindow::nbmNoteLastPlan (DecodedMessageReaction::QsoReactionPlan const& plan)
+{
   m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
   for (auto const& e : plan.effects)
     {
       if (e.kind == DecodedMessageReaction::QsoReactionEffect::Kind::SetDxCall) m_nbmLastPlanDx = true;
       if (e.kind == DecodedMessageReaction::QsoReactionEffect::Kind::SetAutoEnabled && e.boolValue) m_nbmLastPlanAuto = true;
     }
-  applyQsoReactionPlan(plan, message);
 }
 
 void MainWindow::processSyntheticMessage(DecodedText const& message)
@@ -17541,8 +17546,18 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
                  << " mode: " << mode << " message: \"" << message_text << '"'
                  << " low confidence: " << low_confidence << " modifiers: " << unsigned (modifiers));
     }
+  auto const nbmPrevCall = m_hisCall;
   if (plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted) nbmTxSwitchOweConfirmed ();   // voce 587
+  nbmNoteLastPlan (plan);
   applyQsoReactionPlan (plan, message);
+  // IC8TEM-Claude (22/12, voce 589): JTAlert e GridTracker valgono come il doppio clic (voci 555 e 582): nel mio periodo si
+  // parte subito e i rapporti del QSO di prima non passano al nuovo
+  if (plan.disposition == DecodedMessageReaction::ReactionDisposition::Reacted)
+    {
+      if (m_auto && (m_nbmLastPlanDx || m_nbmLastPlanAuto
+                     || Radio::base_callsign (nbmPrevCall) == Radio::base_callsign (m_hisCall))) nbmTxNoteClick ("UDP");
+      nbmTxSwitchNewStation (nbmPrevCall, message);
+    }
   tx_watchdog (false);
   QApplication::alert (this);
 }

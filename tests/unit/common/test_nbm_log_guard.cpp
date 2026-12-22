@@ -179,6 +179,20 @@ private Q_SLOTS:
     QCOMPARE (duplicateAgeMs (g, "", "20m", "FT8", t0), qint64 (-1));
   }
 
+  // Voce 589: lo stesso QSO chiesto due volte prima che il primo sia scritto nel log (recentlyLogged non lo vede ancora)
+  void sameQsoStillInTheQueue ()
+  {
+    qint64 const t0 = 3000000000, minute = 60000;
+    auto const a = key ("IK0ABC", "20m", "FT8");
+    QVERIFY (allowLog ({}, true, "IK0ABC", "20m", "FT8", t0));   // la guardia dei 10 minuti da sola lo lascia passare
+    QVERIFY (sameQso (a, t0, key ("IK0ABC/P", "20M", "ft8"), t0 + 15000));
+    QVERIFY (sameQso (a, t0 + 15000, a, t0));
+    QVERIFY (!sameQso (a, t0, key ("IK0ABC", "40m", "FT8"), t0));
+    QVERIFY (!sameQso (a, t0, key ("IK0ABC", "20m", "FT4"), t0));
+    QVERIFY (!sameQso (a, t0, key ("IK0ABD", "20m", "FT8"), t0));
+    QVERIFY (!sameQso (a, t0, a, t0 + 10 * minute));   // rilavorato dopo, con la finestra del primo ancora aperta
+  }
+
   // Multi Answer a slot: tre stazioni registrate nello stesso periodo non sono doppi fra loro; solo un secondo log della
   // stessa stazione lo e'. L'avviso non crea registrazioni: si contano quelle fatte
   void multiAnswerSlotsNoFalseDuplicates ()

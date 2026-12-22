@@ -1554,7 +1554,7 @@ private:
   QSet<QString> m_nbmLotwConfirmed;
   bool m_nbmLotwConfirmedValid {false};
   bool nbmMaEnqueueClicked (DecodedText const&);   // clic manuale su un segnale -> in coda MA (come MSHV MAP)
-  void nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
+  bool nbmMaReplyTo (NbmMaEntry const& e);           // 6/12: risposta seriale (Tx1 se cliccato e non mi chiamava)
   void nbmMaAnswerNow (int row, QString const& how);   // 6/12: «rispondi subito» (tacca o doppio clic nell'elenco)
   bool nbmMaComplete ();               // true se ha gia' deciso la prossima trasmissione
   void nbmMaQsoLogged (QString const& call, bool closedBefore = false);   // voce 538: closedBefore dal contesto del QSO
@@ -1832,6 +1832,7 @@ private:
   bool nbmTxSwitchConfirmed (QString const& call) const;
   void nbmTxSwitchHeard (DecodedText const& decode);   // ogni riga decodificata: e' la conferma di un mio QSO?
   void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
+  void nbmNoteLastPlan (DecodedMessageReaction::QsoReactionPlan const& plan);
   void nbmTxSwitchOweConfirmed ();           // voce 587: confermato da lui, ma il mio 73 non e' ancora partito
   void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?

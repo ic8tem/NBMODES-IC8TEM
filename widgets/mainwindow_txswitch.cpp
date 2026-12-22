@@ -521,6 +521,10 @@ void MainWindow::nbmTxSwitchMaCapture (NbmMaSlot const& sl)
   QScopedValueRollback<QString> grid {m_hisGrid, sl.grid};
   QScopedValueRollback<QString> sent {m_rptSent, sl.sent};
   QScopedValueRollback<QString> rcvd {m_rptRcvd, sl.rcvd};
+  // voce 589: captureLogQso fissa l'ora di inizio; se restava, il QSO dopo la prendeva per sua
+  QScopedValueRollback<QDateTime> on {m_dateTimeQSOOn};
+  QScopedValueRollback<QString> myCall {m_nbmQsoMyCall};
+  QScopedValueRollback<QString> myGrid {m_nbmQsoMyGrid};
   auto context = std::make_shared<QsoCompletion> ();
   context->call = sl.call;
   context->mode = m_mode;
