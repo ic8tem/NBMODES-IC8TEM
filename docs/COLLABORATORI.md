@@ -39,7 +39,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
 | IT9RWB | Carmelo | ritorno dei profili completi (CAT, audio e COM) per più radio, chiesto per primo il 15/12 | 437, 650 |
 | IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio; ritorno dei profili completi (radio, audio e impostazioni) | 448, 650 |
-| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
+| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio; RS-44 in FT4: campi del satellite già compilati nel log (frequenze TX e RX, nome e modo SAT) | 450, 660 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 | IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande; chiusure improvvise su macOS 10.15 con l'FTDX-3000 (registro vuoto nella segnalazione, ALLCALL7 non trovato) | 479, 481, 543 |

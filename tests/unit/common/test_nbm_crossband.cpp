@@ -5,6 +5,7 @@
 #include <QDateTime>
 
 #include "NbmCrossband.hpp"
+#include "NbmSatMode.hpp"
 #include "logbook/AdifQso.hpp"
 
 using namespace nbm::crossband;
@@ -347,6 +348,27 @@ private:
     QCOMPARE (dialOnly (logFrequencies (&asia, 1908000LL, 1000), 1908000LL, true).freq, 1841000LL);
     // senza dial (radio non collegata): niente FREQ inventata
     QCOMPARE (dialOnly (logFrequencies (nullptr, 0, 1500), 0, true).freq, 1500LL);
+  }
+
+  // voce 660 (IV3DXW): SAT_MODE dalle due frequenze del QSO, con le sigle dell'elenco della finestra Log QSO (quelle di eQSL)
+  Q_SLOT void satellite_mode ()
+  {
+    for (auto const& p : builtIn ())
+      {
+        auto const f = logFrequencies (&p, p.rxDial, 1500);
+        QCOMPARE (nbm::satmode::code (f.freq, f.freqRx),
+                  p.satName == "RS-44" ? QString {"VU"} : p.satName == "QO-100" ? QString {"SX"} : QString {});
+      }
+    qint64 const m15 = 21200000LL, m10 = 29450000LL, m2 = 145950000LL, cm70 = 435100000LL, cm23 = 1269000000LL,
+      cm13 = 2400040000LL, cm3 = 10489540000LL;
+    struct {qint64 up; qint64 down; char const * code;} const pairs[] {
+      {m2, cm70, "VU"}, {cm70, m2, "UV"}, {m2, cm13, "VS"}, {cm70, cm13, "US"}, {cm23, cm70, "LU"}, {cm23, cm13, "LS"},
+      {cm23, cm3, "LX"}, {cm13, cm3, "SX"}, {m2, m10, "A"}, {m15, m10, "K"}, {m15, m2, "T"}};
+    for (auto const& p : pairs) QCOMPARE (nbm::satmode::code (p.up, p.down), QString::fromLatin1 (p.code));
+    // coppie di bande senza sigla, stessa banda, frequenze mancanti
+    for (auto const& p : {qMakePair (cm3, cm13), qMakePair (m2, m2), qMakePair (14074000LL, 14074000LL), qMakePair (0LL, cm70),
+                          qMakePair (m2, 0LL), qMakePair (-1LL, -1LL)})
+      QVERIFY (nbm::satmode::code (p.first, p.second).isEmpty ());
   }
 
   Q_SLOT void adif_without_crossband_unchanged ()

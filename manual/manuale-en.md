@@ -317,6 +317,7 @@ One click on the **RS-44** pill (item 660, IC8TEM) and you are in FT4 on the sat
 - **Orbital data from the Internet** (CelesTrak, AMSAT as a backup), at most once a day and only with RS-44 chosen. Without the network the last ones are used, and you read how many days old they are. You can also paste them by hand.
 - **In every view** a line with elevation, azimuth, Doppler and end of the pass, or with the next pass. A click on the line opens the next six.
 - **Safe transmission**: never outside 145.935-145.995 MHz. With the satellite below the horizon CQ, Multi Answer and Hunt stop; by hand you can still transmit, with a warning.
+- **The log fills itself in** (asked by IV3DXW): the Log QSO window already has TX Frequency, RX Frequency, Prop Mode, Satellite and Sat Mode (VU). It works for QO-100 too (SX).
 
 So far tried only with simulated radios. Examples for each kind of station in «RS-44 with one click», in the **Satellites and crossband** chapter.
 
@@ -4260,7 +4261,9 @@ Box **«Free split: the rig is used only for PTT»**: for those who have no CAT 
 
 ## The log
 
-The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FREQ_RX/BAND_RX, **PROP_MODE SAT** and **SAT_NAME** (for QO-100: uplink 13cm, downlink 3cm, SAT_NAME QO-100). Worked before and new band alerts use the uplink band. With QO-100 the satellite fields are written even with the pair off, if the dial is in the downlink range (10489.500-10490.000) or the uplink range (2400.000-2400.500).
+The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FREQ_RX/BAND_RX, **PROP_MODE SAT** and **SAT_NAME** (for QO-100: uplink 13cm, downlink 3cm, SAT_NAME QO-100). Worked before and new band alerts use the uplink band. Since 1.13.0 there is also the satellite mode, **SAT_MODE**: VU for RS-44, SX for QO-100, the eQSL codes. With QO-100 the satellite fields are written even with the pair off, if the dial is in the downlink range (10489.500-10490.000) or the uplink range (2400.000-2400.500).
+
+In the **Log QSO** window these fields are already filled in; all but **TX Frequency** can be changed before OK. After the QSO your own choices come back: an HF QSO is not left marked SAT. With a custom pair between two bands that have no code, **Sat Mode** stays empty.
 
 For **RS-44**: uplink 2m, downlink 70cm, SAT_NAME RS-44, with the satellite frequencies without Doppler. LoTW confirms a satellite QSO when callsigns, band, mode, satellite, PROP_MODE and time (within 30 minutes) match: the exact frequency does not count.
 

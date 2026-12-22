@@ -76,6 +76,7 @@ private:
   void restoreCrossbandFields ();   // voce 300 (revisione 11/12)
   int m_xbProp {-1};
   int m_xbSat {-1};
+  int m_xbSatMode {-1};   // voce 660
   QString m_xbFreqRxText;
   QString m_xbFreqRx;
 };

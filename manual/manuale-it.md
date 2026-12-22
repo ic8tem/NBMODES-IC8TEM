@@ -440,6 +440,8 @@ che non ha le pillole, scegli la riga **(RS-44)** nella tendina delle frequenze;
   sulla riga apre i prossimi sei.
 - **Trasmissione sicura**: mai fuori da 145,935-145,995 MHz. Col satellite sotto l'orizzonte CQ, Multi Answer e Caccia si
   fermano; a mano si può trasmettere, con un avviso.
+- **Log già compilato** (chiesto da IV3DXW): nella finestra Log QSO trovi già scritti Frequenza TX, Frequenza RX, Modo
+  Propagazione, Satellite e Modalità Sat (VU). Vale anche per QO-100 (SX).
 
 Provata finora solo con radio finte. Esempi per ogni tipo di stazione in «RS-44 con un clic», nel capitolo **Satelliti e
 crossband**.
@@ -4814,8 +4816,13 @@ Casella **«Split libero: la radio serve solo per il PTT»**: per chi non ha il 
 
 Il QSO va nel log come lo vuole LoTW: salita in FREQ/BAND, discesa in FREQ_RX/BAND_RX, **PROP_MODE SAT** e **SAT_NAME**
 (per QO-100: salita 13cm, discesa 3cm, SAT_NAME QO-100). Già lavorati e avvisi di banda nuova usano la banda di salita.
+Dalla 1.13.0 c'è anche il modo del satellite, **SAT_MODE**: VU per RS-44, SX per QO-100, le sigle di eQSL.
 Con QO-100 i campi satellite si scrivono anche a coppia spenta, se il dial è nel tratto di discesa (10489,500-10490,000)
 o di salita (2400,000-2400,500).
+
+Nella finestra **Log QSO** questi campi sono già compilati; tranne **Frequenza TX** si possono cambiare prima di OK. Dopo il
+QSO tornano le tue scelte: un QSO in HF non resta segnato SAT. Con una coppia personale fra due bande senza sigla **Modalità
+Sat** resta vuota.
 
 Per **RS-44**: salita 2m, discesa 70cm, SAT_NAME RS-44, con le frequenze del satellite senza Doppler. LoTW conferma un QSO
 via satellite se combaciano nominativi, banda, modo, satellite, PROP_MODE e ora (entro 30 minuti): la frequenza esatta non

@@ -881,6 +881,20 @@ target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 660, IV3DXW): la finestra Log QSO vera con un QSO via satellite (RS-44, QO-100): campi e ADIF
+qt5_wrap_ui (test_nbm_log_satellite_UIS ${CMAKE_SOURCE_DIR}/widgets/logqso.ui)
+add_executable (test_nbm_log_satellite test_nbm_log_satellite.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/logqso.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmHunt.hpp
+  ${test_nbm_log_satellite_UIS})
+target_include_directories (test_nbm_log_satellite PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_log_satellite wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_log_satellite COMMAND test_nbm_log_satellite)
+set_tests_properties (test_nbm_log_satellite PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (22/12, voce 659): bande satellite (QO-100, RS-44): full duplex, mia eco, periodi trasmessi, SDR o radio
 add_executable (test_nbm_sat_band test_nbm_sat_band.cpp)
 target_include_directories (test_nbm_sat_band PRIVATE ${CMAKE_SOURCE_DIR})
