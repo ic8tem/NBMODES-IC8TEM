@@ -202,8 +202,10 @@ jobs:
       # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le
       # prove (build-macos.yml, build-linux.yml) su NBMODES non ci arrivano. Come le prove a 32 bit della voce 470: DOPO
       # il caricamento, cosi' una prova che fallisce segna la run ma non fa perdere il pacchetto. Nello stesso albero, si
-      # compilano solo le quattro prove. Niente finestre, niente radio.
+      # compilano solo le quattro prove. Niente finestre, niente radio. Con «if» girano anche se fallisce un altro passo dopo
+      # il pacchetto.
       - name: Prove del decoder e del registro (voce 549)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
         timeout-minutes: 40
         env:
           QT_QPA_PLATFORM: offscreen
@@ -211,6 +213,8 @@ jobs:
           set -euo pipefail
           PROVE="test_decoder_ipc_handshake test_logging_lifecycle test_nbm_verbose_rest test_nbm_housekeeping"
           cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # una prova che non si compila non ferma le altre: ctest la segna come fallita
           # shellcheck disable=SC2086
-          cmake --build build -j"$(nproc)" --target $PROVE
-          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$"
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-549.log
+          grep -q "out of 4" prove-549.log || { echo "::error::non sono girate tutte e 4 le prove"; exit 1; }
