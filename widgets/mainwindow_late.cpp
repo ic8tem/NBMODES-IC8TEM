@@ -107,10 +107,11 @@ void MainWindow::nbmLateSnapshot (int samples)
   int const n = qBound (0, samples > 0 ? samples : m_ihsym * kHsymSamples, full);
   if (n < (m_mode == "FT4" ? 6 * 12000 : 12 * 12000)) return;
   m_nbmLateBuf = QVector<short> (dec_data.d2, dec_data.d2 + n);
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  qint64 const per = qint64 (m_TRperiod > 0 ? m_TRperiod * 1000 : 15000);
-  m_nbmLateUtc = QDateTime::fromMSecsSinceEpoch ((now / per) * per, Qt::UTC).toString ("hhmmss");
-  m_nbmLateSnapMs = now;
+  // IC8TEM-Claude (22/12, voce 590, controllo incrociato della 1.13): l'ora del periodo con l'orologio corretto, lo stesso
+  // del decoder principale. Con quello di Windows, e il PC avanti oltre 0,6 s, le righe (L) portavano l'ora del periodo
+  // dopo: la risposta del DX trovata qui fermava la mia TX e la spostava sopra di lui, e la Multi Answer la perdeva
+  m_nbmLateUtc = nbm::clockfix::periodUtc (nbmDecodeClockMs (), m_TRperiod);
+  m_nbmLateSnapMs = QDateTime::currentMSecsSinceEpoch ();   // solo per misurare quanto dura la decodifica finale
   m_nbmLateMode = m_mode;
   // 6/12 (revisione): la frequenza del periodo si fissa qui. Le fonti tardive arrivano nel periodo dopo, magari dopo
   // un cambio di banda: il filtro a priori (spento di serie dai 50 MHz) e la banda per PSKReporter sono di questo periodo
@@ -155,7 +156,7 @@ void MainWindow::nbmLateMaybeStart ()
   tmp.cd ("tardiva");
   // il decoder prende l'ora del periodo dal nome del file (aammgg_hhmmss.wav)
   for (auto const& old : tmp.entryList ({"*.wav"}, QDir::Files)) tmp.remove (old);
-  auto const wav = tmp.filePath (QDateTime::currentDateTimeUtc ().toString ("yyMMdd") + "_" + m_nbmLateUtc + ".wav");
+  auto const wav = tmp.filePath (nbm::clockfix::periodDate (nbmDecodeClockMs (), m_nbmLateUtc) + "_" + m_nbmLateUtc + ".wav");   // voce 590
   bool const ft4 = m_nbmLateMode == "FT4";
   if (!writeWav (wav, m_nbmLateBuf, ft4 ? 90000 : kLateSamples)) {skip ("non riesco a scrivere " + wav); return;}
   // 1.0.3: seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350 periodi del 1/12

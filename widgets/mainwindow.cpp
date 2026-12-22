@@ -5093,7 +5093,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       if (m_nbmMaOn && (m_mode == "FT8" || m_mode == "FT4"))
         {
           auto const linePeriod = decodedtext.string ().left (6).trimmed ();
-          nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
+          nbmMaCollect (decodedtext, nbm::ma::lateLineStale (nbm::clockfix::nowMs (), m_TRperiod, linePeriod, m_nbmMaPeriod));   // voce 590: orologio corretto
         }
     }
   if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext);   // voce 555
