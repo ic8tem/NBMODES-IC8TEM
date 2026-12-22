@@ -9374,8 +9374,8 @@ Viðskeyti af gerð 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Felur kallmerki sem ekki hafa hlaðið upp í LoTW innan stillts dagafjölda (Stillingar › Litir). Stöðvar sem kalla í þig eru alltaf sýnilegar.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Felur kallmerki sem ekki hafa hlaðið upp í LoTW innan stillts dagafjölda (Stillingar › Log og LoTW). Stöðvar sem kalla í þig eru alltaf sýnilegar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ Aldrei er tekið meðaltal milli ólíkra pinga eða tímabila.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Ein færsla í hverri línu: kallmerki (K1ABC), forskeyti með stjörnu (3Y*), DXCC eining innan gæsalappa ("Bouvet") eða 4 stafa reitur (JN70). Afkóðanir þeirra fá Eftirsótt- eða DXpedition-litinn (Stillingar › Litir).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Ein færsla í hverri línu: kallmerki (K1ABC), forskeyti með stjörnu (3Y*), DXCC eining innan gæsalappa (&quot;Bouvet&quot;) eða 4 stafa reitur (JN70). Afkóðanir þeirra fá Eftirsótt- eða DXpedition-litinn (Stillingar › Tilkynningar).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23617,8 +23617,8 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Engin LoTW staðfesting í logginu. Sæktu skýrsluna þína frá LoTW (lotwreport.adi, með QSL upplýsingum) og bættu henni við í Stillingar › Litir › Heimildir sögu…: staðfestingar eru lesnar úr henni án þess að QSO séu talin tvisvar.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Engin LoTW staðfesting í logginu. Sæktu skýrsluna þína frá LoTW (lotwreport.adi, með QSL upplýsingum) og bættu henni við í Stillingar › Log og LoTW › Heimildir sögu…: staðfestingar eru lesnar úr henni án þess að QSO séu talin tvisvar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

@@ -10203,8 +10203,8 @@ predefinida. La lista se puede modificar en &quot;Ajustes&quot; (F2).</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Una entrada por línea: un indicativo (K1ABC), un prefijo con asterisco (3Y*), una entidad DXCC entre comillas (&quot;Bouvet&quot;) o un locator de 4 caracteres (JN70). Sus decodificaciones toman el color de Buscado o DXpedición (Ajustes › Colores).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Una entrada por línea: un indicativo (K1ABC), un prefijo con asterisco (3Y*), una entidad DXCC entre comillas (&quot;Bouvet&quot;) o un locator de 4 caracteres (JN70). Sus decodificaciones toman el color de Buscado o DXpedición (Ajustes › Notificaciones).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -14555,8 +14555,8 @@ Cambie «CQ: ninguno» por otra opción.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Oculta los indicativos que no han subido a LoTW en el número de días configurado (Ajustes › Colores). Las estaciones que le llaman siempre siguen visibles.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Oculta los indicativos que no han subido a LoTW en el número de días configurado (Ajustes › Log y LoTW). Las estaciones que le llaman siempre siguen visibles.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -30015,8 +30015,8 @@ El archivo dañado se conserva como:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>No hay confirmaciones de LoTW en el log. Descargue su informe de LoTW (lotwreport.adi, con detalles de QSL) y añádalo en Ajustes › Colores › Fuentes del historial…: las confirmaciones se leen de él sin contar dos veces los QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>No hay confirmaciones de LoTW en el log. Descargue su informe de LoTW (lotwreport.adi, con detalles de QSL) y añádalo en Ajustes › Log y LoTW › Fuentes del historial…: las confirmaciones se leen de él sin contar dos veces los QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

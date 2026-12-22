@@ -10544,8 +10544,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Elrejti azokat a hívójeleket, amelyek a beállított napszámon belül nem töltöttek fel a LoTW-re (Beállítások › Színek). Az Önt hívó állomások mindig láthatók maradnak.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Elrejti azokat a hívójeleket, amelyek a beállított napszámon belül nem töltöttek fel a LoTW-re (Beállítások › Napló és LoTW). Az Önt hívó állomások mindig láthatók maradnak.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12254,8 +12254,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Soronként egy bejegyzés: hívójel (K1ABC), előtag csillaggal (3Y*), DXCC entitás idézőjelben (&quot;Bouvet&quot;) vagy 4 karakteres lokátor (JN70). Ezek dekódolásai a Keresett vagy a DXpedíció színt kapják (Beállítások › Színek).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Soronként egy bejegyzés: hívójel (K1ABC), előtag csillaggal (3Y*), DXCC entitás idézőjelben (&quot;Bouvet&quot;) vagy 4 karakteres lokátor (JN70). Ezek dekódolásai a Keresett vagy a DXpedíció színt kapják (Beállítások › Értesítések).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -28829,8 +28829,8 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nincs LoTW visszaigazolás a naplóban. Töltse le a riportját a LoTW-ről (lotwreport.adi, QSL részletekkel), és adja hozzá a Beállítások › Színek › Előzményforrások… alatt: a visszaigazolások innen kerülnek beolvasásra, a QSO-k kétszeri számolása nélkül.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nincs LoTW visszaigazolás a naplóban. Töltse le a riportját a LoTW-ről (lotwreport.adi, QSL részletekkel), és adja hozzá a Beállítások › Napló és LoTW › Előzményforrások… alatt: a visszaigazolások innen kerülnek beolvasásra, a QSO-k kétszeri számolása nélkül.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -35200,7 +35200,7 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Legfeljebb 3 további program, amely ugyanazokat az UDP üzeneteket kapja, mint a Jelentés lap UDP szervere (pl. JTAlert, GridTracker és egy naplóprogram együtt, multicast nélkül). Numerikus cím vagy localhost, kettőspont és a port.&lt;/p&gt;&lt;p&gt;Csak akkor használatosak, ha a fő UDP szerver be van állítva.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Legfeljebb 3 további program, amely ugyanazokat az UDP üzeneteket kapja, mint a Riport lap UDP szervere (pl. JTAlert, GridTracker és egy naplóprogram együtt, multicast nélkül). Numerikus cím vagy localhost, kettőspont és a port.&lt;/p&gt;&lt;p&gt;Csak akkor használatosak, ha a fő UDP szerver be van állítva.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>

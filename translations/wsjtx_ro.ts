@@ -9375,8 +9375,8 @@ Sufixe de tip 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ascunde indicativele care nu au încărcat în LoTW în numărul de zile configurat (Setări › Culori). Stațiile care te cheamă rămân mereu vizibile.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ascunde indicativele care nu au încărcat în LoTW în numărul de zile configurat (Setări › Jurnal și LoTW). Stațiile care te cheamă rămân mereu vizibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12638,8 +12638,8 @@ Nu se face niciodată o medie între pinguri sau perioade diferite.</translation
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>O intrare pe linie: un indicativ (K1ABC), un prefix cu asterisc (3Y*), o entitate DXCC între ghilimele ("Bouvet") sau un locator de 4 caractere (JN70). Decodările lor primesc culoarea Căutat sau DXpediție (Setări › Culori).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>O intrare pe linie: un indicativ (K1ABC), un prefix cu asterisc (3Y*), o entitate DXCC între ghilimele (&quot;Bouvet&quot;) sau un locator de 4 caractere (JN70). Decodările lor primesc culoarea Căutat sau DXpediție (Setări › Notificări).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23619,8 +23619,8 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nicio confirmare LoTW în jurnal. Descarcă raportul tău din LoTW (lotwreport.adi, cu detaliile QSL) și adaugă-l în Setări › Culori › Surse de istoric…: confirmările sunt citite din el fără a număra QSO-urile de două ori.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nicio confirmare LoTW în jurnal. Descarcă raportul tău din LoTW (lotwreport.adi, cu detaliile QSL) și adaugă-l în Setări › Jurnal și LoTW › Surse de istoric…: confirmările sunt citite din el fără a număra QSO-urile de două ori.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

@@ -9374,8 +9374,8 @@ Suffikser av type 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skjuler kallesignaler som ikke har lastet opp til LoTW innen det konfigurerte antallet dager (Innstillinger › Farger). Stasjoner som kaller deg forblir alltid synlige.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skjuler kallesignaler som ikke har lastet opp til LoTW innen det konfigurerte antallet dager (Innstillinger › Logg og LoTW). Stasjoner som kaller deg forblir alltid synlige.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ Det tas aldri gjennomsnitt mellom ulike ping eller perioder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Én oppføring per linje: et kallesignal (K1ABC), et prefiks med stjerne (3Y*), en DXCC-enhet i anførselstegn ("Bouvet") eller en lokator på 4 tegn (JN70). Dekodingene deres får fargen for Ønsket eller DXpedisjon (Innstillinger › Farger).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Én oppføring per linje: et kallesignal (K1ABC), et prefiks med stjerne (3Y*), en DXCC-enhet i anførselstegn (&quot;Bouvet&quot;) eller en lokator på 4 tegn (JN70). Dekodingene deres får fargen for Ønsket eller DXpedisjon (Innstillinger › Varsler).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23617,8 +23617,8 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Ingen LoTW-bekreftelse i loggen. Last ned rapporten din fra LoTW (lotwreport.adi, med QSL-detaljer) og legg den til i Innstillinger › Farger › Historikkilder…: bekreftelsene leses derfra uten at QSO-ene telles to ganger.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Ingen LoTW-bekreftelse i loggen. Last ned rapporten din fra LoTW (lotwreport.adi, med QSL-detaljer) og legg den til i Innstillinger › Logg og LoTW › Historikkilder…: bekreftelsene leses derfra uten at QSO-ene telles to ganger.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

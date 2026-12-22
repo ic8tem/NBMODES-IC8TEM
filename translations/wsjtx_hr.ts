@@ -11833,8 +11833,8 @@ Sufiksi tipa 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skriva pozivne znakove koji nisu slali na LoTW unutar podešenog broja dana (Postavke › Boje). Stanice koje vas zovu uvijek ostaju vidljive.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skriva pozivne znakove koji nisu slali na LoTW unutar podešenog broja dana (Postavke › Dnevnik i LoTW). Stanice koje vas zovu uvijek ostaju vidljive.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13503,8 +13503,8 @@ Pošaljite Claudeu datoteku:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Jedna stavka po retku: pozivni znak (K1ABC), prefiks sa zvjezdicom (3Y*), DXCC entitet u navodnicima (&quot;Bouvet&quot;) ili lokator od 4 znaka (JN70). Njihova dekodiranja dobivaju boju Traženi ili DX ekspedicija (Postavke › Boje).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Jedna stavka po retku: pozivni znak (K1ABC), prefiks sa zvjezdicom (3Y*), DXCC entitet u navodnicima (&quot;Bouvet&quot;) ili lokator od 4 znaka (JN70). Njihova dekodiranja dobivaju boju Traženi ili DX ekspedicija (Postavke › Obavijesti).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -28739,8 +28739,8 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>U logu nema LoTW potvrda. Preuzmite svoje izvješće s LoTW-a (lotwreport.adi, s pojedinostima QSL-a) i dodajte ga u Postavke › Boje › Izvori povijesti…: potvrde se čitaju iz njega bez dvostrukog brojanja QSO-ova.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>U logu nema LoTW potvrda. Preuzmite svoje izvješće s LoTW-a (lotwreport.adi, s pojedinostima QSL-a) i dodajte ga u Postavke › Dnevnik i LoTW › Izvori povijesti…: potvrde se čitaju iz njega bez dvostrukog brojanja QSO-ova.</translation>
     </message>
 </context>
 <context>

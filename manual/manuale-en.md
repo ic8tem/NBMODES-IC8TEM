@@ -279,6 +279,30 @@ See «Automatic updates» in the **Checking tools** chapter and «The old «Prof
 
 Nobody has tried these yet with a real radio: change of station on the fly in FT8, the Multi Answer log, Q65 and JT65 on EME, the IC-7610, a USB sound card unplugged and plugged back in, the silent audio warning, the filters in RX Frequency and with W&P, the lines with «?», the FT2 frequencies with an SDR. If you use them, please tell us how it went.
 
+## Decodium engine: Automatic, Always or Never
+
+New menu **☰ › Decode › Decodium engine (SuperLDPC)** with three choices (item 601, IC8TEM). Decodium is the late-phase
+engine that needs the most CPU.
+
+- **Automatic** (default): after 10 FT8 or FT4 periods NBMODES counts the lines found **only** by Decodium. If they are
+  less than **3%** of all the lines of those periods, it switches it off until the program is closed. The menu entry
+  shows the percentage found.
+- **Always**: stays on even if it finds little.
+- **Never**: does not start, the same as clearing the box in **Settings › Advanced**.
+- **On slow PCs** (2 cores, 4 GB of RAM, or a window that took more than 15 seconds to appear) Decodium skips the first
+  **4 periods** after start, so NBMODES finishes opening without its first load on top (item 602).
+
+See «FT8 and FT4 in three steps» in the **Decoding** chapter.
+
+## Aircraft scatter: calculation only where it is useful
+
+The aircraft calculation stays optional and off by default. When on, it now works only from **2 metres (144 MHz) up**
+and never on **QO-100** (item 603, IC8TEM). On another band it pauses by itself: no network requests, no calculation, no
+alerts or dots in the KST chat. Back on 2 metres or higher it starts again by itself. Your choice does not change and the
+menu entry says when it is paused and why. On **6 and 4 metres** it calculated up to 1.12.0: from 1.13 it does not.
+
+See «Aircraft scatter» in the **VHF: tropo, aircraft, chat and rotator** chapter.
+
 <!-- items 584-604: added here by the general session -->
 
 ## Thanks
@@ -2275,7 +2299,7 @@ The **Advanced** tab holds the WSJT-X options for experts and some NBMODES optio
 - **Correct the clock used by NBMODES automatically** (on by default): NBMODES corrects its own time from the NTP server, or from the DT of the decodes when no server answers. The Windows clock does not change. See «Automatic clock correction».
 - **Waterfall drawing:** **Automatic (GPU if suitable)**, **Always with the GPU** or **Always with the CPU**. Change it only if the waterfall stutters.
 - **Second FSK441 decoder (N), optional** (off by default): the same setting as the «2nd decoder (N)» box of the MS display (see «Meteor scatter»).
-- **Late phase: MSHV engine** and **Late phase: Decodium engine** (both on): they are used only with the late phase on (*Decode* menu). The Decodium engine works on Windows 10 and later. Turning them off saves CPU on old PCs.
+- **Late phase: MSHV engine** and **Late phase: Decodium engine** (both on): they are used only with the late phase on (*Decode* menu). The Decodium engine works on Windows 10 and later; when to use it (Automatic, Always or Never) is chosen in **☰ › Decode › Decodium engine (SuperLDPC)**, and «Never» is the same as clearing this box. Turning them off saves CPU on old PCs.
 
 **JT65 VHF/UHF/Microwave decoding parameters.** **JT65: maximum decodes per period:** **All** (default), 4, 8, 16 or 32. JT65 stops after that many decodes in one period, as «Max decoded signals» in MSHV: on slow PCs the decoder finishes in time.
 
