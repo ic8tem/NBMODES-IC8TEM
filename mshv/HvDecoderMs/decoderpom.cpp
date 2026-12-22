@@ -37,9 +37,24 @@
 // try_lock: se un altro thread sta pianificando si riprova dopo l'attesa, come prima. _wait_t_ atomico.
 std::mutex &nbm_mshv_fftw_plan_mutex()
 {
-    static std::mutex m;
-    return m;
+    // mai distrutto: un thread di MSHV staccato puo' finire dopo i distruttori statici, alla chiusura del programma
+    static std::mutex * const m = new std::mutex;
+    return *m;
 }
+// IC8TEM-Claude (22/12, voce 551, revisione avversaria): piani, contatori e buffer di lavoro qui sotto sono uno per
+// posto (thr 0-5) e comuni a tutti i DecoderMs del processo, ma l'elenco delle misure (nn_c2c...) era di ogni
+// DecoderMs, e fra la ricerca del piano e fftw_execute non c'era nessun lucchetto. Con due motori (fase tardiva, secondo
+// canale, WideWatch, QO-100) un cambio di modo distruggeva i piani che l'altro stava usando (memoria gia' liberata), i
+// due scrivevano nello stesso buffer, o l'elenco vecchio indicava un piano di un'altra misura. Ora l'elenco sta con i
+// piani e il posto resta preso dalla ricerca alla copia del risultato. Ordine: prima il posto, poi il pianificatore.
+// Con un motore solo nessuno aspetta e i conti sono gli stessi.
+#define HV_SLOTS 6
+static std::mutex &hvSlotMutex(int thr)
+{
+    static std::mutex * const m = new std::mutex[HV_SLOTS];
+    return m[thr];
+}
+static HvThr hvSlot[HV_SLOTS];
 static std::atomic<int> _wait_t_ {SLPAMIN - SLPASTEP};  //need to be static for all
 static int setup_c2c_d2c_(bool &wait,fftw_plan &p,double complex *a,int nfft,int isign,int iform,double *d = 0)
 {
@@ -229,12 +244,14 @@ static fftw_plan plan_c2c5[NPMAX+NAMA_];
 static double complex * ca_c2c5 = nullptr;
 void F2a::four2a_c2c(double complex *a,int nfft,int isign,int iform,int thr)
 {
-    if 		(thr==0) HvThr0.four2a_c2c(a,hvWorkBuf (ca_c2c0),plan_c2c0,nplan_c2c0,nfft,isign,iform);
-    else if (thr==1) HvThr1.four2a_c2c(a,hvWorkBuf (ca_c2c1),plan_c2c1,nplan_c2c1,nfft,isign,iform);
-    else if (thr==2) HvThr2.four2a_c2c(a,hvWorkBuf (ca_c2c2),plan_c2c2,nplan_c2c2,nfft,isign,iform);
-    else if (thr==3) HvThr3.four2a_c2c(a,hvWorkBuf (ca_c2c3),plan_c2c3,nplan_c2c3,nfft,isign,iform);
-    else if (thr==4) HvThr4.four2a_c2c(a,hvWorkBuf (ca_c2c4),plan_c2c4,nplan_c2c4,nfft,isign,iform);
-    else if (thr==5) HvThr5.four2a_c2c(a,hvWorkBuf (ca_c2c5),plan_c2c5,nplan_c2c5,nfft,isign,iform);
+    if (thr<0 || thr>=HV_SLOTS) return;
+    std::lock_guard<std::mutex> held(hvSlotMutex(thr));   // voce 551
+    if 		(thr==0) hvSlot[0].four2a_c2c(a,hvWorkBuf (ca_c2c0),plan_c2c0,nplan_c2c0,nfft,isign,iform);
+    else if (thr==1) hvSlot[1].four2a_c2c(a,hvWorkBuf (ca_c2c1),plan_c2c1,nplan_c2c1,nfft,isign,iform);
+    else if (thr==2) hvSlot[2].four2a_c2c(a,hvWorkBuf (ca_c2c2),plan_c2c2,nplan_c2c2,nfft,isign,iform);
+    else if (thr==3) hvSlot[3].four2a_c2c(a,hvWorkBuf (ca_c2c3),plan_c2c3,nplan_c2c3,nfft,isign,iform);
+    else if (thr==4) hvSlot[4].four2a_c2c(a,hvWorkBuf (ca_c2c4),plan_c2c4,nplan_c2c4,nfft,isign,iform);
+    else if (thr==5) hvSlot[5].four2a_c2c(a,hvWorkBuf (ca_c2c5),plan_c2c5,nplan_c2c5,nfft,isign,iform);
 }
 static int nplan_d2c0 = 0;
 static fftw_plan plan_d2c0[NPMAX+NAMA_];
@@ -262,24 +279,26 @@ static double * da_d2c5 = nullptr;
 static double complex * ca_d2c5 = nullptr;
 void F2a::four2a_d2c(double complex *a,double *d,int nfft,int isign,int iform,int thr)
 {
-    if 		(thr==0) HvThr0.four2a_d2c(a,hvWorkBuf (ca_d2c0),d,hvWorkBuf (da_d2c0),plan_d2c0,nplan_d2c0,nfft,isign,iform);
-    else if (thr==1) HvThr1.four2a_d2c(a,hvWorkBuf (ca_d2c1),d,hvWorkBuf (da_d2c1),plan_d2c1,nplan_d2c1,nfft,isign,iform);
-    else if (thr==2) HvThr2.four2a_d2c(a,hvWorkBuf (ca_d2c2),d,hvWorkBuf (da_d2c2),plan_d2c2,nplan_d2c2,nfft,isign,iform);
-    else if (thr==3) HvThr3.four2a_d2c(a,hvWorkBuf (ca_d2c3),d,hvWorkBuf (da_d2c3),plan_d2c3,nplan_d2c3,nfft,isign,iform);
-    else if (thr==4) HvThr4.four2a_d2c(a,hvWorkBuf (ca_d2c4),d,hvWorkBuf (da_d2c4),plan_d2c4,nplan_d2c4,nfft,isign,iform);
-    else if (thr==5) HvThr5.four2a_d2c(a,hvWorkBuf (ca_d2c5),d,hvWorkBuf (da_d2c5),plan_d2c5,nplan_d2c5,nfft,isign,iform);
+    if (thr<0 || thr>=HV_SLOTS) return;
+    std::lock_guard<std::mutex> held(hvSlotMutex(thr));   // voce 551
+    if 		(thr==0) hvSlot[0].four2a_d2c(a,hvWorkBuf (ca_d2c0),d,hvWorkBuf (da_d2c0),plan_d2c0,nplan_d2c0,nfft,isign,iform);
+    else if (thr==1) hvSlot[1].four2a_d2c(a,hvWorkBuf (ca_d2c1),d,hvWorkBuf (da_d2c1),plan_d2c1,nplan_d2c1,nfft,isign,iform);
+    else if (thr==2) hvSlot[2].four2a_d2c(a,hvWorkBuf (ca_d2c2),d,hvWorkBuf (da_d2c2),plan_d2c2,nplan_d2c2,nfft,isign,iform);
+    else if (thr==3) hvSlot[3].four2a_d2c(a,hvWorkBuf (ca_d2c3),d,hvWorkBuf (da_d2c3),plan_d2c3,nplan_d2c3,nfft,isign,iform);
+    else if (thr==4) hvSlot[4].four2a_d2c(a,hvWorkBuf (ca_d2c4),d,hvWorkBuf (da_d2c4),plan_d2c4,nplan_d2c4,nfft,isign,iform);
+    else if (thr==5) hvSlot[5].four2a_d2c(a,hvWorkBuf (ca_d2c5),d,hvWorkBuf (da_d2c5),plan_d2c5,nplan_d2c5,nfft,isign,iform);
 }
 void F2a::DestroyPlansAll(bool imid)
 {
     //imid = true; // test only
     //qDebug()<<"Plans C2C="<<nplan_c2c0<<nplan_c2c1<<nplan_c2c2<<nplan_c2c3<<nplan_c2c4<<nplan_c2c5;
     //qDebug()<<"Plans D2C="<<nplan_d2c0<<nplan_d2c1<<nplan_d2c2<<nplan_d2c3<<nplan_d2c4<<nplan_d2c5;
-    HvThr0.DestroyPlans(plan_c2c0,nplan_c2c0,plan_d2c0,nplan_d2c0,imid);
-    HvThr1.DestroyPlans(plan_c2c1,nplan_c2c1,plan_d2c1,nplan_d2c1,imid);
-    HvThr2.DestroyPlans(plan_c2c2,nplan_c2c2,plan_d2c2,nplan_d2c2,imid);
-    HvThr3.DestroyPlans(plan_c2c3,nplan_c2c3,plan_d2c3,nplan_d2c3,imid);
-    HvThr4.DestroyPlans(plan_c2c4,nplan_c2c4,plan_d2c4,nplan_d2c4,imid);
-    HvThr5.DestroyPlans(plan_c2c5,nplan_c2c5,plan_d2c5,nplan_d2c5,imid);
+    { std::lock_guard<std::mutex> held(hvSlotMutex(0)); hvSlot[0].DestroyPlans(plan_c2c0,nplan_c2c0,plan_d2c0,nplan_d2c0,imid); }
+    { std::lock_guard<std::mutex> held(hvSlotMutex(1)); hvSlot[1].DestroyPlans(plan_c2c1,nplan_c2c1,plan_d2c1,nplan_d2c1,imid); }
+    { std::lock_guard<std::mutex> held(hvSlotMutex(2)); hvSlot[2].DestroyPlans(plan_c2c2,nplan_c2c2,plan_d2c2,nplan_d2c2,imid); }
+    { std::lock_guard<std::mutex> held(hvSlotMutex(3)); hvSlot[3].DestroyPlans(plan_c2c3,nplan_c2c3,plan_d2c3,nplan_d2c3,imid); }
+    { std::lock_guard<std::mutex> held(hvSlotMutex(4)); hvSlot[4].DestroyPlans(plan_c2c4,nplan_c2c4,plan_d2c4,nplan_d2c4,imid); }
+    { std::lock_guard<std::mutex> held(hvSlotMutex(5)); hvSlot[5].DestroyPlans(plan_c2c5,nplan_c2c5,plan_d2c5,nplan_d2c5,imid); }
     //qDebug()<<"Destroy2-------------------";
     //cplu = 0;
     //retr = 0;

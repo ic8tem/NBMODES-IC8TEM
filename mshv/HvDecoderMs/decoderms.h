@@ -218,7 +218,7 @@ private:
     static QString s_HisBaseCall8;
     static QString s_HisCall8;
     static QString s_HisGrid8;
-    static QString s_time8;
+    QString s_time8 = "000000";   // voce 551: non piu' statico
     static int s_mousebutton8;
     static bool s_fopen8;
     static bool s_lapon8;
@@ -524,6 +524,7 @@ signals:
     void EmitBackColor();
 
 private:
+    QString s_time4 = "000000";   // voce 551: non piu' statico
     int decid;
     F2a f2a;
     PomAll pomAll;
@@ -634,6 +635,7 @@ signals:
     void EmitBackColor();
 
 private:
+    QString s_time2 = "000000";   // voce 551: non piu' statico
     int decid;
     F2a f2a;
     PomAll pomAll;

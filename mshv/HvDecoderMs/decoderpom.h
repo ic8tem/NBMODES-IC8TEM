@@ -35,13 +35,7 @@ public:
     void four2a_d2c(double complex *a,double *d,int nfft,int isign,int iform,int thr = 0);
     void DestroyPlansAll(bool imid);
     //void InitPlansAllStatic();//2.76.2
-private:
-    HvThr HvThr0;
-    HvThr HvThr1;
-    HvThr HvThr2;
-    HvThr HvThr3;
-    HvThr HvThr4;
-    HvThr HvThr5;    
+    // IC8TEM-Claude (22/12, voce 551): i sei HvThr sono comuni a tutti (hvSlot in decoderpom.cpp), come i loro piani
 };
 
 #include <QString>//2.61

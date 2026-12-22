@@ -2962,9 +2962,9 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     s_in_istart = (double)t_istart;
     //s_time = time;
     s_mousebutton = mousebutton; //mousebutton Left=1, Right=3 fullfile=0 rtd=2 ft8=4,5,6
-    { if (DecFt8_0) DecFt8_0->SetStDecode(time,mousebutton,s_fopen); }//2.66 for ap7 s_fopen8
-    { if (DecFt4_0) DecFt4_0->SetStDecode(time,mousebutton,s_fopen); }
-    { if (DecFt2_0) DecFt2_0->SetStDecode(time,mousebutton,s_fopen); }
+    for (auto * d : {DecFt8_0, DecFt8_1, DecFt8_2, DecFt8_3, DecFt8_4, DecFt8_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
+    for (auto * d : {DecFt4_0, DecFt4_1, DecFt4_2, DecFt4_3, DecFt4_4, DecFt4_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
+    for (auto * d : {DecFt2_0, DecFt2_1, DecFt2_2, DecFt2_3, DecFt2_4, DecFt2_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
     { if (DecQ65) DecQ65->SetStDecode(time,mousebutton,s_fopen); }//2.72 for ap pileup
     { if (DecSFox) DecSFox->SetStDecode(time,mousebutton,s_fopen); }
 
