@@ -738,7 +738,7 @@ private Q_SLOTS:
     QRegularExpression const refused {QRegularExpression::escape (kFull + QStringLiteral ("cambio a ") + kSecond)
                                       + QStringLiteral (" rifiutato: \\S")};
     CHECK (s.waitFor ([&] {return !s.verbose (position).filter (refused).isEmpty ();}, 30));
-    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.done (QStringLiteral ("rispondi ok")));
     CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, from));
     s.listen (3);
     // tutto com'era: stessa radio mai scollegata, stessa scheda mai riaperta
@@ -960,7 +960,7 @@ private Q_SLOTS:
     auto const position = s.verboseEnd ();
     CHECK (s.shows (QStringLiteral ("profilo ") + kSecond, QStringLiteral ("FINESTRA QMessageBox ")));
     CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + QStringLiteral ("cambio a %1 rifiutato: finestra Log QSO aperta").arg (kSecond)).isEmpty ();}, 30));
-    CHECK (s.shows (QStringLiteral ("ok"), QStringLiteral ("FINESTRA chiusa")));
+    CHECK (s.shows (QStringLiteral ("rispondi ok"), QStringLiteral ("FINESTRA chiusa")));
     CHECK (s.done (QStringLiteral ("aspetta LogQSO")));   // e' ancora li'
     CHECK (!s.adif ().contains (QStringLiteral ("K1ABC")));
 
