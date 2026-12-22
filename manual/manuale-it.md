@@ -417,8 +417,8 @@ Il dettaglio sta in «Cosa fa NBMODES da solo quando qualcosa si ferma» nel cap
 - **Pulizia dei file salvati** (voci 458 e 474): «Rimuovi i file salvati dopo 30 giorni» e «Conserva i WAV salvati»
   cancellano solo i file col nome che dà il programma; prima la prima cancellava tutto quello che era vecchio nella
   cartella. Vedi «File salvati e pulizia della cartella» nel capitolo **Strumenti di controllo**.
-- **Controllo degli aggiornamenti al massimo una volta al giorno** (voce 461): NBMODES non interroga GitHub a ogni
-  avvio; **Controlla ora** controlla sempre subito.
+- **Controllo degli aggiornamenti a ogni avvio e ogni 24 ore** (voce 563; nella 1.11.0 e nella 1.12.0 solo all'avvio e
+  al massimo una volta al giorno); **Controlla ora** controlla sempre subito.
 - **Schermata di avvio** (voce 489): se hai spuntato **Non mostrare più**, ricompare una volta a ogni versione nuova;
   ora la casella prende sempre il clic.
 - **Aiuto › Mostra di nuovo la schermata d'avvio** (voce 491): la schermata ricompare al prossimo avvio.
@@ -4965,8 +4965,8 @@ una fonte sola.
 
 ### Come funziona
 
-- NBMODES controlla GitHub circa 90 secondi dopo l'avvio, **al massimo una volta al giorno**: se l'ultimo controllo
-  riuscito è di meno di 20 ore prima, all'avvio non controlla; col programma acceso non controlla più. Se GitHub non
+- NBMODES controlla GitHub circa 90 secondi dopo **ogni avvio** e poi, se resta acceso, **ogni 24 ore** (fino alla
+  1.12.0 solo all'avvio e al massimo una volta al giorno: l'avviso poteva arrivare il giorno dopo). Se GitHub non
   risponde non mostra finestre e riprova dopo **un'ora**. «Controlla ora» si può usare sempre.
 - Guarda solo le **versioni ufficiali** pubblicate su GitHub, mai le versioni di prova.
 - La versione nuova si scarica da sola e si controlla con la sua impronta **SHA-256**: se non torna, il file si scarta.

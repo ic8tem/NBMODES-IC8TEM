@@ -18484,13 +18484,13 @@ Daha sonra: bir sonraki açılışta yeniden sorulacak.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES yalnızca GitHub'daki resmî sürümlere bakar, açılışta, günde en fazla bir kez, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES yalnızca GitHub'daki resmî sürümlere bakar, açılışta, ve ardından her 24 saatte bir, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Geliştirme sürümü: NBMODES yalnızca GitHub'daki geliştirme sürümlerine bakar (-dev etiketli), açılışta, günde en fazla bir kez, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Geliştirme sürümü: NBMODES yalnızca GitHub'daki geliştirme sürümlerine bakar (-dev etiketli), açılışta, ve ardından her 24 saatte bir, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>

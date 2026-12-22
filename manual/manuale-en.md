@@ -300,7 +300,7 @@ The details are in «What NBMODES does by itself when something stops» in the *
 
 - **Updates with confirmation** (item 454): only official versions, no token to create, never during transmission, a single downloaded copy, a backup copy before installing and a return to the previous version if something goes wrong.
 - **Cleaning of the saved files** (items 458 and 474): «Remove saved files after 30 days» and «Keep saved WAV files» delete only the files with the names the program gives them; before, the first one deleted everything old in the folder. See «Saved files and folder cleaning» in the **Checking tools** chapter.
-- **Update check at most once a day** (item 461): NBMODES does not ask GitHub at every start; **Check now** always checks right away.
+- **Update check at every start and every 24 hours** (item 563; in 1.11.0 and 1.12.0 only at start-up and at most once a day); **Check now** always checks right away.
 - **Start screen** (item 489): if you ticked **Do not show this again**, it shows up again once with every new version; now the box always takes the click.
 - **Help › Show the start screen again** (item 491): the screen comes back at the next start.
 - **News at first start** (item 491): at the first start of a new version a small window with the news appears, with the **Open the manual** button. It is shown only once.
@@ -4615,8 +4615,8 @@ to one source only.
 
 ### How it works
 
-- NBMODES checks GitHub about 90 seconds after start-up, **at most once a day**: if the last successful check was less
-  than 20 hours ago it does not check at start-up; while the program stays open it does not check again. If GitHub does
+- NBMODES checks GitHub about 90 seconds after **every start-up** and then, while it stays open, **every 24 hours** (up
+  to 1.12.0 only at start-up and at most once a day: the notice could come the day after). If GitHub does
   not answer it shows no windows and retries after **one hour**. "Check now" can always be used.
 - It looks only at the **official versions** published on GitHub, never at test versions.
 - The new version is downloaded by itself and checked with its **SHA-256** fingerprint: if it does not match, the file

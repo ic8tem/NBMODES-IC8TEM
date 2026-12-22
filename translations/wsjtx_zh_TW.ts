@@ -19122,13 +19122,13 @@ Later: you will be asked again at the next start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES 只在啟動時檢查 GitHub 上的正式版本,每天最多一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES 只檢查 GitHub 上的正式版本,在啟動時以及之後每 24 小時一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>開發版本:NBMODES 只在啟動時檢查 GitHub 上的開發版本(標記為 -dev),每天最多一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>開發版本:NBMODES 只檢查 GitHub 上的開發版本(標記為 -dev),在啟動時以及之後每 24 小時一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
