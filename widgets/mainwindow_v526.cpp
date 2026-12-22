@@ -35,7 +35,10 @@ namespace
 void MainWindow::nbmV526Setup ()
 {
   // le righe di CPU LOAD con una chiave che ora ha una casella nelle Impostazioni si agganciano a quella casella (live):
-  // altrimenti all'OK scriverebbero in due la stessa chiave e vincerebbe l'ultimo
+  // altrimenti all'OK scriverebbero in due la stessa chiave e vincerebbe l'ultimo.
+  // 22/12: le caselle nascono alla prima apertura delle Impostazioni (nbm_settings_built, collegamento diretto: si
+  // riaggancia prima che la pagina CPU LOAD rilegga i valori); finche' non ci sono restano gli agganci di prima
+  auto rebind = [this] {
   if (auto * page = m_config.nbm_cpu_load_page ())
     {
       auto * dlg = page->window ();
@@ -68,6 +71,9 @@ void MainWindow::nbmV526Setup ()
           connect (c, QOverload<int>::of (&QComboBox::currentIndexChanged), page, [page] {page->sourceChanged (QStringLiteral ("gpu"));});
         }
     }
+  };
+  connect (&m_config, &Configuration::nbm_settings_built, this, rebind);
+  rebind ();   // se le caselle ci sono gia' (non succede all'avvio: senza caselle non fa niente)
   // dopo l'OK, in coda: la finestra delle Impostazioni e' gia' chiusa e on_actionSettings_triggered ha finito
   connect (&m_config, &Configuration::nbm_keys_changed, this, [this] (QStringList const& keys) {
       QMetaObject::invokeMethod (this, [this, keys] {nbmV526Apply (keys);}, Qt::QueuedConnection);

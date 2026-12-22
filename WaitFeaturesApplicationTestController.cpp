@@ -546,8 +546,8 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                             : window_->m_auto && window_->m_hisCall == "JA1ABC",
                     "The Wait and Pounce pill did not decide whether a hidden station is called.")) return false;
       if (!limited) continue;
-      candidate ("CQ LU1ABC GF05");
-      if (!require (window_->m_auto && window_->m_hisCall == "LU1ABC" && window_->m_waitCallAttempt,
+      candidate ("CQ W9XYZ EN50");          // il cty.dat delle prove ha solo Stati Uniti e Giappone
+      if (!require (window_->m_auto && window_->m_hisCall == "W9XYZ" && window_->m_waitCallAttempt,
                     "A station the filters show was not called after a hidden one.")) return false;
     }
     if (!startReception ("FT8", "the Filters window never hides an answer to me")) return false;

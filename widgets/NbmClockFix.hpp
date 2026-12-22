@@ -46,6 +46,21 @@ namespace nbm
     inline qint64 nowMs () {return fromPc (QDateTime::currentMSecsSinceEpoch ());}
     inline QDateTime nowUtc () {return QDateTime::fromMSecsSinceEpoch (nowMs (), Qt::UTC);}
 
+    // IC8TEM-Claude (22/12, voce 590, controllo incrociato della 1.13): «hhmmss» d'inizio del periodo che contiene
+    // clockMs. Si passa l'ora corretta (nowMs, nbmDecodeClockMs), mai quella di Windows: col PC avanti di 1 s la fine
+    // della ricezione, a 14,4 s, per Windows e' gia' nel periodo dopo.
+    inline QString periodUtc (qint64 clockMs, double trPeriodS)
+    {
+      qint64 const per = trPeriodS > 0. ? qRound64 (trPeriodS * 1000.) : 15000;
+      return QDateTime::fromMSecsSinceEpoch (clockMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
+    }
+    // «yyMMdd» del periodo utc («hhmmss») appena finito quando l'ora e' clockMs: a cavallo della mezzanotte e' ieri
+    inline QString periodDate (qint64 clockMs, QString const& utc)
+    {
+      auto const t = QDateTime::fromMSecsSinceEpoch (clockMs, Qt::UTC);
+      return t.date ().addDays (utc > t.toString (QStringLiteral ("hhmmss")) ? -1 : 0).toString (QStringLiteral ("yyMMdd"));
+    }
+
     // la correzione si limita a ±3 s e si arrotonda ai 10 ms
     inline double clampCorrection (double s)
     {

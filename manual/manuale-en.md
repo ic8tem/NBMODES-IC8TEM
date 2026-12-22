@@ -2246,6 +2246,8 @@ An a-priori (AP) decode uses what the decoder expects to receive (your callsign,
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
+**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: if you had turned it off, check whether you still want it that way. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
+
 ### What each code means
 
 The code tells you **what the decoder took for granted**: it did not read that part of the message from the signal, it assumed it. The rest (the «???») it really read. The more parts are taken for granted, the more weak signals come out, but the easier it is for the line to be wrong.
@@ -2528,6 +2530,7 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 ### What always passes
 
 - Lines **for you** (also with the base callsign: «IZ7NLJ» if you use «IZ7NLJ/P») and those of the **DX in progress** always pass the filters of the window.
+- If a **Hide** choice removes from Band Activity a station that calls you (for example because already worked), you see it in Rx Frequency. While W&P is armed that window stands still: then the line stays in Band Activity (from the version after 1.12.0).
 - Message type filters never hide messages with your callsign.
 - The **Bypass** button overrides all of them: with Bypass on, not even Only LoTW, Hide worked before, continents, territories, keywords and ignored stations hide anything, even if they stay ticked.
 - In the meteor scatter modes only countries apply (DXCC show only/hide); continents, grids, «only new» and «hide worked before» do not remove lines.
@@ -5148,7 +5151,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
 | Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
 
-**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
+**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 
@@ -5369,6 +5372,10 @@ with a small change so that it builds (`tools/decodium-jt9-patch.py`). It is not
 
 **Where you see it:** **Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)**. Lines found this way carry
 "(L)".
+
+**When it runs:** it is the source that loads the processor most. It runs when the main decoder has found at least 10
+lines; on a quiet band it runs in one period out of four. During a QSO, with transmission enabled or with a callsign in
+the DX Call box, it always runs.
 
 > **Windows 7.** The Decodium `jt9` is built with Qt6 and needs **Windows 10 or later**. On Windows 7 the late phase
 > works with the other two sources (beta8 and MSHV).

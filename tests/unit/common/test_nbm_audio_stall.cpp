@@ -2,6 +2,7 @@
 #include <QtTest>
 #include <QVector>
 #include "widgets/NbmAudioStall.hpp"
+#include "widgets/NbmReconnect.hpp"
 
 using namespace nbm::audiostall;
 
@@ -9,28 +10,57 @@ class TestNbmAudioStall : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
-  // IC8TEM-Claude (20/12, voce 551): sul Mac un errore della scheda non la cancella dalle impostazioni
-  void macKeepsInputDeviceAfterError ()
+  // IC8TEM-Claude (20/12, voce 551; 22/12, voce 571): dopo un errore la scheda resta scelta e la riapertura la ritrova per
+  // nome anche con un numero nuovo; se non c'e' non se ne apre un'altra
+  void cardIsFoundAgainByName ()
   {
-#ifdef Q_OS_MACOS
-    QVERIFY (!nbm::audiostall::invalidateInputOnError ());
-#else
-    QVERIFY (nbm::audiostall::invalidateInputOnError ());   // Windows e Linux come prima
-#endif
-    // la riapertura lo ritrova per nome anche con un identificativo nuovo
-    QStringList const names {QStringLiteral ("MacBook Pro Microphone"), QStringLiteral ("USB Audio CODEC ")};
-    QCOMPARE (nbm::audiostall::pickByName (names, QStringLiteral ("USB Audio CODEC "), -1), 1);
+    QString const codec = QStringLiteral ("USB Audio CODEC ");
+    QCOMPARE (pickByName ({QStringLiteral ("Microphone"), codec}, codec, -1), 1);
+    QCOMPARE (pickByName ({QStringLiteral ("Microphone")}, codec, -1), -1);
+    QCOMPARE (pickByName ({}, codec, -1), -1);   // audio di Windows che riparte: per un momento non c'e' nessuna scheda
   }
 
-  // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta (Mac) la serie di riavvii continua,
-  // e il riquadro rosso tornava ogni 5 s, anche dopo «chiudi»
+  // IC8TEM-Claude (22/12, voce 571, registro di IK0NHT del 14/12): 35 minuti senza audio dopo un errore solo, perche' la
+  // serie di riavvii si spegneva. Gli stessi passi di MainWindow::showSoundInError e nbmReconnectTick, con la scheda che non
+  // si apre per 35 minuti: un tentativo ogni 5 s fino alla fine, un riquadro solo, poi l'audio torna
+  void errorsKeepTheSeriesGoing ()
+  {
+    nbm::Reconnect r;
+    int attempts = 0, banners = 0, logged = 0;
+    auto const error = [&] (qint64 now) {
+      int const n = r.attempts ();
+      auto const notice = noticeForInputError (true, r.retrying (), n, nbm::Reconnect::shouldLog (n));
+      if (Notice::LogOnly == notice) ++logged;
+      if (Notice::Banner != notice) return;
+      ++banners;
+      r.failed (now);
+    };
+    qint64 const end = 35 * 60 * 1000;
+    error (1000);
+    for (qint64 now = 1250; now < end; now += 250)
+      if (r.due (now))
+        {
+          r.attempt (now);
+          ++attempts;
+          error (now + 20);
+        }
+    QCOMPARE (banners, 1);
+    QCOMPARE (attempts, 420);         // 12 al minuto
+    QCOMPARE (logged, 5 + 35);        // i primi 5, poi uno al minuto
+    QVERIFY (r.retrying ());
+    QVERIFY (r.due (end + 5000));
+    r.attempt (end + 5000);
+    QVERIFY (!r.dataAfterAttempt (end + 4000));   // blocco rimasto da prima
+    QVERIFY (r.dataAfterAttempt (end + 5100));
+    QVERIFY (r.restored (end + 5100));
+    error (end + 60000);              // un guasto nuovo si dice di nuovo
+    QCOMPARE (banners, 2);
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): la scheda resta scelta, la serie di riavvii continua, e il riquadro
+  // rosso tornava ogni 5 s, anche dopo «chiudi»
   void inputErrorIsShownOncePerSeries ()
   {
-#ifdef Q_OS_MACOS
-    QVERIFY (cardsByName ());
-#else
-    QVERIFY (!cardsByName ());
-#endif
     QVERIFY (noticeForInputError (true, false, 0, false) == Notice::Banner);      // primo errore
     QVERIFY (noticeForInputError (true, true, 0, false) == Notice::Banner);       // serie appena partita, nessun tentativo
     QVERIFY (noticeForInputError (true, true, 1, true) == Notice::LogOnly);       // tentativo non riuscito: solo registro

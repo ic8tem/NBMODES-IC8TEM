@@ -7588,8 +7588,6 @@ void MainWindow::nbmRefreshMockup ()
     qint64 const now = nbm::power::uptimeMs ();
     if (!m_monitoring || m_diskData || m_transmitting)
       {
-        // voce 594: Monitor spento mentre si ascoltava: nessuno riavvia piu' la scheda, il suo errore non vale piu'
-        if (!m_monitoring && mk.monitorSince) nbmClearAlert (QStringLiteral ("soundin"));
         mk.monitorSince = 0;
         // voce 574: la TX ferma il conto del silenzio e basta; Monitor spento o file WAV lo azzerano e tolgono il riquadro
         // voce 594: anche «nessun audio» non vale piu' (al Monitor riacceso il conto dei 5 s riparte e lo ridice)
@@ -7600,6 +7598,8 @@ void MainWindow::nbmRefreshMockup ()
             mk.noAudioWarned = false;
             nbmClearAlert (QStringLiteral ("silent"));
             nbmClearAlert (QStringLiteral ("audio"));
+            // Monitor spento dall'operatore (in TX m_monitoring e' falso ma non si passa di qui): nessuno riavvia la scheda
+            if (!m_monitoring) nbmClearAlert (QStringLiteral ("soundin"));
           }
         return;
       }
@@ -7768,6 +7768,10 @@ void MainWindow::nbmReconnectTick ()
       bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
       if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMono))
         {
+          // IC8TEM-Claude (22/12, voce 571): di solito e' un codec USB tornato, che fa anche la trasmissione. Il suo numero
+          // in uscita puo' essere cambiato anche se quello in ingresso no: si cerca di nuovo per nome, qui sotto
+          m_nbmTxCardLost = true;
+          m_nbmTxCardCheckMs = now - nbm::Reconnect::kIntervalMs;
           int const n = m_nbmAudioReconnect.attempts ();
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
@@ -7800,12 +7804,12 @@ void MainWindow::nbmReconnectTick ()
         }
     }
 
-  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (Mac: stop, cavo staccato). Si
-  // cerca per nome ogni 5 s, cosi' la prossima TX la trova. Fuori dal Mac il segno non si accende mai
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (stop del computer, cavo staccato)
+  // o da ricercare. Si cerca per nome ogni 5 s, cosi' la prossima TX la trova
   if (m_nbmTxCardLost && !txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs
       && nbmReopenTxCard ())
     LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
-              << "\" di nuovo presente, la usa la prossima TX");
+              << "\" presente, la usa la prossima TX");
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -16742,6 +16746,8 @@ bool MainWindow::nbmFilterHides (DecodedText const& decoded)
 bool MainWindow::nbmFilterSkipsCall (DecodedText const& decoded, char const * who)
 {
   if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;
+  // revisione: una stazione scritta in «passa sempre» si chiama comunque, come prima della pillola
+  if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;
   // una riga di registro ogni 5 minuti per stazione, come la Caccia
   static QHash<QString, qint64> logged;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -16767,6 +16773,7 @@ nbm::LineView MainWindow::nbmLineView (DecodedText const& decoded)
   line.hiddenByFilters = nbmFilterHides (decoded);
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();
   line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded);
+  line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded);
   return nbm::lineView (line);
 }
 

@@ -286,19 +286,20 @@ void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& c
     ? std::max (0.0, nbm::txswitch::crossLimitS (m_mode) - nbm::txswitch::latencyS ())
     : std::min (3.0, nbmTxLateLimitS ());
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  if (!nbm::ma::answerInPeriod (now, m_TRperiod, linePeriod, limitS)) return;
+  qint64 const clock = nbm::clockfix::nowMs ();   // voce 590: orologio corretto, come l'ora delle righe
+  if (!nbm::ma::answerInPeriod (clock, m_TRperiod, linePeriod, limitS)) return;
   if (nbmMaSlotsEffective () > 1)
     {
       // nessuno slot occupato (si fa CQ): niente da chiudere o da contare, il passo si puo' fare anche se la passata
       // normale del periodo non aveva trovato niente (banda tranquilla)
       if (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) > 0) return;
-      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
                 << " s dall'inizio del periodo, coda vuota: lo servo in questo periodo");
       nbmMaMultiStep ();
       return;
     }
   if (!m_nbmMaTarget.isEmpty () || m_QSOProgress != CALLING) return;   // seriale: solo dal CQ
-  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
             << " s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo");
   nbmMaComplete ();
   // revisione: la TX ripartita a meta' (m_restart) non passa da nbmMaTxStarted: la si conta qui come prova verso il

@@ -26,6 +26,7 @@ module ft8_engine_kernel
   use ft8_mod1, only : mycall12_0,         &
        mycall12_00,hiscall12_0,nmsg,odd,even,prepare_ft8_hint_history,nlasttx,          &
        begin_ft8_qso_attempt,suppress_ft8_qso_hints,mycalllen1,msgroot,msgrootlen,lapmyc,lapon,sumxdtt,avexdt,          &
+       lheardhistory,                                                           &
        nfawide,nfbwide,mycall,hiscall,lhound,mybcall,hisbcall,lenabledxcsearch, &
        lwidedxcsearch,hisgrid4,lmultinst,dd8,nft8cycles,lskiptx1,ncandallthr,   &
        nincallthr,incall,msgincall,xdtincall,maskincallthr,ltxing,hisgrid,      &
@@ -174,6 +175,7 @@ contains
     navg0=0
     my_ft8%decoded=0
     my_ft8var%decodedvar=0
+    my_ft8%heard_history=params%nhint       ! voce 577: «AP storico», a7
     my_ft8var%xdtt=0.
     my_ft8%knowledge=>knowledge
     my_ft8var%knowledge=>knowledge
@@ -413,6 +415,7 @@ contains
            endif
 
            call prepare_ft8_hint_history(nsec)
+           lheardhistory=params%nhint              ! voce 577: «AP storico», FT8SD nel multithread
 
            nlasttx=params%nlasttx
            lapmyc=params%lapmyc
