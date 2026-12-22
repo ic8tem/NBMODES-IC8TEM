@@ -1,0 +1,12 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<!-- IC8TEM-Claude (23/12, voce 708): solo l'italiano, senza i PDF: nbm_manual.qrc intero pesa decine di MB -->
+<qresource prefix="/manual">
+  <file alias="manual_it.html">../../../manual/manual_it.html</file>
+  <file alias="manual_wp-it.html">../../../manual/manual_wp-it.html</file>
+  <file alias="wp-img/caccia-opzioni.png">../../../manual/wp-img/caccia-opzioni.png</file>
+  <file alias="wp-img/wp-armato-compatta.png">../../../manual/wp-img/wp-armato-compatta.png</file>
+  <file alias="wp-img/wp-menu.png">../../../manual/wp-img/wp-menu.png</file>
+  <file alias="wp-img/wp-scelto-normale.png">../../../manual/wp-img/wp-scelto-normale.png</file>
+  <file alias="wp-img/wp-vista-jtdx.png">../../../manual/wp-img/wp-vista-jtdx.png</file>
+</qresource>
+</RCC>

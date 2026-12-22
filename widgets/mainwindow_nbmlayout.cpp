@@ -14719,6 +14719,20 @@ void MainWindow::nbmBuildMainMenu ()
     });
   nbm::mainmenu::bindShortcuts (this, root);
   connect (root, &QMenu::aboutToShow, this, fill);
+  // IC8TEM-Claude (22/12, voce 708, IC8TEM: «il manuale ... in una finestra popup con la riga di ricerca del testo»): la
+  // finestra c'era ma non si trovava. Il manuale sta anche in fondo a ☰, due clic in ogni vista, stessa voce di Aiuto.
+  // «F1» e' solo scritto: come scorciatoia vera toglierebbe il tasto alle macro JTTY e ai tasti F1-F6 alternativi
+  if (auto * manual = findChild<QAction *> (QStringLiteral ("nbmActManual")))
+    {
+      root->addSeparator ();
+      root->addAction (manual);
+      // anche da Aiuto: col menu in orizzontale (voce 568) si apre senza passare da ☰
+      for (auto * menu : {root, ui->menuHelp})
+        connect (menu, &QMenu::aboutToShow, this, [this, manual] {
+            bool const f1 = !m_config.alternate_bindings () && m_mode != "JTTY";
+            manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
+          });
+    }
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);

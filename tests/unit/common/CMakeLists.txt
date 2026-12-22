@@ -2430,6 +2430,16 @@ target_link_libraries (test_nbm_manual_search Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_manual_search COMMAND test_nbm_manual_search)
 set_tests_properties (test_nbm_manual_search PROPERTIES TIMEOUT 60)
 set_target_properties (test_nbm_manual_search PROPERTIES AUTOMOC ON)
+# IC8TEM-Claude (23/12, voce 708): la finestra vera del manuale, senza schermo, col manuale italiano e quello del W&P
+qt5_add_resources (test_nbm_manual_window_RCC test_nbm_manual_window.qrc)
+add_executable (test_nbm_manual_window test_nbm_manual_window.cpp ${test_nbm_manual_window_RCC}
+  ${CMAKE_SOURCE_DIR}/widgets/NbmManualWindow.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmManualWindow.hpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTheme.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmScreen.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_manual_window PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_manual_window Qt5::Widgets Qt5::Test Boost::log_setup)
+add_test (NAME test_nbm_manual_window COMMAND test_nbm_manual_window)
+set_tests_properties (test_nbm_manual_window PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 120)
+set_target_properties (test_nbm_manual_window PROPERTIES AUTOMOC ON)
 # IC8TEM-Claude (18/12, voce 499, IC8TEM: «Riconnette da solo»): porta COM del CAT che sparisce e ricompare
 add_executable (test_nbm_cat_port test_nbm_cat_port.cpp)
 target_include_directories (test_nbm_cat_port PRIVATE ${CMAKE_SOURCE_DIR})

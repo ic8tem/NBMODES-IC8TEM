@@ -94,7 +94,8 @@ namespace nbm
     void openResult (int row);
     int firstSectionRow () const;
     void moveSelection (int step);
-    void highlightSection (QString const& anchor, QStringList const& stems);
+    void highlightSection (QString const& anchor, QStringList const& stems, QString const& query);
+    bool findWords (QStringList const& phrase, QStringList const& stems, bool backward);
     void clearHighlights ();
     void findInPage (bool backward);
     void collectMenus ();
@@ -125,6 +126,8 @@ namespace nbm
     QTimer * typing_;
     QTimer * hlTimer_;
     QStringList lastStems_;
+    QString lastQuery_;      // voce 708: la ricerca dell'elenco dei risultati
+    QString hlQuery_;        // voce 708: la ricerca delle parole evidenziate
     QList<QTextEdit::ExtraSelection> highlights_;
     int highlightIndex_ {-1};
     QVector<Row> rows_;
