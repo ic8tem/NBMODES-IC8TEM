@@ -7641,11 +7641,13 @@ void MainWindow::nbmRefreshMockup ()
     bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
     bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
     auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
+    // il riquadro taglia a 400 caratteri: con un nome lungo si perderebbe la fine del consiglio
+    auto cardName = m_config.audio_input_device ().deviceName ();
+    if (cardName.size () > 40) cardName = cardName.left (39) + QChar {0x2026};
     auto const sourceName = [&] {
       return sdr ? tr ("the SDR")
         : m_tci_audio ? tr ("the radio's TCI audio")
-        : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull ()
-                                        ? tr ("none chosen") : m_config.audio_input_device ().deviceName ());
+        : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull () ? tr ("none chosen") : cardName);
     };
     if (stall.stalled)
       {
@@ -7671,7 +7673,8 @@ void MainWindow::nbmRefreshMockup ()
         // IC8TEM-Claude (22/12, voce 551, terza revisione): dopo uno stop, o col Monitor spento e riacceso, il conto riparte da
         // adesso ma l'audio non e' tornato: la riga lo diceva lo stesso. Su Windows come prima
         if (!nbm::resume::revisedRules () || now - m_nbmLastRxAudioMono <= nbm::audiostall::kStallMs)
-          LOG_INFO ("Audio in ricezione tornato");
+          LOG_INFO ("Audio in ricezione tornato"   // voce 574: i blocchi possono tornare tutti a zero
+                    << (now - m_nbmLastRxSoundMono > nbm::audiostall::kStallMs ? ", per ora muto" : ""));
         nbmClearErrorBesideCat ("audio");
       }
     nbmSilenceCheck (now, !stall.stalled, sourceName (), m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio", !sdr && !m_tci_audio);
