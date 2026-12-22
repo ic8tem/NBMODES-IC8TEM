@@ -1,5 +1,15 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.13 (deciso da IC8TEM il 22/12)
+
+- **564**, Q65 con ascolto multiplo a finestre strette (era la proposta Q4, voci 175/195). IC8TEM: «q65 avevo in testa di creare un sistema per abbassare l'ftol al minimo e creare un ascolto multiplo di spettro audio spezzettato, di modo che secondo w7gj ftol minimo assicura profondità di decodifica e maggiori probabilità di ascolto, ma con un ascolto multiplo sullo spettro possiamo magari aiutare nell'ascolto del q65-pileup». IN CORSO (ramo `claude/v564-q65-multiftol`).
+- **565**, SDRplay, ExtIO e IC-7610 per MAP65 e QMAP. IC8TEM: «poi ho ancora sempre da inserire sdrplay, le extio, ic7610 per uso di map65 e qmap: questo è un altro commit». L'uscita I/Q della voce 394 c'è già ma non è mai stata provata con MAP65 e QMAP veri. IN CORSO (ramo `claude/v565-sdr-map65-qmap`).
+- **566**, secondo giro di ottimizzazioni CPU, GPU e RAM. IC8TEM: «dopo voce 565, puoi inserire una ulteriore sessione di ottimizzazione di cpu gpu ram e poi andare già in compilazione prima di 1.13». DA FARE quando tutte le altre voci della 1.13 sono unite, sul programma completo; parte da quello che la 550 lascia misurato. Poi la compilazione finale.
+- **567**, IK0NHT (vocale girato da IC8TEM il 22/12): comando AP nelle «Opzioni ascolto» («la priori forse la metterei in queste opzioni di decodifica»), parametri AP anche in Decodifica › AP e media, nomi più chiari. DA DECIDERE da IC8TEM: cambia il blocco approvato con la voce 410. La 561 prepara il bozzetto prima/dopo.
+- **568**, IK0NHT (stesso vocale): voci del menu in orizzontale nella vista normale a schermo intero. DA DECIDERE da IC8TEM: è il contrario della voce 400 («un solo menu», 13/12); proposta: scelta facoltativa, spenta di serie. Bozzetto dalla 561.
+- **569**, difetto trovato dalla revisione della 559 (c'era già): `MultiSettings.cpp`, `restart ()` ignora l'esito di `close ()`. Se si cambia configurazione e si risponde «No» alla domanda di uscita, alla chiusura vera successiva NBMODES si riapre, e durante un aggiornamento lo script aspetta 4 minuti e rinuncia. IN CORSO (la 559), prima un test che lo dimostri.
+- **Controllo prima di pubblicare la 1.13** (trovato dalla 563): la 1.11.0 e la 1.12.0 rifiutano i pacchetti di aggiornamento oltre 200 MiB (209,7 MB). Quello x64 è passato da 112,2 MB (1.10.0) a 155,5 MB (1.11.0) a 180,2 MB (1.12.0): se supera il limite nessuno si aggiorna più da solo. I 24 MB della 1.12.0 sono i driver della voce 537: `CMake/Install.cmake` mette in ogni pacchetto Windows sia `setup32.exe` sia `setup64.exe` di Icom e i CP210x di tutte le architetture. Nel pacchetto x64 bastano quelli a 64 bit (circa 13 MB in meno, nessuna funzione tolta); in quello x86 servono tutti e due, perché NBMODES a 32 bit gira anche su Windows a 64 bit. Da capire i 43 MB della 1.11.0. Lo fa la 566.
+
 ## Per la 1.12.0 (deciso da IC8TEM il 18/12)
 
 - **506**: cluster DX che «tace». IC8TEM: «ok segna come commit per 1.12». Caso reale: zip dell'assistenza di IW2DNI del 18/12 20:42 UTC, dalle 19:13 UTC il server DM4X (dm4x.ddns.net:8500) accetta il collegamento, non manda nulla (nessun invito «login:», nessuno spot) e lo chiude dopo 135 s esatti; NBMODES riprova dopo 60 s e si ricomincia (26 chiusure in un'ora e mezza, pallino rosso nella riga Rete del riquadro Stato anche a collegamento già tornato). Provato dal PC di sviluppo: 135,0 s e 0 byte sia senza nominativo sia con N0CALL. Da fare in `widgets/NbmCluster.cpp` (`ClusterClient`): se un server chiude più volte di fila senza aver mandato neanche un byte (o senza l'invito entro N s), passare da solo al server di riserva (se c'è) e scriverlo nella riga Rete con un testo chiaro («il server non risponde: uso la riserva X»); senza riserva, allungare l'attesa fra i tentativi invece di 60 s fissi. La riga rossa deve tornare verde quando il collegamento riparte. Prova in `tests/unit/` con un server finto che accetta e tace. DA FARE. Aggiunte dal registro di IW2DNI del 19/12 («Sì, segnale»): (a) il controllo del silenzio va dentro `nbm::ClusterClient` (NbmCluster.cpp), cosi' vale anche per DM4X (`m_nbmDm4x`): dopo un calo di rete alle 21:12 il socket DM4X e' rimasto aperto solo dal lato del PC per 5 h 40 min senza dati; dopo 10 minuti senza byte una riga vuota e, senza risposta in 2 minuti, `abort ()`; (b) azzerare l'attesa crescente solo se dopo il login e' arrivata almeno una riga (oggi alla riga 155 basta restare collegati 120 s: DM4X chiude a 134 s e resta sempre «tentativo 1», 19 tentativi all'ora); (c) il consiglio «usa un SSID» aggiunge sempre «-2» (IW2DNI-2-2): se c'e' gia' un SSID proporre -N+1, e distinguere chiusura prima dell'invito («il server rifiuta il collegamento: prova un altro cluster», 72 chiusure in meno di 0,5 s su 9A0DXC) da chiusura dopo il nominativo; (d) nel registro durata, byte ricevuti e primi 120 caratteri del server a ogni chiusura, e il nome del server nella riga «nuovo tentativo»; (e) «Riconnetti» deve ricollegare anche DM4X (oggi nasconde solo la riga).
@@ -13,6 +23,8 @@
 - **542** FATTA il 19-20/12 (ramo `claude/v542-ottimizzazioni-36bc1d`, da unire per la 1.12.0), IC8TEM: «puoi studiare velocizzazione delle decodifiche ed ulteriori ottimizzazioni di cpu gpu ram?». Studio misurato in `docs/STUDIO-OTTIMIZZAZIONI-542.md` (decoder da solo su 2 core simulati, profilo a campioni, registro verboso). Tre correzioni sicure con le stesse righe decodificate: file `nbm_*.cfg` riscritti solo quando cambiano (−88% del tempo nella GUI a ogni decodifica), timer di WSJT-X con `system_clock` e senza `flush` a ogni chiamata (−93% a chiamata, ~17.500 chiamate a periodo in beta8), cascata senza GPU che al movimento del mouse ridisegna solo le strisce delle linee bianche. **Da decidere con IC8TEM** (non fatte, cambiano le decodifiche o sono grandi): D1 multithread di serie più leggero sui PC a 2 core da 4 GB (5,4 → 1,3 s di CPU a periodo, −4,6% di righe in banda affollata); D2 bilanciare i 2 thread del multithread (oggi 71/29); G1 memoria della GUI che cresce di 11-49 MB l'ora; D7 fase tardiva in un processo che resta acceso; G5 piccole spese nei timer della GUI. Da provare in aria: linee bianche della cascata col mouse, con e senza GPU.
 
 - **545 seguito, memoria su macOS (IK0LYL)**, da decidere quando arriva il rapporto di crash. Gaetano (1.11.0, macOS 10.15, Mac Intel) riferisce tramite IC8TEM: si chiude anche solo in ricezione, durante la decodifica, senza TX e senza traffico verso RUMlog; quando il Mac usa più memoria NBMODES cade, mentre JTDX sullo stesso Mac resta stabile; appena apre un'altra app (anche una scheda del browser) compare «chiusura inattesa… Riapri». Controllato il 20/12 sul codice, **nessuna causa dimostrabile**: (1) la memoria condivisa del decoder su macOS è POSIX (`lib/NativeSharedMemory.cpp`, shm_open e mmap con errore restituito; niente limiti SysV kern.sysv.shmmax); (2) `dec_data` (`DecDataMutex.cpp` lazy_zero_alloc) su macOS è un mmap anonimo con MAP_FAILED → std::bad_alloc; (3) le chiusure per UDP Close, StateUnavailable o StopFailed passano da close () e non fanno uscire la finestra «chiusura inattesa» di macOS, che vuol dire crash per segnale; (4) macOS sotto pressione comprime e usa lo swap, non fa fallire malloc per allocazioni normali; (5) nessun gestore di attivazione o focus nel programma. Differenza vera con JTDX: la fase tardiva FT8/FT4 (beta8 e Decodium come processi, MSHV dentro il processo con thread a pila di 512K fino alla 1.12.0, voce 545). Cose della 1.11.0 che reagiscono a un'altra app (App Nap, cascata OpenGL in «Auto») sono già tolte nella 1.12.0 (voce 543). Prova chiesta a Gaetano con la 1.12.0: Decodifica › Fase tardiva FT8/FT4 spenta; se non cade più, è la pila di MSHV (corretta sul ramo `claude/v545-pila-thread`). Aperto anche: G1 della 542 (memoria della GUI che cresce di 11-49 MB l'ora), da misurare su macOS con il rapporto .ips di «wsjtx» (campo footprint/phys_footprint) e con NBMODES-verbose.log.
+
+- **549, NBMODES bloccato all'avvio sul Mac** (20-22/12, ramo `claude/v549-mac-ik0lyl`). DA FARE, **aspetta il sì di IC8TEM**. Rapporto di macOS del 21/12 23:00 (1.11.0, macOS 10.15.7, iMac14,1 di fine 2013, 8 GB, disco meccanico): finestra mai comparsa, thread principale fermo da 135 s a CPU piena, 13,8 MB di memoria. I file coinvolti sono uguali nella 1.12.0. (1) **Archiviazione del registro**: `WSJTXLogging.cpp` chiama `nbm::restVerboseLog` (`NbmVerboseRest.hpp`) prima della finestra e del blocco dell'istanza, e per ogni riga usa `QDateTime::fromString`. La pila del rapporto combacia livello per livello (main, i due costruttori di WSJTXLogging, restVerboseLog, verboseLineTime, QDateTime::fromString; `isValid` chiamata da restVerboseLog), ma mancano i simboli e il peso del registro non è noto. Misura sul PC di sviluppo con 400.000 righe finte (42 MB): 32 µs a riga, di cui 26 per la data; lo stesso confronto come testo costa 0,01 µs. A quel ritmo 135 s sono circa 4 milioni di righe. Correzione: confrontare i 19 caratteri della data come testo, con il limite in UTC (oggi il registro è in UTC e il limite in ora locale). Vale anche per Windows. (2) **Righe doppie**: chiudere a forza durante l'archiviazione la fa ripartire da capo e riscrive le stesse righe in verbose-archive (provato: 20.000 righe diventano 40.000). Correzione: scrivere l'archivio in file provvisori. (3) **Debug della radio su Mac e Linux**: il filtro del ramo non Windows è `%Channel% != "RIGCTRL" | %Severity% >= debug`, quindi il debug di Hamlib si scrive sempre (nel registro di Windows del 1/12 era il 92%, 1 MB ogni 3 minuti) e la scelta «CAT in dettaglio» non è letta. Correzione: da info in su, come su Windows. (4) **jt9 orfano**: nel rapporto un jt9 senza padre aspetta in `sleep_msec`. Si spiega senza altre ipotesi: l'NBMODES di prima è morto senza fermarlo, e quello nuovo, bloccato nel registro, non è ancora arrivato a `DecoderIpc::Session::open`, che lo ferma. L'errore «Previous jt9 decoder is still running after the shutdown wait» (altra schermata) esce invece dopo 3 s se jt9 non lascia il blocco: SHUTDOWN si legge solo fra una decodifica e l'altra. Correzione: jt9 esce da solo se il padre non c'è più, attesa più lunga, messaggio tradotto. Non provato quale dei due casi l'abbia causato. (5) **Resta sconosciuta** la prima chiusura, quella che ha lasciato jt9 orfano: serve il .crash di «wsjtx». Le pile dei thread e lo stop del Mac sono nella voce 551. (6) **Ipotesi scartata**: superldpc AVX2 sul Mac Intel. Il processore di quell'iMac è un Haswell e ha AVX2; con GCC le funzioni comuni non contengono istruzioni AVX, con Clang non è stato verificato.
 
 - **507**: prova di RNNoise (Xiph, C, licenza BSD) sulle decodifiche. IC8TEM: «segna la prova rnnoise come commit per 1.12». Solo misura, nessuna modifica al programma finché i numeri non danno ragione: RNNoise è addestrato sulla voce, lavora a 48 kHz (NBMODES a 12 kHz, servono due ricampionamenti) e un filtro non lineare può deformare i segnali sotto il rumore. Banco a parte (fuori dall'installatore): stessi WAV del banco del decoder (FT8, FT4, Q65 e quelli a -20/-24 dB), decodifiche contate con e senza RNNoise, più CPU e RAM sul PC lento. Se in qualche caso aiuta, proporre a IC8TEM una casella spenta di serie. DA FARE.
 
@@ -2541,6 +2553,48 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Dimensione**: lunga.
 
 ---
+
+### 552. Flathub e Snap: valutazione (20/12, non fatti)
+
+IC8TEM ha chiesto: «si può usare update manager su linux per le distro?». La voce 552 ha fatto i repository APT e
+pacman e lo .zsync dell'AppImage. Flathub e Snap sono stati solo valutati, come chiedeva la voce.
+
+- **Flathub (Flatpak).**
+  - Pro: un solo pacchetto per quasi tutte le distribuzioni. Gli aggiornamenti arrivano da soli in GNOME Software,
+    KDE Discover e nel Gestore aggiornamenti di Mint, che ha Flathub già acceso.
+  - Contro, i lavori:
+    - un manifest `io.github.ic8tem.NBMODES` con Hamlib 4.7, FFTW, Boost e portaudio compilati dentro;
+    - Qt 5.15 dal runtime KDE 5.15, che però è a fine vita: Flathub lo sta togliendo e accetta a fatica le app nuove
+      su Qt 5;
+    - i permessi `--device=all` per le porte seriali e l'USB del CAT, PulseAudio/PipeWire per l'audio, la rete per
+      UDP, TCI e LoTW;
+    - il file AppStream (metainfo) con le schermate;
+    - una revisione umana di Flathub e un repository `flathub/io.github.ic8tem.NBMODES` da tenere aggiornato a ogni
+      release (una pull request per versione, o il bot `flatpak-external-data-checker`).
+  - Rischio pratico: CAT seriale e Hamlib dentro la sandbox danno spesso problemi di permessi (gruppo `dialout`/`uucp`
+    non visibile). Per molti radioamatori è peggio del .deb.
+  - Proposta: farlo solo dopo il passaggio a Qt 6, o se più utenti Linux lo chiedono.
+- **Snap (Snapcraft).**
+  - Pro: aggiornamento automatico su Ubuntu senza fare niente.
+  - Contro:
+    - serve un account Snapcraft e la registrazione del nome;
+    - per CAT e audio la confinement `strict` richiede le interfacce `serial-port` (connessione a mano o approvazione
+      dello Store), `audio-playback`/`audio-record` e `raw-usb`;
+    - con `classic` serve la revisione manuale dello Store;
+    - Mint blocca snapd di serie, quindi proprio chi usa Mint (la distribuzione citata da IC8TEM) non lo vedrebbe.
+  - Proposta: non farlo. Il repository APT copre Ubuntu e Mint con lo stesso .deb di oggi.
+
+Se IC8TEM ne vuole uno, Flathub è il più utile dei due. Serve però una voce a parte, con l'account e la revisione di
+Flathub a cura sua.
+
+**Da fare per accendere i repository della voce 552 (solo IC8TEM):**
+- creare la chiave e il secret `APT_GPG_KEY`;
+- mettere GitHub Pages su «GitHub Actions»;
+- ammettere il ramo `carica-release` nell'ambiente github-pages;
+- la prima volta, fare un push con `SOLO_REPOSITORY=1`.
+
+I passi sono in `packaging/repository/LEGGIMI-CHIAVE.md`. Il repository pacman e lo .zsync dell'AppImage si provano
+solo sulla CI.
 
 ## Vista compatta: cosa manca (dopo il commit del 6/12) — voce 60
 

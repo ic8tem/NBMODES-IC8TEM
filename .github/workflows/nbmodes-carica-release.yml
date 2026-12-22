@@ -25,6 +25,13 @@
 #   - x86: nbmodes-win32.yml con la stessa versione («nbmodes-ic8tem-windows-x86»).
 # La release non si pubblica se manca uno dei quattro. In piu' si allega NBMODES-IC8TEM-<v>.sha256 (formato di
 # sha256sum, si controlla con «sha256sum -c»), fatto con le impronte che GitHub calcola sugli allegati.
+# IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): dopo la pubblicazione
+# il job «repository» rifa' su GitHub Pages (https://ic8tem.github.io/NBMODES-IC8TEM/) il repository APT firmato
+# (apt/, dal .deb della release) e il repository pacman firmato (arch/x86_64/, dal .pkg.tar.zst), cosi' Update Manager,
+# «apt upgrade», «pacman -Syu» e Pamac vedono le versioni nuove. Script in packaging/repository/, istruzioni per la
+# chiave in packaging/repository/LEGGIMI-CHIAVE.md. Parte solo se c'e' il secret APT_GPG_KEY (senza: job saltato e
+# la release esce come prima). Con SOLO_REPOSITORY=1 nel .env non si carica niente nella release: si rifa' solo il
+# repository per TAG, che deve essere gia' pubblicato e l'ultima release (per esempio la prima volta, a chiave nuova).
 name: NBMODES-IC8TEM carica nella release
 
 on:
@@ -38,11 +45,28 @@ permissions:
 jobs:
   carica:
     runs-on: ubuntu-latest
+    outputs:
+      chiave: ${{ steps.leggi.outputs.chiave }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+      # voce 552: SOLO_REPOSITORY dal .env; «chiave» dice al job repository se il secret APT_GPG_KEY c'e'
+      # (i secret non si leggono negli «if» dei job)
+      - name: Leggi
+        id: leggi
+        env:
+          APT_GPG_KEY: ${{ secrets.APT_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          SOLO_REPOSITORY=
+          . .github/carica-release.env
+          echo "solo=${SOLO_REPOSITORY:-0}" >> "$GITHUB_OUTPUT"
+          if [ -n "$APT_GPG_KEY" ]; then echo "chiave=1" >> "$GITHUB_OUTPUT"; else
+            echo "::notice::secret APT_GPG_KEY assente: repository APT e pacman non aggiornati (vedi packaging/repository/LEGGIMI-CHIAVE.md)"
+          fi
       - name: Scarica e allega
+        if: steps.leggi.outputs.solo != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -137,3 +161,96 @@ jobs:
           # voce 454: anche --prerelease=false (una bozza di collaudo nasce prerelease e i programmi la ignorerebbero)
           gh release edit "$TAG" --draft=false --prerelease=false --latest
           { echo "## Allegati a $TAG"; echo '```'; cat impronte.txt; echo "$atteso  $SUMS"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # IC8TEM-Claude (20/12, voce 552): repository APT e pacman firmati su GitHub Pages, dai pacchetti della release appena
+  # pubblicata. Il sito si rifa' intero ogni volta (solo l'ultima versione: e' quella che apt e pacman propongono).
+  # Prima volta (lo fa IC8TEM, vedi packaging/repository/LEGGIMI-CHIAVE.md): secret APT_GPG_KEY, Pages con sorgente
+  # «GitHub Actions» e il ramo carica-release ammesso nell'ambiente github-pages.
+  repository:
+    needs: carica
+    if: needs.carica.outputs.chiave == '1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pubblica.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Pacchetti della release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TITOLO= NOTE= FILE_RAMO= RUNS= SOLO_REPOSITORY=
+          . .github/carica-release.env
+          # solo l'ultima release pubblica: un TAG vecchio non deve tornare indietro nei gestori aggiornamenti
+          ultima=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" -q .tag_name)
+          [ "$ultima" = "$TAG" ] || { echo "::error::$TAG non e' l'ultima release pubblica ($ultima): repository non toccato"; exit 1; }
+          V="${TAG#v}"
+          mkdir -p in
+          gh release download "$TAG" -D in -p 'nbmodes-ic8tem_*_amd64.deb' -p 'nbmodes-ic8tem-*-x86_64.pkg.tar.zst'
+          ls -l in
+          # la versione nel nome deve essere quella del TAG: un pkgver di Arch non alzato (lezione della 1.11.0) o un .deb
+          # con la versione predefinita vecchia non arrivano ai gestori aggiornamenti come versione nuova
+          shopt -s nullglob
+          deb=(in/nbmodes-ic8tem_"$V"_amd64.deb); pkg=(in/nbmodes-ic8tem-"$V"-*-x86_64.pkg.tar.zst)
+          [ "${#deb[@]}" = 1 ] || { echo "::error::in $TAG manca nbmodes-ic8tem_${V}_amd64.deb: repository non toccato"; exit 1; }
+          [ "${#pkg[@]}" = 1 ] || { echo "::error::in $TAG manca nbmodes-ic8tem-${V}-<pkgrel>-x86_64.pkg.tar.zst (pkgver del PKGBUILD alzato?): repository non toccato"; exit 1; }
+          [ "$(ls in | wc -l)" = 2 ] || { echo "::error::in $TAG piu' di un .deb o di un pacchetto Arch: repository non toccato"; exit 1; }
+          # quello che c'e' ora sul sito, per il controllo che la versione non scenda (la prima volta non c'e')
+          BASE="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}"
+          echo "BASE=$BASE" >> "$GITHUB_ENV"
+          curl -fsSL "$BASE/apt/dists/stable/main/binary-amd64/Packages" -o packages-prima || rm -f packages-prima
+          curl -fsSL "$BASE/arch/x86_64/nbmodes-ic8tem.db" -o db-prima || rm -f db-prima
+      - name: Repository firmati
+        env:
+          APT_GPG_KEY: ${{ secrets.APT_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends apt-utils
+          # chiave solo in una cartella temporanea del job, mai nei file del sito
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          install -d -m 700 "$GNUPGHOME"
+          printf '%s\n' "$APT_GPG_KEY" | gpg --batch --quiet --import
+          KEY=$(gpg --batch --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+          [ -n "$KEY" ] || { echo "::error::APT_GPG_KEY non contiene una chiave segreta"; exit 1; }
+          echo "chiave: $KEY"
+          mkdir -p sito
+          # APT
+          NBM_GPG_KEY="$KEY" bash packaging/repository/crea-repo-apt.sh sito/apt in/*_amd64.deb packages-prima
+          # pacman: pacchetto firmato qui, database fatto da repo-add in un contenitore Arch, database firmati qui
+          A=sito/arch/x86_64
+          mkdir -p "$A"
+          cp in/*-x86_64.pkg.tar.zst "$A/"
+          for p in "$A"/*.pkg.tar.zst; do gpg --batch --yes --local-user "$KEY" --detach-sign --no-armor -o "$p.sig" "$p"; done
+          [ -f db-prima ] && cp db-prima "$RUNNER_TEMP/db-prima" || : > "$RUNNER_TEMP/db-prima"
+          docker run --rm -v "$PWD/$A:/r" -v "$PWD/packaging/repository:/s:ro" -v "$RUNNER_TEMP/db-prima:/db-prima:ro" \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" archlinux:base \
+            bash -euo pipefail -c 'bash /s/crea-repo-pacman.sh /r /db-prima; chown -R "$HOST_UID:$HOST_GID" /r'
+          for d in nbmodes-ic8tem.db nbmodes-ic8tem.db.tar.gz nbmodes-ic8tem.files nbmodes-ic8tem.files.tar.gz; do
+            gpg --batch --yes --local-user "$KEY" --detach-sign --no-armor -o "$A/$d.sig" "$A/$d"
+          done
+          gpg --batch --verify "$A/nbmodes-ic8tem.db.sig" "$A/nbmodes-ic8tem.db"
+          # pagina con i comandi, versione e impronta
+          ver=$(dpkg-deb -f in/*_amd64.deb Version)
+          sed -e "s|@BASE@|$BASE|g" -e "s|@VERSIONE@|$ver|g" -e "s|@IMPRONTA@|$KEY|g" packaging/repository/index.html > sito/index.html
+          echo "$KEY" > sito/impronta.txt
+          touch sito/.nojekyll
+          rm -rf "$GNUPGHOME"
+          # GitHub Pages: niente collegamenti simbolici, file sotto i 100 MB
+          [ -z "$(find sito -type l)" ] || { echo "::error::collegamenti simbolici nel sito"; exit 1; }
+          grande=$(find sito -type f -size +99M)
+          [ -z "$grande" ] || { echo "::error::file troppo grandi per GitHub Pages: $grande"; exit 1; }
+          find sito -type f -printf '%10s  %p\n' | sort -k2
+          { echo "## Repository Linux ($ver)"; echo "- APT: $BASE/apt"; echo "- pacman: $BASE/arch/x86_64"; echo "- chiave: \`$KEY\`"; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+      - id: pubblica
+        uses: actions/deploy-pages@v4
