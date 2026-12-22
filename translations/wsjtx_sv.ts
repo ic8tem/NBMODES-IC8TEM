@@ -19397,8 +19397,8 @@ QSO:na stannar i kön och skickas när inloggningsuppgifterna ändras (stäng av
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Sänder en bärvåg (Justera) i högst 25 s och flyttar Vol TX tills radions ALC visar målvärdet i Inställningar › Övrigt. Kräver en radio som rapporterar ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Sänder en bärvåg (Justera) i högst 25 s och flyttar Vol TX tills radions ALC visar målvärdet i Inställningar › Radio. Kräver en radio som rapporterar ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38332,8 +38332,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>Sen fas: MSHV-motor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>bara i inställningsfilen (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Inställningar › Avancerad</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38348,8 +38348,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>Sen fas: Decodium-motor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>bara i inställningsfilen (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Inställningar › Avancerad; ☰ › Avkodning › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38476,8 +38476,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441: 2:a avkodare (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Inställningar › Allmänt; ☰ › Avkodning › Meteorscatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Inställningar › Avancerad; ☰ › Avkodning › Meteorscatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

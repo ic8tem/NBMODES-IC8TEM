@@ -19413,8 +19413,8 @@ QSO-i ostaju u redu i šalju se kad se vjerodajnice promijene (isključite i pon
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Odašilje nositelj (Ugađanje) najviše 25 s i pomiče Vol TX dok ALC radija ne pokaže cilj iz Postavke › Dodatno. Potreban je radio koji javlja ALC preko CAT-a.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Odašilje nositelj (Ugađanje) najviše 25 s i pomiče Vol TX dok ALC radija ne pokaže cilj iz Postavke › Radio. Potreban je radio koji javlja ALC preko CAT-a.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38377,8 +38377,8 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>Kasna faza: MSHV pogon</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>samo u datoteci postavki (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Postavke › Napredno</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38393,8 +38393,8 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>Kasna faza: Decodium pogon</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>samo u datoteci postavki (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Postavke › Napredno; ☰ › Dekodiranje › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38521,8 +38521,8 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>FSK441: 2. dekoder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Postavke › Općenito; ☰ › Dekodiranje › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Postavke › Napredno; ☰ › Dekodiranje › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

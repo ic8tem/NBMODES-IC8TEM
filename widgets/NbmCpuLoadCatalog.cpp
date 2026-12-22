@@ -116,10 +116,10 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every FT8/FT4 period after the final decode; it skips by itself when the final decode is late"),
          30, 45, true, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Less than 1% more lines on a busy band (6 hours of the operator's log).")},
-        {"late_mshv", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: MSHV engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "only in the settings file (NBM/Late/Mshv)"),
+        {"late_mshv", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: MSHV engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on"), 15, 40, false, true, true, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Turned off, the engine already loaded stays in memory until the restart."), true, "late"},
-        {"late_decodium", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: Decodium engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › Decodium engine (SuperLDPC)"),
+        {"late_decodium", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Late phase: Decodium engine"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every period, only with the late phase on and Windows 10 or later"), 30, 100, false, false, true,
          {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "It never runs on Windows 7."), true, "late"},
         {"jtdx_par", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "JTDX in parallel (comparison)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Tools › Tests and comparisons"),
@@ -145,7 +145,7 @@ namespace nbm
         {"ms_msk_also", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "MS display: also MSK144"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "MS display › Also MSK144 (FSK441, JTMS, ISCAT)"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "at every audio block, in FSK441, JTMS and ISCAT with the MS display"), 300, 65, true, true, true,
          {}, 0, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Alone it takes more than one old core."), false},
-        {"fsk441_n", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FSK441: 2nd decoder (N)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › General; ☰ › Decoding › Meteor scatter"),
+        {"fsk441_n", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FSK441: 2nd decoder (N)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced; ☰ › Decoding › Meteor scatter"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FSK441 only, every period"), 0.2, 1, false, true, false, {}, 0, nullptr, false},
 
         // --- ricevitori e server ---

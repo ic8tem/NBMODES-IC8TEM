@@ -20044,8 +20044,8 @@ QSO 留在佇列中,會在憑證變更時(關閉再開啟上傳選項以輸入)�
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>發送載波(調諧)最多 25 秒,並調整 Vol TX 直到電台的 ALC 讀數達到 設定 › 其他 的目標值。需要能透過 CAT 回報 ALC 的電台。</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>發送載波(調諧)最多 25 秒,並調整 Vol TX 直到電台的 ALC 讀數達到 設定 › 電臺 的目標值。需要能透過 CAT 回報 ALC 的電台。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -39097,8 +39097,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後段:MSHV 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>僅在設定檔中(NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>設定 › 進階設定</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39113,8 +39113,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後段:Decodium 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>僅在設定檔中(NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>設定 › 進階設定;☰ › 解碼 › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39241,8 +39241,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441:第二解碼器(N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>設定 › 一般;☰ › 解碼 › 流星散射</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 進階設定;☰ › 解碼 › 流星散射</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

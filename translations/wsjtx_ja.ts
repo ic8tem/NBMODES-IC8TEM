@@ -20448,8 +20448,8 @@ QSO はキューに残り、認証情報が変わったとき(入力するには
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が 設定 › その他 の目標値になるまで Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が 設定 › 無線機 の目標値になるまで Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -39513,8 +39513,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後半フェーズ: MSHV エンジン</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>設定ファイルのみ (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>設定 › 詳細</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39529,8 +39529,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後半フェーズ: Decodium エンジン</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>設定ファイルのみ (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>設定 › 詳細、☰ › デコード › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39657,8 +39657,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441: 第2デコーダ (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>設定 › 一般、☰ › デコード › メテオスキャッタ</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 詳細、☰ › デコード › メテオスキャッタ</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

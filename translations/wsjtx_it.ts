@@ -22115,8 +22115,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Trasmette una portante (Tune) per al massimo 25 s e muove Vol TX finché l&apos;ALC della radio legge il valore voluto di Impostazioni › Varie. Serve una radio che manda l&apos;ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Trasmette una portante (Tune) per al massimo 25 s e muove Vol TX finché l&apos;ALC della radio legge il valore voluto di Impostazioni › Radio. Serve una radio che manda l&apos;ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -41516,8 +41516,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Fase tardiva: motore MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>solo nel file delle impostazioni (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Impostazioni › Avanzate</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -41532,8 +41532,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Fase tardiva: motore Decodium</translation>
     </message>
     <message>
-        <source>☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>☰ › Decodifica › Motore Decodium (SuperLDPC)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Impostazioni › Avanzate; ☰ › Decodifica › Motore Decodium (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -41660,8 +41660,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>FSK441: 2° decoder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Impostazioni › Generale; ☰ › Decodifica › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Impostazioni › Avanzate; ☰ › Decodifica › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>
