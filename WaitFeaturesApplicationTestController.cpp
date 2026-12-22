@@ -577,6 +577,30 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                   "The always pass words did not win over the continents of the Filters window.")) return false;
     if (!require (unknownShown,
                   "Choosing continents hid a station whose country is unknown.")) return false;
+
+    // voce 616 (regola della voce 114: i messaggi per me non si nascondono mai): con «mostra solo» CQ la risposta del DX non
+    // arrivava ne' in Frequenza RX ne' all'auto-sequenza. Ora si toglie solo da Attivita' di banda; le altre righe restano fuori
+    if (!startReception ("FT8", "the keyword lists never drop a line for me")) return false;
+    window_->m_nbmFilter = nbm::DecodeFilter {};
+    auto onlyCq = words;
+    onlyCq.whitelisted = true;
+    onlyCq.white = QStringList {"CQ"};
+    window_->m_config.set_keyword_filters (onlyCq);
+    window_->ui->decodedTextBrowser->clear ();
+    window_->ui->decodedTextBrowser2->clear ();
+    record ("CQ JA1ABC PM95", 900);
+    record ("JA2ABC W9XYZ EN50");             // sulla frequenza RX, ma non e' per me
+    record ("TNX 73 GL");                     // testo libero durante il QSO: puo' essere del DX
+    record ("K1ABC W1AW R-10");
+    window_->m_config.set_keyword_filters (words);
+    auto const band = window_->ui->decodedTextBrowser->toPlainText ();
+    auto const rxFrequency = window_->ui->decodedTextBrowser2->toPlainText ();
+    if (!require (band.contains ("CQ JA1ABC PM95") && !band.contains ("JA2ABC W9XYZ") && !rxFrequency.contains ("JA2ABC W9XYZ"),
+                  "The show only list did not hide the other lines.")) return false;
+    if (!require (rxFrequency.contains ("TNX 73 GL") && !band.contains ("TNX 73 GL")
+                  && rxFrequency.contains ("K1ABC W1AW R-10") && !band.contains ("K1ABC W1AW R-10")
+                  && enableTxIs (true) && window_->m_ntx == 4,
+                  "The show only list dropped a line for me.")) return false;
   }
 
   // voce 597, seguito: la striscia «chi mi chiama» resta 4 periodi. Qui i filtri nascondono tutte le altre righe: con la riga

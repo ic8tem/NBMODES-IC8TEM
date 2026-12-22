@@ -18212,10 +18212,10 @@ Controlla l&apos;antenna</translation>
     <message>
         <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
 Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
-Keywords always work in both windows.</source>
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
         <translation>Le righe nascoste in Attività di banda da questi filtri, da CQ/73 o dalle scelte Nascondi spariscono anche da Frequenza RX. Restano le righe per te e del DX in corso.
 Spenta: Frequenza RX mostra anche chi è nascosto in Attività di banda, così vedi chi chiama sopra il DX.
-Le parole chiave valgono sempre in tutte e due le finestre.</translation>
+Le parole chiave valgono in tutte e due le finestre anche con la pillola spenta, tranne che per le righe per te e del DX in corso.</translation>
     </message>
     <message>
         <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).

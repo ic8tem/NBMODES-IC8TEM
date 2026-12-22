@@ -222,7 +222,7 @@ namespace nbm
   enum class LineView {Everywhere, RxFrequencyOnly, Nowhere};
   struct LineFacts
   {
-    bool keywordRejected {false};      // parole chiave: la riga si scarta
+    bool keywordRejected {false};      // parole chiave: la riga si scarta (mai le righe alwaysShown, voce 616)
     bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
     bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
     bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»

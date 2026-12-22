@@ -16850,6 +16850,13 @@ bool MainWindow::nbmFilterAlwaysShown (DecodedText const& decoded) const
                            +baseOf);
 }
 
+// «TNX 73 GL» non porta nominativi, ma con un DX in corso puo' essere suo, e il suo 73 chiude il QSO
+bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const
+{
+  return (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
+    && DecodeOutputPlan::freeTextWithoutSender (decoded);
+}
+
 // IC8TEM-Claude (22/12, voce 561, IK0NHT): gli stessi filtri di Attivita' di banda anche in Frequenza RX, se scelto.
 // hiddenByVisibility: i filtri fuori dalla finestra Filtri (gia' lavorati, LoTW, territori...), gia' calcolati da chi
 // chiama. Cambia solo la vista: ALL.TXT, auto-sequenza, Multi Answer e UDP non passano di qui
@@ -16859,8 +16866,7 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   nbm::RxFrequencyLine line;
   line.averaged = averaged;
   line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);
-  line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
-    && DecodeOutputPlan::freeTextWithoutSender (decoded);
+  line.freeTextInQso = nbmFreeTextInQso (decoded);
   line.hiddenByVisibility = hiddenByVisibility;
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();   // voce 576
   if (nbmCqOnlyFilters ())
@@ -16884,7 +16890,6 @@ bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const
 {
   if (!m_config.AlwaysPass ()) return false;
   DecodeOutputPlan::KeywordFilterContext words;
-  words.mode = m_mode;
   words.specOp = m_specOp;
   words.filterBySecondWord = m_config.filters_for_word2 ();
   words.alwaysPass = true;
@@ -17176,7 +17181,7 @@ void MainWindow::nbmFilterDialog ()
   fRx->setToolTip (tr ("The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. "
                        "Lines for you and for the current DX stay.\n"
                        "Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.\n"
-                       "Keywords always work in both windows."));
+                       "Keywords work in both windows even when this is off, except for the lines for you and for the current DX."));
   og2->addWidget (fRx);
   og2->addStretch (1);
   optV->addLayout (og2);

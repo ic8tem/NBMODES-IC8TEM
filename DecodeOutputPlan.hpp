@@ -79,7 +79,6 @@ namespace DecodeOutputPlan
 
   struct KeywordFilterContext
   {
-    QString mode;
     SpecialOperatingActivity specOp {SpecialOperatingActivity::NONE};
     bool alreadyFiltered {false};
     bool filterBySecondWord {false};
@@ -93,6 +92,11 @@ namespace DecodeOutputPlan
     bool bypass {false};
     bool pounce {false};
     AutoRespondPolicy respondPolicy {AutoRespondPolicy::None};
+    // IC8TEM-Claude (22/12, voce 616; regola della voce 114: i messaggi per me non si nascondono MAI): la riga e' per me o
+    // del DX in corso (nbm::alwaysShown), o e' testo libero durante un QSO («TNX 73 GL»). «nascondi» e «mostra solo» la
+    // buttavano via: ne' Frequenza RX, ne' Multi Answer, ne' auto-sequenza. Ora fanno come le scelte «Nascondi»: la tolgono
+    // solo da Attivita' di banda
+    bool alwaysShown {false};
   };
 
   struct KeywordFilterDecision

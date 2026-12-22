@@ -4754,6 +4754,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   ctx.mode = m_mode;
   ctx.pounce = pounce;
   ctx.respondPolicy = autoRespondPolicy ();
+  ctx.alwaysShown = (ctx.blacklisted || ctx.whitelisted) && nbmFilterAlwaysShown (decodedtext);   // voce 616
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
@@ -21836,6 +21837,10 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
+  // voce 616: per chi legge il registro di un tester, perche' la riga e' solo in Frequenza RX
+  if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
+    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): riga per me o del DX in corso, tolta solo da Attivita' di banda: "
+              << decodedtext.string ().simplified ().toStdString ());
   if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
 }
@@ -21844,7 +21849,6 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   DecodedText const& decodedtext, bool initiallyFiltered, DecodeClassification const * classification) const
 {
   DecodeOutputPlan::KeywordFilterContext keywordContext;
-  keywordContext.mode = m_mode;
   keywordContext.specOp = m_specOp;
   keywordContext.alreadyFiltered = initiallyFiltered;
   keywordContext.filterBySecondWord = m_config.filters_for_word2();
@@ -21858,6 +21862,8 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   keywordContext.bypass = ui->cbBypass->isChecked();
   keywordContext.pounce = pounce;
   keywordContext.respondPolicy = autoRespondPolicy ();
+  keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled)   // voce 616: solo se serve
+    && (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext));
   auto keywordDecision = DecodeOutputPlan::decideKeywordFilter(decodedtext, keywordContext);
   if (!keywordDecision.continueProcessing) return keywordDecision;
 
