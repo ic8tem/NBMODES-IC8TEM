@@ -2136,6 +2136,7 @@ private:
   void nbmSdrTxNotify ();
   int m_nbmSdrTxSent {-1};
   double m_nbmSdrDial {0};
+  double m_nbmSdrShift {0};            // voce 565: correzione Doppler data alla radio, per l'I/Q dell'IC-7610
   void nbmLogResources ();
   // P2: finestre per famiglia di modi, WAV salvati conservati per N giorni
   static QString nbmModeFamily (QString const& mode);

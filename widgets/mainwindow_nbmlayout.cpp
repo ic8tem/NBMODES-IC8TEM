@@ -5646,6 +5646,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
               QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
           }
+        // voce 565: la correzione Doppler data alla radio (l'I/Q dell'IC-7610 si sposta con lei)
+        double const shift = m_config.is_transceiver_online () ? double (m_operatingFrequency.desiredRxCorrection ()) : 0.0;
+        if (shift != m_nbmSdrShift)
+          {
+            m_nbmSdrShift = shift;
+            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
+              QMetaObject::invokeMethod (sdr, "setRadioShift", Qt::QueuedConnection, Q_ARG (double, shift));
+          }
       });
     t->start ();
     if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SDR_DEMO"))
@@ -18764,6 +18772,10 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   c["iqOutCenterHz"] = m_settings->value ("NBM/Sdr/IqOutCenterMHz", 144.125).toDouble () * 1e6;
   c["iqOutHost"] = m_settings->value ("NBM/Sdr/IqOutHost", QStringLiteral ("127.0.0.1")).toString ();
   c["iqOutPort"] = m_settings->value ("NBM/Sdr/IqOutPort", 50004).toInt ();
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): seconda porta (MAP65 e
+  // QMAP insieme) e livello fermo per le misure di rumore di Sole e Luna
+  c["iqOutPort2"] = m_settings->value ("NBM/Sdr/IqOutPort2", 50005).toInt ();
+  c["iqOutHold"] = m_settings->value ("NBM/Sdr/IqOutHold", false).toBool ();
   c["sdrplayLna"] = m_settings->value ("NBM/Sdr/SdrplayLna", 2).toInt ();
   c["angelApi"] = m_settings->value ("NBM/Sdr/AngelApi", "127.0.0.1:8091").toString ();   // popup 9: SDRangel
   c["angelUdp"] = m_settings->value ("NBM/Sdr/AngelUdp", 9998).toInt ();
@@ -18861,9 +18873,11 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non
   // parte, quindi «Ricevi dall'SDR» qui non conta: l'SDR serve solo per secondo canale e banda larga.
   bool const wideOn = !c.value ("wideDials").toList ().isEmpty () || c["iqOut"].toBool ();   // voce 394: anche l'uscita I/Q
-  if (nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
+  // voce 565: a Monitor spento MAP65 e QMAP ricevono lo stesso (se la sorgente audio e' gia' partita ci pensa lei)
+  bool const iqAlone = !m_monitoring && c["iqOut"].toBool () && c["iqOutCenterHz"].toDouble () > 0;
+  if (iqAlone || nbm::tciiq::startIqBeside (m_tci_audio, c["ch2Enabled"].toBool (), wideOn))
     {
-      if (c["enabled"].toBool () || c["ch2FollowDial"].toBool ())   // voce 396: anche col doppio ascolto
+      if (m_tci_audio && (c["enabled"].toBool () || c["ch2FollowDial"].toBool ()))   // voce 396: anche col doppio ascolto
         LOG_INFO ("SDR: audio di ricezione dal TCI, l'SDR serve solo per " << (wideOn ? "la banda larga o l'uscita I/Q" : "il secondo canale"));
       QMetaObject::invokeMethod (sdr, "startSecondOnly", Qt::QueuedConnection);
     }

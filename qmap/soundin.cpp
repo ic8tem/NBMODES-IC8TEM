@@ -1,6 +1,8 @@
 #include "soundin.h"
 #include "qmap_runtime_config.h"
 #include "Network/LinradPacket.hpp"
+#include "Network/LinradSequence.hpp"
+#include "map65/half_symbol_scheduler.h"
 #include <math.h>
 
 #ifdef Q_OS_WIN32
@@ -161,8 +163,9 @@ void SoundInThread::inputUDP()
 
   // Set this socket's total buffer space for received UDP packets
   // (the same time span of data as at 96 kHz, whatever the rate)
+  // IC8TEM-Claude (22/12, voce 565): 2 MB a 96 kHz (prima 141600 byte, 0,18 s: una pausa del PC e si perdevano pacchetti)
   udpSocket->setSocketOption (QUdpSocket::ReceiveBufferSizeSocketOption,
-                              141600 * (qmap_runtime::activeRateHz() / 96000.0));
+                              int (LinradSequence::SocketBytes * (qmap_runtime::activeRateHz() / 96000.0)));
 
   bool qe = quitExecution;
   LinradPacketBuffer<512> b;
@@ -173,7 +176,10 @@ void SoundInThread::inputUDP()
   int k=0;
   int nsec;
   int ntr;
-  int nhsym0=0;
+  // IC8TEM-Claude (22/12, voce 565): silenzio al posto dei pacchetti persi; gli spettri si fanno uno alla volta, anche
+  // quando la finestra e' occupata, come gia' in MAP65 (prima uno saltato spostava l'ora di partenza del decoder)
+  LinradSequence sequence;
+  Map65HalfSymbolScheduler spectrumScheduler;
 
   // Main loop for input of UDP packets over the network:
   while (!qe) {
@@ -199,11 +205,13 @@ void SoundInThread::inputUDP()
 // Reset buffer pointer and symbol number at start of minute
       if(ntr < ntr0 or !m_monitoring or m_TRperiod!=m_TRperiod0) {
         k=0;
-        nhsym0=0;
+        spectrumScheduler.reset ();
         m_TRperiod0=m_TRperiod;
       }
 
       ntr0=ntr;
+      int const lost = sequence.missing (b.iblk);
+      if (lost < 0) continue;                      // pacchetto ripetuto o in ritardo
 
       // Keep period tracking active while unsupported audio is discarded.
       if (b.nrx != 1 && b.nrx != -1) {
@@ -218,21 +226,23 @@ void SoundInThread::inputUDP()
       if(m_monitoring) {
         m_nrx=b.nrx;
 
+        qmap_set_npairs_active(iz);
+        for (int n = LinradSequence::fill (lost, ms % (1000 * m_TRperiod), iz, qmap_runtime::activeRateHz(), k);
+             n > 0 && (k+iz) <= qmap_runtime::activeNsmax(); --n) {
+          LinradPacketBuffer<512> silence {};
+          silence.nrx = b.nrx;
+          int nsam=-1;
+          recvpkt_(&nsam, &silence.iblk, &silence.nrx, &k, silence.d8, silence.d8, &m_dB);
+        }
+
         // If buffer will not overflow, move data into datcom_
         if ((k+iz) <= qmap_runtime::activeNsmax()) {
           int nsam=-1;
-          qmap_set_npairs_active(iz);
           recvpkt_(&nsam, &b.iblk, &b.nrx, &k, b.d8, b.d8, &m_dB);
           datcom_.fcenter=b.cfreq + m_fAdd;
         }
         m_hsym=(k-2048)/(qmap_runtime::activeRateHz()*3/20);   //0.15 s * rate = 14400 at 96 kHz
-        if(m_hsym != nhsym0) {
-          if(!m_dataSinkBusy) {
-            m_dataSinkBusy=true;
-            emit readyForFFT(k);         //Signal to compute new FFTs
-          }
-          nhsym0=m_hsym;
-        }
+        if (spectrumScheduler.claim_next (m_hsym, m_dataSinkBusy)) emit readyForFFT(k);   //Signal to compute new FFTs
       }
     }
   }

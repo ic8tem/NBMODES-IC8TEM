@@ -8,6 +8,7 @@
 #define NBM_SDR_INPUT_HPP
 
 #include "Audio/AudioInputSource.hpp"
+#include <QHostAddress>
 #include <QList>
 #include <QMutex>
 #include <QPointer>
@@ -27,7 +28,7 @@
 
 class QTimer;
 class SoundInput;
-namespace nbm {class IqChannel; class IqDecimator; class IqOut; class SmartBlanker;}
+namespace nbm {class IqChannel; class IqDecimator; class IqOut; class LinradStream; class SmartBlanker;}
 class QUdpSocket;
 
 namespace nbm
@@ -84,10 +85,15 @@ namespace nbm
     // nbSmart (bool, voce 50: noise blanker «smart» sull'I/Q, spento di serie), nbSmartDb (soglia, 14 dB);
     // senza la chiave nbSmart vale la variabile d'ambiente NBM_SDR_NBSMART (1 = acceso, oppure la soglia in dB);
     // voce 392: ppm (correzione del quarzo dell'SDR), txPause (bool, di serie acceso: niente banda larga ne' secondo
-    // canale mentre si trasmette)
+    // canale mentre si trasmette);
+    // voce 565, uscita I/Q per MAP65 e QMAP: iqOut (bool), iqOutCenterHz (RF), iqOutHost (indirizzo IP), iqOutPort,
+    // iqOutPort2 (seconda porta, 0 = nessuna: MAP65 e QMAP aperti insieme), iqOutHold (livello fermo, misure di rumore)
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
+    // voce 565: di quanto la radio e' spostata dalla sintonia (correzione Doppler via CAT). L'I/Q dell'IC-7610 e' centrato
+    // sulla frequenza vera della radio: senza questo MAP65 e QMAP mostravano tutto spostato della correzione
+    Q_SLOT void setRadioShift (double hz);
     Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
     bool sdrActive () const {return sdrMain_;}
 
@@ -131,6 +137,13 @@ namespace nbm
     int wideDecimation () const {return wideDecK_;}   // voce 380, punto 4: passi della decimazione comune (prove)
     // IC8TEM-Claude (16/12, voce 44b S7): avviso del motore per l'operatore (KiwiSDR pieno, password, ritardo alto)
     Q_SIGNAL void sdrWarning (QString text) const;
+    // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): stato dell'uscita I/Q
+    // per la finestra MAP65 e QMAP, ogni 2 s e quando cambia. Prima un'uscita fuori banda si vedeva solo nel registro.
+    // state: IqOutState; receiver, rateHz e centerRfHz: il ricevitore; outRfHz: centro mandato; noiseDb: rumore del
+    // ricevitore nei 96 kHz (dB sul fondo scala, 0 = non misurato); packets: pacchetti al secondo
+    enum IqOutState {IqOutOff, IqOutSending, IqOutNoSamples, IqOutRateTooLow, IqOutOutOfBand, IqOutBadAddress};
+    Q_SIGNAL void iqOutStatus (int state, QString receiver, double rateHz, double centerRfHz, double outRfHz,
+                               double noiseDb, int packets) const;
 
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
@@ -144,7 +157,12 @@ namespace nbm
     // QO-100 (corregge gia' il beacon), con IC-7610 e TCI (I/Q della radio) e con rtl_tcp se l'indirizzo ha gia' ppm=
     double ppmEff () const;
     bool iqOnlyNeeded () const;                         // voce 394: secondo canale, banda larga o uscita I/Q
-    void sendIqOut (std::vector<std::complex<float>>& iq, bool mute);
+    void sendIqOut (std::vector<std::complex<float>> const& iq, bool mute);
+    bool iqOutFits () const;                            // voce 565: i 96 kHz stanno nella banda dell'SDR
+    void tuneForIqOut (double ifMain, double if2);      // sposta l'SDR per l'uscita I/Q, se puo' (da applyDial)
+    void setIqDests ();                                 // indirizzo e porte di MAP65 e QMAP
+    int iqOutState () const;
+    void reportIqOut (int state);
     double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
@@ -153,7 +171,7 @@ namespace nbm
     void startSide ();
     void stopSide ();
     void sideLoop ();
-    void pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs);
+    void pushSide (std::complex<float> const * x, int n, qint64 arrivedMs, double fs, bool onlyIqOut);
     QString statusText () const;                       // voce 381: riga «SDR …: kS/s, centro …» del registro
 
     SoundInput * card_;
@@ -208,6 +226,7 @@ namespace nbm
       quint64 gen {0};
       quint64 cgen {0};                                // centro dell'SDR all'arrivo (sideCenterGen_)
       size_t gap {0};                                  // campioni scartati subito prima (coda piena): diventano silenzio
+      bool onlyIqOut {false};                          // voce 565: Monitor spento o radio in TX, serve solo all'uscita I/Q
     };
     std::thread side_;
     std::mutex sideMutex_;                             // protegge sideQueue_, sidePool_, sideQueued_, sideStop_
@@ -257,10 +276,20 @@ namespace nbm
     QString iqOutKey_;                                 // FI|frequenza di campionamento con cui e' fatto iqOut_
     double iqOutRf_ {0};
     double iqOutWarnAt_ {-1};                          // centro dell'SDR per cui si e' gia' avvisato (fuori banda)
-    bool iqHostWarned_ {false};
-    std::vector<std::complex<float>> iqRest_;          // meno di un pacchetto, per il giro dopo (thread di pump)
-    QUdpSocket * iqSock_ {nullptr};
-    quint16 iqBlock_ {0};
+    // IC8TEM-Claude (22/12, voce 565): pacchetti, livello e tempi (thread di pump); un socket per ogni programma
+    std::unique_ptr<LinradStream> iqStream_;
+    struct IqDest
+    {
+      QHostAddress host;
+      quint16 port;
+      QUdpSocket * socket;
+    };
+    std::vector<IqDest> iqDests_;
+    QString iqDestKey_;
+    double iqOutTuned_ {0};                            // centro chiesto all'SDR per la sola uscita I/Q
+    double radioShift_ {0};                            // correzione Doppler della radio (setRadioShift)
+    qint64 iqPackets_ {0}, iqStatusMs_ {0};            // pacchetti spediti dall'ultimo iqOutStatus, e quando
+    int iqOutSent_ {0};                                // ultimo stato mandato
     // IC8TEM-Claude (9/12, QO-100)
     std::vector<std::complex<float>> qoRing_;          // ultimi campioni I/Q (protetto da mutex_)
     size_t qoPos_ {0};

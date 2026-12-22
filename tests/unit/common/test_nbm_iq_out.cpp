@@ -1,8 +1,12 @@
 // IC8TEM-Claude (12/12, voce 394, IC8TEM: «1 2 3» sulle funzioni di JTSkimmer di VE3NEA, F19): prove dell'uscita I/Q a
 // 96 kHz per QMAP/MAP65 (Audio/NbmIqOut.hpp): tono nella banda al posto giusto, tono fuori banda tolto, 96000 campioni
 // al secondo da 2,4 MS/s e da 192 kS/s, pacchetto Linrad da 1416 byte con coniugato e segno alternato.
+// IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): livello automatico,
+// pacchetti in passo con l'orologio e centro del ricevitore. La catena intera con i decoder veri sta in
+// test_nbm_iq_map65 e test_nbm_iq_qmap.
 #include <QtTest>
 #include <cstring>
+#include <random>
 #include "Audio/NbmIqOut.hpp"
 
 namespace
@@ -24,6 +28,55 @@ namespace
     for (int i = 0; i < n; ++i) x[size_t (i)] = std::complex<float> (std::polar (0.5, 2 * M_PI * offsetHz * i / fs));
     return x;
   }
+
+  // rumore a 96 kHz con questo valore efficace, e se serve una portante
+  std::vector<std::complex<float>> noise96 (int n, double rms, double carrier = 0, unsigned seed = 1)
+  {
+    std::mt19937 rng {seed};
+    std::normal_distribution<float> g {0.0f, float (rms / std::sqrt (2.0))};
+    std::vector<std::complex<float>> x (static_cast<size_t> (n));
+    for (int i = 0; i < n; ++i)
+      x[size_t (i)] = std::complex<float> {g (rng), g (rng)} + std::complex<float> (std::polar (carrier, 2 * M_PI * 0.1 * i));
+    return x;
+  }
+
+  // i pacchetti usciti: numero di blocco e campioni (con il guadagno, tolti coniugato e segno alternato)
+  struct Sink
+  {
+    std::vector<std::uint16_t> blocks;
+    std::vector<std::complex<float>> samples;
+    bool full {false};
+    bool operator () (char const * bytes, int size)
+    {
+      if (full) return false;
+      if (size != nbm::linrad::Bytes) return true;
+      std::uint16_t blk;
+      std::memcpy (&blk, bytes + 20, 2);
+      blocks.push_back (blk);
+      for (int i = 0; i < nbm::linrad::Pairs; ++i)
+        {
+          float re, im;
+          std::memcpy (&re, bytes + 24 + 8 * i, 4);
+          std::memcpy (&im, bytes + 28 + 8 * i, 4);
+          if ((i & 1) == 0) {re = -re; im = -im;}
+          samples.push_back ({re, -im});
+        }
+      return true;
+    }
+    // campioni a zero consecutivi piu' lunghi
+    int longestSilence () const
+    {
+      int run = 0, best = 0;
+      for (auto const& s : samples)
+        {
+          run = s == std::complex<float> {0, 0} ? run + 1 : 0;
+          best = std::max (best, run);
+        }
+      return best;
+    }
+  };
+
+  std::int64_t constexpr Start {1000000LL * 60000 + 5000};   // 5 secondi dentro un minuto
 }
 
 class TestNbmIqOut : public QObject
@@ -110,6 +163,164 @@ private Q_SLOTS:
     QCOMPARE (im0, 20.0f);
     QCOMPARE (re1, 10.0f);                                            // campione dispari: solo coniugato
     QCOMPARE (im1, -20.0f);
+  }
+
+  // voce 565: a 96 kS/s un centro non al kHz intero resta in banda (MAP65 e QMAP usano +-45 kHz)
+  void band_at_96k ()
+  {
+    QVERIFY (nbm::IqOut (96000, 144125437, 144125000).inBand ());
+    QVERIFY (!nbm::IqOut (96000, 144128000, 144125000).inBand ());
+  }
+
+  // il rumore esce sempre allo stesso livello, qualunque sia il ricevitore e anche con una portante forte
+  void level_data ()
+  {
+    QTest::addColumn<double> ("rms");
+    QTest::addColumn<double> ("carrier");
+    QTest::newRow ("TCI") << 1e-6 << 0.0;
+    QTest::newRow ("IC-7610") << 2e-5 << 0.0;
+    QTest::newRow ("SDRplay") << 5e-3 << 0.0;
+    QTest::newRow ("portante forte") << 1e-4 << 0.1;
+  }
+  void level ()
+  {
+    QFETCH (double, rms);
+    QFETCH (double, carrier);
+    nbm::IqLevel level;
+    auto const x = noise96 (96000, rms, carrier);
+    level.feed (x.data (), x.size (), 1);
+    QVERIFY2 (std::abs (20 * std::log10 (level.noise () / rms)) < 0.7, qPrintable (QString::number (level.noise ())));
+    QVERIFY (std::abs (20 * std::log10 (level.gain () * rms / nbm::IqLevel::Target)) < 0.7);
+  }
+
+  // dentro il minuto il guadagno sta fermo (un salto rovinerebbe la decodifica); cambia al minuto dopo, o subito se il
+  // rumore si sposta di oltre 10 dB; col livello fermo non cambia mai
+  void level_holds_inside_the_minute ()
+  {
+    auto const quiet = noise96 (96000, 1e-4), louder = noise96 (96000, 2e-4, 0, 2), much = noise96 (4 * 96000, 1e-2, 0, 3);
+    nbm::IqLevel level;
+    level.feed (quiet.data (), quiet.size (), 1);
+    double const first = level.gain ();
+    level.feed (louder.data (), louder.size (), 1);
+    QCOMPARE (level.gain (), first);
+    level.feed (louder.data (), louder.size (), 2);
+    level.feed (louder.data (), louder.size (), 3);
+    QVERIFY (level.gain () < 0.6 * first);
+    double const second = level.gain ();
+    level.feed (much.data (), much.size (), 3);
+    QVERIFY (level.gain () < 0.05 * second);
+
+    nbm::IqLevel held;
+    held.setHold (true);
+    held.feed (quiet.data (), quiet.size (), 1);
+    double const fixed = held.gain ();
+    held.feed (much.data (), much.size (), 2);
+    held.feed (much.data (), much.size (), 3);
+    QCOMPARE (held.gain (), fixed);
+  }
+
+  // sorgente regolare: tutti i campioni, blocchi in fila, niente silenzio in mezzo
+  void stream_regular ()
+  {
+    nbm::LinradStream stream;
+    stream.setCenter (144125437.0);
+    QCOMPARE (stream.center (), 144125000.0);
+    Sink sink;
+    auto const x = noise96 (1920, 1e-3);
+    for (int i = 0; i < 500; ++i) stream.feed (x.data (), x.size (), Start + 20 * i, false, std::ref (sink));
+    QCOMPARE (int (sink.samples.size ()), 500 * 1920 / nbm::linrad::Pairs * nbm::linrad::Pairs);
+    for (size_t i = 1; i < sink.blocks.size (); ++i) QCOMPARE (int (sink.blocks[i]), int (sink.blocks[i - 1]) + 1);
+    QVERIFY (sink.longestSilence () < 5);
+  }
+
+  // il ricevitore si ferma 3 secondi e poi manda in un colpo quello che aveva in memoria: al posto del buco c'e'
+  // silenzio, i campioni vecchi si scartano e a fine minuto il conto torna con l'orologio
+  void stream_source_stops ()
+  {
+    nbm::LinradStream stream;
+    stream.setCenter (144125000.0);
+    Sink sink;
+    auto const x = noise96 (1920, 1e-3), burst = noise96 (3 * 96000, 1e-3, 0, 4);
+    std::int64_t t = Start;
+    for (int i = 0; i < 100; ++i, t += 20) stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    for (int i = 0; i < 150; ++i, t += 20) stream.feed (nullptr, 0, t, false, std::ref (sink));
+    int const silence = sink.longestSilence ();
+    QVERIFY2 (silence > 2.4 * 96000 && silence < 3.1 * 96000, qPrintable (QString::number (silence)));
+    stream.feed (burst.data (), burst.size (), t, false, std::ref (sink));
+    for (int i = 0; i < 100; ++i, t += 20) stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    double const seconds = double (sink.samples.size ()) / 96000.0, clock = double (t - Start) / 1000.0;
+    QVERIFY2 (std::abs (seconds - clock) < 0.6, qPrintable (QString {"%1 s di campioni in %2 s"}.arg (seconds).arg (clock)));
+    for (size_t i = 1; i < sink.blocks.size (); ++i) QCOMPARE (int (sink.blocks[i]), int (sink.blocks[i - 1]) + 1);
+  }
+
+  // ricevitore spento da oltre 5 minuti: niente piu' pacchetti (MAP65 e QMAP lo dicono); poi si riparte
+  void stream_gives_up_and_restarts ()
+  {
+    nbm::LinradStream stream;
+    stream.setCenter (144125000.0);
+    Sink sink;
+    auto const x = noise96 (1920, 1e-3);
+    std::int64_t t = Start;
+    for (int i = 0; i < 100; ++i, t += 20) stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    for (; t < Start + 330000; t += 100) stream.feed (nullptr, 0, t, false, std::ref (sink));
+    QVERIFY (!stream.running ());
+    size_t const before = sink.blocks.size ();
+    QCOMPARE (stream.feed (nullptr, 0, t, false, std::ref (sink)), 0);
+    stream.feed (x.data (), x.size (), t + 20, false, std::ref (sink));
+    QVERIFY (stream.running ());
+    QCOMPARE (int (sink.blocks.size () - before), 11);          // 1920 campioni: 11 pacchetti, niente arretrati
+  }
+
+  // nella propria trasmissione escono zeri, e i tempi non cambiano
+  void stream_mute ()
+  {
+    nbm::LinradStream stream;
+    stream.setCenter (144125000.0);
+    Sink sink;
+    auto const x = noise96 (1920, 1e-3);
+    for (int i = 0; i < 300; ++i) stream.feed (x.data (), x.size (), Start + 20 * i, i >= 100 && i < 200, std::ref (sink));
+    QVERIFY (std::abs (sink.longestSilence () - 192000) < 10);
+    QCOMPARE (int (sink.samples.size ()), 300 * 1920 / nbm::linrad::Pairs * nbm::linrad::Pairs);
+  }
+
+  // rete bloccata: si tiene poco piu' di un secondo, il resto manca ma si vede dal numero di blocco
+  void stream_network_blocked ()
+  {
+    nbm::LinradStream stream;
+    stream.setCenter (144125000.0);
+    Sink sink;
+    auto const x = noise96 (1920, 1e-3);
+    std::int64_t t = Start;
+    for (int i = 0; i < 50; ++i, t += 20) stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    size_t const at = sink.blocks.size ();
+    sink.full = true;
+    for (int i = 0; i < 500; ++i, t += 20) stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    sink.full = false;
+    stream.feed (x.data (), x.size (), t, false, std::ref (sink));
+    int const jump = int (sink.blocks[at]) - int (sink.blocks[at - 1]) - 1;
+    QVERIFY2 (jump > 7 * 96000 / nbm::linrad::Pairs, qPrintable (QString::number (jump)));
+    // numero di blocco x 174 = campioni passati: il ricevente sa quanti ne mancano
+    double const counted = double (sink.blocks.back () - sink.blocks.front () + 1) * nbm::linrad::Pairs;
+    QVERIFY (std::abs (counted - 551 * 1920.0) < 2 * nbm::linrad::Pairs);
+  }
+
+  // il centro del ricevitore: la riga dello zero fuori dai 90 kHz se si puo', gli altri canali sempre dentro
+  void receiver_centre ()
+  {
+    double c = 0;
+    QVERIFY (nbm::iqOutCenter (144125000, 192000, {}, c));
+    QCOMPARE (c, 144078000.0);
+    QVERIFY (nbm::iqOutCenter (144125000, 2000000, {}, c));
+    QCOMPARE (c, 143625000.0);
+    QVERIFY (nbm::iqOutCenter (144125000, 96000, {}, c));
+    QCOMPARE (c, 144125000.0);
+    QVERIFY (!nbm::iqOutCenter (144125000, 48000, {}, c));
+    // un canale a 144,360 con 384 kS/s: ci stanno tutti e due solo col centro in mezzo
+    QVERIFY (nbm::iqOutCenter (144125000, 384000, {{144360050, 144364950}}, c));
+    QVERIFY (c - 192000 <= 144079000.5 && c + 192000 >= 144364949.5);
+    c = 7;
+    QVERIFY (!nbm::iqOutCenter (144125000, 192000, {{144360050, 144364950}}, c));
+    QCOMPARE (c, 7.0);
   }
 };
 

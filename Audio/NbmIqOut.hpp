@@ -10,8 +10,10 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <utility>
 #include <vector>
 
 namespace nbm
@@ -23,6 +25,9 @@ namespace nbm
   {
   public:
     static constexpr double OutRate = 96000.0;
+    // voce 565: la banda che serve attorno al centro (MAP65 e QMAP usano +-45 kHz, il filtro qui taglia a 46). Prima
+    // erano +-48: a 96 kS/s bastava un DDS non al kHz intero per restare «fuori banda»
+    static constexpr double HalfBand = 46000.0;
     static constexpr int Half2 = 64;        // stadio 2: 128 prese per uscita
     static constexpr int Phases = 1024;     // tabella polifase: 1024 x 128 float = 512 KB
 
@@ -78,8 +83,8 @@ namespace nbm
     }
 
     bool rateOk () const {return fsIn_ >= OutRate;}
-    // i 96 kHz attorno all'uscita stanno dentro la banda dell'SDR
-    bool inBand () const {return rateOk () && std::abs (out_ - center_) + 0.5 * OutRate <= 0.5 * fsIn_;}
+    // la banda utile attorno all'uscita sta dentro quella dell'SDR
+    bool inBand () const {return rateOk () && std::abs (out_ - center_) + HalfBand <= 0.5 * fsIn_;}
     void setCenter (double streamCenterHz)
     {
       if (streamCenterHz == center_) return;
@@ -191,6 +196,269 @@ namespace nbm
           std::memcpy (dst + 28 + 8 * i, &im, 4);
         }
     }
+  }
+
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): livello automatico
+  // dell'uscita I/Q. MAP65 e QMAP portano ogni segnale trovato in interi a 16 bit: col guadagno fisso di prima (70000) e
+  // un ricevitore dal rumore basso (provato con quello di IC-7610 e TCI: 1e-4 e 1e-6 del fondo scala) il misuratore dei
+  // due programmi restava a 0 dB, MAP65 perdeva tutti i Q65 e QMAP i piu' deboli. Qui si misura il rumore e lo si porta
+  // sempre allo stesso valore. Il rumore e' la mediana di uno spettro di 256 righe: un segnale forte o la riga dello zero
+  // occupano poche righe e non spostano il guadagno.
+  class IqLevel
+  {
+  public:
+    static constexpr double Target = 64.0;     // rumore nei 96 kHz (valore efficace): 36 dB in QMAP, 33 in MAP65
+    static constexpr int N = 256;              // righe da 375 Hz
+    static constexpr int Need = 24;            // spettri per una misura
+    static constexpr int Hop = 2048;           // uno spettro ogni 21 ms: una misura ogni mezzo secondo
+
+    IqLevel ()
+      : window_ (std::size_t (N)), twiddle_ (std::size_t (N / 2)), part_ (std::size_t (N)), sum_ (std::size_t (N), 0.0)
+    {
+      for (int i = 0; i < N; ++i)
+        {
+          double const w = 0.5 - 0.5 * std::cos (2 * M_PI * (i + 0.5) / N);
+          window_[std::size_t (i)] = float (w);
+          windowPower_ += w * w;
+        }
+      for (int i = 0; i < N / 2; ++i)
+        twiddle_[std::size_t (i)] = {float (std::cos (2 * M_PI * i / N)), float (-std::sin (2 * M_PI * i / N))};
+    }
+
+    // campioni a 96 kHz prima del guadagno; minute = minuto UTC (il guadagno si ritocca al cambio di minuto)
+    void feed (std::complex<float> const * x, std::size_t n, std::int64_t minute)
+    {
+      for (std::size_t i = 0; i < n; ++i)
+        {
+          if (wait_ > 0)
+            {
+              std::size_t const skip = std::min (n - i, std::size_t (wait_));
+              wait_ -= int (skip);
+              i += skip - 1;
+              continue;
+            }
+          part_[std::size_t (fill_)] = x[i];
+          if (++fill_ < N) continue;
+          fill_ = 0;
+          wait_ = Hop - N;
+          addSpectrum ();
+          // la prima misura si usa subito, con quello che c'e': i primi pacchetti hanno gia' un livello buono
+          if (count_ >= Need || (gain_ <= 0 && count_ >= 1)) measure (minute);
+        }
+    }
+
+    // livello fermo: il guadagno trovato non cambia piu' (misure di rumore di Sole e Luna)
+    void setHold (bool on) {hold_ = on;}
+    double gain () const {return gain_ > 0 ? gain_ : 70000.0;}
+    double noise () const {return noise_;}      // valore efficace nei 96 kHz, fondo scala = 1; 0 = non misurato
+    void reset ()
+    {
+      gain_ = noise_ = 0;
+      fill_ = count_ = far_ = 0;
+      wait_ = Hop;
+      settled_ = false;
+      std::fill (sum_.begin (), sum_.end (), 0.0);
+    }
+
+  private:
+    void addSpectrum ()
+    {
+      std::complex<float> a[N];
+      for (int i = 0, j = 0; i < N; ++i)       // inversione dei bit
+        {
+          a[j] = part_[std::size_t (i)] * window_[std::size_t (i)];
+          int bit = N >> 1;
+          for (; j & bit; bit >>= 1) j ^= bit;
+          j |= bit;
+        }
+      for (int len = 2; len <= N; len <<= 1)
+        for (int i = 0; i < N; i += len)
+          for (int k = 0; k < len / 2; ++k)
+            {
+              std::complex<float> const w = twiddle_[std::size_t (k * (N / len))];
+              std::complex<float> const u = a[i + k], b = a[i + k + len / 2];
+              std::complex<float> const v {b.real () * w.real () - b.imag () * w.imag (),
+                                           b.real () * w.imag () + b.imag () * w.real ()};
+              a[i + k] = u + v;
+              a[i + k + len / 2] = u - v;
+            }
+      double all = 0;
+      for (int i = 0; i < N; ++i) all += std::norm (a[i]);
+      if (!(all > 0) || !std::isfinite (all)) return;   // silenzio (pausa in trasmissione) o campioni rotti: non e' rumore
+      for (int i = 0; i < N; ++i) sum_[std::size_t (i)] += std::norm (a[i]);
+      ++count_;
+    }
+
+    void measure (std::int64_t minute)
+    {
+      std::vector<double> inside;              // +-40 kHz: i bordi sono attenuati dal filtro
+      int const half = int (40000.0 * N / 96000.0);
+      for (int i = -half; i <= half; ++i) inside.push_back (sum_[std::size_t ((i + N) % N)]);
+      std::nth_element (inside.begin (), inside.begin () + std::ptrdiff_t (inside.size () / 2), inside.end ());
+      noise_ = std::sqrt (inside[inside.size () / 2] / (count_ * windowPower_));
+      bool const full = count_ >= Need;
+      std::fill (sum_.begin (), sum_.end (), 0.0);
+      count_ = 0;
+      if (!(noise_ > 0)) return;
+      double const want = Target / noise_;
+      double const db = gain_ > 0 ? 20 * std::log10 (want / gain_) : 0;
+      // guadagno fermo durante il minuto (i decoder confrontano pezzi lontani); si ritocca al cambio di minuto, o dopo
+      // 2-3 s se il ricevitore ha cambiato davvero livello
+      far_ = std::abs (db) > 10 ? far_ + 1 : 0;
+      if (gain_ <= 0 || (!settled_ && full) || (!hold_ && (far_ >= 5 || (minute != minute_ && std::abs (db) > 1))))
+        {
+          gain_ = want;
+          far_ = 0;
+        }
+      if (full) settled_ = true;
+      minute_ = minute;
+    }
+
+    std::vector<float> window_;
+    std::vector<std::complex<float>> twiddle_, part_;
+    std::vector<double> sum_;
+    double windowPower_ {0}, gain_ {0}, noise_ {0};
+    int fill_ {0}, wait_ {Hop}, count_ {0}, far_ {0};   // i primi 21 ms si saltano: e' il transitorio dei filtri
+    std::int64_t minute_ {-1};
+    bool hold_ {false}, settled_ {false};
+  };
+
+  // voce 565: dal flusso a 96 kHz ai pacchetti di Linrad, sempre in passo con l'orologio.
+  // - Il centro e' un numero intero di kHz: MAP65 e QMAP lo arrotondano, e con 144,1255 MHz mostravano tutto 500 Hz fuori
+  //   posto. Chi sposta l'uscita (IqOut) usa lo stesso centro arrotondato.
+  // - MAP65 e QMAP contano i campioni dall'inizio del minuto: se la sorgente si ferma (la radio in trasmissione) o perde
+  //   campioni, quello che manca diventa silenzio, e i campioni arrivati in ritardo dopo il silenzio si buttano. Prima
+  //   tutto il resto del minuto era spostato e non usciva niente (Q65-30 dopo la propria trasmissione).
+  class LinradStream
+  {
+  public:
+    static double roundCenter (double rfHz) {return 1000.0 * std::floor (rfHz / 1000.0 + 0.5);}
+
+    void setCenter (double rfHz) {center_ = roundCenter (rfHz);}
+    double center () const {return center_;}
+    void setHold (bool on) {level_.setHold (on);}
+    double gain () const {return level_.gain ();}
+    double noise () const {return level_.noise ();}
+    std::uint16_t block () const {return block_;}
+    bool running () const {return running_;}
+    // sorgente riaperta o frequenza cambiata: via quello che resta e la misura del livello
+    void restart ()
+    {
+      rest_.clear ();
+      level_.reset ();
+      running_ = stalled_ = false;
+    }
+
+    // Da chiamare a ogni giro, anche senza campioni (n = 0). utcMs = adesso; mute = propria trasmissione, si mandano zeri.
+    // send (byte, quanti) spedisce un pacchetto e dice se e' andato; restituisce i pacchetti spediti.
+    template <typename Send>
+    int feed (std::complex<float> const * x, std::size_t n, std::int64_t utcMs, bool mute, Send&& send)
+    {
+      if (n > 0) dataMs_ = utcMs;
+      else if (!running_ || utcMs - dataMs_ > Silence)
+        {
+          running_ = false;                    // ricevitore fermo da tanto: MAP65 e QMAP devono dire che non arriva niente
+          return 0;
+        }
+      std::int64_t const minute = utcMs / 60000;
+      std::int64_t const have = std::int64_t (n);
+      if (!running_ || minute != minute_ || utcMs < nowMs_ || utcMs - nowMs_ > 60000)
+        {
+          // al cambio di minuto MAP65 e QMAP ripartono da zero, e il conto con loro (anche se si sposta l'orologio)
+          running_ = true;
+          minute_ = minute;
+          anchorMs_ = utcMs;
+          count_ = -have;
+        }
+      nowMs_ = utcMs;
+      std::int64_t miss = (utcMs - anchorMs_) * PerMs - count_ - have;
+      if (miss > Slack || (stalled_ && n == 0 && miss > 0))
+        {
+          count_ += miss;
+          if (miss > std::int64_t (Keep))      // buco lungo: solo il numero di blocco, il silenzio lo mettono loro
+            {
+              std::int64_t const jump = (miss - std::int64_t (Keep)) / linrad::Pairs + 1;
+              block_ = std::uint16_t (block_ + jump);
+              miss = std::max<std::int64_t> (0, miss - jump * linrad::Pairs);
+            }
+          rest_.insert (rest_.end (), std::size_t (miss), std::complex<float> {0, 0});
+          stalled_ = n == 0;
+        }
+      else if (-miss > Slack && n > 0)
+        {
+          std::size_t const late = std::min (n, std::size_t (-miss));
+          x += late;
+          n -= late;
+        }
+      if (n > 0)
+        {
+          stalled_ = false;
+          count_ += std::int64_t (n);
+          if (mute) rest_.insert (rest_.end (), n, std::complex<float> {0, 0});
+          else
+            {
+              level_.feed (x, n, minute);
+              rest_.insert (rest_.end (), x, x + n);
+            }
+        }
+      if (rest_.size () > 2 * Keep)
+        {
+          // la rete non sta al passo: via i pacchetti piu' vecchi, contati nel numero di blocco
+          std::size_t const lost = (rest_.size () - Keep) / linrad::Pairs;
+          rest_.erase (rest_.begin (), rest_.begin () + std::ptrdiff_t (lost * linrad::Pairs));
+          block_ = std::uint16_t (block_ + lost);
+        }
+      int sent = 0;
+      std::size_t pos = 0;
+      float const scale = float (gain ());
+      int const msOfDay = int (utcMs % 86400000);
+      for (; pos + linrad::Pairs <= rest_.size (); pos += linrad::Pairs)
+        {
+          char bytes[linrad::Bytes];
+          linrad::pack (bytes, center_ / 1e6, msOfDay, block_, rest_.data () + pos, scale);
+          if (!send (static_cast<char const *> (bytes), int (linrad::Bytes))) break;
+          ++block_;
+          ++sent;
+        }
+      rest_.erase (rest_.begin (), rest_.begin () + std::ptrdiff_t (pos));
+      return sent;
+    }
+
+  private:
+    static constexpr std::int64_t PerMs = 96;                        // campioni per millisecondo
+    static constexpr std::int64_t Slack = 48000;                     // mezzo secondo di tolleranza sui tempi della sorgente
+    static constexpr std::int64_t Silence = 300000;                  // silenzio al posto della sorgente: al massimo 5 minuti
+    static constexpr std::size_t Keep = 96000;                       // un secondo
+
+    std::vector<std::complex<float>> rest_;
+    IqLevel level_;
+    double center_ {0};
+    std::uint16_t block_ {0};
+    std::int64_t anchorMs_ {0}, nowMs_ {0}, dataMs_ {0}, minute_ {-1}, count_ {0};
+    bool running_ {false}, stalled_ {false};
+  };
+
+  // voce 565: dove mettere il centro del ricevitore perche' i 96 kHz attorno a outHz stiano nella sua banda, con la riga
+  // dello zero (SDRplay e quasi tutti gli SDR) fuori dai 90 kHz di MAP65 e QMAP appena il campionamento lo permette.
+  // others = tratti [da, a] degli altri canali accesi (stesse frequenze di outHz), che devono restare dentro. Falso se non
+  // ci si sta (o il campionamento e' sotto i 96 kHz): center non si tocca.
+  inline bool iqOutCenter (double outHz, double fs, std::vector<std::pair<double, double>> const& others, double& center)
+  {
+    if (fs < IqOut::OutRate) return false;
+    double const off = std::max (0.0, std::min (fs / 4, fs / 2 - 49000.0));
+    double lo = outHz - IqOut::HalfBand, hi = outHz + IqOut::HalfBand;
+    for (auto const& o : others)
+      {
+        lo = std::min (lo, o.first);
+        hi = std::max (hi, o.second);
+      }
+    for (double const c : {outHz - off, outHz + off, 0.5 * (lo + hi)})
+      if (c - 0.5 * fs <= lo + 0.5 && c + 0.5 * fs >= hi - 0.5)
+        {
+          center = c;
+          return true;
+        }
+    return false;
   }
 }
 
