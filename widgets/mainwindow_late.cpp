@@ -381,9 +381,8 @@ void MainWindow::nbmLateMaybeStart ()
 }
 
 // IC8TEM-Claude (22/12, voce 516, IC8TEM: «Sì, segnale»): Decodium solo quando serve (nbm::late::decodiumDue). Le righe
-// sono quelle del decoder principale, anche nascoste dai filtri. Il periodo e' quello della decodifica appena finita, non
-// m_nbmLateUtc: quello viene dall'ora del PC senza la correzione dell'orologio e, col PC avanti, e' gia' il periodo dopo
-// (il conto sarebbe sempre «vecchio»). In Fox le righe non passano dal conto: Decodium parte sempre
+// sono quelle del decoder principale, anche nascoste dai filtri. Il periodo e' quello della decodifica appena finita
+// (m_nbmStatDecodedPeriod qui e' ancora quello prima). In Fox le righe non passano dal conto: Decodium parte sempre
 bool MainWindow::nbmLateDecodiumDue () const
 {
   auto const& start = m_activeJt9Decode.context.sequenceStart;
