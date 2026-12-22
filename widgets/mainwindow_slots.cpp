@@ -127,6 +127,7 @@ void MainWindow::applyMonitorEffects (bool checked, bool restored)
 
 void MainWindow::on_autoButton_clicked (bool checked)
 {
+  if (checked) nbmTxNoteClick ("Abilita TX");   // voce 555
   setAutoTxEnabled (checked, TxControlOrigin::Local);
 }
 
@@ -376,6 +377,7 @@ void MainWindow::on_txb1_clicked()
     m_QSOProgress = REPLYING;
     ui->txrb1->setChecked(true);
     if(m_transmitting) m_restart=true;
+    nbmTxNoteClick ("Tx1");   // voce 555
   }
   else {
     on_txb2_clicked ();
@@ -389,6 +391,7 @@ void MainWindow::on_txb2_clicked()
     m_QSOProgress = REPORT;
     ui->txrb2->setChecked(true);
     if(m_transmitting) m_restart=true;
+    nbmTxNoteClick ("Tx2");   // voce 555
 }
 
 void MainWindow::on_txb3_clicked()
@@ -398,6 +401,7 @@ void MainWindow::on_txb3_clicked()
     m_QSOProgress = ROGER_REPORT;
     ui->txrb3->setChecked(true);
     if(m_transmitting) m_restart=true;
+    nbmTxNoteClick ("Tx3");   // voce 555
 }
 
 void MainWindow::on_txb4_clicked()
@@ -407,6 +411,7 @@ void MainWindow::on_txb4_clicked()
     m_QSOProgress = ROGERS;
     ui->txrb4->setChecked(true);
     if(m_transmitting) m_restart=true;
+    nbmTxNoteClick ("Tx4");   // voce 555
 }
 
 void MainWindow::on_txb5_clicked()
@@ -416,12 +421,14 @@ void MainWindow::on_txb5_clicked()
     m_QSOProgress = SIGNOFF;
     ui->txrb5->setChecked(true);
     if(m_transmitting) m_restart=true;
+    nbmTxNoteClick ("Tx5");   // voce 555
 }
 
 void MainWindow::on_txb6_clicked()
 {
   cancelAutomaticCQSelection ();
   selectTx6Message ();
+  nbmTxNoteClick ("Tx6");   // voce 555
 }
 
 void MainWindow::selectTx6Message ()
@@ -731,6 +738,7 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  m_nbmTxClickPeriod = -1;   // voce 555: dopo uno stop serve un clic nuovo
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();

@@ -14307,6 +14307,31 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>Spot %1: Abilita TX spento; il messaggio in aria finisce il suo periodo, poi QSY</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX non avviata: a %1 s non resta più tempo in questo periodo; il messaggio intero parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX partita tardi, a %1 s dall&apos;inizio del periodo: questo giro difficilmente si decodifica, il messaggio intero va al prossimo periodo di TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>La stazione scelta trasmette in questo stesso periodo: ora la TX si ferma, «%1» parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>TX cambiata in corsa: ora va in aria «%1». Troppo tardi in questo periodo perché si decodifichi: il messaggio intero parte al prossimo periodo di TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>TX cambiata in corsa: ora va in aria «%1»</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="113"/>
         <source>Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period</source>
         <translation>Messaggio TX non cambiato: a %1 s dall&apos;inizio del periodo il messaggio nuovo non si decodificherebbe più; parte al prossimo periodo di TX</translation>

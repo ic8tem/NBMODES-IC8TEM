@@ -2802,7 +2802,17 @@ In FT8 e FT4 la TX **non parte se è troppo tardi**: un messaggio tagliato all'i
 
 Se fai doppio clic troppo tardi, nella barra di stato compare «TX non avviata: a … s dall'inizio del periodo si taglierebbe l'inizio del messaggio; parte al prossimo periodo di TX». Non devi fare niente: il messaggio parte al giro dopo.
 
-**Messaggio cambiato mentre sei già in aria.** La fase tardiva (*Decodifica › Fase tardiva FT8/FT4*, accesa di serie) decodifica di nuovo l'audio durante il periodo dopo. A volte trova la risposta del DX quando la tua TX è già partita. Se c'è ancora tempo perché il messaggio nuovo si decodifichi, NBMODES lo cambia in aria (per esempio dal rapporto all'RR73). Se è troppo tardi, nella barra di stato compare «Messaggio TX non cambiato: … parte al prossimo periodo di TX» e il messaggio nuovo va al giro dopo. Un **73** cambiato in aria si registra a fine periodo di TX; se premi **Ferma TX** prima, non si registra. Un tuo **RR73** cambiato in aria, invece, va nel log subito, come ogni tuo RR73 (vedi «Registrare il QSO»). Con la Multi Answer a più slot anche l'RR73 cambiato in aria si registra a fine periodo di TX, e **Ferma TX** prima lo annulla.
+**Cambiare stazione o messaggio mentre stai già trasmettendo.** In FT8 e FT4 la tua scelta va in aria **subito**, a qualunque secondo del periodo: doppio clic su un'altra stazione oppure un altro messaggio (Tx1–Tx6). Lo vedi in tre punti: la barra di stato scrive «TX cambiata in corsa: ora va in aria «…»», la casella gialla mostra il messaggio nuovo e una riga gialla compare in Frequenza RX.
+
+C'è un limite che nessun programma può togliere: i simboli già trasmessi portavano il messaggio vecchio. Se cambi nei primi secondi chi ascolta decodifica il messaggio nuovo; se cambi tardi (in FT8 più o meno da metà periodo) per quel giro non decodifica né il vecchio né il nuovo. In quel caso la barra di stato aggiunge «troppo tardi … il messaggio intero parte al prossimo periodo di TX»: non devi fare niente.
+
+- Un **RR73** o un **73** messo in aria a periodo iniziato va nel log alla **fine del periodo di TX**. Se prima premi **Ferma TX**, o passi a un'altra stazione, non si registra.
+- Se lo metti in aria troppo tardi per essere decodificato, il QSO resta aperto: l'RR73 intero parte al periodo dopo e solo allora si registra.
+- Un RR73 partito a **inizio** periodo è già nel log (vedi «Registrare il QSO»): se passi a un'altra stazione prima che finisca, controlla se il corrispondente l'ha ricevuto.
+- Con lo split («Rig» o «Fake It») la radio non cambia dial a metà trasmissione. Se la stazione nuova è troppo lontana in frequenza, per quel periodo resti sulla frequenza di prima e dal periodo dopo sei su quella giusta.
+- Con la **Multi Answer**, se è in aria il CQ e non hai QSO in corso, il doppio clic risponde già in quella TX. Con un QSO in corso la stazione va in coda, come sempre.
+
+**Messaggio cambiato da solo.** La fase tardiva (*Decodifica › Fase tardiva FT8/FT4*, accesa di serie) decodifica di nuovo l'audio durante il periodo dopo. A volte trova la risposta del DX quando la tua TX è già partita. NBMODES cambia da solo il messaggio in aria (per esempio dal rapporto all'RR73) solo se si decodifica ancora. Se è troppo tardi, nella barra di stato compare «Messaggio TX non cambiato: … parte al prossimo periodo di TX» e il messaggio nuovo va al giro dopo.
 
 ## Auto-sequenza: le regole in più
 
@@ -3100,7 +3110,7 @@ La casella **Sblocca gli slot TX (MSHV-IC8TEM)** toglie i primi due limiti. **No
 ## Fase tardiva e Multi Answer
 
 - Se la fase tardiva trova **entro 3 s** dall'inizio del periodo (FT4: 1,8 s) una stazione che ti chiama, e la coda è vuota, le rispondi **nello stesso periodo**. Nel registro: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo`.
-- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (FT8 entro 4,4 s, FT4 entro 2,1 s, mai con un SMSG per quella stazione).
+- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (finché si decodifica: @IT@, mai con un SMSG per quella stazione).
 - Le decodifiche lente di periodi già passati vanno **sempre in coda** per il periodo dopo, senza cambiare gli slot.
 
 ## Quando la Multi Answer si ferma

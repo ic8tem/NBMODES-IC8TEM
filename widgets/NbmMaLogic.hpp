@@ -699,6 +699,35 @@ namespace nbm
       return true;
     }
 
+    // IC8TEM-Claude (22/12, voce 555): onda rifatta a TX in corso: chi e' gia' in aria resta sulla sua frequenza (gli RR73
+    // passano davanti ai rapporti e con «base + 60 Hz per posto» gli altri messaggi si spostavano a meta' trasmissione).
+    // Chi entra adesso prende il primo posto libero.
+    template <typename PairList>
+    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base)
+    {
+      auto const who = [] (QString s) {
+          auto const w = s.remove ('<').remove ('>').section (' ', 0, 0);
+          return w == QLatin1String ("CQ") ? w : Radio::base_callsign (w);
+        };
+      QList<int> used;
+      QList<int> toPlace;
+      for (int i = 0; i < txMsgs.size (); ++i)
+        {
+          int hz = -1;
+          for (auto const& m : wave)
+            if (who (m.first) == who (txMsgs[i].first) && !used.contains (m.second)) {hz = m.second; break;}
+          if (hz < 0) toPlace << i;
+          else {txMsgs[i].second = hz; used << hz;}
+        }
+      for (int i : toPlace)
+        {
+          int hz = base;
+          while (used.contains (hz)) hz += 60;
+          txMsgs[i].second = hz;
+          used << hz;
+        }
+    }
+
     // il CQ dello slot libero non nomina nessuno: conta come QSO solo cio' che non e' un CQ
     template <typename PairList>
     int qsoMessages (PairList const& txMsgs)

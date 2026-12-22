@@ -998,6 +998,25 @@ private slots:
 
   // --- caso limite trovato dal banco ------------------------------------------------------------------
 
+  // IC8TEM-Claude (22/12, voce 555): onda rifatta a TX in corso: chi e' gia' in aria non cambia frequenza
+  void keepFrequenciesOnAir ()
+  {
+    using L = QList<QPair<QString, int>>;
+    L const wave {{"K1ABC IC8TEM -10", 1500}, {"W2XYZ IC8TEM -12", 1560}};
+    // W2XYZ passa all'RR73 e la composizione lo mette per primo: resta a 1560
+    L rr73 {{"W2XYZ IC8TEM RR73", 1500}, {"K1ABC IC8TEM -10", 1560}};
+    nbm::ma::keepFrequencies (rr73, wave, 1500);
+    QCOMPARE (rr73, (L {{"W2XYZ IC8TEM RR73", 1560}, {"K1ABC IC8TEM -10", 1500}}));
+    // chi entra prende il primo posto libero, anche in mezzo; i nominativi fra < > sono gli stessi
+    L const hole {{"<OZ99X> IC8TEM -10", 1500}, {"W2XYZ IC8TEM -12", 1620}};
+    L in {{"JA1XYZ IC8TEM RR73", 1500}, {"OZ99X <IC8TEM> RR73", 1560}, {"W2XYZ IC8TEM -12", 1620}, {"CQ IC8TEM JN70", 1680}};
+    nbm::ma::keepFrequencies (in, hole, 1500);
+    QCOMPARE (in[0].second, 1560);
+    QCOMPARE (in[1].second, 1500);
+    QCOMPARE (in[2].second, 1620);
+    QCOMPARE (in[3].second, 1680);
+  }
+
   // IC8TEM-Claude (5/12): CQ nello slot libero (come MSHV)
   void cqFreeSlot ()
   {

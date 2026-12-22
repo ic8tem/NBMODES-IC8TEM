@@ -2641,7 +2641,17 @@ In FT8 and FT4 TX **does not start if it is too late**: a message cut at the beg
 
 If you double-click too late, the status bar shows «Tx not started: … s into the period would cut the start of the message; it starts in the next Tx period». You do not need to do anything: the message goes out on the next round.
 
-**Message changed while you are already on air.** The late phase (*Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)*, on by default) decodes the audio again during the following period. Sometimes it finds the DX's answer when your TX has already started. If there is still time for the new message to be decoded, NBMODES changes it on air (for example from the report to RR73). If it is too late, the status bar shows «Tx message not changed: … it goes out in the next Tx period» and the new message goes out on the next round. A **73** changed on air is logged at the end of the TX period; if you press **Halt Tx** before that, it is not logged. Your **RR73** changed on air, on the other hand, goes into the log at once, like every RR73 of yours (see «Logging the QSO»). With Multi Answer with several slots, an RR73 changed on air is also logged at the end of the TX period, and **Halt Tx** before that cancels it.
+**Changing station or message while you are already transmitting.** In FT8 and FT4 your choice goes on air **at once**, at any second of the period: a double click on another station, or another message (Tx1–Tx6). You see it in three places: the status bar says «Tx changed on air: now sending "…"», the yellow box shows the new message and a yellow line appears in Rx Frequency.
+
+There is a limit no program can remove: the symbols already sent carried the old message. If you change in the first seconds, the listener decodes the new message; if you change late (in FT8, roughly from the middle of the period) the listener decodes neither the old nor the new one in that round. In that case the status bar adds «Too late in this period to be decoded: the whole message goes out in the next Tx period»: you do not need to do anything.
+
+- An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**. If you press **Halt Tx** first, or move to another station, it is not logged.
+- If you put it on air too late to be decoded, the QSO stays open: the whole RR73 goes out in the next period and only then is it logged.
+- An RR73 that went out at the **start** of the period is already in the log (see «Logging the QSO»): if you move to another station before it ends, check whether the other operator received it.
+- With split («Rig» or «Fake It») the radio does not change its dial in the middle of a transmission. If the new station is too far away in frequency, you stay on the previous frequency for that period and are on the right one from the next.
+- With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. With a QSO in progress the station goes into the queue, as always.
+
+**Message changed by the program.** The late phase (*Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)*, on by default) decodes the audio again during the following period. Sometimes it finds the DX's answer when your TX has already started. NBMODES changes the message on air by itself (for example from the report to RR73) only if it can still be decoded. If it is too late, the status bar shows «Tx message not changed: … it goes out in the next Tx period» and the new message goes out on the next round.
 
 ## Auto-sequence: the extra rules
 
@@ -2939,7 +2949,7 @@ The **Unlock the TX slots (MSHV-IC8TEM)** box removes the first two limits. It d
 ## Late phase and Multi Answer
 
 - If the late phase finds a station calling you **within 3 s** from the start of the period (FT4: 1.8 s), and the queue is empty, you answer it **in the same period**. In the log: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo` (found 2.2 s into the period, queue empty: I answer him in this period).
-- An answer for a slot found late (for example an R-04) moves the slot to RR73 in the next period; with several slots, if there is still time, the RR73 goes at once into the waveform on air (FT8 within 4.4 s, FT4 within 2.1 s, never with an SMSG for that station).
+- An answer for a slot found late (for example an R-04) moves the slot to RR73 in the next period; with several slots, if there is still time, the RR73 goes at once into the waveform on air (as long as it can still be decoded: @EN@, never with an SMSG for that station).
 - Slow decodes of periods already past **always go to the queue** for the next period, without changing the slots.
 
 ## When Multi Answer stops

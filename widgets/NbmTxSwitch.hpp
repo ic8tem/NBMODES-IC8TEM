@@ -11,6 +11,11 @@
 // nuovo. Dopo, i simboli dati gia' andati sono SBAGLIATI (non mancanti come in una partenza tardiva): il codice LDPC ne
 // regge pochi, misurati con ft8sim/ft4sim (docs/TX-IN-ARIA-MISURE.md).
 //
+// 22/12, voce 555 (IC8TEM: «mi serve cambio in corsa e togliere la regola dei 4,4sec a questo punto»): il tetto di 4,4 s
+// (FT4 2,1 s) non c'e' piu'. La scelta dell'operatore va SEMPRE in aria subito, a qualunque secondo; se e' troppo
+// tardi perche' chi ascolta la decodifichi, il messaggio intero parte al periodo dopo (Kind::Late). Per i soli cambi
+// AUTOMATICI (fase tardiva, Multi Answer) resta il limite piu' largo che si decodifica ancora.
+//
 // Solo decisioni pure (niente Qt GUI, niente Fortran): i toni li calcola il chiamante (genft8_/genft4_).
 #pragma once
 
@@ -105,30 +110,33 @@ namespace nbm
       return diff >= (mode == QLatin1String ("FT4") ? 37 : 26);
     }
 
-    // Limiti MISURATI (8/12, docs/TX-IN-ARIA-MISURE.md: ft8sim/ft4sim, 15 messaggi per punto, decoder di NBMODES, jt9 di
-    // WSJT-X 2.7 senza a priori e FT8/FT4 di MSHV; FT8 -17/-20/-21 dB, FT4 -13/-16 dB). Il numero di simboli sbagliati
-    // da solo non basta a prevederlo (CQ -> risposta regge 9 simboli sbagliati, -05 -> RR73 ne perde gia' con 4 a
-    // -20 dB): si usa l'ultimo istante in cui TUTTI i decoder decodificano ancora come il messaggio pulito.
-    //  - stesso QSO: solo il cambio esatto. NBMODES e jt9 reggerebbero fino a 5,0 s in FT8 (2,5 s in FT4), ma MSHV
-    //    con i segnali deboli perde appena il cambio non e' piu' esatto (-20 dB: 4-5/15 esatto, 1-2/15 a 5 s);
-    //  - nominativi diversi (CQ -> risposta): FT8 2,0 s (MSHV a -17 dB 15/15, a 2,5 s 13/15, a 3 s 6/15; NBMODES e jt9
-    //    15/15 fino a 3 s), FT4 1,5 s (NBMODES e jt9 15/15 fino a 2,0 s; MSHV in FT4 non misurato: prudenza).
+    // Limiti MISURATI per i cambi automatici (docs/TX-IN-ARIA-MISURE.md: ft8sim/ft4sim, decoder di NBMODES e jt9 di
+    // WSJT-X 2.7; 8/12 e 22/12): l'ultimo istante in cui entrambi decodificano ancora il messaggio nuovo come quello
+    // pulito. L'8/12 si contava anche il decoder di MSHV, piu' severo coi segnali deboli (solo cambio esatto): dal 22/12
+    // (voce 555) vale il criterio piu' largo.
+    //  - stesso QSO: FT8 5,0 s, FT4 2,5 s (mai prima del cambio esatto, che per l'RR73 arriva a 4,90 / 2,29 s);
+    //  - nominativi diversi (CQ -> risposta): FT8 3,0 s, FT4 2,0 s.
     inline double measuredLimitS (QString const& mode, int diff)
     {
       bool const ft4 = mode == QLatin1String ("FT4");
-      if (sameCalls (mode, diff)) return 0.0;   // decide: vale il limite esatto
-      return ft4 ? 1.5 : 2.0;
+      if (sameCalls (mode, diff)) return ft4 ? 2.5 : 5.0;
+      return ft4 ? 2.0 : 3.0;
     }
 
-    // Multi Answer (IC8TEM 8/12): solo cambi esatti, mai oltre 4,4 s in FT8 e 2,1 s in FT4
-    inline double maCapS (QString const& mode) {return mode == QLatin1String ("FT4") ? 2.1 : 4.4;}
+    // chi ha deciso il cambio
+    enum class Who
+    {
+      Operator,    // clic su un'altra stazione o su un altro messaggio: va in aria comunque
+      Automatic    // fase tardiva, Multi Answer: solo se chi ascolta lo decodifica ancora
+    };
 
     enum class Kind
     {
       Same,      // stesso messaggio: niente da cambiare
       Exact,     // in aria va esattamente il messaggio nuovo
-      Mixed,     // qualche simbolo dati sbagliato, entro quanto il decoder regge (solo senza Multi Answer)
-      TooLate    // non piu' decodificabile: il vecchio finisce intero, il nuovo parte al periodo dopo
+      Mixed,     // qualche simbolo dati sbagliato, entro quanto il decoder regge
+      Late,      // operatore: in aria va subito, ma chi ascolta non lo decodifica; intero al periodo dopo
+      TooLate    // automatico: il vecchio finisce intero, il nuovo parte al periodo dopo
     };
 
     struct Decision
@@ -140,9 +148,9 @@ namespace nbm
     };
 
     // t = istante (s dall'inizio del periodo) in cui i campioni nuovi escono davvero dalla scheda audio
-    // (ora + buffer audio non ancora suonato, vedi latencyS). ma: regole della Multi Answer (solo esatto, tetto
-    // 4,4/2,1 s, mai con un messaggio composto SMSG).
-    inline Decision decide (QString const& mode, int const * oldTones, int const * newTones, double t, bool ma,
+    // (ora + buffer audio non ancora suonato, vedi latencyS). smsg: messaggio composto della Multi Answer per quella
+    // stazione, che un cambio automatico non tocca mai (IC8TEM 8/12: «se non hai attivi SMSG per quella stazione»).
+    inline Decision decide (QString const& mode, int const * oldTones, int const * newTones, double t, Who who,
                             bool smsg = false)
     {
       Decision d;
@@ -155,27 +163,22 @@ namespace nbm
           d.limitS = 1e9;
           return d;
         }
-      d.wrong = t < exactLimitS (mode, d.diff) ? 0 : std::max (1, differingDataSymbols (mode, oldTones, newTones, t));
-      if (ma)
-        {
-          d.limitS = smsg ? 0.0 : std::min (exactLimitS (mode, d.diff), maCapS (mode));
-          d.kind = !smsg && t <= d.limitS ? Kind::Exact : Kind::TooLate;
-          return d;
-        }
       double const exact = exactLimitS (mode, d.diff);
+      d.wrong = t < exact ? 0 : std::max (1, differingDataSymbols (mode, oldTones, newTones, t));
       d.limitS = std::max (exact, measuredLimitS (mode, d.diff));
-      if (t <= exact) d.kind = Kind::Exact;
-      else if (t <= d.limitS) d.kind = Kind::Mixed;
-      else d.kind = Kind::TooLate;
+      if (who == Who::Automatic && smsg) d.limitS = 0.0;
+      if (t > d.limitS) d.kind = who == Who::Operator ? Kind::Late : Kind::TooLate;
+      else d.kind = t <= exact ? Kind::Exact : Kind::Mixed;
       return d;
     }
 
-    // CQ -> risposta (1.3.31, IC8TEM 6/12 «entro 3 secondi», 8/12 «stessa regola»): i nominativi cambiano dal primo
-    // simbolo dati, vale il limite misurato per i nominativi diversi, mai oltre i 3 s gia' decisi
-    inline double crossLimitS (QString const& mode)
-    {
-      return std::min (3.0, measuredLimitS (mode, firstDataSymbol (mode)));
-    }
+    // CQ -> risposta della Multi Answer (automatico): i nominativi cambiano dal primo simbolo dati, vale il limite
+    // misurato per i nominativi diversi
+    inline double crossLimitS (QString const& mode) {return measuredLimitS (mode, firstDataSymbol (mode));}
+
+    // Voce 555: un RR73/73 messo in aria troppo tardi non si decodifica: il QSO non e' finito, la TX resta accesa e
+    // l'RR73/73 intero (il primo che conta, anche per il registro) parte al periodo dopo
+    inline bool signoffCut (Kind k, bool signoff) {return signoff && k == Kind::Late;}
 
     // ritardo fra il ricalcolo dell'onda e l'uscita dei campioni nuovi: un giro di guiUpdate (100 ms) piu' il buffer
     // audio gia' riempito dal Modulator. Il buffer lo sceglie Qt (WSJT_TX_AUDIO_BUFFER_FRAMES lo forza) e vive nel
@@ -187,6 +190,94 @@ namespace nbm
       return qBound (0.1, 0.1 + bufferS, 1.0);
     }
 
+    // Voce 555 (seguito), IC8TEM 22/12: partenza a TX FERMA dal clic dell'operatore in FT8, limite dei 4,5 s «Toglierlo del
+    // tutto» (sostituisce per il clic la decisione del 6/12). Le partenze automatiche (sequenza, Multi Answer, W2, Caccia)
+    // e FT4 restano col loro limite (limitS = nbmTxLateLimitS).
+    enum class Start
+    {
+      Normal,      // entro il limite: parte come sempre
+      LateClick,   // clic dell'operatore oltre il limite: parte subito, ma questo giro non conta come trasmesso
+      Wait,        // automatica oltre il limite: al prossimo periodo di TX
+      NoTime       // clic dell'operatore, ma non resta il tempo per un simbolo utile: al prossimo periodo di TX
+    };
+
+    // ultimo istante (s) in cui partire serve ancora: deve uscire almeno un simbolo dati intero prima del Costas finale
+    // (FT8: simbolo 71, in aria a 11,86 s), dopo la commutazione della radio (switchS: ritardo TX e buffer audio)
+    inline double lastUsefulStartS (QString const& mode, double switchS)
+    {
+      auto const l = layout (mode);
+      int k = l.nsym - 1;
+      while (k > 0 && isSync (mode, k)) --k;
+      return symbolStartS (l, k) - std::max (0.0, switchS);
+    }
+
+    inline Start startDecision (QString const& mode, double t, double limitS, bool operatorClick, double switchS)
+    {
+      if (t <= limitS) return Start::Normal;
+      if (mode != QLatin1String ("FT8") || !operatorClick) return Start::Wait;
+      return t <= lastUsefulStartS (mode, switchS) ? Start::LateClick : Start::NoTime;
+    }
+
+    // Un RR73/73 che in questo giro non puo' essere arrivato intero: cambiato in aria troppo tardi, oppure in una TX
+    // partita troppo tardi, oppure onda rifatta uguale (cambio di frequenza) dopo uno dei due casi (wasCut)
+    inline bool signoffCutNow (bool signoff, bool inAir, Kind k, bool startedLate, bool wasCut)
+    {
+      return signoffCut (k, signoff) || (signoff && (startedLate || (inAir && k == Kind::Same && wasCut)));
+    }
+
+    // Voce 555: registrazione in attesa della fine del periodo di TX (RR73/73 entrato in aria a periodo iniziato).
+    // Se il messaggio in aria cambia ancora l'attesa si annulla (nbmTxSwitchInAir): quell'RR73 non e' mai finito. Se
+    // cambia solo il campo DX call l'RR73 finisce lo stesso: si registra coi dati presi quando l'attesa e' nata, mai
+    // con quelli della stazione nuova.
+    struct PendingLog
+    {
+      QString call;              // vuoto = niente in attesa
+      bool automatic {false};    // argomenti di scheduleLogQso
+      bool noDialog {false};
+      bool active () const {return !call.isEmpty ();}
+    };
+
+    // la TX e' arrivata almeno in fondo ai simboli dati? endS = secondi del periodo in cui si e' fermata (subito dopo il
+    // cambio di periodo vale come finita). Tx 1° cambiato a mano, watchdog o clic su chi trasmette nel mio periodo la
+    // tagliano prima: l'RR73 non e' arrivato
+    inline bool txComplete (QString const& mode, double endS)
+    {
+      return endS < 0.5 || endS >= lastUsefulStartS (mode, 0.0) + (mode == QLatin1String ("FT4") ? 0.048 : 0.16) + latencyS ();
+    }
+
+    inline bool logAtTxEnd (PendingLog const& p, bool halted, bool complete)
+    {
+      return p.active () && !halted && complete;
+    }
+
+    // Voce 555: rapporto che la riga cliccata portava a ME («IC8TEM K1ABC -12», «... R-12»), vuoto se non c'e'. Al
+    // cambio di stazione in corsa il QSO nuovo parte da questo, non dal rapporto ricevuto dalla stazione di prima.
+    inline QString reportToMe (QString const& message, QString const& myCall, QString const& myBase)
+    {
+      auto msg = message;
+      auto const semi = msg.indexOf (QLatin1String ("; "));   // messaggio composto: vale la seconda parte
+      if (semi >= 0) msg = msg.mid (semi + 2);
+      auto const w = msg.remove ('<').remove ('>').split (' ', Qt::SkipEmptyParts);
+      if (w.size () < 3 || (w[0] != myCall && w[0] != myBase)) return {};
+      auto r = w[2];
+      if (r.startsWith ('R')) r.remove (0, 1);
+      if (r.size () != 3 || (r[0] != '+' && r[0] != '-') || !r[1].isDigit () || !r[2].isDigit ()) return {};
+      return r;
+    }
+
+    // Voce 555: frequenza audio dell'onda rifatta a TX in corso. Con lo split («Rig» o «Fake It») il programma tiene
+    // l'audio fra 1500 e 2000 Hz spostando il dial, ma a meta' trasmissione il dial non si muove: con «Hold Tx Freq»
+    // spento la frequenza della stazione nuova puo' cadere fuori dalla banda passante del trasmettitore. In quel caso
+    // per questo periodo si resta sulla frequenza gia' in aria; al periodo dopo dial e audio sono quelli giusti.
+    double constexpr kTxAudioMinHz = 300.0;
+    double constexpr kTxAudioMaxHz = 2700.0;
+
+    inline double audioForSwitch (double wantedHz, double inAirHz, bool split)
+    {
+      if (!split || inAirHz <= 0.0) return wantedHz;
+      return wantedHz >= kTxAudioMinHz && wantedHz <= kTxAudioMaxHz ? wantedHz : inAirHz;
+    }
+
     inline char const * kindName (Kind k)
     {
       switch (k)
@@ -194,6 +285,7 @@ namespace nbm
         case Kind::Same: return "uguale";
         case Kind::Exact: return "esatto";
         case Kind::Mixed: return "misto";
+        case Kind::Late: return "tardi, intero al periodo dopo";
         default: return "troppo tardi";
         }
     }
