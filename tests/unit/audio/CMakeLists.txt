@@ -171,6 +171,18 @@ if (WSJT_ENABLE_TSAN)
     ENVIRONMENT "TSAN_OPTIONS=halt_on_error=1:exitcode=66:detect_deadlocks=0")
 endif ()
 
+# IC8TEM-Claude (22/12, voce 580): l'orologio del PC che torna indietro di poco non butta via il periodo in corso
+add_executable (test_nbm_clock_backstep
+  test_nbm_clock_backstep.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/AudioDevice.cpp
+  ${CMAKE_SOURCE_DIR}/DecDataMutex.cpp
+  ${CMAKE_SOURCE_DIR}/Detector/Detector.cpp)
+target_link_libraries (test_nbm_clock_backstep
+  wsjt_fort_common Qt5::Core Qt5::Test Qt5::Multimedia)
+target_include_directories (test_nbm_clock_backstep PRIVATE ${CMAKE_BINARY_DIR})
+add_test (NAME test_nbm_clock_backstep COMMAND test_nbm_clock_backstep)
+set_tests_properties (test_nbm_clock_backstep PROPERTIES TIMEOUT 60 LABELS "receive-handoff")
+
 add_executable (test_fast_decode_ownership
   test_fast_decode_ownership.cpp
   ${CMAKE_SOURCE_DIR}/FastDecode.cpp

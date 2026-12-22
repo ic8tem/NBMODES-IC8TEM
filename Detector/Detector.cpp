@@ -226,6 +226,33 @@ void Detector::resetPeriodBuffer (bool periodAligned)
   m_bufferPos = 0;
 }
 
+qint64 Detector::arrivalUtcMs () const
+{
+  return QDateTime::currentMSecsSinceEpoch ();
+}
+
+// IC8TEM-Claude (22/12, voce 580): al massimo una riga al minuto (orologio monotono: quello del PC e' proprio quello
+// che salta); i passi taciuti si contano nella riga dopo.
+QString Detector::backStepText (qint64 backMs, qint64 fromMs, bool byPcClock, char const * outcome)
+{
+  if (m_backStepLogged.isValid () && m_backStepLogged.elapsed () < 60000)
+    {
+      ++m_backStepsNotLogged;
+      return {};
+    }
+  m_backStepLogged.start ();
+  auto text = QString {"OROLOGIO: %1 indietro di almeno %2 ms a %3 s del periodo di %4 s: %5"}
+    .arg (byPcClock ? QString {"ora del PC tornata"} : QString {"ora spostata dalla correzione di NBMODES,"})
+    .arg (backMs)
+    .arg (fromMs / 1000.0, 0, 'f', 2)
+    .arg (m_period)
+    .arg (outcome);
+  if (m_backStepsNotLogged)
+    text += QString {" (altre %1 volte dalla riga precedente)"}.arg (m_backStepsNotLogged);
+  m_backStepsNotLogged = 0;
+  return text;
+}
+
 qint64 Detector::writeData (char const * data, qint64 maxSize)
 {
   auto const bytes_per_frame = static_cast<qint64> (bytesPerFrame ());
@@ -236,8 +263,9 @@ qint64 Detector::writeData (char const * data, qint64 maxSize)
   bool continuousNotify = false;
   bool const continuous = m_receivePolicy == ReceivePolicy::ContinuousJtty;
   // IC8TEM-Claude (9/12, voce 2): i periodi in ricezione cominciano all'ora corretta (orologio del PC - correzione)
-  qint64 const now_ms = nbm::clockfix::fromPc (m_stream_clock.timestamp (
-    QDateTime::currentMSecsSinceEpoch ()));
+  qint64 const pc_ms = m_stream_clock.timestamp (arrivalUtcMs ());
+  qint64 const now_ms = nbm::clockfix::fromPc (pc_ms);
+  QString back_step_text;
   m_stream_clock.advance (frames_received);
   qint64 const period_ms = static_cast<qint64> (1000.0 * m_period);
   qint64 const day_ms = now_ms % 86400000;
@@ -257,10 +285,30 @@ qint64 Detector::writeData (char const * data, qint64 maxSize)
         endContinuousReception (JttyReceiveReason::Replay);
         return maxSize;
       }
-    if(!continuous && m_last_period_offset_ms >= 0 && mstr < m_last_period_offset_ms) {
-      resetPeriodBuffer (true);   // voce 55: periodo nuovo allineato all'orologio
+    if (!continuous && m_last_period_offset_ms >= 0) {
+      // IC8TEM-Claude (22/12, voce 580): se l'ora torna indietro di poco (un programma NTP che corregge l'orologio del
+      // PC) il periodo in corso va avanti: prima bastavano pochi millisecondi per buttare via il suo audio. Si guarda
+      // l'ora intera e non solo il punto nel periodo: dopo un'interruzione dell'audio (10 s -> 3 s del periodo dopo)
+      // l'ora e' andata avanti e il periodo nuovo si apre come sempre. Se l'ora torna prima del confine appena passato
+      // il punto nel periodo sale, e il periodo riparte da solo al confine giusto (lo vuole anche la voce 476).
+      qint64 const back_ms = m_last_now_ms - now_ms;
+      bool const small_back_step = back_ms > 0 && 2 * back_ms <= period_ms;
+      bool const restart = mstr < m_last_period_offset_ms && !small_back_step;
+      if (restart)
+        {
+          // voce 55: periodo nuovo allineato all'orologio, tranne dopo un gran salto indietro (comincia a meta')
+          resetPeriodBuffer (back_ms <= 0);
+        }
+      if (back_ms > 0)
+        back_step_text = backStepText (back_ms, m_last_period_offset_ms, pc_ms < m_last_pc_ms,
+                                       restart ? "oltre mezzo periodo, si ricomincia"
+                                       : small_back_step && mstr > m_last_period_offset_ms
+                                       ? "prima dell'inizio del periodo, che riparte all'ora giusta"
+                                       : "l'audio ricevuto resta");
     }
     m_last_period_offset_ms = mstr;
+    m_last_now_ms = now_ms;
+    m_last_pc_ms = pc_ms;
     if (continuous) continuousNotify = m_jttyPublisher.begin (now_ms);
 
     // these are in terms of input frames (not down sampled)
@@ -333,6 +381,7 @@ qint64 Detector::writeData (char const * data, qint64 maxSize)
     }
   }
 
+  if (!back_step_text.isEmpty ()) qWarning ("%s", qPrintable (back_step_text));   // fuori dal lucchetto
   for (auto frames : frame_counts) {
     Q_EMIT framesWritten (frames);
   }

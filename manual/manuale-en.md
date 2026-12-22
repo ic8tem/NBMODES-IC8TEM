@@ -1508,6 +1508,10 @@ The correction **is not saved**: at every start you begin again from the PC cloc
 > **Tip:** the correction is a help, not a cure. It is better to keep Windows synchronised with a program such as
 > Meinberg NTP.
 
+If an NTP program sets the PC clock back while you are receiving, the current period **is not lost** (item 580): it starts
+again only if the time goes back by more than half a period. The log keeps one line «OROLOGIO: ora del PC tornata
+indietro…», at most one per minute.
+
 ## Frequency: click and wheel
 
 The large frequency is changed with the mouse, without opening menus. This works in the command card of the normal view

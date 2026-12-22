@@ -1646,6 +1646,10 @@ La correzione **non si salva**: a ogni avvio si riparte dall'orologio del PC.
 > **Consiglio:** la correzione è un aiuto, non una cura. Meglio tenere Windows sincronizzato con un programma come
 > Meinberg NTP.
 
+Se un programma NTP rimette indietro l'orologio del PC mentre ricevi, il periodo in corso **non si perde** (voce 580):
+ricomincia solo se l'ora torna indietro di oltre mezzo periodo. Nel registro resta una riga «OROLOGIO: ora del PC tornata
+indietro…», al massimo una al minuto.
+
 ## Frequenza: clic e rotella
 
 La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda dei comandi della vista normale e, dalla
