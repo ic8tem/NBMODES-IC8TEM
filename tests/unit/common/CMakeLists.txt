@@ -1019,6 +1019,7 @@ set_tests_properties (test_nbm_decoder_bench PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_decode_filter test_nbm_decode_filter.cpp)
 target_include_directories (test_nbm_decode_filter PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_decode_filter Qt5::Test)
+target_compile_definitions (test_nbm_decode_filter PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 561: punti di chiamata
 add_test (NAME test_nbm_decode_filter COMMAND test_nbm_decode_filter)
 set_tests_properties (test_nbm_decode_filter PROPERTIES TIMEOUT 30)
 

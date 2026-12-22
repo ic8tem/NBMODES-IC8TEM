@@ -4775,7 +4775,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   if (m_nbmLateLine)
     {
       filtered = m_nbmLateHideLeft;
-      nbmLateRight = nbmLateShowRight (decodedtext);
+      nbmLateRight = nbmLateShowRight (decodedtext)
+        && !nbmRxFrequencyHides (decodedtext, filtered, false, nbmLateRouting (decodedtext).forUs);   // voce 561
     }
   // show distance and bearing for MSK144
   if ((!filtered or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
@@ -10109,7 +10110,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
           decodedtext);
       }
 
-      if (bDisplayRight) {
+      // voce 561 (IK0NHT): se scelto nella finestra Filtri, le righe nascoste in Attivita' di banda non vanno nemmeno qui
+      if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, filtered && !m_config.filters_for_Wait_and_Pounce_only (),
+                                                 bAvgMsg, for_us)) {
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 
         if(!pounce && (!m_bestSP.armed () or m_mode!="FT4")) {

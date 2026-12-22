@@ -216,6 +216,9 @@ namespace DecodeOutputPlan
   // NBMODES-IC8TEM (4/12): tipo di messaggio per i filtri come JTDX
   enum class MessageKind {Normal, FreeText, Contest, Telemetry};
   MessageKind classifyMessageKind(DecodedText const& message);
+  // IC8TEM-Claude (22/12, voce 561): testo libero che non dice chi parla («TNX 73 GL»). Una riga incerta, col «?» in coda
+  // («EA8TST DL1TST R-12   ?»), risulta non standard ma il mittente c'e': qui non conta come testo libero
+  bool freeTextWithoutSender(DecodedText const& message);
   bool shouldDisplayLeft(bool averaged, QString const& mode, SpecialOperatingActivity specOp,
                          bool filtered, bool filtersForWaitAndPounceOnly);
   RoutingDecision decideRouting(DecodedText const& originalMessage, DecodedText const& displayMessage,

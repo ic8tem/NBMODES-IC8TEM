@@ -17480,6 +17480,18 @@ Controlla l&apos;antenna</translation>
         <translation>avvisi sonori</translation>
     </message>
     <message>
+        <source>Rx Frequency too</source>
+        <translation>anche Frequenza RX</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords always work in both windows.</source>
+        <translation>Le righe nascoste in Attività di banda da questi filtri, da CQ/73 o dalle scelte Nascondi spariscono anche da Frequenza RX. Restano le righe per te e del DX in corso.
+Spenta: Frequenza RX mostra anche chi è nascosto in Attività di banda, così vedi chi chiama sopra il DX.
+Le parole chiave valgono sempre in tutte e due le finestre.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>superldpc + OSD (Decodium)</source>
         <translation>superldpc + OSD (Decodium)</translation>

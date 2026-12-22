@@ -366,6 +366,17 @@ namespace DecodeOutputPlan
     return decision;
   }
 
+  bool freeTextWithoutSender(DecodedText const& message)
+  {
+    if (classifyMessageKind (message) != MessageKind::FreeText) return false;
+    if (!message.isLowConfidence ()) return true;
+    // il «?» della colonna 37 resta nel testo e basta lui a renderlo non standard: si rilegge la riga senza. Non si
+    // guarda la forma delle parole, perche' anche «100W» e «2M» somigliano a un nominativo («TNX 100W 73»)
+    QString line = message.string ();
+    line.replace (line.lastIndexOf ('?'), 1, ' ');
+    return classifyMessageKind (DecodedText {line}) == MessageKind::FreeText;
+  }
+
   MessageKind classifyMessageKind(DecodedText const& message)
   {
     auto const words = message.message ().split (' ', SkipEmptyParts);

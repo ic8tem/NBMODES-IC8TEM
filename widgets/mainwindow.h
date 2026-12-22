@@ -2400,6 +2400,8 @@ private:
   void nbmLoadFilter ();
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
+  bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
+  bool nbmRxFrequencyHides (DecodedText const&, bool hiddenByVisibility, bool averaged, bool forUs);   // voce 561
   nbm::WsprMemory * m_nbmWsprMem {nullptr};      // bozzetto WSPR: nuovo quadrato/DXCC/record
   nbm::WsprHeard * m_nbmWsprHeard {nullptr};     // bozzetto WSPR: chi mi ha ricevuto (WSPRnet)
   void nbmBuildWsprPanels ();

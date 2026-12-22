@@ -16043,18 +16043,49 @@ void MainWindow::nbmLoadFilter ()
   f.forCluster = m_settings->value ("NBM/Filter/ForCluster", true).toBool ();
   f.forWaitPounce = m_settings->value ("NBM/Filter/ForWaitPounce", false).toBool ();
   f.forSounds = m_settings->value ("NBM/Filter/ForSounds", false).toBool ();
+  f.forRxFrequency = m_settings->value ("NBM/Filter/ForRxFrequency", false).toBool ();   // voce 561
+}
+
+bool MainWindow::nbmFilterAlwaysShown (DecodedText const& decoded) const
+{
+  // le righe per me passano sempre (voce 114: anche col mio nominativo base, es. «IC8TEM» se uso «IC8TEM/P»);
+  // IC8TEM-Claude (8/12, osservazione O5): anche le righe del DX in corso passano sempre
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  return nbm::alwaysShown (decoded.message (), m_config.my_callsign (),
+                           {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
+                           +baseOf);
+}
+
+// IC8TEM-Claude (22/12, voce 561, IK0NHT): gli stessi filtri di Attivita' di banda anche in Frequenza RX, se scelto.
+// hiddenByVisibility: i filtri fuori dalla finestra Filtri (gia' lavorati, LoTW, territori...), gia' calcolati da chi
+// chiama. Cambia solo la vista: ALL.TXT, auto-sequenza, Multi Answer e UDP non passano di qui
+bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByVisibility, bool averaged, bool forUs)
+{
+  if (!m_nbmFilter.forRxFrequency) return false;   // di serie: nessun lavoro in piu' per riga
+  nbm::RxFrequencyLine line;
+  line.averaged = averaged;
+  line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);
+  line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
+    && DecodeOutputPlan::freeTextWithoutSender (decoded);
+  line.hiddenByVisibility = hiddenByVisibility;
+  if (nbmCqOnlyFilters ())
+    {
+      // lo stesso testo che decide a sinistra (displayDecodedTextLine): «Nascondi informazioni AP» toglie il «?» («QRZ?»)
+      QString text = decoded.string ();
+      QStringList words = decoded.messageWords ();
+      if (ui->actionHide_AP_info->isVisible () && ui->actionHide_AP_info->isChecked ())
+        {
+          text.remove ('?');
+          words.replaceInStrings (QStringLiteral ("?"), QString {});
+        }
+      line.hiddenByCqOnly = !nbm::listen::keptByCqOnly (text, words, m_config.highlight_73 ());
+    }
+  return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});
 }
 
 bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 {
-  auto const msg = decoded.message ();
-  // le righe per me passano sempre (voce 114: anche col mio nominativo base, es. «IC8TEM» se uso «IC8TEM/P»);
-  // IC8TEM-Claude (8/12, osservazione O5): anche le righe del DX in corso passano sempre
-  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
-  if (nbm::alwaysShown (msg, m_config.my_callsign (),
-                        {Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()), Radio::base_callsign (m_hisCall)},
-                        +baseOf))
-    return true;
+  if (nbmFilterAlwaysShown (decoded)) return true;
   QString call, grid;
   decoded.deCallAndGrid (call, grid);
   nbm::filterSenderAndGrid (call, grid);   // «R-10», «73» non sono locatori: rapporti e 73 seguono il mittente
@@ -16257,6 +16288,15 @@ void MainWindow::nbmFilterDialog ()
   wpOnly->setChecked (kw.waitPounceOnly);
   wpOnly->setToolTip (tr ("Use the filters only to choose whom to call (Wait and Pounce, CQ: First…): Band activity still shows all the lines"));
   og2->addWidget (wpOnly);
+  // voce 561: spenta di serie. Sta in questa riga perche' quella sopra e' gia' piena
+  auto * fRx = pillButton (tr ("Rx Frequency too"), optBox);
+  fRx->setObjectName ("nbmFilterForRxFrequency");
+  fRx->setChecked (m_settings->value ("NBM/Filter/ForRxFrequency", false).toBool ());
+  fRx->setToolTip (tr ("The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. "
+                       "Lines for you and for the current DX stay.\n"
+                       "Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.\n"
+                       "Keywords always work in both windows."));
+  og2->addWidget (fRx);
   og2->addStretch (1);
   optV->addLayout (og2);
   // IC8TEM-Claude (9/12, IC8TEM: «inserisci pure quelle opzioni generali che non stanno nella casella filtri»): le
@@ -16513,6 +16553,7 @@ void MainWindow::nbmFilterDialog ()
       for (auto * b : {kwHide.first, kwOnly.first, kwPass.first}) b->setChecked (false);
       onlyNew->setChecked (false);
       hideMine->setChecked (false);
+      fRx->setChecked (false);
     });
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
@@ -16545,6 +16586,7 @@ void MainWindow::nbmFilterDialog ()
   m_settings->setValue ("NBM/Filter/ForCluster", fClu->isChecked ());
   m_settings->setValue ("NBM/Filter/ForWaitPounce", fWp->isChecked ());
   m_settings->setValue ("NBM/Filter/ForSounds", fSnd->isChecked ());
+  m_settings->setValue ("NBM/Filter/ForRxFrequency", fRx->isChecked ());   // voce 561
   // i filtri della vecchia linguetta, con le chiavi di WSJT-X
   auto out = kw;
   out.black = nbm::KeywordFilters::splitToBoxes (kwHide.second->text ());
@@ -16572,7 +16614,7 @@ void MainWindow::nbmFilterDialog ()
     }
   LOG_INFO ("Filtri aggiornati: continenti " << c.join (' ') << ", DXCC si' " << dxYes->text ()
             << ", DXCC no " << dxNo->text () << ", quadrati si' " << grYes->text () << ", quadrati no " << grNo->text ()
-            << ", solo nuovi " << onlyNew->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ()
+            << ", solo nuovi " << onlyNew->isChecked () << ", anche Frequenza RX " << fRx->isChecked () << ", nascondi il mio continente " << hideMine->isChecked ()
             << ", parole nascondi " << out.blacklisted << " [" << kwHide.second->text () << "], mostra solo " << out.whitelisted
             << " [" << kwOnly.second->text () << "], passa sempre " << out.alwaysPass << " [" << kwPass.second->text ()
             << "], solo chi chiama " << out.word2 << ", solo W&P/CQ primo " << out.waitPounceOnly << ", oggi e ieri " << out.twoDays);

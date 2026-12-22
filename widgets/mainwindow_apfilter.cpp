@@ -102,7 +102,7 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   // come le righe normali (prima il valore di serie false la mostrava sempre)
   ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                               m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
-  if (nbmLateShowRight (dt))
+  if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))   // voce 561
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());
 }
