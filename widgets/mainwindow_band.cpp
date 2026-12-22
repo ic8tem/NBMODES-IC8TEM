@@ -9,6 +9,7 @@
 #include <QPushButton>
 #include "Logger.hpp"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmTrPeriodRoute.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): esito del clic su una pillola di banda
 #include <limits>
 
@@ -126,6 +127,8 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
 {
   auto const current = [this, &plan] {return m_operatingBandController.current (plan.revision);};
   if (plan.rxBandChanged) endQsoRepeat (QsoRepeatEnd::Superseded);
+  // voce 558: le medie Q65 di una banda non si sommano a quelle della banda nuova
+  if (plan.rxBandChanged && context.mode == "Q65") m_q65ClearAveragesPending = true;
   if (plan.rxChanged)
     {
       if (context.mode == "JTTY") updateJttyReceiveContext ();
@@ -489,7 +492,8 @@ void MainWindow::completeModeFrequencyChange (ModeEntry::Operation const& operat
     }
   context.acceptedRetune = accepted;
   context.selectionEffects = policy.selectionEffects;
-  if (m_tci_audio && !operatingBand ().isEmpty ()) Q_EMIT m_config.transceiver_period (context.period);
+  if (nbm::trperiod::route (m_tci_audio, m_tci_tx_audio).tci && !operatingBand ().isEmpty ())   // voce 558: anche solo TX
+    Q_EMIT m_config.transceiver_period (context.period);
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, OperatingBand::Event::ModeConfigured);
   applyOperatingBandPlan (plan, state, context);

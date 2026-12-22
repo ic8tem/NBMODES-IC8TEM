@@ -3784,7 +3784,7 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
       if (ui->actionInclude_averaging->isVisible ()) ui->actionInclude_averaging->setChecked (p->averaging);
       if (ui->actionAuto_Clear_Avg->isVisible ()) ui->actionAuto_Clear_Avg->setChecked (p->autoClear);
       fixStop ();   // il punto di decodifica dipende dal periodo e dal ritardo EME
-      LOG_INFO ("Q65 preimpostazione " << id.toStdString () << ": " << p->period << " s, sottomodo " << p->submode
+      LOG_INFO ("Q65 preimpostazione " << id.toStdString () << ": " << p->period << " s, sottomodo " << ui->sbSubmode->value ()
                 << ", F Tol " << p->ftol << ", Max Drift " << p->maxDrift << ", Tx " << p->txHz << " Hz, EME "
                 << (p->emeDelay ? "si" : "no") << ", VHF " << (m_config.enable_VHF_features () ? "si" : "no"));
       // revisione: un solo messaggio (i messaggi di stato in fila si coprivano)
@@ -5391,7 +5391,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       LOG_INFO ("CQ su altra frequenza spento: Split operation e' «Nessuno» (Impostazioni › Radio)");
       ui->cbCQTx->setChecked(false);
     }
-    if(!m_config.enable_VHF_features()) {
+    if(!nbmJt65Vhf ()) {   // voce 558: JT65 B, C o short senza funzioni VHF tiene medie e deep search (voce 148)
       ui->actionInclude_averaging->setVisible(false);
       ui->actionInclude_correlation->setVisible (false);
       ui->actionInclude_averaging->setChecked(false);
@@ -11127,7 +11127,7 @@ void MainWindow::guiUpdate()
         useNextCall();
       } else {
         // IC8TEM-Claude (11/12, voce 190, revisione): «Disabilita Tx dopo l'invio 73» dell'operatore vale anche in EME
-        if(nbm::q65eme::repeatAfter73 (nbmQ65Eme (), m_config.repeat_Tx (), m_config.disable_TX_on_73 ())
+        if(nbm::q65eme::repeatAfter73 (m_config.repeat_Tx ())
            && (m_mode=="MSK144" or m_mode=="Q65")) {
            if (!repeatRr73) startWaitRetry(true, int(20000.0*m_TRperiod), m_dateTimeSeqStart, false);  // send RR73 up to 10 times
         } else {
@@ -16900,6 +16900,8 @@ void::MainWindow::VHF_features_enabled(bool b)
   ui->actionInclude_correlation->setVisible (b && m_mode!="Q65");
   ui->actionMessage_averaging->setEnabled(b && (m_mode=="JT4" or m_mode=="JT65"));
   ui->actionEnable_AP_JT65->setVisible (b && m_mode=="JT65");
+  // voce 558: JT65 B, C o short senza funzioni VHF fa le medie (voce 148) e deve poterle azzerare
+  if (m_mode=="JT65" && !m_config.enable_VHF_features ()) ui->ClrAvgButton->setVisible (b);
 
   if(!b && m_msgAvgWidget and (SpecOp::FOX != m_specOp) and !m_config.autoLog()) {
     if(m_msgAvgWidget->isVisible() and m_mode!="JT4" and m_mode!="JT9" and m_mode!="JT65") {
@@ -16990,14 +16992,8 @@ void MainWindow::on_sbTR_valueChanged(int value)
 
        if ("Q65" == m_mode)
          {
-         switch (value)
-             {
-              case 15: ui->sbSubmode->setMaximum (2); break;
-              case 30: ui->sbSubmode->setMaximum (3); break;
-              case 120: ui->sbSubmode->setMaximum (5); break;
-              default: ui->sbSubmode->setMaximum (4); break;
-              }
-          }
+           ui->sbSubmode->setMaximum (nbm::q65preset::maxSubmode (value));   // voce 558
+         }
        }
     m_fastGraph->setTRPeriod (value);
     if (!m_modeSetupActive && (m_tci_audio || m_tci_tx_audio) && !operatingBand ().isEmpty ())
@@ -22008,7 +22004,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   }
   if (displayed)
     {
-      ++m_nbmStatShown;
+      if (!nbm::emedt::syncOnly (m_mode, decodedtext.message ())) ++m_nbmStatShown;   // voce 558, come nbmDecodeStatsLine
       Q_EMIT decodedMessageDisplayed (decodedtext.message ().simplified ());
     }
 }

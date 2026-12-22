@@ -17,6 +17,18 @@ namespace nbm
 {
   namespace q65preset
   {
+    // IC8TEM-Claude (22/12, voce 558): sottomodo piu' largo di ogni periodo (0 = A ... 5 = F), come in WSJT-X
+    inline int maxSubmode (int period)
+    {
+      switch (period)
+        {
+        case 15: return 2;
+        case 30: return 3;
+        case 120: return 5;
+        default: return 4;
+        }
+    }
+
     struct Preset
     {
       char const * id;       // chiave fissa (registro, prove)

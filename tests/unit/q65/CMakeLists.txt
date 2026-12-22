@@ -53,3 +53,11 @@ add_test (NAME test_q65_60d_eme COMMAND test_q65_60d_eme)
 set_tests_properties (test_q65_60d_eme PROPERTIES
   PASS_REGULAR_EXPRESSION "Q65-60D EME collaudo passed"
   TIMEOUT 300)
+
+# NBMODES-IC8TEM voce 558 (DK5EW): rapporto Q65 giusto con F Tol largo e audio filtrato dalla radio
+add_executable (test_q65_snr test_q65_snr.f90)
+wsjt_link_common_fortran (test_q65_snr)
+add_test (NAME test_q65_snr COMMAND test_q65_snr)
+set_tests_properties (test_q65_snr PROPERTIES
+  PASS_REGULAR_EXPRESSION "Q65 SNR collaudo passed"
+  TIMEOUT 300)

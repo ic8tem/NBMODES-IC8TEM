@@ -59,6 +59,18 @@
   - **Caso da studiare (riga falsa «EN35UARL <...> 73»)**: le decodifiche normali della sottopassata 2 del multithread (quelle che prima uscivano «a9» false) non passano dal controllo di coerenza (`ft8bvar.f90`, `iaptype.gt.0 .or. iaptype2.eq.99`). Sul banco una era falsa («EN35UARL <...> 73»): prima la tratteneva il filtro a priori per la «a9» sbagliata, ora esce come riga normale.
   - **Minori lasciati**: nello streaming di jt9 una riga «aN d» esce come «aN» (la «d» si perde, `DecodeEventLine.cpp`); le regex delle righe incerte dell'ascolto largo (`\sa[0-9]+$`) non riconoscono «a3 d».
 
+## Voce 558 (22/12, DK5EW): verifica di Q65 e JT65 — corretti gli errori certi, restano questi punti
+
+Le correzioni fatte sono in `docs/REQUISITI-IC8TEM.md` (voce 558). Restano, dal più utile a DK5EW (stime di lavoro, prove escluse):
+
+- **Rapporti del QSO precedente nel log (JT65 con OOO/RO, Q65 Pile-up)** — alta, circa 2 ore. Nel QSO nuovo non passa nessun rapporto numerico, `m_rptSent` e `m_rptRcvd` restano quelli della stazione di prima (si azzerano solo in `clearDX`) e finiscono nel log; OOO non ci arriva mai. C'è anche in WSJT-X. In `on_dxCallEntry_textChanged` azzerarli quando cambia il nominativo base, ma non passando da vuoto a un nominativo (il rapporto può essere già arrivato) e senza toccare gli slot della Multi Answer e il Fox. Da coordinare con la voce 553 (stesso log).
+- **Echo ripartito a Monitor spento, controllo della dial TX (voce 455)** — alta per chi usa l'Echo, circa 3 ore più la prova con la radio finta. `nbmTxWindowOk` usa le correzioni desiderate, che a Monitor spento sono 0, e non quelle già date alla radio: col Tx Shift acceso rimanda la TX senza lo spostamento oppure blocca la TX. A Monitor spento usare `correctedRx()-rx()` e `correctedTx()-tx()`; scelta in una funzione pura di `NbmTxWindow.hpp` con la sua prova. Tocca la strada della TX.
+- **Multi Answer nel Q65 Pile-up in EME** — media, circa 1 giorno, insieme alle voci 553 e 564 che toccano gli stessi file: (1) dopo ogni QSO chiuso dal 73 del DX resta in silenzio per 4 periodi (4 minuti in 60A), l'attesa serve solo con l'RRR ancora in aria (`holdAfterLogMs`); (2) i periodi senza nessuna decodifica non contano come prove e si continua a chiamare chi tace fino al watchdog; (3) nessun limite durante l'RRR, la coda non avanza; (4) con le due opzioni di registrazione spente non torna al CQ.
+- **Comandi che mancano in due viste** — media, circa 1 giorno, **serve un bozzetto approvato da IC8TEM**. Vista JTDX: sottomodo, T/R, F Tol, Max Drift, Sh e Clear Avg si leggono ma non si cambiano. Vista compatta: mancano Max Drift, Sync, Sh e Clear Avg.
+- **JT65 deep search con CALL3** — media, circa 4 ore. `load_jt65_calls` legge solo i primi 10.000 nominativi: col CALL3.TXT di oggi (1,3 milioni, in ordine alfabetico) si ferma a circa 8J e le stazioni EME più note non entrano. Mettere in testa un blocco con i nominativi EME (fonte W7GJ, già scaricata) e caricarlo per primo. Senza DX Call il deep search oggi non serve quasi a niente.
+- **Frequenza scritta a mano col Doppler acceso** — solo una scelta di IC8TEM: oggi il numero scritto è la frequenza RX già corretta (voce 156), quindi lo sked si sposta del Doppler. L'alternativa è che il numero scritto sia lo sked.
+- **«F1TTN TM3OA JN23 OOO»** (20/12 17:44 UTC): decodificato da MSHV a -24 dB, da NBMODES solo «##». Il decoder JT65 è quello di WSJT-X: serve il WAV `261220_174400.wav` di DK5EW.
+
 ## ORDINE DI LAVORO dopo la 1.10.0, CONFERMATO da IC8TEM il 14/12 («Sì, confermo l'ordine»), da mercoledì 16/12
 
 1. **405**: prima i difetti (Auto Seq in vista compatta, potenza che cala con l'ALC, log), poi il divisore JTDX e il resto.

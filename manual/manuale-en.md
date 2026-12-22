@@ -2255,6 +2255,8 @@ Other marks in the same column:
 
 In the other modes: **FT4** has only a1, a2, a3 and a6 (a3 and a6 only within 50 Hz of your RX frequency, no AP in Fox/Hound); **FST4** has a1, a2, a3 and a6; **JT65** with AP has «aN», with one more digit when it uses averaging. In Hound and in contests the content of a1…a6 changes a little (for example a1 = «CQ TEST ???»), and in Hound the multithread decoder marks most of its AP decodes a9.
 
+In JT65 with the VHF features on, a line with only «#» or «##» and no text is not a decode: it says that a JT65 sync signal is there, but the message cannot be read. WSJT-X and MSHV do the same. NBMODES does not count these lines as decodes.
+
 ### The a-priori filter
 
 The filter holds back the weakest AP decodes until they are confirmed. It is set in the window **Tools › Tests and comparisons › A-priori benchmark**:
@@ -3448,7 +3450,7 @@ If Windows says it cannot find msedge, use **Accessories › EME › Repair Edge
 
 ## Noise temperatures
 
-**Accessories › EME › EME noise temperatures…**: the system noise temperature (Trx, in kelvin) per band. Default 80 K, as in WSJT-X and MSHV. Raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.
+**Accessories › EME › EME noise temperatures…**: the system noise temperature (Trx, in kelvin) per band. Default 80 K, as in WSJT-X and MSHV (60 K on 70 cm, 40 K on 23 cm). Raise it on the higher bands for a more accurate Dgrd in the Astronomical Data window.
 
 ## Log for the ARRL EME contest
 

@@ -2414,6 +2414,8 @@ Altri segni nella stessa colonna:
 
 Negli altri modi: **FT4** ha solo a1, a2, a3 e a6 (a3 e a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound); **FST4** ha a1, a2, a3 e a6; **JT65** con AP ha «aN», con una cifra in più se usa la media. In Hound e nei contest il contenuto di a1…a6 cambia un po' (per esempio a1 = «CQ TEST ???»), e il multithread in Hound segna a9 gran parte delle sue AP.
 
+In JT65 con le funzioni VHF una riga con solo «#» o «##» e nessun testo non è una decodifica: dice che c'è un segnale di sincronismo JT65, ma il messaggio non si legge. È così anche in WSJT-X e MSHV. NBMODES non conta queste righe fra le decodifiche.
+
 ### Il filtro a priori
 
 Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. Si regola nella finestra **Strumenti › Prove e confronti › Benchmark a priori**:
@@ -3701,7 +3703,7 @@ controlla Edge. Chiede i diritti di amministratore e gira in una finestra a part
 ## Temperature di rumore
 
 **Accessori › EME › Temperature di rumore EME…**: la temperatura di rumore del sistema (Trx, in kelvin) per banda.
-Di serie 80 K, come in WSJT-X e MSHV. Alzala sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
+Di serie 80 K, come in WSJT-X e MSHV (60 K sui 70 cm, 40 K sui 23 cm). Alzala sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
 Astronomici.
 
 ## Log per il contest ARRL EME
