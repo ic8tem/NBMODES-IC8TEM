@@ -830,6 +830,20 @@ set_tests_properties (test_nbm_resources_sim PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (20/12, voce 551): memoria sul Mac (livello di pressione, phys_footprint) e chiavi di Darwin/Info.plist.in
+add_executable (test_nbm_mac_memory test_nbm_mac_memory.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_mac_memory PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_mac_memory PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_mac_memory wsjt_qt Boost::log_setup Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_mac_memory psapi)
+endif ()
+add_test (NAME test_nbm_mac_memory COMMAND test_nbm_mac_memory)
+set_tests_properties (test_nbm_mac_memory PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (4/12, prove simulate): bande programmate FT8 con orologio e stazione finti
 add_executable (test_nbm_band_schedule_sim
   test_nbm_band_schedule_sim.cpp
@@ -1398,6 +1412,9 @@ set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
 add_executable (test_nbm_resume test_nbm_resume.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmPowerEvents.cpp)   # uptimeMs
 target_include_directories (test_nbm_resume PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_resume Qt5::Test)
+if (APPLE)
+  target_link_libraries (test_nbm_resume "-framework IOKit" "-framework CoreFoundation")   # voce 551
+endif ()
 add_test (NAME test_nbm_resume COMMAND test_nbm_resume)
 set_tests_properties (test_nbm_resume PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): porte UDP gia' usate da un altro NBMODES (conflitto, porta proposta, file comune)
@@ -2072,6 +2089,53 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_thread_stack COMMAND test_nbm_thread_stack)
 set_tests_properties (test_nbm_thread_stack PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (20/12, voce 551, processi del Mac): SIGPIPE ignorato, SIGTRAP nel rapporto di crash, testo
+# dell'eccezione nel rapporto di SIGABRT (widgets/NbmCrashReport.cpp). Le prove col segnale vero girano in un figlio.
+add_executable (test_nbm_posix_signals test_nbm_posix_signals.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCrashReport.cpp)
+target_include_directories (test_nbm_posix_signals PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_posix_signals Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_posix_signals COMMAND test_nbm_posix_signals)
+set_tests_properties (test_nbm_posix_signals PROPERTIES TIMEOUT 240)
+# IC8TEM-Claude (20/12, voce 551): pila dei thread di Qt (QThreadPool, QtConcurrent, QThread) sul Mac
+add_executable (test_nbm_qt_thread_stack test_nbm_qt_thread_stack.cpp)
+target_include_directories (test_nbm_qt_thread_stack PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qt_thread_stack Qt5::Core Qt5::Concurrent Qt5::Test Threads::Threads)
+add_test (NAME test_nbm_qt_thread_stack COMMAND test_nbm_qt_thread_stack)
+set_tests_properties (test_nbm_qt_thread_stack PROPERTIES TIMEOUT 60)
+# IC8TEM-Claude (20/12, voce 551): thread di MSHV nel processo (piani FFTW, buffer e nominativi comuni a due decoder,
+# modo cambiato a decodifica in corso, eccezione nel thread, nessun thread vivo sull'oggetto dopo la fine). Pila di 16 MB
+# su Windows come wsjtx (DecoderFt8 tiene array grandi sulla pila)
+add_executable (test_nbm_mshv_threads test_nbm_mshv_threads.cpp)
+target_include_directories (test_nbm_mshv_threads PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
+target_compile_definitions (test_nbm_mshv_threads PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_mshv_threads mshvms Qt5::Test)
+set_target_properties (test_nbm_mshv_threads PROPERTIES CXX_EXTENSIONS ON)
+if (WIN32)
+  set_property (TARGET test_nbm_mshv_threads APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
+endif ()
+add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
+set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
+# IC8TEM-Claude (20/12, voce 551): four2a (FFTW del Fortran) da piu' thread. four2a si compila qui senza OpenMP, come nel
+# programma sul Mac, qualunque sia la variante della libreria; i lucchetti sono quelli del Mac (lib/ft8var/ft8_tsan.c)
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+add_executable (test_nbm_fftw_lock test_nbm_fftw_lock.cpp
+  ${CMAKE_SOURCE_DIR}/lib/fftw3mod.f90 ${CMAKE_SOURCE_DIR}/lib/fftw_tsan.f90 ${CMAKE_SOURCE_DIR}/lib/four2a.f90
+  ${CMAKE_SOURCE_DIR}/lib/ft8var/ft8_tsan.c)
+set_target_properties (test_nbm_fftw_lock PROPERTIES
+  Fortran_MODULE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+target_include_directories (test_nbm_fftw_lock PRIVATE ${FFTW3_INCLUDE_DIRS} ${CMAKE_CURRENT_BINARY_DIR}/fftw-lock-modules)
+if (NOT APPLE)
+  target_compile_definitions (test_nbm_fftw_lock PRIVATE NBM_FFTW_REAL_LOCK)
+endif ()
+target_link_libraries (test_nbm_fftw_lock Qt5::Test ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES} Threads::Threads)
+add_test (NAME test_nbm_fftw_lock COMMAND test_nbm_fftw_lock)
+set_tests_properties (test_nbm_fftw_lock PROPERTIES TIMEOUT 120)
+# IC8TEM-Claude (20/12, voce 551): risultato dei lavori in sottofondo senza abort (widgets/NbmSafeResult.hpp)
+add_executable (test_nbm_safe_result test_nbm_safe_result.cpp)
+target_include_directories (test_nbm_safe_result PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_safe_result Qt5::Core Qt5::Concurrent Qt5::Test)
+add_test (NAME test_nbm_safe_result COMMAND test_nbm_safe_result)
+set_tests_properties (test_nbm_safe_result PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (20/12, voce 548, IK0LYL sul Mac): maniglia di Attivita' di banda spinta contro il limite (widgets/NbmBandDrag.hpp)
 add_executable (test_nbm_band_drag test_nbm_band_drag.cpp)
 target_include_directories (test_nbm_band_drag PRIVATE ${CMAKE_SOURCE_DIR})

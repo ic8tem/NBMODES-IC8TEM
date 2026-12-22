@@ -9,6 +9,7 @@
 #include "Audio/NbmSdrInput.hpp"
 
 #include <QApplication>
+#include <QAudioDeviceInfo>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -48,6 +49,13 @@ QString MainWindow::nbmAudioStalled (qint64 silentMs)
 // Windows (nbm::power) e il buco nel giro di 1 s di questo timer (riserva, e fuori da Windows); nbm::resume::Detector
 // ne tiene uno solo. Per il TCI la guardia della voce 485 (TciLiveness, kGapMs) non da' il server per fermo dopo il buco:
 // qui lo si riapre e basta, come la radio seriale.
+// IC8TEM-Claude (20/12, voce 551): da dove arriva l'avviso, per il registro (sul Mac gli avvisi arrivano da IOKit)
+#ifdef Q_OS_MACOS
+#define NBM_POWER_NOTICE "avviso di macOS"
+#else
+#define NBM_POWER_NOTICE "avviso di Windows"
+#endif
+
 void MainWindow::nbmAnomalySetup ()
 {
   QPointer<MainWindow> self {this};
@@ -58,7 +66,7 @@ void MainWindow::nbmAnomalySetup ()
       if (e == nbm::power::Event::Suspend)
         self->nbmPcSuspending ();
       else if (self->m_nbmResume.event (nbm::power::uptimeMs ()))
-        QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed ("avviso di Windows");},
+        QMetaObject::invokeMethod (self.data (), [self] {if (self) self->nbmPcResumed (NBM_POWER_NOTICE);},
                                    Qt::QueuedConnection);
     });
   auto * t = new QTimer {this};
@@ -83,10 +91,14 @@ void MainWindow::nbmPcSuspending ()
   // lo stesso avviso arriva a ogni finestra di primo livello: uno solo in 10 s
   if (m_nbmSuspendNoticeMs && now - m_nbmSuspendNoticeMs >= 0 && now - m_nbmSuspendNoticeMs < 10000) return;
   m_nbmSuspendNoticeMs = now;
+#ifdef Q_OS_MACOS
+  m_nbmResume.suspending (nbm::power::systemEventsInstalled ());   // voce 551: conta solo il risveglio vero (IOKit)
+#else
   m_nbmResume.suspending ();
+#endif
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // revisione: Multi Answer e Caccia non riaccendono la TX da sole
-  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
-  LOG_WARN ("PC in standby o ibernazione (avviso di Windows): "
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1 || nbmTxAboutToStart ();
+  LOG_WARN ("PC in standby o ibernazione (" NBM_POWER_NOTICE "): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (18/12, revisione avversaria della generale prima della 1.11.0): stopTx lascia il PTT spento a ptt0Timer (200 ms) e
@@ -94,20 +106,54 @@ void MainWindow::nbmPcSuspending ()
   if (ptt0Timer.isActive ()) {ptt0Timer.stop (); stopTx2 ();}
 }
 
+// IC8TEM-Claude (22/12, voce 551, terza revisione): TX che doveva partire fra un attimo da sola (TxAgainTimer, 1,5 s, o la
+// sintonia della radio in attesa): il segno di TX e' spento, lo stop non la fermava e al risveglio «Abilita TX» si
+// riaccendeva senza nessuno davanti. Su Windows come prima
+bool MainWindow::nbmTxAboutToStart () const
+{
+  return nbm::resume::revisedRules () && (TxAgainTimer.isActive () || rigTuneTimer.isActive () || m_pendingRigTune);
+}
+
 void MainWindow::nbmPcResumed (char const * how)
 {
   if (m_closing) return;
   m_nbmSuspendNoticeMs = 0;   // il prossimo avviso di standby conta
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;   // revisione: Multi Answer e Caccia non riaccendono la TX da sole
-  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1 || nbmTxAboutToStart ();
   LOG_WARN ("Ripresa dopo standby o ibernazione (" << how << "): "
             << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta")
             << "; radio e audio si riaprono fra " << nbm::resume::kReopenDelayMs / 1000 << " s");
   if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
-  // il controllo «nessun audio» conta da adesso: il buco dello standby non e' audio perso
-  m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
-  m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
-  QTimer::singleShot (nbm::resume::kReopenDelayMs, this, [this] {nbmReopenAfterResume ();});
+  if (nbm::resume::revisedRules () && m_nbmAudioReconnect.retrying ())
+    {
+      // IC8TEM-Claude (22/12, voce 551, terza revisione): la scheda mancava gia' prima dello stop. L'ora dell'ultimo audio
+      // resta quella vera: messa ad adesso passava per audio arrivato («di nuovo in arrivo dopo N riavvii», riquadro tolto,
+      // scheda ancora muta). La serie riparte con la riapertura di fra 5 s
+      m_nbmAudioReconnect.reset ();
+      m_nbmAudioReconnect.failed (nbm::power::uptimeMs (), nbm::resume::kReopenDelayMs);
+    }
+  else
+    {
+      // il controllo «nessun audio» conta da adesso: il buco dello standby non e' audio perso
+      m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+      m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
+    }
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): la serie di riconnessione del CAT gia' in corso quando il Mac si
+  // e' addormentato. Il tempo dall'avvio conta lo stop: il tentativo partiva subito, con l'USB non ancora pronta, e
+  // quello dopo a 30 s (setSlowAfter). Riparte da adesso, come per una radio che era collegata
+  if (nbm::resume::revisedRules () && m_nbmCatReconnect.retrying ())
+    {
+      m_nbmCatReconnect.reset ();
+      m_nbmCatReconnect.failed (nbm::power::uptimeMs (), nbm::resume::kReopenDelayMs);
+    }
+  int const sleeps = m_nbmResume.announcedSleeps ();
+  QTimer::singleShot (nbm::resume::kReopenDelayMs, this, [this, sleeps] {
+      // coperchio aperto e richiuso in 5 s: questa riapertura cadeva a coperchio chiuso o prima dell'USB. La fa il
+      // risveglio dopo (solo dove lo stop e' annunciato dal sistema: Mac)
+      if (m_nbmResume.announcedSleeps () != sleeps)
+        LOG_INFO ("Ripresa dopo standby: nuovo stop prima della riapertura, radio e audio si riaprono al prossimo risveglio");
+      else nbmReopenAfterResume ();
+    });
 }
 
 // IC8TEM-Claude (22/12, voce 572, IK0NHT): la radio non ha risposto all'avvio (primo guasto del CAT, o 10 s di silenzio).
@@ -183,7 +229,14 @@ void MainWindow::nbmReopenAfterResume ()
     }
   QString const rig = m_config.rig_name ();
   bool const haveRig = !rig.isEmpty () && rig != QLatin1String ("None");
-  if (haveRig && !inSettings && !m_nbmCatReconnect.retrying ())
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione; IK0LYL: errore sulla porta USB dopo uno stop del Mac): se la porta
+  // non e' ancora tornata la radio la riapre il controllo delle porte (voce 499), 1,5 s dopo il suo ritorno, e toglie il
+  // riquadro rosso. Aperta da qui, «porta sparita» restava sullo schermo con la radio gia' collegata. Su Windows come prima
+  bool const revised = nbm::resume::revisedRules ();
+  using nbm::resume::Rig;
+  Rig const rigDo = nbm::resume::rigAction (haveRig, inSettings, m_nbmCatReconnect.retrying (),
+                                            revised && m_nbmCatPort.missing ());
+  if (Rig::Reopen == rigDo)
     {
       // radio (CAT seriale, rete o TCI): chiusa e riaperta. Se non risponde ancora ci pensano i tentativi ogni 5 s
       // della voce 31 (rigFailure)
@@ -195,20 +248,82 @@ void MainWindow::nbmReopenAfterResume ()
   // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre (chiuderebbe l'I/Q del doppio ascolto)
   bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
   bool const rxCard = !m_tci_audio && !sdr && !m_config.audio_input_device ().isNull ();
+  bool rxFound = false;
   if (rxCard)
     {
-      startSoundcardInputStream ();
+      rxFound = startSoundcardInputStream ();
       if (!m_monitoring) Q_EMIT suspendAudioInputStream ();
+      // voce 551: questa attesa e quella del controllo «nessun audio» (kStallMs) sono tutte e due di 5 s e partono
+      // insieme: il controllo poteva cadere prima del primo blocco della scheda appena riaperta, col riquadro rosso e
+      // «Abilita TX» spento per niente
+      if (revised && m_nbmAudioReconnect.retrying ())
+        m_nbmAudioReconnect.attempt (nbm::power::uptimeMs ());   // vale come tentativo della serie: il prossimo fra 5 s
+      else if (revised && rxFound)
+        {
+          m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
+          m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
+        }
     }
   bool const txCard = !m_tci_tx_audio && !m_config.audio_output_device ().isNull ();
-  if (txCard)
-    Q_EMIT initializeAudioOutputStream (m_config.audio_output_device ()
-                                        , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
-                                        , m_tx_audio_buffer_frames);
-  LOG_INFO ("Ripresa dopo standby: " << (haveRig && !inSettings ? "radio \"" + rig.toStdString () + "\" riaperta"
-                                         : std::string {"radio non riaperta (nessuna radio o Impostazioni aperte)"})
-            << ", audio RX " << (rxCard ? "riaperto" : m_tci_audio ? "dal TCI" : sdr ? "SDR, non riaperto" : "nessuna scheda")
-            << ", audio TX " << (txCard ? "riaperto" : m_tci_tx_audio ? "dal TCI" : "nessuna scheda"));
+  bool const txFound = txCard && nbmReopenTxCard ();
+  // voce 551: il registro dice che cosa e' successo davvero (prima «riaperta» anche quando la riapertura era saltata)
+  std::string rigText;
+  switch (rigDo)
+    {
+    case Rig::None: rigText = "nessuna radio scelta"; break;
+    case Rig::SettingsOpen: rigText = "radio non riaperta (Impostazioni aperte)"; break;
+    case Rig::Retrying: rigText = "radio gia' in riconnessione automatica"; break;
+    case Rig::PortMissing: rigText = "porta della radio non ancora tornata, si riapre quando torna"; break;
+    case Rig::Reopen: rigText = "radio \"" + rig.toStdString () + "\" riaperta"; break;
+    }
+  LOG_INFO ("Ripresa dopo standby: " << rigText
+            << ", audio RX " << (rxCard ? (rxFound ? "riaperto" : "scheda non trovata fra quelle presenti")
+                                 : m_tci_audio ? "dal TCI" : sdr ? "SDR, non riaperto" : "nessuna scheda")
+            << ", audio TX " << (txCard ? (txFound ? "riaperto" : "scheda non trovata fra quelle presenti, si cerca ogni 5 s")
+                                 : m_tci_tx_audio ? "dal TCI" : "nessuna scheda"));
+}
+
+// IC8TEM-Claude (22/12, voce 551, seconda revisione): la scheda scelta fra quelle presenti adesso, cercata per nome (voce
+// 495, nbm::audiostall::pickByName): dopo uno stop o un cavo staccato e riattaccato ha spesso un altro numero. present =
+// c'e'; se manca si restituisce quella salvata
+QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudioDeviceInfo const& saved, QAudio::Mode mode, bool * present)
+{
+  *present = false;
+  if (saved.isNull ()) return saved;
+  auto const devices = QAudioDeviceInfo::availableDevices (mode);
+  QStringList names;
+  int exact = -1;
+  for (int i = 0; i < devices.size (); ++i)
+    {
+      names << devices.at (i).deviceName ();
+      if (exact < 0 && devices.at (i) == saved) exact = i;
+    }
+  int const at = nbm::audiostall::pickByName (names, saved.deviceName (), exact);
+  if (at < 0) return saved;
+  *present = true;
+  return at == exact ? saved : devices.at (at);
+}
+
+// La scheda di trasmissione per la prossima TX (SoundOutput::setFormat la conserva, si apre quando si trasmette). Sul Mac
+// si cerca per nome: con quella salvata prima dello stop ogni TX falliva fino alle Impostazioni, col registro che diceva
+// «riaperto». Falso = non c'e' ancora: nbmReconnectTick la cerca ogni 5 s. Altrove si passa quella salvata, come prima
+bool MainWindow::nbmReopenTxCard ()
+{
+  m_nbmTxCardLost = false;
+  if (m_tci_tx_audio || m_config.audio_output_device ().isNull ()) return false;
+  QAudioDeviceInfo device = m_config.audio_output_device ();
+  if (nbm::audiostall::cardsByName ())
+    {
+      bool present = false;
+      device = nbmPresentDevice (device, QAudio::AudioOutput, &present);
+      m_nbmTxCardLost = !present;
+      m_nbmTxCardCheckMs = nbm::power::uptimeMs ();
+      if (!present) return false;
+    }
+  Q_EMIT initializeAudioOutputStream (device
+                                      , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
+                                      , m_tx_audio_buffer_frames);
+  return true;
 }
 
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo

@@ -51,6 +51,7 @@
 #include <QProgressDialog>
 
 #include "ExceptionCatchingApplication.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Logger.hpp"
 #include "PerformanceTrace.hpp"
 #include "prerelease_expiry.h"
@@ -82,6 +83,7 @@
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
 #include "widgets/NbmGuiWatch.hpp"        // IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra
 #include "widgets/NbmG7.hpp"              // IC8TEM-Claude (17/12, voce 487): attesa della scrittura di CALL3 alla chiusura
+#include "widgets/NbmMshvEngine.hpp"      // IC8TEM-Claude (22/12, voce 551): thread di MSHV ancora vivi alla chiusura
 #include "widgets/NbmHousekeeping.hpp"   // IC8TEM-Claude (17/12, voce 487): registri vecchi e avanzo della 484
 #include <QtConcurrent/QtConcurrentRun>
 #include <boost/log/core.hpp>
@@ -635,7 +637,14 @@ int main(int argc, char *argv[])
       }
   }
 #endif
+  // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): fuori da Windows
+  // SIGPIPE ignorato prima di tutto (una scrittura su un socket o una pipe chiusa da' EPIPE invece di chiudere il
+  // programma senza traccia). Su Windows non fa niente.
+  nbm::crash::ignoreBrokenPipe ();
   ExceptionCatchingApplication a(argc, argv);
+  // IC8TEM-Claude (20/12, voce 551): pool globale di QtConcurrent (decodifica veloce JT9, WAV, ricerca della radio con
+  // Hamlib...) con la pila sicura sul Mac (16 MB invece di 512 KB) prima che nasca il primo thread; Windows invariato
+  nbm::applySafeStack (QThreadPool::globalInstance ());
 #ifdef Q_OS_WIN
   if (nbm_freetype) qunsetenv ("QT_QPA_PLATFORM");
 #endif
@@ -2282,6 +2291,29 @@ int main(int argc, char *argv[])
         {
           smoke_phase ("cleanup complete");
           std::cout << "WSJT-X startup smoke test passed" << std::endl;
+        }
+      // IC8TEM-Claude (22/12, voce 551, revisione avversaria): un thread di MSHV (fase tardiva FT8, WideWatch, secondo
+      // canale) puo' star ancora decodificando a finestra chiusa, e nessuno lo aspettava: tornando da qui i distruttori
+      // statici gli tolgono le tabelle che usa e NBMODES si chiudeva con un rapporto di crash (sul Mac «chiusura
+      // inattesa» dopo un'uscita normale). Si aspetta al massimo 3 s; se non basta si esce senza distruttori, come per
+      // CALL3.TXT qui sopra: le impostazioni e i file sono gia' scritti
+      QElapsedTimer mshvWait;
+      mshvWait.start ();
+      while (nbm::MshvEngine::liveThreads () > 0 && mshvWait.elapsed () < 3000) QThread::msleep (20);
+      if (nbm::MshvEngine::liveThreads () > 0)
+        {
+          LOG_WARN ("Chiusura: decodifica di MSHV ancora in corso dopo 3 s, uscita diretta");
+          // i file che scrive il pool (copia del registro, WAV della segnalazione) li aspettava ~QCoreApplication, che da
+          // qui non passa. Di solito non ce ne sono e si esce subito
+          QThreadPool::globalInstance ()->waitForDone (5000);
+          multi_settings.settings ()->sync ();
+          boost::log::core::get ()->flush ();
+          std::fflush (nullptr);
+          instance_lock.unlock ();
+#ifdef Q_OS_WIN
+          TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
+#endif
+          std::_Exit (result);
         }
       return result;
     }

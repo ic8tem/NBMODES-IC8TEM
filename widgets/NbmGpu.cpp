@@ -188,6 +188,13 @@ namespace nbm
   // DXGI non lo dà si ripiega su detectGpu (), che usa il renderer OpenGL: la chiave resta identica in tutti i casi.
   QString gpuName ()
   {
+#ifdef Q_OS_MACOS
+    // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): sul Mac la sonda
+    // OpenGL gira dentro il programma (l'eseguibile si chiama wsjtx). La voce 543 l'aveva tolta dalla cascata in «Auto»,
+    // ma HostProfile::key la chiamava lo stesso a ogni avvio passando da qui: driver OpenGL caricato nel processo e,
+    // sui MacBook a due schede, la scheda piu' potente accesa per niente. Il nome qui serve solo da chiave.
+    return QStringLiteral ("macOS");
+#else
     static QString const dxgiName = [] {
       GpuInfo g;
 #ifdef _WIN32
@@ -196,6 +203,7 @@ namespace nbm
       return g.name;
     } ();
     return dxgiName.isEmpty () ? detectGpu ().name : dxgiName;
+#endif
   }
 
   int gpuLoadPercent ()

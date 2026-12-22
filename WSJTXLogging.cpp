@@ -174,6 +174,9 @@ namespace
     sys_sink->locked_backend ()->scan_for_files ();
 
     sys_sink->set_filter (WSJTXLogging::default_filter ());
+    // IC8TEM-Claude (22/12, voce 551): questo registro lo scrive un suo thread: senza un gestore l'errore di un file che non
+    // si apre (disco pieno, permessi) usciva da li' e chiudeva il programma. Si perde la riga e basta
+    sys_sink->set_exception_handler (logging::make_exception_suppressor ());
 
     sys_sink->set_formatter
       (
@@ -243,7 +246,12 @@ namespace
       settings["Sinks"]["SYSLOG"][name] = log_string (value);
     };
     sink_setting ("Destination", "TextFile");
-    sink_setting ("Asynchronous", "true");
+    // IC8TEM-Claude (22/12, voce 551, IC8TEM: «sembra che più programmi aperti sul mac mandino in crisi nbmodes, e non va
+    // bene»): questo registro lo scriveva un suo thread. Col disco pieno (sul Mac la memoria virtuale degli altri
+    // programmi sta sullo stesso disco) Boost non riesce a riaprire il file, e da quel thread usciva un errore che nessuno
+    // prendeva: il programma si chiudeva (test_logging_lifecycle; mai visto nel registro di un utente). Scritto da chi
+    // registra, l'errore lo prende il gestore messo in WSJTXLogging::WSJTXLogging. Qui arrivano solo errori: poche righe
+    sink_setting ("Asynchronous", "false");
     sink_setting ("AutoFlush", "false");
 #if BOOST_VERSION / 100 >= 1070
     sink_setting ("FileName", app_data.absoluteFilePath ("wsjtx_syslog.log"));

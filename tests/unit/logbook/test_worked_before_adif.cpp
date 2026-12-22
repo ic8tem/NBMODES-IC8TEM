@@ -98,6 +98,8 @@ private Q_SLOTS:
   void shutdown_during_scan_preserves_published_history ();
   void destruction_cancels_running_scan_data ();
   void destruction_cancels_running_scan ();
+  void memory_failure_keeps_published_history ();
+  void memory_failure_in_an_append_counts_each_contact_once ();
   void shutdown_discards_queued_completion ();
   void shutdown_during_completion_prevents_restart ();
   void destruction_cancels_queued_scan ();
@@ -1360,6 +1362,62 @@ void TestWorkedBeforeAdif::shutdown_during_scan_preserves_published_history ()
   QVERIFY (worked.call_worked ("K3NEW", "FT8", "20M"));
 }
 
+// IC8TEM-Claude (22/12, voce 551, seconda revisione): std::bad_alloc nel caricatore (log grande, memoria presa da altri
+// programmi). Prima l'eccezione usciva da result () nello slot e chiudeva il programma. Ora restano i QSO di prima, il
+// controllo dei file non fa ripartire la lettura di continuo e quella dopo funziona
+void TestWorkedBeforeAdif::memory_failure_keeps_published_history ()
+{
+  QVERIFY (write_data_file ("nbmodes_log.adi", "<CALL:5>K1ABC<EOR>"));
+  std::atomic_int loads {0};
+  std::atomic_bool full {false};
+  std::atomic_bool full_at_start {false};
+  ScopedHistoryCheckpoints checkpoints;
+  history_checkpoint = [&] (char const * point, std::atomic_bool const&) {
+    if (!qstrcmp (point, "load_start")) ++loads;
+    if (full.load () && !qstrcmp (point, "record")) throw std::bad_alloc {};
+    if (full_at_start.load () && !qstrcmp (point, "load_start")) throw std::bad_alloc {};
+  };
+  WorkedBefore worked {configuration_.get ()};
+  int count {0};
+  QString error;
+  QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+  QCOMPARE (count, 1);
+
+  worked.set_source_poll_interval (0);
+  QVERIFY (write_data_file ("nbmodes_log.adi", "<CALL:5>W1XYZ<EOR><CALL:5>W2XYZ<EOR>"));
+  full.store (true);
+  worked.reload ();
+  QVERIFY (!wait_for_load (worked, count, error));
+  QVERIFY2 (error.contains ("memory"), qPrintable (error));
+  QCOMPARE (count, 1);
+  QVERIFY (worked.call_worked ("K1ABC", {}, {}));
+  QVERIFY (!worked.call_worked ("W1XYZ", {}, {}));
+
+  int const before = loads.load ();
+  worked.set_source_poll_interval (20);
+  QTest::qWait (500);
+  QCOMPARE (loads.load (), before);   // aspetta il nuovo tentativo (1 minuto), non riparte a ogni controllo
+
+  full.store (false);
+  worked.set_source_poll_interval (0);
+  worked.reload ();
+  QVERIFY2 (wait_for_load (worked, count, error), qPrintable (error));
+  QCOMPARE (count, 2);
+  QVERIFY (worked.call_worked ("W1XYZ", {}, {}));
+  QVERIFY (!worked.call_worked ("K1ABC", {}, {}));
+
+  // terza revisione: log cancellato e rilettura caduta: i QSO di prima non valgono piu', quelli messi a log dopo si'
+  full_at_start.store (true);
+  QVERIFY (worked.erase_log ());
+  QVERIFY (worked.add ("K3NEW", "FN20", "20M", "FT8", "<CALL:5>K3NEW"));
+  QVERIFY (!wait_for_load (worked, count, error));
+  QVERIFY2 (error.contains ("memory"), qPrintable (error));
+  QCOMPARE (worked.load_status (), error);
+  QCOMPARE (count, 1);
+  QVERIFY (!worked.call_worked ("W1XYZ", {}, {}));
+  QVERIFY (worked.call_worked ("K3NEW", {}, {}));
+}
+
 void TestWorkedBeforeAdif::destruction_cancels_running_scan_data ()
 {
   QTest::addColumn<bool> ("pending_rescan");
@@ -1651,6 +1709,38 @@ void TestWorkedBeforeAdif::appended_records_are_read_without_a_full_reload ()
   QTRY_VERIFY_WITH_TIMEOUT (b.call_worked ("K1ABC", "FT8", "20M") && b.call_worked ("W1XYZ", "FT8", "20M"), 5000);
   QVERIFY (b.call_worked ("N2AAA", "FT8", "20M"));
   QCOMPARE (b_started.count (), 0);
+}
+
+// IC8TEM-Claude (22/12, voce 551, terza revisione): memoria finita a meta' dell'aggiunta in coda (QSO messi a log da
+// un'altra copia del programma). Il controllo dopo li rimetteva tutti da capo e quello gia' entrato contava due volte
+void TestWorkedBeforeAdif::memory_failure_in_an_append_counts_each_contact_once ()
+{
+  int inserts {0};
+  ScopedHistoryCheckpoints checkpoints;
+  WorkedBefore a {configuration_.get ()};
+  QSignalSpy a_loaded {&a, &WorkedBefore::finished_loading};
+  WorkedBefore b {supplemental_configuration_.get ()};
+  QSignalSpy b_loaded {&b, &WorkedBefore::finished_loading};
+  QTRY_VERIFY_WITH_TIMEOUT (!a_loaded.isEmpty () && !b_loaded.isEmpty (), 5000);
+  a.set_source_poll_interval (0);
+  b.set_source_poll_interval (0);
+  QVERIFY (add_qso (a, "N2AAA")); // gives the log a non-empty baseline
+  b.reload ();
+  QTRY_COMPARE_WITH_TIMEOUT (b_loaded.count (), 2, 5000);
+  QVERIFY (add_qso (a, "K1ABC"));
+  QVERIFY (add_qso (a, "W1XYZ"));
+  history_checkpoint = [&] (char const * point, std::atomic_bool const&) {
+    if (!qstrcmp (point, "append") && 2 == ++inserts) throw std::bad_alloc {};
+  };
+  b.set_source_poll_interval (50);
+  QTRY_COMPARE_WITH_TIMEOUT (b_loaded.count (), 3, 5000);   // il log intero, non di nuovo la coda
+  QCOMPARE (inserts, 2);
+  for (auto const * call : {"N2AAA", "K1ABC", "W1XYZ"})
+    {
+      auto const rows = b.counts (WorkedBefore::CountKind::Call, call, 0, WorkedBefore::Continent::EU, false);
+      QCOMPARE (rows.size (), 1);
+      QCOMPARE (rows.first ().value (0), 1);   // un QSO in FT8, non due
+    }
 }
 
 void TestWorkedBeforeAdif::appended_records_carry_their_qso_dates ()

@@ -14700,6 +14700,16 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>RAM libera %1 MB: %2</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Il Mac ha poca memoria: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Il decoder non è partito dopo %1 tentativi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp"/>
         <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
         <translation>disegnato dalla CPU: con la GPU la memoria continuava a crescere (fino alla chiusura del programma)</translation>
@@ -19419,6 +19429,11 @@ Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandal
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>Decoder closed by itself: restarted</source>
         <translation>Il decoder si è chiuso da solo: riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Il decoder non è partito: nuovo tentativo fra %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -27044,6 +27059,16 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <translation>Intestazione o record ADIF incompleto</translation>
     </message>
     <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Memoria insufficiente per leggere il log: restano in uso i collegamenti già caricati, nuovo tentativo fra %1 min.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Memoria insufficiente per leggere il log: nuovo tentativo fra %1 min.</translation>
+    </message>
+    <message>
         <location filename="../logbook/WorkedBefore.cpp" line="892"/>
         <source>Unfinished tail not imported; end of file reached</source>
         <translation>Coda incompleta non importata; raggiunta la fine del file</translation>
@@ -30781,6 +30806,14 @@ Il file rovinato è conservato come:
     <message>
         <source>TCI server for other programs (ws://%1:%2, local network)</source>
         <translation>Server TCI per gli altri programmi (ws://%1:%2, rete locale)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>Memoria insufficiente</translation>
     </message>
 </context>
 <context>

@@ -468,13 +468,14 @@ void MainWindow::nbmQo100Audio (ReceiveAudio const& audio)
               connect (m_nbmQo100Engine.data (), &nbm::MshvEngine::decoded, this,
                        [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool, QString const& ap) {
                   if (msg.trimmed ().isEmpty () || !m_nbmQo100Comp) return;
-                  QChar const mark = m_nbmQo100Engine->mode () == "FT4" ? QChar {'+'} : QChar {'~'};
+                  // IC8TEM-Claude (22/12, voce 551): il modo della decodifica partita, non quello scelto intanto
+                  QChar const mark = m_nbmQo100Engine->rowMode () == "FT4" ? QChar {'+'} : QChar {'~'};
                   auto const line = QString::asprintf ("%06d%4d%5.1f%5d ", utc.left (6).toInt (), qBound (-99, db, 99), t, df)
                     + mark + QStringLiteral ("  ") + msg.trimmed ().left (37).leftJustified (37) + (ap.isEmpty () ? QString {} : ' ' + ap);
                   auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
-                  m_nbmQo100Comp->displayDecodedText (DecodedText {line}, m_config.my_callsign (), m_nbmQo100Engine->mode (),
+                  m_nbmQo100Comp->displayDecodedText (DecodedText {line}, m_config.my_callsign (), m_nbmQo100Engine->rowMode (),
                                                        m_config.DXCC (), m_logBook, band, m_config.ppfx ());
-                  LOG_INFO ("QO-100, lista " << m_nbmQo100Engine->mode ().toStdString () << ": " << line.toStdString ());
+                  LOG_INFO ("QO-100, lista " << m_nbmQo100Engine->rowMode ().toStdString () << ": " << line.toStdString ());
                 });
             }
           if (m_nbmQo100Engine->mode () != m_nbmQo100CompMode) m_nbmQo100Engine->setMode (m_nbmQo100CompMode);

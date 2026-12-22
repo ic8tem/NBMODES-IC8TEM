@@ -181,7 +181,8 @@ void DecoderFt8::SetStHisCallGrid(QString hc,QString hb,QString g)
     s_lhiscallstd = pomAll.isStandardCall(s_HisCall8);
     tone8(s_lmycallstd,s_lhiscallstd);
 }
-QString DecoderFt8::s_time8 = "000000";
+// IC8TEM-Claude (22/12, voce 551): s_time8 (e s_time4, s_time2) era statico: un motore lo scriveva dalla finestra mentre
+// il thread di un altro lo leggeva, e una QString non lo sopporta (memoria gia' liberata). Ora e' di ogni decoder
 int DecoderFt8::s_mousebutton8 = 0;
 bool DecoderFt8::s_fopen8 = false;
 void DecoderFt8::SetStDecode(QString time,int mousebutton,bool ffopen)

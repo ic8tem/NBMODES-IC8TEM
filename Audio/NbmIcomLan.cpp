@@ -3,6 +3,7 @@
 // Il protocollo segue riga per riga MSHV-IC8TEM icomlan.cpp (IC8TEM); qui l'audio e' sempre a
 // 48 kHz (niente conversione a 44,1 kHz) e passa per due code al posto degli agganci di MSHV.
 #include "NbmIcomLan.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QCoreApplication>
 #include <QDeadlineTimer>
@@ -1067,6 +1068,7 @@ namespace nbm
         Q_EMIT radioDetected (name, civ);
       }, Qt::DirectConnection);
     connect (core_, &IcomLanCore::txInfo, this, &IcomLanSession::txInfo, Qt::DirectConnection);
+    nbm::applySafeStack (thread_);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
     thread_->start (QThread::TimeCriticalPriority);
     if (auto * app = QCoreApplication::instance ())
       connect (app, &QCoreApplication::aboutToQuit, app, [this] {

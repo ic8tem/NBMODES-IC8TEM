@@ -1,5 +1,6 @@
 //---------------------------------------------------------- MainWindow
 #include "mainwindow.h"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "Audio/NbmTxDumpFilter.hpp"   // voce 396
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (11/12, voce 148): macro MS
 #include "NbmBandRules.hpp"
@@ -175,6 +176,8 @@
 #include "widgets/NbmPingWav.hpp"   // IC8TEM-Claude (6/12, voce 9a)
 #include "widgets/NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)
 #include "widgets/NbmResources.hpp"
+#include "widgets/NbmMacMemory.hpp"   // IC8TEM-Claude (20/12, voce 551)
+#include "widgets/NbmSafeResult.hpp"
 #include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
@@ -1045,7 +1048,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
     {
       connect(m_soundInput, &AudioInputSource::error, this, &MainWindow::showSoundInError);
     }
-  connect(m_soundInput, &AudioInputSource::error, &m_config, &Configuration::invalidate_audio_input_device);
+  // IC8TEM-Claude (20/12, voce 551): sul Mac l'errore non cancella la scheda scelta (si riapre da sola, per nome)
+  if (nbm::audiostall::invalidateInputOnError ())
+    connect(m_soundInput, &AudioInputSource::error, &m_config, &Configuration::invalidate_audio_input_device);
   // connect(m_soundInput, &AudioInputSource::status, this, &MainWindow::showStatusMessage);
   connect (&m_audioThread, &QThread::finished, m_soundInput, &QObject::deleteLater);
 
@@ -1661,7 +1666,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // hook up save WAV file exit handling
   connect (&m_saveWAVWatcher, &QFutureWatcher<QString>::finished, this, [this] {
       // extract the promise from the future
-      auto const& result = m_saveWAVWatcher.future ().result ();
+      // voce 551: un errore nel thread (memoria finita) si legge come errore di scrittura, non chiude il programma
+      auto const result = nbm::safeResult (m_saveWAVWatcher, nbm::noMemoryText (), "Salvataggio del WAV");
       if (!result.isEmpty ())   // error
         {
           // IC8TEM-Claude (17/12, voce 487): con «Salva tutto» e il disco pieno o staccato l'errore torna a ogni
@@ -2182,6 +2188,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
              check_button_color();
              cancelBestSPForCQSelection ();
            });
+  nbm::applySafeStack (&m_audioThread);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
   m_audioThread.start (m_audioThreadPriority);
   {
     // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ferma l'audio di TX con la
@@ -2208,7 +2215,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     using LowDisk = nbm::housekeeping::LowDisk;
     auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
     connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
-        auto const d = low_disk_watcher->result ();
+        auto const d = nbm::safeResult (*low_disk_watcher, LowDisk {}, "Controllo del disco");   // voce 551
         auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
         if (!d.low)
           {
@@ -3100,7 +3107,9 @@ MainWindow::~MainWindow()
   }
   {
     PerformanceTrace::Phase wav_save_wait {"wav_save.shutdown_wait"};
-    m_saveWAVSynchronizer.waitForFinished ();
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): uno alla volta e senza rilanciare l'errore di un salvataggio
+    // non riuscito (qui e' un distruttore: std::terminate). Si aspettano tutti, come prima
+    for (auto save : m_saveWAVSynchronizer.futures ()) nbm::safeWait (save, "Salvataggio del WAV");
   }
   m_saveWAVSynchronizer.clearFutures ();
   remove_child_from_event_filter (this);
@@ -5352,11 +5361,9 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       }
     }
     if (!m_tci_tx_audio) {
-      if((transmit_sink_changed || m_config.restart_audio_output ()) && !m_config.audio_output_device ().isNull ()) {
-        Q_EMIT initializeAudioOutputStream (m_config.audio_output_device ()
-                                            , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
-                                            , m_tx_audio_buffer_frames);
-      }
+      // IC8TEM-Claude (22/12, voce 551, terza revisione): sul Mac la scheda si cerca per nome: quella salvata, dopo uno stop o
+      // un cavo riattaccato, ha un numero vecchio e la prima TX falliva. Su Windows e Linux e' la stessa richiesta di prima
+      if (transmit_sink_changed || m_config.restart_audio_output ()) nbmReopenTxCard ();
     }
     if (!was_monitoring && receive_source_changed && !m_tci_audio)
       Q_EMIT suspendAudioInputStream ();
@@ -8558,8 +8565,15 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
   // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
   // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
   // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
-  if (nbmDecoderFileMissing (failure)) return;
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fuori da Windows anche il primo avvio che supera il tempo (Mac
+  // carico, disco lento, controllo di macOS sui file nuovi) usa le riprove 5/15/60 s invece di chiudere NBMODES; e un
+  // avvio rifiutato dal sistema con il file al suo posto si riprova prima di dire «file mancante o bloccato»
+  if (Kind::StartTimeout == failure.kind)
+    nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
+  bool const refused = nbmDecoderStartRefused (failure);
+  if (!refused && nbmDecoderFileMissing (failure)) return;
   if (nbmDecoderReplacementFailed (failure)) return;
+  if (refused && nbmDecoderFileMissing (failure)) return;
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8572,17 +8586,23 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
                             .arg (failure.code));
       return;
     case Kind::StartTimeout:
-      failDecoderStartup (tr ("The decoder did not complete its startup handshake within thirty seconds."));
+      if (m_closing || !m_valid) return;   // IC8TEM-Claude (20/12, voce 551): come StartError e StartExit
+      failDecoderStartup (m_nbmDecStartRetries > 1 && nbm::decrestart::retriesOnAutomaticRestart ()
+                            ? tr ("The decoder did not start after %1 attempts.").arg (m_nbmDecStartRetries)   // voce 551
+                            : tr ("The decoder did not complete its startup handshake within thirty seconds."));
       return;
     case Kind::HandshakeInvalid:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder reported an incompatible or unexpected startup handshake (version %1).")
                             .arg (failure.code));
       return;
     case Kind::HandshakeRefused:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder rejected the shared-memory contract: %1.")
                             .arg (failure.reason));
       return;
     case Kind::HandshakeMalformed:
+      if (m_closing || !m_valid) return;   // voce 551
       failDecoderStartup (tr ("The decoder reported a malformed or out-of-order startup handshake."));
       return;
     case Kind::ProcessError:
@@ -8985,6 +9005,9 @@ void MainWindow::requestDecoderRestart (QString const& reason)
   if (DecodeOwner::Wsprd == m_decodeOwner) return;
 
   logDecoderAbnormalClear (reason);
+  // IC8TEM-Claude (20/12, voce 551): fuori da Windows anche il riavvio automatico (decoder bloccato sotto carico,
+  // pubblicazione fallita...) usa le riprove 5/15/60 s se il sostituto non parte, invece di chiudere NBMODES
+  nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
   m_decoderBackend->restart ();
 }
 
@@ -12381,36 +12404,34 @@ int MainWindow::rxAudioBufferFrames () const
                                       ui->actionFull_Duplex_Mode->isChecked ());
 }
 
-void MainWindow::startSoundcardInputStream ()
+bool MainWindow::startSoundcardInputStream ()
 {
   m_rx_audio_buffer_frames_active = rxAudioBufferFrames ();
   m_rx_audio_buffer_restart_pending = false;
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): la stessa scheda, cercata per nome fra quelle
   // presenti adesso. Dopo un cavo USB staccato e riattaccato (o dopo lo standby) Windows le da' spesso un altro numero:
   // con quella salvata all'avvio il riavvio automatico ogni 5 s non la riapriva piu'.
-  QAudioDeviceInfo device = m_config.audio_input_device ();
-  if (!device.isNull ())
+  // IC8TEM-Claude (22/12, voce 551): la ricerca e' in nbmPresentDevice (mainwindow_anomalie.cpp), comune alla scheda di
+  // trasmissione; vero = la scheda scelta e' fra quelle presenti
+  QAudioDeviceInfo const saved = m_config.audio_input_device ();
+  bool present = false;
+  QAudioDeviceInfo const device = nbmPresentDevice (saved, QAudio::AudioInput, &present);
+  if (present && !(device == saved))
     {
-      auto const devices = QAudioDeviceInfo::availableDevices (QAudio::AudioInput);
-      QStringList names;
-      int exact = -1;
-      for (int i = 0; i < devices.size (); ++i)
-        {
-          names << devices.at (i).deviceName ();
-          if (exact < 0 && devices.at (i) == device) exact = i;
-        }
-      int const at = nbm::audiostall::pickByName (names, device.deviceName (), exact);
-      if (at >= 0 && at != exact)
-        {
-          LOG_INFO ("Scheda audio: \"" << device.deviceName ().toStdString ()
-                    << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
-          device = devices.at (at);
-        }
+      LOG_INFO ("Scheda audio: \"" << saved.deviceName ().toStdString ()
+                << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
+      if (nbm::audiostall::cardsByName ()) nbmReopenTxCard ();   // Mac: di solito e' lo stesso codec USB
     }
+  // sul Mac una scheda che non c'e' non si apre: ogni 5 s erano un errore e tre righe di registro. La serie riguarda
+  // l'elenco e la apre quando torna. Con l'SDR acceso la partenza passa comunque da qui (SdrAudioInput::start)
+  if (!present && !saved.isNull () && nbm::audiostall::cardsByName ()
+      && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()))
+    return false;
   Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor
                                 , m_config.audio_input_channel ());
+  return present;
 }
 
 // Full Duplex was toggled: reopen the soundcard capture stream if the
@@ -22334,6 +22355,8 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       m_nbmCall3->setInstalledPath (m_config.data_dir ().absoluteFilePath ("CALL3.TXT"));   // IC8TEM-Claude (8/12)
       connect (m_nbmCall3, &nbm::Call3Updater::finished, this, [this] (bool ok, QString const& summary) {
           if (ok) m_settings->setValue ("NBM/Call3Last", QDateTime::currentDateTimeUtc ());
+          if (m_nbmCall3->outOfMemory ()) m_nbmCall3NoMemory.start ();   // voce 551: vedi nbmDailyUpdates
+          else m_nbmCall3NoMemory.invalidate ();
           if (ok) m_settings->setValue ("NBM/Call3FixedRev", nbm::Call3Updater::fixedRevision ());
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
@@ -22369,11 +22392,19 @@ void MainWindow::nbmDailyUpdates ()
   // IC8TEM-Claude (8/12, IC8TEM: «procedi all'aggiornamento»): CALL3.TXT nuovo installato col programma ->
   // CALL3.TXT si riscrive una volta, anche con l'aggiornamento automatico spento
   bool const newFixed = m_settings->value ("NBM/Call3FixedRev").toString () != nbm::Call3Updater::fixedRevision ();
-  if (newFixed && (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ())) {nbmUpdateCall3 (false); return;}
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fusione non riuscita per la memoria: niente nuovo tentativo ogni
+  // ora (tre scaricamenti e lo stesso picco di memoria), si riprova dopo 24 ore. Dal menu si puo' sempre
+  bool const noMemory = m_nbmCall3NoMemory.isValid () && m_nbmCall3NoMemory.elapsed () < 24 * 3600 * 1000LL;
+  if (newFixed && (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()))
+    {
+      if (!noMemory) nbmUpdateCall3 (false);
+      return;
+    }
   if (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()) return;
   m_config.refresh_lotw_if_stale (24);
   auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
-  if (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600) nbmUpdateCall3 (false);
+  if (!noMemory && (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600))
+    nbmUpdateCall3 (false);
 }
 
 // NBMODES-IC8TEM: adattamento del decoder alla potenza del PC
@@ -22567,6 +22598,20 @@ void MainWindow::nbmRamWatchdog ()
       nbmApplyGpuWaterfall ();
       showStatusMessage (tr ("With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU").arg (mb));
     }
+#ifdef Q_OS_MACOS
+  // IC8TEM-Claude (20/12, voce 551, IK0LYL: «quando il Mac usa più memoria NBMODES cade»): sul Mac /proc/meminfo non
+  // c'e' e il cane da guardia usciva sempre qui. Conta il livello di pressione di macOS (widgets/NbmMacMemory.hpp)
+  int const pressure = nbm::macmem::pressureLevel ();
+  if (pressure == nbm::macmem::kUnknown) return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  int const before = m_nbmLowRam;
+  m_nbmLowRam = nbm::macmem::stepForPressure (pressure, m_nbmLowRam, now - m_nbmLowRamChanged);
+  if (m_nbmLowRam == before) return;
+  LOG_WARN ("Memoria del Mac: pressione " << (pressure == nbm::macmem::kCritical ? "critica"
+                                              : pressure == nbm::macmem::kWarning ? "di avviso" : "normale")
+            << ", NBMODES " << qRound (nbm::macmem::footprintMB ()) << " MB: riduzioni al gradino " << m_nbmLowRam);
+  long long const free = -1;   // per il messaggio qui sotto: sul Mac non ci sono «MB liberi»
+#else
   auto const free = nbm::availableRamMB ();
   if (free < 0) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -22574,6 +22619,7 @@ void MainWindow::nbmRamWatchdog ()
   if (free < 500 && m_nbmLowRam < 3) ++m_nbmLowRam;
   else if (free > 800 && m_nbmLowRam > 0 && now - m_nbmLowRamChanged > 60000) --m_nbmLowRam;
   if (m_nbmLowRam == before) return;
+#endif
   m_nbmLowRamChanged = now;
   nbmApplyGpuWaterfall ();
   if (m_nbmG7) m_nbmG7->setEnabled (m_nbmLowRam < 3 && m_settings->value ("NBM/G7VRD", true).toBool ()
@@ -22583,5 +22629,19 @@ void MainWindow::nbmRamWatchdog ()
     QT_TR_NOOP ("waterfall drawn by the CPU"),
     QT_TR_NOOP ("waterfall by the CPU and single-thread FT8 decoder"),
     QT_TR_NOOP ("waterfall by the CPU, single-thread FT8 decoder, G7VRD paused")};
-  showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
+  if (free < 0)   // voce 551: Mac (pressione, non MB liberi)
+    {
+      // fra 0 e 1 cambia solo la cascata su GPU, che sul Mac in «Auto» e' gia' alla CPU: niente avviso per niente, e
+      // tornati a 1 e' «tutto come prima» (seconda revisione, nbm::macmem::stepToSay). Con la finestra in primo piano
+      // anche un fumetto: la barra di stato si vede solo nella vista JTDX
+      bool const gpu = nbm::gpuWaterfallSetting (m_settings) == nbm::GpuWaterfall::On;
+      int const say = nbm::macmem::stepToSay (m_nbmLowRam, gpu);
+      if (say != nbm::macmem::stepToSay (before, gpu))
+        {
+          QString const text = say ? tr ("The Mac is short of memory: %1").arg (tr (steps[say])) : tr (steps[0]);
+          if (isActiveWindow ()) nbmV497Tip (text);
+          else showStatusMessage (text);
+        }
+    }
+  else showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
 }

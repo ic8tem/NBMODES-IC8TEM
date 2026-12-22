@@ -11,6 +11,7 @@
 // Le funzioni del bozzetto non ancora disponibili sono grigie con "in arrivo".
 
 #include "mainwindow.h"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmMenuTips.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
@@ -7643,7 +7644,10 @@ void MainWindow::nbmRefreshMockup ()
     else if (mk.noAudioWarned)
       {
         mk.noAudioWarned = false;
-        LOG_INFO ("Audio in ricezione tornato");
+        // IC8TEM-Claude (22/12, voce 551, terza revisione): dopo uno stop, o col Monitor spento e riacceso, il conto riparte da
+        // adesso ma l'audio non e' tornato: la riga lo diceva lo stesso. Su Windows come prima
+        if (!nbm::resume::revisedRules () || now - m_nbmLastRxAudioMono <= nbm::audiostall::kStallMs)
+          LOG_INFO ("Audio in ricezione tornato");
         nbmClearErrorBesideCat ("audio");
       }
     // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT: circa 110 periodi vuoti il 14/12): i blocchi arrivano ma
@@ -7796,6 +7800,13 @@ void MainWindow::nbmReconnectTick ()
           if (m_nbmMock->statusAudio->text () != t) m_nbmMock->statusAudio->setText (t);
         }
     }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (Mac: stop, cavo staccato). Si
+  // cerca per nome ogni 5 s, cosi' la prossima TX la trova. Fuori dal Mac il segno non si accende mai
+  if (m_nbmTxCardLost && !txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs
+      && nbmReopenTxCard ())
+    LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
+              << "\" di nuovo presente, la usa la prossima TX");
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -7997,7 +8008,9 @@ void MainWindow::nbmEnsurePingDisplay ()
           // WSJT-X (misura offline nbm_msk144_dbcal), cosi' Band activity, display MS, PSK Reporter e i rapporti
           // inviati usano una sola scala. Doppia passata spenta o altri modi MSHV: dB invariato.
           int db = dbIn;
-          if ((m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_mode == "MSK144" && m_nbmMshv->mode () == "MSK144")
+          // IC8TEM-Claude (22/12, voce 551): rowMode () e non mode (): dopo un clic su un altro modo MS le righe della
+          // decodifica in corso sono ancora di quello di prima
+          if ((m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_mode == "MSK144" && m_nbmMshv->rowMode () == "MSK144")
             {
               db = nbm::MshvEngine::msk144DbToWsjtx (dbIn);
               static bool logged = false;
@@ -8023,7 +8036,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               int hms = utc.left (6).toInt ();
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
                 + msg.trimmed ().left (37).leftJustified (37);
-              m_nbmFastModeLabel = m_nbmMshv->mode ();
+              m_nbmFastModeLabel = m_nbmMshv->rowMode ();
               m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
               m_nbmFskLastDb = db;
               m_nbmFskLastNoSpot = !tag.isEmpty ();   // IC8TEM-Claude (11/12, voce 178, proposta 14): riga con un segno, niente spot
@@ -8047,7 +8060,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel.clear ();
               m_nbmFskLastNoSpot = false;
             }
-          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
+          LOG_INFO ("Display MS, " << m_nbmMshv->rowMode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
                     << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : tag == QLatin1String ("*") ? " (media del periodo)"
                         : tag == QLatin1String ("a") ? " (somma dei ping deboli dello stesso DF, non guida la sequenza)" : ""));   // voce 110, 148, 150
@@ -8149,6 +8162,7 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
   static QThreadPool * pickPool = [] {
       auto * p = new QThreadPool (qApp);
       p->setMaxThreadCount (1);
+      nbm::applySafeStack (p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata (mskrtd, Fortran)
       QObject::connect (qApp, &QCoreApplication::aboutToQuit, p, [] {pickQuit.storeRelease (1);});
       return p;
     } ();
@@ -8333,6 +8347,15 @@ void MainWindow::nbmClearErrorBesideCat (char const * key)
     banner->setText (html.remove (from, to + shut.size () - from));
   else
     banner->hide ();
+}
+
+void MainWindow::nbmHideErrorBanner (QString const& title)
+{
+  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (title.toHtmlEscaped ()))
+    {
+      nbmAudioWarningAgain ();   // voce 572: se sotto c'era «nessun audio» e l'audio manca ancora, l'avviso ritorna
+      m_nbmMock->errorBanner->hide ();
+    }
 }
 
 // IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con
@@ -19923,7 +19946,7 @@ void MainWindow::nbmSdrCh2Show (QString const& utc, double t, int db, int df, QS
 {
   auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
     + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
-  m_nbmFastModeLabel = m_nbmMshv2->mode ();
+  m_nbmFastModeLabel = m_nbmMshv2->rowMode ();   // voce 551
   m_nbmFastFreqOverride = same ? Frequency (0)
     : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
   m_nbmSecondChannelLine = true;

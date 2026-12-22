@@ -24,6 +24,8 @@
 #include <deque>
 
 #include "Logger.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (22/12, voce 551)
+#include "widgets/NbmSafeResult.hpp"
 #include "widgets/NbmAllTxtFiles.hpp"   // voce 497: anche i file mensili ALL-AAAA-MM.TXT
 
 namespace nbm
@@ -153,30 +155,43 @@ namespace nbm
     summary_->setText (tr ("Searching…"));
     worker_ = QThread::create ([self, files, f, cancel] {
         auto r = std::make_shared<Result> ();
-        std::deque<history::Line> last;
-        for (auto const& path : files)
+        // IC8TEM-Claude (22/12, voce 551): un'eccezione che esce da un QThread (memoria finita) chiude il programma; cosi'
+        // la ricerca risulta solo interrotta
+        try
           {
-            QFile file {path};
-            if (!file.open (QIODevice::ReadOnly)) continue;
-            ++r->files;
-            while (!file.atEnd ())
+            std::deque<history::Line> last;
+            for (auto const& path : files)
               {
-                auto const raw = QString::fromUtf8 (file.readLine ());
-                if ((++r->scanned & 2047) == 0 && cancel->load ()) {r->cancelled = true; break;}
-                if (history::quickReject (f, raw)) continue;
-                auto const l = history::parse (raw.trimmed ());
-                if (!history::accept (f, l)) continue;
-                ++r->matched;
-                last.push_back (l);
-                if (last.size () > size_t (kMaxShown)) last.pop_front ();
+                QFile file {path};
+                if (!file.open (QIODevice::ReadOnly)) continue;
+                ++r->files;
+                while (!file.atEnd ())
+                  {
+                    auto const raw = QString::fromUtf8 (file.readLine ());
+                    if ((++r->scanned & 2047) == 0 && cancel->load ()) {r->cancelled = true; break;}
+                    if (history::quickReject (f, raw)) continue;
+                    auto const l = history::parse (raw.trimmed ());
+                    if (!history::accept (f, l)) continue;
+                    ++r->matched;
+                    last.push_back (l);
+                    if (last.size () > size_t (kMaxShown)) last.pop_front ();
+                  }
+                if (r->cancelled) break;
               }
-            if (r->cancelled) break;
+            r->lines = QVector<history::Line> (last.begin (), last.end ());
           }
-        r->lines = QVector<history::Line> (last.begin (), last.end ());
+        catch (...)
+          {
+            r->lines.clear ();
+            r->matched = 0;
+            r->noMemory = true;
+            LOG_WARN ("Storico delle decodifiche: ricerca interrotta, memoria non sufficiente");
+          }
         QMetaObject::invokeMethod (QCoreApplication::instance (), [self, r] {if (self) self->showResult (r);}, Qt::QueuedConnection);
       });
     connect (worker_, &QThread::finished, worker_, &QObject::deleteLater);
     connect (worker_, &QThread::finished, this, [this] {worker_ = nullptr; search_->setText (tr ("Search"));});
+    applySafeStack (worker_);   // voce 551: 16 MB anche sul Mac (512 KB di serie), su Windows invariata
     worker_->start (QThread::LowPriority);   // PC vecchi: la decodifica viene prima
   }
 
@@ -221,6 +236,7 @@ namespace nbm
         if (best > -99) s += tr (" — best signal %1 dB").arg (best);
       }
     if (r->cancelled) s += tr (" (stopped)");
+    if (r->noMemory) s = nbm::noMemoryText ();   // voce 551
     summary_->setText (s);
   }
 

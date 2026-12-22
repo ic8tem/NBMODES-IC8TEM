@@ -94,6 +94,44 @@ namespace nbm
         default: return 0;
         }
     }
+
+    // IC8TEM-Claude (20/12, voce 551, IC8TEM: «più programmi aperti sul mac mandino in crisi nbmodes»): le riprove qui
+    // sopra valevano solo per il decoder uscito da solo. Con la CPU presa da altre app (browser, RUMlog) il decoder
+    // bloccato (10 s senza progressi in FT8, 6 s in FT4) si riavvia da solo; se il sostituto non finiva l'avvio in 30 s
+    // NBMODES si chiudeva col messaggio sull'avvio. Ora fuori da Windows ogni riavvio automatico arma le stesse
+    // riprove (5, 15, 60 s). Il contatore si azzera solo al primo riavvio: le riprove passano di nuovo da qui e non
+    // devono ripartire da capo (revisione avversaria). Su Windows come prima.
+    inline constexpr bool retriesOnAutomaticRestart ()
+    {
+#ifdef _WIN32
+      return false;
+#else
+      return true;
+#endif
+    }
+    inline void armOnAutomaticRestart (bool& pending, int& retries)
+    {
+      if (!retriesOnAutomaticRestart () || pending) return;
+      pending = true;
+      retries = 0;
+    }
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): attesa del decoder nuovo, dopo tanti avvii di fila scaduti.
+    // Con lo stesso limite ogni volta (30 s), un Mac dove l'avvio ne chiede 35 falliva anche le tre riprove, e NBMODES
+    // si chiudeva lo stesso. Fuori da Windows raddoppia: 30, 60, 120 s. Da capo quando il decoder e' pronto
+    inline int startLimitMs (int baseMs, int timeouts)
+    {
+      if (!retriesOnAutomaticRestart () || timeouts <= 0) return baseMs;
+      return timeouts == 1 ? 2 * baseMs : 4 * baseMs;
+    }
+
+    // Avvio rifiutato dal sistema durante un riavvio automatico, con l'eseguibile al suo posto: con troppi processi o
+    // senza memoria (fork non riuscita) Mac e Linux danno lo stesso errore di un file bloccato dall'antivirus. Prima le
+    // riprove, poi il popup del file mancante. Al primo avvio, su Windows o se il file manca davvero: subito il popup
+    inline bool retryBeforeMissingPopup (bool automaticRestart, bool startError, bool exeExists)
+    {
+      return retriesOnAutomaticRestart () && automaticRestart && startError && exeExists;
+    }
   }
 }
 
