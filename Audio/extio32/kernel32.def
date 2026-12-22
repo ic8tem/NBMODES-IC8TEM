@@ -1,0 +1,35 @@
+; IC8TEM-Claude (22/12, voce 565): funzioni di kernel32.dll usate dal ponte ExtIO e dalla DLL finta delle prove. A 32 bit il
+; nome cercato dal compilatore porta @N (i byte degli argomenti), quello esportato da Windows no: dlltool -k lo toglie.
+LIBRARY kernel32.dll
+EXPORTS
+CloseHandle@4
+CreateEventW@16
+CreateThread@24
+EnterCriticalSection@4
+ExitProcess@4
+FreeLibrary@4
+GetCommandLineW@0
+GetCurrentProcess@0
+GetEnvironmentVariableA@12
+GetFileType@4
+GetLastError@0
+GetModuleHandleW@4
+GetProcAddress@8
+InitializeCriticalSection@4
+LeaveCriticalSection@4
+LoadLibraryExW@12
+LoadLibraryW@4
+QueryPerformanceCounter@4
+QueryPerformanceFrequency@4
+ReadFile@20
+SetCurrentDirectoryW@4
+SetDllDirectoryW@4
+SetErrorMode@4
+SetEvent@4
+SetHandleInformation@12
+SetThreadPriority@8
+SetUnhandledExceptionFilter@4
+Sleep@4
+TerminateProcess@8
+WaitForSingleObject@8
+WriteFile@20

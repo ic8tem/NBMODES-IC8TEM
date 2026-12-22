@@ -38,7 +38,7 @@ contains
     type(attempt_request) :: request
 
     ! Additions can fit in existing padding: two bytes in JT65/Q65/JT4.
-    call check_size(c_sizeof(request%ft8),236_c_size_t,'ft8')
+    call check_size(c_sizeof(request%ft8),240_c_size_t,'ft8')
     call check_size(c_sizeof(request%ft4),56_c_size_t,'ft4')
     call check_size(c_sizeof(request%jt9),32_c_size_t,'jt9')
     ! IC8TEM-Claude (12/12): 108 dalla voce MSHV 233 (max_decodes in engine_jt65_options e decoder_jt65_options, 1.9.0)
@@ -47,7 +47,7 @@ contains
     call check_size(c_sizeof(request%fst4),80_c_size_t,'fst4')
     call check_size(c_sizeof(request%jt4),68_c_size_t,'jt4')
     call check_size(c_sizeof(request%wspr),20_c_size_t,'wspr')
-    call check_size(c_sizeof(request),736_c_size_t,'attempt_request')
+    call check_size(c_sizeof(request),744_c_size_t,'attempt_request')
   end subroutine check_request_layout
 
   subroutine check_size(actual,expected,name)
@@ -290,6 +290,8 @@ contains
       call check(actual%ft8%wide_dx_search == expected%ft8%wide_dx_search, 'ft8%wide_dx_search')
       call check(actual%ft8%multiple_instances == expected%ft8%multiple_instances, 'ft8%multiple_instances')
       call check(actual%ft8%skip_first_message == expected%ft8%skip_first_message, 'ft8%skip_first_message')
+      call check(actual%ft8%no_heard_history == expected%ft8%no_heard_history, 'ft8%no_heard_history')
+      call check(expected%ft8%no_heard_history == 0, 'AP history on by default')
       call check(actual%ft8%eme_delay_seconds == expected%ft8%eme_delay_seconds, 'ft8%eme_delay_seconds')
       call check(all(actual%ft8%mycall == expected%ft8%mycall), 'ft8%mycall')
       call check(all(actual%ft8%my_base_call == expected%ft8%my_base_call), 'ft8%my_base_call')

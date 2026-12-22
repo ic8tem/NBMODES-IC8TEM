@@ -29,6 +29,9 @@ void MainWindow::nbmApFilterSetup ()
       if (!m_nbmMaTarget.isEmpty ()) c.qsoCalls << m_nbmMaTarget;
       for (auto const& sl : m_nbmMaSlots)
         if (!sl.call.isEmpty ()) c.qsoCalls << sl.call;
+      // IC8TEM-Claude (22/12, voce 588): anche chi ha un QSO in sospeso (il mio RR73 o 73 interrotto): la sua conferma lo chiude
+      if (m_nbmTxSwitchPending.active ()) c.qsoCalls << m_nbmTxSwitchPending.call;
+      c.qsoCalls << m_nbmTxSwitchOwed.bases ();
       return c;
     };
   connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {nbmApShowReleased (e, mark);});
@@ -99,7 +102,8 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
       return;
     }
   if (view == nbm::LineView::RxFrequencyOnly)
-    LOG_INFO ("AP-filtro: confermata, per me o del DX, nascosta dai filtri solo in Attivita' di banda: " << e.d.line.simplified ());
+    LOG_INFO ("AP-filtro: confermata, per me o del DX, nascosta dai filtri "
+              << (nbmLateShowRight (dt) ? "solo in Attivita' di banda: " : "(Frequenza RX non la scrive): ") << e.d.line.simplified ());
   // IC8TEM-Claude (5/12, filtro a priori, revisione): ora e' mostrata: la fase tardiva non la ripresenta come nuova
   nbmLateNoteDecode (e.d.message);
   // IC8TEM-Claude (17/12, voce 460, IC8TEM: «Filtrare davvero»): anche la riga AP confermata passa da «Solo CQ/73»,

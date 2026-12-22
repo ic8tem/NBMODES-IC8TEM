@@ -12,6 +12,8 @@
 #include <QAction>
 #include <QApplication>
 #include <QKeyEvent>
+#include <QKeySequence>
+#include <QList>
 #include <QMenu>
 #include <QMenuBar>
 #include <QPointer>
@@ -74,6 +76,7 @@ namespace nbm
           root->addMenu (first);
           root->addSeparator ();
         }
+      QList<QKeySequence> given;   // le lettere gia' date a un menu
       for (auto * a : bar->actions ())
         {
           bar->removeAction (a);
@@ -81,8 +84,10 @@ namespace nbm
           // Alt+lettera del titolo (Alt+F, Alt+A, Alt+P...): la barra la dava da sola ai suoi menu; ora apre «☰» su quel
           // sottomenu. Figlia della barra: come prima, vale solo quando la barra si vede
           auto const key = QKeySequence::mnemonic (a->text ());
-          // IC8TEM-Claude (22/12, voce 578): nessun menu prende la lettera di un comando: Alt+H ferma la TX, non apre «&Help»
-          if (key.isEmpty () || letterTaken (bar->window (), key)) continue;
+          // IC8TEM-Claude (22/12, voce 578): nessun menu prende la lettera di un comando: Alt+H ferma la TX, non apre «&Help».
+          // Fra due menu con la stessa lettera (in italiano Accessori e Aiuto) la tiene il primo: prima non si apriva niente
+          if (key.isEmpty () || given.contains (key) || letterTaken (bar->window (), key)) continue;
+          given << key;
           auto * open = new QShortcut {key, bar};
           int const letter = key[0] & ~int (Qt::KeyboardModifierMask);
           auto const go = [bar, root, a, open = QPointer<QShortcut> {open}, letter, usedNow] {
@@ -102,8 +107,6 @@ namespace nbm
               root->setActiveAction (a);
             };
           QObject::connect (open, &QShortcut::activated, root, go);
-          // due menu con la stessa lettera (in italiano Accessori e Aiuto): Qt li chiama a turno, prima non si apriva niente
-          QObject::connect (open, &QShortcut::activatedAmbiguously, root, go);
         }
       bar->addMenu (root);
       return root;

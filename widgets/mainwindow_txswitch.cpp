@@ -28,6 +28,7 @@
 #include "widgets/NbmLogGuard.hpp"
 #include "widgets/NbmMaLogic.hpp"
 #include "widgets/NbmTxSwitch.hpp"
+#include "widgets/logqso.h"   // voce 585
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
 
@@ -134,6 +135,7 @@ void MainWindow::nbmTxSwitchLate (QString const& before)
       break;
     case nbm::txswitch::Kind::TooLate:
       m_restart = false;
+      nbmTxSwitchOweConfirmed ();   // voce 587: il 73 aspetta il prossimo periodo, il QSO confermato non si perde
       statusBar ()->showMessage (tr ("Tx message not changed: %1 s into the period the new message would no longer decode; it goes out in the next Tx period")
                                  .arg (t, 0, 'f', 1), 8000);
       break;
@@ -405,6 +407,7 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
   if (auto const owed = m_nbmTxSwitchOwed.take (Radio::base_callsign (m_hisCall))) m_nbmTxSwitchPending.noDialog = noDialog || owed->noDialog;
   m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
+  m_nbmTxSwitchData.nbmMa = m_nbmMaOn;   // voce 586: vale com'era adesso, non a fine TX
   m_nbmTxSwitchContext = currentQsoCompletion ();
   LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString () << "» in aria, il QSO con "
             << m_hisCall.toStdString () << " si registra a fine periodo di TX" << (noDialog ? " senza finestra di conferma" : ""));
@@ -506,6 +509,28 @@ void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
     }
 }
 
+// Voce 587 (controllo incrociato, 22/12): ha gia' mandato RR73 (o 73) e il mio 73 deve ancora partire. Il QSO si registra alla
+// partenza del 73: messo in sospeso adesso, coi suoi dati, va nel log anche se intanto si passa a un'altra stazione.
+// Quando il 73 parte intero nbmTxSwitchSettle lo toglie e la registrazione e' quella di sempre
+void MainWindow::nbmTxSwitchOweConfirmed ()
+{
+  if ((m_mode != "FT8" && m_mode != "FT4") || m_tune || m_ntx != 5 || m_QSOProgress != SIGNOFF || m_hisCall.isEmpty ()
+      || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
+      || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ())
+      || (m_nbmMaOn && nbmMaSlotsEffective () > 1))
+    return;
+  auto const context = currentQsoCompletion ();
+  nbm::txswitch::Before73 s;
+  s.my73Due = true;
+  s.confirmed = nbmTxSwitchConfirmed (m_hisCall);
+  s.logging = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
+  s.logAsked = context->logState != QsoCompletion::LogState::None || context->nbmMaClosed || context->nbmDeclined;
+  s.owed = nbmTxSwitchOwed ();
+  if (!nbm::txswitch::oweBefore73 (s)) return;
+  LOG_INFO ("QSO IN SOSPESO: " << m_hisCall.toStdString () << " ha gia' chiuso, il mio 73 deve ancora partire");
+  nbmTxSwitchOwe (false);
+}
+
 void MainWindow::nbmTxSwitchOwe (bool rr73)
 {
   if (!m_hisCall.isEmpty ()) nbmTxSwitchOweQso (m_hisCall, rr73, {captureLogQso (), currentQsoCompletion ()});
@@ -573,6 +598,10 @@ void MainWindow::nbmTxSwitchMaCapture (NbmMaSlot const& sl)
   QScopedValueRollback<QString> grid {m_hisGrid, sl.grid};
   QScopedValueRollback<QString> sent {m_rptSent, sl.sent};
   QScopedValueRollback<QString> rcvd {m_rptRcvd, sl.rcvd};
+  // voce 589: captureLogQso fissa l'ora di inizio; se restava, il QSO dopo la prendeva per sua
+  QScopedValueRollback<QDateTime> on {m_dateTimeQSOOn};
+  QScopedValueRollback<QString> myCall {m_nbmQsoMyCall};
+  QScopedValueRollback<QString> myGrid {m_nbmQsoMyGrid};
   auto context = std::make_shared<QsoCompletion> ();
   context->call = sl.call;
   context->mode = m_mode;
@@ -651,10 +680,11 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
   if (nbm::txswitch::logAtTxEnd (single, halted, complete))
     {
       LOG_INFO ("CAMBIO TX IN ARIA: fine del periodo di TX, registro il QSO con " << single.call.toStdString ());
-      if (m_hisCall == single.call) scheduleLogQso (single.automatic, single.noDialog);
+      if (nbm::txswitch::logAsCurrentQso (m_hisCall == single.call, m_nbmTxSwitchData.nbmMa, m_nbmMaOn))
+        scheduleLogQso (single.automatic, single.noDialog);
       else
         {
-          // il campo DX call e' cambiato ma l'RR73 e' finito intero: si registra coi dati di quel QSO (come scheduleLogQso)
+          // il campo DX call e' cambiato (o la MA si e' spenta o accesa, voce 586) ma l'RR73 e' finito intero: si registra coi dati di quel QSO (come scheduleLogQso)
           nbmTxSwitchLogHeld ({m_nbmTxSwitchData, m_nbmTxSwitchContext}, single.automatic, single.noDialog);
         }
     }
@@ -671,4 +701,40 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
     }
   if (m_nbmTxSwitchMaNext.isEmpty ()) m_nbmTxSwitchMaData.clear ();
   nbmTxSwitchFlushOwed (m_hisCall);
+}
+
+// IC8TEM-Claude (22/12, voce 585): il programma si chiude (operatore, UDP, aggiornamento, cambio di configurazione, Windows
+// che si spegne): i QSO finiti vanno nel log adesso, uno dopo l'altro e senza finestre. Prima si perdevano in silenzio
+// quelli che aspettavano la fine della TX, quelli in coda e quello della finestra Log QSO aperta (chiusa come «Annulla»).
+// Da closeEvent, a finestra ancora intera; la regola resta quella della voce 555: un messaggio finale tagliato vale solo
+// se il corrispondente ha confermato.
+void MainWindow::nbmLogHeldQsosNow ()
+{
+  QScopedValueRollback<bool> atClose {m_nbmLogAtClose, true};
+  // la TX si interrompe qui: false = se i simboli dati erano gia' tutti in aria il messaggio vale come arrivato
+  nbmTxSwitchTxEnded (false);
+  nbmTxSwitchMaDrop ();
+  nbmTxSwitchFlushOwed ({});
+  auto const waiting = m_nbmTxSwitchOwed.waiting ();
+  if (!waiting.isEmpty ())
+    LOG_INFO ("QSO IN SOSPESO: il programma si chiude, non registrati perche' il corrispondente non ha confermato: "
+              << waiting.join (QStringLiteral (", ")).toStdString ());
+  if (!m_logDlg) return;
+  if (m_openLogQso && m_logDlg->isVisible ())
+    {
+      LOG_INFO ("LOG QSO " << m_openLogQso->data.call.toStdString () << ": finestra ancora aperta alla chiusura, si registra");
+      m_logDlg->acceptAtClose ();
+    }
+  // ogni giro ne registra uno; il limite e' solo una cintura se la finestra fosse occupata
+  for (int left = 200; left > 0 && !m_pendingLogQsos.empty () && !m_openLogQso && !m_processingLogRequests; --left)
+    {
+      for (auto& r : m_pendingLogQsos) r.data.nbmNoDialog = true;
+      LOG_INFO ("LOG QSO " << m_pendingLogQsos.front ().data.call.toStdString () << ": in coda alla chiusura, si registra adesso");
+      m_logDlg->setAtClose (true);
+      processLogRequests ();
+      m_logDlg->setAtClose (false);
+    }
+  for (auto const& r : m_pendingLogQsos)
+    LOG_WARN ("LOG QSO " << r.data.call.toStdString () << ": NON registrato alla chiusura, finestra Log QSO occupata");
+  logQSOTimer.stop ();
 }

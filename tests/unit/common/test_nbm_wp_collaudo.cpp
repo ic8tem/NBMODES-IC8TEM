@@ -8,6 +8,7 @@
 #include "widgets/NbmAutoSeqRepeat.hpp"
 #include "widgets/NbmCallArm.hpp"
 #include "widgets/NbmHunt.hpp"
+#include "widgets/NbmJtdxSeq.hpp"
 #include "widgets/NbmWaitPounce.hpp"
 #include "WaitFeaturePolicy.hpp"
 
@@ -48,6 +49,32 @@ namespace
       }
     if (sentBeforeStop) *sentBeforeStop = n;
     return last;
+  }
+
+  // voce 520: i periodi di TX nello stesso ordine di MainWindow::guiUpdate. Prima del PTT si chiede wouldStop; se la TX parte si conta.
+  struct OnAir
+  {
+    int ptt {0};         // volte che si e' acceso il PTT
+    int whole {0};       // TX partite e non fermate dal limite
+    bool stopped {false};
+  };
+
+  // busy: periodi di TX (da 0) in cui il DX lavora un altro
+  OnAir run (rep::Context c, rep::State & s, int periods, QString const& box = QStringLiteral ("IK0PRV IC8TEM JN70"),
+             double tr = 15.0, QSet<int> const& busy = {}, qint64 start = 1000000)
+  {
+    OnAir a;
+    qint64 t = start;
+    for (int i = 0; i < periods && !a.stopped; ++i, t += qint64 (2000 * tr))
+      {
+        c.dxBusy = busy.contains (i);
+        if (rep::wouldStop (c, box, t, tr, s)) {a.stopped = true; break;}
+        ++a.ptt;
+        auto const o = rep::onTxStart (c, box, t + 60, tr, s, box);
+        if (o == rep::Outcome::Stop) a.stopped = true;   // PTT a vuoto
+        else ++a.whole;
+      }
+    return a;
   }
 
   CallArmContext ctxAt (qint64 nowMs, bool tx, int watchdog = 6, double tr = 15.0)
@@ -226,6 +253,168 @@ private slots:
         QCOMPARE (transmit (c, s, 20, &sent, QStringLiteral ("K1ABC IC8TEM JN70"), 7.5), rep::Outcome::Stop);
         QCOMPARE (sent, 5);
       }
+  }
+
+  // ---- voce 520 (registro di IW2DNI): lo stop si decide prima del PTT ----
+  void lastRepeatWholeNextNoPtt_data ()
+  {
+    QTest::addColumn<QString> ("mode");
+    QTest::addColumn<double> ("tr");
+    QTest::addColumn<int> ("repeats");
+    QTest::newRow ("FT8, 4 di serie") << "FT8" << 15.0 << 4;
+    QTest::newRow ("FT8, 1") << "FT8" << 15.0 << 1;
+    QTest::newRow ("FT4, 4") << "FT4" << 7.5 << 4;
+    QTest::newRow ("FT2, 20") << "FT2" << 3.75 << 20;
+  }
+
+  void lastRepeatWholeNextNoPtt ()
+  {
+    QFETCH (QString, mode);
+    QFETCH (double, tr);
+    QFETCH (int, repeats);
+    auto c = ft8Calling ();
+    c.mode = mode;
+    c.maxRepeats = repeats;
+    rep::State s;
+    auto const a = run (c, s, 40, QStringLiteral ("IK0PRV IC8TEM JN70"), tr);
+    QVERIFY (a.stopped);
+    QCOMPARE (a.whole, repeats);   // l'ultima permessa va in aria per intero
+    QCOMPARE (a.ptt, repeats);     // quella dopo non accende il PTT
+  }
+
+  void wouldStopLeavesTheCountAlone ()
+  {
+    auto const c = ft8Calling ();
+    rep::State s;
+    run (c, s, 4);
+    QCOMPARE (s.count, 4);
+    auto const t = s.lastMs + 29940;
+    for (int i = 0; i < 3; ++i) QVERIFY (rep::wouldStop (c, QStringLiteral (" IK0PRV  IC8TEM JN70 "), t, 15.0, s));
+    QCOMPARE (s.count, 4);
+    // dopo lo stop MainWindow azzera: Abilita TX riparte da capo
+    s.reset ();
+    QVERIFY (!rep::wouldStop (c, QStringLiteral ("IK0PRV IC8TEM JN70"), t, 15.0, s));
+  }
+
+  // la casella Tx e' cambiata ma il messaggio in aria e' lo stesso (testo tagliato a 37 caratteri): wouldStop non lo vede,
+  // resta la rete a TX partita
+  void sameMessageFromAnotherBoxStillStops ()
+  {
+    auto const c = ft8Calling ();
+    QString const msg = QStringLiteral ("IK0PRV IC8TEM JN70"), other = QStringLiteral ("IK0PRV IC8TEM JN70 XX");
+    rep::State s;
+    run (c, s, 4);
+    auto const t = s.lastMs + 29940;
+    QVERIFY (!rep::wouldStop (c, other, t, 15.0, s));
+    QCOMPARE (rep::onTxStart (c, msg, t + 60, 15.0, s, other), rep::Outcome::Stop);
+    QCOMPARE (s.count, 0);
+    QVERIFY (s.text.isEmpty ());
+  }
+
+  // cambio di nominativo in corsa (voce 555), QSO che va avanti, giro saltato: il messaggio nuovo parte sempre
+  void wouldStopOnlyForTheSameRepeatedMessage ()
+  {
+    auto const c = ft8Calling ();
+    rep::State s;
+    run (c, s, 4);
+    auto const t = s.lastMs + 29940;
+    QVERIFY (rep::wouldStop (c, QStringLiteral ("IK0PRV IC8TEM JN70"), t, 15.0, s));
+    QVERIFY (!rep::wouldStop (c, QStringLiteral ("K1ABC IC8TEM JN70"), t, 15.0, s));     // un altro DX
+    auto next = c;
+    next.ntx = 3;
+    QVERIFY (!rep::wouldStop (next, QStringLiteral ("IK0PRV IC8TEM R-10"), t, 15.0, s)); // il QSO va avanti
+    QVERIFY (!rep::wouldStop (c, QStringLiteral ("IK0PRV IC8TEM JN70"), t + 30000, 15.0, s));   // un giro saltato
+    QVERIFY (!rep::wouldStop (c, QString {}, t, 15.0, s));
+  }
+
+  void wouldStopSameLimitsAsTheRule_data () {repeatsNotApplicable_data ();}
+
+  void wouldStopSameLimitsAsTheRule ()
+  {
+    QFETCH (int, what);
+    rep::State s;
+    run (ft8Calling (), s, 4);
+    auto c = ft8Calling ();
+    QString msg = QStringLiteral ("IK0PRV IC8TEM JN70");
+    switch (what)
+      {
+      case 0: c.txEnabled = false; break;
+      case 1: c.autoSeq = false; break;
+      case 2: c.tune = true; break;
+      case 3: c.multiAnswer = true; break;         // anche con la Multi Answer a uno slot
+      case 4: c.specialOperation = true; break;    // Fox, Hound, contest
+      case 5: c.mode = QStringLiteral ("Q65"); break;
+      case 6: c.ntx = 4; break;
+      case 7: c.ntx = 5; break;
+      case 8: c.ntx = 6; break;
+      case 9: msg = s.text = QStringLiteral ("CQ IC8TEM JN70"); break;
+      case 10: c.callArmCalling = true; break;
+      }
+    QVERIFY (!rep::wouldStop (c, msg, s.lastMs + 29940, 15.0, s));
+  }
+
+  // «poi CQ»: la TX parte lo stesso (col CQ), quindi il PTT serve
+  void wouldStopNeverWithThenCq ()
+  {
+    auto c = ft8Calling ();
+    c.thenCq = true;
+    rep::State s;
+    run (c, s, 4);
+    QVERIFY (!rep::wouldStop (c, QStringLiteral ("IK0PRV IC8TEM JN70"), s.lastMs + 29940, 15.0, s));
+    QCOMPARE (rep::onTxStart (c, QStringLiteral ("IK0PRV IC8TEM JN70"), s.lastMs + 30000, 15.0, s), rep::Outcome::BackToCq);
+  }
+
+  void callsWhileDxWorksAnotherAreNotCounted ()
+  {
+    rep::State s;
+    auto a = run (ft8Calling (), s, 40, QStringLiteral ("IK0PRV IC8TEM JN70"), 15.0, {0, 1, 3});
+    QVERIFY (a.stopped);
+    QCOMPARE (a.whole, 7);    // 4 contate + 3 col DX occupato
+    QCOMPARE (a.ptt, 7);
+    // finite le ripetizioni col DX occupato si chiama ancora: ci si ferma quando torna libero e non risponde
+    s.reset ();
+    a = run (ft8Calling (), s, 40, QStringLiteral ("IK0PRV IC8TEM JN70"), 15.0, {4, 5});
+    QCOMPARE (a.ptt, 6);
+    QVERIFY (a.stopped);
+    // dal Tx3 il QSO e' avviato: si contano tutte
+    s.reset ();
+    auto c = ft8Calling ();
+    c.ntx = 3;
+    a = run (c, s, 40, QStringLiteral ("IK0PRV IC8TEM R-10"), 15.0, {0, 1, 2, 3, 4, 5});
+    QCOMPARE (a.ptt, 4);
+  }
+
+  void dxWorkingOther ()
+  {
+    namespace js = nbm::jtdxseq;
+    auto const base = [] (QString const& c) {return c;};
+    QString const dx = QStringLiteral ("IK0PRV"), me = QStringLiteral ("IC8TEM");
+    qint64 const t0 = qint64 (12) * 3600000;
+    js::BusyState b;
+    js::noteBusy (b, QStringLiteral ("K1ABC IK0PRV -12"), dx, me, +base, t0 + 14000, QStringLiteral ("120000"));
+    QVERIFY (js::workingOther (b, dx, t0 + 15100, 15.0));
+    QVERIFY (!js::workingOther (b, QStringLiteral ("K9XYZ"), t0 + 15100, 15.0));   // un altro DX nella casella
+    QVERIFY (!js::workingOther (b, QString {}, t0 + 15100, 15.0));
+    QVERIFY (!js::workingOther (b, dx, t0 + 45100, 15.0));                         // non lo sento piu' da un giro
+    js::noteBusy (b, QStringLiteral ("K1ABC IK0PRV RR73"), dx, me, +base, t0 + 44000, QStringLiteral ("120030"));
+    QVERIFY (!js::workingOther (b, dx, t0 + 45100, 15.0));                         // ha chiuso con l'altro
+    // riga delle 12:00:00 arrivata tardi, a TX gia' partita (12:00:16): vale per quel giro, non per la TX delle 12:00:45
+    js::BusyState late;
+    js::noteBusy (late, QStringLiteral ("K1ABC IK0PRV -12"), dx, me, +base, t0 + 16500, QStringLiteral ("120000"));
+    QVERIFY (js::workingOther (late, dx, t0 + 17000, 15.0));
+    QVERIFY (!js::workingOther (late, dx, t0 + 45000, 15.0));
+    // a cavallo della mezzanotte, e in FT4 (periodo di 7,5 s scritto in secondi interi)
+    js::BusyState night;
+    js::noteBusy (night, QStringLiteral ("K1ABC IK0PRV -12"), dx, me, +base, qint64 (86399000), QStringLiteral ("235945"));
+    QVERIFY (js::workingOther (night, dx, qint64 (86400000) + 100, 15.0));
+    js::BusyState ft4;
+    js::noteBusy (ft4, QStringLiteral ("K1ABC IK0PRV -12"), dx, me, +base, t0 + 13000, QStringLiteral ("120007"));
+    QVERIFY (js::workingOther (ft4, dx, t0 + 15100, 7.5));
+    QVERIFY (!js::workingOther (ft4, dx, t0 + 30100, 7.5));
+    // DX a slot multipli: lavora sempre qualcuno, si contano come prima
+    js::noteBusy (b, QStringLiteral ("K1ABC RR73; W9XYZ <IK0PRV> -10"), dx, me, +base, t0 + 74000, QStringLiteral ("120100"));
+    js::noteBusy (b, QStringLiteral ("W9XYZ IK0PRV -10"), dx, me, +base, t0 + 104000, QStringLiteral ("120130"));
+    QVERIFY (!js::workingOther (b, dx, t0 + 105100, 15.0));
   }
 
   // ---- watchdog dell'aggancio ----

@@ -122,6 +122,18 @@ namespace nbm
       return maOn && slotsEffective <= 1 && automatic && !closedAlready && !call.trimmed ().isEmpty ();
     }
 
+    // IC8TEM-Claude (22/12, voce 587, controllo incrociato): Multi Answer a uno slot. Il corrispondente ha chiuso (RR73) e il
+    // mio 73 deve ancora partire: per la TX che sta per iniziare, o rimandato al periodo dopo perche' l'RR73 e' arrivato
+    // troppo tardi per il cambio in corsa. La MA prendeva subito il prossimo della coda: il 73 non partiva mai e il QSO, che
+    // si registra alla partenza del 73, non andava nel log. Ora si aspetta il 73, al massimo 4 periodi (due mie TX) e solo
+    // con Abilita TX acceso. due = il 73 e' da mandare; sinceMs = da quando si aspetta (0 = non si aspetta)
+    inline bool waitForMy73 (bool due, bool txOn, qint64& sinceMs, qint64 nowMs, qint64 periodMs)
+    {
+      if (!due || !txOn) {sinceMs = 0; return false;}
+      if (sinceMs <= 0) sinceMs = nowMs;
+      return nowMs - sinceMs < 4 * periodMs;
+    }
+
     // registrazione vera di un QSO (OK nella finestra Log QSO, o registrazione automatica)
     enum class LoggedStep
     {

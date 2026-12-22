@@ -19,10 +19,12 @@
 #include <QPair>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFutureWatcher>
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QUrl>
+#include <QtConcurrent/QtConcurrentRun>
 
 #include <algorithm>
 #include <cmath>
@@ -38,18 +40,25 @@ extern "C" {
 }
 
 #include "Logger.hpp"
+#include "MultiSettings.hpp"   // voce 584
 #include "Radio.hpp"
 #include "DecodeClassification.hpp"
 #include "DecodedMessageReaction.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/AD1CCty.hpp"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553): log della MA unito o diviso
+#include "widgets/NbmMaLogRead.hpp"   // IC8TEM-Claude (22/12, voce 595)
+#include "widgets/NbmSafeResult.hpp"
+#include "MultiSettings.hpp"
+#include "widgets/NbmCloseOrder.hpp"    // voce 584
+#include "widgets/NbmHostDialogs.hpp"   // voce 584: interactiveSession
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso (voce 553, diagnosi allo stop della MA)
+extern QString txLog;    // widgets/mainwindow.cpp: testo di wsjtx.log (voce 595)
 
 namespace
 {
@@ -98,6 +107,7 @@ void MainWindow::nbmMaSet (bool on)
       m_nbmMaSplitCount = 0;
     }
   m_nbmMaOn = on;
+  if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   m_settings->setValue ("NBM/MultiAnswer/On", on);
   if (m_nbmMaAct && m_nbmMaAct->isChecked () != on) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (on);}
@@ -286,19 +296,20 @@ void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& c
     ? std::max (0.0, nbm::txswitch::crossLimitS (m_mode) - nbm::txswitch::latencyS ())
     : std::min (3.0, nbmTxLateLimitS ());
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  if (!nbm::ma::answerInPeriod (now, m_TRperiod, linePeriod, limitS)) return;
+  qint64 const clock = nbm::clockfix::nowMs ();   // voce 590: orologio corretto, come l'ora delle righe
+  if (!nbm::ma::answerInPeriod (clock, m_TRperiod, linePeriod, limitS)) return;
   if (nbmMaSlotsEffective () > 1)
     {
       // nessuno slot occupato (si fa CQ): niente da chiudere o da contare, il passo si puo' fare anche se la passata
       // normale del periodo non aveva trovato niente (banda tranquilla)
       if (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) > 0) return;
-      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
                 << " s dall'inizio del periodo, coda vuota: lo servo in questo periodo");
       nbmMaMultiStep ();
       return;
     }
   if (!m_nbmMaTarget.isEmpty () || m_QSOProgress != CALLING) return;   // seriale: solo dal CQ
-  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((now % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
+  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
             << " s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo");
   nbmMaComplete ();
   // revisione: la TX ripartita a meta' (m_restart) non passa da nbmMaTxStarted: la si conta qui come prova verso il
@@ -438,6 +449,7 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
       nbmMaRefresh ();
       return;
     }
+  nbmTxSwitchOweConfirmed ();   // voce 587: il QSO di prima, se lui ha gia' chiuso e il mio 73 non e' partito
   auto const e = m_nbmMaQueue.takeAt (row);
   m_nbmMaTarget = e.call;
   m_nbmMaTries = 0;
@@ -446,11 +458,18 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
   m_nbmMaTargetSince = m_nbmMaPeriod;
   m_nbmMaTargetAnswered = e.qso || e.answered;
   m_nbmMaTxTo.clear ();
+  bool const cqAfterQso = m_nbmMaCqAfterQso;
   m_nbmMaCqAfterQso = false;
   LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (" << how.toStdString () << ")");
   {
     QScopedValueRollback<bool> op {m_nbmMaOperatorStep, true};   // voce 555: scelta dell'operatore, in aria subito
-    nbmMaReplyTo (e);
+    if (!nbmMaReplyTo (e))
+      {
+        m_nbmMaTarget.clear ();
+        m_nbmMaCqAfterQso = cqAfterQso;
+        nbmMaRefresh ();
+        return;   // voce 589: niente TX col messaggio di prima
+      }
   }
   if (!m_auto && !m_tx_watchdog && !m_nbmMaHalt) auto_tx_mode (true);
   nbmMaRefresh ();
@@ -460,7 +479,9 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
 // IC8TEM-Claude (6/12, IC8TEM: «devi partire dal messaggio tx1 e non dal tx2»): cliccata dall'operatore e non mi
 // chiamava: Tx1 anche con la preferenza Tx1 spenta (come «Chiama con il locatore (Tx1)» dal menu del tasto destro).
 // Il campo Tx1 si abilita solo mentre si applica la reazione, poi torna com'era.
-void MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
+// Voce 589: la riga entrata in coda col «?» del Motore sensibile si legge come sicura (chi mi chiama si accetta con la MA
+// accesa, 4/12); prima si scartava e partiva il messaggio vecchio. Falso = la stazione non e' diventata il DX.
+bool MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
 {
   QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
   // 6/12 (revisione): un «Chiama col rapporto (Tx2)» di un QSO precedente non vale per la stazione nuova
@@ -469,8 +490,11 @@ void MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
   bool const restoreTx1 = e.tx1 && !ui->tx1->isEnabled ();
   if (restoreTx1) ui->tx1->setEnabled (true);
   if (e.tx1) LOG_INFO ("MULTI ANSWER " << e.call.toStdString () << " cliccato dall'operatore: parto dal Tx1");
-  processSyntheticMessage (DecodedText {e.line}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+  processSyntheticMessage (DecodedMessageReaction::withoutDoubtMark (DecodedText {e.line}), DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
   if (restoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
+  bool const taken = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (e.call);
+  if (!taken) LOG_WARN ("MULTI ANSWER " << e.call.toStdString () << ": la sua riga non si puo' seguire, lo salto («" << e.line.trimmed ().toStdString () << "»)");
+  return taken;
 }
 
 void MainWindow::nbmMaTxStarted (qint64 atMs)
@@ -534,12 +558,45 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
   nbmMaQsoAdvance (m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall);
 }
 
+// IC8TEM-Claude (22/12, voce 595): «lavorate oggi/ieri» (W&P, Best S+P, Nascondi, Evidenzia) e le scelte del W&P che saltano
+// chi e' gia' nel log (distanza massima, dB, DXCC+Dist) guardano il testo di wsjtx.log, dove i QSO del log
+// diviso non vanno. Le loro righe si tengono a parte e si riattaccano a ogni lettura
+void MainWindow::nbmMaTxLogAttach (bool fresh)
+{
+  nbm::malog::attachLines (txLog, m_nbmMaTxAttached, m_nbmMaTxLines, fresh);
+}
+
+// All'avvio: i QSO divisi delle sessioni di prima. In un thread: il log puo' stare su un disco di rete
+void MainWindow::nbmMaTxLogLoad ()
+{
+  QDateTime since {QDate {1970, 1, 1}, QTime {0, 0}, Qt::UTC};
+  auto const erased = m_multi_settings
+    ? QDateTime::fromString (m_multi_settings->common_value ("NbmMaTxLogErasedUtc").toString (), Qt::ISODate) : QDateTime {};
+  if (erased.isValid ()) since = erased;   // «Cancella il log TX»: quelli di prima non contano piu'
+  auto * const watcher = new QFutureWatcher<QString> {this};
+  connect (watcher, &QFutureWatcher<QString>::finished, this, [this, watcher, generation = m_nbmMaTxErased] {
+      auto const lines = nbm::safeResult (*watcher, QString {}, "log diviso della Multi Answer");
+      watcher->deleteLater ();
+      if (lines.isEmpty () || generation != m_nbmMaTxErased) return;
+      m_nbmMaTxLines = lines + m_nbmMaTxLines;   // un QSO fatto intanto puo' esserci due volte: per «lavorate oggi» e' uguale
+      nbmMaTxLogAttach (false);
+      LOG_INFO ("MULTI ANSWER log diviso: " << lines.count ('\n') << " QSO delle sessioni di prima aggiunti a quelli di wsjtx.log");
+    });
+  watcher->setFuture (QtConcurrent::run ([path = m_logBook.path (), since] {return nbm::malog::earlierTxLogLines (path, since);}));
+}
+
 // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer. Il QSO va nel file della sessione (creato al primo QSO,
 // cartella MultiAnswer accanto al log) con lo stesso blocco e la stessa intestazione del log, e conta come lavorato.
 // Falso se non si scrive: allora acceptQSO lo mette nel log di sempre (nessun QSO perso)
 bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode,
                                   QByteArray const& adif)
 {
+  // voce 595: LogQSO non l'ha scritto in wsjtx.log, quindi conta qui (anche se poi il file a parte non si scrive e il QSO va
+  // nel log di sempre: in quel caso fino alla chiusura del programma). Poco dopo la lettura dei 2 s di scheduleLogQso, che di
+  // solito ci ha gia' pensato: serve quando l'operatore conferma tardi la finestra Log QSO
+  m_nbmMaTxLines += nbm::malog::txLogLines (QString::fromUtf8 (adif) + QStringLiteral (" <eor>")
+                                            , QDateTime {QDate {1970, 1, 1}, QTime {0, 0}, Qt::UTC});
+  QTimer::singleShot (2500, this, [this] {nbmMaTxLogAttach (false);});
   if (m_nbmMaSplitFile.isEmpty ())
     {
       auto const dir = nbm::malog::folder (m_logBook.path ());
@@ -557,12 +614,14 @@ bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QStr
   LOG_INFO ("MULTI ANSWER log diviso: " << call.toStdString () << " nel file della sessione (" << m_nbmMaSplitCount << " QSO)");
   // revisione: QSO della sessione confermato dopo lo spegnimento della MA (finestra Log QSO rimasta aperta): l'avviso di
   // fine sessione e' gia' stato dato, si ridice subito dov'e' il file, se no l'operatore non sa dove sta quel QSO
-  if (!m_nbmMaOn) nbmMaSplitSessionEnd (false);
+  if (!m_nbmMaOn && !m_nbmLogAtClose) nbmMaSplitSessionEnd (false);   // voce 584: alla chiusura lo dice closeEvent
   return true;
 }
 
 // fine della sessione MA col log diviso: dove sta il file e quanti QSO ci sono, con un pulsante per aprire la cartella.
-// closing: chiusura del programma chiesta dall'operatore (finestra modale prima di chiudere); se no non modale
+// closing (voce 584): il programma si chiude e qui non si apre niente. Prima, dopo il «Si'», una finestra modale fermava
+// closeEvent con TX, Multi Answer e radio ancora attive. Il file si scrive fra quelli da dire: main.cpp lo dice a chi ha
+// risposto «Si'» appena la finestra non c'e' piu', se no lo dice il prossimo avvio (nbmMaSplitTellPrevious)
 void MainWindow::nbmMaSplitSessionEnd (bool closing)
 {
   if (m_nbmMaSplitFile.isEmpty () || m_nbmMaSplitCount <= 0) return;
@@ -571,22 +630,54 @@ void MainWindow::nbmMaSplitSessionEnd (bool closing)
   LOG_INFO ("MULTI ANSWER fine sessione, log diviso: " << m_nbmMaSplitCount << " QSO nel file \"" << file.toStdString () << "\"");
   int const n = m_nbmMaSplitCount;
   m_nbmMaSplitCount = 0;   // detto una volta sola; un QSO confermato dopo va ancora nello stesso file
-  if (m_closing && !closing) return;
-  auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"),
-                                tr ("Multi Answer session ended: %1 QSOs are in the separate ADIF file\n%2\n\n"
-                                    "They are not in the main log: import the file into your logging program when you want.")
-                                  .arg (n).arg (file),
-                                QMessageBox::NoButton, this};
+  auto const text = nbmMaSplitText (n, file);
+  if (closing)
+    {
+      auto const notice = nbm::malog::noticePath (m_config.writeable_data_dir ().absolutePath ());
+      if (!nbm::malog::addNotice (notice, m_nbmMaSplitFile, n))
+        LOG_WARN ("MULTI ANSWER fine sessione: avviso per il prossimo avvio non scritto in \""
+                  << QDir::toNativeSeparators (notice).toStdString () << "\"");
+      if (nbm::closing::tellAtExit (m_nbmUserExit, m_multi_settings && m_multi_settings->restarting ()))
+        nbm::malog::farewell () = {tr ("Multi Answer log"), text, tr ("Open folder"), tr ("Close"), dir, notice};
+      return;
+    }
+  if (m_closing) return;
+  nbmMaSplitBox (text, dir);
+}
+
+QString MainWindow::nbmMaSplitText (int qsos, QString const& nativeFile)
+{
+  return tr ("Multi Answer session ended: %1 QSOs are in the separate ADIF file\n%2\n\n"
+             "They are not in the main log: import the file into your logging program when you want.")
+    .arg (qsos).arg (nativeFile);
+}
+
+// voce 584: sessioni finite con una chiusura senza operatore (altro programma, aggiornamento, cambio di configurazione,
+// Windows spento): il file si dice adesso, una volta sola
+void MainWindow::nbmMaSplitTellPrevious ()
+{
+  if (m_closing || !nbm::interactiveSession ()) return;
+  auto const path = nbm::malog::noticePath (m_config.writeable_data_dir ().absolutePath ());
+  auto const list = nbm::malog::readNotices (path);
+  if (list.isEmpty ()) return;
+  QStringList texts;
+  for (auto const& n : list)
+    {
+      auto const file = QDir::toNativeSeparators (n.file);
+      LOG_INFO ("MULTI ANSWER, sessione di prima della chiusura: " << n.qsos << " QSO nel file \"" << file.toStdString () << "\"");
+      texts << nbmMaSplitText (n.qsos, file);
+    }
+  nbmMaSplitBox (texts.join (QStringLiteral ("\n\n")), QFileInfo {list.last ().file}.absolutePath ());
+  QFile::remove (path);
+}
+
+void MainWindow::nbmMaSplitBox (QString const& text, QString const& dir)
+{
+  auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"), text, QMessageBox::NoButton, this};
   auto * open = box->addButton (tr ("Open folder"), QMessageBox::ActionRole);
   box->addButton (QMessageBox::Close);
   box->setTextInteractionFlags (Qt::TextSelectableByMouse);
   connect (open, &QPushButton::clicked, this, [dir] {QDesktopServices::openUrl (QUrl::fromLocalFile (dir));});
-  if (closing)
-    {
-      box->exec ();
-      delete box;
-      return;
-    }
   box->setAttribute (Qt::WA_DeleteOnClose);
   box->setModal (false);
   box->show ();
@@ -667,12 +758,13 @@ bool MainWindow::nbmMaComplete ()
               m_nbmMaTargetSince = m_nbmMaPeriod; m_nbmMaTargetAnswered = true;   // voce 499: mi ha risposto
             }
           QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
-          processSyntheticMessage (DecodedText {m_nbmMaToMe.value (best)}, DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
+          processSyntheticMessage (DecodedMessageReaction::withoutDoubtMark (DecodedText {m_nbmMaToMe.value (best)}), DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
           nbmMaRefresh ();
           return true;
         }
     }
 
+  if (!m_nbmMaOn || nbmMaSlotsEffective () > 1) m_nbmMaWait73Ms = 0;   // voce 587: l'attesa vale solo a uno slot
   if (!m_nbmMaOn) return false;
   if (nbmMaSlotsEffective () > 1) return nbmMaMultiStep ();
   // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
@@ -721,6 +813,21 @@ bool MainWindow::nbmMaComplete ()
   bool const workingTarget = !m_nbmMaTarget.isEmpty ()
     && Radio::base_callsign (ui->dxCallEntry->text ()) == Radio::base_callsign (m_nbmMaTarget);
   bool gaveUpNow = false;   // IC8TEM-Claude (4/12, revisione): bersaglio lasciato in questo passaggio
+  // voce 587: il corrispondente ha chiuso e il mio 73 deve ancora partire (dopo, l'auto-sequenza e' gia' al Tx6 o il
+  // bersaglio e' chiuso da nbmMaQsoClosed): prima il 73, poi il prossimo della coda
+  bool my73Due = m_QSOProgress == SIGNOFF && m_ntx == 5 && workingTarget;
+  if (m_QSOProgress == SIGNOFF && m_ntx == 5 && m_nbmMaTarget.isEmpty () && nbmTxSwitchConfirmed (m_hisCall))
+    {
+      auto const context = currentQsoCompletion ();   // QSO cominciato prima di accendere la MA: mai adottato
+      my73Due = context->logState == QsoCompletion::LogState::None && !context->nbmMaClosed;
+    }
+  bool const waited73 = m_nbmMaWait73Ms > 0;
+  if (nbm::ma::waitForMy73 (my73Due, m_auto, m_nbmMaWait73Ms, now, period))
+    {
+      if (!waited73) LOG_INFO ("MULTI ANSWER " << m_hisCall.toStdString () << " ha chiuso: prima parte il mio 73, poi il prossimo della coda (" << m_nbmMaQueue.size () << ")");
+      nbmMaRefresh ();
+      return true;
+    }
   // QSO in corso con il bersaglio: prove senza risposta (senza re-iniettare nulla)
   if (workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF)
     {
@@ -773,16 +880,25 @@ bool MainWindow::nbmMaComplete ()
     });
   if (best >= 0)
     {
+      if (my73Due) nbmTxSwitchOweConfirmed ();   // voce 587: 73 mai partito, il QSO confermato va nel log lo stesso
       auto const e = m_nbmMaQueue.takeAt (best);
       m_nbmMaTarget = e.call;
       m_nbmMaTries = 0;
       m_nbmMaTargetSince = m_nbmMaPeriod;            // voce 499
       m_nbmMaTargetAnswered = e.qso || e.answered;   // a meta' QSO (R+rapporto/RRR): vale l'impostazione
       m_nbmMaTxTo.clear ();
+      bool const cqAfterQso = m_nbmMaCqAfterQso;
       m_nbmMaCqAfterQso = false;
       LOG_INFO ("MULTI ANSWER rispondo a " << e.call.toStdString () << " (" << e.snr << " dB, " << e.km << " km"
                 << (e.tag.isEmpty () ? std::string {} : ", " + e.tag.toStdString ()) << "), in coda " << m_nbmMaQueue.size ());
-      nbmMaReplyTo (e);
+      if (!nbmMaReplyTo (e))
+        {
+          // voce 589: resta com'era, alla prossima passata tocca al prossimo della coda (o al CQ)
+          m_nbmMaTarget.clear ();
+          m_nbmMaCqAfterQso = cqAfterQso;
+          nbmMaRefresh ();
+          return true;
+        }
       if (!m_auto) auto_tx_mode (true);
       nbmMaRefresh ();
       return true;

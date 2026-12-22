@@ -476,8 +476,19 @@ set_tests_properties (test_nbm_cpu_load PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=
 # IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X (nbm::CfgMore e la finestra vera)
 add_executable (test_nbm_cfg_more test_nbm_cfg_more.cpp)
 target_link_libraries (test_nbm_cfg_more wsjt_qt wsjt_cxx wsjt_fort_common Boost::log_setup Qt5::Test)
+target_compile_definitions (test_nbm_cfg_more PRIVATE NBM_FONTS_DIR="${CMAKE_SOURCE_DIR}/fonts" NBM_QM_DIR="${CMAKE_BINARY_DIR}")
+if (WIN32)
+  target_link_libraries (test_nbm_cfg_more psapi)   # memoria privata nella misura della costruzione
+endif ()
+# wsjtx_it.qm e wsjtx_de.qm per la prova delle linguette (il bersaglio nasce dopo, nel CMakeLists principale)
+add_dependencies (test_nbm_cfg_more translations)
 add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
 set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (it, en, de); tempo e memoria della costruzione
+add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
+set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
+add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
+set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
@@ -869,6 +880,13 @@ target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100 (regola pura)
+add_executable (test_nbm_aircraft_band test_nbm_aircraft_band.cpp ${CMAKE_SOURCE_DIR}/models/Bands.cpp)
+target_include_directories (test_nbm_aircraft_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_aircraft_band Qt5::Test)
+add_test (NAME test_nbm_aircraft_band COMMAND test_nbm_aircraft_band)
+set_tests_properties (test_nbm_aircraft_band PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (5/12, prove simulate): Multi Answer (coda, slot, SMSG, niente doppioni entro 10 minuti,
 # «rispondi subito») e RR73 tardivo con decodifiche finte; decisioni pure in widgets/NbmMaLogic.hpp.
 # Radio.cpp compilato qui (solo base_callsign): niente dipendenza da wsjt_qt, che si ricompila con il programma
@@ -945,7 +963,7 @@ set_tests_properties (test_nbm_tci_iq PROPERTIES TIMEOUT 120)
 # SdrAudioInput sta nell'eseguibile nbmodes, non in una libreria: qui i suoi sorgenti e quelli delle sorgenti I/Q
 set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrInput.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSmartBlanker.cpp
-  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
@@ -960,6 +978,14 @@ target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAK
 target_link_libraries (test_nbm_tci_wide wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
 add_test (NAME test_nbm_tci_wide COMMAND test_nbm_tci_wide)
 set_tests_properties (test_nbm_tci_wide PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (22/12, voce 565): uscita I/Q per MAP65 e QMAP con la sorgente SDR vera: TCI (finto server) e, su Windows,
+# IC-7610 (FTD3XX.dll finta) col transverter e DLL ExtIO finte; due programmi in ascolto, ricevitore fermo, stato per la finestra
+add_executable (test_nbm_iq_out_sdr test_nbm_iq_out_sdr.cpp ${NBM_SDR_INPUT_SOURCES})
+target_include_directories (test_nbm_iq_out_sdr PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries (test_nbm_iq_out_sdr wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
+add_test (NAME test_nbm_iq_out_sdr COMMAND test_nbm_iq_out_sdr)
+set_tests_properties (test_nbm_iq_out_sdr PROPERTIES TIMEOUT 400)   # un minuto e mezzo; col PC al 100 % quasi tre
 
 # IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): comandi CI-V e campioni della porta [USB 2] (guida Icom A7380-10EX)
 add_executable (test_nbm_icom_iq test_nbm_icom_iq.cpp)
@@ -979,6 +1005,38 @@ if (WIN32)
   target_link_libraries (test_nbm_icom_d3xx wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
   add_test (NAME test_nbm_icom_d3xx COMMAND test_nbm_icom_d3xx)
   set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 120)
+  add_dependencies (test_nbm_iq_out_sdr ftd3xx_finta)
+  target_compile_definitions (test_nbm_iq_out_sdr PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
+  target_link_libraries (test_nbm_iq_out_sdr setupapi)
+endif ()
+
+# IC8TEM-Claude (22/12, voce 565): il motore ExtIO con DLL finte (extio_finta32.c): a 32 bit col ponte nbm-extio32.exe (nomi
+# semplici, e nomi decorati con le sole funzioni obbligatorie) e a 64 bit dentro il programma. Niente radio
+if (TARGET nbm-extio32)
+  set (_nbm_finta "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32.dll")
+  set (_nbm_povera "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32_povera.dll")
+  nbm_extio32_build ("${_nbm_finta}" "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.c"
+    LINK -shared -Wl,-e,_DllMain@12 "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.def"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.def")
+  nbm_extio32_build ("${_nbm_povera}" "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.c" CFLAGS -DFINTA_POVERA
+    LINK -shared -Wl,-e,_DllMain@12 "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32_povera.def" "${_nbm_finta}"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32_povera.def" "${_nbm_finta}")
+  add_custom_target (extio_finte32 DEPENDS "${_nbm_finta}" "${_nbm_povera}")
+  add_dependencies (extio_finte32 nbm-extio32)
+  add_library (extio_finta64 SHARED extio_finta32.c)
+  set_target_properties (extio_finta64 PROPERTIES PREFIX "")
+  add_executable (test_nbm_extio_bridge test_nbm_extio_bridge.cpp
+    ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp)
+  add_dependencies (test_nbm_extio_bridge extio_finte32 extio_finta64)
+  target_compile_definitions (test_nbm_extio_bridge PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
+    FINTA32_DLL="${_nbm_finta}" FINTA32_POVERA_DLL="${_nbm_povera}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  target_include_directories (test_nbm_extio_bridge PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_extio_bridge wsjt_qt wsjt_cxx Qt5::Test Boost::log_setup psapi)
+  add_test (NAME test_nbm_extio_bridge COMMAND test_nbm_extio_bridge)
+  set_tests_properties (test_nbm_extio_bridge PROPERTIES TIMEOUT 400)   # meno di un minuto; col PC al 100 % quasi quattro
+  add_dependencies (test_nbm_iq_out_sdr extio_finte32 extio_finta64)
+  target_compile_definitions (test_nbm_iq_out_sdr PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
+    FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
 endif ()
 
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati
@@ -1405,6 +1463,7 @@ set_tests_properties (test_nbm_reconnect PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 495): audio di ricezione fermo (5 s, una riga per buco, scheda ritrovata per nome)
 add_executable (test_nbm_audio_stall test_nbm_audio_stall.cpp)
 target_include_directories (test_nbm_audio_stall PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_audio_stall PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 574: chi segna l'audio
 target_link_libraries (test_nbm_audio_stall Qt5::Test)
 add_test (NAME test_nbm_audio_stall COMMAND test_nbm_audio_stall)
 set_tests_properties (test_nbm_audio_stall PROPERTIES TIMEOUT 30)
@@ -1889,7 +1948,7 @@ target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
 target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
-set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 90 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")   # voce 578: legge le 37 traduzioni
 
 # IC8TEM-Claude (22/12, voce 578): Alt+H ferma sempre la TX (widgets/NbmHaltKey.hpp), prima di menu, pulsanti e campi
 add_executable (test_nbm_halt_key test_nbm_halt_key.cpp)
@@ -2199,8 +2258,9 @@ add_test (NAME test_nbm_mem_guard COMMAND test_nbm_mem_guard)
 set_tests_properties (test_nbm_mem_guard PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): radio in un modo sbagliato con Abilita TX acceso, «Rimetto io il modo giusto»
 add_executable (test_nbm_rig_mode_fix test_nbm_rig_mode_fix.cpp)
+# voce 510 (USB al posto di DATA): anche con RadioModePolicy.hpp e Transceiver/NbmIcomCiv.hpp
 target_include_directories (test_nbm_rig_mode_fix PRIVATE ${CMAKE_SOURCE_DIR})
-target_link_libraries (test_nbm_rig_mode_fix Qt5::Core Qt5::Test)
+target_link_libraries (test_nbm_rig_mode_fix wsjt_qt Qt5::Test)
 add_test (NAME test_nbm_rig_mode_fix COMMAND test_nbm_rig_mode_fix)
 set_tests_properties (test_nbm_rig_mode_fix PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 497): ALL.TXT «Un file al mese» (widgets/NbmAllTxtFiles.hpp)
@@ -2223,6 +2283,12 @@ target_include_directories (test_nbm_cat_port PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_cat_port Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_cat_port COMMAND test_nbm_cat_port)
 set_tests_properties (test_nbm_cat_port PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 511): radio fuori da tutte le bande con MA o Caccia accese (widgets/NbmOutOfBand.hpp)
+add_executable (test_nbm_out_of_band test_nbm_out_of_band.cpp)
+target_include_directories (test_nbm_out_of_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_out_of_band wsjt_qt Qt5::Test)
+add_test (NAME test_nbm_out_of_band COMMAND test_nbm_out_of_band)
+set_tests_properties (test_nbm_out_of_band PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono e ripristino all'avvio
 add_executable (test_nbm_ini_backup test_nbm_ini_backup.cpp)
 target_include_directories (test_nbm_ini_backup PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2247,6 +2313,14 @@ target_include_directories (test_nbm_multi_settings PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_multi_settings wsjt_qt Boost::log_setup Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_multi_settings COMMAND test_nbm_multi_settings)
 set_tests_properties (test_nbm_multi_settings PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (22/12, voci 584 e 585): ordine della chiusura (QSO in sospeso, TX, finestre) e avviso della MA divisa
+add_executable (test_nbm_close_order test_nbm_close_order.cpp)
+target_include_directories (test_nbm_close_order PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_close_order PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_close_order Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_close_order COMMAND test_nbm_close_order)
+set_tests_properties (test_nbm_close_order PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore (NbmMaCardShow.hpp)
 add_executable (test_nbm_ma_card_show test_nbm_ma_card_show.cpp)
 target_include_directories (test_nbm_ma_card_show PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2294,3 +2368,13 @@ target_include_directories (test_nbm_report_log PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_report_log Qt5::Test)
 add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
 set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): finestra MAP65 e QMAP e
+# controllo di quello che serve al ricevitore (Audio/NbmIqNeeds.hpp). Niente ricevitori e nessun programma avviato
+add_executable (test_nbm_map65_window test_nbm_map65_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMap65Window.cpp)
+target_include_directories (test_nbm_map65_window PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_map65_window Qt5::Widgets Qt5::Network Qt5::Multimedia Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_map65_window iphlpapi ws2_32)
+endif ()
+add_test (NAME test_nbm_map65_window COMMAND test_nbm_map65_window)
+set_tests_properties (test_nbm_map65_window PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

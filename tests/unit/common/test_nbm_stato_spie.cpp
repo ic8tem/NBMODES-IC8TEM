@@ -83,9 +83,26 @@ private Q_SLOTS:
     QCOMPARE (audioBand (9.f, 0.f, Low), int (Low));            // la media sta ancora scendendo (nel registro 9 dB, picco 0)
     QCOMPARE (audioBand (5.f, 0.f, Low), int (TooLow));
     QCOMPARE (audioBand (0.4f, 6.f, TooLow), int (TooLow));     // pochissimo, ma qualcosa c'e'
-    QCOMPARE (audioBand (0.4f, 6.f, Silent), int (TooLow));     // il primo suono la toglie subito
+    QCOMPARE (audioBand (0.4f, 6.f, Silent), int (Silent));     // rumore della scheda: resta «muto»
+    QCOMPARE (audioBand (0.4f, 9.5f, Silent), int (Silent));    // 3 unita'
+    QCOMPARE (audioBand (0.4f, 12.1f, Silent), int (TooLow));   // 4 unita': c'e' qualcosa
+    QCOMPARE (audioBand (1.f, 6.f, Silent), int (TooLow));      // o la media sale
     QCOMPARE (audioBand (30.f, 45.f, Silent), int (Ok));
     QCOMPARE (audioBand (0.f, 0.f, Silent, true), int (Clipped));
+  }
+
+  // revisione: radio spenta, scheda col suo rumore: picco 0 e 6 dB alternati. Una sola fascia, non due al secondo
+  void cardNoiseKeepsOneBand ()
+  {
+    int state = -1, changes = 0;
+    for (int i = 0; i < 1000; ++i)
+      {
+        int const now = audioBand (-1.5f, i % 3 ? 6.f : 0.f, state);
+        if (state >= 0 && now != state) ++changes;
+        state = now;
+      }
+    QCOMPARE (state, int (Silent));
+    QVERIFY2 (changes <= 1, qPrintable (QString::number (changes)));
   }
 
   void clippedRecentlyWindow ()

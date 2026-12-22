@@ -21,25 +21,13 @@ namespace nbm
   {
     static constexpr qint64 kStallMs = 5000;   // IC8TEM: «Avviso dopo 5 s»
 
-    // IC8TEM-Claude (20/12, voce 551, IK0LYL: dopo uno stop del Mac errore sulla porta USB): un solo errore della
-    // scheda di ricezione (IOError/OpenError/FatalError di CoreAudio, al risveglio o con un codec USB che sparisce)
-    // azzerava il dispositivo scelto in Configuration (invalidate_audio_input_device): da li' il riavvio ogni 5 s si
-    // spegneva da solo (soundcard = false), anche la riapertura dopo lo stop saltava la scheda, e la ricezione restava
-    // muta fino alle Impostazioni. Sul Mac il dispositivo resta: la riapertura lo ritrova per nome (pickByName) anche
-    // se macOS gli ha dato un altro identificativo. Su Windows e Linux come prima (eredita' di WSJT-X).
-    inline constexpr bool invalidateInputOnError ()
-    {
-#ifdef Q_OS_MACOS
-      return false;
-#else
-      return true;
-#endif
-    }
-
-    // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta dopo un errore (Mac) la si cerca
-    // sempre per nome, anche quella di trasmissione: dopo uno stop o un cavo staccato e riattaccato macOS le da' un altro
-    // identificativo, e con quello vecchio ogni TX falliva fino alle Impostazioni. Una scheda che non c'e' non si apre
-    inline constexpr bool cardsByName () {return !invalidateInputOnError ();}
+    // IC8TEM-Claude (20/12, voce 551, IK0LYL, sul Mac; 22/12, voce 571, IK0NHT, su tutti i sistemi): un solo errore della
+    // scheda di ricezione (codec USB sparito o occupato da un altro programma, risveglio del computer) cancellava la scheda
+    // scelta in Configuration, eredita' di WSJT-X. Da li' il riavvio ogni 5 s si spegneva da solo e la ricezione restava
+    // muta fino alle Impostazioni: il 14/12 IK0NHT ha perso cosi' 140 periodi di fila. Ora la scheda resta scelta e a ogni
+    // riapertura si cerca per nome (pickByName), anche quella di trasmissione: dopo uno stop o un cavo staccato e
+    // riattaccato ha spesso un altro numero. Con quello vecchio il Mac non la trovava, e Windows puo' aprire al suo posto
+    // un'altra scheda. Una scheda che non c'e' non si apre
 
     // IC8TEM-Claude (22/12, voce 551, seconda revisione): sul Mac QAudioInput::stop (), e start () su uno stream aperto,
     // chiede la fermata al thread di CoreAudio e aspetta la sua prossima chiamata senza limite di tempo (sorgente di Qt
@@ -92,10 +80,10 @@ namespace nbm
       Banner     // riquadro rosso e serie di riavvii
     };
 
-    // Usata dove la scheda resta scelta (cardsByName): li' la serie continua dopo ogni errore, e il riquadro tornava
-    // ogni 5 s con quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo
-    // promette, se manca l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt =
-    // Reconnect::shouldLog del tentativo in corso
+    // La scheda resta scelta e la serie continua dopo ogni errore: senza questa regola il riquadro tornava ogni 5 s, con
+    // quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo promette, se manca
+    // l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt = Reconnect::shouldLog del tentativo
+    // in corso
     inline Notice noticeForInputError (bool monitoring, bool retrying, int attempts, bool logAttempt)
     {
       if (!monitoring) return Notice::LogOnly;
@@ -135,7 +123,12 @@ namespace nbm
     // canale virtuale vuoto, ingresso muto, Vol RX al minimo). Per decide () l'audio «arriva»: il 14/12 circa 110 periodi
     // vuoti senza nessun avviso. Un blocco e' muto se tutti i suoi campioni stanno entro 2 unita' su 32767 (zeri, un valore
     // fisso, o il ±1 dell'arrotondamento: nel registro «picco 0»)
-    inline bool hasSound (short const * samples, int count)
+    static constexpr int kSoundSpan = 2;
+    // revisione: con l'avviso gia' dato serve un suono piu' forte. Una scheda a 16 bit con la radio spenta ha il suo rumore
+    // (0,7-0,95 unita' efficaci, 89 dB dichiarati): i blocchi passano da ±1 a ±3 e il riquadro andava e veniva da solo
+    static constexpr int kLoudSpan = 6;
+
+    inline bool hasSound (short const * samples, int count, int span = kSoundSpan)
     {
       if (!samples || count <= 0) return false;
       int low = samples[0], high = samples[0];
@@ -143,7 +136,7 @@ namespace nbm
         {
           low = std::min (low, int (samples[i]));
           high = std::max (high, int (samples[i]));
-          if (high - low > 2) return true;
+          if (high - low > span) return true;
         }
       return false;
     }
@@ -161,37 +154,53 @@ namespace nbm
     class Silence
     {
     public:
-      enum class Event {None, Silent, Back};
+      // Silent: il silenzio e' diventato un avviso; Back: e' tornato un suono; Stopped: i blocchi non arrivano piu'
+      enum class Event {None, Silent, Back, Stopped};
 
-      // un giro del controllo durante l'ascolto. lastSoundMs: ultimo blocco con un suono; flowing: i blocchi arrivano
-      Event check (qint64 now, qint64 lastSoundMs, bool flowing, double trPeriodS)
+      // un giro del controllo durante l'ascolto. lastSoundMs e lastLoudMs: ultimo blocco con un suono (kSoundSpan) e con
+      // un suono piu' forte (kLoudSpan), che conta ad avviso gia' dato; flowing: i blocchi arrivano
+      Event check (qint64 now, qint64 lastSoundMs, qint64 lastLoudMs, bool flowing, double trPeriodS)
       {
         qint64 const step = prevMs_ > 0 ? now - prevMs_ : 0;
         prevMs_ = now;
-        if (lastSoundMs > soundMs_)
+        qint64 const heard = warned_ ? lastLoudMs : lastSoundMs;
+        if (heard > soundMs_)
           {
-            soundMs_ = lastSoundMs;
+            soundMs_ = heard;
             lastSilentMs_ = silentMs_;
-            silentMs_ = 0;
-            bool const back = warned_;
-            warned_ = false;
-            return back ? Event::Back : Event::None;
+            return over () ? Event::Back : Event::None;
           }
-        // audio fermo del tutto (ha il suo avviso) o buco dello standby: non e' tempo ascoltato
-        if (!flowing || step <= 0 || step > kStallMs) return Event::None;
+        // audio fermo del tutto: ha il suo avviso, che prende il posto di questo. Se poi i blocchi tornano ancora muti si
+        // conta da capo e si avvisa di nuovo (revisione: il conto restava «gia' avvisato» e il riquadro non tornava piu')
+        if (!flowing) return over () ? Event::Stopped : Event::None;
+        if (step <= 0 || step > kStallMs) return Event::None;   // buco dello standby: non e' tempo ascoltato
         silentMs_ += step;
         if (warned_ || silentMs_ < silentAfterMs (trPeriodS)) return Event::None;
         warned_ = true;
         return Event::Silent;
       }
 
+      // il riquadro degli errori e' uno solo: se un altro errore copre o porta via l'avviso, chi chiama lo rimette finche'
+      // dura il silenzio. Chiuso dall'operatore invece non torna, fino al silenzio seguente
+      bool wanted () const {return warned_ && !closed_;}
+      void closed () {closed_ = warned_;}
+
       void pause () {prevMs_ = 0;}   // TX
 
-      // Monitor spento o file WAV: si riparte da capo. true = l'avviso era a video
+      // Monitor spento o file WAV: si riparte da capo. true = c'era un avviso
       bool reset ()
       {
         bool const was = warned_;
         *this = Silence {};
+        return was;
+      }
+
+      // la sorgente di adesso (scheda audio, TCI, SDR): il silenzio di quella di prima non vale piu'. true = c'era un avviso
+      bool source (QString const& name)
+      {
+        if (name == source_) return false;
+        bool const was = reset ();
+        source_ = name;
         return was;
       }
 
@@ -200,11 +209,21 @@ namespace nbm
       qint64 lastSilentMs () const {return lastSilentMs_;}   // quanto e' durato quello finito con l'ultimo suono
 
     private:
+      bool over ()   // fine del silenzio; true = c'era un avviso
+      {
+        bool const was = warned_;
+        silentMs_ = 0;
+        warned_ = closed_ = false;
+        return was;
+      }
+
       qint64 prevMs_ {0};
       qint64 soundMs_ {0};
       qint64 silentMs_ {0};
       qint64 lastSilentMs_ {0};
+      QString source_;
       bool warned_ {false};
+      bool closed_ {false};
     };
 
     // la scheda da riaprire, cercata per nome: dopo un cavo USB staccato e riattaccato Windows le da' spesso un altro

@@ -105,6 +105,9 @@ private Q_SLOTS:
       s.setValue (QStringLiteral ("Configuration/CATSerialPort"), QStringLiteral ("COM5"));
       s.setValue (QStringLiteral ("Configuration/PTTMethod"), 2);
       s.setValue (QStringLiteral ("Configuration/PTTport"), QStringLiteral ("COM6"));
+      // voce 565: lo stesso SDR aperto due volte, e i pacchetti di due copie mescolati sulle porte di MAP65 e QMAP
+      for (auto const * k : {"NBM/Sdr/Enabled", "NBM/Sdr/IqOut", "NBM/Sdr/Ch2Enabled", "NBM/Sdr/SameFreq"}) s.setValue (k, true);
+      s.setValue (QStringLiteral ("NBM/Sdr/IqOutCenterMHz"), 144.120);
       s.setValue (QStringLiteral ("NBM/Instance/Color"), QStringLiteral ("#d93025"));
       s.sync ();
     }
@@ -113,6 +116,8 @@ private Q_SLOTS:
     QCOMPARE (n.value (QStringLiteral ("Configuration/MyCall")).toString (), QStringLiteral ("IK0LYL"));
     QCOMPARE (n.value (QStringLiteral ("Configuration/MyGrid")).toString (), QStringLiteral ("JN61"));
     for (auto const& k : radioKeys ()) QVERIFY2 (!n.contains (k), qPrintable (k));
+    for (auto const * k : {"NBM/Sdr/Enabled", "NBM/Sdr/IqOut", "NBM/Sdr/Ch2Enabled", "NBM/Sdr/SameFreq"}) QVERIFY2 (!n.contains (k), k);
+    QCOMPARE (n.value (QStringLiteral ("NBM/Sdr/IqOutCenterMHz")).toDouble (), 144.120);
     QCOMPARE (n.value (QStringLiteral ("NBM/Instance/CopiedFrom")).toString (), QStringLiteral ("NBMODES-IC8TEM"));
     // la principale resta com'era
     QSettings b {base, QSettings::IniFormat};
