@@ -2051,6 +2051,7 @@ private:
   void nbmUpdateCall3 (bool interactive);
   void nbmDailyUpdates ();
   void nbmDailyFiles ();   // voce 566: CALL3.TXT ed elenco LoTW
+  bool m_nbmCall3Whole {false};   // voce 566: la prossima fusione di CALL3.TXT si fa anche a fonti uguali
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
   // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000

@@ -7,6 +7,7 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QRandomGenerator>
+#include <QTemporaryDir>
 
 #include "widgets/NbmCall3.hpp"
 
@@ -197,6 +198,41 @@ private slots:
 #ifdef _WIN32
     QVERIFY (m1.peak - m0.now < 0.6 * (m3.peak - m2.now));
 #endif
+  }
+
+  // IC8TEM-Claude (22/12, voce 566): fonti uguali all'ultima fusione = file non toccato; ogni differenza = fusione intera
+  Q_SLOT void sameSourcesSkipTheMerge ()
+  {
+    QTemporaryDir dir;
+    auto const installed = dir.filePath ("CALL3.TXT");
+    QFile f {installed};
+    QVERIFY (f.open (QIODevice::WriteOnly));
+    f.write ("IC8TEM,JN70CN,,,\n");
+    f.close ();
+    QList<QByteArray> const data {"uno", "due", "tre"};
+    auto const key = Call3Updater::sourcesKey (data, installed);
+    QVERIFY (!key.isEmpty ());
+    QCOMPARE (Call3Updater::sourcesKey (data, installed), key);
+    // la prima riga di CALL3.TXT (ora della fusione): un'altra copia rimessa al suo posto si rifa'
+    auto const merged = Call3Updater::mergeKey (key, "// riscritto il 2026-12-22 18:31 UTC\nIC8TEM,JN70CN,,,\n");
+    QCOMPARE (Call3Updater::mergeKey (key, "// riscritto il 2026-12-22 18:31 UTC\r\nIK0NHT,JN61,,,\n"), merged);
+    QVERIFY (Call3Updater::mergeKey (key, "// riscritto il 2026-12-21 18:31 UTC\nIC8TEM,JN70CN,,,\n") != merged);
+    QVERIFY (Call3Updater::mergeKey ({}, "// riscritto il 2026-12-22 18:31 UTC\n").isEmpty ());
+    QVERIFY (Call3Updater::sameAsLast (key, key, 1000, 1000));
+    QVERIFY (Call3Updater::sameAsLast (key, key, 1200, 1000));       // G7VRD ha aggiunto locatori
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 0, 1000));         // file sparito
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 800, 1000));       // file accorciato
+    QVERIFY (!Call3Updater::sameAsLast (key, {}, 1000, 1000));       // prima volta, menu, 30 giorni
+    QVERIFY (!Call3Updater::sameAsLast (key, key, 1000, 0));
+    QVERIFY (Call3Updater::sourcesKey ({"uno", "due", "tre!"}, installed) != key);
+    QVERIFY (Call3Updater::sourcesKey ({"un", "odue", "tre"}, installed) != key);
+    auto const missing = Call3Updater::sourcesKey ({"uno", {}, "tre"}, installed);
+    QVERIFY (missing.isEmpty ());                                    // una fonte non scaricata
+    QVERIFY (!Call3Updater::sameAsLast (missing, missing, 1000, 1000));
+    QVERIFY (f.open (QIODevice::Append));
+    f.write ("IK0NHT,JN61,,,\n");
+    f.close ();
+    QVERIFY (Call3Updater::sourcesKey (data, installed) != key);     // programma aggiornato
   }
 };
 
