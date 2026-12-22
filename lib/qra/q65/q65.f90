@@ -78,6 +78,14 @@ module q65
     logical :: avg_on=.true.
 ! IC8TEM-Claude (11/12, voce 194): bordo alto (Hz) degli array iz x jz, fissato una volta per decodifica
     real :: top_hz=0.                     !0 = non fissato: 5000 Hz come WSJT-X
+! IC8TEM-Claude (22/12, voce 564): finestre strette multiple accese; allora la media ha un conto dei periodi per ogni
+! bin (peso della somma e periodi dall'ultima pulizia), perche' si pulisce solo dove un chiamante e' stato decodificato
+    logical :: windows=.false.,spectra_only=.false.
+    logical :: list_done(0:1)=.false.          !su RX +- F Tol la lista ha gia' risposto alle finestre: periodo solo, media
+    integer :: read_count=-1                   !>=0: la ricerca normale con la lista forse non avrebbe risposto, e allora il
+    real :: read_hz(100)=0.                    !sincronismo piu' forte si prova, se non e' di una riga gia' letta (read_hz)
+    logical :: singles_done=.true.             !i sincronismi di questo periodo da solo sono gia' stati provati
+    integer, allocatable :: bin_weight(:,:),bin_count(:,:)
     character(len=37) :: history(100)
     complex, allocatable :: symbol_fft(:),analytic(:)
     real, allocatable :: prepared(:,:),symbol_energies(:,:),correlation(:),list_correlation(:,:),best_list(:)
@@ -370,7 +378,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   real fmax
   logical keepavg
   real, pointer :: s1aold(:,:,:)
-  logical lclearave
+  logical lclearave,listed,uneven,enough
   real, pointer :: s3(:,:),ccf1(:)
 
   integer w3t
@@ -513,11 +521,14 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   else if(associated(s1a)) then
      s1=s1a(:,:,iseq)
   endif
+  if(q65_work%spectra_only) return              !voce 564: servono solo spettri e media (decode_windows)
 
   i0=nint(nfqso/df)                             !Target QSO frequency
   dat4=0
   better=0.                                     !NBMODES: definito anche senza ccf_85
-  if(ncw.gt.0 .and. iavg.le.1) then
+  listed=.false.
+  if(iavg.le.1) listed=q65_work%list_done(iavg) !voce 564: la lista l'hanno gia' provata le finestre
+  if(ncw.gt.0 .and. iavg.le.1 .and. .not.listed) then
 ! Try list decoding via "Deep Likelihood".
      call timer('ccf_85  ',0)
 ! Try to synchronize using all 85 symbols
@@ -544,8 +555,11 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 ! Get 2d CCF and ccf2_avg using sync symbols only
   if(iavg.ge.1) then
      call timer('ccf_22b ',0)
+     uneven=.false.
+     if(q65_work%windows) call q65_even_noise(s1,iz,jz,uneven)      !voce 564
      call q65_ccf_22(s1,iz,jz,nfqso,ntol,ipk,jpk,f0a,xdta,ccf2_avg)
      ccf2_avg(iz+1:izfull)=0.
+     if(uneven) s1=s1a(:,:,iseq)
      call timer('ccf_22b ',1)
   endif
   if(idec.lt.0) then
@@ -582,7 +596,11 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   q65_work%curve_average_count=navg(iseq)
   if(q65_work%legacy_output) call q65_write_red(izfull,xdt,ccf2_avg,ccf2)
 
-  if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2)) then
+! voce 564 (listed): se la lista ha gia' risposto non si prova altro qui, come quando risponde la ricerca qui sopra
+  enough=listed
+  if(listed .and. q65_work%read_count.ge.0) enough=any(abs(q65_work%read_hz(1:q65_work%read_count)-f0)  &
+       .le.(0.5*mode_q65+1.1)*df)
+  if(idec.lt.0 .and. (iavg.eq.0 .or. iavg.eq.2) .and. .not.enough) then
      call q65_dec_q012(s3,LL,snr2,dat4,idec,decoded)
   endif
 
@@ -591,7 +609,7 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 ! bins) are still covered. Off in "WSJT-X puro".
   if(idec.lt.0) call q65_merge_init()
 ! NBMODES (fix 2): solo con spread largo davvero (>200 Hz) o sottomodi D/E, non in 60B a 432 MHz
-  if(idec.lt.0 .and. q65_merge_opt.eq.1 .and. mode_q65.ge.2 .and.                    &
+  if(idec.lt.0 .and. q65_merge_opt.eq.1 .and. mode_q65.ge.2 .and. .not.enough .and.  &
        (width.gt.200.0 .or. mode_q65.ge.8)) then
      mode0=mode_q65
      do mm=2,4,2
@@ -742,14 +760,142 @@ subroutine q65_symspec(iwave,nmax,iz,jz,s1)
   if(lnewdat) then
      navg(iseq)=navg(iseq) + 1           !voce 194: il conteggio resta anche senza media (come WSJT-X)
      if(associated(s1a)) then            !voce 194: senza media niente s1a
+        if(q65_work%windows) then           !voce 564: peso diverso per ogni bin (pulizia per finestra)
+           call q65_average_bins(s1,iz,jz)
+        else
         ntc=min(navg(iseq),4)               !Averaging time constant in sequences
         u=1.0/ntc
         s1a(:,:,iseq)=u*s1 + (1.0-u)*s1a(:,:,iseq)
+        endif
      endif
    endif
 
   return
 end subroutine q65_symspec
+
+subroutine q65_average_bins(s1,iz,jz)
+
+! IC8TEM-Claude (22/12, voce 564): somma il periodo nella media come sopra (costante di tempo 4 periodi), ma col conto
+! dei periodi di ogni bin: dove q65_clear_band ha appena pulito si riparte da 1, il resto della banda va avanti.
+
+  real s1(iz,jz)
+  real u(iz)
+  integer, allocatable :: keep(:,:)
+  integer nkeep
+
+  if(allocated(q65_work%bin_weight)) then
+     if(size(q65_work%bin_weight,1).ne.iz) then     !cambiato il bordo alto (voce 194): le righe comuni restano
+        nkeep=min(iz,size(q65_work%bin_weight,1))
+        allocate(keep(iz,0:1))
+        keep=0
+        keep(1:nkeep,:)=q65_work%bin_weight(1:nkeep,:)
+        call move_alloc(keep,q65_work%bin_weight)
+        allocate(keep(iz,0:1))
+        keep=0
+        keep(1:nkeep,:)=q65_work%bin_count(1:nkeep,:)
+        call move_alloc(keep,q65_work%bin_count)
+     endif
+  else                                              !finestre appena accese: fin qui la somma era uguale per tutti
+     allocate(q65_work%bin_weight(iz,0:1),q65_work%bin_count(iz,0:1))
+     q65_work%bin_weight(:,0)=navg(0)
+     q65_work%bin_weight(:,1)=navg(1)
+     q65_work%bin_weight(:,iseq)=navg(iseq)-1
+     q65_work%bin_count=q65_work%bin_weight
+  endif
+  if(navg(iseq).le.1) then                          !media appena azzerata (Clear Avg, modo o periodo cambiati)
+     q65_work%bin_weight(:,iseq)=0
+     q65_work%bin_count(:,iseq)=0
+  endif
+  q65_work%bin_weight(:,iseq)=q65_work%bin_weight(:,iseq)+1
+  q65_work%bin_count(:,iseq)=q65_work%bin_count(:,iseq)+1
+  u=1.0/min(q65_work%bin_weight(:,iseq),4)
+  do j=1,jz
+     s1a(1:iz,j,iseq)=u*s1(1:iz,j) + (1.0-u)*s1a(1:iz,j,iseq)
+  enddo
+
+  return
+end subroutine q65_average_bins
+
+subroutine q65_clear_band(i1,i2)
+
+! IC8TEM-Claude (22/12, voce 564): azzera la media solo nei bin i1..i2 (la banda del corrispondente appena decodificato)
+
+  integer, intent(in) :: i1,i2
+  integer k1,k2
+
+  if(.not.associated(s1a) .or. .not.allocated(q65_work%bin_weight)) return
+  k1=max(1,i1)
+  k2=min(size(s1a,1),size(q65_work%bin_weight,1),i2)
+  if(k2.lt.k1) return
+  s1a(k1:k2,:,iseq)=0.
+  q65_work%bin_weight(k1:k2,iseq)=0
+  q65_work%bin_count(k1:k2,iseq)=0
+
+  return
+end subroutine q65_clear_band
+
+subroutine q65_clear_signal(dat4,ic,lag,nb)
+
+! IC8TEM-Claude (22/12, voce 564): toglie dalla media i soli toni di un segnale appena letto (ic = bin, lag = passo di
+! tempo, nb = bin per lato). Nel Pile-up i chiamanti si sovrappongono: pulendo tutta la banda di uno ripartirebbe da capo
+! la media di chi gli sta sopra (revisione)
+
+  use q65_windows, only: q65_erase_signal
+  integer, intent(in) :: dat4(13),ic,lag,nb
+  integer codeword(63)
+
+  if(.not.associated(s1a)) return
+  call q65_enc(dat4,codeword)
+  call q65_erase_signal(s1a(:,:,iseq),size(s1a,1),size(s1a,2),ic,lag,j0,mode_q65,codeword,nb)
+
+  return
+end subroutine q65_clear_signal
+
+subroutine q65_even_noise(s1,iz,jz,uneven)
+
+! IC8TEM-Claude (22/12, voce 564): per la ricerca del sincronismo sulla media dopo una pulizia per banda. Dove i periodi
+! sono meno il rumore oscilla di piu' e darebbe tanti candidati finti, ognuno con i suoi tentativi: gli scarti dal livello
+! di ogni bin si stringono quanto basta. Dove c'e' un periodo solo quella media e' il periodo stesso: si cerca soltanto se
+! i suoi sincronismi non sono ancora stati provati (singles_done).
+
+  use q65_windows, only: q65_average_gain
+  integer, intent(in) :: iz,jz
+  real, intent(inout) :: s1(iz,jz)
+  logical, intent(out) :: uneven
+  real gain(iz),level(iz)
+  integer j
+
+  uneven=.false.
+  if(.not.associated(s1a) .or. .not.allocated(q65_work%bin_count)) return
+  if(size(q65_work%bin_count,1).ne.iz) return
+  if(all(q65_work%bin_count(:,iseq).eq.q65_work%bin_count(1,iseq))) return
+  uneven=.true.
+  call q65_average_gain(q65_work%bin_count(:,iseq),iz,gain)
+  if(q65_work%singles_done) then
+     where(q65_work%bin_count(:,iseq).lt.2) gain=0.
+  endif
+  level=sum(s1,2)/jz
+  do j=1,jz
+     s1(:,j)=level+gain*(s1(:,j)-level)
+  enddo
+
+  return
+end subroutine q65_even_noise
+
+integer function q65_periods_at(f)
+
+! Periodi sommati nella media alla frequenza f: con le finestre accese contano dall'ultima pulizia di quella finestra
+
+  real, intent(in) :: f
+  integer i
+
+  q65_periods_at=navg(iseq)
+  if(.not.q65_work%windows .or. .not.allocated(q65_work%bin_count)) return
+  i=max(1,min(size(q65_work%bin_count,1),nint(f/df)))
+  q65_periods_at=q65_work%bin_count(i,iseq)
+
+  return
+end function q65_periods_at
 
 subroutine q65_dec_q3(s1,iz,jz,s3,LL,ipk,jpk,snr2,dat4,idec,decoded)
 

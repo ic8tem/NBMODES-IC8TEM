@@ -61,3 +61,13 @@ add_test (NAME test_q65_snr COMMAND test_q65_snr)
 set_tests_properties (test_q65_snr PROPERTIES
   PASS_REGULAR_EXPRESSION "Q65 SNR collaudo passed"
   TIMEOUT 300)
+
+# NBMODES-IC8TEM voce 564 (IC8TEM, ex 175/195): Q65 a finestre strette multiple
+add_executable (test_q65_windows test_q65_windows.f90)
+set_source_files_properties (test_q65_windows.f90 PROPERTIES
+  COMPILE_FLAGS "-Wno-unused-dummy-argument")
+wsjt_link_common_fortran (test_q65_windows)
+add_test (NAME test_q65_windows COMMAND test_q65_windows)
+set_tests_properties (test_q65_windows PROPERTIES
+  PASS_REGULAR_EXPRESSION "Q65 windows collaudo passed"
+  TIMEOUT 900)
