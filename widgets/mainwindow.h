@@ -83,6 +83,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Radio.hpp"
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "widgets/NbmMemGuard.hpp"     // IC8TEM-Claude (18/12, voce 497): memoria della x86
+#include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (22/12, voce 555): cambio della TX in corsa
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
@@ -1780,12 +1781,49 @@ private:
   // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria quando la fase tardiva trova la risposta del DX
   // (widgets/mainwindow_txswitch.cpp, decisioni in widgets/NbmTxSwitch.hpp)
   bool m_nbmTxSwitchInAir {false};        // il prossimo m_restart viene da un cambio in aria della fase tardiva
-  bool m_nbmTxSwitchLogPending {false};   // RR73/73 cambiato in aria: si registra a fine periodo di TX
+  nbm::txswitch::PendingLog m_nbmTxSwitchPending;   // RR73/73 cambiato in aria: si registra a fine periodo di TX
+  bool m_nbmTxSwitchSignoffCut {false};   // voce 555: RR73/73 messo in aria troppo tardi: il primo che conta e' quello intero dopo
+  qint64 m_nbmTxClickPeriod {-1};         // voce 555: periodo (FT8) in cui l'operatore ha cliccato: la TX parte anche oltre 4,5 s
+  bool m_nbmTxStartedLate {false};        // voce 555: questa TX e' partita dal clic oltre il limite: non conta come trasmessa
+  void nbmTxNoteClick (char const * what);
+  QsoLogData m_nbmTxSwitchData;           // voce 555: dati del QSO in attesa, presi quando il suo RR73/73 entra in aria
+  std::shared_ptr<QsoCompletion> m_nbmTxSwitchContext;
+  void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso
+  void nbmTxSwitchCancelHeld ();             // il messaggio che lo chiudeva e' stato sostituito in aria
+  void nbmTxSwitchAutoCq (bool onAir);       // ritorno AUTOMATICO al CQ: in aria solo finche' si decodifica (onAir false: mai)
+  struct NbmHeldQso {QsoLogData data; std::shared_ptr<QsoCompletion> context;};
+  nbm::txswitch::OwedLogs<NbmHeldQso> m_nbmTxSwitchOwed;   // QSO col messaggio finale interrotto (regola in NbmTxSwitch.hpp)
+  QHash<QString, qint64> m_nbmTxSwitchHeard;    // chi mi ha confermato il QSO (RR73, RRR, 73) e quando
+  QHash<QString, NbmHeldQso> m_nbmTxSwitchMaData;   // dati degli slot MA con l'RR73 in attesa di finire
+  bool nbmTxSwitchConfirmed (QString const& call) const;
+  void nbmTxSwitchHeard (QString const& message);   // ogni riga decodificata: e' la conferma di un mio QSO?
+  void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
+  void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
+  bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
+  void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
+  void nbmTxSwitchFlushOwed (QString const& keepCall, qint64 minAgeMs = 0);   // registra i QSO in sospeso gia' confermati
+  void nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool noDialog);
+  void nbmTxSwitchMaCapture (NbmMaSlot const& slot);
+  void nbmTxSwitchMaOwe (NbmMaSlot const& slot, bool sent);   // slot col mio RR73 interrotto (sent) o mai partito
+  void nbmTxSwitchMaDrop ();                 // TX ferma: gli RR73 della MA ancora da mandare non partono piu'
+  nbm::txswitch::SentReport m_nbmTxSwitchPrevRpt;   // rapporto mandato alla stazione lasciata con un cambio in corsa
+  qint64 m_nbmTxSwitchPeriodMs {0};       // inizio del periodo della TX con registrazioni in attesa
+  QList<NbmMaSlot> m_nbmTxSwitchMaNext;   // slot MA all'RR73 deciso troppo tardi per questa TX: si registrano quando parte intero
+  void nbmTxSwitchMaFreshTx ();           // parte una TX nuova: registra gli slot il cui RR73 va in aria dall'inizio
+  void nbmTxSwitchMaNotSent ();           // nuovo passo della MA prima di quella TX: l'RR73 e' ancora da mandare
+  bool nbmTxSwitchRr73InWave (QString const& call) const;
+  static qint64 nbmPeriodStartMs (qint64 nowMs, double trPeriod);
+  bool m_nbmMaOperatorStep {false};       // voce 555: passo della MA chiesto da un clic (cambia in aria a qualunque secondo)
+  double m_nbmTxWaveHz {0.0};             // voce 555: frequenza audio dell'ultima onda FT8/FT4 (cambio in corsa con lo split)
   QList<NbmMaSlot> m_nbmTxSwitchMaLogs;   // slot MA passati all'RR73 in aria: si registrano a fine periodo di TX
   int nbmTxTones (QString const& text, int * tones) const;   // toni FT8/FT4 di un messaggio (0 = non codificabile)
   double nbmTxSwitchNowS () const;        // istante (s nel periodo) in cui un'onda rifatta adesso esce davvero
   void nbmTxSwitchLate (QString const& before);   // QSO singolo / MA seriale: dopo auto_sequence di una riga tardiva
   void nbmTxSwitchMaSlot (QString const& call);   // MA a slot: lo slot di call passa all'RR73 nell'onda in aria
+  // voce 555: cambio in corsa scelto dall'operatore, in aria subito a qualunque secondo
+  nbm::txswitch::Kind nbmTxSwitchInAir (QString const& previous, int const * oldTones, int const * newTones);
+  void nbmTxSwitchNewStation (QString const& previousCall, QString const& clickedMessage);
+  void nbmTxSwitchMaClicked (QString const& call);
   void nbmTxSwitchTxEnded (bool halted);  // fine del periodo di TX: registra (o annulla dopo Halt) i QSO in attesa
   QPointer<QLabel> m_nbmMaStatus;
   void nbmHuntComplete ();

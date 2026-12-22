@@ -20639,7 +20639,8 @@ void MainWindow::nbmHuntComplete ()
       return;
     }
   // 1/12: QSO appena chiuso, il messaggio finale sta ancora andando in aria (prima passava al CQ dopo 1 s)
-  if (now < m_nbmHuntHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5)))
+  // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
+  if (now < m_nbmHuntHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5 || m_nbmTxSwitchPending.active ())))
     {
       LOG_INFO ("CACCIA attendo la fine dell'RR73/73 prima di cambiare messaggio");
       nbmHuntUpdate ();
@@ -20850,7 +20851,7 @@ void MainWindow::nbmHuntComplete ()
               ui->dxGridEntry->clear ();
             }
           genStdMsgs (m_rpt);
-          selectTx6Message ();
+          nbmTxSwitchAutoCq (true);   // voce 555
           if (!m_auto) auto_tx_mode (true);
           LOG_INFO ("CACCIA Auto CQ " << m_nbmHuntCq << "/" << m_nbmHunt.autoCqTimes);
         }
@@ -20869,7 +20870,7 @@ void MainWindow::nbmHuntComplete ()
       ui->dxGridEntry->clear ();
       // messaggi rigenerati senza il nominativo lasciato (prima Tx1..Tx5 lo chiamavano ancora)
       genStdMsgs (m_rpt);
-      selectTx6Message ();
+      nbmTxSwitchAutoCq (false);   // voce 555: la TX si spegne, niente CQ a meta' periodo
       if (m_auto) {QScopedValueRollback<bool> pause {m_nbmHuntTxBlocked}; auto_tx_mode (false);}   // pausa della Caccia
       LOG_INFO ("CACCIA nessun altro bersaglio: TX spenta, riprende al prossimo candidato");
     }

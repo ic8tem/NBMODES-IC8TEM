@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria quando la fase tardiva trova la risposta del DX.
+// IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria quando la fase tardiva trova la risposta del DX;
+// 22/12, voce 555: cambio in corsa scelto dall'operatore, sempre e subito, senza il tetto di 4,4 s.
 // Decisioni pure di widgets/NbmTxSwitch.hpp sui toni VERI dei messaggi (copiati da ft8code/ft4code 3.3.0).
 #include <QtTest>
 #include <vector>
@@ -26,6 +27,7 @@ namespace
   QString const kTx3 = "3140652 03224752360520755202746253626 3140652 73501150604621200630456107750 3140652";   // K1ABC IC8TEM R-05
   QString const kTx4 = "3140652 03224752360520755201745542271 3140652 15376747146626576517421055061 3140652";   // K1ABC IC8TEM RR73
   QString const kTx5 = "3140652 03224752360520755201745602352 3140652 67376404660241340056744730774 3140652";   // K1ABC IC8TEM 73
+  QString const kTxB = "3140652 52405324410520755201056052242 3140652 13665672005024115561030743240 3140652";   // JA1XYZ IC8TEM JN70 (altra stazione)
   QString const kCq  = "3140652 00000000110520755201056053543 3140652 57073525501437143405247452221 3140652";   // CQ IC8TEM JN70
   // FT4, ft4code 3.3.0
   QString const k4Tx2 = "0 0132 10022302133323002213321322111 1023 03301113310101300310210331013 2310 22223233223223013121203011213 3201 0";
@@ -60,10 +62,10 @@ private Q_SLOTS:
     QCOMPARE (firstDiff (t2.data (), t4.data (), 79), 29);
     QCOMPARE (firstDiff (t4.data (), t5.data (), 79), 30);
     QVERIFY (qAbs (exactLimitS ("FT8", 26) - 4.42) < 1e-9);
-    auto const d = decide ("FT8", t2.data (), t3.data (), 4.3, false);
+    auto const d = decide ("FT8", t2.data (), t3.data (), 4.3, Who::Operator);
     QCOMPARE (d.kind, Kind::Exact);
     QCOMPARE (d.wrong, 0);
-    QCOMPARE (decide ("FT8", t2.data (), t2.data (), 9.0, false).kind, Kind::Same);
+    QCOMPARE (decide ("FT8", t2.data (), t2.data (), 9.0, Who::Operator).kind, Kind::Same);
   }
 
   void crossMessageDiffersFromTheStart ()
@@ -71,49 +73,226 @@ private Q_SLOTS:
     auto const cq = tones (kCq), t2 = tones (kTx2);
     QCOMPARE (firstDiff (cq.data (), t2.data (), 79), 8);
     // a 1 s e' in aria il simbolo 3 (sincronismo): niente di sbagliato ancora, cambio esatto
-    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 1.0, false).kind, Kind::Exact);
-    // CQ -> risposta: limite misurato 2,0 s (MSHV a -17 dB: 15/15 a 2 s, 6/15 a 3 s); a 2 s 3 simboli dati diversi,
-    // a 3 s 9
-    QCOMPARE (crossLimitS ("FT8"), 2.0);
-    QCOMPARE (crossLimitS ("FT4"), 1.5);
-    auto const at2 = decide ("FT8", cq.data (), t2.data (), 2.0, false);
+    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 1.0, Who::Operator).kind, Kind::Exact);
+    // CQ -> risposta: automatico finche' si decodifica (FT8 4,0 s, FT4 2,0 s); a 2 s 3 simboli dati diversi, a 3 s 9
+    QCOMPARE (crossLimitS ("FT8"), 4.0);
+    QCOMPARE (crossLimitS ("FT4"), 2.0);
+    auto const at2 = decide ("FT8", cq.data (), t2.data (), 2.0, Who::Automatic);
     QCOMPARE (at2.kind, Kind::Mixed);
     QCOMPARE (at2.wrong, 3);
     QCOMPARE (differingDataSymbols ("FT8", cq.data (), t2.data (), 3.0), 9);
-    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 2.1, false).kind, Kind::TooLate);
+    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 4.1, Who::Automatic).kind, Kind::TooLate);
   }
 
-  // senza Multi Answer, stesso QSO: solo il cambio esatto (MSHV con segnali deboli perde gia' poco dopo)
-  void singleQsoExactOnly ()
+  // Voce 555 (IC8TEM: «mi serve cambio in corsa e togliere la regola dei 4,4sec»): la scelta dell'operatore va in aria
+  // a qualunque secondo, per un'altra stazione e per un altro messaggio, in FT8 e in FT4
+  void operatorNeverTooLate ()
+  {
+    auto const t1 = tones (kTx1), tb = tones (kTxB), t2 = tones (kTx2), t4 = tones (kTx4);
+    auto const a = tones (k4Tx2, true), b = tones (k4Tx4, true), cq = tones (k4Cq, true);
+    for (int i = 5; i <= 135; ++i)
+      {
+        double const t = i / 10.0;
+        QVERIFY (decide ("FT8", t1.data (), tb.data (), t, Who::Operator).kind != Kind::TooLate);
+        QVERIFY (decide ("FT8", t2.data (), t4.data (), t, Who::Operator).kind != Kind::TooLate);
+        QVERIFY (decide ("FT8", t2.data (), t4.data (), t, Who::Operator, true).kind != Kind::TooLate);
+        QVERIFY (decide ("FT4", a.data (), b.data (), t / 2.0, Who::Operator).kind != Kind::TooLate);
+        QVERIFY (decide ("FT4", cq.data (), b.data (), t / 2.0, Who::Operator).kind != Kind::TooLate);
+      }
+    // il vecchio tetto di 4,4 s non c'e' piu'
+    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 4.6, Who::Operator).kind, Kind::Exact);
+    // tardi: in aria va lo stesso, ma l'operatore sa che il messaggio intero parte al periodo dopo
+    QCOMPARE (decide ("FT8", t1.data (), tb.data (), 9.0, Who::Operator).kind, Kind::Late);
+    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 9.0, Who::Operator).kind, Kind::Late);
+    QCOMPARE (decide ("FT8", t2.data (), t2.data (), 9.0, Who::Operator).kind, Kind::Same);
+  }
+
+  // cambi automatici, stesso QSO: esatto, poi pochi simboli sbagliati finche' si decodifica (FT8 5,0 s, FT4 2,5 s)
+  void automaticWhileDecodable ()
   {
     auto const t2 = tones (kTx2), t3 = tones (kTx3), t4 = tones (kTx4);
     double const exact = exactLimitS ("FT8", 29);
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), exact - 0.05, false).kind, Kind::Exact);
-    auto const late = decide ("FT8", t2.data (), t4.data (), exact + 0.05, false);
-    QCOMPARE (late.kind, Kind::TooLate);
-    QCOMPARE (late.wrong, 1);
-    QCOMPARE (late.limitS, exact);
-    // a 5,5 s gia' 4 simboli dati diversi (29-32): jt9 di WSJT-X a -20 dB decodifica 7 su 15
+    QCOMPARE (decide ("FT8", t2.data (), t4.data (), exact - 0.05, Who::Automatic).kind, Kind::Exact);
+    auto const mixed = decide ("FT8", t2.data (), t4.data (), exact + 0.05, Who::Automatic);
+    QCOMPARE (mixed.kind, Kind::Mixed);
+    QCOMPARE (mixed.wrong, 1);
+    QCOMPARE (mixed.limitS, 5.0);
+    QCOMPARE (decide ("FT8", t2.data (), t3.data (), 4.4, Who::Automatic).kind, Kind::Exact);
+    QCOMPARE (decide ("FT8", t2.data (), t3.data (), 4.8, Who::Automatic).kind, Kind::Mixed);
+    QCOMPARE (decide ("FT8", t2.data (), t3.data (), 5.1, Who::Automatic).kind, Kind::TooLate);
+    // a 5,5 s gia' 4 simboli dati diversi (29-32)
     QCOMPARE (differingDataSymbols ("FT8", t2.data (), t4.data (), 5.5), 4);
-    // -05 -> R-05: esatto fino a 4,42 s
-    QCOMPARE (decide ("FT8", t2.data (), t3.data (), 4.4, false).kind, Kind::Exact);
-    QCOMPARE (decide ("FT8", t2.data (), t3.data (), 4.8, false).kind, Kind::TooLate);
-    // a meta' periodo (7,5 s) mai
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 7.5, false).kind, Kind::TooLate);
+    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 7.5, Who::Automatic).kind, Kind::TooLate);
+    // mai con un SMSG per quella stazione
+    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 1.0, Who::Automatic, true).kind, Kind::TooLate);
   }
 
-  // Multi Answer (IC8TEM 8/12): solo esatto, mai oltre 4,4 s (FT4 2,1 s), mai con SMSG per quella stazione
-  void multiAnswerExactOnly ()
+  // Voce 555: tornando sulla stazione lasciata il rapporto mandato e' il suo, non vuoto e non quello dell'altra
+  void sentReportComesBack ()
   {
-    auto const t2 = tones (kTx2), t4 = tones (kTx4);
-    // -05 -> RR73: esatto fino a 4,90 s, ma la MA si ferma a 4,4 s
-    QVERIFY (exactLimitS ("FT8", 29) > 4.8);
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 4.35, true).kind, Kind::Exact);
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 4.6, true).kind, Kind::TooLate);
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 4.6, false).kind, Kind::Exact);
-    QCOMPARE (decide ("FT8", t2.data (), t4.data (), 1.0, true, true).kind, Kind::TooLate);   // SMSG
-    QCOMPARE (maCapS ("FT8"), 4.4);
-    QCOMPARE (maCapS ("FT4"), 2.1);
+    SentReport const r {QStringLiteral ("K1ABC"), QStringLiteral ("-05"), 1000};
+    QCOMPARE (r.forCall ("K1ABC", 31000), QStringLiteral ("-05"));
+    QVERIFY (r.forCall ("JA1XYZ", 31000).isEmpty ());
+    QVERIFY (r.forCall ("", 31000).isEmpty ());
+    QVERIFY (r.forCall ("K1ABC", 1000 + 600000).isEmpty ());
+    QVERIFY (SentReport {}.forCall ("", 0).isEmpty ());
+  }
+
+  // Voce 555: RR73/73 messo in aria troppo tardi: il QSO non e' chiuso, l'RR73 intero parte dopo
+  void lateSignoffDoesNotCloseTheQso ()
+  {
+    QVERIFY (signoffCut (Kind::Late, true));
+    QVERIFY (!signoffCut (Kind::Late, false));
+    QVERIFY (!signoffCut (Kind::Exact, true));
+    QVERIFY (!signoffCut (Kind::Mixed, true));
+    QVERIFY (!signoffCut (Kind::Same, true));   // partito a inizio periodo
+  }
+
+  // Voce 555 (IC8TEM 22/12: «Toglierlo del tutto»): clic dell'operatore in FT8 a TX ferma: si parte a qualunque secondo
+  // finche' resta un simbolo utile; partenze automatiche e FT4 col limite di prima
+  void clickStartsAtAnySecond ()
+  {
+    double const lim8 = 4.5, lim4 = 1.8, sw = 0.7;   // nbmTxLateLimitS, ritardo TX 0,2 s + buffer 0,5 s
+    QCOMPARE (startDecision ("FT8", 0.2, lim8, true, sw), Start::Normal);
+    QCOMPARE (startDecision ("FT8", 4.5, lim8, false, sw), Start::Normal);
+    for (int i = 46; i <= 111; ++i)
+      {
+        QCOMPARE (startDecision ("FT8", i / 10.0, lim8, true, sw), Start::LateClick);
+        QCOMPARE (startDecision ("FT8", i / 10.0, lim8, false, sw), Start::Wait);   // sequenza, MA, W2, Caccia
+      }
+    // ultimo simbolo dati (71) in aria a 11,86 s: meno la commutazione della radio
+    QVERIFY (qAbs (lastUsefulStartS ("FT8", 0.0) - 11.86) < 1e-9);
+    QVERIFY (qAbs (lastUsefulStartS ("FT8", sw) - 11.16) < 1e-9);
+    QCOMPARE (startDecision ("FT8", 11.2, lim8, true, sw), Start::NoTime);
+    QCOMPARE (startDecision ("FT8", 14.0, lim8, true, sw), Start::NoTime);
+    QCOMPARE (startDecision ("FT8", 14.0, lim8, false, sw), Start::Wait);
+    // un ritardo TX lungo accorcia il tempo utile
+    QCOMPARE (startDecision ("FT8", 10.9, lim8, true, 1.5), Start::NoTime);
+    // FT4 resta com'era, anche col clic
+    QCOMPARE (startDecision ("FT4", 1.8, lim4, true, sw), Start::Normal);
+    QCOMPARE (startDecision ("FT4", 2.5, lim4, true, sw), Start::Wait);
+  }
+
+  // Voce 555: un RR73/73 partito o cambiato troppo tardi non chiude il QSO, nemmeno se dopo cambia solo la frequenza
+  void lateStartedSignoffDoesNotCount ()
+  {
+    QVERIFY (signoffCutNow (true, false, Kind::Same, true, false));     // TX partita tardi con l'RR73
+    QVERIFY (!signoffCutNow (false, false, Kind::Same, true, false));   // non e' un RR73/73
+    QVERIFY (!signoffCutNow (true, false, Kind::Same, false, false));   // TX normale a inizio periodo
+    QVERIFY (!signoffCutNow (true, false, Kind::Same, false, true));    // periodo dopo: l'RR73 intero conta
+    QVERIFY (signoffCutNow (true, true, Kind::Same, false, true));      // stessa TX, onda rifatta uguale
+    QVERIFY (signoffCutNow (true, true, Kind::Late, false, false));     // cambio in corsa tardivo
+    QVERIFY (signoffCutNow (true, true, Kind::Exact, true, false));     // cambio in una TX partita tardi
+    QVERIFY (!signoffCutNow (true, true, Kind::Exact, false, false));
+  }
+
+  // Voce 555: mai un QSO registrato con il nominativo sbagliato
+  void pendingLogBelongsToItsStation ()
+  {
+    PendingLog none;
+    QVERIFY (!none.active ());
+    QVERIFY (!logAtTxEnd (none, false, true));
+    PendingLog const p {"K1ABC", true, true};
+    QVERIFY (logAtTxEnd (p, false, true));
+    QVERIFY (!logAtTxEnd (p, true, true));     // Halt prima della fine
+    QVERIFY (!logAtTxEnd (p, false, false));   // TX tagliata (Tx 1° cambiato, watchdog)
+  }
+
+  // Regola del 22/12 (voce 225): riga che conferma il QSO
+  void whoConfirms ()
+  {
+    auto const c = [] (char const * m) {auto const r = confirmation (m); return r.to + '|' + r.from;};
+    QCOMPARE (c ("IC8TEM K1ABC RR73"), QString {"IC8TEM|K1ABC"});
+    QCOMPARE (c ("IC8TEM K1ABC RRR"), QString {"IC8TEM|K1ABC"});
+    QCOMPARE (c ("IC8TEM <PJ4/K1ABC> 73"), QString {"IC8TEM|PJ4/K1ABC"});
+    QCOMPARE (c ("IC8TEM RR73; JA1XYZ <K1ABC> -08"), QString {"IC8TEM|K1ABC"});
+    for (auto m : {"IC8TEM K1ABC R-12", "IC8TEM K1ABC -12", "IC8TEM K1ABC JN70", "CQ K1ABC FN42", "IC8TEM <...> 73", "73", ""})
+      QCOMPARE (c (m), QString {"|"});
+  }
+
+  // Caso 1: lui ha gia' confermato, il mio 73 si interrompe (clic su un altro, Ferma TX, watchdog): si registra
+  void confirmedQsoIsLoggedEvenIfMy73IsCut ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", false, true, 1000, "K1ABC -05 -12 14074000"});
+    QVERIFY (owed.ready ("K1ABC", 1000).isEmpty ());           // il 73 intero sta per ripartire: si aspetta
+    auto const l = owed.ready ("JA1XYZ", 2000);                // in aria c'e' un'altra stazione
+    QCOMPARE (l.size (), 1);
+    QCOMPARE (l[0].data, QString {"K1ABC -05 -12 14074000"});   // caso 3: dati di quel QSO
+    QVERIFY (!l[0].noDialog);                                  // 73: la finestra di conferma resta all'operatore
+    QVERIFY (owed.ready ({}, 3000).isEmpty ());                // caso 3: una volta sola
+    QVERIFY (!owed.heard ("K1ABC", 4000));
+    // Ferma TX, watchdog: subito; il 73 intero che non parte mai: dopo due periodi
+    owed.add ({"K1ABC", false, true, 1000, "a"});
+    QVERIFY (owed.ready ({}, 20000, 30000).isEmpty ());
+    QCOMPARE (owed.ready ({}, 31000, 30000).size (), 1);
+    owed.add ({"K1ABC", false, true, 1000, "a"});
+    QCOMPARE (owed.ready ({}, 1000).size (), 1);
+  }
+
+  // Caso 2: il mio RR73 interrotto senza la sua conferma resta fuori; se la conferma arriva dopo si registra allora
+  void unconfirmedRr73WaitsForHisConfirmation ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", true, false, 1000, "K1ABC"});
+    owed.add ({"JA1XYZ", true, false, 2000, "JA1XYZ"});
+    QVERIFY (owed.ready ({}, 1000000).isEmpty ());
+    QVERIFY (!owed.heard ("W9ZZZ", 30000));
+    auto const e = owed.heard ("K1ABC", 31000);
+    QVERIFY (e && e->noDialog);
+    QCOMPARE (e->data, QString {"K1ABC"});
+    QVERIFY (!owed.heard ("K1ABC", 46000));        // caso 3: il suo 73 ripetuto non lo registra due volte
+    QVERIFY (owed.contains ("JA1XYZ"));
+    QVERIFY (!owed.heard ("JA1XYZ", 700000));      // piu' di 10 minuti dopo: e' un altro QSO
+  }
+
+  // Caso 3: RR73 poi 73 alla stessa stazione, o il messaggio intero al periodo dopo: un QSO solo
+  void oneLogPerQso ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", true, false, 1000, "prima"});
+    owed.add ({"K1ABC", false, true, 2000, "dopo"});
+    auto const e = owed.take ("K1ABC");            // parte intero: lo registra guiUpdate
+    QVERIFY (e && e->noDialog && e->confirmed);
+    QVERIFY (!owed.contains ("K1ABC"));
+    QVERIFY (owed.ready ({}, 9000).isEmpty ());
+    owed.add ({"", true, true, 1000, "vuoto"});
+    QVERIFY (owed.ready ({}, 9000).isEmpty ());
+  }
+
+  // Voce 555: TX tagliata prima della fine dei simboli dati = RR73 non arrivato
+  void cutTxDoesNotLog ()
+  {
+    QVERIFY (txComplete ("FT8", 13.64));   // fine normale
+    QVERIFY (txComplete ("FT8", 12.6));
+    QVERIFY (txComplete ("FT8", 16.2));    // finestra ferma: fine letta nel periodo dopo
+    for (double t : {1.0, 5.0, 9.0, 12.0}) QVERIFY (!txComplete ("FT8", t));
+    QVERIFY (txComplete ("FT4", 6.04));
+    QVERIFY (!txComplete ("FT4", 4.0));
+  }
+
+  // Voce 555: la stazione nuova non eredita il rapporto ricevuto dalla vecchia
+  void clickedReport ()
+  {
+    QCOMPARE (reportToMe ("IC8TEM JA1XYZ -12", "IC8TEM", "IC8TEM"), QString {"-12"});
+    QCOMPARE (reportToMe ("IC8TEM JA1XYZ R+03", "IC8TEM", "IC8TEM"), QString {"+03"});
+    QCOMPARE (reportToMe ("<IC8TEM/P> JA1XYZ -07", "IC8TEM/P", "IC8TEM"), QString {"-07"});
+    QCOMPARE (reportToMe ("K1ABC RR73; IC8TEM <PJ4/K1ABC> -10", "IC8TEM", "IC8TEM"), QString {"-10"});
+    QVERIFY (reportToMe ("CQ JA1XYZ PM95", "IC8TEM", "IC8TEM").isEmpty ());
+    QVERIFY (reportToMe ("K1ABC JA1XYZ -12", "IC8TEM", "IC8TEM").isEmpty ());   // rapporto per un altro
+    QVERIFY (reportToMe ("IC8TEM JA1XYZ PM95", "IC8TEM", "IC8TEM").isEmpty ());
+    QVERIFY (reportToMe ("IC8TEM JA1XYZ RR73", "IC8TEM", "IC8TEM").isEmpty ());
+    QVERIFY (reportToMe ("", "IC8TEM", "IC8TEM").isEmpty ());
+  }
+
+  // Voce 555: split «Fake It»: a meta' TX il dial non si muove, l'audio non deve uscire dalla banda passante
+  void audioStaysInThePassband ()
+  {
+    QCOMPARE (audioForSwitch (1800.0, 1500.0, true), 1800.0);
+    QCOMPARE (audioForSwitch (3400.0, 1500.0, true), 1500.0);
+    QCOMPARE (audioForSwitch (-200.0, 1500.0, true), 1500.0);
+    QCOMPARE (audioForSwitch (3400.0, 1500.0, false), 3400.0);   // senza split decide l'operatore
+    QCOMPARE (audioForSwitch (3400.0, 0.0, true), 3400.0);       // nessuna onda prima
   }
 
   void ft4SecondDataBlock ()
@@ -123,9 +302,10 @@ private Q_SLOTS:
     QCOMPARE (firstDiff (a.data (), c.data (), 103), 42);
     QVERIFY (firstDiff (cq.data (), a.data (), 103) < 8);
     QVERIFY (qAbs (exactLimitS ("FT4", 37) - 2.052) < 1e-9);
-    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.0, true).kind, Kind::Exact);
-    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.15, true).kind, Kind::TooLate);
-    QVERIFY (crossLimitS ("FT4") < 3.0);
+    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.0, Who::Automatic).kind, Kind::Exact);
+    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.15, Who::Automatic).kind, Kind::Exact);
+    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.45, Who::Automatic).kind, Kind::Mixed);
+    QCOMPARE (decide ("FT4", a.data (), c.data (), 2.6, Who::Automatic).kind, Kind::TooLate);
   }
 
   void syncSymbolsNeverCountAsWrong ()

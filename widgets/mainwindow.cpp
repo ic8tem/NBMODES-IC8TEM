@@ -5058,6 +5058,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
         }
     }
+  if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext.message ());   // voce 555
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
@@ -5074,7 +5075,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       QString const onAir = m_currentMessage;
       nbmWeakRr73Collect (decodedtext);   // voce 237 (revisione): anche il 73 trovato dalla fase tardiva ferma gli RR73 in piu'
       auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
-      if (lateForMyQso && !restartBefore) nbmTxSwitchLate (onAir);
+      if (!restartBefore) nbmTxSwitchLate (onAir);
     }
   postDecode (true, decodedtext.string ());
 //    writeAllTxt(message);
@@ -9922,6 +9923,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
+        nbmTxSwitchHeard (decodedtext.message ());      // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
 
 
@@ -10211,6 +10213,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
           // NBMODES (30/11): messaggio composto della DXpedition fuori dal modo Hound
           // («A RR73; B <FOX> -10»): ad A arriva RR73, a B il rapporto. Lo riscrivo come messaggio
           // normale per la sequenza automatica (prima serviva abilitare il 73 a mano)
+          bool const nbmRestartBefore = m_restart;   // voce 555: PC lenti, decodifica finita a TX gia' partita
+          QString const nbmOnAir = m_currentMessage;
           static QRegularExpression const compound {R"(^(.*?)(\S+) RR73; (\S+) <([^>]+)>\s*([+-]\d+)?\s*$)"};
           auto const my = Radio::base_callsign (m_config.my_callsign ());
           auto const cm = compound.match (decodedtext.string ().left (decodedtext.string ().indexOf (QChar::Nbsp)).trimmed ());
@@ -10225,6 +10229,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             }
           else
             auto_sequence (decodedtext, 25, 50);
+          if (!nbmRestartBefore) nbmTxSwitchLate (nbmOnAir);
         }
 
 // find and extract any report for myCall, but save in m_rptRcvd only if it's from DXcall
@@ -10662,18 +10667,41 @@ void MainWindow::guiUpdate()
         on_stopTxButton_clicked();
       }
 
-    bool const nbmLateStart = g_iptt == 0 && m_bTxTime && nbmTxTooLate (fTR);
+    // IC8TEM-Claude (22/12, voce 555, IC8TEM: «Toglierlo del tutto»; sostituisce per il clic la decisione del 6/12): in FT8 il
+    // clic dell'operatore nel mio periodo di TX fa partire la TX a qualunque secondo, finche' resta un simbolo utile. Il
+    // giro non conta come trasmesso (vedi nbmSignoffCut e le ripetizioni). Le partenze automatiche e FT4 come prima
+    auto const nbmStart = g_iptt == 0 && m_bTxTime && nbmTxTooLate (fTR)
+      ? nbm::txswitch::startDecision (m_mode, fTR * m_TRperiod, nbmTxLateLimitS (),
+                                      // con gli slot della MA l'RR73 e' gia' registrato prima della partenza: resta il limite
+                                      m_nbmTxClickPeriod == ms / qint64 (1000.0 * m_TRperiod)
+                                        && !(m_nbmMaOn && !m_nbmMaTxMsgs.isEmpty ()),
+                                      m_config.txDelay () + nbm::txswitch::latencyS ())
+      : nbm::txswitch::Start::Normal;
+    bool const nbmLateClick = nbmStart == nbm::txswitch::Start::LateClick;
+    // la finestra di WSJT-X (3/4 del periodo) non deve fermare il clic
+    if (nbmLateClick || nbmStart == nbm::txswitch::Start::NoTime) fTR = std::min (fTR, 0.74);
+    bool const nbmLateStart = nbmStart == nbm::txswitch::Start::Wait || nbmStart == nbm::txswitch::Start::NoTime;
     if (nbmLateStart && m_config.radio_mode_ready () && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune))
       {
         qint64 const period = ms / qint64 (1000.0 * m_TRperiod);
         if (period != m_nbmLateTxPeriod)
           {
             m_nbmLateTxPeriod = period;
+            double const nbmNowS = (ms % qint64 (1000.0 * m_TRperiod)) / 1000.0;
+            if (nbmStart == nbm::txswitch::Start::NoTime)
+              {
+                LOG_INFO ("TX non avviata dal clic: " << QString::number (nbmNowS, 'f', 1).toStdString ()
+                          << " s dall'inizio del periodo, non resta tempo per un simbolo utile: parte al prossimo periodo di TX");
+                statusBar ()->showMessage (tr ("Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period")
+                                           .arg (nbmNowS, 0, 'f', 1), 8000);
+              }
+            else {
             LOG_INFO ("TX non avviata: " << QString::number (fTR * m_TRperiod, 'f', 1).toStdString ()
                       << " s dall'inizio del periodo (limite " << QString::number (nbmTxLateLimitS (), 'f', 2).toStdString ()
                       << " s): parte al prossimo periodo di TX");
             statusBar ()->showMessage (tr ("Tx not started: %1 s into the period would cut the start of the message; it starts in the next Tx period")
                                        .arg (fTR * m_TRperiod, 0, 'f', 1), 8000);
+            }
           }
       }
     // IC8TEM-Claude (10/12, voce 101): prove a vista dell'aggancio e di W&P (solo --test-mode con NBM_TEST_NO_TX):
@@ -10693,6 +10721,16 @@ void MainWindow::guiUpdate()
       //### Allow late starts
       icw[0]=m_ncw;
       g_iptt = 1;
+      m_nbmTxStartedLate = nbmLateClick;   // voce 555
+      m_nbmTxClickPeriod = -1;
+      if (nbmLateClick)
+        {
+          double const nbmNowS = (ms % qint64 (1000.0 * m_TRperiod)) / 1000.0;
+          LOG_INFO ("TX PARTITA TARDI dal clic dell'operatore: " << QString::number (nbmNowS, 'f', 1).toStdString ()
+                    << " s dall'inizio del periodo; questo giro non conta come trasmesso, il messaggio intero va al prossimo periodo di TX");
+          statusBar ()->showMessage (tr ("Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period")
+                                     .arg (nbmNowS, 0, 'f', 1), 10000);
+        }
       if (m_beaconTxController.txLifecycle () == BeaconTx::TxLifecycle::Decided)
         {
           processBeaconActions (m_beaconTxController.txStartRequested ());
@@ -10758,6 +10796,25 @@ void MainWindow::guiUpdate()
 
   // Calculate Tx tones when needed
   if((g_iptt==1 && m_iptt0==0) || m_restart) {
+    // IC8TEM-Claude (22/12, voce 555, IC8TEM: «mi serve cambio in corsa»): onda rifatta con la TX gia' in aria: si tengono
+    // i toni di prima per dire se il messaggio nuovo si decodifica ancora (mainwindow_txswitch.cpp). Fox e Hound, e le
+    // onde a piu' slot della MA (hanno le loro righe), restano fuori
+    bool const nbmInAirBefore = m_restart && m_transmitting && !m_tune && (m_mode == "FT8" || m_mode == "FT4")
+      && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp;
+    bool const nbmFreshTx = !m_restart;
+    bool const nbmMaWaveBefore = m_mode == "FT8" && !m_nbmMaWaveMsgs.isEmpty ();
+    int nbmOldTones[103] {};
+    // onda a piu' slot della MA in aria: nessun tono in comune col messaggio singolo che la sostituisce
+    if (nbmInAirBefore) for (int i = 0; i < 103; ++i) nbmOldTones[i] = nbmMaWaveBefore ? -1 : itone[i];
+    auto const nbmWaveHz = [this, nbmInAirBefore] {
+        double const wanted = ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
+        double const hz = nbmInAirBefore ? nbm::txswitch::audioForSwitch (wanted, m_nbmTxWaveHz, m_config.split_mode ()) : wanted;
+        if (hz != wanted)
+          LOG_INFO ("CAMBIO TX IN CORSA: " << wanted << " Hz audio con il dial di questa TX sono fuori banda passante, per questo"
+                    " periodo resto a " << hz << " Hz (split)");
+        m_nbmTxWaveHz = hz;
+        return float (hz);
+      };
 //----------------------------------------------------------------------
     QByteArray ba;
     QByteArray ba0;
@@ -10840,7 +10897,7 @@ void MainWindow::guiUpdate()
               int nsps=4*1920;
               float fsample=48000.0;
               float bt=2.0;
-              float f0=ui->TxFreqSpinBox->value() - m_operatingFrequency.audioOffset ();
+              float f0=nbmWaveHz ();
               int icmplx=0;
               int nwave=nsym*nsps;
               gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,nbm_foxwave (),
@@ -10880,7 +10937,7 @@ void MainWindow::guiUpdate()
             int nsym=103;
             int nsps=4*576;
             float fsample=48000.0;
-            float f0=ui->TxFreqSpinBox->value() - m_operatingFrequency.audioOffset ();
+            float f0=nbmWaveHz ();
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
             gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,nbm_foxwave (),
@@ -11048,8 +11105,23 @@ void MainWindow::guiUpdate()
       msg_parts[1].remove (QChar {'>'});
     }
     auto is_73 = message_is_73 (m_currentMessageType, msg_parts);
+    // voce 555: messaggio cambiato a TX in corso (operatore o fase tardiva). Un RR73/73 entrato troppo tardi non si
+    // decodifica: non chiude il QSO, non spegne la TX e non va nel registro; al periodo dopo parte intero e vale come primo
+    auto nbmSwitch = nbm::txswitch::Kind::Same;
+    if (nbmFreshTx) nbmTxSwitchMaFreshTx ();
+    if (nbmInAirBefore && (m_mode != "FT8" || m_nbmMaWaveMsgs.isEmpty ()))
+      {
+        int nbmNewTones[103];
+        for (int i = 0; i < 103; ++i) nbmNewTones[i] = itone[i];
+        nbmSwitch = nbmTxSwitchInAir (previous_message, nbmOldTones, nbmNewTones);
+      }
+    else if (nbmInAirBefore) nbmTxSwitchCancelHeld ();   // entra l'onda della MA: l'RR73 in attesa non e' finito
+    bool const nbmSignoffCut = (m_mode == "FT8" || m_mode == "FT4")
+      && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate, m_nbmTxSwitchSignoffCut);
+    if (nbmSignoffCut) is_73 = false;
     m_sentFirst73 = is_73
-      && !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts));
+      && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts)));
+    m_nbmTxSwitchSignoffCut = nbmSignoffCut;
     auto const previousCompletion = m_qsoCompletion;
     bool const repeatRr73 = updateRepeatTransmission (msg_parts);
     bool const firstRepeat = repeatRr73 && previousCompletion != m_qsoCompletion;
@@ -11070,6 +11142,10 @@ void MainWindow::guiUpdate()
     endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog ();
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
+    // voce 555: il messaggio finale e' partito tardi o si e' tagliato: il QSO resta in sospeso, coi suoi dati
+    if (nbmSignoffCut && !endState.maDriving && !endState.tune && !endState.calling && !endState.ownLogPath
+        && (endState.rr73 || endState.loggingEnabled)) nbmTxSwitchOwe (endState.rr73);
+    nbmTxSwitchFlushOwed (m_hisCall);   // si parla con un altro: chi aveva gia' confermato va nel registro
     if (endLog != nbm::logguard::EndLog::NotEnd) {
       m_qsoStop=t2;
       if(m_config.id_after_73 ()) {
@@ -11081,28 +11157,40 @@ void MainWindow::guiUpdate()
       else if (endLog == nbm::logguard::EndLog::AutoAtRr73)
         {
         if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
-        LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
-        scheduleLogQso (true, true);
+        // voce 555: RR73 entrato in aria a periodo iniziato: si registra a fine TX, se intanto non si passa a un altro
+        if (nbmSwitch != nbm::txswitch::Kind::Same) {
+          nbmTxSwitchHoldLog (true);
+        }
+        else {
+          nbmTxSwitchSettle ();
+          LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
+          scheduleLogQso (true, true);
+        }
         }
       else if (endLog == nbm::logguard::EndLog::Upstream)
         {
         if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint()) {}
         // IC8TEM-Claude (8/12, voce 0, IC8TEM: «A fine periodo di TX»): RR73/73 messo in aria a periodo iniziato
-        // dalla fase tardiva: si registra quando la TX finisce (stopTx), un Halt prima della fine lo annulla
-        else if (m_restart && m_nbmTxSwitchInAir) {
-          m_nbmTxSwitchLogPending = true;
-          LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString ()
-                    << "» in aria, il QSO si registra a fine periodo di TX");
+        // dalla fase tardiva (voce 555: o dall'operatore): si registra quando la TX finisce (stopTx), un Halt prima
+        // della fine lo annulla
+        else if (nbmSwitch != nbm::txswitch::Kind::Same) {
+          nbmTxSwitchHoldLog (false);
         }
-        else scheduleLogQso();
+        else {nbmTxSwitchSettle (); scheduleLogQso();}
         }
       else
         {
           if (!repeatRr73) cease_auto_Tx_after_QSO ();
           // IC8TEM-Claude (19/12, voce 538): 73/RR73 in aria con «Chiedi di registrare» e «Registra in automatico» spenti:
           // nessuna richiesta di log, ma per la MA a uno slot il QSO e' finito lo stesso (prima restava ferma sul bersaglio)
-          if (!endState.calling && !endState.tune && endState.hasDxCall)
+          if (!endState.calling && !endState.tune && endState.hasDxCall && nbmTxSwitchOwed ())
+            {
+              // voce 555: il mio RR73 era stato tagliato o sostituito da questo 73: il QSO va nel log lo stesso (voce 5)
+              if (nbmSwitch != nbm::txswitch::Kind::Same) nbmTxSwitchHoldLog (true);
+              else {nbmTxSwitchSettle (); scheduleLogQso (true, true);}
+            }
+          else if (!endState.calling && !endState.tune && endState.hasDxCall)
             nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
         }
     }
@@ -11214,6 +11302,7 @@ void MainWindow::guiUpdate()
     // o un nuovo doppio clic ripartono da 1, e cosi' ogni risposta del DX a me (decodifica, sopra).
     bool nbmBackToCq = false;
     bool nbmRepeatStop = false;   // O10: TX fermata dopo le ripetizioni (questa TX parte e si registra, poi si ferma)
+    if (!m_nbmTxStartedLate)   // voce 555: una TX partita tardi dal clic non conta come trasmessa, nemmeno per le ripetizioni
     {
       // IC8TEM-Claude (10/12, voce 101): la regola e' in widgets/NbmAutoSeqRepeat.hpp (provata da test_nbm_wp_collaudo);
       // non vale mentre l'aggancio della voce 90 chiama il suo DX (li' conta il watchdog)
@@ -11264,7 +11353,7 @@ void MainWindow::guiUpdate()
     // IC8TEM-Claude (11/12, voce 250, IC8TEM: «da 250 a 255», JTDX rc4 «Disable Tx if station not decoded N periods in
     // row»): se il DX non e' stato decodificato in N periodi di ricezione di fila (nessuna riga che parte da lui) la TX si
     // ferma come col watchdog. Spento di serie (NBM/DxNotDecodedPeriods = 0). Regola in widgets/NbmJtdxSeq.hpp.
-    if (!nbmBackToCq && !nbmRepeatStop)
+    if (!nbmBackToCq && !nbmRepeatStop && !m_nbmTxStartedLate)
       {
         nbm::jtdxseq::HeardContext hc;
         hc.maxPeriods = m_settings->value ("NBM/DxNotDecodedPeriods", 0).toInt ();
@@ -12772,6 +12861,13 @@ void MainWindow::handleDecodeSelection(
     bool const nbmAutoBefore = m_auto;
     m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
     processMessage (message, modifiers, selection_origin);
+    if (selection_origin != DecodedMessageReaction::SelectionOrigin::AutomaticSelection
+        && selection_origin != DecodedMessageReaction::SelectionOrigin::Synthetic && modifiers != Qt::AltModifier
+        // il piano non riprende il DX se e' gia' nel campo DX call: vale lo stesso come scelta dell'operatore
+        && (m_nbmLastPlanDx || m_nbmLastPlanAuto
+            || (m_auto && !hiscall.isEmpty () && Radio::base_callsign (hiscall) == Radio::base_callsign (m_hisCall))))
+      nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
+    nbmTxSwitchNewStation (m_hisCall0, message.message ());   // voce 555: cambio in corsa, i rapporti del QSO di prima non passano al nuovo
     // IC8TEM-Claude (11/12, IK0NHT: «Per avviare la chiamata deve prendere abilita tx (il doppio click non va)», 10/12
     // HC1MD/2 su 10 m, senza registro): nelle prove a programma avviato il doppio clic su ogni riga con <HC1MD/2> abilita
     // la TX. Quando non succede il registro e la barra di stato dicono perche', cosi' il prossimo caso in aria si capisce.
@@ -13311,7 +13407,13 @@ void MainWindow::processSyntheticMessage(DecodedText const& message,
                                          DecodedMessageReaction::SelectionOrigin origin)
 {
   auto const snapshot = qsoReactionSnapshot(Qt::NoModifier, origin);
+  bool const nbmRestartBefore = m_restart;
+  QString const nbmOnAir = m_currentMessage;
   applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
+  // IC8TEM-Claude (22/12, voce 555): scelte automatiche (Multi Answer, W2, Caccia, aggancio, Ricercati) a TX in corso:
+  // in aria solo finche' si decodifica; quelle nate da un clic (m_nbmMaOperatorStep) sempre
+  if (origin == DecodedMessageReaction::SelectionOrigin::AutomaticSelection && !nbmRestartBefore && !m_nbmMaOperatorStep)
+    nbmTxSwitchLate (nbmOnAir);
 }
 void MainWindow::setTxMsg(int n)
 {
@@ -16004,7 +16106,10 @@ void MainWindow::setFreq4(int rxFreq, int txFreq)
       auto const previousTxFreq = ui->TxFreqSpinBox->value ();
       ui->TxFreqSpinBox->setValue(txFreq);
       if (m_transmitting && ui->TxFreqSpinBox->value () != previousTxFreq
-          && ("FT8" == m_mode || "FT4" == m_mode || m_mode=="FST4"))
+          && ("FT8" == m_mode || "FT4" == m_mode || m_mode=="FST4")
+          // voce 555: l'RR73 in aria e' ancora da registrare e il messaggio scelto per dopo e' gia' il CQ: la frequenza
+          // nuova vale dalla prossima TX, se no il CQ prendeva il posto dell'RR73 a meta'
+          && !(m_nbmTxSwitchPending.active () && m_ntx == 6))
         {
           m_restart = true;
         }
@@ -21730,7 +21835,10 @@ bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_
       || !prepareAutoTxEnable(TxControlOrigin::Automatic, TxEnableIntent::DecodedSelection)) return false;
   {
     QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
+    bool const nbmRestartBefore = m_restart;
+    QString const nbmOnAir = m_currentMessage;
     if (!applyQsoReactionPlan(selection, message, block_right_display)) return false;
+    if (!nbmRestartBefore) nbmTxSwitchLate (nbmOnAir);   // voce 555: scelta automatica, solo finche' si decodifica
   }
   if (!canEnableAutoTx(TxControlOrigin::Automatic, TxEnableIntent::DecodedSelection)) return false;
   return installAutoTxEnabled(true);
