@@ -109,6 +109,7 @@
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
+#include <QOperatingSystemVersion>
 #include <QPointer>
 #include <QMutex>
 #include <QAtomicInt>
@@ -290,6 +291,22 @@ extern bool m_muted;
 
 namespace
 {
+  // IC8TEM-Claude (22/12, voce 574): chiave e segno dell'avviso «audio muto» nel riquadro rosso (nbmShowErrorBesideCat)
+  constexpr char nbmSilentKey[] = "silent";
+  constexpr char nbmSilentMark[] = "<!--silent-->";
+
+  // il permesso del microfono c'e' da Windows 10 in poi e sul Mac: negato, la scheda si apre ma consegna solo zeri
+  bool nbmMicrophonePrivacy ()
+  {
+#if defined (Q_OS_WIN)
+    return QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;
+#elif defined (Q_OS_MACOS)
+    return true;
+#else
+    return false;
+#endif
+  }
+
   // IC8TEM-Claude (4/12, risorse): stato della misura di un chiamante (verboso, finestra, allarme). Chiave
   // (pid, creazione): un pid riusato da un processo nuovo non eredita la lettura del vecchio. Tempi su orologio
   // monotono (nbm::monoMs), non sull'ora del PC che la sincronizzazione può spostare
@@ -2418,6 +2435,10 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->hide ();
     // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'
     connect (err, &QLabel::linkActivated, err, [err] (QString const& link) {if (link != QLatin1String ("catdetails")) err->hide ();});
+    // voce 574: «chiudi» dell'operatore vale anche per l'avviso «audio muto» che c'e' dentro: non ritorna da solo
+    connect (err, &QLabel::linkActivated, this, [this, err] (QString const& link) {
+        if (link == QLatin1String ("close") && m_nbmMock && err->text ().contains (QLatin1String (nbmSilentMark))) m_nbmMock->silence.closed ();
+      });
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
         // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
@@ -7592,8 +7613,7 @@ void MainWindow::nbmRefreshMockup ()
         mk.monitorSince = 0;
         // voce 574: la TX ferma il conto del silenzio e basta; Monitor spento o file WAV lo azzerano e tolgono il riquadro
         if (m_transmitting || m_tune || g_iptt == 1) mk.silence.pause ();
-        else if (mk.silence.reset () && mk.errorBanner && mk.errorBanner->text ().contains (tr ("Receive audio is silent")))
-          mk.errorBanner->hide ();
+        else if (mk.silence.reset ()) nbmClearErrorBesideCat (nbmSilentKey);
         return;
       }
     // IC8TEM-Claude (9/12, voce 98): solo per le foto di prova (NBM_TEST_GUI), NBM_GRAB_AUDIO_OK=1 niente riquadro
@@ -7651,27 +7671,38 @@ void MainWindow::nbmRefreshMockup ()
           LOG_INFO ("Audio in ricezione tornato");
         nbmClearErrorBesideCat ("audio");
       }
-    // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT: circa 110 periodi vuoti il 14/12): i blocchi arrivano ma
-    // sono muti. Solo riquadro e registro: la TX non si tocca, la scheda e' viva e la radio puo' essere solo silenziata
-    using Hush = nbm::audiostall::Silence::Event;
-    auto const hush = mk.silence.check (now, m_nbmLastRxSoundMono, !stall.stalled, m_TRperiod);
-    if (hush == Hush::Silent)
-      {
-        qint64 const s = mk.silence.silentMs () / 1000;
-        LOG_WARN ("Audio in ricezione muto da " << s << " s (i blocchi arrivano, tutti a zero): sorgente "
-                  << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
-                  << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
-                  << (mk.rxGain ? mk.rxGain->value () : 0) << " dB, AGC " << (m_nbmRxAtten ? m_nbmRxAtten->value () : 0) << " dB");
-        nbmShowError (tr ("Receive audio is silent"),
-                      tr ("Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check that the radio is on, "
-                          "that the input is the right one and is not muted, and that Vol RX is not at minimum.").arg (sourceName ()).arg (s));
-      }
-    else if (hush == Hush::Back)
-      {
-        LOG_INFO ("Audio in ricezione tornato dopo " << mk.silence.lastSilentMs () / 1000 << " s di silenzio");
-        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("Receive audio is silent"))) mk.errorBanner->hide ();
-      }
+    nbmSilenceCheck (now, !stall.stalled, sourceName (), m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio", !sdr && !m_tci_audio);
   }
+}
+
+// IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT: circa 110 periodi vuoti il 14/12): i blocchi arrivano ma sono
+// muti. Solo riquadro e registro: la TX non si tocca, la scheda e' viva e la radio puo' essere solo silenziata. Revisione:
+// l'avviso sta sotto l'errore che c'e' gia' (CAT, uscita audio) e se un errore nuovo lo porta via ritorna al giro dopo;
+// mentre la radio trasmette per conto suo (microfono, un altro programma: PTT letto dal CAT) il silenzio non si conta
+void MainWindow::nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  using Event = nbm::audiostall::Silence::Event;
+  if (mk.silence.source (source)) nbmClearErrorBesideCat (nbmSilentKey);
+  auto event = Event::None;
+  if (m_config.is_transceiver_online () && m_rigState.ptt ()) mk.silence.pause ();
+  else event = mk.silence.check (now, m_nbmLastRxSoundMono, m_nbmLastRxLoudMono, flowing, m_TRperiod);
+  if (event == Event::Silent)
+    LOG_WARN ("Audio in ricezione muto da " << mk.silence.silentMs () / 1000 << " s (i blocchi arrivano, tutti a zero): sorgente "
+              << sourceKind << ", ingresso \"" << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
+              << (mk.rxGain ? mk.rxGain->value () : 0) << " dB, AGC " << (m_nbmRxAtten ? m_nbmRxAtten->value () : 0) << " dB");
+  else if (event == Event::Back)
+    LOG_INFO ("Audio in ricezione tornato dopo " << mk.silence.lastSilentMs () / 1000 << " s di silenzio");
+  if (event == Event::Back || event == Event::Stopped) nbmClearErrorBesideCat (nbmSilentKey);
+  if (!mk.silence.wanted () || !mk.errorBanner
+      || (!mk.errorBanner->isHidden () && mk.errorBanner->text ().contains (QLatin1String (nbmSilentMark)))) return;
+  QString text = tr ("Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch "
+                     "open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.")
+                   .arg (source, QString::number (mk.silence.silentMs () / 1000));
+  if (soundcard && nbmMicrophonePrivacy ())
+    text += QStringLiteral ("\n") + tr ("Also check the system settings, Privacy › Microphone: programs must be allowed to use it.");
+  nbmShowErrorBesideCat (nbmSilentKey, tr ("Receive audio is silent"), text, true);
 }
 
 // IC8TEM-Claude (9/12, voce 31 «V5 riconnessione ogni 5 s e controllo dell'audio della scheda»): CAT e scheda
@@ -8314,21 +8345,24 @@ void MainWindow::nbmAudioWarningAgain ()
     m_nbmMock->noAudioWarned = false;
 }
 
-void MainWindow::nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text)
+// besideAny (voce 574): sotto qualunque errore, non solo il CAT: per un avviso meno grave di quello che c'e'
+void MainWindow::nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny)
 {
   auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
   auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
   auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
   auto html = banner && !banner->isHidden () ? banner->text () : QString {};
   if (html.contains (open)) return;
-  int const links = nbmCatErrorShown (html) ? html.indexOf (QStringLiteral ("&nbsp;&nbsp;<a href=")) : -1;
+  bool const beside = besideAny ? !html.isEmpty () : nbmCatErrorShown (html);
+  int const links = beside ? html.indexOf (QStringLiteral ("&nbsp;&nbsp;<a href=")) : -1;
   if (links < 0)
     {
       nbmShowError (title, text);
       if (banner) banner->setText (banner->text () + open + shut);
       return;
     }
-  LOG_ERROR ("Avviso aggiunto sotto il guasto del CAT: " << title.toStdString () << ": " << text.toStdString ());
+  LOG_ERROR ("Avviso aggiunto sotto " << (nbmCatErrorShown (html) ? "il guasto del CAT: " : "l'errore gia' a video: ")
+             << title.toStdString () << ": " << text.toStdString ());
   html.insert (links, open + QStringLiteral ("<br><b>%1</b> · %2 ")
                  .arg (title.toHtmlEscaped (), text.toHtmlEscaped ().replace ('\n', "<br>")) + shut);
   banner->setText (html);
@@ -8344,7 +8378,8 @@ void MainWindow::nbmClearErrorBesideCat (char const * key)
   int const from = html.indexOf (open);
   int const to = html.indexOf (shut);
   if (from < 0 || to < from) return;
-  if (nbmCatErrorShown (html))
+  // sezione con dentro qualcosa: sta sotto un altro errore, che resta. Vuota: l'avviso era da solo e il riquadro e' suo
+  if (to > from + open.size ())
     banner->setText (html.remove (from, to + shut.size () - from));
   else
     banner->hide ();
