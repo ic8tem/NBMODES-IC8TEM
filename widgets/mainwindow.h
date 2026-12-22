@@ -1679,7 +1679,7 @@ private:
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
   bool nbmLateShowRight (DecodedText const&) const;
   bool nbmRightClosed () const;                         // voce 576: Frequenza RX non scrive (W&P armato, Best S+P in FT4)
-  bool nbmMineOnlyLeft (DecodedText const&) const;      // voce 576: per me, e Frequenza RX non la scrive
+  bool nbmMineOnlyLeft (DecodedText const&, bool rightNotUsed = false) const;   // voce 576: per me, e Frequenza RX non la scrive
   QPointer<nbm::MshvEngine> m_nbmLateMshv;
   QStringList m_nbmLateMshvLines;
   QString m_nbmLateMshvUtc;

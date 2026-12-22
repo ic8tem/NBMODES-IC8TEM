@@ -4817,8 +4817,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       nbmLateRight = nbmLateShowRight (decodedtext)
         && !nbmRxFrequencyHides (decodedtext, filtered, false, nbmLateRouting (decodedtext).forUs);   // voce 561
     }
+  // voce 576 (revisione): la riga «S» del doppio ascolto che chiama me si vede sempre. Di qui in Frequenza RX vanno solo
+  // le righe tardive: se un filtro la toglie da Attivita' di banda resta li'. Cambia solo la vista
+  bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));
   // show distance and bearing for MSK144
-  if ((!filtered or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
+  if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
       QString distance;
       QString deCall;
       QString deGrid;
@@ -4865,7 +4868,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       int ntime=6;
       if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
         ui->decodedTextBrowser->new_period ();
-        if (m_config.insert_blank () && (!filtered or m_config.filters_for_Wait_and_Pounce_only())) {
+        if (m_config.insert_blank () && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only())) {
           QString band;
           if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
             band = ' ' + m_config.bands ()->find (m_operatingFrequency.rx ());
@@ -10214,6 +10217,11 @@ void MainWindow::readFromStdout()                             //readFromStdout
           ui->decodedTextBrowser2->displayDecodedText (decodedtext0, m_config.my_callsign (), m_mode, m_config.DXCC (),
             m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
           applyHighlighting(decodedtext, ui->decodedTextBrowser2, false, play_Wanted, play_DXcall, &classification);
+        } else if (bAvgMsg && for_us) {
+          // voce 576 (revisione): una media (Q65, JT65, JT4) si scrive solo qui. Se e' per me e la finestra e' ferma (W&P
+          // armato) va in Attivita' di banda
+          ui->decodedTextBrowser->displayDecodedText (decodedtext0, m_config.my_callsign (), m_mode, m_config.DXCC (),
+            m_logBook, nominalRxBand (), m_config.ppfx (), false, false, 0.0, bDisplayPoints, m_points, "", m_muted, &classification);
         }
         m_QSOText = decodedtext.string ().trimmed ();
       }

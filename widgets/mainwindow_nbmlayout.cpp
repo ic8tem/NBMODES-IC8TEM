@@ -16967,7 +16967,7 @@ void MainWindow::nbmFilterDialog ()
   fWp->setObjectName ("nbmFilterForWaitPounce");
   fWp->setToolTip (tr ("Wait and Pounce, Best S+P and Hunt W&P+ do not call the stations hidden by these filters (countries, grids, continents, only new).\n"
                        "Off: they can also call stations you do not see in Band Activity.\n"
-                       "Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted and the call lock do not change."));
+                       "Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change."));
   auto * onlyNew = check (tr ("only new (band)"), "NBM/Filter/OnlyNew", false);
   og->addStretch (1);
   optV->addLayout (og);

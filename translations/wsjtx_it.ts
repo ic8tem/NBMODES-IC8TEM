@@ -18181,10 +18181,10 @@ Le parole chiave valgono sempre in tutte e due le finestre.</translation>
     <message>
         <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
 Off: they can also call stations you do not see in Band Activity.
-Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted and the call lock do not change.</source>
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
         <translation>Wait and Pounce, Best S+P e Caccia W&amp;P+ non chiamano le stazioni nascoste da questi filtri (paesi, quadrati, continenti, solo nuovi).
 Spenta: possono chiamare anche stazioni che non vedi in Attività di banda.
-Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei Ricercati e l&apos;aggancio non cambiano.</translation>
+Chi chiama te, il DX in corso, la coda della Caccia, la chiamata automatica dei Ricercati, l&apos;aggancio e le parole di «passa sempre» non cambiano.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
