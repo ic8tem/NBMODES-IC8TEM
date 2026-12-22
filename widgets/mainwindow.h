@@ -94,6 +94,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
 #include "widgets/NbmMonitorNoRig.hpp"   // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
+#include "widgets/NbmOutOfBand.hpp"   // IC8TEM-Claude (22/12, voce 511): radio fuori da tutte le bande
 #include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
 #include "widgets/NbmPileup.hpp"   // IC8TEM-Claude (18/12, voce 499): misura del pile-up
@@ -1651,6 +1652,12 @@ private:
   void nbmBandKnobObserve (bool nbmodesRequest);
   void nbmBandKnobConfirm ();
   void nbmBandKnobStop (QString const& from, QString const& to);
+  // IC8TEM-Claude (22/12, voce 511): radio fuori da tutte le bande per 10 s con MA o Caccia accese (nbm::oob)
+  nbm::oob::Guard m_nbmOutOfBand;
+  quint64 m_nbmRxReadings {0};              // letture della frequenza RX arrivate dalla radio
+  QTimer m_nbmOutOfBandTimer;               // una volta al secondo, solo mentre la radio e' fuori
+  void nbmOutOfBandCheck ();
+  void nbmMaHuntStop (QString const& huntWhy);
   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): copia dell'ultimo .ini buono (nbm::inibackup)
   nbm::inibackup::Watch m_nbmIniWatch;
   void nbmIniBackupSetup ();

@@ -7464,6 +7464,16 @@ Errore (%2):%3</translation>
         <translation>La radio era in %1: NBMODES l&apos;ha riportata in %2.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>radio fuori da tutte le bande</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>La radio è su %1 MHz, fuori da tutte le bande radioamatoriali: trasmissione, Multi Answer e Caccia fermate. Torna su una banda e riaccendile.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
         <translation>La radio era in un modo non adatto ai modi digitali: trasmissione fermata e radio riportata nel suo modo digitale. Premi Abilita TX per continuare.</translation>

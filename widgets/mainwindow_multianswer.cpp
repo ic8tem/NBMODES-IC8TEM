@@ -98,6 +98,7 @@ void MainWindow::nbmMaSet (bool on)
       m_nbmMaSplitCount = 0;
     }
   m_nbmMaOn = on;
+  if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   m_settings->setValue ("NBM/MultiAnswer/On", on);
   if (m_nbmMaAct && m_nbmMaAct->isChecked () != on) {QSignalBlocker b {m_nbmMaAct}; m_nbmMaAct->setChecked (on);}

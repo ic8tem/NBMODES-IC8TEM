@@ -324,6 +324,7 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - **Porta COM del CAT sparita** (voce 499): se la porta della radio sparisce (cavo staccato) e poi torna, NBMODES si
   ricollega da solo; la TX resta spenta finché non la riaccendi tu.
 - **Banda cambiata dalla manopola della radio** (voce 499): con Multi Answer o Caccia W&P+ accese, si fermano entrambe.
+  Lo stesso se la radio resta 10 secondi fuori da tutte le bande (voce 511).
 - **Modo della radio sbagliato** (voce 497): se la radio risulta su un modo sbagliato, NBMODES lo rimette a posto da solo.
   Vale anche per la radio in USB quando nelle Impostazioni c'è DATA (voce 510).
 - **Test CAT in una copia in solo ascolto** (voce 491): resta rosso e il messaggio dice «Radio già in uso», perché da
@@ -4978,6 +4979,9 @@ l'elenco, con le voci dei lavori fra parentesi.
   riaccendi tu.
 - **Banda cambiata dalla manopola** (voce 499). Se la radio resta su un'altra banda, Multi Answer e Caccia W&P+ si
   fermano.
+- **Radio fuori da tutte le bande** (voce 511). Se la radio resta per 10 secondi su una frequenza fuori dalle bande
+  radioamatoriali, per esempio 14,400 MHz, si fermano la trasmissione, Multi Answer e Caccia W&P+, con un avviso. Un
+  passaggio veloce sul bordo della banda non conta. Torna su una banda e riaccendile.
 
 ### Decoder, file e finestre
 

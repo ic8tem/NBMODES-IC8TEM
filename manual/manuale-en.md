@@ -4634,6 +4634,9 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **UDP port already taken** (item 495). If another program holds the UDP port, a window offers new ports or looks for other free ones.
 - **CAT COM port gone** (item 499). If the radio's port disappears (for example the USB cable pulled out), NBMODES closes the CAT and stops TX; when the port comes back it reconnects by itself. TX stays off until you turn it on again.
 - **Band changed with the knob** (item 499). If the radio stays on another band, Multi Answer and Hunt W&P+ stop.
+- **Radio outside every band** (item 511). If the radio stays for 10 seconds on a frequency outside the amateur bands,
+  for example 14.400 MHz, transmission, Multi Answer and Hunt W&P+ stop, with a message. A quick pass over the band edge
+  does not count. Go back to a band and turn them on again.
 
 ### Decoder, files and windows
 

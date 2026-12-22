@@ -2092,6 +2092,11 @@ bool Configuration::is_dummy_rig () const
   return m_->rig_is_dummy_;
 }
 
+bool Configuration::cat_reports_changes_only () const
+{
+  return m_->is_tci_ || m_->rig_params_.rig_name.startsWith (QLatin1String {"OmniRig"});
+}
+
 bool Configuration::is_tci () const
 {
   return m_->is_tci_;

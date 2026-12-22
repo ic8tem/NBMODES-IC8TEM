@@ -1764,6 +1764,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   connect (&m_config, &Configuration::frequency_observation, this,
            [this] (RigFrequency::Evidence const& report) {
              m_operatingFrequency.setConnectionGeneration (m_config.frequency_generation ());
+             if (report.path == RigFrequency::Path::Rx) ++m_nbmRxReadings;   // voce 511
              auto const transition = m_operatingFrequency.observe (report, operatingFrequencyContext ());
              synchronizeOperatingBandState ();
              if (transition.before.rx != transition.after.rx && transition.after.rx

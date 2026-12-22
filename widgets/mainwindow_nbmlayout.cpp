@@ -21196,6 +21196,7 @@ void MainWindow::nbmHuntSet (bool on, QString const& why)
 {
   if (on == m_nbmHuntOn) return;
   m_nbmHuntOn = on;
+  if (on) QTimer::singleShot (0, this, [this] {nbmOutOfBandCheck ();});   // voce 511: radio gia' fuori da tutte le bande
   if (on && m_nbmMaOn) nbmMaSet (false);   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   if (m_nbmHuntBtn && m_nbmHuntBtn->isChecked () != on)
     {

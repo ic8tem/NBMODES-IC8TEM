@@ -481,6 +481,8 @@ public:
   // check if a real rig is configured
   bool is_dummy_rig () const;
   bool is_tci () const;
+  // IC8TEM-Claude (22/12, voce 511): la radio dice la frequenza solo quando cambia (TCI, OmniRig), non a ogni lettura
+  bool cat_reports_changes_only () const;
 
   // Frequency resolution of the rig
   //
