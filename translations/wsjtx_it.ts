@@ -14065,6 +14065,11 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>RAM libera %1 MB: %2</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Il Mac ha poca memoria: %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp"/>
         <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
         <translation>disegnato dalla CPU: con la GPU la memoria continuava a crescere (fino alla chiusura del programma)</translation>

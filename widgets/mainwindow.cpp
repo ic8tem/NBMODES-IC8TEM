@@ -173,6 +173,7 @@
 #include "widgets/NbmPingWav.hpp"   // IC8TEM-Claude (6/12, voce 9a)
 #include "widgets/NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)
 #include "widgets/NbmResources.hpp"
+#include "widgets/NbmMacMemory.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "lib/nbm_mscleaner.hpp"
 #include "logqso.h"
 #include "Decoder/decodedtext.h"
@@ -22323,6 +22324,20 @@ void MainWindow::nbmRamWatchdog ()
       nbmApplyGpuWaterfall ();
       showStatusMessage (tr ("With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU").arg (mb));
     }
+#ifdef Q_OS_MACOS
+  // IC8TEM-Claude (20/12, voce 551, IK0LYL: «quando il Mac usa più memoria NBMODES cade»): sul Mac /proc/meminfo non
+  // c'e' e il cane da guardia usciva sempre qui. Conta il livello di pressione di macOS (widgets/NbmMacMemory.hpp)
+  int const pressure = nbm::macmem::pressureLevel ();
+  if (pressure == nbm::macmem::kUnknown) return;
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  int const before = m_nbmLowRam;
+  m_nbmLowRam = nbm::macmem::stepForPressure (pressure, m_nbmLowRam, now - m_nbmLowRamChanged);
+  if (m_nbmLowRam == before) return;
+  LOG_WARN ("Memoria del Mac: pressione " << (pressure == nbm::macmem::kCritical ? "critica"
+                                              : pressure == nbm::macmem::kWarning ? "di avviso" : "normale")
+            << ", NBMODES " << qRound (nbm::macmem::footprintMB ()) << " MB: riduzioni al gradino " << m_nbmLowRam);
+  long long const free = -1;   // per il messaggio qui sotto: sul Mac non ci sono «MB liberi»
+#else
   auto const free = nbm::availableRamMB ();
   if (free < 0) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -22330,6 +22345,7 @@ void MainWindow::nbmRamWatchdog ()
   if (free < 500 && m_nbmLowRam < 3) ++m_nbmLowRam;
   else if (free > 800 && m_nbmLowRam > 0 && now - m_nbmLowRamChanged > 60000) --m_nbmLowRam;
   if (m_nbmLowRam == before) return;
+#endif
   m_nbmLowRamChanged = now;
   nbmApplyGpuWaterfall ();
   if (m_nbmG7) m_nbmG7->setEnabled (m_nbmLowRam < 3 && m_settings->value ("NBM/G7VRD", true).toBool ()
@@ -22339,5 +22355,19 @@ void MainWindow::nbmRamWatchdog ()
     QT_TR_NOOP ("waterfall drawn by the CPU"),
     QT_TR_NOOP ("waterfall by the CPU and single-thread FT8 decoder"),
     QT_TR_NOOP ("waterfall by the CPU, single-thread FT8 decoder, G7VRD paused")};
-  showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
+  if (free < 0)   // voce 551: Mac (pressione, non MB liberi)
+    {
+      // fra 0 e 1 cambia solo la cascata su GPU, che sul Mac in «Auto» e' gia' alla CPU: niente avviso per niente, e
+      // tornati a 1 e' «tutto come prima» (seconda revisione, nbm::macmem::stepToSay). Con la finestra in primo piano
+      // anche un fumetto: la barra di stato si vede solo nella vista JTDX
+      bool const gpu = nbm::gpuWaterfallSetting (m_settings) == nbm::GpuWaterfall::On;
+      int const say = nbm::macmem::stepToSay (m_nbmLowRam, gpu);
+      if (say != nbm::macmem::stepToSay (before, gpu))
+        {
+          QString const text = say ? tr ("The Mac is short of memory: %1").arg (tr (steps[say])) : tr (steps[0]);
+          if (isActiveWindow ()) nbmV497Tip (text);
+          else showStatusMessage (text);
+        }
+    }
+  else showStatusMessage (tr ("Free RAM %1 MB: %2").arg (free).arg (tr (steps[m_nbmLowRam])));
 }

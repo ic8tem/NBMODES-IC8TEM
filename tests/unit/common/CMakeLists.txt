@@ -806,6 +806,20 @@ set_tests_properties (test_nbm_resources_sim PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (20/12, voce 551): memoria sul Mac (livello di pressione, phys_footprint) e chiavi di Darwin/Info.plist.in
+add_executable (test_nbm_mac_memory test_nbm_mac_memory.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmResources.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_mac_memory PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_mac_memory PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_mac_memory wsjt_qt Boost::log_setup Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_mac_memory psapi)
+endif ()
+add_test (NAME test_nbm_mac_memory COMMAND test_nbm_mac_memory)
+set_tests_properties (test_nbm_mac_memory PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (4/12, prove simulate): bande programmate FT8 con orologio e stazione finti
 add_executable (test_nbm_band_schedule_sim
   test_nbm_band_schedule_sim.cpp
