@@ -1548,8 +1548,15 @@ if ((NOT WSJT_BUILD_FORTRAN_OPENMP) OR APPLE)
 else ()
   wsjt_link_fortran_openmp (wsjtx)
   if (WIN32)
-    set_property (TARGET wsjtx APPEND_STRING PROPERTY
-      LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    else ()
+      # IC8TEM-Claude (22/12, voce 566): a 32 bit 512 MB prenotati per l'heap toglievano un quarto degli indirizzi (2 GB)
+      # a tutto il resto; senza, l'heap cresce a pezzi secondo il bisogno
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000")
+    endif ()
   endif ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})
