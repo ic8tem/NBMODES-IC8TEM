@@ -517,7 +517,7 @@ private:
           return;
         }
     // voce 650: durante un cambio di profilo si aspetta la finestra nuova
-    for (auto const * name : {"profilo", "profili", "riga", "testo", "doppio", "ascolto"})
+    for (auto const * name : {"profilo", "profili", "posti", "riga", "testo", "doppio", "ascolto"})
       if (QLatin1String (name) == words.at (0))
         {
           auto * station = stationWindow ();
