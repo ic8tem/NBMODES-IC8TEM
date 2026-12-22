@@ -2240,6 +2240,8 @@ An a-priori (AP) decode uses what the decoder expects to receive (your callsign,
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
+**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: if you had turned it off, check whether you still want it that way. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
+
 ### What each code means
 
 The code tells you **what the decoder took for granted**: it did not read that part of the message from the signal, it assumed it. The rest (the «???») it really read. The more parts are taken for granted, the more weak signals come out, but the easier it is for the line to be wrong.

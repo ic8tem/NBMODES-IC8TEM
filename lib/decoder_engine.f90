@@ -90,6 +90,8 @@ module decoder_engine
      integer(c_int) :: wide_dx_search=0
      integer(c_int) :: multiple_instances=0
      integer(c_int) :: skip_first_message=0
+     ! IC8TEM-Claude (22/12, voce 577): «AP storico» al contrario, cosi' una richiesta azzerata resta com'era (acceso)
+     integer(c_int) :: no_heard_history=0
      real(c_float) :: eme_delay_seconds=0
      character(c_char) :: mycall(12)=' '
      character(c_char) :: my_base_call(12)=' '
@@ -1692,6 +1694,7 @@ contains
     params%lwidedxcsearch=request%ft8%wide_dx_search/=0
     params%lmultinst=request%ft8%multiple_instances/=0
     params%lskiptx1=request%ft8%skip_first_message/=0
+    params%nhint=request%ft8%no_heard_history==0
     params%emedelay=request%ft8%eme_delay_seconds
     params%mycall=request%ft8%mycall
     params%mybcall=request%ft8%my_base_call
@@ -1852,6 +1855,7 @@ contains
        request%ft8%wide_dx_search=merge(1,0,params%lwidedxcsearch)
        request%ft8%multiple_instances=merge(1,0,params%lmultinst)
        request%ft8%skip_first_message=merge(1,0,params%lskiptx1)
+       request%ft8%no_heard_history=merge(0,1,params%nhint)
        request%ft8%eme_delay_seconds=params%emedelay
        request%ft8%mycall=params%mycall
        request%ft8%my_base_call=params%mybcall
