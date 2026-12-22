@@ -17576,7 +17576,9 @@ void MainWindow::on_WSPRfreqSpinBox_valueChanged(int n)
 
 void MainWindow::on_sbFST4W_RxFreq_valueChanged(int n)
 {
-  m_wideGraph->setRxFreq(n);
+  // IC8TEM-Claude (22/12, voce 573, IK0NHT): questa casella sposta la cascata solo in FST4W. All'avvio si carica dopo
+  // RxFreq e la portava a 1500 Hz in ogni modo: il titolo di Frequenza RX diceva 1665 Hz, pannello e decoder erano a 1500
+  if (m_mode == "FST4W") m_wideGraph->setRxFreq(n);
   statusUpdate ();
 }
 
