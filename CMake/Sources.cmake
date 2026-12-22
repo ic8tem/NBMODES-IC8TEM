@@ -303,6 +303,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmRotator.cpp
   widgets/NbmStationWindow.cpp     # IC8TEM-Claude (16/12, voce 428): finestra «Stazione»
   widgets/NbmMap65Window.cpp       # IC8TEM-Claude (22/12, voce 565): finestra MAP65 e QMAP
+  widgets/NbmIqPrograms.cpp        # IC8TEM-Claude (22/12, voci 639-641): i due programmi visti da NBMODES
   widgets/NbmLogUpload.cpp
   widgets/NbmWavelogQueue.cpp
   widgets/NbmTelegram.cpp          # IC8TEM-Claude (11/12, voce 34 seguito)

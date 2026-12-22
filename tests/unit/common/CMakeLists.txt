@@ -2373,7 +2373,8 @@ add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
 set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): finestra MAP65 e QMAP e
 # controllo di quello che serve al ricevitore (Audio/NbmIqNeeds.hpp). Niente ricevitori e nessun programma avviato
-add_executable (test_nbm_map65_window test_nbm_map65_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMap65Window.cpp)
+add_executable (test_nbm_map65_window test_nbm_map65_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMap65Window.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmIqPrograms.cpp)
 target_compile_definitions (test_nbm_map65_window PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_include_directories (test_nbm_map65_window PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_map65_window Qt5::Widgets Qt5::Network Qt5::Multimedia Qt5::Test)
@@ -2382,6 +2383,15 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_map65_window COMMAND test_nbm_map65_window)
 set_tests_properties (test_nbm_map65_window PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+# IC8TEM-Claude (22/12, voci 639-641): MAP65 e QMAP su questo PC: di chi e' la porta UDP, e avvio senza lasciargli i file aperti
+add_executable (test_nbm_iq_programs test_nbm_iq_programs.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmIqPrograms.cpp)
+target_include_directories (test_nbm_iq_programs PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_iq_programs Qt5::Network Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_iq_programs iphlpapi ws2_32)
+endif ()
+add_test (NAME test_nbm_iq_programs COMMAND test_nbm_iq_programs)
+set_tests_properties (test_nbm_iq_programs PROPERTIES TIMEOUT 120)
 
 # IC8TEM-Claude (22/12, voce 594): elenco degli avvisi del riquadro rosso e loro precedenza
 add_executable (test_nbm_alerts test_nbm_alerts.cpp)

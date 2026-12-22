@@ -20276,7 +20276,7 @@ void MainWindow::nbmShowMap65Window ()
       env.radioByHand = [this] {return m_config.is_dummy_rig ();};
       env.transmitting = [this] {return !nbmIqOutMayChange ();};
       env.launch = [] (QString const& program, QStringList const& args) {
-          bool const ok = QProcess::startDetached (program, args);
+          bool const ok = nbm::iqprograms::launch (program, args);   // voce 641
           LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));
           return ok;
         };

@@ -36031,6 +36031,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Non incluso: QMAP c&apos;è solo nella versione Windows a 64 bit</translation>
     </message>
     <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 è già aperto, ma non da qui: chiudilo e premi di nuovo</translation>
+    </message>
+    <message>
         <source>Not included in this version</source>
         <translation>Non incluso in questa versione</translation>
     </message>

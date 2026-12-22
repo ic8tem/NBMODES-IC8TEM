@@ -76,7 +76,7 @@ namespace
     QTemporaryDir dir;
     QSettings settings {dir.filePath ("a.ini"), QSettings::IniFormat};
     QStringList launched;
-    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false}, tx {false};
+    bool launchOk {true}, q65 {true}, testMode {false}, radio {true}, byHand {false}, tx {false}, otherMap65 {false};
     double stationOffset {0};
     std::unique_ptr<Map65Window> w;
     std::unique_ptr<QSignalSpy> applied;
@@ -116,6 +116,8 @@ namespace
           launched << QFileInfo {program}.fileName () + ' ' + args.join (' ');
           return launchOk;
         };
+      env.map65Running = [this] {return otherMap65;};      // sul PC potrebbe essercene uno vero
+      env.portOwnedBy = owner;
       w.reset (new Map65Window {&settings, env});
       applied.reset (new QSignalSpy {w.get (), &Map65Window::applyConfig});
       w->show ();
@@ -141,6 +143,8 @@ namespace
     }
     QString status () const {return get<QLabel> ("nbmMap65Status")->text ();}
     QVariant sdr (QString const& name) const {return settings.value ("NBM/Sdr/" + name);}
+    // qui MAP65 e QMAP sono una porta aperta da questa stessa prova
+    static bool owner (int port, QStringList const&) {return nbm::iqprograms::portBusy (port);}
     int sampleRate () const {return get<QComboBox> ("nbmMap65Rate")->currentData ().toInt ();}
     QVariantMap all () const
     {
@@ -448,17 +452,59 @@ private Q_SLOTS:
     b.get<QCheckBox> ("nbmMap65Send")->setChecked (true);
     QTRY_VERIFY (b.sdr ("IqOut").toBool ());
     QVERIFY (b.status ().contains ("opens together with MAP65 or QMAP"));
-    QVERIFY (!Map65Window::programListening (b.settings));
+    QVERIFY (!Map65Window::programListening (b.settings, Bench::owner));
     QCOMPARE (b.config ("iqOut", false).toBool (), false);
     QVERIFY (!b.config ("backend", false).isValid ());                  // la ricezione di NBMODES ha il suo
     for (auto const * port : {"IqOutPort", "IqOutPort2"})
       {
         QUdpSocket program;
         QVERIFY (listenOn (program, b.sdr (port).toInt ()));
-        QVERIFY (Map65Window::programListening (b.settings));
+        QVERIFY (Map65Window::programListening (b.settings, Bench::owner));
+#if defined (Q_OS_WIN)
+        QVERIFY (!Map65Window::programListening (b.settings));          // voce 640: la porta e' di questa prova, non di MAP65 o QMAP
+#endif
         QTRY_VERIFY_WITH_TIMEOUT (b.status ().contains ("Waiting for the samples"), 4000);
       }
     QCOMPARE (b.config ("iqOut").toBool (), true);
+  }
+
+  // voce 640: chi si cerca su ogni porta. MAP65 aperto a mano per Linrad sta sulla 50004, quella di QMAP: li' non conta, se non
+  // per chi ha acceso l'uscita nella 1.12 e i programmi li apre a mano
+  void onlyMap65AndQmapOpenTheReceiver ()
+  {
+    Bench b {{{"NBM/Sdr/IqOut", true}, {"NBM/Map65/Backend", "sdrplay"}, {"NBM/Sdr/IqOutPort", 50004}, {"NBM/Sdr/IqOutPort2", 50005}}};
+    auto const opens = [&b] (int busyPort, QString const& program) {
+        return Map65Window::programListening (b.settings, [&] (int port, QStringList const& programs) {return port == busyPort && programs.contains (program);});
+      };
+    QVERIFY (opens (50004, "qmap") && opens (50005, "map65"));
+    QVERIFY (!opens (50004, "map65") && !opens (50005, "qmap"));
+    QVERIFY (!opens (50004, "chrome") && !opens (50005, "chrome"));
+    b.settings.remove ("NBM/Map65/Backend");
+    for (int port : {50004, 50005})
+      {
+        QVERIFY (opens (port, "qmap") && opens (port, "map65"));
+        QVERIFY (!opens (port, "chrome"));
+      }
+  }
+
+  // voce 639: MAP65 aperto a mano su un'altra porta, o con la scheda audio. Un secondo gli rovinerebbe le decodifiche
+  void aMap65OpenedByHand ()
+  {
+    Bench b;
+    b.otherMap65 = true;
+    b.open ();
+    auto * state = b.get<QLabel> ("nbmMap65Map65State");
+    QVERIFY (state->text ().contains ("Ready"));
+    b.button ("Open MAP65")->click ();
+    QVERIFY (b.launched.isEmpty ());
+    QVERIFY (state->text ().contains ("already open, but not from here"));
+    QVERIFY (!b.get<QCheckBox> ("nbmMap65Send")->isChecked ());
+    b.button ("Open QMAP")->click ();        // QMAP ha il suo blocco e la sua porta
+    QCOMPARE (b.launched.size (), 1);
+    b.otherMap65 = false;                    // chiuso
+    QTRY_VERIFY_WITH_TIMEOUT (state->text ().contains ("Ready"), 4000);
+    b.button ("Open MAP65")->click ();
+    QCOMPARE (b.launched.size (), 2);
   }
 
   // uscita gia' accesa nella 1.12: senza passare dalla finestra tutto resta come prima
