@@ -2598,6 +2598,7 @@ private:
   void nbmFilterDialog ();
   bool nbmFilterAccepts (DecodedText const&);
   bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
+  bool nbmFreeTextInQso (DecodedText const&) const;       // testo libero con un DX in corso: puo' essere suo
   bool nbmFilterHides (DecodedText const&);               // voce 576: la finestra Filtri toglie la riga dalla vista
   bool nbmAlwaysPassWord (DecodedText const&) const;      // voce 599: nella riga c'e' una parola di «passa sempre»
   bool nbmAlwaysPassCall (QString const& call) const;     // voce 599: ... o nel nominativo di uno spot del cluster

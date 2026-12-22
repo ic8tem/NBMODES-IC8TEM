@@ -13,7 +13,8 @@ namespace MessageFilterRules
     bool filtersApplied {false};
   };
 
-  Evaluation evaluateMSK144Text(QString text, MessageFilterLogic::FilterContext const& ctx);
+  // caller: il mittente letto da DecodedText; serve solo con «guarda solo il nominativo di chi chiama» (voce 617)
+  Evaluation evaluateMSK144Text(QString text, QString const& caller, MessageFilterLogic::FilterContext const& ctx);
 }
 
 #endif // MESSAGEFILTERRULES_HPP

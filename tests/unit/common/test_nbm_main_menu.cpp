@@ -432,6 +432,14 @@ private:
     QStringList titles, texts;
     for (auto const& m : menus) titles << words[m];
     for (auto const& c : commands) texts << words[c];
+    // voce 620: due pulsanti con la stessa lettera non fanno niente, ne' uno ne' l'altro (tedesco «&Löschen» e «QSO &loggen»)
+    QHash<QString, QString> taken;
+    for (auto const& t : texts)
+      {
+        auto const letter = QKeySequence::mnemonic (t).toString ();
+        QVERIFY2 (letter.isEmpty () || !taken.contains (letter), qPrintable (QString {"%1: «%2» e «%3»"}.arg (letter, taken.value (letter), t)));
+        taken[letter] = t;
+      }
 
     LetterWindow x {titles, texts};
     int halts = 0;
@@ -446,8 +454,8 @@ private:
     auto const check = [&] (int letter) {
       QString menu;
       for (auto const& t : titles) if (menu.isEmpty () && letterOf (t) == letter) menu = t;
-      int button = 0;   // due pulsanti con la stessa lettera (tedesco «&Löschen» e «QSO &loggen»): non ne scatta nessuno
-      for (auto const& t : texts) button += letterOf (t) == letter;
+      bool button = false;
+      for (auto const& t : texts) button = button || letterOf (t) == letter;
       bool const own = nbm::mainmenu::windowUses (letter, x.mode);
       // Qt non preme di nuovo un pulsante finche' lo mostra ancora premuto (100 ms)
       for (auto * b : x.buttons) QTRY_VERIFY (!b->isDown ());
@@ -457,7 +465,7 @@ private:
       auto const what = QString {"%1 Alt+%2: menu «%3», pulsanti %4, tasti «%5», TX fermata %6"}.arg (x.mode).arg (QChar (letter))
         .arg (opened).arg (pressed).arg (x.keys.join (' ')).arg (halts);
       bool const good = Qt::Key_H == letter ? opened.isEmpty () && 1 == halts && !pressed && x.keys.isEmpty ()
-        : button ? opened.isEmpty () && !halts && (1 == button) == (1 == pressed)
+        : button ? opened.isEmpty () && !halts && 1 == pressed
         : own ? opened.isEmpty () && !halts && 1 == x.keys.size ()
         : opened == menu && !halts;
       QVERIFY2 (good, qPrintable (what));

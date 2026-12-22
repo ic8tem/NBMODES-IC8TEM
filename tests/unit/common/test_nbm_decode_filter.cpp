@@ -380,8 +380,7 @@ private Q_SLOTS:
       nowhere = int (nbm::LineView::Nowhere);
     QTest::newRow ("nessun filtro") << false << false << false << false << false << false << everywhere;
     QTest::newRow ("parola chiave") << true << false << false << false << false << false << nowhere;
-    QTest::newRow ("parola chiave, per me") << true << true << false << false << true << false << nowhere;
-    QTest::newRow ("parola chiave, per me, W&P armato") << true << true << false << false << true << true << nowhere;
+    // voce 616: per me o del DX in corso le parole chiave fanno come «gia' lavorata» qui sotto (decideKeywordFilter)
     QTest::newRow ("gia' lavorata") << false << true << false << false << false << false << nowhere;
     QTest::newRow ("gia' lavorata, chiama me") << false << true << false << false << true << false << right;
     QTest::newRow ("gia' lavorata, chiama me, W&P armato") << false << true << false << false << true << true << everywhere;
@@ -486,6 +485,15 @@ private Q_SLOTS:
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
         "if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))"));
+    // voce 616: le parole chiave sanno se la riga e' per me o del DX in corso, nei due percorsi. Voce 617: il mittente
+    QVERIFY (main.contains ("keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled) "
+                            "&& (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext)); "
+                            "auto keywordDecision = DecodeOutputPlan::decideKeywordFilter(decodedtext, keywordContext);"));
+    QVERIFY (main.contains ("ctx.alwaysShown = (ctx.blacklisted || ctx.whitelisted) && nbmFilterAlwaysShown (decodedtext); "
+                            "auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);"));
+    QVERIFY (source ("MessageFilterLogic.cpp").contains (
+        "if (ctx.filtersForWord2) decodedtext.deCallAndGrid(caller, callerGrid); "
+        "auto evaluation = MessageFilterRules::evaluateMSK144Text(decodedtext.string(), caller, ctx);"));
     // la regola: istruzioni intere, cosi' si vedono anche un «!» perso, due argomenti scambiati o il valore di serie
     auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
     int const start = layout.indexOf ("bool MainWindow::nbmRxFrequencyHides (");
@@ -496,8 +504,7 @@ private Q_SLOTS:
           "if (!m_nbmFilter.forRxFrequency) return false;",
           "line.averaged = averaged;",
           "line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);",
-          "line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ()) "
-            "&& DecodeOutputPlan::freeTextWithoutSender (decoded);",
+          "line.freeTextInQso = nbmFreeTextInQso (decoded);",
           "line.hiddenByVisibility = hiddenByVisibility;",
           "line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();",
           "if (nbmCqOnlyFilters ()) {",
@@ -512,6 +519,9 @@ private Q_SLOTS:
           "fRx->setChecked (m_settings->value (\"NBM/Filter/ForRxFrequency\", false).toBool ());",
           "fRx->setChecked (false);",
           "m_settings->setValue (\"NBM/Filter/ForRxFrequency\", fRx->isChecked ());",
+          "bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const { "
+            "return (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ()) "
+            "&& DecodeOutputPlan::freeTextWithoutSender (decoded); }",
           "bool MainWindow::nbmFilterAccepts (DecodedText const& decoded) { if (nbmFilterAlwaysShown (decoded)) return true;"})
       QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
     QVERIFY (source ("widgets/displaytext.cpp").contains (
@@ -523,12 +533,17 @@ private Q_SLOTS:
   void periodsAreCountedApartFromTheBlankLine ()
   {
     auto const main = source ("widgets/mainwindow.cpp");
-    int const line = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);");
+    int const heard = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);");
+    int const filters = main.indexOf ("bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);");
+    int const line = main.indexOf ("if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ())) "
+                                   "ui->decodedTextBrowser->nbmPeriodLine (line_read);");
     int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
-    QVERIFY (line > 0 && line < blank);
+    QVERIFY (heard > 0 && heard < filters && filters < line && line < blank);
+    int const fastHeard = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);");
+    int const fastFilters = main.indexOf ("auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);");
     int const fast = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);");
     int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
-    QVERIFY (fast > 0 && fast < fastBlank);
+    QVERIFY (fastHeard > 0 && fastHeard < fastFilters && fastFilters < fast && fast < fastBlank);
     for (int const from : {blank, fastBlank})
       QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
   }
@@ -573,12 +588,15 @@ private Q_SLOTS:
           // voce 599: «passa sempre» in un punto solo, cosi' vale per la vista, per Frequenza RX e per la scelta di chi chiamare
           "newOnBand, nbmIsMsMode (), id.abbreviated_name) || nbmAlwaysPassWord (decoded); }",
           "bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const { if (!m_config.AlwaysPass ()) return false; "
-            "DecodeOutputPlan::KeywordFilterContext words; words.mode = m_mode; words.specOp = m_specOp; "
+            "DecodeOutputPlan::KeywordFilterContext words; words.specOp = m_specOp; "
             "words.filterBySecondWord = m_config.filters_for_word2 (); words.alwaysPass = true; "
             "words.passKeywords = m_config.pass_keywords (); return DecodeOutputPlan::alwaysPasses (decoded, words); }",
           "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
             "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
           "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
+          // voce 600: i continenti non tolgono chi non ha un paese; nel cluster lo fa «DXCC sconosciuti», come nelle decodifiche
+          "if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty () && m_nbmHideUnknownDxcc "
+            "&& m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx)) continue;",
           "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "

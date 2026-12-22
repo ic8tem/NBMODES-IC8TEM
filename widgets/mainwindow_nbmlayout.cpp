@@ -4116,6 +4116,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           m_settings->setValue ("NBM/Filter/On", on);
           m_nbmFilter.enabled = on;
           LOG_INFO ("Filtri decodifiche: " << (on ? "accesi" : "spenti") << " (continenti " << (QStringList {m_nbmFilter.continents.begin (), m_nbmFilter.continents.end ()}).join (' ').toStdString () << ", solo nuovi " << (m_nbmFilter.onlyNew ? "si'" : "no") << ", solo LoTW " << (m_nbmHideNonLotw && m_nbmHideNonLotw->isChecked () ? "si'" : "no") << ")");
+          nbmClusterRefresh ();   // voce 600
         });
       // voce 399: Bypass mai acceso insieme a «Filtri» o a CQ/73, in qualunque vista o menu li si tocchi
       nbm::bypass::exclusive (ui->cbBypass, {fbox, ui->cbCQonly});
@@ -15811,14 +15812,15 @@ void MainWindow::nbmReinitWizard ()
 {
   // #18 (3/12): ordine lineare richiesto Stazione -> Audio -> Radio -> Bande, poi Avanzate (opzionale)
   // e importazione del log (opzionale). Gli indici seguono le schede: General 0, Radio 1, Audio 2,
-  // Frequencies (Bande) 5, Advanced (Avanzate) 7.
+  // Frequencies (Bande) 5. IC8TEM-Claude (22/12, voce 619): il posto di Avanzate si chiede alle Impostazioni. Col 7 fisso si
+  // apriva Notifiche, da quando dopo Frequenze ci sono le schede nuove (QO-100, Notifiche).
   struct Step {int tab; QString title; QString text;};
   const QList<Step> steps = {
     {0, tr ("Callsign and locator"), tr ("Check your callsign and Maidenhead locator in the General tab.")},
     {2, tr ("Sound cards"), tr ("Check the input and output sound cards and the sample rate.")},
     {1, tr ("Radio and CAT"), tr ("Check the radio model, the CAT port and the PTT method.")},
     {5, tr ("Bands and frequencies"), tr ("Check the working frequencies and the bands you use.")},
-    {7, tr ("Advanced (optional)"), tr ("Optional: advanced options — special operating activities, decoding and waterfall.")},
+    {m_config.advanced_tab_index (), tr ("Advanced (optional)"), tr ("Optional: advanced options — special operating activities, decoding and waterfall.")},
     {-1, tr ("Import your log"), tr ("Optional: import your QSOs from another logbook so \"worked before\" is right from the start. The source is only read, never changed.")},
   };
   int i = 0;
@@ -16983,6 +16985,13 @@ bool MainWindow::nbmFilterAlwaysShown (DecodedText const& decoded) const
                            +baseOf);
 }
 
+// «TNX 73 GL» non porta nominativi, ma con un DX in corso puo' essere suo, e il suo 73 chiude il QSO
+bool MainWindow::nbmFreeTextInQso (DecodedText const& decoded) const
+{
+  return (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
+    && DecodeOutputPlan::freeTextWithoutSender (decoded);
+}
+
 // IC8TEM-Claude (22/12, voce 561, IK0NHT): gli stessi filtri di Attivita' di banda anche in Frequenza RX, se scelto.
 // hiddenByVisibility: i filtri fuori dalla finestra Filtri (gia' lavorati, LoTW, territori...), gia' calcolati da chi
 // chiama. Cambia solo la vista: ALL.TXT, auto-sequenza, Multi Answer e UDP non passano di qui
@@ -16992,8 +17001,7 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   nbm::RxFrequencyLine line;
   line.averaged = averaged;
   line.alwaysShown = forUs || nbmFilterAlwaysShown (decoded);
-  line.freeTextInQso = (!ui->dxCallEntry->text ().trimmed ().isEmpty () || !m_hisCall.isEmpty ())
-    && DecodeOutputPlan::freeTextWithoutSender (decoded);
+  line.freeTextInQso = nbmFreeTextInQso (decoded);
   line.hiddenByVisibility = hiddenByVisibility;
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();   // voce 576
   if (nbmCqOnlyFilters ())
@@ -17017,7 +17025,6 @@ bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const
 {
   if (!m_config.AlwaysPass ()) return false;
   DecodeOutputPlan::KeywordFilterContext words;
-  words.mode = m_mode;
   words.specOp = m_specOp;
   words.filterBySecondWord = m_config.filters_for_word2 ();
   words.alwaysPass = true;
@@ -17309,7 +17316,7 @@ void MainWindow::nbmFilterDialog ()
   fRx->setToolTip (tr ("The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. "
                        "Lines for you and for the current DX stay.\n"
                        "Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.\n"
-                       "Keywords always work in both windows."));
+                       "Keywords work in both windows even when this is off, except for the lines for you and for the current DX."));
   og2->addWidget (fRx);
   og2->addStretch (1);
   optV->addLayout (og2);
@@ -17649,6 +17656,7 @@ void MainWindow::nbmFilterDialog ()
             << ", parole nascondi " << out.blacklisted << " [" << kwHide.second->text () << "], mostra solo " << out.whitelisted
             << " [" << kwOnly.second->text () << "], passa sempre " << out.alwaysPass << " [" << kwPass.second->text ()
             << "], solo chi chiama " << out.word2 << ", solo W&P/CQ primo " << out.waitPounceOnly << ", oggi e ieri " << out.twoDays);
+  nbmClusterRefresh ();   // voce 600: subito, non al prossimo spot
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
@@ -18081,6 +18089,11 @@ void MainWindow::nbmClusterRefresh ()
                                   looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
                                   looked_up.dxcc.abbreviated_name)
           && !nbmAlwaysPassCall (dx))   // voce 599
+        continue;
+      // IC8TEM-Claude (22/12, voce 600, seguito): i continenti non tolgono chi non ha un paese (/MM, prefisso nuovo). Lo fa
+      // «DXCC sconosciuti», come nelle decodifiche
+      if (m_nbmFilter.enabled && m_nbmFilter.forCluster && looked_up.dxcc.name.isEmpty ()
+          && m_nbmHideUnknownDxcc && m_nbmHideUnknownDxcc->isChecked () && !nbmAlwaysPassCall (dx))
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
@@ -21369,6 +21382,7 @@ void MainWindow::nbmActivityFiltersOff ()   // #2
   m_nbmFilter.enabled = false;
   m_settings->setValue ("NBM/Filter/On", false);
   if (m_nbmFilterBox) {QSignalBlocker b {m_nbmFilterBox}; m_nbmFilterBox->setChecked (false);}
+  nbmClusterRefresh ();   // voce 600
   QTimer::singleShot (0, this, &MainWindow::nbmListenRefresh);   // voce 410: la casella qui cambia senza segnali
   LOG_INFO ("FT8 Activity: filtri disattivati (solo LoTW, Filtri, Nascondi gia' lavorati)");
   showStatusMessage (tr ("Filters off: every station shows"));

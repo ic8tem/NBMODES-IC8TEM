@@ -7,7 +7,11 @@
 
 MessageFilterLogic::FilterResult MessageFilterLogic::evaluateMSK144(const DecodedText& decodedtext, const FilterContext& ctx, LogBook* logbook)
 {
-    auto evaluation = MessageFilterRules::evaluateMSK144Text(decodedtext.string(), ctx);
+    // voce 617: il mittente letto da DecodedText, come nelle altre righe (DecodeOutputPlan, callerWord)
+    QString caller;
+    QString callerGrid;
+    if (ctx.filtersForWord2) decodedtext.deCallAndGrid(caller, callerGrid);
+    auto evaluation = MessageFilterRules::evaluateMSK144Text(decodedtext.string(), caller, ctx);
     auto result = evaluation.result;
 
     if (result.shouldReturn || !evaluation.filtersApplied) return result;

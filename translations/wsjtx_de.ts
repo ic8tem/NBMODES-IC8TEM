@@ -6696,7 +6696,7 @@ Fehler: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation>QSO &amp;loggen</translation>
+        <translation>&amp;QSO loggen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>

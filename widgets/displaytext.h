@@ -151,7 +151,10 @@ public:
   void displayHoundToBeCalled(QString t, bool bAtTop=false, QColor bg = QColor {}, QColor fg = QColor {});
   void setHighlightedHoundText(QString text);
   void new_period ();
-  void nbmPeriodLine (QString const& line);   // voce 597: riga decodificata, visibile o no; la prima del periodo chiama new_period ()
+  // voce 597, seguito: la prima riga di un periodo, una volta sola. nbmPeriodHeard: di ogni riga ricevuta, anche se poi i filtri
+  // la tolgono (la striscia «chi mi chiama» dura 4 periodi); nbmPeriodLine: di una riga che si vede (la vista si sposta)
+  void nbmPeriodHeard (QString const& line);
+  void nbmPeriodLine (QString const& line);
   // IC8TEM-Claude (19/12, voce 533): controllo di Attivita' di banda (ogni 15 s dal timer; pubblico per le prove)
   void nbmCheckBandActivity ();
   void setNbmBandActivityChecks (bool on, bool timer = true);
@@ -271,7 +274,9 @@ private:
   // IC8TEM-Claude (9/12, voce 8): «chi mi chiama» sempre visibile
   nbm::CallsMeList m_nbmCallsMe;
   int m_nbmPeriodCount {0};
-  nbm::PeriodStart m_nbmPeriodStart;   // voce 597
+  nbm::PeriodStart m_nbmPeriodHeard;   // voce 597
+  nbm::PeriodStart m_nbmPeriodStart;
+  void nbmPeriodView ();
   // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche»): controllo periodico
   // (ogni 15 s) e righe nel registro (solo Attivita' di banda). Il registro di IK0NHT non diceva se la vista era ferma, spostata o
   // non ridisegnata: ora si

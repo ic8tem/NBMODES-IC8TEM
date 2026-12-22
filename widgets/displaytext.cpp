@@ -1385,12 +1385,26 @@ void DisplayText::extend_vertical_scrollbar (int min, int max)
     }
 }
 
+void DisplayText::nbmPeriodHeard (QString const& line)
+{
+  if (!m_nbmPeriodHeard (nbm::callsMeLineSecs (line))) return;
+  int const before = m_nbmCallsMe.entries ().size ();
+  m_nbmCallsMe.expire (++m_nbmPeriodCount);
+  if (m_nbmCallsMe.entries ().size () != before) nbmUpdateCallsMeStrip ();   // se il periodo e' tutto nascosto non la ridisegna nessuno
+}
+
 void DisplayText::nbmPeriodLine (QString const& line)
 {
-  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line))) new_period ();
+  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line))) nbmPeriodView ();
 }
 
 void DisplayText::new_period ()
+{
+  m_nbmCallsMe.expire (++m_nbmPeriodCount);   // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
+  nbmPeriodView ();
+}
+
+void DisplayText::nbmPeriodView ()
 {
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
   QTextCursor view_anchor;
@@ -1401,8 +1415,6 @@ void DisplayText::new_period ()
       anchor_offset = cursorRect (view_anchor).top ();
     }
 
-  // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
-  m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_config->decodes_from_top ()) {
     document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
     document ()->setMaximumBlockCount (s_nbmMaxLines);

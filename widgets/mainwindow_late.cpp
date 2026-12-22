@@ -635,8 +635,8 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // a destra, alla MA e all'auto-sequenza); resta nascosta solo in Attivita' di banda
       bool hideLeft = false;
       {
-        // revisione: solo i filtri di visibilita' (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me;
-        // lista nera/bianca e Filtri la scartano sempre.
+        // revisione: le scelte «Nascondi» (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me. Dal 22/12 (voce
+        // 616) anche le parole chiave, che prima la scartavano; la finestra Filtri non tocca mai le righe per me.
         // IC8TEM-Claude (22/12, voce 576): vale anche «solo per W&P e CQ: il primo (si vede tutto)», e la riga del DX in
         // corso, se e' sulla frequenza RX, va a destra come quella per me (nbm::lineView, la stessa delle a priori confermate)
         auto const view = nbmLineView (DecodedText {l});

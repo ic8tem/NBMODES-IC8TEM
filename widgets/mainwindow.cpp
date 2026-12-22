@@ -2611,6 +2611,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
       m_nbmHideUnknownDxcc = make (tr ("Hide unknown DXCC"),
                                    tr ("Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible."),
                                    "NBM/HideUnknownDxcc");
+      connect (m_nbmHideUnknownDxcc, &QAction::toggled, this, &MainWindow::nbmClusterRefresh);   // voce 600: vale anche per il cluster
       m_nbmOnlyCqEnds = make (tr ("Show only CQ, RR73 and 73"),
                               tr ("Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything."),
                               "NBM/OnlyCqEnds");
@@ -4728,6 +4729,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
+  if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);   // voce 597: prima dei filtri
 
   // Filtering for MSK144
   MessageFilterLogic::FilterContext ctx;
@@ -4772,6 +4774,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   ctx.mode = m_mode;
   ctx.pounce = pounce;
   ctx.respondPolicy = autoRespondPolicy ();
+  ctx.alwaysShown = (ctx.blacklisted || ctx.whitelisted) && nbmFilterAlwaysShown (decodedtext);   // voce 616
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
@@ -10172,6 +10175,8 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext, nbmLineDialTrue (decodeContext));   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
+        // voce 597, seguito: il periodo conta anche se i filtri ne tolgono ogni riga
+        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);
         bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
         filtered = filtered || hiddenByFilters;
         if (!goOn) return;
@@ -10187,8 +10192,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
         // IC8TEM-Claude (22/12, voce 597, seguito): il periodo si conta una volta sola, anche con la riga vuota spenta o con
-        // la sua prima riga nascosta: la striscia «chi mi chiama» resta 4 periodi e «Nuovo periodo in alto» funziona sempre
-        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);
+        // la sua prima riga nascosta: «Nuovo periodo in alto» funziona sempre, e un periodo tutto nascosto non svuota la vista
+        if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ()))
+          ui->decodedTextBrowser->nbmPeriodLine (line_read);
 
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;
@@ -22002,6 +22008,10 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
+  // voce 616: per chi legge il registro di un tester, perche' la riga e' solo in Frequenza RX
+  if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
+    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): riga per me o del DX in corso, tolta solo da Attivita' di banda: "
+              << decodedtext.string ().simplified ().toStdString ());
   if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
 }
@@ -22010,7 +22020,6 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   DecodedText const& decodedtext, bool initiallyFiltered, DecodeClassification const * classification) const
 {
   DecodeOutputPlan::KeywordFilterContext keywordContext;
-  keywordContext.mode = m_mode;
   keywordContext.specOp = m_specOp;
   keywordContext.alreadyFiltered = initiallyFiltered;
   keywordContext.filterBySecondWord = m_config.filters_for_word2();
@@ -22024,6 +22033,8 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   keywordContext.bypass = ui->cbBypass->isChecked();
   keywordContext.pounce = pounce;
   keywordContext.respondPolicy = autoRespondPolicy ();
+  keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled)   // voce 616: solo se serve
+    && (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext));
   auto keywordDecision = DecodeOutputPlan::decideKeywordFilter(decodedtext, keywordContext);
   if (!keywordDecision.continueProcessing) return keywordDecision;
 

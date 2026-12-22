@@ -59,6 +59,7 @@ target_include_directories (test_configuration_radio PRIVATE
   ${CMAKE_BINARY_DIR}
   ${CMAKE_BINARY_DIR}/wsjt_qt_autogen/include
   ${CMAKE_BINARY_DIR}/wsjt_qt_autogen/include_$<CONFIG>)
+target_compile_definitions (test_configuration_radio PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 619: passi della guida
 target_link_libraries (test_configuration_radio wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Test tci_simulator)
 add_test (NAME test_configuration_radio COMMAND test_configuration_radio)
@@ -1274,6 +1275,7 @@ set_tests_properties (test_nbm_jtdx_notify_import PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (10/12, voce 122): import completo delle impostazioni JTDX e valori applicati al riavvio
 add_executable (test_nbm_jtdx_full_import test_nbm_jtdx_full_import.cpp)
 target_include_directories (test_nbm_jtdx_full_import PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_jtdx_full_import PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 597
 target_link_libraries (test_nbm_jtdx_full_import Qt5::Gui Qt5::Test)
 add_test (NAME test_nbm_jtdx_full_import COMMAND test_nbm_jtdx_full_import)
 set_tests_properties (test_nbm_jtdx_full_import PROPERTIES TIMEOUT 30)
