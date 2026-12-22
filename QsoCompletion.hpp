@@ -24,6 +24,7 @@ struct QsoCompletion
   // e' andata avanti; la registrazione che arriva dopo (OK nella finestra Log QSO) non la fa avanzare di nuovo
   bool nbmMaClosed {false};
   bool nbmDeclined {false};   // voce 587: finestra Log QSO annullata dall'operatore
+  bool nbmAloneDeclined {false};   // voce 649: annullata quella aperta senza il mio 73: non si riapre quando il 73 parte
 
   bool waiting () const
   {
@@ -54,6 +55,7 @@ struct QsoLogRequest
   std::shared_ptr<QsoCompletion> context;
   bool automatic {true};
   Stage stage {Stage::Queued};
+  bool nbmAlone {false};   // voce 649: confermato da lui, registrato senza il mio 73: la TX di adesso non si tocca
 };
 
 enum class QsoRepeatEnd

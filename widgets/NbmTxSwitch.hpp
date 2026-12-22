@@ -274,6 +274,47 @@ namespace nbm
       return s.my73Due && s.confirmed && s.logging && !s.logAsked && !s.owed;
     }
 
+    // quanto si aspetta il mio 73 dopo la conferma del corrispondente
+    qint64 constexpr kConfirmedMs = 120000;
+
+    // Voce 649 (IC8TEM, regola del 22/12: se l'altra stazione ha confermato il QSO si registra anche se il mio 73 non parte):
+    // perche' il QSO confermato non aspetta piu' il mio 73. No = lo aspetta ancora, o lo registra gia' qualcun altro
+    enum class LeftBehind {No, Expired, CqChosen, DxCleared, OtherDx, Replaced, Closing};
+
+    struct Waiting73
+    {
+      QString base;             // stazione che ha confermato
+      QString dxBase;           // campo DX call di adesso
+      bool cq {false};          // scelto il CQ (Tx6)
+      bool covered {false};     // gia' in sospeso (OwedLogs) o col 73 in aria: lo registrano loro
+      bool closing {false};     // il programma si chiude
+      qint64 ageMs {0};         // dall'ultima conferma
+    };
+
+    inline LeftBehind leftBehind (Waiting73 const& s)
+    {
+      if (s.covered && !s.closing) return LeftBehind::No;
+      if (s.dxBase.isEmpty ()) return LeftBehind::DxCleared;
+      if (s.dxBase != s.base) return LeftBehind::OtherDx;
+      if (s.cq) return LeftBehind::CqChosen;
+      if (s.closing) return LeftBehind::Closing;
+      return s.ageMs >= kConfirmedMs ? LeftBehind::Expired : LeftBehind::No;
+    }
+
+    inline char const * leftBehindName (LeftBehind w)
+    {
+      switch (w)
+        {
+        case LeftBehind::Expired: return "passati 2 minuti";
+        case LeftBehind::CqChosen: return "scelto il CQ";
+        case LeftBehind::DxCleared: return "DX call cancellato";
+        case LeftBehind::OtherDx: return "scelta un'altra stazione";
+        case LeftBehind::Replaced: return "altra conferma con una banda, un modo o una stazione diversi";
+        case LeftBehind::Closing: return "il programma si chiude";
+        default: return "in attesa";
+        }
+    }
+
     // Voce 621: il QSO del campo DX call gia' confermato da lui, coi dati presi ALL'ARRIVO della conferma. Chi lo registra piu'
     // tardi (clic su un altro, chiusura del programma) usa questi: intanto la banda o il modo possono essere cambiati
     template <class Data>
@@ -295,15 +336,24 @@ namespace nbm
         m_base = base;
         m_atMs = nowMs;
         if (samePlace) m_data = capture ();
+        m_waiting = samePlace;
         return samePlace;
       }
 
-      Data const * of (QString const& base, qint64 nowMs) const
+      Data const * of (QString const& base, qint64 nowMs, qint64 maxAgeMs = kConfirmedMs) const
       {
-        return m_data && !base.isEmpty () && base == m_base && nowMs - m_atMs < 120000 ? &*m_data : nullptr;
+        return m_data && !base.isEmpty () && base == m_base && nowMs - m_atMs < maxAgeMs ? &*m_data : nullptr;
       }
 
+      // Voce 649: il QSO che aspetta ancora il mio 73, a qualunque eta' (nullptr = nessuno, o gia' sistemato)
+      Data const * waiting () const {return m_data && m_waiting ? &*m_data : nullptr;}
+      // il mio 73 e' partito, o il log e' stato chiesto: non c'e' piu' niente da salvare. I dati restano (voce 621)
+      void settle () {m_waiting = false;}
+      QString const& base () const {return m_base;}
+      qint64 ageMs (qint64 nowMs) const {return nowMs - m_atMs;}
+
     private:
+      bool m_waiting {false};
       QString m_base;
       qint64 m_atMs {0};
       std::optional<Data> m_data;
@@ -314,6 +364,13 @@ namespace nbm
     inline bool closesElsewhere (QString const& heldPlace, QString const& place, QString const& reportPlace)
     {
       return !heldPlace.isEmpty () && heldPlace != place && reportPlace != place;
+    }
+
+    // Voce 649: con la stessa stazione, il QSO di adesso (place) e' un altro da quello confermato in heldPlace? Si', se qui le ho
+    // gia' mandato un rapporto: tutti e due vanno nel log
+    inline bool anotherQsoHere (QString const& heldPlace, QString const& place, QString const& reportPlace)
+    {
+      return !heldPlace.isEmpty () && heldPlace != place && reportPlace == place;
     }
 
     // Voce 555: registrazione in attesa della fine del periodo di TX (RR73/73 entrato in aria a periodo iniziato).
