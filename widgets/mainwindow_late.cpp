@@ -677,9 +677,10 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
       if (m_nbmPskVal)
         {
-          auto const f = parseDecodedMessage (msg);
           DecodedText const snrDt {l};
-          if (!f.cq && !f.sender.isEmpty () && f.sender != m_config.my_callsign () && snrDt.snr () <= -20)
+          auto const f = parseDecodedMessage (snrDt.message ());   // voce 643: la riga intera, in quella doppia chi trasmette e' la quarta parola
+          if (!f.cq && !f.sender.isEmpty () && f.sender != QLatin1String ("...") && f.sender != m_config.my_callsign ()
+              && snrDt.snr () <= -20)
             {
               // IC8TEM-Claude (9/12, voce 12): mittente gia' nell'elenco PSKReporter fresco della banda (risposta
               // del filtro a priori): confermata subito, nessuna richiesta in piu' per nominativo
@@ -871,8 +872,6 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   if (w.size () < 2) {*why = "messaggio corto"; return false;}
   if (message.contains ("...")) {*why = "nominativo non risolto"; return false;}
   static QRegularExpression const callRe {R"(^[A-Z0-9]{1,3}/?[A-Z0-9]*\d[A-Z0-9/]*$)"};
-  static QRegularExpression const gridRe {R"(^[A-R]{2}\d\d$)"};
-  static QRegularExpression const rptRe {R"(^R?[+-]\d\d$|^(RR73|RRR|73)$)"};
   // IC8TEM-Claude (12/12, IC8TEM: «per call composti parlo di 6W/IK2HKT oppure 7O73T oppure DL50SANTA»): un DX non
   // standard che non è in ALLCALL7/CALL3 e che non ho ancora decodificato (preso dal cluster o scritto a mano) faceva
   // scartare come «nominativo sconosciuto» proprio le righe tardive del mio QSO. Il nominativo nella casella DX lo
@@ -884,9 +883,7 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
   for (int i = 0; i < w.size (); ++i)
     {
       auto const& x = w[i];
-      if (i == 0 && (x == "CQ" || x == "QRZ" || x == "DE")) continue;
-      if (i == 2 && (gridRe.match (x).hasMatch () || rptRe.match (x).hasMatch ())) continue;
-      if (i >= 2 && x.size () <= 4 && !x.contains (QRegularExpression {"\\d"})) continue;   // CQ DX / CQ EU ...
+      if (nbm::late::notACallsign (w, i)) continue;   // voci 642 e 643: CQ, direzione, «RR73;», locatore, rapporto, scambio
       if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
       ++calls;
       auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;

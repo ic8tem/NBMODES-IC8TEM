@@ -28,6 +28,7 @@
 #include <QHash>   // IC8TEM-Claude (19/12, voce 530): fogli di stile compatti gia' calcolati
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
+#include "NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -5149,15 +5150,20 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // JJ2CJB): una riga della fase tardiva che e' per me e viene dal DX del QSO in corso (es. il suo RR73
   // trovato solo nella fase tardiva) comanda la sequenza, altrimenti si continuava a mandare R-13
   bool lateForMyQso = false;
+  // IC8TEM-Claude (22/12, voce 643): la riga doppia di una DXpedition, «A RR73; B <DX> -10», guida la sequenza come nel percorso
+  // normale: RR73 per A, rapporto per B. Non in Fox e in Hound, che hanno la loro strada
+  auto const lateDual = m_nbmLateLine && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp
+    ? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {};
+  DecodedText const seqText {lateDual.isEmpty () ? decodedtext : DecodedText {lateDual}};
   if (m_nbmLateLine)
     {
-      auto const w = decodedtext.message ().simplified ().split (' ');
+      auto const w = seqText.message ().simplified ().split (' ');
       auto const dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
       lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
       if (lateForMyQso) LOG_INFO ("FASE TARDIVA: riga per il QSO in corso, guida la sequenza: " << decodedtext.message ().toStdString ());
-      if (lateForMyQso) nbmRepeatNoteDecode (decodedtext.message ());   // risposta del DX: ripetizioni da capo
+      if (lateForMyQso) nbmRepeatNoteDecode (seqText.message ());   // risposta del DX: ripetizioni da capo
       // voci 250-251: anche le righe tardive dicono che il DX e' vivo; revisione 1.9.0: con la chiave del periodo, cosi'
       // una riga di un periodo gia' superato non riaccende «DX occupato» (vedi nbm::jtdxseq::noteBusy)
       nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));
@@ -5189,8 +5195,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // nbmTxSwitchLate decide se il cambio va in aria adesso (finche' si decodifica) o al prossimo periodo
       bool const restartBefore = m_restart;
       QString const onAir = m_currentMessage;
-      nbmWeakRr73Collect (decodedtext);   // voce 237 (revisione): anche il 73 trovato dalla fase tardiva ferma gli RR73 in piu'
-      auto_sequence (decodedtext, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
+      nbmWeakRr73Collect (seqText);   // voce 237 (revisione): anche il 73 trovato dalla fase tardiva ferma gli RR73 in piu'
+      auto_sequence (seqText, ui->sbFtol->value (), std::numeric_limits<unsigned>::max ());
       if (!restartBefore) nbmTxSwitchLate (onAir);
     }
   postDecode (true, decodedtext.string ());

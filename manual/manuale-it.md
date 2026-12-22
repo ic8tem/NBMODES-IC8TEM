@@ -310,6 +310,11 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
   parte sempre. Sui registri veri il tempo di Decodium scende del 48% (2 righe perse su 19) e, con la banda affollata,
   del 5,5% (11 righe perse su 1090); nessuna riga persa conteneva il nominativo dell'operatore. Su Windows 7 non cambia
   niente: lì Decodium non parte. Vedi «FT8 e FT4 in tre tempi».
+- **La fase tardiva non butta più via i CQ direzionali** (voce 642, IK0NHT): «CQ DX», «CQ POTA» e simili si scartavano
+  come messaggi sbagliati. Lo stesso per le righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e per gli
+  scambi dei contest (voce 643). Nei suoi registri le righe perse così erano 43 in tre giorni. I nominativi devono essere
+  noti come prima. La Multi Answer ora legge bene le righe doppie: prima poteva mettere in coda la parola «RR73;». Vedi «FT8
+  e FT4 in tre tempi».
 - **Motore sensibile** (voci 575 e 582): un 73, RR73 o RRR dubbio («?») di un'altra stazione non chiude più il tuo QSO;
   lo chiude solo se viene dal tuo DX ed è per te. Il doppio clic su una riga col «?» ora vale come su una riga sicura
   (prima non faceva niente, nemmeno su un CQ); le scelte automatiche continuano a scartarla. Vedi «Motore sensibile
@@ -2707,15 +2712,15 @@ Sui PC lenti (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15 secondi) D
 
 Prima di mostrare una riga tardiva NBMODES controlla che sia credibile:
 
-- il messaggio deve avere un formato normale (nominativi, locatore, rapporto, RR73/RRR/73);
+- il messaggio deve avere un formato normale: nominativi, locatore, rapporto, RR73/RRR/73, ma anche CQ direzionali («CQ DX», «CQ POTA»), righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e scambi dei contest. Un CQ con un numero («CQ 253») si scarta;
 - **ogni nominativo** deve essere noto: presente in ALLCALL7.TXT o CALL3.TXT, oppure sentito nell'ultima ora, oppure il tuo, oppure quello scritto nella casella **Nominativo DX** (anche nella forma base: se nella casella c'è IK0NHT/P vale anche IK0NHT, e viceversa);
-- una riga con un nominativo non risolto («<...>») viene scartata.
+- una riga con un nominativo non risolto («<...>») viene scartata. In una riga doppia può restare non risolto solo chi trasmette.
 
 Le righe tardive passano poi dagli stessi filtri delle righe normali (vedi «Filtri» più avanti). Una riga tardiva **per te** nascosta da un filtro di visibilità (per esempio già lavorati o LoTW) resta nascosta solo in Attività di banda: arriva comunque alla finestra Frequenza RX e alla Multi Answer.
 
 ### Cosa si vede
 
-Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
+Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva, anche dentro la riga doppia di una DXpedition), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
 
 Nelle righe deboli (−20 dB o meno) il mittente viene confrontato con PSK Reporter: se risulta attivo, a fine riga compare **✓PSK**. È solo una conferma: un mittente che non è su PSK Reporter non viene mai scartato per questo.
 
