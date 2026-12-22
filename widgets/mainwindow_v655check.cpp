@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (22/12, voci 655-658, CE3SX): prove senza schermo nel programma vero, solo con NBM_TEST_GUI e
-// NBM_V655_CHECK=<file> (ctest test_wsjtx_tx1_*, test_wsjtx_clear_dx_*, test_wsjtx_waterfall_lines).
+// NBM_V655_CHECK=<file> (ctest test_wsjtx_tx1_*, test_wsjtx_clear_dx_*, test_wsjtx_waterfall_lines, test_wsjtx_band_pills).
 // IC8TEM: «tutto deve essere visibile in tutte le gui»: ogni parte passa in rassegna vista normale, Classica, compatta, Vista
 // 1024, JTDX e MSHV, in chiaro e in scuro. NBM_V655_PART dice quale (NBM_V655_SIZE=LxA: tutte le viste a questa misura):
+//   bande    voce 656: una banda tolta con la sua pillola, QO-100 compresa, sparisce da pulsanti e tendine di ogni vista; messa
+//            si vede
 //   dx       voce 655: «Pulisci DX» c'e' in ogni vista, intero e vicino al DX; svuota nominativo, locatore e rapporti; non taglia
 //            una trasmissione e non confonde la Multi Answer
 //   tx1      voce 658: il doppio clic salta Tx1 e la scelta resta dopo Esc, F4, un DX nuovo, Hound, Pile-up, cambio di modo e
@@ -21,6 +23,7 @@
 #include <QAbstractButton>
 #include <QAction>
 #include <QCoreApplication>
+#include <QDialog>
 #include <QDir>
 #include <QEventLoop>
 #include <QFile>
@@ -34,6 +37,7 @@
 
 #include "Logger.hpp"
 #include "widegraph.h"
+#include "NbmBandVisibility.hpp"
 
 void MainWindow::nbmV655Check (QString const& file)
 {
@@ -397,6 +401,73 @@ void MainWindow::nbmV655Check (QString const& file)
                   m_nbmMaTxMsgs.clear ();
                 }
              << [=] {if (m_nbmMaAct) m_nbmMaAct->setChecked (false); key (Qt::Key_Escape);};
+    }
+  else if (part == QLatin1String ("bande"))
+    {
+      // le bande che si vedono in questo momento, con la loro scritta: pulsanti e tendine (non l'elenco delle frequenze)
+      auto seen = [this] {
+          QStringList all, r;
+          for (auto const& b : nbm::bandButtons ()) all << QString::fromLatin1 (b.label);
+          auto note = [&all, &r] (QString text) {
+              text.remove (QChar {0x200E}).remove (QLatin1Char ('&'));
+              if (all.contains (text) && !r.contains (text)) r << text;
+            };
+          for (auto * b : findChildren<QPushButton *> ()) if (b->isVisible ()) note (b->text ());
+          for (auto * c : findChildren<QComboBox *> ())
+            if (c->isVisible () && c != ui->bandComboBox) for (int i = 0; i < c->count (); ++i) note (c->itemText (i));
+          return r;
+        };
+      // come fa l'operatore: Vista › Pulsanti dei modi e delle bande…, le pillole, «Applica». La finestra e' modale
+      auto pick = [this] (QList<QPair<QString, bool>> const& wanted) {
+          bool done = false;
+          QTimer::singleShot (0, this, [wanted, &done] {
+              auto * dlg = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+              if (!dlg) return;
+              int found = 0;
+              for (auto * b : dlg->findChildren<QPushButton *> ())
+                for (auto const& w : wanted)
+                  if (b->property ("nbmBand").toString () == w.first)
+                    {
+                      ++found;
+                      if (b->isChecked () != w.second) b->click ();
+                    }
+              done = found == wanted.size ();
+              if (done) dlg->accept (); else dlg->reject ();
+            });
+          auto * a = findChild<QAction *> (QStringLiteral ("nbmActModeBandButtons"));
+          if (a) a->trigger ();
+          return done;
+        };
+      QString const qo100 = QStringLiteral ("QO-100"), b40 = QStringLiteral ("40 m"), b20 = QStringLiteral ("20 m");
+      *steps << [=] {
+          if (isMaximized ()) showNormal ();
+          nbmDropAlerts ();
+          act (QStringLiteral ("nbmActViewNormal"));
+          m_settings->remove (QStringLiteral ("NBM/HiddenBands"));   // le impostazioni di una prova di prima
+          m_settings->remove (QStringLiteral ("NBM/ShownBands"));
+          m_settings->setValue (QStringLiteral ("NBM/Qo100/Enabled"), false);
+          nbmApplyHiddenBands ();
+          mode (ui->actionFT8);
+        };
+      everyView ([=] (QString const& where, QString const& view) {
+          bool const listOnly = view == QLatin1String ("JTDX");   // li' le bande sono solo nell'elenco delle frequenze
+          bool ok = pick ({{QStringLiteral ("40m"), false}, {qo100, true}});
+          auto r = seen ();
+          check (where + QStringLiteral (", tolti i 40 m e messa QO-100"), ok && (listOnly ? r.isEmpty () : r.contains (b20) && !r.contains (b40) && r.contains (qo100)),
+                 listOnly ? QStringLiteral ("nessun pulsante di banda ") + r.join (QStringLiteral (", ")) : r.join (QStringLiteral (", ")));
+          ok = pick ({{QStringLiteral ("40m"), true}, {qo100, false}});
+          r = seen ();
+          check (where + QStringLiteral (", rimessi i 40 m e tolta QO-100"), ok && (listOnly ? r.isEmpty () : r.contains (b20) && r.contains (b40) && !r.contains (qo100)),
+                 listOnly ? QStringLiteral ("nessun pulsante di banda ") + r.join (QStringLiteral (", ")) : r.join (QStringLiteral (", ")));
+        });
+      *steps << [=] {
+          // coi pulsanti VHF / UHF QO-100 tornava da sola
+          bool const vhf = ui->actionVHF_UHF_Buttons->isChecked ();
+          if (!vhf) ui->actionVHF_UHF_Buttons->trigger ();
+          auto const r = seen ();
+          check (QStringLiteral ("pulsanti VHF / UHF, QO-100 tolta"), !r.isEmpty () && !r.contains (qo100), r.join (QStringLiteral (", ")));
+          if (!vhf) ui->actionVHF_UHF_Buttons->trigger ();
+        };
     }
   else if (part == QLatin1String ("cascata"))
     {
