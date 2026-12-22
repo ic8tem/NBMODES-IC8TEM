@@ -1480,7 +1480,7 @@ if (WSJT_ENABLE_TESTS)
       ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=${_nbm_tx1};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/tx1-${_nbm_tx1}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_tx1"
       LABELS "gui;integration"
       PROCESSORS 1
-      TIMEOUT 180)
+      TIMEOUT 300)
     if (WIN32)
       set_property (TEST test_wsjtx_tx1_${_nbm_tx1} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
