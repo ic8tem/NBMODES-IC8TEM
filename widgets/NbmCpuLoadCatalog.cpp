@@ -206,7 +206,7 @@ namespace nbm
         {"psk_spot", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "PSK Reporter spotting"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Reporting"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every decoded line goes in a cache, a packet every 2 minutes"), 0.1, 0.5, false, false, false, {}, 0,
          nullptr},
-        {"cloudlog", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Send frequency and mode to Cloudlog or Wavelog"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Reporting"),
+        {"cloudlog", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Send frequency and mode to Cloudlog or Wavelog"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Settings › Advanced"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "a request a second while frequency or mode change, otherwise one a minute"), 0.3, 0.5, false, false,
          false, {}, 0, nullptr},
         {"wspr_heard", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "WSPR: who copied you (WSPRnet)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Accessories › Windows"),

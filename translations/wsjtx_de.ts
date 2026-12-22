@@ -22884,6 +22884,8 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>von der CPU gezeichnet: weniger als 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>von der CPU gezeichnet: weniger als 6 GB RAM</translation>
@@ -34245,6 +34247,8 @@ Schalten Sie das Funkgerät jetzt von Hand auf Empfang (oder aus).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>unlesbare Antwort</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34561,6 +34565,8 @@ Schalten Sie das Funkgerät jetzt von Hand auf Empfang (oder aus).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH-Zugang abgelehnt: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

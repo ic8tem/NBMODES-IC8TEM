@@ -23620,6 +23620,8 @@ Callsign, SNR i dB, afstand eller land, minutter siden. ⧉ åbner den fulde lis
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>tegnet af CPU&apos;en: mindre end 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>tegnet af CPU&apos;en: mindre end 6 GB RAM</translation>
@@ -35070,6 +35072,8 @@ Skift radioen manuelt til modtagelse (eller sluk den) nu.</translation>
     <message>
         <source>unreadable answer</source>
         <translation>ulæseligt svar</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -35386,6 +35390,8 @@ Skift radioen manuelt til modtagelse (eller sluk den) nu.</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH-adgang afvist: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

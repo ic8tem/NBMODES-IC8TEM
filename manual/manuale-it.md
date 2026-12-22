@@ -3645,7 +3645,7 @@ K1ABC è già nel log. Nel periodo dopo, se W9XYZ manda `R-12`, riceve il suo RR
 | **Prima i DXCC non confermati su LoTW** | spento | spinta in coda, mai una TX in più |
 | **Sblocca gli slot TX (MSHV-IC8TEM)** | spento | toglie i limiti di LZ2HV |
 | **L'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)** | acceso | la regola W2 |
-| **Registra in automatico i QSO della Multi Answer, senza la finestra Log QSO** | spento | ogni QSO va nel log quando finisce (RR73/73), anche con «Chiedi di registrare il QSO» acceso; il pulsante Log QSO premuto da te apre ancora la finestra |
+| **Registra in automatico i QSO della Multi Answer, senza la finestra Log QSO** | spento | ogni QSO va nel log quando finisce (RR73/73), anche con «Avvisami di registrare il QSO» acceso; il pulsante Log QSO premuto da te apre ancora la finestra |
 | **Log della Multi Answer** (unito / in un file ADIF a parte) | unito | vedi sotto |
 
 **Log unito o diviso.** *Unito*: i QSO della Multi Answer vanno nel log di sempre, in UDP e nei log in rete, come gli

@@ -22315,6 +22315,8 @@ Indicatif, SNR en dB, distance ou pays, minutes écoulées. ⧉ ouvre la liste c
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>affiché par le CPU : moins de 3 Go de RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>affiché par le CPU : moins de 6 Go de RAM</translation>
@@ -33790,6 +33792,8 @@ Passez maintenant la radio en réception à la main (ou éteignez-la).</translat
     <message>
         <source>unreadable answer</source>
         <translation>réponse illisible</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34106,6 +34110,8 @@ Passez maintenant la radio en réception à la main (ou éteignez-la).</translat
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>Accès HamQTH refusé : %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

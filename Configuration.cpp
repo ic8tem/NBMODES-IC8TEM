@@ -6950,7 +6950,7 @@ void Configuration::impl::nbm_more_build ()
     QVector<QPair<QString, QVariant>> themes;
     for (auto const& name : nbm::themeNames ()) themes.push_back ({nbm::themeLabel (name), name});
     label_row (ui_->gridLayout_4, tr ("Theme:"), m->combo ("NBM/Theme", nbm::defaultThemeName (), themes,
-                                                           tr ("Colours of the whole program. Changes at once, without restart. Same choice as View › Theme")));
+                                                           tr ("Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme")));
     full_row (ui_->gridLayout_4, m->check ("NBM/PrefixBesideCountry", false, tr ("Country prefix beside the name"),
                                            tr ("Writes the country prefix before the country name on the decoded lines (IT9 Sicily).")));
     full_row (ui_->gridLayout_4, m->check ("NBM/MenuTips", true, tr ("Menu tooltips"),

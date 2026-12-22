@@ -64,6 +64,7 @@
   - **669** (bassa, dalla 634): «Uscita I/Q per QMAP/MAP65» cambiata dalla linguetta CPU LOAD in trasmissione poteva ammutolire l'audio in aria. Ora si applica a fine TX. Prova: `test_nbm_map65_window` neverWhileTransmitting.
   - **670** (media, dalla 522): radio accesa dopo NBMODES: gli spot a PSK Reporter partivano senza nominativo e locatore di chi riceve. Prova: `test_pskreporter_transport` waitsForTheStationCallsign.
   - **671** (bassa, dalla 631): con un secondo NBMODES e MAP65 aperti l'avviso dell'aggiornamento diceva solo il primo motivo. Ora dice quello di adesso. Prova: `test_nbm_update_restart`.
+- **672** (media, sessione generale, dal controllo voce per voce del 22/12): unendo due rami, git incollava due testi vicini delle traduzioni in un solo messaggio e il primo usciva in inglese: 67 testi in 22 lingue, 8 in italiano. FATTA il 22/12, con gli 11 testi della ricerca nel manuale (voce 498) mai tradotti e tre testi col nome o il posto sbagliato (voci 553 e 615). Prova: `test_nbm_defaults` translationsKeepOneTextPerMessage.
 - **Richieste di IC8TEM su Decodium nella fase tardiva** (22/12), alla 558:
   - **601** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`): scelta Automatico / Sempre / Mai in Decodifica › Motore Decodium (SuperLDPC); in Automatico si spegne fino alla chiusura se dopo 10 periodi trova da solo meno del 3% delle righe. Resta la prova in aria.
   - **602** FATTA il 22/12 (stesso ramo, `test_nbm_late_batch`): sui PC lenti Decodium salta i primi 4 periodi dopo l'avvio. Resta la prova su un PC vecchio.

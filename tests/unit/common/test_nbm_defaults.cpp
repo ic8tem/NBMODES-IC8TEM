@@ -1,5 +1,6 @@
 // IC8TEM-Claude (7/12): file delle impostazioni di serie (defaults/nbmodes-defaults.ini)
 #include <QtTest>
+#include <QDir>
 #include <QFile>
 #include "widgets/NbmDefaults.hpp"
 
@@ -50,6 +51,31 @@ private Q_SLOTS:
     for (auto const& e : f.entries)
       if (e.key.startsWith ("colore."))
         QVERIFY2 (typed (e.value).value<QColor> ().isValid (), qPrintable (e.key));
+  }
+
+  // IC8TEM-Claude (22/12, voce 672): unendo due rami git incollava due testi vicini in un solo <message>: Qt tiene l'ultimo e
+  // l'altro usciva in inglese. Ne aveva 67, in 22 lingue. Un messaggio ha un testo e una traduzione
+  void translationsKeepOneTextPerMessage ()
+  {
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
+    auto const files = dir.entryList ({QStringLiteral ("wsjtx_*.ts")}, QDir::Files);
+    QVERIFY (files.size () > 20);
+    for (auto const& name : files)
+      {
+        QFile in {dir.filePath (name)};
+        QVERIFY2 (in.open (QIODevice::ReadOnly), qPrintable (name));
+        int sources = 0, translations = 0, line = 0;
+        while (!in.atEnd ())
+          {
+            auto const text = in.readLine ();
+            ++line;
+            if (text.contains ("<message")) sources = translations = 0;
+            if (text.contains ("<source>")) ++sources;
+            if (text.contains ("<translation")) ++translations;
+            if (text.contains ("</message>"))
+              QVERIFY2 (sources == 1 && translations <= 1, qPrintable (QStringLiteral ("%1:%2").arg (name).arg (line)));
+          }
+      }
   }
 
   // IC8TEM-Claude (22/12, voce 664): «AP storico» si mandava solo al decoder multithread: chi l'ha spento restava senza le

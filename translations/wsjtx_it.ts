@@ -3425,8 +3425,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Theme</source>
-        <translation>Colori di tutto il programma. Cambia subito, senza riavvio. Stessa scelta di Vista › Tema</translation>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Colori di tutto il programma. Cambia subito, senza riavvio. Stessa scelta di Vista › Aspetto › Tema</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
@@ -6561,6 +6561,10 @@ Errore: %2 - %3</translation>
 </context>
 <context>
     <name>LiveAudioTestController</name>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>La finestra non si è accorta che l&apos;audio di ricezione JTTY stava arrivando.</translation>
+    </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="97"/>
         <source>Timed out after 110 seconds.</source>
@@ -14486,6 +14490,8 @@ Suffissi di tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3479"/>
         <source>Show the Status, Queues and lists and Decode cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
         <translation>Mostra le schede Stato, Code e liste e Decodifica in una finestra propria, da mettere dove vuoi (anche nelle viste compatta, MSHV e JTDX)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
         <source>Status and receive options cards in a separate window</source>
         <translation>Schede Stato e Opzioni ascolto in una finestra separata</translation>
@@ -18021,6 +18027,8 @@ Controlla l&apos;antenna</translation>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3042"/>
         <source>Decode ▾</source>
         <translation>Decodifica ▾</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
         <source>Decoders</source>
         <translation>Decoder</translation>
@@ -21688,6 +21696,8 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="20"/>
         <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com data</source>
         <translation>DXCC, zone, distanza e QSO nel log del nominativo DX (in grassetto ciò che è nuovo) e dati di QRZ.com</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
         <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
         <translation>DXCC, zone, distanza e QSO nel log del nominativo DX (in grassetto ciò che è nuovo) e dati di QRZ.com o HamQTH</translation>
@@ -22911,6 +22921,8 @@ Avvio?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Trasponder invertente: la salita va trasmessa in LSB (Impostazioni › Radio › Modo su «Nessuno» e VFO di TX in LSB/LSB-D sulla radio), altrimenti i toni FT8 arrivano capovolti.</translation>
+    </message>
+    <message>
         <source>JT65: maximum decodes per period</source>
         <translation>JT65: massimo di decodifiche per periodo</translation>
     </message>
@@ -24169,6 +24181,8 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Trasponder invertente: la salita va trasmessa in LSB (Impostazioni › Radio › Modo su «Nessuno» e VFO di TX in LSB/LSB-D sulla radio), altrimenti i toni FT8 arrivano capovolti.</translation>
+    </message>
+    <message>
         <source>JT65: maximum decodes per period</source>
         <translation>JT65: massimo di decodifiche per periodo</translation>
     </message>
@@ -25188,6 +25202,8 @@ Cifra + mio suffisso = %SO   Cifra + suo suffisso = %SH</translation>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>disegnato dalla CPU: meno di 3 GB di RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>disegnato dalla CPU: meno di 6 GB di RAM</translation>
@@ -33458,6 +33474,53 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <source>The PDF manual could not be opened: %1</source>
         <translation>Non è stato possibile aprire il manuale PDF: %1</translation>
     </message>
+    <message>
+        <source>Manual</source>
+        <translation>Manuale</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>Cerca nel manuale (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>Scrivi una o più parole, in qualunque ordine. I risultati si aprono sotto questa riga: Invio apre il primo, le frecce scelgono, Esc chiude. Trova anche le voci di menu (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>Punto precedente della pagina in cui compaiono le parole cercate</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>Punto successivo della pagina in cui compaiono le parole cercate</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>Preparo l&apos;indice della ricerca…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>Menu</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>Nessun risultato per «%1». Prova con meno parole o con altre.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>Nessun risultato · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n risultato per «%1» · Invio apre, le frecce scelgono, Esc chiude · %2 ms</numerusform>
+            <numerusform>%n risultati per «%1» · Invio apre, le frecce scelgono, Esc chiude · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>Dove si trova: ☰ › %1</translation>
+    </message>
 </context>
 <context>
     <name>nbm::MshvCompanion</name>
@@ -33583,7 +33646,7 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
         <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
-        <translation>Ogni QSO va nel log quando finisce (RR73/73), anche con «Chiedi di registrare il QSO» acceso. Un QSO già registrato negli ultimi 10 minuti (stesso nominativo, banda e modo) non si registra due volte.</translation>
+        <translation>Ogni QSO va nel log quando finisce (RR73/73), anche con «Avvisami di registrare il QSO» acceso. Un QSO già registrato negli ultimi 10 minuti (stesso nominativo, banda e modo) non si registra due volte.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
@@ -35442,7 +35505,7 @@ Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (ca
         <location filename="../widgets/NbmSettingsImport.cpp" line="636"/>
         <location filename="../widgets/NbmSettingsImport.cpp" line="987"/>
         <source>Prompt me to log QSO</source>
-        <translation>Chiedi di registrare il QSO</translation>
+        <translation>Avvisami di registrare il QSO</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="461"/>
@@ -37219,6 +37282,8 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>risposta non leggibile</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -37535,6 +37600,8 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>Accesso a HamQTH rifiutato: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

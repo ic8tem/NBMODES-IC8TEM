@@ -23493,6 +23493,8 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>CPUで描画: RAMが3 GB未満</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>CPUで描画: RAMが6 GB未満</translation>
@@ -34936,6 +34938,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <source>unreadable answer</source>
         <translation>読み取れない応答</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -35251,6 +35255,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH へのアクセスが拒否されました: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>

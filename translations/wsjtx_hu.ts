@@ -22643,6 +22643,8 @@ Hívójel, SNR dB-ben, távolság vagy ország, hány perce. A ⧉ megnyitja a t
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>a CPU rajzolja: kevesebb mint 3 GB RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>a CPU rajzolja: kevesebb mint 6 GB RAM</translation>
@@ -33937,6 +33939,8 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
     <message>
         <source>unreadable answer</source>
         <translation>olvashatatlan válasz</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34252,6 +34256,8 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH hozzáférés elutasítva: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
