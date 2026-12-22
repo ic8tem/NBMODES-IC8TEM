@@ -147,6 +147,9 @@ QString MainWindow::nbmCrossbandRefusal (qint64 tolerance) const
 
 bool MainWindow::nbmCrossbandTxOk (bool starting)
 {
+  // voce 660: frequenza cambiata mentre la radio confermava il Doppler. Fino alla conferma la radio e' ancora sul satellite: la TX
+  // aspetta (si riprova al giro dopo), anche andando su una banda senza coppia
+  if (starting && m_operatingFrequency.queued ()) return false;
   if (!nbmCrossbandEngaged ())
     {
       m_nbmXbandLastRefusal.clear ();

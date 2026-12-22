@@ -11053,12 +11053,6 @@ void Configuration::impl::satellite_rig (SatelliteRig const& rig)
             << int (wanted.tx) << ", split " << wanted.split << ", duplex " << wanted.duplex);
   satellite_rig_ = wanted;
   satellite_due_ = true;
-  if (!split_mode ())   // la frequenza TX della banda di prima non deve riaccendere lo split
-    {
-      cached_rig_state_.split (false);
-      cached_rig_state_.tx_frequency (0);
-      cached_rig_state_.frequency_request (RigFrequency::Path::Tx, {});
-    }
   // il modo lo decide di nuovo il programma, come a ogni cambio di banda fatto dalla finestra
   auto const previous = radio_mode_policy_.state ();
   radio_mode_policy_.configure (Transceiver::UNK);
@@ -11086,8 +11080,9 @@ void Configuration::impl::satellite_nudge ()
 {
   if (!satellite_due_ || !rig_active_) return;
   if (cached_rig_state_.online () && cached_rig_state_.frequency () && !reread_rx_frequency_
+      && !frequency_adapter_.snapshot (RigFrequency::Path::Rx).pending
       && frequency_change_allowed (RigFrequencyChangePolicy::ChangeKind::NominalQsy)) send_transceiver ();
-  else satellite_nudge_later ();   // radio non ancora letta o in trasmissione: dopo
+  else satellite_nudge_later ();   // radio non ancora letta, in trasmissione, o con una frequenza in viaggio: dopo
 }
 
 void Configuration::impl::send_transceiver (MODE mode)
@@ -11103,6 +11098,14 @@ void Configuration::impl::send_transceiver (MODE mode)
       cached_rig_state_.tx_audio (false);
       nbm::guiwatch::setTxRequested (false);
       LOG_WARN ("Cane da guardia (voce 494): TX fermata a finestra ferma, alla radio si manda PTT spento");
+    }
+  // voce 660: la frequenza TX della banda di prima non deve riaccendere lo split. Qui e non in satellite_rig: un cambio di banda
+  // rifiutato toglie e rimette la banda satellite senza comandi in mezzo, e la salita deve restare
+  if (satellite_due_ && !split_mode ())
+    {
+      cached_rig_state_.split (false);
+      cached_rig_state_.tx_frequency (0);
+      cached_rig_state_.frequency_request (RigFrequency::Path::Tx, {});
     }
   auto command = cached_rig_state_;
   command.mode (mode);

@@ -1485,6 +1485,55 @@ private slots:
     QCOMPARE (d.cached_rig_state_.frequency (), Radio::Frequency {435612000});
   }
 
+  // Un cambio di banda rifiutato toglie e rimette la banda satellite senza nessun comando in mezzo: la salita deve restare, se no
+  // la TX dopo partiva dal dial di discesa. E l'uscita dal satellite non parte da sola sulla frequenza vecchia se quella nuova sta
+  // aspettando la risposta della radio
+  void satelliteLeftAndTakenAgainKeepsTheUplink ()
+  {
+    using Kind = RigFrequencyChangePolicy::ChangeKind;
+    using Path = RigFrequency::Path;
+    auto& d = dialog ();
+    d.rig_params_.rig_name = TransceiverFactory::basic_transceiver_name_;
+    d.rig_params_.ptt_type = TransceiverFactory::PTT_method_VOX;
+    d.rig_params_.split_mode = TransceiverFactory::split_mode_none;
+    d.data_mode_ = Configuration::data_mode_none;
+    d.initialize_models ();
+    QVERIFY (configuration_->transceiver_online ());
+    QTRY_VERIFY_WITH_TIMEOUT (d.cached_rig_state_.online (), 8000);
+    d.rig_is_dummy_ = false;                               // come una radio vera, con modo e split
+    auto const idle = [&d] {
+      return !d.cached_rig_state_.frequency_request (Path::Rx) && !d.cached_rig_state_.frequency_request (Path::Tx);
+    };
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (configuration_->transceiver_frequency (435612000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    QVERIFY (configuration_->transceiver_tx_frequency (145993000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    // la «None» accetta la TX solo al PTT e la richiesta riparte ogni mezzo secondo: rimetterebbe lei la salita persa
+    d.frequency_adapter_.cancel_pending ();
+    QSignalSpy commands {&d, &Configuration::impl::set_transceiver};
+    auto const command = [&commands] (int i) {return qvariant_cast<Transceiver::TransceiverState> (commands.at (i).at (0));};
+
+    configuration_->satellite_rig ({});
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (commands.isEmpty ());
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
+    QVERIFY (command (0).satellite () && command (0).duplex () && command (0).split ());
+    QCOMPARE (command (0).frequency (), Radio::Frequency {435612000});
+    QCOMPARE (command (0).tx_frequency (), Radio::Frequency {145993000});
+
+    commands.clear ();
+    QVERIFY (d.frequency_adapter_.submit ({d.frequency_adapter_.generation (), 900000, Path::Rx, 435611700}, {}));
+    configuration_->satellite_rig ({});
+    d.satellite_nudge ();
+    QVERIFY (commands.isEmpty ());
+    d.frequency_adapter_.cancel_pending ();
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
+    QVERIFY (!command (0).satellite () && !command (0).split ());
+    QCOMPARE (command (0).tx_frequency (), Radio::Frequency {0});
+    QCOMPARE (d.cached_rig_state_.tx_frequency (), Radio::Frequency {0});
+  }
+
   void enginesThatGiveTheTransmitVfoItsOwnMode ()
   {
     auto const& f = dialog ().transceiver_factory_;

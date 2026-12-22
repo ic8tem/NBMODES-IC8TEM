@@ -74,6 +74,8 @@ public:
   // sola al PTT (Outcome Deferred). Le radio che cambiano il VFO di trasmissione solo li' non la confermano mai prima: chi la
   // aspettava per trasmettere aspettava per sempre
   bool deferred (Path) const;
+  // Una frequenza nuova aspetta che la radio confermi la correzione di prima: fino ad allora la radio e' ancora la', non si trasmette
+  bool queued () const;
   bool requestNominal (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTx (Frequency, Dispatch const&, bool dispatchToRig = true);
   bool requestTxPlan (TxPlan const&, Dispatch const&, bool dispatchToRig = true,
@@ -98,6 +100,8 @@ private:
     Frequency nominal = 0;
     Delta correction = 0;
     RigFrequency::Basis basis = RigFrequency::Basis::Retained;
+    bool correctionOnly = false;       // la frequenza e' quella che la radio ha gia': si sposta di una correzione
+    bool queued = false;               // in fila dietro una correzione
   };
   struct PathState
   {

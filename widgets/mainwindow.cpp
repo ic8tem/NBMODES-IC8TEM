@@ -1773,6 +1773,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
                && result.request.path == RigFrequency::Path::Rx ? result.applied : Frequency {0};
              if (result.outcome == RigFrequency::Outcome::Established
                  && result.request.path == RigFrequency::Path::Rx
+                 && !m_operatingFrequency.snapshot ().pendingRx   // voce 660: e' la risposta a quella di prima
                  && !m_operatingFrequency.recoveryRequired () && m_operatingFrequency.rx ())
                m_nbmLastGoodDial = m_operatingFrequency.rx ();
              if (result.outcome == RigFrequency::Outcome::Established)
@@ -12414,7 +12415,8 @@ bool MainWindow::startTx2()
   if (nbmGuiWatchTxHeld ()) return false;
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
   // anche qui niente TX con la coppia crossband se la radio non e' sul dial TX calcolato
-  if (g_iptt == 0 && m_nbmXbandOn && !nbmCrossbandTxOk (true)) return false;
+  // voce 660: anche a coppia spenta, per la frequenza nuova ancora in fila
+  if (g_iptt == 0 && !nbmCrossbandTxOk (true)) return false;
   // IC8TEM-Claude (11/12, revisione voce 212): stesso avvio diretto (JTTY, PTT a VOX): anche il blocco della TX fra
   // istanze, che altrimenti si controlla solo in guiUpdate
   if (g_iptt == 0 && !nbmTxLockOk ()) return false;
@@ -18784,6 +18786,8 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
         }
       return false;
     }
+  if (m_operatingFrequency.queued ())   // voce 660
+    LOG_INFO ("CAT: " << frequency << " Hz in fila, parte appena la radio conferma la correzione di prima");
   ++m_nbmBandPillSeq;   // IC8TEM-Claude (16/12, voce 453): una richiesta nuova annulla il controllo della pillola di prima
   // IC8TEM-Claude (22/12, voce 572): a radio non ancora collegata la banda scelta dall'operatore e' la QRG da ricordare: con
   // «torna all'ultima frequenza» il collegamento tardivo riporterebbe la radio su quella di prima

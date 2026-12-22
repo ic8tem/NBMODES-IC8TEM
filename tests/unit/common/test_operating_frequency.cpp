@@ -895,6 +895,102 @@ private slots:
     QVERIFY (!frequency.deferred (Path::Tx));
   }
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): col Doppler parte una correzione a ogni periodo e la radio la conferma dopo mezzo
+  // secondo. Un clic su un'altra banda in quel momento veniva rifiutato in silenzio: adesso aspetta il suo turno
+  void newFrequencyWhileACorrectionIsOnItsWay ()
+  {
+    for (auto path : {Path::Rx, Path::Tx})
+      for (bool accepted : {true, false})
+        {
+          Owner frequency {rf};
+          connectOwner (frequency);
+          IndependentRig rig;
+          auto const nominal = [&] { return path == Path::Rx ? frequency.rx () : frequency.tx (); };
+          auto const corrected = [&] { return path == Path::Rx ? frequency.correctedRx () : frequency.correctedTx (); };
+          auto const pending = [&] {
+            auto const s = frequency.snapshot ();
+            return path == Path::Rx ? s.pendingRx : s.pendingTx;
+          };
+          auto const request = [&] (Radio::Frequency f) {
+            return path == Path::Rx ? frequency.requestNominal (f, std::ref (rig)) : frequency.requestTx (f, std::ref (rig));
+          };
+          QVERIFY (frequency.requestNominal (rf, std::ref (rig)));
+          rig.establish (frequency, 0);
+          QVERIFY (frequency.requestTx (intermediate, std::ref (rig)));
+          rig.establish (frequency, 1);
+          auto const before = nominal ();
+          auto const correction = path == Path::Rx ? -690 : 231;
+          frequency.setDesiredCorrection (-690, 231);
+          QVERIFY (frequency.applyCorrection (path, idle, true, std::ref (rig)));
+          QVERIFY (pending () && !frequency.queued ());
+          frequency.setDesiredCorrection (0, 0);
+          QVERIFY (!request (before));                        // cambia solo la correzione: aspetta, come sempre
+          QCOMPARE (rig.commands.size (), 3);
+
+          rig.accepted = accepted;
+          QCOMPARE (request (14074000), accepted);
+          QCOMPARE (rig.commands.size (), 4);
+          QCOMPARE (nominal (), accepted ? Radio::Frequency {14074000} : before);
+          QCOMPARE (frequency.queued (), accepted);
+          QVERIFY (pending ());
+          rig.establish (frequency, 2);                       // la radio risponde alla correzione
+          QVERIFY (!frequency.recoveryRequired ());
+          QCOMPARE (frequency.queued (), accepted);
+          QCOMPARE (pending (), accepted);
+          if (!accepted)                                      // rifiutata: vale ancora quella di prima
+            {
+              QCOMPARE (corrected (), before + correction);
+              continue;
+            }
+          QCOMPARE (rig.commands.last ().target, Radio::Frequency {14074000});
+          rig.result (frequency, 3, Outcome::Pending, Basis::Retained);   // adesso la sta eseguendo
+          QVERIFY (pending () && !frequency.queued ());
+          QVERIFY (!request (7074000));                       // una frequenza nuova in viaggio ferma ancora la prossima
+          QCOMPARE (nominal (), Radio::Frequency {14074000});
+          rig.establish (frequency, 3);
+          QVERIFY (!pending () && !frequency.queued ());
+          QCOMPARE (corrected (), Radio::Frequency {14074000});
+          QVERIFY (request (7074000));
+        }
+  }
+
+  // la stessa cosa con la fila vera: il comando nuovo parte quando la radio ha risposto a quello di prima
+  void queuedFrequencyLeavesWhenTheRigAnswers ()
+  {
+    Owner frequency {rf};
+    FrequencyAdapter adapter;
+    adapter.new_connection ();
+    frequency.setConnectionGeneration (adapter.generation ());
+    IndependentRig rig;
+    auto const submit = [&adapter] (RigFrequency::Request const& request) { return adapter.submit (request, {}); };
+    auto const dispatch = [&] {
+      auto const command = adapter.take_dispatch (Path::Rx);
+      if (command) rig.commands.append (*command);
+      return bool (command);
+    };
+    auto const complete = [&] (int index) {
+      rig.apply (index);
+      auto const translated = adapter.complete ({rig.commands.at (index), Outcome::Established, Basis::Readback, rig.appliedRx});
+      if (translated) frequency.handleResult (*translated);
+      return bool (translated);
+    };
+    QVERIFY (frequency.requestNominal (435612000, submit));
+    QVERIFY (dispatch () && complete (0));
+    frequency.setDesiredCorrection (-1315, 0);
+    QVERIFY (frequency.applyCorrection (Path::Rx, idle, true, submit));
+    QVERIFY (dispatch ());
+    frequency.setDesiredCorrection (0, 0);
+    QVERIFY (frequency.requestNominal (144170000, submit));
+    QVERIFY (frequency.queued ());
+    QVERIFY (!dispatch ());
+    QVERIFY (complete (1));
+    QVERIFY (dispatch ());
+    QCOMPARE (rig.commands.last ().target, Radio::Frequency {144170000});
+    QVERIFY (complete (2));
+    QVERIFY (!frequency.queued () && !frequency.snapshot ().pendingRx && !frequency.recoveryRequired ());
+    QCOMPARE (frequency.correctedRx (), Radio::Frequency {144170000});
+  }
+
   void readbackFollowsActiveFrequencyPath ()
   {
     Owner frequency {rf};
