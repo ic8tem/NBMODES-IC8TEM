@@ -22391,10 +22391,10 @@ void MainWindow::nbmSetupUpdater ()
                         .arg (m_nbmUpdater->stagedVersion ()), 90000);   // davanti a un guasto della radio gia' a video
         }
       if (what != nbm::closing::UpdateWait::Say::Restart) return;
+      nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
       // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
       auto restartArgs = QCoreApplication::arguments ().mid (1);
       restartArgs.removeAll (QStringLiteral ("--force-setup"));
-      nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
       if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
