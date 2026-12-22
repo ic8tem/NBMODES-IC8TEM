@@ -199,6 +199,7 @@ set (wsjtx_CXXSRCS
   Audio/soundout.cpp
   Audio/soundin.cpp
   Audio/NbmSdrInput.cpp
+  Audio/NbmIqSources.hpp   # voce 705: nomi delle sorgenti SDR; qui perche' lupdate li trovi
   Audio/NbmSmartBlanker.cpp
   Audio/NbmSdrExtIo.cpp
   Audio/NbmSdrExtIoBridge.cpp
