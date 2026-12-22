@@ -1632,6 +1632,8 @@ private:
   bool m_nbmWsprDialKnown {false};
   void nbmSpotWatchTick ();                                    // una volta al secondo
   bool nbmRigDialTrue () const;                                // la radio e' davvero sulla frequenza a video
+  bool nbmLineDialTrue (DecodeOperatingContext const&) const;   // voce 596: la frequenza di una riga decodificata e' vera?
+  bool nbmWideDialTrue (bool wholePeriod = true) const;         // voce 596: righe dell'ascolto a banda larga
   bool nbmDialKnown () const;                                  // la dial presa adesso vale per questo periodo
   bool nbmSpotAllowed (DecodeOperatingContext const&) const;   // PSK Reporter
   bool nbmWsprSpotAllowed () const;                            // WSPRnet
@@ -2011,7 +2013,7 @@ private:
   QAction * m_nbmAgcc {nullptr};   // IC8TEM-Claude (7/12): compensazione AGC FT8 di JTDX
   double m_nbmStatDelaySum {0.};
   int m_nbmStatDelayN {0};
-  void nbmDecodeStatsLine (DecodedText const&);
+  void nbmDecodeStatsLine (DecodedText const&, bool dialTrue);
   void nbmDecodeStatsDone ();
   void nbmFitBandPill (QPushButton *);
   QAction * m_nbmCall3Auto {nullptr};     // NBMODES-IC8TEM: CALL3.TXT e LoTW ogni giorno

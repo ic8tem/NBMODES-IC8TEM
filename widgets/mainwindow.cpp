@@ -10080,7 +10080,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
 
         nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
-        nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
+        nbmDecodeStatsLine (decodedtext, nbmLineDialTrue (decodeContext));   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
         bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
@@ -10565,15 +10565,32 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 // se la frequenza e' vera, adesso e nel periodo decodificato (widgets/NbmSpotGate.hpp)
 bool MainWindow::nbmSpotAllowed (DecodeOperatingContext const& context) const
 {
-  return m_config.spot_to_psk_reporter () && nbmRigDialTrue () && (m_config.is_dummy_rig () || context.frequencyKnown);
+  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context);
+}
+
+bool MainWindow::nbmLineDialTrue (DecodeOperatingContext const& context) const
+{
+  return nbmRigDialTrue () && (m_config.is_dummy_rig () || context.frequencyKnown);
 }
 
 // La radio risponde, ma puo' non essere sulla frequenza a video: richiesta rimasta in sospeso quando si e' chiusa (punto
 // rosso, voce 479 e «recupero») o banda scelta a radio staccata e non ancora mandata, la stessa che ferma la TX
 bool MainWindow::nbmRigDialTrue () const
 {
-  return m_config.rig_frequency_known ()
-    && (m_config.is_dummy_rig () || (!m_nbmOfflineBand && !m_operatingFrequency.recoveryRequired ()));
+  // voce 596: ne' nella copia in solo ascolto (risponde la radio finta) ne' col collegamento TCI caduto
+  return nbm::spotgate::dialTrue (m_config.rig_frequency_known (), m_config.is_dummy_rig (), m_config.rig_listen_only (),
+                                  m_nbmTciLink.isDown (), m_nbmOfflineBand || m_operatingFrequency.recoveryRequired ());
+}
+
+// IC8TEM-Claude (22/12, voce 596): la frequenza delle righe dell'ascolto a banda larga e' vera? Le righe arrivano a periodo
+// finito: con l'I/Q dell'IC-7610 la radio deve rispondere da due periodi di 15 s (capture chiede meta' del tempo che riceve)
+// wholePeriod falso = lo spot a mano: basta che la radio risponda adesso.
+// Il ricevitore e' quello in uso: con MAP65 o QMAP aperti puo' non essere quello delle Impostazioni (voce 565)
+bool MainWindow::nbmWideDialTrue (bool wholePeriod) const
+{
+  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend == QLatin1String ("ic7610"),
+                                      nbmRigDialTrue (),
+                                      !wholePeriod || m_nbmSpotWatch.capture (nbm::power::uptimeMs (), 60000));
 }
 
 bool MainWindow::nbmWsprSpotAllowed () const

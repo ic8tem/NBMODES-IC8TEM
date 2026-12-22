@@ -1004,7 +1004,7 @@ if (WIN32)
   target_include_directories (test_nbm_icom_d3xx PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
   target_link_libraries (test_nbm_icom_d3xx wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
   add_test (NAME test_nbm_icom_d3xx COMMAND test_nbm_icom_d3xx)
-  set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 120)
+  set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 300)   # voce 596: tre attese di 5-10 s in piu', 90 s su un PC carico
   add_dependencies (test_nbm_iq_out_sdr ftd3xx_finta)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
   target_link_libraries (test_nbm_iq_out_sdr setupapi)

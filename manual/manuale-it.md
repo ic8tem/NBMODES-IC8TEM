@@ -625,10 +625,10 @@ da WSJT-X, JTDX o MSHV» nel capitolo **Installazione e primo avvio**.
 - Su Linux la tendina delle schede audio è un elenco normale con la barra di scorrimento (voce 449).
 - **Radio col TCI** (voce 485): se il programma dell'SDR (ExpertSDR, Thetis…) smette di rispondere col collegamento
   ancora aperto, o l'audio RX non arriva più, NBMODES se ne accorge, lo scrive nella barra di stato e si ricollega da
-  solo ogni 5 secondi; finché il collegamento non torna non trasmette.
+  solo ogni 5 secondi; finché il collegamento non torna non trasmette e non manda spot a PSK Reporter.
 - **Secondo NBMODES sulla stessa radio** (voce 485): se un altro NBMODES comanda già la stessa radio (stessa porta COM o
   stesso TCI), la seconda copia parte **senza CAT, in solo ascolto**: riceve l'audio, non comanda la radio e non
-  trasmette. Le impostazioni non cambiano.
+  trasmette. Non sa su che frequenza è la radio, quindi non manda spot a PSK Reporter. Le impostazioni non cambiano.
 - **CAT fermo nel driver** (voce 479): se la radio non risponde per 45 secondi compare un avviso con cosa fare (staccare
   per qualche secondo il cavo USB); NBMODES si ricollega da solo, ogni 5 secondi e dopo il primo minuto ogni 30. Il
   link **Dettagli** nel riquadro rosso mostra gli ultimi messaggi di Hamlib, e l'errore di Hamlib è scritto in una frase
