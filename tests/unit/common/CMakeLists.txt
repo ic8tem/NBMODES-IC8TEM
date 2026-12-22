@@ -661,7 +661,7 @@ add_executable (test_nbm_aircraft_async
 )
 target_link_libraries (test_nbm_aircraft_async Qt5::Concurrent Qt5::Test)
 add_test (NAME test_nbm_aircraft_async COMMAND test_nbm_aircraft_async)
-set_tests_properties (test_nbm_aircraft_async PROPERTIES TIMEOUT 300)
+set_tests_properties (test_nbm_aircraft_async PROPERTIES TIMEOUT 900)   # 22/12: 137 s da sola, oltre 300 s col PC carico
 
 # IC8TEM-Claude (9/12, voce 89): riquadro degli errori senza ridisegni continui, stessa altezza della 1.6.0
 add_executable (test_nbm_banner_fit test_nbm_banner_fit.cpp)
