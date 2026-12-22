@@ -179,3 +179,23 @@ jobs:
           name: nbmodes-ic8tem-linux-x86_64
           path: out/*
           if-no-files-found: error
+
+      # IC8TEM-Claude (22/12, voce 551): il codice che vale solo per Mac e Linux (segnali, SIGPIPE, pila dei thread, attesa
+      # del decoder) non lo provava nessuno: su Windows quelle prove sono saltate. Come sul Mac (nbmodes-macos.yml): DOPO
+      # il caricamento, nello stesso albero gia' compilato, solo prove da console. Una prova che fallisce segna la run ma
+      # non fa perdere il pacchetto.
+      - name: Prove dei processi su Linux (voce 551)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 45
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_posix_signals test_nbm_qt_thread_stack test_nbm_thread_stack test_nbm_decoder_restart test_nbm_mshv_threads test_nbm_safe_result test_nbm_fftw_lock test_logging_lifecycle test_decoder_process_supervisor"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          # -k 0: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          # tutte e 9: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 9" prove-551.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }

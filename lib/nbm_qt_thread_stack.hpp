@@ -6,7 +6,8 @@
 // linkato con -Wl,--stack di 16 MB), su Linux ulimit -s (8 MB), sul Mac 512 KB fissi. Fra questi ci sono thread che
 // chiamano il Fortran o Hamlib: il pool globale di QtConcurrent (decodifica veloce JT9, WAV, ricerca della radio con
 // rig_open su tutti i modelli), il pool della decodifica MSK144 (mskrtd), il thread dell'audio (Detector e Modulator),
-// il thread della radio (Hamlib). Oggi nessuno supera i 512 KB, ma ogni percorso provato su Windows ha 32 volte piu'
+// il thread della radio (Hamlib). Finora nessun superamento dei 512 KB visto in questi thread (non misurato), ma ogni
+// percorso provato su Windows ha 32 volte piu'
 // margine che sul Mac: lo stesso meccanismo del crash di DV6YDG. Qui la pila di quei thread diventa almeno quella di
 // lib/nbm_thread_stack.h (16 MB) fuori da Windows.
 //

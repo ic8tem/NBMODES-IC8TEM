@@ -7,7 +7,8 @@
 # Hamlib, libusb, PortAudio, Boost statico, FFTW) come build-macos.yml, ma per NBMODES:
 #   - FFTW anche in doppia precisione (libfftw3): serve ai modi MS di MSHV (CMake/Mshv.cmake);
 #   - NBM_WERROR=OFF (Clang/libc++ non e' mai stato usato su NBMODES: gli avvisi nuovi non fermano la build);
-#   - niente test/pFUnit, niente guida asciidoctor, niente QMAP/MAP65, niente programmi di utilita';
+#   - niente test/pFUnit nella build del pacchetto, niente guida asciidoctor, niente QMAP/MAP65, niente programmi di
+#     utilita'; le prove dei processi del Mac (voce 551) si compilano in fondo, dopo il caricamento del .dmg;
 #   - il bundle installato da CMake (wsjtx.app) diventa NBMODES-IC8TEM.app, firmato ad-hoc (nessun certificato
 #     Apple: al primo avvio macOS chiede conferma, vedi LEGGIMI nel .dmg).
 # I file restano negli artefatti della run (nbmodes-ic8tem-macos-<arch>). Parte col push sul ramo macos-pacchetti
@@ -452,3 +453,27 @@ jobs:
         run: |
           .github/scripts/verify-macos-artifacts.sh \
             --target "$DEPLOYMENT_TARGET" --arch "$ARCH" "${{ steps.stage.outputs.app }}"
+
+      # IC8TEM-Claude (22/12, voce 551, IC8TEM: «una ulteriore sessione che agisca prettamente sui processi del MAC»): il
+      # codice che esiste solo sul Mac (stop e risveglio con IOKit, pressione della memoria, pile dei thread, segnali,
+      # lucchetti veri di FFTW) non lo provava nessuno: qui i test erano spenti e build-macos.yml si ferma alla
+      # configurazione (manca libfftw3 in doppia precisione). Come per la 32 bit (voce 470): DOPO il caricamento del .dmg
+      # (un test che fallisce segna la run ma non fa perdere il pacchetto), nello stesso albero gia' compilato, solo le
+      # prove dei processi. Sono tutte da console: niente finestre, niente radio, nessuna scheda aperta. Con «if» girano anche se
+      # e' fallito un controllo dopo il caricamento.
+      - name: Prove dei processi del Mac (voce 551)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 75
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_posix_signals test_nbm_qt_thread_stack test_nbm_thread_stack test_nbm_resume test_nbm_decoder_restart test_nbm_audio_stall test_sound_input test_nbm_mshv_threads test_nbm_safe_result test_nbm_mac_memory test_nbm_fftw_lock test_logging_lifecycle test_decoder_process_supervisor"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          # -k: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          # tutte e 13: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 13" prove-551.log || { echo "::error::non sono girate tutte le 13 prove"; exit 1; }

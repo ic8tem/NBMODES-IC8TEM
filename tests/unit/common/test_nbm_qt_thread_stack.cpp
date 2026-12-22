@@ -2,7 +2,8 @@
 //  - su Windows nessun cambiamento: qtThreadStackBytes () == 0 e i pool restano con stackSize 0;
 //  - fuori da Windows un QThreadPool (anche quello globale di QtConcurrent) e un QThread preparati con applySafeStack
 //    danno ai loro thread almeno 16 MB. La misura e' quella vera del thread (macOS pthread_get_stacksize_np, Linux
-//    pthread_getattr_np): sul Mac della CI di GitHub la pila di serie e' 512 KB, quindi e' qui che la prova conta;
+//    pthread_getattr_np): sul Mac del workflow dei pacchetti (nbmodes-macos.yml, voce 551) la pila di serie e' 512 KB,
+//    quindi e' li' che la prova conta;
 //  - il thread usa davvero 2 MB di pila (array toccato pagina per pagina): con 512 KB si chiuderebbe.
 #include <QtTest>
 #include <QtConcurrent>
