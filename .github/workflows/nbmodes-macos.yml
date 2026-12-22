@@ -7,8 +7,8 @@
 # Hamlib, libusb, PortAudio, Boost statico, FFTW) come build-macos.yml, ma per NBMODES:
 #   - FFTW anche in doppia precisione (libfftw3): serve ai modi MS di MSHV (CMake/Mshv.cmake);
 #   - NBM_WERROR=OFF (Clang/libc++ non e' mai stato usato su NBMODES: gli avvisi nuovi non fermano la build);
-#   - niente test/pFUnit nella build del pacchetto, niente guida asciidoctor, niente QMAP/MAP65, niente programmi di
-#     utilita'; le prove dei processi del Mac (voce 551) si compilano in fondo, dopo il caricamento del .dmg;
+#   - niente test/pFUnit nella build del pacchetto, niente guida asciidoctor, niente programmi di utilita' (MAP65 e, dalla
+#     voce 706, QMAP invece ci sono); le prove del Mac si compilano in fondo, dopo il caricamento del .dmg;
 #   - il bundle installato da CMake (wsjtx.app) diventa NBMODES-IC8TEM.app, firmato ad-hoc (nessun certificato
 #     Apple: al primo avvio macOS chiede conferma, vedi LEGGIMI nel .dmg).
 # I file restano negli artefatti della run (nbmodes-ic8tem-macos-<arch>). Parte col push sul ramo macos-pacchetti
@@ -273,7 +273,6 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
             -Wno-dev 2>&1 | tee configure.log
 
@@ -325,6 +324,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :LSMinimumSystemVersion string ${DEPLOYMENT_TARGET}" "$APP/Contents/Info.plist"
           ls -la "$APP/Contents/MacOS"
           test -x "$APP/Contents/MacOS/jt9"
+          # voce 706: MAP65 e QMAP accanto a NBMODES, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
+          for p in map65 qmap; do [ -x "$APP/Contents/MacOS/$p" ] || { echo "::error::manca $p nel bundle"; exit 1; }; done
           echo "app=$APP" >> "$GITHUB_OUTPUT"
 
       - name: Librerie dentro il bundle (script di WSJT-X)
@@ -574,3 +575,27 @@ jobs:
           ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
           # tutte e 13: se un nome cambia, ctest salterebbe quella prova senza dirlo
           grep -q "out of 13" prove-551.log || { echo "::error::non sono girate tutte le 13 prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 706, seguito della 565): QMAP adesso e' anche nel .dmg, e sul Mac non l'aveva mai provato
+      # nessuno. Prima il QMAP del bundle firmato si apre come fa NBMODES e deve mettersi in ascolto; poi cinque ricevitori
+      # finti (IC-7610, SDRplay, ExtIO, due TCI) fino al suo decoder vero, i pacchetti di rete persi, le opzioni di avvio e
+      # la memoria in comune con NBMODES. Come le prove qui sopra: DOPO il caricamento, niente radio.
+      - name: Prove di QMAP sul Mac (voce 706)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 45
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          ko=0
+          bash .github/scripts/prova-avvio-qmap.sh "${{ steps.stage.outputs.app }}/Contents/MacOS/qmap" || ko=1
+          export QT_QPA_PLATFORM=offscreen
+          PROVE="test_nbm_iq_qmap test_linrad_sequence test_nbm_iq_launch test_qmap_ipc"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          # test_nbm_iq_qmap e' una prova per ricevitore
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
+          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          exit $ko

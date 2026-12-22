@@ -101,7 +101,7 @@
 - **703** (bassa, trovata dalla 561, vecchia): ALL.TXT. I duplicati delle righe trattenute ci vanno due volte, e le righe scartate dal controllo di MSHV non ci vanno mentre il manuale dice di sì. DA FARE.
 - **704** (studio, IC8TEM il 22/12: «apri nuova sessione per studiare che novità ci sono tra wsjt-x 3.3.0 beta 8 e beta 13»): che cosa cambia nel WSJT-X ufficiale dopo la nostra base e che cosa conviene portare. Rapporto in `docs/STUDIO-WSJTX-BETA8-BETA13.md`; la JTTY è già fatta (544). IN CORSO.
 - **705** (trovato dalla 565, sessione aperta da IC8TEM il 22/12): la pagina QO-100 delle Impostazioni cambia da sola la sorgente SDR: SpyServer e KiwiSDR diventano SDRplay a ogni OK, perché la sua tendina non li conosce (`widgets/NbmQo100Page.cpp`). Difetto vecchio. IN CORSO.
-- **706** (seguito della 565, sessione aperta da IC8TEM il 22/12): QMAP anche nei pacchetti Windows 32 bit, Linux, Arch e macOS; oggi c'è solo in quello a 64 bit (`WSJT_SKIP_QMAP=ON` negli altri). Si prova solo su GitHub, il giorno della pubblicazione. IN CORSO.
+- **706** (seguito della 565, sessione aperta da IC8TEM il 22/12): QMAP anche nei pacchetti Windows 32 bit, Linux, Arch e macOS; fino alla 1.12.0 c'era solo in quello a 64 bit (`WSJT_SKIP_QMAP=ON` negli altri). FATTA il 22/12 (ramo `claude/nifty-easley-f1f286`): ogni pacchetto cresce di meno di 1 MB e quello di Windows a 64 bit resta uguale. Quei pacchetti si compilano e si provano solo su GitHub, il giorno della pubblicazione: che cosa guardare e come tornare indietro in `docs/MAP65-QMAP-DA-SDR.md`.
 - **707** (seguito di 565 e 634, sessione aperta da IC8TEM il 22/12): SDRplay, IC-7610 ed ExtIO si aprono e si chiudono fuori dal thread dell'audio; oggi in ricezione un ricevitore lento può far perdere un periodo. Coi ricevitori veri non si può provare: se non è pronta prima dell'ultimo giro va nella 1.14. IN CORSO.
 - **Richieste di IC8TEM su Decodium nella fase tardiva** (22/12), alla 558:
   - **601** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`): scelta Automatico / Sempre / Mai in Decodifica › Motore Decodium (SuperLDPC); in Automatico si spegne fino alla chiusura se dopo 10 periodi trova da solo meno del 3% delle righe. Resta la prova in aria.
@@ -2584,8 +2584,7 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 - **Fatto**: SDRplay, DLL ExtIO (anche a 32 bit, col ponte), IC-7610 e TCI verso MAP65 e QMAP, da una finestra sola. Tabella e misure
   in `docs/MAP65-QMAP-DA-SDR.md`.
 - **Manca la prova con i ricevitori veri**: lista per IC8TEM e IK0NHT nello stesso documento.
-- **QMAP solo su Windows a 64 bit**: gli altri pacchetti lo saltano (`WSJT_SKIP_QMAP=ON`). Per averlo su Windows 32, Linux e macOS
-  bisogna toglierlo dai quattro script, compilare e provare. Media; il pacchetto cresce di pochi MB, ma QMAP vuole 850 MB di RAM.
+- **QMAP in tutti i pacchetti**: con la voce 706 (22/12) c'è anche in quelli di Windows a 32 bit, Linux, Arch e Mac. Vuole 850 MB di RAM.
 - **Due polarizzazioni con l'RSPduo** (solo valutata, 22/12): si può. L'RSPduo in «dual tuner» dà due flussi sullo stesso orologio, 2 MS/s
   per ricevitore, e MAP65 legge già il formato Linrad con due ricevitori (nrx −2) e ha «Find Delta Phi». Mancano: il modo doppio nel
   motore SDRplay, un secondo flusso in `IqBackend` e in `NbmIqOut` (stesso guadagno per i due canali), una casella nella finestra; QMAP

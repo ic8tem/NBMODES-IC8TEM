@@ -73,7 +73,6 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
             -DNBM_WERROR=OFF
           cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
@@ -95,6 +94,8 @@ jobs:
           D="$PWD/deb"
           rm -rf "$D"
           DESTDIR="$D" cmake --install build
+          # voce 706: MAP65 e QMAP accanto a nbmodes, dove li cerca la finestra «MAP65 / QMAP dall'SDR» (l'AppImage copia da qui)
+          for p in map65 qmap; do [ -x "$D$PREFIX/bin/$p" ] || { echo "::error::manca $p nel pacchetto"; exit 1; }; done
           # Hamlib dentro /opt/nbmodes-ic8tem/lib, senza intestazioni ne' librerie statiche
           mkdir -p "$D$PREFIX/lib"
           cp -a "$PREFIX"/lib/libhamlib.so* "$D$PREFIX/lib/"
@@ -241,3 +242,26 @@ jobs:
           ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
           # tutte e 9: se un nome cambia, ctest salterebbe quella prova senza dirlo
           grep -q "out of 9" prove-551.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 706, seguito della 565): QMAP adesso e' anche in questi pacchetti, e su Linux non l'aveva
+      # mai provato nessuno. Prima il QMAP del pacchetto si apre come fa NBMODES e deve mettersi in ascolto; poi cinque
+      # ricevitori finti (IC-7610, SDRplay, ExtIO, due TCI) fino al suo decoder vero, i pacchetti di rete persi, le opzioni
+      # di avvio e la memoria in comune con NBMODES. Come le prove qui sopra: DOPO il caricamento, niente radio.
+      - name: Prove di QMAP su Linux (voce 706)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 30
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          ko=0
+          bash .github/scripts/prova-avvio-qmap.sh "$PWD/deb$PREFIX/bin/qmap" || ko=1
+          PROVE="test_nbm_iq_qmap test_linrad_sequence test_nbm_iq_launch test_qmap_ipc"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          # test_nbm_iq_qmap e' una prova per ricevitore
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
+          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          exit $ko

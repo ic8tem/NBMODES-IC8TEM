@@ -22,6 +22,8 @@ Ogni passo finito lascia una riga con data e commit in `docs/COMMIT-MANCANTI.md`
        c'è anche se il passo è rosso: va guardato prima di pubblicare.
      - Dalla voce 604 la run del Mac avvia anche NBMODES (passo «Prova di avvio vera»): guardare il riepilogo e le foto
        negli artefatti `avvio-macos-arm64` e `avvio-macos-x86_64`.
+     - Dalla voce 706 le run di 32 bit, Linux e Mac mettono nel pacchetto anche QMAP, lo aprono e gli fanno decodificare
+       cinque ricevitori finti. Che cosa guardare e come tornare indietro: `docs/MAP65-QMAP-DA-SDR.md`.
    - **462, misure:** CPU, GPU e RAM confrontate con il giro precedente, con i numeri. Una voce che costa di più sui
      PC vecchi si segnala prima della compilazione finale.
 3. **Correzioni.** I difetti confermati al passo 2 si correggono, ciascuno sulla sua voce, con la revisione

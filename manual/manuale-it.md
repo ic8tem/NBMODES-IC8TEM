@@ -495,8 +495,8 @@ Vedi «Q65, FTOL multiplo (finestre strette)» e il resto del capitolo **EME**.
 
 NBMODES passa l'I/Q del tuo SDR a **MAP65** e **QMAP**, i due programmi di WSJT-X per l'EME a larga banda, senza
 bisogno di Linrad (voce 565, IC8TEM). Il ricevitore può essere un SDRplay, uno con la DLL ExtIO, un IC-7610 o una
-radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP dall'SDR…**; da spento non consuma niente. QMAP c'è solo nella
-versione per Windows a 64 bit. Finora è stato provato senza una radio vera.
+radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP dall'SDR…**; da spento non consuma niente. Finora è stato provato
+senza una radio vera. QMAP adesso è in tutti gli installatori: prima c'era solo in quello per Windows a 64 bit (voce 706).
 
 Vedi «MAP65 e QMAP dall'SDR» nel capitolo **SDR e ascolto a banda larga**.
 
@@ -5488,7 +5488,8 @@ può essere un **SDRplay**, uno con la **DLL ExtIO**, un **IC-7610** ([USB 2]) o
 rtl_tcp, SpyServer e una scheda audio stereo da almeno 96 kS/s. L'idea viene da **JTSkimmer** di VE3NEA, il formato di rete è
 quello di **Linrad** (SM5BSZ).
 
-MAP65 è in tutti gli installatori di NBMODES. **QMAP c'è solo in quello di Windows a 64 bit.**
+MAP65 e QMAP sono in tutti gli installatori di NBMODES: Windows a 64 e a 32 bit, Linux e Mac. Su Windows a 32 bit, Linux e Mac
+QMAP è una novità di questa versione: chi lo usa ci scriva com'è andata.
 
 ### Dove si trova
 
@@ -5581,7 +5582,8 @@ NBMODES non può sapere se là sono aperti e manda sempre: alla fine togli la sp
   programma è già aperto: NBMODES riprova. Vale anche se il ricevitore si ferma mentre lavora, per esempio se si stacca il cavo.
 - **«MAP65 è già aperto, ma non da qui»**: ne hai già aperto uno a mano. Due insieme si rovinano le decodifiche: chiudilo e premi
   di nuovo il pulsante.
-- **Il pulsante Apri QMAP è spento**: questa versione di NBMODES non ha QMAP, o l'oscillatore scritto è troppo alto per la banda.
+- **Il pulsante Apri MAP65 o Apri QMAP è spento**: l'oscillatore scritto è troppo alto per la banda, oppure il programma manca dalla
+  cartella di NBMODES e la riga accanto lo dice: reinstalla NBMODES.
 - **MAP65 o QMAP aperti ma cascata ferma**: controlla la riga in basso della finestra e, se li hai aperti a mano, che
   l'ingresso sia dalla rete e la porta quella giusta: **50004** per QMAP, **50005** per MAP65. Con un'altra porta NBMODES non
   apre il ricevitore.
