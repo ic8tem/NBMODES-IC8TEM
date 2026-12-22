@@ -89,6 +89,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateBatch.hpp"    // voce 516
+#include "widgets/NbmWavPrune.hpp"   // voce 566: pulizia dei WAV salvati in sottofondo
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
 #include "widgets/NbmLateBatch.hpp"    // voce 522: nbm::late::PeriodLine
 #include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
@@ -2055,6 +2056,7 @@ private:
   void nbmEditIgnoreList ();
   void nbmUpdateCall3 (bool interactive);
   void nbmDailyUpdates ();
+  void nbmDailyFiles ();   // voce 566: CALL3.TXT ed elenco LoTW
   QAction * m_nbmAdaptLoad {nullptr};      // NBMODES-IC8TEM: adatta il decoder alla potenza del PC
   nbm::DecodeLoadGovernor m_nbmLoad;
   // IC8TEM-Claude (18/12, voce 490, IC8TEM: «Ridurre solo se non ce la fa»): decodifica fino a 3000 Hz invece di 4000
@@ -2312,6 +2314,12 @@ private:
   void nbmSaveFamilyWindows (QString const& family);
   void nbmRestoreFamilyWindows (QString const& family);
   void nbmPruneSavedWav ();
+  // IC8TEM-Claude (22/12, voce 566, punto 2): la pulizia gira in un thread suo, una alla volta e mai insieme a quella del
+  // disco quasi pieno (voce 494)
+  nbm::savedfiles::Pruner m_nbmWavPruner;
+  QFutureWatcher<nbm::savedfiles::Pruned> * m_nbmWavPruneWatch {nullptr};
+  bool m_nbmWavPruneAgain {false};                   // scelta nuova nel menu durante una pulizia: si rifa' con quella
+  QFutureWatcherBase * m_nbmLowDiskWatch {nullptr};
   bool configureModeSetup (QString const& mode);
   // G4 popup 1, 2, 4: aircraft scatter
   void nbmSetupAircraft ();

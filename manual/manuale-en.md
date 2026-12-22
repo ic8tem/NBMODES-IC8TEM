@@ -4306,7 +4306,8 @@ arrived: it must be close to 100 %. *Not yet tested with a real radio.*
 Windows **WinUSB** driver) with the same bits as NBMODES; in the NBMODES `drivers` folder there are Icom's **USB I/Q
 package** for the IC-7610 (`icom-ic7610-usb-iq\setup64.exe` and `setup32.exe`), the **CP210x** driver for the serial
 (CAT) port of Icom radios (`icom-cp210x\Win7_81_10` for Windows 7 and 8.1, `icom-cp210x\Win10` for Windows 10 and 11)
-and the licences. NBMODES does not install them by itself: run the installer you need. Note:
+and the licences. Since 1.13.0 the 64-bit installer has only the 64-bit drivers; the 32-bit one has both. NBMODES does
+not install them by itself: run the installer you need. Note:
 
 - with the driver of the Icom package (the normal case) the classic FTD3XX.dll is needed, as explained above: the
   FTD3XXWU.dll is made for FTDI's WinUSB driver, which by default does not recognise the IC-7610; it has not been tested

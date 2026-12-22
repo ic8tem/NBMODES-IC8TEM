@@ -240,6 +240,7 @@
 #include "widgets/qsymonitor.h"
 #include "Network/eqsl.h"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmDailyStart.hpp"   // voce 566: primo aggiornamento quotidiano a caricamenti finiti
 #include "widgets/NbmSavedFiles.hpp"   // IC8TEM-Claude (17/12, voce 458): pulizia dei file salvati
 #include "widgets/NbmSpotQsy.hpp"      // IC8TEM-Claude (17/12, voce 459): spot con la TX armata
 #include "widgets/NbmClockFix.hpp"
@@ -2269,6 +2270,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // e registro, mai la finestra: il risultato torna qui con il QFutureWatcher (figlio della finestra). Uno alla volta
     using LowDisk = nbm::housekeeping::LowDisk;
     auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
+    m_nbmLowDiskWatch = low_disk_watcher;   // voce 566
     connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
         auto const d = nbm::safeResult (*low_disk_watcher, LowDisk {}, "Controllo del disco");   // voce 551
         auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
@@ -2304,6 +2306,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     auto * const low_disk_timer = new QTimer {this};
     connect (low_disk_timer, &QTimer::timeout, this, [this, low_disk_watcher] {
         if (low_disk_watcher->isRunning ()) return;
+        if (m_nbmWavPruneWatch && m_nbmWavPruneWatch->isRunning ()) return;   // voce 566: sta gia' togliendo WAV vecchi
         QString const save_dir = m_config.save_directory ().absolutePath ();
         QString const in_use = m_fnameWE.isEmpty () ? QString {} : m_fnameWE + QStringLiteral (".wav");
         low_disk_watcher->setFuture (QtConcurrent::run ([save_dir, in_use] {
@@ -3056,7 +3059,18 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmDaily = new QTimer {this};
     connect (m_nbmDaily, &QTimer::timeout, this, &MainWindow::nbmDailyUpdates);
     m_nbmDaily->start (60 * 60 * 1000);
-    QTimer::singleShot (20000, this, &MainWindow::nbmDailyUpdates);
+    QTimer::singleShot (20000, this, &MainWindow::nbmDxcalAuto);
+    // voce 566, punto 8: CALL3.TXT e LoTW solo a log ADIF e LoTW caricati (NbmDailyStart.hpp), una volta sola; poi ogni ora
+    auto * const first_daily = new QTimer {this};
+    QElapsedTimer since_start;
+    since_start.start ();
+    connect (first_daily, &QTimer::timeout, this, [this, first_daily, since_start] {
+        if (!nbm::dailystart::due (since_start.elapsed (), m_startup_logbook_reported, !m_config.lotw_users ().busy ())) return;
+        first_daily->stop ();
+        first_daily->deleteLater ();
+        nbmDailyFiles ();
+      });
+    first_daily->start (nbm::dailystart::kCheckMs);
   }
   nbmV496Setup ();   // IC8TEM-Claude (18/12, voce 496): collegamenti all'avvio (widgets/mainwindow_v496.cpp)
   nbmCpuLoadSetup ();   // IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD», dopo che tutte le voci dei menu esistono
@@ -7142,6 +7156,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   {
     PerformanceTrace::Phase late_shutdown {"late_decoder.shutdown"};
     nbmLateShutdown ();   // voce 559
+    m_nbmWavPruneAgain = false;
+    m_nbmWavPruner.stop ();   // voce 566: la pulizia dei WAV si ferma al file in corso, il resto la prossima volta
     p1Timer.stop ();                      // revisione: startP1 non lo rilancia dopo
     nbm::childproc::stopSilently (&p1);   // WSPR: wsprd e' un membro, stesso rischio
   }
@@ -22786,6 +22802,12 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
 void MainWindow::nbmDailyUpdates ()
 {
   nbmDxcalAuto ();   // voce 235: elenco DXpedition del giorno (e DXCAL scaricato, se l'opzione e' accesa)
+  nbmDailyFiles ();
+}
+
+// CALL3.TXT ed elenco LoTW: ogni ora con nbmDailyUpdates, la prima volta da sola (voce 566, punto 8)
+void MainWindow::nbmDailyFiles ()
+{
   // nelle prove automatiche niente rete. IC8TEM-Claude (18/12, voce 492 secondo punto, IC8TEM: «Sì, niente download in
   // prova»): prima si saltava senza dirlo, ora una riga nel registro
   if (nbm::testnet::call3Update (QStandardPaths::isTestModeEnabled ()) == nbm::testnet::Net::Blocked)
@@ -22805,7 +22827,7 @@ void MainWindow::nbmDailyUpdates ()
       return;
     }
   if (!m_nbmCall3Auto || !m_nbmCall3Auto->isChecked ()) return;
-  m_config.refresh_lotw_if_stale (24);
+  if (!m_config.lotw_users ().busy ()) m_config.refresh_lotw_if_stale (24);   // voce 566: mai interrompere uno scaricamento in corso
   auto const last = m_settings->value ("NBM/Call3Last").toDateTime ();
   if (!noMemory && (newFixed || !last.isValid () || last.secsTo (QDateTime::currentDateTimeUtc ()) > 24 * 3600))
     nbmUpdateCall3 (false);

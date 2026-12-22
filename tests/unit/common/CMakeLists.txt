@@ -1408,6 +1408,13 @@ target_link_libraries (test_nbm_saved_files Qt5::Test)
 add_test (NAME test_nbm_saved_files COMMAND test_nbm_saved_files)
 set_tests_properties (test_nbm_saved_files PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 566): pulizia dei WAV in sottofondo (NbmWavPrune.hpp) e primo aggiornamento quotidiano (NbmDailyStart.hpp)
+add_executable (test_nbm_wav_prune test_nbm_wav_prune.cpp)
+target_include_directories (test_nbm_wav_prune PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_wav_prune Qt5::Concurrent Qt5::Test)
+add_test (NAME test_nbm_wav_prune COMMAND test_nbm_wav_prune)
+set_tests_properties (test_nbm_wav_prune PROPERTIES TIMEOUT 120)
+
 # IC8TEM-Claude (17/12, voce 459): doppio clic su uno spot con la TX armata («Cambia e spegni TX»)
 add_executable (test_nbm_spot_qsy test_nbm_spot_qsy.cpp)
 target_include_directories (test_nbm_spot_qsy PRIVATE ${CMAKE_SOURCE_DIR})
