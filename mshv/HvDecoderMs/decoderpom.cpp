@@ -95,7 +95,8 @@ void HvThr::four2a_c2c(double complex *a,double complex *a1,fftw_plan *pc,int &c
 
     for (int i = 0; i < nfft; ++i) a1[i]=a[i];
 
-    if (nfft<=NSMALL)
+    // IC8TEM-Claude (22/12, voce 566, punto 7): la copia di riserva serve solo mentre si crea il piano (puo' scrivere in a1)
+    if (!found_plan && nfft<=NSMALL)
     {
         int jz=nfft;
         if (iform==0) jz=nfft/2;//iform==0 no in c2c
@@ -118,7 +119,7 @@ void HvThr::four2a_c2c(double complex *a,double complex *a1,fftw_plan *pc,int &c
         cpc++;  //qDebug()<<"c2c====="<<cpc<<nfft;
     }
 
-    if (nfft<=NSMALL)
+    if (!found_plan && nfft<=NSMALL)
     {
         int jz=nfft;
         if (iform==0) jz=nfft/2;//iform==0 no in c2c
@@ -148,13 +149,13 @@ void HvThr::four2a_d2c(double complex *a,double complex *a1,double *d,double *d1
 
     int cfft = nfft;
     if (iform==0) cfft = nfft/2;
-    for (int i = 0; i < nfft; ++i)
-    {
-        if (i<cfft) a1[i]=a[i];
-        d1[i]=d[i];
-    }
+    // IC8TEM-Claude (22/12, voce 566, punto 7): da reale a complesso (iform 0) a1 e' solo l'uscita e la FFT non tocca
+    // l'ingresso d1: niente copia di a in a1 prima, ne' di d1 in d dopo
+    bool const r2c = iform==0;
+    if (!r2c) for (int i = 0; i < cfft; ++i) a1[i]=a[i];
+    for (int i = 0; i < nfft; ++i) d1[i]=d[i];
 
-    if (nfft<=NSMALL)
+    if (!found_plan && !r2c && nfft<=NSMALL)
     {
         for (int i = 0; i<cfft; ++i) aa[i]=a1[i];
     }
@@ -175,17 +176,14 @@ void HvThr::four2a_d2c(double complex *a,double complex *a1,double *d,double *d1
         cpd++;  //qDebug()<<"d2c="<<cpd<<nfft;
     }
 
-    if (nfft<=NSMALL)
+    if (!found_plan && !r2c && nfft<=NSMALL)
     {
         for (int i = 0; i<cfft; ++i) a1[i]=aa[i];
     }
 
     fftw_execute(pd[z]);
-    for (int i = 0; i < nfft; ++i)
-    {
-        if (i<cfft) a[i]=a1[i];
-        d[i]=d1[i];
-    }
+    for (int i = 0; i < cfft; ++i) a[i]=a1[i];
+    if (!r2c) for (int i = 0; i < nfft; ++i) d[i]=d1[i];
 }
 #define NPLIM 20 // reset if > 20 JTMS
 void HvThr::DestroyPlans(fftw_plan *pc,int &cpc,fftw_plan *pd,int &cpd,bool imid)

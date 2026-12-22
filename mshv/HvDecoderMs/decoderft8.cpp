@@ -503,7 +503,10 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
     //pomAll.zero_double_beg_end(dd66,0,180005);
     //double *dd66 = new double[180100];  // <- slow w10
 
-    pomAll.zero_double_comp_beg_end(cfilt,0,(NMAX+25));
+    // IC8TEM-Claude (22/12, voce 566, punto 7): cfilt si riempie tutto qui sotto quando il segnale sta intero nei 15 s
+    // (campioni 0-180000); si azzera solo se ne resta fuori un pezzo
+    int const first=(int)(dt*DEC_SAMPLE_RATE+1.0+(lrefinedt ? -90 : 0))-1;
+    if (first<0 || first+NFRAME>NMAX) pomAll.zero_double_comp_beg_end(cfilt,0,(NMAX+25));
     //pomAll.zero_double_comp_beg_end(cref,0,NFRAME+25);
     gen_ft8cwaveRx(itone,f0,cref);
 
