@@ -3,6 +3,7 @@
 // il riavvio in sospeso: la chiusura vera dopo riapriva il programma e, dopo un «Azzera», cancellava la configurazione.
 #include <QtTest>
 #include <QCloseEvent>
+#include <QLineEdit>
 #include <QMainWindow>
 #include <QMenu>
 #include <QMessageBox>
@@ -39,6 +40,28 @@ namespace
   };
 
   QString call (MultiSettings& ms) {return ms.settings ()->value ("Configuration/MyCall").toString ();}
+
+  // voce 570: apre «Rinomina» sulla configurazione target; whileOpen gira con la finestra aperta, poi si da' OK
+  bool renameWith (QMenu& menu, QString const& target, QString const& name, std::function<void ()> const& whileOpen)
+  {
+    QMenu * sub {nullptr};
+    for (auto * a : menu.actions ()) if (a->text () == target) sub = a->menu ();
+    if (!sub) return false;
+    Q_EMIT sub->aboutToShow ();
+    QAction * rename {nullptr};
+    for (auto * a : sub->actions ()) if (a->objectName () == QLatin1String {"nbmActConfigRename"}) rename = a;
+    if (!rename) return false;
+    bool done {false};
+    QTimer::singleShot (0, &menu, [&] {
+        auto * dialog = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+        if (!dialog) return;
+        whileOpen ();
+        if (auto * edit = dialog->findChild<QLineEdit *> ()) {edit->setText (name); done = true;}
+        dialog->accept ();
+      });
+    rename->trigger ();
+    return done;
+  }
 }
 
 class TestNbmMultiSettings : public QObject
@@ -159,6 +182,56 @@ private slots:
     QVERIFY (ms.restarting ());                          // JTTY: la finestra si chiude fra poco, il cambio resta
     QVERIFY (!ms.exit ());
     QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+  }
+
+  // voce 570: con «Rinomina» aperta il programma continua a girare e a salvare (timer, chiusura via UDP): tutto deve
+  // finire al suo posto, non dentro [MultiSettings]
+  void settingsSavedWhileRenaming ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    Window w {&ms};
+    QStringList names;
+    connect (&ms, &MultiSettings::configurationNameChanged, this, [&names, &ms] (QString const& n) {
+        names << n;
+        ms.settings ()->setValue ("Prova/Nome", n);      // anche chi ascolta il nome nuovo scrive al posto giusto
+      });
+    QVERIFY (renameWith (w.menu_, "Default", "Casa", [&ms] {
+        ms.settings ()->setValue ("Configuration/MyCall", "K1ABC/QRP");
+      }));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/QRP"));
+    QVERIFY (!ms.settings ()->contains ("MultiSettings/Configuration/MyCall"));   // prima: finiva qui, configurazione finta
+    QCOMPARE (names, QStringList {"Casa"});
+    QCOMPARE (ms.settings ()->value ("Prova/Nome").toString (), QStringLiteral ("Casa"));
+    QCOMPARE (ms.settings ()->value ("MultiSettings/CurrentName").toString (), QStringLiteral ("Casa"));
+    QVERIFY (ms.settings ()->group ().isEmpty ());
+    QVERIFY (ms.exit ());
+  }
+
+  void renameAnother ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    Window w {&ms};
+    QVERIFY (renameWith (w.menu_, "Contest", "Gara", [] {}));
+    QVERIFY (!ms.settings ()->contains ("MultiSettings/Contest/Configuration/MyCall"));
+    QCOMPARE (ms.settings ()->value ("MultiSettings/Gara/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/P"));
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Default"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
+  }
+
+  // cambio accettato (via UDP) con «Rinomina» aperta: vale il cambio, la rinomina si lascia perdere
+  void switchWhileRenaming ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    Window w {&ms};
+    QVERIFY (renameWith (w.menu_, "Default", "Casa", [&ms] {ms.select_configuration ("Contest");}));
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Contest"));
+    QVERIFY (!ms.exit ());
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+    QCOMPARE (ms.settings ()->value ("MultiSettings/Default/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    ms.settings ()->beginGroup ("MultiSettings");
+    auto const groups = ms.settings ()->childGroups ();
+    ms.settings ()->endGroup ();
+    QVERIFY (!groups.contains ("Casa"));                 // nessuna configurazione finta
   }
 
   void ordinaryNo ()

@@ -794,23 +794,30 @@ void MultiSettings::impl::rename_configuration (QMenu * menu)
   auto const& target_name = menu->title ();
 
   // gather names we cannot use
-  SettingsGroup alternatives {&settings_, multi_settings_root_group};
-  auto invalid_names = settings_.childGroups ();
-  invalid_names << settings_.value (multi_settings_current_name_key).toString ();
+  // IC8TEM-Claude (22/12, voce 570): il gruppo si chiude prima della finestra: con «Rinomina» aperta il programma continua a
+  // girare e quello che salvava (timer, chiusura via UDP) finiva dentro [MultiSettings], cioe' perso
+  QStringList invalid_names;
+  {
+    SettingsGroup alternatives {&settings_, multi_settings_root_group};
+    invalid_names = settings_.childGroups ();
+    invalid_names << settings_.value (multi_settings_current_name_key).toString ();
+  }
 
   // get the new name
   NameDialog dialog {target_name, invalid_names, main_window_};
-  if (QDialog::Accepted == dialog.exec ())
+  // main_window_ nullo: intanto e' stato accettato un cambio di configurazione via UDP, vale quello
+  if (QDialog::Accepted == dialog.exec () && main_window_)
     {
       if (target_name == current_)
         {
-          settings_.setValue (multi_settings_current_name_key, dialog.new_name ());
+          settings_.setValue (QString {multi_settings_root_group} + '/' + multi_settings_current_name_key, dialog.new_name ());
           settings_.sync ();
           current_ = dialog.new_name ();
           Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
         }
       else
         {
+          SettingsGroup alternatives {&settings_, multi_settings_root_group};
           // switch to the target group and fetch the configuration data
           Dictionary target_settings;
           {
