@@ -269,9 +269,13 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Pulsanti con la stessa lettera** (voce 620): in tedesco, greco, polacco, danese, svedese e portoghese del Brasile due
   pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. In ceco e in indonesiano
   uno aveva la H, che ferma la trasmissione. Ora ognuno ha la sua.
+- **Una banda spenta sparisce davvero, QO-100 compresa** (voce 656, CE3SX): in *Vista › Pulsanti dei modi e delle bande…*
+  la pillola appena spenta restava blu, come se fosse ancora accesa, e il pulsante QO-100 restava sullo schermo anche
+  senza la spunta. Ora QO-100 si accende e si spegne come ogni altra banda, in tutte le viste. Se **Usa QO-100** è spento
+  il pulsante QO-100 non c'è più: per averlo lo stesso, accendi la sua pillola.
 
-Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La finestra principale** e il capitolo
-**Scorciatoie utili**.
+Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
+principale** e il capitolo **Scorciatoie utili**.
 
 ## Filtri
 
@@ -1734,8 +1738,13 @@ colonna sul bordo destro con **Vista › Disposizione finestra › Bande e modi 
   - *Impostazioni › Varie*, riquadro **Finestra principale**, **Righe Modo e Banda:** con **Automatico (nascoste sotto
     1100 px di larghezza della finestra)** (di serie), **Sempre mostrate** e **Sempre nascoste**.
 - Le bande si possono spegnere anche in **File › Impostazioni › Frequenze › Bande mostrate** (come in MSHV): è la
-  stessa scelta. Una banda spenta sparisce anche dalla tendina delle bande nelle viste compatta e MSHV; le sue frequenze
-  restano nell'elenco.
+  stessa scelta. Una banda spenta sparisce da tutte le viste e dalle tendine delle bande; le sue frequenze restano
+  nell'elenco.
+- **Se spegni la banda in uso** cambia solo quello che vedi: radio, frequenza e modo restano dove sono. Dove la banda è una
+  tendina, il suo nome resta scritto in grigio finché non cambi banda.
+- **QO-100** (dalla 1.13.0) è una banda come le altre, ma di serie è spenta. La accendi e la spegni con la sua pillola, con
+  la casella **QO-100** di **Bande mostrate** o con **Usa QO-100** in *Impostazioni › QO-100*. La pillola e la casella
+  mostrano solo il pulsante: le altre scelte di QO-100 non cambiano.
 
 Nella vista normale il profilo si sceglie dalla **pillola del profilo** nella barra blu in alto, subito dopo il titolo
 (vedi «Profili di stazione»). Se la barra blu è stretta cede prima il sottotitolo, poi le etichette «Modo» e «Banda»
@@ -4691,7 +4700,7 @@ e Split libero; il QSO con IK0NHT va nel log come 13cm/3cm SAT, non come 70 cm.
 Se ricevi QO-100 con un SDR sull'illuminatore, c'è la linguetta **Impostazioni › QO-100** (dopo Frequenze).
 
 1. Spunta **«Usa QO-100 (trasponder a banda stretta)»**: NBMODES sceglie da solo la coppia crossband QO-100 e mostra il
-   pulsante di banda **QO-100**.
+   pulsante di banda **QO-100**. Se togli la spunta il pulsante sparisce.
 2. Nella tendina **Dial di partenza:** scegli cosa usare: «FT8 e FT4», «solo FT8» o «solo FT4».
 3. **LO dell'LNB:** (di solito 9750 MHz; è lo stesso offset del transverter di **File › Sorgente SDR in ricezione…**).
    La salita è sempre la discesa − 8089,500 MHz.

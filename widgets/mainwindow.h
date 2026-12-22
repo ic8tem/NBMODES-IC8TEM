@@ -2337,6 +2337,13 @@ private:
   void nbmLiveTropoOffer ();   // G4 popup 3
   void nbmModeButtonsDialog ();   // pulsanti dei modi (come MSHV)
   void nbmApplyHiddenBands ();   // IC8TEM-Claude (9/12, voce 18): NBM/HiddenBands su pillole e tendina compatta/MSHV
+  // IC8TEM-Claude (22/12, voce 656): i pulsanti di banda, dalla tabella di widgets/NbmBandVisibility.hpp
+  QVector<QPushButton *> const& nbmBandPills ();
+  void nbmRefreshBandPills ();              // quali si vedono e con che colore (da check_button_color)
+  QString nbmBandNow () const;              // banda in uso, scritta come sulla sua pillola
+  QVector<QPushButton *> m_nbmBandPills;
+  struct NbmBandShown;
+  std::shared_ptr<NbmBandShown> m_nbmBandShown;
   // rc5: collaudo automatico completo (widgets/mainwindow_autotest.cpp)
   struct NbmAutoTest;
   std::shared_ptr<NbmAutoTest> m_nbmAuto;

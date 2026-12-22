@@ -1483,6 +1483,14 @@ target_include_directories (test_nbm_band_visibility PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_band_visibility Qt5::Test)
 add_test (NAME test_nbm_band_visibility COMMAND test_nbm_band_visibility)
 set_tests_properties (test_nbm_band_visibility PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 656, IC8TEM: «clicco su una pillola delle bande, essa non si spegne del tutto»): pillola delle finestre
+# di dialogo appena spenta col mouse, uguale a una mai toccata in ogni tema
+add_executable (test_nbm_choice_pill test_nbm_choice_pill.cpp)
+target_include_directories (test_nbm_choice_pill PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_choice_pill wsjt_qt Qt5::Widgets Qt5::Test)
+set_target_properties (test_nbm_choice_pill PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_choice_pill COMMAND test_nbm_choice_pill)
+set_tests_properties (test_nbm_choice_pill PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
 # IC8TEM-Claude (9/12, voce 31): riconnessione automatica ogni 5 s del CAT e della scheda audio (tempi, tentativi, stato)
 add_executable (test_nbm_reconnect test_nbm_reconnect.cpp)
 target_include_directories (test_nbm_reconnect PRIVATE ${CMAKE_SOURCE_DIR})
