@@ -256,16 +256,24 @@ DisplayText::DisplayText(QWidget *parent)
 }
 
 // IC8TEM-Claude (9/12, voce 8): una riga per mittente, la piu' recente in cima, al massimo kMaxLines
-void nbm::CallsMeList::add (QString const& text, QString const& sender, bool partner, int period)
+// voce 646: una a priori non confermata (held) non prende il posto di chi chiama davvero, ne' della stessa stazione ne' di
+// un'altra: quando non c'e' posto la prima ad andarsene e' lei
+void nbm::CallsMeList::add (QString const& text, QString const& sender, bool partner, int period, bool held)
 {
   auto const key = sender.isEmpty () ? text : Radio::base_callsign (sender);
   for (auto it = m_entries.begin (); it != m_entries.end ();)
     {
       auto const k = it->sender.isEmpty () ? it->text : Radio::base_callsign (it->sender);
+      if (k == key && held && !it->held) return;
       it = k == key ? m_entries.erase (it) : std::next (it);
     }
-  m_entries.prepend ({text, sender, partner, period});
-  while (m_entries.size () > kMaxLines) m_entries.removeLast ();
+  m_entries.prepend ({text, sender, partner, period, held});
+  while (m_entries.size () > kMaxLines)
+    {
+      int last = m_entries.size () - 1;
+      while (last >= 0 && !m_entries[last].held) --last;
+      m_entries.removeAt (last < 0 ? m_entries.size () - 1 : last);
+    }
 }
 
 void nbm::CallsMeList::expire (int period)
@@ -277,7 +285,7 @@ void nbm::CallsMeList::expire (int period)
 void DisplayText::nbmNoteCallsMe (QString const& text, QString const& sender, bool partner)
 {
   if (!high_volume_) return;   // solo Attivita' di banda
-  m_nbmCallsMe.add (text, sender, partner, m_nbmPeriodCount);
+  m_nbmCallsMe.add (text, sender, partner, m_nbmPeriodCount, m_nbmHeldId);
   nbmUpdateCallsMeStrip ();
 }
 
@@ -912,6 +920,43 @@ QString DisplayText::nbmLineText (QTextBlock const& block)
   return nbm::jtdxLine::expand (t, block.blockFormat ().property (kNbmCompactProperty).toInt ());
 }
 
+// IC8TEM-Claude (22/12, voce 646): la riga grigia della a priori «id» (due righi, se e' una riga doppia) esce dal pannello. I
+// segni e il formato della riga accanto si salvano (vedi nbmSaveMarks) e, se l'operatore legge piu' in alto, la vista sta ferma
+bool DisplayText::nbmRemoveHeldRow (quint64 id)
+{
+  auto last = document ()->lastBlock ();
+  while (last.isValid () && nbmHeldRow (last) != id) last = last.previous ();
+  if (!id || !last.isValid ()) return false;
+  auto first = last;
+  while (first.previous ().isValid () && nbmHeldRow (first.previous ()) == id) first = first.previous ();
+
+  auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
+  QTextCursor view_anchor;
+  int anchor_offset {0};
+  if (preserve_view)
+    {
+      view_anchor = cursorForPosition (QPoint {1, 1});
+      anchor_offset = cursorRect (view_anchor).top ();
+    }
+
+  auto const above = first.previous ();
+  auto const kept = above.isValid () ? above : last.next ();   // la riga che resta quando Qt unisce i blocchi
+  auto const marks = nbmSaveMarks (kept);
+  auto const format = kept.isValid () ? kept.blockFormat () : QTextBlockFormat {};
+  QTextCursor c {document ()};
+  c.beginEditBlock ();
+  c.setPosition (above.isValid () ? first.position () - 1 : first.position ());
+  c.setPosition (!above.isValid () && kept.isValid () ? kept.position () : last.position () + last.length () - 1, QTextCursor::KeepAnchor);
+  c.removeSelectedText ();
+  c.setBlockFormat (format);
+  c.endEditBlock ();
+  if (marks.valid) nbmRestoreMarks (c.block (), marks);
+  else c.block ().setUserState (-1);
+  if (preserve_view)
+    verticalScrollBar ()->setValue (verticalScrollBar ()->value () + cursorRect (view_anchor).top () - anchor_offset);
+  return true;
+}
+
 // IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»): le righe
 // di WSJT-X si mostrano appena decodificate col segno (W); quando MSHV (che decodifica il periodo dopo) trova lo
 // stesso ping, il segno della riga gia' scritta diventa (WM), senza una seconda riga. Si cercano le ultime e le
@@ -1267,6 +1312,8 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     auto bf = cursor.blockFormat ();
     if (toMeRow) bf.setProperty (kNbmToMeProperty, true);
     else bf.clearProperty (kNbmToMeProperty);
+    if (m_nbmHeldId) bf.setProperty (kNbmHeldProperty, m_nbmHeldId);   // voce 646; altrimenti la erediterebbe dalla riga sopra
+    else bf.clearProperty (kNbmHeldProperty);
     if (bf != cursor.blockFormat ()) cursor.setBlockFormat (bf);
   }
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo col colore della notifica e riga compattata
@@ -1576,6 +1623,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      QString const * emeFlagsLine)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
+  bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
@@ -1598,7 +1646,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // che il mittente e' tornato; se no chi chiama CQ e poi fa QSO contava come decodifica falsa
   qint64 const n2Now = QDateTime::currentMSecsSinceEpoch ();
   QString const n2Period = decodedText.string ().left (6).trimmed ();
-  if ((mode == "FT8" || mode == "FT4") && nbm::netBudget ().allowed (nbm::Net::N2))
+  if ((mode == "FT8" || mode == "FT4") && !nbmHeld && nbm::netBudget ().allowed (nbm::Net::N2))
     nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
   auto const messageWords = decodedText.messageWords ();
   auto is_73 = messageWords.filter (message_73_regexp).size();
@@ -1703,6 +1751,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       extra += QString {"%1"}.arg (fSpread, 5, 'f', fSpread < 0.95 ? 3 : 2) + QChar {' '};
     }
+  // IC8TEM-Claude (22/12, voce 646, revisione): la marca delle a priori mostrate dopo ([PSK], [BIS], [BYP]...) va accanto al paese.
+  // In fondo al messaggio finiva alla colonna 65, fuori dai 60 caratteri di serie del pannello
+  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP)\])$)"};
+  auto const nbmApMarkAt = nbmApMarkRe.match (message);
+  auto const nbmApMark = nbmApMarkAt.captured (1);
+  if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
   if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")))
@@ -1727,6 +1781,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
       message = message.left (ap_pos).trimmed ();
     }
+  if (!nbmApMark.isEmpty ()) extra += nbmApMark + QChar {' '};
   // IC8TEM-Claude (11/12, voce 192, IC8TEM: «Q12 lo estendi anche al JT65»): in EME (Q65/JT65 con «Decode after
   // EME delay») una decodifica aiutata con DT lontano dai ~2,5 s della Luna e' da guardare: «DT?» accanto, mai
   // nascosta (anche con «Hide hint char», perche' non e' una sigla AP ma un avviso)
@@ -1947,7 +2002,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       auto const& ms = nbm::msPrioriMark ();
       if (!ms.text.isEmpty ())
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
-      if (ms.doubtful)
+      if (ms.doubtful || nbmHeld)
         {
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
@@ -2044,7 +2099,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // scrive nel registro. IC8TEM-Claude (11/12, voce 11, IC8TEM: «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON
   // TOGLIERLA»): tolto il modo «nasconde» (n2Mode 2); la rete impara in locale dagli esiti veri (il mittente torna in
   // un altro periodo) e sta sotto il tetto comune del 5% di CPU delle reti: spenta, non segna nulla
-  if ((mode == "FT8" || mode == "FT4"))
+  if ((mode == "FT8" || mode == "FT4") && !nbmHeld)
     {
       auto const raw = decodedText.string ();
       auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
@@ -2110,16 +2165,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
   // (spesso una a priori, a3/a9) non possono essere entrambe vere; resta solo l'ultima riga, cioe'
-  // quella che il collega ha voluto trasmettere
+  // quella che il collega ha voluto trasmettere. Voce 646: le a priori mostrate dopo (con la marca) non tolgono quella gia'
+  // scritta: di solito e' lei quella giusta (registri: «IC8TEM IW8ELR R-05» a -4 dB, poi «JY4CH IW8ELR JN70 a9» a -23 dB)
   QString const nbmPeriod = decodedText.string ().left (6).trimmed ();
   int const nbmFreq = decodedText.frequencyOffset ();
+  bool nbmHasOther = false;
   if (!facts.sender.isEmpty ())
     {
       auto it = m_nbmLastBySender.find (facts.sender);
-      if (it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
+      nbmHasOther = it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
           && !it->at.isNull () && it->at.block ().isValid ()
           && it->at.block ().text ().startsWith (nbmPeriod)
-          && it->at.block ().text ().contains (facts.sender))
+          && it->at.block ().text ().contains (facts.sender);
+      if (nbmHasOther && nbmApMark.isEmpty ())
         {
           auto c = it->at;
           auto const above = nbmSaveMarks (c.block ().previous ());
@@ -2150,8 +2208,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             }
         }
     }
-  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq] {
-      if (facts.sender.isEmpty ()) return;
+  bool const nbmForget = facts.sender.isEmpty () || nbmHeld || (nbmHasOther && !nbmApMark.isEmpty ());
+  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq, nbmForget] {
+      if (nbmForget) return;
       QTextCursor c {document ()};
       c.movePosition (QTextCursor::End);
       c.movePosition (QTextCursor::StartOfBlock);
@@ -2236,7 +2295,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
         m_nbmHlColor = nbmHlFor (m.captured (2));
-        insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
+        insertText (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark),
+                    bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
         m_nbmBold = keepBold;

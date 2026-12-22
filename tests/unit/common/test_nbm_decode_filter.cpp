@@ -508,7 +508,7 @@ private Q_SLOTS:
     QVERIFY (main.contains ("nbmLateRight = nbmLateShowRight (decodedtext) && !nbmRxFrequencyHides (decodedtext, filtered, "
                             "false, nbmLateRouting (decodedtext).forUs);"));
     QVERIFY (source ("widgets/mainwindow_apfilter.cpp").contains (
-        "if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))"));
+        "bool const right = nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs);"));
     // voce 616: le parole chiave sanno se la riga e' per me o del DX in corso, nei due percorsi. Voce 617: il mittente
     QVERIFY (main.contains ("keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled) "
                             "&& (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext)); "

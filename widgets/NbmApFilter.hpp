@@ -119,8 +119,8 @@ namespace nbm
     // 100 = tutte (prove automatiche). Il programma usa NBM/ApFilter/HoldBelowSnr, predefinito -22.
     int holdBelowSnr {100};
     // IC8TEM-Claude (22/12, voce 646, IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga
-    // trattenuta si vede subito, con la marca [BYP]. Per tutto il resto resta trattenuta: niente sequenza, risposte e
-    // spot finche' non e' confermata
+    // trattenuta si vede subito, in grigio con la marca [BYP]. Per tutto il resto resta trattenuta: niente sequenza,
+    // risposte e spot finche' non e' confermata
     bool bypass {false};
   };
 
@@ -139,9 +139,7 @@ namespace nbm
     ApOutcome outcome {ApOutcome::Waiting};
     QString reason;
     bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
-    bool seen {false};         // voce 646: gia' a schermo per il Bypass
-    // la conferma non la ristampa; chiesta a mano dalla finestra Benchmark si'
-    bool reprint (QString const& mark) const {return !seen || mark == QLatin1String ("[MAN]");}
+    bool seen {false};         // voce 646: mandata a schermo, in grigio, per il Bypass
   };
 
   struct ApCounts
@@ -202,6 +200,8 @@ namespace nbm
     QMap<QString, ApCounts> perTag () const {return perTag_;}   // "FT8 a1" -> conteggi
     QList<ApEntry> listed () const;                               // in attesa, dubbie e mostrate a mano (recenti prima)
     ApEntry const * entry (quint64 id) const;
+    // voce 646: la trattenuta va a schermo per il Bypass. Vero solo la prima volta (Bypass si puo' accendere fra due passate)
+    bool markSeen (quint64 id);
     quint64 revision () const {return rev_;}                    // cambia a ogni riga trattenuta o decisa
     static qint64 repeatWindowMs (int periodS) {return qint64 (periodS) * 2500;}   // due periodi e mezzo
 

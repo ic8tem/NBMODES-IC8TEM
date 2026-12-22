@@ -239,6 +239,7 @@ See «Normal view arrangement and small screens» in the **The main window** cha
 - **Lighter late phase** (item 516, IW2DNI): Decodium, the heaviest engine, starts only if the main decoder has at least 10 lines, or one period in 4. With a QSO in progress, TX enabled or a callsign in the DX box it always starts. Checked on real logs: for IW2DNI Decodium's time drops by 48%, with 2 lines lost out of 19; on a crowded band by 5.5%, with 11 lines lost out of 1090. No lost line contained the operator's callsign. On Windows 7 nothing changes: there Decodium does not start.
 - **The late phase no longer throws away directional CQs** (item 642, IK0NHT): «CQ DX», «CQ POTA» and the like were discarded as wrong messages. The same happened to the double lines of DXpeditions («SP2LQR RR73; SP9IML <EA8ABC> -06») and to contest exchanges (item 643). In his logs 43 lines were lost this way in three days. The callsigns must be known, as before. Multi Answer now reads double lines correctly: before, it could put the word «RR73;» in the queue. And if the DXpedition has a special callsign (EM35UARL, VP2V/WE9G), the sequence also follows the report for you written in a double line.
 - **The received report in the log is the right one** (item 643, found during review). If the late phase read a line from your DX to another station («R6NA A33AA +12»), the other station's report went into the log; the same with a double click on such a line. In IC8TEM's logs it happened in 3 QSOs out of the 283 checked.
+- **With Bypass on you also see the a-priori decodes that are being held** (item 646), in grey with the mark **[BYP]**: they are only for reading. When the confirmation arrives only the confirmed line stays, and none of them removes a good line of the same station from the list any more. In the **More…** panel the row **Hold weak unconfirmed AP decodes** can also be used in Q65, JT65 and FST4, and the threshold goes from −30 to +30 dB. See «A-priori decodes».
 - **6-character grids in the Filters** (item 644): «KN05AB» in **show only** removed every line with a locator, even those from KN05. Now it counts for the whole of KN05.
 - **New pill «Rx Frequency too»** (item 561, IK0NHT) in the Filters window, **Applies to** row, off by default: the lines hidden in Band Activity disappear from RX Frequency too. Lines for you, those of the DX in progress and free text during a QSO stay.
 - **The «Wait and Pounce» pill now works** (item 576, IK0NHT): when it is on, W&P, Best S+P and Hunt W&P+ do not call the hidden stations. **only for W&P and CQ: First (everything is shown)** also applies to countries, grids, continents and late lines. Whoever calls you is shown even with W&P armed. If you do not touch the pills, the calls are the same as before.
@@ -2386,7 +2387,7 @@ Where: in the normal and classic views in the **Receive options** card; in the c
 - **NB2** is a single button: in FT8, FT4 and Q65 it is "NB2 with and without", in MSK144 "NB2 that spares the pings".
 - **Bypass** lets every line through: switching it on switches off Filters and CQ/73, and the other way round. Since
   1.11.0 there is also a **Bypass** button in the header of **Band activity**, in every view and always visible (see
-  «Filters»). From the version after 1.12.0 it also shows at once the a-priori decodes that are being held, with the mark
+  «Filters»). From the version after 1.12.0 it also shows at once the a-priori decodes that are being held, in grey with the mark
   **[BYP]** (see «A-priori decodes»).
 - The depth button shows the choice in use: **Fast ▾**, **Normal ▾** or **Deep ▾**.
 - **Right-click on Filters**: Filters window…, Only LoTW stations, Hide worked before, Worked = whole band group, Only new.
@@ -2669,11 +2670,12 @@ The first two choices are also in the **More…** panel of the listening block: 
 ### What happens to a held decode
 
 1. It goes only to ALL.TXT: it does not reach Band Activity, Rx Frequency, the auto-sequence, Multi Answer, spots.
-2. It is shown, with a mark at the end of the line, as soon as it is confirmed:
+2. It is shown, with a mark after the message, as soon as it is confirmed:
    - **[PSK]**: the sender is active on PSK Reporter on the band in the last 5 minutes;
    - **[BIS]**: the same message comes back in a later period.
 3. Messages **for you** from the station you are in QSO with (and, with Multi Answer, from the stations in the slots) are **always shown at once**.
-4. With **Bypass** on it is shown **at once**, with the mark **[BYP]** (from the version after 1.12.0). This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the line you have already seen is not written again.
+4. With **Bypass** on it is shown **at once**, in grey with the mark **[BYP]** (from the version after 1.12.0); if it calls you it stays red, but with **[BYP]**. This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the held line goes away and only the confirmed one stays, with **[PSK]** or **[BIS]**. Exception: the a-priori lines of the second SDR channel, the SDR wide band and the QO-100 comparison: if they are not confirmed they are not shown even with Bypass.
+5. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
 
 The same PSK Reporter answer, with no extra requests, also confirms the AP decodes of the SDR wide band and the weak lines (−20 dB or less) of the late phase. It is always and only a confirmation: a missing sender is never discarded for that. With `--test-mode` the program sends no spots to PSK Reporter.
 
@@ -2682,15 +2684,15 @@ The same PSK Reporter answer, with no extra requests, also confirms the AP decod
 - **Statistics since start**: by mode and code, how many AP decodes were confirmed at once or later by PSK Reporter, by repetition, how many are waiting or doubtful; **Clear statistics**.
 - **Held and doubtful decodes** (with **Only waiting and doubtful**): select one or more rows and
   - **Show selected in Band Activity**: they come out with the **[MAN]** mark and never go to the auto-sequence, Auto CQ or Multi Answer;
-  - **Always trust the sender (this session)**: the selected lines come out with the **[FID]** mark and, until the program is closed, the AP decodes of that sender are no longer held.
+  - **Always trust the sender (this session)**: the selected lines come out with **[MAN]**, the other lines of the same sender still waiting with **[FID]**; until the program is closed, the AP decodes of that sender are no longer held.
 - When you switch the filter off, the lines still held come out with the **[OFF]** mark.
 
-**Example.** In FT8 on 20 m «CQ K1ABC FN42 a1» arrives at −24 dB. You do not see it at once: it is in ALL.TXT. Two minutes later K1ABC is active on PSK Reporter and the line appears in Band Activity with **[PSK]**.
+**Example.** In FT8 on 20 m «CQ K1ABC FN42 a1» arrives at −24 dB. You do not see it at once: it is in ALL.TXT. Two minutes later K1ABC is active on PSK Reporter and the line appears in Band Activity with **[PSK]**. With **Bypass** on you see it at once, in grey, with **[BYP]**.
 
 ### Common mistakes
 
 - «AP lines arrive late»: it is the filter. If it bothers you, lower the threshold (for example −24 dB: it holds fewer lines) instead of switching it off.
-- Answering a **[MAN]** or **[BYP]** line and expecting the auto-sequence: these lines do not start it, call yourself.
+- Answering a **[PSK]**, **[MAN]**, **[FID]**, **[OFF]** or **[BYP]** line and expecting the auto-sequence: these lines are only for reading, call yourself.
 
 ## Compound callsigns and hashes
 
@@ -2766,7 +2768,7 @@ Other marks you may find on the line:
 | **(L)** | late phase line |
 | **d** at the end of the line | recovered with drift recovery |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | a-priori decode confirmed or shown by hand (see «A-priori decodes») |
-| **[BYP]** | a-priori decode still held: you see it only because Bypass is on |
+| **[BYP]**, grey line (red if it calls you) | a-priori decode still held: you see it only because Bypass is on |
 | **✓PSK** | sender confirmed active on PSK Reporter |
 
 The **⚠** comes from a small network that estimates false decodes. The tooltip says: «⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false…». In the text meteor scatter modes the ⚠ marks a line with fewer than two callsigns, which is often noise. The line is only marked, never removed: check it before answering.
@@ -2778,7 +2780,7 @@ In the dark themes normal text is almost white, so grey and bold stand out more 
 - **Grey** («Other standard message» color, changed in Settings › Notifications):
   - **your DX** (the callsign in the DX box) is in a QSO with another station: his lines turn grey, so you see he is busy and they are not to be clicked;
   - with **Colour every line** on, the lines of QSOs between others (reports, R-xx, RR73) that are not CQ or 73;
-  - **uncertain decodes** and doubtful ones with the ⚠ (these have a grey of their own, not the «Other standard message» one).
+  - **uncertain decodes**, doubtful ones with the ⚠ and a-priori decodes still held, with **[BYP]** (these have a grey of their own, not the «Other standard message» one).
 - **Bold**:
   - messages **for you**, always on a red background with black text (since 1.11.0, in every theme);
   - lines with something **new** (new DXCC, grid, prefix or callsign): the whole line has the novelty background.
@@ -2904,7 +2906,7 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 - If a **Hide** choice or a **keyword** removes from Band Activity a station that calls you (for example because already worked), you see it in Rx Frequency, and Auto Seq and Multi Answer receive it too. W&P and «CQ: First» do not pick it. While W&P is armed that window stands still: then the line stays in Band Activity (from the version after 1.12.0; before, the keywords threw it away completely).
 - A line of the **DX in progress** that is not for you (for example when it answers someone else), removed in the same way, is shown in Rx Frequency in FT8, FT4 and FST4, because the Rx frequency follows the DX (if you switch off **RX frequency follows the DX if it moves**, only while the DX is within 10 Hz of your Rx frequency). In JT65, JT4 and JT9 it is shown only within 10 Hz and without the VHF features. In Q65, as a Hound and while W&P is armed it is not shown. Auto Seq always receives it.
 - Message type filters never hide messages with your callsign.
-- The **Bypass** button overrides all of them: with Bypass on, not even Only LoTW, Hide worked before, continents, territories, keywords and ignored stations hide anything, even if they stay ticked. The a-priori decodes that are being held are shown too, with **[BYP]**.
+- The **Bypass** button overrides all of them: with Bypass on, not even Only LoTW, Hide worked before, continents, territories, keywords and ignored stations hide anything, even if they stay ticked. The a-priori decodes that are being held are shown too, in grey with **[BYP]** (see «A-priori decodes»).
 - In the meteor scatter modes only countries apply (DXCC show only/hide); continents, grids, «only new» and «hide worked before» do not remove lines.
 
 ### Only LoTW stations
@@ -5593,7 +5595,7 @@ Check these causes, from the most frequent:
 
 ## Strange or late lines
 
-- **AP lines that appear later.** It is the a-priori filter: AP decodes weaker than the threshold (by default −22 dB) stay in ALL.TXT until a confirmation (PSK Reporter or the same message repeated) shows them with **[PSK]** or **[BIS]**. To see them at once, switch on **Bypass**: they come out with **[BYP]**. Lines for you from the station of the QSO in progress always come out at once. Threshold and statistics are in **Tools › Tests and comparisons › A-priori benchmark**.
+- **AP lines that appear later.** It is the a-priori filter: AP decodes weaker than the threshold (by default −22 dB) stay in ALL.TXT until a confirmation (PSK Reporter or the same message repeated) shows them with **[PSK]** or **[BIS]**. To see the new ones at once, switch on **Bypass**: they come out in grey with **[BYP]**. Those already held can be shown from the A-priori benchmark window. Lines for you from the station of the QSO in progress always come out at once. Threshold and statistics are in **Tools › Tests and comparisons › A-priori benchmark**.
 - **Lines with «(L)».** They come from the late phase, which reads the audio again during the next period. You can click them like the others.
 - **Lines with «?» in grey.** In FT8/FT4 they come from the Sensitive engine, if you turned it on: they are signals that the other decoders did not read. An RR73, RRR or 73 with only «?» ends the QSO only if it comes from the station you are working and is addressed to you. If you double-click a line with «?», NBMODES treats it as a sure line; the automatic choices ignore it. In meteor scatter modes such as FSK441 uncertain lines come out grey with «?» or «⚠» and do not drive the auto-sequence. Check them before answering.
 - **Lines with «⚠».** With the mouse over them, the tooltip explains: in FT8/FT4 the false decode check judges the line probably false; in the text meteor scatter modes a line with fewer than two callsigns is often noise. The line is only marked, never removed.

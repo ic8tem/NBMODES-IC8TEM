@@ -716,31 +716,53 @@ private slots:
     ApFilterCore core;
     auto r = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), c, 1000);
     QCOMPARE (int (r.action), int (ApResult::Action::Hold));                 // chi chiama non la usa
-    QVERIFY (core.entry (r.id) && core.entry (r.id)->seen);
     QCOMPARE (core.waitingCount (), 1);
-    // lo stesso messaggio nel periodo dopo: passa dalla strada normale, la prima riga non si ristampa
+    // a schermo una volta sola, anche se un'altra passata dello stesso periodo la ritrova
+    QVERIFY (core.markSeen (r.id));
+    auto const again = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a3"), c, 2000);
+    QCOMPARE (int (again.action), int (ApResult::Action::Hold));
+    QCOMPARE (again.id, r.id);
+    QVERIFY (!core.markSeen (again.id));
+    QVERIFY (!core.markSeen (again.id + 1));                                 // mai trattenuta
+    // lo stesso messaggio nel periodo dopo: la prima riga e' confermata, e si sa che era a schermo in grigio
     r = core.onDecode (ft8 ("120030", 642, "CQ VK9ZZZ QH70", "a1"), c, 31000);
     QCOMPARE (int (r.action), int (ApResult::Action::Show));
     QCOMPARE (r.released.size (), 1);
-    QVERIFY (!r.released.first ().reprint ("[BIS]"));
+    QVERIFY (r.released.first ().seen);
+    // ritrovata senza a priori nello stesso periodo: si chiude, e si sa che quella grigia va tolta
+    r = core.onDecode (ft8 ("120045", 1200, "CQ W9XYZ EN37", "a1"), c, 45000);
+    QVERIFY (core.markSeen (r.id));
+    r = core.onDecode (ft8 ("120045", 1201, "CQ W9XYZ EN37", ""), c, 46000);
+    QCOMPARE (r.closed.size (), 1);
+    QVERIFY (r.closed.first ().seen);
 
-    // confermata da PSKReporter dopo che Bypass e' stato spento: gia' vista
+    // confermate da PSKReporter: una a schermo in grigio, l'altra no
     r = core.onDecode (ft8 ("120100", 900, "CQ F4MAK JN18", "a1"), c, 61000);
+    QVERIFY (core.markSeen (r.id));
     c.bypass = false;
-    auto const later = core.onDecode (ft8 ("120100", 1500, "CQ 5B4ATR KM64", "a1"), c, 61000);
-    QVERIFY (!core.entry (later.id)->seen);
+    core.onDecode (ft8 ("120100", 1500, "CQ 5B4ATR KM64", "a1"), c, 61000);
     auto const out = core.onPskAnswer ({"F4MAK", "5B4ATR"}, kBand, 62000, 63000);
     QCOMPARE (out.size (), 2);
-    for (auto const& e : out) QCOMPARE (e.reprint ("[PSK]"), e.parties.sender == "5B4ATR");
-    // chiesta a mano dalla finestra Benchmark si scrive sempre
-    for (auto const& e : out) QVERIFY (e.reprint ("[MAN]"));
+    for (auto const& e : out) QCOMPARE (e.seen, e.parties.sender == "F4MAK");
 
     QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
     QVERIFY (f.open (QIODevice::ReadOnly));
     auto const source = f.readAll ();
-    QVERIFY (source.contains ("c.bypass = ui->cbBypass->isChecked ();"));
+    QVERIFY (source.contains ("c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;"));
     // la fase tardiva deve poter confermare la riga che si vede solo per il Bypass: non e' «gia' vista»
     QVERIFY (source.contains ("bool const held = mark == QLatin1String (\"[BYP]\");") && source.contains ("if (!held) nbmLateNoteDecode (e.d.message);"));
+    // si scrive solo se e' ancora in attesa: confermata nello stesso gruppo di righe, quella buona c'e' gia'
+    QVERIFY (source.contains ("if (now && now->outcome == nbm::ApOutcome::Waiting) nbmApShowReleased (e, mark);"));
+    // e' solo la vista: niente sequenza, risposte, spot, altri programmi
+    auto const shown = source.mid (source.indexOf ("void MainWindow::nbmApShowReleased"));
+    for (auto const * never : {"auto_sequence", "processWaitReplyCall", "nbmMaCollect", "pskPost", "postDecode", "write_all"})
+      QVERIFY2 (!shown.contains (never), never);
+    QFile main {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (main.open (QIODevice::ReadOnly));
+    auto const all = main.readAll ();
+    auto const replay = all.mid (all.indexOf ("void MainWindow::replayDecodes ()"), 1200);
+    QVERIFY (replay.contains ("if (DisplayText::nbmHeldRow (block)) continue;"));
+    QVERIFY (replay.contains ("auto message = DisplayText::nbmLineText (block);"));   // le colonne di WSJT-X, dove taglia postDecode
   }
 
   // la marca nuova e' spiegata nella finestra Benchmark, in tutte le lingue

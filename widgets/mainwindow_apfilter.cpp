@@ -32,14 +32,22 @@ void MainWindow::nbmApFilterSetup ()
       // IC8TEM-Claude (22/12, voce 588): anche chi ha un QSO in sospeso (il mio RR73 o 73 interrotto): la sua conferma lo chiude
       if (m_nbmTxSwitchPending.active ()) c.qsoCalls << m_nbmTxSwitchPending.call;
       c.qsoCalls << m_nbmTxSwitchOwed.bases ();
-      c.bypass = ui->cbBypass->isChecked ();   // voce 646
+      c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;   // voce 646: in Fox a sinistra c'e' la coda di chi chiama
       return c;
     };
   connect (m_nbmApf, &nbm::ApFilterService::released, this, [this] (nbm::ApEntry e, QString mark) {
       // voce 646: la riga che si vede per il Bypass arriva in mezzo al suo periodo: si scrive dopo quelle gia' lette, cosi'
-      // sta sotto il separatore del periodo
-      if (mark == QLatin1String ("[BYP]")) QTimer::singleShot (0, this, [this, e, mark] {nbmApShowReleased (e, mark);});
+      // sta sotto il separatore del periodo. Se intanto e' stata confermata, quella buona c'e' gia'
+      if (mark == QLatin1String ("[BYP]"))
+        QTimer::singleShot (0, this, [this, e, mark] {
+            auto const * const now = m_nbmApf->core ().entry (e.id);
+            if (now && now->outcome == nbm::ApOutcome::Waiting) nbmApShowReleased (e, mark);
+          });
       else nbmApShowReleased (e, mark);
+    });
+  connect (m_nbmApf, &nbm::ApFilterService::closed, this, [this] (quint64 id) {
+      ui->decodedTextBrowser->nbmRemoveHeldRow (id);
+      ui->decodedTextBrowser2->nbmRemoveHeldRow (id);
     });
   auto * act = new QAction {tr ("A-priori benchmark"), this};
   act->setObjectName (QStringLiteral ("nbmApBenchmarkAction"));
@@ -117,13 +125,24 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
   if (!held) nbmLateNoteDecode (e.d.message);
   // IC8TEM-Claude (17/12, voce 460, IC8TEM: «Filtrare davvero»): anche la riga AP confermata passa da «Solo CQ/73»,
   // come le righe normali (prima il valore di serie false la mostrava sempre)
+  // voce 646: quella del Bypass e' grigia e porta il suo numero; la confermata prende il suo posto, con i colori giusti
+  bool const right = nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs);   // voce 561
+  if (e.seen && !held)
+    {
+      bool const left = view == nbm::LineView::Everywhere && !nbmCqOnlyHides (dt);
+      if (left) ui->decodedTextBrowser->nbmRemoveHeldRow (e.id);
+      // a destra se ne va anche se intanto e' cambiata la frequenza RX: la confermata e' a sinistra
+      if (left || right) ui->decodedTextBrowser2->nbmRemoveHeldRow (e.id);
+    }
+  for (auto * const pane : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) pane->setNbmHeldRow (held ? e.id : 0);
   if (view == nbm::LineView::Everywhere)
     {
       if (!nbmCqOnlyHides (dt)) ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);   // voce 597: come le tardive
       ui->decodedTextBrowser->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                   m_logBook, m_currentBandPeriod, m_config.ppfx (), nbmCqOnlyFilters ());
     }
-  if (nbmLateShowRight (dt) && !nbmRxFrequencyHides (dt, false, false, nbmLateRouting (dt).forUs))   // voce 561
+  if (right)
     ui->decodedTextBrowser2->displayDecodedText (dt, m_config.my_callsign (), m_mode, m_config.DXCC (),
                                                  m_logBook, nominalRxBand (), m_config.ppfx ());
+  for (auto * const pane : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) pane->setNbmHeldRow (0);
 }

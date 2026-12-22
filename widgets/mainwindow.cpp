@@ -17942,7 +17942,9 @@ void MainWindow::replayDecodes ()
   // attempt to parse the decoded text
   for (QTextBlock block = ui->decodedTextBrowser->document ()->firstBlock (); block.isValid (); block = block.next ())
     {
-      auto message = block.text ();
+      if (DisplayText::nbmHeldRow (block)) continue;   // voce 646: a priori non confermata, si vede solo per il Bypass
+      // revisione: nelle colonne di WSJT-X, dove taglia postDecode. Con la riga compattata del 7/12 usciva «Q K1ABC FN42»
+      auto message = DisplayText::nbmLineText (block);
       message = message.left (message.indexOf (QChar::Nbsp)); // discard
                                                               // any
                                                               // appended info

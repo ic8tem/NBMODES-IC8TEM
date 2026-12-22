@@ -61,13 +61,14 @@ namespace nbm
     QString sender;        // mittente (vuoto se non riconosciuto)
     bool partner {false};  // e' il DX del QSO in corso (blu), altrimenti rosso
     int period {0};        // numero del periodo in cui e' arrivata
+    bool held {false};     // voce 646: a priori non confermata, si vede solo per il Bypass
   };
   class CallsMeList
   {
   public:
     static constexpr int kKeepPeriods {4};
     static constexpr int kMaxLines {3};
-    void add (QString const& text, QString const& sender, bool partner, int period);
+    void add (QString const& text, QString const& sender, bool partner, int period, bool held = false);
     void expire (int period);   // toglie le righe arrivate kKeepPeriods periodi fa o prima
     void retext (QString const& from, QString const& to) {for (auto& e : m_entries) if (e.text == from) e.text = to;}
     QList<CallsMeEntry> const& entries () const {return m_entries;}
@@ -180,6 +181,13 @@ public:
                                 Qt::KeyboardModifiers, QString const& clicked_token);
   Q_SIGNAL void erased ();
 
+  // IC8TEM-Claude (22/12, voce 646): le righe scritte adesso sono di una a priori non ancora confermata, che si vede solo per
+  // il Bypass (id = il suo numero, 0 = righe normali): grigie, non prendono il posto di quella buona della stessa stazione e
+  // la rete N2 non impara da loro
+  void setNbmHeldRow (quint64 id) {m_nbmHeldId = id;}
+  static quint64 nbmHeldRow (QTextBlock const& block) {return block.blockFormat ().property (kNbmHeldProperty).toULongLong ();}
+  // arrivata la conferma, la riga grigia si toglie; falso se non c'e' piu' (pannello svuotato, tetto delle righe)
+  bool nbmRemoveHeldRow (quint64 id);
   void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
   void nbmHighlightNextRow (QColor const& c) {m_nbmHlColor = c;}   // voce 441: righe scritte senza displayDecodedText (SuperFox)
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
@@ -240,6 +248,8 @@ private:
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
   static constexpr int kNbmToMeProperty = QTextFormat::UserProperty + 73;   // voce 442: riga indirizzata a me
   bool m_nbmToMeRow {false};
+  static constexpr int kNbmHeldProperty = QTextFormat::UserProperty + 74;   // voce 646: numero della a priori non confermata
+  quint64 m_nbmHeldId {0};
   static constexpr int kNbmMarkerProperty = QTextFormat::UserProperty + 72;   // voce 109: posizione del pallino nella riga
 public:
   static QString nbmLineText (QTextBlock const& block);

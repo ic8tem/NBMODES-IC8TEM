@@ -23108,7 +23108,7 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
-        <translation>Se zapnutým Bypass se zadržené dekódování zobrazí hned, se značkou [BYP].</translation>
+        <translation>Když je Bypass zapnutý, zadržené dekódování se zobrazí hned, se značkou [BYP].</translation>
     </message>
 </context>
 <context>

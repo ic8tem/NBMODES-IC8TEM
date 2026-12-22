@@ -172,6 +172,8 @@ namespace nbm
 
   void ApBenchmark::setThreshold (int db)
   {
+    // voce 646: a finestra aperta passa di qui ogni 2 s, anche mentre si scrive il numero
+    if (qBound (kApHoldMinDb, db, kApHoldMaxDb) == holdBelow_->value ()) return;
     QSignalBlocker b {holdBelow_};
     holdBelow_->setValue (db);
   }
@@ -368,10 +370,9 @@ namespace nbm
   {
     for (auto const& e : list)
       {
-        bool const print = e.reprint (mark);   // voce 646
-        LOG_INFO ("AP-filtro: " << why << (print ? ", mostrata ora " + mark : QStringLiteral (", gia' a schermo per il Bypass"))
+        LOG_INFO ("AP-filtro: " << why << ", mostrata ora " << mark << (e.seen ? " al posto di quella grigia del Bypass" : "")
                   << ": " << e.d.line.simplified () << " · " << e.reason);
-        if (print) Q_EMIT released (e, mark);
+        Q_EMIT released (e, mark);
       }
     if (!list.isEmpty ()) refreshSoon ();
   }
@@ -391,7 +392,10 @@ namespace nbm
     lastDuplicate_ = false;
     emitReleased (r.released, QStringLiteral ("[BIS]"), QStringLiteral ("confermata dalla ripetizione"));
     for (auto const& e : r.closed)
-      LOG_INFO ("AP-filtro: confermata, gia' mostrata come decodifica normale dello stesso periodo: " << e.d.line.simplified ());
+      {
+        LOG_INFO ("AP-filtro: confermata, gia' mostrata come decodifica normale dello stesso periodo: " << e.d.line.simplified ());
+        if (e.seen) Q_EMIT closed (e.id);   // voce 646
+      }
     if (!r.closed.isEmpty ()) refreshSoon ();
     if (d.tag.isEmpty ()) return false;
     QString const where = late ? QStringLiteral (" (fase tardiva)") : QString {};
@@ -409,8 +413,7 @@ namespace nbm
       LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << (ctx.bypass ? ", a schermo per il Bypass" : "") << where << ": "
                 << d.line.simplified () << " · " << r.reason);
     // voce 646: solo la vista, chi chiama la crede ancora trattenuta
-    if (!lastDuplicate_ && ctx.bypass)
-      if (auto const * e = core_.entry (r.id)) Q_EMIT released (*e, QStringLiteral ("[BYP]"));
+    if (ctx.bypass && core_.markSeen (r.id)) Q_EMIT released (*core_.entry (r.id), QStringLiteral ("[BYP]"));
     maybeQuery (now);
     if (!tick_->isActive ()) tick_->start ();
     refreshSoon ();
@@ -427,7 +430,7 @@ namespace nbm
   {
     qint64 const now = QDateTime::currentMSecsSinceEpoch ();
     for (auto const& e : core_.expire (now))
-      LOG_INFO ("AP-filtro: dubbia, non mostrata: " << e.d.line.simplified () << " · " << e.reason);
+      LOG_INFO ("AP-filtro: dubbia, " << (e.seen ? "a schermo solo per il Bypass" : "non mostrata") << ": " << e.d.line.simplified () << " · " << e.reason);
     maybeQuery (now);
     if (!core_.waitingCount () || !enabled_) tick_->stop ();
     refreshSoon ();
