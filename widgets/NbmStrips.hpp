@@ -19,6 +19,7 @@ class QAction;
 class QComboBox;
 class QHBoxLayout;
 class QLabel;
+class QMenu;
 class QMenuBar;
 class QPushButton;
 
@@ -81,6 +82,7 @@ namespace nbm
     QWidget * profileSlot () const {return profileSlot_;}
     void refitHeader () {scheduleHeaderFit ();}
     void setHeaderWants (bool profile, bool combos);   // la vista chiede la pillola; la vista usa le righe (quindi le tendine se nascoste)
+    void setMenuRow (QMenu * root, bool wanted);   // voce 568: le voci di «☰» in orizzontale nella barra blu, se ci stanno
     bool profileInHeader () const {return profileInHeader_;}
     bool headerFitted () const {return headerFitted_;}   // la barra blu e' stata misurata almeno una volta
     int headerFirstButtonIndex () const;   // dove inserire Fox/Hound nell'angolo destro: dopo le tendine
@@ -134,6 +136,9 @@ namespace nbm
     bool headerFitted_ {false};
     bool fitPending_ {false};
     QPointer<QMenuBar> bar_;
+    QPointer<QMenu> menuRoot_;
+    bool wantMenuRow_ {false};
+    bool menuRow_ {false};
     QLabel * title_ {nullptr};
     QWidget * headerExtra_ {nullptr};          // nell'angolo destro: tendine Modo e Banda, «Stato» (nascosto se vuoto)
     QHBoxLayout * extraLayout_ {nullptr};

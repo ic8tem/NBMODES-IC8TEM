@@ -493,7 +493,7 @@ void MainWindow::nbmWaitPounceTestHook ()
             auto * root = findChild<QMenu *> (QStringLiteral ("nbmMenuMain"));
             auto * ham = findChild<QToolButton *> (QStringLiteral ("nbmHamburger"));
             bool const fromButton = ham && ham->isVisible () && ham->menu () == root;
-            bool const fromBar = menuBar ()->isVisible () && menuBar ()->actions ().size () == 1
+            bool const fromBar = menuBar ()->isVisible () && !menuBar ()->actions ().isEmpty ()   // voce 568: dopo ☰ anche le sue voci
                                  && root && menuBar ()->actions ().first () == root->menuAction ();
             put (root && (fromButton || fromBar), QString {"vista %1: ☰ %2"}.arg (v)
                  .arg (fromButton ? "sul pulsante della fascia" : fromBar ? "nella barra in alto" : "NON raggiungibile"));

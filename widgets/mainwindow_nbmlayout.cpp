@@ -14708,6 +14708,7 @@ void MainWindow::nbmBuildMainMenu ()
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
   if (m_nbmMock && m_nbmMock->compactMenuBtn) m_nbmMock->compactMenuBtn->setMenu (root);
+  nbmApplyMenuRow ();   // voce 568
   // IC8TEM-Claude (16/12, voce 402): pulsante con lo stato Fox/Hound, nella barra in alto e nella riga della compatta
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
   nbmDxpedPlaceButtons (bars ? bars->headerRight () : nullptr,

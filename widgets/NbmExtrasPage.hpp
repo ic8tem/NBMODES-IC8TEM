@@ -32,6 +32,7 @@ namespace nbm
 
     QSettings * settings_;
     QComboBox * modeBandRows_;   // voce 478: NBM/Layout/ModeBandRows (auto, show, hide)
+    QCheckBox * menuRow_;        // voce 568: NBM/Layout/MenuRow
     QCheckBox * priority_;
     QCheckBox * rxAuto_;
     QCheckBox * rxClip_;

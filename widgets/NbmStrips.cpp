@@ -1,11 +1,13 @@
 #include "NbmStrips.hpp"
 #include "NbmPopupOnlyCombo.hpp"   // voce 407: le tendine della riga unica cambiano solo dall elenco aperto
+#include "NbmMainMenu.hpp"         // voce 568: le voci del menu in orizzontale
 #include "NbmHeaderFit.hpp"        // voce 478: cosa sta nella barra blu, secondo la larghezza
 #include "NbmChoicePill.hpp"       // voce 656: showBandNow
 #include "Logger.hpp"
 
 #include <QAction>
 #include <QCoreApplication>
+#include <QMenu>
 #include <QMenuBar>
 #include <QResizeEvent>
 #include <QTimer>
@@ -790,6 +792,13 @@ namespace nbm
     fitHeader ();
   }
 
+  void TopBars::setMenuRow (QMenu * root, bool wanted)
+  {
+    menuRoot_ = root;
+    wantMenuRow_ = wanted;
+    scheduleHeaderFit ();
+  }
+
   int TopBars::headerFirstButtonIndex () const
   {
     auto * l = headerRight_->layout ();
@@ -822,9 +831,14 @@ namespace nbm
     {
       QFontMetrics const fm {bar_->font ()};
       int mw = 20;   // il pulsante «»» dei menu che non entrano
-      for (auto * a : bar_->actions ())
-        if (a->isVisible ()) mw += fm.horizontalAdvance (QString {a->text ()}.remove ('&')) + 28;
+      auto const width = [&fm] (QAction const * a) {
+          return a->isVisible () ? fm.horizontalAdvance (QString {a->text ()}.remove ('&')) + 28 : 0;
+        };
+      // voce 568: le voci in orizzontale si contano a parte, che si vedano adesso o no
+      auto const row = mainmenu::rowEntries (menuRoot_);
+      for (auto * a : bar_->actions ()) if (!row.contains (a)) mw += width (a);
       w.menus = mw;
+      if (wantMenuRow_ && !bar_->isNativeMenuBar ()) for (auto * a : row) w.menuRow += width (a);
     }
     {
       auto * l = headerRight_->layout ();
@@ -851,6 +865,12 @@ namespace nbm
     auto set = [&changed] (QWidget * x, bool on) {
         if (x->isHidden () == on) {x->setVisible (on); changed = true;}
       };
+    if (p.menuRow != menuRow_)
+      {
+        menuRow_ = p.menuRow;
+        mainmenu::setRow (bar_, menuRoot_, menuRow_);
+        changed = true;
+      }
     subtitleFit_ = p.subtitle;
     set (subtitle_, p.subtitle && !compact);
     set (profileSlot_, p.profile);
@@ -863,8 +883,8 @@ namespace nbm
     if (changed)
       {
         LOG_INFO ("Barra blu: finestra " << bar_->width () << " px, servono titolo " << w.title << " + sottotitolo " << w.subtitle
-                  << " + menu " << w.menus << " + pulsanti " << w.buttons << " + profilo " << w.profile << " + tendine " << w.combos
-                  << " (etichette " << w.labels << "): sottotitolo " << p.subtitle << ", etichette " << p.labels
+                  << " + menu " << w.menus << " + voci " << w.menuRow << " + pulsanti " << w.buttons << " + profilo " << w.profile << " + tendine " << w.combos
+                  << " (etichette " << w.labels << "): sottotitolo " << p.subtitle << ", voci in orizzontale " << p.menuRow << ", etichette " << p.labels
                   << ", profilo " << p.profile << ", tendine " << p.combos);
       }
     // l'angolo della barra dei menu non si ridispone da solo: rimettere gli angoli la fa rimisurare (QMenuBar::setCornerWidget
