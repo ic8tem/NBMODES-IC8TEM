@@ -669,6 +669,8 @@ private slots:
   void on_genStdMsgsPushButton_clicked();
   void on_logQSOButton_clicked();
   void read_txLog();
+  void nbmMaTxLogAttach (bool fresh);   // voce 595: i QSO del log diviso della MA in fondo a txLog
+  void nbmMaTxLogLoad ();               // voce 595: quelli delle sessioni di prima, letti all'avvio in un thread
   void on_actionErase_Tx_Log_triggered();
   void read_ignoreList();
   void addCallsignToignoreList();
@@ -1793,6 +1795,9 @@ private:
   bool m_nbmMaSlotLogging {false};
   QString m_nbmMaSplitFile;
   int m_nbmMaSplitCount {0};
+  QString m_nbmMaTxLines;       // voce 595: QSO divisi della Multi Answer come righe di wsjtx.log
+  QString m_nbmMaTxAttached;    // voce 595: quelle gia' in fondo a txLog
+  int m_nbmMaTxErased {0};      // voce 595: quante volte «Cancella il log TX» (una lettura partita prima non vale piu')
 
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:
@@ -2313,7 +2318,7 @@ private:
   QPointer<QAction> m_nbmEmeAct;
   bool m_nbmEmeStarting {false};
   QSet<QString> m_nbmRuleWarned;   // IC8TEM-Claude (7/12, voce 16): banda/modo gia' avvisati nella sessione
-  QString nbmActivityWriteExtract ();
+  QString nbmActivityWriteExtract (QStringList * unread);   // unread: file dei QSO che non si sono letti (voce 595)
   // IC8TEM-Claude (8/12): estratto ADIF della serata: chiede dove salvarlo e lo apre; false se annullato o vuoto
   bool nbmActivityExportExtract ();
   int nbmActivityDay () const;                 // giorno dell'attivita' (1 = lunedi' ... 7 = domenica), di serie 3

@@ -2471,7 +2471,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   check_button_color();
   {
     PerformanceTrace::Phase tx_log_load {m_startup_trace_run, "tx_log.load"};
+    txLog.clear ();      // voce 595: testo globale, dopo un cambio di configurazione aveva ancora i QSO di quella di prima
     read_txLog();
+    nbmMaTxLogLoad ();   // voce 595
   }
   {
     PerformanceTrace::Phase ignore_list_load {m_startup_trace_run, "ignore_list.load"};
@@ -21317,15 +21319,18 @@ void MainWindow::check_button_color()
 
 void MainWindow::read_txLog()
 {
+    bool fresh {false};   // voce 595
     QFile logfile {writable_file_path (m_config.writeable_data_dir (), "wsjtx.log")};
     QTextStream logstream(&logfile);
     if(logfile.open(QIODevice::ReadOnly | QIODevice::Text)) {
         while (!logstream.atEnd()) {
             txLog = logstream.readAll();
+            fresh = true;
         }
         logstream.flush();
         logfile.close();
     }
+    nbmMaTxLogAttach (fresh);
 }
 
 void MainWindow::on_actionErase_Tx_Log_triggered()
@@ -21336,6 +21341,13 @@ void MainWindow::on_actionErase_Tx_Log_triggered()
     QFile logFile {writable_file_path (m_config.writeable_data_dir (), "wsjtx.log")};
     logFile.remove();
     txLog = "";
+    // voce 595: anche i QSO divisi della Multi Answer ripartono da zero (i loro file ADIF restano), pure dopo un riavvio
+    m_nbmMaTxLines.clear ();
+    m_nbmMaTxAttached.clear ();
+    ++m_nbmMaTxErased;
+    // valore comune: wsjtx.log e' lo stesso per tutte le configurazioni
+    if (m_multi_settings)
+      m_multi_settings->set_common_value ("NbmMaTxLogErasedUtc", QDateTime::currentDateTimeUtc ().toString (Qt::ISODate));
   }
 }
 

@@ -2976,7 +2976,8 @@ K1ABC is already in the log. In the next period, if W9XYZ sends `R-12`, he gets 
 others. *Separate*: they go only into an ADIF file of their own, one per Multi Answer session (from switching it on to
 switching it off), in the **MultiAnswer** folder next to the log (for example `multianswer_20261222_192715Z.adi`, UTC time
 of the first QSO). They do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
-as worked, also after a restart. When you switch Multi Answer off (or close the program with Multi Answer on) a window
+as worked, also after a restart and for the «worked today» choices. The FT8 Activity ADIF extract includes them. When you
+switch Multi Answer off (or close the program with Multi Answer on) a window
 tells how many QSOs there are and where the file is, with an **Open folder** button: import it into your logging
 program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost).
 
@@ -3141,7 +3142,7 @@ At the end time (within 6 hours of the end, once per evening) «FT8 Activity end
 2. Choose where to save it. The proposed name is `FT8Activity_<date>_<callsign>.adi`, for example `FT8Activity_2026-12-16_IK0NHT.adi`, in the Documents folder (the next time it proposes the last folder used).
 3. The file opens by itself: check it and send it.
 
-The extract contains the QSOs of the ADIF log made during the time of the evening. If there are none, «There are no QSOs of the FT8 Activity evening in the log.» appears.
+The extract contains the QSOs of the ADIF log made during the time of the evening, including those of Multi Answer with the separate log (**MultiAnswer** folder); a QSO present in both appears only once. If there are none, «There are no QSOs of the FT8 Activity evening in the log.» appears.
 
 If you close the program with FT8 Activity on, the same question is a checkbox in the closing window («Do you want the ADIF extract of the log to send (FT8 Activity)?»).
 

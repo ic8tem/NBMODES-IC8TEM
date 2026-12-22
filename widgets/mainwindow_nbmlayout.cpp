@@ -60,6 +60,7 @@
 #include "NbmDefaults.hpp"
 #include "NbmNotifyColors.hpp"
 #include "NbmBandRules.hpp"
+#include "NbmMaLogRead.hpp"   // IC8TEM-Claude (22/12, voce 595)
 #include "NbmPskMap.hpp"   // IC8TEM-Claude 12/12, voce 262
 #include "NbmNtp.hpp"
 #include "NbmGridWindow.hpp"
@@ -20890,7 +20891,9 @@ void MainWindow::nbmActivityCheckWindow ()
 
 // IC8TEM-Claude (7/12, voce 16; 8/12 orario UTC): i QSO del log ADIF della serata (giorno e orario UTC delle Opzioni).
 // Il log vero si legge soltanto. Testo dell'estratto e numero di QSO; vuoto se non c'e' niente.
-QString MainWindow::nbmActivityWriteExtract ()
+// IC8TEM-Claude (22/12, voce 595): col log diviso della Multi Answer i QSO della serata stanno anche nei file delle sessioni
+// (cartella MultiAnswer): si leggono pure quelli, ogni QSO una volta sola. Un file che c'e' ma non si legge si dice.
+QString MainWindow::nbmActivityWriteExtract (QStringList * unread)
 {
   auto const now = QDateTime::currentDateTimeUtc ();
   QDateTime from, to;
@@ -20904,11 +20907,23 @@ QString MainWindow::nbmActivityWriteExtract ()
       if (from <= now) {day = d; break;}
     }
   if (!from.isValid () || from > now) return {};
-  QFile in {m_config.adif_log_file_path ()};
-  if (!in.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
+  auto const splitFiles = nbm::malog::filesSince (m_logBook.path (), from);
+  QStringList sources;
+  for (auto const& path : QStringList {m_config.adif_log_file_path ()} + splitFiles)
+    {
+      if (!QFileInfo::exists (path)) continue;   // tutto diviso: il log di sempre puo' non esserci ancora
+      QFile in {path};
+      if (in.open (QIODevice::ReadOnly | QIODevice::Text)) sources.append (QString::fromUtf8 (in.readAll ()));
+      else
+        {
+          LOG_WARN ("FT8 Activity: \"" << QFileInfo {path}.fileName ().toStdString () << "\" non si legge per l'estratto ("
+                    << in.errorString ().toStdString () << ")");
+          unread->append (path);
+        }
+    }
   int n = 0;
-  auto const text = nbm::adifExtract (QString::fromUtf8 (in.readAll ()), from, to, &n);
-  in.close ();
+  auto const text = nbm::adifExtract (sources, from, to, &n);
+  if (!splitFiles.isEmpty ()) LOG_INFO ("FT8 Activity: per l'estratto letti anche " << splitFiles.size () << " file della Multi Answer");
   if (!n) {LOG_INFO ("FT8 Activity: nessun QSO nel log per l'estratto della serata"); return {};}
   setProperty ("nbmExtractDay", day);
   setProperty ("nbmExtractCount", n);
@@ -20917,7 +20932,16 @@ QString MainWindow::nbmActivityWriteExtract ()
 
 bool MainWindow::nbmActivityExportExtract ()
 {
-  auto const text = nbmActivityWriteExtract ();
+  QStringList unread;
+  auto const text = nbmActivityWriteExtract (&unread);
+  if (!unread.isEmpty ())
+    {
+      QStringList names;
+      for (auto const& path : unread) names.append (QDir::toNativeSeparators (path));
+      MessageBox::warning_message (this, tr ("FT8 Activity"),
+                                   tr ("These files cannot be read: their QSOs are missing from the ADIF extract.\n%1").arg (names.join ('\n')));
+      if (text.isEmpty ()) return false;
+    }
   if (text.isEmpty ())
     {
       QMessageBox::information (this, tr ("FT8 Activity"), tr ("There are no QSOs of the FT8 Activity evening in the log."));

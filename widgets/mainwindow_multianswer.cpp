@@ -19,10 +19,12 @@
 #include <QPair>
 #include <QDesktopServices>
 #include <QDir>
+#include <QFutureWatcher>
 #include <QFileInfo>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QUrl>
+#include <QtConcurrent/QtConcurrentRun>
 
 #include <algorithm>
 #include <cmath>
@@ -44,12 +46,16 @@ extern "C" {
 #include "Decoder/decodedtext.h"
 #include "logbook/AD1CCty.hpp"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553): log della MA unito o diviso
+#include "widgets/NbmMaLogRead.hpp"   // IC8TEM-Claude (22/12, voce 595)
+#include "widgets/NbmSafeResult.hpp"
+#include "MultiSettings.hpp"
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso (voce 553, diagnosi allo stop della MA)
+extern QString txLog;    // widgets/mainwindow.cpp: testo di wsjtx.log (voce 595)
 
 namespace
 {
@@ -535,12 +541,45 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
   nbmMaQsoAdvance (m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall);
 }
 
+// IC8TEM-Claude (22/12, voce 595): «lavorate oggi/ieri» (W&P, Best S+P, Nascondi, Evidenzia) e le scelte del W&P che saltano
+// chi e' gia' nel log (distanza massima, dB, DXCC+Dist) guardano il testo di wsjtx.log, dove i QSO del log
+// diviso non vanno. Le loro righe si tengono a parte e si riattaccano a ogni lettura
+void MainWindow::nbmMaTxLogAttach (bool fresh)
+{
+  nbm::malog::attachLines (txLog, m_nbmMaTxAttached, m_nbmMaTxLines, fresh);
+}
+
+// All'avvio: i QSO divisi delle sessioni di prima. In un thread: il log puo' stare su un disco di rete
+void MainWindow::nbmMaTxLogLoad ()
+{
+  QDateTime since {QDate {1970, 1, 1}, QTime {0, 0}, Qt::UTC};
+  auto const erased = m_multi_settings
+    ? QDateTime::fromString (m_multi_settings->common_value ("NbmMaTxLogErasedUtc").toString (), Qt::ISODate) : QDateTime {};
+  if (erased.isValid ()) since = erased;   // «Cancella il log TX»: quelli di prima non contano piu'
+  auto * const watcher = new QFutureWatcher<QString> {this};
+  connect (watcher, &QFutureWatcher<QString>::finished, this, [this, watcher, generation = m_nbmMaTxErased] {
+      auto const lines = nbm::safeResult (*watcher, QString {}, "log diviso della Multi Answer");
+      watcher->deleteLater ();
+      if (lines.isEmpty () || generation != m_nbmMaTxErased) return;
+      m_nbmMaTxLines = lines + m_nbmMaTxLines;   // un QSO fatto intanto puo' esserci due volte: per «lavorate oggi» e' uguale
+      nbmMaTxLogAttach (false);
+      LOG_INFO ("MULTI ANSWER log diviso: " << lines.count ('\n') << " QSO delle sessioni di prima aggiunti a quelli di wsjtx.log");
+    });
+  watcher->setFuture (QtConcurrent::run ([path = m_logBook.path (), since] {return nbm::malog::earlierTxLogLines (path, since);}));
+}
+
 // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer. Il QSO va nel file della sessione (creato al primo QSO,
 // cartella MultiAnswer accanto al log) con lo stesso blocco e la stessa intestazione del log, e conta come lavorato.
 // Falso se non si scrive: allora acceptQSO lo mette nel log di sempre (nessun QSO perso)
 bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode,
                                   QByteArray const& adif)
 {
+  // voce 595: LogQSO non l'ha scritto in wsjtx.log, quindi conta qui (anche se poi il file a parte non si scrive e il QSO va
+  // nel log di sempre: in quel caso fino alla chiusura del programma). Poco dopo la lettura dei 2 s di scheduleLogQso, che di
+  // solito ci ha gia' pensato: serve quando l'operatore conferma tardi la finestra Log QSO
+  m_nbmMaTxLines += nbm::malog::txLogLines (QString::fromUtf8 (adif) + QStringLiteral (" <eor>")
+                                            , QDateTime {QDate {1970, 1, 1}, QTime {0, 0}, Qt::UTC});
+  QTimer::singleShot (2500, this, [this] {nbmMaTxLogAttach (false);});
   if (m_nbmMaSplitFile.isEmpty ())
     {
       auto const dir = nbm::malog::folder (m_logBook.path ());

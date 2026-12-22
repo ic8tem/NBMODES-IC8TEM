@@ -36,6 +36,9 @@
   - **593** (media, alla 551; il punto JTTY alla 561): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
   - **594** (bassa, alla 562): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
   - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. DA FARE.
+  - **593** (media, alla 551): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
+  - **594** (bassa, alla 561): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
+  - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. FATTA il 22/12 (ramo claude/v560-adif-altro-programma-f244eb).
   - **596** (bassa, alla 557): Spot a PSK Reporter sulla banda sbagliata (I/Q diretto dell'IC-7610, copia in solo ascolto, TCI caduto); I/Q che non parte con la radio accesa da NBMODES. DA FARE.
 - **Trovati dalla 561 lavorando sulle segnalazioni di IK0NHT** (22/12), alla 561:
   - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. DA FARE.
