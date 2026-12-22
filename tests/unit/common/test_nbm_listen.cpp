@@ -66,6 +66,26 @@ private slots:
     QVERIFY (src.mid (at, end - at).contains (QStringLiteral ("nbmCqOnlyFilters ()")));
   }
 
+  // voce 561: la regola di CQ/73 e' una sola, per Attivita' di banda e (se scelto) per Frequenza RX
+  void cq_only_keeps_cq_and_73 ()
+  {
+    auto const kept = [] (QString const& msg, bool highlight73) {
+        QStringList words = msg.split (' ');
+        words.prepend (msg);   // DecodedText::messageWords: prima il messaggio intero, poi le parole
+        return keptByCqOnly ("180100 -10  0.3 1549 ~  " + msg, words, highlight73);
+      };
+    QVERIFY (kept ("CQ PA0TST JO21", false));
+    QVERIFY (kept ("CQ DX PA0TST JO21", false));
+    QVERIFY (kept ("CQDX PA0TST JO21", false));
+    QVERIFY (kept ("QRZ PA0TST", false));
+    QVERIFY (!kept ("IU1TST PA0TST JO21", true));
+    QVERIFY (!kept ("IU1TST PA0TST R-10", true));
+    QVERIFY (kept ("IU1TST PA0TST 73", true) && kept ("IU1TST PA0TST RR73", true));
+    QVERIFY (!kept ("IU1TST PA0TST 73", false) && !kept ("IU1TST PA0TST RR73", false));
+    QVERIFY (!kept ("IU1TST PA0TST RRR", true));
+    QVERIFY (!kept ("IU1TST PA73TST JO21", true));   // il 73 dentro un nominativo non conta
+  }
+
   void buttons_drive_the_existing_holders ()
   {
     Hub hub;

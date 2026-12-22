@@ -816,6 +816,29 @@ private slots:
     QCOMPARE(continentLookups, 0);
   }
 
+  // voce 561: il testo libero del DX non dice chi parla; una riga incerta («?» in colonna 37) il mittente ce l'ha
+  void freeTextWithoutSenderIsNotAnUncertainLine()
+  {
+    auto const line = [] (QString const& msg, bool uncertain = false) {
+      return DecodedText {"060500 -10  0.3 1500 ~  " + (uncertain ? msg.leftJustified (36) + '?' : msg)};
+    };
+    // «100W», «2M», «2EL» hanno una cifra accanto a una lettera come i nominativi: restano testo libero
+    for (auto const * text : {"TNX 73 GL", "TNX QSO 73 GL", "TNX 100W 73", "TNX 2M QSO", "GL 2U 73", "73 2EL YAGI"})
+      {
+        QVERIFY2(DecodeOutputPlan::freeTextWithoutSender (line (text)), text);
+        QVERIFY2(DecodeOutputPlan::freeTextWithoutSender (line (text, true)), text);
+      }
+    // la trappola: col «?» la riga non e' piu' standard e per classifyMessageKind e' testo libero
+    QCOMPARE(DecodeOutputPlan::classifyMessageKind (line ("EA8TST DL1TST R-12", true)),
+             DecodeOutputPlan::MessageKind::FreeText);
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("EA8TST DL1TST R-12", true)));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("EA8TST DL1TST R-12")));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("CQ DL1TST JO31")));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("CQ DL1TST JO31", true)));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("DL1TST <...> RR73")));
+    QVERIFY(!DecodeOutputPlan::freeTextWithoutSender (line ("DL1TST <...> RR73", true)));
+  }
+
   void messageKindFiltersHideOnlyTheirKind()   // NBMODES-IC8TEM (4/12, filtri come JTDX)
   {
     using Kind = DecodeOutputPlan::MessageKind;

@@ -35,6 +35,10 @@ namespace nbm
     bool forCluster {true};
     bool forWaitPounce {false};
     bool forSounds {false};
+    // IC8TEM-Claude (22/12, voce 561, IK0NHT: «come mai nella finestra RX mi compaiono mw7 e pa0»; IC8TEM: «lo
+    // rendiamo opzionale l'inserimento di filtri pure nella finestra della freq rx»): spento di serie, come JTDX, perche'
+    // cosi' si vede chi chiama sopra la stazione DX
+    bool forRxFrequency {false};
 
     static QStringList parseList (QString const& text)
     {
@@ -176,6 +180,27 @@ namespace nbm
                            QString (*baseOf) (QString const&))
   {
     return addressedToMe (message, myCall, baseOf) || involvesCurrentDx (message, dxBaseCalls, baseOf);
+  }
+
+  // IC8TEM-Claude (22/12, voce 561): che cosa si sa di una riga che andrebbe in Frequenza RX
+  struct RxFrequencyLine
+  {
+    bool averaged {false};             // media di piu' periodi: si vede solo in quella finestra
+    bool alwaysShown {false};          // per me o del DX in corso (alwaysShown)
+    bool freeTextInQso {false};        // testo libero con un DX in corso: «TNX 73 GL» non porta nominativi, puo' essere suo
+    bool hiddenByVisibility {false};   // gia' nascosta in Attivita' di banda: gia' lavorati, LoTW, territori...
+    bool hiddenByCqOnly {false};       // «CQ/73» acceso e la riga non e' ne' un CQ ne' un 73
+  };
+
+  // La riga si nasconde anche in Frequenza RX? Solo se l'operatore lo ha scelto, e solo se un filtro la nasconde in
+  // Attivita' di banda. accepts () = passa la finestra Filtri; si chiede solo se serve. Con «decodifiche» spenta la
+  // finestra Filtri non tocca le decodifiche, quindi nemmeno qui.
+  template<typename Accepts>
+  bool hiddenInRxFrequency (DecodeFilter const& filter, RxFrequencyLine const& line, Accepts accepts)
+  {
+    if (!filter.forRxFrequency || line.averaged || line.alwaysShown || line.freeTextInQso) return false;
+    if (line.hiddenByVisibility || line.hiddenByCqOnly) return true;
+    return filter.enabled && filter.forDecodes && !accepts ();
   }
 }
 

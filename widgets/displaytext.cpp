@@ -5,6 +5,7 @@
 #include "NbmBandLineFit.hpp"
 #include "NbmEmeDt.hpp"
 #include "NbmLogTally.hpp"
+#include "NbmListenOptions.hpp"
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QAbstractTextDocumentLayout>
@@ -1541,16 +1542,14 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   QString const n2Period = decodedText.string ().left (6).trimmed ();
   if ((mode == "FT8" || mode == "FT4") && nbm::netBudget ().allowed (nbm::Net::N2))
     nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
-  auto is_73 = decodedText.messageWords().filter (message_73_regexp).size();
+  auto const messageWords = decodedText.messageWords ();
+  auto is_73 = messageWords.filter (message_73_regexp).size();
   if (decodedText.string ().contains (" CQ ")) {
     if (m_config->alert_CQ()) {
       if (!muted) play_CQ = true;
     }
   }
-  if (decodedText.string ().contains (" CQ ")
-      || decodedText.string ().contains (" CQDX ")
-      || decodedText.string ().contains (" QRZ ")
-      || (is_73 && (m_config->highlight_73 ())))
+  if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))
     {
       CQcall = true;
     }
