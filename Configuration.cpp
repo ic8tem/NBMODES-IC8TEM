@@ -4631,12 +4631,14 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * w = new QWidget;
     w->setObjectName (QStringLiteral ("nbmSwrGuardRow"));
     auto * h = new QHBoxLayout {w};
-    h->setContentsMargins (0, 0, 0, 0);
+    h->setContentsMargins (20, 0, 0, 0);
     h->addWidget (nbm_swr_limit_);
     h->addWidget (new QLabel {tr ("for")});
     h->addWidget (nbm_swr_hold_);
     h->addStretch (1);
-    ui_->gridLayout_25->addWidget (w, 0, 4);
+    // IC8TEM-Claude (22/12, voce 692): sotto la sua casella, non accanto: a 1024x768 la linguetta Radio scorreva di lato
+    // (162 px in italiano, 255 in tedesco). La riga 1 e' libera per questo in Configuration.ui
+    ui_->gridLayout_25->addWidget (w, 1, 3, 1, 2);
     auto const follow = [this] {
         bool const on = ui_->check_SWR_check_box->isEnabled () && ui_->check_SWR_check_box->isChecked ();
         nbm_swr_limit_->setEnabled (on);
@@ -4700,8 +4702,6 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       row->addWidget (nbm_dx_not_decoded_);
       row->addSpacing (12);
       row->addWidget (nbm_hold_dx_busy_);
-      row->addSpacing (12);
-      row->addWidget (nbm_strict_directed_cq_);
       row->addStretch (1);
       grid->addLayout (row, grid->rowCount (), 1, 1, 3);
       // IC8TEM-Claude (11/12, IK0NHT via IC8TEM: «se io ti chiamo per x volte senza averti decodificato nbmode si dovrebbe
@@ -4722,6 +4722,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       nbm_tx_on_dx_freq_->setObjectName (QStringLiteral ("nbm_tx_on_dx_freq_check_box"));
       nbm_tx_on_dx_freq_->setToolTip (tr ("FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop."));
       dxFreqRow->addWidget (nbm_tx_on_dx_freq_);
+      // IC8TEM-Claude (22/12, voce 692): qui e non sulla riga del watchdog, che in tedesco superava i 1024 px
+      dxFreqRow->addSpacing (12);
+      dxFreqRow->addWidget (nbm_strict_directed_cq_);
       dxFreqRow->addStretch (1);
       grid->addLayout (dxFreqRow, grid->rowCount (), 1, 1, 3);
       auto const followWait = [this] (int v) {nbm_dx_not_decoded_wait_->setEnabled (v > 0);};
@@ -6666,9 +6669,10 @@ void Configuration::impl::nbm_more_build ()
                             tr ("During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT"));
     auto * pw = m->check ("NBM/PowerWarn", false, tr ("Warn if power drops under half"),
                           tr ("During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables"));
-    // due righe: tre caselle su una sola allargavano la linguetta Radio oltre uno schermo da 1024
+    // una riga ciascuna: insieme allargavano la linguetta Radio oltre uno schermo da 1024 (voce 692: anche in due)
     full_row (ui_->gridLayout_25, alc);
-    full_row (ui_->gridLayout_25, hrow ({alcw, pw}));
+    full_row (ui_->gridLayout_25, alcw);
+    full_row (ui_->gridLayout_25, pw);
     if (auto * box = take ("nbmExtrasAlcBox")) full_row (ui_->gridLayout_25, box);
   }
 
