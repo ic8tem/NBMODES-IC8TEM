@@ -41,6 +41,12 @@ namespace nbm
     static Call3MergeResult merge (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
                                    QByteArray const& previous, QByteArray const& learned = {},
                                    QByteArray const& fixed = {}, QByteArray const& installed = {});
+    // IC8TEM-Claude (20/12, voce 550, G1): la merge di prima (QHash e QList di QString, circa 540 MB di picco nella GUI
+    // e 20-40 MB di memoria impegnata che restavano). merge () da' lo stesso testo con record compatti; questa resta
+    // per le prove (stesso testo byte per byte) e per i nominativi che non stanno nel Latin-1 dopo toUpper (mai visti)
+    static Call3MergeResult mergeReference (QList<Call3Source> const& srcs, QList<QByteArray> const& data,
+                                            QByteArray const& previous, QByteArray const& learned = {},
+                                            QByteArray const& fixed = {}, QByteArray const& installed = {});
     // IC8TEM-Claude (8/12): CALL3.TXT installato col programma (blocco // [NBMODES-FISSI] e ultima fonte)
     void setInstalledPath (QString const& p) {installed_ = p;}
     // IC8TEM-Claude (8/12): revisione dei locatori fissi (defaults/call3-fissi.txt): se cambia, CALL3.TXT si riscrive subito
