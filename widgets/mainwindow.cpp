@@ -16662,26 +16662,34 @@ bool MainWindow::nbmTxWindowOk (qint64 period)
   Frequency rxDial = 0;
   Frequency txDial = 0;
   m_config.outgoing_dials (&rxDial, &txDial);
+  // voce 675: a Monitor spento le correzioni sono quelle rimaste nella radio, non quelle volute
+  auto const sentHz = [this] (RigFrequency::Path path) -> std::optional<qint64> {
+      if (auto const c = m_operatingFrequency.sentCorrection (path)) return qint64 (*c);
+      return std::nullopt;
+    };
+  bool const monitor = nbmMonitorForRig ();
+  qint64 const dopplerRx = nbm::txwin::dialCorrection (monitor, m_nbmDopplerRx, sentHz (RigFrequency::Path::Rx));
+  qint64 const dopplerTx = nbm::txwin::dialCorrection (monitor, m_nbmDopplerTx, sentHz (RigFrequency::Path::Tx));
   nbm::txwin::Input in;
   in.rxDialHz = qint64 (rxDial);
   in.txDialHz = qint64 (txDial);
   // lo spostamento che setXIT ha chiesto (audio TX), non la TX nota alla finestra: quella puo' venire da una lettura
   in.expectedShiftHz = m_operatingFrequency.audioOffset ();
-  in.extraHz = m_nbmDopplerTx - m_nbmDopplerRx;
+  in.extraHz = dopplerTx - dopplerRx;
   in.farAllowed = nbmCrossbandEngaged ();
   if (!in.farAllowed && nbmCqTxActive ())
     {
       // revisione 16/12: con «CQ su altra frequenza» dopo il CQ la risposta (Tx1/Tx2) parte ancora dalla dial del CQ,
       // che setXIT riporta sulla RX solo a TX avviata: quella dial e' voluta, non va rifiutata
       auto const calling = qint64 (m_operatingFrequency.rx () / 1000000 * 1000000) + 1000 * ui->sbCQTxFreq->value ()
-        + in.expectedShiftHz + m_nbmDopplerTx;
+        + in.expectedShiftHz + dopplerTx;
       in.farAllowed = (6 == m_ntx || (7 == m_ntx && m_gen_message_is_cq))
         || nbm::txwin::absHz (in.txDialHz - calling) <= nbm::txwin::kWindowHz;
     }
   auto const verdict = nbm::txwin::check (in);
   if (verdict.ok) return true;
   // la dial TX che setXIT calcola: dial RX + spostamento dell'audio TX + Doppler TX (come OperatingFrequency::dispatch)
-  auto const wantedHz = qint64 (m_operatingFrequency.rx ()) + in.expectedShiftHz + m_nbmDopplerTx;
+  auto const wantedHz = qint64 (m_operatingFrequency.rx ()) + in.expectedShiftHz + dopplerTx;
   Frequency const wanted = m_operatingFrequency.rx () && wantedHz > 0 ? Frequency (wantedHz) : Frequency {0};
   bool const newPeriod = period != m_nbmTxWindowPeriod;
   bool sent = false;

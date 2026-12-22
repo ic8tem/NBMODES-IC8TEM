@@ -69,7 +69,7 @@
 - **673-681**, dal controllo voce per voce delle 526-641 (22/12), DA FARE per la 1.13:
   - **673** (alta, alla 550): se un antivirus o un altro programma teneva `CALL3.TXT` o `CALL3-imparati.txt`, l'aggiornamento li prendeva per vuoti e li riscriveva: sparivano i nominativi messi a mano e i locatori imparati. FATTA il 22/12: un file che c'è ma non si legge ferma l'aggiornamento con un errore chiaro, i file restano come sono e si riprova la volta dopo. Prova: `test_nbm_call3_merge` unreadableFilesAreNotRewritten.
   - **674** (alta, alla 558): JT65 con OOO/RO e Q65 Pile-up, nel log i rapporti del QSO di prima. FATTA il 23/12: cambiando stazione nel campo DX call i rapporti si azzerano. Prova: `test_nbm_tx_switch` reportsStayWithTheirStation.
-  - **675** (alta per l'Echo, alla 558): Echo ripartito a Monitor spento, il controllo della TX usa le correzioni volute e non quelle date alla radio.
+  - **675** (alta per l'Echo, alla 558): Echo ripartito a Monitor spento, il controllo della TX usa le correzioni volute e non quelle date alla radio. FATTA il 23/12: a Monitor spento vale l'ultima correzione mandata alla radio. Prova: `test_nbm_tx_window` echoWithMonitorOff. Resta la prova con la radio finta.
   - **676** (media, alla 558): deep search JT65, si leggono solo i primi 10.000 nominativi di CALL3.
   - **677** (media, alla 558, circa un giorno): Multi Answer nel Q65 Pile-up in EME, quattro punti. Se non fa in tempo va nella 1.14.
   - **678** (bassa, dalla 536): la larghezza di Attività di banda si perde partendo dalla vista MSHV.
@@ -224,7 +224,6 @@
 
 Le correzioni fatte sono in `docs/REQUISITI-IC8TEM.md` (voce 558). Restano, dal più utile a DK5EW (stime di lavoro, prove escluse):
 
-- **Echo ripartito a Monitor spento, controllo della dial TX (voce 455)** — alta per chi usa l'Echo, circa 3 ore più la prova con la radio finta. `nbmTxWindowOk` usa le correzioni desiderate, che a Monitor spento sono 0, e non quelle già date alla radio: col Tx Shift acceso rimanda la TX senza lo spostamento oppure blocca la TX. A Monitor spento usare `correctedRx()-rx()` e `correctedTx()-tx()`; scelta in una funzione pura di `NbmTxWindow.hpp` con la sua prova. Tocca la strada della TX.
 - **Multi Answer nel Q65 Pile-up in EME** — media, circa 1 giorno, insieme alle voci 553 e 564 che toccano gli stessi file: (1) dopo ogni QSO chiuso dal 73 del DX resta in silenzio per 4 periodi (4 minuti in 60A), l'attesa serve solo con l'RRR ancora in aria (`holdAfterLogMs`); (2) i periodi senza nessuna decodifica non contano come prove e si continua a chiamare chi tace fino al watchdog; (3) nessun limite durante l'RRR, la coda non avanza; (4) con le due opzioni di registrazione spente non torna al CQ.
 - **Comandi che mancano in due viste** — media, circa 1 giorno, **serve un bozzetto approvato da IC8TEM**. Vista JTDX: sottomodo, T/R, F Tol, Max Drift, Sh e Clear Avg si leggono ma non si cambiano. Vista compatta: mancano Max Drift, Sync, Sh e Clear Avg.
 - **JT65 deep search con CALL3** — media, circa 4 ore. `load_jt65_calls` legge solo i primi 10.000 nominativi: col CALL3.TXT di oggi (1,3 milioni, in ordine alfabetico) si ferma a circa 8J e le stazioni EME più note non entrano. Mettere in testa un blocco con i nominativi EME (fonte W7GJ, già scaricata) e caricarlo per primo. Senza DX Call il deep search oggi non serve quasi a niente.

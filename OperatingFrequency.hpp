@@ -74,6 +74,10 @@ public:
   // sola al PTT (Outcome Deferred). Le radio che cambiano il VFO di trasmissione solo li' non la confermano mai prima: chi la
   // aspettava per trasmettere aspettava per sempre
   bool deferred (Path) const;
+  // IC8TEM-Claude (23/12, voce 675): la correzione dentro l'ultima frequenza mandata alla radio per il nominale di adesso, anche
+  // se la radio la mette solo al PTT; niente se quel nominale non e' ancora stato mandato. A Monitor spento quella voluta
+  // torna a 0 ma alla radio non parte piu' niente: li' resta questa
+  std::optional<Delta> sentCorrection (Path) const;
   // Una frequenza nuova aspetta che la radio confermi la correzione di prima: fino ad allora la radio e' ancora la', non si trasmette
   bool queued () const;
   bool requestNominal (Frequency, Dispatch const&, bool dispatchToRig = true);
