@@ -31,7 +31,7 @@ namespace nbm
     // AltGr arriva come Ctrl+Alt e serve a scrivere: non e' Alt+H
     static bool matches (QKeyEvent const& event)
     {
-      return event.key () == Qt::Key_H && (event.modifiers () & Qt::AltModifier)
+      return isH (event) && (event.modifiers () & Qt::AltModifier)
         && !(event.modifiers () & (Qt::ControlModifier | Qt::MetaModifier));
     }
 
@@ -43,14 +43,24 @@ namespace nbm
       if (type != QEvent::ShortcutOverride && type != QEvent::KeyPress) return false;
       auto const& key = *static_cast<QKeyEvent *> (event);
       if (!matches (key)) return false;
-      // Impostazioni e le altre finestre che bloccano il programma tengono le loro lettere («&Hardware»)
-      if (QApplication::activeModalWidget ()) return false;
+      // Una finestra che blocca il programma cerca prima fra le sue lettere (in Impostazioni «&Hardware»). Se nessuno usa
+      // la H, il tasto torna qui come KeyPress e ferma la TX: un avviso con solo OK puo' comparire mentre si trasmette
+      if (type == QEvent::ShortcutOverride && QApplication::activeModalWidget ()) return false;
       event->accept ();   // ShortcutOverride accettato: Qt non cerca scorciatoie e il tasto arriva come KeyPress
       if (type == QEvent::KeyPress && !key.isAutoRepeat ()) halt_ ();
       return true;
     }
 
   private:
+    // Con una tastiera russa, greca o araba il tasto H arriva a Qt come «Р», «Η»...: il codice di Windows resta quello di H
+    static bool isH (QKeyEvent const& event)
+    {
+#if defined (Q_OS_WIN)
+      if (event.nativeVirtualKey () == 0x48) return true;
+#endif
+      return event.key () == Qt::Key_H;
+    }
+
     std::function<void ()> halt_;
   };
 }

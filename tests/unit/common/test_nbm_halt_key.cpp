@@ -10,6 +10,7 @@
 #include <QMainWindow>
 #include <QMenuBar>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QShortcut>
 #include <QSpinBox>
 #include <QTextEdit>
@@ -163,6 +164,26 @@ private:
     QCOMPARE (x.halts, 0);
   }
 
+  // tastiera russa: Qt vede la «Р» (0x0420), Windows il tasto H (0x48). La stessa «Р» da un altro tasto non conta
+  Q_SLOT void aCyrillicKeyboardStopsToo ()
+  {
+#if defined (Q_OS_WIN)
+    Window x {true};
+    QVERIFY (x.activate ());
+    x.call->setFocus ();
+    QKeyEvent press {QEvent::KeyPress, 0x0420, Qt::AltModifier, 0x23, 0x48, 0, QString {QChar {0x0440}}};
+    QApplication::sendEvent (x.call, &press);
+    QCOMPARE (x.halts, 1);
+    QVERIFY (x.call->text ().isEmpty ());
+    QKeyEvent other {QEvent::KeyPress, 0x0420, Qt::AltModifier, 0x22, 0x47, 0, QString {QChar {0x0440}}};
+    QVERIFY (!nbm::HaltKey::matches (other));
+    QKeyEvent const plain {QEvent::KeyPress, 0x0420, Qt::NoModifier, 0x23, 0x48, 0, QString {QChar {0x0440}}};
+    QVERIFY (!nbm::HaltKey::matches (plain));
+#else
+    QSKIP ("codice del tasto di Windows");
+#endif
+  }
+
   // Impostazioni e' una finestra che blocca il programma: «&Hardware» resta sua
   Q_SLOT void aModalDialogKeepsItsLetters ()
   {
@@ -184,6 +205,32 @@ private:
     QCOMPARE (x.halts, 1);
   }
 
+  // «Log File Error» compare da solo mentre si trasmette e ha solo OK: nessuno usa la H, quindi si ferma la TX
+  Q_SLOT void aNoticeWithoutTheLetterStillStops ()
+  {
+    Window x {true};
+    QVERIFY (x.activate ());
+    QDialog notice;
+    notice.setModal (true);
+    auto * ok = new QPushButton {QStringLiteral ("OK"), &notice};
+    auto * field = new QLineEdit {&notice};
+    int clicks = 0;
+    connect (ok, &QPushButton::clicked, [&clicks] {++clicks;});
+    notice.show ();
+    notice.activateWindow ();
+    QVERIFY (QTest::qWaitForWindowActive (&notice));
+    ok->setFocus ();
+    altH (ok);
+    QCOMPARE (x.halts, 1);
+    altH (ok, true);             // tenuto premuto
+    QCOMPARE (x.halts, 1);
+    field->setFocus ();
+    altH (field);
+    QCOMPARE (x.halts, 2);
+    QVERIFY (field->text ().isEmpty ());
+    QCOMPARE (clicks, 0);
+  }
+
   // il menu unico non registra piu' Alt+H; le altre lettere restano
   Q_SLOT void theSingleMenuLeavesTheLetterFree ()
   {
@@ -197,7 +244,9 @@ private:
   {
     QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
     QVERIFY (file.open (QIODevice::ReadOnly));
-    QVERIFY (QString::fromUtf8 (file.readAll ()).contains ("new nbm::HaltKey {[this] {on_stopTxButton_clicked ();}, this};"));
+    QRegularExpression const line {R"(^[ \t]*new nbm::HaltKey \{\[this\] \{on_stopTxButton_clicked \(\);\}, this\};)",
+        QRegularExpression::MultilineOption};      // dall'inizio della riga: commentata non vale
+    QVERIFY (line.match (QString::fromUtf8 (file.readAll ())).hasMatch ());
   }
 };
 
