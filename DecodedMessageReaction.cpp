@@ -540,6 +540,12 @@ namespace DecodedMessageReaction
 
   QsoReactionPlan planProcessMessage(DecodedText const& message, QsoReactionSnapshot const& snapshot)
   {
+    // IC8TEM-Claude (22/12, voce 582): quando sceglie l'operatore (doppio clic, Invio, UDP) la riga col «?» del Motore
+    // sensibile si legge come se fosse sicura. Prima il clic non faceva niente, nemmeno su un CQ, e su «EA8TST DL1TST 73 ?»
+    // mandava il 73 al DX di prima. Le scelte automatiche continuano a scartarla
+    if (isExplicitStationSelection(snapshot.selectionOrigin) && isDoubtfulText(message))
+      return planProcessMessage(withoutDoubtMark(message), snapshot);
+
     QsoReactionPlan plan;
     if (appendFinalReplyPlan(message, parseFinalReply (message), snapshot, plan,
                             isExplicitStationSelection(snapshot.selectionOrigin))) return plan;
