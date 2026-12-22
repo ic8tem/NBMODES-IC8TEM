@@ -27557,7 +27557,7 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
     <message>
         <location filename="../Configuration.ui" line="190"/>
         <source>Display</source>
-        <translation>Display</translation>
+        <translation>Grafica</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="335"/>
@@ -29058,7 +29058,7 @@ campo commenti.</translation>
     <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Display). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Grafica). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="409"/>

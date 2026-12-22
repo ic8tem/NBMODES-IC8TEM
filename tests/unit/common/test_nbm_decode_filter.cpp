@@ -169,6 +169,26 @@ private Q_SLOTS:
     QVERIFY (!f.accept ("JN70", "EU", "Italy", "I", false));                     // FT8: come prima
   }
 
+  // voce 644: la finestra dice «4 o 6 caratteri», ma nei messaggi ce ne sono 4: una voce a 6 in «mostra solo» toglieva tutti
+  void sixCharacterGrids ()
+  {
+    nbm::DecodeFilter f;
+    f.enabled = true;
+    for (auto const& entry : {"KN05AB", "kn05ab", "KN05A*", "KN05*", "KN05", "KN0*", "K*"})
+      {
+        f.gridYes = QStringList {entry};
+        QVERIFY2 (f.accept ("KN05", "EU", "Romania", "YO", true), entry);
+        QVERIFY2 (!f.accept ("JN70", "EU", "Italy", "I", true), entry);
+        QVERIFY2 (f.accept ({}, "EU", "Italy", "I", true), entry);          // senza locatore nel messaggio si vede
+      }
+    f.gridYes.clear ();
+    f.gridNo = QStringList {"KN05AB", "JN61*"};                             // «nascondi» non toglie tutto il quadrato
+    QVERIFY (f.accept ("KN05", "EU", "Romania", "YO", true));
+    QVERIFY (!f.accept ("JN61", "EU", "Italy", "I", true));
+    f.gridNo = QStringList {"KN05"};
+    QVERIFY (!f.accept ("KN05", "EU", "Romania", "YO", true));
+  }
+
   void currentDxAlwaysPasses ()
   {
     auto const base = [] (QString const& c) {return c.section ('/', 0, 0);};

@@ -65,6 +65,15 @@ namespace nbm
       return QRegularExpression {"^" + re + (p.contains ('*') ? "$" : ".*$")}.match (g).hasMatch ();
     }
 
+    // IC8TEM-Claude (22/12, voce 644): i messaggi portano 4 caratteri. «KN05AB» in «mostra solo» non trovava mai niente e
+    // toglieva tutti: vale per il suo quadrato, come negli elenchi dei colori. In «nascondi» no: toglierebbe tutto KN05
+    static bool gridShown (QString const& pattern, QString const& grid)
+    {
+      auto const square = pattern.left (4);
+      return gridMatches (pattern, grid)
+          || (pattern.size () > 4 && !square.contains ('*') && square.compare (grid, Qt::CaseInsensitive) == 0);
+    }
+
     static bool dxccMatches (QStringList const& list, QString const& name, QString const& prefix)
     {
       for (auto const& e : list)
@@ -130,7 +139,7 @@ namespace nbm
           if (!gridYes.isEmpty ())
             {
               bool any {false};
-              for (auto const& p : gridYes) any = any || gridMatches (p, grid);
+              for (auto const& p : gridYes) any = any || gridShown (p, grid);
               if (!any) return false;
             }
           for (auto const& p : gridNo) if (gridMatches (p, grid)) return false;

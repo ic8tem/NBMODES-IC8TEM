@@ -1,6 +1,6 @@
 ---
 title: "NBMODES-IC8TEM — User manual"
-subtitle: "Version 1.11.0 · December 2026"
+subtitle: "Version 1.13.0 · December 2026"
 lang: en
 toc-title: "Contents"
 ---
@@ -838,7 +838,7 @@ See the **Multi Answer** and **Hunt W&P+** chapters.
 - **JTDX view**: CL, AutoTX and Tx/Rx Split.
 - **Filters** (item 86): right click on the Filters button of the compact view for the general options; **Locators and DXCC…** button; the current DX always stays visible.
 - **Repeats without answer**: «then CQ» box; when off, TX stops.
-- **Call lock on a callsign** (item 90) and **W&P** button in all views (item 99), with the **«CQ:»** choice also in the menu (**☰ › Answer to CQ (CQ:)** and **Accessories › FT8/FT4 › Answer to CQ (CQ:)**, item 101). Many check boxes that used to be only in the Receive options card are also in the Decode and Tools menus. Everything is explained in the **Wait and Pounce manual**.
+- **Call lock on a callsign** (item 90) and **W&P** button in all views (item 99), with the **«CQ:»** choice also in the menu (**☰ › Automation › Answer to CQ (CQ:)**, item 101). Many check boxes that used to be only in the Receive options card are also in the Decode and Tools menus. Everything is explained in the **Wait and Pounce manual**.
 - **Answer everyone who replies to my CQ** (item 133): the **When I call CQ, answer everyone (also already in the log, on this or other bands)** check box in the Hunt W&P+ options and in the menu, off at first.
 - **Auto-sequence**: to «MYCALL DX R locator» Tx4 always answers RR73.
 - **Meteor scatter**: a-priori MS recogniser (item 23); suspicious lines in grey with ⚠ (item 24).
@@ -1088,6 +1088,9 @@ The other programs' files are first copied and then read from the copy: nothing 
 - the JTDX «hide transmitted messages», which turns on **Hide partially transmitted messages**;
 - the number of FT8 passes (from 1 to 3): `NFT8Passes` of JTDX counts (from rc8), or else `NFT8Cycles` in the files of
   older versions;
+- from the decoder, besides the passes: mode in use (FT8, FT4…), depth, number of FT8 threads, **Decoder sensitivity** and
+  **QSO RX freq sensitivity**, wideband DX Call search, hidden FT8 dupes, **SWL**, **Decode after EME delay** and decoding
+  only inside the radio RX filter (**JTDX: Decoder** row of the table);
 - with the JTDX TCI audio, **TCI audio RX** and **TCI audio TX** are turned on together (before, the radio did not
   modulate).
 
@@ -2682,7 +2685,7 @@ The same PSK Reporter answer, with no extra requests, also confirms the AP decod
 
 ### Common mistakes
 
-- «AP lines arrive late»: it is the filter. If it bothers you, raise the threshold (for example −24 dB) instead of switching it off.
+- «AP lines arrive late»: it is the filter. If it bothers you, lower the threshold (for example −24 dB: it holds fewer lines) instead of switching it off.
 - Answering a **[MAN]** or **[BYP]** line and expecting the auto-sequence: these lines do not start it, call yourself.
 
 ## Compound callsigns and hashes
@@ -2874,7 +2877,7 @@ At the top the **Filters on** pill. Then:
 
 1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce** (off by default; from the version after 1.12.0, when it is on W&P, Best S+P and Hunt W&P+ do not call the stations hidden by these filters; when it is off they can also call a station you do not see in Band Activity; whoever calls you, the current DX, the hunt queue, the Wanted, the call lock and the **always pass** words do not change); **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything (from the version after 1.12.0 also for countries, grids and continents, and also for the late lines and the AP lines confirmed later); the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
 2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX). A station whose country NBMODES does not know (maritime mobile `/MM`, aircraft `/AM`, a new prefix) belongs to no continent: these pills do not hide it (from the version after 1.12.0). If you do not want it, switch on **unknown DXCC** in **Hide messages**: with **Filters on** and the **cluster** pill on it applies to the cluster spots too.
-3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
+3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»). A space separates the entries too: a name of several words («San Marino», «EU Russia») does not work and can pick another country («EU» is Belarus). Write the prefix (T7, UA; K for the United States). Grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»; NBMODES looks at 4: a 6-character entry in **show only** works for its whole square, in **hide** it removes nothing). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
 4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** looks only at the beginning of the callsign of whoever transmits, for all three lists. Even when **hide** or **show only** removes them from Band Activity, the lines for you are always shown and those of the DX in progress always reach Auto Seq: see «What always passes». **always pass** wins over the other two lists, over the territories, over **worked before**, **<...> calls**, **unknown DXCC** and **only CQ/RR73/73**; from the version after 1.12.0 it also wins over countries, grids, continents and «only new», for the cluster spots too (there the callsign counts). It does not win over the ignore list, **worked today**, **not on LoTW**, the free text, contest and telemetry messages, nor over **CQ/73**. It does not apply in contests and in Fox/Hound. In **always pass** write whole callsigns. For a prefix such as 9A also switch on **look only at the callsign of the calling station**: without it DL9ABC passes too. Do not write words like «CQ» there: every line that contains them would pass, even those hidden by countries and continents.
 5. **Worked and ignored stations**: a table with three rows and three columns (**worked before**, **worked today**, **ignore list**):
    - **Hide**: the line is not shown; in addition the **not on LoTW** pill;
@@ -2882,11 +2885,11 @@ At the top the **Filters on** pill. Then:
    - **Highlight**: the line is shown highlighted; in addition the **whitelist** pill.
 6. **Hide messages** (as in JTDX): **free text**, **contest** (CQ FD/RU/TEST and contest exchanges), **telemetry**; and in the row below **<...> calls** (unresolved callsign, you cannot answer), **unknown DXCC** (often false decodes), **only CQ/RR73/73** (who is free now or soon).
 7. **worked today also counts for yesterday (UTC)**.
-8. **Territories**: up to four territories (country name or a part of it, as in the DXCC list) to hide or highlight.
+8. **Territories**: up to four territories to hide or highlight. Write the name as you read it at the right of the line in Band Activity, or a part of it, with the same capital letters: «U.S.A.», «EU Russia», «Germany». «United States» or «italy» do not work.
 
-At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes emptied; keywords, «only new», «hide my continent» and «Rx Frequency too» off), **Cancel**, **OK**. The ignore list is edited in **File › Lists and databases › Edit ignore list...**. From the version after 1.12.0, on short screens the content scrolls with the wheel and these buttons always stay in view.
+At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes emptied; keywords, «only new», «hide my continent» and «Rx Frequency too» off), **Cancel** (discards the changes, except the pills of points 5, 6 and 8 and the one in the **Worked:** row, which act at once when you click them), **OK**. The ignore list is edited in **File › Lists and databases › Edit ignore list...**. From the version after 1.12.0, on short screens the content scrolls with the wheel and these buttons always stay in view.
 
-**Example.** You are IZ7NLJ, in FT8 on 20 m in the evening, and you are looking only for North America. In the Filters window you leave on only the NA pill, press **OK** and switch on **Filters on**. European stations disappear from Band Activity but stay in ALL.TXT. If a European station calls you, its line is shown anyway.
+**Example.** You are IZ7NLJ, in FT8 on 20 m in the evening, and you are looking only for North America. In the Filters window you leave on only the NA pill, switch on **Filters on** at the top right and press **OK**. European stations disappear from Band Activity but stay in ALL.TXT. If a European station calls you, its line is shown anyway.
 
 > **Why do I still see Europeans in Rx Frequency?** By default that window shows whoever transmits on your Rx frequency (within 10 Hz), even if the filters hide them in Band Activity, as in JTDX. It is useful to see who is calling on top of the DX. If you do not want these lines, switch on **Rx Frequency too** in the Filters window: the lines hidden by the filters, by **CQ/73** and by the **Hide** choices disappear there too. The lines for you, those of the DX in progress and, while you have a DX in progress, free text (for example «TNX 73 GL», which contains no callsign) stay. **Keywords** work in both windows even with the pill off, with the same exceptions. For the lines that arrive late (L) this is also true for the other filters, except **CQ/73**.
 
@@ -2944,7 +2947,7 @@ Next to **Wanted** there is also the **Hide** box:
 
 The choice is kept from one start to the next; by default it is off.
 
-In the same view: **Ans. B4** on = answer also stations already worked on the band (off = «Ignore stations worked before on band»); it applies only with W&P armed or TX on, and the ignore list always wins.
+In the same view: **Ans. B4** on = answer also stations already worked on the band (off = «Ignore stations worked before on band»); it applies only with W&P armed or TX on, and with **Bypass** off. The **ignore list** pill in the **Ignore** row (Filters window), if it is on, always wins over **Ans. B4**. The one in the **Hide** row wins only with **Bypass** off and outside the meteor scatter modes. Both are off by default.
 
 ### Filters towards other programs (UDP)
 
@@ -3599,7 +3602,7 @@ It applies to MSK144 and FSK441 and is saved for each mode. When it is active th
 
 ### Saving the audio of the pings
 
-With **File › Save ▸ Save decoded**, in MSK144 NBMODES does not save the whole period but a **short WAV for each decoded ping**: 1 s before and 4 s after the decode (5 s in all; near the edge of the period the window shifts to stay 5 s long). Two lines from the same ping end up in one file. **Save all** and Alt+V still save the whole period. The file names use the corrected NBMODES clock.
+With **File › Save ▸ Save decoded**, in MSK144 NBMODES does not save the whole period but a **short WAV for each decoded ping**: 1 s before and 4 s after the decode (5 s in all; near the edge of the period the window shifts to stay 5 s long). Two lines from the same ping end up in one file. **Save all** still saves the whole period. The file names use the corrected NBMODES clock.
 
 ### Cleaning the signal: ZAP and NB2
 
@@ -5457,7 +5460,7 @@ The check only reads: it does not change settings, does not open ports and does 
 
 **What you see.** After 5 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 6 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit). TX stops and **Enable TX** goes off: when the audio is back, you switch it on again.
 
-**Silent audio.** Sometimes the card works and sends data, but there is no sound in it: the radio is off or its squelch is closed, the cable is unplugged, the virtual channel is the wrong one or empty, the input is muted in Windows, or Vol RX or AGC is at minimum. It also happens if Windows 10 or 11 does not let programs use the microphone (Windows Settings, *Privacy › Microphone*: desktop apps must be allowed to use it). In this case the box **«Receive audio is silent»** appears, with the source and for how many seconds it has lasted. It comes after a whole period of listening without sound, never before 20 s (65 s with one-minute periods); the time you spend transmitting, or the radio spends transmitting for another program, does not count. TX is not stopped. If the box already shows another error, for example the CAT one, the warning is added below it and does not cover it. When the sound comes back the warning disappears by itself; if you close it, it does not return until the next silence. The case came from IK0NHT's log.
+**Silent audio.** Sometimes the card works and sends data, but there is no sound in it: the radio is off or its squelch is closed, the cable is unplugged, the virtual channel is the wrong one or empty, the input is muted in Windows, or Vol RX or AGC is at minimum. It also happens if Windows 10 or 11 does not let programs use the microphone (Windows Settings, *Privacy › Microphone*: desktop apps must be allowed to use it). In this case the box **«Receive audio is silent»** appears, with the source and for how many seconds it has lasted. It comes after a whole period of listening without sound, never before 20 s (65 s with one-minute periods); the time you spend transmitting, or the radio spends transmitting for another program, does not count. TX is not stopped. If the box already shows a more important error, for example the CAT one, the warning waits: it appears when that one is solved or you close it, if the audio is still silent. Meanwhile you can read its title by resting the mouse on the box. When the sound comes back the warning disappears by itself; if you close it, it does not return until the next silence. The case came from IK0NHT's log.
 
 **What to check, in order:**
 
