@@ -17684,7 +17684,8 @@ void MainWindow::nbmApplyClusterSettings ()
     cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
   cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
   cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
-  cs.useBackup = backup.on;
+  // nelle prove mai il cluster vero di serie (come DM4X)
+  cs.useBackup = backup.on && !(backup.factory && (qEnvironmentVariableIsSet ("NBM_TEST_GUI") || QStandardPaths::isTestModeEnabled ()));
   cs.backupGetsPassword = !backup.factory;
   m_nbmCluster->setSettings (cs);
 }

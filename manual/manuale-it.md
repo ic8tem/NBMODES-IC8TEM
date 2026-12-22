@@ -4468,6 +4468,8 @@ riparte da capo.
 
 - Con un **server di riserva**, dopo due tentativi falliti si passa a quello. Il principale si riprova ogni 15 minuti e,
   quando risponde, si torna lì da soli. Se il principale blocca gli accessi per un po’, si passa subito alla riserva.
+- Di serie la riserva è **dxmaps.com:7300** (DXMAPS): si cambia o si toglie nelle Impostazioni DX cluster. La password
+  salvata non le viene mandata.
 - Dopo 10 minuti senza dati NBMODES manda una riga vuota; se in 2 minuti non arriva niente, chiude e si ricollega.
 - La riga **Rete** del riquadro Stato dice la causa: **rosso** per cluster principale, PSK Reporter, UDP, TCI e rigctld;
   **arancione** per gli altri servizi (per esempio DM4X) e quando lavora la riserva. **Riconnetti** riprova subito,
