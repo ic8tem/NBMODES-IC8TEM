@@ -729,6 +729,8 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
+  nbmTxSwitchMaDrop ();          // voce 555: gli RR73 della MA non ancora partiti
+  nbmTxSwitchFlushOwed ({});     // e i QSO gia' confermati col mio 73 interrotto vanno nel registro
   if (reason == TxEvidence::TxStopReason::UserHalt)
     endQsoRepeat (QsoRepeatEnd::OperatorStop);
   else endQsoRepeat (QsoRepeatEnd::Fault);

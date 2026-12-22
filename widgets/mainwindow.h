@@ -1790,8 +1790,21 @@ private:
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso
   void nbmTxSwitchCancelHeld ();             // il messaggio che lo chiudeva e' stato sostituito in aria
   void nbmTxSwitchAutoCq (bool onAir);       // ritorno AUTOMATICO al CQ: in aria solo finche' si decodifica (onAir false: mai)
-  QString m_nbmTxSwitchRr73Owed;             // stazione col mio RR73 interrotto o tagliato e non ancora registrato
-  bool nbmTxSwitchRr73Owed () const;         // e' quella del campo DX call?
+  struct NbmHeldQso {QsoLogData data; std::shared_ptr<QsoCompletion> context;};
+  nbm::txswitch::OwedLogs<NbmHeldQso> m_nbmTxSwitchOwed;   // QSO col messaggio finale interrotto (regola in NbmTxSwitch.hpp)
+  QHash<QString, qint64> m_nbmTxSwitchHeard;    // chi mi ha confermato il QSO (RR73, RRR, 73) e quando
+  QHash<QString, NbmHeldQso> m_nbmTxSwitchMaData;   // dati degli slot MA con l'RR73 in attesa di finire
+  bool nbmTxSwitchConfirmed (QString const& call) const;
+  void nbmTxSwitchHeard (QString const& message);   // ogni riga decodificata: e' la conferma di un mio QSO?
+  void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
+  void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
+  bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
+  void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
+  void nbmTxSwitchFlushOwed (QString const& keepCall, qint64 minAgeMs = 0);   // registra i QSO in sospeso gia' confermati
+  void nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool noDialog);
+  void nbmTxSwitchMaCapture (NbmMaSlot const& slot);
+  void nbmTxSwitchMaOwe (NbmMaSlot const& slot, bool sent);   // slot col mio RR73 interrotto (sent) o mai partito
+  void nbmTxSwitchMaDrop ();                 // TX ferma: gli RR73 della MA ancora da mandare non partono piu'
   nbm::txswitch::SentReport m_nbmTxSwitchPrevRpt;   // rapporto mandato alla stazione lasciata con un cambio in corsa
   qint64 m_nbmTxSwitchPeriodMs {0};       // inizio del periodo della TX con registrazioni in attesa
   QList<NbmMaSlot> m_nbmTxSwitchMaNext;   // slot MA all'RR73 deciso troppo tardi per questa TX: si registrano quando parte intero

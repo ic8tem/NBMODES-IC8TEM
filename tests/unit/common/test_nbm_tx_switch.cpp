@@ -198,6 +198,68 @@ private Q_SLOTS:
     QVERIFY (!logAtTxEnd (p, false, false));   // TX tagliata (Tx 1° cambiato, watchdog)
   }
 
+  // Regola del 22/12 (voce 225): riga che conferma il QSO
+  void whoConfirms ()
+  {
+    auto const c = [] (char const * m) {auto const r = confirmation (m); return r.to + '|' + r.from;};
+    QCOMPARE (c ("IC8TEM K1ABC RR73"), QString {"IC8TEM|K1ABC"});
+    QCOMPARE (c ("IC8TEM K1ABC RRR"), QString {"IC8TEM|K1ABC"});
+    QCOMPARE (c ("IC8TEM <PJ4/K1ABC> 73"), QString {"IC8TEM|PJ4/K1ABC"});
+    QCOMPARE (c ("IC8TEM RR73; JA1XYZ <K1ABC> -08"), QString {"IC8TEM|K1ABC"});
+    for (auto m : {"IC8TEM K1ABC R-12", "IC8TEM K1ABC -12", "IC8TEM K1ABC JN70", "CQ K1ABC FN42", "IC8TEM <...> 73", "73", ""})
+      QCOMPARE (c (m), QString {"|"});
+  }
+
+  // Caso 1: lui ha gia' confermato, il mio 73 si interrompe (clic su un altro, Ferma TX, watchdog): si registra
+  void confirmedQsoIsLoggedEvenIfMy73IsCut ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", false, true, 1000, "K1ABC -05 -12 14074000"});
+    QVERIFY (owed.ready ("K1ABC", 1000).isEmpty ());           // il 73 intero sta per ripartire: si aspetta
+    auto const l = owed.ready ("JA1XYZ", 2000);                // in aria c'e' un'altra stazione
+    QCOMPARE (l.size (), 1);
+    QCOMPARE (l[0].data, QString {"K1ABC -05 -12 14074000"});   // caso 3: dati di quel QSO
+    QVERIFY (!l[0].noDialog);                                  // 73: la finestra di conferma resta all'operatore
+    QVERIFY (owed.ready ({}, 3000).isEmpty ());                // caso 3: una volta sola
+    QVERIFY (!owed.heard ("K1ABC", 4000));
+    // Ferma TX, watchdog: subito; il 73 intero che non parte mai: dopo due periodi
+    owed.add ({"K1ABC", false, true, 1000, "a"});
+    QVERIFY (owed.ready ({}, 20000, 30000).isEmpty ());
+    QCOMPARE (owed.ready ({}, 31000, 30000).size (), 1);
+    owed.add ({"K1ABC", false, true, 1000, "a"});
+    QCOMPARE (owed.ready ({}, 1000).size (), 1);
+  }
+
+  // Caso 2: il mio RR73 interrotto senza la sua conferma resta fuori; se la conferma arriva dopo si registra allora
+  void unconfirmedRr73WaitsForHisConfirmation ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", true, false, 1000, "K1ABC"});
+    owed.add ({"JA1XYZ", true, false, 2000, "JA1XYZ"});
+    QVERIFY (owed.ready ({}, 1000000).isEmpty ());
+    QVERIFY (!owed.heard ("W9ZZZ", 30000));
+    auto const e = owed.heard ("K1ABC", 31000);
+    QVERIFY (e && e->noDialog);
+    QCOMPARE (e->data, QString {"K1ABC"});
+    QVERIFY (!owed.heard ("K1ABC", 46000));        // caso 3: il suo 73 ripetuto non lo registra due volte
+    QVERIFY (owed.contains ("JA1XYZ"));
+    QVERIFY (!owed.heard ("JA1XYZ", 700000));      // piu' di 10 minuti dopo: e' un altro QSO
+  }
+
+  // Caso 3: RR73 poi 73 alla stessa stazione, o il messaggio intero al periodo dopo: un QSO solo
+  void oneLogPerQso ()
+  {
+    OwedLogs<QString> owed;
+    owed.add ({"K1ABC", true, false, 1000, "prima"});
+    owed.add ({"K1ABC", false, true, 2000, "dopo"});
+    auto const e = owed.take ("K1ABC");            // parte intero: lo registra guiUpdate
+    QVERIFY (e && e->noDialog && e->confirmed);
+    QVERIFY (!owed.contains ("K1ABC"));
+    QVERIFY (owed.ready ({}, 9000).isEmpty ());
+    owed.add ({"", true, true, 1000, "vuoto"});
+    QVERIFY (owed.ready ({}, 9000).isEmpty ());
+  }
+
   // Voce 555: TX tagliata prima della fine dei simboli dati = RR73 non arrivato
   void cutTxDoesNotLog ()
   {

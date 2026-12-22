@@ -5052,6 +5052,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
         }
     }
+  if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext.message ());   // voce 555
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
@@ -9898,6 +9899,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
+        nbmTxSwitchHeard (decodedtext.message ());      // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
 
 
@@ -11091,7 +11093,6 @@ void MainWindow::guiUpdate()
     bool const nbmSignoffCut = (m_mode == "FT8" || m_mode == "FT4")
       && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate, m_nbmTxSwitchSignoffCut);
     if (nbmSignoffCut) is_73 = false;
-    if (nbmSignoffCut && nbm::logguard::carriesRr73 (msg_parts)) m_nbmTxSwitchRr73Owed = m_hisCall;
     m_sentFirst73 = is_73
       && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts)));
     m_nbmTxSwitchSignoffCut = nbmSignoffCut;
@@ -11115,6 +11116,10 @@ void MainWindow::guiUpdate()
     endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog ();
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
+    // voce 555: il messaggio finale e' partito tardi o si e' tagliato: il QSO resta in sospeso, coi suoi dati
+    if (nbmSignoffCut && !endState.maDriving && !endState.tune && !endState.calling && !endState.ownLogPath
+        && (endState.rr73 || endState.loggingEnabled)) nbmTxSwitchOwe (endState.rr73);
+    nbmTxSwitchFlushOwed (m_hisCall);   // si parla con un altro: chi aveva gia' confermato va nel registro
     if (endLog != nbm::logguard::EndLog::NotEnd) {
       m_qsoStop=t2;
       if(m_config.id_after_73 ()) {
@@ -11131,7 +11136,7 @@ void MainWindow::guiUpdate()
           nbmTxSwitchHoldLog (true);
         }
         else {
-          if (nbmTxSwitchRr73Owed ()) m_nbmTxSwitchRr73Owed.clear ();
+          nbmTxSwitchSettle ();
           LOG_INFO ("Parte il mio RR73 a " << m_hisCall.toStdString () << ": QSO nel log senza finestra di conferma");
           scheduleLogQso (true, true);
         }
@@ -11146,18 +11151,18 @@ void MainWindow::guiUpdate()
         else if (nbmSwitch != nbm::txswitch::Kind::Same) {
           nbmTxSwitchHoldLog (false);
         }
-        else scheduleLogQso();
+        else {nbmTxSwitchSettle (); scheduleLogQso();}
         }
       else
         {
           if (!repeatRr73) cease_auto_Tx_after_QSO ();
           // IC8TEM-Claude (19/12, voce 538): 73/RR73 in aria con «Chiedi di registrare» e «Registra in automatico» spenti:
           // nessuna richiesta di log, ma per la MA a uno slot il QSO e' finito lo stesso (prima restava ferma sul bersaglio)
-          if (!endState.calling && !endState.tune && endState.hasDxCall && nbmTxSwitchRr73Owed ())
+          if (!endState.calling && !endState.tune && endState.hasDxCall && nbmTxSwitchOwed ())
             {
               // voce 555: il mio RR73 era stato tagliato o sostituito da questo 73: il QSO va nel log lo stesso (voce 5)
               if (nbmSwitch != nbm::txswitch::Kind::Same) nbmTxSwitchHoldLog (true);
-              else {m_nbmTxSwitchRr73Owed.clear (); scheduleLogQso (true, true);}
+              else {nbmTxSwitchSettle (); scheduleLogQso (true, true);}
             }
           else if (!endState.calling && !endState.tune && endState.hasDxCall)
             nbmMaQsoClosed (m_hisCall, m_qsoCompletion.get (), true);
@@ -13192,8 +13197,6 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     endQsoRepeat (QsoRepeatEnd::FinalReply);
     break;
   case Effect::Kind::CeaseAutoTx:
-    // IC8TEM-Claude (22/12, voce 555): il mio RR73 era partito tardi (non registrato), ma il DX l'ha decodificato: ecco il 73
-    if (nbmTxSwitchRr73Owed ()) {m_nbmTxSwitchRr73Owed.clear (); scheduleLogQso (true, true);}
     cease_auto_Tx_after_QSO();
     // IC8TEM-Claude (19/12, voce 538, revisione avversaria): questo effetto e' la fine del QSO con la registrazione spenta
     // (73 ricevuto dopo il mio RRR, DecodedMessageReaction): niente richiesta di log, ma per la MA il QSO e' finito

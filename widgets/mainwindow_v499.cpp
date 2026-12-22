@@ -241,7 +241,7 @@ void MainWindow::nbmBandKnobStop (QString const& from, QString const& to)
   m_nbmMaRecent.clear ();
   m_nbmMaTxMsgs.clear ();
   m_nbmMaWaveMsgs.clear ();
-  m_nbmTxSwitchMaNext.clear ();   // voce 555
+  nbmTxSwitchMaDrop ();           // voce 555
   m_nbmMaTarget.clear ();
   m_nbmMaTxTo.clear ();
   m_nbmMaHeardTarget = false;

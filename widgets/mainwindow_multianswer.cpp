@@ -1086,6 +1086,7 @@ bool MainWindow::nbmMaMultiStep ()
   bool const inAirLate = inAir && nbmTxSwitchNowS () > nbm::txswitch::crossLimitS (m_mode);
   QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg, my, m_nbmMaPeriod,
       [this, inAir, inAirLate] (NbmMaSlot const& sl) {
+        if (inAir) nbmTxSwitchMaCapture (sl);
         if (inAirLate) m_nbmTxSwitchMaNext << sl;
         else if (inAir)
           {

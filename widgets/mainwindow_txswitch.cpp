@@ -8,7 +8,8 @@
 //  - fase tardiva e Multi Answer (cambi automatici): «Finche' si decodifica»; dal 22/12 (voce 555, «togliere la regola
 //    dei 4,4sec») senza il tetto di 4,4/2,1 s; mai con un SMSG per quella stazione;
 //  - scelta dell'operatore (voce 555, «mi serve cambio in corsa»): in aria subito, a qualunque secondo (nbmTxSwitchInAir);
-//  - registrazione del QSO «A fine periodo di TX» (un Halt prima della fine la annulla);
+//  - registrazione del QSO «A fine periodo di TX»; se il messaggio si interrompe decide la conferma del corrispondente
+//    (regola del 22/12, come la voce 225: nbm::txswitch::OwedLogs);
 //  - CQ -> risposta dalla coda vuota (1.3.31): «stessa regola» (nbmMaServeInPeriod, crossLimitS).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
@@ -183,6 +184,7 @@ void MainWindow::nbmTxSwitchMaSlot (QString const& call)
   if (!sl.logged)
     {
       m_nbmTxSwitchMaLogs << sl;   // si registra a fine periodo di TX (un Halt lo annulla)
+      nbmTxSwitchMaCapture (sl);
       m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
       sl.logged = true;
     }
@@ -312,7 +314,7 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
 {
   m_nbmTxSwitchPending = {m_hisCall, true, noDialog};
   if (!m_nbmTxSwitchPending.active ()) return;
-  if (nbmTxSwitchRr73Owed ()) m_nbmTxSwitchRr73Owed.clear ();
+  if (auto const owed = m_nbmTxSwitchOwed.take (Radio::base_callsign (m_hisCall))) m_nbmTxSwitchPending.noDialog = noDialog || owed->noDialog;
   m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
   m_nbmTxSwitchContext = currentQsoCompletion ();
@@ -347,7 +349,11 @@ void MainWindow::nbmTxSwitchMaFreshTx ()
   auto const next = m_nbmTxSwitchMaNext;
   m_nbmTxSwitchMaNext.clear ();
   for (auto const& sl : next)
-    if (nbmTxSwitchRr73InWave (sl.call)) nbmMaLogSlot (sl);
+    if (nbmTxSwitchRr73InWave (sl.call))
+      {
+        m_nbmTxSwitchOwed.take (Radio::base_callsign (sl.call));
+        nbmMaLogSlot (sl);
+      }
     else
       for (auto& x : m_nbmMaSlots)
         if (x.call == sl.call) {x.logged = false; if (x.state == 2) x.state = 1;}
@@ -377,19 +383,143 @@ void MainWindow::nbmTxSwitchAutoCq (bool onAir)
   nbmTxSwitchLate (before);
 }
 
-bool MainWindow::nbmTxSwitchRr73Owed () const
+// Voce 555, regola del 22/12 (come la voce 225, IC8TEM: il QSO e' completo all'RR73 ricevuto dopo il mio R+rapporto): il
+// mio 73 interrotto non fa perdere un QSO che lui ha gia' confermato. Decisioni in nbm::txswitch::OwedLogs.
+bool MainWindow::nbmTxSwitchConfirmed (QString const& call) const
 {
-  return !m_nbmTxSwitchRr73Owed.isEmpty () && !m_hisCall.isEmpty ()
-    && Radio::base_callsign (m_nbmTxSwitchRr73Owed) == Radio::base_callsign (m_hisCall);
+  auto const it = m_nbmTxSwitchHeard.constFind (Radio::base_callsign (call));
+  return it != m_nbmTxSwitchHeard.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 120000;
+}
+
+void MainWindow::nbmTxSwitchHeard (QString const& message)
+{
+  if ((m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
+  auto const c = nbm::txswitch::confirmation (message);
+  if (c.from.isEmpty () || Radio::base_callsign (c.to) != Radio::base_callsign (m_config.my_callsign ())) return;
+  auto const base = Radio::base_callsign (c.from);
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  // dopo il mio R+rapporto (o RR73): prima la sua non e' una conferma del nostro QSO
+  bool mine = base == Radio::base_callsign (m_hisCall) && m_QSOProgress >= ROGER_REPORT;
+  for (auto const& sl : m_nbmMaSlots)
+    if (Radio::base_callsign (sl.call) == base && (sl.rFirst || sl.state >= 1)) mine = true;
+  if (mine)
+    {
+      if (m_nbmTxSwitchHeard.size () > 200) m_nbmTxSwitchHeard.clear ();
+      m_nbmTxSwitchHeard.insert (base, now);
+    }
+  if (auto const e = m_nbmTxSwitchOwed.heard (base, now))
+    {
+      LOG_INFO ("QSO IN SOSPESO: " << c.from.toStdString () << " ha confermato («" << message.simplified ().toStdString ()
+                << "»), registro il QSO");
+      for (auto& sl : m_nbmMaSlots) if (Radio::base_callsign (sl.call) == base) sl.logged = true;
+      nbmTxSwitchLogHeld (e->data, true, e->noDialog);
+    }
+}
+
+void MainWindow::nbmTxSwitchOwe (bool rr73)
+{
+  if (!m_hisCall.isEmpty ()) nbmTxSwitchOweQso (m_hisCall, rr73, {captureLogQso (), currentQsoCompletion ()});
+}
+
+void MainWindow::nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso)
+{
+  m_nbmTxSwitchOwed.add ({Radio::base_callsign (call), rr73, nbmTxSwitchConfirmed (call), QDateTime::currentMSecsSinceEpoch (), qso});
+  // il 73 intero parte entro due periodi; se non parte piu' (TX spenta, altro in aria) il QSO confermato va nel log lo stesso
+  int const wait = int (2000.0 * m_TRperiod);
+  QTimer::singleShot (wait + 5000, this, [this, wait] {nbmTxSwitchFlushOwed ({}, wait);});
+}
+
+bool MainWindow::nbmTxSwitchOwed () const
+{
+  return !m_hisCall.isEmpty () && m_nbmTxSwitchOwed.contains (Radio::base_callsign (m_hisCall));
+}
+
+void MainWindow::nbmTxSwitchSettle ()
+{
+  if (!m_hisCall.isEmpty ()) m_nbmTxSwitchOwed.take (Radio::base_callsign (m_hisCall));
+}
+
+void MainWindow::nbmTxSwitchFlushOwed (QString const& keepCall, qint64 minAgeMs)
+{
+  auto const keep = keepCall.isEmpty () ? QString {} : Radio::base_callsign (keepCall);
+  for (auto const& e : m_nbmTxSwitchOwed.ready (keep, QDateTime::currentMSecsSinceEpoch (), minAgeMs))
+    {
+      LOG_INFO ("QSO IN SOSPESO: " << e.data.data.call.toStdString () << " l'aveva gia' confermato, si registra anche se il mio"
+                " messaggio finale si e' interrotto");
+      nbmTxSwitchLogHeld (e.data, true, e.noDialog);
+    }
+}
+
+// registra coi dati presi allora, qualunque sia adesso il campo DX call (come scheduleLogQso)
+void MainWindow::nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool noDialog)
+{
+  auto data = qso.data;
+  auto const& context = qso.context;
+  if (data.call.isEmpty () || !context) return;
+  bool const queued = std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (),
+                                   [&context] (QsoLogRequest const& r) {return r.context == context;});
+  if (queued || context->logState == QsoCompletion::LogState::Pending
+      || !nbm::logguard::allowLog (m_nbmLogGuard, automatic, data.call, m_config.bands ()->find (data.dialFreq), data.mode,
+                                   QDateTime::currentMSecsSinceEpoch ()))
+    {
+      LOG_INFO ("LOG QSO " << data.call.toStdString () << " gia' registrato da meno di 10 minuti o in registrazione");
+      return;
+    }
+  data.nbmNoDialog = noDialog;
+  data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
+  if (context->logState != QsoCompletion::LogState::Accepted) context->logState = QsoCompletion::LogState::Pending;
+  QsoLogRequest request;
+  request.data = std::move (data);
+  request.context = context;
+  request.automatic = automatic;
+  m_pendingLogQsos.push_back (std::move (request));
+  logQSOTimer.start (0);
+}
+
+// slot MA: i dati si prendono quando il suo RR73 e' deciso, senza toccare il QSO del campo DX call
+void MainWindow::nbmTxSwitchMaCapture (NbmMaSlot const& sl)
+{
+  QScopedValueRollback<QString> call {m_hisCall, sl.call};
+  QScopedValueRollback<QString> grid {m_hisGrid, sl.grid};
+  QScopedValueRollback<QString> sent {m_rptSent, sl.sent};
+  QScopedValueRollback<QString> rcvd {m_rptRcvd, sl.rcvd};
+  auto context = std::make_shared<QsoCompletion> ();
+  context->call = sl.call;
+  context->mode = m_mode;
+  context->band = nominalRxBand ();
+  context->trPeriod = m_TRperiod;
+  m_nbmTxSwitchMaData.insert (sl.call, {captureLogQso (), context});
+}
+
+// il suo RR73 non e' arrivato in fondo: come il QSO singolo, confermato si registra subito, se no aspetta la sua conferma
+void MainWindow::nbmTxSwitchMaOwe (NbmMaSlot const& sl, bool sent)
+{
+  auto const it = m_nbmTxSwitchMaData.constFind (sl.call);
+  if (it == m_nbmTxSwitchMaData.cend ()) return;
+  bool const confirmed = nbmTxSwitchConfirmed (sl.call);
+  if (!sent && !confirmed) return;
+  if (confirmed) for (auto& x : m_nbmMaSlots) if (x.call == sl.call) x.logged = true;   // lo registro qui, non al prossimo RR73
+  nbmTxSwitchOweQso (sl.call, true, it.value ());
+}
+
+void MainWindow::nbmTxSwitchMaDrop ()
+{
+  auto const next = m_nbmTxSwitchMaNext;
+  m_nbmTxSwitchMaNext.clear ();
+  for (auto const& sl : next) nbmTxSwitchMaOwe (sl, false);
+  if (m_nbmTxSwitchMaLogs.isEmpty ()) m_nbmTxSwitchMaData.clear ();
 }
 
 void MainWindow::nbmTxSwitchCancelHeld ()
 {
   if (!m_nbmTxSwitchPending.active ()) return;
-  if (m_nbmTxSwitchPending.noDialog) m_nbmTxSwitchRr73Owed = m_nbmTxSwitchPending.call;   // era un RR73
-  LOG_INFO ("CAMBIO TX IN CORSA: il messaggio che chiudeva il QSO con " << m_nbmTxSwitchPending.call.toStdString ()
-            << " non e' andato in aria fino in fondo, registrazione annullata");
+  auto const p = m_nbmTxSwitchPending;
   m_nbmTxSwitchPending = {};
+  LOG_INFO ("CAMBIO TX IN CORSA: il messaggio che chiudeva il QSO con " << p.call.toStdString ()
+            << " non e' andato in aria fino in fondo, registrazione in sospeso");
+  nbmTxSwitchOweQso (p.call, p.noDialog, {m_nbmTxSwitchData, m_nbmTxSwitchContext});
+  // alla stessa stazione il messaggio finale si sta ancora mandando; con un'altra il QSO confermato si registra adesso
+  nbmTxSwitchFlushOwed (m_hisCall);
 }
 
 // fine del periodo di TX (stopTx) o Halt/errore (requestTxStop): i QSO il cui RR73/73 e' andato in aria con un cambio
@@ -408,16 +538,19 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
             x.logged = false;
             if (x.state == 2) x.state = 1;   // voce 555: l'RR73 non e' arrivato, resta da mandare
           }
+      nbmTxSwitchMaOwe (sl, true);
     };
   // voce 555: TX tagliata prima della fine dei simboli dati (Tx 1° cambiato, watchdog): come un Halt
   bool const complete = nbm::txswitch::txComplete (m_mode, (nbm::clockfix::nowMs () - m_nbmTxSwitchPeriodMs) / 1000.0);
   if (halted || !complete)
     {
-      LOG_INFO ("CAMBIO TX IN ARIA: TX fermata prima della fine del periodo, registrazione annullata"
+      LOG_INFO ("CAMBIO TX IN ARIA: TX fermata prima della fine del periodo, si registra solo se il corrispondente ha confermato"
                 << (single.active () ? " (QSO " + single.call.toStdString () + ")" : std::string {})
                 << (pending.isEmpty () ? std::string {} : " (" + std::to_string (pending.size ()) + " slot MA)"));
-      if (single.active () && single.noDialog) m_nbmTxSwitchRr73Owed = single.call;
+      if (single.active ()) nbmTxSwitchOweQso (single.call, single.noDialog, {m_nbmTxSwitchData, m_nbmTxSwitchContext});
       for (auto const& sl : pending) undo (sl);
+      if (m_nbmTxSwitchMaNext.isEmpty ()) m_nbmTxSwitchMaData.clear ();
+      nbmTxSwitchFlushOwed ({});   // il messaggio finale non continua: i QSO gia' confermati si registrano
       return;
     }
   if (nbm::txswitch::logAtTxEnd (single, halted, complete))
@@ -427,34 +560,23 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
       else
         {
           // il campo DX call e' cambiato ma l'RR73 e' finito intero: si registra coi dati di quel QSO (come scheduleLogQso)
-          auto data = m_nbmTxSwitchData;
-          auto const band = m_config.bands ()->find (data.dialFreq);
-          if (!nbm::logguard::allowLog (m_nbmLogGuard, single.automatic, data.call, band, data.mode,
-                                        QDateTime::currentMSecsSinceEpoch ()))
-            LOG_INFO ("LOG QSO " << data.call.toStdString () << " gia' registrato da meno di 10 minuti");
-          else
-            {
-              data.nbmNoDialog = single.noDialog;
-              data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
-              if (m_nbmTxSwitchContext->logState != QsoCompletion::LogState::Accepted)
-                m_nbmTxSwitchContext->logState = QsoCompletion::LogState::Pending;
-              QsoLogRequest request;
-              request.data = std::move (data);
-              request.context = m_nbmTxSwitchContext;
-              request.automatic = single.automatic;
-              m_pendingLogQsos.push_back (std::move (request));
-              logQSOTimer.start (0);
-            }
+          nbmTxSwitchLogHeld ({m_nbmTxSwitchData, m_nbmTxSwitchContext}, single.automatic, single.noDialog);
         }
     }
   for (auto const& sl : pending)
     {
       // voce 555: solo se il suo RR73 e' rimasto nell'onda fino alla fine (non tolto o sostituito dopo)
-      if (nbmTxSwitchRr73InWave (sl.call)) nbmMaLogSlot (sl);
+      if (nbmTxSwitchRr73InWave (sl.call))
+        {
+          m_nbmTxSwitchOwed.take (Radio::base_callsign (sl.call));
+          nbmMaLogSlot (sl);
+        }
       else
         {
           LOG_INFO ("CAMBIO TX IN CORSA: l'RR73 a " << sl.call.toStdString () << " non e' rimasto in aria, non si registra");
           undo (sl);
         }
     }
+  if (m_nbmTxSwitchMaNext.isEmpty ()) m_nbmTxSwitchMaData.clear ();
+  nbmTxSwitchFlushOwed (m_hisCall);
 }

@@ -2647,8 +2647,9 @@ Past these limits the status bar shows «Tx not started: … s into the period w
 
 There is a limit no program can remove: the symbols already sent carried the old message. If you change in the first 5 seconds or so, the station you chose usually decodes the new message; if you change late (in FT8, roughly from the middle of the period) the listener decodes neither the old nor the new one in that round. In that case the status bar adds «Too late in this period to be decoded: the whole message goes out in the next Tx period»: you do not need to do anything.
 
-- An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**. If you press **Halt Tx** first, or move to another station, it is not logged.
-- If you put it on air too late to be decoded, the QSO stays open: the whole RR73 goes out in the next period and only then is it logged.
+- An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**. 
+- If the message is interrupted (you press **Halt Tx** or move to another station), what counts is the other station's confirmation. If it has already sent you RR73, RRR or 73, the QSO is complete and is logged anyway, with its own data. If it has not confirmed yet, your interrupted RR73 is not logged; if the confirmation arrives within the next 10 minutes, it is logged at that moment.
+- If you put it on air too late to be decoded, the whole message goes out in the next period and the QSO is logged then.
 - An RR73 that went out at the **start** of the period is already in the log (see «Logging the QSO»): if you move to another station before it ends, check whether the other operator received it.
 - With split («Rig» or «Fake It») the radio does not change its dial in the middle of a transmission. If the new station is too far away in frequency, you stay on the previous frequency for that period and are on the right one from the next.
 - With **Multi Answer**, if the CQ is on air and you have no QSO in progress, the double click answers already in that TX. With a QSO in progress the station goes into the queue, as always.

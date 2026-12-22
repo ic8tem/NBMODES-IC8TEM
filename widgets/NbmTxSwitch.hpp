@@ -19,9 +19,13 @@
 // Solo decisioni pure (niente Qt GUI, niente Fortran): i toni li calcola il chiamante (genft8_/genft4_).
 #pragma once
 
+#include <QList>
 #include <QString>
+#include <QStringList>
 #include <algorithm>
 #include <cmath>
+#include <optional>
+#include <utility>
 
 namespace nbm
 {
@@ -248,6 +252,95 @@ namespace nbm
       bool automatic {false};    // argomenti di scheduleLogQso
       bool noDialog {false};
       bool active () const {return !call.isEmpty ();}
+    };
+
+    // La riga e' una conferma di fine QSO (RR73, RRR, 73)? to e from come sono scritti, senza <>. Nel messaggio composto
+    // «IC8TEM RR73; JA1XYZ <K1ABC> -08» l'RR73 e' per il primo e lo manda chi sta fra <>. from vuoto = non lo e'.
+    struct Confirmation
+    {
+      QString to;
+      QString from;
+    };
+
+    inline Confirmation confirmation (QString msg)
+    {
+      msg.remove ('<').remove ('>');
+      auto const semi = msg.indexOf (QLatin1String ("; "));
+      if (semi >= 0)
+        {
+          auto const a = msg.left (semi).split (' ', Qt::SkipEmptyParts), b = msg.mid (semi + 2).split (' ', Qt::SkipEmptyParts);
+          if (a.size () != 2 || a[1] != QLatin1String ("RR73") || b.size () < 2 || b[1] == QLatin1String ("...")) return {};
+          return {a[0], b[1]};
+        }
+      auto const w = msg.split (' ', Qt::SkipEmptyParts);
+      if (w.size () < 3 || w[1] == QLatin1String ("...")
+          || (w[2] != QLatin1String ("RR73") && w[2] != QLatin1String ("RRR") && w[2] != QLatin1String ("73"))) return {};
+      return {w[0], w[1]};
+    }
+
+    // QSO il cui messaggio finale (il mio RR73 o 73) si e' interrotto o e' partito troppo tardi. Regola del 22/12, come la
+    // voce 225 (il QSO e' completo all'RR73 ricevuto dopo il mio R+rapporto, anche senza il mio 73):
+    //  1. confermato da lui (RR73, RRR o 73 a me): si registra lo stesso;
+    //  2. senza la sua conferma resta fuori dal registro; se arriva dopo, si registra in quel momento;
+    //  3. una volta sola, coi dati presi allora (Data), mai quelli della stazione cliccata dopo.
+    // Ogni voce esce dall'elenco quando si registra. base = nominativo base.
+    template <class Data>
+    class OwedLogs
+    {
+    public:
+      struct Entry
+      {
+        QString base;
+        bool noDialog {false};    // era il mio RR73 (voce 5: senza finestra di conferma)
+        bool confirmed {false};
+        qint64 atMs {0};
+        Data data;
+      };
+
+      void add (Entry e)
+      {
+        if (e.base.isEmpty ()) return;
+        if (auto const old = take (e.base))
+          {
+            e.noDialog = e.noDialog || old->noDialog;
+            e.confirmed = e.confirmed || old->confirmed;
+          }
+        m_list << std::move (e);
+      }
+
+      std::optional<Entry> take (QString const& base)
+      {
+        for (int i = 0; i < m_list.size (); ++i)
+          if (m_list[i].base == base) return m_list.takeAt (i);
+        return {};
+      }
+
+      bool contains (QString const& base) const
+      {
+        return std::any_of (m_list.cbegin (), m_list.cend (), [&base] (Entry const& e) {return e.base == base;});
+      }
+
+      // e' arrivata la sua conferma: la voce da registrare adesso, se c'e' (non oltre 10 minuti dopo)
+      std::optional<Entry> heard (QString const& base, qint64 nowMs)
+      {
+        auto e = take (base);
+        if (e && nowMs - e->atMs >= 600000) return {};
+        return e;
+      }
+
+      // le voci gia' confermate, da registrare senza aspettare altro; keep = stazione a cui il messaggio finale si sta
+      // ancora mandando (il 73 intero la registrera'), minAgeMs = solo quelle ferme da tanto
+      QList<Entry> ready (QString const& keep, qint64 nowMs, qint64 minAgeMs = 0)
+      {
+        QList<Entry> out;
+        for (int i = m_list.size () - 1; i >= 0; --i)
+          if (m_list[i].confirmed && (keep.isEmpty () || m_list[i].base != keep) && nowMs - m_list[i].atMs >= minAgeMs)
+            out.prepend (m_list.takeAt (i));
+        return out;
+      }
+
+    private:
+      QList<Entry> m_list;
     };
 
     // la TX e' arrivata almeno in fondo ai simboli dati? endS = secondi dall'inizio del SUO periodo (anche

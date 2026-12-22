@@ -69,8 +69,10 @@ fino a 5 s, 3 / 4 a 6 s, poi 1-2 / 4 a 7 s; 0 a 9 s.
 - In FT4 il clic a TX in corso cambiava già a qualunque secondo e resta così. La partenza tardiva in FT4 resta a 1,8 s: un
   periodo dura 7,5 s e a 2,5 s un messaggio tagliato si decodifica già solo a metà.
 - L'operatore vede subito il cambio: barra di stato, casella gialla, riga gialla in Frequenza RX.
-- **Registro**: un RR73/73 entrato in aria a periodo iniziato si registra a fine TX, coi dati presi in quel momento; non si
-  registra se il messaggio cambia ancora, dopo un Halt, o se è entrato troppo tardi (allora vale quello intero del periodo dopo).
+- **Registro**: un RR73/73 entrato in aria a periodo iniziato si registra a fine TX, coi dati presi in quel momento; se è entrato
+  troppo tardi vale quello intero del periodo dopo. Se si interrompe (altra stazione, Halt, watchdog) decide la conferma del
+  corrispondente, come nella voce 225: ha già mandato RR73, RRR o 73 dopo il mio R+rapporto → si registra lo stesso; non ancora →
+  resta fuori, e si registra se la conferma arriva entro 10 minuti. Una volta sola (guardia V11), anche per gli slot della MA.
   Un RR73 partito a inizio periodo va nel log subito (decisione del 9/12, voce 5): se poi si passa a un altro, resta nel log.
 - **Split**: a metà TX il dial non si muove; se la frequenza audio nuova uscirebbe da 300-2700 Hz si resta su quella in aria.
 
