@@ -392,7 +392,11 @@ void DecoderFt8::gen_ft8cwaveRx(int *i4tone,double f_tx,double complex *cwave)
         if (i<0) 	 i=0;
         if (i>65535) i=65535;
         cwave[j]=ctab8_[i];
-        phi=fmod(phi+dphi[j+nsps]+ofs,twopi);
+        // IC8TEM-Claude (22/12, voce 566, punto 5): fmod solo quando serve. Fra twopi e 2*twopi la sottrazione e' esatta
+        // come fmod: stessi bit in uscita
+        double t=phi+dphi[j+nsps]+ofs;
+        if (t>=twopi || t<=-twopi) t=(t>0.0 && t<2.0*twopi) ? t-twopi : fmod(t,twopi);
+        phi=t;
     }
 
     int nramp=(int)((double)nsps/8.0);
