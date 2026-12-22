@@ -21,7 +21,7 @@ namespace nbm
 {
   namespace logguard
   {
-    // 10 minuti, come la guardia della Multi Answer (nbm::ma::kRelogGuardMs)
+    // 10 minuti; dalla voce 624 (22/12) e' anche la guardia della Multi Answer (nominativo, banda e modo)
     constexpr qint64 kWindowMs = 600000;
 
     // chiave nominativo base + banda + modo: «IK0ABC/P» e «IK0ABC» contano come lo stesso nominativo

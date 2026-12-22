@@ -56,6 +56,7 @@ extern "C" {
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
+#include "widgets/NbmLogGuard.hpp"   // IC8TEM-Claude (22/12, voce 624): guardia della MA con banda e modo
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso (voce 553, diagnosi allo stop della MA)
 extern QString txLog;    // widgets/mainwindow.cpp: testo di wsjtx.log (voce 595)
@@ -532,14 +533,18 @@ bool MainWindow::nbmMaRecentlyLogged (QString const& call) const
 {
   // IC8TEM-Claude (4/12, log 13:00-13:01 G4NSO: «rispondi subito» 56 s dopo la registrazione = doppione nella
   // 1.3.5; con 4 periodi la 1.3.7 lo evitava per 4 s): 10 minuti, come la pulizia dell'elenco
-  return nbm::ma::recentlyLogged (m_nbmMaLogged, call, QDateTime::currentMSecsSinceEpoch ());
+  // IC8TEM-Claude (22/12, voce 624, seconda revisione delle voci unite): nominativo, banda e modo, la guardia dei 10
+  // minuti (m_nbmLogGuard, riempita in acceptQSO per ogni QSO nel log). Prima solo il nominativo: K1ABC fatto in 20 m e,
+  // entro 10 minuti, di nuovo in 15 m con la MA a slot = RR73 in aria e QSO non registrato, senza avviso; con la voce 512
+  // la guardia si riempie anche dopo un riavvio o un cambio di configurazione, e il caso diventava piu' facile
+  return nbm::logguard::recentlyLogged (m_nbmLogGuard, call, nbmLogBandNow (), nbmLogModeNow (),
+                                        QDateTime::currentMSecsSinceEpoch ());
 }
 
 void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
 {
-  // revisione 4/12: si ricorda il nominativo davvero registrato (m_hisCall puo' essere gia' lo slot dopo),
-  // uno per stazione, per non registrare due volte lo stesso QSO
-  nbm::ma::noteLogged (m_nbmMaLogged, loggedCall, QDateTime::currentMSecsSinceEpoch ());
+  // voce 624: il QSO registrato (nominativo davvero registrato, banda e modo) entra nella guardia dei 10 minuti in
+  // acceptQSO, ed e' quella che nbmMaRecentlyLogged legge: la guardia a parte della MA (solo nominativo) non c'e' piu'
   if (!m_nbmMaOn) return;
   if (nbmMaSlotsEffective () > 1)   // slot simultanei: li gestisce nbmMaMultiStep
     {

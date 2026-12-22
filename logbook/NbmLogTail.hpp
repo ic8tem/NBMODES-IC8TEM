@@ -181,15 +181,16 @@ namespace nbm
     }
 
 
-    // IC8TEM-Claude (22/12, voce 512): i QSO ritrovati nella coda riempiono le due guardie dei doppioni come se fossero
+    // IC8TEM-Claude (22/12, voce 512): i QSO ritrovati nella coda riempiono la guardia dei doppioni come se fossero
     // appena stati registrati, all'ora scritta nel log: quella dei 10 minuti (MainWindow::m_nbmLogGuard, chiave
-    // nbm::logguard::key) e quella della Multi Answer (m_nbmMaLogged, nominativo base). Solo i QSO della mia stazione
+    // nbm::logguard::key), che dalla voce 624 vale anche per la Multi Answer (prima aveva una guardia a parte col solo
+    // nominativo: un QSO su un'altra banda entro 10 minuti non si registrava). Solo i QSO della mia stazione
     // (STATION_CALLSIGN vuoto o col mio nominativo base): le guardie degli altri nominativi stanno nei sottoprofili.
     // bandOf: la banda come la calcola il programma dalla frequenza (Bands::find); vuota = campo BAND. Se una chiave c'e'
     // gia' vince l'ora piu' recente. Ritorna quanti QSO sono entrati
     inline int seedGuards (QVector<RecentQso> const& qsos, QString const& myCall,
                            std::function<QString (RecentQso const&)> const& bandOf,
-                           QHash<QString, qint64>& logGuard, QHash<QString, qint64>& maGuard)
+                           QHash<QString, qint64>& logGuard)
     {
       int n = 0;
       auto const mine = Radio::base_callsign (myCall.trimmed ().toUpper ());
@@ -200,8 +201,6 @@ namespace nbm
           if (band.isEmpty ()) band = q.band;
           auto const k = logguard::key (q.call, band, q.mode);
           if (logGuard.value (k, -1) < q.atMs) logGuard.insert (k, q.atMs);
-          auto const mk = Radio::base_callsign (q.call.trimmed ().toUpper ());
-          if (maGuard.value (mk, -1) < q.atMs) maGuard.insert (mk, q.atMs);
           ++n;
         }
       return n;

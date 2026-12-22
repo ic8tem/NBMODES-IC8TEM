@@ -230,7 +230,7 @@ QsoLogData MainWindow::captureLogQso ()
   data.grid = grid;
   // IC8TEM-Claude (8/12, voce 10): ADIF MODE FSK441; 10/12, voce 146: anche JT6M (il modo del display MS)
   // 10/12, voce 148: ISCAT-A/B e MSKMS non sono modi ADIF; vanno come ISCAT e MSK144 (nbm::fsk441::adifMode)
-  data.mode = nbmFsk441Active () ? nbm::fsk441::adifMode (m_nbmPing->msMode ()) : m_mode;
+  data.mode = nbmLogModeNow ();
   data.rptSent = m_rptSent;
   data.rptRcvd = m_rptRcvd;
   data.dateTimeOn = m_dateTimeQSOOn;
@@ -242,15 +242,7 @@ QsoLogData MainWindow::captureLogQso ()
   // 16/12, voce 443 (idea di PA1HD): FREQ_RX con l'audio del cursore RX, non quello TX. Con gli slot simultanei
   // della Multi Answer il cursore RX non e' sulla stazione registrata (nbmMaLogSlot): li' resta l'audio TX di prima
   {
-    bool const maSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
-    // voce 553 (DK5EW): con «Registra la frequenza del dial» FREQ = dial RX (144,174 e non 144,1762); lo stesso valore va
-    // nell'ADIF, in UDP e nei log in rete, che partono tutti da questo dialFreq (LogQSO::accept, MainWindow::acceptQSO)
-    auto const lf = nbm::crossband::dialOnly (
-      nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
-                                      qint64 (m_operatingFrequency.rx ()),
-                                      ui->TxFreqSpinBox->value (),
-                                      maSlots ? -1 : ui->RxFreqSpinBox->value ()),
-      qint64 (m_operatingFrequency.rx ()), m_config.log_dial_frequency ());
+    auto const lf = nbmLogFrequencies ();
     data.dialFreq = Frequency (lf.freq);
     data.freqRx = Frequency (lf.freqRx);
     data.satName = lf.satName;
@@ -271,6 +263,32 @@ QsoLogData MainWindow::captureLogQso ()
   // voce 555 registra piu' tardi (fine TX, in sospeso) e per quelli chiusi con la MA spenta nel frattempo
   data.nbmMa = nbm::malog::maQsoAtCapture (m_nbmMaOn, m_nbmMaSlotLogging);
   return data;
+}
+
+// voce 553 (DK5EW): con «Registra la frequenza del dial» FREQ = dial RX (144,174 e non 144,1762); lo stesso valore va
+// nell'ADIF, in UDP e nei log in rete, che partono tutti da questo dialFreq (LogQSO::accept, MainWindow::acceptQSO).
+// IC8TEM-Claude (22/12, voce 624): in una funzione sola perche' la usa anche la guardia della Multi Answer
+// (nbmMaRecentlyLogged), che deve calcolare la banda come il log (QO-100: salita, non il dial)
+nbm::crossband::LogFrequencies MainWindow::nbmLogFrequencies () const
+{
+  bool const maSlots = m_nbmMaOn && nbmMaSlotsEffective () > 1;
+  return nbm::crossband::dialOnly (
+    nbm::crossband::logFrequencies (nbmCrossbandEngaged () ? &m_nbmXband : nullptr,
+                                    qint64 (m_operatingFrequency.rx ()),
+                                    ui->TxFreqSpinBox->value (),
+                                    maSlots ? -1 : ui->RxFreqSpinBox->value ()),
+    qint64 (m_operatingFrequency.rx ()), m_config.log_dial_frequency ());
+}
+
+// IC8TEM-Claude (22/12, voce 624): banda e modo che avrebbe nel log un QSO preso adesso (come captureLogQso)
+QString MainWindow::nbmLogBandNow () const
+{
+  return m_config.bands ()->find (Frequency (nbmLogFrequencies ().freq));
+}
+
+QString MainWindow::nbmLogModeNow () const
+{
+  return nbmFsk441Active () ? nbm::fsk441::adifMode (m_nbmPing->msMode ()) : m_mode;
 }
 
 void MainWindow::scheduleLogQso (bool automatic, bool noDialog)
@@ -502,7 +520,7 @@ void MainWindow::on_logQSOButton_clicked ()
 }
 
 // IC8TEM-Claude (22/12, voce 512, zone oscure del 18/12, IC8TEM: «QSO doppio dopo un riavvio»): le guardie dei doppioni
-// (10 minuti e Multi Answer) stanno solo in memoria e si svuotavano a ogni avvio: chi richiudeva e riapriva NBMODES subito
+// (10 minuti, dalla voce 624 anche per la Multi Answer) stanno solo in memoria e si svuotavano a ogni avvio: chi richiudeva e riapriva NBMODES subito
 // dopo un QSO lo registrava di nuovo al 73 o all'RR73 ripetuto dall'altro. All'avvio si leggono, in un thread a parte, solo
 // le code (256 KiB) del log ADIF, del file di riserva (voce 496) e dell'ultimo file della Multi Answer col log diviso
 // (voce 553): i QSO degli ultimi 10 minuti tornano nelle guardie. Log da centinaia di MB: mai il file intero
@@ -518,10 +536,11 @@ void MainWindow::nbmLogGuardFromTail ()
       watch->deleteLater ();
       if (qsos.isEmpty ()) return;
       auto const mine = m_nbmProfGuardCall.isEmpty () ? m_config.my_callsign () : m_nbmProfGuardCall;
-      // banda come in scheduleLogQso (Bands::find della frequenza), cosi' la chiave e' la stessa
+      // banda come in scheduleLogQso (Bands::find della frequenza), cosi' la chiave e' la stessa. Voce 624: una guardia
+      // sola, con banda e modo, anche per la Multi Answer
       int const n = nbm::logtail::seedGuards (qsos, mine, [this] (nbm::logtail::RecentQso const& q) {
           return q.freqMHz > 0 ? m_config.bands ()->find (Frequency (std::llround (q.freqMHz * 1e6))) : QString {};
-        }, m_nbmLogGuard, m_nbmMaLogged);
+        }, m_nbmLogGuard);
       if (n) LOG_INFO ("Guardia dei doppioni dopo l'avvio: " << n << " QSO degli ultimi 10 minuti ritrovati in fondo al log");
     });
   watch->setFuture (QtConcurrent::run ([log, ma, reserve] {
