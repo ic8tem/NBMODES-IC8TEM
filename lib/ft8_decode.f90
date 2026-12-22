@@ -47,6 +47,9 @@ module ft8_decode
      ! (k=1) per pari/dispari, e se nel giro in corso si fa il blocco a7 (solo nel primo giro di b8)
      integer :: a7_nutc1(0:1)=-1
      logical :: extra_a7=.true.
+     ! IC8TEM-Claude (22/12, voce 577): casella «AP storico»: il blocco a7 riprova i nominativi sentiti nel periodo pari
+     ! o dispari prima, come FT8SD nel multithread. Spenta, non si fa (la tabella a7 si riempie lo stesso)
+     logical :: heard_history=.true.
    contains
      procedure :: initialize => initialize_ft8_decoder
      procedure :: decode
@@ -401,7 +404,7 @@ contains
    
 900 continue
 
-   if(lft8apon .and. ncontest.ne.6 .and. ncontest.ne.7 .and. nzhsym.eq.50 .and. &
+   if(lft8apon .and. this%heard_history .and. ncontest.ne.6 .and. ncontest.ne.7 .and. nzhsym.eq.50 .and. &
         ndec(jseq,0).ge.1 .and. .not.this%extra_stopped .and.                        &
         (.not.this%extra_mode .or. this%extra_a7)) then
       newdat=.true.
