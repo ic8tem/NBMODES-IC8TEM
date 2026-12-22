@@ -5723,6 +5723,10 @@ installato nella cartella `decodium` come `nbmodes-decodium.exe` e gira come **p
 **Dove si vede:** **Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)**. Le righe trovate così
 hanno «(L)».
 
+**Quando lavora:** è la fonte che impegna di più il processore. Parte quando il decoder principale ha trovato almeno 10
+righe; con la banda tranquilla parte in un periodo su quattro. Con un QSO in corso, la trasmissione abilitata o un
+nominativo nella casella DX parte sempre.
+
 > **Windows 7.** Il `jt9` di Decodium è fatto con Qt6 e vuole **Windows 10 o successivo**. Su Windows 7 la fase
 > tardiva lavora con le altre due fonti (beta8 e MSHV).
 
