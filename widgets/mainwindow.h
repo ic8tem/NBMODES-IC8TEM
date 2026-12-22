@@ -355,6 +355,8 @@ public:
   {
     return m_startup_rig_reported && m_rigState.online() && m_rigState.frequency();
   }
+  // IC8TEM-Claude (22/12, dalla revisione della voce 574): la finestra sa che l'audio arriva e che dentro c'e' un suono
+  bool liveAudioTestRxAudioSeen () const {return m_nbmLastRxAudioMono > 0 && m_nbmLastRxLoudMono > 0;}
   bool startLiveAudioTestJttyWav(QString const& path);
   QString checkLiveAudioTestJttyMailboxOverflow();
   QString checkLiveAudioTestJttyDrain();

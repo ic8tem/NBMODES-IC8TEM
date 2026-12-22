@@ -1,5 +1,7 @@
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): audio di ricezione fermo
 #include <QtTest>
+#include <QFile>
+#include <QRegularExpression>
 #include <QVector>
 #include "widgets/NbmAudioStall.hpp"
 
@@ -321,6 +323,25 @@ private Q_SLOTS:
     qint64 const sound = t - 100;
     for (qint64 const end = t + 30000; t < end;) s.check (t += 2000, sound, sound, true, 15.);
     QVERIFY (s.wanted ());
+  }
+
+  // IC8TEM-Claude (22/12, dalla revisione della voce 574): JTTY riceve per una strada sua (JttyReceiveMailbox) e l'audio che
+  // arrivava di li' non lo segnava nessuno: «nessun audio» dopo 5 s, TX fermata, scheda riaperta ogni 5 s. Tutte e due le
+  // strade devono passare da nbmRxAudioSeen, l'unica che segna l'ora (il risveglio dallo standby la mette ad adesso)
+  void everyReceivePathIsNoted ()
+  {
+    auto const body = [] (char const * file, QString const& from, QString const& to) {
+      QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String (file)};
+      if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return QString {};
+      auto text = QString::fromUtf8 (f.readAll ());
+      text.remove (QRegularExpression {QStringLiteral ("//[^\\n]*")});   // un richiamo commentato non conta
+      int const at = text.indexOf (from);
+      return at < 0 ? QString {} : text.mid (at, text.indexOf (to, at) - at);
+    };
+    auto const timed = body ("mainwindow.cpp", QStringLiteral ("live_data_sink = [this]"), QStringLiteral ("dataSink (frames);"));
+    QVERIFY2 (timed.contains (QStringLiteral ("nbmRxAudioSeen (block->samples.data ()")), qPrintable (timed.left (200)));
+    auto const jtty = body ("mainwindow_jtty_receive.cpp", QStringLiteral ("void MainWindow::pumpJttyReceive()"), QStringLiteral ("\n}\n"));
+    QVERIFY2 (jtty.contains (QStringLiteral ("nbmRxAudioSeen (event.samples.data ()")), qPrintable (jtty.left (200)));
   }
 
   // revisione: scelta un'altra scheda, muta anche lei: l'avviso di prima (col nome vecchio) va via e si riconta
