@@ -3,6 +3,7 @@
 // 22/12, voce 555: cambio in corsa scelto dall'operatore, sempre e subito, senza il tetto di 4,4 s.
 // Decisioni pure di widgets/NbmTxSwitch.hpp sui toni VERI dei messaggi (copiati da ft8code/ft4code 3.3.0).
 #include <QtTest>
+#include <memory>
 #include <vector>
 
 #include "widgets/NbmTxSwitch.hpp"
@@ -34,6 +35,64 @@ namespace
   QString const k4Tx3 = "0 0132 10022302133323002213321322111 1023 33301113310310331202002232312 2310 00021210333120002103002130323 3201 0";
   QString const k4Tx4 = "0 0132 10022302133323002213321322111 1023 03301332302213203330200200110 2310 02021102112112232323022012312 3201 0";
   QString const k4Cq  = "0 0132 10331123303131002213321322111 1023 01031133310102012000321011302 2310 12110013130013313000222220112 3201 0";
+}
+
+// Voci 621 e 622: un QSO finito a meta' del mio 73, coi passi di mainwindow_txswitch.cpp (nbmTxSwitchHeard,
+// nbmTxSwitchOweConfirmed, nbmTxSwitchLogHeld) e del cambio di banda (contesto nuovo, DX call e Tx5 restano)
+namespace
+{
+  struct SimQso
+  {
+    QString band;
+    std::shared_ptr<bool> asked;   // registrazione chiesta (QsoCompletion::logState)
+  };
+
+  struct SimStation
+  {
+    QString place {"FT8|20m"};
+    std::shared_ptr<bool> context {std::make_shared<bool> (false)};
+    SentReport report;
+    bool signoff {false};          // Tx5 scelto, stato SIGNOFF
+    bool my73InAir {false};        // entrato a periodo iniziato: si registra a fine TX
+    qint64 now {1000000};
+    ConfirmedQso<SimQso> confirmed;
+    OwedLogs<SimQso> owed;
+    QStringList log;
+
+    void sendReport () {report = {"K1ABC", "R-10", now, place};}
+    bool rr73 ()
+    {
+      bool const kept = confirmed.heard ("K1ABC", now, signoff, report.samePlace ("K1ABC", place, now)
+                                         , [this] {return SimQso {place, context};});
+      signoff = true;
+      return kept;
+    }
+    void write (SimQso const& q) {if (!*q.asked) {*q.asked = true; log << q.band;}}
+    void logByHand () {*context = true; log << place;}
+    void change (QString const& to) {place = to; context = std::make_shared<bool> (false);}
+    void oweConfirmed ()
+    {
+      auto const * const held = confirmed.of ("K1ABC", now);
+      if (!held) return;
+      Before73 const s {signoff, true, true, *held->asked || *context, owed.contains ("K1ABC") || my73InAir};
+      if (oweBefore73 (s)) owed.add ({"K1ABC", false, true, now, *held, true});
+    }
+    void flush () {for (auto const& e : owed.ready ({}, now)) write (e.data);}
+    void clickOther () {oweConfirmed (); signoff = false; change (place); flush ();}
+    // parte il mio 73 (guiUpdate, nbmTxSwitchLogElsewhere): dove va nel log
+    void my73Starts ()
+    {
+      auto const * const held = confirmed.of ("K1ABC", now);
+      if (held && closesElsewhere (held->band, place, report.place)) {if (!*context) write (*held);}
+      else write ({place, context});
+    }
+    void close ()
+    {
+      oweConfirmed ();
+      if (my73InAir) write ({place, context});
+      flush ();
+    }
+  };
 }
 
 class TestNbmTxSwitch : public QObject
@@ -130,7 +189,7 @@ private Q_SLOTS:
   // Voce 555: tornando sulla stazione lasciata il rapporto mandato e' il suo, non vuoto e non quello dell'altra
   void sentReportComesBack ()
   {
-    SentReport const r {QStringLiteral ("K1ABC"), QStringLiteral ("-05"), 1000};
+    SentReport const r {QStringLiteral ("K1ABC"), QStringLiteral ("-05"), 1000, {}};
     QCOMPARE (r.forCall ("K1ABC", 31000), QStringLiteral ("-05"));
     QVERIFY (r.forCall ("JA1XYZ", 31000).isEmpty ());
     QVERIFY (r.forCall ("", 31000).isEmpty ());
@@ -298,6 +357,112 @@ private Q_SLOTS:
     OwedLogs<QString> owed;
     owed.add ({"K1ABC", false, true, 1000, "qso"});
     QCOMPARE (owed.ready ("W2XYZ", 2000).size (), 1);
+  }
+
+  // Voce 621: RR73, cambio di banda (o di modo) prima del mio 73, clic su un'altra stazione
+  void bandChangeKeepsTheOldBand ()
+  {
+    SimStation s;
+    s.sendReport ();
+    QVERIFY (s.rr73 ());
+    s.change ("FT8|15m");
+    s.clickOther ();
+    QCOMPARE (s.log, QStringList {"FT8|20m"});
+    s.close ();                                       // e chiudendo dopo non si raddoppia
+    QCOMPARE (s.log, QStringList {"FT8|20m"});
+
+    SimStation m;
+    m.sendReport ();
+    m.rr73 ();
+    m.change ("FT4|20m");
+    m.clickOther ();
+    QCOMPARE (m.log, QStringList {"FT8|20m"});
+  }
+
+  // Voce 621: lo stesso, ma il QSO era gia' stato registrato a mano, prima o dopo il cambio di banda
+  void loggedByHandIsNotLoggedTwice ()
+  {
+    SimStation s;
+    s.sendReport ();
+    s.rr73 ();
+    s.logByHand ();
+    s.change ("FT8|15m");
+    s.clickOther ();
+    QCOMPARE (s.log, QStringList {"FT8|20m"});
+
+    SimStation after;
+    after.sendReport ();
+    after.rr73 ();
+    after.change ("FT8|15m");
+    after.logByHand ();
+    after.clickOther ();
+    QCOMPARE (after.log.size (), 1);
+  }
+
+  // Voce 621: la riga dell'RR73 esce quando la banda e' gia' cambiata (PC lento)
+  void lateLineAfterTheBandChange ()
+  {
+    SimStation first;                                 // prima conferma: i dati di adesso sarebbero sbagliati, non si tiene
+    first.sendReport ();
+    first.change ("FT8|15m");
+    QVERIFY (!first.rr73 ());
+    first.clickOther ();
+    QVERIFY (first.log.isEmpty ());
+
+    SimStation again;                                 // ripetizione: restano i dati della prima
+    again.sendReport ();
+    again.rr73 ();
+    again.change ("FT8|15m");
+    QVERIFY (again.rr73 ());
+    again.clickOther ();
+    QCOMPARE (again.log, QStringList {"FT8|20m"});
+
+    SimStation next;                                  // QSO nuovo con lo stesso, sulla banda nuova: dati nuovi
+    next.sendReport ();
+    next.rr73 ();
+    next.logByHand ();
+    next.change ("FT8|15m");
+    next.signoff = false;
+    next.now += 60000;
+    next.sendReport ();
+    QVERIFY (next.rr73 ());
+    next.clickOther ();
+    QCOMPARE (next.log, (QStringList {"FT8|20m", "FT8|15m"}));
+
+    ConfirmedQso<QString> q;                          // un altro nominativo, o troppo tardi
+    q.heard ("K1ABC", 1000, false, true, [] {return QString {"qso"};});
+    QVERIFY (q.of ("K1ABC", 120999));
+    QVERIFY (!q.of ("K1ABC", 121000));
+    QVERIFY (!q.of ("W2XYZ", 2000));
+    QVERIFY (!q.of ({}, 2000));
+    QVERIFY (SentReport {}.samePlace ("K1ABC", "FT8|20m", 1000));   // contest: nessun rapporto in aria, non si sa
+  }
+
+  // Voce 621: banda cambiata con la manopola, Abilita TX resta acceso e il mio 73 parte sulla banda nuova
+  void my73OnTheNewBand ()
+  {
+    SimStation s;
+    s.sendReport ();
+    s.rr73 ();
+    s.change ("FT8|15m");
+    s.my73Starts ();
+    s.my73Starts ();                                  // e se si ripete non si registra di nuovo
+    QCOMPARE (s.log, QStringList {"FT8|20m"});
+
+    SimStation same;                                  // senza cambio: come sempre
+    same.sendReport ();
+    same.rr73 ();
+    same.my73Starts ();
+    QCOMPARE (same.log, QStringList {"FT8|20m"});
+
+    SimStation again;                                 // QSO nuovo sui 15 m, il 73 mandato a mano senza la sua conferma
+    again.sendReport ();
+    again.rr73 ();
+    again.my73Starts ();
+    again.change ("FT8|15m");
+    again.sendReport ();
+    again.my73Starts ();
+    QCOMPARE (again.log, (QStringList {"FT8|20m", "FT8|15m"}));
   }
 
   // Voce 588: la fase tardiva accende insieme i due segni (mainwindow_late.cpp); il secondo canale SDR solo il suo

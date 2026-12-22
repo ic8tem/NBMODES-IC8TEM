@@ -134,9 +134,15 @@ namespace nbm
       QString call;        // nominativo base
       QString report;
       qint64 atMs {0};
+      QString place;       // voce 621: modo e banda di allora, «FT8|20m»
       QString forCall (QString const& base, qint64 nowMs) const
       {
         return !base.isEmpty () && base == call && nowMs >= atMs && nowMs - atMs < 600000 ? report : QString {};
+      }
+      // voce 621: il QSO e' ancora dove l'ho fatto? Se nessun rapporto e' andato in aria (contest) non si sa: si dice di si'
+      bool samePlace (QString const& base, QString const& placeNow, qint64 nowMs) const
+      {
+        return forCall (base, nowMs).isEmpty () || place.isEmpty () || place == placeNow;
       }
     };
 
@@ -251,7 +257,7 @@ namespace nbm
     }
 
     // Voce 586: a fine TX il QSO si registra come quello in corso solo se il DX e' ancora lui e la Multi Answer e' accesa (o
-    // spenta) come quando i dati si sono presi; se no coi dati di allora (log diviso, registrazione automatica della MA)
+    // spenta) come quando i dati si sono presi, e la banda la stessa (sameDx, voce 621); se no coi dati di allora (log diviso, registrazione automatica della MA)
     inline bool logAsCurrentQso (bool sameDx, bool maThen, bool maNow) {return sameDx && maThen == maNow;}
 
     // Voce 587: lui ha gia' chiuso (RR73, RRR, 73) e il mio 73 non e' ancora partito: il QSO si mette in sospeso adesso?
@@ -266,6 +272,48 @@ namespace nbm
     inline bool oweBefore73 (Before73 const& s)
     {
       return s.my73Due && s.confirmed && s.logging && !s.logAsked && !s.owed;
+    }
+
+    // Voce 621: il QSO del campo DX call gia' confermato da lui, coi dati presi ALL'ARRIVO della conferma. Chi lo registra piu'
+    // tardi (clic su un altro, chiusura del programma) usa questi: intanto la banda o il modo possono essere cambiati
+    template <class Data>
+    class ConfirmedQso
+    {
+    public:
+      // e' arrivata una conferma. signoff = la sequenza era gia' al mio 73: e' una ripetizione, valgono i dati della prima.
+      // samePlace falso = banda o modo gia' cambiati (riga decodificata in ritardo): i dati di adesso sarebbero sbagliati.
+      // Falso se il QSO non si puo' tenere
+      template <class Capture>
+      bool heard (QString const& base, qint64 nowMs, bool signoff, bool samePlace, Capture capture)
+      {
+        if (signoff && of (base, nowMs))
+          {
+            m_atMs = nowMs;
+            return true;
+          }
+        m_data.reset ();
+        m_base = base;
+        m_atMs = nowMs;
+        if (samePlace) m_data = capture ();
+        return samePlace;
+      }
+
+      Data const * of (QString const& base, qint64 nowMs) const
+      {
+        return m_data && !base.isEmpty () && base == m_base && nowMs - m_atMs < 120000 ? &*m_data : nullptr;
+      }
+
+    private:
+      QString m_base;
+      qint64 m_atMs {0};
+      std::optional<Data> m_data;
+    };
+
+    // Voce 621: il mio 73 parte adesso in place; il QSO confermato era in heldPlace. Vero = e' quello di prima, rimasto indietro
+    // col cambio di banda: va nel log coi dati di allora. Se qui ho gia' mandato un rapporto e' un QSO nuovo
+    inline bool closesElsewhere (QString const& heldPlace, QString const& place, QString const& reportPlace)
+    {
+      return !heldPlace.isEmpty () && heldPlace != place && reportPlace != place;
     }
 
     // Voce 555: registrazione in attesa della fine del periodo di TX (RR73/73 entrato in aria a periodo iniziato).

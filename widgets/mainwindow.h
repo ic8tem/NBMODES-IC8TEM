@@ -1852,9 +1852,15 @@ private:
   struct NbmHeldQso {QsoLogData data; std::shared_ptr<QsoCompletion> context;};
   nbm::txswitch::OwedLogs<NbmHeldQso> m_nbmTxSwitchOwed;   // QSO col messaggio finale interrotto (regola in NbmTxSwitch.hpp)
   QHash<QString, qint64> m_nbmTxSwitchHeard;    // chi mi ha confermato il QSO (RR73, RRR, 73) e quando
+  nbm::txswitch::ConfirmedQso<NbmHeldQso> m_nbmTxSwitchConfirmedQso;   // voce 621: il QSO del campo DX call, coi dati di quando lui ha confermato
+  QString nbmTxSwitchPlace () const {return m_mode + '|' + nominalRxBand ();}   // voce 621: dove si fa un QSO, «FT8|20m»
+  bool nbmTxSwitchKeepConfirmed (QString const& base, bool signoff, QString const& linePlace);
+  bool nbmTxSwitchLogAsked (std::shared_ptr<QsoCompletion> const& context) const;
+  bool nbmTxSwitchLogElsewhere ();              // voce 621: parte il mio 73, ma la banda e' cambiata dopo la conferma
+  NbmHeldQso nbmTxSwitchCaptureDx ();           // voce 621: dati e contesto del QSO in corso, senza cambiarlo
   QHash<QString, NbmHeldQso> m_nbmTxSwitchMaData;   // dati degli slot MA con l'RR73 in attesa di finire
   bool nbmTxSwitchConfirmed (QString const& call) const;
-  void nbmTxSwitchHeard (DecodedText const& decode);   // ogni riga decodificata: e' la conferma di un mio QSO?
+  void nbmTxSwitchHeard (DecodedText const& decode, QString const& linePlace = {});   // ogni riga decodificata: e' la conferma di un mio QSO?
   void nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso);
   void nbmNoteLastPlan (DecodedMessageReaction::QsoReactionPlan const& plan);
   void nbmTxSwitchOweConfirmed ();           // voce 587: confermato da lui, ma il mio 73 non e' ancora partito

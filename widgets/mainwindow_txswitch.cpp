@@ -260,16 +260,20 @@ void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, DecodedText
   auto const back = m_nbmTxSwitchSentRpt.value (base).forCall (base, now);
   // la riga cliccata e' la sua conferma, arrivata quando nel campo DX call c'era gia' un altro
   auto const c = nbm::txswitch::confirmation (clicked.message ());
+  bool confirmed = false;
   if (!back.isEmpty () && Radio::base_callsign (c.from) == base
       && Radio::base_callsign (c.to) == Radio::base_callsign (m_config.my_callsign ()))
-    m_nbmTxSwitchHeard.insert (base, now);
+    confirmed = true;
+  if (confirmed) m_nbmTxSwitchHeard.insert (base, now);
   if (!m_transmitting || previousCall.isEmpty ())
     {
       if (!back.isEmpty ()) m_rptSent = back;
+      if (confirmed) nbmTxSwitchKeepConfirmed (base, false, {});   // voce 621
       return;
     }
   m_rptSent = back;
   m_rptRcvd = nbm::txswitch::reportToMe (clicked.message (), m_config.my_callsign (), Radio::base_callsign (m_config.my_callsign ()));
+  if (confirmed) nbmTxSwitchKeepConfirmed (base, false, {});   // voce 621
 }
 
 void MainWindow::nbmTxSwitchNoteReport (QString const& call)
@@ -277,7 +281,7 @@ void MainWindow::nbmTxSwitchNoteReport (QString const& call)
   auto const base = Radio::base_callsign (bare (call));
   if (base.isEmpty ()) return;
   if (m_nbmTxSwitchSentRpt.size () > 200) m_nbmTxSwitchSentRpt.clear ();
-  m_nbmTxSwitchSentRpt.insert (base, {base, m_rptSent, QDateTime::currentMSecsSinceEpoch ()});
+  m_nbmTxSwitchSentRpt.insert (base, {base, m_rptSent, QDateTime::currentMSecsSinceEpoch (), nbmTxSwitchPlace ()});
 }
 
 // Voce 555 (IC8TEM 22/12, limite dei 4,5 s a TX ferma: «Toglierlo del tutto»): l'operatore ha cliccato una stazione, un
@@ -405,7 +409,7 @@ bool MainWindow::nbmTxSwitchConfirmed (QString const& call) const
   return it != m_nbmTxSwitchHeard.cend () && QDateTime::currentMSecsSinceEpoch () - it.value () < 120000;
 }
 
-void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
+void MainWindow::nbmTxSwitchHeard (DecodedText const& decode, QString const& linePlace)
 {
   // voce 575: una riga dubbia («?» del Motore sensibile) conferma solo se e' del mio DX, o di uno slot della MA, per me
   bool doubt = DecodedMessageReaction::isDoubtfulForeignSignoff (decode, m_config.my_callsign (), m_hisCall);
@@ -419,6 +423,8 @@ void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // dopo il mio R+rapporto (o RR73): prima la sua non e' una conferma del nostro QSO
   bool mine = base == Radio::base_callsign (m_hisCall) && m_QSOProgress >= ROGER_REPORT;
+  // voce 621: i dati del QSO si prendono adesso, non al clic su un altro (la banda puo' cambiare prima)
+  if (mine) nbmTxSwitchKeepConfirmed (base, m_QSOProgress == SIGNOFF, linePlace);
   for (auto const& sl : m_nbmMaSlots)
     if (Radio::base_callsign (sl.call) == base && (sl.rFirst || sl.state >= 1)) mine = true;
   if (mine)
@@ -435,26 +441,88 @@ void MainWindow::nbmTxSwitchHeard (DecodedText const& decode)
     }
 }
 
+// Voce 621: base (campo DX call) ha confermato: si tengono i suoi dati di adesso. linePlace = modo e banda della riga decodificata
+bool MainWindow::nbmTxSwitchKeepConfirmed (QString const& base, bool signoff, QString const& linePlace)
+{
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  auto const here = nbmTxSwitchPlace ();
+  bool const same = (linePlace.isEmpty () || linePlace == here) && m_nbmTxSwitchSentRpt.value (base).samePlace (base, here, now);
+  if (m_nbmTxSwitchConfirmedQso.heard (base, now, signoff, same, [this] {return nbmTxSwitchCaptureDx ();})) return true;
+  LOG_INFO ("QSO IN SOSPESO: " << m_hisCall.toStdString () << " ha confermato, ma banda o modo sono gia' cambiati: se non e' nel"
+            " registro va registrato a mano");
+  return false;
+}
+
+// Voce 621: guiUpdate, parte il mio 73. Se la banda o il modo sono cambiati dopo la sua conferma il QSO va nel log con quelli di
+// allora (scheduleLogQso leggerebbe quelli di adesso) e la TX si ferma come dopo ogni registrazione. Falso = tutto come sempre
+bool MainWindow::nbmTxSwitchLogElsewhere ()
+{
+  auto const base = Radio::base_callsign (m_hisCall);
+  auto const now = QDateTime::currentMSecsSinceEpoch ();
+  auto const * const held = m_nbmTxSwitchConfirmedQso.of (base, now);
+  if (!held || !held->context) return false;
+  auto const report = m_nbmTxSwitchSentRpt.value (base);
+  if (!nbm::txswitch::closesElsewhere (held->context->mode + '|' + held->context->band, nbmTxSwitchPlace ()
+                                       , report.forCall (base, now).isEmpty () ? QString {} : report.place)) return false;
+  auto const qso = *held;
+  LOG_INFO ("QSO " << m_hisCall.toStdString () << ": confermato in " << qso.context->mode.toStdString () << " "
+            << qso.context->band.toStdString () << ", il mio 73 parte dopo il cambio di banda o di modo: nel log coi dati di allora");
+  nbmTxSwitchSettle ();
+  if (!nbmTxSwitchLogAsked (qso.context)) nbmTxSwitchLogHeld (qso, true, false);
+  nbmMaQsoClosed (m_hisCall, qso.context.get (), true);
+  cease_auto_Tx_after_QSO ();
+  return true;
+}
+
+// il log di questo QSO e' gia' stato chiesto, col contesto di allora o a mano dopo il cambio di banda (contesto nuovo, stessa
+// stazione)? O l'operatore l'ha rifiutato, o la Multi Answer l'ha chiuso
+bool MainWindow::nbmTxSwitchLogAsked (std::shared_ptr<QsoCompletion> const& context) const
+{
+  auto const asked = [] (std::shared_ptr<QsoCompletion> const& c) {
+      return c && (c->logState != QsoCompletion::LogState::None || c->nbmMaClosed || c->nbmDeclined);
+    };
+  return asked (context) || (m_qsoCompletion && context
+                             && Radio::base_callsign (m_qsoCompletion->call) == Radio::base_callsign (context->call) && asked (m_qsoCompletion));
+}
+
+// Voce 621: captureLogQso e' fatta per il momento della registrazione e ritocca il QSO in corso (ora di inizio, rapporti dei
+// contest, ZZ00): qui il QSO va ancora avanti e deve restare com'e'
+MainWindow::NbmHeldQso MainWindow::nbmTxSwitchCaptureDx ()
+{
+  QScopedValueRollback<QDateTime> on {m_dateTimeQSOOn};
+  QScopedValueRollback<QString> myCall {m_nbmQsoMyCall};
+  QScopedValueRollback<QString> myGrid {m_nbmQsoMyGrid};
+  QScopedValueRollback<QString> rptSent {m_rptSent};
+  QScopedValueRollback<QString> rptRcvd {m_rptRcvd};
+  QScopedValueRollback<QString> xSent {m_xSent};
+  QScopedValueRollback<QString> xRcvd {m_xRcvd};
+  QScopedValueRollback<QString> grid {m_hisGrid};
+  auto const data = captureLogQso ();
+  if (SpecOp::EU_VHF == m_specOp) grid.commit ();   // li' il locatore va anche nel campo a video: devono restare uguali
+  return {data, currentQsoCompletion ()};
+}
+
 // Voce 587 (controllo incrociato, 22/12): ha gia' mandato RR73 (o 73) e il mio 73 deve ancora partire. Il QSO si registra alla
 // partenza del 73: messo in sospeso adesso, coi suoi dati, va nel log anche se intanto si passa a un'altra stazione.
-// Quando il 73 parte intero nbmTxSwitchSettle lo toglie e la registrazione e' quella di sempre
+// Quando il 73 parte intero nbmTxSwitchSettle lo toglie e la registrazione e' quella di sempre. Voce 621: i dati sono quelli
+// presi all'arrivo della conferma, cosi' il modo e la banda di adesso non contano
 void MainWindow::nbmTxSwitchOweConfirmed ()
 {
-  if ((m_mode != "FT8" && m_mode != "FT4") || m_tune || m_ntx != 5 || m_QSOProgress != SIGNOFF || m_hisCall.isEmpty ()
-      || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
-      || (m_mode == "FT4" && SpecOp::NA_VHF == m_specOp && m_config.NCCC_Sprint ())
-      || (m_nbmMaOn && nbmMaSlotsEffective () > 1))
-    return;
-  auto const context = currentQsoCompletion ();
+  if (m_tune || m_ntx != 5 || m_QSOProgress != SIGNOFF || m_hisCall.isEmpty () || (m_nbmMaOn && nbmMaSlotsEffective () > 1)) return;
+  auto const base = Radio::base_callsign (m_hisCall);
+  auto const * const held = m_nbmTxSwitchConfirmedQso.of (base, QDateTime::currentMSecsSinceEpoch ());
+  // Fox e Hound non arrivano mai fin qui (nbmTxSwitchHeard); lo Sprint ha il suo registro
+  if (!held || (held->data.mode == "FT4" && SpecOp::NA_VHF == held->data.specOp && m_config.NCCC_Sprint ())) return;
   nbm::txswitch::Before73 s;
   s.my73Due = true;
-  s.confirmed = nbmTxSwitchConfirmed (m_hisCall);
-  s.logging = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
-  s.logAsked = context->logState != QsoCompletion::LogState::None || context->nbmMaClosed || context->nbmDeclined;
-  s.owed = nbmTxSwitchOwed ();
+  s.confirmed = true;
+  s.logging = m_config.prompt_to_log () || m_config.autoLog () || ((m_nbmMaOn || held->data.nbmMa) && m_nbmMa.autoLog);
+  s.logAsked = nbmTxSwitchLogAsked (held->context);
+  // anche se il mio 73 e' gia' in aria, entrato a periodo iniziato: lo registra la fine della TX
+  s.owed = nbmTxSwitchOwed () || (m_nbmTxSwitchPending.active () && Radio::base_callsign (m_nbmTxSwitchPending.call) == base);
   if (!nbm::txswitch::oweBefore73 (s)) return;
   LOG_INFO ("QSO IN SOSPESO: " << m_hisCall.toStdString () << " ha gia' chiuso, il mio 73 deve ancora partire");
-  nbmTxSwitchOwe (false);
+  nbmTxSwitchOweQso (m_hisCall, false, *held);
 }
 
 void MainWindow::nbmTxSwitchOwe (bool rr73)
@@ -466,7 +534,7 @@ void MainWindow::nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso c
 {
   m_nbmTxSwitchOwed.add ({Radio::base_callsign (call), rr73, nbmTxSwitchConfirmed (call), QDateTime::currentMSecsSinceEpoch (), qso, !rr73});
   // il 73 intero parte entro due periodi; se non parte piu' (TX spenta, altro in aria) il QSO confermato va nel log lo stesso
-  int const wait = int (2000.0 * m_TRperiod);
+  int const wait = int (2000.0 * (qso.context && qso.context->trPeriod > 0 ? qso.context->trPeriod : m_TRperiod));   // voce 621: periodo del QSO
   QTimer::singleShot (wait + 5000, this, [this, wait] {nbmTxSwitchFlushOwed ({}, wait);});
 }
 
@@ -613,7 +681,10 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
   if (nbm::txswitch::logAtTxEnd (single, halted, complete))
     {
       LOG_INFO ("CAMBIO TX IN ARIA: fine del periodo di TX, registro il QSO con " << single.call.toStdString ());
-      if (nbm::txswitch::logAsCurrentQso (m_hisCall == single.call, m_nbmTxSwitchData.nbmMa, m_nbmMaOn))
+      // voce 621: banda cambiata con la manopola mentre il 73 era in aria: non e' piu' il QSO in corso
+      bool const sameDx = m_hisCall == single.call
+        && (!m_nbmTxSwitchContext || m_nbmTxSwitchContext->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod));
+      if (nbm::txswitch::logAsCurrentQso (sameDx, m_nbmTxSwitchData.nbmMa, m_nbmMaOn))
         scheduleLogQso (single.automatic, single.noDialog);
       else
         {
