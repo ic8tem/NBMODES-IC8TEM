@@ -109,7 +109,7 @@ La tendina **«CQ:»** (nella vista normale accanto ad Auto Seq; nelle altre vis
 | **CQ: dB minimi** | il segnale più debole | chi è già nel log |
 | **CQ: DXCC+Dist** | prima un DXCC nuovo, poi un DXCC nuovo sulla banda, poi un nominativo nuovo sulla banda; a parità il più lontano | chi è già nel log |
 
-«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO del programma (`wsjtx.log`), su qualunque banda. Il confronto è sul testo del log: un nominativo contenuto in uno più lungo risulta già nel log (K1AB viene saltato se nel log c'è K1ABC). Con il **Multi Answer** acceso «DXCC+Dist» vale come «il primo».
+«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO del programma (`wsjtx.log`, più i file della Multi Answer col log diviso), su qualunque banda. Il confronto è sul testo del log: un nominativo contenuto in uno più lungo risulta già nel log (K1AB viene saltato se nel log c'è K1ABC). Con il **Multi Answer** acceso «DXCC+Dist» vale come «il primo».
 
 La stessa tendina vale anche quando **chiami tu CQ** con Auto Seq: se nello stesso periodo rispondono in più stazioni, sceglie con la stessa regola a chi rispondere.
 
