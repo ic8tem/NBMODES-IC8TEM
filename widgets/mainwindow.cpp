@@ -10091,7 +10091,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
-        nbmTxSwitchHeard (decodedtext);                 // voce 555: conferma di un QSO col mio messaggio finale interrotto
+        nbmTxSwitchHeard (decodedtext, decodeContext.mode + '|' + decodeContext.band);   // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
         // voce 576 (revisione): chi chiama me si vede sempre. Se un filtro toglie la riga di qui e Frequenza RX non la
         // scrive (W&P armato...), resta in Attivita' di banda. Cambia solo la vista
@@ -11438,6 +11438,7 @@ void MainWindow::guiUpdate()
         {
         if (nbmRepeatTx () && (m_mode=="MSK144" or m_mode=="Q65") && m_ntx != 4) cease_auto_Tx_after_QSO ();
         if (m_mode=="FT4" && SpecOp::NA_VHF==m_specOp && m_config.NCCC_Sprint()) {}
+        else if (nbmTxSwitchLogElsewhere ()) {}   // voce 621: confermato prima del cambio di banda, nel log con quella di allora
         // IC8TEM-Claude (8/12, voce 0, IC8TEM: «A fine periodo di TX»): RR73/73 messo in aria a periodo iniziato
         // dalla fase tardiva (voce 555: o dall'operatore): si registra quando la TX finisce (stopTx), un Halt prima
         // della fine lo annulla
