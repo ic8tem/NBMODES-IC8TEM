@@ -2,6 +2,7 @@
 #include "Audio/NbmSdrAngel.hpp"
 #include "Audio/NbmSdrCal.hpp"
 #include "Audio/NbmIqOut.hpp"
+#include "Audio/NbmIqSources.hpp"
 #include "Audio/NbmSdrInput.hpp"
 #include "Audio/NbmSmartBlanker.hpp"
 
@@ -150,15 +151,7 @@ namespace nbm
   std::unique_ptr<IqBackend> makeKiwiIqBackend ();      // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR I/Q)
   std::unique_ptr<IqBackend> makeKiwiAudioBackend ();   // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR audio USB)
 
-  QStringList iqBackendNames ()
-  {
-    QStringList names {"file"};
-#if defined (Q_OS_WIN)
-    names << "extio";
-#endif
-    names << "sdrplay" << "tci" << "ic7610" << "soundiq" << "sdrangel" << "rtl_tcp" << "spyserver" << "kiwisdr" << "kiwisdr-audio";
-    return names;
-  }
+  QStringList iqBackendNames () {return iqsources::names ();}   // voce 705: lo stesso elenco della linguetta QO-100
 
   std::unique_ptr<IqBackend> makeIqBackend (QString const& name)
   {

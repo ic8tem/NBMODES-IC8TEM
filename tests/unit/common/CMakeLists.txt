@@ -1643,6 +1643,13 @@ target_include_directories (test_nbm_qo100 PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_qo100 Qt5::Test)
 add_test (NAME test_nbm_qo100 COMMAND test_nbm_qo100)
 set_tests_properties (test_nbm_qo100 PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 705): linguetta QO-100 delle Impostazioni: un OK non cambia da solo la sorgente SDR
+add_executable (test_nbm_qo100_page test_nbm_qo100_page.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmQo100Page.cpp)
+target_compile_definitions (test_nbm_qo100_page PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_include_directories (test_nbm_qo100_page PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qo100_page Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_qo100_page COMMAND test_nbm_qo100_page)
+set_tests_properties (test_nbm_qo100_page PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (9/12, voce 105): controllo degli indirizzi di rete (nbm::address, parte pura)
 add_executable (test_nbm_address_check test_nbm_address_check.cpp)
