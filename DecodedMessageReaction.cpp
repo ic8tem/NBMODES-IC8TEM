@@ -498,6 +498,33 @@ namespace
 
 namespace DecodedMessageReaction
 {
+  bool isDoubtfulText(DecodedText const& message)
+  {
+    return message.isLowConfidence() && !message.isStandardMessage();
+  }
+
+  DecodedText withoutDoubtMark(DecodedText const& message)
+  {
+    if (!message.isLowConfidence()) return message;
+    auto line = message.string();
+    line[(line.indexOf(' ') > 4 ? 24 : 22) + 36] = QChar {' '};   // colonna di DecodedText::isLowConfidence
+    return DecodedText {line};
+  }
+
+  // IC8TEM-Claude (22/12, voce 575): «EA8TST DL1TST 73 ... ?», di terzi, passava per un testo libero di saluto entro 25 Hz e
+  // chiudeva il mio QSO. Si rilegge la riga senza il «?» e si guarda chi parla e a chi
+  bool isDoubtfulForeignSignoff(DecodedText const& message, QString const& myCall, QString const& dxCall)
+  {
+    if (!isDoubtfulText(message)) return false;
+    static QRegularExpression const signoff {"^(73|RR73;?|RRR)$"};
+    auto const sure = withoutDoubtMark(message);
+    auto const words = sure.messageWords();
+    bool const dual = sure.isStandardMessage() && !words.value(1).isEmpty();   // «IO RR73; ALTRO <DX> -10»
+    if (!dual && words.indexOf(signoff) < 0) return false;
+    if (!sure.isStandardMessage()) return true;
+    return !sameStation(words.value(dual ? 1 : 2), myCall) || !sameStation(words.value(3), dxCall);
+  }
+
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73)
   {
     return !sendRr73 && (mode == "MSK144" || (mode == "Q65" && repeatTx));
@@ -519,6 +546,13 @@ namespace DecodedMessageReaction
     EntryAnalysis const analysis = analyzeEntry(message, snapshot, plan);
     if (!analysis.continueProcessing) {
       plan.reason = analysis.reason;
+      return plan;
+    }
+
+    if (!isExplicitStationSelection(snapshot.selectionOrigin)
+        && isDoubtfulForeignSignoff(message, snapshot.baseCall, snapshot.dxCall)) {
+      plan.effects.clear();
+      plan.reason = "uncertain decode from another station never ends a QSO";
       return plan;
     }
 
@@ -946,6 +980,11 @@ namespace DecodedMessageReaction
     if (hasUnresolvedQsoCall(message, messageWords)
         && !sameStation(messageWords.value(1), snapshot.baseCall)) {
       plan.reason = "structured message has unresolved QSO calls";
+      return plan;
+    }
+
+    if (isDoubtfulForeignSignoff(message, snapshot.baseCall, snapshot.dxCall)) {
+      plan.reason = "uncertain decode from another station never ends a QSO";
       return plan;
     }
 

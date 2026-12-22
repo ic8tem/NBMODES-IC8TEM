@@ -5067,7 +5067,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (QDateTime::currentMSecsSinceEpoch (), m_TRperiod, linePeriod, m_nbmMaPeriod));
         }
     }
-  if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext.message ());   // voce 555
+  if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext);   // voce 555
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida
@@ -9934,7 +9934,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
         if (!filtered) nbmWantedCollect (decodedtext);   // voce 6: CQ dei Ricercati
         nbmMaCollect (decodedtext);                     // Multi Answer e W2: chi mi chiama
-        nbmTxSwitchHeard (decodedtext.message ());      // voce 555: conferma di un QSO col mio messaggio finale interrotto
+        nbmTxSwitchHeard (decodedtext);                 // voce 555: conferma di un QSO col mio messaggio finale interrotto
         nbmWeakRr73Collect (decodedtext);               // voce 237: il debole ha chiuso -> niente RR73 in piu'
 
 
@@ -10176,7 +10176,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
           QString text = decodedtext.string().remove("<").remove(">");   // needed for MSHV multistream messages
           QStringList w=text.mid(24).split(" ",SkipEmptyParts);
           if(w.size() >= 5) {
-            if(w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign())) {
+            // IC8TEM-Claude (22/12, voce 575): una riga dubbia («?») chiude solo se e' della Fox scelta per me
+            if(!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ()) and
+               (w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign()))) {
               ui->stopTxButton->click ();
               scheduleLogQso();
             }
@@ -10196,8 +10198,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
             if((w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign())) and
                ui->tx3->text().length()>0) {
               if(w.at(2)=="RR73") {
-                ui->stopTxButton->click ();
-                scheduleLogQso();
+                if (!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ())) {   // voce 575
+                  ui->stopTxButton->click ();
+                  scheduleLogQso();
+                }
               } else {
                 if(w.at(1)==Radio::base_callsign(ui->dxCallEntry->text()) and
                    (w.at(2).mid(0,1)=="+" or w.at(2).mid(0,1)=="-")) {
@@ -12915,7 +12919,7 @@ void MainWindow::handleDecodeSelection(
         && (m_nbmLastPlanDx || m_nbmLastPlanAuto
             || (m_auto && !hiscall.isEmpty () && Radio::base_callsign (hiscall) == Radio::base_callsign (m_hisCall))))
       nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
-    nbmTxSwitchNewStation (m_hisCall0, message.message ());   // voce 555: cambio in corsa, i rapporti del QSO di prima non passano al nuovo
+    nbmTxSwitchNewStation (m_hisCall0, message);   // voce 555: cambio in corsa, i rapporti del QSO di prima non passano al nuovo
     // IC8TEM-Claude (11/12, IK0NHT: «Per avviare la chiamata deve prendere abilita tx (il doppio click non va)», 10/12
     // HC1MD/2 su 10 m, senza registro): nelle prove a programma avviato il doppio clic su ogni riga con <HC1MD/2> abilita
     // la TX. Quando non succede il registro e la barra di stato dicono perche', cosi' il prossimo caso in aria si capisce.
