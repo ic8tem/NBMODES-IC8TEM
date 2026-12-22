@@ -96,6 +96,13 @@ void MainWindow::nbmMaSet (bool on)
                 << ", g_iptt " << g_iptt << ", Abilita TX " << (m_auto ? "acceso" : "spento")
                 << ", PTT letto " << (m_rigState.ptt () ? "acceso" : "spento")
                 << ", split " << (m_config.split_mode () ? "si" : "no") << ", slot " << m_nbmMaSlots.size ());
+      // IC8TEM-Claude (22/12, voce 586, revisione incrociata): gli RR73 della MA decisi troppo tardi per l'onda aspettano la
+      // TX dopo (voce 555); gli slot qui sotto si svuotano e alla TX dopo non si troverebbero piu': chi aveva gia'
+      // confermato si registra adesso (coi dati presi allora, nel file della sessione), come per Halt e watchdog. Non la
+      // stazione a cui la TX sta ancora mandando il 73 (revisione: registrarla adesso spegnerebbe la TX a meta'): quella la
+      // registra il timer della voce 555, come in nbmTxSwitchCancelHeld
+      nbmTxSwitchMaDrop ();
+      nbmTxSwitchFlushOwed (m_hisCall);
       nbmMaSplitSessionEnd (false);
     }
   else

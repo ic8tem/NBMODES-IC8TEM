@@ -26,7 +26,7 @@
 - **Dal controllo incrociato delle voci unite** (22/12, sette revisori e due verifiche; ogni difetto confermato due volte). Da correggere prima della 1.13, nel terzo giro di prova:
   - **584** (alta, alla 559): Chiusura con la Multi Answer a log diviso: la finestra di fine sessione ferma la chiusura e la stazione continua a trasmettere; se NBMODES si chiude da solo nessuno dice dov'è il file. DA FARE.
   - **585** (media, alla 559): Chiusura, cambio di configurazione e riavvio per aggiornamento: si perdono i QSO tenuti in sospeso o nella finestra Log QSO. DA FARE.
-  - **586** (media, alla 553): Log diviso: i QSO della Multi Answer registrati in ritardo finiscono nel log di sempre, nei servizi in rete e con la finestra aperta. DA FARE.
+  - **586** (media, alla 553): Log diviso: i QSO della Multi Answer registrati in ritardo finiscono nel log di sempre, nei servizi in rete e con la finestra aperta. FATTA il 22/12 (sessione della voce 553, prova `test_nbm_multianswer_sim` maHeldQsoKeepsMaMark); il ramo di fine TX in nbmTxSwitchTxEnded lo fa la 555 in un suo commit.
   - **587** (alta, alla 555): Multi Answer a uno slot: col mio 73 rimandato, o con la coda piena, si passa al prossimo e il QSO già confermato non va nel log. DA FARE.
   - **588** (media, alla 555): Conferma trovata solo dalla fase tardiva, o trattenuta dal filtro a priori: il QSO in sospeso non si chiude mai. DA FARE.
   - **589** (bassa, alla 555): Cambio in corsa, cose piccole: ora di inizio vecchia, QSO due volte in coda, risposta da JTAlert o GridTracker, «rispondi subito» su una riga col «?». DA FARE.
