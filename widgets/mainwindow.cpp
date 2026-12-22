@@ -10573,10 +10573,11 @@ bool MainWindow::nbmRigDialTrue () const
 
 // IC8TEM-Claude (22/12, voce 596): la frequenza delle righe dell'ascolto a banda larga e' vera? Le righe arrivano a periodo
 // finito: con l'I/Q dell'IC-7610 la radio deve rispondere da due periodi di 15 s (capture chiede meta' del tempo che riceve)
-// wholePeriod falso = lo spot a mano: basta che la radio risponda adesso
+// wholePeriod falso = lo spot a mano: basta che la radio risponda adesso.
+// Il ricevitore e' quello in uso: con MAP65 o QMAP aperti puo' non essere quello delle Impostazioni (voce 565)
 bool MainWindow::nbmWideDialTrue (bool wholePeriod) const
 {
-  return nbm::spotgate::wideDialTrue (m_settings->value ("NBM/Sdr/Backend").toString () == QLatin1String ("ic7610"),
+  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend == QLatin1String ("ic7610"),
                                       nbmRigDialTrue (),
                                       !wholePeriod || m_nbmSpotWatch.capture (nbm::power::uptimeMs (), 60000));
 }
