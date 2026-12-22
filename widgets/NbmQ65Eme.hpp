@@ -31,11 +31,12 @@ namespace nbm
       return repeatSetting || emeActive;
     }
 
-    // dopo l'invio del 73: la ripetizione imposta dall'EME non scavalca «Disabilita Tx dopo l'invio 73» scelto
-    // dall'operatore (revisione: senza questo il 73 ripartiva per 20 periodi invece di uno solo)
-    inline bool repeatAfter73 (bool emeActive, bool repeatSetting, bool disableOn73)
+    // dopo l'invio del 73
+    // IC8TEM-Claude (22/12, voce 558): vale solo la scelta dell'operatore. L'EME ripete l'RRR finche' arriva il 73, ma il
+    // proprio 73 chiude il QSO: con «Disabilita Tx dopo l'invio 73» spento ripartiva per 20 periodi (20 minuti in 60A)
+    inline bool repeatAfter73 (bool repeatSetting)
     {
-      return repeatSetting || (emeActive && !disableOn73);
+      return repeatSetting;
     }
 
     // doppio clic su Tx4: in EME il Tx4 mostrato e' sempre RRR, quindi si inverte la scelta salvata e non quella
