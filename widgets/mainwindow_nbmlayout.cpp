@@ -19874,8 +19874,12 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
       m_nbmStatShown = 0;
       m_nbmStatDtSum = 0.;
     }
-  ++m_nbmStatN;
-  m_nbmStatDtSum += d.dt ();
+  bool const syncOnly = nbm::emedt::syncOnly (m_mode, d.message ());   // voce 558: JT65, solo sincronismo senza messaggio
+  if (!syncOnly)
+    {
+      ++m_nbmStatN;
+      m_nbmStatDtSum += d.dt ();
+    }
   {
     auto const full = d.string ();
     LOG_INFO ("RX " << m_mode.toStdString () << ": " << full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ().toStdString ());
@@ -19891,6 +19895,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
         nbmTropoObserve (deCall, deGrid, nominalRxBand (), d.snr ());
     }
   // per il registro: quante decodifiche da ciascun sistema
+  if (syncOnly) {m_nbmStatBy[QStringLiteral ("solo sync")]++; return;}
   auto const t = d.string ();
   static QRegularExpression const apRe {R"(\sa(\d)\s*$)"};
   auto const ap = apRe.match (t.left (t.indexOf (QChar::Nbsp) < 0 ? t.size () : t.indexOf (QChar::Nbsp)).trimmed ());

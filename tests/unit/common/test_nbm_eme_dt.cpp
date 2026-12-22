@@ -50,6 +50,19 @@ private slots:
     QVERIFY (!suspicious (true, "1200 -23  0.2 1000 :  CQ W3SZ FN20  q0", 0.2));   // senza aiuti: niente
     QVERIFY (!suspicious (true, q3, std::numeric_limits<double>::quiet_NaN ()));
   }
+
+  // voce 558 (DK5EW, 20/12, JT65B EME): righe vere; col 22 = messaggio
+  void sync_only_lines ()
+  {
+    using nbm::emedt::syncOnly;
+    auto const msg = [] (char const * line) {return QString {line}.mid (22);};
+    QVERIFY (syncOnly ("JT65", msg ("1747 -30  4.9 1606 ##")));
+    QVERIFY (syncOnly ("JT65", msg ("1739 -30  2.6 1612 #*   ")));
+    QVERIFY (!syncOnly ("JT65", msg ("1734 -26  1.9 1327 #  RRR")));          // messaggi abbreviati: decodifiche vere
+    QVERIFY (!syncOnly ("JT65", msg ("1742 -22  2.5 1319 ## F1TTN TM3OA JN23 OOO")));
+    QVERIFY (!syncOnly ("Q65", QString {}));
+    QVERIFY (!syncOnly ("FT8", QString {}));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmEmeDt)

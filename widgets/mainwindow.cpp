@@ -21985,7 +21985,7 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   }
   if (displayed)
     {
-      ++m_nbmStatShown;
+      if (!nbm::emedt::syncOnly (m_mode, decodedtext.message ())) ++m_nbmStatShown;   // voce 558, come nbmDecodeStatsLine
       Q_EMIT decodedMessageDisplayed (decodedtext.message ().simplified ());
     }
 }
