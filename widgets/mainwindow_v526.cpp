@@ -48,10 +48,11 @@ void MainWindow::nbmV526Setup ()
           if (!b) return;
           QString const row = QLatin1String {id};
           page->bind (row, Binding {
-              [this, b, decodium] {return decodium && m_nbmLateDecOff ? 0 : int (b->isChecked ());},
+              // voce 612: grigia (Windows 7/8.1, o senza il motore) = non parte mai, non conta nella stima
+              [this, b, decodium] {return decodium && (nbmLateDecodiumOff () || !b->isEnabled ()) ? 0 : int (b->isChecked ());},
               [b] (int v) {if (b->isChecked () != (v != 0)) b->setChecked (v != 0);},
               true,
-              [this, b, decodium] {return b->isEnabled () && !(decodium && m_nbmLateDecOff);}});
+              [this, b, decodium] {return b->isEnabled () && !(decodium && nbmLateDecodiumOff ());}});
           connect (b, &QCheckBox::toggled, page, [page, row] {page->sourceChanged (row);});
         };
       box ("superfox", "NBM/SuperFoxProbe");
@@ -136,6 +137,20 @@ void MainWindow::nbmV526Apply (QStringList const& keys)
   int const synced = CfgMore::syncActions (this, m_settings, keys);
   LOG_INFO ("Impostazioni (voce 526): chiavi cambiate " << keys.join (QStringLiteral (", ")).toStdString ()
             << "; voci di menu allineate: " << synced);
+
+  // voce 614: server TCI o rigctld spento dalle Impostazioni quando non era partito (porta occupata all'avvio): la voce
+  // del menu era gia' spenta, syncActions non la tocca e l'errore rosso della riga «Rete» restava. Per prefisso: la
+  // porta della sorgente e' quella letta all'avvio, e con lo stesso OK l'operatore puo' averla cambiata
+  auto serverOff = [&] (char const * key, QString const& prefix) {
+      if (!has (key) || m_settings->value (QLatin1String {key}, false).toBool ()) return false;
+      bool removed = false;
+      for (auto const& s : m_nbmNetIssues.keys ())
+        if (s.startsWith (prefix)) removed = m_nbmNetIssues.remove (s) > 0 || removed;
+      return removed;
+    };
+  bool const rigOff = serverOff ("NBM/RigctldServer", QStringLiteral ("rigctld "));
+  bool const tciOff = serverOff ("NBM/TciServer", QStringLiteral ("TCI "));
+  if (rigOff || tciOff) nbmRefreshMockup ();
 
   // blocco della TX fra istanze: copia in memoria (non nelle prove che fingono il gruppo)
   bool const txlockTest = QStandardPaths::isTestModeEnabled ()

@@ -19404,8 +19404,8 @@ Les QSO restent dans la file et sont envoyés quand les identifiants changent (d
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Émet une porteuse (Accord) pendant au plus 25 s et déplace Vol TX jusqu'à ce que l'ALC de la radio atteigne la cible de Paramètres › Divers. Nécessite une radio qui signale l'ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Émet une porteuse (Accord) pendant au plus 25 s et déplace Vol TX jusqu&apos;à ce que l&apos;ALC de la radio atteigne la cible de Paramètres › Radio. Nécessite une radio qui signale l&apos;ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38368,8 +38368,8 @@ Le changement est enregistré quand vous appuyez sur OK dans les Paramètres ; A
         <translation>Phase tardive : moteur MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>seulement dans le fichier des paramètres (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Paramètres › Avancé</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38384,8 +38384,8 @@ Le changement est enregistré quand vous appuyez sur OK dans les Paramètres ; A
         <translation>Phase tardive : moteur Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>seulement dans le fichier des paramètres (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Paramètres › Avancé; ☰ › Décodage › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38512,8 +38512,8 @@ Le changement est enregistré quand vous appuyez sur OK dans les Paramètres ; A
         <translation>FSK441 : 2e décodeur (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Paramètres › Général ; ☰ › Décodage › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Paramètres › Avancé; ☰ › Décodage › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

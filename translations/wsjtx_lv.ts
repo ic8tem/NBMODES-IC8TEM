@@ -19285,8 +19285,8 @@ QSO paliek rindā un tiek nosūtīti, kad mainās akreditācijas dati (izslēdzi
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX, līdz radio ALC rāda Iestatījumi › Dažādi mērķa vērtību. Vajag radio, kas paziņo ALC caur CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Raida nesēju (Skaņot) ne ilgāk kā 25 s un pārvieto Vol TX, līdz radio ALC rāda Iestatījumi › Radio mērķa vērtību. Vajag radio, kas paziņo ALC caur CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38074,8 +38074,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>Vēlā fāze: MSHV dzinējs</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>tikai iestatījumu failā (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Iestatījumi › Papildu</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38090,8 +38090,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>Vēlā fāze: Decodium dzinējs</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>tikai iestatījumu failā (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38218,8 +38218,8 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>FSK441: 2. dekoders (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Iestatījumi › Vispārīgi; ☰ › Dekodēšana › Meteoru izkliede</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Meteoru izkliede</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

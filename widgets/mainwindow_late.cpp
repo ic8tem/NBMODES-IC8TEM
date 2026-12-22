@@ -16,16 +16,20 @@
 #include "widgets/NbmPskValidate.hpp"
 #include "widgets/NbmLateBatch.hpp"   // voce 484
 #include "widgets/NbmChildProcess.hpp"   // voce 559
+#include "widgets/NbmCpuLoad.hpp"       // voce 602: weakPc
+#include "widgets/NbmHostDialogs.hpp"   // voce 602: totalRamMB
 #include "widgets/NbmG7.hpp"          // voce 486: CALL3 dall'indice dei locatori
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
 #include "Decoder/DecoderAnnotations.hpp"
 #include "widegraph.h"
+#include <QActionGroup>
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QMenu>
 #include <QOperatingSystemVersion>
 #include <QRegularExpression>
 #include <QSettings>
@@ -55,6 +59,26 @@ namespace
 
   // IC8TEM-Claude (17/12, voce 484): spostata in widgets/NbmLateBatch.hpp, uguale, per provarla da sola
   using nbm::late::lateNorm;
+
+  // il jt9 di Decodium accanto al programma; vuoto se questo pacchetto non lo contiene
+  QString decodiumExe ()
+  {
+    QDir app {QCoreApplication::applicationDirPath ()};
+    for (auto const& cand : {app.filePath ("../decodium/nbmodes-decodium.exe"), app.filePath ("decodium/nbmodes-decodium.exe"),
+                             app.filePath ("../decodium/nbmodes-decodium"), app.filePath ("decodium/nbmodes-decodium")})
+      if (QFileInfo::exists (cand)) return QFileInfo {cand}.absoluteFilePath ();
+    return {};
+  }
+
+  // Decodium e' fatto con Qt6: su Windows serve il 10 o successivo
+  bool decodiumSystemOk ()
+  {
+#ifdef Q_OS_WIN
+    return QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;
+#else
+    return true;
+#endif
+  }
 
   bool writeWav (QString const& path, QVector<short> const& x, int kLateSamples)
   {
@@ -209,14 +233,21 @@ void MainWindow::nbmLateMaybeStart ()
                 << os.majorVersion () << "." << os.minorVersion () << "; si usano solo beta8 e MSHV");
     }
 #endif
-  // IC8TEM-Claude (4/12, log IK0NHT): niente Decodium se spento per questa sessione (errori di fila o Windows < 10)
-  if (!m_nbmLateDecOff && m_settings->value ("NBM/Late/Decodium", true).toBool ())
+  // IC8TEM-Claude (4/12, log IK0NHT): niente Decodium se spento per questa sessione (errori di fila o Windows < 10; voce
+  // 601: anche perche' trova troppo poco)
+  if (!nbmLateDecodiumOff () && m_settings->value ("NBM/Late/Decodium", true).toBool ())
     {
-      QDir app {QCoreApplication::applicationDirPath ()};
-      QString dexe;
-      for (auto const& cand : {app.filePath ("../decodium/nbmodes-decodium.exe"), app.filePath ("decodium/nbmodes-decodium.exe"),
-                               app.filePath ("../decodium/nbmodes-decodium"), app.filePath ("decodium/nbmodes-decodium")})
-        if (QFileInfo::exists (cand)) {dexe = QFileInfo {cand}.absoluteFilePath (); break;}
+      QString const dexe = decodiumExe ();
+      // voce 602: PC lento, il primo avvio si rimanda di 4 periodi (una volta sola, alla prima fase tardiva)
+      if (!m_nbmLateDecStartSeen && !dexe.isEmpty ())
+        {
+          m_nbmLateDecStartSeen = true;
+          bool const weak = nbm::cpuload::weakPc (nbm::cpuCount (), double (nbm::totalRamMB ()));
+          m_nbmLateDecSkip = nbm::late::decodiumStartPause (weak, m_nbmStartupMs);
+          if (m_nbmLateDecSkip > 0)
+            LOG_INFO ("FASE TARDIVA: PC piccolo o avvio lungo (" << nbm::cpuCount () << " core, " << nbm::totalRamMB () << " MB, finestra apparsa in "
+                      << m_nbmStartupMs << " ms): Decodium parte fra " << m_nbmLateDecSkip << " periodi");
+        }
       if (dexe.isEmpty ())
         {
           static bool told = false;
@@ -271,7 +302,8 @@ void MainWindow::nbmLateMaybeStart ()
                              m_nbmLateDecSkip = 4;
                              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): " << ms << " ms, troppo lento: pausa di 4 periodi");
                            }
-                         if (st != QProcess::NormalExit || code != 0)
+                         bool const good = st == QProcess::NormalExit && code == 0;
+                         if (!good)
                            {
                              auto const why = "codice " + QString::number (code) + " (" + decodiumExitWhy (code) + ")";
                              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): uscito con " << why.toStdString ());
@@ -279,7 +311,9 @@ void MainWindow::nbmLateMaybeStart ()
                            }
                          else
                            m_nbmLateDecFails = 0;
-                         if (m_mode == m_nbmLateMode) nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("Decodium"), ms);
+                         if (m_mode != m_nbmLateMode) return;
+                         int const own = nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("Decodium"), ms);
+                         if (good) nbmLateDecodiumPass (utc, own);   // voce 601
                        });
               // IC8TEM-Claude (4/12, log IK0NHT): conta solo il mancato avvio; un crash arriva anche da finished
               // (CrashExit) e non va contato due volte
@@ -306,6 +340,9 @@ void MainWindow::nbmLateMaybeStart ()
           SetErrorMode (oldErrMode | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
 #endif
           ++m_nbmLateHour.decodiumRun;
+          // voce 601: righe del principale di questo periodo. Solo quando Decodium parte davvero: se ci mette piu' di un
+          // periodo (PC lento) il conto deve restare quello del suo
+          m_nbmLateTrial.begin (m_nbmLateUtc, nbmLateMainLines ());
           m_nbmLateHour.decodiumClock.start ();
           m_nbmLateDecProc->start (dexe, {ft4 ? "-5" : "-8", "-p", ft4 ? "7.5" : "15", "-d", "3", wav});
           nbmPriorityLateChild (m_nbmLateDecProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
@@ -386,12 +423,91 @@ void MainWindow::nbmLateMaybeStart ()
 bool MainWindow::nbmLateDecodiumDue () const
 {
   auto const& start = m_activeJt9Decode.context.sequenceStart;
-  int const lines = nbm::late::mainLines (m_nbmStatKey, nbm::spie::periodKey (start), m_nbmStatN, m_nbmDecodeFinalPass);
+  int const lines = nbmLateMainLines ();
   bool const always = m_auto || m_transmitting || m_QSOProgress != CALLING || SpecOp::FOX == m_specOp
     || !ui->dxCallEntry->text ().trimmed ().isEmpty ();
   qint64 const ms = start.isValid () ? start.toMSecsSinceEpoch () : m_nbmLateSnapMs;
   // mezzo secondo in piu': in FT4 l'inizio del periodo puo' essere arrotondato al secondo
   return nbm::late::decodiumDue (lines, (ms + 500) / (m_nbmLateMode == "FT4" ? 7500 : 15000), always);
+}
+
+// righe del decoder principale nella decodifica appena finita. In Fox non passano dal conto: non si sa quante sono
+int MainWindow::nbmLateMainLines () const
+{
+  if (SpecOp::FOX == m_specOp) return nbm::late::kLinesUnknown;
+  return nbm::late::mainLines (m_nbmStatKey, nbm::spie::periodKey (m_activeJt9Decode.context.sequenceStart), m_nbmStatN,
+                               m_nbmDecodeFinalPass);
+}
+
+// Decodium fermo fino alla chiusura: errori, Windows vecchio oppure (voce 601, solo in Automatico) troppo poche righe
+bool MainWindow::nbmLateDecodiumOff () const
+{
+  return m_nbmLateDecOff || (m_nbmLateTrial.off && !m_settings->value ("NBM/Late/DecodiumAlways", false).toBool ());
+}
+
+// voce 601: un passaggio di Decodium finito bene. Il conto va avanti anche con «Sempre», cosi' tornando ad Automatico vale
+// quello che si e' gia' visto
+void MainWindow::nbmLateDecodiumPass (QString const& utc, int own)
+{
+  // la passata finale puo' essere finita dopo la partenza della fase tardiva: se le righe sono ancora di quel periodo
+  // il conto e' quello buono
+  int const now = SpecOp::FOX != m_specOp && m_nbmStatKey == utc ? m_nbmStatN : nbm::late::kLinesUnknown;
+  if (!m_nbmLateTrial.pass (utc, own, now)) return;
+  bool const always = m_settings->value ("NBM/Late/DecodiumAlways", false).toBool ();
+  LOG_INFO ("FASE TARDIVA: Decodium trova da solo " << m_nbmLateTrial.own << " righe su " << m_nbmLateTrial.lines << " ("
+            << QString::number (m_nbmLateTrial.percent (), 'f', 1).toStdString () << "%) in " << m_nbmLateTrial.passes
+            << " passaggi, meno del " << nbm::late::kTrialMinPct << "%: "
+            << (always ? "resta acceso (Motore Decodium: Sempre)" : "spento fino alla chiusura del programma, restano beta8 e MSHV"));
+}
+
+// IC8TEM-Claude (22/12, voce 601, IC8TEM: «rendi superldpc di decodium opzionale»): Decodifica › Motore Decodium
+void MainWindow::nbmLateDecodiumMenu ()
+{
+  using nbm::late::DecodiumChoice;
+  auto * sub = new QMenu {tr ("Decodium engine (SuperLDPC)"), this};
+  sub->setObjectName (QStringLiteral ("nbmMenuLateDecodium"));
+  auto * grp = new QActionGroup {sub};
+  auto add = [this, sub, grp] (QString const& text, DecodiumChoice c) {
+      auto * a = sub->addAction (text);
+      a->setCheckable (true);
+      grp->addAction (a);
+      connect (a, &QAction::triggered, this, [this, c] {
+          m_settings->setValue ("NBM/Late/Decodium", c != DecodiumChoice::Never);
+          m_settings->setValue ("NBM/Late/DecodiumAlways", c == DecodiumChoice::Always);
+          // revisione: «Sempre» fa riprovare anche dopo i tre errori di fila (altri tre e si spegne di nuovo)
+          if (c == DecodiumChoice::Always && decodiumSystemOk ())
+            {
+              m_nbmLateDecOff = false;
+              m_nbmLateDecFails = 0;
+            }
+          LOG_INFO ("FASE TARDIVA: Motore Decodium " << (c == DecodiumChoice::Never ? "Mai" : c == DecodiumChoice::Always ? "Sempre" : "Automatico")
+                    << " dal menu Decodifica");
+        });
+      return a;
+    };
+  auto * automatic = add (QString {}, DecodiumChoice::Automatic);   // il testo lo mette refresh
+  auto * always = add (tr ("Always"), DecodiumChoice::Always);
+  auto * never = add (tr ("Never"), DecodiumChoice::Never);
+  // chiavi e stato cambiano anche altrove (Impostazioni, CPU LOAD, regola del 3%): si rileggono quando il menu si apre
+  auto refresh = [this, automatic, always, never] {
+      auto const c = nbm::late::decodiumChoice (m_settings->value ("NBM/Late/Decodium", true).toBool (),
+                                                m_settings->value ("NBM/Late/DecodiumAlways", false).toBool ());
+      (c == DecodiumChoice::Never ? never : c == DecodiumChoice::Always ? always : automatic)->setChecked (true);
+      always->setText (m_nbmLateDecOff ? tr ("Always (off in this session: errors)") : tr ("Always"));
+      automatic->setText (m_nbmLateDecOff ? tr ("Automatic (off in this session: errors)") : m_nbmLateTrial.off
+                          ? tr ("Automatic (off in this session: %1% more lines)").arg (QLocale {}.toString (m_nbmLateTrial.percent (), 'f', 1))
+                          : tr ("Automatic (turns off below %1% more lines)").arg (nbm::late::kTrialMinPct));
+    };
+  refresh ();
+  connect (sub, &QMenu::aboutToShow, this, refresh);
+  QString const why = !decodiumSystemOk () ? tr ("Decodium needs Windows 10 or later.")
+    : decodiumExe ().isEmpty () ? tr ("This package does not contain Decodium.") : QString {};
+  if (!why.isEmpty ())
+    {
+      sub->menuAction ()->setProperty ("nbmWhyDisabled", why);
+      sub->menuAction ()->setEnabled (false);
+    }
+  ui->menuDecode->addMenu (sub);
 }
 
 void MainWindow::nbmLateHourLog (bool closing)
@@ -456,7 +572,8 @@ void MainWindow::nbmLateFinished ()
 }
 
 // righe di una fonte della fase tardiva (decoder della beta8 a una passata o FT8 di MSHV), nel formato del decoder
-void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
+// rende le righe trovate solo da questa fonte (mostrate o nascoste dai filtri), -1 se il lotto e' scartato
+int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+[~+]\s+(.*)$)"};
   // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false»; «anche in
@@ -478,7 +595,7 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
         m_nbmLateRejected += c.lines - c.known;
         LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, lotto scartato: "
                   << c.lines << " righe ma solo " << c.known << " gia' viste, non e' l'audio di questo periodo");
-        return;
+        return -1;
       }
   }
   int lines = 0, added = 0, known = 0, rejected = 0, hidden = 0;
@@ -583,6 +700,8 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
   LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
             << added << " nuove, " << hidden << " nascoste dai filtri, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
             << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
+  if (src != QLatin1String ("Decodium")) m_nbmLateTrial.other (utc, added + hidden);   // voce 601
+  return added + hidden;
 }
 
 // ogni decodifica mostrata (finale e anticipate): serve per non ripeterla e come storico dei nominativi

@@ -142,6 +142,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
@@ -1624,10 +1625,6 @@ private:
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
   bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
-  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny = false);
-  void nbmClearErrorBesideCat (char const * key);
-  bool nbmCatErrorShown (QString const& html) const;
-  void nbmAudioWarningAgain ();
   void nbmRxAudioSeen (short const * samples, int count);   // voce 574: un blocco di ricezione e' arrivato
   void nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard);
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
@@ -1635,6 +1632,8 @@ private:
   bool m_nbmWsprDialKnown {false};
   void nbmSpotWatchTick ();                                    // una volta al secondo
   bool nbmRigDialTrue () const;                                // la radio e' davvero sulla frequenza a video
+  bool nbmLineDialTrue (DecodeOperatingContext const&) const;   // voce 596: la frequenza di una riga decodificata e' vera?
+  bool nbmWideDialTrue (bool wholePeriod = true) const;         // voce 596: righe dell'ascolto a banda larga
   bool nbmDialKnown () const;                                  // la dial presa adesso vale per questo periodo
   bool nbmSpotAllowed (DecodeOperatingContext const&) const;   // PSK Reporter
   bool nbmWsprSpotAllowed () const;                            // WSPRnet
@@ -1706,9 +1705,13 @@ private:
   QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
   qint64 m_nbmLateDecStartMs {0};
   int m_nbmLateDecSkip {0};
+  // voci 601 e 602, revisione: statici, valgono fino alla chiusura del programma (il cambio di configurazione rifa' la finestra)
+  static inline bool m_nbmLateDecStartSeen {false};   // voce 602: pausa di partenza gia' decisa
+  qint64 m_nbmStartupMs {0};            // voce 602: dal lancio del programma alla prima finestra disegnata
   nbm::late::LateHour m_nbmLateHour;   // voce 516: periodi saltati e avvio dei processi, una riga all'ora
   // IC8TEM-Claude (4/12, log IK0NHT): errori di fila di Decodium, Decodium spento per la sessione,
   // stderr del primo errore gia' scritto nel registro
+  static inline nbm::late::DecodiumTrial m_nbmLateTrial;   // voce 601: quanto trova Decodium in questa sessione
   int m_nbmLateDecFails {0};
   bool m_nbmLateDecOff {false};
   bool m_nbmLateDecErrTold {false};
@@ -2010,7 +2013,7 @@ private:
   QAction * m_nbmAgcc {nullptr};   // IC8TEM-Claude (7/12): compensazione AGC FT8 di JTDX
   double m_nbmStatDelaySum {0.};
   int m_nbmStatDelayN {0};
-  void nbmDecodeStatsLine (DecodedText const&);
+  void nbmDecodeStatsLine (DecodedText const&, bool dialTrue);
   void nbmDecodeStatsDone ();
   void nbmFitBandPill (QPushButton *);
   QAction * m_nbmCall3Auto {nullptr};     // NBMODES-IC8TEM: CALL3.TXT e LoTW ogni giorno
@@ -2051,8 +2054,16 @@ private:
   void nbmShowMsDisplaySoon ();
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
-  void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
-  void nbmHideErrorBanner (QString const& title);   // IC8TEM-Claude (22/12, voce 551): lo toglie se e' quello con questo titolo
+  void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori: risposta a un gesto
+  // IC8TEM-Claude (22/12, voce 594): avvisi con la loro precedenza (widgets/NbmAlerts.hpp); la chiave serve a toglierli
+  void nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::alerts::Kind kind, QString const& title,
+                     QString const& text, qint64 frontMs = 0, bool catLinks = false);
+  void nbmShowFreqRefused (QString const& reason);   // la radio ha rifiutato la frequenza
+  // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
+  void nbmClearAlert (QString const& key, bool retry = false);
+  void nbmCloseShownAlert ();                // «chiudi» dell'operatore
+  void nbmDropAlerts ();                     // solo per le prove: riquadro vuoto
+  void nbmRefreshAlerts ();
   // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
   bool nbmGuiWatchTxHeld ();
   bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto
@@ -2293,13 +2304,17 @@ private:
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
   bool nbmLateDecodiumDue () const;   // voce 516: Decodium in questo periodo serve?
+  int nbmLateMainLines () const;
+  bool nbmLateDecodiumOff () const;   // spento fino alla chiusura: errori, Windows vecchio, voce 601
+  void nbmLateDecodiumPass (QString const& utc, int own);   // voce 601
+  void nbmLateDecodiumMenu ();        // voce 601
   void nbmLateHourLog (bool closing);
   bool nbmLateAlreadySeen (QString const& msg) const;
   void nbmLateShutdown ();   // voce 559: ferma i decoder tardivi alla chiusura
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
   bool nbmLatePlausible (QString const& message, QString * why);
-  void nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
+  int nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms);
   // IC8TEM-Claude (5/12, filtro a priori): decodifiche a priori confermate da PSKReporter o dalla ripetizione
   void nbmApFilterSetup ();
   bool nbmApFilterHold (QString const& line, DecodedText const& dt, DecodeOperatingContext const& ctx, bool late);

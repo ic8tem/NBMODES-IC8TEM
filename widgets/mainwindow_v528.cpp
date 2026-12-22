@@ -990,7 +990,7 @@ void MainWindow::nbm1024Check (QString const& file)
       check (when + QStringLiteral (", vista"), nbm1024On () == in1024, in1024 ? QStringLiteral ("1024") : QStringLiteral ("un'altra"));
     };
   auto view = [this, check, minBand] (QString const& when, bool commands) {
-      if (auto * banner = findChild<QWidget *> (QStringLiteral ("nbmErrorBanner"))) banner->hide ();   // avvisi del collaudo
+      nbmDropAlerts ();   // avvisi del collaudo
       nbm1024Arrange (true);
       for (int i = 0; i < 3; ++i) QCoreApplication::processEvents (QEventLoop::ExcludeUserInputEvents);
       // fascia: nessun pezzo piu' stretto del suo minimo, nessuno sopra il vicino, livello audio e frequenza ci sono

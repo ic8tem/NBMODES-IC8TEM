@@ -1275,7 +1275,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // IC8TEM-Claude (22/12, voce 560): l'ADIF dell'altro programma non si legge: una riga semplice, e si continua
   connect (&m_logBook, &LogBook::history_file_unavailable, this, [this] (QString const& path, int issue) {
       auto const file = QDir::toNativeSeparators (path);
-      nbmShowError (tr ("ADIF of another program"),
+      nbmShowAlert (QStringLiteral ("adif:") + path, nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("ADIF of another program"),
                     WorkedBefore::HistoryFileGone == issue ? tr ("%1 is no longer there. The QSOs already read still count.").arg (file)
                     : WorkedBefore::HistoryFileWithoutQsos == issue ? tr ("%1 does not contain a readable log. NBMODES goes on with its own.").arg (file)
                          : tr ("%1 cannot be read. NBMODES goes on with its own log and tries again by itself.").arg (file));
@@ -1847,11 +1847,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                    "port for %1 s, so band and frequency changes cannot reach it. Unplug the radio's USB "
                                    "cable for a few seconds (or switch the radio off and on): NBMODES reconnects by "
                                    "itself.").arg (waitingMs / 1000);
-          nbmShowError (tr ("Rig Control Error"), text);
+          nbmShowAlert (QStringLiteral ("catstuck"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text);
           statusBar ()->showMessage (text, 30000);
         }
       else
         {
+          nbmClearAlert (QStringLiteral ("catstuck"));   // voce 594
           statusBar ()->showMessage (tr ("The radio answers again."), 8000);
           if (m_nbmOfflineBand) nbmApplyOfflineBand ("thread della radio di nuovo libero");
         }
@@ -1873,7 +1874,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (!m_nbmTciLink.down (now, stale)) return;
           LOG_WARN ("TCI: collegamento con il programma SDR " << (stale ? "fermo (nessuna risposta, chiuso da NBMODES)" : "chiuso dal server")
                     << ": nuovo tentativo ogni 5 s, TX ferma finche' non torna");
-          nbmShowError (tr ("TCI connection lost"),
+          nbmShowAlert (QStringLiteral ("tci"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("TCI connection lost"),
                         (stale ? tr ("The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.")
                                : tr ("The SDR program (ExpertSDR, Thetis...) closed the TCI connection."))
                         + QLatin1Char (' ')
@@ -1904,12 +1905,17 @@ MainWindow::MainWindow(QDir const& temp_directory,
           if (tci)
             text += QLatin1Char (' ') + tr ("With the audio via TCI this copy receives no audio either.");
           QTimer::singleShot (0, this, [this, text] {
-              if (!m_closing && m_config.rig_listen_only ()) nbmShowError (tr ("Radio already in use"), text);
+              if (!m_closing && m_config.rig_listen_only ())
+                nbmShowAlert (QStringLiteral ("inuse"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State,
+                              tr ("Radio already in use"), text, nbm::alerts::kFrontMs);
             });
           statusBar ()->showMessage (nbmListenOnlyWhy (), 30000);
         }
       else
-        statusBar ()->showMessage (tr ("This NBMODES controls the radio again."), 10000);
+        {
+          nbmClearAlert (QStringLiteral ("inuse"));   // voce 594
+          statusBar ()->showMessage (tr ("This NBMODES controls the radio again."), 10000);
+        }
       check_button_color ();   // pulsanti della TX grigi (o rimessi) subito
     });
   connect (&m_config, &Configuration::udp_server_changed, m_messageClient, &MessageClient::set_server);
@@ -6794,6 +6800,11 @@ void MainWindow::paintEvent (QPaintEvent * event)
     {
       m_startup_paint_reported = true;
       PerformanceTrace::finish_run (m_startup_trace_run, "ui.first_paint");
+      // voce 602: solo la prima finestra del processo; al cambio di configurazione se ne crea un'altra e l'orologio del
+      // processo conterebbe anche le ore passate
+      static bool firstWindow = true;
+      if (firstWindow) m_nbmStartupMs = PerformanceTrace::elapsed_ms ();
+      firstWindow = false;
     }
 }
 
@@ -10069,7 +10080,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
 
         nbmCallArmCollect (decodedtext);    // voce 90: aggancio del nominativo, PRIMA dei filtri
-        nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
+        nbmDecodeStatsLine (decodedtext, nbmLineDialTrue (decodeContext));   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
         bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
@@ -10554,15 +10565,32 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
 // se la frequenza e' vera, adesso e nel periodo decodificato (widgets/NbmSpotGate.hpp)
 bool MainWindow::nbmSpotAllowed (DecodeOperatingContext const& context) const
 {
-  return m_config.spot_to_psk_reporter () && nbmRigDialTrue () && (m_config.is_dummy_rig () || context.frequencyKnown);
+  return m_config.spot_to_psk_reporter () && nbmLineDialTrue (context);
+}
+
+bool MainWindow::nbmLineDialTrue (DecodeOperatingContext const& context) const
+{
+  return nbmRigDialTrue () && (m_config.is_dummy_rig () || context.frequencyKnown);
 }
 
 // La radio risponde, ma puo' non essere sulla frequenza a video: richiesta rimasta in sospeso quando si e' chiusa (punto
 // rosso, voce 479 e «recupero») o banda scelta a radio staccata e non ancora mandata, la stessa che ferma la TX
 bool MainWindow::nbmRigDialTrue () const
 {
-  return m_config.rig_frequency_known ()
-    && (m_config.is_dummy_rig () || (!m_nbmOfflineBand && !m_operatingFrequency.recoveryRequired ()));
+  // voce 596: ne' nella copia in solo ascolto (risponde la radio finta) ne' col collegamento TCI caduto
+  return nbm::spotgate::dialTrue (m_config.rig_frequency_known (), m_config.is_dummy_rig (), m_config.rig_listen_only (),
+                                  m_nbmTciLink.isDown (), m_nbmOfflineBand || m_operatingFrequency.recoveryRequired ());
+}
+
+// IC8TEM-Claude (22/12, voce 596): la frequenza delle righe dell'ascolto a banda larga e' vera? Le righe arrivano a periodo
+// finito: con l'I/Q dell'IC-7610 la radio deve rispondere da due periodi di 15 s (capture chiede meta' del tempo che riceve)
+// wholePeriod falso = lo spot a mano: basta che la radio risponda adesso.
+// Il ricevitore e' quello in uso: con MAP65 o QMAP aperti puo' non essere quello delle Impostazioni (voce 565)
+bool MainWindow::nbmWideDialTrue (bool wholePeriod) const
+{
+  return nbm::spotgate::wideDialTrue (m_nbmSdrBackend == QLatin1String ("ic7610"),
+                                      nbmRigDialTrue (),
+                                      !wholePeriod || m_nbmSpotWatch.capture (nbm::power::uptimeMs (), 60000));
 }
 
 bool MainWindow::nbmWsprSpotAllowed () const
@@ -10693,9 +10721,10 @@ bool MainWindow::nbmGuiWatchTxHeld ()
     nbm::guiwatch::setTxRequested (false);   // anche senza radio aperta (transceiver_ptt allora non arriva)
     nbm::guiwatch::takeTxHeld ();
   }
-  nbmShowError (tr ("Transmission stopped"),
+  // voce 594: un minuto davanti a tutto (riguarda la TX), poi al suo posto finche' l'operatore non lo chiude
+  nbmShowAlert (QStringLiteral ("txstopped"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Transmission stopped"),
                 tr ("NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released"
-                    " and Enable TX was switched off. Check the radio, then enable TX again by hand."));
+                    " and Enable TX was switched off. Check the radio, then enable TX again by hand."), 60000);
   return true;
 }
 
@@ -16500,6 +16529,15 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   if (!old_state.online () && s.online ()) s_nbmRigOnlineMs = QDateTime::currentMSecsSinceEpoch ();   // voce IZ7NLJ 12/12
   // voce 499: la porta del CAT appena aperto si segna come vista (solo una porta vista puo' «sparire»)
   if (!old_state.online () && s.online ()) nbmCatPortCheck ("CAT aperto");
+  // IC8TEM-Claude (22/12, voce 594): la radio risponde, i suoi avvisi non valgono piu' e coprirebbero gli altri. A ogni
+  // lettura e non al passaggio da scollegata a collegata: dopo un guasto m_rigState resta «online» (rigFailure chiude la
+  // radio e la sua ultima notizia si scarta), e da li' in poi arrivano letture solo da una radio riaperta. Col TCI il
+  // collegamento resta aperto anche dopo una frequenza rifiutata: li' quell'avviso lo chiude l'operatore
+  if (s.online () && !m_nbmCatPort.missing ())
+    {
+      nbmClearAlert (QStringLiteral ("cat"));
+      if (!m_config.is_tci ()) nbmClearAlert (QStringLiteral ("catfreq"));
+    }
   // IC8TEM-Claude (9/12, voce 31): la radio risponde di nuovo dopo i tentativi automatici ogni 5 s
   if (s.online () && m_nbmCatReconnect.retrying ())
     {
@@ -16543,7 +16581,7 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
   if (m_nbmNoRigTxShown && s.online () && m_config.rig_frequency_known ())
     {
       m_nbmNoRigTxShown = false;
-      nbmClearErrorBesideCat ("tx");
+      nbmClearAlert (QStringLiteral ("tx"));
     }
   if (transition.monitor)
     {
@@ -16713,7 +16751,7 @@ void MainWindow::rigFailure (QString const& reason)
                 }
               if (!nbmRecoverWithFrequency (dial))
                 {
-                  nbmShowError (tr ("Rig Control Error"), reason);
+                  nbmShowFreqRefused (reason);
                   nbmRigBandWarning (dial, false, false);
                 }
             });
@@ -16725,7 +16763,7 @@ void MainWindow::rigFailure (QString const& reason)
       m_nbmFreqFailurePending = false;
       m_first_error = true;
       if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-      nbmShowError (tr ("Rig Control Error"), reason);
+      nbmShowFreqRefused (reason);
       nbmRigBandWarning (m_nbmFailedDial ? m_nbmFailedDial : m_operatingFrequency.rx (), false, m_nbmFailedTxPath);
       m_nbmFailedDial = 0;
       m_nbmFailedTxPath = false;

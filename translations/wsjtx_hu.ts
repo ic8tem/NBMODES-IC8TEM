@@ -19606,8 +19606,8 @@ A QSO-k a sorban maradnak, és akkor kerülnek elküldésre, amikor a hitelesít
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Legfeljebb 25 s-ig vivőt ad (Hangolás), és addig állítja a Vol TX-et, amíg a rádió ALC-je el nem éri a Beállítások › Egyebek célértékét. CAT-en keresztül ALC-t jelentő rádió szükséges.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Legfeljebb 25 s-ig vivőt ad (Hangolás), és addig állítja a Vol TX-et, amíg a rádió ALC-je el nem éri a Beállítások › Rádió célértékét. CAT-en keresztül ALC-t jelentő rádió szükséges.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38514,8 +38514,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>Késői fázis: MSHV motor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>csak a beállításfájlban (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Beállítások › Haladó</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38530,8 +38530,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>Késői fázis: Decodium motor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>csak a beállításfájlban (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Beállítások › Haladó; ☰ › Dekódolás › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38658,8 +38658,8 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>FSK441: 2. dekóder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Beállítások › Általános; ☰ › Dekódolás › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Beállítások › Haladó; ☰ › Dekódolás › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>
