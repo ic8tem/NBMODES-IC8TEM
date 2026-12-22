@@ -23,6 +23,7 @@
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
+#include "NbmApFilter.hpp"   // IC8TEM-Claude (22/12, voce 577): «AP storico» riacceso una volta sola
 #include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
 #include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
@@ -235,6 +236,7 @@
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmAircraftAsync.hpp"
+#include "NbmAircraftBand.hpp"   // IC8TEM-Claude (22/12, voce 603): solo dai 2 m in su, mai su QO-100
 #include "NbmAirDataWindow.hpp"         // IC8TEM-Claude (16/12, voce 409)
 #include "widgets/NbmRotator.hpp"   // #6: tasto "Punta il rotore" nel popup aircraft
 #include <QNetworkAccessManager>
@@ -4042,10 +4044,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * ap = new QCheckBox {tr ("AP history"), c};
       ap->setObjectName (QStringLiteral ("nbmApHistoryBox"));   // voce 99: anche nel menu (Decodifica)
       ap->setToolTip (tr ("FT8: a priori decoding with the callsigns already heard (JTDX hint decoding)."));
-      ap->setChecked (m_settings->value ("NBM/ApHistory", true).toBool ());
+      // IC8TEM-Claude (22/12, voce 577): riaccesa una volta sola a chi l'aveva spenta quando non aveva effetto
+      ap->setChecked (nbm::loadApHistorySetting (*m_settings));
       m_hint = ap->isChecked ();
       connect (ap, &QCheckBox::toggled, this, [this] (bool on) {
-          m_settings->setValue ("NBM/ApHistory", on);
+          m_settings->setValue (nbm::apHistoryKey (), on);
           m_hint = on;
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
@@ -18287,6 +18290,10 @@ namespace
     QString token;
     QDateTime tokenExpiry;
     bool busy {false};
+    // IC8TEM-Claude (22/12, voce 603): pausa fuori dai 2 m in su e su QO-100
+    nbm::AircraftBand band {nbm::AircraftBand::Ok};
+    QTimer * first {nullptr};            // primo giro 1 s dopo la ripresa (la radio che cambia banda puo' rimbalzare)
+    QPointer<QNetworkReply> reply;       // richiesta in corso, da interrompere quando ci si ferma
     // IC8TEM-Claude (9/12, voce 19): generazione degli aerei (cresce a ogni giro riuscito) e finestre per locatore della tabella KST
     quint64 planesGen {0};
     // IC8TEM-Claude (11/12, voce 174): la cache per locatore ora si riempie in un thread di lavoro (un lotto alla
@@ -18366,20 +18373,33 @@ void MainWindow::nbmSetupAircraft ()
   st->timer = new QTimer {st};
   st->timer->setInterval (30000);
   connect (st->timer, &QTimer::timeout, this, [this] {nbmAircraftPoll ();});
+  st->first = new QTimer {st};
+  st->first->setSingleShot (true);
+  st->first->setInterval (1000);
+  connect (st->first, &QTimer::timeout, this, [this] {
+      if (!nbmAircraftActive ()) return;
+      nbmLiveTropoOffer ();   // dati di LIVETROPOVHF: in HF non si caricano
+      nbmAircraftPoll ();
+    });
+  st->band = nbm::aircraftBand (qint64 (m_operatingFrequency.rx ()), nbmCrossbandEngaged () ? &m_nbmXband : nullptr);
   auto * act = new QAction {tr ("Aircraft scatter (ADS-B windows to the DX)"), this};
   act->setObjectName (QStringLiteral ("nbmActAircraft"));   // IC8TEM-Claude (7/12, voce 17): la pillola EME lo spegne
   act->setCheckable (true);
   act->setChecked (m_settings->value ("NBM/AS/On", false).toBool ());
-  if (act->isChecked ()) QTimer::singleShot (8000, this, [this] {nbmLiveTropoOffer ();});
-  act->setToolTip (tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
-                       "and an alert when a plane crosses the common volume."));
+  if (act->isChecked ()) QTimer::singleShot (8000, this, [this] {if (nbmAircraftActive ()) nbmLiveTropoOffer ();});
   connect (act, &QAction::toggled, this, [this, st] (bool on) {
       m_settings->setValue ("NBM/AS/On", on);
       LOG_INFO ("Aircraft scatter: " << (on ? "acceso" : "spento"));
-      if (on) {nbmLiveTropoOffer (); st->timer->start (); nbmAircraftPoll ();}
-      else {st->timer->stop (); st->kstJob->cancel ();}   // voce 174: niente calcolo per una tabella che non lo usa
+      nbmAircraftMenuText ();
+      // voce 603: acceso in una banda non adatta resta in pausa e parte da solo quando si va dai 2 m in su
+      if (!nbmAircraftActive ()) {nbmAircraftStop (); return;}   // voce 174: niente calcolo per una tabella che non lo usa
+      nbmLiveTropoOffer ();
+      st->lastOk = QDateTime {};   // i 2 minuti della riserva contano da adesso, non da prima della pausa
+      st->timer->start ();
+      nbmAircraftPoll ();
     });
   m_nbmAircraftMenu->addAction (act);   // Accessori ▸ Aircraft scatter
+  nbmAircraftMenuText ();
   // IC8TEM-Claude (11/12, voce 193): Q65 pronto per l'aircraft scatter (Q65-15B, Max Drift 50, F Tol 200, Tx 1000 Hz,
   // VK7MO/W3SZ p.6) dallo stesso menu
   {
@@ -18420,7 +18440,7 @@ void MainWindow::nbmSetupAircraft ()
     connect (actTimer, &QTimer::timeout, this, [this] {nbmFt8ActivityAuto (false); nbmActivityCheckWindow ();});
     actTimer->start ();
   }
-  if (act->isChecked () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
+  if (nbmAircraftActive () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) st->timer->start ();
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_AS_DEMO"))
     QTimer::singleShot (4000, this, [this, st] {
         auto const me = nbm::GeoPoint::fromLocator ("JN70CN");
@@ -18445,6 +18465,94 @@ void MainWindow::nbmSetupAircraft ()
       });
 }
 
+// IC8TEM-Claude (22/12, voce 603, IC8TEM: «se riconosci che l'utente non vada in banda 2m o superiore di frequenza, il
+// motore di calcolo degli aerei lo disabiliti»): acceso dall'operatore e in una banda adatta. La pausa non tocca NBM/AS/On
+bool MainWindow::nbmAircraftActive () const
+{
+  return m_nbmAs && m_settings->value ("NBM/AS/On", false).toBool ()
+    && nbm::aircraftBand (qint64 (m_operatingFrequency.rx ()), nbmCrossbandEngaged () ? &m_nbmXband : nullptr) == nbm::AircraftBand::Ok;
+}
+
+// nome e fumetto della voce di menu: quando e' in pausa e perche'
+void MainWindow::nbmAircraftMenuText ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  auto * act = findChild<QAction *> (QStringLiteral ("nbmActAircraft"));
+  if (!st || !act) return;
+  auto text = tr ("Aircraft scatter (ADS-B windows to the DX)");
+  auto tip = tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
+                 "and an alert when a plane crosses the common volume.");
+  if (act->isChecked () && st->band == nbm::AircraftBand::Below2m)
+    {
+      text += QStringLiteral (" – ") + tr ("paused below 144 MHz");
+      tip = tr ("Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.") + QStringLiteral ("\n") + tip;
+    }
+  else if (act->isChecked () && st->band == nbm::AircraftBand::Qo100)
+    {
+      text += QStringLiteral (" – ") + tr ("paused on QO-100");
+      tip = tr ("Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.")
+        + QStringLiteral ("\n") + tip;
+    }
+  act->setText (text);
+  act->setToolTip (tip);
+}
+
+// ferma tutto: timer, richiesta in rete, calcolo per la KST, e toglie quello che era a video
+void MainWindow::nbmAircraftStop ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  if (!st) return;
+  st->timer->stop ();
+  st->first->stop ();
+  if (auto * r = st->reply.data ())
+    {
+      r->disconnect (this);   // la risposta (o il token di OpenSky) non deve far partire altro
+      r->abort ();
+      r->deleteLater ();
+      st->reply.clear ();
+      st->busy = false;
+    }
+  st->kstJob->cancel ();
+  bool const had = !st->planes.isEmpty () || !st->windows.isEmpty ();
+  st->planes.clear ();
+  st->windows.clear ();
+  ++st->planesGen;
+  st->lastOk = QDateTime {};   // alla ripresa i 2 minuti della riserva ricominciano da capo
+  for (auto * d : findChildren<QDialog *> (QStringLiteral ("nbmAircraftAlert"))) d->close ();
+  if (!had) return;
+  if (auto * w = nbm::AirDataWindow::find (this)) w->setWindows ({});
+  if (m_nbmKstWin)
+    {
+      QList<nbm::KstStationRow> rows;
+      for (auto r : m_nbmKstWin->stations ())
+        if (r.air != nbm::KstAir::None) {r.air = nbm::KstAir::None; rows << r;}
+      if (!rows.isEmpty ()) m_nbmKstWin->updateStations (rows);
+    }
+}
+
+// chiamata a ogni cambio di frequenza (synchronizeOperatingBandState) o di coppia crossband: lavora solo quando si passa
+// da una banda adatta a una non adatta o viceversa
+void MainWindow::nbmAircraftBandSync ()
+{
+  auto * st = static_cast<AsState *> (m_nbmAs);
+  if (!st) return;
+  auto const band = nbm::aircraftBand (qint64 (m_operatingFrequency.rx ()), nbmCrossbandEngaged () ? &m_nbmXband : nullptr);
+  if (band == st->band) return;
+  st->band = band;
+  nbmAircraftMenuText ();
+  if (!m_settings->value ("NBM/AS/On", false).toBool ()) return;   // spento dall'operatore: resta spento
+  if (band != nbm::AircraftBand::Ok)
+    {
+      nbmAircraftStop ();
+      LOG_INFO ("Aircraft scatter: in pausa, " << (band == nbm::AircraftBand::Qo100 ? "banda QO-100" : "sotto i 144 MHz"));
+      return;
+    }
+  LOG_INFO ("Aircraft scatter: riparte, " << qint64 (m_operatingFrequency.rx ()) << " Hz");
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;   // nelle prove niente rete, come all'avvio
+  st->timer->start ();
+  st->first->start ();
+}
+
 void MainWindow::nbmAircraftPoll ()
 {
   auto * st = static_cast<AsState *> (m_nbmAs);
@@ -18452,7 +18560,7 @@ void MainWindow::nbmAircraftPoll ()
   auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
   auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
   bool const demo = qEnvironmentVariableIsSet ("NBM_AS_DEMO");
-  if (!demo && (!me.valid || !dx.valid || m_operatingFrequency.rx () < 50000000)) return;   // T1: airscatter solo da 50 MHz in su (spento in HF)
+  if (!demo && (!me.valid || !dx.valid || !nbmAircraftActive ())) return;   // voce 603: dai 2 m in su, non su QO-100 (prima da 50 MHz)
   auto const path = nbm::aircraft::distanceKm (me, dx);
   auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
   auto const now = QDateTime::currentDateTimeUtc ();
@@ -18532,6 +18640,7 @@ void MainWindow::nbmAircraftPoll ()
       if (demo) return;
     }
   if (demo) return;
+  if (st->busy || !nbmAircraftActive ()) return;   // voce 603: banda cambiata, o altro giro partito, con l'avviso aperto
   st->busy = true;
   auto finish = [this, st, me, dx, mid] (QList<nbm::Aircraft> const& planes, bool ok) {
       st->busy = false;
@@ -18619,6 +18728,7 @@ void MainWindow::nbmAircraftPoll ()
       int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
       req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
       auto * r = st->net->get (req);
+      st->reply = r;
       connect (r, &QNetworkReply::finished, this, [r, finish, record, t0] {
           r->deleteLater ();
           bool const ok = r->error () == QNetworkReply::NoError;
@@ -18636,6 +18746,7 @@ void MainWindow::nbmAircraftPoll ()
       req.setRawHeader ("Authorization", nbm::airdata::basicAuth (vrs.user, vrs.password));
       req.setAttribute (QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::ManualRedirectPolicy);
       auto * r = st->net->get (req);
+      st->reply = r;
       bool const geoAlt = vrs.geoAlt;
       QStringList const secrets {vrs.password};
       connect (r, &QNetworkReply::finished, this, [r, finish, record, t0, geoAlt, secrets] {
@@ -18659,6 +18770,7 @@ void MainWindow::nbmAircraftPoll ()
       if (!st->token.isEmpty ()) req.setRawHeader ("Authorization", "Bearer " + st->token.toLatin1 ());
       qint64 const t1 = QDateTime::currentMSecsSinceEpoch ();
       auto * r = st->net->get (req);
+      st->reply = r;
       QStringList const secrets {st->token};
       connect (r, &QNetworkReply::finished, this, [r, finish, record, t1, secrets] {
           r->deleteLater ();
@@ -18688,6 +18800,7 @@ void MainWindow::nbmAircraftPoll ()
   body.addQueryItem ("client_secret", secret);
   auto const sentBody = body.toString (QUrl::FullyEncoded).toLatin1 ();
   auto * r = st->net->post (tokenReq, sentBody);
+  st->reply = r;
   connect (r, &QNetworkReply::finished, this, [r, st, get, record, t0, sentBody, id, secret] () mutable {
       r->deleteLater ();
       auto const reply = r->readAll ();
@@ -18708,6 +18821,7 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   auto const w = v.value<nbm::AsWindow> ();
   auto const now = QDateTime::currentDateTimeUtc ();
   auto * dlg = new QDialog {this, Qt::Tool | Qt::WindowStaysOnTopHint};
+  dlg->setObjectName (QStringLiteral ("nbmAircraftAlert"));   // voce 603: si chiude quando il calcolo va in pausa
   dlg->setAttribute (Qt::WA_DeleteOnClose);
   dlg->setWindowTitle (tr ("Aircraft scatter: window coming"));
   auto * v2 = new QVBoxLayout {dlg};
@@ -18765,6 +18879,12 @@ void MainWindow::nbmAircraftKst ()
   QList<nbm::AsWindow> next;
   if (st) for (auto const& w : st->windows) if (w.start.addSecs (w.durationS) > now) next << w;
   auto const dxCall = ui->dxCallEntry->text ().trimmed ();
+  if (st && st->band != nbm::AircraftBand::Ok && !qEnvironmentVariableIsSet ("NBM_AS_DEMO"))   // voce 603
+    {
+      MessageBox::information_message (this, tr ("Aircraft scatter"),
+        tr ("The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send."));
+      return;
+    }
   if (dxCall.isEmpty () || next.isEmpty ())
     {
       MessageBox::information_message (this, tr ("Aircraft scatter"),
@@ -22132,7 +22252,7 @@ QList<nbm::KstStationRow> MainWindow::nbmKstRows (QList<nbm::KstUser> const& use
   QList<nbm::KstStationRow> rows;
   auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
   auto * as = static_cast<AsState *> (m_nbmAs);
-  bool const asOn = as && m_settings->value ("NBM/AS/On", false).toBool ();
+  bool const asOn = nbmAircraftActive ();   // voce 603: in pausa nessun pallino
   auto const planes = asOn ? as->planes : QList<nbm::Aircraft> {};
   double const corridor = m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ();
   auto const now = QDateTime::currentDateTimeUtc ();

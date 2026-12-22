@@ -880,6 +880,13 @@ target_link_libraries (test_nbm_crossband Qt5::Test)
 add_test (NAME test_nbm_crossband COMMAND test_nbm_crossband)
 set_tests_properties (test_nbm_crossband PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 603): calcolo degli aerei solo dai 2 m in su e mai su QO-100 (regola pura)
+add_executable (test_nbm_aircraft_band test_nbm_aircraft_band.cpp ${CMAKE_SOURCE_DIR}/models/Bands.cpp)
+target_include_directories (test_nbm_aircraft_band PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_aircraft_band Qt5::Test)
+add_test (NAME test_nbm_aircraft_band COMMAND test_nbm_aircraft_band)
+set_tests_properties (test_nbm_aircraft_band PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (5/12, prove simulate): Multi Answer (coda, slot, SMSG, niente doppioni entro 10 minuti,
 # «rispondi subito») e RR73 tardivo con decodifiche finte; decisioni pure in widgets/NbmMaLogic.hpp.
 # Radio.cpp compilato qui (solo base_callsign): niente dipendenza da wsjt_qt, che si ricompila con il programma

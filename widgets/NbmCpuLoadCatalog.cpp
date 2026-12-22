@@ -183,7 +183,7 @@ namespace nbm
         {"tx_calls_me", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Stations calling me under the TX box"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › View"),
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "always, 4 times a second"), 0.5, 0, false, false, false, {}, 0, nullptr},
         {"aircraft", 4, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Aircraft scatter"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Accessories › Aircraft scatter"),
-         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every 30 s, only from 50 MHz up"), 0.3, 1, false, true, false, {}, 0, nullptr},
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "every 30 s, only from 144 MHz up and not on QO-100"), 0.3, 1, false, true, false, {}, 0, nullptr},
 
         // --- rete, log e file ---
         {"call3_daily", 5, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Update CALL3.TXT and LoTW every day"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › File › Lists and databases"),

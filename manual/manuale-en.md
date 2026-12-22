@@ -2240,7 +2240,7 @@ An a-priori (AP) decode uses what the decoder expects to receive (your callsign,
 
 The basic items are in **Decode › AP and averaging**: **Enable AP**, **Enable AP for DX Call**, **Hide AP information**. In **Settings › Notifications › Markers** the box **Hide hint char** removes the a1…a9 code from the line (the «?» stays). **Enable AP** applies to both FT8 decoders, the multithread one included (from 1.12.0; before, the multithread decoder always used AP), and it is on by default: if you upgrade to 1.12.0 you find it on once, then it stays as you leave it. If you turn it off the main decoders make no a1…a9 lines; lines of the late phase («a7 (L)») can still appear. In Fox and Hound the box is hidden and AP always stays on.
 
-**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: if you had turned it off, check whether you still want it that way. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
+**AP history** (same menu, on by default) is for FT8: the decoder tries again the messages heard in the previous even or odd period, close to the same frequency and the same DT. If you turn it off it skips this step and you lose some weak lines. Up to 1.12.0 the box had no effect and the step was always done: so whoever updates to 1.13 finds it on once, even if it had been turned off, then it stays as you leave it. Turning it off usually does not lighten the load on the PC. The help for the DX of the QSO in progress stays under **Enable AP**, and the late phase lines («a7 (L)») do not depend on this box.
 
 ### What each code means
 
@@ -3521,10 +3521,14 @@ An aircraft passing through the «common volume» between you and the DX reflect
 ### How to use it
 
 1. Put the DX **callsign** and **locator** in the DX boxes.
-2. Be on 50 MHz or higher (on HF it is off); aircraft scatter is usually used from 144 MHz up.
+2. Be on **2 metres (144 MHz) or higher**. Below that and on **QO-100** the calculation is paused.
 3. Turn on **Accessories › Aircraft scatter ▸ Aircraft scatter (ADS-B windows to the DX)**.
 4. Every 30 seconds NBMODES reads the aircraft from **airplanes.live**; if it does not answer for 2 minutes it moves to **OpenSky** (anonymous, with reduced limits; with **«Enter OpenSky credentials»** you enter client ID and secret, saved only in the system keychain).
 5. When an aircraft is about to enter the common volume, **«Aircraft scatter: window coming»** opens.
+
+### When it pauses by itself (1.13)
+
+The aircraft calculation is optional and off by default. If you turn it on, it works only from 2 metres up, except on QO-100. When you move to another band it stops by itself: no network requests, no calculation, no warnings and no dots in the KST chat. When you go back to 2 metres or higher it starts again by itself and reads the aircraft after one second. Your choice does not change: if you turned it off it stays off. The menu item says when it is paused and why. On **6 and 4 metres** it did calculate up to 1.12.0: from 1.13 it does not.
 
 ### What the warning shows
 
@@ -3554,7 +3558,7 @@ If you have LIVETROPOVHF, NBMODES asks whether it may read its data (read only) 
 ### Where the aircraft come from and the «Aircraft data» window (1.11.0)
 
 The aircraft positions are asked, in this order, of **airplanes.live**, of the backup source **VHF e Superiori** and of
-**OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 50 MHz up and
+**OpenSky**; each request waits at most 20 seconds. Requests go out only with aircraft scatter on, from 144 MHz up (except on QO-100) and
 with both locators (yours and the DX's).
 
 - **☰ › Accessories › Aircraft scatter › Aircraft data (exchange with the services)…** shows every exchange with the
