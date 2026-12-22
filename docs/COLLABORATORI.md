@@ -37,7 +37,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
-| IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio (fatti con la voce 650) | 437 |
+| IT9RWB | Carmelo | ritorno dei profili completi (CAT, audio e COM) per più radio, chiesto per primo il 15/12 | 437, 650 |
 | IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio; ritorno dei profili completi (radio, audio e impostazioni) | 448, 650 |
 | IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
