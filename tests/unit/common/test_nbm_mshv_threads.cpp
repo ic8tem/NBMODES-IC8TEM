@@ -6,6 +6,7 @@
 //    crash. Il lucchetto del pianificatore (nbm_mshv_fftw_plan_mutex) qui non viene mai conteso: tutti e due usano il
 //    posto 0;
 //  - un cambio di modo in un altro decoder, o nello stesso mentre decodifica, non tocca la decodifica in corso;
+//  - un'eccezione nel thread di decodifica fa perdere il periodo, non chiude il programma;
 //  - dopo la fine nessun thread resta vivo sull'oggetto (nbmLiveThreads () == 0): da li' si puo' cancellare subito.
 //    Prima il thread leggeva ancora pt->th dopo thred_busy = false e MshvEngine::release aspettava 2 s «a occhio».
 // Una decodifica oltre il limite fa fallire la prova in chiaro: l'oggetto resta in memoria (il suo thread e' vivo).
@@ -14,10 +15,14 @@
 #include <QFile>
 #include <QSet>
 #include <QTimer>
+#include <atomic>
 #include <cstring>
 #include <memory>
+#include <thread>
+#include <utility>
 #include <vector>
 #include "HvDecoderMs/decoderms.h"
+#include "HvMsPlayer/libsound/HvPackUnpackMsg/pack_unpack_msg77.h"
 #undef I
 
 namespace
@@ -168,6 +173,60 @@ private slots:
     QVERIFY2 (changes > 0, "nessun cambio di modo durante la decodifica");
     QCOMPARE (two[0], one[0]);
     QTRY_VERIFY_WITH_TIMEOUT (!fresh->nbmThreadBusy () && fresh->nbmLiveThreads () == 0, 10000);
+  }
+
+  // tabella dei nominativi abbreviati: due thread che salvano e leggono migliaia di nominativi diversi. Senza lucchetto
+  // lo stesso posto riceveva due QString insieme (memoria liberata due volte)
+  void callsignTableStandsTwoThreads ()
+  {
+    int const kTokens = 2063592;   // NTOKENS di unpack28: da li' partono i codici a 22 bit
+    PackUnpackMsg77 a;
+    PackUnpackMsg77 b;
+    a.initPackUnpack77 (true);
+    b.initPackUnpack77 (true);
+    // nominativi con codici a 22 bit tutti diversi, preparati qui in un thread solo
+    std::vector<std::pair<QString, int>> calls;
+    QSet<int> seen;
+    for (int i = 0; calls.size () < 20000u; ++i)
+      {
+        QString call = QStringLiteral ("PJ");
+        for (int k = 0, v = i; k < 4; ++k, v /= 26) call += QChar {char ('A' + v % 26)};
+        call += QStringLiteral ("/IC8");
+        int n10 = 0, n12 = 0, n22 = 0;
+        a.save_hash_call (call + QStringLiteral ("             "), n10, n12, n22);
+        if (seen.contains (n22)) continue;
+        seen.insert (n22);
+        calls.emplace_back (call, n22);
+      }
+    // anche i nominativi scartati qui sopra (codice doppio) sono finiti nella tabella: la si riempie di nuovo (600 posti,
+    // piu' di due giri) solo con quelli buoni, se no un «sbagliato» potrebbe venire dalla preparazione e non dai thread
+    for (size_t i = 0; i < 1300; ++i)
+      {
+        int n10 = 0, n12 = 0, n22 = 0;
+        a.save_hash_call (calls[i].first + QStringLiteral ("             "), n10, n12, n22);
+      }
+    std::atomic<int> wrong {0};
+    std::atomic<int> resolved {0};
+    auto const work = [&calls, &wrong, &resolved] (PackUnpackMsg77 * p, size_t first) {
+        for (int round = 0; round < 4; ++round)
+          for (size_t i = first; i < calls.size (); i += 2)
+            {
+              int n10 = 0, n12 = 0, n22 = 0;
+              p->save_hash_call (calls[i].first + QStringLiteral ("             "), n10, n12, n22);
+              QString text;
+              bool ok = false;
+              p->unpack28 (kTokens + n22, text, ok);
+              // l'altro thread puo' aver gia' riusato quel posto: allora <...>, mai un altro nominativo
+              if (text == QLatin1Char {'<'} + calls[i].first + QLatin1Char {'>'}) ++resolved;
+              else if (text != QLatin1String ("<...>")) ++wrong;
+            }
+      };
+    std::thread one {work, &a, size_t (0)};
+    std::thread two {work, &b, size_t (1)};
+    one.join ();
+    two.join ();
+    QCOMPARE (wrong.load (), 0);
+    QVERIFY2 (resolved.load () > 1000, qPrintable (QString::number (resolved.load ())));
   }
 };
 
