@@ -563,7 +563,69 @@ private slots:
     QVERIFY(hasEffect(DecodedMessageReaction::planProcessMessage(line(""), snapshot), Effect::Kind::RequestLogQso));
   }
 
-  // la scelta dell'operatore non cambia: il suo clic su una riga dubbia vale come prima
+  // IC8TEM-Claude (22/12, voce 582): il clic dell'operatore su una riga col «?» vale come sulla stessa riga sicura; le scelte
+  // automatiche no (tabella della sessione 561)
+  void doubtfulLineChosenByOperator_data()
+  {
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<QString>("partner");
+    QTest::addColumn<int>("tx");
+    QTest::newRow("cq") << "CQ DL1TST JO31" << "DL1TST" << 1;
+    QTest::newRow("cq-dx") << "CQ DX DL1TST JO31" << "DL1TST" << 1;
+    QTest::newRow("cq-no-grid") << "CQ DL1TST" << "DL1TST" << 1;
+    QTest::newRow("cq-portable") << "CQ DL1TST/P JO31" << "DL1TST/P" << 1;
+    QTest::newRow("other-73") << "EA8TST DL1TST 73" << "DL1TST" << 1;
+    QTest::newRow("other-rr73") << "EA8TST DL1TST RR73" << "DL1TST" << 1;
+    QTest::newRow("other-report") << "EA8TST DL1TST R-12" << "DL1TST" << 1;
+    QTest::newRow("other-73-hash") << "<EA8TST> DL1TST/P 73" << "DL1TST/P" << 1;
+    QTest::newRow("calls-me") << "K1ABC DL1TST -12" << "DL1TST" << 3;
+    QTest::newRow("my-dx-rr73") << "K1ABC W1AW RR73" << "" << 5;
+    QTest::newRow("my-dx-roger") << "K1ABC W1AW R-12" << "" << 4;
+  }
+
+  void doubtfulLineChosenByOperator()
+  {
+    using Origin = DecodedMessageReaction::SelectionOrigin;
+    QFETCH(QString, payload);
+    QFETCH(QString, partner);
+    QFETCH(int, tx);
+    auto const line = [&] (QString const& mark) {
+      return DecodedText {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + mark};
+    };
+    QVERIFY(DecodedMessageReaction::isDoubtfulText(line("?")));
+    auto const sure = DecodedMessageReaction::withoutDoubtMark(line("?"));
+    QVERIFY(sure.isStandardMessage());
+    QVERIFY(!sure.isLowConfidence());
+    QCOMPARE(sure.frequencyOffset(), 1500);
+    // il doppio clic taglia la riga a 61 caratteri: di «? a3» resta il solo «?»
+    QCOMPARE(DecodedMessageReaction::withoutDoubtMark(DecodedText {line("? a3").string().left(61)}).message(), sure.message());
+
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.selectedTxMessage = 3;
+    for (auto const origin : {Origin::ManualLeftPane, Origin::ManualRightPane, Origin::Udp}) {
+      snapshot.selectionOrigin = origin;
+      snapshot.doubleClicked = true;
+      auto const plan = DecodedMessageReaction::planProcessMessage(line("?"), snapshot);
+      auto const same = DecodedMessageReaction::planProcessMessage(line(""), snapshot);
+      QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::Reacted);
+      QCOMPARE(finalState(plan, snapshot).txMessage, tx);
+      QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), partner);
+      QCOMPARE(plan.effects.size(), same.effects.size());
+      QCOMPARE(finalState(same, snapshot).txMessage, tx);
+    }
+    // Caccia, Wait and Pounce, Multi Answer: la riga dubbia non fa scegliere nessuna stazione
+    for (auto const origin : {Origin::None, Origin::Synthetic, Origin::AutomaticSelection}) {
+      snapshot.selectionOrigin = origin;
+      snapshot.doubleClicked = origin == Origin::AutomaticSelection;
+      auto const plan = DecodedMessageReaction::planProcessMessage(line("?"), snapshot);
+      QVERIFY(line("?").isLowConfidence());   // su questo la scartano Caccia, Ricercati, avvisi e PSK Reporter
+      QVERIFY(textEffect(plan, Effect::Kind::SetDxCall).isEmpty());
+      if (!partner.isEmpty()) QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::NoReaction);
+    }
+  }
+
+  // il suo clic su un RR73 dubbio del DX vale come prima
   void doubtfulSignoffClickAsBefore()
   {
     auto snapshot = baseSnapshot();

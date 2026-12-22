@@ -12795,7 +12795,7 @@ void MainWindow::handleDecodeSelection(
     {
       QString nl = line;
       nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6));
-      DecodedText const d {nl.trimmed ().left (61)};
+      auto const d = DecodedMessageReaction::withoutDoubtMark (DecodedText {nl.trimmed ().left (61)});   // voce 582
       QString call, grid;
       d.deCallAndGrid (call, grid);
       if (!call.isEmpty ()) {nbmHuntQueueAdd (call); nbmCallToClipboard (call, false); return;}
@@ -12808,7 +12808,7 @@ void MainWindow::handleDecodeSelection(
     {
       QString nl = line;
       nl.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
-      DecodedText const d {nl.trimmed ().left (61).remove ("TU; ")};
+      DecodedText const d {DecodedMessageReaction::withoutDoubtMark (DecodedText {nl.trimmed ().left (61)}).string ().remove ("TU; ")};   // voce 582
       {
         // IC8TEM-Claude (4/12, revisione): scelto dall'operatore, non e' piu' tra i lasciati di MA
         QString ec, eg;
@@ -12838,7 +12838,9 @@ void MainWindow::handleDecodeSelection(
   // NBMODES-IC8TEM: segni grafici aggiunti alla riga (pallino LoTW, rombo) non fanno parte del messaggio
   QString nbmLine = line;
   nbmLine.remove (QChar (0x25CF)).remove (QChar (0x25C6)).remove (QChar (0x26A0)).remove (QChar (0x25B6)).remove (QStringLiteral ("📶"));
-  DecodedText message {nbmLine.trimmed().left(61).remove("TU; ")};
+  // IC8TEM-Claude (22/12, voce 582): il «?» della colonna 37 si toglie, l'operatore l'ha visto e ha scelto. Riguarda anche le
+  // righe a priori: left (61) taglia «a3» e lascia il «?» da solo
+  DecodedText message {DecodedMessageReaction::withoutDoubtMark (DecodedText {nbmLine.trimmed ().left (61)}).string ().remove ("TU; ")};
   if(SpecOp::HOUND==m_specOp && (message.string().mid(4,2).contains("15") or message.string().mid(4,2).contains("45"))) {
     statusBar()->showMessage(tr("Hound: select a Fox at :00 or :30."), 5000);
     return;
@@ -17428,13 +17430,13 @@ void MainWindow::replyToCQ (QTime time, qint32 snr, float delta_time, quint32 de
       showNormal ();
       raise ();
     }
-  auto const fields = parseDecodedMessage(message_text);
+  auto const message = DecodedMessageReaction::withoutDoubtMark (DecodedText {message_line});   // voce 582: riga dubbia scelta dall'operatore
+  auto const fields = parseDecodedMessage (DecodedText {message_line}.isLowConfidence () ? message.message () : message_text);
   if (fields.cq || fields.destination == "QRZ" || fields.exchange == "73"
       || fields.exchange == "RR73" || ui->cbHoldTxFreq->isChecked ()) {
     // a message we are willing to accept and auto reply to
     m_bDoubleClicked = true;
     }
-  DecodedText message {message_line};
   Qt::KeyboardModifiers kbmod {modifiers << 24};
   auto const snapshot = qsoReactionSnapshot (kbmod, DecodedMessageReaction::SelectionOrigin::Udp);
   auto const plan = DecodedMessageReaction::planProcessMessage (message, snapshot);
