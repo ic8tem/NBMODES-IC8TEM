@@ -7684,7 +7684,7 @@ Gult när det är för lågt</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Slå upp</translation>
+        <translation>S&amp;lå upp</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>

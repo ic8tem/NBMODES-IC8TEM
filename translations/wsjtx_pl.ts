@@ -6997,7 +6997,7 @@ Czerwony — może wystąpić przesterowanie
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Wyszukaj</translation>
+        <translation>Wy&amp;szukaj</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>

@@ -6779,7 +6779,7 @@ Fejl(%2): %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation>&amp;Slet</translation>
+        <translation>Sl&amp;et</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>

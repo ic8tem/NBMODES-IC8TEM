@@ -266,6 +266,8 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   scrivi in un campo; prima in inglese, tedesco, spagnolo e altre lingue apriva un menu. Fanno eccezione solo le finestre
   di Windows per scegliere un file e una finestra che blocca il programma e usa la H per sé, come *Impostazioni › Radio*.
   Nessun menu prende più la lettera di un comando: in italiano Alt+S è il pulsante Stop, Strumenti e Aiuto si aprono da ☰.
+- **Pulsanti con la stessa lettera** (voce 620): in tedesco, greco, polacco, danese, svedese e portoghese del Brasile due
+  pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. Ora ognuno ha la sua.
 
 Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La finestra principale** e il capitolo
 **Scorciatoie utili**.

@@ -7698,7 +7698,7 @@ Amarelo quando baixo demais</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Pesquisar</translation>
+        <translation>Pe&amp;squisar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1236"/>
