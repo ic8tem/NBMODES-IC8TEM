@@ -155,7 +155,7 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 La 1.13.0 fa partire subito il tuo clic in FT8 anche a periodo iniziato, lascia scegliere dove va il log della Multi
 Answer, legge il log di un altro programma per il «già lavorato», regge meglio radio e schede audio che non rispondono,
 corregge Q65, JT65 e IC-7610 e mette le impostazioni di NBMODES nelle linguette di WSJT-X. Le scelte nuove (log della
-Multi Answer, ADIF di un altro programma, pillole nuove dei filtri) sono spente di serie. Senza toccare niente cambiano
+Multi Answer, ADIF di un altro programma, pillole nuove dei filtri, FTOL multiplo del Q65) sono spente di serie. Senza toccare niente cambiano
 invece la pulizia dei WAV salvati, la disposizione della vista normale sugli schermi piccoli e, con i Filtri accesi,
 qualche stazione in più che si vede (vedi sotto).
 
@@ -362,8 +362,12 @@ Q65 e JT65 restano sperimentali e spenti di serie (voce 558, DK5EW).
   azzerano.
 - In EME il proprio 73 parte una volta sola e poi si torna al CQ. Col TCI a RX e TX separate il periodo T/R è giusto
   subito dopo il cambio di modo.
+- **Q65, FTOL multiplo** (voce 564, IC8TEM), scelta nuova spenta di serie: **☰ › Decodifica › Q65, FTOL multiplo
+  (finestre strette)**. La banda si divide in tante finestre strette e il decoder cerca in ognuna: si leggono più
+  chiamanti deboli insieme, anche accanto a uno forte. Nelle prove simulate a −30 dB, 8 chiamanti in 60A: 67 messaggi
+  letti su 128, di solito 38. Le finestre hanno un tempo massimo e non fanno tardare la risposta.
 
-Vedi il capitolo **EME**.
+Vedi «Q65, FTOL multiplo (finestre strette)» e il resto del capitolo **EME**.
 
 ## Mac e Linux
 
