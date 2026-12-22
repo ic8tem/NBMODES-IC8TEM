@@ -31390,6 +31390,11 @@ Il file rovinato è conservato come:
         <translation>scrittura di CALL3.TXT non riuscita</translation>
     </message>
     <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 adesso non si legge, forse lo sta usando un altro programma. Non è stato cambiato niente: si riprova più tardi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="332"/>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 nominativi — %2. Il precedente è in CALL3.bak.</translation>

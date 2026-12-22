@@ -68,6 +68,17 @@ namespace nbm
     QString mergedKey () const {return mergedKey_;}
     qint64 mergedSize () const {return mergedSize_;}
     bool outOfMemory () const {return outOfMemory_;}   // IC8TEM-Claude (22/12, voce 551): l'ultima fusione e' caduta
+    // il lavoro nel thread a parte: fonti scaricate -> CALL3.TXT. Anche per le prove (voce 673)
+    struct Outcome
+    {
+      bool ok {false};
+      QString text {};
+      bool unchanged {false};   // voce 566
+      QString key {};
+      qint64 size {0};
+    };
+    static Outcome mergeFiles (QString const& path, QString const& installed, QList<QByteArray> const& data,
+                               QString const& lastKey = {}, qint64 lastSize = 0);
     void start ();
     // IC8TEM-Claude (18/12, voce 486, sessione generale): alla chiusura. Gli scaricamenti in corso si fermano (CALL3.TXT
     // non e' ancora toccato, si riprova al prossimo avvio); la riscrittura gia' partita no: writeFuture la da' a
