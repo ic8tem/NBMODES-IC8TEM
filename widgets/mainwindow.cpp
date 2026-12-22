@@ -527,6 +527,10 @@ int volatile itone[MAX_NUM_SYMBOLS];   //Audio tones for all Tx symbols
 int volatile itone0[MAX_NUM_SYMBOLS];  //Dummy array, data not actually used
 int volatile icw[NUM_CW_SYMBOLS];      //Dits for CW ID
 dec_data_t& dec_data = *nbm::lazy_zero_new<dec_data_t> ();   // NBMODES-IC8TEM: pagine a zero su richiesta
+// IC8TEM-Claude (20/12, voce 550, G1): anche l'onda TX (57,7 MB) con le pagine a zero su richiesta. Prima la calloc la
+// impegnava tutta al primo TX (+52-57 MB di impegnata nei registri di IC8TEM) mentre FT8 ne scrive 2,4 MB. Registrato
+// qui, all'avvio, prima di qualsiasi nbm_foxwave ().
+[[maybe_unused]] static bool const s_nbmFoxwaveLazy = (nbm_foxwave_set_allocator (&nbm::lazy_zero_alloc_or_null), true);
 
 int outBufSize;
 int rc;
@@ -19014,7 +19018,9 @@ void MainWindow::updateFoxQSOsInProgressDisplay()
 void MainWindow::clearSuperFoxPreparedTx()
 {
   clearFoxTxMessages();
-  if (float * w = nbm_foxwave_if_allocated ()) std::memset (w, 0, NBM_FOXWAVE_N * sizeof (float));   // voce 89: mai chiesta = gia' a zero
+  // voce 89: mai chiesta = gia' a zero. Voce 550: lazy_zero azzera solo le pagine gia' impegnate (memset impegnerebbe
+  // tutti i 57,7 MB); se l'area non e' pigra fa memset come prima.
+  if (float * w = nbm_foxwave_if_allocated ()) nbm::lazy_zero (w, NBM_FOXWAVE_N * sizeof (float));
 }
 
 void MainWindow::abortSuperFoxTxStart()
