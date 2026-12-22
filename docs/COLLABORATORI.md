@@ -52,6 +52,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | DV6YDG | Rick | chiusura dopo 39 s su Mac Apple Silicon (macOS 27, «Thread stack size exceeded»), con il rapporto di crash di macOS | 545 |
 | IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
 | I5MZY | Massimo | riflessione sugli aerei (aircraft scatter) in 2 QSO, con il segnale passato da -21 a -15 quando NBMODES segnalava l'aereo sulla tratta; MSK144 su un PC con Q8200 e Windows 7 a 64 bit, dove gira bene; con Windows a 32 bit non andava bene | 556 |
+| CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 
