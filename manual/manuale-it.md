@@ -388,6 +388,11 @@ slot prima di lasciarlo». Se richiama, torna in coda. Vedi «Comandi sulla coda
 
 - **Niente più blocco alla chiusura** (voci 479 e 487): la radio si aspetta al massimo 10 secondi e CALL3.TXT si scrive
   in sottofondo; NBMODES si chiude anche se la radio o un collegamento non rispondono.
+- **Nessun QSO perso alla chiusura** (voce 585): prima di chiudersi NBMODES registra i QSO finiti che aspettano ancora:
+  quelli in coda, quelli confermati dal corrispondente mentre il tuo ultimo messaggio era in aria e quello della finestra
+  **Log QSO** rimasta aperta (se non lo vuoi nel log, premi **Annulla** in quella finestra prima di chiudere).
+- **Spegnimento di Windows** (voce 585): se spegni il PC con NBMODES aperto, la domanda «Vuoi chiudere?» non compare:
+  NBMODES registra i QSO, salva le impostazioni e si chiude.
 - **Avviso di blocco** (voce 487): se NBMODES resta fermo per 60 secondi, una finestra «NBMODES non risponde» lo dice e
   prepara sul Desktop un file zip per l'assistenza da mandare a IC8TEM. Puoi scegliere **Aspetta** o **Chiudi**.
 - **«Elenco nominativi…»** (voce 487): questa riga nella barra di stato compare mentre NBMODES rilegge l'elenco dei
@@ -3144,7 +3149,9 @@ primo QSO). Non vanno nel log di sempre, né in UDP, N1MM, Club Log, QRZ, Cloudl
 lavorati, anche dopo un riavvio e per le scelte «lavorate oggi». L'estratto ADIF della FT8 Activity li comprende. Quando
 spegni la Multi Answer (o chiudi il programma con la Multi Answer accesa) una
 finestra dice quanti QSO ci sono e dov'è il file, col pulsante **Apri cartella**: lo importi tu nel programma di log
-quando vuoi. Se il file non si può scrivere, il QSO va nel log di sempre (non si perde).
+quando vuoi. Se il file non si può scrivere, il QSO va nel log di sempre (non si perde). Quando chiudi NBMODES la finestra
+esce per ultima, a trasmissione e radio già ferme. Se invece NBMODES lo chiude un altro programma, un aggiornamento, un
+cambio di configurazione o lo spegnimento di Windows, nessuna finestra lo trattiene: te lo dice al prossimo avvio.
 
 ## Limiti e sblocco
 
@@ -5160,7 +5167,7 @@ una fonte sola.
   trasmissione né sopra un'altra finestra di dialogo, e non prende la tastiera: un Invio battuto durante un QSO non
   installa niente.
   - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
-    nessuna finestra di dialogo aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e
+    nessuna finestra di dialogo né **Log QSO** aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e
     gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
     la versione di prima e NBMODES riparte com'era. La copia di riserva si cancella da sola al primo avvio riuscito della

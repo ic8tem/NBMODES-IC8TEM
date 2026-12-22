@@ -70,6 +70,7 @@
 #include "NbmMshv.hpp"
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
+#include "NbmCloseOrder.hpp"   // voce 585
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
 #include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
 #include "NbmNewsRule.hpp"     // IC8TEM-Claude (18/12, voce 491 punto 6): novità della versione, una volta sola
@@ -5233,6 +5234,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // normale) e apre la finestra Collaudo con la checklist Multi Answer + MAP
   nbmSetupCollaudo ();
 #endif
+  QTimer::singleShot (5000, this, [this] {nbmMaSplitTellPrevious ();});   // voce 584
 
   // 1.1.1: 5 nuove funzioni con interfaccia (N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log)
   nbmSetupNewFeatures ();
@@ -21989,8 +21991,15 @@ void MainWindow::nbmSetupUpdater ()
   auto * t = new QTimer {this};
   connect (t, &QTimer::timeout, this, [this] {
       if (!m_nbmUpdater || !m_nbmUpdater->ready () || !m_nbmUpdater->enabled () || m_nbmAutoTestRunning) {m_nbmUpdateIdleTicks = 0; return;}
-      bool const idle = !m_transmitting && !m_auto && !m_tune && g_iptt == 0
-        && !QApplication::activeModalWidget () && !m_closing;
+      // IC8TEM-Claude (22/12, voce 585): si aspetta anche che l'operatore chiuda la finestra Log QSO (non e' modale: prima
+      // il riavvio la chiudeva come «Annulla» e il QSO, con quelli in coda, non andava nel log)
+      bool const logWindow = m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ());
+      bool const idle = nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
+                                                      QApplication::activeModalWidget () != nullptr, m_closing,
+                                                      logWindow, !m_pendingLogQsos.empty ()});
+      if (logWindow && !m_nbmUpdateLogTold)
+        LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiuda la finestra Log QSO");
+      m_nbmUpdateLogTold = logWindow;
       m_nbmUpdateIdleTicks = idle ? m_nbmUpdateIdleTicks + 1 : 0;
       if (m_nbmUpdateIdleTicks < 6) return;
       m_nbmUpdateIdleTicks = 0;

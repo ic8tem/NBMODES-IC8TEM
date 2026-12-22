@@ -1569,6 +1569,9 @@ private:
   // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, file della sessione e avviso a fine sessione
   bool nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode, QByteArray const& adif);
   void nbmMaSplitSessionEnd (bool closing);
+  static QString nbmMaSplitText (int qsos, QString const& nativeFile);   // voce 584
+  void nbmMaSplitTellPrevious ();   // voce 584: file delle sessioni finite con una chiusura senza operatore
+  void nbmMaSplitBox (QString const& text, QString const& dir);
   void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
@@ -1855,6 +1858,11 @@ private:
   void nbmTxSwitchOwe (bool rr73);           // messaggio finale partito tardi o tagliato: il QSO resta in sospeso
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
   void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
+  void nbmLogHeldQsosNow ();        // voce 585: QSO in sospeso, in coda o nella finestra Log QSO nel log adesso, senza finestre
+  void nbmWindowsSessionEnds ();    // voce 585: Windows si spegne, prima che Qt chiuda le finestre
+  static bool nbmAcceptExitPrompt (); // voce 584: risponde «Si'» alla domanda di uscita rimasta a video
+  bool m_nbmSwitchByProgram {false}; // voce 584: cambio di configurazione chiesto via UDP, nessuna domanda
+  bool m_nbmLogAtClose {false};     // voce 585: li sta registrando la chiusura (nessuna finestra)
   void nbmTxSwitchFlushOwed (QString const& keepCall, qint64 minAgeMs = 0);   // registra i QSO in sospeso gia' confermati
   void nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool noDialog);
   void nbmTxSwitchMaCapture (NbmMaSlot const& slot);
@@ -2702,6 +2710,8 @@ private:
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
+  bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
+
   void nbmSetupUpdater ();
   void nbmSetupCollaudo ();   // IC8TEM-Claude 4/12: solo nella build di collaudo (NBM_COLLAUDO)
   QWidget * m_nbmCollaudoWin {nullptr};
@@ -2811,6 +2821,8 @@ private:
   bool nbmTryShortPeriodDecode ();
   qint64 nbmDecodeClockMs () const;
   bool    m_nbmExitConfirmed=false;  // NBMODES-IC8TEM: chiusura gia' confermata (o chiesta via UDP)
+  bool    m_nbmExitByProgram=false;  // voce 584: Close via UDP arrivato col popup di uscita aperto (l'operatore non ha risposto)
+  bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
   bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
   bool    m_tx1_enabled_preference {true};
