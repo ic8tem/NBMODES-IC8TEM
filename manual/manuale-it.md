@@ -104,7 +104,8 @@ Questo manuale si apre anche dentro NBMODES, senza internet, in una finestra che
 tenerla aperta accanto alla finestra principale e continuare a usare NBMODES (cambiare banda, guardare le decodifiche…)
 mentre leggi.
 
-1. Scegli **☰ › Aiuto › Manuale NBMODES…**. Le voci di WSJT-X del menu Aiuto restano dove sono.
+1. Premi **F1**, oppure scegli **☰ › Manuale NBMODES…** (in fondo al menu; c'è anche in **☰ › Aiuto**). In JTTY e con i tasti F1-F6
+   alternativi F1 fa altro: usa il menu. Le voci di WSJT-X del menu Aiuto restano dove sono.
 2. Si apre la finestra **Manuale NBMODES**, con il cursore già nella riga di ricerca. In alto ci sono: **Indietro**, la
    riga **Cerca nel manuale (Ctrl+F)…**, le frecce **▲** e **▼** e **Apri il PDF**. Sotto, le pillole dei documenti
    (**Manuale** e **Wait and Pounce**), l'indice a sinistra e il testo a destra.
@@ -116,16 +117,19 @@ mentre leggi.
    - Il testo si apre alla sezione giusta e le parole cercate restano **evidenziate in giallo**.
    - Le maiuscole e gli accenti non contano; «trappola» e «trappole» si trovano a vicenda; basta l'inizio di una parola
      di almeno 4 lettere. Le sezioni che hanno **tutte** le parole stanno sopra, e contano di più le parole nel titolo.
+   - **Frasi, tasti e frequenze.** «Alt+C», «14.074» o una riga copiata dal PDF: in cima vanno le sezioni che le hanno scritte
+     così. Punti, virgole, trattini e apostrofi non contano.
    - Sinonimi comuni: «ROS» trova anche «SWR», «cascata» anche «waterfall», «nominativo» anche «callsign», e così via.
      Chi usa NBMODES in un'altra lingua può cercare anche con le parole inglesi dell'interfaccia.
    - Se non trovi niente, prova con meno parole o con una parola diversa: la finestra dice «Nessun risultato».
 4. **Voci di menu.** In cima ai risultati compaiono anche le voci di menu che contengono le parole cercate, con il loro
    percorso (per esempio «☰ › Vista › …»). Il clic **non esegue** la voce: sotto il testo compare «Dove si trova: ☰ › …»,
    così sai dove andarla a prendere.
-5. **▲ e ▼** cercano le parole scritte nella riga dentro la pagina aperta, una occorrenza alla volta.
+5. **▲ e ▼** cercano le parole scritte nella riga dentro la pagina aperta, una occorrenza alla volta, anche senza premere
+   Invio.
 6. I collegamenti dell'indice portano al capitolo; **Indietro** torna dove eri. Un clic sul testo chiude l'elenco dei
    risultati.
-7. **Apri il PDF** apre lo stesso manuale nel tuo lettore PDF, per stamparlo.
+7. **Apri il PDF** apre il manuale che stai leggendo (anche quello del Wait and Pounce) nel tuo lettore PDF, per stamparlo.
 8. **Esc** chiude l'elenco dei risultati e, se non c'è, la finestra.
 
 La ricerca avviene sul tuo computer, senza rete: l'indice si prepara nel primo istante dopo l'apertura, senza fermare la
@@ -6665,7 +6669,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 
 | Tasto | Cosa fa |
 |---|---|
-| F1 | Guida in linea di WSJT-X |
+| F1 | Questo manuale, nella finestra con la ricerca. La guida di WSJT-X è in **☰ › Aiuto** |
 | Maiusc+F1 | Avviso sul copyright |
 | F2 | Impostazioni (se sei a fine periodo, si aprono all'inizio del periodo dopo) |
 | F3 | Scorciatoie da tastiera |

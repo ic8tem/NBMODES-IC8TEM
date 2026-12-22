@@ -71,6 +71,7 @@ namespace
 
   QString cleanMenuText (QString t)
   {
+    t = t.section (QLatin1Char {'\t'}, 0, 0);   // voce 708: dopo il tabulatore c'e' il tasto («F1»), non il nome
     t.remove (QLatin1Char {'&'});
     return t.simplified ();
   }
@@ -93,6 +94,31 @@ namespace
     return QColor::fromRgbF (a.redF () * wa + b.redF () * (1. - wa), a.greenF () * wa + b.greenF () * (1. - wa),
                              a.blueF () * wa + b.blueF () * (1. - wa));
   }
+
+  // IC8TEM-Claude (23/12, voce 708): i colori scritti nell'HTML del manuale (template-qt.html) sono per la carta bianca. Col
+  // tema scuro il testo diventava chiaro ma i fondi di comandi, note e titoli di tabella restavano chiari: non si leggeva.
+  // Si cambiano qui, quando il documento si carica: l'HTML resta uno solo
+  class ManualBrowser final : public QTextBrowser
+  {
+  public:
+    using QTextBrowser::QTextBrowser;
+
+    QVariant loadResource (int type, QUrl const& name) override
+    {
+      auto const data = QTextBrowser::loadResource (type, name);
+      if (type != QTextDocument::HtmlResource || QVariant::ByteArray != data.type ()) return data;
+      ensurePolished ();
+      if (palette ().color (QPalette::Base).lightness () > 127) return data;
+      auto html = QString::fromUtf8 (data.toByteArray ());
+      auto const end = html.indexOf (QStringLiteral ("</style>"));
+      if (end < 0) return data;
+      auto style = html.left (end);
+      for (auto const& c : {QPair<char const *, char const *> {"#1f4e8c", "#8ab8f0"}, {"#333333", "#d8dde4"}, {"#555555", "#b4bcc6"},
+                            {"#eef2f7", "#333c48"}, {"#f3f6fa", "#2a323c"}, {"#e3eaf3", "#3a4655"}, {"#f6f8fb", "#262d36"}})
+        style.replace (QLatin1String {c.first}, QLatin1String {c.second});
+      return style + QStringLiteral ("a { color: #8ab8f0; }\n") + html.mid (end);
+    }
+  };
 
   // riga della tendina dei risultati: dove sta (piccolo, attenuato), titolo, pezzo di testo. I colori vengono dalla
   // tavolozza della lista (che il tema sovrascrive): niente colori fissi, cosi' si legge in ogni tema. Si disegna solo
@@ -165,7 +191,7 @@ namespace nbm
     , lang_ {manualLanguage (language)}
     , index_ {std::make_shared<manualSearch::Index> ()}
     , search_ {new QLineEdit {this}}
-    , browser_ {new QTextBrowser {this}}
+    , browser_ {new ManualBrowser {this}}
     , tree_ {new QTreeWidget {this}}
     , pills_ {new QButtonGroup {this}}
     , note_ {new QLabel {this}}
@@ -284,7 +310,8 @@ namespace nbm
       });
     connect (search_, &QLineEdit::textChanged, this, [this] (QString const&) {typing_->start ();});
     connect (typing_, &QTimer::timeout, this, [this] {runSearch ();});
-    connect (hlTimer_, &QTimer::timeout, this, [this] {clearHighlights ();});
+    // voce 708: dopo un minuto si toglie il giallo, ma ▲ e ▼ continuano fra le stesse parole
+    connect (hlTimer_, &QTimer::timeout, this, [this] {browser_->setExtraSelections ({});});
     connect (results_, &QListWidget::itemClicked, this, [this] (QListWidgetItem *) {openResult (results_->currentRow ());});
     connect (next, &QPushButton::clicked, this, [this] {findInPage (false);});
     connect (prev, &QPushButton::clicked, this, [this] {findInPage (true);});
@@ -424,7 +451,8 @@ namespace nbm
           auto p = path;
           p << text;
           if (a->menu ()) walk (a->menu (), p);
-          else menus_ << MenuEntry {a, p};
+          // voce 708: il manuale sta in Aiuto e in fondo a ☰: un risultato solo
+          else if (std::none_of (menus_.cbegin (), menus_.cend (), [a] (MenuEntry const& m) {return m.action == a;})) menus_ << MenuEntry {a, p};
         }
     };
     // voce 568: con le voci in orizzontale gli stessi menu stanno anche nella barra: si contano una volta, da ☰
@@ -546,6 +574,7 @@ namespace nbm
     QElapsedTimer t;
     t.start ();
     lastStems_ = index_->queryStems (query);
+    lastQuery_ = query;
 
     // voci di menu: tutte le parole cercate nel percorso (parole di almeno due lettere)
     QVector<int> menuHits;
@@ -656,13 +685,17 @@ namespace nbm
     selectInTree (s.doc, s.anchor);
     updateBack ();
     // dopo che il testo e' a posto: parole cercate evidenziate nella sezione
-    QTimer::singleShot (0, this, [this, anchor = s.anchor, stems = lastStems_] {highlightSection (anchor, stems);});
+    QTimer::singleShot (0, this, [this, anchor = s.anchor, stems = lastStems_, query = lastQuery_] {highlightSection (anchor, stems, query);});
   }
 
   // le parole cercate in giallo nella sezione aperta (fino al titolo dopo, al massimo 400 blocchi)
-  void ManualWindow::highlightSection (QString const& anchor, QStringList const& stems)
+  void ManualWindow::highlightSection (QString const& anchor, QStringList const& stems, QString const& query)
   {
     clearHighlights ();
+    hlQuery_ = query;
+    // voce 708: se la frase c'e' com'e' scritta («Alt+C», «14.074», una riga del PDF) si accende lei, non ogni «c» o «14»
+    auto const phrase = manualSearch::phraseWords (query);
+    QList<QTextEdit::ExtraSelection> phrases;
     auto * doc = browser_->document ();
     QTextBlock start;
     for (auto b = doc->begin (); b.isValid () && !start.isValid (); b = b.next ())
@@ -685,6 +718,16 @@ namespace nbm
           }
         first = false;
         auto const text = b.text ();
+        auto select = [&] (int from, int length) {
+            QTextEdit::ExtraSelection sel;
+            sel.cursor = QTextCursor {doc};
+            sel.cursor.setPosition (b.position () + from);
+            sel.cursor.setPosition (b.position () + from + length, QTextCursor::KeepAnchor);
+            sel.format.setBackground (yellow);
+            sel.format.setForeground (Qt::black);
+            return sel;
+          };
+        for (auto const& span : manualSearch::phraseSpans (text, phrase)) phrases << select (span.first, span.second);
         auto m = wordRe.globalMatch (text);
         while (m.hasNext ())
           {
@@ -696,17 +739,20 @@ namespace nbm
               for (auto c : cap)
                 if (manualSearch::isCjk (c) && manualSearch::Index::wordMatches (QString {c}, stems)) {hit = true; break;}
             if (!hit) continue;
-            QTextEdit::ExtraSelection sel;
-            sel.cursor = QTextCursor {doc};
-            sel.cursor.setPosition (b.position () + mm.capturedStart ());
-            sel.cursor.setPosition (b.position () + mm.capturedEnd (), QTextCursor::KeepAnchor);
-            sel.format.setBackground (yellow);
-            sel.format.setForeground (Qt::black);
-            highlights_ << sel;
+            highlights_ << select (mm.capturedStart (), mm.capturedLength ());
           }
       }
+    if (!phrases.isEmpty ()) highlights_ = phrases;
     browser_->setExtraSelections (highlights_);
     highlightIndex_ = -1;
+    // voce 708: in una sezione lunga la parola puo' stare sotto il bordo: si scende fino a vederla
+    if (!highlights_.isEmpty ())
+      {
+        auto const r = browser_->cursorRect (highlights_.first ().cursor);
+        int const seen = browser_->viewport ()->height ();
+        if (r.bottom () > seen)
+          browser_->verticalScrollBar ()->setValue (browser_->verticalScrollBar ()->value () + r.top () - seen / 3);
+      }
     // le parole restano in giallo finche' non apri altro; si tolgono da sole dopo un minuto
     hlTimer_->start ();
   }
@@ -715,16 +761,54 @@ namespace nbm
   {
     hlTimer_->stop ();
     highlights_.clear ();
+    hlQuery_.clear ();
     highlightIndex_ = -1;
     browser_->setExtraSelections ({});
   }
 
-  // ▲ e ▼: fra le parole evidenziate della pagina (quelle della ricerca, con radici e sinonimi); senza evidenziazione
-  // cercano il testo scritto nella riga, lettera per lettera
+  // IC8TEM-Claude (23/12, voce 708): dal cursore in avanti (o indietro), poi dall'altro capo del documento: la frase com'e'
+  // scritta, o senza frase una qualsiasi delle parole. Si guarda un paragrafo alla volta e ci si ferma al primo buono
+  bool ManualWindow::findWords (QStringList const& phrase, QStringList const& stems, bool backward)
+  {
+    auto * doc = browser_->document ();
+    auto const cursor = browser_->textCursor ();
+    int const from = backward ? cursor.selectionStart () : cursor.selectionEnd ();
+    auto const start = doc->findBlock (from);
+    auto b = start;
+    for (int seen = 0; b.isValid () && seen <= doc->blockCount (); ++seen)
+      {
+        auto spans = manualSearch::phraseSpans (b.text (), phrase);
+        if (phrase.isEmpty ())
+          for (auto const& t : manualSearch::tokens (b.text ()))
+            if (manualSearch::Index::wordMatches (t.word, stems)) spans << qMakePair (t.pos, t.length);
+        if (backward) std::reverse (spans.begin (), spans.end ());
+        for (auto const& s : spans)
+          {
+            int const pos = b.position () + s.first;
+            // nel paragrafo di partenza, la prima volta, solo quello che sta oltre il cursore
+            if (seen == 0 && (backward ? pos + s.second > from : pos < from)) continue;
+            QTextCursor c {doc};
+            c.setPosition (pos);
+            c.setPosition (pos + s.second, QTextCursor::KeepAnchor);
+            browser_->setTextCursor (c);
+            browser_->ensureCursorVisible ();
+            return true;
+          }
+        b = backward ? b.previous () : b.next ();
+        if (!b.isValid ()) b = backward ? doc->lastBlock () : doc->begin ();
+      }
+    return false;
+  }
+
+  // ▲ e ▼: fra le parole evidenziate della pagina (quelle della ricerca, con radici e sinonimi). Voce 708: se nella riga
+  // c'e' gia' un'altra ricerca, o niente e' evidenziato, le parole della riga in tutta la pagina, con le stesse regole
+  // dell'elenco (accenti, apostrofi, maiuscole, frase o parole sparse)
   void ManualWindow::findInPage (bool backward)
   {
     note_->setVisible (false);
-    if (!highlights_.isEmpty ())
+    hideResults ();   // voce 708: la tendina copriva la parola trovata
+    auto const text = search_->text ().trimmed ();
+    if (!highlights_.isEmpty () && (text.isEmpty () || text == hlQuery_))
       {
         auto const n = highlights_.size ();
         highlightIndex_ = backward ? (highlightIndex_ <= 0 ? n - 1 : highlightIndex_ - 1) : (highlightIndex_ + 1) % n;
@@ -732,15 +816,12 @@ namespace nbm
         browser_->ensureCursorVisible ();
         return;
       }
-    auto const text = search_->text ().trimmed ();
     if (text.isEmpty ()) return;
-    QTextDocument::FindFlags const flags = backward ? QTextDocument::FindBackward : QTextDocument::FindFlags {};
-    if (browser_->find (text, flags)) return;
-    // ricomincia dall'inizio (o dalla fine) del documento
-    auto cursor = browser_->textCursor ();
-    cursor.movePosition (backward ? QTextCursor::End : QTextCursor::Start);
-    browser_->setTextCursor (cursor);
-    if (browser_->find (text, flags)) return;
+    if (!highlights_.isEmpty ()) clearHighlights ();
+    auto const phrase = manualSearch::phraseWords (text);
+    // l'indice dice se la frase c'e'. Fra due celle di una tabella c'e' solo per lui: allora le parole, una alla volta
+    if (index_->hasPhrase (currentDoc_, phrase) && findWords (phrase, {}, backward)) return;
+    if (findWords ({}, index_->queryStems (text), backward)) return;
     note_->setText (tr ("Not found: %1").arg (text));
     note_->setVisible (true);
   }
@@ -820,6 +901,8 @@ namespace nbm
   {
     note_->setVisible (false);
     auto lang = lang_;
+    // voce 708: dalla pillola «Wait and Pounce» si apre il suo PDF (manual_wp-it.html -> NBMODES-manuale-wp-it.pdf)
+    if (currentDoc_ > 0) lang = QFileInfo {docs_[currentDoc_].resource}.completeBaseName ().mid (7);
     if (!QFile::exists (pdfResource (lang))) lang = QStringLiteral ("it");
     // copia in una cartella temporanea: il lettore PDF del sistema non legge dentro l'eseguibile
     auto const path = QDir {QDir::tempPath ()}.filePath (QStringLiteral ("NBMODES-manuale-%1.pdf").arg (lang));

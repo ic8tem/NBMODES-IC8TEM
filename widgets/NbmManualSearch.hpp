@@ -137,6 +137,56 @@ namespace nbm
       return out;
     }
 
+    // IC8TEM-Claude (23/12, voce 708): le stesse parole di words (), con il posto nel testo
+    struct Token {int pos {0}; int length {0}; QString word;};
+    inline QVector<Token> tokens (QString const& text)
+    {
+      static QRegularExpression const re {QStringLiteral ("[\\p{L}\\p{N}]+")};
+      QVector<Token> out;
+      auto it = re.globalMatch (text);
+      while (it.hasNext ())
+        {
+          auto const m = it.next ();
+          int from = m.capturedStart ();
+          auto put = [&] (int to) {
+            if (to > from) out << Token {from, to - from, fold (text.mid (from, to - from))};
+            from = to;
+          };
+          for (int i = m.capturedStart (); i < m.capturedEnd (); ++i)
+            if (isCjk (text[i])) {put (i); put (i + 1);}
+          put (m.capturedEnd ());
+        }
+      return out;
+    }
+
+    // frase cercata («Alt+C», «14.074», una riga copiata dal PDF): tutte le parole di fila, senza guardare segni, accenti
+    // e maiuscole. L'ultima puo' essere ancora da finire, ma solo da tre lettere in su: «Alt+C» non e' «Alt+Cerca».
+    // Vuota con una parola sola: li' basta la ricerca di sempre
+    inline QStringList phraseWords (QString const& query)
+    {
+      auto const w = words (query);
+      return w.size () > 1 ? w : QStringList {};
+    }
+
+    inline QVector<QPair<int, int>> phraseSpans (QString const& text, QStringList const& phrase)
+    {
+      QVector<QPair<int, int>> out;
+      int const n = phrase.size ();
+      if (n < 2) return out;
+      auto const t = tokens (text);
+      for (int i = 0; i + n <= t.size (); ++i)
+        {
+          int k = 0;
+          while (k < n - 1 && t[i + k].word == phrase[k]) ++k;
+          if (k < n - 1) continue;
+          auto const& last = t[i + k];
+          if (last.word != phrase[k] && !(phrase[k].size () > 2 && last.word.startsWith (phrase[k]))) continue;
+          out << qMakePair (t[i].pos, last.pos + last.length - t[i].pos);
+          i += k;
+        }
+      return out;
+    }
+
     // parole vuote (italiano e inglese): da sole non fanno trovare niente e non contano nella ricerca
     inline bool isStopWord (QString const& w)
     {
@@ -310,6 +360,7 @@ namespace nbm
       int section {-1};
       double score {0.};
       int matched {0};           // quante parole della ricerca ci sono
+      bool phrase {false};       // voce 708: ci sono tutte di fila, come sono scritte
       QString snippet;           // HTML: pezzo di testo con le parole in grassetto
     };
 
@@ -321,9 +372,18 @@ namespace nbm
         for (auto const& s : sections)
           {
             Doc d;
-            for (auto const& w : words (s.title)) {d.title[stem (w)] += 1; d.len += 1;}
+            // voce 708: le parole di fila, un a capo fra un paragrafo e l'altro, per trovare le frasi (UTF-8: meta' memoria)
+            auto keep = [&d] (QStringList const& all) {d.flat += ' '; d.flat += all.join (QLatin1Char {' '}).toUtf8 (); d.flat += " \n";};
+            auto const title = words (s.title);
+            for (auto const& w : title) {d.title[stem (w)] += 1; d.len += 1;}
+            keep (title);
             for (auto const& b : s.blocks)
-              for (auto const& w : words (b)) {d.body[stem (w)] += 1; d.len += 1;}
+              {
+                auto const body = words (b);
+                for (auto const& w : body) {d.body[stem (w)] += 1; d.len += 1;}
+                keep (body);
+              }
+            d.flat.squeeze ();
             QSet<QString> seen;
             for (auto k = d.title.cbegin (); k != d.title.cend (); ++k) seen << k.key ();
             for (auto k = d.body.cbegin (); k != d.body.cend (); ++k) seen << k.key ();
@@ -370,12 +430,23 @@ namespace nbm
         return out;
       }
 
+      // voce 708: la frase c'e' in una sezione di questo documento?
+      bool hasPhrase (int doc, QStringList const& phrase) const
+      {
+        auto const wanted = needle (phrase);
+        if (wanted.isEmpty ()) return false;
+        for (int i = 0; i < docs_.size (); ++i) if (sections_[i].doc == doc && docs_[i].flat.contains (wanted)) return true;
+        return false;
+      }
+
       // ricerca: le migliori max sezioni, in ordine
       QVector<Hit> search (QString const& query, int max = 25) const
       {
         QVector<Hit> hits;
         auto const ts = terms (query);
         if (ts.isEmpty () || sections_.isEmpty ()) return hits;
+        auto const phrase = phraseWords (query);
+        auto const wanted = needle (phrase);
         double const avg = double (totalLen_) / sections_.size ();
         double const k1 = 1.2, b = 0.75, N = sections_.size ();
         for (int i = 0; i < docs_.size (); ++i)
@@ -402,15 +473,17 @@ namespace nbm
             h.section = i;
             h.score = score;
             h.matched = matched;
+            h.phrase = matched == ts.size () && !wanted.isEmpty () && d.flat.contains (wanted);
             hits << h;
           }
         std::sort (hits.begin (), hits.end (), [] (Hit const& a, Hit const& b2) {
+            if (a.phrase != b2.phrase) return a.phrase;
             if (a.matched != b2.matched) return a.matched > b2.matched;
             return a.score > b2.score;
           });
         if (hits.size () > max) hits.resize (max);
         auto const marks = queryStems (query);
-        for (auto& h : hits) h.snippet = snippet (sections_[h.section], marks);
+        for (auto& h : hits) h.snippet = snippet (sections_[h.section], marks, h.phrase ? phrase : QStringList {});
         return hits;
       }
 
@@ -446,14 +519,27 @@ namespace nbm
         QHash<QString, int> title;
         QHash<QString, int> body;
         int len {0};
+        QByteArray flat;
       };
 
+      static QByteArray needle (QStringList const& phrase)
+      {
+        if (phrase.size () < 2) return {};
+        QByteArray out {" "};
+        out += phrase.join (QLatin1Char {' '}).toUtf8 ();
+        if (phrase.last ().size () <= 2) out += ' ';
+        return out;
+      }
+
       // il blocco con piu' parole cercate, tagliato attorno alla prima, con le parole in grassetto
-      static QString snippet (Section const& s, QStringList const& flat)
+      static QString snippet (Section const& s, QStringList const& flat, QStringList const& phrase)
       {
         int bestBlock = -1, bestCount = 0;
-        for (int i = 0; i < s.blocks.size (); ++i)
+        QVector<QPair<int, int>> marks;
+        for (int i = 0; i < s.blocks.size () && marks.isEmpty (); ++i)
           {
+            marks = phraseSpans (s.blocks[i], phrase);   // voce 708: prima il paragrafo con la frase intera
+            if (!marks.isEmpty ()) {bestBlock = i; break;}
             int count = 0;
             for (auto const& w : words (s.blocks[i])) if (wordMatches (w, flat)) ++count;
             if (count > bestCount) {bestCount = count; bestBlock = i;}
@@ -461,10 +547,9 @@ namespace nbm
         auto const text = bestBlock < 0 ? (s.blocks.isEmpty () ? QString {} : s.blocks.first ()) : s.blocks[bestBlock];
         // posizione della prima parola trovata, per partire un po' prima
         static QRegularExpression const re {QStringLiteral ("[\\p{L}\\p{N}]+")};
-        int first = -1;
+        int first = marks.isEmpty () ? -1 : marks.first ().first;
         auto it = re.globalMatch (text);
-        QVector<QPair<int, int>> marks;
-        while (it.hasNext ())
+        if (first < 0) while (it.hasNext ())
           {
             auto const m = it.next ();
             if (wordMatches (m.captured (), flat))

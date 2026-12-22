@@ -103,7 +103,8 @@ Common mistake: turning on all the decoders «to decode more». On a slow PC the
 This manual also opens inside NBMODES, without internet, in a window that **does not block the program**: you can keep
 it open next to the main window and carry on using NBMODES (change band, watch the decodes…) while you read.
 
-1. Choose **☰ › Help › NBMODES manual…**. The WSJT-X entries of the Help menu stay where they are.
+1. Press **F1**, or choose **☰ › NBMODES manual…** (at the bottom of the menu; it is also in **☰ › Help**). In JTTY and with the
+   alternate F1-F6 keys F1 does something else: use the menu. The WSJT-X entries of the Help menu stay where they are.
 2. The **NBMODES manual** window opens, with the cursor already in the search line. At the top there are: **Back**, the
    **Search the manual (Ctrl+F)…** line, the **▲** and **▼** arrows and **Open PDF**. Below, the document pills
    (**Manual** and **Wait and Pounce**), the contents on the left and the text on the right.
@@ -115,15 +116,18 @@ it open next to the main window and carry on using NBMODES (change band, watch t
    - The text opens at the right section and the words you searched stay **highlighted in yellow**.
    - Capital letters and accents do not matter; «trap» and «traps» find each other; the beginning of a word of at least
      4 letters is enough. The sections that have **all** the words come first, and words in the title count more.
+   - **Phrases, keys and frequencies.** «Alt+C», «14.074» or a line copied from the PDF: the sections that have them written
+     that way come first. Dots, commas, hyphens and apostrophes do not count.
    - Common synonyms: «SWR» also finds «ROS», «waterfall» also «cascata», «callsign» also «nominativo», and so on.
    - If you find nothing, try fewer words or a different word: the window says «Nothing found».
 4. **Menu entries.** At the top of the results you also see the menu entries that contain the words, with their path (for
    example «☰ › View › …»). A click does **not run** the entry: under the text you read «Where it is: ☰ › …», so you
    know where to find it.
-5. **▲ and ▼** look for the words typed in the line inside the open page, one occurrence at a time.
+5. **▲ and ▼** look for the words typed in the line inside the open page, one occurrence at a time, even without pressing
+   Enter.
 6. The links in the contents take you to the chapter; **Back** returns to where you were. A click on the text closes the
    list of results.
-7. **Open PDF** opens the same manual in your PDF reader, to print it.
+7. **Open PDF** opens the manual you are reading (the Wait and Pounce one too) in your PDF reader, to print it.
 8. **Esc** closes the list of results and, when there is none, the window.
 
 The search runs on your computer, without a network: the index is prepared in the first moment after opening, without
@@ -6000,7 +6004,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 
 | Key | What it does |
 |---|---|
-| F1 | WSJT-X online user guide |
+| F1 | This manual, in the window with the search. The WSJT-X guide is in **☰ › Help** |
 | Shift+F1 | Copyright notice |
 | F2 | Settings (if you are at the end of the period, they open at the start of the next period) |
 | F3 | Keyboard shortcuts |
