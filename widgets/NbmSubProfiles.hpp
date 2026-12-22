@@ -65,10 +65,18 @@ namespace nbm
     // salvataggio nel .ini: gruppo NBM/SubProfiles, elenco «List» e indice del profilo attivo «Active»
     constexpr char const * kGroup = "NBM/SubProfiles";
 
-    inline QList<Profile> loadList (QSettings * s)
+    // IC8TEM-Claude (22/12, voce 650, IC8TEM: «un sistema di profili leggero che cambi solo call e locatore, ed un sistema di
+    // profili pesante»): l'elenco dei leggeri e' uno solo per tutti i profili completi (NbmFullProfiles.hpp). Sta nel gruppo
+    // comune del .ini, che il cambio di profilo completo non tocca. In NBM/SubProfiles resta la copia, per chi torna a una
+    // versione vecchia, con «Shared» = l'elenco com'era quando e' entrato in quello comune. L'attivo resta di ogni completo
+    constexpr char const * kShared = "NbmMultiSettingsShared/SubProfiles";
+
+    inline bool sharedReady (QSettings * s) {return s->contains (QString {"%1/Ready"}.arg (kShared));}
+
+    inline QList<Profile> loadListAt (QSettings * s, QString const& group)
     {
       QList<Profile> r;
-      s->beginGroup (kGroup);
+      s->beginGroup (group);
       int const n = s->beginReadArray ("List");
       for (int i = 0; i < n; ++i)
         {
@@ -80,15 +88,11 @@ namespace nbm
       return r;
     }
 
-    inline int loadActive (QSettings * s, int count)
-    {
-      auto const a = s->value (QString {"%1/Active"}.arg (kGroup), 0).toInt ();
-      return a >= 0 && a < count ? a : 0;
-    }
+    inline QList<Profile> loadList (QSettings * s) {return loadListAt (s, sharedReady (s) ? kShared : kGroup);}
 
-    inline void saveAll (QSettings * s, QList<Profile> const& list, int active)
+    inline void saveListAt (QSettings * s, QString const& group, QList<Profile> const& list)
     {
-      s->beginGroup (kGroup);
+      s->beginGroup (group);
       s->remove ("List");
       s->beginWriteArray ("List", list.size ());
       for (int i = 0; i < list.size (); ++i)
@@ -99,8 +103,95 @@ namespace nbm
           s->setValue ("Grid", list[i].grid);
         }
       s->endArray ();
-      s->setValue ("Active", active);
       s->endGroup ();
+    }
+
+    inline QString textOf (QList<Profile> const& list)
+    {
+      QStringList r;
+      for (auto const& p : list) r << p.name + '\t' + p.call + '\t' + p.grid;
+      return r.join ('\n');
+    }
+
+    // il leggero con questo nominativo e locatore: «prefer» se coincide, se no il primo; -1 = nessuno
+    inline int find (QList<Profile> const& list, QString const& call, QString const& grid, int prefer = -1)
+    {
+      auto same = [&] (Profile const& p) {
+        return 0 == p.call.trimmed ().compare (call.trimmed (), Qt::CaseInsensitive)
+          && 0 == p.grid.trimmed ().compare (grid.trimmed (), Qt::CaseInsensitive);
+      };
+      if (prefer >= 0 && prefer < list.size () && same (list[prefer])) return prefer;
+      for (int i = 0; i < list.size (); ++i) if (same (list[i])) return i;
+      return -1;
+    }
+
+    inline QString freeName (QList<Profile> const& list, QString const& wanted)
+    {
+      auto used = [&list] (QString const& n) {
+        for (auto const& p : list) if (0 == p.name.trimmed ().compare (n, Qt::CaseInsensitive)) return true;
+        return false;
+      };
+      auto const base = wanted.trimmed ();
+      auto name = base;
+      for (int k = 2; used (name); ++k) name = QStringLiteral ("%1 (%2)").arg (base).arg (k);
+      return name;
+    }
+
+    // unisce «more» ad «all» senza togliere niente: chi c'e' gia' con lo stesso nominativo e locatore non si ripete
+    inline bool merge (QList<Profile>& all, QList<Profile> const& more)
+    {
+      if (all.isEmpty ()) {all = more; return !more.isEmpty ();}   // il primo elenco resta com'e'
+      bool added {false};
+      for (auto p : more)
+        {
+          if (p.call.trimmed ().isEmpty () || find (all, p.call, p.grid) >= 0) continue;
+          p.name = freeName (all, p.name);
+          all << p;
+          added = true;
+        }
+      return added;
+    }
+
+    // a ogni finestra nuova: gli elenchi dei profili completi non ancora entrati in quello comune (versioni vecchie) si uniscono.
+    // others = nomi, come nel .ini, dei profili completi non in uso. «s» senza gruppi aperti. Vero se l'elenco e' cambiato
+    inline bool shareLists (QSettings * s, QStringList const& others)
+    {
+      bool const ready = sharedReady (s);
+      auto all = ready ? loadListAt (s, kShared) : QList<Profile> {};
+      QStringList groups {QString::fromLatin1 (kGroup)};
+      for (auto const& n : others) groups << QStringLiteral ("MultiSettings/%1/%2").arg (n, QString::fromLatin1 (kGroup));
+      bool changed {false};
+      for (auto const& g : groups)
+        {
+          auto const list = loadListAt (s, g);
+          auto const text = textOf (list);
+          // il segno vale solo se l'elenco comune c'e': un profilo copiato in un'altra istanza arriva gia' segnato
+          if (list.isEmpty () || (ready && s->value (g + QStringLiteral ("/Shared")).toString () == text)) continue;
+          changed |= merge (all, list);
+          s->setValue (g + QStringLiteral ("/Shared"), text);
+        }
+      if (changed || (!ready && !all.isEmpty ()))
+        {
+          saveListAt (s, kShared, all);
+          s->setValue (QString {"%1/Ready"}.arg (kShared), true);
+          s->sync ();
+        }
+      return changed;
+    }
+
+    inline int loadActive (QSettings * s, int count)
+    {
+      auto const a = s->value (QString {"%1/Active"}.arg (kGroup), 0).toInt ();
+      return a >= 0 && a < count ? a : 0;
+    }
+
+    inline void saveAll (QSettings * s, QList<Profile> const& list, int active)
+    {
+      saveListAt (s, kGroup, list);
+      s->setValue (QString {"%1/Active"}.arg (kGroup), active);
+      s->setValue (QString {"%1/Shared"}.arg (kGroup), textOf (list));
+      saveListAt (s, kShared, list);
+      s->setValue (QString {"%1/Ready"}.arg (kShared), true);
       s->sync ();
     }
 

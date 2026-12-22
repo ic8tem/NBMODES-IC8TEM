@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adres en poort van de TCI-server voor deze configuratie.
+        <translation>Adres en poort van de TCI-server voor dit profiel.
 Leeg = localhost:40001.
 ExpertSDR3 / SunSDR: poort 40001; Thetis: poort 50001.
 Voeg #2 toe om de tweede ontvanger te gebruiken (bijv. localhost:40001#2).
@@ -2812,6 +2812,10 @@ Fout: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stations die mij roepen, blijven in beeld terwijl de lijst scrolt: klik om de regel te tonen, dubbelklik om te antwoorden</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Deze regel komt uit het vorige profiel: alleen de roepnaam wordt overgenomen, er wordt niets uitgezonden.</translation>
     </message>
 </context>
 <context>
@@ -17248,6 +17252,248 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Inverterende transponder: de uplink moet in LSB worden uitgezonden (zet Instellingen › Radio › Modus op “Geen” en zet de TX-VFO op de radio in LSB/LSB-D), anders komen de FT8-tonen omgekeerd aan.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Profiel hernoemen</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Het nieuwe profiel is een kopie van het profiel dat in gebruik is.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Nu overschakelen naar dit profiel en daarna radio en audio kiezen in Instellingen</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>De naam mag geen / of \ bevatten.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>De antennetuner is bezig: wacht tot hij klaar is voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer is bezig met enkele stations: wacht tot het klaar is, of zet het uit, voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Zet Hunt W&amp;P+ uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Zet de calllock uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Er worden QSO&apos;s geïmporteerd: wacht tot dat klaar is voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Sluit het open venster voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Wisselen van profiel: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Radio en audio afsluiten…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Profiel openen…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Instellingen lezen…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Radio en audio starten…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profielen: radio, audio en instellingen</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Elk profiel heeft zijn eigen radio, audio en instellingen, en zijn eigen callsign en locator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>In gebruik</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio-ingang</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Overschakelen naar dit profiel</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nieuw…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Hernoemen…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Het profiel dat in gebruik is, kan niet worden verwijderd: schakel eerst over naar een ander.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Het instellingenbestand kan niet worden geschreven: er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Het profiel %1 verwijderen, met zijn radio, zijn audio en al zijn instellingen?
+Dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Er is geen profiel met de naam %1. Het programma heeft het laatst gebruikte profiel geopend: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 of QMAP is nog open, maar het profiel %1 stuurt er geen signaal naartoe.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Callsign en locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio en instellingen</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nieuw, hernoemen, verwijderen…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio en instellingen: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profiel: callsign en locator, of radio, audio en instellingen; de decodes blijven staan</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profiel</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profielnaam</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 waarden worden toegepast bij de volgende start van NBMODES (wachtwoorden, vensterposities, andere profielen, mappen, radiopoorten, geluidskaarten, callsign en locator blijven zoals ze zijn). Doorgaan?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nieuw profiel</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Profiel bewerken</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Voer een naam in.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Die naam is al in gebruik.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Voer een geldige callsign in.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Voer een locator in zoals JN35 of JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Stop met zenden voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Zet TX inschakelen en Tune uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Er is een QSO bezig: rond deze af of wis de DX-call voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Sluit het venster QSO loggen voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Log de voltooide QSO voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profielen</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Je wijzigingen zijn niet opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Profiel verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Het profiel %1 verwijderen?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Verwijderen…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nieuw profiel…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Dit profiel bewerken…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Dit profiel verwijderen…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>De Fox heeft nog lopende QSO&apos;s: rond ze af, of druk op &apos;Resetten&apos;, voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Enkele QSO&apos;s van dit profiel wachten nog op verzending naar Wavelog, QRZ.com of Club Log: ze worden niet verzonden. Ze blijven in het log.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profiel: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profiel 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nieuw profiel: naam, callsign en locator</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20016,8 +20262,8 @@ Voorbeeld: radio op 144 MHz om 10368 MHz weer te geven -&gt; offset -10224 MHz.<
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Wijzigingen worden van kracht na herstart van WSJT-X. Gedeeld door alle stationsconfiguraties in deze instantie.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Wijzigingen worden van kracht na herstart van NBMODES. Gedeeld door alle profielen in deze instantie.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20399,8 +20645,8 @@ stille periode waarin wordt gedecodeerd.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bij afsluiten DX-call en DX-grid niet bewaren: ze zijn leeg bij de volgende start. Wisselen van configuratie herstart het programma, dus dan worden ze ook geleegd.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bij afsluiten DX-call en DX-grid niet bewaren: ze zijn leeg bij de volgende start. Overschakelen naar een profiel met eigen radio, audio en instellingen opent het venster opnieuw, dus dan worden ze ook geleegd.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22740,6 +22986,10 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Configuratiewijzigingen verwerpen (Annuleren) of toepassen (OK), inclusief&lt;/p&gt;&lt;p&gt;het resetten van de radio-interface en het toepassen van eventuele geluidskaartwijzigingen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zet de radio via CAT uit wanneer je NBMODES afsluit en dat bevestigt. Nooit tijdens een uitzending of met TX ingeschakeld, na een CAT-fout of een crash, als de CAT herstart, bij het wisselen van profiel of het bijwerken van het programma, of zolang NBMODES de radio deelt (Rigctl- of TCI-server). Hamlib en ingebouwde CAT op een seriële poort of USB-poort; geen TCI- of netwerkradio&apos;s. Standaard uit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27317,6 +27567,63 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dubbelklik op een kleur om hem te bewerken.&lt;/p&gt;&lt;p&gt;Rechtsklik om kleuren in te voegen of te verwijderen.&lt;/p&gt;&lt;p&gt;Kleuren bovenaan staan voor zwakke signalen&lt;/p&gt;&lt;p&gt;en kleuren onderaan voor sterke&lt;/p&gt;&lt;p&gt;signalen. Je kunt tot 256 kleuren hebben.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Twee soorten profielen: alleen callsign en locator, of radio, audio en alle instellingen.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Deze profielen wijzigen alleen callsign en locator, meteen: radio, audio en instellingen blijven zoals ze zijn.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Deze profielen wijzigen alles: radio, audio, instellingen, callsign en locator. Het venster sluit en gaat na een paar seconden weer open.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Gebruikt de callsign en de locator van dit profiel. Radio en audio veranderen niet.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>De lijst van de profielen met radio, audio en instellingen: een profiel maken, hernoemen of verwijderen.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Schakelt over naar de radio, de audio en alle instellingen van dit profiel. De decodes op het scherm blijven staan.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Maakt nog een profiel, bijvoorbeeld voor portabel werken of een speciale callsign.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Wijzigt de naam en de callsign van het profiel dat in gebruik is.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Verwijdert het profiel dat in gebruik is, na een bevestiging.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profiel in gebruik: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profiel gevraagd met --config: %1 (niet toegepast door --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profiel in gebruik</translation>
     </message>
 </context>
 </TS>

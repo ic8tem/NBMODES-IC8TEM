@@ -505,7 +505,7 @@ namespace nbm
       // gli schermi si leggono solo nel thread dell'interfaccia: lo zip si prepara in un altro thread
       t += in.screens.isEmpty () && QThread::currentThread () == QCoreApplication::instance ()->thread () ? screensText () : in.screens;
       t += QLatin1Char {'\n'};
-      line (QStringLiteral ("Configurazione in uso"), iniValue (ini, QStringLiteral ("MultiSettings"), QStringLiteral ("CurrentName")));
+      line (QStringLiteral ("Profilo in uso"), iniValue (ini, QStringLiteral ("MultiSettings"), QStringLiteral ("CurrentName")));
       line (QStringLiteral ("Audio ingresso"), cfg ("SoundInName") + QStringLiteral (" (canale ") + cfg ("AudioInputChannel") + QStringLiteral (")"));
       line (QStringLiteral ("Audio uscita"), cfg ("SoundOutName") + QStringLiteral (" (canale ") + cfg ("AudioOutputChannel") + QStringLiteral (")"));
       line (QStringLiteral ("Radio"), cfg ("Rig"));

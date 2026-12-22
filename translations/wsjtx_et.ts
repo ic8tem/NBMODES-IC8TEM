@@ -1914,12 +1914,12 @@ Vana Hamlibi kasutatakse peale restarti</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Selle seadistuse TCI-serveri aadress ja port.
+        <translation>Selle profiili TCI-serveri aadress ja port.
 Tühi = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Teise vastuvõtja kasutamiseks lisa #2 (nt localhost:40001#2).
@@ -3390,6 +3390,10 @@ Viga: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Kahtlane rida: meteoorhajumise tekstirežiimides (veakontrollita) on rida, milles on alla kahe kutsungi, sageli müra. See ainult märgitakse, mitte kunagi ei eemaldata: kontrolli seda enne vastamist.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>See rida on eelmisest profiilist: võetakse ainult kutsung, midagi ei saadeta eetrisse.</translation>
     </message>
 </context>
 <context>
@@ -19821,6 +19825,152 @@ Kas alustada?</translation>
         <translation>Kustuta see profiil…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Foxil on veel QSO-sid pooleli: lõpeta need või vajuta „Lähtesta“ enne profiili vahetamist</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Mõned selle profiili QSO-d ootavad veel saatmist Wavelogi, QRZ.com-i või Club Logi: neid ei saadeta. Logisse jäävad need alles.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Nimeta profiil ümber</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Uus profiil on praegu kasutusel oleva profiili koopia.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Lülitu sellele kohe, seejärel vali menüüs Seaded selle raadio ja heli</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Nimi ei tohi sisaldada märki / ega \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Antennituuner töötab: oota enne profiili vahetamist, kuni see lõpetab</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer töötab mõne jaamaga: oota enne profiili vahetamist, kuni see lõpetab, või lülita see välja</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Lülita Jaht W&amp;P+ välja enne profiili vahetamist</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Lülita kutsungi ootus välja enne profiili vahetamist</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO-sid imporditakse: oota enne profiili vahetamist, kuni import lõpeb</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Sulge avatud aken enne profiili vahetamist</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Profiili vahetamine: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Raadio ja heli sulgemine…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Profiili avamine…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Seadete lugemine…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Raadio ja heli käivitamine…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiilid: raadio, heli ja seaded</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Igal profiilil on oma raadio, heli ja seaded ning oma kutsung ja lokaator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Kasutusel</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Helisisend</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Lülitu sellele profiilile</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Uus…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Nimeta ümber…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Kasutusel olevat profiili ei saa kustutada: lülitu enne mõnele teisele.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Seadete faili ei saa kirjutada: midagi ei muudetud.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Kas kustutada profiil %1 koos selle raadio, heli ja kõigi seadetega?
+Seda ei saa tagasi võtta.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Profiili nimega %1 pole olemas. Programm avas viimati kasutatud profiili: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 või QMAP on endiselt avatud, kuid profiil %1 ei saada sellele signaali.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Kutsung ja lokaator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Raadio, heli ja seaded</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Uus, nimeta ümber, kustuta…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Raadio, heli ja seaded: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profiil: kutsung ja lokaator või raadio, heli ja seaded; dekodeeringud jäävad alles</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profiil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profiili nimi</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profiil 1</translation>
@@ -20077,8 +20227,8 @@ Kas alustada?</translation>
         <translation>Failist %1 ei leitud seadeid</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 väärtust rakendatakse NBMODES-i järgmisel käivitamisel (paroole, akende asukohti, teisi konfiguratsioone, kaustu, raadio porte, helikaarte, kutsungit ja lokaatorit ei puudutata). Kas jätkata?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 väärtust rakendatakse NBMODES-i järgmisel käivitamisel (paroole, akende asukohti, teisi profiile, kaustu, raadio porte, helikaarte, kutsungit ja lokaatorit ei puudutata). Kas jätkata?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -24755,8 +24905,8 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Muudatused jõustuvad pärast WSJT-X taaskäivitamist. Kehtib kõigile selle eksemplari jaama konfiguratsioonidele.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Muudatused jõustuvad pärast NBMODES-i taaskäivitamist. Kehtib kõigile selle eksemplari profiilidele.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -25125,8 +25275,8 @@ vaiksel perioodil peale dekodeerimise lõppu.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata välju DX Kutsung ja DX Ruut: järgmisel käivitamisel on need tühjad. Konfiguratsiooni vahetamine taaskäivitab programmi, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Programmist väljumisel ei säilitata välju DX Kutsung ja DX Ruut: järgmisel käivitamisel on need tühjad. Oma raadio, heli ja seadetega profiilile lülitumine avab akna uuesti, seega tühjendatakse need ka siis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27720,8 +27870,8 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
         <translation>Lülita raadio sulgemisel välja</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui sulged NBMODES-i ja kinnitad väljumise, lülitatakse raadio CAT-i kaudu välja. Mitte kunagi saatmise ajal ega lubatud Tx-iga, pärast CAT-viga või krahhi, CAT-i taaskäivitumisel, konfiguratsiooni vahetamisel või uuendamisel, ega siis, kui NBMODES jagab raadiot (Rigctl- või TCI-server). Hamlib ja oma CAT jada- või USB-pordil; mitte TCI ega võrguraadiod. Vaikimisi väljas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kui sulged NBMODES-i ja kinnitad väljumise, lülitatakse raadio CAT-i kaudu välja. Mitte kunagi saatmise ajal ega lubatud Tx-iga, pärast CAT-viga või krahhi, CAT-i taaskäivitumisel, profiili vahetamisel või uuendamisel, ega siis, kui NBMODES jagab raadiot (Rigctl- või TCI-server). Hamlib ja oma CAT jada- või USB-pordil; mitte TCI ega võrguraadiod. Vaikimisi väljas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34211,13 +34361,13 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Kasutusel olev konfiguratsioon: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Kasutusel olev profiil: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>--config-iga küsitud konfiguratsioon: %1 (--view-cfg seda ei rakenda)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Valikuga --config küsitud profiil: %1 (--view-cfg seda ei rakenda)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34349,8 +34499,8 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Kasutusel olev konfiguratsioon</translation>
+        <source>Profile in use</source>
+        <translation>Kasutusel olev profiil</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37448,6 +37598,30 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Kustutab kasutusel oleva profiili pärast kinnitust.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Kahte liiki profiilid: ainult kutsung ja lokaator või raadio, heli ja kõik seaded.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Need profiilid muudavad kohe ainult kutsungit ja lokaatorit: raadio, heli ja seaded jäävad samaks.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Need profiilid muudavad kõike: raadiot, heli, seadeid, kutsungit ja lokaatorit. Aken sulgub ja avaneb mõne sekundi pärast uuesti.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Kasutab selle profiili kutsungit ja lokaatorit. Raadio ja heli ei muutu.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Raadio, heli ja seadetega profiilide loend: loo uus, nimeta ümber või kustuta.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Vahetab raadio, heli ja kõik seaded selle profiili omade vastu. Ekraanil olevad dekodeeringud jäävad alles.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

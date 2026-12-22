@@ -66,9 +66,9 @@ namespace nbm
           QStringLiteral ("%1 %2").arg (in.label, in.version),
           QString {},
           tr ("Instance: %1").arg (in.instance),
-          tr ("Configuration in use: %1").arg (config)};
+          tr ("Profile in use: %1").arg (config)};
       if (!in.configAsked.isEmpty () && in.configAsked != config)
-        out << tr ("Configuration asked with --config: %1 (not applied by --view-cfg)").arg (in.configAsked);
+        out << tr ("Profile asked with --config: %1 (not applied by --view-cfg)").arg (in.configAsked);
 
       // dove stanno le cose
       out << QString {}

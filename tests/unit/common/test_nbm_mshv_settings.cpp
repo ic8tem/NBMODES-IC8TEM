@@ -100,7 +100,8 @@ private slots:
       QVERIFY2 (isSecretKey (k), k);
     for (auto const& k : {"NBM/PassbandHz", "Configuration/RxBandwidth", "NBM/Bypass", "MyCall"})
       QVERIFY2 (!isSecretKey (k), k);
-    for (auto const& k : {"MainWindow/geometry", "MainWindow/state", "MultiSettings/Due/MyCall", "NBM/ImportDone/JTDX"})
+    for (auto const& k : {"MainWindow/geometry", "MainWindow/state", "MultiSettings/Due/MyCall", "NBM/ImportDone/JTDX",
+                          "NbmMultiSettingsShared/SubProfiles/List/1/Call", "NBM/SubProfiles/Active", "NBM/Held/Wavelog"})   // voce 650
       QVERIFY2 (isLocalStateKey (k), k);
     QVERIFY (!isLocalStateKey ("NBM/Jt65MaxDecodes"));
     for (auto const& k : {"Configuration/AdifLogFile", "Configuration/SaveDir", "Configuration/AzElDir", "Configuration/CATSerialPort",

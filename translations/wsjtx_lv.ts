@@ -1922,12 +1922,12 @@ Iepriekšējā Hamlib versija tiks izmantota pēc restartēšanas</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Šīs konfigurācijas TCI servera adrese un ports.
+        <translation>Šī profila TCI servera adrese un ports.
 Tukšs = localhost:40001.
 ExpertSDR3 / SunSDR: ports 40001; Thetis: ports 50001.
 Pievienojiet #2, lai izmantotu otro uztvērēju (piem., localhost:40001#2).
@@ -3377,6 +3377,10 @@ Kļūda: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Aizdomīga rinda: meteoru izkliedes teksta režīmos (bez kļūdu pārbaudes) rinda ar mazāk nekā diviem izsaukuma signāliem bieži ir troksnis. Tā ir tikai atzīmēta, nekad netiek noņemta: pārbaudiet to pirms atbildes.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Šī rinda ir no iepriekš lietotā profila: tiek paņemts tikai izsaukuma signāls, nekas netiek raidīts.</translation>
     </message>
 </context>
 <context>
@@ -19695,6 +19699,152 @@ Sākt?</translation>
         <translation>Dzēst šo profilu…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox vēl ir nepabeigti QSO: pabeidziet tos vai nospiediet „Atiestatīt” pirms profila maiņas</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Daži šī profila QSO vēl gaida nosūtīšanu uz Wavelog, QRZ.com vai Club Log: tie netiks nosūtīti. Žurnālā tie paliek.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Pārdēvēt profilu</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Jaunais profils ir lietošanā esošā profila kopija.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Pārslēgties uz to tagad, pēc tam Iestatījumos izvēlēties tā radio un audio</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Nosaukumā nedrīkst būt / vai \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Darbojas antenas skaņotājs: pirms profila maiņas pagaidiet, līdz tas pabeidz darbu</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer strādā ar dažām stacijām: pirms profila maiņas pagaidiet, līdz tas pabeidz darbu, vai izslēdziet to</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Pirms profila maiņas izslēdziet Medības W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Pirms profila maiņas izslēdziet izsaukuma gaidīšanu</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Notiek QSO importēšana: pirms profila maiņas pagaidiet, līdz tā beidzas</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Pirms profila maiņas aizveriet atvērto logu</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Notiek profila maiņa: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Atvieno radio un audio…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Atver profilu…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Nolasa iestatījumus…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Startē radio un audio…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profili: radio, audio un iestatījumi</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Katram profilam ir savs radio, audio un iestatījumi, kā arī savs izsaukuma signāls un lokators.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Lietošanā</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ieeja</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Pārslēgties uz šo profilu</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Jauns…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Pārdēvēt…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Lietošanā esošo profilu nevar dzēst: vispirms pārslēdzieties uz citu.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Iestatījumu failā nevar ierakstīt: nekas netika mainīts.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Dzēst profilu %1 ar tā radio, audio un visiem iestatījumiem?
+Šo darbību nevar atsaukt.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Nav profila ar nosaukumu %1. Programma atvēra pēdējo lietoto: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 vai QMAP joprojām ir atvērts, bet profils %1 nesūta tam nekādu signālu.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Izsaukuma signāls un lokators</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio un iestatījumi</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Jauns, pārdēvēt, dzēst…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio un iestatījumi: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profils: izsaukuma signāls un lokators vai radio, audio un iestatījumi; dekodējumi paliek</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profils</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profila nosaukums</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profils 1</translation>
@@ -19951,8 +20101,8 @@ Sākt?</translation>
         <translation>%1 nav atrasti iestatījumi</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 vērtības tiks piemērotas nākamajā NBMODES startā (paroles, logu pozīcijas, citas konfigurācijas, mapes, radio porti, skaņas kartes, izsaukums un lokators netiek skarti). Turpināt?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vērtības tiks piemērotas nākamajā NBMODES startā (paroles, logu pozīcijas, citi profili, mapes, radio porti, skaņas kartes, izsaukums un lokators netiek skarti). Turpināt?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -24526,8 +24676,8 @@ Piemērs: radio uz 144 MHz, lai parādītu 10368 MHz -&gt; nobīde -10224 MHz.</
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Izmaiņas stāsies spēkā pēc WSJT-X restartēšanas. Kopīgs visām stacijas konfigurācijām šajā instancē.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Izmaiņas stāsies spēkā pēc NBMODES restartēšanas. Kopīgs visiem profiliem šajā instancē.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -24878,8 +25028,8 @@ klusuma periodā, kad notiek dekodēšana.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izejot nesaglabāt DX izsaukumu un DX lokatoru: nākamajā startā tie būs tukši. Konfigurācijas maiņa restartē programmu, tāpēc arī tad tie tiek notīrīti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Izejot nesaglabāt DX izsaukumu un DX lokatoru: nākamajā startā tie būs tukši. Pārslēgšanās uz profilu ar savu radio, audio un iestatījumiem atver logu no jauna, tāpēc arī tad tie tiek notīrīti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27408,8 +27558,8 @@ Ar labo klikšķi – ievietošanas un dzēšanas opcijas.</translation>
         <translation>Izslēgt radio aizverot</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad aizverat NBMODES un apstiprināt iziešanu, izslēgt radio caur CAT. Nekad raidīšanas laikā vai ar iespējotu Tx, pēc CAT kļūdas vai avārijas, kad CAT restartējas, mainot konfigurāciju vai atjauninot, vai kamēr NBMODES koplieto radio (Rigctl vai TCI serveris). Hamlib un vietējais CAT seriālajā vai USB portā; ne TCI vai tīkla radio. Pēc noklusējuma izslēgts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad aizverat NBMODES un apstiprināt iziešanu, izslēgt radio caur CAT. Nekad raidīšanas laikā vai ar iespējotu Tx, pēc CAT kļūdas vai avārijas, kad CAT restartējas, mainot profilu vai atjauninot, vai kamēr NBMODES koplieto radio (Rigctl vai TCI serveris). Hamlib un vietējais CAT seriālajā vai USB portā; ne TCI vai tīkla radio. Pēc noklusējuma izslēgts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -33903,13 +34053,13 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Lietošanā esošā konfigurācija: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Lietošanā esošais profils: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Ar --config pieprasītā konfigurācija: %1 (--view-cfg to nepiemēro)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Ar --config pieprasītais profils: %1 (--view-cfg to nepiemēro)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34041,8 +34191,8 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Lietošanā esošā konfigurācija</translation>
+        <source>Profile in use</source>
+        <translation>Lietošanā esošais profils</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37140,6 +37290,30 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Dzēš lietošanā esošo profilu pēc apstiprinājuma.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Divu veidu profili: tikai izsaukuma signāls un lokators vai radio, audio un visi iestatījumi.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Šie profili uzreiz maina tikai izsaukuma signālu un lokatoru: radio, audio un iestatījumi paliek, kādi ir.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Šie profili maina visu: radio, audio, iestatījumus, izsaukuma signālu un lokatoru. Logs aizveras un pēc dažām sekundēm atkal atveras.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Lieto šī profila izsaukuma signālu un lokatoru. Radio un audio nemainās.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Saraksts ar profiliem, kuros ir radio, audio un iestatījumi: izveidot, pārdēvēt vai dzēst.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Pārslēdzas uz šī profila radio, audio un visiem iestatījumiem. Dekodējumi ekrānā paliek.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

@@ -1693,12 +1693,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adreça i port del servidor TCI per a aquesta configuració.
+        <translation>Adreça i port del servidor TCI per a aquest perfil.
 Buit = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Afegeix #2 per fer servir el segon receptor (p. ex. localhost:40001#2).
@@ -3364,6 +3364,10 @@ Error: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Línia sospitosa: en els modes de text de meteor scatter (sense control d'errors) una línia amb menys de dos indicatius sovint és soroll. Només es marca, mai s'elimina: comprova-la abans de respondre.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Aquesta línia és del perfil usat abans: només se n&apos;agafa l&apos;indicatiu, no es transmet res.</translation>
     </message>
 </context>
 <context>
@@ -20198,6 +20202,152 @@ Vols començar?</translation>
         <translation>Esborra aquest perfil…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>El Fox encara té QSO en curs: acaba&apos;ls, o prem «Restablir», abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Alguns dels seus QSO encara esperen ser enviats a Wavelog, QRZ.com o Club Log: no s&apos;enviaran. Es queden al log.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Canvia el nom del perfil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>El perfil nou és una còpia del que està en ús.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Canvia-hi ara i després tria&apos;n la ràdio i l&apos;àudio a Configuració</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>El nom no pot contenir / ni \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>L&apos;acoblador d&apos;antena està treballant: espera que acabi abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer està treballant algunes estacions: espera que acabi, o desactiva&apos;l, abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Desactiva la Cacera W&amp;P+ abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Desactiva l&apos;espera d&apos;indicatiu abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>S&apos;estan important QSO: espera que acabi la importació abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Tanca la finestra oberta abans de canviar de perfil</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Canviant de perfil: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Tancant la ràdio i l&apos;àudio…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Obrint el perfil…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Llegint la configuració…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Iniciant la ràdio i l&apos;àudio…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Perfils: ràdio, àudio i configuració</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Cada perfil té la seva ràdio, el seu àudio i la seva configuració, i també el seu indicatiu i el seu locator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>En ús</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Entrada d&apos;àudio</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Canvia a aquest perfil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nou…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Canvia el nom…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>El perfil en ús no es pot esborrar: abans canvia a un altre.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>No es pot escriure el fitxer de configuració: no s&apos;ha canviat res.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Vols esborrar el perfil %1, amb la seva ràdio, el seu àudio i tota la seva configuració?
+Això no es pot desfer.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>No hi ha cap perfil anomenat %1. El programa ha obert l&apos;últim utilitzat: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 o QMAP encara és obert, però el perfil %1 no li envia cap senyal.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Indicatiu i locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Ràdio, àudio i configuració</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nou, canvia el nom, esborra…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Ràdio, àudio i configuració: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Perfil: indicatiu i locator, o ràdio, àudio i configuració; les descodificacions es mantenen</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Perfil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Nom del perfil</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Perfil 1</translation>
@@ -20454,8 +20604,8 @@ Vols començar?</translation>
         <translation>No s'ha trobat cap configuració a %1</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>S'aplicaran %1 valors al proper inici de NBMODES (no es toquen contrasenyes, posicions de finestres, altres configuracions, carpetes, ports de ràdio, targetes de so, indicatiu ni locator). Vols continuar?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>S&apos;aplicaran %1 valors al proper inici de NBMODES (no es toquen contrasenyes, posicions de finestres, altres perfils, carpetes, ports de ràdio, targetes de so, indicatiu ni locator). Vols continuar?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -25369,8 +25519,8 @@ període tranquil quan es fa la descodificació.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Els canvis s&apos;apliquen després de reiniciar WSJT-X. Comú a totes les configuracions d&apos;estació d&apos;aquesta instància.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Els canvis s&apos;apliquen després de reiniciar NBMODES. Comú a tots els perfils d&apos;aquesta instància.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -25590,8 +25740,8 @@ període tranquil quan es fa la descodificació.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En sortir, no conserva l&apos;indicatiu DX ni el locator DX: queden buits a l&apos;inici següent. Canviar de configuració reinicia el programa, de manera que també es buiden aleshores.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;En sortir, no conserva l&apos;indicatiu DX ni el locator DX: queden buits a l&apos;inici següent. Canviar a un perfil amb ràdio, àudio i configuració propis torna a obrir la finestra, de manera que també es buiden aleshores.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -28125,8 +28275,8 @@ Fes clic amb el botó dret per a les opcions d&apos;inserció i eliminació.</tr
         <translation>Apaga la ràdio en tancar</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quan tanques NBMODES i confirmes la sortida, apaga la ràdio via CAT. Mai durant una transmissió o amb la TX activada, després d'un error CAT o una fallada, quan el CAT es reinicia, en canviar de configuració o actualitzar, ni mentre NBMODES comparteix la ràdio (servidor Rigctl o TCI). Hamlib i CAT natiu en port sèrie o USB; no TCI ni ràdios de xarxa. Desactivat per defecte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quan tanques NBMODES i confirmes la sortida, apaga la ràdio via CAT. Mai durant una transmissió o amb la TX activada, després d&apos;un error CAT o una fallada, quan el CAT es reinicia, en canviar de perfil o actualitzar, ni mentre NBMODES comparteix la ràdio (servidor Rigctl o TCI). Hamlib i CAT natiu en port sèrie o USB; no TCI ni ràdios de xarxa. Desactivat per defecte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34627,13 +34777,13 @@ Passa ara la ràdio a recepció a mà (o apaga-la).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Configuració en ús: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Perfil en ús: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Configuració demanada amb --config: %1 (no aplicada per --view-cfg)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Perfil demanat amb --config: %1 (no aplicat per --view-cfg)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34765,8 +34915,8 @@ Passa ara la ràdio a recepció a mà (o apaga-la).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Configuració en ús</translation>
+        <source>Profile in use</source>
+        <translation>Perfil en ús</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37864,6 +38014,30 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Esborra el perfil en ús, després d'una confirmació.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dos tipus de perfils: només indicatiu i locator, o ràdio, àudio i tota la configuració.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Aquests perfils canvien només l&apos;indicatiu i el locator, a l&apos;instant: la ràdio, l&apos;àudio i la configuració queden com estan.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Aquests perfils ho canvien tot: ràdio, àudio, configuració, indicatiu i locator. La finestra es tanca i es torna a obrir en uns segons.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Usa l&apos;indicatiu i el locator d&apos;aquest perfil. La ràdio i l&apos;àudio no canvien.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>La llista dels perfils amb ràdio, àudio i configuració: per crear-ne un, canviar-li el nom o esborrar-lo.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Canvia la ràdio, l&apos;àudio i tota la configuració pels d&apos;aquest perfil. Les descodificacions a la pantalla es mantenen.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

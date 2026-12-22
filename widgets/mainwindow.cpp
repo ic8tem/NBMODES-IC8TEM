@@ -254,6 +254,7 @@
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
 #include "widgets/NbmMshvEngine.hpp"   // voce 483 (seguito): stesso limite alla fase tardiva e al secondo canale SDR
+#include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima, avviso del cambio
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -1379,13 +1380,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const * modal = QApplication::activeModalWidget ();
       if (m_nbmExitConfirmed || m_closing || (modal && modal->objectName () == QLatin1String ("nbmConfirmExit")))
         LOG_INFO ("UDP: cambio di configurazione \"" << name.toStdString () << "\" ignorato, NBMODES si sta chiudendo");
-      else if (m_multi_settings)
-        {
-          // chiesto da un altro programma: come il Close via UDP non aspetta la risposta di nessuno (dal menu si')
-          m_nbmSwitchByProgram = true;
-          m_multi_settings->select_configuration (name);
-          if (!m_multi_settings->restarting ()) m_nbmSwitchByProgram = false;   // configurazione che non c'e'
-        }
+      // voce 650: con le stesse regole di un clic (mai in TX, col Tune o a meta' di un QSO), ma senza finestre
+      else nbmFullSwitch (name, true);
     });
   connect (m_messageClient, &MessageClient::configure, this, &MainWindow::remote_configure);
   connect (m_messageClient, &MessageClient::annotation_info, this, &MainWindow::annotate_callsign);
@@ -1981,14 +1977,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                                                  });
 
   // set up configurations menu
-  connect (m_multi_settings, &MultiSettings::configurationNameChanged, [this] (QString const& name) {
-      if ("Default" != name) {
-        config_label.setText (name);
-        config_label.show ();
-      }
-      else {
-        config_label.hide ();
-      }
+  // IC8TEM-Claude (22/12, voce 650): con «this» come contesto. Senza, il collegamento restava anche a finestra distrutta, e dal secondo
+  // cambio di profilo in poi questo codice girava su una finestra che non c'era piu'
+  connect (m_multi_settings, &MultiSettings::configurationNameChanged, this, [this] (QString const& name) {
+      config_label.setText (name);   // voce 650: nascosta quando c'e' il pulsante dei profili, che ha gia' il nome (nbmProfSetup)
+      config_label.setVisible (!m_nbmProfBtn && "Default" != name);
       if (!programStart) {    // set programStart to true for 2 seconds when changing Configurations
         programStart = true;
         QTimer::singleShot (2000, this, [=] {programStart=false;});
@@ -2254,6 +2247,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   setDecodeHeadings(t, t);
   ui_initialize.finish ();
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
+  nbmFullOpen ();            // voce 650: dopo un cambio di profilo, stessa radio e stesso modo: resta la frequenza di adesso
   readSettings();            //Restore user's setup parameters
   nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta (voce 658: poi la tiene guiUpdate)
   nbmCqReturnSetup ();       // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» e CQ memorizzato
@@ -2436,7 +2430,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   if(m_bFast9) m_bFastMode=true;
   ui->cbFast9->setChecked(m_bFast9 or m_bFastMode);
 
-  set_mode (m_mode);
+  // IC8TEM-Claude (22/12, voce 650): dopo un cambio di profilo con la stessa radio e lo stesso modo la radio resta dov'e'. Il cambio di
+  // modo dell'avvio aspettava la sua prima risposta e poi la portava sulla frequenza standard (da 14,0755 a 14,074)
+  set_mode (m_mode, nbm::fullprof::dialKept () ? ModeEntry::RetunePolicy::Preserve : ModeEntry::RetunePolicy::Working);
   ui->sbSubmode->setValue (vhf || m_mode == "Q65" || m_mode == "JT65" ? m_nSubMode : 0);   // voce 148: JT65 B/C senza VHF
   // IC8TEM-Claude (11/12, voce 270): lucchetti e fumetti di Q65 e JT65 quando pillole e tendine esistono gia'
   QTimer::singleShot (0, this, [this] {nbmExpRefresh (false);});
@@ -5384,7 +5380,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   // dell'operatore (menu File > Impostazioni o F2, che passa dalla stessa azione). Chi chiama
   // direttamente (riconfigurazione guidata, che si aspetta la finestra modale gia' chiusa al
   // ritorno; prove NBM_SETTINGS_DEMO/GRAB; aperture programmate) apre subito come prima.
-  static bool settings_deferred = false;
+  auto& settings_deferred = m_nbmSettingsDeferred;   // voce 650: della finestra, che un cambio di profilo ricrea (era static)
   bool const from_operator = sender () == ui->actionSettings;
   if (from_operator && settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
   // voce 591: m_monitoring, non nbmMonitorForRig (il rinvio serve alla decodifica, non alla radio), e l'ora corretta del periodo
@@ -5403,7 +5399,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
           showStatusMessage (tr ("Settings open in a moment: the decode of this period starts first"));
           QTimer::singleShot (int (waitMs), this, [this] {
             // se nel frattempo la finestra e' stata aperta da una chiamata diretta, non riaprirla
-            settings_deferred = false;
+            m_nbmSettingsDeferred = false;
             if (!inSettings) on_actionSettings_triggered ();
           });
           return;
@@ -6681,7 +6677,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
   statusBar ()->setAccessibleDescription (tr ("Current WSJT-X status messages and operating indicators."));
 
   tx_status_label.setAccessibleName (tr ("Transmit status"));
-  config_label.setAccessibleName (tr ("Configuration"));
+  config_label.setAccessibleName (tr ("Profile"));   // voce 650
   mode_label.setAccessibleName (tr ("Mode"));
   ndecodes_label.setAccessibleName (tr ("Decode count"));
   last_tx_label.setAccessibleName (tr ("Last transmitted message"));
@@ -7061,7 +7057,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
 #else
   bool const windowsSession = false;
 #endif
-  if (windowsSession || m_nbmSwitchByProgram) m_nbmExitConfirmed = true;   // anche se il JTTY rimanda la chiusura
+  // voce 650, revisione: fra la scelta del profilo e il cambio passa un istante: una chiusura chiesta li' e' una chiusura vera
+  if (windowsSession || (m_nbmSwitchByProgram && m_multi_settings->restarting ())) m_nbmExitConfirmed = true;   // anche se il JTTY rimanda la chiusura
   if (nbm::closing::askOperator (m_closing, m_nbmExitConfirmed, m_valid, isVisible (), nbm::interactiveSession (), windowsSession))
     {
       // IC8TEM-Claude (8/12, IC8TEM: «se è attiva la ft8 activity del mercoledì: nel popup di chiusura del programma chiedi
@@ -7241,6 +7238,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
     PerformanceTrace::Phase decoder_shutdown {"decoder.shutdown"};
     m_decoderBackend->shutdownAtClose ();
   }
+  if (m_multi_settings && m_multi_settings->restarting ()) nbmFullTake ();   // voce 650: le decodifiche passano alla finestra nuova
+  else nbm::fullprof::hideNotice ();
   Q_EMIT finished ();
   QMainWindow::closeEvent (e);
   close.finish ();
@@ -16194,7 +16193,7 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
     {
       ui->sbTR->setValue (msk144_tr_period);
       programStart = true;
-      QTimer::singleShot (250, [=] {programStart = false;});
+      QTimer::singleShot (250, this, [=] {programStart = false;});   // voce 650: con la finestra come contesto
     }
 
   auto const frequencies = m_config.frequencies ();
@@ -17991,8 +17990,13 @@ void MainWindow::replayDecodes ()
       return;
     }
 
+  // IC8TEM-Claude (22/12, voce 650): le righe del profilo di prima no: andrebbero agli altri programmi con la banda di adesso
+  auto block = ui->decodedTextBrowser->document ()->firstBlock ();
+  for (auto b = ui->decodedTextBrowser->document ()->lastBlock (); b.isValid (); b = b.previous ())
+    if (nbm::fullprof::isProfileLine (b.userState ())) {block = b.next (); break;}
+
   // attempt to parse the decoded text
-  for (QTextBlock block = ui->decodedTextBrowser->document ()->firstBlock (); block.isValid (); block = block.next ())
+  for (; block.isValid (); block = block.next ())
     {
       if (DisplayText::nbmHeldRow (block)) continue;   // voce 646: a priori non confermata, si vede solo per il Bypass
       // revisione: nelle colonne di WSJT-X, dove taglia postDecode. Con la riga compattata del 7/12 usciva «Q K1ABC FN42»
@@ -19882,7 +19886,7 @@ bool MainWindow::foxTxSequencer()
           writeFoxQSO(QString {" Log:  %1 %2 %3 %4 %5"}.arg(m_hisCall).arg(m_hisGrid)
                       .arg(m_rptSent).arg(m_rptRcvd).arg(processedOperatingBand ()));
           on_logQSOButton_clicked();
-          QTimer::singleShot(13000, [=] {
+          QTimer::singleShot(13000, this, [=] {
             m_foxQSOinProgress.removeOne(houndCall);
             updateFoxQSOsInProgressDisplay();
           });

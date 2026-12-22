@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Vistfang og gátt TCI þjónsins fyrir þetta stillingasnið.
+        <translation>Vistfang og gátt TCI þjónsins fyrir þetta snið.
 Autt = localhost:40001.
 ExpertSDR3 / SunSDR: gátt 40001; Thetis: gátt 50001.
 Bættu við #2 til að nota seinni móttakarann (t.d. localhost:40001#2).
@@ -2812,6 +2812,10 @@ Villa: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stöðvar sem kalla í mig, haldast sýnilegar meðan listinn skrunar: smelltu til að sýna línuna, tvísmelltu til að svara</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Þessi lína er úr fyrra sniði: aðeins kallmerkið er tekið, ekkert er sent.</translation>
     </message>
 </context>
 <context>
@@ -17248,6 +17252,248 @@ er þegar í CALL3.TXT, viltu skipta því út?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Snúandi transponder: upptenginguna verður að senda í LSB (stilltu Stillingar › Talstöð › Hamur á “Ekkert” og settu TX VFO í LSB/LSB-D á talstöðinni), annars berast FT8 tónarnir á hvolfi.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Endurnefna snið</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Nýja sniðið er afrit af því sem er í notkun.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Skipta yfir í það núna og velja svo talstöð þess og hljóð í Stillingum</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Nafnið má ekki innihalda / eða \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Loftnetsstillirinn er að vinna: bíddu þar til hann er búinn áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer er að vinna stöðvar: bíddu þar til því er lokið, eða slökktu á því, áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Slökktu á Hunt W&amp;P+ áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Slökktu á kallalæsingunni áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Verið er að flytja inn QSO: bíddu þar til því er lokið áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Lokaðu opna glugganum áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Skipti um snið: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Aftengi talstöðina og hljóðið…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Opna sniðið…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Les stillingarnar…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Ræsi talstöðina og hljóðið…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Snið: talstöð, hljóð og stillingar</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Hvert snið hefur eigin talstöð, hljóð og stillingar, og eigið kallmerki og staðsetningu.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Í notkun</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hljóðinntak</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Skipta yfir í þetta snið</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nýtt…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Endurnefna…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Ekki er hægt að eyða sniðinu sem er í notkun: skiptu fyrst yfir í annað.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ekki er hægt að skrifa í stillingaskrána: engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Eyða sniðinu %1, ásamt talstöð þess, hljóði og öllum stillingum?
+Þetta er ekki hægt að afturkalla.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Ekkert snið heitir %1. Forritið opnaði það sem síðast var notað: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 eða QMAP er enn opið, en sniðið %1 sendir því ekkert merki.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Kallmerki og staðsetning</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Talstöð, hljóð og stillingar</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nýtt, endurnefna, eyða…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Talstöð, hljóð og stillingar: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Snið: kallmerki og staðsetning, eða talstöð, hljóð og stillingar; afkóðanir haldast</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Snið</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Nafn sniðs</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 gildi verða virk við næstu ræsingu NBMODES (lykilorð, gluggastöður, önnur snið, möppur, tengi talstöðvar, hljóðkort, kallmerki og staðsetning haldast óbreytt). Halda áfram?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nýtt snið</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Breyta sniði</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Sláðu inn nafn.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Nafnið er þegar í notkun.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Sláðu inn gilt kallmerki.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Sláðu inn staðsetningu eins og JN35 eða JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Hættu að senda áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Slökktu á Leyfa TX og Stilla áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO er í gangi: ljúktu því eða hreinsaðu DX Call áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Lokaðu glugganum Skrá QSO áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Skráðu QSO sem er lokið áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Snið</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Breytingarnar þínar voru ekki vistaðar.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Eyða sniði</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Eyða sniðinu %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Eyða…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nýtt snið…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Breyta þessu sniði…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Eyða þessu sniði…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox er enn með QSO í gangi: ljúktu þeim, eða ýttu á Endurstilla, áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Sum QSO sniðsins bíða enn eftir að vera send til Wavelog, QRZ.com eða Club Log: þau verða ekki send. Þau eru áfram í loggnum.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Snið: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Snið 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nýtt snið: nafn, kallmerki og staðsetning</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20016,8 +20262,8 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Breytingar taka gildi eftir endurræsingu WSJT-X. Sameiginlegt öllum stillingasniðum stöðvar í þessu tilviki.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Breytingar taka gildi eftir endurræsingu NBMODES. Sameiginlegt öllum sniðum í þessu tilviki.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20399,8 +20645,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Við lokun skal ekki halda DX Call og DX Grid: þeir eru tómir við næstu ræsingu. Skipti á stillingasniði endurræsa forritið, svo þeir tæmast þá líka.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Við lokun skal ekki halda DX Call og DX Grid: þeir eru tómir við næstu ræsingu. Þegar skipt er yfir í snið með eigin talstöð, hljóði og stillingum opnast glugginn aftur, svo þeir tæmast þá líka.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22740,6 +22986,10 @@ Hægri smelltu fyrir valkosti til að setja inn og eyða.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Henda (Hætta við) eða beita (OK) breytingum á stillingum, þar á meðal&lt;/p&gt;&lt;p&gt;endurstillingu viðmóts talstöðvar og beitingu breytinga á hljóðkorti&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Þegar þú lokar NBMODES og staðfestir lokunina er slökkt á talstöðinni með CAT. Aldrei meðan á sendingu stendur eða þegar TX er leyft, eftir CAT villu eða hrun, þegar CAT endurræsist, þegar skipt er um snið eða uppfært, eða meðan NBMODES deilir talstöðinni (Rigctl eða TCI þjónn). Hamlib og innbyggt CAT á raðtengi eða USB-tengi; ekki TCI eða nettengdar talstöðvar. Slökkt sjálfgefið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27317,6 +27567,63 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tvísmelltu á lit til að breyta honum.&lt;/p&gt;&lt;p&gt;Hægri smelltu til að setja inn eða eyða litum.&lt;/p&gt;&lt;p&gt;Litir efst tákna veik merki&lt;/p&gt;&lt;p&gt;og litir neðst tákna sterk&lt;/p&gt;&lt;p&gt;merki. Þú getur haft allt að 256 liti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Tvær gerðir sniða: aðeins kallmerki og staðsetning, eða talstöð, hljóð og allar stillingar.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Þessi snið breyta aðeins kallmerki og staðsetningu, strax: talstöð, hljóð og stillingar haldast óbreytt.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Þessi snið breyta öllu: talstöð, hljóði, stillingum, kallmerki og staðsetningu. Glugginn lokast og opnast aftur eftir nokkrar sekúndur.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Notar kallmerki og staðsetningu þessa sniðs. Talstöð og hljóð breytast ekki.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Listi yfir sniðin með talstöð, hljóði og stillingum: búa til, endurnefna eða eyða.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Skiptir yfir í talstöð, hljóð og allar stillingar þessa sniðs. Afkóðanir á skjánum haldast.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Býr til annað snið, til dæmis fyrir notkun á ferð eða sérstakt kallmerki.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Breytir nafni og kallmerki sniðsins sem er í notkun.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Eyðir sniðinu sem er í notkun, eftir staðfestingu.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Snið í notkun: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Snið sem beðið var um með --config: %1 (--view-cfg beitir því ekki)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Snið í notkun</translation>
     </message>
 </context>
 </TS>

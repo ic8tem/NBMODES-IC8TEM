@@ -77,6 +77,7 @@
 #include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
 #include "NbmNewsRule.hpp"     // IC8TEM-Claude (18/12, voce 491 punto 6): novità della versione, una volta sola
 #include "NbmInstance.hpp"
+#include "NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): riavvio con lo stesso profilo
 #include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
@@ -2261,6 +2262,10 @@ namespace
   void nbmShrinkFixedSpacers (QLayout * l, bool on)
   {
     static QHash<QSpacerItem *, QPair<QSize, QSizePolicy>> saved;
+    // IC8TEM-Claude (22/12, voce 650): al cambio di profilo completo la finestra si ricrea e questi puntatori erano di quella di prima
+    static QPointer<QWidget> owner;
+    if (!owner) saved.clear ();
+    if (l && l->parentWidget ()) owner = l->parentWidget ();
     if (!on)
       {
         for (auto i = saved.cbegin (); i != saved.cend (); ++i)
@@ -18310,7 +18315,9 @@ void MainWindow::nbmClusterSettings ()
     {
       auto const account = call->text ().trimmed ().toUpper ();
       bool stored {false};
-      if (pass->text ().isEmpty ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);
+      // IC8TEM-Claude (22/12, voce 650): solo se l'operatore l'ha cancellata. In un profilo nuovo il campo si apre vuoto anche se la
+      // password di questo nominativo c'e': l'OK toglieva quella degli altri profili
+      if (pass->text ().isEmpty ()) {if (pass->isModified ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);}
       else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
       m_settings->setValue ("NBM/Cluster/PasswordInKeychain", stored);
       LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))
@@ -22393,8 +22400,12 @@ void MainWindow::nbmSetupUpdater ()
       if (what != nbm::closing::UpdateWait::Say::Restart) return;
       nbmClearAlert (QStringLiteral ("updrestart"));   // voce 696
       // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
-      auto restartArgs = QCoreApplication::arguments ().mid (1);
-      restartArgs.removeAll (QStringLiteral ("--force-setup"));
+      // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
+      // una seconda aperta dalla finestra
+      auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
+                                                                , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
+                                                                , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
+                                                                , false);
       if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
