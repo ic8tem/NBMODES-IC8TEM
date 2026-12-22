@@ -348,17 +348,20 @@ private Q_SLOTS:
     QTest::addColumn<bool> ("filters");
     QTest::addColumn<bool> ("onlyForPounce");
     QTest::addColumn<bool> ("alwaysShown");
+    QTest::addColumn<bool> ("mineOnlyLeft");
     QTest::addColumn<int> ("view");
     int const everywhere = int (nbm::LineView::Everywhere), right = int (nbm::LineView::RxFrequencyOnly),
       nowhere = int (nbm::LineView::Nowhere);
-    QTest::newRow ("nessun filtro") << false << false << false << false << false << everywhere;
-    QTest::newRow ("parola chiave") << true << false << false << false << false << nowhere;
-    QTest::newRow ("parola chiave, per me") << true << true << false << false << true << nowhere;
-    QTest::newRow ("gia' lavorata") << false << true << false << false << false << nowhere;
-    QTest::newRow ("gia' lavorata, chiama me") << false << true << false << false << true << right;
-    QTest::newRow ("continente") << false << false << true << false << false << nowhere;
-    QTest::newRow ("solo per W&P: parola chiave o gia' lavorata") << false << true << false << true << false << everywhere;
-    QTest::newRow ("solo per W&P: gia' lavorata, chiama me") << false << true << false << true << true << everywhere;
+    QTest::newRow ("nessun filtro") << false << false << false << false << false << false << everywhere;
+    QTest::newRow ("parola chiave") << true << false << false << false << false << false << nowhere;
+    QTest::newRow ("parola chiave, per me") << true << true << false << false << true << false << nowhere;
+    QTest::newRow ("parola chiave, per me, W&P armato") << true << true << false << false << true << true << nowhere;
+    QTest::newRow ("gia' lavorata") << false << true << false << false << false << false << nowhere;
+    QTest::newRow ("gia' lavorata, chiama me") << false << true << false << false << true << false << right;
+    QTest::newRow ("gia' lavorata, chiama me, W&P armato") << false << true << false << false << true << true << everywhere;
+    QTest::newRow ("continente") << false << false << true << false << false << false << nowhere;
+    QTest::newRow ("solo per W&P: parola chiave o gia' lavorata") << false << true << false << true << false << false << everywhere;
+    QTest::newRow ("solo per W&P: gia' lavorata, chiama me") << false << true << false << true << true << false << everywhere;
   }
 
   void lateAndConfirmedLinesFollowTheNormalRules ()
@@ -369,13 +372,43 @@ private Q_SLOTS:
     QFETCH (bool, filters);
     QFETCH (bool, onlyForPounce);
     QFETCH (bool, alwaysShown);
+    QFETCH (bool, mineOnlyLeft);
     nbm::LineFacts line;
     line.keywordRejected = keyword;
     line.hiddenByVisibility = visibility;
     line.hiddenByFilters = filters;
     line.onlyForPounce = onlyForPounce;
     line.alwaysShown = alwaysShown;
+    line.mineOnlyLeft = mineOnlyLeft;
     QCOMPARE (int (nbm::lineView (line)), view);
+  }
+
+  // revisione della voce 576: chi chiama me ed e' nascosto da una scelta «Nascondi» sta in Frequenza RX; se quella
+  // finestra non lo scrive resta in Attivita' di banda, mai in nessuna delle due
+  void aLineForMeIsAlwaysInOneOfTheTwoWindows ()
+  {
+    using nbm::mineOnlyLeft;
+    QVERIFY (!mineOnlyLeft (true, true, false, false));     // la scrive Frequenza RX, come sempre
+    QVERIFY (mineOnlyLeft (true, true, true, false));       // W&P armato, o Best S+P armato in FT4
+    QVERIFY (mineOnlyLeft (true, false, false, false));     // «IC8TEM K1ABC» fuori dalla frequenza RX per IC8TEM/P
+    QVERIFY (!mineOnlyLeft (false, true, true, false));     // non per me: l'operatore ha scelto di nasconderla
+    QVERIFY (!mineOnlyLeft (false, false, true, false));
+    QVERIFY (!mineOnlyLeft (true, true, true, true));       // Fox: le due finestre hanno altri usi
+
+    auto const main = source ("widgets/mainwindow.cpp");
+    auto const late = source ("widgets/mainwindow_late.cpp");
+    QVERIFY (main.contains ("bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);"));
+    QVERIFY (main.contains ("if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) "
+                            "&& m_config.insert_blank ()) {"));
+    QVERIFY (main.contains ("DecodeOutputPlan::shouldDisplayLeft(bAvgMsg, decodeContext.mode, decodeContext.specOp, hiddenLeft, "
+                            "m_config.filters_for_Wait_and_Pounce_only())"));
+    // la stessa condizione chiude la finestra e fa tenere la riga a sinistra
+    QVERIFY (main.contains ("if (!nbmRightClosed ()) { "));
+    QVERIFY (late.contains ("return pounce || (m_bestSP.armed () && m_mode == \"FT4\");"));
+    QVERIFY (late.contains ("return nbmLateRouting (dt).displayRight && !nbmRightClosed ();"));
+    QVERIFY (late.contains ("return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), "
+                            "m_config.my_callsign (), +baseOf), routing.displayRight, nbmRightClosed (), "
+                            "SpecOp::FOX == m_specOp);"));
   }
 
   static QString source (char const * file)
@@ -482,9 +515,11 @@ private Q_SLOTS:
     for (auto const * what : {
           "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
           "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
+          "if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded);",
-          "line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded); return nbm::lineView (line);",
+          "line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded); "
+            "line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded); return nbm::lineView (line);",
           "f.forWaitPounce = m_settings->value (\"NBM/Filter/ForWaitPounce\", false).toBool ();",
           "auto * fWp = check (tr (\"Wait and Pounce\"), \"NBM/Filter/ForWaitPounce\", false);",
           "m_settings->setValue (\"NBM/Filter/ForWaitPounce\", fWp->isChecked ());"})

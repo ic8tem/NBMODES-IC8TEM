@@ -16154,6 +16154,8 @@ bool MainWindow::nbmFilterHides (DecodedText const& decoded)
 bool MainWindow::nbmFilterSkipsCall (DecodedText const& decoded, char const * who)
 {
   if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;
+  // revisione: una stazione scritta in «passa sempre» si chiama comunque, come prima della pillola
+  if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;
   // una riga di registro ogni 5 minuti per stazione, come la Caccia
   static QHash<QString, qint64> logged;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -16179,6 +16181,7 @@ nbm::LineView MainWindow::nbmLineView (DecodedText const& decoded)
   line.hiddenByFilters = nbmFilterHides (decoded);
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();
   line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded);
+  line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded);
   return nbm::lineView (line);
 }
 

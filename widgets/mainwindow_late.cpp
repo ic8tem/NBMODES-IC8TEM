@@ -447,7 +447,8 @@ void MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines,
         if (view == nbm::LineView::RxFrequencyOnly)
           {
             hideLeft = true;
-            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me o del DX, nascosta dai filtri solo in Attivita' di banda: " << l.toStdString ());
+            LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): per me o del DX, nascosta dai filtri "
+                      << (nbmLateShowRight (DecodedText {l}) ? "solo in Attivita' di banda: " : "(Frequenza RX non la scrive): ") << l.toStdString ());
           }
       }
       // IC8TEM-Claude (5/12, filtro a priori): riga tardiva a priori non ancora confermata: solo ALL.TXT.
@@ -713,7 +714,21 @@ DecodeOutputPlan::RoutingDecision MainWindow::nbmLateRouting (DecodedText const&
 }
 
 // come nel percorso normale: niente finestra a destra durante il pounce o con Best S+P armato in FT4
+bool MainWindow::nbmRightClosed () const
+{
+  return pounce || (m_bestSP.armed () && m_mode == "FT4");
+}
+
 bool MainWindow::nbmLateShowRight (DecodedText const& dt) const
 {
-  return nbmLateRouting (dt).displayRight && !pounce && (!m_bestSP.armed () || m_mode != "FT4");
+  return nbmLateRouting (dt).displayRight && !nbmRightClosed ();
+}
+
+// IC8TEM-Claude (22/12, voce 576, revisione): riga per me che Frequenza RX non scrivera' (nbm::mineOnlyLeft)
+bool MainWindow::nbmMineOnlyLeft (DecodedText const& dt) const
+{
+  auto const routing = nbmLateRouting (dt);
+  auto const baseOf = [] (QString const& c) {return Radio::base_callsign (c);};
+  return nbm::mineOnlyLeft (routing.forUs || nbm::addressedToMe (dt.message (), m_config.my_callsign (), +baseOf),
+                            routing.displayRight, nbmRightClosed (), SpecOp::FOX == m_specOp);
 }
