@@ -4,6 +4,7 @@
 // senza CQ in mezzo; gli slot simultanei (come il Fox) arrivano con la rc6b.
 #include "mainwindow.h"
 #include "NbmMenuTips.hpp"
+#include "widgets/NbmClockFix.hpp"
 #include "widgets/widegraph.h"
 #include "ui_mainwindow.h"
 
@@ -422,7 +423,10 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
   m_nbmMaTxTo.clear ();
   m_nbmMaCqAfterQso = false;
   LOG_INFO ("MULTI ANSWER rispondo subito a " << e.call.toStdString () << " (" << how.toStdString () << ")");
-  nbmMaReplyTo (e);
+  {
+    QScopedValueRollback<bool> op {m_nbmMaOperatorStep, true};   // voce 555: scelta dell'operatore, in aria subito
+    nbmMaReplyTo (e);
+  }
   if (!m_auto && !m_tx_watchdog && !m_nbmMaHalt) auto_tx_mode (true);
   nbmMaRefresh ();
 }
@@ -588,7 +592,8 @@ bool MainWindow::nbmMaComplete ()
 
   if (!m_nbmMaOn) return false;
   if (nbmMaSlotsEffective () > 1) return nbmMaMultiStep ();
-  if (now < m_nbmMaHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5)))
+  // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
+  if (now < m_nbmMaHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5 || m_nbmTxSwitchPending.active ())))
     {
       LOG_INFO ("MULTI ANSWER attendo la fine dell'RR73/73");
       return true;
@@ -927,6 +932,7 @@ bool MainWindow::nbmMaMultiStep ()
     }
   int const nmax = nbmMaSlotsEffective ();
   auto const my = m_config.my_callsign ();
+  nbmTxSwitchMaNotSent ();   // voce 555
   // 1) avanzamento degli slot con quello che e' arrivato nel periodo
   // IC8TEM-Claude (5/12, prove simulate): la decisione per ogni slot e' in nbm::ma::slotStep (NbmMaLogic.hpp),
   // spostata senza cambiarla: passata successiva o prima passata, RR73 da ripetere, R+rapporto (anche dopo il
@@ -1074,15 +1080,18 @@ bool MainWindow::nbmMaMultiStep ()
   // IC8TEM-Claude (5/12, prove simulate): composizione in nbm::ma::composeTx (NbmMaLogic.hpp), invariata: SMSG
   // con il rapporto pari (collaudo 15 m 071130), registrazione una volta sola quando parte l'RR73 (come il Fox)
   // voce 555: a TX in corso (decodifica finita a periodo iniziato, riga tardiva, clic) un RR73 nuovo si registra a fine
-  // periodo di TX, e solo se si decodifica: oltre il limite dei nominativi diversi gli slot restano «da chiudere» e
-  // l'RR73 intero parte, e si registra, al periodo dopo
+  // periodo di TX, e solo se si decodifica: oltre il limite dei nominativi diversi l'RR73 parte intero, e si registra,
+  // alla TX dopo (nbmTxSwitchMaFreshTx)
   bool const inAir = m_transmitting && !m_tune && m_mode == "FT8";
   bool const inAirLate = inAir && nbmTxSwitchNowS () > nbm::txswitch::crossLimitS (m_mode);
-  auto const slotsBefore = m_nbmMaSlots;
-  auto const logsBefore = m_nbmTxSwitchMaLogs;
   QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg, my, m_nbmMaPeriod,
-      [this, inAir] (NbmMaSlot const& sl) {
-        if (inAir) m_nbmTxSwitchMaLogs << sl;
+      [this, inAir, inAirLate] (NbmMaSlot const& sl) {
+        if (inAirLate) m_nbmTxSwitchMaNext << sl;
+        else if (inAir)
+          {
+            m_nbmTxSwitchMaLogs << sl;
+            m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
+          }
         else nbmMaLogSlot (sl);
       },
       [] (NbmMaSlot const& nx, QString const& even) {
@@ -1101,11 +1110,6 @@ bool MainWindow::nbmMaMultiStep ()
         cq = QStringLiteral ("CQ %1 %2").arg (my, m_config.my_grid ().left (4)).simplified ();
       if (nbm::ma::addCqFreeSlot (m_nbmMaTxMsgs, true, nmax, int (m_nbmMaSlots.size ()), cq, base))
         LOG_INFO ("MULTI ANSWER slot libero: «" << cq.toStdString () << "» a " << m_nbmMaTxMsgs.last ().second << " Hz");
-    }
-  if (inAirLate)
-    {
-      m_nbmMaSlots = slotsBefore;
-      m_nbmTxSwitchMaLogs = logsBefore;
     }
   if (inAir && !m_nbmMaWaveMsgs.isEmpty () && (!inAirLate || m_nbmMaOperatorStep))
     nbm::ma::keepFrequencies (m_nbmMaTxMsgs, m_nbmMaWaveMsgs, base);   // voce 555: chi e' in aria non si sposta
@@ -1164,9 +1168,13 @@ bool MainWindow::nbmMaMultiStep ()
   // revisione (CQ nello slot libero): il CQ aggiunto non fa ripartire a meta' un QSO gia' in aria; entra dal periodo dopo
   bool const sameAsNormal = m_nbmMaWaveMsgs.isEmpty () && nbm::ma::qsoMessages (m_nbmMaTxMsgs) == 1
     && bare (m_nbmMaTxMsgs[0].first) == bare (m_currentMessage);
-  if (m_transmitting && keepOnAir && m_nbmMaTxMsgs != m_nbmMaWaveMsgs)
-    LOG_INFO ("MULTI ANSWER messaggi pronti a " << QString::number (nbmTxSwitchNowS (), 'f', 1).toStdString ()
-              << " s, troppo tardi perche' si decodifichino: vanno in aria al prossimo periodo di TX");
+  auto const texts = [] (QList<QPair<QString, int>> const& l) {QStringList t; for (auto const& m : l) t << m.first; t.sort (); return t;};
+  if (m_transmitting && keepOnAir)
+    {
+      if (!sameAsNormal && texts (m_nbmMaTxMsgs) != texts (m_nbmMaWaveMsgs))
+        LOG_INFO ("MULTI ANSWER messaggi pronti a " << QString::number (nbmTxSwitchNowS (), 'f', 1).toStdString ()
+                  << " s, troppo tardi perche' si decodifichino: vanno in aria al prossimo periodo di TX");
+    }
   else if (m_transmitting && m_nbmMaTxMsgs != m_nbmMaWaveMsgs && !sameAsNormal) m_restart = true;
   else if (m_transmitting && sameAsNormal)
     LOG_INFO ("MULTI ANSWER «" << m_currentMessage.simplified ().toStdString () << "» gia' in aria: la TX continua");

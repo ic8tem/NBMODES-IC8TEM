@@ -10773,9 +10773,11 @@ void MainWindow::guiUpdate()
     // onde a piu' slot della MA (hanno le loro righe), restano fuori
     bool const nbmInAirBefore = m_restart && m_transmitting && !m_tune && (m_mode == "FT8" || m_mode == "FT4")
       && SpecOp::FOX != m_specOp && SpecOp::HOUND != m_specOp;
+    bool const nbmFreshTx = !m_restart;
+    bool const nbmMaWaveBefore = m_mode == "FT8" && !m_nbmMaWaveMsgs.isEmpty ();
     int nbmOldTones[103] {};
     // onda a piu' slot della MA in aria: nessun tono in comune col messaggio singolo che la sostituisce
-    if (nbmInAirBefore) for (int i = 0; i < 103; ++i) nbmOldTones[i] = m_nbmMaWaveMsgs.isEmpty () ? itone[i] : -1;
+    if (nbmInAirBefore) for (int i = 0; i < 103; ++i) nbmOldTones[i] = nbmMaWaveBefore ? -1 : itone[i];
     auto const nbmWaveHz = [this, nbmInAirBefore] {
         double const wanted = ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
         double const hz = nbmInAirBefore ? nbm::txswitch::audioForSwitch (wanted, m_nbmTxWaveHz, m_config.split_mode ()) : wanted;
@@ -11078,7 +11080,8 @@ void MainWindow::guiUpdate()
     // voce 555: messaggio cambiato a TX in corso (operatore o fase tardiva). Un RR73/73 entrato troppo tardi non si
     // decodifica: non chiude il QSO, non spegne la TX e non va nel registro; al periodo dopo parte intero e vale come primo
     auto nbmSwitch = nbm::txswitch::Kind::Same;
-    if (nbmInAirBefore && m_nbmMaWaveMsgs.isEmpty ())
+    if (nbmFreshTx) nbmTxSwitchMaFreshTx ();
+    if (nbmInAirBefore && (m_mode != "FT8" || m_nbmMaWaveMsgs.isEmpty ()))
       {
         int nbmNewTones[103];
         for (int i = 0; i < 103; ++i) nbmNewTones[i] = itone[i];
@@ -12818,12 +12821,7 @@ void MainWindow::handleDecodeSelection(
       m_nbmQsoReportFirstCall = (nbmForced && m_nbmFirstTxForce == 2) ? Radio::base_callsign (hiscall) : QString {};
     bool const nbmAutoBefore = m_auto;
     m_nbmLastPlanDx = m_nbmLastPlanAuto = false;
-    bool const nbmRestartBefore = m_restart;
-    QString const nbmOnAir = m_currentMessage;
     processMessage (message, modifiers, selection_origin);
-    // voce 555: scelta automatica (W&P, Caccia, CQ: il primo) a TX in corso: solo finche' si decodifica
-    if (selection_origin == DecodedMessageReaction::SelectionOrigin::AutomaticSelection && !nbmRestartBefore)
-      nbmTxSwitchLate (nbmOnAir);
     if (selection_origin != DecodedMessageReaction::SelectionOrigin::AutomaticSelection
         && selection_origin != DecodedMessageReaction::SelectionOrigin::Synthetic && modifiers != Qt::AltModifier && m_nbmLastPlanDx)
       nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
@@ -13367,7 +13365,13 @@ void MainWindow::processSyntheticMessage(DecodedText const& message,
                                          DecodedMessageReaction::SelectionOrigin origin)
 {
   auto const snapshot = qsoReactionSnapshot(Qt::NoModifier, origin);
+  bool const nbmRestartBefore = m_restart;
+  QString const nbmOnAir = m_currentMessage;
   applyQsoReactionPlan(DecodedMessageReaction::planProcessMessage(message, snapshot), message);
+  // IC8TEM-Claude (22/12, voce 555): scelte automatiche (Multi Answer, W2, Caccia, aggancio, Ricercati) a TX in corso:
+  // in aria solo finche' si decodifica; quelle nate da un clic (m_nbmMaOperatorStep) sempre
+  if (origin == DecodedMessageReaction::SelectionOrigin::AutomaticSelection && !nbmRestartBefore && !m_nbmMaOperatorStep)
+    nbmTxSwitchLate (nbmOnAir);
 }
 void MainWindow::setTxMsg(int n)
 {
@@ -16060,7 +16064,10 @@ void MainWindow::setFreq4(int rxFreq, int txFreq)
       auto const previousTxFreq = ui->TxFreqSpinBox->value ();
       ui->TxFreqSpinBox->setValue(txFreq);
       if (m_transmitting && ui->TxFreqSpinBox->value () != previousTxFreq
-          && ("FT8" == m_mode || "FT4" == m_mode || m_mode=="FST4"))
+          && ("FT8" == m_mode || "FT4" == m_mode || m_mode=="FST4")
+          // voce 555: l'RR73 in aria e' ancora da registrare e il messaggio scelto per dopo e' gia' il CQ: la frequenza
+          // nuova vale dalla prossima TX, se no il CQ prendeva il posto dell'RR73 a meta'
+          && !(m_nbmTxSwitchPending.active () && m_ntx == 6))
         {
           m_restart = true;
         }
@@ -21790,7 +21797,10 @@ bool MainWindow::tryAutomaticSelection(DecodedText const& message, bool * block_
       || !prepareAutoTxEnable(TxControlOrigin::Automatic, TxEnableIntent::DecodedSelection)) return false;
   {
     QScopedValueRollback<bool> selectionContext {m_bDoubleClicked, true};
+    bool const nbmRestartBefore = m_restart;
+    QString const nbmOnAir = m_currentMessage;
     if (!applyQsoReactionPlan(selection, message, block_right_display)) return false;
+    if (!nbmRestartBefore) nbmTxSwitchLate (nbmOnAir);   // voce 555: scelta automatica, solo finche' si decodifica
   }
   if (!canEnableAutoTx(TxControlOrigin::Automatic, TxEnableIntent::DecodedSelection)) return false;
   return installAutoTxEnabled(true);

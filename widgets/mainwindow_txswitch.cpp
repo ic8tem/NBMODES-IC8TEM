@@ -173,6 +173,7 @@ void MainWindow::nbmTxSwitchMaSlot (QString const& call)
   if (!sl.logged)
     {
       m_nbmTxSwitchMaLogs << sl;   // si registra a fine periodo di TX (un Halt lo annulla)
+      m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
       sl.logged = true;
     }
   m_nbmTxSwitchInAir = true;
@@ -205,7 +206,9 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
       if (m_nbmTxSwitchPending.call == m_hisCall)
         {
           m_nbmTxSwitchSignoffCut = true;
-          if (d.kind == nbm::txswitch::Kind::Late && !m_auto) auto_tx_mode (true);
+          auto const nw = bare (next).split (' ', Qt::SkipEmptyParts);
+          bool const signoff = nw.size () >= 3 && (nw[2] == QLatin1String ("RR73") || nw[2] == QLatin1String ("RRR") || nw[2] == QLatin1String ("73"));
+          if (signoff && d.kind == nbm::txswitch::Kind::Late && !m_auto) auto_tx_mode (true);
         }
       nbmTxSwitchCancelHeld ();
     }
@@ -277,12 +280,8 @@ void MainWindow::nbmTxSwitchMaClicked (QString const& call)
     return;
   LOG_INFO ("MULTI ANSWER clic su " << call.toStdString () << " con il CQ in aria: gli rispondo in questo periodo");
   nbm::ma::promoteToTop (m_nbmMaQueue, row, QDateTime::currentMSecsSinceEpoch ());
-  if (multi)
-    {
-      QScopedValueRollback<bool> op {m_nbmMaOperatorStep, true};
-      nbmMaMultiStep ();
-      return;
-    }
+  QScopedValueRollback<bool> op {m_nbmMaOperatorStep, true};
+  if (multi) {nbmMaMultiStep (); return;}
   nbmMaComplete ();
   // come nbmMaServeInPeriod: la TX ripartita a meta' si conta come prova verso il bersaglio
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
@@ -295,10 +294,55 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
 {
   m_nbmTxSwitchPending = {m_hisCall, true, noDialog};
   if (!m_nbmTxSwitchPending.active ()) return;
+  m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
   m_nbmTxSwitchContext = currentQsoCompletion ();
   LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString () << "» in aria, il QSO con "
             << m_hisCall.toStdString () << " si registra a fine periodo di TX" << (noDialog ? " senza finestra di conferma" : ""));
+}
+
+qint64 MainWindow::nbmPeriodStartMs (qint64 nowMs, double trPeriod)
+{
+  qint64 const per = qint64 (trPeriod * 1000.0 + 0.5);
+  return per > 0 ? nowMs / per * per : nowMs;
+}
+
+// l'RR73 per call e' in quello che sta andando in aria? (onda della MA, anche composta SMSG, o messaggio singolo)
+bool MainWindow::nbmTxSwitchRr73InWave (QString const& call) const
+{
+  auto const base = Radio::base_callsign (call);
+  auto onAir = QStringList {m_currentMessage};
+  if (m_mode == "FT8") for (auto const& m : m_nbmMaWaveMsgs) onAir << m.first;
+  for (auto const& msg : onAir)
+    {
+      auto const w = bare (msg.section (';', 0, 0)).split (' ', Qt::SkipEmptyParts);   // SMSG: «X RR73; Y <io> -08»
+      if (w.size () >= 2 && Radio::base_callsign (w.first ()) == base && w.last () == QLatin1String ("RR73")) return true;
+    }
+  return false;
+}
+
+// Voce 555, MA a slot sui PC lenti: la decodifica finisce a TX partita e troppo tardi per cambiare l'onda. L'RR73 deciso
+// li' parte intero alla TX dopo: si registra adesso che parte (come sempre all'RR73), non prima.
+void MainWindow::nbmTxSwitchMaFreshTx ()
+{
+  auto const next = m_nbmTxSwitchMaNext;
+  m_nbmTxSwitchMaNext.clear ();
+  for (auto const& sl : next)
+    if (nbmTxSwitchRr73InWave (sl.call)) nbmMaLogSlot (sl);
+    else
+      for (auto& x : m_nbmMaSlots)
+        if (x.call == sl.call) {x.logged = false; if (x.state == 2) x.state = 1;}
+}
+
+// Un nuovo passo della MA prima di quella TX (decodifica finita in tempo): l'RR73 non e' ancora partito, lo slot torna
+// «da chiudere» e la composizione lo rimette nei messaggi e lo registra come sempre
+void MainWindow::nbmTxSwitchMaNotSent ()
+{
+  if (m_nbmTxSwitchMaNext.isEmpty () || m_transmitting) return;
+  for (auto const& sl : m_nbmTxSwitchMaNext)
+    for (auto& x : m_nbmMaSlots)
+      if (x.call == sl.call) {x.logged = false; if (x.state == 2) x.state = 1;}
+  m_nbmTxSwitchMaNext.clear ();
 }
 
 void MainWindow::nbmTxSwitchCancelHeld ()
@@ -327,7 +371,7 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
           }
     };
   // voce 555: TX tagliata prima della fine dei simboli dati (Tx 1° cambiato, watchdog): come un Halt
-  bool const complete = nbm::txswitch::txComplete (m_mode, nbmTxSwitchNowS () - nbm::txswitch::latencyS ());
+  bool const complete = nbm::txswitch::txComplete (m_mode, (nbm::clockfix::nowMs () - m_nbmTxSwitchPeriodMs) / 1000.0);
   if (halted || !complete)
     {
       LOG_INFO ("CAMBIO TX IN ARIA: TX fermata prima della fine del periodo, registrazione annullata"
@@ -366,16 +410,7 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
   for (auto const& sl : pending)
     {
       // voce 555: solo se il suo RR73 e' rimasto nell'onda fino alla fine (non tolto o sostituito dopo)
-      bool inWave = false;
-      auto const base = Radio::base_callsign (sl.call);
-      auto onAir = QStringList {m_currentMessage};   // un solo slot uguale al messaggio normale: niente onda MA
-      for (auto const& m : m_nbmMaWaveMsgs) onAir << m.first;
-      for (auto const& msg : onAir)
-        {
-          auto const w = bare (msg).split (' ', Qt::SkipEmptyParts);
-          if (w.size () >= 2 && Radio::base_callsign (w.first ()) == base && w.contains (QStringLiteral ("RR73"))) inWave = true;
-        }
-      if (inWave) nbmMaLogSlot (sl);
+      if (nbmTxSwitchRr73InWave (sl.call)) nbmMaLogSlot (sl);
       else
         {
           LOG_INFO ("CAMBIO TX IN CORSA: l'RR73 a " << sl.call.toStdString () << " non e' rimasto in aria, non si registra");

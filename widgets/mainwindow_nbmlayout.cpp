@@ -20590,7 +20590,8 @@ void MainWindow::nbmHuntComplete ()
       return;
     }
   // 1/12: QSO appena chiuso, il messaggio finale sta ancora andando in aria (prima passava al CQ dopo 1 s)
-  if (now < m_nbmHuntHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5)))
+  // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
+  if (now < m_nbmHuntHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5 || m_nbmTxSwitchPending.active ())))
     {
       LOG_INFO ("CACCIA attendo la fine dell'RR73/73 prima di cambiare messaggio");
       nbmHuntUpdate ();

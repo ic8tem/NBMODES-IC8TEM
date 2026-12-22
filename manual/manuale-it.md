@@ -2793,18 +2793,20 @@ La scelta vale solo per quella stazione; la preferenza salvata non cambia. Le du
 
 ## Quando parte la trasmissione
 
-In FT8 e FT4 la TX **non parte se è troppo tardi**: un messaggio tagliato all'inizio non si decodifica più. I limiti sono:
+**In FT8 il tuo clic fa partire la TX subito**, a qualunque secondo, se è il tuo periodo di trasmissione: doppio clic su una stazione, un messaggio (Tx1–Tx6) o **Abilita TX**. Oltre i 4,5 s la barra di stato scrive «TX partita tardi, a … s dall'inizio del periodo»: fino a circa 5 s di solito si decodifica ancora, dopo no. Quel giro **non conta come trasmesso**: il messaggio intero si ripete al periodo dopo, e un RR73 o un 73 partito così tardi non mette il QSO nel log. La TX finisce sempre alla fine del periodo. Se ormai non resta tempo (oltre 11 s circa) la barra di stato dice che si parte al prossimo periodo di TX.
+
+Le partenze **automatiche** (sequenza, Multi Answer, Caccia) e l'FT4 **non partono se è troppo tardi**: un messaggio tagliato all'inizio non si decodifica più. I limiti sono:
 
 | Modo | La TX parte solo entro |
 |---|---|
-| FT8 | 4,5 s dall'inizio del periodo |
-| FT4 | 1,8 s dall'inizio del periodo |
+| FT8, partenza automatica | 4,5 s dall'inizio del periodo |
+| FT4, sempre | 1,8 s dall'inizio del periodo |
 
-Se fai doppio clic troppo tardi, nella barra di stato compare «TX non avviata: a … s dall'inizio del periodo si taglierebbe l'inizio del messaggio; parte al prossimo periodo di TX». Non devi fare niente: il messaggio parte al giro dopo.
+Oltre questi limiti nella barra di stato compare «TX non avviata: a … s dall'inizio del periodo si taglierebbe l'inizio del messaggio; parte al prossimo periodo di TX». Non devi fare niente: il messaggio parte al giro dopo.
 
 **Cambiare stazione o messaggio mentre stai già trasmettendo.** In FT8 e FT4 la tua scelta va in aria **subito**, a qualunque secondo del periodo: doppio clic su un'altra stazione oppure un altro messaggio (Tx1–Tx6). Lo vedi in tre punti: la barra di stato scrive «TX cambiata in corsa: ora va in aria «…»», la casella gialla mostra il messaggio nuovo e una riga gialla compare in Frequenza RX.
 
-C'è un limite che nessun programma può togliere: i simboli già trasmessi portavano il messaggio vecchio. Se cambi nei primi secondi chi ascolta decodifica il messaggio nuovo; se cambi tardi (in FT8 più o meno da metà periodo) per quel giro non decodifica né il vecchio né il nuovo. In quel caso la barra di stato aggiunge «troppo tardi … il messaggio intero parte al prossimo periodo di TX»: non devi fare niente.
+C'è un limite che nessun programma può togliere: i simboli già trasmessi portavano il messaggio vecchio. Se cambi nei primi 5 secondi circa la stazione che hai scelto di solito decodifica il messaggio nuovo; se cambi tardi (in FT8 più o meno da metà periodo) per quel giro non decodifica né il vecchio né il nuovo. In quel caso la barra di stato aggiunge «troppo tardi … il messaggio intero parte al prossimo periodo di TX»: non devi fare niente.
 
 - Un **RR73** o un **73** messo in aria a periodo iniziato va nel log alla **fine del periodo di TX**. Se prima premi **Ferma TX**, o passi a un'altra stazione, non si registra.
 - Se lo metti in aria troppo tardi per essere decodificato, il QSO resta aperto: l'RR73 intero parte al periodo dopo e solo allora si registra.
@@ -2908,7 +2910,7 @@ normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono acce
 
 ## Errori comuni nei QSO
 
-- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre i 4,5 s (FT8) o 1,8 s (FT4); parte al periodo dopo. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
+- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre gli 11 s circa (FT8) o 1,8 s (FT4); parte al periodo dopo. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
 - **Le voci Tx1/Tx2 del clic destro sono grigie.** Leggi il fumetto: nominativo non standard, Fox/Hound, contest o Multi Answer accesa.
 - **Il QSO non è nel log.** Se hai mandato 73 (non RR73) con **Avvisami di registrare il QSO** e **Registra automaticamente** spenti, il QSO non si registra: premi **Log QSO**.
 - **Un secondo QSO con la stessa stazione non si registra.** È la protezione dei 10 minuti: usa **Log QSO**.
@@ -2916,7 +2918,7 @@ normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono acce
 
 ## Consigli per PC vecchi
 
-- Sui PC lenti la decodifica finisce più tardi. Fai il doppio clic appena compare la riga: oltre 4,5 s (FT8) la TX slitta di un periodo.
+- Sui PC lenti la decodifica finisce più tardi. Fai il doppio clic appena compare la riga: in FT8 la TX parte subito, ma oltre circa 5 s quel giro difficilmente si decodifica e vale quello dopo.
 - La fase tardiva si salta da sola quando il PC non ha tempo libero: non devi spegnerla a mano.
 - Tieni acceso il **Watchdog TX**: con un PC che si blocca è la tua sicurezza.
 
@@ -3109,8 +3111,8 @@ La casella **Sblocca gli slot TX (MSHV-IC8TEM)** toglie i primi due limiti. **No
 
 ## Fase tardiva e Multi Answer
 
-- Se la fase tardiva trova **entro 3 s** dall'inizio del periodo (FT4: 1,8 s) una stazione che ti chiama, e la coda è vuota, le rispondi **nello stesso periodo**. Nel registro: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo`.
-- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (finché si decodifica: @IT@, mai con un SMSG per quella stazione).
+- Se la fase tardiva trova **entro 3 s** dall'inizio del periodo (3,5 s se il CQ è già in aria; FT4: circa 1,5 s) una stazione che ti chiama, e la coda è vuota, le rispondi **nello stesso periodo**. Nel registro: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo`.
+- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (finché si decodifica: in FT8 circa 4-5 s dall'inizio del periodo, mai con un SMSG per quella stazione).
 - Le decodifiche lente di periodi già passati vanno **sempre in coda** per il periodo dopo, senza cambiare gli slot.
 
 ## Quando la Multi Answer si ferma
@@ -5306,7 +5308,7 @@ Controlla queste cause, dalla più frequente:
 
 | Causa | Cosa si vede | Rimedio |
 |---|---|---|
-| **Troppo tardi nel periodo** | Abilita TX acceso, ma si trasmette solo al periodo dopo | normale: in FT8 una TX che partirebbe oltre 4,5 s (1,8 s in FT4) non si decodificherebbe più, quindi si aspetta il prossimo periodo di TX |
+| **Troppo tardi nel periodo** | Abilita TX acceso, ma si trasmette solo al periodo dopo | normale: una partenza automatica in FT8 oltre 4,5 s (in FT4 sempre oltre 1,8 s) non si decodificherebbe più, quindi si aspetta il prossimo periodo di TX. In FT8 il tuo clic invece parte subito |
 | **Watchdog scaduto** | TX ferma, riga `WATCHDOG: TX fermata dopo …` nel registro (nella Vista JTDX anche «Watchdog contro TX incontrollata» nella barra di stato) | dopo i minuti impostati senza un tuo intervento la TX si ferma: i minuti sono nella casella **«Watchdog TX»** della finestra principale (lo stesso valore di Impostazioni › Generale, «Tx watchdog:»); riaccendi Abilita TX |
 | **Il DX non si sente più** | TX ferma dopo qualche chiamata | è **«Ferma la TX se il DX non è decodificato per:»** (Impostazioni › Generale). Con **«poi attendi il DX e richiamalo appena è decodificato»** la TX invece resta in attesa e riparte da sola |
 | **ROS alta** | TX fermata, avviso sul ROS | dopo uno stop per ROS (Strumenti › Potenza TX e ROS › Ferma la TX oltre il ROS) niente la riaccende da solo, nemmeno un clic in un programma esterno collegato via UDP: serve **Abilita TX** premuto da te |

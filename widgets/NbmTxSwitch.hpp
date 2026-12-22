@@ -111,16 +111,16 @@ namespace nbm
     }
 
     // Limiti MISURATI per i cambi automatici (docs/TX-IN-ARIA-MISURE.md: ft8sim/ft4sim, decoder di NBMODES e jt9 di
-    // WSJT-X 2.7; 8/12 e 22/12): l'ultimo istante in cui entrambi decodificano ancora il messaggio nuovo come quello
-    // pulito. L'8/12 si contava anche il decoder di MSHV, piu' severo coi segnali deboli (solo cambio esatto): dal 22/12
+    // WSJT-X 2.7; 8/12 e 22/12): l'ultimo istante in cui la stazione a cui e' diretto decodifica ancora il messaggio
+    // nuovo con tutti e due (usa il proprio nominativo come aiuto, «a2»; un terzo si ferma prima). L'8/12 si contava anche il decoder di MSHV, piu' severo coi segnali deboli (solo cambio esatto): dal 22/12
     // (voce 555) vale il criterio piu' largo.
     //  - stesso QSO: FT8 5,0 s, FT4 2,5 s (mai prima del cambio esatto, che per l'RR73 arriva a 4,90 / 2,29 s);
-    //  - nominativi diversi (CQ -> risposta): FT8 3,0 s, FT4 2,0 s.
+    //  - nominativi diversi (CQ -> risposta): FT8 4,0 s, FT4 2,0 s.
     inline double measuredLimitS (QString const& mode, int diff)
     {
       bool const ft4 = mode == QLatin1String ("FT4");
       if (sameCalls (mode, diff)) return ft4 ? 2.5 : 5.0;
-      return ft4 ? 2.0 : 3.0;
+      return ft4 ? 2.0 : 4.0;
     }
 
     // chi ha deciso il cambio
@@ -237,12 +237,12 @@ namespace nbm
       bool active () const {return !call.isEmpty ();}
     };
 
-    // la TX e' arrivata almeno in fondo ai simboli dati? endS = secondi del periodo in cui si e' fermata (subito dopo il
-    // cambio di periodo vale come finita). Tx 1° cambiato a mano, watchdog o clic su chi trasmette nel mio periodo la
+    // la TX e' arrivata almeno in fondo ai simboli dati? endS = secondi dall'inizio del SUO periodo (anche
+    // oltre la durata del periodo, se la finestra era ferma e la fine si legge tardi). Tx 1° cambiato a mano, watchdog o clic su chi trasmette nel mio periodo la
     // tagliano prima: l'RR73 non e' arrivato
     inline bool txComplete (QString const& mode, double endS)
     {
-      return endS < 0.5 || endS >= lastUsefulStartS (mode, 0.0) + (mode == QLatin1String ("FT4") ? 0.048 : 0.16) + latencyS ();
+      return endS >= lastUsefulStartS (mode, 0.0) + (mode == QLatin1String ("FT4") ? 0.048 : 0.16) + latencyS ();
     }
 
     inline bool logAtTxEnd (PendingLog const& p, bool halted, bool complete)

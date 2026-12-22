@@ -1789,6 +1789,12 @@ private:
   std::shared_ptr<QsoCompletion> m_nbmTxSwitchContext;
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso
   void nbmTxSwitchCancelHeld ();             // il messaggio che lo chiudeva e' stato sostituito in aria
+  qint64 m_nbmTxSwitchPeriodMs {0};       // inizio del periodo della TX con registrazioni in attesa
+  QList<NbmMaSlot> m_nbmTxSwitchMaNext;   // slot MA all'RR73 deciso troppo tardi per questa TX: si registrano quando parte intero
+  void nbmTxSwitchMaFreshTx ();           // parte una TX nuova: registra gli slot il cui RR73 va in aria dall'inizio
+  void nbmTxSwitchMaNotSent ();           // nuovo passo della MA prima di quella TX: l'RR73 e' ancora da mandare
+  bool nbmTxSwitchRr73InWave (QString const& call) const;
+  static qint64 nbmPeriodStartMs (qint64 nowMs, double trPeriod);
   bool m_nbmMaOperatorStep {false};       // voce 555: passo della MA chiesto da un clic (cambia in aria a qualunque secondo)
   double m_nbmTxWaveHz {0.0};             // voce 555: frequenza audio dell'ultima onda FT8/FT4 (cambio in corsa con lo split)
   QList<NbmMaSlot> m_nbmTxSwitchMaLogs;   // slot MA passati all'RR73 in aria: si registrano a fine periodo di TX

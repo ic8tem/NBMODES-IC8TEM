@@ -377,7 +377,7 @@ void MainWindow::on_txb1_clicked()
     m_QSOProgress = REPLYING;
     ui->txrb1->setChecked(true);
     if(m_transmitting) m_restart=true;
-    nbmTxNoteClick ("Tx1");   // voce 555
+    if (m_auto) nbmTxNoteClick ("Tx1");   // voce 555
   }
   else {
     on_txb2_clicked ();
@@ -391,7 +391,7 @@ void MainWindow::on_txb2_clicked()
     m_QSOProgress = REPORT;
     ui->txrb2->setChecked(true);
     if(m_transmitting) m_restart=true;
-    nbmTxNoteClick ("Tx2");   // voce 555
+    if (m_auto) nbmTxNoteClick ("Tx2");   // voce 555
 }
 
 void MainWindow::on_txb3_clicked()
@@ -401,7 +401,7 @@ void MainWindow::on_txb3_clicked()
     m_QSOProgress = ROGER_REPORT;
     ui->txrb3->setChecked(true);
     if(m_transmitting) m_restart=true;
-    nbmTxNoteClick ("Tx3");   // voce 555
+    if (m_auto) nbmTxNoteClick ("Tx3");   // voce 555
 }
 
 void MainWindow::on_txb4_clicked()
@@ -411,7 +411,7 @@ void MainWindow::on_txb4_clicked()
     m_QSOProgress = ROGERS;
     ui->txrb4->setChecked(true);
     if(m_transmitting) m_restart=true;
-    nbmTxNoteClick ("Tx4");   // voce 555
+    if (m_auto) nbmTxNoteClick ("Tx4");   // voce 555
 }
 
 void MainWindow::on_txb5_clicked()
@@ -421,14 +421,14 @@ void MainWindow::on_txb5_clicked()
     m_QSOProgress = SIGNOFF;
     ui->txrb5->setChecked(true);
     if(m_transmitting) m_restart=true;
-    nbmTxNoteClick ("Tx5");   // voce 555
+    if (m_auto) nbmTxNoteClick ("Tx5");   // voce 555
 }
 
 void MainWindow::on_txb6_clicked()
 {
   cancelAutomaticCQSelection ();
   selectTx6Message ();
-  nbmTxNoteClick ("Tx6");   // voce 555
+  if (m_auto) nbmTxNoteClick ("Tx6");   // voce 555
 }
 
 void MainWindow::selectTx6Message ()

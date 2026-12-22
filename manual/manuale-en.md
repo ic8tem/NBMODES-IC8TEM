@@ -2632,18 +2632,20 @@ The choice applies only to that station; the saved preference does not change. T
 
 ## When transmission starts
 
-In FT8 and FT4 TX **does not start if it is too late**: a message cut at the beginning can no longer be decoded. The limits are:
+**In FT8 your click starts TX at once**, at any second, if it is your transmit period: a double click on a station, a message (Tx1–Tx6) or **Enable Tx**. Past 4.5 s the status bar says «Tx started late, … s into the period»: up to about 5 s it is usually still decoded, after that it is not. That round **does not count as sent**: the whole message is repeated in the next period, and an RR73 or 73 started that late does not put the QSO in the log. TX always ends at the end of the period. If there is no time left (past about 11 s) the status bar says it starts in the next Tx period.
+
+**Automatic** starts (sequence, Multi Answer, Hunt) and FT4 **do not start if it is too late**: a message cut at the beginning can no longer be decoded. The limits are:
 
 | Mode | TX starts only within |
 |---|---|
-| FT8 | 4.5 s from the start of the period |
-| FT4 | 1.8 s from the start of the period |
+| FT8, automatic start | 4.5 s from the start of the period |
+| FT4, always | 1.8 s from the start of the period |
 
-If you double-click too late, the status bar shows «Tx not started: … s into the period would cut the start of the message; it starts in the next Tx period». You do not need to do anything: the message goes out on the next round.
+Past these limits the status bar shows «Tx not started: … s into the period would cut the start of the message; it starts in the next Tx period». You do not need to do anything: the message goes out on the next round.
 
 **Changing station or message while you are already transmitting.** In FT8 and FT4 your choice goes on air **at once**, at any second of the period: a double click on another station, or another message (Tx1–Tx6). You see it in three places: the status bar says «Tx changed on air: now sending "…"», the yellow box shows the new message and a yellow line appears in Rx Frequency.
 
-There is a limit no program can remove: the symbols already sent carried the old message. If you change in the first seconds, the listener decodes the new message; if you change late (in FT8, roughly from the middle of the period) the listener decodes neither the old nor the new one in that round. In that case the status bar adds «Too late in this period to be decoded: the whole message goes out in the next Tx period»: you do not need to do anything.
+There is a limit no program can remove: the symbols already sent carried the old message. If you change in the first 5 seconds or so, the station you chose usually decodes the new message; if you change late (in FT8, roughly from the middle of the period) the listener decodes neither the old nor the new one in that round. In that case the status bar adds «Too late in this period to be decoded: the whole message goes out in the next Tx period»: you do not need to do anything.
 
 - An **RR73** or **73** put on air after the period has started goes into the log at the **end of the TX period**. If you press **Halt Tx** first, or move to another station, it is not logged.
 - If you put it on air too late to be decoded, the QSO stays open: the whole RR73 goes out in the next period and only then is it logged.
@@ -2747,7 +2749,7 @@ is always visible, in the compact and MSHV views only when they are on.
 
 ## Common mistakes in QSOs
 
-- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past 4.5 s (FT8) or 1.8 s (FT4); it starts in the next period. If it says nothing, check **Double-click on call sets Tx enable**.
+- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past about 11 s (FT8) or 1.8 s (FT4); it starts in the next period. If it says nothing, check **Double-click on call sets Tx enable**.
 - **The Tx1/Tx2 items of the right-click menu are grey.** Read the tooltip: nonstandard callsign, Fox/Hound, contest or Multi Answer on.
 - **The QSO is not in the log.** If you sent 73 (not RR73) with **Prompt me to log QSO** and **Log automatically** off, the QSO is not logged: press **Log QSO**.
 - **A second QSO with the same station is not logged.** This is the 10-minute protection: use **Log QSO**.
@@ -2755,7 +2757,7 @@ is always visible, in the compact and MSHV views only when they are on.
 
 ## Tips for old PCs
 
-- On slow PCs decoding finishes later. Double-click as soon as the line appears: past 4.5 s (FT8) TX slips by one period.
+- On slow PCs decoding finishes later. Double-click as soon as the line appears: in FT8 TX starts at once, but past about 5 s that round will hardly be decoded and the next one counts.
 - The late phase is skipped by itself when the PC has no free time: you do not need to switch it off by hand.
 - Keep the **Tx watchdog** on: with a PC that freezes it is your safety net.
 
@@ -2948,8 +2950,8 @@ The **Unlock the TX slots (MSHV-IC8TEM)** box removes the first two limits. It d
 
 ## Late phase and Multi Answer
 
-- If the late phase finds a station calling you **within 3 s** from the start of the period (FT4: 1.8 s), and the queue is empty, you answer it **in the same period**. In the log: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo` (found 2.2 s into the period, queue empty: I answer him in this period).
-- An answer for a slot found late (for example an R-04) moves the slot to RR73 in the next period; with several slots, if there is still time, the RR73 goes at once into the waveform on air (as long as it can still be decoded: @EN@, never with an SMSG for that station).
+- If the late phase finds a station calling you **within 3 s** from the start of the period (3.5 s if the CQ is already on air; FT4: about 1.5 s), and the queue is empty, you answer it **in the same period**. In the log: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo` (found 2.2 s into the period, queue empty: I answer him in this period).
+- An answer for a slot found late (for example an R-04) moves the slot to RR73 in the next period; with several slots, if there is still time, the RR73 goes at once into the waveform on air (as long as it can still be decoded: in FT8 about 4-5 s from the start of the period, never with an SMSG for that station).
 - Slow decodes of periods already past **always go to the queue** for the next period, without changing the slots.
 
 ## When Multi Answer stops
@@ -4955,7 +4957,7 @@ Check these causes, from the most frequent:
 
 | Cause | What you see | Remedy |
 |---|---|---|
-| **Too late in the period** | Enable Tx on, but it transmits only in the next period | normal: in FT8 a TX that would start after 4.5 s (1.8 s in FT4) could no longer be decoded, so it waits for the next TX period |
+| **Too late in the period** | Enable Tx on, but it transmits only in the next period | normal: an automatic start after 4.5 s in FT8 (in FT4 always after 1.8 s) could no longer be decoded, so it waits for the next TX period. In FT8 your own click starts at once |
 | **Watchdog expired** | TX stopped, line `WATCHDOG: TX fermata dopo …` in the log (in the JTDX view also «Runaway Tx watchdog» in the status bar) | after the set minutes without any action from you TX stops: the minutes are in the **«Watchdog TX»** box of the main window (the same value as Settings › General, «Tx watchdog:»); turn Enable Tx on again |
 | **The DX is no longer heard** | TX stopped after a few calls | it is **«Stop TX if the DX is not decoded for:»** (Settings › General). With **«then wait for the DX and call again when decoded»** TX instead stays waiting and starts again by itself |
 | **High SWR** | TX stopped, SWR warning | after a stop for SWR (Tools › TX power and SWR › Stop TX above SWR) nothing turns it back on by itself, not even a click in an external program connected via UDP: you must press **Enable Tx** yourself |

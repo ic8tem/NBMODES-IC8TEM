@@ -74,14 +74,14 @@ private Q_SLOTS:
     QCOMPARE (firstDiff (cq.data (), t2.data (), 79), 8);
     // a 1 s e' in aria il simbolo 3 (sincronismo): niente di sbagliato ancora, cambio esatto
     QCOMPARE (decide ("FT8", cq.data (), t2.data (), 1.0, Who::Operator).kind, Kind::Exact);
-    // CQ -> risposta: automatico finche' si decodifica (FT8 3,0 s, FT4 2,0 s); a 2 s 3 simboli dati diversi, a 3 s 9
-    QCOMPARE (crossLimitS ("FT8"), 3.0);
+    // CQ -> risposta: automatico finche' si decodifica (FT8 4,0 s, FT4 2,0 s); a 2 s 3 simboli dati diversi, a 3 s 9
+    QCOMPARE (crossLimitS ("FT8"), 4.0);
     QCOMPARE (crossLimitS ("FT4"), 2.0);
     auto const at2 = decide ("FT8", cq.data (), t2.data (), 2.0, Who::Automatic);
     QCOMPARE (at2.kind, Kind::Mixed);
     QCOMPARE (at2.wrong, 3);
     QCOMPARE (differingDataSymbols ("FT8", cq.data (), t2.data (), 3.0), 9);
-    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 3.1, Who::Automatic).kind, Kind::TooLate);
+    QCOMPARE (decide ("FT8", cq.data (), t2.data (), 4.1, Who::Automatic).kind, Kind::TooLate);
   }
 
   // Voce 555 (IC8TEM: «mi serve cambio in corsa e togliere la regola dei 4,4sec»): la scelta dell'operatore va in aria
@@ -192,7 +192,7 @@ private Q_SLOTS:
   {
     QVERIFY (txComplete ("FT8", 13.64));   // fine normale
     QVERIFY (txComplete ("FT8", 12.6));
-    QVERIFY (txComplete ("FT8", 0.1));     // letta subito dopo il cambio di periodo
+    QVERIFY (txComplete ("FT8", 16.2));    // finestra ferma: fine letta nel periodo dopo
     for (double t : {1.0, 5.0, 9.0, 12.0}) QVERIFY (!txComplete ("FT8", t));
     QVERIFY (txComplete ("FT4", 6.04));
     QVERIFY (!txComplete ("FT4", 4.0));
