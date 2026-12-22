@@ -742,7 +742,8 @@ private:
   }
 
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione e spegnimento via Hamlib, radio finta
-  void powerOnAtStartupOnlyWhenAsked ()
+  // IC8TEM-Claude (22/12, trovato dalla 557): senza Q_SLOT queste quattro prove non giravano mai
+  Q_SLOT void powerOnAtStartupOnlyWhenAsked ()
   {
     {
       RigFixture fixture {RIG_VFO_A};
@@ -759,7 +760,7 @@ private:
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_off, 0);   // mai: rig_close c'e' a ogni riavvio
   }
 
-  void powerOffNeverOnStopOrError ()
+  Q_SLOT void powerOffNeverOnStopOrError ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -774,7 +775,7 @@ private:
              == fixture.power_writes.end ());
   }
 
-  void powerOffWhenAskedAndReceiving ()
+  Q_SLOT void powerOffWhenAskedAndReceiving ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -788,7 +789,7 @@ private:
     QCOMPARE (fixture.power_writes.front (), RIG_POWER_OFF);
   }
 
-  void powerOffNeverDuringTransmit ()
+  Q_SLOT void powerOffNeverDuringTransmit ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
