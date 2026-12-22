@@ -303,14 +303,14 @@ One click on the **QO-100** pill is enough (item 659, IC8TEM): the frequency pai
 - **Full duplex by itself**: in FT8 and FT4 the waterfall, reception and decoding go on while you transmit. On the other bands your choice in **Decode › Full Duplex Mode** still applies and is not touched.
 - **Your echo** from the satellite shows in Band Activity with «my echo +12 Hz»: how far off it comes back. It never starts replies, Multi Answer, logging or spots.
 - **The other stations** received while you transmit are shown and sent to PSK Reporter. Automatic calls only look at the periods in which you listen.
-- **SDR on the LNB**: when you go back to HF or VHF the radio receives again, without turning the SDR off by hand.
+- **SDR on the LNB**: when you go back to HF or VHF the radio receives again, without turning the SDR off by hand. With the SDR receiving, **Enable Tx** works with **Split Operation** on «None» too.
 - **In every view** a line gives the uplink frequency: under the frequency in the normal view, above the decodes in the others. Orange = transmission would be refused; the tooltip says why.
 
 Examples for each kind of station in «QO-100 with one click», in the **Satellites and crossband** chapter.
 
 ## RS-44: a new band in FT4, with Doppler
 
-One click on the **RS-44** pill (item 660, IC8TEM) and you are in FT4 on the satellite: downlink 435.612 MHz in USB, uplink 145.993 MHz in LSB. The program sets split, modes and Doppler. When you change band everything goes back as it was.
+One click on the **RS-44** pill (item 660, IC8TEM) and you are in FT4 on the satellite: downlink 435.612 MHz in USB, uplink 145.993 MHz in LSB. The program sets split, modes and Doppler. When you change band everything goes back as it was. In the JTDX view, which has no pills, choose the **(RS-44)** line in the frequency drop-down; for QO-100 the **(QO-100)** line.
 
 - **The right mode by itself**: on the uplink LSB-D (the name changes with the brand: DATA-L, LSB-DATA, DATA-REV) if the radio has it, otherwise LSB. IC-9700, IC-9100, IC-910H and FT-847 go into their satellite mode: they receive while you transmit.
 - **Automatic Doppler** in receive and transmit, with one radio or with a radio and an SDR. The frequency you read and the one in the log stay those of the satellite. While you receive or transmit the radio gets no commands.
@@ -4268,7 +4268,7 @@ For **RS-44**: uplink 2m, downlink 70cm, SAT_NAME RS-44, with the satellite freq
 
 ## QO-100 with one click (1.13.0)
 
-The **QO-100** pill in the Band row does everything: it sets the frequency pair, sends the radio to the uplink, receives from the SDR or from the radio and, in FT8 and FT4, turns on **full duplex**. The pair chosen in *Tools › Crossband* for another band is not touched. Just once, check the oscillators of your converters.
+The **QO-100** pill in the Band row does everything: it sets the frequency pair, sends the radio to the uplink, receives from the SDR or from the radio and, in FT8 and FT4, turns on **full duplex**. The pair chosen in *Tools › Crossband* for another band is not touched. Just once, check the oscillators of your converters. In the **JTDX view**, which has no pills, choose the line with **(QO-100)** in the frequency drop-down: it does the same things.
 
 **Examples for each kind of station**
 
@@ -4288,13 +4288,13 @@ The **QO-100** pill in the Band row does everything: it sets the frequency pair,
 
 ## RS-44 with one click (1.13.0)
 
-The **RS-44** pill in the Band row sets FT4 on 435.612 MHz in USB (downlink) and 145.993 MHz in LSB (uplink). The transponder is inverting: if you raise the receive dial, the uplink goes down (uplink = 581.605 MHz − downlink).
+The **RS-44** pill in the Band row sets FT4 on 435.612 MHz in USB (downlink) and 145.993 MHz in LSB (uplink). The transponder is inverting: if you raise the receive dial, the uplink goes down (uplink = 581.605 MHz − downlink). In the **JTDX view**, which has no pills, choose the line with **(RS-44)** in the frequency drop-down: it does the same things.
 
 **Just once**: write your **6-character** locator in **Settings › General** and check that the PC clock is right: the position of the satellite depends on both. The orbital data arrive by themselves at the first click.
 
 **Examples for each kind of station**
 
-- **One radio only, that receives while transmitting** (IC-9700, IC-9100, IC-910H, FT-847): **Split Operation** on «Rig». The radio goes into satellite mode by itself; on the Icoms Main receives on 435 MHz and Sub transmits on 145 MHz. On the waterfall you see your own signal come back.
+- **One radio only, that receives while transmitting** (IC-9700, IC-9100, IC-910H, FT-847): **Split Operation** on «Rig». The radio goes into satellite mode by itself; on the Icoms Main receives on 435 MHz and Sub transmits on 145 MHz. On the waterfall you see your own signal come back. When you leave RS-44 (or QO-100) NBMODES turns it off, even if you had turned it on yourself: on the other bands the radio would transmit from Sub, that is on a frequency different from the one you read.
 - **One radio only, that does not receive while transmitting** (TS-2000, IC-7100, FT-991, FT-857, FT-818): **Split Operation** on «Fake It». At each transmission the radio goes to 145 MHz in LSB, then back to 435 MHz in USB. During TX the waterfall stays empty: that is normal. On the TS-2000 keep **SAT** off: NBMODES does not use its satellite mode.
 - **Radio on the uplink and SDR in receive**: the SDR listens on 435 MHz and the radio always stays on the uplink in LSB, so even a 2-metre-only radio is enough. If that SDR is normally on the QO-100 LNB, choose «The SDR, with the 70 cm antenna straight on it (no converter)» in the satellite window.
 - **Radio without CAT** (Rig «None», PTT on DTR, RTS or VOX): the satellite line tells you which frequencies to set by hand, with the Doppler already counted: «set RX 435.618 000 · set TX 145.991 000». They change about once a minute. Set receive to USB and transmit to LSB yourself.
@@ -4335,6 +4335,7 @@ In the main window, with «FT8 and FT4», there are **two lists** on the same fr
 - **QSO logged on 70 cm instead of via satellite**: the pair was off and the dial was outside the QO-100 range. Turn on the right pair.
 - **«RS-44 · no Doppler»**: the locator is missing, or the orbital data did not arrive. Click on the line and press **Update now**; without the Internet paste the two lines of RS-44 taken from celestrak.org with another computer.
 - **RS-44: a station slides in frequency**: it does not correct its own Doppler, and in the middle of the pass it may not decode. If they all slide, check the PC clock and the locator.
+- **RS-44: «The radio did not accept…» during the pass**: a CAT command was lost. NBMODES tries again by itself once, after 2 seconds; if you see the warning press **Retry**. Then turn **Enable Tx** on again: it stays off.
 - **Signals slide**: it is the LNB drift. Use the beacon lock or the **RX correction**.
 
 # SDR and wideband listening

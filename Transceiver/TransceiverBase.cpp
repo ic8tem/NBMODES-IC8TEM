@@ -350,6 +350,13 @@ void TransceiverBase::satellite_key (QString const& key)
   satellite_residue_ = residue;
 }
 
+void TransceiverBase::satellite_found_on ()
+{
+  auto& left = satellite_residue ();
+  left.active = left.satmode = true;
+  CAT_INFO ("satellite: radio trovata in modalita' satellite, si spegne appena si lavora su una banda normale");
+}
+
 // Entrata, cambio e uscita dalla banda satellite. Vero = la radio e' a posto per le frequenze e i modi che seguono, falso =
 // non accetta ancora il cambio e si riprova (Configuration rimanda le frequenze, e satellite_retry a ogni lettura).
 // Se il satellite non e' mai stato scelto esce subito: per tutte le altre radio nessun comando cambia

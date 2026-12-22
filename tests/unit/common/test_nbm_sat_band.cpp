@@ -30,6 +30,21 @@ private slots:
     QCOMPARE (int (bandOf (false, "", 14074000LL)), int (Band::None));
   }
 
+  // voce 660: riga dell'elenco delle frequenze scelta a mano (vista JTDX), discesa di un satellite o no
+  void downlinkOfTheList ()
+  {
+    QCOMPARE (int (bandOfDownlink (435612000)), int (Band::Rs44));
+    QCOMPARE (int (bandOfDownlink (435610000)), int (Band::Rs44));
+    QCOMPARE (int (bandOfDownlink (435670000)), int (Band::Rs44));
+    QCOMPARE (int (bandOfDownlink (435609999)), int (Band::None));
+    QCOMPARE (int (bandOfDownlink (432174000)), int (Band::None));
+    QCOMPARE (int (bandOfDownlink (145993000)), int (Band::None));       // la salita non e' una riga da ascoltare
+    QCOMPARE (int (bandOfDownlink (10489540000LL)), int (Band::Qo100));
+    QCOMPARE (int (bandOfDownlink (2400040000LL)), int (Band::None));
+    QCOMPARE (int (bandOfDownlink (10368200000LL)), int (Band::None));
+    QCOMPARE (int (bandOfDownlink (0)), int (Band::None));
+  }
+
   // riga del satellite: una sola, la piu' lunga che entra; nella finestra piu' stretta resta la piu' corta
   void strip ()
   {

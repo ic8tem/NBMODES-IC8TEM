@@ -165,7 +165,7 @@ bool MainWindow::nbmSdrMainRx (qint64 rxDial) const
 // questo dial e' la discesa di RS-44, con RS-44 accesa (dalla pillola o dalla coppia scelta in Crossband)
 bool MainWindow::nbmRs44Dial (qint64 rxDial) const
 {
-  return Bands::rs44 () && rxDial >= 435610000 && rxDial <= 435670000;
+  return Bands::rs44 () && nbm::satband::bandOfDownlink (rxDial) == nbm::satband::Band::Rs44;
 }
 
 bool MainWindow::nbmSdrMainRx () const
@@ -295,11 +295,13 @@ void MainWindow::nbmSatTick ()
           if (moved) nbmPairCorrection (rx);
           auto const f = m_operatingFrequency.snapshot ();
           auto const ms = QDateTime::currentMSecsSinceEpoch ();
-          bool const missing = nbmMonitorForRig () && m_config.is_transceiver_online () && !f.recoveryRequired
+          // dopo un guasto la radio la riapre rigFailure, rimettendo tutto a posto: un comando mandato da qui la riaprirebbe e basta
+          bool const ready = m_config.is_transceiver_online () && !f.recoveryRequired;
+          bool const missing = nbmMonitorForRig ()
             && ((!f.pendingRx && qint64 (f.correctedRx) - rx != m_operatingFrequency.desiredRxCorrection ())
-                || (m_config.split_mode () && !f.pendingTx
+                || (m_config.split_mode () && !f.pendingTx && !m_operatingFrequency.deferred (RigFrequency::Path::Tx)
                     && qint64 (f.correctedTx) - qint64 (f.tx) != m_operatingFrequency.desiredTxCorrection ()));
-          if (moved || (missing && qAbs (ms - m_nbmSatRetryMs) >= 500))
+          if (ready && (moved || (missing && qAbs (ms - m_nbmSatRetryMs) >= 500)))
             {
               m_nbmSatRetryMs = ms;
               reapplyCurrentRigFrequencyCorrection ();

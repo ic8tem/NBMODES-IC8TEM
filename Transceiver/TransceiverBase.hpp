@@ -157,6 +157,10 @@ protected:
     quint32 modes {0};      // modi comandati durante il satellite, un bit per MODE
   };
   SatelliteResidue& satellite_residue () {return *satellite_residue_;}
+  // Radio trovata gia' in modalita' satellite all'apertura: CAT caduto durante un passaggio, programma chiuso male o tasto della
+  // radio. In quella modalita' trasmette il Sub, quindi su una banda normale la TX uscirebbe su una frequenza diversa da quella a
+  // video: la spegne il primo comando che non e' di un satellite, come lo split trovato acceso (voce 557)
+  void satellite_found_on ();
   // entrata, cambio e uscita (now.active falso): chiamata una volta per passaggio, mai in trasmissione. All'uscita back e' il
   // modo da rimettere sul VFO di trasmissione. Un errore non chiude la radio: si riprova
   virtual void do_satellite (Satellite const& /*now*/, MODE /*back*/) {}

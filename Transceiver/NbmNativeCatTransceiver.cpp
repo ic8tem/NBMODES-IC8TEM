@@ -298,6 +298,7 @@ int NbmNativeCatTransceiver::do_start ()
       // torna in ricezione prima di ogni altra cosa, con la verifica del driver
       if (cat_ptt_) driver_->setPtt (false, rear_audio_);
       nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
+      bool const satellite {satmode_found ()};   // voce 660
       auto const f = driver_->frequency ();
       auto const m = driver_->mode ();
       CAT_INFO ("native CAT: " << model << " at " << f << " Hz");
@@ -305,7 +306,7 @@ int NbmNativeCatTransceiver::do_start ()
       observe_mode (to_mode (m));
       // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub
       // (o sul VFO B) mentre NBMODES mostrava una frequenza sola. Si spegne all'apertura, come fa Hamlib
-      rig_split_ = driver_->splitOn ();
+      rig_split_ = !satellite && driver_->splitOn ();
       if (rig_split_ && driver_->splitOff ())
         {
           rig_split_ = false;

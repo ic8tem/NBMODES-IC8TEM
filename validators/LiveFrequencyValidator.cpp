@@ -64,7 +64,7 @@ void LiveFrequencyValidator::fixup (QString& input) const
           QVector<QVariant> frequencies;
           for (auto const& item : *frequencies_)
             {
-              if (bands_->find (item.frequency_) == input)
+              if (bands_->findListed (item.frequency_) == input)   // voce 660: scrivendo «70cm» mai la riga di RS-44
                 {
                   frequencies << item.frequency_;
                 }

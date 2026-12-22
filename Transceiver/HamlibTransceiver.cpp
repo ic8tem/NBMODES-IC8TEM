@@ -803,7 +803,24 @@ int HamlibTransceiver::do_start ()
       m_->error_check (rc, "testing getting current VFO");
     }
 
-  if ((WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): Icom rimasta in modalita' satellite. L'IC-9700 li' rifiuta i comandi 25 e 26, e Hamlib
+  // passa a 03 e 04 solo dopo aver letto quella modalita': senza questa domanda il CAT caduto durante un passaggio non si riapriva
+  // piu'. Niente prove sull'altro VFO: Main riceve e Sub trasmette
+  int satmode_on {0};
+  if (satmode_rig () && RIG_OK == rig_get_func (m_->rig_.data (), RIG_VFO_CURR, RIG_FUNC_SATMODE, &satmode_on) && satmode_on)
+    {
+      satellite_found_on ();
+      m_->satmode_ = true;
+      satmode_select (false);
+      freq_t f;
+      rmode_t m;
+      pbwidth_t w;
+      m_->error_check (rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &f), tr ("getting current frequency"));
+      update_rx_frequency (std::round (f));
+      m_->error_check (rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &m, &w), tr ("getting current mode"));
+      update_mode (HamlibMode::from_hamlib (m));
+    }
+  else if ((WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
       && rig_get_function_ptr (m_->model_, RIG_FUNCTION_SET_SPLIT_VFO)) // if split is possible do some extra setup
     {
       freq_t f1;
@@ -1482,11 +1499,7 @@ void HamlibTransceiver::do_satellite (Satellite const& now, MODE back)
   m_->tx_mode_done_ = UNK;
   if (now.active)
     {
-      auto * rig = m_->rig_.data ();
-      // FT-847: lo split di Hamlib e' gia' la sua modalita' satellite. TS-2000: split A/B su due bande
-      if (now.duplex && !m_->satmode_ && has_vfo (rig, RIG_VFO_MAIN) && has_vfo (rig, RIG_VFO_SUB)
-          && rig_has_get_func (rig, RIG_FUNC_SATMODE) && rig_has_set_func (rig, RIG_FUNC_SATMODE))
-        satmode_on ();
+      if (now.duplex && !m_->satmode_ && satmode_rig ()) satmode_on ();
       find_data_modes (now);
     }
   else m_->voice_usb_ = m_->voice_lsb_ = false;
@@ -1523,6 +1536,14 @@ void HamlibTransceiver::restore_tx_mode (MODE back)
   left.tx = UNK;
 }
 
+// IC-9700, IC-9100 e IC-910H. FT-847: lo split di Hamlib e' gia' la sua modalita' satellite. TS-2000: split A/B su due bande
+bool HamlibTransceiver::satmode_rig () const
+{
+  auto * rig = m_->rig_.data ();
+  return !m_->is_dummy_ && !m_->ptt_only_ && has_vfo (rig, RIG_VFO_MAIN) && has_vfo (rig, RIG_VFO_SUB)
+    && rig_has_get_func (rig, RIG_FUNC_SATMODE) && rig_has_set_func (rig, RIG_FUNC_SATMODE);
+}
+
 void HamlibTransceiver::satmode_on ()
 {
   auto * rig = m_->rig_.data ();
@@ -1536,14 +1557,13 @@ void HamlibTransceiver::satmode_on ()
           update_split (false);
         }
       m_->error_check (rig_set_func (rig, RIG_VFO_CURR, RIG_FUNC_SATMODE, 1), tr ("setting satellite mode"));
-      satellite_residue ().satmode = true;
       CAT_INFO ("satellite: modalita' satellite della radio accesa, Main in ricezione e Sub in trasmissione");
     }
-  m_->satmode_ = true;
+  satellite_residue ().satmode = m_->satmode_ = true;
   satmode_select (false);
 }
 
-// Spenta solo se l'aveva accesa il programma
+// Spenta anche se l'aveva accesa l'operatore: fuori dal satellite la TX uscirebbe sul Sub
 void HamlibTransceiver::satmode_off ()
 {
   auto * rig = m_->rig_.data ();

@@ -1819,8 +1819,13 @@ MainWindow::MainWindow(QDir const& temp_directory,
                  if (!m_operatingFrequency.recoveryRequired () || m_transmitting) return;
                  QPointer<QMessageBox> const box {m_nbmRigBandBox};
                  m_nbmRigBandBox = nullptr;
-                 LOG_INFO ("TCI: la finestra torna alla frequenza dell'SDR " << actual << " Hz");
-                 nbmRecoverWithFrequency (actual);
+                 // voce 660: con una coppia RX/TX l'SDR sta sul dial corretto (Doppler, oppure sulla salita): la finestra
+                 // torna sulla frequenza che quel dial rappresenta
+                 auto const f = m_operatingFrequency.snapshot ();
+                 Frequency const shown = actual - (f.correctedRx - f.rx);
+                 LOG_INFO ("TCI: la finestra torna alla frequenza dell'SDR " << actual << " Hz"
+                           << (shown == actual ? "" : ", cioe' a " + std::to_string (shown) + " Hz"));
+                 nbmRecoverWithFrequency (shown);
                  m_nbmRigBandBox = box;
                });
            });
@@ -16134,7 +16139,11 @@ void MainWindow::on_bandComboBox_activated (int index)
   Frequency frequency {m_operatingFrequency.rx ()};
   if (source_index.isValid ())
     {
-      frequency = listSelectionDial (frequencies->frequency_list ()[source_index.row ()].frequency_);
+      auto const item = frequencies->frequency_list ()[source_index.row ()];
+      frequency = listSelectionDial (item.frequency_);
+      // IC8TEM-Claude (22/12, voce 660): la riga di un satellite vale come il clic sulla sua pillola. Non quelle aggiunte
+      // dall'operatore per un modo solo: li' il modo l'ha scelto lui
+      if (Modes::ALL == item.mode_) nbmSatPrepare (nbm::satband::bandOfDownlink (qint64 (frequency)));
     }
   requestBandChange (frequency, FrequencyRequestOrigin::User);
 //  m_specOp=m_config.special_op_id();
@@ -16208,7 +16217,7 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
       rows << nbm::bandpill::Entry {item.frequency_, item.preferred_};
     }
   auto const target = nbm::bandpill::choose (lookup_frequency, fallback_frequency, m_mode, rows,
-                                             [this] (quint64 f) {return m_config.bands ()->find (f);});
+                                             [this] (quint64 f) {return m_config.bands ()->findListed (f);});   // voce 660
   char const * const source = target.source == nbm::bandpill::Source::List ? "dall'elenco delle frequenze"
     : target.source == nbm::bandpill::Source::ModeDefault ? "frequenza di serie del modo (manca nell'elenco)"
     : "frequenza fissa del pulsante (nessuna per questo modo nell'elenco)";
@@ -16995,19 +17004,22 @@ void MainWindow::rigFailure (QString const& reason)
       // frequenza RX si riprova una volta in silenzio dopo 2 s; se rifiuta ancora, l'avviso di sempre. Al piu' un nuovo
       // tentativo ogni 30 s (ogni tentativo ricollega la radio: senza limite sarebbe un giro senza fine). Non col TCI,
       // che ha la sua strada (frequency_failure).
+      // IC8TEM-Claude (22/12, voce 660): lo stesso con RS-44 gia' accettata dalla radio, in qualunque momento e anche per la
+      // salita: il Doppler manda due comandi a periodo, e uno andato a vuoto non e' una banda rifiutata
       static qint64 lastSilentRetryMs = 0;
       qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
-      Frequency const dial = m_nbmFailedDial ? m_nbmFailedDial : m_operatingFrequency.rx ();
-      if (!m_config.is_tci () && !m_nbmFailedTxPath && dial && !m_transmitting
-          && s_nbmRigOnlineMs > 0 && nowMs - s_nbmRigOnlineMs < 10000 && nowMs - lastSilentRetryMs > 30000)
+      bool const chasing = nbmRs44On () && nbmRs44Dial (qint64 (m_nbmLastGoodDial));
+      Frequency const dial = m_nbmFailedDial && !chasing ? m_nbmFailedDial : m_operatingFrequency.rx ();
+      if (!m_config.is_tci () && (chasing || !m_nbmFailedTxPath) && dial && !m_transmitting
+          && s_nbmRigOnlineMs > 0 && (chasing || nowMs - s_nbmRigOnlineMs < 10000) && nowMs - lastSilentRetryMs > 30000)
         {
           lastSilentRetryMs = nowMs;
           m_nbmFreqFailurePending = false;
           m_first_error = true;
           m_nbmFailedDial = 0;
           m_nbmFailedTxPath = false;
-          LOG_INFO ("CAT: la radio ha rifiutato " << dial << " Hz subito dopo il collegamento (" << reason.simplified ().toStdString ()
-                    << "): nuovo tentativo fra 2 s, senza avviso");
+          LOG_INFO ("CAT: la radio ha rifiutato " << dial << " Hz " << (chasing ? "durante il Doppler di RS-44" : "subito dopo il collegamento")
+                    << " (" << reason.simplified ().toStdString () << "): nuovo tentativo fra 2 s, senza avviso");
           // revisione: se nei 2 s l'operatore cambia banda vale la sua scelta (ha gia' fatto ripartire la radio); se il
           // tentativo non puo' partire, l'avviso di sempre invece di una radio chiusa senza dirlo
           Frequency const nominal = m_operatingFrequency.rx ();

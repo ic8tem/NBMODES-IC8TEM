@@ -119,11 +119,12 @@ int IcomLanTransceiver::do_start ()
   satmode_reset ();   // voce 660
   keyed_ = false;
   nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
+  bool const satellite {satmode_found ()};   // voce 660
   update_rx_frequency (read_frequency ());
   observe_mode (read_mode ());
   // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub (o
   // sul VFO B) mentre NBMODES mostrava una frequenza sola
-  rig_split_ = mode_split_.splitOn ();
+  rig_split_ = !satellite && mode_split_.splitOn ();
   if (rig_split_ && mode_split_.splitOff ())
     {
       rig_split_ = false;

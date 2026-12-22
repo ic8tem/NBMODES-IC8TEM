@@ -57,6 +57,7 @@ private:
   bool mode_on_chosen_vfo_only () const;                      // radio che cambia il modo solo sul VFO scelto (TS-2000)
   int other_vfo_mode (vfo_t here, vfo_t there, MODE, MODE expected = UNK);
   void tx_vfo_mode (std::tuple<vfo_t, vfo_t> const& vfos, MODE);
+  bool satmode_rig () const;
   void satmode_on ();
   void satmode_off ();
   void satmode_select (bool tx);

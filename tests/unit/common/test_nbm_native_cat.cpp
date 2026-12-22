@@ -1155,19 +1155,46 @@ private slots:
     rig.rig.stop ();
   }
 
-  // accesa dall'operatore prima di scegliere il satellite: la usa e non la spegne
-  void satelliteModeOfTheOperatorStays ()
+  // Trovata accesa all'apertura (programma chiuso male durante un passaggio, tasto della radio): con RS-44 la usa com'e', su una
+  // banda normale la spegne prima di trasmettere, se no la TX uscirebbe dal Sub su un'altra frequenza
+  void satelliteModeFoundOn_data ()
   {
+    QTest::addColumn<bool> ("satellite");
+    QTest::newRow ("di nuovo RS-44, poi 2 m") << true;
+    QTest::newRow ("subito 2 m") << false;
+  }
+
+  void satelliteModeFoundOn ()
+  {
+    QFETCH (bool, satellite);
     auto r = std::make_shared<SatRadio> ();
     r->satmode = true;
-    SatRig rig {r, "accesa a mano"};
-    rig.set (rs44 ());
-    QCOMPARE (r->receiver[1].freq, quint64 {145993000});
-    rig.set (terrestrial (435000000));
-    QVERIFY (r->satmode);
-    QCOMPARE (r->count ("165A01") + r->count ("165A00"), 0);
-    rig.rig.stop ();
+    r->receiver[0] = {435612000, 0x01, 1};
+    r->receiver[1] = {145992677, 0x00, 1};
+    r->selected = 1;                                        // caduta mentre il programma scriveva la salita
+    SatRig rig {r, satellite ? "trovata accesa" : "trovata accesa 2"};
+    QCOMPARE (rig.last ().frequency (), quint64 {435612000});
+    if (satellite)
+      {
+        rig.set (rs44 ());
+        QVERIFY (r->satmode);
+        QCOMPARE (r->receiver[1].freq, quint64 {145993000});
+        QCOMPARE (r->count ("165A01") + r->count ("165A00"), 0);
+      }
+    auto st = terrestrial (144174000);
+    rig.set (st);
+    QVERIFY (!r->satmode);
+    rig.poll (8);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (r->sent.freq, quint64 {144174000});
+    QCOMPARE (r->sent.mode, 0x01);
+    st.ptt (false);
+    rig.set (st);
+    QCOMPARE (r->count ("165A01"), 0);
+    QCOMPARE (r->forbidden, 0);
     QCOMPARE (rig.failures.count (), 0);
+    rig.rig.stop ();
   }
 
   // la radio non accetta la modalita' satellite: qualche tentativo, poi una banda alla volta col PTT, ciascuna nel suo modo
@@ -1225,10 +1252,12 @@ private slots:
     }
     r->silent = false;
     {
-      SatRig other {r, "un'altra radio"};                   // non e' la sua: non tocca niente
+      SatRig other {r, "un'altra radio"};                   // spegne la modalita' satellite, il modo del Sub non lo sa
       other.set (terrestrial (435000000));
-      QVERIFY (r->satmode);
+      QVERIFY (!r->satmode);
+      QCOMPARE (r->receiver[1].mode, 0x00);
       other.rig.stop ();
+      r->satmode = true;
     }
     SatRig rig {r, "scollegata"};
     rig.set (terrestrial (435000000));
@@ -1336,6 +1365,7 @@ private slots:
     QVERIFY (frames[0].size () > 20);
     QCOMPARE (frames[1], frames[0]);
     QCOMPARE (signalled[1], signalled[0]);
+    QCOMPARE (frames[0].removeAll (QByteArray::fromHex ("165A")), 1);   // all'apertura: la radio e' gia' in modalita' satellite?
     for (auto const& f : frames[0])
       QVERIFY2 (0x07 != f.at (0) && 0x16 != f.at (0) && !f.startsWith (QByteArray::fromHex ("1A07")), f.toHex (' ').constData ());
   }

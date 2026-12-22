@@ -75,18 +75,31 @@ Bands::Bands (QObject * parent)
 {
 }
 
+namespace
+{
+  QString band_of (Radio::Frequency f, bool with_rs44)
+  {
+    QString result;
+    auto const& end_iter = ADIF_bands + table_rows ();
+    auto const& row_iter = std::find_if (ADIF_bands, end_iter, [f, with_rs44] (ADIFBand const& band) {
+        return band.lower_bound_ <= f && f <= band.upper_bound_ && (band.name_ != rs44_name || with_rs44);
+      });
+    if (row_iter != end_iter)
+      {
+        result = row_iter->name_;
+      }
+    return result;
+  }
+}
+
 QString Bands::find (Frequency f) const
 {
-  QString result;
-  auto const& end_iter = ADIF_bands + table_rows ();
-  auto const& row_iter = std::find_if (ADIF_bands, end_iter, [f] (ADIFBand const& band) {
-      return band.lower_bound_ <= f && f <= band.upper_bound_ && (band.name_ != rs44_name || rs44_on.load ());
-    });
-  if (row_iter != end_iter)
-    {
-      result = row_iter->name_;
-    }
-  return result;
+  return band_of (f, rs44_on.load ());
+}
+
+QString Bands::findListed (Frequency f) const
+{
+  return band_of (f, true);
 }
 
 int Bands::find (QString const& band) const

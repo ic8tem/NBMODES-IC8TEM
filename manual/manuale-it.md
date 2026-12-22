@@ -417,7 +417,8 @@ o dalla radio si mettono a posto da sole. Cambiando banda torna tutto com'era.
   fa partire risposte, Multi Answer, log o spot.
 - **Le altre stazioni** ricevute mentre trasmetti si vedono e vanno a PSK Reporter. Le chiamate automatiche guardano solo
   i periodi in cui ascolti.
-- **SDR sull'LNB**: quando torni in HF o in VHF riceve di nuovo la radio, senza spegnere l'SDR a mano.
+- **SDR sull'LNB**: quando torni in HF o in VHF riceve di nuovo la radio, senza spegnere l'SDR a mano. Con l'SDR che
+  riceve **Abilita TX** funziona anche con **Operazione in Split** su «Nessuno».
 - **In ogni vista** una riga dice la frequenza di salita: sotto la frequenza nella vista normale, sopra le decodifiche
   nelle altre. Arancione = la trasmissione sarebbe rifiutata; il fumetto dice perché.
 
@@ -426,7 +427,8 @@ Esempi per ogni tipo di stazione in «QO-100 con un clic», nel capitolo **Satel
 ## RS-44: banda nuova in FT4, col Doppler
 
 Un clic sulla pillola **RS-44** (voce 660, IC8TEM) e sei in FT4 sul satellite: discesa 435,612 MHz in USB, salita
-145,993 MHz in LSB. Split, modi e Doppler li mette il programma. Cambiando banda torna tutto com'era.
+145,993 MHz in LSB. Split, modi e Doppler li mette il programma. Cambiando banda torna tutto com'era. Nella vista JTDX,
+che non ha le pillole, scegli la riga **(RS-44)** nella tendina delle frequenze; per QO-100 la riga **(QO-100)**.
 
 - **Modo giusto da solo**: in salita LSB-D (il nome cambia con la marca: DATA-L, LSB-DATA, DATA-REV) se la radio ce l'ha,
   altrimenti LSB. IC-9700, IC-9100, IC-910H e FT-847 vanno nella loro modalità satellite: ricevono anche mentre trasmetti.
@@ -4826,7 +4828,8 @@ e Split libero; il QSO con IK0NHT va nel log come 13cm/3cm SAT, non come 70 cm.
 
 La pillola **QO-100** della riga Banda fa tutto: mette la coppia di frequenze, manda la radio in salita, riceve dall'SDR o
 dalla radio e, in FT8 e FT4, accende il **full duplex**. La coppia scelta in *Strumenti › Crossband* per un'altra banda
-non si tocca. Una volta sola controlla gli oscillatori dei convertitori.
+non si tocca. Una volta sola controlla gli oscillatori dei convertitori. Nella **vista JTDX**, che non ha le pillole, scegli
+la riga con **(QO-100)** nella tendina delle frequenze: fa le stesse cose.
 
 **Esempi per tipo di stazione**
 
@@ -4859,7 +4862,8 @@ non si tocca. Una volta sola controlla gli oscillatori dei convertitori.
 ## RS-44 con un clic (1.13.0)
 
 La pillola **RS-44** della riga Banda mette FT4 su 435,612 MHz in USB (discesa) e 145,993 MHz in LSB (salita). Il
-trasponder è invertente: se alzi il dial di ricezione, la salita si abbassa (salita = 581,605 MHz − discesa).
+trasponder è invertente: se alzi il dial di ricezione, la salita si abbassa (salita = 581,605 MHz − discesa). Nella
+**vista JTDX**, che non ha le pillole, scegli la riga con **(RS-44)** nella tendina delle frequenze: fa le stesse cose.
 
 **Una volta sola**: scrivi il locatore a **6 caratteri** in **Impostazioni › Generale** e controlla che l'orologio del PC
 sia giusto: la posizione del satellite dipende da tutti e due. I dati orbitali arrivano da soli al primo clic.
@@ -4868,7 +4872,8 @@ sia giusto: la posizione del satellite dipende da tutti e due. I dati orbitali a
 
 - **Una radio sola che riceve mentre trasmette** (IC-9700, IC-9100, IC-910H, FT-847): **Operazione in Split** su «Rig». La
   radio va da sola in modalità satellite; sulle Icom Main riceve a 435 MHz e Sub trasmette a 145 MHz. Sul waterfall vedi
-  tornare il tuo segnale.
+  tornare il tuo segnale. Quando esci da RS-44 (o da QO-100) NBMODES la spegne, anche se l'avevi accesa tu: sulle altre
+  bande la radio trasmetterebbe dal Sub, cioè su una frequenza diversa da quella che leggi.
 - **Una radio sola che non riceve mentre trasmette** (TS-2000, IC-7100, FT-991, FT-857, FT-818): **Operazione in Split** su
   «Simula». A ogni trasmissione la radio passa a 145 MHz in LSB, poi torna a 435 MHz in USB. In TX la cascata resta
   vuota: è normale. Sulla TS-2000 tieni spento **SAT**: NBMODES non usa la sua modalità satellite.
@@ -4934,6 +4939,8 @@ scorri. In alto lo stato del beacon («Beacon agganciato», «Cerco il beacon»)
   **Aggiorna ora**; senza Internet incolla le due righe di RS-44 prese da celestrak.org con un altro computer.
 - **RS-44: una stazione scivola in frequenza**: non corregge il suo Doppler, e a metà passaggio può non decodificarsi. Se
   scivolano tutte, controlla l'orologio del PC e il locatore.
+- **RS-44: «La radio non ha accettato…» durante il passaggio**: un comando CAT è andato perso. NBMODES riprova da solo una
+  volta, dopo 2 secondi; se vedi l'avviso premi **Riprova**. Poi riaccendi **Abilita TX**, che resta spento.
 - **I segnali scivolano**: è la deriva dell'LNB. Usa l'aggancio al beacon o la **Correzione RX**.
 
 # SDR e ascolto a banda larga

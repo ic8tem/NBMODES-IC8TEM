@@ -5782,6 +5782,16 @@ void Configuration::impl::read_settings ()
       settings_->setValue ("NbmJttyFreqs", true);
       LOG_INFO ("Frequenze: aggiunte " << add.size () << " voci JTTY");
     }
+  // IC8TEM-Claude (22/12, voce 660): la riga di RS-44 una volta sola anche negli elenchi gia' salvati
+  if (!settings_->value ("NbmRs44Freq", false).toBool ())
+    {
+      FrequencyList_v2_101::FrequencyItems add;
+      for (auto const& item : FrequencyList_v2_101::default_items ())
+        if (bands_.findListed (item.frequency_) == QLatin1String {"RS-44"}) add << item;
+      frequencies_.frequency_list_merge (add);
+      settings_->setValue ("NbmRs44Freq", true);
+      LOG_INFO ("Frequenze: aggiunta la riga di RS-44");
+    }
 
   stations_.station_list (settings_->value ("stations").value<StationList::Stations> ());
   stations_.set_tx_offsets (settings_->value ("stationsTxOffset").toMap ());   // NBMODES (R5)

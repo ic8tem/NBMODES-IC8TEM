@@ -3,7 +3,8 @@
 // (NbmNativeCatTransceiver) e Icom LAN (IcomLanTransceiver). IC-9700, IC-9100 e IC-910H ricevono e trasmettono insieme su due
 // bande con la loro modalita' satellite: Main = ricezione (discesa), Sub = trasmissione (salita). Le regole sono le stesse di
 // HamlibTransceiver:
-//  - si accende solo se la banda satellite usa due bande insieme (duplex) e si spegne solo se l'ha accesa il programma;
+//  - si accende solo se la banda satellite usa due bande insieme (duplex) e si spegne all'uscita, anche se l'aveva accesa
+//    l'operatore o se la radio era gia' cosi' all'apertura: fuori dal satellite la TX uscirebbe sul Sub;
 //  - il Sub si scrive e non si legge: dopo ogni comando si torna sul Main, che e' la ricezione;
 //  - in trasmissione niente comandi di frequenza e di modo.
 // Senza una banda satellite scelta qui non parte nessun comando. Chi deriva mette i comandi della sua radio
@@ -43,6 +44,16 @@ protected:
     satmode_ = bands_moved_ = false;
     refusals_ = 0;
     tx_mode_done_ = UNK;
+  }
+
+  // radio appena aperta, prima di leggere frequenza e split. Vero = era gia' in modalita' satellite
+  bool satmode_found ()
+  {
+    if (!sat_available () || !sat_is_on ()) return false;
+    satellite_found_on ();
+    satmode_ = true;
+    sat_select (false);
+    return true;
   }
 
   void do_satellite (Satellite const& now, MODE back) override
@@ -157,10 +168,9 @@ private:
     if (!sat_is_on ())
       {
         sat_switch (true);
-        satellite_residue ().satmode = true;
         CAT_INFO ("satellite: modalita' satellite della radio accesa, Main in ricezione e Sub in trasmissione");
       }
-    satmode_ = true;
+    satellite_residue ().satmode = satmode_ = true;
     sat_select (false);
   }
 

@@ -39,6 +39,14 @@ namespace nbm
       return Band::None;
     }
 
+    // La riga scelta nell'elenco delle frequenze e' la discesa di un satellite? Allora vale come il clic sulla sua pillola: nella
+    // vista JTDX la banda si sceglie solo da li'
+    inline Band bandOfDownlink (qint64 hz)
+    {
+      return hz >= 10489500000LL && hz <= 10490000000LL ? Band::Qo100
+        : hz >= 435610000LL && hz <= 435670000LL ? Band::Rs44 : Band::None;
+    }
+
     // Ricevere mentre si trasmette. menuChoice: la voce del menu, che resta dell'operatore e non si tocca mai; sulle bande
     // satellite in FT8 e FT4 vale da solo
     inline bool fullDuplex (bool menuChoice, Band band, QString const& mode)

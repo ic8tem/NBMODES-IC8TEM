@@ -169,6 +169,7 @@ private Q_SLOTS:
   void live_frequency_entry_requests_one_qsy_data ();
   void live_frequency_entry_requests_one_qsy ();
   void live_frequency_band_entry_requests_working_frequency ();
+  void live_frequency_70cm_is_not_rs44 ();
   void live_frequency_rejected_request_preserves_selection ();
   void live_frequency_unresolved_submission_data ();
   void live_frequency_unresolved_submission ();
@@ -510,6 +511,20 @@ void TestFrequencyEditors::live_frequency_band_entry_requests_working_frequency 
   QCOMPARE (fixture.requests, QVector<Radio::Frequency> {preferred_3cm_frequency});
   QCOMPARE (fixture.bands_at_request, QVector<QString> {QString {"3cm"}});
   QCOMPARE (fixture.band_editor.currentText (), QString {"3cm"});
+}
+
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): la riga 435,612 vale per tutti i modi. Scrivendo «70cm» non si va sul satellite
+void TestFrequencyEditors::live_frequency_70cm_is_not_rs44 ()
+{
+  LiveFrequencyEditorFixture fixture;
+  fixture.frequencies.add ({435612000, Modes::ALL, IARURegions::ALL, {}, {}, {}, {}, false});
+
+  fixture.enter ("70cm");
+  QCOMPARE (fixture.requests, QVector<Radio::Frequency> {});
+
+  fixture.frequencies.add ({432174000, Modes::FT8, IARURegions::ALL, {}, {}, {}, {}, true});
+  fixture.enter ("70cm");
+  QCOMPARE (fixture.requests, QVector<Radio::Frequency> {432174000});
 }
 
 void TestFrequencyEditors::live_frequency_rejected_request_preserves_selection ()
