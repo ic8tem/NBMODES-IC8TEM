@@ -20656,6 +20656,10 @@ I QSO restano in coda e partono quando le credenziali cambiano (spegni e riaccen
         <translation>Manuale NBMODES…</translation>
     </message>
     <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>Manuale NBMODES (Alt: trasmette Tx6)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3961"/>
         <source>FT8 decoder benchmark…</source>
         <translation>Benchmark dei decoder FT8…</translation>

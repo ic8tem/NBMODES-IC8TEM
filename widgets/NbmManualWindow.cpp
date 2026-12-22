@@ -71,6 +71,7 @@ namespace
 
   QString cleanMenuText (QString t)
   {
+    t = t.section (QLatin1Char {'\t'}, 0, 0);   // voce 708: dopo il tabulatore c'e' il tasto («F1»), non il nome
     t.remove (QLatin1Char {'&'});
     return t.simplified ();
   }
@@ -424,7 +425,8 @@ namespace nbm
           auto p = path;
           p << text;
           if (a->menu ()) walk (a->menu (), p);
-          else menus_ << MenuEntry {a, p};
+          // voce 708: il manuale sta in Aiuto e in fondo a ☰: un risultato solo
+          else if (std::none_of (menus_.cbegin (), menus_.cend (), [a] (MenuEntry const& m) {return m.action == a;})) menus_ << MenuEntry {a, p};
         }
     };
     for (auto * top : mw->menuBar ()->actions ())

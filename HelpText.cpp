@@ -60,7 +60,13 @@ QString HelpText::keyboardShortcuts()
 </table>)");
     // IC8TEM-Claude (22/12, voce 578): in NBMODES i pulsanti Decode, Monitor, Enable TX e Tune non hanno la lettera Alt+.
     // Le quattro righe si tolgono qui, non dal testo: cosi' restano buone le traduzioni della tabella
-    return table.remove (QRegularExpression {R"(\s*<tr><td><b>Alt\+[DMNT]\s*</b></td>.*?</tr>)"});
+    table.remove (QRegularExpression {R"(\s*<tr><td><b>Alt\+[DMNT]\s*</b></td>.*?</tr>)"});
+    // IC8TEM-Claude (22/12, voce 708): F1 apre il manuale NBMODES, non la guida di WSJT-X. Anche questa riga si cambia qui
+    auto const f1 = QRegularExpression {R"(<tr><td><b>F1\s*</b></td><td>.*?</td></tr>)"}.match (table);
+    if (f1.hasMatch ())
+      table.replace (f1.capturedStart (), f1.capturedLength (), QStringLiteral ("<tr><td><b>F1</b></td><td>")
+                     + QCoreApplication::translate ("MainWindow", "NBMODES manual (Alt: transmit Tx6)") + QStringLiteral ("</td></tr>"));
+    return table;
 }
 
 QString HelpText::specialMouseCommands()

@@ -405,6 +405,27 @@ private:
     for (auto const * gone : {"Alt+D", "Alt+M", "Alt+N", "Alt+T"}) QVERIFY2 (!help.contains (gone), gone);
     for (auto const * kept : {"Alt+C", "Alt+E", "Alt+H", "Alt+S", "Alt+Z", "Shift+D", "Ctrl+Shift+R"}) QVERIFY2 (help.contains (kept), kept);
     QCOMPARE (help.count ("<tr>"), help.count ("</tr>"));
+    // voce 708: F1 apre il nostro manuale
+    QCOMPARE (help.count ("<b>F1</b></td><td>NBMODES manual (Alt: transmit Tx6)</td></tr>"), 1);
+    QVERIFY (!help.contains ("Online User"));
+  }
+
+  // voce 708: F1 apre il manuale NBMODES, senza prendere il tasto a JTTY e ai tasti alternativi (niente scorciatoia vera)
+  Q_SLOT void f1OpensOurManual ()
+  {
+    auto const window = source ("widgets/mainwindow.cpp").simplified ();
+    int const from = window.indexOf ("case Qt::Key_F1:");
+    QVERIFY (from >= 0);
+    auto const body = window.mid (from, window.indexOf ("case Qt::Key_F2:", from) - from);
+    int const alt = body.indexOf ("if(bAltF1F6)");
+    int const tx6 = body.indexOf ("on_txb6_clicked()");
+    int const manual = body.indexOf ("(\"nbmActManual\"))) manual->trigger ();");
+    QVERIFY (alt >= 0 && tx6 > alt && manual > tx6);
+    int const jtty = window.indexOf ("jtty_key_struck(e, this)");
+    QVERIFY (jtty >= 0 && jtty < from);
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp").simplified ();
+    QVERIFY (layout.contains ("root->addAction (manual);"));
+    QVERIFY (!layout.contains ("manual->setShortcut"));
   }
 
   // le parole vere di ogni traduzione: in nessuna lingua un menu si apre al posto di un comando, e Alt+H ferma sempre la TX

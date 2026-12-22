@@ -104,7 +104,8 @@ Questo manuale si apre anche dentro NBMODES, senza internet, in una finestra che
 tenerla aperta accanto alla finestra principale e continuare a usare NBMODES (cambiare banda, guardare le decodifiche…)
 mentre leggi.
 
-1. Scegli **☰ › Aiuto › Manuale NBMODES…**. Le voci di WSJT-X del menu Aiuto restano dove sono.
+1. Premi **F1**, oppure scegli **☰ › Manuale NBMODES…** (in fondo al menu; c'è anche in **☰ › Aiuto**). In JTTY e con i tasti F1-F6
+   alternativi F1 fa altro: usa il menu. Le voci di WSJT-X del menu Aiuto restano dove sono.
 2. Si apre la finestra **Manuale NBMODES**, con il cursore già nella riga di ricerca. In alto ci sono: **Indietro**, la
    riga **Cerca nel manuale (Ctrl+F)…**, le frecce **▲** e **▼** e **Apri il PDF**. Sotto, le pillole dei documenti
    (**Manuale** e **Wait and Pounce**), l'indice a sinistra e il testo a destra.
@@ -6462,7 +6463,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 
 | Tasto | Cosa fa |
 |---|---|
-| F1 | Guida in linea di WSJT-X |
+| F1 | Questo manuale, nella finestra con la ricerca. La guida di WSJT-X è in **☰ › Aiuto** |
 | Maiusc+F1 | Avviso sul copyright |
 | F2 | Impostazioni (se sei a fine periodo, si aprono all'inizio del periodo dopo) |
 | F3 | Scorciatoie da tastiera |

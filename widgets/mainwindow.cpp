@@ -5864,7 +5864,9 @@ void MainWindow::keyPressEvent (QKeyEvent * e)
         on_txb6_clicked();
         return;
       } else {
-        on_actionOnline_User_Guide_triggered();
+        // IC8TEM-Claude (22/12, voce 708): F1 apre il nostro manuale, con la ricerca. La guida di WSJT-X sta nel menu Aiuto
+        if (auto * manual = findChild<QAction *> (QStringLiteral ("nbmActManual"))) manual->trigger ();
+        else on_actionOnline_User_Guide_triggered();
         return;
       }
     case Qt::Key_F2:

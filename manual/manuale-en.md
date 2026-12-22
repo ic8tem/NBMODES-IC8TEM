@@ -103,7 +103,8 @@ Common mistake: turning on all the decoders «to decode more». On a slow PC the
 This manual also opens inside NBMODES, without internet, in a window that **does not block the program**: you can keep
 it open next to the main window and carry on using NBMODES (change band, watch the decodes…) while you read.
 
-1. Choose **☰ › Help › NBMODES manual…**. The WSJT-X entries of the Help menu stay where they are.
+1. Press **F1**, or choose **☰ › NBMODES manual…** (at the bottom of the menu; it is also in **☰ › Help**). In JTTY and with the
+   alternate F1-F6 keys F1 does something else: use the menu. The WSJT-X entries of the Help menu stay where they are.
 2. The **NBMODES manual** window opens, with the cursor already in the search line. At the top there are: **Back**, the
    **Search the manual (Ctrl+F)…** line, the **▲** and **▼** arrows and **Open PDF**. Below, the document pills
    (**Manual** and **Wait and Pounce**), the contents on the left and the text on the right.
@@ -5861,7 +5862,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 
 | Key | What it does |
 |---|---|
-| F1 | WSJT-X online user guide |
+| F1 | This manual, in the window with the search. The WSJT-X guide is in **☰ › Help** |
 | Shift+F1 | Copyright notice |
 | F2 | Settings (if you are at the end of the period, they open at the start of the next period) |
 | F3 | Keyboard shortcuts |
