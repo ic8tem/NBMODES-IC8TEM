@@ -533,19 +533,23 @@ void MultiSettings::impl::create_menu_actions (QMainWindow * main_window, QMenu 
   menu_ = menu;   // voce 650
   auto const& current_group = settings_.group ();
   if (current_group.size ()) settings_.endGroup ();
-  SettingsGroup alternatives {&settings_, multi_settings_root_group};
-  // get the current configuration name
-  auto const& current_configuration_name = settings_.value (multi_settings_current_name_key, tr (default_string)).toString ();
-  // add the default configuration sub menu
-  QMenu * default_menu = create_sub_menu (menu, current_configuration_name, configurations_group_);
-  // and set as the current configuration
-  default_menu->menuAction ()->setChecked (true);
+  {
+    // voce 650: chiuso prima di rimettere il gruppo di chi chiama (dopo una copia i menu si rifanno a programma aperto): prima
+    // restava aperto «MultiSettings» e le impostazioni scritte dopo finivano li' dentro
+    SettingsGroup alternatives {&settings_, multi_settings_root_group};
+    // get the current configuration name
+    auto const& current_configuration_name = settings_.value (multi_settings_current_name_key, tr (default_string)).toString ();
+    // add the default configuration sub menu
+    QMenu * default_menu = create_sub_menu (menu, current_configuration_name, configurations_group_);
+    // and set as the current configuration
+    default_menu->menuAction ()->setChecked (true);
 
-  // add all the other configurations (voce 650: senza i gruppi finiti li' per sbaglio, voce 570)
-  for (auto const& configuration_name: parent_->configurations ())
-    {
-      if (configuration_name != current_configuration_name) create_sub_menu (menu, configuration_name, configurations_group_);
-    }
+    // add all the other configurations (voce 650: senza i gruppi finiti li' per sbaglio, voce 570)
+    for (auto const& configuration_name: parent_->configurations ())
+      {
+        if (configuration_name != current_configuration_name) create_sub_menu (menu, configuration_name, configurations_group_);
+      }
+  }
 
   if (current_group.size ()) settings_.beginGroup (current_group);
 

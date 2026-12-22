@@ -125,8 +125,8 @@ private Q_SLOTS:
     QVERIFY2 (close.indexOf (QStringLiteral ("nbmTxOffNow ()")) < take, "TX giu' molto prima");
     QVERIFY2 (close.indexOf (QStringLiteral ("writeSettings ()")) < take, "le impostazioni del profilo che si lascia sono gia' scritte");
     QVERIFY2 (take < close.indexOf (QStringLiteral ("finished ()")), "la finestra nuova nasce dopo");
-    // niente domanda «vuoi uscire?»: il profilo l'ha appena scelto l'operatore
-    QVERIFY (close.contains (QStringLiteral ("|| m_nbmSwitchByProgram) m_nbmExitConfirmed = true")));
+    // niente domanda Â«vuoi uscire?Â»: il profilo l'ha appena scelto l'operatore
+    QVERIFY (close.contains (QStringLiteral ("|| (m_nbmSwitchByProgram && m_multi_settings->restarting ())) m_nbmExitConfirmed = true")));
   }
 
   // voce 625: nessun risultato dell'importazione o della guardia preso senza protezione
