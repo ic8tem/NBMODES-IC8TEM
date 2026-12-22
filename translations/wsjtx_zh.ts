@@ -5315,6 +5315,10 @@ Error: %2 - %3</source>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN：电台拒绝发射</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN：电台已开启异频，且电台拒绝将其关闭</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -30043,6 +30047,10 @@ PTT 通过 CAT。</translation>
         <source>(saved in the system keychain)</source>
         <translation>（已保存在系统钥匙串中）</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>请在电台上将所用 DATA 模式的调制输入设为 LAN（IC-7610：SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD，出厂设置为 ACC），否则发射时没有音频。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -32871,6 +32879,38 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init：数据流未启动</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows 在 [USB 2] 端口上看不到 IC-7610：请打开电台，并将其 [USB 2] 端口直接连接到 PC 的 USB 3 端口，不要经过集线器。</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows 在 [USB 2] 端口上看到了 IC-7610，但没有它的驱动。请关闭电台，拔下 [USB 2] 线缆，安装 Icom USB I/Q 软件包（setup64.exe，32 位 Windows 用 setup32.exe，位于 NBMODES 的 drivers\icom-ic7610-usb-iq 文件夹中），然后重新插上线缆并打开电台。</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>未找到 FTDI D3XX 库：请从 FTDI 网站（D3XX Drivers 页面）下载适用于本系统的版本，并将 %1 复制到 /usr/local/lib，或在 SDR 接收源的“文件或 DLL”中指定其路径。</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>请关闭 HDSDR 或其他正在使用 IC-7610 I/Q 的程序。</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>电台应答了 NG。</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>无应答；IC-7610 需要 1.20 或更高版本的固件。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610：I/Q 已停止（电台已关闭或 USB 线缆已拔出？）。NBMODES 每 5 秒重试一次。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610：I/Q 已恢复。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -34002,6 +34042,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>mode</source>
         <translation>模式</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>使用 IC-7610 时中心是电台的 Main 波段，采样率固定：请将电台调谐到这些通道附近，或将它们从列表中移除。</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34029,6 +34073,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>原生 CAT：不支持电台上的异频，请将异频操作选为“软件虚拟”</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>原生 CAT：电台已开启异频，且电台拒绝将其关闭</translation>
     </message>
 </context>
 <context>

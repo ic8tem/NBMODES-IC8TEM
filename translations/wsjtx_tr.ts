@@ -5357,6 +5357,10 @@ Hata: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: telsiz göndermeyi reddetti</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: telsizde split açık ve telsiz onu kapatmayı reddediyor</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -29017,6 +29021,10 @@ PTT, CAT üzerinden yapılır.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(sistem anahtarlığında kayıtlı)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Telsizde, kullanılan DATA modunun modülasyon girişini LAN olarak ayarlayın (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, fabrika ayarı ACC); aksi halde telsiz ses olmadan gönderir.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -31845,6 +31853,38 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: akış başlatılmadı</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows, IC-7610&apos;u [USB 2] portunda görmüyor: telsizi açın ve [USB 2] portunu, çoklayıcı kullanmadan doğrudan PC&apos;nin bir USB 3 portuna bağlayın.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows, IC-7610&apos;u [USB 2] portunda görüyor ancak sürücüsü yok. Telsizi kapatın, [USB 2] kablosunu çıkarın, Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki setup64.exe veya 32 bit Windows&apos;ta setup32.exe), kabloyu yeniden takın ve telsizi açın.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX kitaplığı bulunamadı: bu sistem için olanı FTDI sitesinden (D3XX Drivers sayfası) indirip %1 dosyasını /usr/local/lib içine kopyalayın veya yolunu SDR alış kaynağının Dosya veya DLL alanında belirtin.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>HDSDR&apos;yi veya IC-7610&apos;un I/Q verisini kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>telsiz NG yanıtını verdi.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>yanıt yok; IC-7610 için 1.20 veya daha yeni bir aygıt yazılımı gerekir.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q durdu (telsiz kapalı mı, yoksa USB kablosu mu çıktı?). NBMODES her 5 saniyede bir yeniden dener.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q geri geldi.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -32976,6 +33016,10 @@ Costantino IC8TEM tarafından</translation>
         <source>mode</source>
         <translation>mod</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>IC-7610 ile merkez telsizin Main bandıdır ve örnekleme hızı sabittir: telsizi kanalların yakınına ayarlayın veya kanalları listeden çıkarın.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33004,6 +33048,10 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>yerel CAT: telsizde split desteklenmiyor, Split Çalışma için "Taklit" seçin</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>yerel CAT: telsizde split açık ve telsiz onu kapatmayı reddediyor</translation>
     </message>
 </context>
 <context>

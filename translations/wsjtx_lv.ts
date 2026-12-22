@@ -5305,6 +5305,10 @@ Kļūda: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: radio atteicās raidīt</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: radio ir ieslēgts split, un radio atsakās to izslēgt</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -28736,6 +28740,10 @@ PTT notiek caur CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(saglabāta sistēmas atslēgu saišķī)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Radio iestatiet izmantotā DATA režīma modulācijas ieeju uz LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, rūpnīcas iestatījums ACC), citādi tas raida bez skaņas.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -31566,6 +31574,38 @@ Sarkanā krāsā, ja datums nav derīgs: tad nekas netiek filtrēts</translation
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: plūsma nav sākta</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows neredz IC-7610 portā [USB 2]: ieslēdziet radio un savienojiet tā portu [USB 2] tieši ar PC USB 3 portu, bez centrmezgla.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows redz IC-7610 portā [USB 2], bet tam nav draivera. Izslēdziet radio, atvienojiet [USB 2] kabeli, instalējiet Icom USB I/Q pakotni (setup64.exe vai 32 bitu Windows sistēmā setup32.exe, NBMODES mapē drivers\icom-ic7610-usb-iq), pievienojiet kabeli no jauna un ieslēdziet radio.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX bibliotēka nav atrasta: lejupielādējiet to šai sistēmai no FTDI vietnes (lapa D3XX Drivers) un nokopējiet %1 mapē /usr/local/lib vai norādiet tās ceļu SDR uztveršanas avota laukā Fails vai DLL.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>aizveriet HDSDR vai jebkuru citu programmu, kas izmanto IC-7610 I/Q.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>radio atbildēja NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>nav atbildes; IC-7610 vajag programmaparatūru 1.20 vai jaunāku.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q ir apstājies (radio izslēgts vai USB kabelis atvienots?). NBMODES mēģina vēlreiz ik pēc 5 sekundēm.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q ir atjaunojies.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -32701,6 +32741,10 @@ no Costantino IC8TEM</translation>
         <source>mode</source>
         <translation>režīms</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Ar IC-7610 centrs ir radio Main diapazons, un diskretizācijas frekvence ir nemainīga: noskaņojiet radio kanālu tuvumā vai noņemiet tos no saraksta.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -32729,6 +32773,10 @@ no Costantino IC8TEM</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>vietējais CAT: split radio netiek atbalstīts, izvēlieties Split darbība "Imitēt"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>vietējais CAT: radio ir ieslēgts split, un radio atsakās to izslēgt</translation>
     </message>
 </context>
 <context>
