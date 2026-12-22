@@ -162,6 +162,7 @@ namespace nbm
         {"nbmActRc9", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial signal preparation taken from JTDX rc9."), nullptr, false, false},
         {"nbmActB8Extra", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC."), nullptr, false, false},
         {"nbmActLatePhase", QT_TRANSLATE_NOOP ("NbmMenuTips", "A third, later decoding pass: finds some more stations, uses the processor more."), nullptr, false, false},
+        {"nbmMenuLateDecodium", QT_TRANSLATE_NOOP ("NbmMenuTips", "Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines."), nullptr, true, false},
         {"actionReduce_false_decodes", QT_TRANSLATE_NOOP ("NbmMenuTips", "Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost."), nullptr, false, false},
         {"nbmActDriftRecovery", QT_TRANSLATE_NOOP ("NbmMenuTips", "Recovers signals that slide in frequency, from 144 MHz up."), nullptr, false, false},
         {"nbmMenuDriftMax", QT_TRANSLATE_NOOP ("NbmMenuTips", "How far in frequency a signal may slide while it is searched."), QT_TRANSLATE_NOOP ("NbmMenuTips", "Turn on Drift recovery first."), true, false},

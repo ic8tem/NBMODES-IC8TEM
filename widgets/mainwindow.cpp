@@ -6776,6 +6776,11 @@ void MainWindow::paintEvent (QPaintEvent * event)
     {
       m_startup_paint_reported = true;
       PerformanceTrace::finish_run (m_startup_trace_run, "ui.first_paint");
+      // voce 602: solo la prima finestra del processo; al cambio di configurazione se ne crea un'altra e l'orologio del
+      // processo conterebbe anche le ore passate
+      static bool firstWindow = true;
+      if (firstWindow) m_nbmStartupMs = PerformanceTrace::elapsed_ms ();
+      firstWindow = false;
     }
 }
 

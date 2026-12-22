@@ -5891,6 +5891,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
       });
     ui->menuDecode->addAction (m_nbmLateAct);
+    nbmLateDecodiumMenu ();   // voce 601
     // IC8TEM-Claude (11/12, voce 253, IC8TEM: «da 250 a 255», JTDX 2.2.160 «Use Rig Rx bw info»)
     {
       auto * rxbw = new QAction {tr ("FT8/FT4: decode only inside the radio RX filter"), this};
@@ -20803,6 +20804,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
   auto const key = d.string ().left (6).trimmed ();
   if (key != m_nbmStatKey)
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = key;
       m_nbmStatN = 0;
       m_nbmStatShown = 0;
@@ -20853,6 +20855,7 @@ void MainWindow::nbmDecodeStatsDone ()
   if ((m_mode == "FT8" || m_mode == "FT4")
       && nbm::spie::countIsStale (m_nbmStatKey, nbm::spie::periodKey (m_nbmStatDecodedPeriod)))
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
       m_nbmStatN = 0;
       m_nbmStatShown = 0;

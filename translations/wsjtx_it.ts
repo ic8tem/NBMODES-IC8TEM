@@ -23482,6 +23482,42 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
         <translation>Ora %1, scelto in Impostazioni › Radio (spento sulle bande con transverter)</translation>
     </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Motore Decodium (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Sempre</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Mai</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Sempre (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automatico (spento in questa sessione: errori)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Automatico (spento in questa sessione: %1% di righe in più)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Automatico (si spegne sotto il %1% di righe in più)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium vuole Windows 10 o successivo.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>Questo pacchetto non contiene Decodium.</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -40854,6 +40890,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Usa il log di un altro programma per il già lavorato: il file viene solo letto, non si copia niente.</translation>
     </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Terzo motore della fase tardiva. Automatico: spento per questa sessione se dopo 10 periodi trova meno del 3% di righe in più.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -41492,8 +41532,8 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Fase tardiva: motore Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>solo nel file delle impostazioni (NBM/Late/Decodium)</translation>
+        <source>☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>☰ › Decodifica › Motore Decodium (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
