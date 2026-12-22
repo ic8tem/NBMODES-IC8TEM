@@ -301,6 +301,29 @@ private:
     QCOMPARE (logFrequencies (&inv, 435000000LL, 1500, 1200).freqRx, 0LL);
   }
 
+  // IC8TEM-Claude (22/12, voce 553, DK5EW: «RX FT8 QRG 144.174 - logging 144.176.2. Better allways log 144.174»)
+  Q_SLOT void log_dial_frequency_option ()
+  {
+    // opzione spenta (di serie): come prima, dial + audio TX
+    QCOMPARE (dialOnly (logFrequencies (nullptr, 144174000LL, 2200), 144174000LL, false).freq, 144176200LL);
+    // opzione accesa: la dial RX, 144,174 (ADIF, UDP e log in rete partono tutti da qui)
+    auto const n = dialOnly (logFrequencies (nullptr, 144174000LL, 2200, 1500), 144174000LL, true);
+    QCOMPARE (n.freq, 144174000LL);
+    QCOMPARE (n.freqRx, 0LL);
+    QVERIFY (n.satName.isEmpty ());
+    QCOMPARE (dialOnly (logFrequencies (nullptr, 14074000LL, 1200), 14074000LL, true).freq, 14074000LL);
+    // satellite e crossband: FREQ resta la salita (LoTW), anche con l'opzione accesa
+    auto const qo = byId ("qo100-ft8");
+    auto s = dialOnly (logFrequencies (&qo, 10489540000LL, 1500), 10489540000LL, true);
+    QCOMPARE (s.freq, 2400041500LL);
+    QCOMPARE (s.freqRx, 10489541500LL);
+    QCOMPARE (dialOnly (logFrequencies (nullptr, 2400040000LL, 1500), 2400040000LL, true).freq, 2400041500LL);
+    auto const asia = byId ("160asia");
+    QCOMPARE (dialOnly (logFrequencies (&asia, 1908000LL, 1000), 1908000LL, true).freq, 1841000LL);
+    // senza dial (radio non collegata): niente FREQ inventata
+    QCOMPARE (dialOnly (logFrequencies (nullptr, 0, 1500), 0, true).freq, 1500LL);
+  }
+
   Q_SLOT void adif_without_crossband_unchanged ()
   {
     auto const rec = adif ("20m", "14.075500", {}, {}, {}, {});

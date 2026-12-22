@@ -52,11 +52,14 @@ public:
   // other programs or other WSJT-X instances; zero or less disables the check.
   // Tests use this to make the check quick or to turn it off.
   void set_source_poll_interval (int milliseconds);
+  // IC8TEM-Claude (22/12, voce 553): file non vuoto = il record va in quel file ADIF (log diviso della Multi Answer, con
+  // la sua intestazione e lo stesso blocco) e non nel log; il QSO conta lo stesso come lavorato
   Q_SLOT bool add (QString const& call
                    , QString const& grid
                    , QString const& band
                    , QString const& mode
-                   , QByteArray const& ADIF_record);
+                   , QByteArray const& ADIF_record
+                   , QString const& file = QString {});
 
   // Remove the log file (under the same lock as appends) and rescan.
   bool erase_log ();

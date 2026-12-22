@@ -17,6 +17,12 @@
 #include <QSettings>
 #include <QRegularExpression>
 #include <QPair>
+#include <QDesktopServices>
+#include <QDir>
+#include <QFileInfo>
+#include <QMessageBox>
+#include <QPushButton>
+#include <QUrl>
 
 #include <algorithm>
 #include <cmath>
@@ -37,10 +43,13 @@ extern "C" {
 #include "DecodedMessageReaction.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/AD1CCty.hpp"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553): log della MA unito o diviso
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
+
+extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso (voce 553, diagnosi allo stop della MA)
 
 namespace
 {
@@ -72,6 +81,22 @@ void MainWindow::nbmMaSet (bool on)
     }
   if (!on) m_nbmMaOffByFox = false;   // spenta dall'operatore: col ritorno all'FT8 normale resta spenta
   if (on == m_nbmMaOn) return;
+  // IC8TEM-Claude (22/12, voce 553, IC8TEM: «quando diviso, a fine sessione mostriamo l'adif dove sia»): spenta la MA si
+  // dice dov'e' il file della sessione; accesa, la sessione nuova avra' il suo file al primo QSO
+  if (!on)
+    {
+      // voce 553 (DK5EW, RIG failure solo allo stop della MA): solo diagnosi, com'erano TX, PTT e split in quel momento
+      LOG_INFO ("MULTI ANSWER spenta dall'operatore o dal programma: trasmissione " << (m_transmitting ? "in corso" : "ferma")
+                << ", g_iptt " << g_iptt << ", Abilita TX " << (m_auto ? "acceso" : "spento")
+                << ", PTT letto " << (m_rigState.ptt () ? "acceso" : "spento")
+                << ", split " << (m_config.split_mode () ? "si" : "no") << ", slot " << m_nbmMaSlots.size ());
+      nbmMaSplitSessionEnd (false);
+    }
+  else
+    {
+      m_nbmMaSplitFile.clear ();
+      m_nbmMaSplitCount = 0;
+    }
   m_nbmMaOn = on;
   if (on && m_nbmHuntOn) nbmHuntSet (false, tr ("Multi Answer on"));   // #4 (IC8TEM 3/12): Caccia W&P+ e Multi Answer non attivi insieme
   m_settings->setValue ("NBM/MultiAnswer/On", on);
@@ -509,6 +534,64 @@ void MainWindow::nbmMaQsoLogged (QString const& loggedCall, bool closedBefore)
   nbmMaQsoAdvance (m_hisCall.isEmpty () ? m_nbmMaTarget : m_hisCall);
 }
 
+// IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer. Il QSO va nel file della sessione (creato al primo QSO,
+// cartella MultiAnswer accanto al log) con lo stesso blocco e la stessa intestazione del log, e conta come lavorato.
+// Falso se non si scrive: allora acceptQSO lo mette nel log di sempre (nessun QSO perso)
+bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QString const& band, QString const& mode,
+                                  QByteArray const& adif)
+{
+  if (m_nbmMaSplitFile.isEmpty ())
+    {
+      auto const dir = nbm::malog::folder (m_logBook.path ());
+      if (!QDir {}.mkpath (dir))
+        {
+          LOG_WARN ("MULTI ANSWER log diviso: cartella \"" << QDir::toNativeSeparators (dir).toStdString () << "\" non creata");
+          return false;
+        }
+      m_nbmMaSplitFile = QDir {dir}.absoluteFilePath (nbm::malog::fileName (QDateTime::currentDateTimeUtc ()));
+      m_nbmMaSplitCount = 0;
+      LOG_INFO ("MULTI ANSWER log diviso: file della sessione \"" << QDir::toNativeSeparators (m_nbmMaSplitFile).toStdString () << "\"");
+    }
+  if (!m_logBook.add (call, grid, band, mode, adif, m_nbmMaSplitFile)) return false;
+  ++m_nbmMaSplitCount;
+  LOG_INFO ("MULTI ANSWER log diviso: " << call.toStdString () << " nel file della sessione (" << m_nbmMaSplitCount << " QSO)");
+  // revisione: QSO della sessione confermato dopo lo spegnimento della MA (finestra Log QSO rimasta aperta): l'avviso di
+  // fine sessione e' gia' stato dato, si ridice subito dov'e' il file, se no l'operatore non sa dove sta quel QSO
+  if (!m_nbmMaOn) nbmMaSplitSessionEnd (false);
+  return true;
+}
+
+// fine della sessione MA col log diviso: dove sta il file e quanti QSO ci sono, con un pulsante per aprire la cartella.
+// closing: chiusura del programma chiesta dall'operatore (finestra modale prima di chiudere); se no non modale
+void MainWindow::nbmMaSplitSessionEnd (bool closing)
+{
+  if (m_nbmMaSplitFile.isEmpty () || m_nbmMaSplitCount <= 0) return;
+  auto const file = QDir::toNativeSeparators (m_nbmMaSplitFile);
+  auto const dir = QFileInfo {m_nbmMaSplitFile}.absolutePath ();
+  LOG_INFO ("MULTI ANSWER fine sessione, log diviso: " << m_nbmMaSplitCount << " QSO nel file \"" << file.toStdString () << "\"");
+  int const n = m_nbmMaSplitCount;
+  m_nbmMaSplitCount = 0;   // detto una volta sola; un QSO confermato dopo va ancora nello stesso file
+  if (m_closing && !closing) return;
+  auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"),
+                                tr ("Multi Answer session ended: %1 QSOs are in the separate ADIF file\n%2\n\n"
+                                    "They are not in the main log: import the file into your logging program when you want.")
+                                  .arg (n).arg (file),
+                                QMessageBox::NoButton, this};
+  auto * open = box->addButton (tr ("Open folder"), QMessageBox::ActionRole);
+  box->addButton (QMessageBox::Close);
+  box->setTextInteractionFlags (Qt::TextSelectableByMouse);
+  connect (open, &QPushButton::clicked, this, [dir] {QDesktopServices::openUrl (QUrl::fromLocalFile (dir));});
+  if (closing)
+    {
+      box->exec ();
+      delete box;
+      return;
+    }
+  box->setAttribute (Qt::WA_DeleteOnClose);
+  box->setModal (false);
+  box->show ();
+}
+
 // IC8TEM-Claude (19/12, voce 538, DK5EW): richiesta di log automatica (73/RR73 dell'auto-sequenza) con la MA a uno slot:
 // il QSO e' finito in aria e la MA va avanti subito, senza aspettare l'OK della finestra Log QSO (vedi NbmMaLogic.hpp)
 void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, bool automatic)
@@ -907,6 +990,8 @@ void MainWindow::nbmMaLogSlot (NbmMaSlot const& sl)
   m_rptRcvd = sl.rcvd;
   LOG_INFO ("MULTI ANSWER registro " << sl.call.toStdString () << " " << sl.grid.toStdString () << " mandato " << sl.sent.toStdString ()
             << " ricevuto " << sl.rcvd.toStdString ());
+  // voce 553: la richiesta viene dalla MA, non dal pulsante (log automatico della MA, NbmMaLogFile.hpp)
+  QScopedValueRollback<bool> fromMa {m_nbmMaSlotLogging, true};
   on_logQSOButton_clicked ();
 }
 

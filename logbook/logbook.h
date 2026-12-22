@@ -37,7 +37,8 @@ public:
             , QString const& grid
             , QString const& band
             , QString const& mode
-            , QByteArray const& ADIF_record);
+            , QByteArray const& ADIF_record
+            , QString const& file = QString {});   // voce 553: file = log diviso della Multi Answer
   AD1CCty const * countries () const {return worked_before_.countries ();}
   // IC8TEM-Claude (10/12, voce 116): entita' usata per «paese gia' lavorato» (WAE se in Impostazioni sono
   // accese le entita' WAE, altrimenti DXCC); chi mostra il paese accanto al «nuovo» deve usare la stessa

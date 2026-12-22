@@ -194,10 +194,11 @@ bool LogBook::add (QString const& call
                    , QString const& grid
                    , QString const& band
                    , QString const& mode
-                   , QByteArray const& ADIF_record)
+                   , QByteArray const& ADIF_record
+                   , QString const& file)
 {
   c16_log_changed ();   // IC8TEM-Claude (4/12, C16 misura): nuovo QSO, le ricerche "nessun'altra banda" si rifanno
-  return worked_before_.add (call, grid, band, mode, ADIF_record);
+  return worked_before_.add (call, grid, band, mode, ADIF_record, file);
 }
 
 void LogBook::rescan ()

@@ -2591,6 +2591,17 @@ QListView::item:hover {
             </property>
            </widget>
           </item>
+          <!-- IC8TEM-Claude (22/12, voce 553, DK5EW): nel log la frequenza del dial, senza l'audio -->
+          <item row="6" column="1">
+           <widget class="QCheckBox" name="log_dial_frequency_check_box">
+            <property name="toolTip">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="text">
+             <string>Log the dial frequency (without audio)</string>
+            </property>
+           </widget>
+          </item>
           <item row="5" column="0">
            <widget class="QCheckBox" name="report_in_comments_check_box">
             <property name="toolTip">
@@ -5840,6 +5851,7 @@ Right click for insert and delete options.</string>
   <tabstop>log_as_RTTY_check_box</tabstop>
   <tabstop>report_in_comments_check_box</tabstop>
   <tabstop>distance_in_comments_check_box</tabstop>
+  <tabstop>log_dial_frequency_check_box</tabstop>
   <tabstop>opCallEntry</tabstop>
   <tabstop>psk_reporter_check_box</tabstop>
   <tabstop>udp_server_line_edit</tabstop>

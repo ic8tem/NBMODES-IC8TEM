@@ -18823,6 +18823,27 @@ Le parole chiave valgono sempre in tutte e due le finestre.</translation>
         <translation>QSO con %1 registrato (%2 %3)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO con %1 registrato nel file della Multi Answer (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Log della Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Sessione della Multi Answer finita: %1 QSO sono nel file ADIF a parte
+%2
+
+Non sono nel log di sempre: importa il file nel tuo programma di log quando vuoi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>Decoder restarted</source>
         <translation>Decoder riavviato</translation>
@@ -28182,6 +28203,16 @@ campo commenti.</translation>
         <translation>Distanza nei commenti</translation>
     </message>
     <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Registra la frequenza del dial di ricezione (per esempio 144,174 MHz) invece di dial + audio TX (144,176 MHz). Lo stesso valore va nel log ADIF, in UDP e nei log in rete. I QSO via satellite e crossband restano con le loro frequenze di salita e discesa.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Registra la frequenza del dial (senza audio)</translation>
+    </message>
+    <message>
         <location filename="../Configuration.ui" line="2547"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Add the distance between your grid and the DX grid (km or miles, as set in Display) to the comments field of the logged QSO. Nothing is added if a grid is missing.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Aggiunge al campo commenti del QSO registrato la distanza fra il tuo locatore e quello del DX (km o miglia, come impostato in Display). Non aggiunge nulla se manca un locatore.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
@@ -32658,6 +32689,38 @@ In rosso se non è una data valida: in quel caso non si filtra niente</translati
         <location filename="../widgets/NbmMultiAnswer.cpp" line="115"/>
         <source>Auto-sequence follows who answers after I changed call (like JTDX)</source>
         <translation>L&apos;auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Registra in automatico i QSO della Multi Answer, senza la finestra Log QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Ogni QSO va nel log quando finisce (RR73/73), anche con «Chiedi di registrare il QSO» acceso. Un QSO già registrato negli ultimi 10 minuti (stesso nominativo, banda e modo) non si registra due volte.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>unito al log di sempre</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>in un file ADIF a parte</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Unito: i QSO della Multi Answer vanno nel log di sempre, in UDP e nei log in rete come al solito.
+Diviso: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (cartella MultiAnswer accanto al log); non nel log di sempre, in UDP, N1MM, Club Log, QRZ, Cloudlog o eQSL. Contano lo stesso come lavorati. Quando spegni la Multi Answer il programma mostra dov&apos;è il file.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>Log della Multi Answer</translation>
     </message>
     <message>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. In this version the slots transmit one at a time; simultaneous slots come with rc6b.</source>
