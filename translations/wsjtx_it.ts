@@ -7424,6 +7424,11 @@ Errore (%2):%3</translation>
         <translation>Trasmissione non partita: radio non collegata.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>Altri avvisi attivi: %1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>Transmission not started</source>
         <translation>Trasmissione non partita</translation>

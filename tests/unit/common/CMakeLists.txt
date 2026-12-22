@@ -2287,3 +2287,10 @@ target_include_directories (test_nbm_report_log PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_report_log Qt5::Test)
 add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
 set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)
+
+# IC8TEM-Claude (22/12, voce 594): elenco degli avvisi del riquadro rosso e loro precedenza
+add_executable (test_nbm_alerts test_nbm_alerts.cpp)
+target_include_directories (test_nbm_alerts PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_alerts Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_alerts COMMAND test_nbm_alerts)
+set_tests_properties (test_nbm_alerts PROPERTIES TIMEOUT 30)

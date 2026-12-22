@@ -161,7 +161,7 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
   auto resizeTo = [this] (int w, int h) {return [this, w, h] {resize (w, h);};};
   *steps << [this, act] {
       if (isMaximized ()) showNormal ();
-      if (auto * banner = findChild<QWidget *> (QStringLiteral ("nbmErrorBanner"))) banner->hide ();   // avvisi del collaudo
+      nbmDropAlerts ();   // avvisi del collaudo
       ui->dxCallEntry->setText (QStringLiteral ("IK0NHT"));
       ui->dxGridEntry->setText (QStringLiteral ("JN61"));
       resize (1920, 1000);
@@ -193,6 +193,37 @@ void MainWindow::nbmCompactLowCheck (QString const& file)
                 check (QStringLiteral ("vista normale"), ui->label_4->isVisible () && ui->dxCallEntry->isVisible () && ui->DX_Call_Button->text () != tr ("DX"),
                        QStringLiteral ("«%1», Locatore di nuovo in vista").arg (ui->DX_Call_Button->text ()));
               };
+  // IC8TEM-Claude (22/12, voce 594): riquadro rosso con piu' avvisi insieme, nella vista compatta bassa: uno solo a video,
+  // il piu' importante, alto come da solo; tolto o chiuso quello si vede il successivo
+  auto const cat = tr ("Rig Control Error"), mute = tr ("Receive audio is silent");
+  auto text = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && !b->isHidden () ? b->text () : QString {};};
+  auto tallness = [this] {auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner")); return b && b->isVisible () ? b->height () : 0;};
+  auto high = std::make_shared<int> (0);
+  // chiavi proprie: quelle vere le toglie il programma (radio che risponde, Monitor spento)
+  *steps << [act] {act ("nbmActViewCompact");}
+         << [this, cat] {
+              nbmDropAlerts ();
+              nbmShowAlert (QStringLiteral ("prova-cat"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, cat, QStringLiteral ("prova"), 0, true);
+            }
+         << [this, tallness, high, mute] {
+              *high = tallness ();
+              nbmShowAlert (QStringLiteral ("prova-muto"), nbm::alerts::Rank::Silent, nbm::alerts::Kind::State, mute, QStringLiteral ("prova"));
+            }
+         << [this, check, text, tallness, high, cat, mute] {
+              auto const s = text ();
+              check (QStringLiteral ("avvisi, il guasto del CAT resta"), s.contains (cat) && !s.contains (mute) && s.contains (QStringLiteral ("catdetails"))
+                     && *high > 0 && tallness () == *high, QStringLiteral ("alto %1, da solo %2").arg (tallness ()).arg (*high));
+              nbmClearAlert (QStringLiteral ("prova-cat"));
+              check (QStringLiteral ("avvisi, torna l'audio muto"), text ().contains (mute) && !text ().contains (cat), text ());
+              nbmShowError (QStringLiteral ("Risposta"), QStringLiteral ("prova"));
+              check (QStringLiteral ("avvisi, risposta a un gesto"), text ().contains (QStringLiteral ("Risposta")), text ());
+              if (auto * b = findChild<QLabel *> (QStringLiteral ("nbmErrorBanner"))) QMetaObject::invokeMethod (b, "linkActivated", Q_ARG (QString, QStringLiteral ("close")));
+            }
+         << [this, check, text, mute] {
+              check (QStringLiteral ("avvisi, chiusa la risposta"), text ().contains (mute), text ());
+              nbmDropAlerts ();
+              check (QStringLiteral ("avvisi, riquadro vuoto"), text ().isEmpty (), QStringLiteral ("nascosto"));
+            };
   auto next = std::make_shared<std::function<void (int)>> ();
   *next = [this, file, steps, next, st] (int i) {
       if (i < steps->size ())

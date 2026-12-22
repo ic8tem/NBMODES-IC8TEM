@@ -212,8 +212,8 @@ bool MainWindow::nbmNoRigTxNote ()
   if (m_config.is_dummy_rig () || m_config.rig_frequency_known () || m_config.cat_thread_stuck ()) return false;
   m_nbmNoRigTxShown = true;
   showStatusMessage (tr ("Transmission not started: the radio is not connected."));
-  nbmShowErrorBesideCat ("tx", tr ("Transmission not started"),
-                         tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."));
+  nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
+                tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."), nbm::alerts::kFrontMs);
   return true;
 }
 

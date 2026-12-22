@@ -29,7 +29,7 @@ void MainWindow::showSoundInError(const QString& errorMsg)
   // IC8TEM-Claude (9/12, voce 31): niente finestra bloccante; il riquadro rosso resta e la scheda audio si
   // riavvia da sola ogni 5 s (nbmReconnectTick), in ricezione e mai durante la trasmissione
   LOG_WARN ("Scheda audio: errore in ingresso \"" << errorMsg.toStdString () << "\": riavvio automatico ogni 5 s");
-  nbmShowError (tr ("Error in Sound Input"),
+  nbmShowAlert (QStringLiteral ("soundin"), nbm::alerts::Rank::NoAudio, nbm::alerts::Kind::State, tr ("Error in Sound Input"),
                 errorMsg + QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s."));
   m_nbmAudioReconnect.failed (nbm::power::uptimeMs ());   // voce 495: stesso tempo di nbmReconnectTick
 }
