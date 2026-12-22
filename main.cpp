@@ -1790,8 +1790,10 @@ int main(int argc, char *argv[])
               sys_lg.push_record (boost::move (rec));
             }
 
-          auto const sessionStatus = decoderSession.open (DecoderIpc::memoryName (instance_lock_path),
-                                                        instance_lock_path + QStringLiteral (".decoder"));
+          auto const sessionStatus = decoderSession.openInstance (instance_lock_path);
+          if (DecoderIpc::Status::Ok == sessionStatus
+              && decoderSession.name () != DecoderIpc::memoryName (instance_lock_path))
+            LOG_WARN ("Decoder della sessione precedente ancora in funzione: si parte con una seconda memoria");
           if (DecoderIpc::Status::Ok != sessionStatus)
             {
               std::cerr << "WSJT-X startup: " << decoderSession.errorString ().toStdString ()
@@ -1799,9 +1801,18 @@ int main(int argc, char *argv[])
               if (!automated_test)
                 {
                   splash.hide ();
-                  MessageBox::critical_message (
-                    nullptr, a.translate ("main", "Shared memory error"),
-                    decoderSession.errorString ());
+                  // IC8TEM-Claude (22/12, voce 549, Mac): occupati tutti e due i nomi: detto in modo che chi legge
+                  // sappia cosa fare
+                  if (DecoderIpc::Status::Orphaned == sessionStatus)
+                    MessageBox::critical_message (
+                      nullptr, a.translate ("main", "The decoder of the previous session is still running"),
+                      a.translate ("main", "NBMODES closed without stopping it. Wait a minute and start NBMODES again. "
+                                   "If it happens again, restart the computer."),
+                      decoderSession.errorString ());
+                  else
+                    MessageBox::critical_message (
+                      nullptr, a.translate ("main", "Shared memory error"),
+                      decoderSession.errorString ());
                 }
               throw std::runtime_error {"Decoder session error"};
             }

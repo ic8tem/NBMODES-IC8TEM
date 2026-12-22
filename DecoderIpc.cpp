@@ -212,6 +212,22 @@ DecoderIpc::Status DecoderIpc::Session::open (QString const& key, QString const&
   return Status::Ok;
 }
 
+DecoderIpc::Status DecoderIpc::Session::openInstance (QString const& lockIdentity)
+{
+  auto const first = memoryName (lockIdentity);
+  auto const second = memoryName (lockIdentity + QStringLiteral (".2"));
+  auto const status = open (first, lockIdentity + QStringLiteral (".decoder"));
+  // il nome che non serve si toglie: su Linux sono 48 MB occupati fino al riavvio del PC. Chi ha gia' aperto quella
+  // memoria continua a usarla; Windows la libera da solo
+  if (Status::Orphaned == status)
+    {
+      NativeSharedMemory::remove (first.toStdString ());
+      return open (second, lockIdentity + QStringLiteral (".decoder2"));
+    }
+  if (Status::Ok == status) NativeSharedMemory::remove (second.toStdString ());
+  return status;
+}
+
 shared_dec_data_t const * DecoderIpc::Session::storage () const
 {
   if (!hasUsableSize (memory_.size ()) || !memory_.data ()) return nullptr;

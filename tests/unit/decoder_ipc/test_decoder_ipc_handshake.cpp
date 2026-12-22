@@ -19,6 +19,7 @@
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <unistd.h>
+extern "C" bool shmem_lock_worker (char const * path) noexcept;   // lib/shmem.cpp
 #endif
 #ifdef Q_OS_LINUX
 #include <sys/statvfs.h>
@@ -89,6 +90,9 @@ private Q_SLOTS:
   void simultaneousSessionsStayIsolated ();
   void orphanLockLifetime_data ();
   void orphanLockLifetime ();
+  void orphanDecoderExits_data ();
+  void orphanDecoderExits ();
+  void orphanDoesNotBlockStartup ();
   void blockedWorkerPreservesFiles ();
   void insufficientLinuxSharedMemory ();
 };
@@ -519,6 +523,85 @@ void TestDecoderIpcHandshake::orphanLockLifetime ()
 #endif
 }
 
+void TestDecoderIpcHandshake::orphanDecoderExits_data ()
+{
+  QTest::addColumn<bool> ("decoding");
+  QTest::newRow ("idle") << false;
+  QTest::newRow ("decoding") << true;
+}
+
+// voce 549 (rapporto di macOS del 21/12): NBMODES ucciso di colpo, nessuno scrive SHUTDOWN: jt9 deve finire da solo, anche
+// nel mezzo di una decodifica (un processo che ha solo il blocco e la guardia di jt9, e non guarda mai il padre)
+void TestDecoderIpcHandshake::orphanDecoderExits ()
+{
+#ifdef Q_OS_WIN
+  QSKIP ("The decoder watches its parent only on POSIX");
+#else
+  QFETCH (bool, decoding);
+  QTemporaryDir directory;
+  QVERIFY (directory.isValid ());
+  auto const key = uniqueKey ();
+  DecoderIpc::Session session;
+  QCOMPARE (session.open (key, lockPath (directory.path ())), DecoderIpc::Status::Ok);
+  DecoderProcess parent;
+  parent.start (QCoreApplication::applicationFilePath (),
+                {decoding ? "--spawn-busy-decoder" : "--spawn-decoder", key, directory.path ()});
+  QVERIFY (parent.waitForStarted (5000));
+  QByteArray output;
+  QVERIFY2 (parent.waitForOutput ("<DecoderRunning>", output), output.constData ());
+  DecoderWorkerLock lock {QFile::encodeName (lockPath (directory.path ())).constData ()};
+  QTest::qWait (3000);
+  QVERIFY (!lock.tryLock ());        // con il padre vivo aspetta
+  QVERIFY (lock.busy ());
+  parent.kill ();
+  QVERIFY (parent.waitForFinished (5000));
+  QTRY_VERIFY_WITH_TIMEOUT (lock.tryLock (), 5000);
+  QCOMPARE (session.diagnostics ().state, qint32 {DECODER_IPC_IDLE});
+  QCOMPARE (QFile::exists (directory.filePath ("jt9_wisdom.dat")), !decoding);   // lo scrive solo l'uscita con ordine
+#endif
+}
+
+// voce 549: un decoder rimasto che non esce non ferma l'avvio, e nessuno lo uccide
+void TestDecoderIpcHandshake::orphanDoesNotBlockStartup ()
+{
+  QTemporaryDir directory;
+  QVERIFY (directory.isValid ());
+  auto const identity = directory.filePath (QUuid::createUuid ().toString (QUuid::WithoutBraces) + ".lock");
+  auto const key = DecoderIpc::memoryName (identity);
+  DecoderIpc::Session session;
+  QCOMPARE (session.openInstance (identity), DecoderIpc::Status::Ok);
+  QCOMPARE (session.name (), key);
+  session.detach ();
+  NativeSharedMemory old;            // memoria e blocco tenuti dal vecchio decoder
+  QVERIFY2 (old.create (key.toStdString (), sizeof (shared_dec_data_t)), old.errorString ().c_str ());
+  auto& shared = *static_cast<shared_dec_data_t *> (old.data ());
+  DecoderIpc::initializeFresh (shared);
+#ifndef Q_OS_WIN
+  auto holder = std::make_unique<DecoderWorkerLock> (QFile::encodeName (identity + ".decoder").constData ());
+  QVERIFY (holder->tryLock ());
+#endif
+  QCOMPARE (session.openInstance (identity), DecoderIpc::Status::Ok);
+  QVERIFY (session.name () != key);
+  QCOMPARE (session.workerLockPath (), identity + ".decoder2");
+  QCOMPARE (DecoderIpc::state (shared), int {DECODER_IPC_SHUTDOWN});   // al vecchio e' stato chiesto di finire
+#ifndef Q_OS_WIN
+  // il nome che non serve non resta occupato: il primo mentre si usa il secondo, il secondo (di una sessione finita male)
+  // al primo avvio col nome giusto
+  NativeSharedMemory probe;
+  QVERIFY (!probe.attach (key.toStdString ()));
+  QVERIFY (probe.notFound ());
+  auto const second = session.name ().toStdString ();
+  session.detach ();
+  NativeSharedMemory leftover;
+  QVERIFY2 (leftover.create (second, sizeof (shared_dec_data_t)), leftover.errorString ().c_str ());
+  holder.reset ();
+  QCOMPARE (session.openInstance (identity), DecoderIpc::Status::Ok);
+  QCOMPARE (session.name (), key);
+  QVERIFY (!probe.attach (second));
+  QVERIFY (probe.notFound ());
+#endif
+}
+
 void TestDecoderIpcHandshake::blockedWorkerPreservesFiles ()
 {
 #ifdef Q_OS_WIN
@@ -594,6 +677,26 @@ int main (int argc, char ** argv)
       std::fflush (stdout);
       if (std::getchar () != 'd' || !memory.detach ()) return 3;
       std::puts ("<MappingDetached>");
+      std::fflush (stdout);
+      return std::getchar () == 'r' ? 0 : 4;
+    }
+#ifndef Q_OS_WIN
+  if (arguments.size () == 3 && arguments[1] == "--busy-decoder")
+    {
+      if (!shmem_lock_worker (QFile::encodeName (arguments[2]).constData ())) return 1;
+      std::puts ("<DecoderReady>");
+      std::fflush (stdout);
+      for (;;) QThread::sleep (1);
+    }
+#endif
+  if (arguments.size () == 4 && (arguments[1] == "--spawn-decoder" || arguments[1] == "--spawn-busy-decoder"))
+    {
+      DecoderProcess decoder;
+      if (arguments[1] == "--spawn-decoder") decoder.launch (arguments[2], arguments[3]);
+      else decoder.start (application.applicationFilePath (), {"--busy-decoder", lockPath (arguments[3])});
+      QByteArray output;
+      if (!decoder.waitForStarted (5000) || !decoder.waitForOutput ("<DecoderReady>", output)) return 1;
+      std::puts ("<DecoderRunning>");
       std::fflush (stdout);
       return std::getchar () == 'r' ? 0 : 4;
     }
