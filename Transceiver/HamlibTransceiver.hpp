@@ -1,6 +1,7 @@
 #ifndef HAMLIB_TRANSCEIVER_HPP_
 #define HAMLIB_TRANSCEIVER_HPP_
 
+#include <tuple>
 #include <QString>
 #include <hamlib/rig.h>
 
@@ -53,6 +54,9 @@ private:
   void restore_tx_mode (MODE back);
   void find_data_modes (Satellite const& now);
   int set_mode_or_voice (vfo_t, MODE);
+  bool mode_on_chosen_vfo_only () const;                      // radio che cambia il modo solo sul VFO scelto (TS-2000)
+  int other_vfo_mode (vfo_t here, vfo_t there, MODE, MODE expected = UNK);
+  void tx_vfo_mode (std::tuple<vfo_t, vfo_t> const& vfos, MODE);
   void satmode_on ();
   void satmode_off ();
   void satmode_select (bool tx);

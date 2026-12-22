@@ -269,6 +269,89 @@ namespace
 
   SatelliteRadio * SatelliteRadio::active = nullptr;
 
+  // Kenwood finta (TS-2000): il modo si cambia solo sul VFO scelto con FR, FR e FT dicono chi riceve e chi trasmette. Come in
+  // Hamlib 4.7.2, chi chiede i VFO subito dopo uno scambio riceve ancora la risposta di prima (IF tenuta mezzo secondo)
+  struct KenwoodRadio
+  {
+    struct Vfo {freq_t frequency; rmode_t mode;};
+
+    explicit KenwoodRadio (RigFixture& fixture)
+    {
+      active = this;
+      auto& caps = fixture.caps;
+      caps.targetable_vfo = RIG_TARGETABLE_FREQ;
+      caps.set_split_mode = nullptr;
+      caps.get_split_mode = nullptr;
+      caps.set_split_freq = nullptr;
+      caps.get_split_freq = nullptr;
+      caps.set_split_freq_mode = nullptr;
+      caps.get_split_freq_mode = nullptr;
+      caps.get_vfo = [] (RIG * rig, vfo_t * vfo) -> int
+        {
+          *vfo = active->old_receives ? RIG_VFO_B : RIG_VFO_A;
+          if (!active->old_receives)
+            HAMLIB_STATE (rig)->rx_vfo = RIG_VFO_A, HAMLIB_STATE (rig)->tx_vfo = active->old_transmits ? RIG_VFO_B : RIG_VFO_A;
+          return RIG_OK;
+        };
+      caps.set_vfo = [] (RIG * rig, vfo_t vfo) -> int
+        {
+          active->receives = RIG_VFO_B == vfo;
+          active->transmits = active->split ? !active->receives : active->receives;
+          HAMLIB_STATE (rig)->current_vfo = vfo;
+          return RIG_OK;
+        };
+      caps.set_split_vfo = [] (RIG * rig, vfo_t vfo, split_t split, vfo_t) -> int
+        {
+          if (RIG_VFO_CURR == vfo) vfo = HAMLIB_STATE (rig)->current_vfo;
+          active->receives = RIG_VFO_B == vfo;
+          active->split = RIG_SPLIT_OFF != split;
+          active->transmits = active->split ? !active->receives : active->receives;
+          return RIG_OK;
+        };
+      caps.get_split_vfo = [] (RIG *, vfo_t, split_t * split, vfo_t * tx) -> int
+        {
+          *split = active->old_receives != active->old_transmits ? RIG_SPLIT_ON : RIG_SPLIT_OFF;
+          *tx = active->old_transmits ? RIG_VFO_B : RIG_VFO_A;
+          return RIG_OK;
+        };
+      caps.set_freq = [] (RIG *, vfo_t vfo, freq_t f) -> int {active->at (vfo).frequency = f; return RIG_OK;};
+      caps.get_freq = [] (RIG *, vfo_t vfo, freq_t * f) -> int {*f = active->at (vfo).frequency; return RIG_OK;};
+      caps.set_mode = [] (RIG *, vfo_t, rmode_t mode, pbwidth_t) -> int
+        {
+          if (mode & (RIG_MODE_PKTUSB | RIG_MODE_PKTLSB)) return -RIG_ERJCTED;
+          active->radio[active->receives].mode = mode;
+          ++active->mode_writes;
+          return RIG_OK;
+        };
+      caps.get_mode = [] (RIG *, vfo_t, rmode_t * mode, pbwidth_t * width) -> int
+        {
+          *mode = active->radio[active->receives].mode;
+          *width = 2400;
+          return RIG_OK;
+        };
+      caps.set_ptt = [] (RIG * rig, vfo_t vfo, ptt_t ptt) -> int
+        {
+          if (RIG_PTT_OFF != ptt) active->sent = active->radio[active->transmits];
+          return RigFixture::active->original.set_ptt (rig, vfo, ptt);
+        };
+    }
+
+    Vfo& at (vfo_t vfo) {return radio[RIG_VFO_B == vfo || (RIG_VFO_A != vfo && receives)];}
+    void half_a_second () {old_receives = receives; old_transmits = transmits;}
+
+    static KenwoodRadio * active;
+    Vfo radio[2] {{145500000, RIG_MODE_USB}, {145600000, RIG_MODE_USB}};   // A e B
+    bool receives = false;            // falso = A
+    bool transmits = false;
+    bool split = false;               // come lo ricorda il driver
+    bool old_receives = false;
+    bool old_transmits = false;
+    int mode_writes = 0;
+    Vfo sent {0, RIG_MODE_NONE};
+  };
+
+  KenwoodRadio * KenwoodRadio::active = nullptr;
+
   // RS-44: discesa in USB, salita in LSB
   Transceiver::TransceiverState rs44 ()
   {
@@ -835,6 +918,59 @@ private:
     poll (fixture);
     QVERIFY (!fixture.state.split ());
     QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+  }
+
+  // TS-2000 con Hamlib 4.7.2: il modo della salita finiva sul VFO di ricezione e i due VFO restavano scambiati
+  Q_SLOT void kenwoodVfosAreNotSwappedByTheUplinkMode ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    KenwoodRadio radio {fixture};
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    HAMLIB_STATE (fixture.rig)->mode_list &= ~rmode_t {data_modes};
+    no_cache (fixture);
+    auto const apart = [&] (freq_t rx, freq_t tx) {
+      return !radio.receives && radio.transmits && radio.radio[0].frequency == rx && radio.radio[1].frequency == tx
+        && radio.radio[0].mode == RIG_MODE_USB && radio.radio[1].mode == RIG_MODE_LSB;
+    };
+    Program rig {fixture};
+    QSignalSpy statuses {fixture.transceiver.get (), &Transceiver::mode_status};
+    auto st = rs44 ();
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (apart (435612000, 145993000));
+    radio.half_a_second ();
+    poll (fixture);
+    QCOMPARE (fixture.state.mode (), Transceiver::DIG_U);
+    QCOMPARE (foreign_modes (statuses, Transceiver::DIG_U), 0);
+    QVERIFY (apart (435612000, 145993000));
+
+    auto const writes = radio.mode_writes;
+    st.mode (Transceiver::UNK);
+    st.frequency (435611900);
+    st.tx_frequency (145993030);
+    rig.set (st);
+    QVERIFY (apart (435611900, 145993030));
+    st.mode (Transceiver::DIG_U);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (radio.sent.frequency, freq_t {145993030});
+    QCOMPARE (radio.sent.mode, rmode_t {RIG_MODE_LSB});
+    st.mode (Transceiver::UNK);
+    st.ptt (false);
+    rig.set (st);
+    radio.half_a_second ();
+    poll (fixture);
+    QCOMPARE (radio.mode_writes, writes);                    // a ogni trasmissione niente scambi di VFO per il modo
+    QVERIFY (apart (435611900, 145993030));
+
+    rig.set (terrestrial (144174000, Transceiver::USB));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (radio.radio[1].mode, rmode_t {RIG_MODE_USB});
+    QVERIFY (!radio.receives && !radio.transmits);
+    QCOMPARE (radio.radio[0].frequency, freq_t {144174000});
+    QCOMPARE (radio.radio[0].mode, rmode_t {RIG_MODE_USB});
   }
 
   // Modo «Nessuno»: uscendo dal satellite i due VFO tornano nel modo che la radio aveva prima

@@ -4870,7 +4870,7 @@ sia giusto: la posizione del satellite dipende da tutti e due. I dati orbitali a
   tornare il tuo segnale.
 - **Una radio sola che non riceve mentre trasmette** (TS-2000, IC-7100, FT-991, FT-857, FT-818): **Operazione in Split** su
   «Simula». A ogni trasmissione la radio passa a 145 MHz in LSB, poi torna a 435 MHz in USB. In TX la cascata resta
-  vuota: è normale.
+  vuota: è normale. Sulla TS-2000 tieni spento **SAT**: NBMODES non usa la sua modalità satellite.
 - **Radio in salita e SDR in ricezione**: l'SDR ascolta a 435 MHz e la radio sta sempre sulla salita in LSB, quindi basta
   anche una radio per i soli 2 metri. Se quell'SDR di solito sta sull'LNB del QO-100, nella finestra del satellite scegli
   «L'SDR, con l'antenna dei 70 cm attaccata diretta (senza convertitore)».
