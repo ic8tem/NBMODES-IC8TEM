@@ -274,6 +274,16 @@ private Q_SLOTS:
     QVERIFY (owed.ready ({}, 9000).isEmpty ());
   }
 
+  // Voce 586: Multi Answer spenta mentre l'RR73 entrato a periodo iniziato e' ancora in aria: il QSO resta della MA
+  void maSwitchedOffBeforeTheEndOfTx ()
+  {
+    QVERIFY (logAsCurrentQso (true, true, true));
+    QVERIFY (logAsCurrentQso (true, false, false));
+    QVERIFY (!logAsCurrentQso (true, true, false));
+    QVERIFY (!logAsCurrentQso (true, false, true));
+    QVERIFY (!logAsCurrentQso (false, true, true));
+  }
+
   // Voce 587: RR73 suo arrivato, il mio 73 rimandato al periodo dopo, e intanto un clic su un altro
   void confirmedQsoIsOwedBeforeMy73 ()
   {

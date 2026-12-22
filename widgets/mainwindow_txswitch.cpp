@@ -331,6 +331,7 @@ void MainWindow::nbmTxSwitchHoldLog (bool noDialog)
   if (auto const owed = m_nbmTxSwitchOwed.take (Radio::base_callsign (m_hisCall))) m_nbmTxSwitchPending.noDialog = noDialog || owed->noDialog;
   m_nbmTxSwitchPeriodMs = nbmPeriodStartMs (nbm::clockfix::nowMs (), m_TRperiod);
   m_nbmTxSwitchData = captureLogQso ();
+  m_nbmTxSwitchData.nbmMa = m_nbmMaOn;   // voce 586: vale com'era adesso, non a fine TX
   m_nbmTxSwitchContext = currentQsoCompletion ();
   LOG_INFO ("CAMBIO TX IN ARIA: «" << m_currentMessage.simplified ().toStdString () << "» in aria, il QSO con "
             << m_hisCall.toStdString () << " si registra a fine periodo di TX" << (noDialog ? " senza finestra di conferma" : ""));
@@ -603,10 +604,11 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
   if (nbm::txswitch::logAtTxEnd (single, halted, complete))
     {
       LOG_INFO ("CAMBIO TX IN ARIA: fine del periodo di TX, registro il QSO con " << single.call.toStdString ());
-      if (m_hisCall == single.call) scheduleLogQso (single.automatic, single.noDialog);
+      if (nbm::txswitch::logAsCurrentQso (m_hisCall == single.call, m_nbmTxSwitchData.nbmMa, m_nbmMaOn))
+        scheduleLogQso (single.automatic, single.noDialog);
       else
         {
-          // il campo DX call e' cambiato ma l'RR73 e' finito intero: si registra coi dati di quel QSO (come scheduleLogQso)
+          // il campo DX call e' cambiato (o la MA si e' spenta o accesa, voce 586) ma l'RR73 e' finito intero: si registra coi dati di quel QSO (come scheduleLogQso)
           nbmTxSwitchLogHeld ({m_nbmTxSwitchData, m_nbmTxSwitchContext}, single.automatic, single.noDialog);
         }
     }

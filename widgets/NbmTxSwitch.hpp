@@ -250,6 +250,10 @@ namespace nbm
       return lateLine && !msDoubt;
     }
 
+    // Voce 586: a fine TX il QSO si registra come quello in corso solo se il DX e' ancora lui e la Multi Answer e' accesa (o
+    // spenta) come quando i dati si sono presi; se no coi dati di allora (log diviso, registrazione automatica della MA)
+    inline bool logAsCurrentQso (bool sameDx, bool maThen, bool maNow) {return sameDx && maThen == maNow;}
+
     // Voce 587: lui ha gia' chiuso (RR73, RRR, 73) e il mio 73 non e' ancora partito: il QSO si mette in sospeso adesso?
     struct Before73
     {
