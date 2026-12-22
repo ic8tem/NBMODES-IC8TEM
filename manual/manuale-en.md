@@ -1598,7 +1598,7 @@ If you open the Settings in the last seconds of a receive period, the window app
 5. In **PTT Method** choose how the radio goes into transmit: **CAT** (the most common with modern radios over USB), **DTR** or **RTS** (on a serial port) or **VOX**.
 6. In **Mode** choose **Data/Pkt** if the radio has a data mode (recommended), **USB** otherwise, **None** if you do not want NBMODES to touch the mode.
 7. In **Split Operation** choose **None**, **Rig** or **Fake It** (see below).
-8. Press **Test CAT**: if the button turns green the radio answers. Then **Test PTT**: the radio goes into transmit until you press it again.
+8. Press **Test CAT**: if the button turns green the radio answers. If it takes more than one second, the line below the button shows how far the connection has got and, at the end, how long it took. Then **Test PTT**: the radio goes into transmit until you press it again.
 9. Press **OK**.
 
 > **Before Test PTT** put the radio on a dummy load or a tuned antenna, at low power: the radio really transmits.
@@ -5752,7 +5752,7 @@ Everything else is the work of **IC8TEM**, written with the help of Claude (Anth
 
 **Special thanks** to Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG.
+**Thanks to the testers**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (tests and programs on Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY.
 
 **Ideas for QO-100**: PA1HD (RX frequency in the log computed with the RX audio, TX frequency in the Log QSO window; ideas rewritten for NBMODES).
 

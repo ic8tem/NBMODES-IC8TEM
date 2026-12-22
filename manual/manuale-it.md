@@ -1736,7 +1736,7 @@ Il **CAT** è il collegamento con cui NBMODES legge e cambia la frequenza della 
 5. In **Metodo PTT** scegli come va in trasmissione la radio: **CAT** (il più comune con le radio moderne via USB), **DTR** o **RTS** (su una porta seriale) oppure **VOX**.
 6. In **Modo** scegli **Data/Pkt** se la radio ha un modo dati (consigliato), **USB** altrimenti, **Nessuno** se non vuoi che NBMODES tocchi il modo.
 7. In **Operazione in Split** scegli **Nessuno**, **Rig** o **Simula** (vedi più sotto).
-8. Premi **Test CAT**: se il pulsante diventa verde la radio risponde. Poi **Test PTT**: la radio va in trasmissione finché non lo premi di nuovo.
+8. Premi **Test CAT**: se il pulsante diventa verde la radio risponde. Se serve più di un secondo, sotto il pulsante leggi a che punto è il collegamento e alla fine quanto è durato. Poi **Test PTT**: la radio va in trasmissione finché non lo premi di nuovo.
 9. Premi **OK**.
 
 > **Prima di Test PTT** metti la radio su un carico fittizio o su un'antenna accordata, a bassa potenza: la radio trasmette davvero.
@@ -6113,7 +6113,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

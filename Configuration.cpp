@@ -269,6 +269,7 @@
 #include "Transceiver/TransceiverFactory.hpp"
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
@@ -1128,6 +1129,18 @@ private:
   nbm::cat::ThreadWatch cat_watch_;
   QElapsedTimer cat_watch_clock_;
   void cat_watch_tick ();
+  // IC8TEM-Claude (22/12, voce 556, IZ1KGY: «un pò lento il collegamento al "Test CAT"»): avanzamento sotto il pulsante
+  // se dura piu' di 1 s, e una riga nel registro con la durata di ogni passaggio (Transceiver/NbmCatTiming.hpp)
+  QTimer * cat_open_timer_ {nullptr};
+  bool cat_open_late_logged_ {false};
+  QString cat_open_label_;   // radio, porta e velocita' dell'apertura in corso, per il registro
+  static QString cat_open_step_text (nbm::cat::OpenTiming::Step);
+  void cat_open_tick ();
+  void cat_open_finished (bool online);
+  QString cat_open_line (nbm::cat::OpenTiming::Report const&, bool online, bool test) const;   // vuota: niente nel registro
+  QString cat_open_message_;  // testo messo sotto il pulsante dal Test CAT: si toglie solo se e' ancora quello
+  void cat_open_show (QString const&);
+  void cat_open_hide ();
   // IC8TEM-Claude (17/12, voce 485): blocco della radio fra istanze (stessa COM o stesso host:porta#RX TCI)
   nbm::rigshare::Session rig_share_;
   std::unique_ptr<QLockFile> rig_share_lock_;
@@ -4904,6 +4917,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * cat_watch_timer = new QTimer {this};
     connect (cat_watch_timer, &QTimer::timeout, this, [this] {cat_watch_tick ();});
     cat_watch_timer->start (5000);
+    cat_open_timer_ = new QTimer {this};   // voce 556: gira solo durante un Test CAT
+    cat_open_timer_->setInterval (250);
+    connect (cat_open_timer_, &QTimer::timeout, this, [this] {cat_open_tick ();});
     // IC8TEM-Claude (17/12, voce 487, IC8TEM: «se comunque dovesse bloccarsi, puoi proporre un popup in cui annunci la
     // chiusura»): se la finestra e' ferma e l'utente sceglie di chiudere, il cane da guardia (altro thread) ferma la
     // radio prima di uscire. Il segnale emesso da quel thread arriva in coda al thread della radio (connessione
@@ -6265,6 +6281,7 @@ void Configuration::impl::set_rig_invariants ()
   if (initializing_models_) return;
 
   stop_test_ptt ();
+  cat_open_hide ();   // voce 556: il testo valeva per la scelta di prima
 
   normalize_rig_selections ();
   update_rig_power_availability ();   // voce 413
@@ -6621,6 +6638,7 @@ int Configuration::impl::exec ()
     }
 
   have_rig_ = rig_active_;	// record that we started with a rig open
+  cat_open_hide ();   // voce 556: via la durata del Test CAT dell'altra volta
   saved_rig_params_ = rig_params_; // used to detect changes that
                                    // require the Transceiver to be
                                    // re-opened
@@ -8398,6 +8416,11 @@ void Configuration::impl::on_test_CAT_push_button_clicked ()
 
   ui_->test_CAT_push_button->setStyleSheet ({});
   bool const opened = open_rig (true);   // voce 491: falso anche se la prova non e' partita (ricerca del CAT, blocco TX)
+  if (opened && !rig_opened_listen_only_)   // voce 556
+    {
+      cat_open_late_logged_ = false;
+      cat_open_timer_->start ();
+    }
 
   set_rig_invariants ();
   // IC8TEM-Claude (18/12, voce 491, IC8TEM: i pezzi «per dopo la 1.11.0» si fanno ora): nella copia in solo ascolto la
@@ -8411,6 +8434,93 @@ void Configuration::impl::on_test_CAT_push_button_clicked ()
                                        "copy, which only receives the audio. To control the radio from here, close the "
                                        "other NBMODES and restart this one, or choose another radio or port."));
     }
+}
+
+// IC8TEM-Claude (22/12, voce 556): passaggio in corso, per l'operatore
+QString Configuration::impl::cat_open_step_text (nbm::cat::OpenTiming::Step step)
+{
+  using Step = nbm::cat::OpenTiming::Step;
+  switch (step)
+    {
+    case Step::Prepare:
+    case Step::Queue: return tr ("closing the previous connection");
+    case Step::Start:
+    case Step::Port: return tr ("opening the port");
+    case Step::Server: return tr ("connecting to the program or network");
+    case Step::Answer: return tr ("waiting for the answer");
+    case Step::Vfo: return tr ("reading the VFOs");
+    case Step::Resolution: return tr ("checking the frequency step");
+    case Step::Audio: return tr ("starting the audio");
+    case Step::FirstRead:
+    case Step::Deliver: return tr ("reading the radio");
+    }
+  return {};
+}
+
+void Configuration::impl::cat_open_show (QString const& text)
+{
+  cat_open_message_ = text;
+  ui_->test_PTT_status_label->setText (text);
+  ui_->test_PTT_status_label->setVisible (true);
+}
+
+void Configuration::impl::cat_open_hide ()
+{
+  if (!cat_open_message_.isEmpty () && ui_->test_PTT_status_label->text () == cat_open_message_)
+    {
+      ui_->test_PTT_status_label->clear ();
+      ui_->test_PTT_status_label->hide ();
+    }
+  cat_open_message_.clear ();
+}
+
+void Configuration::impl::cat_open_tick ()
+{
+  nbm::cat::OpenTiming::Step step;
+  qint64 elapsed;
+  if (!rig_active_ || !nbm::cat::openTiming ().progress (&step, &elapsed))
+    {
+      cat_open_timer_->stop ();
+      cat_open_hide ();
+      return;
+    }
+  if (elapsed >= 10000 && !cat_open_late_logged_)
+    {
+      cat_open_late_logged_ = true;
+      LOG_WARN ("Test CAT: dopo 10 s la radio non e' ancora collegata, passaggio in corso: " << nbm::cat::OpenTiming::name (step));
+    }
+  if (elapsed < 1000 || !isVisible () || test_ptt_state_ != TestPttState::Idle) return;
+  cat_open_show (tr ("Connecting to the radio: %1 (%2 s)").arg (cat_open_step_text (step)).arg (elapsed / 1000));
+}
+
+QString Configuration::impl::cat_open_line (nbm::cat::OpenTiming::Report const& report, bool online, bool test) const
+{
+  // voce 491: in solo ascolto la radio non si apre, e' in mano a un altro NBMODES
+  if (!report.valid || rig_opened_listen_only_) return {};
+  auto line = cat_open_label_;
+  if (test) line += QStringLiteral (" (Test CAT)");
+  if (online) line += QStringLiteral (" collegata in %1 ms: ").arg (report.total);
+  else line += QStringLiteral (" non collegata dopo %1 ms, ferma in: %2; ")
+    .arg (report.total).arg (QString::fromLatin1 (nbm::cat::OpenTiming::name (report.last)));
+  return line + report.text ();
+}
+
+void Configuration::impl::cat_open_finished (bool online)
+{
+  auto const report = nbm::cat::openTiming ().finish (online);
+  if (!report.valid) return;
+  bool const test = cat_open_timer_ && cat_open_timer_->isActive ();
+  if (test) cat_open_timer_->stop ();
+  cat_open_hide ();
+  auto const line = cat_open_line (report, online, test);
+  if (line.isEmpty ()) return;
+  if (online) LOG_INFO (line.toStdString ());
+  else LOG_WARN (line.toStdString ());
+  if (!test || !online || report.total < 1000 || !isVisible () || test_ptt_state_ != TestPttState::Idle) return;
+  auto const seconds = [] (qint64 ms) {return QLocale {}.toString (ms / 1000., 'f', 1);};
+  auto const longest = report.longest ();
+  cat_open_show (tr ("Radio connected in %1 s (longest step: %2, %3 s)")
+    .arg (seconds (report.total)).arg (cat_open_step_text (longest.step)).arg (seconds (longest.ms)));
 }
 
 void Configuration::impl::on_pbTestCloudlog_clicked ()
@@ -9955,6 +10065,12 @@ bool Configuration::impl::open_rig (bool force)
     }
   if (rig_restart_required (rig_data, force))
     {
+      nbm::cat::openTiming ().begin ();   // voce 556
+      cat_open_timer_->stop ();   // lo riavvia solo il Test CAT
+      cat_open_hide ();
+      cat_open_label_ = QStringLiteral ("CAT: \"%1\"").arg (rig_data.rig_name);
+      if (TransceiverFactory::Capabilities::serial == transceiver_factory_.CAT_port_type (rig_data.rig_name))
+        cat_open_label_ += QStringLiteral (" su %1 a %2").arg (rig_data.serial_port).arg (rig_data.baud);
       try
         {
           if (is_tci_ && rig_active_ && (tci_audio_ || tci_tx_audio_)) restart_tci_device_ = true;
@@ -10140,7 +10256,8 @@ bool Configuration::impl::open_rig (bool force)
           ui_->test_CAT_push_button->setStyleSheet ({});
           rig_active_ = true;
           LOG_TRACE ("emitting startup_transceiver");
-          Q_EMIT start_transceiver (++transceiver_command_number_); // start rig on its thread
+          nbm::cat::openTiming ().queued (++transceiver_command_number_);   // voce 556
+          Q_EMIT start_transceiver (transceiver_command_number_); // start rig on its thread
           if(is_tci_) rig_params_ = gather_rig_data ();
           result = true;
         }
@@ -10651,6 +10768,7 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
 
   if (state.online ())
     {
+      cat_open_finished (true);   // voce 556: solo la prima volta dopo un'apertura
       if (!rig_ranges_fixed_) rig_tuning_ranges_ = state.tuning_ranges ();
       rig_ranges_known_ = true;
       ui_->test_PTT_push_button->setChecked (
@@ -10887,6 +11005,7 @@ void Configuration::cat_port_lost (QString const& reason)
 void Configuration::impl::handle_transceiver_failure (QString const& reason)
 {
   LOG_ERROR ("handle_transceiver_failure: " << summarize_transceiver_failure (reason));
+  cat_open_finished (false);   // voce 556: niente se la radio era gia' in linea
   close_rig (true);
   ui_->test_PTT_push_button->setChecked (false);
 

@@ -18,6 +18,7 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"      // voce 556
 #include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
 
@@ -732,6 +733,42 @@ private:
     static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();
     fixture.transceiver->stop ();
     QVERIFY (fixture.power_writes.empty ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 556, IZ1KGY): i passaggi dell'apertura arrivano al registro, nell'ordine e una volta sola
+  Q_SLOT void openingStepsAreTimed ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    timing.begin ();
+    timing.queued (1);                           // il numero che usa fixture.start ()
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    auto const report = timing.finish (true);
+    QVERIFY (report.valid);
+    QList<int> steps;
+    for (auto const& e : report.steps) steps << int (e.step);
+    QCOMPARE (steps, (QList<int> {int (Step::Prepare), int (Step::Queue), int (Step::Start), int (Step::Port), int (Step::Vfo),
+                                  int (Step::Resolution), int (Step::FirstRead), int (Step::Deliver)}));
+    QCOMPARE (int (report.last), int (Step::Deliver));
+  }
+
+  Q_SLOT void failedOpeningTellsWhereItStopped ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.rig_open = [] (RIG *) {return static_cast<int> (-RIG_EIO);};
+    timing.begin ();
+    timing.queued (1);
+    fixture.start ();
+    QVERIFY (!fixture.failure.isEmpty ());
+    auto const report = timing.finish (false);
+    QVERIFY (report.valid);
+    QCOMPARE (int (report.last), int (Step::Port));
   }
 };
 

@@ -1,5 +1,6 @@
 #include "Transceiver/TCITransceiver.hpp"
 #include "Transceiver/TCIProtocol.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "Transceiver/NbmTciOptions.hpp"   // IC8TEM-Claude (11/12, voce 254)
 #include "Transceiver/NbmTciPtt.hpp"   // IC8TEM-Claude (18/12, voce 508)
@@ -549,6 +550,7 @@ int TCITransceiver::do_start ()
   CAT_TRACE ("TCITransceiver entered TCI do_start and url " + url_.toString() + " rig_power:" + QString::number(rig_power_) + " rig_power_off:" + QString::number(rig_power_off_) + " tci_audio:" + QString::number(tci_audio_) + " do_snr:" + QString::number(do_snr_) + " do_pwr:" + QString::number(do_pwr_) + '\n');
   QElapsedTimer startup_elapsed;
   startup_elapsed.start ();
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
   commander_->open (url_);
   mysleep7(2000);
   busy_split_ = true;
@@ -561,6 +563,7 @@ int TCITransceiver::do_start ()
     // riconnessioni automatiche (tci_resume): chi ha fermato l'SDR lo ritrova fermo
     bool const power_now = rig_power_;
     rig_power_ = false;
+    nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Answer);   // voce 556
     if (!_power_) {
       qint64 power_deadline_ms = 2000;
       if (power_now) {
@@ -595,6 +598,7 @@ int TCITransceiver::do_start ()
       }
     }
     if (tci_audio_) {
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Audio);   // voce 556
       stream_audio (true);
       mysleep7(500);
       if (!stream_audio_) {
@@ -610,6 +614,7 @@ int TCITransceiver::do_start ()
       sendTextMessage(cmd);
     }
     liveness_.connected (liveClock_.elapsed ());   // voce 485: da qui si controlla che il server sia vivo
+    nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
     do_poll ();
     if (ESDR3) {
       const QString cmd = CmdTxSensorsEnable + SmDP + (do_pwr_ ? "true" : "false") + SmCM + "500" +  SmTZ;

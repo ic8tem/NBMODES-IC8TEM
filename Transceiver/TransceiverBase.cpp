@@ -5,9 +5,11 @@
 
 #include <QString>
 #include <QTimer>
+#include <QElapsedTimer>
 #include <QThread>
 #include <QDebug>
 
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "widgets/NbmGuiWatch.hpp"   // IC8TEM-Claude (18/12, voce 494): TX fermata dal cane da guardia
 
 #include "moc_TransceiverBase.cpp"
@@ -21,6 +23,7 @@ void TransceiverBase::start (unsigned sequence_number) noexcept
 {
   CAT_TRACE ("#: " << sequence_number);
   failure_reported_ = false;
+  nbm::cat::openTiming ().started (sequence_number);   // voce 556
 
   QString message;
   try
@@ -335,6 +338,8 @@ void TransceiverBase::startup ()
       frequency_resolution_ = RigFrequency::resolution_hz (res);
       do_post_start ();
       Q_EMIT resolution (res);
+      if (last_sequence_number_)   // voce 556: la radio del solo PTT (numero 0) non e' la fine dell'apertura
+        nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Deliver);
     }
   catch (std::exception const& e)
     {
@@ -397,6 +402,8 @@ void TransceiverBase::stop () noexcept
 {
   CAT_TRACE ("stop");
   QString message;
+  QElapsedTimer closing;   // voce 556: se intanto una radio nuova aspetta il thread, il registro dice quanto
+  closing.start ();
   try
     {
       shutdown ();
@@ -411,6 +418,7 @@ void TransceiverBase::stop () noexcept
       CAT_TRACE ("stop");
       message = unexpected;
     }
+  nbm::cat::openTiming ().closed (closing.elapsed ());   // voce 556
   if (!message.isEmpty ())
     {
       offline (message);
