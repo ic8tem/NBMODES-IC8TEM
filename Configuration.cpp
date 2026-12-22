@@ -1032,6 +1032,13 @@ private:
   Q_SLOT void on_move_highlighting_down_push_button_clicked (bool = false);
   Q_SLOT void on_rescan_log_push_button_clicked (bool);
   Q_SLOT void on_history_sources_push_button_clicked (bool);
+  // IC8TEM-Claude (22/12, voce 560, IW1DQS): casella «Usa anche l'ADIF di un altro programma» in Log e LoTW
+  void nbm_other_adif_build ();
+  void nbm_other_adif_show ();                     // dalla lista delle fonti in modifica alla casella
+  void nbm_other_adif_change (bool on, bool pick); // dalla casella alla lista, vale con OK
+  QCheckBox * nbm_other_adif_check_ {nullptr};
+  QLineEdit * nbm_other_adif_line_ {nullptr};
+  QString next_other_adif_path_;
   Q_SLOT void on_CTY_download_button_clicked (bool);
   Q_SLOT void on_CALL3_download_button_clicked (bool);
   Q_SLOT void on_CALL3_EME_download_button_clicked (bool);
@@ -1951,6 +1958,29 @@ bool Configuration::best_sp_new_call_on_band () const {return m_->best_sp_new_ca
 QString Configuration::adif_log_file_path () const {return m_->adif_log_path (m_->adif_log_file_);}
 QStringList const& Configuration::supplemental_history_files () const {return m_->supplemental_history_files_;}
 HistoryFolders const& Configuration::supplemental_history_folders () const {return m_->supplemental_history_folders_;}
+nbm::otheradif::State Configuration::nbm_other_adif () const
+{
+  return nbm::otheradif::state (m_->supplemental_history_files_, m_->settings_->value (nbm::otheradif::pathKey ()).toString ());
+}
+
+void Configuration::nbm_set_other_adif (bool on, QString const& path)
+{
+  auto& m = *m_;
+  auto const remembered = m.settings_->value (nbm::otheradif::pathKey ()).toString ();
+  auto const files = WorkedBefore::normalize_history_files (
+    nbm::otheradif::apply (m.supplemental_history_files_, remembered, on, path), adif_log_file_path ());
+  if (!path.isEmpty ()) m.settings_->setValue (nbm::otheradif::pathKey (), path);
+  bool const changed = files != m.supplemental_history_files_;
+  {
+    SettingsGroup g {m.settings_, "Configuration"};
+    m.settings_->setValue ("SupplementalHistoryFiles", files);
+  }
+  m.supplemental_history_files_ = files;
+  m.next_supplemental_history_files_ = files;
+  m.next_other_adif_path_ = m.settings_->value (nbm::otheradif::pathKey ()).toString ();
+  m.nbm_other_adif_show ();
+  if (changed) Q_EMIT supplemental_history_sources_changed ();
+}
 void Configuration::set_worked_before_status (QString const& status, QString const& errors)
 {
   m_->worked_before_status_ = status;
@@ -4795,6 +4825,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     ui_->worked_before_status_line_edit->setFrame (false);
     ui_->worked_before_status_line_edit->setStyleSheet ("QLineEdit {background: transparent; border: 0; color: palette(mid);}");
     ui_->rescan_log_push_button->setText (tr ("Rescan the ADIF log"));
+    nbm_other_adif_build ();   // voce 560
     ui_->label_14->setText (tr ("LoTW user if uploaded within:"));
     if (auto * h = ui_->LotW_Layout_2)
       {
@@ -5244,6 +5275,8 @@ void Configuration::impl::initialize_models ()
   next_adif_log_file_ = adif_log_file_;
   next_supplemental_history_files_ = supplemental_history_files_;
   next_supplemental_history_folders_ = supplemental_history_folders_;
+  next_other_adif_path_ = settings_->value (nbm::otheradif::pathKey ()).toString ();   // voce 560
+  nbm_other_adif_show ();
   ui_->only_fields_check_box->setChecked (highlight_only_fields_);
   ui_->include_WAE_check_box->setChecked (include_WAE_entities_);
   ui_->highlight_73_check_box->setChecked (highlight_73_);
@@ -7644,6 +7677,7 @@ void Configuration::impl::accept ()
   next_supplemental_history_files_ = history_files;
   supplemental_history_folders_ = history_folders;
   next_supplemental_history_folders_ = history_folders;
+  if (!next_other_adif_path_.isEmpty ()) settings_->setValue (nbm::otheradif::pathKey (), next_other_adif_path_);   // voce 560
   if (nbm_tx_macros_panel_) nbm_tx_macros_panel_->save (settings_);   // voce 427
   write_settings ();		// make visible to all
   flex_dax_applied_ = false;   // voce 280
@@ -8063,7 +8097,74 @@ void Configuration::impl::on_history_sources_push_button_clicked (bool /*clicked
       next_adif_log_file_ = chosen_log;
       next_supplemental_history_files_ = selected_paths ();
       next_supplemental_history_folders_ = selected_folders ();
+      nbm_other_adif_show ();   // voce 560: la casella segue la lista
     }
+}
+
+// IC8TEM-Claude (22/12, voce 560, IW1DQS riferito da IC8TEM: «poter usare il precedente adif di un altro programma per ft8
+// (opzionale, perché non tutti vogliono questo)»): la lettura c'era gia', ma solo in fondo a «Fonti dello storico». Qui una
+// casella con il suo file, spenta di serie. Lavora sulla stessa lista: niente doppia impostazione.
+void Configuration::impl::nbm_other_adif_build ()
+{
+  auto * grid = qobject_cast<QGridLayout *> (ui_->groupBox_12->layout ());
+  if (!grid || nbm_other_adif_check_) return;
+  auto * box = new QWidget {ui_->groupBox_12};
+  auto * v = new QVBoxLayout {box};
+  v->setContentsMargins (0, 0, 0, 0);
+  nbm_other_adif_check_ = new QCheckBox {tr ("Also use the ADIF of another program (read only)"), box};
+  nbm_other_adif_check_->setObjectName (QStringLiteral ("nbm_other_adif_check_box"));
+  nbm_other_adif_check_->setToolTip (tr ("The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, "
+                                        "following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, "
+                                        "and the QSOs of this file are never sent to online services."));
+  nbm_other_adif_line_ = new QLineEdit {box};
+  nbm_other_adif_line_->setObjectName (QStringLiteral ("nbm_other_adif_line_edit"));
+  nbm_other_adif_line_->setReadOnly (true);
+  nbm_other_adif_line_->setAccessibleName (tr ("ADIF file of the other program"));
+  auto * pick = new QPushButton {tr ("Choose file…"), box};
+  pick->setObjectName (QStringLiteral ("nbm_other_adif_push_button"));
+  pick->setAutoDefault (false);
+  auto * row = new QHBoxLayout;
+  row->addWidget (nbm_other_adif_line_, 1);
+  row->addWidget (pick);
+  v->addWidget (nbm_other_adif_check_);
+  v->addLayout (row);
+  grid->addWidget (box, grid->rowCount (), 0, 1, qMax (1, grid->columnCount ()));
+  connect (nbm_other_adif_check_, &QCheckBox::clicked, this, [this] (bool on) {nbm_other_adif_change (on, false);});
+  connect (pick, &QPushButton::clicked, this, [this] {nbm_other_adif_change (true, true);});
+}
+
+void Configuration::impl::nbm_other_adif_show ()
+{
+  if (!nbm_other_adif_check_) return;
+  auto const s = nbm::otheradif::state (next_supplemental_history_files_, next_other_adif_path_);
+  nbm_other_adif_check_->setChecked (s.on);
+  nbm_other_adif_line_->setText (QDir::toNativeSeparators (s.path));
+  nbm_other_adif_line_->setToolTip (QDir::toNativeSeparators (s.path));
+  nbm_other_adif_line_->setCursorPosition (0);
+  nbm_other_adif_line_->setEnabled (s.on);
+}
+
+void Configuration::impl::nbm_other_adif_change (bool on, bool pick)
+{
+  auto path = nbm::otheradif::state (next_supplemental_history_files_, next_other_adif_path_).path;
+  if (on && (pick || path.isEmpty ()))
+    {
+      auto start = path;
+      if (start.isEmpty ())
+        {
+          auto const found = nbm::otheradif::candidates ({});
+          start = found.isEmpty () ? QDir::homePath () : found.first ().path;
+        }
+      auto const chosen = QFileDialog::getOpenFileName (this, tr ("ADIF file of the other program"), start,
+                                                       tr ("ADIF files (*.adi *.adif);;All files (*)"));
+      if (nbm::otheradif::sameFile (chosen, adif_log_path (next_adif_log_file_)))
+        MessageBox::information_message (this, tr ("This is the NBMODES log: it is already used."));
+      else path = chosen;
+      if (chosen.isEmpty () || path != chosen) {nbm_other_adif_show (); return;}   // rinuncia: resta com'era
+    }
+  next_supplemental_history_files_ = nbm::otheradif::apply (next_supplemental_history_files_, next_other_adif_path_, on, path);
+  next_other_adif_path_ = path;
+  nbm_other_adif_show ();
 }
 
 // IC8TEM-Claude (18/12, voce 492 terzo punto, IC8TEM: «niente download in prova»): in --test-mode i pulsanti di

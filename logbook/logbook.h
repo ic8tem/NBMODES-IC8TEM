@@ -104,6 +104,7 @@ public:
 
   Q_SIGNAL void finished_loading (int worked_before_record_count, QString const cty_version, QString const& error) const;
   Q_SIGNAL void loading_started () const;
+  Q_SIGNAL void history_file_unavailable (QString const& path, int issue) const;   // voce 560: WorkedBefore::HistoryFileIssue
 
   CabrilloLog * contest_log ();
   Multiplier const * multiplier () const;

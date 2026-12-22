@@ -19,6 +19,7 @@
 #include "Transceiver/Transceiver.hpp"
 #include "Network/CloudlogConfiguration.hpp"
 #include "logbook/HistoryFolder.hpp"
+#include "logbook/NbmOtherAdif.hpp"   // voce 560
 
 // Qt 5 moc generates unqualified argument names for these value types.
 using TxSessionId = TxEvidence::TxSessionId;
@@ -349,6 +350,10 @@ public:
   QString adif_log_file_path () const;
   QStringList const& supplemental_history_files () const;
   HistoryFolders const& supplemental_history_folders () const;
+  // IC8TEM-Claude (22/12, voce 560, IW1DQS): «Usa anche l'ADIF di un altro programma» (logbook/NbmOtherAdif.hpp).
+  // La modifica dal menu si salva e vale subito, come l'OK delle Impostazioni.
+  nbm::otheradif::State nbm_other_adif () const;
+  void nbm_set_other_adif (bool on, QString const& path);
   void set_worked_before_status (QString const& status, QString const& errors);
   bool highlight_only_fields () const;
   bool include_WAE_entities () const;

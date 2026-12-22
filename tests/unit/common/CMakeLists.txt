@@ -780,6 +780,16 @@ set_tests_properties (test_nbm_menu_tips PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma in sola lettura (scelte e finestra)
+add_executable (test_nbm_other_adif test_nbm_other_adif.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmOtherAdifDialog.cpp)
+target_link_libraries (test_nbm_other_adif wsjt_qt wsjt_cxx wsjt_fort_common
+  Boost::log_setup Qt5::Test Qt5::Widgets)
+add_test (NAME test_nbm_other_adif COMMAND test_nbm_other_adif)
+set_tests_properties (test_nbm_other_adif PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
+
 # IC8TEM-Claude (5/12, C16): lo stesso C16 col log VERO, solo se NBM_C16_REAL_ADIF punta a una copia del log
 # (il log non sta nel repository); senza la variabile la prova si salta
 add_executable (test_nbm_worked_group_reallog test_nbm_worked_group_reallog.cpp)

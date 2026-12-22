@@ -796,6 +796,10 @@ are right from the very first minute. The window has three buttons:
 The other program's database is **only read**, never changed. Other sources (KLog, PyQSO, CQRLOG, another SQLite log)
 are found later in **File › Log › Import QSOs**.
 
+Below there is **Use the ADIF of another program without copying it…**: NBMODES only reads the log of WSJT-X, JTDX, MSHV or
+of your station and counts it for «worked before», without bringing it into its own log. It is a choice: if you do not need
+it, leave it alone. See **Log and LoTW** in the settings chapter.
+
 ### 2. Importing the settings from WSJT-X, JTDX or MSHV
 
 If WSJT-X, JTDX or MSHV are on the PC, the window says so («Settings of other programs found on this computer: …») and
@@ -1963,6 +1967,13 @@ The **Log and LoTW** tab tells NBMODES where your QSOs are (to mark the «worked
 
 - **History sources...** opens the window «Worked-before history sources». At the top there is the **WSJT-X log (new QSOs are saved here):**, with **Change log...** and **Default log**. Below you can add other ADIF files as **read-only** with **Add files...** or **Add folder...** (with **Include subfolders**): they are used only to know who you have already worked; their QSOs are not copied into the log. **Remove** removes a source without deleting the files. The changes apply after **OK** in the Settings.
 - **Rescan the ADIF log** reads the log again at once; below it you read the result of the last reading.
+- **Also use the ADIF of another program (read only)**, off by default: tick it and choose the file with **Choose file…**. It is the short way to add a history source, and you also find it in **File › Log › ADIF of another program…**, where NBMODES itself offers the WSJT-X, JTDX and MSHV logs it finds on the computer.
+  - The QSOs of that file count for «worked before», the colors, new DXCC and grids, the filters, Multi Answer and the hunt.
+  - The file is **only read**. New QSOs go only into the NBMODES log, and the QSOs of the other file are never sent to Club Log, eQSL, LoTW or other services.
+  - All the QSOs are read, not only the FT8 ones: band and mode count the way you have chosen (**per band** and **per mode** in **'New one' and 'worked B4' status notifications**). So a country worked in CW does not show as new, if you do not want to tell the modes apart.
+  - If the other program adds a QSO, NBMODES sees it within a few seconds. A QSO written in both logs counts only once.
+  - If the file is missing (for example the USB stick is unplugged) a notice appears and NBMODES goes on. The QSOs already read stay valid while NBMODES is open, and the file is read again when it comes back.
+  - If NBMODES starts with an empty log, the question appears by itself **once**: use it, import it or no.
 - **Only grid Fields sought**, **Include extra WAE entities**, **Highlight also messages with 73 or RR73**, **Highlight orange:** / **Highlight blue:** (with a list of callsigns, grids, prefixes or directed CQs): they set how stations are counted and colored.
 
 **Example.** Until last year you used another log program and exported everything to `old-log.adi`. Add it with **Add files...**: the stations worked back then show as «worked before», but the new QSOs keep going only into the NBMODES log.

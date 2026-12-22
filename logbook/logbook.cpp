@@ -78,6 +78,7 @@ LogBook::LogBook (Configuration const * configuration)
   // IC8TEM-Claude (4/12, C16 misura): log ricaricato, le ricerche "nessun'altra banda" si rifanno
   connect (&worked_before_, &WorkedBefore::finished_loading, this, [] () { c16_log_changed (); });
   connect (&worked_before_, &WorkedBefore::loading_started, this, &LogBook::loading_started);
+  connect (&worked_before_, &WorkedBefore::history_file_unavailable, this, &LogBook::history_file_unavailable);   // voce 560
 }
 
 LogBook::~LogBook ()

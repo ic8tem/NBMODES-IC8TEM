@@ -246,7 +246,7 @@ void MainWindow::nbmMenuTree ()
   auto * fileLog = newSub (ui->menuFile, "nbmMenuLog", tr ("Log"));
   // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File
   place (fileLog, {act ("nbmActLogWindow"), SEP, ui->actionOpen_log_directory, ui->actionOpen_ADIF_log_folder, SEP,
-                   sub ("nbmMenuImportQso"), sub ("nbmMenuLogUpload"), SEP,
+                   sub ("nbmMenuImportQso"), act ("nbmActOtherAdif"), sub ("nbmMenuLogUpload"), SEP,
                    ui->actionExport_Cabrillo_log, ui->actionExport_EME_Cabrillo_log, ui->reset_cabrillo_log_action, SEP,
                    ui->actionErase_wsjtx_log_adi, ui->actionErase_Tx_Log});
   auto * fileLists = newSub (ui->menuFile, "nbmMenuLists", tr ("Lists and databases"));
