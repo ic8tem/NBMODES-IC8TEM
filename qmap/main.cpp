@@ -16,6 +16,7 @@
 #include "qmap_runtime_config.h"
 #include "runtime_paths.h"
 #include "Network/NbmIqLaunch.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"
 
 extern "C" {
   // Fortran procedures we need
@@ -43,6 +44,9 @@ int main(int argc, char *argv[])
   QApplication::setAttribute (Qt::AA_EnableHighDpiScaling);
 
   QApplication a {argc, argv};
+  // IC8TEM-Claude (22/12, voce 706): il decoder gira in un thread di Qt e usa circa 200 KB di pila; il Mac gliene da' 512.
+  // La stessa pila larga di NBMODES (voce 551). Su Windows non cambia niente
+  nbm::applySafeStack (QThreadPool::globalInstance ());
 
   // Override programs executable basename as application name.
   a.setApplicationName ("QMAP");

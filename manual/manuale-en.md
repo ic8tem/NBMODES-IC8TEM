@@ -194,7 +194,7 @@ See «The tabs at a glance» in the **Settings** chapter.
 
 ## Profiles with radio, audio and all the settings
 
-Next to the profiles that change only callsign and locator, the ones that change **everything** are back, like the configurations of WSJT-X (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
+Next to the profiles that change only callsign and locator, the ones that change **everything** are back, like the configurations of WSJT-X (item 650, asked for by Luca IZ5MMT, Maurizio IU1MJS and Carmelo IT9RWB).
 
 - **One menu, two groups**: «Callsign and grid locator» and «Radio, audio and settings». It is the same in the profile pill, in the «▾» button, in the drop-down and in **☰ › Profiles**, in every view.
 - **One click changes radio, audio and settings**: the window closes and opens again in a few seconds, with the notice «Changing profile». The decodes on the screen stay. Never during a transmission or a QSO.
@@ -315,6 +315,7 @@ See «FT8 and FT4 in three steps» and «Sensitive engine (experimental)» in th
 - **The sound card restarts by itself** (item 571, IK0NHT) after an error, on Windows and Linux too. Before, the automatic restart never started: in his log 140 periods lost in a row, 35 minutes. The card is searched by name; if it is not there, nothing else is opened in its place. The red box appears once for each fault.
 - **Sound card inside the radio** (items 593, 608 and 610): if the radio (for example IC-7300, FT-991A or FTDX10) is off when you open NBMODES, audio starts by itself when you switch it on, without going through the Settings. If the transmit card is missing, TX stops with an error: NBMODES never uses another one.
 - **Network audio and SDR** (items 606, 607, 609 and 630): a missing USB card no longer switches off reception from the network (Icom LAN), the second channel, wideband listening and the I/Q output for MAP65 and QMAP.
+- **The SDR source no longer changes by itself** (item 705): with **SpyServer** or **KiwiSDR** every **OK** in the Settings, even without touching anything, changed it to **SDRplay**, and a transverter offset of 0 became 9750 MHz. Now the **QO-100** tab knows all the sources and saves only what you change. If this happened to you, choose your source again and check the offset in **File › SDR receive source…**.
 - **Silent receive audio** (item 574, IK0NHT): if audio arrives but is all silent, after a whole listening period (at least 20 seconds) the red box «Receive audio is silent» appears, and the audio indicator writes «silent: radio off, wrong or muted input?». At the first sound the box goes away by itself. TX does not stop. It works with sound card, TCI and SDR.
 - **One warning at a time** (item 594): if several things go wrong together, the red box shows the most important one; once that is solved the next one comes back, if it is still true. A warning you closed by hand does not come back for one minute.
 - **IC-7610** (item 557, IK0NHT), so far tried only with a simulated radio. With direct I/Q the second channel and wideband listening no longer move the centre, so they no longer decode a wrong frequency. With the radio off or the cable unplugged there is a warning and a new attempt every 5 seconds, even if NBMODES starts before the radio. There are different messages for radio not seen, missing driver, port held by HDSDR and old firmware.
@@ -324,7 +325,7 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 
 ## MAP65 and QMAP from your SDR
 
-NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. QMAP comes only with the 64-bit Windows version. So far it has been tried without a real radio.
+NBMODES passes the I/Q of your SDR to **MAP65** and **QMAP**, the two WSJT-X programs for wideband EME, with no need for Linrad (item 565, IC8TEM). The receiver can be an SDRplay, one with an ExtIO DLL, an IC-7610 or a TCI radio. You turn it on in **☰ › Tools › MAP65 / QMAP from the SDR…**; while it is off it uses nothing. So far it has been tried without a real radio. QMAP is now in all the installers: before, it was only in the 64-bit Windows one (item 706).
 
 See «MAP65 and QMAP from the SDR» in the **SDR and wideband listening** chapter.
 
@@ -1444,7 +1445,7 @@ callsign.
 **What they are for.** If you use several radios or sound cards, **one at a time**, each full profile keeps everything
 about one station: radio and CAT, audio, SDR, mode and frequency, colors, filters, decoding, callsign and locator. One
 click takes you from one to the other without doing the settings again. They are the configurations of WSJT-X, back in the
-profiles menu (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
+profiles menu (item 650, asked for by Luca IZ5MMT, Maurizio IU1MJS and Carmelo IT9RWB).
 
 **If you already had some** (made with an old version of NBMODES, or arrived with the settings file of WSJT-X) you find
 them all in the menu, under **«Radio, audio and settings»**, with their names. There is nothing to do again.
@@ -4425,7 +4426,7 @@ If you receive QO-100 with an SDR on the feed, there is the **Settings › QO-10
 2. In the **Starting dial:** drop-down choose what to use: «FT8 and FT4», «FT8 only» or «FT4 only».
 3. **LNB LO:** (usually 9750 MHz; it is the same transverter offset as in **File › SDR receive source…**). The uplink is always the downlink − 8089.500 MHz.
 4. **Beacon alignment**: **«Continuous automatic lock to the PSK beacon»**, with **Search within:**, **Current correction:**, **Without beacon:** «keep the last correction» or «go back to zero», and the **Reset the correction** button.
-5. **Receive from the SDR:** on, with the same options as the SDR source.
+5. **Receive from the SDR:** on, with the same options and the same sources as **File › SDR receive source…**. What you do not touch here stays as you chose it there.
 
 In the main window, with «FT8 and FT4», there are **two lists** on the same frequency: FT8 always on the left, FT4 on the right. The list of the TX mode carries the label **«TX here»**; the other one decodes in parallel with the MSHV decoder and says «listen only · double-click to transmit in …». A double-click on a line of the other list switches to that mode (when the TX is over) and answers. Under the frequency the line shows TX, radio and beacon.
 
@@ -4921,7 +4922,8 @@ receiver can be an **SDRplay**, one with an **ExtIO DLL**, an **IC-7610** ([USB 
 and a stereo sound card of at least 96 kS/s work too. The idea comes from **JTSkimmer** by VE3NEA, the network format is
 the one of **Linrad** (SM5BSZ).
 
-MAP65 is in all the NBMODES installers. **QMAP is only in the 64-bit Windows one.**
+MAP65 and QMAP are in all the NBMODES installers: 64-bit and 32-bit Windows, Linux and Mac. On 32-bit Windows, Linux and Mac
+QMAP is new in this version: if you use it, let us know how it went.
 
 ### Where it is
 
@@ -5014,7 +5016,8 @@ I/Q** box.
   unplugged.
 - **«MAP65 is already open, but not from here»**: you have already opened one by hand. Two of them spoil each other's decodes: close
   it and press the button again.
-- **The Open QMAP button is off**: this version of NBMODES has no QMAP, or the oscillator you typed is too high for the band.
+- **The Open MAP65 or Open QMAP button is off**: the oscillator you typed is too high for the band, or the program is missing from
+  the NBMODES folder and the line next to it says so: install NBMODES again.
 - **MAP65 or QMAP open but the waterfall does not move**: check the bottom line of the window and, if you opened them by
   hand, that the input is the network and the port is the right one: **50004** for QMAP, **50005** for MAP65. With another port
   NBMODES does not open the receiver.

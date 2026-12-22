@@ -209,7 +209,7 @@ Vedi «Le schede in breve» nel capitolo **Impostazioni**.
 ## Profili con radio, audio e tutte le impostazioni
 
 Accanto ai profili che cambiano solo nominativo e locatore tornano quelli che cambiano **tutto**, come le configurazioni
-di WSJT-X (voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
+di WSJT-X (voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB).
 
 - **Un menu solo, due gruppi**: «Nominativo e locatore» e «Radio, audio e impostazioni». È lo stesso nella pillola del
   profilo, nel pulsante «▾», nella tendina e in **☰ › Profili**, in ogni vista.
@@ -432,6 +432,10 @@ Descrizione completa nel capitolo **Decodifica**.
   di trasmissione la TX si ferma con un errore: NBMODES non ne usa mai un'altra.
 - **Audio dalla rete e SDR** (voci 606, 607, 609 e 630): una scheda USB che manca non spegne più la ricezione dalla
   rete (Icom LAN), il secondo canale, l'ascolto a banda larga e l'uscita I/Q per MAP65 e QMAP.
+- **La sorgente SDR non cambia più da sola** (voce 705): con **SpyServer** o **KiwiSDR** ogni **OK** delle Impostazioni,
+  anche senza toccare niente, la cambiava in **SDRplay**, e un offset del transverter a 0 diventava 9750 MHz. Ora la
+  linguetta **QO-100** conosce tutte le sorgenti e salva solo quello che cambi tu. Se ti è successo, scegli di nuovo la
+  tua sorgente e controlla l'offset in **File › Sorgente SDR in ricezione…**.
 - **Audio muto** (voce 574, IK0NHT): se l'audio arriva ma è tutto muto, dopo un periodo intero di ascolto (almeno 20
   secondi) compare il riquadro rosso «Audio di ricezione muto» e la spia dell'audio scrive «muto: radio spenta,
   ingresso sbagliato o silenziato?». Al primo suono il riquadro va via da solo. La TX non si ferma. Vale per scheda
@@ -495,8 +499,8 @@ Vedi «Q65, FTOL multiplo (finestre strette)» e il resto del capitolo **EME**.
 
 NBMODES passa l'I/Q del tuo SDR a **MAP65** e **QMAP**, i due programmi di WSJT-X per l'EME a larga banda, senza
 bisogno di Linrad (voce 565, IC8TEM). Il ricevitore può essere un SDRplay, uno con la DLL ExtIO, un IC-7610 o una
-radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP dall'SDR…**; da spento non consuma niente. QMAP c'è solo nella
-versione per Windows a 64 bit. Finora è stato provato senza una radio vera.
+radio TCI. Si accende da **☰ › Strumenti › MAP65 / QMAP dall'SDR…**; da spento non consuma niente. Finora è stato provato
+senza una radio vera. QMAP adesso è in tutti gli installatori: prima c'era solo in quello per Windows a 64 bit (voce 706).
 
 Vedi «MAP65 e QMAP dall'SDR» nel capitolo **SDR e ascolto a banda larga**.
 
@@ -1788,7 +1792,7 @@ stazione del club.
 **A cosa servono.** Se usi più radio o più schede audio, **una per volta**, ogni profilo completo tiene tutto di una
 stazione: radio e CAT, audio, SDR, modo e frequenza, colori, filtri, decodifica, nominativo e locatore. Con un clic passi
 dall'uno all'altro senza rifare le impostazioni. Sono le configurazioni di WSJT-X, tornate nel menu dei profili (voce 650,
-chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
+chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB).
 
 **Se ne avevi già** (fatte con una versione vecchia di NBMODES, o arrivate col file delle impostazioni di WSJT-X) le trovi
 tutte nel menu, sotto **«Radio, audio e impostazioni»**, col loro nome. Non devi rifare niente.
@@ -4988,7 +4992,8 @@ Se ricevi QO-100 con un SDR sull'illuminatore, c'è la linguetta **Impostazioni 
    La salita è sempre la discesa − 8089,500 MHz.
 4. **Allineamento col beacon**: **«Aggancio automatico continuo al beacon PSK»**, con **Ricerca entro:**, **Correzione
    attuale:**, **Senza beacon:** «tieni l'ultima correzione» o «torna a zero», e il pulsante **Azzera la correzione**.
-5. **Ricevi dall'SDR:** acceso, con le stesse opzioni della Sorgente SDR.
+5. **Ricevi dall'SDR:** acceso, con le stesse opzioni e le stesse sorgenti di **File › Sorgente SDR in ricezione…**.
+   Quello che non tocchi qui resta come l'hai scelto là.
 
 Nella finestra principale, con «FT8 + FT4», ci sono **due liste** sulla stessa frequenza: FT8 sempre a sinistra, FT4 a
 destra. La lista del modo di TX ha la scritta **«TX qui»**; l'altra decodifica in parallelo col decoder di MSHV e dice
@@ -5488,7 +5493,8 @@ può essere un **SDRplay**, uno con la **DLL ExtIO**, un **IC-7610** ([USB 2]) o
 rtl_tcp, SpyServer e una scheda audio stereo da almeno 96 kS/s. L'idea viene da **JTSkimmer** di VE3NEA, il formato di rete è
 quello di **Linrad** (SM5BSZ).
 
-MAP65 è in tutti gli installatori di NBMODES. **QMAP c'è solo in quello di Windows a 64 bit.**
+MAP65 e QMAP sono in tutti gli installatori di NBMODES: Windows a 64 e a 32 bit, Linux e Mac. Su Windows a 32 bit, Linux e Mac
+QMAP è una novità di questa versione: chi lo usa ci scriva com'è andata.
 
 ### Dove si trova
 
@@ -5581,7 +5587,8 @@ NBMODES non può sapere se là sono aperti e manda sempre: alla fine togli la sp
   programma è già aperto: NBMODES riprova. Vale anche se il ricevitore si ferma mentre lavora, per esempio se si stacca il cavo.
 - **«MAP65 è già aperto, ma non da qui»**: ne hai già aperto uno a mano. Due insieme si rovinano le decodifiche: chiudilo e premi
   di nuovo il pulsante.
-- **Il pulsante Apri QMAP è spento**: questa versione di NBMODES non ha QMAP, o l'oscillatore scritto è troppo alto per la banda.
+- **Il pulsante Apri MAP65 o Apri QMAP è spento**: l'oscillatore scritto è troppo alto per la banda, oppure il programma manca dalla
+  cartella di NBMODES e la riga accanto lo dice: reinstalla NBMODES.
 - **MAP65 o QMAP aperti ma cascata ferma**: controlla la riga in basso della finestra e, se li hai aperti a mano, che
   l'ingresso sia dalla rete e la porta quella giusta: **50004** per QMAP, **50005** per MAP65. Con un'altra porta NBMODES non
   apre il ricevitore.

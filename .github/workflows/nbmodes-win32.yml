@@ -298,7 +298,6 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
             -Wno-dev
           cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
@@ -336,6 +335,8 @@ jobs:
           [ -n "$exe" ] || { echo "::error::payload NSIS non trovato"; exit 1; }
           payload="$(dirname "$(dirname "$exe")")"
           echo "payload: $payload"
+          # voce 706: MAP65 e QMAP accanto a nbmodes.exe, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
+          for p in map65 qmap; do [ -f "$payload/bin/$p.exe" ] || { echo "::error::manca $p.exe nel pacchetto"; exit 1; }; done
           python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
             "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"
           cd ../out
@@ -354,6 +355,8 @@ jobs:
       # che fallisce segna la run ma non fa perdere il pacchetto), si compilano a 32 bit le prove veloci senza radio ne'
       # audio, in un albero a parte (build-test, WSJT_ENABLE_TESTS=ON; ninja fa solo questi bersagli), e si lanciano con
       # Wine a 32 bit. Sono tutte QTEST_GUILESS_MAIN: niente finestre. È un passo del secondo giro di docs/LISTA-RILASCIO.md.
+      # IC8TEM-Claude (22/12, voce 706, seguito della 565): le ultime quattro sono di QMAP, che a 32 bit non aveva mai provato
+      # nessuno: rete, opzioni di avvio, memoria in comune con NBMODES e cinque ricevitori finti fino al suo decoder vero.
       - name: Prove veloci a 32 bit, compilazione (voce 470)
         timeout-minutes: 60
         run: |
@@ -361,7 +364,7 @@ jobs:
           export PATH="$PWD/mxe/usr/bin:$PATH"
           S="$PWD/mxe/usr/$MXE_TARGET"
           W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch test_qmap_ipc test_nbm_iq_qmap"
           # stesse opzioni della «Compilazione», con le prove accese
           "$MXE_TARGET-cmake" -S . -B build-test -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -385,11 +388,11 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
             -Wno-dev
+          # -k 0: se una prova non si compila le altre girano lo stesso (il passo con Wine segna quella che manca)
           # shellcheck disable=SC2086
-          cmake --build build-test -j"$(nproc)" --target $PROVE
+          cmake --build build-test -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
 
       # Wine a parte: se apt fallisce (dipendenze i386 sulle immagini GitHub) si vede che non e' un test rotto
       - name: Wine a 32 bit (voce 470)
@@ -405,15 +408,16 @@ jobs:
           fi
 
       - name: Prove a 32 bit con Wine (voce 470)
-        timeout-minutes: 30
+        timeout-minutes: 50
         run: |
           set -euo pipefail
           S="$PWD/mxe/usr/$MXE_TARGET"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch test_qmap_ipc test_nbm_iq_qmap"
           # niente Mono e Gecko: chiederebbero di scaricarli e non servono a prove da console. err+module: una DLL
           # mancante si legge nel registro; QT_FORCE_STDERR_LOGGING: i messaggi di Qt su stderr e non nel debugger
           export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine32" WINEDEBUG=-all,err+module WINEDLLOVERRIDES="mscoree,mshtml="
-          export QT_FORCE_STDERR_LOGGING=1
+          # Wine non passa ai programmi le variabili QT_*, a meno che si chiamino WINEQT_*
+          export QT_FORCE_STDERR_LOGGING=1 WINEQT_FORCE_STDERR_LOGGING=1
           wine wineboot --init
           wineserver -w
           # DLL di Qt, Boost e del runtime di gcc dal sysroot di MXE
@@ -423,7 +427,16 @@ jobs:
             exe="$(find build-test -name "$t.exe" -type f | head -n 1)"
             if [ -z "$exe" ]; then echo "::error::$t.exe non compilato"; ko=1; continue; fi
             echo "=== $t ($(file -b "$exe" | cut -c1-40)) ==="
-            if timeout 300 wine "$exe"; then echo "$t: OK"
+            # la prova di QMAP fa cinque minuti di segnale col decoder vero
+            limite=300; [ "$t" = test_nbm_iq_qmap ] && limite=1200
+            if OMP_NUM_THREADS=1 timeout "$limite" wine "$exe"; then echo "$t: OK"
             else echo "::error::$t fallito a 32 bit (uscita $?)"; ko=1; fi
           done
+          # voce 706: il QMAP del pacchetto si apre come fa NBMODES, con le sole DLL che ha accanto (WINEPATH vuoto)
+          qmap="$(find build/_CPack_Packages -type f -path '*/bin/qmap.exe' | head -n 1)"
+          # qui non c'e' uno schermo: si usa la piattaforma finta di Qt che c'e' nel pacchetto, detta come argomento
+          # perche' Wine a QMAP non passa QT_QPA_PLATFORM
+          finta=offscreen; [ -f "$(dirname "$qmap")/platforms/qoffscreen.dll" ] || finta=minimal
+          WINEPATH='' bash .github/scripts/prova-avvio-qmap.sh wine "$qmap" -platform "$finta" || ko=1
+          wineserver -k || true
           exit $ko

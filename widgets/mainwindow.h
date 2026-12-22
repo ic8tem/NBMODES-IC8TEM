@@ -2311,7 +2311,7 @@ private:
   void nbmProfEdit (int index);          // -1 = nuovo
   void nbmProfRemove (int index);
   QString nbmProfBusyReason () const;    // vuoto = si puo' cambiare; se no la causa vera, gia' tradotta
-  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB con la 437; IC8TEM: «puoi fare due
+  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB (437); IC8TEM: «puoi fare due
   // tipi di profili ... un sistema di profili pesante che cambi impostazioni del programma, radio, audio, etc..»): i profili
   // completi, cioe' le Configurazioni di WSJT-X (MultiSettings), nello stesso menu dei leggeri. Nomi come nel .ini
   void nbmProfFillMenu (QMenu * menu);   // le voci dei due gruppi: pulsante «▾» e ☰ › Profili

@@ -379,7 +379,7 @@ private Q_SLOTS:
     Bench b {{}, false};
     b.open ();
     QVERIFY (!b.button ("Open QMAP")->isEnabled ());
-    QVERIFY (b.shows ("QMAP is only in the 64-bit Windows version"));
+    QVERIFY (b.shows ("Not found in the NBMODES folder"));
   }
 
   void anotherComputer ()

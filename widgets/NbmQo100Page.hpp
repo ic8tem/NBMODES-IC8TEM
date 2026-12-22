@@ -36,8 +36,10 @@ namespace nbm
 
   private:
     void refresh ();
+    QVariantMap sdrShown () const;     // le opzioni NBM/Sdr/* come si vedono adesso nella pagina
     QSettings * settings_;
     QVariantMap status_;
+    QVariantMap sdrLoaded_;            // quelle mostrate all'ultima load (): save () scrive solo le differenze (voce 705)
     QCheckBox * enabled_;
     QComboBox * start_;
     QDoubleSpinBox * lnb_;

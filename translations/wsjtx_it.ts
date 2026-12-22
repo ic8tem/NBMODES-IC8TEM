@@ -36501,16 +36501,12 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>Le sue stazioni arrivano in «Stazioni Attive» solo con NBMODES in Q65</translation>
     </message>
     <message>
-        <source>Not included: QMAP is only in the 64-bit Windows version</source>
-        <translation>Non incluso: QMAP c&apos;è solo nella versione Windows a 64 bit</translation>
-    </message>
-    <message>
         <source>MAP65 is already open, but not from here: close it and press again</source>
         <translation>MAP65 è già aperto, ma non da qui: chiudilo e premi di nuovo</translation>
     </message>
     <message>
-        <source>Not included in this version</source>
-        <translation>Non incluso in questa versione</translation>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Non trovato nella cartella di NBMODES</translation>
     </message>
     <message>
         <source>It did not start: %1</source>

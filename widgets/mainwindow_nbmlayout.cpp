@@ -226,6 +226,7 @@
 #include "widgets/NbmWhoHearsMe.hpp"   // voce 503: «Chi mi riceve» (PSK Reporter) nella vista compatta
 #include "widgets/nbm_dual_listen.hpp"   // voce 396: S+R, nostra TX e periodi trasmessi del doppio ascolto
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmIqSources.hpp"        // voce 705: nomi delle sorgenti SDR
 #include "widgets/NbmWideWatch.hpp"
 #include "widgets/NbmMap65Window.hpp"
 #include "widgets/NbmBandDrag.hpp"         // voce 548: maniglia di Attivita' di banda spinta contro il limite (IK0LYL, Mac)
@@ -20177,23 +20178,8 @@ void MainWindow::nbmSdrDialog ()
   enabled->setChecked (m_settings->value ("NBM/Sdr/Enabled", false).toBool ());
   form->addRow (enabled);
   auto * backend = new QComboBox;
-  QMap<QString, QString> labels {{"file", tr ("I/Q WAV file (I left, Q right)")},
-                                 {"extio", tr ("ExtIO DLL (32 or 64 bit)")},
-                                 // IC8TEM-Claude (19/12, voce 537, IK0NHT): la DLL va della stessa larghezza del programma; File o DLL = file o cartella
-                                 {"ic7610", tr ("IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)")},
-                                 {"soundiq", tr ("I/Q from a stereo sound card (FUNcube, Softrock, FiFi-SDR; sound card name in File or DLL)")},
-                                 {"sdrplay", tr ("SDRplay RSP (SDRplay API 3.x)")},
-                                 {"tci", tr ("TCI I/Q (ExpertSDR, SunSDR; address in File or DLL, e.g. localhost:40001)")},
-                                 {"sdrangel", tr ("SDRangel (all other SDRs; its program or start script in File or DLL, API 127.0.0.1:8091, I/Q on UDP 9998)")},
-                                 // IC8TEM-Claude (5/12, S4 etichetta): nome leggibile al posto di «rtl_tcp»
-                                 {"rtl_tcp", tr ("RTL-SDR via network (rtl_tcp; address in File or DLL, e.g. 192.168.1.20:1234 gain=30, empty = 127.0.0.1:1234)")},
-                                 // IC8TEM-Claude (16/12, voce 44b S7): solo ricezione; campionamento da rate= (di serie 48 kS/s)
-                                 {"spyserver", tr ("SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)")},
-                                 // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in I/Q, solo ricezione, il centro segue la radio
-                                 {"kiwisdr", tr ("KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)")},
-                                 // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR in audio USB gia' demodulato (il piu' leggero)
-                                 {"kiwisdr-audio", tr ("KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)")}};
-  for (auto const& n : nbm::iqBackendNames ()) backend->addItem (labels.value (n, n), n);
+  // IC8TEM-Claude (22/12, voce 705): nomi in Audio/NbmIqSources.hpp, gli stessi della linguetta QO-100 delle Impostazioni
+  for (auto const& n : nbm::iqBackendNames ()) backend->addItem (nbm::iqsources::label (n), n);
   backend->setCurrentIndex (qMax (0, backend->findData (m_settings->value ("NBM/Sdr/Backend", "file"))));
   form->addRow (tr ("Source"), backend);
   auto * device = new QLineEdit {m_settings->value ("NBM/Sdr/Device").toString ()};

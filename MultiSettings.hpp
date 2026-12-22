@@ -109,7 +109,7 @@ public:
   // true se c'era qualcosa da annullare. NON quando la finestra rimanda solo la chiusura (JTTY): li' il cambio resta valido.
   bool cancelRestart ();
 
-  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB): i profili completi senza i
+  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): i profili completi senza i
   // menu di WSJT-X, per la finestra unica dei profili (widgets/mainwindow_profili.cpp). Nomi come nel .ini
   // (nbm::fullprof::shown per mostrarli). Nessuna di queste chiude la finestra; false = non fatto
   QStringList configurations () const;   // tutti, quello in uso compreso, in ordine alfabetico

@@ -1614,7 +1614,7 @@ int main(int argc, char *argv[])
                                                       + " alla " + nbm_update_restart.to.toStdString () + ")" : std::string {})
                       << ": " << nbm::updrestart::recoverText (upd.what));
         }
-      // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB): --config=<profilo>, anche con
+      // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): --config=<profilo>, anche con
       // --rig-name. Un'istanza -r che non ha quel profilo lo copia dalla principale. Qui si apre solo il file, col profilo
       // dell'ultima volta: lo scambio si fa piu' sotto, col blocco dell'istanza preso (se questa istanza e' gia' aperta il suo .ini
       // e' in uso e si mescolerebbero le impostazioni dei due) e dopo i valori importati, che sono del profilo dell'ultima volta
