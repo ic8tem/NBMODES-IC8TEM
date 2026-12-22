@@ -7407,6 +7407,26 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>La radio è in TX ma NBMODES non trasmette</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX rimasto acceso, o un altro programma? Se continua, NBMODES ferma la trasmissione dopo 20 secondi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES ha mandato lo stop alla radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>La radio non obbedisce allo stop: rimettila in ricezione a mano.</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Comandi del modo: Tx/Rx Hz, Rapporto, F Tol, T/R, CQ</translation>
     </message>

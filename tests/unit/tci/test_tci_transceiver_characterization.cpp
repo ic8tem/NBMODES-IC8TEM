@@ -608,6 +608,19 @@ class TestTciTransceiverCharacterization final
 {
   Q_OBJECT
 
+  using Phase = Transceiver::ForeignTxPhase;
+
+  // voce 509: tempi accorciati per la prova; restituisce le fasi segnalate alla finestra
+  static std::shared_ptr<QVector<Phase>> watch_foreign_tx (RigHarness& harness, qint64 warnMs, qint64 stopMs,
+                                                             qint64 repeatMs = 2000)
+  {
+    auto phases = std::make_shared<QVector<Phase>> ();
+    auto * tci = qobject_cast<TCITransceiver *> (&harness.rig ());
+    tci->foreign_tx_ = nbm::tciptt::ForeignTx {{warnMs, stopMs, repeatMs}};
+    connect (tci, &Transceiver::foreign_tx, tci, [phases] (Phase phase) {phases->append (phase);});
+    return phases;
+  }
+
 private slots:
   void initTestCase ()
   {
@@ -1986,6 +1999,149 @@ private slots:
     QVERIFY (harness.stop ());
     for (auto const& m : harness.server ().messages (Direction::ClientToServer, QStringLiteral ("split_enable")))
       QCOMPARE (m.args, (QStringList {"0", "false"}));
+  }
+
+  // IC8TEM-Claude (22/12, voce 509): radio in TX senza richiesta di NBMODES, avviso e poi stop (tempi accorciati)
+  void foreign_tx_is_reported_then_stopped ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto phases = watch_foreign_tx (harness, 300, 700);
+    harness.server ().send_text (QStringLiteral ("trx:0,true"));
+    QVERIFY (harness.server ().wait_for ([&] {return !phases->isEmpty ();}, 2000));
+    QCOMPARE (*phases, QVector<Phase> {Phase::Warned});
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "trx"), 0);
+    QVERIFY (harness.server ().wait_for ([&] {return phases->size () == 3;}, 2000));
+    QCOMPARE (*phases, (QVector<Phase> {Phase::Warned, Phase::Stopped, Phase::Ended}));
+    auto const sent = harness.server ().messages (Direction::ClientToServer, QStringLiteral ("trx"));
+    QCOMPARE (sent.size (), 1);
+    QCOMPARE (sent.first ().args, (QStringList {"0", "false"}));
+    QCOMPARE (harness.failure_count (), 0);
+  }
+
+  void short_manual_mox_is_left_alone ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto phases = watch_foreign_tx (harness, 800, 1200);
+    for (int i = 0; i < 8; ++i)          // otto passaggi brevi: i tempi non si sommano
+      {
+        harness.server ().send_text (QStringLiteral ("trx:0,true"));
+        harness.server ().wait_for ([] {return false;}, 180);
+        harness.server ().send_text (QStringLiteral ("trx:0,false"));
+        harness.server ().wait_for ([] {return false;}, 60);
+      }
+    QVERIFY (phases->isEmpty ());
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "trx"), 0);
+  }
+
+  void a_radio_that_ignores_the_stop_is_not_flooded ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto phases = watch_foreign_tx (harness, 60, 120, 100);
+    harness.set_command_handler ([] (QString const& verb, QStringList const&, int) {return verb == "trx";});
+    harness.server ().send_text (QStringLiteral ("trx:0,true"));
+    harness.server ().wait_for ([] {return false;}, 900);
+    QCOMPARE (*phases, (QVector<Phase> {Phase::Warned, Phase::Stopped, Phase::NotStopped}));
+    QCOMPARE (harness.server ().count (Direction::ClientToServer, "trx"), nbm::tciptt::kForeignStops);
+  }
+
+  // voce 509 (revisione): stop gia' mandato ma non ancora eseguito, e NBMODES chiede la TX: l'ON parte davvero e la
+  // risposta in ritardo allo stop non lo annulla
+  void ptt_requested_while_the_foreign_stop_is_pending ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto phases = watch_foreign_tx (harness, 100, 200);
+    harness.set_command_handler ([&harness] (QString const& verb, QStringList const& args, int)
+      {
+        if (verb != "trx") return false;
+        // l'SDR esegue in ordine, con ritardo
+        harness.server ().send_text_later (QStringLiteral ("trx:0,%1").arg (args.value (1)), 250);
+        return true;
+      });
+    harness.server ().send_text (QStringLiteral ("trx:0,true"));
+    QVERIFY (harness.server ().wait_for ([&] {return phases->contains (Phase::Stopped);}, 3000));
+    auto requested = state_from (harness);
+    requested.ptt (true);
+    auto const cursor = harness.set (requested, 50);
+    QVERIFY2 (harness.wait_for_state (cursor, 50, [] (State const& s) {return s.ptt ();}), qPrintable (harness.diagnostics ()));
+    harness.server ().wait_for ([] {return false;}, 600);
+    QVERIFY (harness.state ().ptt ());
+    QCOMPARE (harness.failure_count (), 0);
+    QCOMPARE (harness.server ().messages (Direction::ClientToServer, QStringLiteral ("trx")).last ().args.value (1), QString {"true"});
+  }
+
+  // voce 509: mai fermare una TX di NBMODES, anche lunga e anche se la radio era gia' in TX quando e' stata chiesta
+  void nbmodes_transmissions_are_never_stopped_data ()
+  {
+    QTest::addColumn<QString> ("mode");
+    QTest::addColumn<bool> ("tuning");
+    QTest::addColumn<bool> ("cw");
+    QTest::addColumn<bool> ("alreadyTx");
+    QTest::addColumn<bool> ("tciAudio");    // falso: audio dalla scheda audio, il modulatore TCI resta fermo
+    QTest::addColumn<bool> ("glitch");      // la radio dice RX e di nuovo TX a meta' trasmissione
+    QTest::newRow ("messaggio e Multi Answer") << QString {"FT8"} << false << false << false << true << false;
+    QTest::newRow ("Tune") << QString {"FT8"} << true << false << false << true << false;
+    QTest::newRow ("CW") << QString {"CW"} << false << true << false << true << false;
+    QTest::newRow ("JTTY") << QString {"JTTY"} << false << false << false << true << false;
+    QTest::newRow ("messaggio con MOX gia' acceso") << QString {"FT8"} << false << false << true << true << false;
+    QTest::newRow ("scheda audio: messaggio, CW, JTTY, Tune") << QString {"FT8"} << false << false << false << false << false;
+    QTest::newRow ("scheda audio con MOX gia' acceso") << QString {"FT8"} << false << false << true << false << false;
+    QTest::newRow ("scheda audio, RX e TX a meta'") << QString {"JTTY"} << false << false << false << false << true;
+  }
+
+  void nbmodes_transmissions_are_never_stopped ()
+  {
+    QFETCH (QString, mode);
+    QFETCH (bool, tuning);
+    QFETCH (bool, cw);
+    QFETCH (bool, alreadyTx);
+    QFETCH (bool, tciAudio);
+    QFETCH (bool, glitch);
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto phases = watch_foreign_tx (harness, 500, 900);
+    if (alreadyTx)
+      {
+        harness.server ().send_text (QStringLiteral ("trx:0,true"));
+        harness.server ().wait_for ([] {return false;}, 80);
+      }
+    AudioProbe audio {harness};
+    TxEvidence::TxRequest request;
+    request.mode = mode;
+    request.tuning = tuning;
+    request.synchronize = false;
+    if (cw) request.cw_id = {1, 1};
+    if (tciAudio) audio.start (request);
+    else
+      {
+        audio.requested.ptt (true);
+        audio.apply ();
+      }
+    if (glitch)
+      {
+        harness.server ().wait_for ([] {return false;}, 100);
+        harness.server ().send_text (QStringLiteral ("trx:0,false"));
+        harness.server ().send_text (QStringLiteral ("trx:0,true"));
+      }
+    harness.server ().wait_for ([] {return false;}, 1800);
+    QVERIFY (phases->isEmpty ());
+    for (auto const& m : harness.server ().messages (Direction::ClientToServer, QStringLiteral ("trx")))
+      QVERIFY (m.args.value (1) != "false");
+    // a TX finita lo spegne NBMODES, come sempre
+    if (tciAudio) audio.stop ();
+    audio.requested.ptt (false);
+    audio.apply ();
+    QVERIFY (harness.server ().wait_for ([&harness] {return !harness.state ().ptt ();}, 3000));
+    QVERIFY (phases->isEmpty ());
+    QCOMPARE (harness.failure_count (), 0);
   }
 
   void explicit_stop_can_restart_on_a_new_connection_generation ()

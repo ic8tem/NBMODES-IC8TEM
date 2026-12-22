@@ -16,6 +16,7 @@
 #include "commons.h"
 #include "Audio/TxAudioQueue.hpp"
 #include "NbmTciLink.hpp"
+#include "NbmTciPtt.hpp"
 
 #include <QtWebSockets/QWebSocket>
 #include <QTimer>
@@ -339,6 +340,13 @@ private:
   // IC8TEM-Claude (18/12, voce 508, TX bloccato di IW2DNI su SunSDR): PTT-off chiesto durante un PTT-on in attesa
   // di conferma, ora del nostro ultimo PTT-on («true» tardivo della radio), OFF rimandati, avviso MOX gia' scritto
   bool pending_ptt_off_ {false};
+  // IC8TEM-Claude (22/12, voce 509): TX della radio non chiesta da NBMODES
+  void foreign_tx_check ();
+  nbm::tciptt::ForeignTx foreign_tx_;
+  QTimer * foreignTimer_ {nullptr};
+  bool foreign_shown_ {false};
+  QElapsedTimer foreign_stop_sent_;  // ultimo stop mandato alla TX estranea: il suo «false» puo' arrivare durante un PTT-on
+  bool wanted_ptt_ {false};          // ultimo PTT chiesto da NBMODES: a differenza di requested_PTT_ non lo cambia la radio
   // IC8TEM-Claude (22/12, voce 515): correzioni di fila dello split spento dall'SDR (Cmd_SplitEnable e tci_timer5_)
   int split_corrections_ {0};
   QElapsedTimer split_corrected_;

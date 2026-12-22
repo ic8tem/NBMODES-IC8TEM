@@ -1877,6 +1877,19 @@ MainWindow::MainWindow(QDir const& temp_directory,
           statusBar ()->showMessage (tr ("TCI: connected again to the SDR program after %1 s.").arg (m_nbmTciLink.lastDownMs () / 1000), 10000);
         }
     });
+  // IC8TEM-Claude (22/12, voce 509, IC8TEM: «opzione A con sblocco a 20sec»): radio in TX senza richiesta di NBMODES (TCI).
+  // I tempi e lo stop sono in TCITransceiver (nbm::tciptt::ForeignTx): qui solo il riquadro
+  connect (&m_config, &Configuration::transceiver_foreign_tx, this, [this] (Transceiver::ForeignTxPhase phase) {
+      if (m_closing) return;
+      nbmClearErrorBesideCat ("txforeign");
+      if (phase == Transceiver::ForeignTxPhase::Ended) return;
+      nbmShowErrorBesideCat ("txforeign", tr ("The radio is transmitting but NBMODES is not"),
+                             phase == Transceiver::ForeignTxPhase::Warned
+                             ? tr ("MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.")
+                             : phase == Transceiver::ForeignTxPhase::Stopped
+                             ? tr ("NBMODES has sent the stop to the radio.")
+                             : tr ("The radio does not obey the stop: put it back to receive by hand."));
+    });
   // IC8TEM-Claude (17/12, voce 485, decisione di IC8TEM: il secondo NBMODES sulla stessa radio «Avvisa e parte senza
   // CAT»): avviso chiaro, riga nel registro (la scrive Configuration), TX ferma (nbmListenOnlyBlocksTx)
   connect (&m_config, &Configuration::rig_listen_only_changed, this,
@@ -16452,6 +16465,7 @@ void MainWindow::handle_transceiver_closing (bool failed)
 {
   m_nbmSpotWatch.closed ();   // voce 579: alla prossima apertura decide la radio
   m_nbmWsprDialKnown = false;
+  nbmClearErrorBesideCat ("txforeign");   // voce 509: radio chiusa, il suo «finito» puo' non arrivare
   // voce 485: radio chiusa, i tentativi del TCI sono finiti (se e' un guasto riprova la riconnessione del CAT, voce 31)
   if (m_nbmTciLink.isDown ())
     {

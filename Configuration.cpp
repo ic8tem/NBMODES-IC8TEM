@@ -10716,6 +10716,10 @@ bool Configuration::impl::open_rig (bool force)
               if (discovery) evidence.generation = frequency_generation;
               handle_frequency_observation (evidence, discovery);
             });
+          rig_connections_ << connect (rig.get (), &Transceiver::foreign_tx, this,       // voce 509
+            [this, frequency_generation] (Transceiver::ForeignTxPhase phase) {
+              if (rig_active_ && frequency_generation == frequency_adapter_.generation ()) Q_EMIT self_->transceiver_foreign_tx (phase);
+            });
           rig_connections_ << connect (rig.get (), &Transceiver::failure, this,
             [this, frequency_generation] (QString const& reason) {
               if (frequency_generation == frequency_adapter_.generation ()) handle_transceiver_failure (reason);

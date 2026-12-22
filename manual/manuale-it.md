@@ -1828,6 +1828,8 @@ Compare il riquadro **«Collegamento TCI perso»** con «Il programma SDR (Exper
 
 > **Da dove vengono.** La ripresa del collegamento TCI prende l'idea da JTDX-VU di Manoj Kumar R, VU2CPL (GPLv3). **Buffer audio TX:**, **Audio a 12 kHz** e il guadagno ricordato per banda nell'AGC vengono da idee di JTDX 2.2.160 (squadra JTDX di UA3DJY ed ES1JA, GPLv3).
 
+**Radio in TX senza NBMODES** (dalla 1.13, solo TCI). Se la radio trasmette ma NBMODES non glielo ha chiesto (MOX rimasto premuto, un altro programma, un comando perso), dopo **10 secondi** compare il riquadro rosso **«La radio è in TX ma NBMODES non trasmette»**. Dopo **20 secondi** NBMODES manda lo stop alla radio e lo scrive nel registro. Se la radio non obbedisce lo ripete altre due volte, poi ti dice di rimetterla in ricezione a mano. Un MOX breve a mano resta libero, e le trasmissioni di NBMODES (messaggi, Multi Answer, Tune, CW, JTTY) non vengono mai fermate da questo controllo. **Attenzione:** se trasmetti con un altro programma sullo stesso ricevitore dell'SDR per più di 20 secondi di fila (per esempio in WSPR o in fonia), NBMODES lo ferma: in quel caso chiudi NBMODES o usa l'altro ricevitore.
+
 **Frequenza rifiutata.** Se l'SDR non accetta una frequenza compare: «L'SDR non ha accettato la frequenza via TCI. Il collegamento TCI resta aperto: scegli un'altra frequenza o banda.» La finestra torna da sola alla frequenza vera dell'SDR, così non decodifichi sulla banda sbagliata.
 
 ### Icom LAN

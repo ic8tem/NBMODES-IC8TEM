@@ -1684,6 +1684,8 @@ The **«TCI connection lost»** box appears with «The SDR program (ExpertSDR, T
 
 > **Where they come from.** The TCI link recovery takes the idea from JTDX-VU by Manoj Kumar R, VU2CPL (GPLv3). **TX audio buffer:**, **Audio at 12 kHz** and the gain remembered per band in the AGC come from ideas in JTDX 2.2.160 (JTDX team of UA3DJY and ES1JA, GPLv3).
 
+**Radio transmitting without NBMODES** (since 1.13, TCI only). If the radio transmits but NBMODES did not ask for it (MOX left pressed, another program, a lost command), after **10 seconds** the red box **«The radio is transmitting but NBMODES is not»** appears. After **20 seconds** NBMODES sends the stop to the radio and writes it in the log. If the radio does not obey, it repeats the stop twice more, then tells you to put it back to receive by hand. A short manual MOX is left alone, and NBMODES's own transmissions (messages, Multi Answer, Tune, CW, JTTY) are never stopped by this check. **Warning:** if you transmit with another program on the same SDR receiver for more than 20 seconds in a row (for example WSPR or phone), NBMODES stops it: in that case close NBMODES or use the other receiver.
+
 **Frequency refused.** If the SDR does not accept a frequency, this appears: «The SDR did not accept the frequency via TCI. The TCI connection stays open: choose another frequency or band.» The window goes back by itself to the SDR's real frequency, so you do not decode on the wrong band.
 
 ### Icom LAN

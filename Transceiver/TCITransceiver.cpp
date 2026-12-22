@@ -344,6 +344,7 @@ void TCITransceiver::onDisconnected()
       stream_audio_ = false;
       PTT_ = false;
       requested_PTT_ = false;
+      wanted_ptt_ = false;   // voce 509
       // voce 120: senza collegamento la potenza dell'SDR non e' nota (il cursore si nasconde fino alla rilettura)
       drive_known_ = false;
       Q_EMIT rf_power_level (false, 0);
@@ -356,6 +357,7 @@ void TCITransceiver::onDisconnected()
       CAT_WARNING ("TCI: collegamento perso" << (transmitting ? " in trasmissione (TX fermata)" : "")
                    << ", nuovo tentativo fra 5 s");
       // IC8TEM-Claude (17/12, voce 485, IC8TEM: «Riconnette da solo»): la finestra lo dice e non trasmette finche' non torna
+      foreign_tx_check ();   // voce 509: niente da fermare senza collegamento
       Q_EMIT link_state_changed (false, stale_close_);
       // un timer suo: l'intervallo di poll del TCI porta anche i flag (audio, potenza...) e non serve qui
       if (!linkTimer_)
@@ -387,6 +389,58 @@ void TCITransceiver::onError(QAbstractSocket::SocketError err)
       return;
     }
   error_ = tr ("TCI websocket error: %1").arg (error_name);
+}
+
+// IC8TEM-Claude (22/12, voce 509): vedi nbm::tciptt::ForeignTx. Chiamata a ogni «trx» della radio, a ogni PTT di NBMODES e
+// alla scadenza del suo timer: niente lavoro quando la radio e' in RX
+void TCITransceiver::foreign_tx_check ()
+{
+  using Action = nbm::tciptt::ForeignTx::Action;
+  qint64 const now = liveClock_.elapsed ();
+  bool const own = nbm::tciptt::ownTx ({use_for_ptt_, requested_PTT_ || wanted_ptt_, busy_PTT_, m_state != Idle, m_tuning});
+  auto const action = foreign_tx_.update (now, tci_Ready && inConnected && PTT_, own);
+  switch (action)
+    {
+    case Action::Warn:
+      CAT_WARNING ("TCI (voce 509): la radio e' in TX da " << foreign_tx_.elapsedMs (now) / 1000
+                   << " s ma NBMODES non trasmette: avviso a schermo");
+      foreign_shown_ = true;
+      Q_EMIT foreign_tx (ForeignTxPhase::Warned);
+      break;
+    case Action::Stop:
+      CAT_WARNING ("TCI (voce 509): la radio e' in TX da " << foreign_tx_.elapsedMs (now) / 1000
+                   << " s senza richiesta di NBMODES: mando lo stop (" << foreign_tx_.stops () << "/"
+                   << nbm::tciptt::kForeignStops << ")");
+      // senza «,tci»: la TX non viene dall'audio di NBMODES
+      foreign_stop_sent_.start ();
+      sendTextMessage (CmdTrx + SmDP + rx_ + SmCM + "false" + SmTZ);
+      if (foreign_tx_.stops () == 1) Q_EMIT foreign_tx (ForeignTxPhase::Stopped);
+      break;
+    case Action::GiveUp:
+      CAT_WARNING ("TCI (voce 509): la radio resta in TX dopo " << nbm::tciptt::kForeignStops << " stop di NBMODES");
+      Q_EMIT foreign_tx (ForeignTxPhase::NotStopped);
+      break;
+    case Action::None:
+      break;
+    }
+  if (!foreign_tx_.active () && foreign_shown_)
+    {
+      foreign_shown_ = false;
+      Q_EMIT foreign_tx (ForeignTxPhase::Ended);
+    }
+  auto const wait = foreign_tx_.waitMs (now);
+  if (wait < 0)
+    {
+      if (foreignTimer_) foreignTimer_->stop ();
+      return;
+    }
+  if (!foreignTimer_)
+    {
+      foreignTimer_ = new QTimer {this};
+      foreignTimer_->setSingleShot (true);
+      connect (foreignTimer_, &QTimer::timeout, this, &TCITransceiver::foreign_tx_check);
+    }
+  foreignTimer_->start (int (wait) + 1);
 }
 
 int TCITransceiver::do_start ()
@@ -518,6 +572,8 @@ int TCITransceiver::do_start ()
   ptt_on_sent_.invalidate ();
   ptt_off_resends_ = 0;
   mox_warned_ = false;
+  wanted_ptt_ = false;   // voce 509
+  foreign_stop_sent_.invalidate ();
   rx2_ = false;
   requested_rx2_ = false;
   started_rx2_ = false;
@@ -613,6 +669,7 @@ int TCITransceiver::do_start ()
     // IC8TEM-Claude (22/12, voce 515): split trovato acceso e non ancora spento dalla radio (Fake It e Nessuno non lo
     // chiedono mai: la TX uscirebbe sul VFO B)
     if (split_) rig_split ();
+    foreign_tx_check ();   // voce 509: radio trovata gia' in TX
     nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
     do_poll ();
     if (ESDR3) {
@@ -669,6 +726,7 @@ void TCITransceiver::do_stop ()
             }
         }
     }
+  wanted_ptt_ = false;   // voce 509
   if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
   agc_gain_known_ = false;      // alla riapertura si rilegge il valore della radio
   agc_gain_manual_ = false;
@@ -694,6 +752,7 @@ void TCITransceiver::do_stop ()
   // IC8TEM-Claude (16/12, voce 413): niente spegnimento dell'SDR qui (do_stop c'e' anche a ogni riavvio del
   // CAT) ne' altrove: l'SDR TCI puo' servire altri client (altre istanze, JTDX, logger), uno stop li fermerebbe tutti.
   tci_Ready = false;
+  foreign_tx_check ();   // voce 509: radio chiusa, avviso tolto
   reconnect_.reset ();
   if (linkTimer_) linkTimer_->stop ();
   if (commander_)
@@ -1039,7 +1098,11 @@ void TCITransceiver::processMessage(const QString &str)
         if(args.at(0)==rx_) {
           if (args.at(1) == "false") PTT_ = false;
           else if (args.at(1) == "true") PTT_ = true;
+          foreign_tx_check ();   // voce 509
           if (tci_Ready && requested_PTT_ == PTT_) tci_done3();
+          // voce 509: il «false» in ritardo di uno stop alla TX estranea non annulla il PTT-on che NBMODES sta chiedendo
+          else if (tci_Ready && !PTT_ && busy_PTT_ && requested_PTT_
+                   && foreign_stop_sent_.isValid () && foreign_stop_sent_.elapsed () < 3000) {}
           else if (tci_Ready && !PTT_) {
             requested_PTT_ = PTT_;
             update_PTT(PTT_);
@@ -1051,7 +1114,8 @@ void TCITransceiver::processMessage(const QString &str)
           // Revisione: misurata dall'OFF la finestra spegneva anche il MOX dato a mano o la TX di un altro client TCI
           // nei 5 s dopo la fine della nostra TX; dall'ON (una TX FT8 dura 13 s) non succede. Il resto si lascia
           // e l'avviso nel registro si scrive una volta per episodio
-          else if (tci_Ready && PTT_ && !requested_PTT_) {
+          // voce 509: non vale se la TX la vuole ancora NBMODES (la radio ha detto RX e di nuovo TX a meta' trasmissione)
+          else if (tci_Ready && PTT_ && !requested_PTT_ && !wanted_ptt_) {
             qint64 const sinceOn = ptt_on_sent_.isValid () ? ptt_on_sent_.elapsed () : -1;
             if (nbm::tciptt::resendOff (PTT_, requested_PTT_, busy_PTT_, sinceOn, ptt_off_resends_)) {
               ++ptt_off_resends_;
@@ -1060,7 +1124,8 @@ void TCITransceiver::processMessage(const QString &str)
               sendTextMessage (trx_command (false));
             } else if (!busy_PTT_ && !mox_warned_) {
               mox_warned_ = true;
-              CAT_WARNING ("TCI: la radio e' in TX senza richiesta di NBMODES (MOX dall'SDR o un altro programma?): lasciata com'e'");
+              CAT_WARNING ("TCI: la radio e' in TX senza richiesta di NBMODES (MOX dall'SDR o un altro programma?): avviso dopo "
+                           << nbm::tciptt::kForeignWarnMs / 1000 << " s, stop dopo " << nbm::tciptt::kForeignStopMs / 1000 << " s");
             }
           }
         }
@@ -1120,6 +1185,7 @@ void TCITransceiver::processMessage(const QString &str)
           Q_EMIT tci_mod_active(m_state != Idle);
         }
         _power_ = false;
+        foreign_tx_check ();   // voce 509
         if (tci_timer1_->isActive()) {
           printf ("cmdstop done1\n");
           tci_done1();
@@ -1714,6 +1780,9 @@ void TCITransceiver::do_ptt (bool on)
     // mentre il PTT-on aspetta la conferma della radio (set annidato o chiusura della radio) prima si perdeva e la
     // radio restava in TX. Ora l'OFF parte subito (il websocket e' ordinato: la radio esegue l'ON e poi l'OFF) e il
     // PTT-on, finita l'attesa, lo ripete finche' la radio non conferma
+    wanted_ptt_ = on;   // voce 509: resta finche' NBMODES non chiede l'OFF, qualunque cosa dica la radio
+    // voce 509: stop alla TX estranea gia' mandato e non ancora eseguito: «radio gia' in TX» non basta, l'ON va mandato
+    bool const stopping = on && PTT_ && !busy_PTT_ && foreign_tx_.active () && foreign_tx_.stops () > 0;
     if (nbm::tciptt::deferOff (on, busy_PTT_, requested_PTT_))
       {
         pending_ptt_off_ = true;
@@ -1721,7 +1790,7 @@ void TCITransceiver::do_ptt (bool on)
         if (inConnected) sendTextMessage (trx_command (false));
         return;
       }
-    if (on != PTT_) {
+    if (on != PTT_ || stopping) {
       CAT_DEBUG ("TCI PTT request " << (on ? "ON" : "OFF") << " rx=" << rx_.toStdString ()
                  << " connected=" << inConnected << " ready=" << tci_Ready
                  << " power=" << _power_ << " busy=" << busy_PTT_ << " ESDR3=" << ESDR3
@@ -1823,7 +1892,12 @@ void TCITransceiver::do_ptt (bool on)
         tci_Ready = false;
         throw error {tr ("TCI failed to set ptt")};
       }
-    } else update_PTT(on);
+    } else {
+      // IC8TEM-Claude (22/12, voce 509): TX chiesta con la radio gia' in TX (MOX, altro programma): da qui e' di NBMODES
+      if (!busy_PTT_) requested_PTT_ = on;
+      update_PTT(on);
+    }
+    foreign_tx_check ();
   }
   else
   {
@@ -2776,5 +2850,6 @@ bool TCITransceiver::tci_resume ()
     sendTextMessage (CmdVFO + SmDP + rx_ + SmCM + "0" + SmCM + requested_rx_frequency_ + SmTZ);
   sendTextMessage (drive_command ({}));   // voce 120: rilegge la potenza dell'SDR per il cursore
   if (stream_audio_) do_audio (true);
+  foreign_tx_check ();   // voce 509: radio ritrovata in TX
   return inConnected && tci_Ready;
 }

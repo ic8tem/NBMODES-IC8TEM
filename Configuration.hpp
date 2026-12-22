@@ -673,6 +673,8 @@ public:
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
   Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
+  // IC8TEM-Claude (22/12, voce 509): radio in TX senza richiesta di NBMODES (TCI): avviso, stop mandato, finita
+  Q_SIGNAL void transceiver_foreign_tx (Transceiver::ForeignTxPhase phase) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;
