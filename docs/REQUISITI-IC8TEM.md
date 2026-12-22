@@ -1648,4 +1648,5 @@ Breve, DA FARE, al «vai» di IC8TEM (non compilare prima) (voce 425, 14/12, vis
   5. **Medie**: Clear Avg premuto durante una decodifica JT65 non si perde più; cambiando banda le medie Q65 si azzerano; JT65 B, C o short senza funzioni VHF ha il pulsante Clear Avg e l'OK delle Impostazioni non spegne più media e deep search.
   6. **TCI** con RX e TX separate: al cambio di modo il periodo T/R va a chi serve (prima il modulatore poteva tenere quello vecchio).
   7. **Q65 in EME**: il proprio 73 parte una volta sola e poi si torna al CQ.
+  Decoder prima (1.12.0) e dopo, 38 casi: 180 righe prima, 0 perse, 0 nuove, 0 false su solo rumore, JT65 identico anche nei dB. Errore medio dei dB del Q65 sui segnali generati: da 2,4 a 1,0 dB; con F Tol 1000 da 9,2 a 1,0 (massimo da 22 a 4).
   Prove: `test_q65_snr` (nuova), `test_nbm_eme_dt`, `test_astro`, `test_nbm_q65_presets`, `test_nbm_q65_eme`. I punti rimasti sono in COMMIT-MANCANTI (voce 558). Da provare in aria con DK5EW.
