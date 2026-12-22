@@ -13,6 +13,7 @@
 
 #include "TransceiverFactory.hpp"
 #include "PollingTransceiver.hpp"
+#include "NbmIcomCiv.hpp"
 
 class IcomLanTransceiver final
   : public PollingTransceiver
@@ -54,7 +55,8 @@ private:
   QString address_;
   int civ_ {0x94};
   int frequency_bytes_ {5};
-  bool data_mode_supported_ {true};
+  nbm::IcomModeSplit mode_split_ {[this] (QByteArray const& body, bool * ok) {return command (body, ok);}};   // voce 557
+  bool rig_split_ {false};                   // split acceso sulla radio e non chiesto da NBMODES
   bool keyed_ {false};
 };
 

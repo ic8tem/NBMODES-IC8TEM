@@ -5337,6 +5337,10 @@ Error: %2 - %3</source>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: трансивер відмовився переходити на передачу</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: на трансивері ввімкнено рознесення частот, і він відмовляється його вимкнути</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -28918,6 +28922,10 @@ PTT через CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(збережено в системному сховищі ключів)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>На трансивері встановіть для входу модуляції використовуваного режиму DATA значення LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, заводське налаштування ACC), інакше передача йтиме без звуку.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -31748,6 +31756,38 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: потік не запущено</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows не бачить IC-7610 на порту [USB 2]: увімкніть трансивер і під&apos;єднайте його порт [USB 2] безпосередньо до порту USB 3 на PC, без хаба.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows бачить IC-7610 на порту [USB 2], але не має для нього драйвера. Вимкніть трансивер, від&apos;єднайте кабель [USB 2], встановіть пакет Icom USB I/Q (setup64.exe або setup32.exe для 32-бітної Windows, у теці drivers\icom-ic7610-usb-iq програми NBMODES), знову під&apos;єднайте кабель і ввімкніть трансивер.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Бібліотеку FTDI D3XX не знайдено: завантажте її для цієї системи із сайту FTDI (сторінка D3XX Drivers) і скопіюйте %1 у /usr/local/lib або вкажіть шлях до неї в полі «Файл або DLL» джерела прийому SDR.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>закрийте HDSDR або будь-яку іншу програму, що використовує I/Q IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>трансивер відповів NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>немає відповіді; для IC-7610 потрібна прошивка 1.20 або новіша.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: потік I/Q зупинився (трансивер вимкнено чи від&apos;єднано кабель USB?). NBMODES повторює спробу кожні 5 секунд.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: потік I/Q відновлено.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -32883,6 +32923,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>mode</source>
         <translation>режим</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>З IC-7610 центр — це діапазон Main трансивера, а частота дискретизації фіксована: налаштуйте трансивер поблизу каналів або видаліть їх зі списку.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -32910,6 +32954,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>власний CAT: рознесення частот на трансивері не підтримується, виберіть для «Рознесення частот» "Імітувати"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>власний CAT: на трансивері ввімкнено рознесення частот, і він відмовляється його вимкнути</translation>
     </message>
 </context>
 <context>

@@ -88,6 +88,10 @@ package() {
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete
+  # IC8TEM-Claude (22/12, voce 557, note di IK0NHT): regola udev dell'IC-7610 ([USB 2], 0c26:0029) attiva col pacchetto:
+  # prima era solo fra i documenti e un utente normale non vedeva la radio finche' non la copiava a mano (ARM: non c'e')
+  local _regola="$pkgdir$_prefix/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules"
+  [ -f "$_regola" ] && install -Dm644 "$_regola" "$pkgdir/usr/lib/udev/rules.d/99-icom-ic7610-d3xx.rules"
   install -d "$pkgdir/usr/bin"
   ln -s "$_prefix/bin/nbmodes" "$pkgdir/usr/bin/nbmodes"
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF

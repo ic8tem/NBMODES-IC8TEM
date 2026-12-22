@@ -58,6 +58,17 @@ namespace
     return has_vfo (rig, RIG_VFO_B) ? RIG_VFO_B : RIG_VFO_SUB;
   }
 
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): Icom con Main e Sub ma senza VFO A/B (IC-7610, 7600, 7800, 785x).
+  // Frequenza e modo si scrivono sul Main, che e' anche la banda che trasmette (Basic Manual, pag. 3-2): si leggono
+  // da li'. Prima si leggeva la banda scelta sul frontale: col Sub scelto NBMODES prendeva la frequenza del Sub, e ogni
+  // suo QSY finiva con «frequenza non confermata» e la radio scollegata
+  vfo_t poll_vfo (RIG * rig)
+  {
+    auto const targets = RIG_TARGETABLE_FREQ | RIG_TARGETABLE_MODE;
+    return RIG_ICOM == RIG_BACKEND_NUM (rig->caps->rig_model) && !has_vfo (rig, RIG_VFO_B) && has_vfo (rig, RIG_VFO_MAIN)
+      && targets == (rig->caps->targetable_vfo & targets) ? RIG_VFO_MAIN : RIG_VFO_CURR;
+  }
+
   bool ptt_port_configured (RIG * rig)
   {
     auto ptt_port = HAMLIB_PTTPORT (rig);
@@ -1047,11 +1058,14 @@ void HamlibTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
           if (HamlibMode::change_required (m, current_mode))
             {
               CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
-              m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting current VFO mode"));
+              m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode,
+                                             HamlibMode::data_width (m_->rig_->caps->rig_model, new_mode, current_mode)),   // voce 557
+                               tr ("setting current VFO mode"));
 
               // for the 2nd time because a mode change may have caused a
               // frequency change
-              m_->error_check (rig_set_freq (m_->rig_.data (), RIG_VFO_CURR, f), tr ("setting frequency"));
+              // (voce 557: sulla stessa banda di prima; con RIG_VFO_CURR e il Sub scelto si spostava il Sub)
+              m_->error_check (rig_set_freq (m_->rig_.data (), target_vfo, f), tr ("setting frequency"));
 
               // for the second time because some rigs change mode according
               // to frequency such as the TS-2000 auto mode setting
@@ -1231,7 +1245,9 @@ void HamlibTransceiver::do_mode (MODE mode)
       if (HamlibMode::change_required (mode, current_mode))
         {
           CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
-          m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting current VFO mode"));
+          m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode,
+                                         HamlibMode::data_width (m_->rig_->caps->rig_model, new_mode, current_mode)),   // voce 557
+                           tr ("setting current VFO mode"));
         }
     }
 
@@ -1278,7 +1294,17 @@ void HamlibTransceiver::set_agc_off ()
     }
   value_t v;
   v.i = RIG_AGC_OFF;
-  auto const rc = rig_set_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_AGC, v);
+  auto rc = rig_set_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_AGC, v);
+#ifdef RIG_LEVEL_AGC_TIME
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT): l'IC-7610 come AGC ha solo FAST, MID e SLOW (16 12) e rifiutava OFF; si
+  // spegne con la costante di tempo a zero (1A 04 00, CI-V Reference Guide)
+  if (-RIG_EINVAL == rc && rig_has_set_level (m_->rig_.data (), RIG_LEVEL_AGC_TIME))
+    {
+      v.f = 0.f;
+      rc = rig_set_level (m_->rig_.data (), RIG_VFO_CURR, RIG_LEVEL_AGC_TIME, v);
+      if (RIG_OK == rc) CAT_INFO ("AGC spento con la costante di tempo a zero: per riaccenderlo, tasto AGC tenuto premuto sulla radio");
+    }
+#endif
   if (RIG_OK == rc)
     CAT_INFO ("AGC spento via CAT (RIG_LEVEL_AGC = OFF)");
   else
@@ -1398,7 +1424,7 @@ void HamlibTransceiver::do_poll ()
       // only read if possible and when receiving or simplex
       if (!state ().ptt () || !state ().split ())
         {
-          m_->error_check (rig_get_freq (m_->rig_.data (), RIG_VFO_CURR, &f), tr ("getting current VFO frequency"));
+          m_->error_check (rig_get_freq (m_->rig_.data (), poll_vfo (m_->rig_.data ()), &f), tr ("getting current VFO frequency"));
           f = std::round (f);
           CAT_TRACE ("rig_get_freq frequency=" << Radio::frequency (f));
           update_rx_frequency (f);
@@ -1433,7 +1459,7 @@ void HamlibTransceiver::do_poll ()
       // what you need to do to get 4kHz Rx b.w and modulation into
       // the rig through the data socket or USB. I.e.  USB for Rx and
       // DATA-USB for Tx.
-      auto rc = rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &m, &w);
+      auto rc = rig_get_mode (m_->rig_.data (), poll_vfo (m_->rig_.data ()), &m, &w);   // voce 557
       if (RIG_OK == rc)
         {
           CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (m) << " bw=" << w);

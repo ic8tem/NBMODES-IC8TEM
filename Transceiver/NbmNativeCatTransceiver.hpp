@@ -82,6 +82,7 @@ private:
   bool rear_audio_;
   bool force_dtr_, dtr_high_, force_rts_, rts_high_, hardware_handshake_;
   bool keyed_ {false};
+  bool rig_split_ {false};               // voce 557: split acceso sulla radio all'ultima lettura
   bool power_on_;                // voce 413: PS1; prima di identify (solo la prima apertura)
   bool power_off_armed_ {false};  // voce 413: power_off chiesto, lo esegue do_stop
 };

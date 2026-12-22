@@ -116,7 +116,8 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 | FFTW 3 | Matteo Frigo, Steven G. Johnson | GPLv2 o successiva | libreria |
 | Boost | vari autori | Boost Software License 1.0 (`doc/BOOST-LICENSE.txt`) | libreria statica |
 | SDRangel | Edouard Griffiths F4EXB | GPLv3 | programma a parte, non incluso |
-| API SDRplay, driver FTDI D3XX, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
+| API SDRplay, FTD3XX.dll classica di FTDI, DLL ExtIO | i costruttori | le loro | non inclusi, caricati solo se installati |
+| Pacchetto USB I/Q di Icom e FTD3XXWU.dll (Windows), libftd3xx.so (Linux x86) | Icom, FTDI | le loro (proprietarie) | inclusi dalla 1.12.0, vedi `contrib/drivers/LEGGIMI.md` |
 | rtl_tcp | osmocom (rtl-sdr) | GPLv2 | programma a parte, non incluso |
 | Quote del terreno Copernicus GLO-30 (`COP30/*.q16`, `widgets/NbmLiveTropo.*`, `widgets/NbmAircraft.hpp`) | DLR e Airbus Defence and Space, programma Copernicus (UE, ESA) | licenza Copernicus DEM, con l'avviso «produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved» (testo della pagina Copernicus Data Space; da riscontrare col PDF della licenza prima di metterlo in Informazioni) | dati letti dai file di LIVETROPOVHF, non inclusi |
 | Profili GFS dei punti (`cache-gfs/`, `widgets/NbmLiveTropo.*`) | NOAA (GFS), nel formato di Open-Meteo | GFS pubblico dominio; Open-Meteo CC BY 4.0, avviso «Weather data by Open-Meteo.com» | dati letti dai file di LIVETROPOVHF, non inclusi |
