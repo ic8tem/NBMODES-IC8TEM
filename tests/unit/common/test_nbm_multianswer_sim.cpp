@@ -668,6 +668,29 @@ private slots:
     QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:13.000"), 15.0, QString {"112945"}, QString {"113000"}));
   }
 
+  // IC8TEM-Claude (22/12, voce 611, revisione della 590; registro dell'8/12 08:14:29, EU1BO DK7JK trovato a 6,5 s): in FT4
+  // la fase tardiva finisce prima della fine del periodo. La mia TX deve ancora partire: chi chiama si serve subito
+  void lateLineBeforeItsPeriodEnds ()
+  {
+    auto const ms = [] (QString const& iso) {
+      auto t = QDateTime::fromString (iso, Qt::ISODateWithMs);
+      t.setTimeSpec (Qt::UTC);
+      return t.toMSecsSinceEpoch ();
+    };
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"113000"}));
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 7.5, QString {"113007"}));   // periodo FT4 da 7,5 a 15
+    QVERIFY (nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"113000"}));
+    // periodo gia' finito: decide answerInPeriod, con il suo limite di secondi
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:07.600"), 7.5, QString {"113000"}));
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"112945"}));
+    QVERIFY (!nbm::ma::linePeriodOpen (ms ("2026-12-06T11:30:14.200"), 15.0, QString {}));
+    // riga del periodo in corso: mai superata, anche se la MA e' rimasta indietro (decoder principale senza righe)
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"113000"}, QString {"112945"}));
+    QVERIFY (!nbm::ma::lateLineStale (ms ("2026-12-06T11:30:14.200"), 15.0, QString {"113000"}, QString {"112930"}));
+    // riga lenta del periodo prima con la MA gia' al periodo in corso: superata, come prima
+    QVERIFY (nbm::ma::lateLineStale (ms ("2026-12-06T11:30:06.400"), 7.5, QString {"112952"}, QString {"113000"}));
+  }
+
   void lateReportAnswersTx1 ()
   {
     Slot sl; sl.call = "JA1AAA"; sl.tx1 = true; sl.sent = "-10";

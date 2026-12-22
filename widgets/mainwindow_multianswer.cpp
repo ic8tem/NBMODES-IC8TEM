@@ -297,20 +297,23 @@ void MainWindow::nbmMaServeInPeriod (QString const& linePeriod, QString const& c
     : std::min (3.0, nbmTxLateLimitS ());
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const clock = nbm::clockfix::nowMs ();   // voce 590: orologio corretto, come l'ora delle righe
-  if (!nbm::ma::answerInPeriod (clock, m_TRperiod, linePeriod, limitS)) return;
+  // voce 611: riga del periodo ancora in corso (in FT4 quasi sempre): la mia TX deve ancora partire. A TX accesa no (ascolto
+  // e trasmissione insieme, QO-100): non e' il suo turno e l'onda in aria non si cambia a fine periodo
+  bool const open = !m_transmitting && nbm::ma::linePeriodOpen (clock, m_TRperiod, linePeriod);
+  if (!open && !nbm::ma::answerInPeriod (clock, m_TRperiod, linePeriod, limitS)) return;
+  auto const found = open ? std::string {" trovato prima della fine del suo periodo, coda vuota: "}
+    : " trovato a " + QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString () + " s dall'inizio del periodo, coda vuota: ";
   if (nbmMaSlotsEffective () > 1)
     {
       // nessuno slot occupato (si fa CQ): niente da chiudere o da contare, il passo si puo' fare anche se la passata
       // normale del periodo non aveva trovato niente (banda tranquilla)
       if (nbm::ma::busySlots (m_nbmMaSlots, m_nbmMaPeriod) > 0) return;
-      LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
-                << " s dall'inizio del periodo, coda vuota: lo servo in questo periodo");
+      LOG_INFO ("MULTI ANSWER " << call.toStdString () << found << "lo servo " << (open ? "nel prossimo" : "in questo periodo"));
       nbmMaMultiStep ();
       return;
     }
   if (!m_nbmMaTarget.isEmpty () || m_QSOProgress != CALLING) return;   // seriale: solo dal CQ
-  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " trovato a " << QString::number ((clock % qint64 (m_TRperiod * 1000.0)) / 1000.0, 'f', 1).toStdString ()
-            << " s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo");
+  LOG_INFO ("MULTI ANSWER " << call.toStdString () << found << "gli rispondo " << (open ? "nel prossimo" : "in questo periodo"));
   nbmMaComplete ();
   // revisione: la TX ripartita a meta' (m_restart) non passa da nbmMaTxStarted: la si conta qui come prova verso il
   // bersaglio (inizio del periodo), altrimenti il bersaglio avrebbe una TX in piu' e W2 non vedrebbe la chiamata

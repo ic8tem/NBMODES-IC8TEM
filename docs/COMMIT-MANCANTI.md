@@ -47,6 +47,7 @@
   - **598**: manuale italiano: Alt+C cancella le righe e Alt+R cerca il nominativo, non quello che c'è scritto. I tasti restano come sono. DA FARE.
   - **599**: finestra Filtri: «passa sempre» non salva una stazione da paesi, quadrati e continenti. DA FARE.
   - **600**: finestra Filtri: con i continenti scelti spariscono anche le stazioni senza paese noto (marittimi mobili, prefissi nuovi). DA FARE.
+  - **611** (bassa, sessione generale), dalla revisione della 590: Multi Answer, chiamata trovata dalla fase tardiva prima della fine del suo periodo (in FT4 quasi sempre: 6,2-7,4 s su 7,5): si rispondeva un giro dopo. FATTA il 22/12: la riga del periodo ancora in corso si serve subito, mai a TX accesa. Prova: test_nbm_multianswer_sim, lateLineBeforeItsPeriodEnds.
 - **Controllo prima di pubblicare la 1.13** (trovato dalla 563): la 1.11.0 e la 1.12.0 rifiutano i pacchetti di aggiornamento oltre 200 MiB (209,7 MB). Quello x64 è passato da 112,2 MB (1.10.0) a 155,5 MB (1.11.0) a 180,2 MB (1.12.0): se supera il limite nessuno si aggiorna più da solo. I 24 MB della 1.12.0 sono i driver della voce 537: `CMake/Install.cmake` mette in ogni pacchetto Windows sia `setup32.exe` sia `setup64.exe` di Icom e i CP210x di tutte le architetture. Nel pacchetto x64 bastano quelli a 64 bit (circa 13 MB in meno, nessuna funzione tolta); in quello x86 servono tutti e due, perché NBMODES a 32 bit gira anche su Windows a 64 bit. Da capire i 43 MB della 1.11.0. Lo fa la 566.
 
 ## Per la 1.12.0 (deciso da IC8TEM il 18/12)
