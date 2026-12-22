@@ -4478,6 +4478,11 @@ Old lines go to the `verbose-archive` folder, one file per day (`NBMODES-verbose
 effect **from the next start**. Since 1.11.0 the archive files older than **Keep in the archive** are really deleted,
 at start and at most once a day; the current file `NBMODES-verbose.log` is never deleted. Since 1.11.0 the verbose logs (current file and archive together) **do not exceed 200 MB in all**.
 
+After 1.12.0 (item 549) a very large log no longer slows down the start: the oldest part goes to the archive as a single
+file. An archive file too large for the 200 MB limit is shortened, keeping its end, instead of being deleted whole. On
+**macOS and Linux**, up to 1.12.0 the log behaved as if «Radio CAT in detail» were always on: now the choice works as on
+Windows. CAT errors are always written.
+
 > **Old PCs.** Leave «Radio CAT in detail» off: it writes every question to the radio and the file grows quickly. Switch
 > it on only to study a radio problem, then switch it off.
 
@@ -4561,6 +4566,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 ### Decoder, files and windows
 
 - **The decoder closes** (item 496): it restarts by itself.
+- **Decoder left running** (item 549, after 1.12.0): if NBMODES closes suddenly, on macOS and Linux too the decoder ends by itself within a few seconds. If one is still there at the next start, NBMODES starts anyway and does not close anyone else's programs (WSJT-X, JTDX, another NBMODES).
 - **ADIF log locked** (item 496): NBMODES writes to a spare file and tries again.
 - **Windows off screen** (item 496): they come back onto the screen.
 - **Antivirus** (item 496). If the antivirus quarantines the decoder or one of its DLLs, NBMODES does not close: a warning says which file is missing, how to restore it (or reinstall) and there is **Retry**. While the file is missing, a fixed red text reminds you and clicking it opens the warning again.
@@ -4997,6 +5003,7 @@ place in the ☰ menu is the same: look for them with the help of this manual, o
 2. **The program closes or freezes**: when you open it again use **Help › Report a problem…** (or, in the normal view, the **⚑ Report a problem** button in the bottom strip). Write two lines on what happened; the zip contains the detailed log of the last 15 minutes, the last lines of ALL.TXT, a screenshot of each open window and a sheet with version, Windows, radio and mode. It is saved in Documents, folder `NBMODES-segnalazioni`. Nothing is sent by itself: you send it.
 3. **For a problem that has lasted for days** use **Help › Create support package…**. First it shows you what it will contain: detailed log (the current one and those of the last two days), settings without passwords, keys, tokens and e-mail addresses, and a description of the PC. It does not contain ADIF logs, WAV files or ALL.TXT. The zip goes on the Desktop (you can change folder). It can also be created without opening the program: `nbmodes.exe --support-bundle`.
 4. The crash reports are found with **File › Log › Open the crash reports folder**.
+5. **«The decoder of the previous session is still running»** at start: NBMODES closed suddenly more than once and the old decoders have not ended yet. Wait a minute and open it again; if it still happens, restart the computer.
 
 > **When you write to IC8TEM**, give the UTC time when the problem happened: the detailed log is in UTC and so the right spot is found at once.
 
