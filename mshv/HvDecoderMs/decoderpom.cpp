@@ -1085,6 +1085,19 @@ void PomFt::twkfreq1(double complex *ca,int npts,double fsample,double *a,double
     int x0=0.5*(npts);//x0=0.5*(npts+1)
     double s=2.0/(double)npts;//s=2.0/npts
     if (fsample==0.0) fsample=0.00000001;//2.76
+    // IC8TEM-Claude (22/12, voce 566, punto 3): con a[1]-a[4] a zero (sempre cosi' nell'FT8) il passo di fase e' lo stesso
+    // per tutti i campioni: seno e coseno una volta sola, stessi bit in uscita
+    if (a[1]==0.0 && a[2]==0.0 && a[3]==0.0 && a[4]==0.0)
+    {
+        double dphi=a[0] * (twopi/fsample);
+        double complex wstep=cos(dphi)+sin(dphi)*I;
+        for (int i =0; i<npts; ++i)
+        {
+            w=w*wstep;
+            cb[i]=w*ca[i];
+        }
+        return;
+    }
     for (int i =0; i<npts; ++i)
     {//do i=1,npts
         double x=s*(i-x0);//x=s*(i-x0)
