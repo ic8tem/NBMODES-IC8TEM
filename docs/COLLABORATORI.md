@@ -37,8 +37,8 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
-| IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio | 437 |
-| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
+| IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio (fatti con la voce 650) | 437 |
+| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio; ritorno dei profili completi (radio, audio e impostazioni) | 448, 650 |
 | IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
@@ -47,7 +47,7 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK2JUG | Stefano | server TCI per gli altri programmi con parametri cambiabili (porta, indirizzo, audio, CAT) | 525 |
 | IT9SVJ | Salvo | audio TX che cala in FT8 (guardia ALC); barra dei secondi con conto alla rovescia in tutte le viste; pulsanti più stretti; linguetta CPU LOAD | 527, 530, 531 |
 | IZ8EDJ | Oreste | CQ selettivi (CQ NA) bloccati nella vista JTDX da un falso avviso SuperFox | 529 |
-| IZ5MMT | — | richiesta del modo JTTY | 544 |
+| IZ5MMT | Luca | richiesta del modo JTTY; ritorno dei profili completi (radio, audio e impostazioni) | 544, 650 |
 | I2SVA | — | richiesta del modo JTTY | 544 |
 | DV6YDG | Rick | chiusura dopo 39 s su Mac Apple Silicon (macOS 27, «Thread stack size exceeded»), con il rapporto di crash di macOS | 545 |
 | IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
