@@ -245,6 +245,7 @@
 #include "widgets/NbmSpotQsy.hpp"      // IC8TEM-Claude (17/12, voce 459): spot con la TX armata
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
+#include "widgets/NbmBandVisibility.hpp"   // voce 656: quali pillole di banda si vedono
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
@@ -2906,7 +2907,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
               m_nbmEmeAct->setChecked (true);   // -> nbmSetEmeView (true, false); la pillola si accende
               m_nbmEmeStarting = false;
             });
-        bars->setHiddenBands (m_settings->value ("NBM/HiddenBands").toStringList ());   // IC8TEM-Claude (4/12)
+        bars->setHiddenBands (nbm::unwantedBandButtons (nbm::bandChoice (*m_settings)));   // IC8TEM-Claude (4/12; tabella unica: voce 656)
         // IC8TEM-Claude (9/12, voce 18): bande spente in Impostazioni › Frequenze
         connect (&m_config, &Configuration::hidden_bands_changed, this, &MainWindow::nbmApplyHiddenBands);
         connect (bars, &nbm::TopBars::openModeSettings, this, [this] {nbmModeButtonsDialog ();});
@@ -20971,6 +20972,62 @@ void MainWindow::refreshWaitFeatureControls()
   check_button_color();
 }
 
+// IC8TEM-Claude (22/12, voce 656): i pulsanti di banda nell'ordine della tabella nbm::bandButtons. Si cercano una volta
+// sola: chi li usa (nbmRefreshBandPills) gira ogni 100 ms
+QVector<QPushButton *> const& MainWindow::nbmBandPills ()
+{
+  if (m_nbmBandPills.isEmpty ())
+    for (auto const& b : nbm::bandButtons ())
+      {
+        auto * pill = findChild<QPushButton *> (QString::fromLatin1 (b.object));
+        if (!pill) LOG_ERROR ("Bande: nella finestra manca il pulsante " << b.object);
+        m_nbmBandPills << pill;
+      }
+  return m_nbmBandPills;
+}
+
+// IC8TEM-Claude (22/12, voce 656, CE3SX: «Unchecked QO-100 but still appears on screen»; IC8TEM: «se io clicco su una pillola
+// delle bande, essa non si spegne del tutto, e rimane visibile. qo-100 deve essere trattato come una banda»): se un pulsante
+// di banda si vede lo decide solo nbm::bandButtonShown. Prima qui c'erano tre elenchi scritti a mano, e QO-100 tornava da due
+// strade anche spenta: coi pulsanti VHF / UHF, e coi pulsanti HF appena l'operatore toglieva un'altra banda.
+// Voce 160 (10/12): una banda tolta non si mostra nemmeno per un istante (10 ridisposizioni della finestra al secondo per
+// ogni banda nascosta)
+struct MainWindow::NbmBandShown   // ultima scelta letta e i pulsanti che ne vengono: rifatti solo se cambia
+{
+  nbm::BandChoice choice;
+  bool on {false}, vhf {false};
+  QVector<bool> shown;
+};
+
+void MainWindow::nbmRefreshBandPills ()
+{
+  auto const& rows = nbm::bandButtons ();
+  auto const& pills = nbmBandPills ();
+  if (!m_nbmBandShown) m_nbmBandShown = std::make_shared<NbmBandShown> ();
+  auto& last = *m_nbmBandShown;
+  auto const choice = nbm::bandChoice (*m_settings);
+  bool const on = ui->actionBand_Buttons->isChecked (), vhf = ui->actionVHF_UHF_Buttons->isChecked ();
+  if (last.shown.isEmpty () || on != last.on || vhf != last.vhf || !(choice == last.choice))
+    last = NbmBandShown {choice, on, vhf, nbm::shownBandButtons (choice, on, vhf)};
+  auto const& shown = last.shown;
+  auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+  bool here = false;   // la banda in uso ha il suo pulsante sullo schermo?
+  for (int i = 0; i < rows.size (); ++i) here = here || (shown[i] && band == QLatin1String {rows[i].adif});
+  auto const * near = here ? nullptr : nbm::nearestBandButton (band);
+  QString const& idle = m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle;
+  for (int i = 0; i < rows.size (); ++i)
+    {
+      auto * b = pills[i];
+      if (!b) continue;
+      b->setVisible (shown[i]);
+      if (!shown[i]) continue;
+      if (band == QLatin1String {rows[i].adif}) set_style_sheet_if_changed (b, g_nbmSel);
+      else if (near && qstrcmp (near, rows[i].object) == 0)
+        set_style_sheet_if_changed (b, "QPushButton {background-color: #ffff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}");
+      else set_style_sheet_if_changed (b, idle);
+    }
+}
+
 void MainWindow::check_button_color()
 {
     WaitFeatureContext const waitContext {
@@ -21300,373 +21357,7 @@ void MainWindow::check_button_color()
         set_style_sheet_if_changed(ui->tx4, "");
         if (!keepTx5) set_style_sheet_if_changed(ui->tx5, "");
     }
-    // IC8TEM-Claude (10/12, voce 160, IC8TEM: «una nuova ottimizzazione delle risorse cpu e ram»): qui, ogni 100 ms, i
-    // pulsanti del gruppo di bande attivo si mostravano tutti e quelli nascosti dall'operatore venivano rinascosti subito
-    // dopo (TopBars::setHiddenBands in fondo e la rete di sicurezza di TopBars::eventFilter): per ogni banda nascosta
-    // 10 ridisposizioni della finestra al secondo, invisibili ma pagate (IC8TEM ne nasconde 14). Ora una banda nascosta
-    // non si mostra proprio; a schermo non cambia nulla. La rete di sicurezza resta.
-    QStringList const nbmHiddenBands = [this] {
-        auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
-        return tb ? tb->hiddenBands () : QStringList {};
-      } ();
-    auto const nbmShowBand = [&nbmHiddenBands] (QPushButton * b, bool on) {
-        b->setVisible (on && !nbmHiddenBands.contains (b->objectName ()));
-      };
-    if (ui->actionBand_Buttons->isChecked()) {
-      QString band=m_config.bands()->find(m_operatingFrequency.rx ());
-      if (ui->actionVHF_UHF_Buttons->isChecked()) {
-          nbmShowBand (ui->pb160, false);
-          nbmShowBand (ui->pb80, false);
-          nbmShowBand (ui->pb60, false);
-          nbmShowBand (ui->pb40, false);
-          nbmShowBand (ui->pb30, false);
-          nbmShowBand (ui->pb20, false);
-          nbmShowBand (ui->pb17, false);
-          nbmShowBand (ui->pb15, false);
-          nbmShowBand (ui->pb12, false);
-          nbmShowBand (ui->pb10, false);
-          nbmShowBand (ui->pb8, true);
-          nbmShowBand (ui->pb6, false);
-          nbmShowBand (ui->pb2, false);
-          nbmShowBand (ui->pb70, false);
-          nbmShowBand (ui->pb50, true);
-          nbmShowBand (ui->pb4, true);
-          nbmShowBand (ui->pb144, true);
-          nbmShowBand (ui->pb220, true);
-          nbmShowBand (ui->pb432, true);
-          nbmShowBand (ui->pb902, true);
-          nbmShowBand (ui->pb23, true);
-          nbmShowBand (ui->pb13, true);
-          nbmShowBand (ui->pbQO100, true);   // IC8TEM-Claude (9/12, QO-100)
-          nbmShowBand (ui->pb9, true);
-          nbmShowBand (ui->pb5G, true);
-          nbmShowBand (ui->pb10G, true);
-          nbmShowBand (ui->pb24G, true);
-          if (band=="8m") {
-            set_style_sheet_if_changed(ui->pb8, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb8, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb8, g_nbmIdle);
-              }
-          }
-          if (band=="6m") {
-              set_style_sheet_if_changed(ui->pb50, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb50, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb50, g_nbmIdle);
-              }
-          }
-          if (band=="4m") {
-              set_style_sheet_if_changed(ui->pb4, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb4, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb4, g_nbmIdle);
-              }
-          }
-          if (band=="2m") {
-              set_style_sheet_if_changed(ui->pb144, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb144, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb144, g_nbmIdle);
-              }
-          }
-          if (band=="1.25m") {
-              set_style_sheet_if_changed(ui->pb220, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb220, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb220, g_nbmIdle);
-              }
-          }
-          if (band=="70cm") {
-              set_style_sheet_if_changed(ui->pb432, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb432, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb432, g_nbmIdle);
-              }
-          }
-          if (band=="33cm") {
-            set_style_sheet_if_changed(ui->pb902, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb902, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb902, g_nbmIdle);
-              }
-          }
-          if (band=="23cm") {
-            set_style_sheet_if_changed(ui->pb23, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb23, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb23, g_nbmIdle);
-              }
-          }
-          if (band=="13cm") {
-            set_style_sheet_if_changed(ui->pb13, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb13, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb13, g_nbmIdle);
-              }
-          }
-          // IC8TEM-Claude (9/12, QO-100): pillola della banda QO-100 (Bands: 10489,500-10490,000)
-          set_style_sheet_if_changed(ui->pbQO100, band=="QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-          if (band=="9cm") {
-            set_style_sheet_if_changed(ui->pb9, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb9, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb9, g_nbmIdle);
-              }
-          }
-          if (band=="6cm") {
-            set_style_sheet_if_changed(ui->pb5G, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb5G, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb5G, g_nbmIdle);
-              }
-          }
-          if (band=="3cm") {
-            set_style_sheet_if_changed(ui->pb10G, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb10G, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb10G, g_nbmIdle);
-              }
-          }
-          if (band=="1.25cm") {
-            set_style_sheet_if_changed(ui->pb24G, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb24G, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb24G, g_nbmIdle);
-              }
-          }
-      } else {
-        nbmShowBand (ui->pb160, true);
-        nbmShowBand (ui->pb80, true);
-        nbmShowBand (ui->pb60, true);
-        nbmShowBand (ui->pb40, true);
-        nbmShowBand (ui->pb30, true);
-        nbmShowBand (ui->pb20, true);
-        nbmShowBand (ui->pb17, true);
-        nbmShowBand (ui->pb15, true);
-        nbmShowBand (ui->pb12, true);
-        nbmShowBand (ui->pb10, true);
-        nbmShowBand (ui->pb8, true);   // NBMODES (1/12): 8 m anche con i pulsanti HF
-        nbmShowBand (ui->pb6, true);
-        nbmShowBand (ui->pb2, true);
-        nbmShowBand (ui->pb70, true);
-        nbmShowBand (ui->pb50, false);
-        nbmShowBand (ui->pb4, true);   // NBMODES (1/12): 4 m anche con i pulsanti HF
-        nbmShowBand (ui->pb144, false);
-        nbmShowBand (ui->pb220, false);
-        nbmShowBand (ui->pb432, false);
-        nbmShowBand (ui->pb902, false);
-        nbmShowBand (ui->pb23, false);
-        nbmShowBand (ui->pb13, false);
-        nbmShowBand (ui->pbQO100, nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
-        set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-        nbmShowBand (ui->pb9, false);
-        nbmShowBand (ui->pb5G, false);
-        nbmShowBand (ui->pb10G, false);
-        nbmShowBand (ui->pb24G, false);
-        // IC8TEM-Claude (9/12, QO-100): con i pulsanti HF le bande solo VHF/UHF (1,25 m, 33 cm, 23 cm, 13 cm ... 1,25 cm)
-        // restavano sempre nascoste, anche se accese in Vista › Pulsanti dei modi e delle bande. Ora compaiono
-        // quando la scelta delle bande e' stata fatta (NBM/HiddenBands salvata) e le include; di serie come prima
-        {
-          auto const chosen = m_settings->value ("NBM/HiddenBands");
-          if (chosen.isValid ())
-            {
-              auto const hidden = chosen.toStringList ();
-              struct V {QPushButton * b; char const * band;};
-              for (auto const& v : {V {ui->pb220, "1.25m"}, V {ui->pb902, "33cm"}, V {ui->pb23, "23cm"}, V {ui->pb13, "13cm"},
-                                    V {ui->pb9, "9cm"}, V {ui->pb5G, "6cm"}, V {ui->pbQO100, "QO-100"}, V {ui->pb10G, "3cm"}, V {ui->pb24G, "1.25cm"}})
-                {
-                  if (hidden.contains (v.b->objectName ())) continue;
-                  nbmShowBand (v.b, true);
-                  set_style_sheet_if_changed (v.b, band == QLatin1String {v.band} ? g_nbmSel
-                                              : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-                }
-            }
-        }
-        if (band=="160m") {
-            set_style_sheet_if_changed(ui->pb160, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb160, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb160, g_nbmIdle);
-            }
-        }
-        if (band=="80m") {
-            set_style_sheet_if_changed(ui->pb80, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb80, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb80, g_nbmIdle);
-            }
-        }
-        if (band=="60m") {
-            set_style_sheet_if_changed(ui->pb60, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb60, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb60, g_nbmIdle);
-            }
-        }
-        if (band=="40m") {
-            set_style_sheet_if_changed(ui->pb40, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb40, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb40, g_nbmIdle);
-            }
-        }
-        if (band=="30m") {
-            set_style_sheet_if_changed(ui->pb30, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb30, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb30, g_nbmIdle);
-            }
-        }
-        if (band=="20m") {
-            set_style_sheet_if_changed(ui->pb20, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb20, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb20, g_nbmIdle);
-            }
-        }
-        if (band=="17m") {
-            set_style_sheet_if_changed(ui->pb17, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb17, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb17, g_nbmIdle);
-            }
-        }
-        if (band=="15m") {
-            set_style_sheet_if_changed(ui->pb15, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb15, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb15, g_nbmIdle);
-            }
-        }
-        if (band=="12m") {
-            set_style_sheet_if_changed(ui->pb12, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb12, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb12, g_nbmIdle);
-            }
-        }
-        if (band=="10m") {
-            set_style_sheet_if_changed(ui->pb10, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb10, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb10, g_nbmIdle);
-            }
-        }
-        if (band=="6m") {
-            set_style_sheet_if_changed(ui->pb6, g_nbmSel);
-        } else {
-            if (m_useDarkStyle) {
-               set_style_sheet_if_changed(ui->pb6, g_nbmIdleDark);
-            } else {
-               set_style_sheet_if_changed(ui->pb6, g_nbmIdle);
-            }
-        }
-        for (auto const& pb : {qMakePair (ui->pb8, QString {"8m"}), qMakePair (ui->pb4, QString {"4m"})})
-          set_style_sheet_if_changed (pb.first, band == pb.second ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-        if (band=="4m" or band=="1.25m" ) {
-            set_style_sheet_if_changed(ui->pb2, "QPushButton {background-color: #ffff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}");
-        } else {
-          if (band=="2m") {
-              set_style_sheet_if_changed(ui->pb2, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb2, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb2, g_nbmIdle);
-              }
-          }
-        }
-        if (band=="23cm") {
-            set_style_sheet_if_changed(ui->pb70, "QPushButton {background-color: #ffff00; color: #000000; border: 1px solid #32414B; border-radius: 5px; padding: 3px; outline: none;}");
-        } else {
-          if (band=="70cm") {
-              set_style_sheet_if_changed(ui->pb70, g_nbmSel);
-          } else {
-              if (m_useDarkStyle) {
-                 set_style_sheet_if_changed(ui->pb70, g_nbmIdleDark);
-              } else {
-                 set_style_sheet_if_changed(ui->pb70, g_nbmIdle);
-              }
-          }
-        }
-      }
-    } else {
-      nbmShowBand (ui->pb160, false);
-      nbmShowBand (ui->pb80, false);
-      nbmShowBand (ui->pb60, false);
-      nbmShowBand (ui->pb40, false);
-      nbmShowBand (ui->pb30, false);
-      nbmShowBand (ui->pb20, false);
-      nbmShowBand (ui->pb17, false);
-      nbmShowBand (ui->pb15, false);
-      nbmShowBand (ui->pb12, false);
-      nbmShowBand (ui->pb10, false);
-      nbmShowBand (ui->pb8, false);
-      nbmShowBand (ui->pb6, false);
-      nbmShowBand (ui->pb2, false);
-      nbmShowBand (ui->pb70, false);
-      nbmShowBand (ui->pb50, false);
-      nbmShowBand (ui->pb4, false);
-      nbmShowBand (ui->pb144, false);
-      nbmShowBand (ui->pb220, false);
-      nbmShowBand (ui->pb432, false);
-      nbmShowBand (ui->pb902, false);
-      nbmShowBand (ui->pb23, false);
-      nbmShowBand (ui->pb13, false);
-      nbmShowBand (ui->pbQO100, nbmQo100Enabled () && !m_settings->value ("NBM/HiddenBands").toStringList ().contains ("pbQO100"));   // IC8TEM-Claude (9/12, QO-100): con la QO-100 accesa anche fra le bande HF
-      set_style_sheet_if_changed(ui->pbQO100, m_config.bands ()->find (m_operatingFrequency.rx ()) == "QO-100" ? g_nbmSel : (m_useDarkStyle ? g_nbmIdleDark : g_nbmIdle));
-      nbmShowBand (ui->pb9, false);
-      nbmShowBand (ui->pb5G, false);
-      nbmShowBand (ui->pb10G, false);
-      nbmShowBand (ui->pb24G, false);
-    }
+    nbmRefreshBandPills ();   // voce 656: tutte le pillole delle bande, da una tabella sola
     static QString const monitor_button_style {
       "QPushButton {border: 1px solid palette(mid); border-radius: 5px; padding: 3px; "
       "background-color: palette(button); color: palette(button-text);}"
@@ -21693,9 +21384,6 @@ void MainWindow::check_button_color()
       set_style_sheet_if_changed(last_tx_label, "");
       set_style_sheet_if_changed(ui->genStdMsgsPushButton, "");
     }
-  // IC8TEM-Claude (4/12): i pulsanti delle bande spenti dall'operatore restano nascosti, subito, senza
-  // il lampo del mostra-e-nascondi (la rete di sicurezza in TopBars::eventFilter resta)
-  if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->setHiddenBands (tb->hiddenBands ());
   nbmCallArmDecorate ();   // voce 90: bordo e fumetto dell aggancio sopra lo stile di Abilita TX
 }
 

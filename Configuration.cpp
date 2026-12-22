@@ -4428,7 +4428,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
         while (unit > 0 && band.at (unit - 1).isLetter ()) --unit;
         QString number = band.left (unit);
         if (number.contains (QLatin1Char {'.'})) number.replace (QLatin1Char {'.'}, QLocale {}.decimalPoint ());
-        auto * cb = new QCheckBox {number + QLatin1Char {' '} + band.mid (unit), box};
+        auto * cb = new QCheckBox {(number + QLatin1Char {' '} + band.mid (unit)).trimmed (), box};
         cb->setProperty ("nbmBand", band);
         g->addWidget (cb, n / cols, n % cols);
         nbm_band_shown_ << cb;
@@ -4811,6 +4811,13 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       ui_->configuration_tabs->insertTab (ui_->configuration_tabs->indexOf (ui_->frequencies_tab) + 1, qs, tr ("QO-100"));
       connect (qo100_page_, &nbm::Qo100Page::openWideView, self_, &Configuration::qo100_wide_view_requested);
       connect (qo100_page_, &nbm::Qo100Page::resetDrift, self_, &Configuration::qo100_reset_drift_requested);
+      // IC8TEM-Claude (22/12, voce 656, IC8TEM: «qo-100 deve essere trattato come una banda»): «Usa QO-100» accende e spegne
+      // subito anche la sua casella in Frequenze › Bande mostrate
+      if (auto * use = qo100_page_->findChild<QCheckBox *> (QStringLiteral ("nbmQo100Use")))
+        connect (use, &QCheckBox::toggled, this, [this] (bool on) {
+            for (auto * cb : nbm_band_shown_)
+              if (cb->property ("nbmBand").toString () == QLatin1String {"QO-100"}) cb->setChecked (on);
+          });
     }
     notify_page_ = new nbm::NotifyPage {&next_decode_highlighing_model_, settings_, dark};
     // IC8TEM-Claude (4/12, C13): casella RR73/73 della scheda Notifiche = «Highlight also messages with 73 or RR73»
@@ -5328,8 +5335,8 @@ void Configuration::impl::initialize_models ()
   if (log_current_call_) log_current_call_->setChecked (settings_->value ("NBM/LogUseCurrentCall", false).toBool ());
   if (log_filter_from_) log_filter_from_->setText (settings_->value ("NBM/LogFilterFrom").toString ());
   {
-    auto const hidden = settings_->value ("NBM/HiddenBands").toStringList ();
-    for (auto * cb : nbm_band_shown_) cb->setChecked (!nbm::isBandHidden (hidden, cb->property ("nbmBand").toString ()));
+    auto const choice = nbm::bandChoice (*settings_);   // voce 656: la stessa regola delle pillole, QO-100 compresa
+    for (auto * cb : nbm_band_shown_) cb->setChecked (nbm::bandWanted (cb->property ("nbmBand").toString (), choice));
   }
   if (group_combo_) group_combo_->setCurrentIndex (0);
   if (group_separate_) {QSignalBlocker b {group_separate_}; group_separate_->setChecked (false); group_separate_->setEnabled (false);}
@@ -8014,18 +8021,6 @@ void Configuration::impl::accept ()
 
   if (log_current_call_) settings_->setValue ("NBM/LogUseCurrentCall", log_current_call_->isChecked ());
   if (log_filter_from_) settings_->setValue ("NBM/LogFilterFrom", log_filter_from_->text ().trimmed ());
-  if (!nbm_band_shown_.isEmpty ())
-    {
-      QStringList off;
-      for (auto * cb : nbm_band_shown_) if (!cb->isChecked ()) off << cb->property ("nbmBand").toString ();
-      auto const before = settings_->value ("NBM/HiddenBands").toStringList ();
-      // confronto per bande: un solo pulsante dei due di 6 m salvato da prima non e' un cambio
-      if (nbm::hiddenBandsFromButtons (before) != off)
-        {
-          settings_->setValue ("NBM/HiddenBands", nbm::buttonsFromHiddenBands (off));
-          Q_EMIT self_->hidden_bands_changed ();
-        }
-    }
   bool const notifyChanged = notify_page_ && notify_page_->save ();
   if (extras_page_ && extras_page_->save ()) Q_EMIT self_->extras_changed ();   // voci 230-237
   if (nbm_more_)   // voce 526
@@ -8034,7 +8029,23 @@ void Configuration::impl::accept ()
       if (!keys.isEmpty ()) Q_EMIT self_->nbm_keys_changed (keys);
     }
   if (cpu_load_page_) cpu_load_page_->save ();   // voce 531: le scelte cambiate tornano ai posti originali
-  if (qo100_page_ && qo100_page_->save ()) Q_EMIT self_->qo100_changed ();   // IC8TEM-Claude (9/12, QO-100)
+  // IC8TEM-Claude (22/12, voce 656): le bande mostrate dopo la linguetta QO-100, che dice se QO-100 e' in uso. Conta solo
+  // quello che cambia rispetto a com'e' adesso: un OK senza toccare le caselle non e' una scelta delle bande
+  bool const qo100Saved = qo100_page_ && qo100_page_->save ();   // IC8TEM-Claude (9/12, QO-100)
+  bool bandsSaved = false;
+  if (!nbm_band_shown_.isEmpty ())
+    {
+      auto const before = nbm::bandChoice (*settings_);
+      auto now = before;
+      for (auto * cb : nbm_band_shown_)
+        {
+          auto const band = cb->property ("nbmBand").toString ();
+          if (cb->isChecked () != nbm::bandWanted (band, before)) now = nbm::withBand (now, band, cb->isChecked ());
+        }
+      bandsSaved = nbm::saveBandChoice (*settings_, before, now);
+    }
+  if (qo100Saved) Q_EMIT self_->qo100_changed ();
+  if (bandsSaved) Q_EMIT self_->hidden_bands_changed ();
   nbm_stash_group ();
   if (notifyChanged || decode_highlighing_model_.items () != next_general_items_ || group_items_ != next_group_items_)
     {

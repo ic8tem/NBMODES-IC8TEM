@@ -231,8 +231,9 @@ See «Log and LoTW» in the **Settings** chapter.
 - **RX Frequency title** (item 573, IK0NHT): at start-up the title could show one frequency (1665 Hz) while lines and decoder worked on another (1500 Hz). Now it is the same.
 - **Alt+H halts transmission** (item 578, IK0NHT) in every language, view and window, even with a menu open or while you type in a field. Before, in English, German, Spanish and other languages it opened a menu. The only exceptions are the Windows dialogs for choosing a file or a folder, and a window that blocks the program and uses the H for itself, such as Settings › Radio. If a letter also belongs to a command, the command wins.
 - **Buttons with the same letter** (item 620): in German, Greek, Polish, Danish, Swedish and Brazilian Portuguese two buttons of the main window had the same Alt letter, and neither of them worked. In Czech and Indonesian one had the H, which halts transmission. Now each has its own.
+- **A band you turn off really disappears, QO-100 included** (item 656, CE3SX): in *View › Mode and band buttons…* the pill you had just turned off stayed blue, as if it were still on, and the QO-100 button stayed on the screen even when unticked. Now QO-100 is turned on and off like any other band, in every view. With **Use QO-100** off, the QO-100 button is no longer there: to have it anyway, turn on its pill.
 
-See «Normal view arrangement and small screens» in the **The main window** chapter and the **Useful shortcuts** chapter.
+See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
 ## Decoding and filters
 
@@ -1462,8 +1463,13 @@ a column on the right edge with **View › Main window arrangement › Bands and
   - *Settings › Extras*, **Main window** box, **Mode and Band rows:** with **Automatic (hidden below 1100 px of window
     width)** (default), **Always shown** and **Always hidden**.
 - Bands can also be turned off in **File › Settings › Frequencies › Bands shown** (as in MSHV): it is the same choice.
-  A band that is turned off also disappears from the band drop-down in the compact and MSHV views; its frequencies stay
-  in the list.
+  A band that is turned off disappears from every view and from the band drop-down lists; its frequencies stay in the
+  list.
+- **If you turn off the band in use** only what you see changes: radio, frequency and mode stay where they are. Where the
+  band is a drop-down list, its name stays written in grey until you change band.
+- **QO-100** (since 1.13.0) is a band like the others, but it is off by default. You turn it on and off with its pill, with
+  the **QO-100** box in **Bands shown** or with **Use QO-100** in *Settings › QO-100*. The pill and the box only show the
+  button: the other QO-100 choices do not change.
 
 In the normal view the profile is chosen from the **profile pill** in the blue bar at the top, right after the title
 (see «Station profiles»). If the blue bar is narrow, first the subtitle gives way, then the «Mode» and «Band» labels in
@@ -4196,7 +4202,7 @@ The QSO goes into the log as LoTW wants it: uplink in FREQ/BAND, downlink in FRE
 
 If you receive QO-100 with an SDR on the feed, there is the **Settings › QO-100** tab (after Frequencies).
 
-1. Tick **«Use QO-100 (narrowband transponder)»**: NBMODES chooses the QO-100 crossband pair by itself and shows the **QO-100** band button.
+1. Tick **«Use QO-100 (narrowband transponder)»**: NBMODES chooses the QO-100 crossband pair by itself and shows the **QO-100** band button. If you untick it, the button disappears.
 2. In the **Starting dial:** drop-down choose what to use: «FT8 and FT4», «FT8 only» or «FT4 only».
 3. **LNB LO:** (usually 9750 MHz; it is the same transverter offset as in **File › SDR receive source…**). The uplink is always the downlink − 8089.500 MHz.
 4. **Beacon alignment**: **«Continuous automatic lock to the PSK beacon»**, with **Search within:**, **Current correction:**, **Without beacon:** «keep the last correction» or «go back to zero», and the **Reset the correction** button.

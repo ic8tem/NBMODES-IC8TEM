@@ -287,6 +287,7 @@
 #include <QThreadPool>
 #include <QElapsedTimer>
 #include "widgets/NbmBandVisibility.hpp"   // IC8TEM-Claude (9/12, voce 18)
+#include "widgets/NbmChoicePill.hpp"       // voce 656: pillola che si accende e si spegne
 #include "widgets/NbmCompactBarFit.hpp"     // IC8TEM-Claude (10/12, voce 104)
 #include "widgets/NbmFt8Activity.hpp"       // IC8TEM-Claude (10/12, voce 112)
 #include "widgets/NbmFalseDecode.hpp"       // IC8TEM-Claude (11/12, voce 11)
@@ -2386,6 +2387,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
 
   // voce 407: la banda corrente (stile, non spunta) per la tendina della riga unica; il pulsante «Stato» della barra
   bars->setSelectedTest ([] (QWidget const * w) {return nbmIsSelectedPill (w);});
+  bars->setBandNow ([this] {return nbmBandNow ();});   // voce 656
   connect (bars, &nbm::TopBars::asideToggled, this, [this] (bool shown) {
       m_settings->setValue ("NBM/Layout/AsideStayOpen", shown);
       LOG_INFO ("Vista normale: colonna Stato " << (shown ? "riaperta dall'operatore" : "di nuovo piegata"));
@@ -2393,28 +2395,24 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     });
 
   // ---------------------------------------------------------------- fascia Banda
-  bars->adoptBandButtons ({
-      {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12, ui->pb10},
-      {ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70, ui->pb432, ui->pb902,
-       ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pbQO100, ui->pb10G, ui->pb24G}
-    });
-
-  // bande con l'unita', come nel bozzetto (160 m ... 70 cm, 23 cm, 3 cm)
+  // i pulsanti, i due gruppi e le scritte (160 m ... 70 cm, 23 cm, 3 cm) vengono dalla tabella delle bande (voce 656)
   {
-    QList<QPair<QPushButton *, QString>> const names {
-      {ui->pb160, "160 m"}, {ui->pb80, "80 m"}, {ui->pb60, "60 m"}, {ui->pb40, "40 m"}, {ui->pb30, "30 m"},
-      {ui->pb20, "20 m"}, {ui->pb17, "17 m"}, {ui->pb15, "15 m"}, {ui->pb12, "12 m"}, {ui->pb10, "10 m"},
-      {ui->pb8, "8 m"}, {ui->pb6, "6 m"}, {ui->pb50, "6 m"}, {ui->pb4, "4 m"}, {ui->pb2, "2 m"}, {ui->pb144, "2 m"},
-      {ui->pb220, "1,25 m"}, {ui->pb70, "70 cm"}, {ui->pb432, "70 cm"}, {ui->pb902, "33 cm"}, {ui->pb23, "23 cm"},
-      {ui->pb13, "13 cm"}, {ui->pb9, "9 cm"}, {ui->pb5G, "6 cm"}, {ui->pbQO100, "QO-100"}, {ui->pb10G, "3 cm"}, {ui->pb24G, "1,25 cm"}};
-    for (auto const& n : names)
-      if (n.first)
+    QList<QList<QPushButton *>> groups;
+    for (auto const& g : nbm::bandButtonGroups ())
+      {
+        groups << QList<QPushButton *> {};
+        for (int i : g) if (auto * b = nbmBandPills ()[i]) groups.last () << b;
+      }
+    bars->adoptBandButtons (groups);
+    for (int i = 0; i < nbmBandPills ().size (); ++i)
+      if (auto * b = nbmBandPills ()[i])
         {
           // IC8TEM-Claude (9/12, voce 45): segno LRM invisibile da destra a sinistra, se no «m 160» (anche nella
           // tendina Banda della compatta, che copia questi testi)
-          n.first->setText (QGuiApplication::layoutDirection () == Qt::RightToLeft ? QChar {0x200E} + n.second : n.second);
+          auto const name = QString::fromLatin1 (nbm::bandButtons ()[i].label);
+          b->setText (QGuiApplication::layoutDirection () == Qt::RightToLeft ? QChar {0x200E} + name : name);
           // larghezza ricalcolata col nome nuovo (rc4d: "160 m" tagliato perche' misurato su "160m")
-          nbmFitBandPill (n.first);
+          nbmFitBandPill (b);
         }
   }
   nbmArrangeMenus ();
@@ -5700,9 +5698,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // misura a quella della colonna e ritorno, con la ridisposizione di tutta la finestra
         auto const * sideBars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
         if (!(sideBars && sideBars->isSide ()))
-        for (auto * b : {ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20, ui->pb17, ui->pb15, ui->pb12,
-                         ui->pb10, ui->pb8, ui->pb6, ui->pb50, ui->pb4, ui->pb2, ui->pb144, ui->pb220, ui->pb70,
-                         ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G, ui->pbQO100, ui->pb10G, ui->pb24G})
+        for (auto * b : nbmBandPills ())
           if (b && b->isVisible ()) nbmFitBandPill (b);
         // IC8TEM-Claude (4/12): in colonna le pillole delle bande tornano larghe come quelle dei modi
         if (auto * tb = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) tb->refreshSideWidths ();
@@ -6804,15 +6800,12 @@ void MainWindow::nbmApplyLogFilter ()
 void MainWindow::nbmApplyTooltips ()
 {
   auto tip = [] (QWidget * w, QString const& t) {if (w && w->toolTip ().isEmpty ()) w->setToolTip (t);};
-  struct B {QPushButton * b; char const * band;};
-  for (auto const& x : {B {ui->pb160, "160 m"}, B {ui->pb80, "80 m"}, B {ui->pb60, "60 m"}, B {ui->pb40, "40 m"},
-                        B {ui->pb30, "30 m"}, B {ui->pb20, "20 m"}, B {ui->pb17, "17 m"}, B {ui->pb15, "15 m"},
-                        B {ui->pb12, "12 m"}, B {ui->pb10, "10 m"}, B {ui->pb6, "6 m"}, B {ui->pb4, "4 m (70 MHz)"},
-                        B {ui->pb8, "8 m (40 MHz)"}, B {ui->pb2, "2 m"}, B {ui->pb70, "70 cm"}, B {ui->pb23, "23 cm"},
-                        B {ui->pb13, "13 cm"}, B {ui->pb9, "9 cm"}, B {ui->pb144, "2 m"}, B {ui->pb432, "70 cm"},
-                        B {ui->pb50, "6 m"}, B {ui->pb220, "1.25 m"}, B {ui->pb902, "33 cm"}, B {ui->pb5G, "6 cm"},
-                        B {ui->pb10G, "3 cm"}, B {ui->pb24G, "1.2 cm"}, B {ui->pbQO100, "QO-100"}})
-    tip (x.b, tr ("Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)").arg (QString::fromLatin1 (x.band)));
+  for (int i = 0; i < nbmBandPills ().size (); ++i)
+    {
+      auto const& row = nbm::bandButtons ()[i];
+      tip (nbmBandPills ()[i], tr ("Go to the %1 band on the frequency of the current mode (frequencies: File › Settings › Frequencies)")
+                                 .arg (QString::fromLatin1 (row.tip ? row.tip : row.label)));
+    }
   tip (ui->tx1, tr ("Message 1: his call, my call and my locator"));
   tip (ui->tx2, tr ("Message 2: report"));
   tip (ui->tx3, tr ("Message 3: R plus report"));
@@ -12377,6 +12370,7 @@ void MainWindow::nbmFillCompactCombos (bool force)
     int cur = -1;
     for (int i = 0; i < list.size (); ++i) if (list[i]->isChecked () || nbmIsSelectedPill (list[i])) cur = i;
     if (cb->currentIndex () != cur) {QSignalBlocker blk {cb}; cb->setCurrentIndex (cur);}
+    nbm::showBandNow (cb, cur < 0 ? nbmBandNow () : QString {});   // voce 656: in uso ma tolta dalle pillole
   }
   // modi (senza quelli nascosti in «Pulsanti di modi e bande»)
   {
@@ -12495,7 +12489,7 @@ void MainWindow::nbmRefreshCompactBar ()
   if (mk.compactView)
     {
       QString const inst = nbm::instance::nameFromAppName (QApplication::applicationName ());
-      QString const band = mk.compactBand ? mk.compactBand->currentText () : QString {};
+      QString const band = nbmBandNow ();   // voce 656: anche quando la sua pillola e' tolta
       QString const title = QStringLiteral ("NBMODES%1   %2%3 · %4").arg (inst.isEmpty () ? QString {} : QStringLiteral (" · ") + inst)
           .arg (band.isEmpty () ? QString {} : band + QStringLiteral (" · ")).arg (m_mode).arg (tr ("compact view"));
       if (windowTitle () != title) setWindowTitle (title);
@@ -17276,6 +17270,7 @@ void MainWindow::nbmFilterDialog ()
   auto pillButton = [&] (QString const& text, QWidget * parent) {
       auto * b = new QPushButton {text, parent};
       b->setCheckable (true);
+      b->setAutoDefault (false);   // voce 656: spenta e' spenta (vedi NbmChoicePill.hpp)
       b->setProperty ("nbmPill", true);
       b->setMinimumWidth (pillWidth (b));
       return b;
@@ -22633,14 +22628,7 @@ void MainWindow::nbmModeButtonsDialog ()
   flow->setSpacing (6);
   auto const hidden = m_settings->value ("NBM/HiddenModes").toStringList ();
   QList<QPushButton *> pills;
-  auto makePill = [] (QString const& text, QWidget * parent, bool on) {
-      auto * b = new QPushButton {text, parent};
-      b->setCheckable (true);
-      b->setProperty ("nbmPill", true);
-      b->setChecked (on);
-      b->setMinimumWidth (b->sizeHint ().width () + 8);
-      return b;
-    };
+  auto makePill = [] (QString const& text, QWidget * parent, bool on) {return nbm::choicePill (text, parent, on);};   // voce 656
   for (auto const& m : bars->modeNames ())
     {
       auto * b = makePill (m, box, !hidden.contains (m));
@@ -22650,35 +22638,26 @@ void MainWindow::nbmModeButtonsDialog ()
   v->addWidget (box);
   // bande: una pillola per banda. WSJT-X ha due pulsanti per 6 m, 2 m e 70 cm (pb6/pb50, pb2/pb144,
   // pb70/pb432: uno nel gruppo HF, l'altro nel gruppo VHF/UHF), con lo stesso nome: spegnere «6 m»
-  // nasconde tutti e due. Chiavi salvate = nomi dei pulsanti (pb160 …)
-  auto const hiddenBands = m_settings->value ("NBM/HiddenBands").toStringList ();
+  // nasconde tutti e due. Accesa = si vede; la regola e' una sola (nbm::bandWanted, voce 656)
+  auto const bandsBefore = nbm::bandChoice (*m_settings);
   QList<QPushButton *> bandPills;
-  QMap<QString, QStringList> keysByLabel;
-  QStringList hfLabels, vhfLabels;
-  auto const groups = bars->bandGroups ();
+  auto const groups = nbm::bandButtonGroups ();
   for (int gi = 0; gi < groups.size (); ++gi)
-    for (auto * src : groups[gi])
-      {
-        if (!src) continue;
-        auto const label = src->text ();
-        if (!keysByLabel.contains (label)) (gi == 0 ? hfLabels : vhfLabels) << label;
-        keysByLabel[label] << src->objectName ();
-      }
-  for (int gi = 0; gi < 2; ++gi)
     {
-      auto const& labels = gi == 0 ? hfLabels : vhfLabels;
-      if (labels.isEmpty ()) continue;
       auto * bbox = new QGroupBox {gi == 0 ? tr ("Bands HF") : tr ("Bands VHF / UHF"), &dlg};
       auto * grid = new QGridLayout {bbox};
       grid->setSpacing (6);
       int n = 0;
-      for (auto const& label : labels)
+      QStringList done;
+      for (int row : groups[gi])
         {
-          auto const keys = keysByLabel.value (label);
-          bool on = true;
-          for (auto const& k : keys) if (hiddenBands.contains (k)) on = false;
-          auto * b = makePill (label, bbox, on);
-          b->setProperty ("nbmBandKeys", keys);
+          auto const& def = nbm::bandButtons ()[row];
+          auto const band = QString::fromLatin1 (def.adif);
+          if (done.contains (band)) continue;
+          done << band;
+          auto * b = makePill (nbmBandPills ()[row] ? nbmBandPills ()[row]->text () : QString::fromLatin1 (def.label), bbox,
+                               nbm::bandWanted (def, bandsBefore));
+          b->setProperty ("nbmBand", band);
           grid->addWidget (b, n / kCols, n % kCols);
           ++n;
           bandPills << b;
@@ -22710,16 +22689,15 @@ void MainWindow::nbmModeButtonsDialog ()
   if (m_settings->value ("NBM/EmeView/On", false).toBool ()) nbmSetEmeView (true, false);
   else bars->setHiddenModes (off);
   LOG_INFO ("Pulsanti dei modi: nascosti " << (off.isEmpty () ? QString {"nessuno"} : off.join (", ")).toStdString ());
-  QStringList offBands, offBandNames;
+  auto bandsNow = bandsBefore;
+  bandsNow.made = true;   // «Applica» e' una scelta anche senza toccare niente
   for (auto * b : bandPills)
-    if (!b->isChecked ())
-      {
-        offBands << b->property ("nbmBandKeys").toStringList ();
-        offBandNames << b->text ();
-      }
-  m_settings->setValue ("NBM/HiddenBands", offBands);
+    {
+      auto const band = b->property ("nbmBand").toString ();
+      if (b->isChecked () != nbm::bandWanted (band, bandsBefore)) bandsNow = nbm::withBand (bandsNow, band, b->isChecked ());
+    }
+  nbm::saveBandChoice (*m_settings, bandsBefore, bandsNow);
   nbmApplyHiddenBands ();
-  LOG_INFO ("Pulsanti delle bande: nascosti " << (offBandNames.isEmpty () ? QString {"nessuno"} : offBandNames.join (", ")).toStdString ());
 }
 
 // IC8TEM-Claude (9/12, voce 18 «mostra/nascondi le bande come MSHV»): applica NBM/HiddenBands (scritta dalle pillole
@@ -22728,14 +22706,24 @@ void MainWindow::nbmModeButtonsDialog ()
 void MainWindow::nbmApplyHiddenBands ()
 {
   auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
-  if (!bars) return;
-  auto const hidden = m_settings->value ("NBM/HiddenBands").toStringList ();
-  bars->setHiddenBands (hidden);
+  auto const unwanted = nbm::unwantedBandButtons (nbm::bandChoice (*m_settings));   // voce 656: anche QO-100 non in uso
+  if (bars) bars->setHiddenBands (unwanted);
   check_button_color ();          // rimostra quelle riaccese (gruppo HF o VHF/UHF del momento)
+  if (!bars) return;
   bars->refreshSideWidths ();
   if (m_nbmMock && (m_nbmMock->compactView || m_nbmMock->mshvView)) nbmFillCompactCombos (true);
-  auto const bands = nbm::hiddenBandsFromButtons (hidden);
+  auto const bands = nbm::hiddenBandsFromButtons (unwanted);
   LOG_INFO ("Bande nascoste: " << (bands.isEmpty () ? QString {"nessuna"} : bands.join (", ")).toStdString ());
+}
+
+// IC8TEM-Claude (22/12, voce 656): la banda in uso come sta scritta sulla sua pillola, anche se la pillola e' stata tolta
+QString MainWindow::nbmBandNow () const
+{
+  auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
+  for (auto const& b : nbm::bandButtons ())
+    if (nbm::sameBand (b, band))
+      return QGuiApplication::layoutDirection () == Qt::RightToLeft ? QChar {0x200E} + QString::fromLatin1 (b.label) : QString::fromLatin1 (b.label);
+  return band;
 }
 
 // ---------------------------------------------------------------- #8 chat KST (ON4KST)

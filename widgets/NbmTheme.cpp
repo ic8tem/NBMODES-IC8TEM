@@ -200,6 +200,11 @@ QDialog QToolButton::menu-indicator, QMainWindow QToolButton::menu-indicator { i
 QDialog QToolButton::menu-button, QMainWindow QToolButton::menu-button { border: 0; width: 18px; }
 QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
+/* IC8TEM-Claude (22/12, voce 656, IC8TEM: «se io clicco su una pillola delle bande, essa non si spegne del tutto, e rimane
+   visibile»): la pillola appena spenta ha il fuoco e il mouse sopra, e le due regole qui sopra la lasciavano blu. Spenta e'
+   spenta: del fuoco e del mouse resta solo il bordo */
+QDialog QPushButton[nbmPill="true"]:!checked { background-color: @pill@; color: @pillfore@; }
+QDialog QPushButton[nbmPill="true"]:focus { border: 1px solid @accent@; }
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ): finestra principale piu' compatta (vedi sopra, pulsanti nbmBig); i campi hanno gia'
    1 px interno sopra e sotto: minimo 18 px e niente margine verticale. Ai QToolButton Qt aggiunge 3 px DOPO il minimo:
    minimo 15 px (15 + 3 + bordo = 20). Tutti 20 px con un carattere da 13-14 px (prova test_nbm_button_height) */
