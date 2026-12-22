@@ -1,0 +1,218 @@
+// NBMODES-IC8TEM - profili completi: radio, audio e tutte le impostazioni (GPLv3)
+//
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB con la voce 437; IC8TEM: «un sistema
+// di profili pesante che cambi impostazioni del programma, radio, audio, etc..»): sono le Configurazioni di WSJT-X
+// (MultiSettings). Il profilo in uso sta in cima al .ini, gli altri in [MultiSettings] <nome>/...; il cambio chiude e
+// riapre la finestra nello stesso programma. Qui solo decisioni pure e lettura del .ini, cosi' si provano senza la
+// finestra principale (test_nbm_full_profiles, test_nbm_multi_settings).
+#ifndef NBM_FULL_PROFILES_HPP__
+#define NBM_FULL_PROFILES_HPP__
+
+#include <QFileInfo>
+#include <QSettings>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <QVariantMap>
+
+namespace nbm
+{
+  namespace fullprof
+  {
+    constexpr char const * kRoot = "MultiSettings";
+    constexpr char const * kCurrentName = "CurrentName";
+    constexpr char const * kPlaceHolder = "MultiSettingsPlaceHolder";
+    // gruppo comune a tutti i profili completi: il nome contiene «MultiSettings», e per questo ne' un cambio di profilo ne'
+    // una copia lo toccano (nemmeno nelle versioni vecchie), ma non e' un profilo
+    constexpr char const * kShared = "NbmMultiSettingsShared";
+
+    // «MultiSettings/CurrentName» e «MultiSettings/<nome>»
+    inline QString currentKey () {return QLatin1String (kRoot) + QLatin1Char ('/') + QLatin1String (kCurrentName);}
+    inline QString groupOf (QString const& name) {return QLatin1String (kRoot) + QLatin1Char ('/') + name;}
+
+    // «&» nei nomi: per WSJT-X erano titoli di menu, quindi nel .ini sta «&&»
+    inline QString shown (QString name) {return name.replace (QStringLiteral ("&&"), QStringLiteral ("&"));}
+    inline QString toStore (QString typed) {return typed.trimmed ().replace (QLatin1Char ('&'), QStringLiteral ("&&"));}
+
+    // voce 570: le versioni di prima, con la finestra «Rinomina» aperta, salvavano nel posto sbagliato: dentro [MultiSettings]
+    // e' rimasto qualche gruppo del programma (NBM, Common...) che non e' un profilo. Un profilo vero ha dentro i gruppi del
+    // programma, o il segnaposto di un profilo azzerato. Nel dubbio si mostra: un profilo non deve mai sparire
+    inline bool realProfile (QString const& name, QStringList const& inside, bool placeHolder, QStringList const& programGroups)
+    {
+      if (placeHolder) return true;
+      for (auto const& g : {QStringLiteral ("Configuration"), QStringLiteral ("Common"), QStringLiteral ("MainWindow")})
+        if (inside.contains (g, Qt::CaseInsensitive)) return true;
+      return !programGroups.contains (name, Qt::CaseInsensitive);
+    }
+
+    inline QString currentName (QSettings& s)
+    {
+      return s.value (currentKey ()).toString ();
+    }
+
+    // nomi (come nel .ini) di tutti i profili, quello in uso compreso, in ordine alfabetico. «s» senza gruppi aperti
+    inline QStringList names (QSettings& s)
+    {
+      QStringList programGroups {s.childGroups ()};
+      programGroups << QStringLiteral ("Common") << QStringLiteral ("MainWindow") << QStringLiteral ("NBM") << QStringLiteral ("Splash");
+      QStringList r;
+      auto const current = currentName (s);
+      if (!current.isEmpty ()) r << current;
+      s.beginGroup (QLatin1String (kRoot));
+      for (auto const& name : s.childGroups ())
+        {
+          if (r.contains (name, Qt::CaseSensitive)) continue;
+          s.beginGroup (name);
+          bool const real = realProfile (name, s.childGroups (), s.contains (QLatin1String (kPlaceHolder)), programGroups);
+          s.endGroup ();
+          if (real) r << name;
+        }
+      s.endGroup ();
+      r.sort (Qt::CaseInsensitive);
+      return r;
+    }
+
+    // profilo chiesto all'avvio (--config) o via UDP: prima il nome esatto, poi senza badare a maiuscole, spazi e «&». «» = non c'e'
+    inline QString findName (QString const& wanted, QStringList const& all)
+    {
+      if (all.contains (wanted)) return wanted;
+      auto const w = shown (wanted).trimmed ();
+      if (!w.isEmpty ())
+        for (auto const& n : all) if (0 == shown (n).trimmed ().compare (w, Qt::CaseInsensitive)) return n;
+      return {};
+    }
+
+    constexpr int kMaxName = 40;
+
+    // perche' un nome scritto dall'operatore non va («» = va bene). I nomi sono gruppi del .ini, che su Windows non
+    // distingue maiuscole e minuscole; reserved = chiavi di [MultiSettings] e gruppi che non sono profili
+    inline QString nameProblem (QString const& typed, QStringList const& taken, QStringList const& reserved)
+    {
+      auto const name = typed.trimmed ();
+      if (name.isEmpty ()) return QStringLiteral ("name");
+      if (name.contains (QLatin1Char ('/')) || name.contains (QLatin1Char ('\\'))) return QStringLiteral ("chars");
+      for (auto const& list : {taken, reserved})
+        for (auto const& t : list)
+          if (0 == shown (t).trimmed ().compare (name, Qt::CaseInsensitive)) return QStringLiteral ("used");
+      return {};
+    }
+
+    // perche' adesso non si cambia: la finestra si chiude e si riapre, quindi niente di quello che e' in corso deve andare
+    // perso (IC8TEM: «mai in TX»). L'ordine e' quello in cui l'operatore puo' rimediare
+    struct Station
+    {
+      bool transmitting {false};   // in aria, o PTT ancora giu' nella coda
+      bool enableTx {false};
+      bool tune {false};           // Tune o taratura ALC
+      bool tuner {false};          // accordatore della radio
+      bool multiAnswer {false};    // stazioni in corso o in coda nella Multi Answer
+      bool hunt {false};
+      bool callArm {false};        // Aggancio
+      bool qso {false};
+      bool logWindow {false};
+      bool logQueue {false};
+      bool importing {false};      // importazione di QSO
+      bool window {false};         // finestra o menu aperti: solo per un cambio chiesto da un altro programma
+    };
+    enum class Busy {No, Tx, EnableTx, Tuner, MultiAnswer, Hunt, CallArm, Qso, LogWindow, LogQueue, Importing, Window};
+
+    inline Busy busy (Station const& s)
+    {
+      if (s.transmitting && !s.tune) return Busy::Tx;
+      if (s.enableTx || s.tune) return Busy::EnableTx;
+      if (s.tuner) return Busy::Tuner;
+      if (s.hunt) return Busy::Hunt;
+      if (s.multiAnswer) return Busy::MultiAnswer;
+      if (s.callArm) return Busy::CallArm;
+      if (s.qso) return Busy::Qso;
+      if (s.logWindow) return Busy::LogWindow;
+      if (s.logQueue) return Busy::LogQueue;
+      if (s.importing) return Busy::Importing;
+      if (s.window) return Busy::Window;
+      return Busy::No;
+    }
+
+    // la stessa causa nel registro verboso (sempre in italiano)
+    inline char const * busyLog (Busy b)
+    {
+      switch (b)
+        {
+        case Busy::No: return "";
+        case Busy::Tx: return "si sta trasmettendo";
+        case Busy::EnableTx: return "Abilita TX o Tune accesi";
+        case Busy::Tuner: return "accordatore in corso";
+        case Busy::MultiAnswer: return "Multi Answer in corso";
+        case Busy::Hunt: return "Caccia accesa";
+        case Busy::CallArm: return "Aggancio acceso";
+        case Busy::Qso: return "QSO in corso";
+        case Busy::LogWindow: return "finestra Log QSO aperta";
+        case Busy::LogQueue: return "QSO da registrare";
+        case Busy::Importing: return "importazione di QSO in corso";
+        case Busy::Window: return "finestra aperta nel programma";
+        }
+      return "";
+    }
+
+    inline QString cut (QString const& s, int max)
+    {
+      return s.size () > max ? s.left (max - 1).trimmed () + QChar {0x2026} : s;
+    }
+
+    // testo del pulsante: con un solo profilo completo il leggero, come prima; con di piu' tutti e due, il leggero per primo
+    inline QString buttonText (QString const& light, QString const& full, int fulls)
+    {
+      if (fulls < 2 || 0 == light.compare (full, Qt::CaseInsensitive)) return cut (light, 14);
+      return cut (light, 12) + QStringLiteral (" · ") + cut (full, 12);
+    }
+
+    // quale radio e' e dove e' attaccata (gruppo Configuration)
+    inline QVariantMap rigOf (QSettings& s)
+    {
+      auto const rig = s.value (QStringLiteral ("Configuration/Rig")).toString ();
+      QVariantMap r;
+      if (rig.isEmpty () || rig == QLatin1String ("None")) return r;   // senza CAT le porte rimaste scritte non contano
+      r.insert (QStringLiteral ("Rig"), rig);
+      for (auto const& k : {"CATSerialPort", "CATNetworkPort", "CATTCIPort", "CATUSBPort"})
+        r.insert (QLatin1String (k), s.value (QLatin1String ("Configuration/") + QLatin1String (k)).toString ());
+      return r;
+    }
+
+    // la frequenza di adesso resta solo se la radio e il modo sono gli stessi: con un'altra radio o un altro modo vale
+    // quella salvata nel profilo (14,074 MHz non ha senso sulla radio dei 2 m ne' in MSK144)
+    inline bool keepDial (QVariantMap const& rigBefore, QString const& modeBefore, QVariantMap const& rigNow, QString const& modeNow
+                          , QVariant const& dial)
+    {
+      return dial.toULongLong () > 0 && !modeBefore.isEmpty () && modeBefore == modeNow && rigBefore == rigNow;
+    }
+
+    // --config=<nome> insieme a --rig-name=<istanza>: se quell'istanza non ha il profilo ma l'istanza principale si', se ne fa una
+    // copia nel suo .ini (nuovo: il profilo diventa quello in uso; gia' pieno: si aggiunge agli altri). Il .ini della principale
+    // si legge soltanto. Vero se ha copiato
+    inline bool borrow (QString const& baseIni, QString const& ini, QString const& wanted)
+    {
+      if (wanted.trimmed ().isEmpty () || ini.isEmpty () || !QFileInfo::exists (baseIni)
+          || QFileInfo {baseIni} == QFileInfo {ini}) return false;
+      QSettings to {ini, QSettings::IniFormat};
+      if (!findName (wanted, names (to)).isEmpty ()) return false;
+      QSettings from {baseIni, QSettings::IniFormat};
+      auto const name = findName (wanted, names (from));
+      if (name.isEmpty ()) return false;
+      QVariantMap all;
+      bool const inUse = name == currentName (from);
+      if (!inUse) from.beginGroup (groupOf (name));
+      for (auto const& k : from.allKeys ())
+        if (!k.contains (QLatin1String (kRoot))) all.insert (k, from.value (k));
+      if (!inUse) from.endGroup ();
+      if (all.isEmpty ()) return false;
+      bool const fresh = to.allKeys ().isEmpty ();
+      if (fresh) to.setValue (currentKey (), name);
+      else to.beginGroup (groupOf (name));
+      for (auto i = all.constBegin (); i != all.constEnd (); ++i) to.setValue (i.key (), i.value ());
+      if (!fresh) to.endGroup ();
+      to.sync ();
+      return QSettings::NoError == to.status ();
+    }
+  }
+}
+
+#endif

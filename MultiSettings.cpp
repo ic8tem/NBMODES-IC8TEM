@@ -26,9 +26,11 @@
 #include <QLabel>
 #include <QList>
 #include <QMetaObject>
+#include <QPointer>
 
 #include "SettingsGroup.hpp"
 #include "widgets/NbmAppSettings.hpp"
+#include "widgets/NbmFullProfiles.hpp"   // voce 650
 #include "PerformanceTrace.hpp"
 #include "qt_helpers.hpp"
 #include "widgets/MessageBox.hpp"
@@ -167,8 +169,18 @@ public:
   // switch to this configuration
   void select_configuration (QString const& target_name);
 
+  // voce 650
+  bool copy_current (QString const& new_name);
+  bool rename (QString const& name, QString const& new_name);
+  bool remove (QString const& name);
+  void open (QString const& config_name);   // --config
+  QString missing_;             // --config: nome che non c'e'
+
 private:
   using Dictionary = QMap<QString, QVariant>;
+
+  void rebuild_menu ();         // voce 650: i nomi sono cambiati fuori dal menu
+  bool move_group (QString const& name, QString const& new_name);   // voce 650
 
   // create a configuration maintenance sub menu
   QMenu * create_sub_menu (QMenu * parent,
@@ -180,6 +192,7 @@ private:
 
   // write the settings values from the dictionary to the current group
   void load_from (Dictionary const&, bool add_placeholder = true);
+  void insert (Dictionary const&, bool add_placeholder);   // voce 650: come load_from, senza scrivere il file
 
   // clone this configuration
   void clone_configuration (QMenu *, QMenu const *);
@@ -214,6 +227,7 @@ private:
   QMainWindow * refused_window_ {nullptr};
   PerformanceTrace::RunId restart_run_ {0};
   QActionGroup * configurations_group_;
+  QPointer<QMenu> menu_;        // voce 650
 };
 
 #include "MultiSettings.moc"
@@ -301,6 +315,61 @@ bool MultiSettings::cancelRestart ()
   return m_->cancel_restart ();
 }
 
+// IC8TEM-Claude (22/12, voce 650): un secondo QSettings sullo stesso file vede subito quello che il primo ha appena scritto (Qt
+// tiene una copia sola per processo) e non dipende dal gruppo che il programma puo' avere aperto in quel momento
+QStringList MultiSettings::configurations () const
+{
+  QSettings s {m_->settings_.fileName (), QSettings::IniFormat};
+  return nbm::fullprof::names (s);
+}
+
+QVariant MultiSettings::configuration_value (QString const& name, QString const& key, QVariant const& default_value) const
+{
+  QSettings s {m_->settings_.fileName (), QSettings::IniFormat};
+  return s.value (name == m_->current_ ? key : nbm::fullprof::groupOf (name) + '/' + key, default_value);
+}
+
+QString MultiSettings::name_problem (QString const& typed, QString const& renaming) const
+{
+  QSettings s {m_->settings_.fileName (), QSettings::IniFormat};
+  auto taken = nbm::fullprof::names (s);
+  taken.removeOne (renaming);   // «qo-100» puo' diventare «QO-100»
+  s.beginGroup (multi_settings_root_group);
+  auto reserved = s.childKeys () + s.childGroups ();
+  s.endGroup ();
+  reserved.removeOne (renaming);
+  reserved << multi_settings_current_name_key << multi_settings_place_holder_key;
+  return nbm::fullprof::nameProblem (typed, taken, reserved);
+}
+
+bool MultiSettings::copy_configuration (QString const& new_name)
+{
+  return name_problem (nbm::fullprof::shown (new_name)).isEmpty () && m_->copy_current (new_name);
+}
+
+bool MultiSettings::rename_configuration (QString const& name, QString const& new_name)
+{
+  return name_problem (nbm::fullprof::shown (new_name), name).isEmpty () && m_->rename (name, new_name);
+}
+
+bool MultiSettings::remove_configuration (QString const& name)
+{
+  return m_->remove (name);
+}
+
+void MultiSettings::open_configuration (QString const& name)
+{
+  m_->settings_.sync ();   // l'altra copia, chiudendosi, puo' averlo riscritto
+  m_->current_ = m_->settings_.value (nbm::fullprof::currentKey (), m_->current_).toString ();
+  m_->open (name);
+  m_->settings_.sync ();
+}
+
+QString MultiSettings::missing_configuration () const
+{
+  return m_->missing_;
+}
+
 MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_name,
                            QString const& settings_file)
   : settings_ {settings_file.isEmpty () ? settings_path () : settings_file, QSettings::IniFormat}
@@ -345,10 +414,8 @@ MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_n
     }
 
   // bootstrap
-  QStringList available_configurations;
   {
     SettingsGroup alternatives {&settings_, multi_settings_root_group};
-    available_configurations = settings_.childGroups ();
     // use last selected configuration
     current_ = settings_.value (multi_settings_current_name_key).toString ();
     if (!current_.size ())
@@ -359,20 +426,29 @@ MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_n
       }
   }
 
-  if (config_name.size () && available_configurations.contains (config_name) && config_name != current_)
+  open (config_name);
+  settings_.sync ();
+}
+
+// IC8TEM-Claude (22/12, voce 650): il nome di --config anche con maiuscole diverse; se non c'e', la finestra lo dice
+void MultiSettings::impl::open (QString const& config_name)
+{
+  if (config_name.isEmpty ()) return;
+  auto const wanted = nbm::fullprof::findName (config_name, nbm::fullprof::names (settings_));
+  missing_ = wanted.isEmpty () ? config_name : QString {};
+  if (wanted.size () && wanted != current_)
     {
       // switch to specified configuration
       {
         SettingsGroup alternatives {&settings_, multi_settings_root_group};
         // save the target settings
-        SettingsGroup target_group {&settings_, config_name};
+        SettingsGroup target_group {&settings_, wanted};
         new_settings_ = get_settings ();
       }
-      current_ = config_name;
+      current_ = wanted;
       reposition_type_ = RepositionType::save_and_replace;
       reposition ();
     }
-  settings_.sync ();
 }
 
 // do actions that can only be done once all the windows are closed
@@ -390,7 +466,7 @@ bool MultiSettings::impl::reposition ()
         // get the current configuration name
         auto const& previous_group_name = settings_.value (multi_settings_current_name_key, tr (default_string)).toString ();
         SettingsGroup save_group {&settings_, previous_group_name};
-        load_from (saved_settings);
+        insert (saved_settings, true);
       }
       // fall through
     case RepositionType::replace:
@@ -403,7 +479,9 @@ bool MultiSettings::impl::reposition ()
             }
         }
       // insert the new settings
-      load_from (new_settings_, false);
+      // IC8TEM-Claude (22/12, voce 650): il file si scrive una volta sola, in fondo, col nome nuovo. Prima si scriveva anche a
+      // meta': un programma morto li' ripartiva col nome vecchio e le impostazioni nuove, e al cambio dopo perdeva quelle vecchie
+      insert (new_settings_, false);
       if (!new_settings_.size ())
         {
           // if we are clearing the current settings then we must
@@ -445,6 +523,7 @@ bool MultiSettings::impl::reposition ()
 void MultiSettings::impl::create_menu_actions (QMainWindow * main_window, QMenu * menu)
 {
   main_window_ = main_window;
+  menu_ = menu;   // voce 650
   auto const& current_group = settings_.group ();
   if (current_group.size ()) settings_.endGroup ();
   SettingsGroup alternatives {&settings_, multi_settings_root_group};
@@ -455,13 +534,10 @@ void MultiSettings::impl::create_menu_actions (QMainWindow * main_window, QMenu 
   // and set as the current configuration
   default_menu->menuAction ()->setChecked (true);
 
-  // get the existing alternatives
-  auto const& available_configurations = settings_.childGroups ();
-
-  // add all the other configurations
-  for (auto const& configuration_name: available_configurations)
+  // add all the other configurations (voce 650: senza i gruppi finiti li' per sbaglio, voce 570)
+  for (auto const& configuration_name: parent_->configurations ())
     {
-      create_sub_menu (menu, configuration_name, configurations_group_);
+      if (configuration_name != current_configuration_name) create_sub_menu (menu, configuration_name, configurations_group_);
     }
 
   if (current_group.size ()) settings_.beginGroup (current_group);
@@ -590,6 +666,12 @@ auto MultiSettings::impl::get_settings () const -> Dictionary
 
 void MultiSettings::impl::load_from (Dictionary const& dictionary, bool add_placeholder)
 {
+  insert (dictionary, add_placeholder);
+  settings_.sync ();
+}
+
+void MultiSettings::impl::insert (Dictionary const& dictionary, bool add_placeholder)
+{
   if (dictionary.size ())
     {
       for (Dictionary::const_iterator iter = dictionary.constBegin ();
@@ -604,7 +686,6 @@ void MultiSettings::impl::load_from (Dictionary const& dictionary, bool add_plac
       // name from disappearing
       settings_.setValue (multi_settings_place_holder_key, QVariant {});
     }
-  settings_.sync ();
 }
 
 void MultiSettings::impl::select_configuration (QString const& target_name)
@@ -867,6 +948,98 @@ void MultiSettings::impl::delete_configuration (QMenu * menu)
     }
   // update the menu
   menu->deleteLater ();
+}
+
+// ---- IC8TEM-Claude (22/12, voce 650): copia, rinomina ed elimina senza menu ne' finestre. Ognuna scrive il file una volta
+// sola, a lavoro finito: se il programma muore a meta' il profilo resta quello di prima ----
+bool MultiSettings::impl::copy_current (QString const& new_name)
+{
+  if (!exit_flag_) return false;   // si sta gia' cambiando
+  QSettings s {settings_.fileName (), QSettings::IniFormat};
+  Dictionary all;
+  for (auto const& key : s.allKeys ())
+    if (!key.contains (multi_settings_root_group)) all[key] = s.value (key);
+  s.beginGroup (nbm::fullprof::groupOf (new_name));
+  for (auto i = all.constBegin (); i != all.constEnd (); ++i) s.setValue (i.key (), i.value ());
+  if (all.isEmpty ()) s.setValue (multi_settings_place_holder_key, QVariant {});
+  s.endGroup ();
+  s.sync ();
+  rebuild_menu ();
+  return QSettings::NoError == s.status ();
+}
+
+bool MultiSettings::impl::move_group (QString const& name, QString const& new_name)
+{
+  QSettings s {settings_.fileName (), QSettings::IniFormat};
+  Dictionary all;
+  s.beginGroup (nbm::fullprof::groupOf (name));
+  for (auto const& key : s.allKeys ()) all[key] = s.value (key);
+  s.remove (QString {});
+  s.endGroup ();
+  if (all.isEmpty ()) return false;
+  s.beginGroup (nbm::fullprof::groupOf (new_name));
+  for (auto i = all.constBegin (); i != all.constEnd (); ++i) s.setValue (i.key (), i.value ());
+  s.endGroup ();
+  s.sync ();
+  return QSettings::NoError == s.status ();
+}
+
+bool MultiSettings::impl::rename (QString const& name, QString const& new_name)
+{
+  if (!exit_flag_) return false;
+  if (name == new_name) return true;
+  if (name == current_)
+    {
+      {
+        QSettings s {settings_.fileName (), QSettings::IniFormat};
+        s.setValue (nbm::fullprof::currentKey (), new_name);
+        s.sync ();
+      }
+      current_ = new_name;
+      rebuild_menu ();
+      Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
+      return true;
+    }
+  if (!parent_->configurations ().contains (name)) return false;
+  bool done {false};
+  if (0 == name.compare (new_name, Qt::CaseInsensitive))
+    {
+      // su Windows «qo-100» e «QO-100» sono la stessa chiave e resterebbe scritto come prima: si passa da un nome provvisorio
+      auto const temporary = new_name + QStringLiteral (" ~");
+      done = move_group (name, temporary) && move_group (temporary, new_name);
+    }
+  else
+    {
+      done = move_group (name, new_name);
+    }
+  rebuild_menu ();
+  return done;
+}
+
+bool MultiSettings::impl::remove (QString const& name)
+{
+  // quello in uso non si elimina, nemmeno scritto con altre maiuscole
+  if (!exit_flag_ || name.isEmpty () || 0 == name.compare (current_, Qt::CaseInsensitive)
+      || !parent_->configurations ().contains (name)) return false;
+  QSettings s {settings_.fileName (), QSettings::IniFormat};
+  s.beginGroup (nbm::fullprof::groupOf (name));
+  s.remove (QString {});
+  s.endGroup ();
+  s.sync ();
+  rebuild_menu ();
+  return QSettings::NoError == s.status ();
+}
+
+void MultiSettings::impl::rebuild_menu ()
+{
+  if (!menu_ || !main_window_) return;
+  for (auto * action : menu_->actions ())
+    if (auto * sub_menu = action->menu ())
+      {
+        menu_->removeAction (action);
+        sub_menu->deleteLater ();
+      }
+  create_menu_actions (main_window_, menu_);
 }
 
 void MultiSettings::impl::restart (RepositionType type, PerformanceTrace::RunId run)

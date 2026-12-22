@@ -27,6 +27,7 @@
 #include <QTextCharFormat>
 #include <QTextCursor>
 #include <QTextBlock>
+#include <QTextDocumentFragment>
 #include <QMenu>
 #include <QAction>
 #include <QListIterator>
@@ -1032,6 +1033,91 @@ void DisplayText::mouseDoubleClickEvent (QMouseEvent * event)
 void DisplayText::insertLineSpacer(QString const& line)
 {
   insertText (line, "#d3d3d3");
+}
+
+// IC8TEM-Claude (22/12, voce 650): si passa il documento e non il testo: i segni di fine riga e il pallino stanno nello stato e
+// nei dati dei blocchi, che una copia del testo perde; e mille righe si spostano in un istante anche su un PC vecchio
+QTextDocument * DisplayText::nbmTakeLines (int maxLines)
+{
+  auto * lines = document ();
+  if (lines->isEmpty ()) return nullptr;
+  lines->setMaximumBlockCount (qMax (1, maxLines));   // via le piu' vecchie, in una volta
+  m_nbmLastBySender.clear ();                         // cursori del documento ceduto
+  m_nbmLastTxLines.clear ();
+  lines->documentLayout ()->setPaintDevice (nullptr);  // era la vista di questo pannello, che sta per sparire
+  lines->setProperty ("nbmBase", palette ().base ().color ());
+  lines->setParent (nullptr);
+  setDocument (new QTextDocument {this});
+  document ()->setMaximumBlockCount (s_nbmMaxLines);
+  return lines;
+}
+
+// profili con un tema diverso (scuro e chiaro): il testo senza sfondo colorato che sul fondo nuovo non si leggerebbe prende il
+// colore del testo del pannello, con la stessa soglia di insertText
+void DisplayText::nbmReadableOn (QColor const& oldBase)
+{
+  auto const base = palette ().base ().color ();
+  if (!oldBase.isValid () || oldBase == base) return;
+  auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+  QTextCursor cursor {document ()};
+  cursor.beginEditBlock ();
+  for (auto b = document ()->begin (); b.isValid (); b = b.next ())
+    {
+      if (b.blockFormat ().hasProperty (QTextFormat::BackgroundBrush)) continue;
+      QVector<QPair<int, int>> spans;   // prima si cercano, poi si cambiano: il cambio rifa' i frammenti
+      for (auto i = b.begin (); !i.atEnd (); ++i)
+        {
+          auto const f = i.fragment ().charFormat ();
+          if (f.hasProperty (QTextFormat::ForegroundBrush) && !f.hasProperty (QTextFormat::BackgroundBrush)
+              && qAbs (luma (f.foreground ().color ()) - luma (base)) < 0.25)
+            spans << qMakePair (i.fragment ().position (), i.fragment ().length ());
+        }
+      for (auto const& s : spans)
+        {
+          cursor.setPosition (s.first);
+          cursor.setPosition (s.first + s.second, QTextCursor::KeepAnchor);
+          QTextCharFormat f;
+          f.setForeground (palette ().text ().color ());
+          cursor.mergeCharFormat (f);
+        }
+    }
+  cursor.endEditBlock ();
+}
+
+int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
+{
+  if (!lines) return 0;
+  int const rows = lines->blockCount ();
+  auto * mine = document ();
+  if (!mine->isEmpty ())   // righe gia' scritte dalla finestra nuova: in fondo, sono le piu' nuove
+    {
+      QTextCursor from {mine};
+      from.select (QTextCursor::Document);
+      QTextCursor to {lines};
+      to.movePosition (QTextCursor::End);
+      to.insertBlock ();
+      to.insertFragment (from.selection ());
+    }
+  auto const lastText = lines->lastBlock ().begin ();
+  auto const before = lastText.atEnd () ? char_font_ : lastText.fragment ().charFormat ().font ();
+  lines->setDefaultFont (mine->defaultFont ());
+  lines->setDocumentMargin (mine->documentMargin ());
+  lines->setParent (this);
+  m_nbmLastBySender.clear ();
+  setDocument (lines);   // elimina il documento vuoto di prima, se era del pannello
+  lines->setUndoRedoEnabled (false);
+  lines->documentLayout ()->setPaintDevice (viewport ());
+  lines->setMaximumBlockCount (s_nbmMaxLines);
+  // il profilo nuovo puo' avere un altro carattere; se e' lo stesso non si tocca (il grassetto delle righe resta)
+  if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
+  nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
+  following_live_activity_ = true;
+  if (!separator.isEmpty ()) insertLineSpacer (separator);
+  nbmFitWholeLines ();
+  live_scroll_position_ = verticalScrollBar ()->maximum ();
+  scrollToLiveActivity ();
+  nbmScrollLeft ();
+  return rows;
 }
 
 nbm::WorkedStyle& nbm::workedStyle ()

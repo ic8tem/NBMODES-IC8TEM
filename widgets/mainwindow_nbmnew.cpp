@@ -329,76 +329,16 @@ void MainWindow::nbmSetupNewFeatures ()
       }
   }
 
-  // ---- U8: profili di stazione a un clic ----
-  // Ogni profilo e' una Configurazione di WSJT-X (radio, audio, tutto). Lo switch usa
-  // MultiSettings::select_configuration, cioe' lo stesso meccanismo sicuro del menu
-  // "Configurazioni": qui non tocchiamo mai radio o audio, cambiamo solo profilo con un clic.
+  // ---- U8: profili a un clic ----
+  // IC8TEM-Claude (22/12, voce 650, IC8TEM: «puoi fare due tipi di profili»): le stesse voci del pulsante «▾»: i leggeri («Nominativo e
+  // locatore») e i completi («Radio, audio e impostazioni»), che sono le Configurazioni di WSJT-X. Le scrive nbmProfFillMenu
+  // (mainwindow_profili.cpp), a ogni apertura. Dal 13/12 qui c'erano tutti e due, il pulsante mostrava solo i leggeri
   {
     auto * menu = menuBar ()->addMenu (tr ("&Profiles"));
     menu->setObjectName (QStringLiteral ("nbmMenuProfiles"));   // IC8TEM-Claude (5/12, menu ad albero)
     menu->setToolTipsVisible (true);
     connect (menu, &QMenu::aboutToShow, this, [this, menu] {
-        menu->clear ();
-        // IC8TEM-Claude (13/12, foto 1024x768 della vista JTDX della -13dic-d): il pulsante «▾» dei sottoprofili nella barra
-        // dei menu tagliava ancora «Apri spettro» e «Apri display MS». I sottoprofili (nominativo e locatore) stanno qui in
-        // testa al menu Profili, in tutte le viste; il pulsante resta nascosto. Azioni nuove che richiamano quelle del «▾»
-        // (che nbmProfRebuild ricrea), cosi' clear () qui non tocca le sue
-        if (m_nbmProfBtn && m_nbmProfBtn->menu () && !m_nbmProfBtn->menu ()->actions ().isEmpty ())
-          {
-            menu->addSection (tr ("Callsign sub-profiles"));
-            for (auto * src : m_nbmProfBtn->menu ()->actions ())
-              {
-                if (src->isSeparator ()) {menu->addSeparator (); continue;}
-                auto * a = menu->addAction (src->text ());
-                a->setObjectName (src->objectName ());   // voce 412: stesso fumetto della voce copiata
-                a->setCheckable (src->isCheckable ());
-                a->setChecked (src->isChecked ());
-                connect (a, &QAction::triggered, src, &QAction::trigger);
-              }
-            menu->addSection (tr ("Configurations (radio, audio, everything)"));
-          }
-        // nomi come memorizzati nell'INI (ampersand gia' in forma escaped: vanno bene
-        // sia per il confronto sia come testo del menu, dove '&&' e' un '&' letterale)
-        QString current = m_multi_settings->configuration_name ();
-        QStringList others;
-        {
-          QSettings probe {m_multi_settings->settings ()->fileName (), QSettings::IniFormat};
-          probe.beginGroup ("MultiSettings");
-          if (current.isEmpty ()) current = probe.value ("CurrentName", tr ("Default")).toString ();
-          others = probe.childGroups ();
-          probe.endGroup ();
-        }
-        QStringList all;
-        all << current;
-        for (auto const& n : others) if (n != current && !all.contains (n)) all << n;
-        all.sort (Qt::CaseInsensitive);
-        for (auto const& name : all)
-          {
-            auto * a = menu->addAction (name);
-            a->setObjectName (QStringLiteral ("nbmActConfigSwitch"));   // voce 412
-            a->setCheckable (true);
-            bool const isCur = (name == current);
-            a->setChecked (isCur);
-            a->setEnabled (!isCur);          // il profilo attivo non e' cliccabile
-            if (!isCur)
-              connect (a, &QAction::triggered, this, [this, name] {
-                  // lo stesso switch del menu Configurazioni: chiude e riapre con radio/audio del profilo
-                  m_multi_settings->select_configuration (name);
-                });
-          }
-        if (all.size () < 2)
-          {
-            menu->addSeparator ();
-            auto * hint = menu->addAction (tr ("Create more profiles from Configurations…"));
-            hint->setObjectName (QStringLiteral ("nbmActProfMore"));   // voce 412
-            connect (hint, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
-          }
-        else
-          {
-            menu->addSeparator ();
-            auto * manage = nbm::named (menu->addAction (tr ("Manage profiles (Configurations)…")), "nbmActProfManage");
-            connect (manage, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
-          }
+        nbmProfFillMenu (menu);
       });
   }
 

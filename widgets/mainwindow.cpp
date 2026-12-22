@@ -1373,13 +1373,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       auto const * modal = QApplication::activeModalWidget ();
       if (m_nbmExitConfirmed || m_closing || (modal && modal->objectName () == QLatin1String ("nbmConfirmExit")))
         LOG_INFO ("UDP: cambio di configurazione \"" << name.toStdString () << "\" ignorato, NBMODES si sta chiudendo");
-      else if (m_multi_settings)
-        {
-          // chiesto da un altro programma: come il Close via UDP non aspetta la risposta di nessuno (dal menu si')
-          m_nbmSwitchByProgram = true;
-          m_multi_settings->select_configuration (name);
-          if (!m_multi_settings->restarting ()) m_nbmSwitchByProgram = false;   // configurazione che non c'e'
-        }
+      // voce 650: con le stesse regole di un clic (mai in TX, col Tune o a meta' di un QSO), ma senza finestre
+      else nbmFullSwitch (name, true);
     });
   connect (m_messageClient, &MessageClient::configure, this, &MainWindow::remote_configure);
   connect (m_messageClient, &MessageClient::annotation_info, this, &MainWindow::annotate_callsign);
@@ -1953,7 +1948,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                                                  });
 
   // set up configurations menu
-  connect (m_multi_settings, &MultiSettings::configurationNameChanged, [this] (QString const& name) {
+  // IC8TEM-Claude (22/12, voce 650): con «this» come contesto. Senza, il collegamento restava anche a finestra distrutta, e dal secondo
+  // cambio di profilo in poi questo codice girava su una finestra che non c'era piu'
+  connect (m_multi_settings, &MultiSettings::configurationNameChanged, this, [this] (QString const& name) {
       if ("Default" != name) {
         config_label.setText (name);
         config_label.show ();
@@ -2221,6 +2218,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   setDecodeHeadings(t, t);
   ui_initialize.finish ();
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
+  nbmFullKeepDial ();        // voce 650: dopo un cambio di profilo, stessa radio e stesso modo: resta la frequenza di adesso
   readSettings();            //Restore user's setup parameters
   nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta
   nbmCqReturnSetup ();       // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» e CQ memorizzato
@@ -5303,7 +5301,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   // dell'operatore (menu File > Impostazioni o F2, che passa dalla stessa azione). Chi chiama
   // direttamente (riconfigurazione guidata, che si aspetta la finestra modale gia' chiusa al
   // ritorno; prove NBM_SETTINGS_DEMO/GRAB; aperture programmate) apre subito come prima.
-  static bool settings_deferred = false;
+  auto& settings_deferred = m_nbmSettingsDeferred;   // voce 650: della finestra, che un cambio di profilo ricrea (era static)
   bool const from_operator = sender () == ui->actionSettings;
   if (from_operator && settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
   // voce 591: m_monitoring, non nbmMonitorForRig (il rinvio serve alla decodifica, non alla radio), e l'ora corretta del periodo
@@ -5322,7 +5320,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
           showStatusMessage (tr ("Settings open in a moment: the decode of this period starts first"));
           QTimer::singleShot (int (waitMs), this, [this] {
             // se nel frattempo la finestra e' stata aperta da una chiamata diretta, non riaprirla
-            settings_deferred = false;
+            m_nbmSettingsDeferred = false;
             if (!inSettings) on_actionSettings_triggered ();
           });
           return;
@@ -6600,7 +6598,7 @@ void MainWindow::createStatusBar()                           //createStatusBar
   statusBar ()->setAccessibleDescription (tr ("Current WSJT-X status messages and operating indicators."));
 
   tx_status_label.setAccessibleName (tr ("Transmit status"));
-  config_label.setAccessibleName (tr ("Configuration"));
+  config_label.setAccessibleName (tr ("Profile"));   // voce 650
   mode_label.setAccessibleName (tr ("Mode"));
   ndecodes_label.setAccessibleName (tr ("Decode count"));
   last_tx_label.setAccessibleName (tr ("Last transmitted message"));
@@ -7147,6 +7145,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
     PerformanceTrace::Phase decoder_shutdown {"decoder.shutdown"};
     m_decoderBackend->shutdownAtClose ();
   }
+  if (m_multi_settings && m_multi_settings->restarting ()) nbmFullTake ();   // voce 650: le decodifiche passano alla finestra nuova
   Q_EMIT finished ();
   QMainWindow::closeEvent (e);
   close.finish ();

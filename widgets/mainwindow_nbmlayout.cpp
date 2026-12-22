@@ -2256,6 +2256,10 @@ namespace
   void nbmShrinkFixedSpacers (QLayout * l, bool on)
   {
     static QHash<QSpacerItem *, QPair<QSize, QSizePolicy>> saved;
+    // IC8TEM-Claude (22/12, voce 650): al cambio di profilo completo la finestra si ricrea e questi puntatori erano di quella di prima
+    static QPointer<QWidget> owner;
+    if (!owner) saved.clear ();
+    if (l && l->parentWidget ()) owner = l->parentWidget ();
     if (!on)
       {
         for (auto i = saved.cbegin (); i != saved.cend (); ++i)
