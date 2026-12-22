@@ -6,6 +6,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
+#include "Audio/NbmIcomLan.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
 #include <QApplication>
@@ -23,6 +24,14 @@
 #include <QPointer>
 #include <QString>
 #include <QTimer>
+
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <mmsystem.h>
+#endif
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
 
@@ -257,9 +266,10 @@ void MainWindow::nbmReopenAfterResume ()
       rigOpen ();
     }
   // audio: la scheda di ricezione (cercata per nome, la USB puo' aver cambiato numero) e quella di trasmissione. Il
-  // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre (chiuderebbe l'I/Q del doppio ascolto)
+  // TCI ha l'audio dentro il collegamento appena riaperto; l'SDR non si riapre. Voce 593: col doppio ascolto la scheda si',
+  // perche' un I/Q che arriva resta aperto (voce 565)
   bool const sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
-  bool const rxCard = !m_tci_audio && !sdr && !m_config.audio_input_device ().isNull ();
+  bool const rxCard = nbmRxFromCard ();
   bool rxFound = false;
   if (rxCard)
     {
@@ -276,7 +286,7 @@ void MainWindow::nbmReopenAfterResume ()
           m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
         }
     }
-  bool const txCard = !m_tci_tx_audio && !m_config.audio_output_device ().isNull ();
+  bool const txCard = !m_tci_tx_audio && !nbmCardName (QAudio::AudioOutput).isEmpty ();
   bool const txFound = txCard && nbmReopenTxCard ();
   // voce 551: il registro dice che cosa e' successo davvero (prima «riaperta» anche quando la riapertura era saltata)
   std::string rigText;
@@ -295,13 +305,120 @@ void MainWindow::nbmReopenAfterResume ()
                                  : m_tci_tx_audio ? "dal TCI" : "nessuna scheda"));
 }
 
+// IC8TEM-Claude (22/12, voce 593): il nome della scheda scelta, anche se mancava quando NBMODES si e' aperto (radio con
+// l'audio USB spenta: in Configuration e' nulla, il nome resta nelle impostazioni). Vuoto = nessuna scelta o audio TCI. Con
+// l'audio della radio dalla rete (Icom LAN) la scheda non serve: una che manca non si cerca
+QString MainWindow::nbmCardName (QAudio::Mode mode) const
+{
+  auto const& device = QAudio::AudioInput == mode ? m_config.audio_input_device () : m_config.audio_output_device ();
+  if (!device.isNull ()) return device.deviceName ();
+  return nbm::icomlan::audioRouted () ? QString {} : m_config.nbm_saved_audio_name (mode);
+}
+
+// la ricezione arriva da una scheda audio scelta, presente o no: non dal TCI ne' dall'SDR, che hanno le loro regole. E' la
+// scheda che si riavvia da sola ogni 5 s. Anche col doppio ascolto (SameFreq): l'SDR e' acceso, ma la ricezione resta quella
+// della radio. Dal 12/12 li' non si riavviava, perche' ogni volta si riapriva anche l'I/Q; dal 22/12 (voce 565) un I/Q che
+// arriva resta aperto
+bool MainWindow::nbmRxFromCard () const
+{
+  return !m_tci_audio && !nbmCardName (QAudio::AudioInput).isEmpty ()
+    && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
+         && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ());
+}
+
+namespace
+{
+  // quale scheda ha adesso quale numero per Windows: 2-3 ms di CPU, contro i 13-20 dell'elenco di Qt (misurati il 22/12).
+  // Nulla = non serve: Mac e Linux non aprono le schede per numero
+  QString cardNumbers (QAudio::Mode mode)
+  {
+    // solo per test_nbm_audio_card: le sue schede finte stanno in un file, Windows non le conosce
+    static QString const fake = qEnvironmentVariable ("NBM_FAKE_AUDIO");
+    if (!fake.isEmpty ())
+      {
+        QFile file {fake};
+        QStringList cards {QString {}};
+        if (file.open (QIODevice::ReadOnly))
+          for (auto const& line : QString::fromUtf8 (file.readAll ()).split (QLatin1Char ('\n')))
+            if (line.startsWith (QLatin1String (QAudio::AudioInput == mode ? "in " : "out "))) cards << line;
+        return cards.join (QLatin1Char ('|')) + QLatin1Char ('|');
+      }
+#ifdef Q_OS_WIN
+    QString cards {QStringLiteral ("|")};
+    if (QAudio::AudioInput == mode)
+      for (UINT i = 0, n = waveInGetNumDevs (); i < n; ++i)
+        {
+          WAVEINCAPSW caps {};
+          if (MMSYSERR_NOERROR == waveInGetDevCapsW (i, &caps, sizeof caps)) cards += QString::fromWCharArray (caps.szPname);
+          cards += QLatin1Char ('|');
+        }
+    else
+      for (UINT i = 0, n = waveOutGetNumDevs (); i < n; ++i)
+        {
+          WAVEOUTCAPSW caps {};
+          if (MMSYSERR_NOERROR == waveOutGetDevCapsW (i, &caps, sizeof caps)) cards += QString::fromWCharArray (caps.szPname);
+          cards += QLatin1Char ('|');
+        }
+    return cards;
+#else
+    Q_UNUSED (mode);
+    return {};
+#endif
+  }
+
+  // una finestra principale per volta; 0 = ingresso, 1 = uscita
+  nbm::audiostall::MissingCard missingCard[2];
+  QString numbersAtSearch[2];
+  bool txWithoutCard {false};   // «non c'e'» nel registro una volta sola
+}
+
+// i numeri delle schede sono cambiati dall'ultima ricerca per nome: quella conservata puo' essere ormai un'altra. La prima volta
+// si annotano e basta
+bool MainWindow::nbmCardNumbersChanged (QAudio::Mode mode)
+{
+  if (nbm::icomlan::audioRouted () || nbmCardName (mode).isEmpty ()) return false;
+  auto& known = numbersAtSearch[QAudio::AudioInput == mode ? 0 : 1];
+  QString const numbers = cardNumbers (mode);
+  if (known.isNull ()) known = numbers;
+  return numbers != known;
+}
+
+// IC8TEM-Claude (22/12, voci 571 e 593): Monitor acceso, anche dopo ogni TX. resume () riapre la scheda di prima, su Windows per
+// numero: dopo un errore, o se Windows ha cambiato i numeri (cuffie USB collegate, radio accesa dopo NBMODES), quel numero puo'
+// essere di un'altra, e allora si cerca per nome. Lo stesso per una che mancava all'avvio: se c'e' si apre subito, senza i 5 s
+// di «nessun audio» che spengono anche «Abilita TX»
+void MainWindow::nbmResumeRxAudio ()
+{
+  if (nbmRxFromCard () && !nbm::icomlan::audioRouted ()
+      && (m_nbmRxByName || m_config.audio_input_device ().isNull () || nbmCardNumbersChanged (QAudio::AudioInput)))
+    {
+      m_nbmRxByName = true;
+      // a fine TX la radio trasmette ancora finche' non scade ptt0Timer, e l'elenco puo' fermare la finestra mezzo secondo:
+      // si cerca in fondo a stopTx2, a PTT abbassato
+      if (m_transmitting || m_tune || g_iptt == 1 || ptt0Timer.isActive ()) return;
+      if (startSoundcardInputStream ()) return;
+    }
+  Q_EMIT resumeAudioInputStream ();   // su un ingresso chiuso perche' la scheda manca non apre niente
+}
+
 // IC8TEM-Claude (22/12, voce 551, seconda revisione): la scheda scelta fra quelle presenti adesso, cercata per nome (voce
 // 495, nbm::audiostall::pickByName): dopo uno stop o un cavo staccato e riattaccato ha spesso un altro numero. present =
-// c'e'; se manca si restituisce quella salvata
-QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudioDeviceInfo const& saved, QAudio::Mode mode, bool * present)
+// c'e'; se manca si restituisce quella salvata. Finche' manca l'elenco si legge solo quando serve (voce 593, MissingCard)
+QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudio::Mode mode, bool * present)
 {
   *present = false;
-  if (saved.isNull ()) return saved;
+  bool const input = QAudio::AudioInput == mode;
+  QAudioDeviceInfo const saved = input ? m_config.audio_input_device () : m_config.audio_output_device ();
+  QString const name = nbmCardName (mode);
+  // Impostazioni aperte: una scheda che mancava la rimette l'operatore, o il primo giro dopo (Configuration::nbm_audio_appeared)
+  if (name.isEmpty () || (saved.isNull () && m_config.is_active ())) return saved;
+  auto& search = missingCard[input ? 0 : 1];
+  qint64 const now = nbm::power::uptimeMs ();
+  QString const cards = cardNumbers (mode);
+  // una scheda ritrovata dalle Impostazioni (saved non piu' nulla) vale come una nuova: si guarda subito
+  QString const wanted = (saved.isNull () ? QStringLiteral ("?") : QString {}) + name;
+  if (!search.lookNow (wanted, cards, now)) return saved;
+  numbersAtSearch[input ? 0 : 1] = cards;
   auto const devices = QAudioDeviceInfo::availableDevices (mode);
   QStringList names;
   int exact = -1;
@@ -310,8 +427,11 @@ QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudioDeviceInfo const& saved, QA
       names << devices.at (i).deviceName ();
       if (exact < 0 && devices.at (i) == saved) exact = i;
     }
-  int const at = nbm::audiostall::pickByName (names, saved.deviceName (), exact);
+  int const at = nbm::audiostall::pickByName (names, name, exact);
+  search.listed (wanted, at >= 0, cards, now);
   if (at < 0) return saved;
+  // voce 593: mancava all'avvio, adesso torna quella scelta
+  if (saved.isNull () && !m_config.nbm_audio_appeared (devices.at (at), mode)) return saved;
   *present = true;
   return at == exact ? saved : devices.at (at);
 }
@@ -319,20 +439,24 @@ QAudioDeviceInfo MainWindow::nbmPresentDevice (QAudioDeviceInfo const& saved, QA
 // La scheda di trasmissione per la prossima TX (SoundOutput::setFormat la conserva, si apre quando si trasmette), cercata per
 // nome: con quella salvata prima dello stop ogni TX falliva fino alle Impostazioni, col registro che diceva «riaperto», e su
 // Windows il numero vecchio puo' essere di un'altra scheda, per esempio gli altoparlanti (voce 571). Falso = non c'e'
-// ancora: nbmReconnectTick la cerca ogni 5 s
+// ancora: nbmReconnectTick la cerca ogni 5 s, e fino ad allora la TX resta senza scheda e si ferma con un errore, invece di
+// uscire da un'altra
 bool MainWindow::nbmReopenTxCard ()
 {
   m_nbmTxCardLost = false;
-  if (m_tci_tx_audio || m_config.audio_output_device ().isNull ()) return false;
+  if (m_tci_tx_audio || nbmCardName (QAudio::AudioOutput).isEmpty ()) return false;
   bool present = false;
-  QAudioDeviceInfo const device = nbmPresentDevice (m_config.audio_output_device (), QAudio::AudioOutput, &present);
+  QAudioDeviceInfo const device = nbmPresentDevice (QAudio::AudioOutput, &present);
   m_nbmTxCardLost = !present;
   m_nbmTxCardCheckMs = nbm::power::uptimeMs ();
-  if (!present) return false;
-  Q_EMIT initializeAudioOutputStream (device
+  if (!present && !txWithoutCard)
+    LOG_WARN ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
+              << "\" non c'e' fra quelle presenti, si cerca ogni 5 s");
+  txWithoutCard = !present;
+  Q_EMIT initializeAudioOutputStream (present ? device : QAudioDeviceInfo {}
                                       , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
                                       , m_tx_audio_buffer_frames);
-  return true;
+  return present;
 }
 
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo

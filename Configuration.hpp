@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariant>
 #include <functional>
+#include <QAudio>
 #include <QByteArray>
 #include <QFont>
 #include <QString>
@@ -123,6 +124,11 @@ public:
   AudioDevice::Channel audio_input_channel () const;
   QAudioDeviceInfo const& audio_output_device () const;
   AudioDevice::Channel audio_output_channel () const;
+  // IC8TEM-Claude (22/12, voce 593): una scheda che manca quando NBMODES si apre (radio con l'audio USB spenta) e' nulla qui
+  // sopra, ma il suo nome resta nelle impostazioni: vuoto = nessuna scelta, o audio TCI. nbm_audio_appeared: e' comparsa e
+  // torna quella scelta; falso = no (finestra delle Impostazioni aperta, o scheda gia' scelta)
+  QString nbm_saved_audio_name (QAudio::Mode) const;
+  bool nbm_audio_appeared (QAudioDeviceInfo const&, QAudio::Mode);
 
   // These query methods should be used after a call to exec() to
   // determine if either the audio input or audio output stream

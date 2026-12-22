@@ -149,6 +149,7 @@
 #include "Audio/soundout.h"
 #include "Audio/soundin.h"
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmIcomLan.hpp"
 #include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/AudioInputSource.hpp"
 #include "Audio/RxAudioBufferPolicy.hpp"
@@ -2351,6 +2352,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
                                               , AudioDevice::Mono == m_config.audio_output_channel () ? 1 : 2
                                               , m_tx_audio_buffer_frames);
         }
+      // IC8TEM-Claude (22/12, voce 593): fra 5 s si cerca per nome (nbmReconnectTick). Una radio con l'audio USB puo' accendersi
+      // dopo NBMODES, o mentre si apre: prima serviva passare dalle Impostazioni
+      m_nbmTxCardLost = true;
+      m_nbmTxCardCheckMs = nbm::power::uptimeMs ();
       Q_EMIT transmitFrequency (ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ());
     }
   }
@@ -5380,7 +5385,11 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     bool was_monitoring = m_monitoring;
     if (m_monitoring && rx_audio_restart)
       on_monitorButton_clicked (false);
-    if (receive_source_changed && !m_tci_audio) Q_EMIT stopAudioInputStream ();
+    if (receive_source_changed && !m_tci_audio)
+      {
+        Q_EMIT stopAudioInputStream ();
+        m_nbmRxByName = m_nbmRxClosed = false;   // voce 593: tornando alla scheda si riparte da capo
+      }
     if (receive_source_changed && next_tci_audio)
       Q_EMIT m_config.transceiver_audio (false);
     m_tci_audio = next_tci_audio;
@@ -5399,7 +5408,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       // riattaccato, ha un numero vecchio e la prima TX falliva
       if (transmit_sink_changed || m_config.restart_audio_output ()) nbmReopenTxCard ();
     }
-    if (!was_monitoring && receive_source_changed && !m_tci_audio)
+    // IC8TEM-Claude (22/12, voce 593): anche cambiando solo la scheda, che in TX o a Monitor spento restava aperta
+    if (!was_monitoring && (receive_source_changed || m_config.restart_audio_input ()) && !m_tci_audio)
       Q_EMIT suspendAudioInputStream ();
     if (transmit_sink_changed && !m_transmitting) {
       double const tx_audio_hz = m_mode == "MSK144" ? 1000.0 : ui->TxFreqSpinBox->value () - m_operatingFrequency.audioOffset ();
@@ -5563,10 +5573,10 @@ void MainWindow::monitor (bool state)
       } else {
         if(ms>=10) {
           QTimer::singleShot (ms, this, [this] {
-            if (m_monitoring && !m_tci_audio) Q_EMIT resumeAudioInputStream ();
+            if (m_monitoring && !m_tci_audio) nbmResumeRxAudio ();
           });
         } else {
-          Q_EMIT resumeAudioInputStream ();
+          nbmResumeRxAudio ();   // voci 571 e 593
         }
       }
     }
@@ -12554,6 +12564,7 @@ void MainWindow::stopTx2()
   m_delayedJttyStopContext = {};
   if (m_mode == "JTTY") feedJttyTransmitQueue ();
   if (m_rx_audio_buffer_restart_pending) applyRxAudioBufferSize ();
+  if (m_nbmRxByName && m_monitoring && nbmRxFromCard ()) nbmResumeRxAudio ();   // voce 593: aspettava il PTT abbassato
 }
 
 int MainWindow::rxAudioBufferFrames () const
@@ -12572,26 +12583,41 @@ bool MainWindow::startSoundcardInputStream ()
   // IC8TEM-Claude (22/12, voce 551): la ricerca e' in nbmPresentDevice (mainwindow_anomalie.cpp), comune alla scheda di
   // trasmissione; vero = la scheda scelta e' fra quelle presenti
   QAudioDeviceInfo const saved = m_config.audio_input_device ();
+  QString const name = nbmCardName (QAudio::AudioInput);
   bool present = false;
-  QAudioDeviceInfo const device = nbmPresentDevice (saved, QAudio::AudioInput, &present);
+  QAudioDeviceInfo const device = nbmPresentDevice (QAudio::AudioInput, &present);
   if (present && !(device == saved))
     {
-      LOG_INFO ("Scheda audio: \"" << saved.deviceName ().toStdString ()
-                << "\" ritrovata per nome fra le schede presenti (numero cambiato), riapro quella");
-      nbmReopenTxCard ();   // di solito e' lo stesso codec USB
+      // voce 593: saved nulla = la scheda mancava quando NBMODES si e' aperto
+      LOG_INFO ("Scheda audio: \"" << name.toStdString () << "\" "
+                << (saved.isNull () ? "comparsa, all'avvio mancava: si apre adesso"
+                                    : "ritrovata per nome fra le schede presenti (numero cambiato), riapro quella"));
+      m_nbmTxCardLost = true;   // di solito e' lo stesso codec USB: nbmReconnectTick cerca subito anche l'uscita
+      m_nbmTxCardCheckMs = 0;
     }
   // una scheda che non c'e' non si apre: ogni 5 s erano un errore e tre righe di registro, e Windows, che va per numero,
-  // poteva aprirne un'altra (voce 571). La serie riguarda l'elenco e la apre quando torna. Con l'SDR acceso la partenza
-  // passa comunque da qui (SdrAudioInput::start)
-  if (!present && !saved.isNull ()
-      && !(qobject_cast<nbm::SdrAudioInput *> (m_soundInput) && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()))
+  // poteva aprirne un'altra (voce 571). La serie riguarda l'elenco e la apre quando torna. Con l'SDR acceso e con l'audio
+  // della radio dalla rete (Icom LAN, voce 593) la partenza passa comunque da qui (SdrAudioInput, IcomLanAudioInput)
+  if (!present && nbmRxFromCard () && !nbm::icomlan::audioRouted ())
     {
-      // voce 571: il flusso rimasto aperto si chiude adesso, una volta per serie. Su Windows puo' volerci fino a 5 s: meglio
-      // ora che quando la scheda torna o NBMODES si chiude. E spegnendo e riaccendendo il Monitor si riapriva col numero
-      // vecchio
-      if (!m_nbmAudioReconnect.retrying () || m_nbmAudioReconnect.attempts () <= 1) Q_EMIT stopAudioInputStream ();
+      m_nbmRxByName = true;   // riaccendendo il Monitor si cerca ancora (nbmResumeRxAudio)
+      // voce 571: il flusso rimasto aperto si chiude adesso, una volta sola finche' la scheda non torna. Su Windows puo' volerci
+      // fino a 5 s: meglio ora che quando torna o NBMODES si chiude. Partenza senza scheda e non stopAudioInputStream, che
+      // spegnerebbe anche l'I/Q dell'SDR a fianco (secondo canale, banda larga)
+      if (!m_nbmRxClosed)
+        {
+          m_nbmRxClosed = true;
+          if (saved.isNull ())
+            LOG_WARN ("Scheda audio di ricezione: \"" << name.toStdString ()
+                      << "\" non c'e' fra quelle presenti (radio spenta?), si apre da sola quando compare");
+          Q_EMIT startAudioInputStream (QAudioDeviceInfo {}, m_rx_audio_buffer_frames_active, m_detector, m_downSampleFactor
+                                        , m_config.audio_input_channel ());
+          m_nbmTxCardLost = true;
+          m_nbmTxCardCheckMs = 0;
+        }
       return false;
     }
+  m_nbmRxByName = m_nbmRxClosed = false;
   Q_EMIT startAudioInputStream (device
                                 , m_rx_audio_buffer_frames_active
                                 , m_detector, m_downSampleFactor

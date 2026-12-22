@@ -1416,6 +1416,7 @@ if (WSJT_ENABLE_TESTS)
     LABELS "gui;integration"
     PROCESSORS 1
     TIMEOUT 60)
+  add_subdirectory (tests/integration/audio_card)   # IC8TEM-Claude (22/12, voci 571 e 593): scheda audio finta
   # IC8TEM-Claude (19/12, voce 539): il rapporto delle decodifiche (numero, consegna, DT medio) visibile e intero nella
   # testata di Attivita' di banda in ogni vista, a 1024x768 e 1366x768 (schermo piccolo) e a 1920x1080
   foreach (_nbm_stat IN ITEMS "1024x768;1" "1366x768;1" "1920x1080;0")
@@ -1553,8 +1554,9 @@ else ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})
 if (WIN32)
-  # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565)
-  target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32)
+  # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565), numeri delle
+  # schede audio (voce 593)
+  target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32 winmm)
 endif ()
 if (APPLE)
   # IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio del Mac (widgets/NbmPowerEvents.cpp, IORegisterForSystemPower)

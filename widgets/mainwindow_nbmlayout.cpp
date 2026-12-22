@@ -7680,18 +7680,15 @@ void MainWindow::nbmRefreshMockup ()
     bool const sdr = sdrIn && !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
       && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool ();
     // IC8TEM-Claude (9/12, voce 31): la scheda audio (non TCI ne' SDR) si riavvia da sola, subito e poi ogni 5 s.
-    // Revisione del 12/12: il riavvio resta con la regola di prima (SDR acceso = niente riavvio), perche' col doppio
-    // ascolto SdrAudioInput::start chiudeva e riapriva anche l'I/Q del secondo canale a ogni tentativo (dal 22/12, voce 565,
-    // un I/Q che arriva resta aperto).
-    bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
-    bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
+    // Voce 593: anche col doppio ascolto, e anche quella che mancava all'avvio (nbmRxFromCard)
+    bool const soundcard = nbmRxFromCard ();
     // il riquadro taglia a 400 caratteri: con un nome lungo si perderebbe la fine del consiglio
-    auto cardName = m_config.audio_input_device ().deviceName ();
+    auto cardName = nbmCardName (QAudio::AudioInput);
     if (cardName.size () > 40) cardName = cardName.left (39) + QChar {0x2026};
     auto const sourceName = [&] {
       return sdr ? tr ("the SDR")
         : m_tci_audio ? tr ("the radio's TCI audio")
-        : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull () ? tr ("none chosen") : cardName);
+        : tr ("sound card «%1»").arg (cardName.isEmpty () ? tr ("none chosen") : cardName);
     };
     // IC8TEM-Claude (22/12, voce 594): sorgente cambiata dalle Impostazioni: «nessun audio» parlava di quella di prima (col
     // suo nome e i suoi riavvii). Si riconta da capo; un errore della scheda appena arrivato e' gia' di quella nuova
@@ -7720,7 +7717,7 @@ void MainWindow::nbmRefreshMockup ()
             QString const source = sourceName ();
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
                       << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
-                      << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
+                      << cardName.toStdString () << "\", Vol RX "
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
             if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
@@ -7835,7 +7832,7 @@ void MainWindow::nbmCatReconnectDone ()
 void MainWindow::nbmReconnectTick ()
 {
   qint64 const now = nbm::power::uptimeMs ();
-  bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+  bool const txNow = m_transmitting || g_iptt == 1 || m_tune || ptt0Timer.isActive ();   // voce 593: fino al PTT abbassato
   nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
@@ -7863,15 +7860,13 @@ void MainWindow::nbmReconnectTick ()
   // scheda audio: solo la scheda (TCI e SDR hanno i loro collegamenti), solo in ricezione
   if (m_nbmAudioReconnect.retrying ())
     {
-      auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
-      bool const sdr = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();   // regola del riavvio (sopra)
-      bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
+      bool const soundcard = nbmRxFromCard ();   // regola del riavvio (sopra)
       if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMono))
         {
           // IC8TEM-Claude (22/12, voce 571): di solito e' un codec USB tornato, che fa anche la trasmissione. Il suo numero
           // in uscita puo' essere cambiato anche se quello in ingresso no: si cerca di nuovo per nome, qui sotto
           m_nbmTxCardLost = true;
-          m_nbmTxCardCheckMs = now - nbm::Reconnect::kIntervalMs;
+          m_nbmTxCardCheckMs = 0;
           int const n = m_nbmAudioReconnect.attempts ();
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
@@ -7890,7 +7885,7 @@ void MainWindow::nbmReconnectTick ()
           int const n = m_nbmAudioReconnect.attempt (now);
           if (nbm::Reconnect::shouldLog (n))
             LOG_WARN ("Scheda audio: riavvio automatico dell'ingresso \""
-                      << m_config.audio_input_device ().deviceName ().toStdString () << "\", tentativo " << n
+                      << nbmCardName (QAudio::AudioInput).toStdString () << "\", tentativo " << n
                       << " (riavvii in corso da " << m_nbmAudioReconnect.downMs (now) / 1000 << " s)");
           startSoundcardInputStream ();
         }
@@ -7905,12 +7900,19 @@ void MainWindow::nbmReconnectTick ()
     }
 
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (stop del computer, cavo staccato)
-  // o da ricercare. Si cerca per nome ogni 5 s, cosi' la prossima TX la trova
-  if (m_nbmTxCardLost && !txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs
-      && nbmReopenTxCard ())
-    LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
-              << "\" presente, la usa la prossima TX");
-  if (!m_nbmTxCardLost) nbmClearAlert (QStringLiteral ("soundout"));   // voce 594
+  // o da ricercare. Si cerca per nome ogni 5 s, cosi' la prossima TX la trova. Voce 593: anche quando Windows ha cambiato i
+  // numeri delle schede, se no la prossima TX poteva uscire da un'altra
+  if (!txNow && !m_closing && !m_tci_tx_audio && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs)
+    {
+      m_nbmTxCardCheckMs = now;
+      if ((m_nbmTxCardLost || nbmCardNumbersChanged (QAudio::AudioOutput)) && nbmReopenTxCard ())
+        LOG_INFO ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
+                  << "\" presente, la usa la prossima TX");
+    }
+  // voce 594: la scheda c'e'. Dopo un errore la si cerca qui, non piu' subito (voce 593): se era solo un intoppo l'avviso
+  // resta comunque il tempo di leggerlo
+  if (!m_nbmTxCardLost && m_nbmMock && now - m_nbmMock->alerts.raisedMs (QStringLiteral ("soundout")) >= nbm::alerts::kFrontMs)
+    nbmClearAlert (QStringLiteral ("soundout"));
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -15447,7 +15449,13 @@ void MainWindow::nbmRunSelfTest (bool interactive)
             ok (tr ("%1: TCI audio").arg (name));
             return;
           }
-        if (dev.isNull ()) {warn (tr ("%1: no sound card chosen").arg (name)); return;}
+        if (dev.isNull ())
+          {
+            QString const missing = nbmCardName (mode);   // voce 593: scelta, ma mancava all'avvio
+            warn (missing.isEmpty () ? tr ("%1: no sound card chosen").arg (name)
+                                     : tr ("%1: «%2» is not connected").arg (name, missing));
+            return;
+          }
         QAudioFormat f;
         f.setChannelCount (1); f.setCodec ("audio/pcm"); f.setSampleRate (48000);
         f.setSampleSize (16); f.setSampleType (QAudioFormat::SignedInt);

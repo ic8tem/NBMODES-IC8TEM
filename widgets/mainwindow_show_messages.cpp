@@ -11,6 +11,7 @@
 
 void MainWindow::showSoundInError(const QString& errorMsg)
 {
+  m_nbmRxByName = true;   // voce 571: vedi nbmResumeRxAudio
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   // IC8TEM-Claude (22/12, voci 551 e 571): la scheda resta scelta dopo un errore e la serie di riavvii continua: il
   // riquadro si mostra una volta per serie, non a ogni tentativo, e mai a Monitor spento, quando nessuno riavvia la scheda
@@ -46,19 +47,18 @@ void MainWindow::showSoundOutError(TxEvidence::TxOutputError const& error)
   if (action == TxOutputFaultPolicy::Action::Stop)
     requestTxStop (TxEvidence::TxStopReason::Error);
   // IC8TEM-Claude (22/12, voci 551 e 571): la scheda di trasmissione resta scelta e si cerca per nome; WSJT-X la cancellava
-  // e la TX restava muta fino alle Impostazioni anche dopo il ritorno della scheda
-  bool const back = nbmReopenTxCard ();   // fuori dalla riga di registro: con il livello spento non si valuterebbe
-  LOG_INFO ("Audio in uscita: scheda \"" << m_config.audio_output_device ().deviceName ().toStdString () << "\" "
-            << (back ? "presente, la usa la prossima TX" : "non trovata fra quelle presenti, si cerca ogni 5 s"));
+  // e la TX restava muta fino alle Impostazioni anche dopo il ritorno della scheda. La cerca nbmReconnectTick appena il PTT e'
+  // abbassato (voce 593): qui la radio trasmette ancora, e l'elenco puo' fermare la finestra mezzo secondo
+  m_nbmTxCardLost = true;
+  m_nbmTxCardCheckMs = 0;
   if (jtty) {
     m_jttyQueueNotice = errorMsg;
     updateJttySendButton ();
   }
   if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-  // voce 594: scheda che manca: l'avviso resta in elenco finche' non la si ritrova (nbmReconnectTick)
-  if (back) nbmShowError (tr ("Error in Sound Output"), errorMsg);
-  else nbmShowAlert (QStringLiteral ("soundout"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State,
-                     tr ("Error in Sound Output"), errorMsg, nbm::alerts::kFrontMs);
+  // voce 594: l'avviso resta in elenco finche' nbmReconnectTick non ritrova la scheda
+  nbmShowAlert (QStringLiteral ("soundout"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State,
+                tr ("Error in Sound Output"), errorMsg, nbm::alerts::kFrontMs);
   MessageBox::critical_message (this, tr ("Error in Sound Output"), errorMsg);
 }
 
