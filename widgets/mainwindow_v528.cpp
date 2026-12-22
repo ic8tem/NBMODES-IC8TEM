@@ -68,6 +68,7 @@
 
 #include "Logger.hpp"
 #include "NbmCompactBarFit.hpp"
+#include "NbmGridSnap.hpp"
 #include "NbmView1024.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmWheelGuard.hpp"
@@ -87,47 +88,6 @@ namespace
   {
     return w && w->parentWidget () ? findIn (w->parentWidget ()->layout (), w) : nullptr;
   }
-
-  // posti dei widget in una griglia della compatta, presi entrando e rimessi uscendo: cosi' la compatta ritrova la sua
-  // forma qualunque fosse (pulsanti su 4 o su 3 colonne, DX su tre righe, Tx1-Tx6 in 2x3)
-  struct GridSnap
-  {
-    struct Item {QPointer<QWidget> w; int r, c, rs, cs; Qt::Alignment a;};
-    QPointer<QGridLayout> g;
-    QList<Item> items;
-    QList<int> colStretch, rowStretch, colMin;
-    bool valid {false};
-
-    void take (QGridLayout * grid)
-    {
-      g = grid;
-      items.clear ();
-      colStretch.clear ();
-      rowStretch.clear ();
-      colMin.clear ();
-      valid = grid != nullptr;
-      if (!grid) return;
-      for (int i = 0; i < grid->count (); ++i)
-        if (auto * w = grid->itemAt (i)->widget ())
-          {
-            Item it;
-            it.w = w;
-            grid->getItemPosition (i, &it.r, &it.c, &it.rs, &it.cs);
-            it.a = grid->itemAt (i)->alignment ();
-            items << it;
-          }
-      for (int c = 0; c < std::max (grid->columnCount (), 8); ++c) {colStretch << grid->columnStretch (c); colMin << grid->columnMinimumWidth (c);}
-      for (int r = 0; r < std::max (grid->rowCount (), 8); ++r) rowStretch << grid->rowStretch (r);
-    }
-    void put () const
-    {
-      if (!valid || !g) return;
-      for (auto const& it : items) if (it.w) g->removeWidget (it.w);
-      for (int c = 0; c < colStretch.size (); ++c) {g->setColumnStretch (c, colStretch[c]); g->setColumnMinimumWidth (c, colMin[c]);}
-      for (int r = 0; r < rowStretch.size (); ++r) g->setRowStretch (r, rowStretch[r]);
-      for (auto const& it : items) if (it.w) g->addWidget (it.w, it.r, it.c, it.rs, it.cs, it.a);
-    }
-  };
 
   // passo di riga vero di un pannello delle decodifiche: distanza fra l'inizio di due paragrafi di una riga fra gli
   // ultimi (margini dei paragrafi compresi). IC8TEM-Claude (20/12, voce 528, foto): prima l'altezza di un paragrafo
@@ -192,7 +152,7 @@ struct MainWindow::Nbm1024 final : QObject
   QString dxText;                           // scritta del pulsante «Nominativo DX» (nella vista: «DX»)
   bool rebuild {false};                     // uscita scelta dall'operatore: la colonna della compatta si rifa' (nbm1024Release)
   bool stackSaved {false};
-  GridSnap dxSnap, btnSnap, txSnap;         // forme della compatta (si rimettono uscendo)
+  nbm::GridSnap dxSnap, btnSnap, txSnap;         // forme della compatta (si rimettono uscendo)
   QTimer settle;                            // conteggio delle righe a disposizione assestata (registro verboso)
   QString lastRows;
   bool settleHooked {false};
