@@ -10,6 +10,7 @@
 // il riordino (per confrontare prima/dopo con lo stesso eseguibile).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "widegraph.h"
 #include "Logger.hpp"
 #include <QAction>
 #include <QActionGroup>
@@ -337,6 +338,9 @@ void MainWindow::nbmMenuTree ()
     }
   auto * viewQsy = newSub (ui->menuView, "nbmMenuQsy", tr ("QSY"));
   place (viewQsy, {ui->actionQSYMessage_Creator, ui->actionQSY_Monitor, ui->actionEnable_QSY_Popups});
+  // IC8TEM-Claude (22/12, voce 657, CE3SX): le stesse voci del pulsante «Linee e ora» dello Spettro (non place (): le toglierebbe di la')
+  auto * viewLines = newSub (ui->menuView, "nbmMenuWfLines", tr ("Waterfall lines and time"));
+  viewLines->addActions (m_wideGraph->nbmLookActions ());
   auto * viewLook = newSub (ui->menuView, "nbmMenuAppearance", tr ("Appearance"));
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
                     sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore"), act ("nbmActCountryPrefix")});   // voce 465: prefisso accanto al paese
@@ -352,7 +356,7 @@ void MainWindow::nbmMenuTree ()
     });
   // IC8TEM-Claude (8/12, IC8TEM: «la dicitura grafico veloce va sostituita con display meteor scatter»)
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
-  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
+  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
                         act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});

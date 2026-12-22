@@ -96,6 +96,7 @@ public:
   void setColours(QVector<QColor> const& cl);
   void setTimestamp(int n);
   void setBars(bool b);
+  void setBarsOnTop (bool on);   // IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX solo in alto
   void showFreq(bool b);
   void setFlatten(bool b1, bool b2);
   void setTol(int n);
@@ -213,6 +214,7 @@ private:
   bool    m_bSuperFox=false;
   bool    m_bSuperHound=false;
   bool	  m_bars;
+  bool    m_barsOnTop {false};
   bool    m_freq=false;
   float   m_pdB=0.0;
   float   m_vpixperdiv;

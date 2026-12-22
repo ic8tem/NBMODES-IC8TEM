@@ -88,6 +88,8 @@ QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 /* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
 QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
 QWidget#nbmHeader QPushButton::menu-indicator { image: none; width: 0px; }
+/* IC8TEM-Claude (22/12, voce 657): "Linee e ora" basso come la tavolozza, se no cresce la riga dello Spettro dentro la vista MSHV */
+QWidget#nbmHeader QPushButton#nbmSpectrumLook { padding: 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 1px 6px 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox:hover { background: @barbtn@; }
 QWidget#nbmHeader QComboBox::drop-down { border: 0; width: 16px; }

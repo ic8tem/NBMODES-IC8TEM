@@ -245,6 +245,7 @@ See «Log and LoTW» in the **Settings** chapter.
 - **Texts that stayed in English** (item 672): in 22 languages 67 texts that were already translated still came out in English. Now you see them in your language.
 - **A band you turn off really disappears, QO-100 included** (item 656, CE3SX): in *View › Mode and band buttons…* the pill you had just turned off stayed blue, as if it were still on, and the QO-100 button stayed on the screen even when unticked. Now QO-100 is turned on and off like any other band, in every view. With **Use QO-100** off, the QO-100 button is no longer there: to have it anyway, turn on its pill.
 - **«Clear DX» button in every view** (item 655, CE3SX): it was only in the JTDX view. It is next to the DX callsign and locator and empties callsign, locator and reports; where there is little room it becomes «× DX» or «×», with the name in the tooltip. **F4** and a right-click on **DX Call** do the same. If you are transmitting, the message on the air is completed.
+- **Waterfall lines and time, your choice** (item 657, CE3SX): the green (RX) and red (TX) lines can run along the whole waterfall, as before, or stay **only at the top**; the time can go **on the right**. You choose in the **Spectrum** window with the **Lines and time** button and, from every view, in **☰ › View › Waterfall lines and time**.
 - **A skipped Tx1 stays skipped** (item 658, CE3SX), like **SkipTx1** in JTDX: with a double-click on **Tx1** the QSO starts from the report, but Tx1 could come back by itself (with Multi Answer, when leaving Hound, when changing contest or callsign), and with the NBMODES themes you could not see that it was skipped. Now the choice stays, also after **Esc** and after a restart, until you undo it, and every view shows it: the word «Tx1» is struck out. You also find it in **☰ › Automation › Skip Tx1: QSOs start with the report**.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
@@ -1717,6 +1718,19 @@ Since 1.11.0 the **Spectrum** window (the waterfall) can be made much narrower:
   settings keep the previous start and Bins/Pixel;
 - the **Start** box (the lowest audio frequency shown) always stays in view in the header, next to Palette and Speed,
   and goes down to 0 Hz.
+
+**RX and TX lines and time (since 1.13.0).** The **Lines and time** button is in the header of the Spectrum window (it becomes
+«⋯» where there is little room); the same list opens with a **right-click on the header** and, from every view, with **☰ › View ›
+Waterfall lines and time**. The choice is saved at once.
+
+| Choice | What you see |
+|---|---|
+| **RX and TX lines: full height** (default) | the green (RX) and red (TX) lines along the whole waterfall |
+| **RX and TX lines: only at the top** | a short mark beside the RX and TX labels; the marks on the frequency scale, those of Multi Answer and the F Tol windows stay |
+| **RX and TX lines: none, no labels either** | a clean waterfall, without the Multi Answer marks and the F Tol windows either: it is the **Bars** box of the spectrum controls, off |
+| **Time: on the left**, **on the right** or **none** | where the time and band of each period are written: it is the **Time stamp** drop-down of the controls. It applies from the next period, the lines already drawn do not change |
+
+On the waterfall the right-click is still the TX frequency, as in WSJT-X.
 
 **Decoding goes beyond the spectrum.** By default the spectrum shows 0-3000 Hz, but decoding **always reaches at least
 4000 Hz** (or the right edge of the spectrum, if it is higher; the spectrum goes up to 5000 Hz at most). This also
@@ -5778,7 +5792,7 @@ In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the se
 
 The most used commands (the full list is in **Help › Special mouse commands**):
 
-- **waterfall**: click = RX frequency; right click = TX frequency; right double click = both;
+- **waterfall**: click = RX frequency; right click = TX frequency; right double click = both; right click on the header of the Spectrum window = lines and time;
 - **decoded line**: double click = answers the station; with **Alt** held down the double click does not turn TX on;
 - **Enable Tx**: right click = call lock (W&P), the station in DX Call is called as soon as it is decoded;
 - **DX Call** (the button): right click = Clear DX, like the F4 key.

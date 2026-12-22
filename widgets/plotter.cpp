@@ -1140,6 +1140,9 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     overPainter.setCompositionMode(QPainter::CompositionMode_Source);
     overPainter.fillRect(0, 0, m_Size.width(), m_h, Qt::transparent);
   }
+  // IC8TEM-Claude (22/12, voce 657): linee RX e TX intere, o solo un segno accanto alle etichette RX e TX (alte fino a 26 px).
+  // I segni sulla scala restano. Vale anche con la GPU, che stende questo stesso strato (paintTo)
+  int const barBottom = drawablePixel (m_barsOnTop ? 26 : m_h, m_h);
 
   if(m_mode.startsWith("FT") or m_mode.startsWith("JT") or m_mode=="Q65" or m_mode.startsWith("FST4")) {
     x1=XfromFreq(m_rxFreq);
@@ -1150,11 +1153,10 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     }
     if (m_bars) {
       overPainter.setPen(Qt::green);                   // Rx bars
-      int const overlayBottom = drawablePixel(m_h, m_h);
       overPainter.drawLine(drawablePixel(x1, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x1, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x1, m_DialOverlayPixmap.width()), barBottom);
       overPainter.drawLine(drawablePixel(x2, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x2, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x2, m_DialOverlayPixmap.width()), barBottom);
     }
   }
 
@@ -1170,11 +1172,10 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     }
     if (m_bars) {
       overPainter.setPen(Qt::red);                   // Tx bars
-      int const overlayBottom = drawablePixel(m_h, m_h);
       overPainter.drawLine(drawablePixel(x1, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x1, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x1, m_DialOverlayPixmap.width()), barBottom);
       overPainter.drawLine(drawablePixel(x2, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x2, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x2, m_DialOverlayPixmap.width()), barBottom);
     }
   }
 
@@ -1775,6 +1776,14 @@ void CPlotter::setBars(bool b)
   setMouseTracking(b || m_freq);
   m_bars=b;
   DrawOverlay();
+  refresh ();
+}
+
+void CPlotter::setBarsOnTop (bool on)
+{
+  if (on == m_barsOnTop) return;
+  m_barsOnTop = on;
+  DrawOverlay ();
   refresh ();
 }
 

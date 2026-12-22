@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (22/12, voci 655-658, CE3SX): prove senza schermo nel programma vero, solo con NBM_TEST_GUI e
-// NBM_V655_CHECK=<file> (ctest test_wsjtx_tx1_*, test_wsjtx_clear_dx_*).
+// NBM_V655_CHECK=<file> (ctest test_wsjtx_tx1_*, test_wsjtx_clear_dx_*, test_wsjtx_waterfall_lines).
 // IC8TEM: «tutto deve essere visibile in tutte le gui»: ogni parte passa in rassegna vista normale, Classica, compatta, Vista
 // 1024, JTDX e MSHV, in chiaro e in scuro. NBM_V655_PART dice quale (NBM_V655_SIZE=LxA: tutte le viste a questa misura):
 //   dx       voce 655: «Pulisci DX» c'e' in ogni vista, intero e vicino al DX; svuota nominativo, locatore e rapporti; non taglia
@@ -8,6 +8,7 @@
 //   tx1      voce 658: il doppio clic salta Tx1 e la scelta resta dopo Esc, F4, un DX nuovo, Hound, Pile-up, cambio di modo e
 //            nominativo composto; vale nella Multi Answer; si vede ovunque. Finisce con Tx1 saltato
 //   riavvio  voce 658: al riavvio Tx1 e' ancora saltato (dopo tx1, stesse impostazioni)
+//   cascata  voce 657: linee RX e TX e ora si scelgono da ☰ › Vista e dal pulsante «Linee e ora» dello Spettro, in ogni vista
 // Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore. NBM_V655_GRAB=<cartella> salva anche le foto (solo di notte).
 
 #include "mainwindow.h"
@@ -32,6 +33,7 @@
 #include <QTimer>
 
 #include "Logger.hpp"
+#include "widegraph.h"
 
 void MainWindow::nbmV655Check (QString const& file)
 {
@@ -395,6 +397,85 @@ void MainWindow::nbmV655Check (QString const& file)
                   m_nbmMaTxMsgs.clear ();
                 }
              << [=] {if (m_nbmMaAct) m_nbmMaAct->setChecked (false); key (Qt::Key_Escape);};
+    }
+  else if (part == QLatin1String ("cascata"))
+    {
+      // la riga verticale piu' lunga di un colore nella cascata: intera, o un segno in alto
+      auto line = [this] (QColor const& colour) {
+          auto const img = m_wideGraph->nbmPlotter ()->grab ().toImage ().convertToFormat (QImage::Format_RGB32);
+          int best = 0;
+          for (int x = 0; x < img.width (); ++x)
+            for (int y = 0, run = 0; y < img.height (); ++y) best = qMax (best, run = img.pixel (x, y) == colour.rgb () ? run + 1 : 0);
+          return best;
+        };
+      auto choose = [this] (char const * name) {   // dal menu ☰ › Vista, come fa l'operatore
+          auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuWfLines"));
+          if (m) for (auto * a : m->actions ()) if (a->objectName () == QLatin1String {name}) {a->trigger (); return a->isChecked ();}
+          return false;
+        };
+      auto buttonLook = [this] {
+          auto * b = m_wideGraph->findChild<QPushButton *> (QStringLiteral ("nbmSpectrumLook"));
+          if (!b) return QStringLiteral ("manca");
+          QStringList bad;
+          if (!b->isVisible ()) bad << QStringLiteral ("non si vede");
+          for (auto * w : b->parentWidget ()->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))   // e gli altri della testata
+            if (w->isVisible () && w->visibleRegion ().boundingRect ().size () != w->size ())
+              bad << QStringLiteral ("%1 a %2,%3 %4x%5 (ne chiede %6) tagliato in una testata di %7x%8").arg (w == b ? QStringLiteral ("il pulsante") : w->objectName ()).arg (w->x ()).arg (w->y ())
+                       .arg (w->width ()).arg (w->height ()).arg (w->sizeHint ().height ()).arg (b->parentWidget ()->width ()).arg (b->parentWidget ()->height ());
+          int others = 0;   // vista MSHV: la riga dei comandi resta sottile come prima
+          for (auto * w : b->parentWidget ()->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly)) if (w != b && w->isVisible ()) others = qMax (others, w->height ());
+          if (m_wideGraph->nbmEmbedded () && b->parentWidget ()->height () > qMax (others, 23))
+            bad << QStringLiteral ("riga alta %1 px, il pulsante %2, gli altri %3").arg (b->parentWidget ()->height ()).arg (b->height ()).arg (others);
+          if (b->fontMetrics ().horizontalAdvance (b->text ()) + 4 > b->width () || b->fontMetrics ().ascent () + 2 > b->height ()) bad << QStringLiteral ("scritta tagliata");
+          for (auto * w : b->parentWidget ()->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+            if (w != b && w->isVisible () && w->geometry ().intersects (b->geometry ())) bad << QStringLiteral ("sopra %1").arg (w->objectName ());
+          return bad.join (QStringLiteral ("; "));
+        };
+      *steps << [=] {
+          if (isMaximized ()) showNormal ();
+          nbmDropAlerts ();
+          act (QStringLiteral ("nbmActViewNormal"));
+          mode (ui->actionFT8);
+          m_wideGraph->show ();
+        }
+             << [=] {
+                  ui->RxFreqSpinBox->setValue (900);   // uguali, il rosso copre il verde
+                  ui->TxFreqSpinBox->setValue (1900);
+                };
+      everyView ([=] (QString const& where, QString const&) {
+          auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuWfLines"));
+          int choices = 0;
+          if (m) for (auto * a : m->actions ()) choices += a->isCheckable () && a->isVisible ();
+          check (where + QStringLiteral (", ☰ › Vista"), m && choices == 6 && m->menuAction ()->isVisible () && ui->menuView->actions ().contains (m->menuAction ()),
+                 QStringLiteral ("%1 scelte in «%2»").arg (choices).arg (m ? m->title () : QString {}));
+          auto * b = m_wideGraph->findChild<QPushButton *> (QStringLiteral ("nbmSpectrumLook"));
+          auto const bad = buttonLook ();
+          check (where + QStringLiteral (", pulsante"), bad.isEmpty (), QStringLiteral ("«%1», Spettro %2x%3%4 %5").arg (b ? b->text () : QString {}).arg (m_wideGraph->width ())
+                   .arg (m_wideGraph->height ()).arg (m_wideGraph->nbmEmbedded () ? QStringLiteral (" nella finestra") : QString {}, bad));
+          bool const top = choose ("nbmActWfLinesTop");
+          int const green = line (Qt::green), red = line (Qt::red);
+          check (where + QStringLiteral (", linee solo in alto"), top && green >= 20 && green <= 30 && red >= 20 && red <= 30, QStringLiteral ("RX %1 px, TX %2 px").arg (green).arg (red));
+          bool const full = choose ("nbmActWfLinesFull");
+          int const greenFull = line (Qt::green), redFull = line (Qt::red);
+          check (where + QStringLiteral (", linee intere"), full && greenFull > 40 && greenFull == redFull, QStringLiteral ("RX %1 px, TX %2 px").arg (greenFull).arg (redFull));
+        });
+      *steps << [=] {
+          // la testata col tema NBMODES, a ogni larghezza (la prova unitaria la guarda senza tema, in tre lingue)
+          int cut = 0;
+          QString last;
+          for (int w = 420; w <= 1700; w += 64)
+            {
+              m_wideGraph->resize (w, 400);
+              for (int i = 0; i < 3; ++i) QCoreApplication::sendPostedEvents (nullptr, QEvent::LayoutRequest);
+              auto const bad = buttonLook ();
+              if (!bad.isEmpty ()) {++cut; last = QStringLiteral ("%1 px: %2").arg (m_wideGraph->width ()).arg (bad);}
+            }
+          check (QStringLiteral ("testata a ogni larghezza"), cut == 0, cut ? QStringLiteral ("%1 larghezze sbagliate, %2").arg (cut).arg (last) : QStringLiteral ("da 420 a 1700 px"));
+          bool const right = choose ("nbmActWfTimeRight");
+          auto * combo = m_wideGraph->findChild<QComboBox *> (QStringLiteral ("timestampComboBox"));
+          check (QStringLiteral ("ora a destra"), right && combo && combo->currentIndex () == 2 && m_settings->value (QStringLiteral ("WideGraph/Timestamp")).toInt () == 2,
+                 QStringLiteral ("salvato %1").arg (m_settings->value (QStringLiteral ("WideGraph/Timestamp")).toString ()));
+        };
     }
   else if (part == QLatin1String ("riavvio"))
     {
