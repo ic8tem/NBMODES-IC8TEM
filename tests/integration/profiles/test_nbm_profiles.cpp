@@ -11,8 +11,7 @@
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
-//  - everyView: in ogni vista c'e' a video un pulsante coi profili completi (nella 1024 no, non c'e' posto) e ☰ › Profili dice le stesse
-//    cose.
+//  - everyView: in ogni vista ☰ › Profili ha i profili completi, e a finestra normale li ha anche un pulsante o la tendina a video.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
@@ -921,12 +920,21 @@ private Q_SLOTS:
         QStringList expected;
         for (auto const& one : QStringList {kHome} + others.keys ()) expected << (one == name ? one + QLatin1Char ('*') : one);
         expected.sort ();
-        auto const places = s.places ();
-        qInfo ("vista %s: %s", qPrintable (name), qPrintable (places.keys ().join (QLatin1Char (' '))));
-        CHECK (places.contains (QStringLiteral ("menu")));
-        // la vista 1024 tiene solo l'essenziale (voci 528 e 562): niente fascia in basso e in quella in alto non c'e' posto, resta ☰
-        CHECK (places.size () > (QStringLiteral ("1024") == name ? 0 : 1));
-        for (auto const& names : places) SAME (names, expected);
+        // la finestra si apre piccola come lo schermo finto: li' la compatta nasconde la fascia in basso (voce 583) e la 1024 non ce
+        // l'ha mai (voce 528), quindi basta il menu; a misura normale serve anche un pulsante o la tendina
+        for (bool const normal : {false, true})
+          {
+            if (normal)
+              {
+                CHECK (s.done (QStringLiteral ("misura 1366 900")));
+                s.listen (2);   // i pezzi che avevano ceduto tornano
+              }
+            auto const places = s.places ();
+            qInfo ("vista %s%s: %s", qPrintable (name), normal ? " a 1366x900" : "", qPrintable (places.keys ().join (QLatin1Char (' '))));
+            CHECK (places.contains (QStringLiteral ("menu")));
+            CHECK (!normal || places.size () > 1);
+            for (auto const& names : places) SAME (names, expected);
+          }
       }
     CHECK (s.silent ());
     CHECK (s.close ());

@@ -7,8 +7,9 @@
 // finestra principale, uno per riga. Nessuna scheda vera viene toccata.
 // IC8TEM-Claude (22/12, voce 650): comandi per i profili completi (tests/integration/profiles), sempre sulla finestra principale a
 // video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «posti» scrive da dove si
-// scelgono adesso, «POSTI pulsante=a|b*|c;menu=a|b*|c» (i pulsanti che si vedono, e ☰ › Profili); «riga banda TESTO» e «riga rx
-// TESTO» aggiungono una riga ad Attivita' di banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
+// scelgono adesso, «POSTI pulsante=a|b*|c;tendina=a|b*|c;menu=a|b*|c» (pulsanti e tendina se si vedono, e ☰ › Profili); «misura
+// L A» da' alla finestra questa larghezza e altezza; «riga banda TESTO» e «riga rx TESTO» aggiungono una riga ad Attivita' di
+// banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
 // «doppio banda TESTO» fa doppio clic sull'ultima riga con quel testo e scrive «DOPPIO dx=... tx=acceso|spento»;
 // «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
 // «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»
@@ -208,6 +209,11 @@ namespace
         note (QStringLiteral ("PROFILI ") + namesOf (fullProfiles (station)));
         return true;
       }
+    if (QLatin1String ("misura") == what)
+      {
+        station->resize (rest.section (QLatin1Char (' '), 0, 0).toInt (), rest.section (QLatin1Char (' '), 1).toInt ());
+        return true;
+      }
     if (QLatin1String ("posti") == what)
       {
         QStringList places;
@@ -217,6 +223,17 @@ namespace
               {
                 if (button->objectName ().startsWith (QLatin1String ("nbmProf")) && button->menu () && !button->visibleRegion ().isEmpty ())
                   places << button->objectName () + QLatin1Char ('=') + namesOf (fullProfiles (button->menu ()));
+              }
+            else if (auto * list = qobject_cast<QComboBox *> (widget))   // la tendina della fascia in alto
+              {
+                QStringList names;
+                for (int i = 0; i < list->count (); ++i)
+                  {
+                    auto const full = list->itemData (i).toString ();
+                    if (full.startsWith (QLatin1String ("full:")))
+                      names << full.mid (5) + (list->itemText (i).startsWith (QStringLiteral ("✓")) ? QStringLiteral ("*") : QString {});
+                  }
+                if (!names.isEmpty () && !list->visibleRegion ().isEmpty ()) places << QStringLiteral ("tendina=") + names.join (QLatin1Char ('|'));
               }
             else if (QLatin1String ("nbmMenuProfiles") == widget->objectName ())
               {
@@ -517,7 +534,7 @@ private:
           return;
         }
     // voce 650: durante un cambio di profilo si aspetta la finestra nuova
-    for (auto const * name : {"profilo", "profili", "posti", "riga", "testo", "doppio", "ascolto"})
+    for (auto const * name : {"profilo", "profili", "posti", "misura", "riga", "testo", "doppio", "ascolto"})
       if (QLatin1String (name) == words.at (0))
         {
           auto * station = stationWindow ();

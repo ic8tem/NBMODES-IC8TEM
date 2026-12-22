@@ -1206,7 +1206,7 @@ It depends on the view you use:
 | View | How they look | How to switch |
 |---|---|---|
 | **Normal view** | since 1.11.0 a **pill with the profile name and «▾»** in the blue bar at the top, right after the title, with the **«+»** button next to it (the «Profiles» row with the tabs is gone). If the blue bar is too narrow (window below about 900 pixels) the pill gives way to a button with the profile name in the bottom strip, next to «Report a problem» | from the menu of the pill or of the button |
-| **Compact view** | a **drop-down** in the top strip, if there is room, and (since 1.11.0) a **button with the profile name and «▾»** in the bottom strip, always visible | from the drop-down or from the button's menu |
+| **Compact view** | a **drop-down** in the top strip, if there is room, and (since 1.11.0) a **button with the profile name and «▾»** in the bottom strip; the strip is hidden only in very low windows (for example 1366×768 with Windows at 125%), and there **☰ › Profiles** remains | from the drop-down or from the button's menu |
 | **JTDX view** | the **profile pill** in the blue bar at the top, as in the normal view; if there is no room, a **button with the profile name and «▾»** in the status bar at the bottom | from the menu of the pill or of the button |
 | **MSHV view** | the drop-down in the top strip, if there is room, and the button with the profile name in the bottom strip | from the drop-down or from the button's menu |
 | **1024 view** | the drop-down in the top strip only if there is room (at 1024×768 there is none); the bottom strip, with the button, is not shown in this view | from **☰ › Profiles**, or from the drop-down |

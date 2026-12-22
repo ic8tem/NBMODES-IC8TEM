@@ -1466,7 +1466,7 @@ Dipende dalla vista che usi:
 | Vista | Come si presentano | Come si cambia |
 |---|---|---|
 | **Vista normale** | dalla 1.11.0 una **pillola col nome del profilo e «▾»** nella barra blu in alto, subito dopo il titolo, con il pulsante **«+»** accanto (la riga «Profili» con le linguette non c'è più). Se la barra blu è troppo stretta (finestra sotto circa 900 pixel) la pillola lascia il posto a un pulsante col nome del profilo nella striscia in basso, accanto a «Segnala problema» | dal menu della pillola o del pulsante |
-| **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso, sempre visibile | dalla tendina o dal menu del pulsante |
+| **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso; la fascia si nasconde solo nelle finestre molto basse (per esempio 1366×768 con Windows al 125%) e lì resta **☰ › Profili** | dalla tendina o dal menu del pulsante |
 | **Vista JTDX** | la **pillola del profilo** nella barra blu in alto, come nella vista normale; se non c'è posto, un **pulsante col nome del profilo e «▾»** nella barra di stato in basso | dal menu della pillola o del pulsante |
 | **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio, e il pulsante col nome del profilo nella fascia in basso | dalla tendina o dal menu del pulsante |
 | **Vista 1024** | la tendina nella fascia in alto solo se c'è spazio (a 1024×768 non c'è); la fascia in basso, col pulsante, in questa vista non si vede | da **☰ › Profili**, o dalla tendina |
