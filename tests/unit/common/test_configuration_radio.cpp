@@ -400,25 +400,33 @@ private slots:
     for (int i = 0; i < tabs->count (); ++i)
       QVERIFY2 (!tabs->tabText (i).contains ("alert", Qt::CaseInsensitive), qPrintable (tabs->tabText (i)));
 
-    // le caselle nascoste continuano a leggere e a scrivere le chiavi: un OK nelle Impostazioni non le cambia
-    ui ().rig_combo_box->setCurrentText ("None");
-    dialog ().rig_params_ = dialog ().gather_rig_data ();
-    ui ().pbAlerts->setChecked (true);
-    ui ().cbDXCC->setChecked (true);
-    dialog ().accept ();
-    QVERIFY (configuration_->alert_DXCC ());
-    QVERIFY (!configuration_->alert_Enabled ());
-    configuration_.reset ();
-    settings_->sync ();
-    QCOMPARE (settings_->value ("Configuration/alert_Enabled").toBool (), true);
-    QCOMPARE (settings_->value ("Configuration/alert_DXCC").toBool (), true);
-    QCOMPARE (settings_->value ("Configuration/alert_CQ").toBool (), false);
-    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
-    QCOMPARE (ui ().configuration_tabs->indexOf (ui ().alerts_tab), -1);
-    QVERIFY (ui ().pbAlerts->isChecked ());
-    QVERIFY (ui ().cbDXCC->isChecked ());
-    QVERIFY (!ui ().cbCQ->isChecked ());
-    QVERIFY (!configuration_->alert_Enabled ());   // anche per chi li aveva accesi in una versione di prima
+    // le caselle nascoste continuano a leggere e a scrivere le 16 chiavi: un OK nelle Impostazioni non ne cambia nessuna
+    auto& d = dialog ();
+    QStringList const keys {"CQ", "MyCall", "DXCC", "DXCCOB", "Grid", "GridOB", "Continent", "ContinentOB", "CQZ", "CQZOB",
+                            "ITUZ", "ITUZOB", "DXcall", "Wanted", "QSYmessage", "Enabled"};
+    auto const saved = [] (QString const& key) {return "Configuration/alert_" + key;};
+    for (int const odd : {0, 1})   // ogni chiave una volta accesa e una volta spenta
+      {
+        for (int i = 0; i < keys.size (); ++i) settings_->setValue (saved (keys[i]), i % 2 == odd);
+        d.read_settings ();
+        d.initialize_models ();
+        QCOMPARE (ui ().pbAlerts->isChecked (), odd == 1);
+        QVERIFY (!configuration_->alert_Enabled ());   // anche per chi li aveva accesi in una versione di prima
+        for (auto const& key : keys) settings_->remove (saved (key));   // le deve riscrivere l'OK
+        for (QComboBox * audio : std::initializer_list<QComboBox *> {
+                 ui ().sound_input_combo_box, ui ().sound_input_channel_combo_box, ui ().sound_output_combo_box})
+          if (audio->currentIndex () < 0) audio->addItem ("Test");
+        ui ().rig_combo_box->setCurrentText ("None");
+        d.rig_params_ = d.gather_rig_data ();
+        d.accept ();
+        d.write_settings ();
+        for (int i = 0; i < keys.size (); ++i)
+          {
+            QVERIFY2 (settings_->contains (saved (keys[i])), qPrintable (keys[i]));
+            QVERIFY2 (settings_->value (saved (keys[i])).toBool () == (i % 2 == odd), qPrintable (keys[i]));
+          }
+        QCOMPARE (tabs->indexOf (ui ().alerts_tab), -1);
+      }
   }
 
   // IC8TEM-Claude (11/12, voce 41): elenco radio unico. Le configurazioni salvate con un nome che
