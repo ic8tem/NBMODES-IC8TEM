@@ -1815,7 +1815,7 @@ target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
 target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
-set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 90 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")   # voce 578: legge le 37 traduzioni
 
 # IC8TEM-Claude (22/12, voce 578): Alt+H ferma sempre la TX (widgets/NbmHaltKey.hpp), prima di menu, pulsanti e campi
 add_executable (test_nbm_halt_key test_nbm_halt_key.cpp)

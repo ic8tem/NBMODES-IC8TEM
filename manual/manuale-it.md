@@ -5416,9 +5416,9 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Alt+Z | Fa ripartire il decoder bloccato |
 | Ctrl+O | Apre un file WAV |
 | Ctrl+X / Alt+X | File successivo nella cartella / decodifica i file rimasti |
-| Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili; Alt+A la volta dopo apre Aiuto |
+| Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili |
 
-**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). In italiano Alt+S è il pulsante Stop: Strumenti si apre da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
+**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). Fra due menu con la stessa lettera vale il primo. In italiano Alt+S è il pulsante Stop e Alt+A apre Accessori: Strumenti e Aiuto si aprono da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
 
 Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla riga di ricerca, **Esc** chiude l'elenco dei risultati e poi la finestra.
 
