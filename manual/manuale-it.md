@@ -286,6 +286,9 @@ Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La fi
 - **La finestra Filtri sta sempre nello schermo** (voce 561, IK0NHT): sugli schermi alti 768 o 800 punti e a 1600×900
   **Annulla** e **OK** finivano sotto la barra delle applicazioni. Ora restano in vista e il resto si scorre con la
   rotella. Le pillole non si tagliano più in nessuna lingua.
+- **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 597, trovata in revisione). Con i filtri che nascondono
+  molte righe spariva prima, a volte subito. Con **Riga vuota tra i periodi di decodifica** spenta non spariva più, e
+  **Nuovo periodo in alto** non funzionava.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 

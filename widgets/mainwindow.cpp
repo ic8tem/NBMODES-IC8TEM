@@ -4897,10 +4897,11 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // mute audible alerts when callsign is on the Ignored List for MSK144
       if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && nbm_ignore_has(ignoreList, deCall)) m_muted = true;
 
+      if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);   // voce 597: come le righe normali
+
       // insert blank line for MSK144
       int ntime=6;
       if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
-        ui->decodedTextBrowser->new_period ();
         if (m_config.insert_blank () && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only())) {
           QString band;
           if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
@@ -10097,12 +10098,14 @@ void MainWindow::readFromStdout()                             //readFromStdout
         // scrive (W&P armato...), resta in Attivita' di banda. Cambia solo la vista
         bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
+        // IC8TEM-Claude (22/12, voce 597, seguito): il periodo si conta una volta sola, anche con la riga vuota spenta o con
+        // la sua prima riga nascosta: la striscia «chi mi chiama» resta 4 periodi e «Nuovo periodo in alto» funziona sempre
+        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);
 
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;
         if (decodeContext.trPeriod>=60) ntime=4;
         if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine) && message0.left(4).contains(four_digit_regexp) && !decodeContext.diskData) {
-          ui->decodedTextBrowser->new_period ();
           if (m_specOp == SpecOp::FOX and m_ActiveStationsWidget != NULL && m_config.insert_blank ()) { // clear the ActiveStations window
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
