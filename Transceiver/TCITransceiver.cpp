@@ -222,7 +222,6 @@ TCITransceiver::TCITransceiver (logger_type * logger, std::unique_ptr<Transceive
   , tci_timer4_ {nullptr}
   , tci_loop4_ {nullptr}
   , tci_timer5_ {nullptr}
-  , tci_loop5_ {nullptr}
   , tci_timer6_ {nullptr}
   , tci_loop6_ {nullptr}
   , tci_timer7_ {nullptr}
@@ -459,14 +458,13 @@ int TCITransceiver::do_start ()
     connect( tci_timer4_, &QTimer::timeout, tci_loop4_, &QEventLoop::quit);
     connect( this, &TCITransceiver::tci_done4, tci_loop4_, &QEventLoop::quit);
   }
-  if (!tci_loop5_) {
-    tci_loop5_ = new QEventLoop  {this};
-  }
   if (!tci_timer5_) {
     tci_timer5_ = new QTimer {this};
     tci_timer5_ -> setSingleShot(true);
-    connect( tci_timer5_, &QTimer::timeout, tci_loop5_, &QEventLoop::quit);
-    connect( this, &TCITransceiver::tci_done5, tci_loop5_, &QEventLoop::quit);
+    // IC8TEM-Claude (22/12, voce 515): a pausa finita lo split che la radio non ha riacceso si richiede una volta ancora
+    connect (tci_timer5_, &QTimer::timeout, this, [this] {
+        if (tci_Ready && inConnected && !busy_split_ && requested_split_ && !split_) correct_split ();
+      });
   }
   if (!tci_loop6_) {
     tci_loop6_ = new QEventLoop  {this};
@@ -506,6 +504,7 @@ int TCITransceiver::do_start ()
   HPSDR = false;
   stream_channels_supported_ = false;
   band_change = false;
+  split_corrections_ = 0;    // voce 515
   trxA = 0;
   trxB = 0;
   busy_rx_frequency_ = false;
@@ -553,10 +552,7 @@ int TCITransceiver::do_start ()
   nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
   commander_->open (url_);
   mysleep7(2000);
-  busy_split_ = true;
-  const QString cmd = CmdSplitEnable + SmDP + "false" + SmTZ;
-  sendTextMessage(cmd);
-  busy_split_ = false;
+  send_split (false);   // voce 515: col numero del ricevitore (senza, ExpertSDR non lo riconosce)
   if (error_.isEmpty()) {
     tci_Ready = true;
     // voce 413: «Accendi la radio all'avvio» vale per il primo avvio di questo collegamento, non per le
@@ -614,6 +610,9 @@ int TCITransceiver::do_start ()
       sendTextMessage(cmd);
     }
     liveness_.connected (liveClock_.elapsed ());   // voce 485: da qui si controlla che il server sia vivo
+    // IC8TEM-Claude (22/12, voce 515): split trovato acceso e non ancora spento dalla radio (Fake It e Nessuno non lo
+    // chiedono mai: la TX uscirebbe sul VFO B)
+    if (split_) rig_split ();
     nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
     do_poll ();
     if (ESDR3) {
@@ -653,6 +652,22 @@ void TCITransceiver::do_stop ()
     {
       CAT_WARNING ("TCI: chiusura con la radio in TX o con un PTT in corso: mando l'OFF");
       sendTextMessage (trx_command (false));
+      // IC8TEM-Claude (22/12, voce 515, revisione): il margine per l'OFF lo dava l'attesa dello split, che ora finisce
+      // subito se lo split e' gia' spento
+      if (tci_Ready)
+        {
+          QElapsedTimer margin;
+          margin.start ();
+          while (inConnected && PTT_ && margin.elapsed () < 300)
+            {
+              QEventLoop loop;
+              QTimer::singleShot (50, &loop, &QEventLoop::quit);
+              ++wait_depth_;
+              loop.exec ();
+              --wait_depth_;
+              if (!commander_) return;   // chiusa intanto da un altro stop
+            }
+        }
     }
   if (tci_Ready && inConnected) rx_gain_restore ();   // voce 91: il guadagno RX torna com'era
   agc_gain_known_ = false;      // alla riapertura si rilegge il valore della radio
@@ -668,13 +683,10 @@ void TCITransceiver::do_stop ()
   }
   if (tci_Ready && inConnected && _power_) {
     requested_other_frequency_ = "";
-    busy_split_ = true;
-    const QString cmd = CmdSplitEnable + SmDP + "false" + SmTZ;
-    sendTextMessage(cmd);
-    mysleep5(500);
-    busy_split_ = false;
     requested_split_ = false;
-    rig_split();
+    // voce 515: col numero del ricevitore; dentro un'altra attesa dello split il comando parte senza aspettare
+    if (busy_split_) send_split (false);
+    else rig_split();
     if (!started_rx2_ && rx2_) {
       rx2_enable (false);
     }
@@ -737,11 +749,7 @@ void TCITransceiver::do_stop ()
     if (tci_timer5_->isActive()) tci_timer5_->stop();
     CAT_TRACE ("timer5 ");
   }
-  if (tci_loop5_)
-  {
-    tci_loop5_->quit();
-    CAT_TRACE ("loop5 ");
-  }
+  Q_EMIT tci_done5 ();   // voce 515: un'attesa dello split in corso finisce qui
   if (tci_timer6_)
   {
     if (tci_timer6_->isActive()) tci_timer6_->stop();
@@ -961,11 +969,11 @@ void TCITransceiver::processMessage(const QString &str)
           // l'attesa e lo split risultava non acceso: «TCI failed to enable split» sotto carico (prova
           // split_and_tx_vfo_settle_before_ptt instabile). Un'altra risposta lascia correre l'attesa.
           else if (busy_split_) {if (split_ == requested_split_) tci_done5();}
-          else if (requested_split_ != split_ && !tci_timer5_->isActive()) {
-              CAT_TRACE("tci_timer5 started in onMessageReceived-Cmd_SplitEnable");
-            tci_timer5_->start(210);
-            rig_split();
-          }
+          else if (requested_split_ == split_) {}   // confermato
+          // IC8TEM-Claude (22/12, voce 515, IW2DNI: split «Rig» spento da ExpertSDR al cambio di banda): qui si manda
+          // solo il comando. Aspettare la risposta non si puo' (siamo dentro la lettura del websocket: un messaggio
+          // nuovo non arriva finche' non si esce); la conferma la controlla il timer e, prima della TX, rig_split
+          else if (!tci_timer5_->isActive()) correct_split ();
         }
         break;
       case Cmd_Drive:
@@ -1502,13 +1510,70 @@ void TCITransceiver::rig_split ()
 {
   printf("%s TCI rig_split:%d->%d busy:%d\n",QDateTime::QDateTime::currentDateTimeUtc().toString("hh:mm:ss.zzz").toStdString().c_str(),split_,requested_split_,busy_split_);
   if (busy_split_) return;
-  if (tci_timer5_->isActive()) mysleep5(0);
+  // IC8TEM-Claude (22/12, voce 515, registro di IW2DNI, IC8TEM: «Sì, segnale»): al cambio di banda ExpertSDR spegne lo
+  // split da solo e il gestore del messaggio aveva appena acceso tci_timer5_ (210 ms fra due correzioni). La vecchia
+  // attesa mysleep5 tornava subito con quel timer attivo: la radio non aveva il tempo di rispondere e do_tx_frequency
+  // chiudeva tutto con «TCI failed to enable split». Ora l'attesa ha un ciclo suo e il comando si ripete una volta.
+  tci_timer5_->stop ();
   busy_split_ = true;
-  const QString cmd = CmdSplitEnable + SmDP + rx_ + SmCM + (requested_split_ ? "true" : "false") + SmTZ;
-  sendTextMessage(cmd);
-  mysleep5(500);
+  for (int a = 0; a < kSplitAttempts; ++a)
+    {
+      if (a) CAT_WARNING ("TCI: split " << (requested_split_ ? "acceso" : "spento") << " non confermato dalla radio entro "
+                          << kSplitWaitMs << " ms, comando ripetuto");
+      send_split (requested_split_);
+      if (wait_split () || !inConnected || !tci_Ready) break;
+    }
   busy_split_ = false;
-  if (requested_split_ == split_) update_split (split_);
+  if (requested_split_ == split_)
+    {
+      split_corrections_ = 0;
+      update_split (split_);
+    }
+}
+
+void TCITransceiver::send_split (bool on)
+{
+  sendTextMessage (CmdSplitEnable + SmDP + rx_ + SmCM + (on ? "true" : "false") + SmTZ);
+}
+
+// voce 515: server caduto mentre si aspettava lo split: come per la frequenza RX (voce 36) si rifa' dopo la riconnessione
+bool TCITransceiver::split_off_line ()
+{
+  if (split_ == requested_split_ || inConnected || !reconnect_.retrying ()) return false;
+  defer_frequency (RigFrequency::Path::Tx);
+  return true;
+}
+
+// Un comando senza attesa, al massimo kSplitAttempts di fila: si ricomincia dopo kSplitQuietMs senza correzioni. La sola
+// conferma della radio non basta: un altro client che lo rispegne ogni volta farebbe andare avanti senza fine
+void TCITransceiver::correct_split ()
+{
+  if (split_corrected_.isValid () && split_corrected_.elapsed () > kSplitQuietMs) split_corrections_ = 0;
+  if (split_corrections_ >= kSplitAttempts) return;
+  ++split_corrections_;
+  split_corrected_.start ();
+  CAT_WARNING ("TCI: split cambiato dall'SDR (cambio di banda?): lo riporto " << (requested_split_ ? "acceso" : "spento"));
+  tci_timer5_->start (kSplitPauseMs);
+  send_split (requested_split_);
+}
+
+bool TCITransceiver::wait_split ()
+{
+  QEventLoop loop;
+  QTimer limit;
+  limit.setSingleShot (true);
+  connect (&limit, &QTimer::timeout, &loop, &QEventLoop::quit);
+  connect (this, &TCITransceiver::tci_done5, &loop, &QEventLoop::quit);
+  connect (commander_, &QWebSocket::disconnected, &loop, &QEventLoop::quit);
+  limit.start (kSplitWaitMs);
+  while (split_ != requested_split_ && limit.isActive () && inConnected && commander_)
+    {
+      ++wait_depth_;   // voce 485
+      loop.exec ();
+      --wait_depth_;
+      if (!busy_split_ || !tci_Ready) break;   // radio chiusa durante l'attesa
+    }
+  return split_ == requested_split_;
 }
 
 void TCITransceiver::rig_power (bool on)
@@ -1882,6 +1947,7 @@ void TCITransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
       }
       if (requested_split_ != split_) rig_split();
       else update_split (split_);
+      if (split_off_line ()) return;
       if (!split_) throw error {tr ("TCI failed to enable split")};
       if (other_frequency_ != requested_other_frequency_) {
         busy_other_frequency_ = true;
@@ -1919,6 +1985,7 @@ void TCITransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
       if (tci_timer2_->isActive()) mysleep2(0);
       if (requested_split_ != split_) rig_split();
       else update_split (split_);
+      if (split_off_line ()) return;
       if (split_) throw error {tr ("TCI failed to disable split")};
       update_other_frequency (tx);
     } else {
@@ -2132,13 +2199,6 @@ void TCITransceiver::mysleep4 (int ms)
   if (ms) tci_timer4_->start(ms);
   {++wait_depth_; tci_loop4_->exec(); --wait_depth_;}   // voce 485
   if (tci_timer4_->isActive()) tci_timer4_->stop();
-}
-void TCITransceiver::mysleep5 (int ms)
-{
-  if((tci_loop5_ && (tci_loop5_->isRunning())) || (tci_timer5_ && tci_timer5_->isActive())) return;
-  if (ms) tci_timer5_->start(ms);
-  {++wait_depth_; tci_loop5_->exec(); --wait_depth_;}   // voce 485
-  if (tci_timer5_->isActive()) tci_timer5_->stop();
 }
 void TCITransceiver::mysleep6 (int ms)
 {
@@ -2682,10 +2742,9 @@ bool TCITransceiver::tci_resume ()
   if (!ready_seen_) mysleep7 (2000);              // il server manda il saluto e poi «ready»
   if (!inConnected) return false;
   error_.clear ();
-  busy_split_ = true;
-  sendTextMessage (CmdSplitEnable + SmDP + "false" + SmTZ);
-  busy_split_ = false;
+  send_split (false);   // voce 515
   split_ = false;
+  split_corrections_ = 0;
   tci_Ready = true;
   if (!_power_)
     {

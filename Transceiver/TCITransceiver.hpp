@@ -220,7 +220,13 @@ private:
   void mysleep2 (int ms = 1);
   void mysleep3 (int ms = 1);
   void mysleep4 (int ms = 1);
-  void mysleep5 (int ms = 1);
+  bool wait_split ();            // voce 515: aspetta la conferma dello split, fino a kSplitWaitMs
+  bool split_off_line ();
+  void correct_split ();         // voce 515: split cambiato dall'SDR, comando senza attesa
+  static constexpr int kSplitWaitMs {500};
+  static constexpr int kSplitPauseMs {210};
+  static constexpr int kSplitAttempts {2};
+  void send_split (bool on);     // voce 515: «split_enable:rx,true|false;», sempre col numero del ricevitore
   void mysleep6 (int ms = 1);
   void mysleep7 (int ms = 1);
   void mysleep8 (int ms = 1);
@@ -249,7 +255,6 @@ private:
   QTimer * tci_timer4_;
   QEventLoop * tci_loop4_;
   QTimer * tci_timer5_;
-  QEventLoop * tci_loop5_;
   QTimer * tci_timer6_;
   QEventLoop * tci_loop6_;
   QTimer * tci_timer7_;
@@ -334,6 +339,10 @@ private:
   // IC8TEM-Claude (18/12, voce 508, TX bloccato di IW2DNI su SunSDR): PTT-off chiesto durante un PTT-on in attesa
   // di conferma, ora del nostro ultimo PTT-on («true» tardivo della radio), OFF rimandati, avviso MOX gia' scritto
   bool pending_ptt_off_ {false};
+  // IC8TEM-Claude (22/12, voce 515): correzioni di fila dello split spento dall'SDR (Cmd_SplitEnable e tci_timer5_)
+  int split_corrections_ {0};
+  QElapsedTimer split_corrected_;
+  static constexpr int kSplitQuietMs {2000};
   QElapsedTimer ptt_on_sent_;
   int ptt_off_resends_ {0};
   bool mox_warned_ {false};

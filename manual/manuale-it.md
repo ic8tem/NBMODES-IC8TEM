@@ -1785,6 +1785,7 @@ Cose da sapere nella 1.10.0:
 - **Nessuno con l'IC-9700 (e radio simili).** Con «Nessuno» il VFO B letto all'apertura non diventa più la frequenza di trasmissione, e se la radio ha lo split rimasto acceso NBMODES lo spegne prima del PTT. Prima poteva succedere di chiamare su 144,360 e trasmettere su 144,277.
 - **CAT nativo:** lo split della radio non c'è; se scegli «Rig» compare l'avviso «scegli Operazione split «Simula»».
 - **ExpertSDR** (TCI) a volte riaccende lo split da solo cambiando banda: se NBMODES non l'ha chiesto lo rispegne subito.
+- **ExpertSDR con split «Rig»** (dalla 1.13): cambiando banda ExpertSDR spegne lo split da solo. NBMODES lo riaccende e aspetta la conferma fino a mezzo secondo, con una seconda prova; prima chiudeva la radio con «Errore di controllo rig». Se la radio si chiude per un guasto proprio mentre NBMODES le stava dando il modo, alla riapertura il modo si rimette da solo (prima poteva restare in LSB, senza decodifiche).
 
 Cose nuove nella 1.11.0:
 

@@ -1746,7 +1746,7 @@ private slots:
     bool split_ack_sent {false};
     harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int) {
       if (verb != QStringLiteral ("split_enable")) return false;
-      if (args == QStringList {"false"} && !startup_ack_held)
+      if (args == QStringList {"0", "false"} && !startup_ack_held)
         {
           startup_ack_held = true;   // conferma dell'avvio trattenuta
           return true;
@@ -1855,6 +1855,137 @@ private slots:
     QVERIFY2 (!harness.observed_state_since (observation_cursor, [] (State const& s) {return s.split ();}),
               qPrintable (harness.diagnostics ()));
     QVERIFY (!harness.state ().split ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 515, registro di IW2DNI, ExpertSDR con split «Rig»): al cambio di banda l'SDR spegne lo
+  // split da solo e conferma quello di NBMODES in ritardo. Prima l'attesa finiva subito (tci_timer5_ gia' attivo) e la
+  // radio si chiudeva con «TCI failed to enable split»
+  // Con Thetis fra la frequenza RX e lo split passano 2 s, con ExpertSDR 210 ms: il guasto c'era solo con ExpertSDR
+  void split_dropped_by_the_sdr_at_a_band_change_is_awaited ()
+  {
+    RigHarness harness;
+    harness.set_startup_handler ([] (TciSimServer& server)
+      {
+        auto greeting = TciSimScript::greeting_messages (TciSimGreeting::Thetis);
+        greeting.replaceInStrings (QStringLiteral ("protocol:Thetis,1.6"), QStringLiteral ("protocol:ExpertSDR3,1.9"));
+        server.send_text (greeting.join (';') + ';');
+      });
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto requested = state_from (harness);
+    requested.tx_frequency (14075000);
+    requested.split (true);
+    auto cursor = harness.set (requested, 40);
+    QVERIFY2 (harness.wait_for_state (cursor, 40, [] (State const& s) {return s.split ();}),
+              qPrintable (harness.diagnostics ()));
+
+    harness.set_command_handler ([&harness] (QString const& verb, QStringList const& args, int)
+      {
+        if (verb == "vfo" && args == QStringList {"0", "0", "7074000"})
+          {
+            harness.server ().send_text (QStringLiteral ("vfo:0,0,7074000"));
+            harness.server ().send_text_later (QStringLiteral ("split_enable:0,false"), 120);
+            return true;
+          }
+        if (verb == "split_enable" && args == QStringList {"0", "true"})
+          {
+            harness.server ().send_text_later (QStringLiteral ("split_enable:0,true"), 150);
+            return true;
+          }
+        return false;
+      });
+    requested.frequency (7074000);
+    requested.tx_frequency (7075000);
+    requested.frequency_request ({1, 900, RigFrequency::Path::Rx, 7074000});
+    requested.frequency_request ({1, 901, RigFrequency::Path::Tx, 7075000});
+    cursor = harness.set (requested, 41);
+    QVERIFY2 (harness.wait_for_state (cursor, 41, [] (State const& s)
+      {return s.split () && s.frequency () == 7074000 && s.tx_frequency () == 7075000;}),
+      qPrintable (harness.diagnostics ()));
+    QCOMPARE (harness.failure_count (), 0);
+    QVERIFY (harness.server ().client_connected ());
+  }
+
+  // voce 515: un «split_enable:0,true» senza risposta si ripete una volta, poi il guasto resta
+  void unanswered_split_command_is_repeated_once_data ()
+  {
+    QTest::addColumn<int> ("ignored");
+    QTest::addColumn<bool> ("succeeds");
+    QTest::newRow ("second-answered") << 1 << true;
+    QTest::newRow ("never-answered") << 100 << false;
+  }
+
+  void unanswered_split_command_is_repeated_once ()
+  {
+    QFETCH (int, ignored);
+    QFETCH (bool, succeeds);
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    int asked {0};
+    harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int)
+      {return verb == "split_enable" && args == QStringList {"0", "true"} && ++asked <= ignored;});
+    auto requested = state_from (harness);
+    requested.tx_frequency (14075000);
+    requested.split (true);
+    auto const cursor = harness.set (requested, 42);
+    QVERIFY (harness.server ().wait_for ([&] {return harness.failure_count () > 0
+      || harness.observed_state_since (cursor, 42, [] (State const& s) {return s.split ();});}, 4000));
+    QCOMPARE (harness.failure_count (), succeeds ? 0 : 1);
+    QCOMPARE (asked, 2);
+  }
+
+  // voce 515: lo split spento da solo in ricezione si riaccende senza attesa; se la radio non risponde, un solo altro giro
+  void split_dropped_while_receiving_is_corrected_at_most_twice ()
+  {
+    RigHarness harness;
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    auto requested = state_from (harness);
+    requested.tx_frequency (14075000);
+    requested.split (true);
+    auto const cursor = harness.set (requested, 43);
+    QVERIFY2 (harness.wait_for_state (cursor, 43, [] (State const& s) {return s.split ();}),
+              qPrintable (harness.diagnostics ()));
+    int asked {0};
+    harness.set_command_handler ([&asked] (QString const& verb, QStringList const& args, int)
+      {return verb == "split_enable" && args == QStringList {"0", "true"} && ++asked > 0;});
+    harness.server ().send_text (QStringLiteral ("split_enable:0,false"));
+    harness.server ().wait_for ([] {return false;}, 1000);
+    QCOMPARE (asked, 2);
+    QCOMPARE (harness.failure_count (), 0);
+  }
+
+  // voce 515: split trovato acceso con Fake It o Nessuno. ExpertSDR vuole il numero del ricevitore: senza, il comando non vale
+  void split_left_on_is_switched_off_with_the_receiver_number ()
+  {
+    RigHarness harness;
+    bool split {true};
+    int offs {0};
+    harness.set_startup_handler ([] (TciSimServer& server)
+      {
+        auto greeting = TciSimScript::greeting_messages (TciSimGreeting::Thetis);
+        greeting.replaceInStrings (QStringLiteral ("split_enable:0,false"), QStringLiteral ("split_enable:0,true"));
+        server.send_text (greeting.join (';') + ';');
+      });
+    harness.set_command_handler ([&] (QString const& verb, QStringList const& args, int)
+      {
+        if (verb != "split_enable") return false;
+        // quello mandato subito dopo il collegamento si perde: lo ripete la fine dell'avvio
+        if (args.size () >= 2 && ++offs > 1)
+          {
+            split = args.at (1) == "true";
+            harness.server ().send_text (QStringLiteral ("split_enable:0,%1").arg (args.at (1)));
+          }
+        return true;
+      });
+    QVERIFY (harness.listen ());
+    QVERIFY2 (harness.start (), qPrintable (harness.diagnostics ()));
+    QVERIFY (!split);
+    QVERIFY (!harness.state ().split ());
+    QVERIFY (harness.stop ());
+    for (auto const& m : harness.server ().messages (Direction::ClientToServer, QStringLiteral ("split_enable")))
+      QCOMPARE (m.args, (QStringList {"0", "false"}));
   }
 
   void explicit_stop_can_restart_on_a_new_connection_generation ()

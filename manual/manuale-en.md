@@ -1647,6 +1647,7 @@ Things to know in 1.10.0:
 - **None with the IC-9700 (and similar radios).** With «None», VFO B read at opening no longer becomes the transmit frequency, and if the radio has split left on, NBMODES switches it off before PTT. Before, you could call on 144.360 and transmit on 144.277.
 - **Native CAT:** the radio's split is not available; if you choose «Rig» the warning «choose Split Operation "Fake It"» appears.
 - **ExpertSDR** (TCI) sometimes switches split back on by itself when changing band: if NBMODES did not ask for it, it switches it off again at once.
+- **ExpertSDR with «Rig» split** (since 1.13): when changing band ExpertSDR switches split off by itself. NBMODES switches it back on and waits up to half a second for the confirmation, with a second attempt; before, it closed the radio with «Rig Control Error». If the radio closes because of a fault just while NBMODES was setting its mode, the mode is set again by itself when the radio reopens (before, it could stay in LSB, with no decodes).
 
 New things in 1.11.0:
 

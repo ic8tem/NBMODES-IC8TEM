@@ -10901,7 +10901,7 @@ void Configuration::impl::handle_mode_status (Transceiver::ModeStatus const& sta
     observed_mode_ = status.mode;
   else if (status.kind == Transceiver::ModeStatusKind::Unavailable)
     observed_mode_ = Transceiver::UNK;
-  LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 non disponibile, 2 applicato, 3 letto)"
+  LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 letto, 2 applicato, 3 non disponibile)"
             << " modo " << int (status.mode) << " atteso " << int (configured_mode ())
             << " -> controllo " << int (radio_mode_policy_.state ()) << " (0 gestito, 1 preparo, 2 ceduto) seq " << sequence);
   if (radio_mode_policy_.ready () && status.mode == configured_mode ()
@@ -11350,6 +11350,12 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
             frequency_adapter_.resume_deferred ();
           dispatch_frequencies ();
         }
+      // IC8TEM-Claude (22/12, voce 515): modo ceduto solo perche' la radio si era chiusa per un guasto, una volta sola
+      if (rig_answered_ && generation == frequency_adapter_.generation () && radio_mode_policy_.restore_after_reopen ())
+        {
+          if (prepare_radio_mode ())
+            LOG_INFO ("Modo della radio: ceduto solo per la chiusura della radio, lo richiedo dopo la riapertura (voce 515)");
+        }
     }
 }
 
@@ -11573,6 +11579,7 @@ void Configuration::impl::close_rig (bool failed)
       Q_EMIT self_->transceiver_rf_power_level (false, 0);   // NBMODES (voce 47): cursore Potenza nascosto
     }
   mark_rig_offline ();
+  radio_mode_policy_.closing (failed);   // voce 515
   // Frequency owners must record an interrupted request before mode yield cancels it.
   if (radio_mode_policy_.state () == RadioModePolicy::State::Preparing)
     handle_mode_status ({Transceiver::UNK, Transceiver::ModeStatusKind::Unavailable}, transceiver_command_number_);

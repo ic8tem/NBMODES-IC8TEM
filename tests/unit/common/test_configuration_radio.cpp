@@ -924,6 +924,30 @@ private slots:
     QVERIFY (!s.wrongThread);
   }
 
+  // IC8TEM-Claude (22/12, voce 515, IW2DNI): guasto mentre NBMODES metteva la radio in DIGU, radio rimasta in LSB: alla
+  // riapertura il modo si richiede da solo (con transceiver_offline, chiusura voluta, resta quello trovato: prova sopra)
+  void modeIsAskedAgainAfterAFailureDuringPreparation ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_data;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedMode = "lsb";
+    s.holdMode = true;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (configuration_->prepare_radio_mode ());
+    dialog ().handle_transceiver_failure (QStringLiteral ("TCI failed to enable split"));
+    QVERIFY (configuration_->radio_mode_yielded ());
+    QVERIFY (s.server.wait_for ([&] { return s.server.client_disconnected (); }, 3000));
+    s.failures.clear ();
+    s.holdMode = false;
+    s.appliedMode = "lsb";
+    s.previous = {};
+    QVERIFY (openFrequencySession ());
+    QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready () && s.appliedMode == "digu"; }, 4000));
+    QVERIFY (s.failures.isEmpty ());
+  }
+
   void yieldedModeSurvivesCatRestart_data ()
   {
     QTest::addColumn<QString> ("externalMode");
