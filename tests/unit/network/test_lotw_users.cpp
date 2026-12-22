@@ -418,8 +418,8 @@ private Q_SLOTS:
     QTemporaryDir directory;
     QVERIFY (directory.isValid ());
     auto const path = directory.filePath ("users.csv");
-    QVERIFY (write_csv (path, record ("FIRST", QDate::currentDate ())
-                       + record ("LAST", QDate::currentDate ())));
+    QVERIFY (write_csv (path, record ("FIRST", utc_today ())
+                       + record ("LAST", utc_today ())));
     QNetworkAccessManager network;
     LotWUsers users {&network};
     std::atomic<bool> wrong_thread {false};
@@ -452,9 +452,9 @@ private Q_SLOTS:
     auto const initial = directory.filePath ("initial.csv");
     auto const obsolete = directory.filePath ("obsolete.csv");
     auto const latest = directory.filePath ("latest.csv");
-    QVERIFY (write_csv (initial, record ("INITIAL", QDate::currentDate ())));
-    QVERIFY (write_csv (obsolete, record ("OBSOLETE", QDate::currentDate ())));
-    QVERIFY (write_csv (latest, record ("LATEST", QDate::currentDate ())));
+    QVERIFY (write_csv (initial, record ("INITIAL", utc_today ())));
+    QVERIFY (write_csv (obsolete, record ("OBSOLETE", utc_today ())));
+    QVERIFY (write_csv (latest, record ("LATEST", utc_today ())));
     QNetworkAccessManager network;
     LotWUsers users {&network};
     users.set_local_file_path (initial);
@@ -484,7 +484,7 @@ private Q_SLOTS:
     QTemporaryDir directory;
     QVERIFY (directory.isValid ());
     auto const path = directory.filePath ("users.csv");
-    QVERIFY (write_csv (path, record ("RETAINED", QDate::currentDate ())));
+    QVERIFY (write_csv (path, record ("RETAINED", utc_today ())));
     QNetworkAccessManager network;
     LotWUsers users {&network};
     users.set_local_file_path (path);

@@ -265,7 +265,8 @@ private:
     QString const text = QString {"parola "}.repeated (80).trimmed ();
     w.statusBar ()->showMessage (text, 60000);
     auto * s = w.strip (w.legend);
-    QVERIFY (s->text ().endsWith (QChar {0x2026}));
+    // IC8TEM-Claude (23/12): senza il segno «…» nel carattere, Qt accorcia con tre punti
+    QVERIFY2 (s->text ().endsWith (QChar {0x2026}) || s->text ().endsWith (QStringLiteral ("...")), qPrintable (s->text ()));
     QVERIFY (s->toolTip ().startsWith (text));
     QVERIFY (s->sizeHint ().width () <= s->width ());
   }
