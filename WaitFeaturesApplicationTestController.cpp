@@ -601,6 +601,49 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                   && rxFrequency.contains ("K1ABC W1AW R-10") && !band.contains ("K1ABC W1AW R-10")
                   && enableTxIs (true) && window_->m_ntx == 4,
                   "The show only list dropped a line for me.")) return false;
+
+    // con Abilita TX gia' accesa l'attesa della risposta resta fuori: qui il QSO lo porta avanti solo l'auto-sequenza
+    if (!startReception ("FT8", "the keyword lists leave the auto sequence alone")) return false;
+    window_->ui->cbAutoSeq->setVisible (true);
+    window_->ui->cbAutoSeq->setEnabled (true);
+    window_->auto_tx_mode (true);
+    window_->m_config.set_keyword_filters (onlyCq);
+    record ("K1ABC W1AW R-10");
+    int const afterReport = window_->m_ntx;
+    record ("TNX 73 GL");
+    int const afterFreeText = window_->m_ntx;
+    window_->m_config.set_keyword_filters (words);
+    if (!require (afterReport == 4 && afterFreeText == 5 && !window_->m_waitReplyAttempt,
+                  QString {"The auto sequence lost a hidden line: Tx%1 after the report, Tx%2 after the free text."}
+                    .arg (afterReport).arg (afterFreeText))) return false;
+
+    // voce 616 (revisione): in Q65 con le medie accese al mio CQ rispondeva un altro punto del programma, che i filtri non li guardava
+    if (!startReception ("Q65", "CQ: First does not answer a caller the keywords hide, Q65 averaging on")) return false;
+    auto * const averaging = window_->ui->actionInclude_averaging;
+    bool const wasVisible = averaging->isVisible ();
+    bool const wasChecked = averaging->isChecked ();
+    averaging->setVisible (true);
+    averaging->setChecked (true);
+    selectPolicy (AutoRespondPolicy::First);
+    window_->m_QSOProgress = QsoProgress::Calling;
+    window_->m_bCallingCQ = true;
+    window_->setTxMsg (6);
+    window_->auto_tx_mode (true);
+    auto notW9 = words;
+    notW9.blacklisted = true;
+    notW9.black = QStringList {"W9XYZ"};
+    window_->m_config.set_keyword_filters (notW9);
+    record ("K1ABC W9XYZ EN37");
+    QString const hiddenPartner = window_->m_hisCall;
+    window_->m_config.set_keyword_filters (words);
+    bool const next = nextReception ();
+    if (next) record ("K1ABC W9XYZ EN37");
+    QString const shownPartner = window_->m_hisCall;
+    averaging->setChecked (wasChecked);
+    averaging->setVisible (wasVisible);
+    if (!next) return false;
+    if (!require (hiddenPartner == "W1AW" && shownPartner == "W9XYZ",
+                  "The Q65 answer to my CQ was wrong: " + hiddenPartner + " while hidden, " + shownPartner + " after.")) return false;
   }
 
   // voce 597, seguito: la striscia «chi mi chiama» resta 4 periodi. Qui i filtri nascondono tutte le altre righe: con la riga

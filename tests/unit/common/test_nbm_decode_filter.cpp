@@ -220,8 +220,14 @@ private Q_SLOTS:
     // anche se sono portatile o con prefisso: la riga col mio nominativo base resta
     QVERIFY (shown (f, "I0TST DL1ABC JO62", QStringLiteral ("I0TST/P"), noDx, "EU"));
     QVERIFY (shown (f, "IS0/I0TST DL1ABC -05", me, noDx, "EU"));
-    // ... ma un nominativo che solo comincia come il mio non e' il mio
+    // ... ma un nominativo che solo comincia come il mio, o che lo contiene, non e' il mio
     QVERIFY (!shown (f, "I0TSTA DL1ABC JO62", QStringLiteral ("I0TST/P"), noDx, "EU"));
+    QVERIFY (!shown (f, "I0TSTA DL1ABC JO62", me, noDx, "EU"));
+    QVERIFY (!shown (f, "OI0TST DL1ABC JO62", me, noDx, "EU"));
+    // le altre forme di una riga per me: DXpedition, gara, testo libero
+    QVERIFY (shown (f, "F5XYZ RR73; I0TST <DL1ABC> -12", me, noDx, "EU"));
+    QVERIFY (shown (f, "TU; I0TST DL1ABC 579 001", me, noDx, "EU"));
+    QVERIFY (shown (f, "73 I0TST?", me, noDx, "EU"));
     // il DX del QSO in corso si vede anche se e' del mio continente
     QVERIFY (shown (f, "F5XYZ DL1ABC RR73", me, QStringList {"DL1ABC", QString {}}, "EU"));
     // scelta spenta: nessun cambio
@@ -608,6 +614,13 @@ private Q_SLOTS:
       QVERIFY2 (layout.contains (QString::fromLatin1 (what)), what);
     // «avvisi sonori mai» (IC8TEM, 5/12): la pillola non poteva fare niente e non c'e' piu'
     QVERIFY (!layout.contains ("sound alerts"));
+    // voce 616 (revisione): in Q65 con le medie una riga nascosta o «Ignora» non ha risposta automatica, da nessuna delle due strade
+    // (la regola e' in test_decode_output_plan)
+    QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored); "
+                            "if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX"));
+    QVERIFY (main.contains ("auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);"));
+    QVERIFY (main.contains ("auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);"));
+    QVERIFY (main.contains ("auto snapshot = qsoReactionSnapshot(); if (noAutomaticAnswer) snapshot.autoReply = false;"));
   }
 
 };

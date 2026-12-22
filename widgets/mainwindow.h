@@ -1011,7 +1011,7 @@ private:
                                     QString const& diagnostic);
   void astroUpdate ();
   void writeAllTxt(QString message);
-  void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance);
+  void auto_sequence (DecodedText const& message, unsigned start_tolerance, unsigned stop_tolerance, bool noAutomaticAnswer = false);
   void trim_view (bool b);
   void foxTest();
   void setColorHighlighting();

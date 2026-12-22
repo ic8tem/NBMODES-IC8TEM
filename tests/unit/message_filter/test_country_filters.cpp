@@ -123,6 +123,37 @@ private Q_SLOTS:
     };
     QCOMPARE (DecodeOutputPlan::decideVisibilityFilter (decoded, visibility_context).filtered, expected);
   }
+
+  // voce 617: «guarda solo il nominativo di chi chiama» nei modi meteor scatter, dalla riga vera: prima leggeva la seconda parola, cioe'
+  // la sigla di «CQ POTA» o il locatore
+  void theCallerIsReadFromTheLine_data ()
+  {
+    QTest::addColumn<QString> ("message");
+    QTest::addColumn<QString> ("caller");
+    QTest::newRow ("CQ") << "CQ K1ABC FN42" << "K1ABC";
+    QTest::newRow ("CQ DX") << "CQ DX K1ABC FN20" << "K1ABC";
+    QTest::newRow ("CQ POTA") << "CQ POTA W1AW FN31" << "W1AW";
+    QTest::newRow ("risposta") << "K1ABC W9XYZ EN37" << "W9XYZ";
+    QTest::newRow ("DXpedition") << "K1ABC RR73; W9XYZ <KH7Z> -08" << "KH7Z";
+  }
+
+  void theCallerIsReadFromTheLine ()
+  {
+    QFETCH (QString, message);
+    QFETCH (QString, caller);
+    DecodedText const line {"060522 -10  0.3  815 &  " + message};
+    MessageFilterLogic::FilterContext words;
+    words.filtersForWord2 = true;
+    words.blacklisted = true;
+    words.blacklistKeywords = QStringList {caller};
+    auto const hidden = MessageFilterLogic::evaluateMSK144 (line, words, logbook_.get ());
+    QVERIFY (hidden.filtered && hidden.shouldReturn);
+    // nessun'altra parola della riga conta
+    words.blacklistKeywords.clear ();
+    for (auto word : message.split (' '))
+      if (word.remove (QRegularExpression {"[<>;]"}) != caller) words.blacklistKeywords << word;
+    QVERIFY (!MessageFilterLogic::evaluateMSK144 (line, words, logbook_.get ()).filtered);
+  }
 };
 
 QTEST_MAIN (TestCountryFilters)

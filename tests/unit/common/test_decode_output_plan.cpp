@@ -931,6 +931,23 @@ private slots:
     QCOMPARE(continentLookups, 0);
   }
 
+  // voce 616 (revisione): chi e' nascosto o «Ignora» non ha risposta automatica al mio CQ, ma un QSO si finisce
+  void hiddenCallersGetNoAutomaticAnswer()
+  {
+    auto const line = [] (char const * text) {
+      return DecodedText {QString {"120000 -10  0.3 1500 :  %1"}.arg (QString::fromLatin1 (text))};
+    };
+    for (auto const * text : {"K1ABC W9XYZ EN37", "K1ABC W9XYZ -10", "K1ABC <W9XYZ/P> +05", "K1ABC W9XYZ", "W9XYZ/P K1ABC"})
+      {
+        QVERIFY2(!DecodeOutputPlan::withoutAutomaticAnswer (line (text), false, false), text);
+        QVERIFY2(DecodeOutputPlan::withoutAutomaticAnswer (line (text), true, false), text);
+        QVERIFY2(DecodeOutputPlan::withoutAutomaticAnswer (line (text), false, true), text);
+      }
+    for (auto const * text : {"K1ABC W9XYZ R-10", "K1ABC W9XYZ R+05", "K1ABC W9XYZ R EN37", "K1ABC W9XYZ RRR", "K1ABC W9XYZ RR73",
+                              "K1ABC W9XYZ 73", "K1ABC W9XYZ R-10                      ?"})
+      QVERIFY2(!DecodeOutputPlan::withoutAutomaticAnswer (line (text), true, true), text);
+  }
+
   // voce 561: il testo libero del DX non dice chi parla; una riga incerta («?» in colonna 37) il mittente ce l'ha
   void freeTextWithoutSenderIsNotAnUncertainLine()
   {

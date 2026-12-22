@@ -10264,7 +10264,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
       nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));  // voci 250-251: il DX e' vivo? sta lavorando un altro?
 
       // Reply also to averaged messages that are only displayed in the right window
-      if(m_bCallingCQ && !m_bAutoReply && for_us && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
+      // IC8TEM-Claude (22/12, voce 616, revisione): qui passano anche le righe normali del Q65. Chi e' nascosto o «Ignora»
+      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui. Le medie non passano dai filtri
+      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored);
+      if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
           && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) {
         bool bProcessMsgNormally=autoRespondPolicy () != AutoRespondPolicy::None or
                                    (m_ActiveStationsWidget!=NULL and !m_ActiveStationsWidget->isVisible());
@@ -10414,10 +10417,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
               auto const text = cm.captured (1) + (first ? cm.captured (2) : cm.captured (3)) + ' ' + cm.captured (4)
                 + ' ' + (first ? QStringLiteral ("RR73") : cm.captured (5));
               LOG_INFO ("DXpedition: messaggio composto letto come «" << text.mid (cm.captured (1).size ()).toStdString () << "»");
-              auto_sequence (DecodedText {text}, 25, 50);
+              auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);
             }
           else
-            auto_sequence (decodedtext, 25, 50);
+            auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);
           if (!nbmRestartBefore) nbmTxSwitchLate (nbmOnAir);
         }
 
@@ -10524,9 +10527,12 @@ void MainWindow::readFromStdout()                             //readFromStdout
 //                  +/- this value of the reply to another caller
 //
 void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolerance,
-                               unsigned stop_tolerance)
+                               unsigned stop_tolerance, bool noAutomaticAnswer)
 {
-  auto const snapshot = qsoReactionSnapshot();
+  auto snapshot = qsoReactionSnapshot();
+  // IC8TEM-Claude (22/12, voce 616, revisione): m_bAutoReply resta acceso fino alla prossima Abilita TX, e chiamando di nuovo CQ
+  // rispondeva a chiunque, anche a chi e' nascosto o «Ignora». Il QSO in corso va avanti come sempre
+  if (noAutomaticAnswer) snapshot.autoReply = false;
   // NBMODES-IC8TEM (30/11): ogni messaggio indirizzato a me finisce nel registro con l'esito
   // dell'auto-sequenza, cosi' una risposta non seguita si vede nel verbose
   auto const words = message.messageWords ();
@@ -21842,9 +21848,9 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
-  // voce 616: per chi legge il registro di un tester, perche' la riga e' solo in Frequenza RX
+  // voce 616: per chi legge il registro di un tester. In che finestra finisce lo decide chi chiama
   if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
-    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): riga per me o del DX in corso, tolta solo da Attivita' di banda: "
+    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): nascosta, ma continua per auto-sequenza e Multi Answer: "
               << decodedtext.string ().simplified ().toStdString ());
   if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
