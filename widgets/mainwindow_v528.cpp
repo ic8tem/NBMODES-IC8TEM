@@ -612,20 +612,25 @@ void MainWindow::nbm1024Arrange (bool force)
   if (auto * note = findChild<QWidget *> (QStringLiteral ("nbmHiddenNote")))
     if (note->isVisibleTo (this) && side->isAncestorOf (note)) in.dxH += note->sizeHint ().height () + std::max (0, in.gap);
   // voce 562: riquadro Comandi aperto, alto quanto il suo contenuto (se manca posto cede lui, fino a due righe)
+  // column () conta tre spazi uguali; quello fra Frequenza RX e la colonna e' di rightLayout (8-12 px) e Tx1-Tx6 hanno 8 px di margine
+  int const colGap = s.rightCol->layout () ? std::max (0, s.rightCol->layout ()->spacing ()) : in.gap;
+  in.dxH += colGap - in.gap + 8;
   int const noCommandsH = in.dxH;
-  if (s.commands && !s.commands->isHidden ())
-    in.dxH += std::min (s.commands->maximumHeight (), s.commands->sizeHint ().height ()) + std::max (0, in.gap);
+  auto * const area = qobject_cast<QScrollArea *> (s.commands.data ());
+  int const fullH = area && area->widget () ? area->widget ()->sizeHint ().height () : 0;
+  bool const commandsShown = area && !area->isHidden ();
+  if (commandsShown) in.dxH += fullH + colGap;
   in.rowPx = rowPitch (ui->decodedTextBrowser2);
   if (in.rowPx <= 0) in.rowPx = rowPitch (ui->decodedTextBrowser);
   if (in.rowPx <= 0) in.rowPx = 15.86;
   in.wasColumn = s.txColumn;
   auto const c = nbm::v1024::column (in);
-  // il sizeHint di Frequenza RX (QTextEdit) toglieva altezza al riquadro Comandi: qui se la prende come minimo
-  s.commandsRoom = nbm::v1024::commandsHeight (QWIDGETSIZE_MAX, in.colH, in.headH, noCommandsH + c.txH + in.btnH + 4 * in.gap, in.rowPx);
-  if (s.commands && !s.commands->isHidden ())
+  // posto per il riquadro Comandi: diventa il suo massimo (qui e in g19CmdSync), il minimo resta quello della compatta
+  s.commandsRoom = nbm::v1024::commandsHeight (QWIDGETSIZE_MAX, in.colH, in.headH, noCommandsH + c.txH + in.btnH + 3 * in.gap + colGap, in.rowPx);
+  if (commandsShown)
     {
-      int const minH = std::min (s.commands->maximumHeight (), s.commandsRoom);
-      if (s.commands->minimumHeight () != minH) s.commands->setMinimumHeight (minH);
+      int const maxH = std::max (area->minimumHeight (), std::min (fullH, s.commandsRoom));
+      if (area->maximumHeight () != maxH) area->setMaximumHeight (maxH);
     }
   if (!force && c.txColumn == s.txColumn && ui->controls_stack_widget->maximumHeight () >= c.txH) return;
   s.txColumn = c.txColumn;
@@ -724,7 +729,8 @@ void MainWindow::nbm1024FitBar ()
     {
       if (fit->last ().hideLevel || fit->last ().need > s.bar->width ()) nbm1024BarBelow (true);
     }
-  else if (bl->sizeHint ().width () + s.level->width () + s.vol->sizeHint ().width () + 2 * 10 + 24 <= s.bar->width ())
+  else if (nbm::compactbar::at (nbm::compactbar::lastStep - 1, fit->widths ()).need + s.level->width () + s.vol->sizeHint ().width () + 2 * 4 + 24
+           <= s.bar->width ())   // lo stesso scalino di prima di scendere, con un margine: non dipende da come ci si arriva
     nbm1024BarBelow (false);
 }
 
@@ -1021,9 +1027,15 @@ void MainWindow::nbm1024Check (QString const& file)
               if (!x->isVisible () || !(qobject_cast<QAbstractButton *> (x) || qobject_cast<QAbstractSpinBox *> (x) || qobject_cast<QComboBox *> (x))) continue;
               area->ensureWidgetVisible (x, 0, 0);
               ++n;
+              auto * b = qobject_cast<QAbstractButton *> (x);
+              if (b && b->fontMetrics ().horizontalAdvance (QString {b->text ()}.remove (QLatin1Char ('&'))) + 4 > b->width ())
+                bad << QStringLiteral ("riquadro: «%1» tagliato in %2 px").arg (b->text ()).arg (b->width ());
               if (x->height () < x->fontMetrics ().height () - 2 || x->visibleRegion ().boundingRect ().height () < x->height ())
                 bad << QStringLiteral ("riquadro: %1 alto %2, visibile %3").arg (x->objectName ()).arg (x->height ()).arg (x->visibleRegion ().boundingRect ().height ());
             }
+          // la barra orizzontale non c'e': piu' largo del riquadro vuol dire tagliato a destra
+          if (area && area->widget () && area->widget ()->width () > area->viewport ()->width ())
+            bad << QStringLiteral ("riquadro largo %1 su %2").arg (area->widget ()->width ()).arg (area->viewport ()->width ());
           for (QWidget * x : {static_cast<QWidget *> (ui->rptSpinBox), static_cast<QWidget *> (ui->sbFtol), static_cast<QWidget *> (ui->sbTR)})
             if (!area || !area->isAncestorOf (x) || !x->isVisible ()) bad << x->objectName () + QStringLiteral (" non e' nel riquadro");
           check (when + QStringLiteral (", riquadro Comandi"), n >= 8 && bad.isEmpty (),
@@ -1086,10 +1098,21 @@ void MainWindow::nbm1024Check (QString const& file)
          << [act] {act ("nbmActViewNormal");}
          << [size, act] {size (QStringLiteral ("poi normale"), false); act ("nbmActView1024");}
          << [size, act] {size (QStringLiteral ("poi 1024")); act ("nbmActViewCompact");}
-         << [this, size, check] {
+         << [this, size, act, check] {
               size (QStringLiteral ("poi compatta"), false);
               auto * grid = findChild<QWidget *> (QStringLiteral ("nbmCompactGrid"));
               check (QStringLiteral ("poi compatta, Locatori"), grid && (!grid->isHidden () || nbm::compactbar::Fitter::yielded (grid)), QStringLiteral ("di nuovo nella fascia"));
+              act ("nbmActView1024");
+            }
+         // revisione: rientro nella 1024 coi comandi gia' aperti (il minimo del riquadro poteva far crescere la finestra)
+         << [this] {nbm1024SetCommands (true);}
+         << [act] {act ("nbmActViewNormal");}
+         << [act] {act ("nbmActView1024");}
+         << [this, size, check] {
+              size (QStringLiteral ("rientro coi comandi aperti"));
+              check (QStringLiteral ("rientro coi comandi aperti, riquadro"), nbm1024CommandsOpen () && m_nbm1024->commands && m_nbm1024->commands->isVisible (),
+                     QStringLiteral ("in vista"));
+              nbm1024SetCommands (false);
             };
   auto next = std::make_shared<std::function<void (int)>> ();
   *next = [this, file, steps, next, lines, errors] (int i) {

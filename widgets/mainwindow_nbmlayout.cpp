@@ -11013,6 +11013,9 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           int const ma = m.maBox ? m.rightLayout->indexOf (m.maBox) : -1;
           if (rh >= 0 && m.rightLayout->stretch (rh) != (maOn ? 0 : 1)) m.rightLayout->setStretch (rh, maOn ? 0 : 1);
           if (ma >= 0 && m.rightLayout->stretch (ma) != (maOn ? 1 : 0)) m.rightLayout->setStretch (ma, maOn ? 1 : 0);
+          int const cm = m.rightLayout->indexOf (m.g19Cmd);
+          int const cmStretch = want && nbm1024On () ? 1000 : 0;   // voce 562: prima di Frequenza RX, fino al suo massimo
+          if (cm >= 0 && m.rightLayout->stretch (cm) != cmStretch) m.rightLayout->setStretch (cm, cmStretch);
           if (m.maBox)
             {
               // Multi Answer spenta: della scheda resta l'interruttore, senza il vuoto sotto
@@ -11026,12 +11029,14 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               int minH = std::min (full, 2 * (fontMetrics ().height () + 12));
               // voce 410: il blocco di ascolto, in cima, si vede sempre intero
               if (m.listenG19 && m.listenG19->parentWidget () == m.g19CmdInner) minH = std::max (minH, m.listenG19->sizeHint ().height () + 4);
-              minH = std::max (minH, nbm1024CommandsHeight (full));   // voce 562: nella 1024 intero, se ci sta
+              // voce 562: nella 1024 intero se ci sta, se no quanto resta sopra le righe minime di Frequenza RX. E' un massimo,
+              // con lo stretch qui sotto, e non un minimo: un minimo faceva crescere la finestra (revisione)
+              int const maxH = nbm1024On () ? std::max (minH, nbm1024CommandsHeight (full)) : full;
               // IC8TEM-Claude (22/12, voce 562): il minimo dei pulsanti col foglio di stile e' quasi zero, quindi a corto di
               // posto il contenuto si schiacciava («Stop», «Ignora», «Caccia W&P+» a pochi pixel, anche dalla MSHV alla
               // compatta) invece di scorrere
               if (m.g19CmdInner->minimumHeight () != full) m.g19CmdInner->setMinimumHeight (full);
-              if (m.g19Cmd->maximumHeight () != full) m.g19Cmd->setMaximumHeight (full);
+              if (m.g19Cmd->maximumHeight () != maxH) m.g19Cmd->setMaximumHeight (maxH);
               if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
             }
         };
