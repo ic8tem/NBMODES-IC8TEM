@@ -437,6 +437,8 @@ private:
     for (auto const& t : texts)
       {
         auto const letter = QKeySequence::mnemonic (t).toString ();
+        // Alt+H ferma sempre la TX (voce 578): un pulsante con la H non la riceverebbe mai (ceco «Vy&hledat», indonesiano «&Hapus»)
+        QVERIFY2 (letter != "Alt+H", qPrintable (t));
         QVERIFY2 (letter.isEmpty () || !taken.contains (letter), qPrintable (QString {"%1: «%2» e «%3»"}.arg (letter, taken.value (letter), t)));
         taken[letter] = t;
       }
