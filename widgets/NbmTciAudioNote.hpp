@@ -1,13 +1,14 @@
 // NBMODES-IC8TEM - audio dal TCI con il collegamento TCI giu': un riquadro solo (GPLv3)
 // IC8TEM-Claude (22/12, voce 521, IC8TEM: «con l'audio dal TCI e il TCI giù niente secondo riquadro "Nessun audio", solo
 // "anche l'audio arriva dal TCI: torna da solo"»): il guasto e' uno solo e l'avviso «nessun audio» copriva quello vero. Qui
-// ci sono la scelta (show) e l'aggiunta della frase nel riquadro del guasto. Solo regole: la prova e' test_nbm_tx_defer.
+// ci sono la scelta (show) e la frase da aggiungere all'avviso del guasto (elenco della voce 594). Solo regole: la prova e' test_nbm_tx_defer.
 #ifndef NBM_TCI_AUDIO_NOTE_HPP
 #define NBM_TCI_AUDIO_NOTE_HPP
 
 #include <QLatin1String>
 #include <QString>
-#include <QStringList>
+
+#include "widgets/NbmAlerts.hpp"
 
 namespace nbm
 {
@@ -19,7 +20,7 @@ namespace nbm
       bool tciAudio {false};       // l'audio di ricezione arriva dal TCI
       bool faultKnown {false};     // collegamento TCI dato per perso, o radio in riconnessione
       bool rigOnline {false};      // la radio (il TCI) risponde
-      bool faultShown {false};     // il riquadro rosso mostra gia' il guasto della radio o del TCI
+      bool faultShown {false};     // il guasto della radio o del TCI e' gia' nell'elenco degli avvisi
     };
 
     enum class Show
@@ -39,31 +40,22 @@ namespace nbm
       return in.faultKnown || in.faultShown ? Show::Note : Show::Warning;
     }
 
-    inline QString openMark () {return QStringLiteral ("<!--tciaudio-->");}
-    inline QString shutMark () {return QStringLiteral ("<!--/tciaudio-->");}
-
-    // uno dei titoli (gia' tradotti) in grassetto, come li scrive MainWindow::nbmShowError
-    inline bool faultShown (QString const& html, QStringList const& titles)
+    // gli avvisi della voce 594 che sono il guasto della radio o del TCI
+    inline bool isFault (QString const& key)
     {
-      for (auto const& t : titles)
-        if (html.contains (QStringLiteral ("<b>%1</b>").arg (t.toHtmlEscaped ()))) return true;
-      return false;
+      return key == QLatin1String ("cat") || key == QLatin1String ("catstuck") || key == QLatin1String ("tci");
     }
 
-    // la frase va sotto il guasto, prima dei collegamenti («Impostazioni», «chiudi»); una volta sola
-    inline QString withNote (QString html, QString const& note)
+    // in elenco, anche se l'operatore l'ha chiuso
+    inline bool faultListed (nbm::alerts::List const& alerts)
     {
-      if (html.contains (openMark ())) return html;
-      auto const piece = openMark () + QStringLiteral ("<br>") + note.toHtmlEscaped () + QLatin1Char (' ') + shutMark ();
-      int const links = html.indexOf (QLatin1String ("&nbsp;&nbsp;<a href="));
-      return links < 0 ? html + piece : html.insert (links, piece);
+      return alerts.has (QStringLiteral ("cat")) || alerts.has (QStringLiteral ("catstuck")) || alerts.has (QStringLiteral ("tci"));
     }
 
-    inline QString withoutNote (QString html)
+    // la frase sotto il testo del guasto; gli altri avvisi restano come sono
+    inline QString withNote (QString const& key, QString const& text, QString const& note)
     {
-      int const from = html.indexOf (openMark ());
-      int const to = html.indexOf (shutMark ());
-      return from < 0 || to < from ? html : html.remove (from, to + shutMark ().size () - from);
+      return note.isEmpty () || !isFault (key) ? text : text + QLatin1Char ('\n') + note;
     }
   }
 }

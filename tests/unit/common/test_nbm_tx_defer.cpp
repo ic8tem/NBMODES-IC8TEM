@@ -184,7 +184,7 @@ private slots:
     using nbm::tciaudio::show;
     auto in = tciDown ();
     QCOMPARE (show (in), Show::Note);
-    in.faultShown = false;                      // riquadro chiuso dall'operatore: niente «nessun audio» al suo posto
+    in.faultShown = false;                      // avviso non ancora in elenco: niente «nessun audio» al suo posto
     QCOMPARE (show (in), Show::Note);
     in.faultKnown = false;                      // radio non collegata e nessuno l'ha detto: come prima
     QCOMPARE (show (in), Show::Warning);
@@ -200,19 +200,52 @@ private slots:
     QCOMPARE (show (in), Show::Nothing);
   }
 
+  // con l'elenco degli avvisi della voce 594
   void tciAudioNote ()
   {
     using namespace nbm::tciaudio;
-    QString const box {"12:00:00 <b>TCI &amp; radio</b> · text &nbsp;&nbsp;<a href=\"settings\">S</a> &nbsp;&nbsp;<a href=\"close\">c</a>"};
-    QVERIFY (faultShown (box, {"Rig", "TCI & radio"}));
-    QVERIFY (!faultShown (box, {"Rig", "TCI"}));
-    auto const with = withNote (box, "back <soon>");
-    QVERIFY (with.contains ("back &lt;soon&gt;"));
-    QVERIFY (with.indexOf ("back") < with.indexOf ("href=\"settings\""));
-    QCOMPARE (withNote (with, "back <soon>"), with);
-    QCOMPARE (withoutNote (with), box);
-    QCOMPARE (withoutNote (box), box);
-    QCOMPARE (withoutNote (withNote ("plain", "x")), QString {"plain"});
+    using nbm::alerts::Kind;
+    using nbm::alerts::Rank;
+    auto const alert = [] (char const * key, Rank rank, Kind kind) {
+      nbm::alerts::Alert a;
+      a.key = QString::fromLatin1 (key);
+      a.rank = rank;
+      a.kind = kind;
+      a.title = a.key;
+      a.text = "text";
+      return a;
+    };
+    nbm::alerts::List list;
+    list.raise (alert ("audio", Rank::NoAudio, Kind::State), 1000);
+    list.raise (alert ("txforeign", Rank::Cat, Kind::State), 1000);   // radio in TX da sola (voce 509): non e' un guasto
+    QVERIFY (!faultListed (list));
+    list.clear ("txforeign");
+    for (auto const * key : {"cat", "catstuck", "tci"})
+      {
+        list.raise (alert (key, Rank::Cat, Kind::State), 2000);
+        QVERIFY2 (faultListed (list), key);
+        auto const * a = list.show (2000);
+        QVERIFY (a);
+        QCOMPARE (withNote (a->key, a->text, "back"), QString {"text\nback"});
+        QCOMPARE (withNote (a->key, a->text, {}), QString {"text"});
+        list.close (key, 2000);                 // chiuso dall'operatore: il guasto c'e' ancora
+        QVERIFY2 (faultListed (list), key);
+        list.clear (key);
+        QVERIFY (!faultListed (list));
+      }
+    auto const * a = list.show (3000);
+    QVERIFY (a);
+    QCOMPARE (withNote (a->key, a->text, "back"), QString {"text"});
+
+    // «Trasmissione fermata» aspetta dietro il guasto e si legge quando finisce, o se il guasto e' chiuso a mano
+    list.clear ("audio");
+    list.raise (alert ("tci", Rank::Cat, Kind::State), 4000);
+    list.raise (alert ("txaudio", Rank::Info, Kind::Once), 4000);
+    QCOMPARE (list.show (30000)->key, QString {"tci"});
+    list.close ("tci", 30000);
+    QCOMPARE (list.show (30000)->key, QString {"txaudio"});
+    list.clear ("tci");
+    QCOMPARE (list.show (40000)->key, QString {"txaudio"});
   }
 };
 

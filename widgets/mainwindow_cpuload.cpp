@@ -156,12 +156,12 @@ void MainWindow::nbmCpuLoadSetup ()
   // (m_nbmLateDecOff, mainwindow_late.cpp): li' la riga dice spento e non conta nella stima
   page->bind (QStringLiteral ("late_decodium"), Binding {
       [this] {
-        if (m_nbmLateDecOff || QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10) return 0;
+        if (nbmLateDecodiumOff () || QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10) return 0;
         return int (m_settings->value (QStringLiteral ("NBM/Late/Decodium"), true).toBool ());
       },
       [this] (int v) {m_settings->setValue (QStringLiteral ("NBM/Late/Decodium"), v != 0);},
       false,
-      [this] {return !m_nbmLateDecOff && QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;}});
+      [this] {return !nbmLateDecodiumOff () && QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;}});
   action ("jtdx_par", QStringLiteral ("nbmActJtdxParallel"));
   action ("mshv_par", QStringLiteral ("nbmActMshvParallel"));
   group ("msk_dec", {QStringLiteral ("nbmActMskDec0"), QStringLiteral ("nbmActMskDec1"), QStringLiteral ("nbmActMskDec2"),

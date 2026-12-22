@@ -1004,7 +1004,7 @@ if (WIN32)
   target_include_directories (test_nbm_icom_d3xx PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
   target_link_libraries (test_nbm_icom_d3xx wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
   add_test (NAME test_nbm_icom_d3xx COMMAND test_nbm_icom_d3xx)
-  set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 120)
+  set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 300)   # voce 596: tre attese di 5-10 s in piu', 90 s su un PC carico
   add_dependencies (test_nbm_iq_out_sdr ftd3xx_finta)
   target_compile_definitions (test_nbm_iq_out_sdr PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
   target_link_libraries (test_nbm_iq_out_sdr setupapi)
@@ -1994,6 +1994,16 @@ target_link_libraries (test_nbm_telnet_airdata wsjt_qt wsjt_cxx Qt5::Test Qt5::N
 add_test (NAME test_nbm_telnet_airdata COMMAND test_nbm_telnet_airdata)
 set_tests_properties (test_nbm_telnet_airdata PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 506, IW2DNI): tentativi, riserva e silenzio del client DX cluster con server finti su 127.0.0.1
+add_executable (test_nbm_cluster_retry test_nbm_cluster_retry.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmCluster.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp
+  ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_cluster_retry PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_cluster_retry wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Boost::log_setup)
+add_test (NAME test_nbm_cluster_retry COMMAND test_nbm_cluster_retry)
+set_tests_properties (test_nbm_cluster_retry PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 300)
+
 # IC8TEM-Claude (16/12, voce 444): caselle di testo dei filtri senza il limite di 32767 caratteri (widgets/NbmUnlimitedBoxes.hpp)
 add_executable (test_nbm_unlimited_boxes test_nbm_unlimited_boxes.cpp)
 target_include_directories (test_nbm_unlimited_boxes PRIVATE ${CMAKE_SOURCE_DIR})
@@ -2384,3 +2394,10 @@ if (WIN32)
 endif ()
 add_test (NAME test_nbm_map65_window COMMAND test_nbm_map65_window)
 set_tests_properties (test_nbm_map65_window PROPERTIES TIMEOUT 120 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (22/12, voce 594): elenco degli avvisi del riquadro rosso e loro precedenza
+add_executable (test_nbm_alerts test_nbm_alerts.cpp)
+target_include_directories (test_nbm_alerts PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_alerts Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_alerts COMMAND test_nbm_alerts)
+set_tests_properties (test_nbm_alerts PROPERTIES TIMEOUT 30)

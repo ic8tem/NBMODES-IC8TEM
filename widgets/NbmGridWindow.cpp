@@ -130,7 +130,7 @@ namespace nbm
     row->addStretch (1);
     v->addLayout (row);
     hint_ = new QLabel {tr ("No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, "
-                            "with QSL details) and add it in Settings › Colors › History sources…: confirmations are "
+                            "with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are "
                             "read from it without counting the QSOs twice."), this};
     hint_->setWordWrap (true);
     hint_->setObjectName ("nbmMuted");

@@ -24,6 +24,25 @@ namespace nbm
       return active && (manual || (answered && !stuck));
     }
 
+    // IC8TEM-Claude (22/12, voce 596): la frequenza a video e' quella vera della radio, adesso?
+    //  - known: rigFrequencyKnown qui sopra; manual: radio «None»;
+    //  - listenOnly: copia in solo ascolto (voce 485): risponde la radio finta aperta al posto di quella vera (145 MHz),
+    //    l'audio invece e' della radio vera: mai spot;
+    //  - linkDown: collegamento TCI caduto (voce 485): la radio risulta aperta e aveva risposto, ma intanto puo' cambiare;
+    //  - pending: frequenza chiesta e non ancora accettata dalla radio (voce 479, recupero).
+    inline bool dialTrue (bool known, bool manual, bool listenOnly, bool linkDown, bool pending)
+    {
+      return known && !listenOnly && !linkDown && (manual || !pending);
+    }
+
+    // IC8TEM-Claude (22/12, voce 596): ascolto a banda larga. Di solito la frequenza e' quella della sorgente SDR e non
+    // c'entra col CAT; con l'I/Q diretto dell'IC-7610 invece il centro e' il Main della radio, che NBMODES sa solo dal
+    // CAT: serve la frequenza vera, e da abbastanza tempo da coprire tutto il periodo decodificato
+    inline bool wideDialTrue (bool centreFromCat, bool dialTrue, bool longEnough)
+    {
+      return !centreFromCat || (dialTrue && longEnough);
+    }
+
     // La frequenza del periodo decodificato era vera? La radio puo' rispondere a meta' periodo, e NBMODES puo' riportarla
     // subito sulla frequenza ricordata: la decodifica porta 3,573 ma l'audio veniva dai 40 m. Serve quindi sapere da
     // quanto la radio risponde, non solo se risponde adesso. Tempi in ms, da un orologio che non salta.

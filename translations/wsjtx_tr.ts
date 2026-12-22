@@ -11829,8 +11829,8 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Renkler). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Log ve LoTW). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13497,8 +13497,8 @@ Send Claude the file:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Renkler).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Bildirimler).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -19406,8 +19406,8 @@ QSO'lar kuyrukta kalır ve kimlik bilgileri değiştiğinde (girmek için yükle
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC'si Ayarlar › Çeşitli'deki hedefi okuyana kadar Vol TX'i ayarlar. ALC'yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC&apos;si Ayarlar › Telsiz&apos;deki hedefi okuyana kadar Vol TX&apos;i ayarlar. ALC&apos;yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -28389,8 +28389,8 @@ Bozuk dosya şu adla saklandı:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28717,8 +28717,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Renkler › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Log ve LoTW › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
     </message>
 </context>
 <context>
@@ -38347,8 +38347,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: MSHV motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Ayarlar › Gelişmiş</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38363,8 +38363,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: Decodium motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38491,8 +38491,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>FSK441: 2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Ayarlar › Genel; ☰ › Kod Çöz › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

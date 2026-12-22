@@ -211,6 +211,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmTciServerParams.hpp"   // IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI
 #include "NbmCluster.hpp"
+#include "NbmClusterRetry.hpp"
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
@@ -297,10 +298,6 @@ extern bool m_muted;
 
 namespace
 {
-  // IC8TEM-Claude (22/12, voce 574): chiave e segno dell'avviso «audio muto» nel riquadro rosso (nbmShowErrorBesideCat)
-  constexpr char nbmSilentKey[] = "silent";
-  constexpr char nbmSilentMark[] = "<!--silent-->";
-
   // il permesso del microfono c'e' da Windows 10 in poi e sul Mac: negato, la scheda si apre ma consegna solo zeri
   bool nbmMicrophonePrivacy ()
   {
@@ -581,14 +578,19 @@ struct MainWindow::NbmMockup
   QPointer<QComboBox> depth;
   QPointer<QWidget> qsoCard;
   QPointer<QLabel> errorBanner;
+  nbm::alerts::List alerts;     // IC8TEM-Claude (22/12, voce 594): avvisi attivi; errorBanner ne mostra uno
+  QString alertsHtml;           // quello a video adesso (vuoto: riquadro nascosto)
+  QString alertsKey;            // e la sua chiave, per «chiudi»
   QPointer<QDialog> moreDlg;
   MsLevelBar * msBar {nullptr};
   QString lastMode;
   QPointer<QSlider> rxGain;
   QPointer<QLabel> rxGainValue;   // O4 (9/12): valore dB sotto l'etichetta (doppio clic, rotella), non piu' casella
   bool noAudioWarned {false};
+  QString audioSource;          // voce 594: sorgente di ricezione dell'ultimo controllo
   bool tciWasDown {false};      // IC8TEM-Claude (22/12, voce 521): audio dal TCI e collegamento giu' al giro prima
-  QString audioTxOff;           // voce 521: «TX fermata» per audio fermo, da ripetere nel riquadro del guasto
+  QString tciAudioNote;         // voce 521: frase sotto l'avviso del guasto (vuota: niente), e da quando
+  qint64 tciAudioNoteMs {0};
   nbm::audiostall::Silence silence;   // IC8TEM-Claude (22/12, voce 574): l'audio arriva ma e' muto
   bool catMeterWarned {false};   // IC8TEM-Claude (5/12): avviso letture CAT mancanti, una volta per sessione
   qint64 monitorSince {0};
@@ -2441,12 +2443,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     err->setTextFormat (Qt::RichText);
     err->setTextInteractionFlags (Qt::TextBrowserInteraction);
     err->hide ();
-    // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'
-    connect (err, &QLabel::linkActivated, err, [err] (QString const& link) {if (link != QLatin1String ("catdetails")) err->hide ();});
-    // voce 574: «chiudi» dell'operatore vale anche per l'avviso «audio muto» che c'e' dentro: non ritorna da solo
-    connect (err, &QLabel::linkActivated, this, [this, err] (QString const& link) {
-        if (link == QLatin1String ("close") && m_nbmMock && err->text ().contains (QLatin1String (nbmSilentMark))) m_nbmMock->silence.closed ();
-      });
+    // voce 479: «Dettagli» apre il debug di Hamlib e lascia il riquadro dov'e'. Voce 594: chiuso questo si vede quello dopo
+    connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {if (link != QLatin1String ("catdetails")) nbmCloseShownAlert ();});
     // IC8TEM-Claude (9/12, voce 31): al posto della finestra «Rig Control Error» il riquadro porta alle Impostazioni
     connect (err, &QLabel::linkActivated, this, [this] (QString const& link) {
         // IC8TEM-Claude (17/12, voce 479, IK0LYL, FTDX-10): il riquadro mostra solo la frase dell'errore; il debug grezzo
@@ -5622,9 +5620,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (!label.isEmpty () && !m_nbmSdrError.isEmpty ())
               {
                 m_nbmSdrError.clear ();   // aperto: l'errore di prima non vale piu'
-                if (m_nbmMock && m_nbmMock->errorBanner
-                    && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("SDR source error").toHtmlEscaped ())))
-                  m_nbmMock->errorBanner->hide ();
+                nbmClearAlert (QStringLiteral ("sdr"));
               }
             nbmRefreshSdrStatusRow ();
           }, Qt::QueuedConnection);
@@ -5925,6 +5921,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         LOG_INFO ("FASE TARDIVA " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
       });
     ui->menuDecode->addAction (m_nbmLateAct);
+    nbmLateDecodiumMenu ();   // voce 601
     // IC8TEM-Claude (11/12, voce 253, IC8TEM: «da 250 a 255», JTDX 2.2.160 «Use Rig Rx bw info»)
     {
       auto * rxbw = new QAction {tr ("FT8/FT4: decode only inside the radio RX filter"), this};
@@ -6139,7 +6136,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // IC8TEM-Claude (4/12, JTDX-2): ora anche i locatori di 4 caratteri
         auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), "
                                       "a DXCC entity in quotes (\"Bouvet\") or a 4-character locator (JN70). Their decodes "
-                                      "get the Wanted or DXpedition colour (Settings › Colors)."), &dlg};
+                                      "get the Wanted or DXpedition colour (Settings › Notifications)."), &dlg};
         help->setWordWrap (true);
         v->addWidget (help);
         auto * h = new QHBoxLayout;
@@ -6931,7 +6928,7 @@ void MainWindow::nbmApplyTooltips ()
             // gli avvisi dei test di collaudo e dell'audio che manca (configurazione di prova nuova) toglierebbero righe alle
             // decodifiche; uscendo dalla MSHV la finestra puo' restare alta quanto quella vista: la si rimette alla misura
             QTimer::singleShot (pass == 2 ? 5500 : 2500, this, [this, w, h] {
-                if (m_nbmMock && m_nbmMock->errorBanner) m_nbmMock->errorBanner->hide ();
+                nbmDropAlerts ();
                 if (width () != w || height () != h) resize (w, h);
               });
             QTimer::singleShot (pass == 2 ? 8000 : 5000, this, [this, w, h, lines, errors, step, pass, bandsOn] {
@@ -7601,8 +7598,9 @@ void MainWindow::nbmRefreshMockup ()
       // IC8TEM-Claude (7/12, voce 30): errori di rete qui, con l'ora, l'ultimo invio riuscito e «Riconnetti»
       for (auto it = m_nbmNetIssues.cbegin (); it != m_nbmNetIssues.cend (); ++it)
         {
-          QString line = QStringLiteral ("<br><span style='color:#d93025'>●</span> %1 %2: %3")
-            .arg (it.value ().when.toLocalTime ().toString ("HH:mm"), it.key ().toHtmlEscaped (), it.value ().error.toHtmlEscaped ());
+          QString line = QStringLiteral ("<br><span style='color:%4'>●</span> %1 %2: %3")
+            .arg (it.value ().when.toLocalTime ().toString ("HH:mm"), it.key ().toHtmlEscaped (), it.value ().error.toHtmlEscaped (),
+                  nbm::clusterretry::rowColour (it.key (), it.value ().working));   // voce 506: arancione i servizi secondari
           auto const ok = m_nbmNetOkAt.value (it.key ());
           if (ok.isValid ()) line += QStringLiteral (" (%1)").arg (tr ("last OK %1").arg (ok.toLocalTime ().toString ("HH:mm")).toHtmlEscaped ());
           text += line;
@@ -7632,7 +7630,7 @@ void MainWindow::nbmRefreshMockup ()
       int const foreign = nbm::cat::foreignReplies ().load ();
       LOG_WARN ("CAT: la radio non risponde alle letture di potenza/ROS da " << nbm::cat::meterFailStreak ().load ()
                 << " letture di fila; risposte di un altro programma ignorate finora: " << foreign);
-      nbmShowError (tr ("CAT: missing replies"),
+      nbmShowAlert (QStringLiteral ("catmeter"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("CAT: missing replies"),
                     foreign > 0
                     ? tr ("The radio has not answered the power/SWR readings for %1 times in a row, and %2 replies meant for another program "
                           "arrived on the same CAT port (port splitter). Frequency and PTT keep working. To fix it, connect the other "
@@ -7642,9 +7640,7 @@ void MainWindow::nbmRefreshMockup ()
     }
 
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI tornato -> via il riquadro rosso «Collegamento TCI perso»
-  if (!m_nbmTciLink.isDown () && mk.errorBanner && mk.errorBanner->isVisible ()
-      && mk.errorBanner->text ().contains (tr ("TCI connection lost")))
-    mk.errorBanner->hide ();
+  if (!m_nbmTciLink.isDown ()) nbmClearAlert (QStringLiteral ("tci"));
 
   // controllo "nessun audio": in ricezione da piu' di 5 s senza blocchi audio -> riquadro rosso e log
   // IC8TEM-Claude (18/12, voce 495, IC8TEM: «Avviso dopo 5 s e riprova»): prima 10 s; ora 5 s, e la TX si ferma
@@ -7653,12 +7649,23 @@ void MainWindow::nbmRefreshMockup ()
   // la corregge da sola (NTP o DT medio) e un salto avanti di 5 s fermava la TX per «audio fermo».
   {
     qint64 const now = nbm::power::uptimeMs ();
+    if (m_auto) nbmClearAlert (QStringLiteral ("txaudio"));   // voce 521: TX riaccesa dall'operatore
     if (!m_monitoring || m_diskData || m_transmitting)
       {
         mk.monitorSince = 0;
         // voce 574: la TX ferma il conto del silenzio e basta; Monitor spento o file WAV lo azzerano e tolgono il riquadro
+        // voce 594: anche «nessun audio» non vale piu' (al Monitor riacceso il conto dei 5 s riparte e lo ridice)
         if (m_transmitting || m_tune || g_iptt == 1) mk.silence.pause ();
-        else if (mk.silence.reset ()) nbmClearErrorBesideCat (nbmSilentKey);
+        else
+          {
+            mk.silence.reset ();
+            mk.noAudioWarned = false;
+            nbmClearAlert (QStringLiteral ("silent"));
+            nbmClearAlert (QStringLiteral ("audio"));
+            nbmTciAudioNote (false);
+            // Monitor spento dall'operatore (in TX m_monitoring e' falso ma non si passa di qui): nessuno riavvia la scheda
+            if (!m_monitoring) nbmClearAlert (QStringLiteral ("soundin"));
+          }
         return;
       }
     // IC8TEM-Claude (9/12, voce 98): solo per le foto di prova (NBM_TEST_GUI), NBM_GRAB_AUDIO_OK=1 niente riquadro
@@ -7675,8 +7682,8 @@ void MainWindow::nbmRefreshMockup ()
     if (m_tci_audio)
       {
         tci.faultKnown = m_nbmTciLink.isDown () || m_nbmCatReconnect.retrying ();
-        tci.rigOnline = m_config.is_transceiver_online () && m_rigState.online ();
-        tci.faultShown = nbmTciFaultShown ();
+        tci.rigOnline = m_config.rig_frequency_known ();   // e non «in apertura»: il TCI non e' ancora tornato
+        tci.faultShown = nbm::tciaudio::faultListed (mk.alerts);
       }
     bool const tciDown = nbm::tciaudio::linkDown (tci);
     if (mk.tciWasDown && !tciDown)
@@ -7684,10 +7691,8 @@ void MainWindow::nbmRefreshMockup ()
         // collegamento tornato: l'audio ha di nuovo i suoi 5 s, se no «nessun audio» comparirebbe subito
         mk.monitorSince = now;
         mk.noAudioWarned = false;
-        mk.audioTxOff.clear ();
-        nbmClearErrorBesideCat ("audio");   // comparso prima che il guasto fosse noto
-        if (mk.errorBanner && mk.errorBanner->text ().contains (nbm::tciaudio::openMark ()))
-          mk.errorBanner->setText (nbm::tciaudio::withoutNote (mk.errorBanner->text ()));
+        nbmClearAlert (QStringLiteral ("audio"));   // comparso prima che il guasto fosse noto
+        nbmTciAudioNote (false);
       }
     mk.tciWasDown = tciDown;
     qint64 const last = qMax (m_nbmLastRxAudioMono, mk.monitorSince);
@@ -7704,7 +7709,6 @@ void MainWindow::nbmRefreshMockup ()
     // un I/Q che arriva resta aperto).
     bool const sdrCfg = sdrIn && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
     bool const soundcard = !sdrCfg && !m_tci_audio && !m_config.audio_input_device ().isNull ();
-    auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
     // il riquadro taglia a 400 caratteri: con un nome lungo si perderebbe la fine del consiglio
     auto cardName = m_config.audio_input_device ().deviceName ();
     if (cardName.size () > 40) cardName = cardName.left (39) + QChar {0x2026};
@@ -7713,6 +7717,24 @@ void MainWindow::nbmRefreshMockup ()
         : m_tci_audio ? tr ("the radio's TCI audio")
         : tr ("sound card «%1»").arg (m_config.audio_input_device ().isNull () ? tr ("none chosen") : cardName);
     };
+    // IC8TEM-Claude (22/12, voce 594): sorgente cambiata dalle Impostazioni: «nessun audio» parlava di quella di prima (col
+    // suo nome e i suoi riavvii). Si riconta da capo; un errore della scheda appena arrivato e' gia' di quella nuova
+    if (auto const from = sourceName (); from != mk.audioSource)
+      {
+        bool const first = mk.audioSource.isEmpty ();
+        mk.audioSource = from;
+        if (!first)
+          {
+            mk.noAudioWarned = false;
+            mk.monitorSince = now;
+            nbmTciAudioNote (false);
+            nbmClearAlert (QStringLiteral ("audio"));
+            if (qint64 const since = mk.alerts.raisedMs (QStringLiteral ("soundin")); since >= 0 && now - since > 3000)
+              nbmClearAlert (QStringLiteral ("soundin"));
+            return;
+          }
+      }
+    auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
     tci.stalled = stall.stalled;
     auto const show = nbm::tciaudio::show (tci);   // voce 521
     if (stall.stalled)
@@ -7722,25 +7744,39 @@ void MainWindow::nbmRefreshMockup ()
           {
             mk.noAudioWarned = true;
             QString const txOff = nbmAudioStalled (now - last);   // voce 495: TX ferma e «Abilita TX» spento
-            if (!txOff.isEmpty ()) mk.audioTxOff = txOff;
+            // voce 521: col TCI gli avvisi del guasto e dell'audio vanno e vengono da soli; che la TX e' stata fermata e' un fatto
+            // e aspetta il suo turno nell'elenco, finche' l'operatore non lo chiude o non la riaccende
+            if (m_tci_audio && !txOff.isEmpty ())
+              nbmShowAlert (QStringLiteral ("txaudio"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Transmission stopped"), txOff);
             QString const source = sourceName ();
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
                       << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
                       << m_config.audio_input_device ().deviceName ().toStdString () << "\", Vol RX "
                       << (mk.rxGain ? mk.rxGain->value () : 0) << " dB");
-            if (show == nbm::tciaudio::Show::Note)
-              LOG_INFO ("Nessun audio: il collegamento TCI e' giu', niente avviso a parte (l'audio torna col TCI)");
-            else {
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
             if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
             if (!txOff.isEmpty ()) text += QStringLiteral ("\n") + txOff;
-            nbmShowErrorBesideCat ("audio", tr ("No receive audio"), text);   // voce 572: senza coprire il guasto del CAT
-            }
+            // voce 594: se l'errore della scheda o dell'SDR e' gia' in elenco il motivo vero e' quello: un avviso solo, non due
+            // per lo stesso guasto. Che la TX e' stata fermata si dice comunque
+            bool const known = sdr ? mk.alerts.has (QStringLiteral ("sdr")) : !m_tci_audio && mk.alerts.has (QStringLiteral ("soundin"));
+            if (show == nbm::tciaudio::Show::Note)
+              LOG_INFO ("Nessun audio: il collegamento TCI e' giu', niente avviso a parte (l'audio torna col TCI)");
+            else if (!known)
+              nbmShowAlert (QStringLiteral ("audio"), nbm::alerts::Rank::NoAudio, nbm::alerts::Kind::State, tr ("No receive audio"), text);
+            else if (!txOff.isEmpty ()) nbmShowError (tr ("No receive audio"), txOff);
           }
-        // a ogni giro: il riquadro del guasto puo' arrivare dopo, o essere riscritto; se l'operatore l'ha chiuso, niente
-        if (show == nbm::tciaudio::Show::Note && tci.faultShown) nbmTciAudioNote (mk.audioTxOff);
+        // a ogni giro: il guasto puo' essere noto dopo «nessun audio», o risolversi con l'audio ancora fermo
+        bool const note = show == nbm::tciaudio::Show::Note;
+        if (note) nbmClearAlert (QStringLiteral ("audio"));
+        else if (!mk.tciAudioNote.isEmpty ()) mk.noAudioWarned = false;   // guasto tolto, radio assente: al prossimo giro lo dice
+        nbmTciAudioNote (note);
       }
-    else if (mk.noAudioWarned)
+    // voce 594: dopo una TX, un Tune o uno standby il conto dei 5 s riparte, ma l'audio non e' tornato: il riquadro spariva
+    // per qualche secondo e il registro diceva «tornato». Vale solo un blocco arrivato dopo l'avviso
+    else if (qint64 const since = mk.tciAudioNote.isEmpty () ? mk.alerts.raisedMs (QStringLiteral ("audio")) : mk.tciAudioNoteMs;
+             since >= 0 && m_nbmLastRxAudioMono <= since)
+      mk.noAudioWarned = false;
+    else if (mk.noAudioWarned || since >= 0)
       {
         mk.noAudioWarned = false;
         // IC8TEM-Claude (22/12, voce 551, terza revisione): dopo uno stop, o col Monitor spento e riacceso, il conto riparte da
@@ -7748,25 +7784,27 @@ void MainWindow::nbmRefreshMockup ()
         if (!nbm::resume::revisedRules () || now - m_nbmLastRxAudioMono <= nbm::audiostall::kStallMs)
           LOG_INFO ("Audio in ricezione tornato"   // voce 574: i blocchi possono tornare tutti a zero
                     << (now - m_nbmLastRxSoundMono > nbm::audiostall::kStallMs ? ", per ora muto" : ""));
-        nbmClearErrorBesideCat ("audio");
-        mk.audioTxOff.clear ();
-        if (mk.errorBanner && mk.errorBanner->text ().contains (nbm::tciaudio::openMark ()))   // voce 521
-          mk.errorBanner->setText (nbm::tciaudio::withoutNote (mk.errorBanner->text ()));
+        nbmClearAlert (QStringLiteral ("audio"));
+        nbmTciAudioNote (false);
       }
+    // voce 594: errore della scheda di ricezione superato, da qualunque sorgente arrivi adesso l'audio (1 s: i blocchi gia'
+    // in coda quando la scheda e' caduta non contano)
+    if (qint64 const since = mk.alerts.raisedMs (QStringLiteral ("soundin")); since >= 0 && m_nbmLastRxAudioMono > since + 1000)
+      nbmClearAlert (QStringLiteral ("soundin"));
     nbmSilenceCheck (now, !stall.stalled, sourceName (), m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio", !sdr && !m_tci_audio);
   }
 }
 
 // IC8TEM-Claude (22/12, voce 574, dal registro di IK0NHT: circa 110 periodi vuoti il 14/12): i blocchi arrivano ma sono
 // muti. Solo riquadro e registro: la TX non si tocca, la scheda e' viva e la radio puo' essere solo silenziata. Revisione:
-// l'avviso sta sotto l'errore che c'e' gia' (CAT, uscita audio) e se un errore nuovo lo porta via ritorna al giro dopo;
+// l'avviso cede il posto agli errori piu' importanti e ritorna quando finiscono (elenco della voce 594);
 // mentre la radio trasmette per conto suo (microfono, un altro programma: PTT letto dal CAT) il silenzio non si conta
 void MainWindow::nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard)
 {
   if (!m_nbmMock) return;
   auto& mk = *m_nbmMock;
   using Event = nbm::audiostall::Silence::Event;
-  if (mk.silence.source (source)) nbmClearErrorBesideCat (nbmSilentKey);
+  if (mk.silence.source (source)) nbmClearAlert (QStringLiteral ("silent"));
   auto event = Event::None;
   if (m_config.is_transceiver_online () && m_rigState.ptt ()) mk.silence.pause ();
   else event = mk.silence.check (now, m_nbmLastRxSoundMono, m_nbmLastRxLoudMono, flowing, m_TRperiod);
@@ -7776,15 +7814,15 @@ void MainWindow::nbmSilenceCheck (qint64 now, bool flowing, QString const& sourc
               << (mk.rxGain ? mk.rxGain->value () : 0) << " dB, AGC " << (m_nbmRxAtten ? m_nbmRxAtten->value () : 0) << " dB");
   else if (event == Event::Back)
     LOG_INFO ("Audio in ricezione tornato dopo " << mk.silence.lastSilentMs () / 1000 << " s di silenzio");
-  if (event == Event::Back || event == Event::Stopped) nbmClearErrorBesideCat (nbmSilentKey);
-  if (!mk.silence.wanted () || !mk.errorBanner
-      || (!mk.errorBanner->isHidden () && mk.errorBanner->text ().contains (QLatin1String (nbmSilentMark)))) return;
+  if (event == Event::Back || event == Event::Stopped) nbmClearAlert (QStringLiteral ("silent"));
+  // voce 594: finche' il silenzio dura l'avviso sta nell'elenco, anche coperto da uno piu' importante: non si rimette
+  if (!mk.silence.wanted () || !mk.errorBanner || mk.alerts.has (QStringLiteral ("silent"))) return;
   QString text = tr ("Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch "
                      "open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.")
                    .arg (source, QString::number (mk.silence.silentMs () / 1000));
   if (soundcard && nbmMicrophonePrivacy ())
     text += QStringLiteral ("\n") + tr ("Also check the system settings, Privacy › Microphone: programs must be allowed to use it.");
-  nbmShowErrorBesideCat (nbmSilentKey, tr ("Receive audio is silent"), text, true);
+  nbmShowAlert (QStringLiteral ("silent"), nbm::alerts::Rank::Silent, nbm::alerts::Kind::State, tr ("Receive audio is silent"), text);
 }
 
 // IC8TEM-Claude (9/12, voce 31 «V5 riconnessione ogni 5 s e controllo dell'audio della scheda»): CAT e scheda
@@ -7819,17 +7857,8 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
                 "Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio's port?") + QStringLiteral ("\n");
   text += tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.")
     + QLatin1Char (' ') + tr ("After the first minute it tries every 30 s.");
-  nbmAudioWarningAgain ();   // voce 572
-  nbmShowError (tr ("Rig Control Error"), text);
-  if (m_nbmMock && m_nbmMock->errorBanner)
-    {
-      // collegamento alle Impostazioni (scheda Radio) prima di «chiudi»
-      auto t = m_nbmMock->errorBanner->text ();
-      t.replace (QStringLiteral ("<a href=\"close\">"),
-                 QStringLiteral ("<a href=\"catdetails\">%3</a> &nbsp;&nbsp;<a href=\"settings\">%1</a> &nbsp;&nbsp;<a href=\"catsearch\">%2</a> &nbsp;&nbsp;<a href=\"close\">")
-                 .arg (tr ("Settings").toHtmlEscaped (), tr ("Find CAT settings...").toHtmlEscaped (), tr ("Details").toHtmlEscaped ()));
-      m_nbmMock->errorBanner->setText (t);
-    }
+  // coi collegamenti a Dettagli e Impostazioni (scheda Radio) prima di «chiudi»
+  nbmShowAlert (QStringLiteral ("cat"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text, 0, true);
 }
 
 void MainWindow::nbmCatReconnectDone ()
@@ -7840,17 +7869,14 @@ void MainWindow::nbmCatReconnectDone ()
   m_first_error = true;       // il prossimo guasto ha di nuovo il suo tentativo immediato
   LOG_INFO ("CAT: radio di nuovo collegata dopo " << n << " tentativi automatici ("
             << m_nbmCatReconnect.lastDownMs () / 1000 << " s senza CAT)");
-  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (tr ("Rig Control Error")))
-    {
-      nbmAudioWarningAgain ();   // voce 572
-      m_nbmMock->errorBanner->hide ();
-    }
+  nbmClearAlert (QStringLiteral ("cat"));
 }
 
 void MainWindow::nbmReconnectTick ()
 {
   qint64 const now = nbm::power::uptimeMs ();
   bool const txNow = m_transmitting || g_iptt == 1 || m_tune;
+  nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
   if (m_nbmCatReconnect.retrying ())
@@ -7861,6 +7887,7 @@ void MainWindow::nbmReconnectTick ()
           LOG_INFO ("CAT: nessuna radio scelta, riconnessione automatica fermata");
           m_nbmCatReconnect.reset ();
           m_first_error = true;
+          nbmClearAlert (QStringLiteral ("cat"));   // voce 594
         }
       else if (m_nbmCatReconnect.due (now, txNow || inSettings || m_closing))
         {
@@ -7889,10 +7916,8 @@ void MainWindow::nbmReconnectTick ()
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
                     << m_nbmAudioReconnect.lastDownMs () / 1000 << " s)");
-          nbmClearErrorBesideCat ("audio");   // voce 572
-          if (m_nbmMock && m_nbmMock->errorBanner
-              && m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input")))
-            m_nbmMock->errorBanner->hide ();
+          nbmClearAlert (QStringLiteral ("audio"));   // voce 572
+          nbmClearAlert (QStringLiteral ("soundin"));
         }
       else if (!soundcard || !m_monitoring || m_diskData || m_closing)
         {
@@ -7925,6 +7950,7 @@ void MainWindow::nbmReconnectTick ()
       && nbmReopenTxCard ())
     LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
               << "\" presente, la usa la prossima TX");
+  if (!m_nbmTxCardLost) nbmClearAlert (QStringLiteral ("soundout"));   // voce 594
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -8364,10 +8390,10 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 // IC8TEM-Claude (7/12, voce 30, IC8TEM: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante
 // Riconnetti, mai un popup a ogni invio»). Ogni sorgente tiene solo l'ultimo errore; nel registro va la prima
 // volta e quando l'errore cambia, non a ogni invio.
-void MainWindow::nbmNetProblem (QString const& source, QString const& error)
+void MainWindow::nbmNetProblem (QString const& source, QString const& error, bool working)
 {
   auto const prev = m_nbmNetIssues.value (source).error;
-  m_nbmNetIssues[source] = NbmNetIssue {error, QDateTime::currentDateTimeUtc ()};
+  m_nbmNetIssues[source] = NbmNetIssue {error, QDateTime::currentDateTimeUtc (), working};
   if (prev != error)
     {
       LOG_WARN ("Rete: " << source.toStdString () << ": " << error.toStdString () << " (riga Rete del riquadro Stato)");
@@ -8398,104 +8424,128 @@ void MainWindow::nbmNetReconnect ()
     if (m_settings->value ("NBM/RigctldServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
   if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActTci")))
     if (m_settings->value ("NBM/TciServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
-  if (m_nbmCluster && m_settings->value ("NBM/Cluster/Connected", false).toBool () && !m_nbmCluster->isConnected ())
-    m_nbmCluster->connectToCluster ();
+  // voce 506: anche se il collegamento e' aperto ma il server tace; e anche DM4X (prima spariva solo la sua riga)
+  if (m_nbmCluster && m_settings->value ("NBM/Cluster/Connected", false).toBool ()) m_nbmCluster->reconnect ();
+  if (m_nbmDm4x && m_nbmDm4x->property ("nbmWanted").toBool ()) m_nbmDm4x->reconnect ();
   nbmRefreshMockup ();
 }
 
 void MainWindow::nbmShowError (QString const& title, QString const& text)
 {
+  nbmShowAlert (QStringLiteral ("t:") + title, nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, title, text, nbm::alerts::kFrontMs);
+}
+
+// IC8TEM-Claude (22/12, voce 594): il riquadro rosso e' uno solo e gli avvisi si coprivano a vicenda senza tornare. Ora
+// stanno in un elenco con la loro precedenza (nbm::alerts::List) e il riquadro mostra il primo: una riga di avviso, mai
+// due, quindi non toglie altezza in piu' a nessuna vista. Gli altri si leggono nel suggerimento del riquadro
+void MainWindow::nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::alerts::Kind kind, QString const& title,
+                               QString const& text, qint64 frontMs, bool catLinks)
+{
   LOG_ERROR ("Errore mostrato nella finestra principale: " << title.toStdString () << ": " << text.toStdString ());
   if (!m_nbmMock || !m_nbmMock->errorBanner) return;
-  auto t = text;
-  if (t.size () > 400) t = t.left (400) + QStringLiteral ("…");
-  m_nbmMock->errorBanner->setText (QStringLiteral ("%1 %2 · %3 &nbsp;&nbsp;<a href=\"close\">%4</a>")
-                                   .arg (QTime::currentTime ().toString ("HH:mm:ss"),
-                                         QStringLiteral ("<b>%1</b>").arg (title.toHtmlEscaped ()),
-                                         t.toHtmlEscaped ().replace ('\n', "<br>"),
-                                         tr ("close")));
-  m_nbmMock->errorBanner->show ();
+  nbm::alerts::Alert a;
+  a.key = key;
+  a.rank = rank;
+  a.kind = kind;
+  a.title = title;
+  a.text = text;
+  a.catLinks = catLinks;
+  a.frontMs = frontMs;
+  a.time = QTime::currentTime ().toString ("HH:mm:ss");
+  qint64 const now = nbm::power::uptimeMs ();
+  m_nbmMock->alerts.raise (a, now);
+  auto const * shown = m_nbmMock->alerts.show (now);
+  if (!shown || shown->key != key)
+    LOG_INFO ("Avvisi: \"" << title.toStdString () << "\" aspetta, a video "
+              << (shown ? "\"" + shown->title.toStdString () + "\"" : std::string {"niente (chiuso dall'operatore)"}));
+  nbmRefreshAlerts ();
 }
 
-// IC8TEM-Claude (22/12, voce 572): il riquadro rosso e' uno solo. Se mostra il guasto del CAT, con i suoi collegamenti, un
-// altro avviso si aggiunge sotto invece di coprirlo; se no e' un avviso normale. La stessa chiave non si ripete.
-bool MainWindow::nbmCatErrorShown (QString const& html) const
+// Hamlib: la radio e' stata chiusa, e' un guasto del CAT finche' non si riapre. TCI: la radio resta collegata e nessuno
+// direbbe quando l'avviso e' finito: informativo, davanti a tutti per un po'
+void MainWindow::nbmShowFreqRefused (QString const& reason)
 {
-  return html.contains (QStringLiteral ("<b>%1</b>").arg (tr ("Rig Control Error").toHtmlEscaped ()));
+  bool const tci = m_config.is_tci ();
+  nbmShowAlert (QStringLiteral ("catfreq"), tci ? nbm::alerts::Rank::Info : nbm::alerts::Rank::Cat, nbm::alerts::Kind::Once,
+                tr ("Rig Control Error"), reason, tci ? nbm::alerts::kFrontMs : 0);
 }
 
-// il riquadro sta per essere coperto o nascosto con dentro «nessun audio»: se l'audio manca ancora, l'avviso ritorna
-void MainWindow::nbmAudioWarningAgain ()
+void MainWindow::nbmClearAlert (QString const& key, bool retry)
 {
-  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<!--audio-->")))
-    m_nbmMock->noAudioWarned = false;
+  if (!m_nbmMock) return;
+  if (retry) m_nbmMock->alerts.forget (key);
+  if (m_nbmMock->alerts.clear (key)) nbmRefreshAlerts ();
 }
 
-// besideAny (voce 574): sotto qualunque errore, non solo il CAT: per un avviso meno grave di quello che c'e'
-void MainWindow::nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny)
+// IC8TEM-Claude (22/12, voce 521): con l'audio dal TCI e il TCI giu' il guasto e' uno solo: una frase nel suo avviso
+void MainWindow::nbmTciAudioNote (bool on)
 {
-  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
-  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
-  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
-  auto html = banner && !banner->isHidden () ? banner->text () : QString {};
-  if (html.contains (open)) return;
-  bool const beside = besideAny ? !html.isEmpty () : nbmCatErrorShown (html);
-  int const links = beside ? html.indexOf (QStringLiteral ("&nbsp;&nbsp;<a href=")) : -1;
-  if (links < 0)
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  QString note;
+  if (on)
     {
-      nbmShowError (title, text);
-      if (banner) banner->setText (banner->text () + open + shut);
-      return;
+      note = tr ("The audio also comes from TCI: it will be back by itself.");
+      // voce 495: Abilita TX resta spento, va detto anche mentre il guasto e' davanti a «Trasmissione fermata»
+      if (mk.alerts.has (QStringLiteral ("txaudio"))) note += QLatin1Char (' ') + tr ("Transmission stopped: enable it again when the audio is back.");
     }
-  LOG_ERROR ("Avviso aggiunto sotto " << (nbmCatErrorShown (html) ? "il guasto del CAT: " : "l'errore gia' a video: ")
-             << title.toStdString () << ": " << text.toStdString ());
-  html.insert (links, open + QStringLiteral ("<br><b>%1</b> · %2 ")
-                 .arg (title.toHtmlEscaped (), text.toHtmlEscaped ().replace ('\n', "<br>")) + shut);
-  banner->setText (html);
+  if (note == mk.tciAudioNote) return;
+  if (on) mk.tciAudioNoteMs = nbm::power::uptimeMs ();
+  mk.tciAudioNote = note;
+  nbmRefreshAlerts ();
 }
 
-void MainWindow::nbmClearErrorBesideCat (char const * key)
+void MainWindow::nbmCloseShownAlert ()
 {
-  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
-  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
+  if (!m_nbmMock) return;
+  m_nbmMock->alerts.close (m_nbmMock->alertsKey, nbm::power::uptimeMs ());
+  if (m_nbmMock->alertsKey == QLatin1String ("silent")) m_nbmMock->silence.closed ();   // voce 574: non ritorna da solo
+  // siamo dentro il clic del riquadro: il testo nuovo si mette appena il clic e' finito
+  QTimer::singleShot (0, this, [this] {nbmRefreshAlerts ();});
+}
+
+void MainWindow::nbmDropAlerts ()
+{
+  if (!m_nbmMock) return;
+  m_nbmMock->alerts.clearAll ();
+  nbmRefreshAlerts ();
+}
+
+// chiamata a ogni avviso messo o tolto e ogni 500 ms (nbmReconnectTick): se non cambia niente non tocca il riquadro
+void MainWindow::nbmRefreshAlerts ()
+{
   auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
   if (!banner) return;
-  auto html = banner->text ();
-  int const from = html.indexOf (open);
-  int const to = html.indexOf (shut);
-  if (from < 0 || to < from) return;
-  // sezione con dentro qualcosa: sta sotto un altro errore, che resta. Vuota: l'avviso era da solo e il riquadro e' suo
-  if (to > from + open.size ())
-    banner->setText (html.remove (from, to + shut.size () - from));
-  else
-    banner->hide ();
-}
-
-// IC8TEM-Claude (22/12, voce 521): il riquadro rosso mostra il guasto della radio o del TCI
-bool MainWindow::nbmTciFaultShown () const
-{
-  auto const * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
-  return banner && !banner->isHidden ()
-    && nbm::tciaudio::faultShown (banner->text (), {tr ("Rig Control Error"), tr ("TCI connection lost")});
-}
-
-void MainWindow::nbmTciAudioNote (QString const& txOff)
-{
-  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
-  if (!banner || banner->text ().contains (nbm::tciaudio::openMark ())) return;
-  QString note = tr ("The audio also comes from TCI: it will be back by itself.");
-  if (!txOff.isEmpty ()) note += QLatin1Char (' ') + txOff;   // voce 495: Abilita TX resta spento, va detto
-  LOG_INFO ("Aggiunto al guasto nel riquadro rosso: " << note.toStdString ());
-  banner->setText (nbm::tciaudio::withNote (banner->text (), note));
-}
-
-void MainWindow::nbmHideErrorBanner (QString const& title)
-{
-  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (title.toHtmlEscaped ()))
+  auto& mk = *m_nbmMock;
+  qint64 const now = nbm::power::uptimeMs ();
+  auto const * a = mk.alerts.show (now);
+  if (!a)
     {
-      nbmAudioWarningAgain ();   // voce 572: se sotto c'era «nessun audio» e l'audio manca ancora, l'avviso ritorna
-      m_nbmMock->errorBanner->hide ();
+      if (mk.alertsHtml.isEmpty ()) return;
+      mk.alertsHtml.clear ();
+      mk.alertsKey.clear ();
+      banner->hide ();
+      return;
     }
+  auto t = a->text;
+  if (t.size () > 400) t = t.left (400) + QStringLiteral ("…");
+  t = nbm::tciaudio::withNote (a->key, t, mk.tciAudioNote);   // voce 521: dopo il taglio, si deve leggere tutta
+  auto const link = [] (char const * to, QString const& label) {
+    return QStringLiteral (" &nbsp;&nbsp;<a href=\"%1\">").arg (QLatin1String (to)) + label.toHtmlEscaped () + QStringLiteral ("</a>");
+  };
+  QString html = a->time + QStringLiteral (" <b>") + a->title.toHtmlEscaped () + QStringLiteral ("</b> · ")
+    + t.toHtmlEscaped ().replace ('\n', "<br>");
+  if (a->catLinks)
+    html += link ("catdetails", tr ("Details")) + link ("settings", tr ("Settings")) + link ("catsearch", tr ("Find CAT settings..."));
+  html += link ("close", tr ("close"));
+  auto const others = mk.alerts.waiting (now);
+  QString const tip = others.isEmpty () ? QString {} : tr ("Other active alerts: %1").arg (others.join (QStringLiteral (", ")));
+  if (banner->toolTip () != tip) banner->setToolTip (tip);
+  if (html == mk.alertsHtml) return;
+  mk.alertsHtml = html;
+  mk.alertsKey = a->key;
+  banner->setText (html);
+  banner->show ();
 }
 
 // IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con
@@ -17476,11 +17526,22 @@ void MainWindow::nbmFilterDialog ()
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
+namespace
+{
+  // IC8TEM-Claude (22/12, voce 506): riserva pronta di serie finche' l'operatore non salva la sua scelta
+  nbm::clusterretry::Backup nbmClusterBackup (QSettings * s)
+  {
+    return nbm::clusterretry::backupFor (s->value ("NBM/Cluster/Backup").toString (), s->value ("NBM/Cluster/UseBackup", false).toBool (),
+                                         s->value ("NBM/Cluster/BackupChosen", false).toBool (), nbm::clusterretry::defaultBackup ());
+  }
+}
+
 void MainWindow::nbmApplyClusterSettings ()
 {
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
-  cs.backup = m_settings->value ("NBM/Cluster/Backup").toString ();
+  auto const backup = nbmClusterBackup (m_settings);
+  cs.backup = backup.server;
   cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
   if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
   cs.password = m_nbmCluster->settings ().password;
@@ -17489,7 +17550,8 @@ void MainWindow::nbmApplyClusterSettings ()
     cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
   cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
   cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
-  cs.useBackup = m_settings->value ("NBM/Cluster/UseBackup", false).toBool ();
+  cs.useBackup = backup.on;
+  cs.backupGetsPassword = !backup.factory;
   m_nbmCluster->setSettings (cs);
 }
 
@@ -17514,7 +17576,6 @@ void MainWindow::nbmDm4xApply (bool on)
   cs.callsign = m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
   cs.autoReconnect = true;
   cs.connectTimeoutS = 60;
-  cs.minRetryS = 60;
   m_nbmDm4x->setSettings (cs);
   m_nbmDm4x->connectToCluster ();
 }
@@ -17522,7 +17583,10 @@ void MainWindow::nbmDm4xApply (bool on)
 void MainWindow::nbmSetupCluster ()
 {
   m_nbmDm4x = new nbm::ClusterClient {this};
-  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {nbmNetProblem (QStringLiteral ("DM4X"), e);});
+  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {
+      nbmNetProblem (QStringLiteral ("DM4X"), tr ("%1; yellow underlines only from PSK Reporter").arg (e));   // voce 506
+    });
+  m_nbmDm4x->setBusy ([this] {return m_transmitting || m_tune;});   // voce 506: nessun tentativo durante la TX
   connect (m_nbmDm4x, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DM4X"));});
   connect (m_nbmDm4x, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       static QRegularExpression const ssid {R"((-#|-[0-9]{1,2}|[-/_]SDR)$)"};
@@ -17555,6 +17619,10 @@ void MainWindow::nbmSetupCluster ()
       nbmNetProblem (QStringLiteral ("DX cluster"), e);
     });
   connect (m_nbmCluster, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DX cluster"));});
+  connect (m_nbmCluster, &nbm::ClusterClient::backupInUse, this, [this] (QString const& t) {
+      nbmNetProblem (QStringLiteral ("DX cluster"), t, true);   // voce 506: gli spot arrivano, riga arancione
+    });
+  m_nbmCluster->setBusy ([this] {return m_transmitting || m_tune;});
   nbmApplyClusterSettings ();
   connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
@@ -18009,8 +18077,11 @@ void MainWindow::nbmClusterSettings ()
   v->addWidget (reconnect);
   auto * brow = new QHBoxLayout;
   auto * useBackup = new QCheckBox {tr ("backup server if the first does not answer"), &dlg};
-  useBackup->setChecked (m_settings->value ("NBM/Cluster/UseBackup", false).toBool ());
-  auto * backup = new QLineEdit {m_settings->value ("NBM/Cluster/Backup").toString (), &dlg};
+  useBackup->setToolTip (tr ("After two failed attempts on the first server the backup one is used. "
+                             "The first server is tried again every 15 minutes, never while transmitting."));
+  auto const savedBackup = nbmClusterBackup (m_settings);   // voce 506: riserva di serie
+  useBackup->setChecked (savedBackup.on);
+  auto * backup = new QLineEdit {savedBackup.server, &dlg};
   backup->setPlaceholderText (tr ("host:port"));
   brow->addWidget (useBackup);
   brow->addWidget (backup, 1);
@@ -18065,6 +18136,7 @@ void MainWindow::nbmClusterSettings ()
   m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
   m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
   m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/BackupChosen", true);   // voce 506: da qui vale la scelta dell'operatore, anche vuota
   m_settings->setValue ("NBM/DxSummit/Enabled", dxSummit->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
   auto cs = m_nbmCluster->settings ();
   cs.password = pass->text ();
@@ -19687,7 +19759,7 @@ void MainWindow::nbmShowSdrError (QString const& message)
   if (m_automated_test)
     LOG_WARN ("SDR: errore \"" << message.toStdString () << "\" (la scheda audio non c'entra)");
   else
-    nbmShowError (tr ("SDR source error"),
+    nbmShowAlert (QStringLiteral ("sdr"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, tr ("SDR source error"),
                   message + QStringLiteral ("\n") + tr ("Check File › SDR receive source. The sound card is not involved."));
   nbmRefreshSdrStatusRow ();
 }
@@ -19768,6 +19840,8 @@ void MainWindow::nbmApplySdrConfig (bool restart)
 {
   auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
   if (!sdr) return;
+  if (restart)   // voce 594: l'operatore riprova: se l'errore c'e' ancora si rivede subito, anche se l'aveva chiuso
+    for (auto const * key : {"sdr", "sdrsource"}) nbmClearAlert (QString::fromLatin1 (key), true);
   QVariantMap c;
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
@@ -19834,6 +19908,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   if (!usesSdr && !m_nbmSdrError.isEmpty ())
     {
       m_nbmSdrError.clear ();
+      nbmClearAlert (QStringLiteral ("sdr"));   // voce 594
       nbmRefreshSdrStatusRow ();
     }
   // IC8TEM-Claude (12/12, voce 396, registro di IW2DNI): col doppio ascolto (SameFreq) «enabled» e' forzato a false e
@@ -19874,14 +19949,13 @@ void MainWindow::nbmApplySdrConfig (bool restart)
                 "servono il doppio ascolto o l'ascolto a banda larga HF");
       if (banner && (restart || !wasIgnored))
         {
-          nbmShowError (tr ("SDR receive source"),
+          nbmShowAlert (QStringLiteral ("sdrsource"), nbm::alerts::Rank::Sdr, nbm::alerts::Kind::State, tr ("SDR receive source"),
                         tr ("The receive audio comes from the radio's TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. "
                             "To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), "
                             "or untick «TCI audio RX»."));
         }
     }
-  else if (banner && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<b>%1</b>").arg (tr ("SDR receive source").toHtmlEscaped ())))
-    m_nbmMock->errorBanner->hide ();
+  else nbmClearAlert (QStringLiteral ("sdrsource"));
   // popup 7: ricezione dalla radio via TCI + secondo canale dall'SDR
   // IC8TEM-Claude (11/12, voce 13): anche con la sola banda larga (prima solo col secondo canale: con l'audio TCI e la
   // finestra a banda larga aperta il flusso I/Q non partiva mai). Con l'audio dal TCI la sorgente audio dell'SDR non
@@ -20704,7 +20778,7 @@ void MainWindow::nbmWideWatch ()
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::decodedRow, this,
                [this] (QString utc, double dialHz, int audioHz, int db, QString message, QString mode) {
-          if (!m_nbmFeeds) return;
+          if (!m_nbmFeeds || !nbmWideDialTrue ()) return;   // voce 596
           m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
           m_nbmFeeds->wideDecode (utc, dialHz, audioHz, db, message, mode);
         });
@@ -20719,7 +20793,7 @@ void MainWindow::nbmWideWatch ()
       // registro, al massimo una volta ogni 10 minuti per nominativo e banda. Niente TX: solo avvisi.
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->alerts ()) return;
+          if (!m_nbmWide || !m_nbmWide->alerts () || !nbmWideDialTrue ()) return;   // voce 596
           // revisione (CPU sui PC vecchi): con le regole DXCC spente e i Ricercati vuoti non c'e' niente da avvisare
           auto const& rules = nbm::notifyRules ();
           if (!(rules.desktopAtno || rules.desktopNewBand || rules.telegramAtno || rules.telegramNewBand)
@@ -20770,13 +20844,14 @@ void MainWindow::nbmWideWatch ()
                [this] (double rf, QString call, QString grid, QString mode, int db, bool dxSummit) {
           LOG_INFO ("Ascolto a banda larga: richiesta spot " << (dxSummit ? "DXSummit " : "cluster ") << call.toStdString ()
                     << " " << qint64 (rf) << " Hz " << mode.toStdString ());
-          nbmSpotDialog (call, grid, QString::number (db), mode, rf / 1000.0, dxSummit);
+          nbmSpotDialog (call, grid, QString::number (db), mode, rf / 1000.0, dxSummit, nbmWideDialTrue (false));   // voce 596
         });
       // IC8TEM-Claude (4/12, T2): segnalazione a PSK Reporter delle decodifiche a banda larga, solo con la casella della
       // finestra E l'opzione di PSK Reporter accese; stesse regole di pskPost (locatore o CQ, niente auto-spot)
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open ()   // voce 579: la frequenza e' dell'SDR, non del CAT
+          // voce 579: la frequenza e' dell'SDR, non del CAT; voce 596: tranne con l'I/Q diretto dell'IC-7610
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open () || !nbmWideDialTrue ()
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};
@@ -20909,10 +20984,12 @@ void MainWindow::nbmApplyFeeds ()
   m_nbmFeeds->setAllWide (m_settings->value ("NBM/Feeds/AllWide", false).toBool (), m_config.writeable_data_dir ().absolutePath ());
 }
 
-void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
+void MainWindow::nbmDecodeStatsLine (DecodedText const& d, bool dialTrue)
 {
-  // voce 393: spot «DX de» anche delle decodifiche della radio (solo se il server cluster ha qualcuno collegato)
-  if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ())
+  // voce 393: spot «DX de» anche delle decodifiche della radio (solo se il server cluster ha qualcuno collegato).
+  // Voce 596: non con la frequenza solo ricordata; il secondo canale SDR ha la sua
+  if (m_nbmFeeds && !m_diskData && m_nbmFeeds->spotServerOn ()
+      && (m_nbmFastFreqOverride ? nbmWideDialTrue () : dialTrue))
     {
       m_nbmFeeds->setStation (m_config.my_callsign (), m_config.my_grid ());
       // revisione: message () ha gia' tolto le marche a priori, «?» e le righe tardive (L): si guardano sulla riga intera
@@ -20928,6 +21005,7 @@ void MainWindow::nbmDecodeStatsLine (DecodedText const& d)
   auto const key = d.string ().left (6).trimmed ();
   if (key != m_nbmStatKey)
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = key;
       m_nbmStatN = 0;
       m_nbmStatShown = 0;
@@ -20978,6 +21056,7 @@ void MainWindow::nbmDecodeStatsDone ()
   if ((m_mode == "FT8" || m_mode == "FT4")
       && nbm::spie::countIsStale (m_nbmStatKey, nbm::spie::periodKey (m_nbmStatDecodedPeriod)))
     {
+      m_nbmLateTrial.mainDone (m_nbmStatKey, m_nbmStatN);   // voce 601
       m_nbmStatKey = nbm::spie::periodKey (m_nbmStatDecodedPeriod);
       m_nbmStatN = 0;
       m_nbmStatShown = 0;

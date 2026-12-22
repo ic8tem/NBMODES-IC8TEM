@@ -230,20 +230,22 @@ bool MainWindow::nbmNoRigBlocksTx (bool byOperator)
     {
       lastNoteMs = nowMs;
       LOG_WARN ("TX non avviata: la radio non e' collegata o non ha ancora dato la sua frequenza");
-      nbmNoRigTxNote ();
+      nbmNoRigTxNote (byOperator || !m_nbmNoRigTxShown);
     }
   return true;
 }
 
-bool MainWindow::nbmNoRigTxNote ()
+bool MainWindow::nbmNoRigTxNote (bool front)
 {
   if (!m_config.rig_awaits_frequency ()) return false;   // voce 591: la stessa domanda che ferma la TX
   m_nbmNoRigTxShown = true;
   showStatusMessage (tr ("Transmission not started: the radio is not connected."));
-  nbmShowErrorBesideCat ("tx", tr ("Transmission not started"),
-                         m_config.is_transceiver_online () && m_rigState.online () && !m_rigState.frequency ()
-                         ? tr ("the radio is connected but does not give its frequency: choose the band.")   // voce 591
-                         : tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."));
+  // voce 594: davanti al guasto del CAT solo quando risponde a un comando, non a ogni ripetizione dei 30 s
+  nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
+                m_config.is_transceiver_online () && m_rigState.online () && !m_rigState.frequency ()
+                ? tr ("the radio is connected but does not give its frequency: choose the band.")   // voce 591
+                : tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."),
+                front ? nbm::alerts::kFrontMs : 0);
   return true;
 }
 

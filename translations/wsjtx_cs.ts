@@ -9375,8 +9375,8 @@ Sufixy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skryje značky, které nenahrály na LoTW během nastaveného počtu dní (Nastavení › Barvy). Stanice, které vás volají, zůstávají vždy viditelné.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skryje značky, které nenahrály na LoTW během nastaveného počtu dní (Nastavení › Log a LoTW). Stanice, které vás volají, zůstávají vždy viditelné.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12638,8 +12638,8 @@ Mezi různými pingy nebo periodami se nikdy neprůměruje.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Jedna položka na řádek: značka (K1ABC), prefix s hvězdičkou (3Y*), entita DXCC v uvozovkách ("Bouvet") nebo čtyřznakový lokátor (JN70). Jejich dekódování dostanou barvu Hledané nebo DXpedice (Nastavení › Barvy).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Jedna položka na řádek: značka (K1ABC), prefix s hvězdičkou (3Y*), entita DXCC v uvozovkách (&quot;Bouvet&quot;) nebo čtyřznakový lokátor (JN70). Jejich dekódování dostanou barvu Hledané nebo DXpedice (Nastavení › Oznámení).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23398,8 +23398,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23619,8 +23619,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>V logu není žádné potvrzení LoTW. Stáhněte si svůj report z LoTW (lotwreport.adi, s podrobnostmi QSL) a přidejte ho v Nastavení › Barvy › Zdroje historie…: potvrzení se z něj načtou, aniž by se QSO počítala dvakrát.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>V logu není žádné potvrzení LoTW. Stáhněte si svůj report z LoTW (lotwreport.adi, s podrobnostmi QSL) a přidejte ho v Nastavení › Log a LoTW › Zdroje historie…: potvrzení se z něj načtou, aniž by se QSO počítala dvakrát.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

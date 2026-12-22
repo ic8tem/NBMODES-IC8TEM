@@ -9852,8 +9852,8 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>隐藏在设定天数内(设置 › 颜色)未上传到 LoTW 的呼号. 呼叫您的电台始终可见.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>隐藏在设定天数内(设置 › 日志和 LoTW)未上传到 LoTW 的呼号. 呼叫您的电台始终可见.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -13092,8 +13092,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>每行一项：呼号（K1ABC）、带星号的前缀（3Y*）、引号中的 DXCC 实体（&quot;Bouvet&quot;）或 4 字符网格（JN70）。它们的解码将使用“需求”或“DXpedition”颜色（设置 › 颜色）。</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>每行一项：呼号（K1ABC）、带星号的前缀（3Y*）、引号中的 DXCC 实体（&quot;Bouvet&quot;）或 4 字符网格（JN70）。它们的解码将使用“需求”或“DXpedition”通知（设置 › 通知）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -20354,8 +20354,8 @@ QSO 保留在队列中，并在凭据更改时（关闭再开启上传选项以�
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>发射载波（调谐）最多 25 秒，并调节 Vol TX，直到电台的 ALC 达到 设置 › 其他 中的目标值。需要通过 CAT 报告 ALC 的电台。</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>发射载波（调谐）最多 25 秒，并调节 Vol TX，直到电台的 ALC 达到 设置 › 电台 中的目标值。需要通过 CAT 报告 ALC 的电台。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -29436,8 +29436,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>被服务器关闭: 可能有另一个程序正在此集群上使用 %1 (请使用 SSID，例如 %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>被服务器关闭: 可能有另一个程序正在此集群上使用 %1 (请使用 SSID，例如 %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -29687,8 +29687,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>日志中没有 LoTW 确认。请从 LoTW 下载你的报告 (lotwreport.adi，含 QSL 详细信息)，并在 设置 › 颜色 › 历史来源… 中添加：确认信息会从中读取，QSO 不会被重复计数。</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>日志中没有 LoTW 确认。请从 LoTW 下载你的报告 (lotwreport.adi，含 QSL 详细信息)，并在 设置 › 日志和 LoTW › 历史来源… 中添加：确认信息会从中读取，QSO 不会被重复计数。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -39372,8 +39372,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>后期阶段：MSHV 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>仅在设置文件中（NBM/Late/Mshv）</translation>
+        <source>Settings › Advanced</source>
+        <translation>设置 › 高级设置</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39388,8 +39388,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>后期阶段：Decodium 引擎</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>仅在设置文件中（NBM/Late/Decodium）</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>设置 › 高级设置；☰ › 解码 › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39516,8 +39516,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441：第二个解码器（N）</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>设置 › 常规；☰ › 解码 › 流星散射</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>设置 › 高级设置；☰ › 解码 › 流星散射</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

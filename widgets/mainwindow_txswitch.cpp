@@ -24,6 +24,7 @@
 #include "models/Bands.hpp"
 #include "DecodedMessageReaction.hpp"
 #include "Radio.hpp"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 586): regola file/finestra dei QSO MA rimandati
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmLogGuard.hpp"
 #include "widgets/NbmMaLogic.hpp"
@@ -578,9 +579,16 @@ void MainWindow::nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool
                                    QDateTime::currentMSecsSinceEpoch ()))
     {
       LOG_INFO ("LOG QSO " << data.call.toStdString () << " gia' registrato da meno di 10 minuti o in registrazione");
+      // IC8TEM-Claude (22/12, voce 586, revisione incrociata): come scheduleLogQso, il QSO della MA a uno slot si chiude lo
+      // stesso, ma solo se e' ancora la stazione in corso (nbmMaQsoAdvance svuota il bersaglio senza confrontarlo)
+      if (data.nbmMa && !m_nbmMaTarget.isEmpty () && Radio::base_callsign (m_nbmMaTarget) == Radio::base_callsign (data.call))
+        nbmMaQsoClosed (data.call, context.get (), automatic);
       return;
     }
-  data.nbmNoDialog = noDialog;
+  // IC8TEM-Claude (22/12, voce 586): coi dati presi allora (segno della MA in captureLogQso) e la stessa regola di
+  // scheduleLogQso: col log automatico della MA niente finestra Log QSO, col log diviso nel file della sessione
+  data.nbmNoDialog = nbm::malog::heldLog (data.nbmMa, m_nbmMa.splitLog, automatic, noDialog, automatic || m_nbmMaSlotLogging,
+                                          m_nbmMa.autoLog).noDialog;
   data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
   if (context->logState != QsoCompletion::LogState::Accepted) context->logState = QsoCompletion::LogState::Pending;
   QsoLogRequest request;

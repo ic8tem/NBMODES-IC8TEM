@@ -109,6 +109,28 @@ namespace nbm
       static Farewell f;
       return f;
     }
+
+    // IC8TEM-Claude (22/12, voce 586, controllo incrociato delle voci unite): «QSO della Multi Answer» si decide quando si
+    // prendono i dati del QSO (captureLogQso), non quando si registra. Con la voce 555 la registrazione puo' arrivare piu'
+    // tardi (fine TX, QSO in sospeso dopo Halt o cambio di banda, conferma arrivata dopo): prima il segno si leggeva solo
+    // in scheduleLogQso, cosi' i QSO della MA rimandati, o chiusi con la MA appena spenta, andavano nel log di sempre, nei
+    // servizi in rete e con la finestra Log QSO aperta. slotLogging: registrazione di uno slot (nbmMaLogSlot)
+    inline bool maQsoAtCapture (bool maOn, bool slotLogging)
+    {
+      return maOn || slotLogging;
+    }
+
+    // voce 586: registrazione rimandata (nbmTxSwitchLogHeld) coi dati presi allora: file e finestra come se si fosse
+    // registrato in quel momento, qualunque sia adesso lo stato della MA
+    struct HeldLog
+    {
+      bool toSplit;
+      bool noDialog;
+    };
+    inline HeldLog heldLog (bool capturedMa, bool splitLog, bool automatic, bool noDialogAsked, bool fromMa, bool maAutoLog)
+    {
+      return {toSplitFile (splitLog, capturedMa), noDialog (automatic, noDialogAsked, capturedMa, fromMa, maAutoLog)};
+    }
   }
 }
 

@@ -9916,8 +9916,8 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>1行に1項目: コールサイン(K1ABC)、アスタリスク付きのプレフィックス(3Y*)、引用符で囲んだDXCCエンティティ(&quot;Bouvet&quot;)、または4文字のロケーター(JN70)。該当するデコードはWantedまたはDXペディションの色になります(設定 › 色)。</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>1行に1項目: コールサイン(K1ABC)、アスタリスク付きのプレフィックス(3Y*)、引用符で囲んだDXCCエンティティ(&quot;Bouvet&quot;)、または4文字のロケーター(JN70)。該当するデコードはWantedまたはDXペディションの通知になります(設定 › 通知)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -14428,8 +14428,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>設定した日数以内に LoTW へアップロードしていないコールサインを隠します (設定 › 色)。自局を呼んでいる局は常に表示されます。</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>設定した日数以内に LoTW へアップロードしていないコールサインを隠します (設定 › ログとLoTW)。自局を呼んでいる局は常に表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -20448,8 +20448,8 @@ QSO はキューに残り、認証情報が変わったとき(入力するには
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が 設定 › その他 の目標値になるまで Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>最大 25 秒間キャリア(チューン)を送信し、無線機の ALC が 設定 › 無線機 の目標値になるまで Vol TX を動かします。CAT で ALC を報告する無線機が必要です。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -29577,8 +29577,8 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>サーバーにより切断されました: 別のプログラムがこのクラスターで %1 を使用している可能性があります (SSID を使用してください。例: %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>サーバーにより切断されました: 別のプログラムがこのクラスターで %1 を使用している可能性があります (SSID を使用してください。例: %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -29828,8 +29828,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>ログに LoTW のコンファームがありません。LoTW から自分のレポート (lotwreport.adi、QSL 詳細付き) をダウンロードし、設定 › 色 › 履歴ソース… で追加してください: QSO を二重に数えることなくコンファーム情報が読み込まれます。</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>ログに LoTW のコンファームがありません。LoTW から自分のレポート (lotwreport.adi、QSL 詳細付き) をダウンロードし、設定 › ログとLoTW › 履歴ソース… で追加してください: QSO を二重に数えることなくコンファーム情報が読み込まれます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -39513,8 +39513,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後半フェーズ: MSHV エンジン</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>設定ファイルのみ (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>設定 › 詳細</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -39529,8 +39529,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>後半フェーズ: Decodium エンジン</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>設定ファイルのみ (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>設定 › 詳細、☰ › デコード › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -39657,8 +39657,8 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>FSK441: 第2デコーダ (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>設定 › 一般、☰ › デコード › メテオスキャッタ</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>設定 › 詳細、☰ › デコード › メテオスキャッタ</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>
