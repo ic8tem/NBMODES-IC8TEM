@@ -416,7 +416,7 @@ See «Language and command names» in the **What NBMODES is** chapter.
 - **JTDX view**: the divider between the decodes and the right part can be moved and stays saved (item 405); the Fox card is shown whole at 1024×768 (item 402).
 - **MSHV view** with rows in percent (item 406): when space is short the spectrum gives way first, so decodes and commands stay whole; switching to MSK144 the commands no longer jump out of place (item 415).
 - **Normal view in small windows** (item 407): below 1440×900 the Status column folds into a button, below 1100 pixels the decodes get wider; Mode and Band become drop-down lists when the pills do not fit.
-- **Sub-profiles** visible in every view (items 440 and 478): in the normal view and in the JTDX view the **profile pill** (with the profile menu and the «+») sits in the blue bar at the top, right after the title; the profile row of the normal view is gone. If the blue bar is too narrow (windows below about 900 pixels) the pill gives way to a button with the profile name at the bottom; in the compact and MSHV views the button is in the bottom strip.
+- **Sub-profiles** visible in every view (items 440 and 478): in the normal view and in the JTDX view the **profile pill** (with the profile menu and the «+») sits in the blue bar at the top, right after the title; the profile row of the normal view is gone. If the blue bar is too narrow (windows below about 900 pixels) the pill gives way to a button with the profile name at the bottom; in the compact view the button is in the bottom strip, in the MSHV view there is the drop-down in the top strip.
 - **Mode and Band rows** (item 478): by default they hide when the window is less than 1100 pixels wide, and the Mode and Band drop-down lists in the blue bar take their place. You choose in **☰ › View › Show the Mode and Band rows** or in *Settings › Extras*, **Main window** box, **Mode and Band rows:**.
 - **JTDX view with three columns** (item 456): on 15" screens (1366×768, 1280×720) Band Activity, RX Frequency and the commands sit side by side. **JTDX view, two columns** (item 466) is the second choice in **☰ › View › Main window arrangement**: decodes side by side at full width and commands in a strip below. The Multi Answer card is more compact in the JTDX view up to 1366 pixels (item 475).
 - **Maximized window at first start** (item 456): the first time, the main window opens maximized; after that it opens again as it was when closed.
@@ -1208,7 +1208,7 @@ It depends on the view you use:
 | **Normal view** | since 1.11.0 a **pill with the profile name and «▾»** in the blue bar at the top, right after the title, with the **«+»** button next to it (the «Profiles» row with the tabs is gone). If the blue bar is too narrow (window below about 900 pixels) the pill gives way to a button with the profile name in the bottom strip, next to «Report a problem» | from the menu of the pill or of the button |
 | **Compact view** | a **drop-down** in the top strip, if there is room, and (since 1.11.0) a **button with the profile name and «▾»** in the bottom strip; the strip is hidden only in very low windows (for example 1366×768 with Windows at 125%), and there **☰ › Profiles** remains | from the drop-down or from the button's menu |
 | **JTDX view** | the **profile pill** in the blue bar at the top, as in the normal view; if there is no room, a **button with the profile name and «▾»** in the status bar at the bottom | from the menu of the pill or of the button |
-| **MSHV view** | the drop-down in the top strip, if there is room, and the button with the profile name in the bottom strip | from the drop-down or from the button's menu |
+| **MSHV view** | the drop-down in the top strip, if there is room; this view has no bottom strip, so no button there | from the drop-down, or from **☰ › Profiles** |
 | **1024 view** | the drop-down in the top strip only if there is room (at 1024×768 there is none); the bottom strip, with the button, is not shown in this view | from **☰ › Profiles**, or from the drop-down |
 | **Bands and modes on the right** | the pill in the blue bar, as in the normal view | from the pill's menu |
 
@@ -1345,7 +1345,7 @@ callsign.
 - **«I created the profile but the callsign did not change»:** creating a profile does not activate it. Choose it from
   the menu of the profile pill.
 - **«I cannot see the drop-down in the compact view»:** the strip is too narrow and the drop-down has made room for the
-  rest. Use the button with the profile name in the bottom strip (since 1.11.0).
+  rest. Use the button with the profile name in the bottom strip (since 1.11.0), or **☰ › Profiles**, which is always there.
 - **«I can no longer find the Profiles row with the tabs»:** since 1.11.0 the profile is chosen from the pill with its
   name in the blue bar at the top, right after the title.
 - **«I cannot see the profile pill»:** the window is too narrow. The button with the profile name is at the bottom

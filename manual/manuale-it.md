@@ -572,7 +572,8 @@ Vedi «Lingua e nomi dei comandi» nel capitolo **Che cos'è NBMODES**.
 - **Sottoprofili** visibili in ogni vista (voci 440 e 478): nella vista normale e nella vista JTDX la **pillola del
   profilo** (col menu dei profili e il «+») sta nella barra blu in alto, subito dopo il titolo; la riga dei profili della
   vista normale non c'è più. Se la barra blu è troppo stretta (finestre sotto circa 900 pixel) la pillola lascia il posto
-  a un pulsante col nome del profilo in basso; nelle viste compatta e MSHV il pulsante sta nella fascia in basso.
+  a un pulsante col nome del profilo in basso; nella vista compatta il pulsante sta nella fascia in basso, nella vista
+  MSHV c'è la tendina nella fascia in alto.
 - **Righe Modo e Banda** (voce 478): di serie si nascondono quando la finestra è larga meno di 1100 pixel e al loro
   posto ci sono le tendine Modo e Banda nella barra blu. Si sceglie in **☰ › Vista › Mostra le righe Modo e Banda** o in
   *Impostazioni › Varie*, riquadro **Finestra principale**, **Righe Modo e Banda:**.
@@ -1468,7 +1469,7 @@ Dipende dalla vista che usi:
 | **Vista normale** | dalla 1.11.0 una **pillola col nome del profilo e «▾»** nella barra blu in alto, subito dopo il titolo, con il pulsante **«+»** accanto (la riga «Profili» con le linguette non c'è più). Se la barra blu è troppo stretta (finestra sotto circa 900 pixel) la pillola lascia il posto a un pulsante col nome del profilo nella striscia in basso, accanto a «Segnala problema» | dal menu della pillola o del pulsante |
 | **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso; la fascia si nasconde solo nelle finestre molto basse (per esempio 1366×768 con Windows al 125%) e lì resta **☰ › Profili** | dalla tendina o dal menu del pulsante |
 | **Vista JTDX** | la **pillola del profilo** nella barra blu in alto, come nella vista normale; se non c'è posto, un **pulsante col nome del profilo e «▾»** nella barra di stato in basso | dal menu della pillola o del pulsante |
-| **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio, e il pulsante col nome del profilo nella fascia in basso | dalla tendina o dal menu del pulsante |
+| **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio; la fascia in basso, col pulsante, in questa vista non c'è | dalla tendina, o da **☰ › Profili** |
 | **Vista 1024** | la tendina nella fascia in alto solo se c'è spazio (a 1024×768 non c'è); la fascia in basso, col pulsante, in questa vista non si vede | da **☰ › Profili**, o dalla tendina |
 | **Bande e modi a destra** | la pillola nella barra blu, come nella vista normale | dal menu della pillola |
 
@@ -1604,7 +1605,7 @@ stazione del club.
 - **«Ho creato il profilo ma il nominativo non è cambiato»:** creare un profilo non lo attiva. Sceglilo dal menu della
   pillola del profilo.
 - **«Nella vista compatta non vedo la tendina»:** la fascia è troppo stretta e la tendina ha ceduto il posto. Usa il
-  pulsante col nome del profilo nella fascia in basso (dalla 1.11.0).
+  pulsante col nome del profilo nella fascia in basso (dalla 1.11.0) o **☰ › Profili**, che c'è sempre.
 - **«Non trovo più la riga Profili con le linguette»:** dalla 1.11.0 il profilo si sceglie dalla pillola col suo nome
   nella barra blu in alto, subito dopo il titolo.
 - **«Non vedo la pillola del profilo»:** la finestra è troppo stretta. Il pulsante col nome del profilo è in basso
