@@ -20584,12 +20584,15 @@ void MainWindow::nbmHuntQueueAdd (QString const& call)
   nbmHuntUpdate ();
 }
 
-void MainWindow::nbmHuntQsoLogged ()
+void MainWindow::nbmHuntQsoLogged (QString const& logged)
 {
   if (!m_nbmHuntOn) return;
+  // voce 555: il QSO registrato puo' essere quello di prima (il mio 73 interrotto da un clic su un'altra stazione): si conta
+  // lui, ma il bersaglio di adesso, le sue prove e l'attesa non si toccano
+  bool const current = logged.isEmpty () || m_hisCall.isEmpty () || logged == m_hisCall;
   {
     // 1/12 (registro del mattino: QSO 3/20 e 4/20 erano lo stesso JH2BJL, registrato due volte): un QSO si conta una volta
-    auto const call = m_hisCall.isEmpty () ? m_nbmHuntTarget : m_hisCall;
+    auto const call = !current ? logged : m_hisCall.isEmpty () ? m_nbmHuntTarget : m_hisCall;
     auto const now = QDateTime::currentMSecsSinceEpoch ();
     for (auto it = m_nbmHuntCallers.begin (); it != m_nbmHuntCallers.end ();)
       it = it->second.message ().split (' ', Qt::SkipEmptyParts).value (1) == call ? m_nbmHuntCallers.erase (it) : std::next (it);
@@ -20602,6 +20605,17 @@ void MainWindow::nbmHuntQsoLogged ()
     m_nbmHuntLastLoggedMs = now;
   }
   ++m_nbmHuntQsos;
+  if (!current)
+    {
+      if (m_nbmHunt.queue.removeAll (logged))
+        {
+          m_nbmHunt.save (m_settings);
+          if (m_nbmHuntDlg) m_nbmHuntDlg->refreshQueue ();
+        }
+      LOG_INFO ("CACCIA QSO " << m_nbmHuntQsos << "/" << m_nbmHunt.qsoLimit << " (" << logged.toStdString () << ", gia' lasciato)");
+      nbmHuntUpdate ();
+      return;
+    }
   m_nbmHuntCq = 0;
   if (!m_nbmHuntTarget.isEmpty () && m_nbmHunt.queue.removeAll (m_nbmHuntTarget))
     {

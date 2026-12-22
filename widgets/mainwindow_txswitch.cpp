@@ -248,20 +248,32 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
 // (il rapporto ricevuto vale solo se la riga cliccata lo portava a me; quello mandato lo riscrive guiUpdate)
 void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, QString const& clickedMessage)
 {
-  if (m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp
-      || Radio::base_callsign (previousCall) == Radio::base_callsign (m_hisCall))
-    return;
+  if (m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
+  auto const base = Radio::base_callsign (m_hisCall);
+  if (base.isEmpty () || Radio::base_callsign (previousCall) == base) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // si torna su una stazione lasciata poco fa: il rapporto che le avevo mandato (se ne mando un altro lo riscrive guiUpdate)
-  auto const back = m_nbmTxSwitchPrevRpt.forCall (Radio::base_callsign (m_hisCall), now);
+  auto const back = m_nbmTxSwitchSentRpt.value (base).forCall (base, now);
+  // la riga cliccata e' la sua conferma, arrivata quando nel campo DX call c'era gia' un altro
+  auto const c = nbm::txswitch::confirmation (clickedMessage);
+  if (!back.isEmpty () && Radio::base_callsign (c.from) == base
+      && Radio::base_callsign (c.to) == Radio::base_callsign (m_config.my_callsign ()))
+    m_nbmTxSwitchHeard.insert (base, now);
   if (!m_transmitting || previousCall.isEmpty ())
     {
       if (!back.isEmpty ()) m_rptSent = back;
       return;
     }
-  if (!m_rptSent.isEmpty ()) m_nbmTxSwitchPrevRpt = {Radio::base_callsign (previousCall), m_rptSent, now};
   m_rptSent = back;
   m_rptRcvd = nbm::txswitch::reportToMe (clickedMessage, m_config.my_callsign (), Radio::base_callsign (m_config.my_callsign ()));
+}
+
+void MainWindow::nbmTxSwitchNoteReport (QString const& call)
+{
+  auto const base = Radio::base_callsign (bare (call));
+  if (base.isEmpty ()) return;
+  if (m_nbmTxSwitchSentRpt.size () > 200) m_nbmTxSwitchSentRpt.clear ();
+  m_nbmTxSwitchSentRpt.insert (base, {base, m_rptSent, QDateTime::currentMSecsSinceEpoch ()});
 }
 
 // Voce 555 (IC8TEM 22/12, limite dei 4,5 s a TX ferma: «Toglierlo del tutto»): l'operatore ha cliccato una stazione, un
@@ -350,10 +362,7 @@ void MainWindow::nbmTxSwitchMaFreshTx ()
   m_nbmTxSwitchMaNext.clear ();
   for (auto const& sl : next)
     if (nbmTxSwitchRr73InWave (sl.call))
-      {
-        m_nbmTxSwitchOwed.take (Radio::base_callsign (sl.call));
-        nbmMaLogSlot (sl);
-      }
+      nbmMaLogSlot (sl);
     else
       for (auto& x : m_nbmMaSlots)
         if (x.call == sl.call) {x.logged = false; if (x.state == 2) x.state = 1;}
@@ -407,7 +416,7 @@ void MainWindow::nbmTxSwitchHeard (QString const& message)
       if (m_nbmTxSwitchHeard.size () > 200) m_nbmTxSwitchHeard.clear ();
       m_nbmTxSwitchHeard.insert (base, now);
     }
-  if (auto const e = m_nbmTxSwitchOwed.heard (base, now))
+  if (auto const e = m_nbmTxSwitchOwed.heard (base, now, m_auto && base == Radio::base_callsign (m_hisCall)))
     {
       LOG_INFO ("QSO IN SOSPESO: " << c.from.toStdString () << " ha confermato («" << message.simplified ().toStdString ()
                 << "»), registro il QSO");
@@ -423,7 +432,7 @@ void MainWindow::nbmTxSwitchOwe (bool rr73)
 
 void MainWindow::nbmTxSwitchOweQso (QString const& call, bool rr73, NbmHeldQso const& qso)
 {
-  m_nbmTxSwitchOwed.add ({Radio::base_callsign (call), rr73, nbmTxSwitchConfirmed (call), QDateTime::currentMSecsSinceEpoch (), qso});
+  m_nbmTxSwitchOwed.add ({Radio::base_callsign (call), rr73, nbmTxSwitchConfirmed (call), QDateTime::currentMSecsSinceEpoch (), qso, !rr73});
   // il 73 intero parte entro due periodi; se non parte piu' (TX spenta, altro in aria) il QSO confermato va nel log lo stesso
   int const wait = int (2000.0 * m_TRperiod);
   QTimer::singleShot (wait + 5000, this, [this, wait] {nbmTxSwitchFlushOwed ({}, wait);});
@@ -497,7 +506,12 @@ void MainWindow::nbmTxSwitchMaOwe (NbmMaSlot const& sl, bool sent)
   auto const it = m_nbmTxSwitchMaData.constFind (sl.call);
   if (it == m_nbmTxSwitchMaData.cend ()) return;
   bool const confirmed = nbmTxSwitchConfirmed (sl.call);
-  if (!sent && !confirmed) return;
+  if (!sent && !confirmed)
+    {
+      // l'RR73 non e' mai partito: resta da mandare, e si registra quando parte
+      for (auto& x : m_nbmMaSlots) if (x.call == sl.call) {x.logged = false; if (x.state == 2) x.state = 1;}
+      return;
+    }
   if (confirmed) for (auto& x : m_nbmMaSlots) if (x.call == sl.call) x.logged = true;   // lo registro qui, non al prossimo RR73
   nbmTxSwitchOweQso (sl.call, true, it.value ());
 }
@@ -567,10 +581,7 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
     {
       // voce 555: solo se il suo RR73 e' rimasto nell'onda fino alla fine (non tolto o sostituito dopo)
       if (nbmTxSwitchRr73InWave (sl.call))
-        {
-          m_nbmTxSwitchOwed.take (Radio::base_callsign (sl.call));
-          nbmMaLogSlot (sl);
-        }
+        nbmMaLogSlot (sl);
       else
         {
           LOG_INFO ("CAMBIO TX IN CORSA: l'RR73 a " << sl.call.toStdString () << " non e' rimasto in aria, non si registra");

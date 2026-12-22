@@ -11269,6 +11269,7 @@ void MainWindow::guiUpdate()
       if(ok and i1>=-50 and i1<50)
       {
         m_rptSent = msg_parts[2];
+        nbmTxSwitchNoteReport (msg_parts[0]);   // voce 555
         m_qsoStart = t2;
       } else {
         if (msg_parts[2].mid (0, 1) == "R")
@@ -11277,6 +11278,7 @@ void MainWindow::guiUpdate()
           if (ok and i1 >= -50 and i1 < 50)
           {
             m_rptSent = msg_parts[2].mid (1);
+            nbmTxSwitchNoteReport (msg_parts[0]);   // voce 555
             m_qsoStart = t2;
           }
         }
@@ -14438,7 +14440,7 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
           QTimer::singleShot (0, this, [this] {if (nbmFsk441Active ()) nbmFsk441GenMsgs ();});
         }
     }
-  nbmHuntQsoLogged ();   // Caccia W&P+: conto dei QSO, fase di ascolto
+  nbmHuntQsoLogged (m_openLogQso ? m_openLogQso->data.call : call);   // Caccia W&P+: conto dei QSO, fase di ascolto
   // voce 538: col segno del QSO (chiuso in aria dalla MA) dalla richiesta di log aperta, non dal nominativo
   nbmMaQsoLogged (call, m_openLogQso && m_openLogQso->context && m_openLogQso->context->nbmMaClosed); // Multi Answer: il prossimo della coda dopo l'RR73
   nbmCallArmQsoLogged (call);   // voce 90: QSO loggato, aggancio spento
