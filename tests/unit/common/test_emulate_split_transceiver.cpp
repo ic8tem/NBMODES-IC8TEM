@@ -89,6 +89,67 @@ private:
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override { return true; }
 };
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): radio interrogata che rilegge anche il modo. lose = comandi CAT persi
+class TwoModeRig final : public PollingTransceiver
+{
+public:
+  explicit TwoModeRig (logger_type * logger) : PollingTransceiver {logger, 60, nullptr} {}
+  Frequency radio_frequency = 435000000;
+  MODE radio_mode = USB;
+  bool radio_ptt = false;
+  bool lose = false;
+  Frequency sent_frequency = 0;       // com'era la radio all'ultimo PTT acceso
+  MODE sent_mode = UNK;
+  int mode_commands = 0;
+  void poll (int n = 6)
+  {
+    while (n--)
+      {
+        QMetaObject::invokeMethod (this, "handle_timeout", Qt::DirectConnection);
+        QCoreApplication::processEvents ();
+      }
+  }
+
+private:
+  int do_start () override
+  {
+    update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback);
+    update_mode (radio_mode);
+    return 0;
+  }
+  void do_stop () override {}
+  void do_poll () override
+  {
+    update_rx_frequency (radio_frequency, RigFrequency::Basis::Readback);
+    observe_mode (radio_mode);
+    update_PTT (radio_ptt);
+  }
+  void do_frequency (Frequency value, MODE mode, bool) override
+  {
+    if (!lose) radio_frequency = value;
+    update_rx_frequency (value);
+    if (UNK != mode) do_mode (mode);
+  }
+  void do_tx_frequency (Frequency, MODE, bool) override {}
+  void do_mode (MODE mode) override
+  {
+    ++mode_commands;
+    if (!lose) radio_mode = mode;
+    update_mode (mode);
+  }
+  void do_ptt (bool on) override
+  {
+    radio_ptt = on;
+    if (on)
+      {
+        sent_frequency = radio_frequency;
+        sent_mode = radio_mode;
+      }
+    update_PTT (on);
+  }
+  bool frequency_readback_expected (RigFrequency::Path, Frequency) const override { return true; }
+};
+
 class FakeTransceiver final
   : public Transceiver
 {
@@ -788,6 +849,126 @@ private:
     for (auto const& result : results) QVERIFY (result.outcome != Outcome::Failed);
     QCOMPARE (results.last ().request.id, rx2.id);
     QCOMPARE (results.last ().outcome, Outcome::Established);
+  }
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44, discesa 435,612 USB e salita 145,993 LSB): col Fake It cambia anche il
+  // modo. In TX quello di salita, alla fine quello di discesa, anche se la finestra al PTT spento non manda il modo
+  static Transceiver::TransceiverState satelliteState (bool ptt, Transceiver::MODE mode)
+  {
+    Transceiver::TransceiverState s;
+    s.online (true);
+    s.satellite (true);
+    s.mode (mode);
+    s.tx_mode (Transceiver::DIG_L);
+    s.frequency (435612000);
+    s.tx_frequency (145993000);
+    s.split (true);
+    s.ptt (ptt);
+    return s;
+  }
+  static int observedModes (QSignalSpy const& statuses, Transceiver::MODE mode)
+  {
+    int n {0};
+    for (auto const& e : statuses)
+      {
+        auto const s = qvariant_cast<Transceiver::ModeStatus> (e.at (0));
+        if (Transceiver::ModeStatusKind::Observed == s.kind && mode == s.mode) ++n;
+      }
+    return n;
+  }
+
+  Q_SLOT void fakeItSwitchesTheModeOnASatellite_data ()
+  {
+    QTest::addColumn<Transceiver::MODE> ("asked");
+    QTest::addColumn<bool> ("lose");
+    QTest::newRow ("modo del programma") << Transceiver::DIG_U << false;
+    QTest::newRow ("modo Nessuno, quello letto") << Transceiver::UNK << false;
+    QTest::newRow ("comandi persi a fine TX") << Transceiver::DIG_U << true;
+    QTest::newRow ("modo Nessuno, comandi persi") << Transceiver::UNK << true;
+  }
+  Q_SLOT void fakeItSwitchesTheModeOnASatellite ()
+  {
+    QFETCH (Transceiver::MODE, asked);
+    QFETCH (bool, lose);
+    auto const rx_mode = Transceiver::UNK == asked ? Transceiver::USB : asked;
+    Transceiver::logger_type logger;
+    auto * rig = new TwoModeRig {&logger};
+    EmulateSplitTransceiver transceiver {&logger, std::unique_ptr<Transceiver> {rig}};
+    QSignalSpy failures {&transceiver, &Transceiver::failure};
+    QSignalSpy updates {&transceiver, &Transceiver::update};
+    QSignalSpy statuses {&transceiver, &Transceiver::mode_status};
+    transceiver.start (1);
+    transceiver.set (satelliteState (false, asked), 2);
+    rig->poll ();
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {435612000});
+    QCOMPARE (rig->radio_mode, rx_mode);
+
+    transceiver.set (satelliteState (true, asked), 3);
+    QCOMPARE (rig->sent_frequency, Transceiver::Frequency {145993000});
+    QCOMPARE (rig->sent_mode, Transceiver::DIG_L);
+    rig->poll ();
+    auto const published = qvariant_cast<Transceiver::TransceiverState> (updates.last ().at (0));
+    QCOMPARE (published.mode (), rx_mode);              // per il programma il modo e' quello di ricezione
+    QCOMPARE (published.frequency (), Transceiver::Frequency {435612000});
+
+    rig->lose = lose;
+    transceiver.set (satelliteState (false, Transceiver::UNK), 4);
+    rig->lose = false;
+    rig->poll ();
+    QCOMPARE (rig->radio_frequency, Transceiver::Frequency {435612000});
+    QCOMPARE (rig->radio_mode, rx_mode);
+    QCOMPARE (observedModes (statuses, Transceiver::DIG_L), 0);   // RadioModePolicy la crederebbe una scelta dell'operatore
+    QCOMPARE (failures.size (), 0);
+    auto const commands = rig->mode_commands;
+    transceiver.set (satelliteState (false, Transceiver::UNK), 5);
+    rig->poll ();
+    QCOMPARE (rig->mode_commands, commands);            // niente modi ripetuti
+  }
+
+  // Senza satellite il modo resta quello chiesto, anche se nello stato c'e' un modo di trasmissione
+  Q_SLOT void fakeItWithoutSatelliteKeepsTheAskedMode ()
+  {
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    auto on = fakeItState (true);
+    on.mode (Transceiver::DIG_U);
+    on.tx_mode (Transceiver::DIG_L);
+    transceiver.set (on, 1);
+    QCOMPARE (fake->last_state.mode (), Transceiver::DIG_U);
+    transceiver.set (fakeItState (false), 2);
+    QCOMPARE (fake->last_state.mode (), Transceiver::UNK);
+    QVERIFY (!fake->last_state.satellite ());
+  }
+
+  // CAT nativo con lo split «Nessuno»: il Fake It lavora solo con una banda satellite, per il resto passa tutto com'e'
+  Q_SLOT void nativeRigWithoutSplitIsWrappedOnlyForSatellites ()
+  {
+    auto * fake = new FakeTransceiver;
+    EmulateSplitTransceiver transceiver {nullptr, std::unique_ptr<Transceiver> {fake}};
+    transceiver.native_split (true, false);
+    QSignalSpy failures {&transceiver, &Transceiver::failure};
+    QSignalSpy updates {&transceiver, &Transceiver::update};
+    auto state = fakeItState (true);
+    transceiver.set (state, 1);
+    QVERIFY (fake->last_state == state);
+    auto split = rigReads (3573000);
+    split.tx_frequency (3571500);
+    split.split (true);                                 // tasto SPLIT sulla radio: come oggi, nessun guasto
+    fake->send_update (split, 1);
+    QCOMPARE (failures.size (), 0);
+    QVERIFY (qvariant_cast<Transceiver::TransceiverState> (updates.last ().at (0)) == split);
+
+    transceiver.set (satelliteState (true, Transceiver::DIG_U), 2);
+    QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {145993000});
+    QCOMPARE (fake->last_state.mode (), Transceiver::DIG_L);
+    QVERIFY (!fake->last_state.split ());
+    transceiver.set (satelliteState (false, Transceiver::UNK), 3);
+    QCOMPARE (fake->last_state.frequency (), Transceiver::Frequency {435612000});
+    QCOMPARE (fake->last_state.mode (), Transceiver::DIG_U);
+
+    state = rigReads (14074000);
+    transceiver.set (state, 4);
+    QVERIFY (fake->last_state == state);
   }
 
   Q_SLOT void fakeItWithoutDialShiftNeverRestores ()

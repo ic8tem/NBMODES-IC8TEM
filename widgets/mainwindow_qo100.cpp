@@ -70,7 +70,8 @@ bool MainWindow::nbmQo100Enabled () const
 
 bool MainWindow::nbmQo100SdrRx () const
 {
-  return nbmQo100Enabled () && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  // voce 659: la domanda e' «sul QO-100 riceve l'SDR?», anche da un'altra banda (dove con l'LNB riceve la radio)
+  return nbmQo100Enabled () && nbmSdrMainRx (nbm::qo100::kDigital);
 }
 
 // le due liste: QO-100 accesa, dial nella banda QO-100, modo FT8 o FT4 e decodifica «FT8 + FT4»
@@ -143,7 +144,9 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
   if (on)
     {
       QString const want = decode == QLatin1String {"FT4"} ? QStringLiteral ("qo100-ft4") : QStringLiteral ("qo100-ft8");
-      if (!profile.startsWith (QLatin1String {"qo100-"}) || (wasOurs && profile != want))
+      // voce 659: una coppia diversa scelta dall'operatore (160 m Asia) resta sua; sul QO-100 arriva quella giusta da
+      // nbmSatPairFor (). Prima accendere la QO-100 la cancellava
+      if (profile.isEmpty () || (wasOurs && profile != want))
         {
           goToRx = fromSettings && !nbm::qo100::inDownlink (qint64 (m_operatingFrequency.rx ()));
           m_settings->setValue ("NBM/Crossband/Profile", want);
@@ -164,16 +167,9 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
   nbmQo100Tick ();
 }
 
-// correzione della coppia per la QO-100 ricevuta dall'SDR: la radio sta sulla salita (anche col Fake It)
-qint64 MainWindow::nbmQo100RxCorrection (qint64 stored) const
-{
-  if (nbmQo100SdrRx () && m_nbmXband.id.startsWith (QLatin1String {"qo100-"})) return nbm::qo100::kConversion;
-  return stored;
-}
-
 void MainWindow::nbmQo100SdrConfig (QVariantMap& c)
 {
-  bool const on = nbmQo100Enabled ();
+  bool const on = nbmQo100Enabled () && !nbmRs44Dial (qint64 (m_operatingFrequency.rx ()));   // voce 660: su RS-44 niente LNB
   c["qo100"] = on && c.value ("enabled").toBool ();
   c["qo100Track"] = m_settings->value ("NBM/Qo100/Track", true).toBool ();
   c["qo100SearchHz"] = m_settings->value ("NBM/Qo100/SearchHz", 25000).toDouble ();
@@ -458,7 +454,7 @@ void MainWindow::nbmQo100Audio (ReceiveAudio const& audio)
   if (m_nbmQo100Period >= 0 && idx != m_nbmQo100Period)
     {
       int const need = int (per * 12 * 0.8);   // almeno l'80% del periodo
-      if (m_nbmQo100Buf.size () >= need && !m_transmitting)
+      if (m_nbmQo100Buf.size () >= need && (!m_transmitting || nbmFullDuplex ()))   // voce 659: anche mentre trasmetto
         {
           if (!m_nbmQo100Engine)
             {

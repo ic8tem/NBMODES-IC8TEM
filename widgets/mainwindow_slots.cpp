@@ -172,7 +172,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
-  if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
+  if (nbmSplitMissing ())   // voce 659: non serve nemmeno quando riceve l'SDR
     {
       LOG_WARN ("Crossband " << m_nbmXband.name.toStdString () << ": Abilita TX rifiutato, manca lo Split operation");
       nbmShowError (tr ("Crossband: transmission refused"),
@@ -1241,6 +1241,14 @@ void MainWindow::on_pb432_clicked()
   requestBandButtonFrequency (432174000, 432177000, m_msk144_tr);
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4: in uplink siamo a 145993 LSB e downlink 435612
+// USB»): modo, coppia di frequenze, split e Doppler si mettono a posto da soli (mainwindow_satelliti.cpp, mainwindow_rs44.cpp)
+void MainWindow::on_pbRS44_clicked()
+{
+  nbmSatPrepare (nbm::satband::Band::Rs44);
+  requestBandButtonFrequency (435612000, 435612000, m_msk144_tr);
+}
+
 void MainWindow::on_pb902_clicked()
 {
   requestBandButtonFrequency (902174000, 902177000, m_msk144_tr);
@@ -1257,8 +1265,10 @@ void MainWindow::on_pb13_clicked()
 }
 
 // IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta, discesa 10489,540 (FT8 e FT4)
+// voce 659: un clic mette a posto anche la coppia di frequenze, l'SDR e lo split (widgets/mainwindow_satelliti.cpp)
 void MainWindow::on_pbQO100_clicked()
 {
+  nbmSatPrepare (nbm::satband::Band::Qo100);
   requestBandButtonFrequency (10489540000, 10489540000, m_msk144_tr);
 }
 

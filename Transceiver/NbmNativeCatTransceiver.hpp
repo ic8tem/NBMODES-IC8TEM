@@ -7,7 +7,8 @@
 //  - CAT: solo il comando del driver (1C 00 01, TX;/TX1;), mai durante avvio, lettura o cambio di frequenza;
 //  - DTR/RTS sulla stessa porta del CAT: la linea si abbassa appena aperta la porta e alla chiusura;
 //  - DTR/RTS su un'altra porta o VOX: il PTT di Hamlib (radio "None") avvolto, come Icom LAN e HRD.
-// Lo split "Rig" non c'e': la fabbrica avvolge sempre in EmulateSplitTransceiver («Fake It»).
+// Lo split "Rig" non c'e': la fabbrica avvolge sempre in EmulateSplitTransceiver («Fake It»). Eccezione (voce 660): le bande
+// satellite con IC-9700, IC-9100 e IC-910H, che trasmettono sul Sub (IcomSatmodeTransceiver).
 #ifndef NBM_NATIVE_CAT_TRANSCEIVER_HPP__
 #define NBM_NATIVE_CAT_TRANSCEIVER_HPP__
 
@@ -15,11 +16,11 @@
 #include <memory>
 
 #include "TransceiverFactory.hpp"
-#include "PollingTransceiver.hpp"
+#include "IcomSatmodeTransceiver.hpp"
 #include "NbmNativeCat.hpp"
 
 class NbmNativeCatTransceiver final
-  : public PollingTransceiver
+  : public IcomSatmodeTransceiver
 {
   Q_OBJECT;                     // per il contesto delle traduzioni
 
@@ -57,6 +58,7 @@ public:
   static nbm::nativecat::Mode from_mode (MODE);
 
   void power_off () override;     // voce 413: spegnimento alla chiusura di NBMODES
+  bool satellite_duplex () const noexcept override {return satmode_usable ();}   // voce 660
 
 protected:
   int do_start () override;
@@ -67,8 +69,19 @@ protected:
   void do_ptt (bool on) override;
   void do_poll () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
+  // voce 660
+  void do_satellite (Satellite const& now, MODE back) override;
+  bool sat_available () const override {return driver_ && driver_->satellite ();}
+  bool sat_is_on () override;
+  void sat_switch (bool on) override;
+  void sat_select (bool sub) override;
+  void sat_frequency (bool sub, Frequency) override;
+  void sat_mode (MODE) override;
+  MODE sat_read_mode () override;
+  bool has_data_modes () const override {return !driver_ || driver_->dataModes ();}
 
 private:
+  nbm::nativecat::Driver& connected ();                  // eccezione se la radio non e' collegata
   void key_line (bool on);
   [[noreturn]] void fail (nbm::nativecat::Error const&);
 

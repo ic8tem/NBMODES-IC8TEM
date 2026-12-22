@@ -5830,6 +5830,10 @@ Errore: %2 - %3</translation>
         <translation>impostazione della modalità VFO split TX</translation>
     </message>
     <message>
+        <source>setting satellite mode</source>
+        <translation>impostazione della modalità satellite</translation>
+    </message>
+    <message>
         <location filename="../Transceiver/HamlibTransceiver.cpp" line="1350"/>
         <source>getting PTT state</source>
         <translation>ottenere lo stato PTT</translation>
@@ -6075,6 +6079,10 @@ Errore: %2 - %3</translation>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
         <translation>Icom LAN: la radio ha rifiutato la frequenza %1 Hz</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: la radio ha rifiutato la modalità satellite</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
@@ -17708,6 +17716,254 @@ RX correction: %1 Hz</source>
 Correzione RX: %1 Hz</translation>
     </message>
     <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Prossimo passaggio %1-%2 UTC, fino a %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Nessun passaggio nei prossimi due giorni.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 sotto l&apos;orizzonte</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Non ti riceverebbe nessuno: CQ, Multi Answer e Caccia sono fermati. Riaccendili quando il satellite sorge. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Stai trasmettendo, ma attraverso il satellite non ti riceverà nessuno. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: trasmissione rifiutata</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Con la correzione Doppler il tuo segnale uscirebbe dalla salita del satellite (145,935-145,995 MHz). Usa una frequenza audio TX fra %1 e %2 Hz, oppure sposta il dial RX.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>niente dati orbitali</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>dati orbitali di oggi</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>dati orbitali di 1 giorno fa</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>dati orbitali di %1 giorni fa</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Clic per i passaggi e i dati orbitali</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · niente Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>scrivi il tuo locatore in Impostazioni › Generale</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>chiedo i dati orbitali…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>mancano i dati orbitali, clicca qui</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler applicato: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Questo passaggio finisce alle %1 UTC, fino a %2° alle %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Il tuo locatore ha solo 4 caratteri: con 6 il Doppler è più preciso</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 sotto l&apos;orizzonte, nessun passaggio nei prossimi due giorni</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · prossimo passaggio %1-%2 UTC, fino a %3°, da azimut %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · prossimo passaggio %1-%2 UTC, fino a %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 sotto l&apos;orizzonte · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 alle %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>fino alle %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>massimo %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>metti TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>metti RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Satellite RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Satellite RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satellite RS-44 in FT4: riceve a 435,612 MHz in USB, trasmette a 145,993 MHz in LSB, con la correzione Doppler</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Elevazione massima</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Incolla…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>L&apos;SDR se arriva a 435 MHz, altrimenti la radio</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>L&apos;SDR, con l&apos;antenna dei 70 cm attaccata diretta (senza convertitore)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>La radio</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>Chi riceve RS-44</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Lascia RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435,610-435,670 MHz torna a essere una normale frequenza dei 70 cm. Il pulsante di banda RS-44 la riaccende</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Senza dati orbitali non ci sono né la correzione Doppler né i passaggi.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Scrivi il tuo locatore in Impostazioni › Generale: senza non c&apos;è la correzione Doppler.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Sopra l&apos;orizzonte: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Sotto l&apos;orizzonte: elevazione %1°, azimut %2°, distanza %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Il CAT di questa radio non sa mettere il modo sul VFO di trasmissione: mettilo a mano in LSB e scegli Impostazioni › Radio › Modo «Nessuno»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>incollati a mano</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>L&apos;ultimo aggiornamento non è riuscito</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Arrivano da CelesTrak (o da AMSAT), al massimo una volta al giorno e solo con RS-44 scelta. Senza Internet si usano gli ultimi.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Incolla i dati orbitali</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Le due righe di RS-44 (satellite 44909), con o senza il nome sopra:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Dati orbitali non accettati</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Il testo incollato non contiene le due righe di RS-44 (satellite 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Fine</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mia eco %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mia eco</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Riceve l&apos;SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>L&apos;SDR non arriva a questa banda: riceve la radio</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Riceve l&apos;SDR: la radio sta sulla frequenza di salita</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
         <source>
 Split operation is off: transmission refused</source>
@@ -26979,6 +27235,10 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Errore imprevisto del rig</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>modalità satellite accesa ma manca la frequenza di trasmissione</translation>
     </message>
 </context>
 <context>
@@ -41173,6 +41433,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
         <translation>Con un SDR ascolta FT8 e FT4 su più bande HF insieme. Solo ricezione.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Prossimi passaggi del satellite RS-44, dati orbitali per la correzione Doppler e chi riceve: SDR o radio.</translation>
     </message>
     <message>
         <source>Rotator, power and SWR of your station in one window.</source>

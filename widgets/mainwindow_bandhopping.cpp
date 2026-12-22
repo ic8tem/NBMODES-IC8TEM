@@ -59,7 +59,7 @@ namespace
         if (candidate.mode_ != Modes::ALL && candidate.mode_ != mode) continue;
         if (candidate.start_time_.isValid () && candidate.start_time_ > now) continue;
         if (candidate.end_time_.isValid () && candidate.end_time_ < now) continue;
-        if (bands.find (candidate.frequency_) != target_band) continue;
+        if (bands.findListed (candidate.frequency_) != target_band) continue;   // voce 660: sui 70 cm mai la riga di RS-44
         if (candidate.preferred_) return candidate.frequency_;
 
         Radio::FrequencyDelta const candidate_delta =

@@ -21,6 +21,7 @@
 #include "PerformanceTrace.hpp"
 #include "Logger.hpp"
 #include "NbmHunt.hpp"   // IC8TEM-Claude (4/12, da JTDX): nbm::gridDistanceKm per la distanza nel commento
+#include "NbmSatMode.hpp"   // IC8TEM-Claude (22/12, voce 660, IV3DXW): SAT_MODE dalle due frequenze del QSO
 
 #include "ui_logqso.h"
 #include "moc_logqso.cpp"
@@ -317,6 +318,7 @@ void LogQSO::initLogQSO(QsoLogData const& data)
           m_xbFilled = true;
           m_xbProp = ui->comboBoxPropMode->currentIndex ();
           m_xbSat = ui->comboBoxSatellite->currentIndex ();
+          m_xbSatMode = ui->comboBoxSatMode->currentIndex ();
           m_xbFreqRxText = ui->freqRx->text ();
           m_xbFreqRx = m_freqRx;
         }
@@ -337,6 +339,12 @@ void LogQSO::initLogQSO(QsoLogData const& data)
               sat = ui->comboBoxSatellite->count () - 1;
             }
           ui->comboBoxSatellite->setCurrentIndex (sat);
+          // IC8TEM-Claude (22/12, voce 660, IV3DXW: «il modo SAT e il nome SAT nei campi»): anche il modo del satellite, dalle
+          // due frequenze (RS-44 VU, QO-100 SX). Se la coppia di bande non ha una sigla resta la scelta dell'operatore, ma solo
+          // per lo stesso satellite: quella di un altro sarebbe sbagliata
+          auto const code = nbm::satmode::code (qint64 (data.dialFreq), qint64 (data.freqRx));
+          auto const satMode = code.isEmpty () ? -1 : ui->comboBoxSatMode->findData (code);
+          if (satMode >= 0 || sat != m_xbSat) ui->comboBoxSatMode->setCurrentIndex (satMode);
         }
     }
 
@@ -703,6 +711,7 @@ void LogQSO::restoreCrossbandFields ()
   m_xbFilled = false;
   ui->comboBoxPropMode->setCurrentIndex (m_xbProp);
   ui->comboBoxSatellite->setCurrentIndex (m_xbSat);
+  ui->comboBoxSatMode->setCurrentIndex (m_xbSatMode);   // dopo la propagazione, che lo azzera
   ui->freqRx->setText (m_xbFreqRxText);
   m_freqRx = m_xbFreqRx;
 }

@@ -760,6 +760,9 @@ void OmniRigTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
 
 void OmniRigTransceiver::do_tx_frequency (Frequency tx, MODE m, bool /*no_ignore*/)
 {
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): OmniRig ha un modo solo per i due VFO: se la salita del satellite ne vuole un
+  // altro non lo tocca, resta quello messo a mano sulla radio
+  if (satellite_tx_mode (m) != m) m = UNK;
   CAT_TRACE (tx << ' ' << state ());
   if (!rig_ || rig_->isNull ()) return;
   bool split {tx != 0};
@@ -824,12 +827,26 @@ void OmniRigTransceiver::do_tx_frequency (Frequency tx, MODE m, bool /*no_ignore
     }
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM): banda satellite con una radio che in OmniRig non ha i modi dati: si usa USB o LSB,
+// senza chiudere la radio, e la lettura USB o LSB vale come il modo chiesto
+bool OmniRigTransceiver::voice_only (MODE mode) const
+{
+  return satellite ().active && ((DIG_U == mode && !(OmniRig::PM_DIG_U & writable_params_))
+                                 || (DIG_L == mode && !(OmniRig::PM_DIG_L & writable_params_)));
+}
+
+void OmniRigTransceiver::observe_mode (MODE mode)
+{
+  auto const asked = satellite ().rx;
+  TransceiverBase::observe_mode (voice_only (asked) && without_data (asked) == mode ? asked : mode);
+}
+
 void OmniRigTransceiver::do_mode (MODE mode)
 {
   CAT_TRACE (mode << ' ' << state ());
   if (!rig_ || rig_->isNull ()) return;
   // TODO: G4WJS OmniRig doesn't seem to have any capability of tracking/setting VFO B mode
-  auto mapped = map_mode (mode);
+  auto mapped = map_mode (voice_only (mode) ? without_data (mode) : mode);
   if (mapped & writable_params_)
     {
       rig_->SetMode (mapped);

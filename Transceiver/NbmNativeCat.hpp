@@ -71,6 +71,17 @@ namespace nbm
       // split la TX esce sull'altra banda o VFO. Solo Icom (0F); le altre famiglie rendono false. splitOff: false = rifiuto
       virtual bool splitOn () {return false;}
       virtual bool splitOff () {return true;}
+      // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): modalita' satellite, solo IC-9700, IC-9100 e IC-910H. Main =
+      // ricezione, Sub = trasmissione; un rifiuto e' un'eccezione Error
+      virtual bool satellite () const {return false;}
+      virtual bool satelliteOn () {return false;}
+      virtual void setSatellite (bool) {}
+      virtual void selectBand (bool /*sub*/) {}
+      virtual void setBandFrequency (bool /*sub*/, quint64 /*hz*/) {}
+      // false = la radio non ha i modi dati: DataU e DataL diventano USB e LSB (TS-2000, IC-910H)
+      virtual bool dataModes () const {return true;}
+      // dopo una banda satellite: se la frequenza e' sulla banda dell'altro ricevitore si scambiano Main e Sub
+      bool exchangeBands {false};
 
       QString model () const {return model_;}
       Family family () const {return family_;}
