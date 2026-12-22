@@ -539,6 +539,45 @@ namespace nbm
       return reportToMe (message, mine ? w.value (0) : myCall, myBase);
     }
 
+    // IC8TEM-Claude (23/12, voce 674): di chi sono i rapporti del QSO in corso. Dove il QSO passa senza rapporti numerici (JT65
+    // con OOO/RO, Q65 Pile-up) nessuno li riscrive, e nel log della stazione nuova finivano quelli della stazione di prima.
+    // Vero quando il campo DX call passa a un'altra stazione, o si svuota: i rapporti non valgono piu'. Non da vuoto a un
+    // nominativo: il rapporto di chi mi chiama puo' essere arrivato prima. Scrivere o cancellare una lettera alla volta in
+    // fondo al nominativo non e' un'altra stazione finche' quello che si legge ne resta l'inizio (o viceversa)
+    class ReportOwner
+    {
+    public:
+      // call = testo del campo, base = il suo nominativo base
+      bool changed (QString const& call, QString const& base)
+      {
+        auto const now = call.trimmed ().toUpper ();
+        auto const nowBase = base.trimmed ().toUpper ();
+        auto const last = last_;
+        last_ = now;
+        if (owner_.isEmpty () || now.isEmpty ())
+          {
+            bool const left = !owner_.isEmpty ();
+            owner_ = now;
+            ownerBase_ = nowBase;
+            return left;
+          }
+        bool const same = nowBase == ownerBase_;
+        bool const typing = qAbs (now.size () - last.size ()) == 1 && (now.startsWith (last) || last.startsWith (now))
+          && (now.startsWith (owner_) || owner_.startsWith (now));
+        if (same || now.size () > owner_.size () || !typing)   // cancellando resta il nominativo intero di prima
+          {
+            owner_ = now;
+            ownerBase_ = nowBase;
+          }
+        return !same && !typing;
+      }
+
+    private:
+      QString owner_;       // stazione dei rapporti
+      QString ownerBase_;
+      QString last_;        // testo di prima
+    };
+
     // Voce 555: frequenza audio dell'onda rifatta a TX in corso. Con lo split («Rig» o «Fake It») il programma tiene
     // l'audio fra 1500 e 2000 Hz spostando il dial, ma a meta' trasmissione il dial non si muove: con «Hold Tx Freq»
     // spento la frequenza della stazione nuova puo' cadere fuori dalla banda passante del trasmettitore. In quel caso

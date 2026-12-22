@@ -3301,6 +3301,7 @@ private:
   QString m_nextRpt;
   QString m_rptSent;
   QString m_rptRcvd;
+  nbm::txswitch::ReportOwner m_nbmRptOwner;   // voce 674: di chi sono m_rptSent e m_rptRcvd
   QString m_qsoStart;
   QString m_qsoStop;
   QStringList m_cmndP1;

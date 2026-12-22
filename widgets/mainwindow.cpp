@@ -14921,6 +14921,14 @@ void MainWindow::on_dxCallEntry_textChanged (QString const& call)
     return;
   }
   set_dateTimeQSO (-1);  // reset the QSO start time when DXCall changes
+  // IC8TEM-Claude (23/12, voce 674): i rapporti della stazione di prima non passano al QSO nuovo. Il Fox e gli slot della
+  // Multi Answer hanno i loro, messi qui solo al momento di registrare
+  if (m_nbmRptOwner.changed (call, Radio::base_callsign (call)) && SpecOp::FOX != m_specOp
+      && !(nbmMaServing () && nbmMaSlotsEffective () > 1))
+    {
+      m_rptSent.clear ();
+      m_rptRcvd.clear ();
+    }
   nbm::currentDxCall () = call.trimmed ().toUpper ();   // NBMODES (C2)
   m_hisCall = call;
   if (ui->jttyCallEntry->text () != call) ui->jttyCallEntry->setText (call);

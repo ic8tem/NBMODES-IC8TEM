@@ -794,6 +794,54 @@ private Q_SLOTS:
     QCOMPARE (wrongDataSymbols ("FT8", 36, symbolStartS (layout ("FT8"), 40)), 0);
   }
 
+  // voce 674: JT65 con OOO/RO e Q65 Pile-up, nel log i rapporti del QSO di prima
+  void reportsStayWithTheirStation_data ()
+  {
+    QTest::addColumn<QStringList> ("steps");   // quello che si legge nel campo DX call, un passo dopo l'altro
+    QTest::addColumn<bool> ("kept");           // i rapporti di quando c'era il primo valgono ancora alla fine
+    QTest::newRow ("altra stazione") << QStringList {"DK5EW", "F1TTN"} << false;
+    QTest::newRow ("Pulisci DX, poi un'altra") << QStringList {"DK5EW", "", "F1TTN"} << false;
+    QTest::newRow ("rapporto arrivato a campo vuoto") << QStringList {"", "F1TTN"} << true;
+    QTest::newRow ("a campo vuoto, scritto a mano") << QStringList {"", "F", "F1", "F1T", "F1TT", "F1TTN"} << true;
+    QTest::newRow ("a campo vuoto, composto a mano") << QStringList {"", "P", "PJ", "PJ4", "PJ4/", "PJ4/K", "PJ4/K1"} << true;
+    QTest::newRow ("stesso nominativo base") << QStringList {"K1ABC", "PJ4/K1ABC", "K1ABC/P"} << true;
+    QTest::newRow ("minuscole") << QStringList {"DK5EW", "dk5ew"} << true;
+    QTest::newRow ("lettera mancante aggiunta") << QStringList {"DK5E", "DK5EW"} << true;
+    QTest::newRow ("ultima lettera corretta") << QStringList {"DK5EQ", "DK5E", "DK5EW"} << false;
+    QTest::newRow ("cancellato a mano e riscritto") << QStringList {"DK5EW", "DK5E", "DK5", "DK", "D", "DL", "DL7"} << false;
+    QTest::newRow ("due lettere in piu', non a mano") << QStringList {"IK0A", "IK0ABC"} << false;
+  }
+  void reportsStayWithTheirStation ()
+  {
+    QFETCH (QStringList, steps);
+    QFETCH (bool, kept);
+    ReportOwner owner;
+    bool lost = false;
+    for (int i = 0; i < steps.size (); ++i)
+      {
+        bool const changed = owner.changed (steps[i], Radio::base_callsign (steps[i]));
+        if (i) lost = lost || changed; else QVERIFY (!changed);
+      }
+    QCOMPARE (!lost, kept);
+  }
+
+  // il campo DX call passa davvero dalla regola, e il clic su «IC8TEM F1TTN -05» prende il rapporto di F1TTN
+  void dxCallFieldAsksTheOwner ()
+  {
+    auto const source = [] (char const * file) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/") + QString::fromLatin1 (file)};
+        return f.open (QIODevice::ReadOnly) ? QString::fromUtf8 (f.readAll ()).simplified () : QString {};
+      };
+    auto const main = source ("widgets/mainwindow.cpp");
+    int const at = main.indexOf ("void MainWindow::on_dxCallEntry_textChanged (QString const& call)");
+    QVERIFY (at > 0);
+    auto const body = main.mid (at, main.indexOf ("void MainWindow::on_dxCallEntry_editingFinished", at) - at);
+    QVERIFY (body.contains ("m_nbmRptOwner.changed (call, Radio::base_callsign (call)) && SpecOp::FOX != m_specOp "
+                            "&& !(nbmMaServing () && nbmMaSlotsEffective () > 1)) { m_rptSent.clear (); m_rptRcvd.clear (); }"));
+    QVERIFY (source ("widgets/mainwindow_txswitch.cpp").contains ("if (!report.isEmpty ()) m_rptRcvd = report; } "
+                                                                  "if (m_tune || (m_mode != \"FT8\" && m_mode != \"FT4\")) return;"));
+  }
+
   void latencyIsBounded ()
   {
     QVERIFY (qAbs (latencyS () - 0.5) < 1e-9);
