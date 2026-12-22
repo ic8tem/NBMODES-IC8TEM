@@ -814,9 +814,23 @@ Sono i primi pacchetti per questi sistemi e vanno ancora provati: servono confer
 > **Linux, porta seriale del CAT.** Su Arch l'utente deve stare nel gruppo `uucp`:
 > `sudo usermod -aG uucp $USER`, poi esci e rientra nella sessione.
 >
-> **macOS, primo avvio.** L'app non è firmata con un certificato Apple. La prima volta fai clic destro sull'app ›
-> **Apri** › **Apri**. Se macOS dice che l'app è danneggiata, dal Terminale:
+> **macOS, prima apertura.** NBMODES non ha il certificato di Apple, quindi macOS blocca la prima apertura di ogni
+> versione scaricata. Non è un guasto: va autorizzato una volta. Copia l'app in Applicazioni e aprila da lì, non dal .dmg.
+>
+> - **macOS 15 (Sequoia) e successivi**, anche 26 e 27: apri l'app con un doppio clic e nell'avviso premi **Fine**, non
+>   «Sposta nel Cestino». Poi menu Apple › **Impostazioni di Sistema** › **Privacy e Sicurezza**, scorri fino a
+>   **Sicurezza**, premi **Apri comunque** e conferma con la password del Mac. Il pulsante resta circa un'ora: se non c'è,
+>   riprova ad aprire l'app.
+> - **macOS da 10.13 a 14 (Sonoma)**: nel Finder, in Applicazioni, clic destro sull'app › **Apri** › **Apri**. Se «Apri»
+>   non c'è, premi **Apri comunque** in Preferenze di Sistema › Sicurezza e Privacy › Generali (macOS 13 e 14:
+>   Impostazioni di Sistema › Privacy e Sicurezza).
+>
+> Se macOS dice che l'app è **danneggiata**, scarica di nuovo il .dmg. Se lo dice ancora, dal Terminale:
 > `xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app`
+>
+> **macOS, microfono.** Per macOS anche la scheda audio della radio è un microfono: quando chiede il permesso rispondi di
+> sì, altrimenti NBMODES non riceve niente. Si cambia dopo in Privacy e Sicurezza › **Microfono** (fino a macOS 12:
+> Sicurezza e Privacy › Privacy › **Microfono**). Dopo un aggiornamento macOS può chiederlo di nuovo.
 
 ### Aggiornamenti su Linux dal gestore della distribuzione
 

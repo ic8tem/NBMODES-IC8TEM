@@ -146,6 +146,7 @@ bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): da nessuna origine
   if (m_config.rig_listen_only ()) return false;
+  if (m_nbmDecoderLost) return false;   // voce 604: decoder fuori uso, NBMODES aspetta un OK e si chiude (nbmDecoderLostStopTx)
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
@@ -615,6 +616,11 @@ void MainWindow::on_tuneButton_clicked (bool checked)
 
 void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
 {
+  if (checked && m_nbmDecoderLost)   // voce 604: come in canEnableAutoTx; il pedale funziona anche con un messaggio aperto
+    {
+      ui->tuneButton->setChecked (false);
+      return;
+    }
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Tune non si accende
   if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
     {

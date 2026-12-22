@@ -7,6 +7,7 @@
 #include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSplashScreen>
 #include "Logger.hpp"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
 #include "widgets/NbmTrPeriodRoute.hpp"
@@ -369,6 +370,8 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
                  QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
                }
            });
+  // voce 604: non modale, la schermata d'avvio (sempre in primo piano per 20 s) la copriva
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   box->show ();
   box->raise ();
 }

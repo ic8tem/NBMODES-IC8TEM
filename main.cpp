@@ -78,6 +78,7 @@
 //#include "TraceFile.hpp"
 #include "WSJTXLogging.hpp"
 #include "widgets/NbmCrashReport.hpp"   // IC8TEM-Claude (11/12, voce MSHV 230)
+#include "widgets/NbmPowerEvents.hpp"   // IC8TEM-Claude (22/12, voce 604): noReopenQuestion
 #include "MultiSettings.hpp"
 #include "widgets/NbmImportPending.hpp"
 #include "widgets/NbmSupportBundle.hpp"   // IC8TEM-Claude (10/12, voce 153): --support-bundle
@@ -641,6 +642,7 @@ int main(int argc, char *argv[])
   // SIGPIPE ignorato prima di tutto (una scrittura su un socket o una pipe chiusa da' EPIPE invece di chiudere il
   // programma senza traccia). Su Windows non fa niente.
   nbm::crash::ignoreBrokenPipe ();
+  nbm::noReopenQuestion ();   // voce 604: solo Mac
   ExceptionCatchingApplication a(argc, argv);
   // IC8TEM-Claude (20/12, voce 551): pool globale di QtConcurrent (decodifica veloce JT9, WAV, ricerca della radio con
   // Hamlib...) con la pila sicura sul Mac (16 MB invece di 512 KB) prima che nasca il primo thread; Windows invariato

@@ -133,6 +133,7 @@ void MainWindow::subProcessError (QString const& program, QStringList const& pro
 {
   if (m_valid)
     {
+      nbmDecoderLostStopTx ();   // voce 604: qui sotto un messaggio aspetta l'operatore, poi NBMODES si chiude
       // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): se l'eseguibile (es. wsprd) manca, per
       // esempio in quarantena dall'antivirus, il popup spiega quale file e cosa fare invece del messaggio di sistema
       if (nbmProcessFileMissing (program))

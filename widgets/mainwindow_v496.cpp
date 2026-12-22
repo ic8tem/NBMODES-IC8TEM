@@ -40,6 +40,7 @@
 #include <vector>
 
 extern dec_data_t& dec_data;   // widgets/mainwindow.cpp
+extern qint32 g_iptt;          // widgets/mainwindow.cpp: PTT acceso
 
 // ---------------------------------------------------------------------------------------------------------------------
 // 1. Decoder che si chiude da solo
@@ -88,6 +89,8 @@ void MainWindow::nbmDecoderExited (DecoderBackend::Failure const& failure)
                                     QMessageBox::Ok, this};
       box->setAttribute (Qt::WA_DeleteOnClose);
       box->setModal (false);
+      // voce 604: non modale, la schermata d'avvio (sempre in primo piano per 20 s) la copriva
+      if (m_splash && m_splash->isVisible ()) m_splash->hide ();
       box->show ();
     }
   else
@@ -139,6 +142,23 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
     showStatusMessage (tr ("Decoder closed by itself: restarted"));
   QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
   return true;
+}
+
+// IC8TEM-Claude (22/12, voce 604, revisione): decoder fuori uso, messaggio che aspetta l'operatore e poi chiusura. Con
+// «Abilita TX» acceso NBMODES continuerebbe a trasmettere alla cieca finche' qualcuno non preme OK, e Halt TX non si puo'
+// premere: la TX si ferma prima, come con l'audio fermo (nbmAudioStalled). Prima la fermava la chiusura, che pero' portava
+// via il messaggio
+void MainWindow::nbmDecoderLostStopTx ()
+{
+  if (m_closing) return;
+  bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1 || m_tx_when_ready || ptt1Timer.isActive ()
+    || TxAgainTimer.isActive () || rigTuneTimer.isActive () || m_pendingRigTune;
+  LOG_WARN ("DECODER: fuori uso, NBMODES si chiude dopo il messaggio; "
+            << (txOn ? "TX fermata e «Abilita TX» spento" : "TX gia' spenta"));
+  // seconda revisione: fermarla non basta. Un Reply UDP (JTAlert, GridTracker), l'Aggancio o la Multi Answer la riaccendevano
+  // dietro il messaggio: fino alla chiusura Abilita TX e Tune si rifiutano da ogni strada (canEnableAutoTx, setTuneEnabled)
+  m_nbmDecoderLost = true;
+  if (txOn) requestTxStop (TxEvidence::TxStopReason::Error);
 }
 
 // WAV del periodo (gli ultimi m_TRperiod secondi di dec_data.d2, come «Salva tutto»), scritto fuori dalla finestra.
