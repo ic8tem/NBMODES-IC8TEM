@@ -117,7 +117,7 @@ namespace
 
   // ---- voce 650 ----
   constexpr int kKeptRows = 1000;   // righe rimesse in ogni pannello dopo un cambio (il pannello ne tiene 5000, 2000 con 4 GB)
-  constexpr char const * kLastFull = "NbmMultiSettingsShared/LastFull";   // completo per cui vale il leggero in uso
+  using nbm::fullprof::kLastFull;
   QString const kFullItem {QStringLiteral ("full:")};   // voci dei completi nella tendina della vista compatta
 
   // QSO ancora da mandare fuori (NbmFullProfiles.hpp, holdQueue): file nella cartella dei dati e chiave dove aspettano
@@ -128,6 +128,19 @@ namespace
   QString dataFile (char const * name)
   {
     return QDir {QStandardPaths::writableLocation (QStandardPaths::DataLocation)}.absoluteFilePath (QLatin1String {name});
+  }
+
+  // se nell'altro profilo l'indirizzo, la chiave o il nominativo sono altri, i QSO ancora in coda finirebbero nel log sbagliato:
+  // aspettano nelle impostazioni del loro. Con gli stessi continuano a partire. mine = profilo di cui sono i QSO, other = quello che
+  // si apre (gruppi nel .ini, con «/» in fondo; «» = quello in cima)
+  void holdQueues (QSettings& s, QString const& mine, QString const& other)
+  {
+    using namespace nbm::fullprof;
+    if (differ (s, mine, other, {"Configuration/CloudLog", "Configuration/CloudLogApiUrl", "Configuration/CloudLogStationID"
+                                 , "Configuration/CloudLogKeyAccount"}))
+      holdQueue (s, mine + QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
+    if (differ (s, mine, other, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"}))
+      holdQueue (s, mine + QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
   }
 
   // dalla finestra che si chiude a quella che si apre, nello stesso programma. Mai distrutto: un QTextDocument non deve
@@ -363,6 +376,7 @@ nbm::fullprof::Busy MainWindow::nbmFullBusy (bool byProgram) const
   s.multiAnswer = m_nbmMaOn && (!m_nbmMaSlots.isEmpty () || !m_nbmMaTarget.isEmpty ());
   s.hunt = m_nbmHuntOn;
   s.callArm = m_nbmCallArm.armed ();
+  s.fox = !m_foxQSOinProgress.isEmpty ();   // il Fox non usa m_QSOProgress; anche con Abilita TX spento per una pausa
   s.qso = m_QSOProgress != CALLING && !m_hisCall.isEmpty ();
   s.logWindow = m_logDlg && m_logDlg->isVisible ();
   s.logQueue = m_openLogQso || !m_pendingLogQsos.empty ();
@@ -386,6 +400,7 @@ namespace
       case Busy::MultiAnswer: return MainWindow::tr ("Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile");
       case Busy::Hunt: return MainWindow::tr ("Turn off Hunt W&P+ before changing profile");
       case Busy::CallArm: return MainWindow::tr ("Turn off the call lock before changing profile");
+      case Busy::Fox: return MainWindow::tr ("The Fox still has QSOs in progress: finish them, or press Reset, before changing profile");
       case Busy::Qso: return MainWindow::tr ("A QSO is in progress: finish it or clear the DX call before changing profile");
       case Busy::LogWindow: return MainWindow::tr ("Close the Log QSO window before changing profile");
       case Busy::LogQueue: return MainWindow::tr ("Log the finished QSO before changing profile");
@@ -413,7 +428,8 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
   auto refuse = [this, to, byProgram] (Busy why) {
       LOG_INFO ("PROFILO COMPLETO: cambio a " << shown (to).toStdString () << " rifiutato: " << nbm::fullprof::busyLog (why)
                 << (byProgram ? " (chiesto via UDP)" : ""));
-      if (byProgram) showStatusMessage (busyText (why));   // nessuna finestra da chiudere se l'operatore non c'e'
+      // nessuna finestra da chiudere se l'operatore non c'e', ne' una sopra a un'altra gia' aperta
+      if (byProgram || QApplication::activeModalWidget ()) showStatusMessage (busyText (why));
       else QMessageBox::warning (this, tr ("Profiles"), busyText (why));
       nbmProfRebuild ();   // la tendina torna su quello in uso
     };
@@ -425,7 +441,8 @@ void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
   SwitchNotice::show (this, tr ("Changing profile: %1").arg (shown (to)), tr ("Closing the radio and the audio…"));
   // fuori dal menu da cui si e' scelto, e con l'avviso gia' disegnato; intanto puo' essere partita una TX: si guarda di nuovo
   QTimer::singleShot (80, this, [this, to, byProgram, refuse] {
-      auto const why = m_closing ? Busy::No : nbmFullBusy (byProgram);
+      // chi ha chiuso NBMODES in questo istante ha davanti la domanda di uscita: vince lei
+      auto const why = m_closing ? Busy::No : QApplication::activeModalWidget () ? Busy::Window : nbmFullBusy (byProgram);
       if (Busy::No == why && !m_closing) m_multi_settings->select_configuration (to);
       if (m_multi_settings->restarting ()) return;
       m_nbmSwitchByProgram = false;
@@ -537,9 +554,16 @@ void MainWindow::nbmFullDialog ()
   connect (remove, &QPushButton::clicked, &d, [&] {
       auto const name = chosen ();
       if (name.isEmpty () || name == inUse ()) return;
-      if (QMessageBox::question (&d, tr ("Delete profile"),
-                                 tr ("Delete the profile %1, with its radio, its audio and all its settings?\nThis cannot be undone.").arg (shown (name)),
-                                 QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+      auto ask = tr ("Delete the profile %1, with its radio, its audio and all its settings?\nThis cannot be undone.").arg (shown (name));
+      for (auto const * key : {kWavelogHeld, kUploadsHeld})
+        if (!m_multi_settings->configuration_value (name, QLatin1String {key}).toByteArray ().isEmpty ())
+          {
+            ask += QStringLiteral ("\n\n") + tr ("Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: "
+                                                "they will not be sent. They stay in the log.");
+            break;
+          }
+      if (QMessageBox::question (&d, tr ("Delete profile"), ask, QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+          != QMessageBox::Yes) return;
       QString const secret {QStringLiteral ("Configuration/CloudLogKeyAccount")};
       auto const account = m_multi_settings->configuration_value (name, secret).toString ();
       if (!m_multi_settings->remove_configuration (name)) {failed (); return;}
@@ -569,26 +593,15 @@ void MainWindow::nbmFullTake ()
   h.dial = m_settings->value (QStringLiteral ("Common/DialFreq"));
   delete h.band;
   delete h.rx;
-  h.band = ui->decodedTextBrowser->nbmTakeLines (kKeptRows);
+  // col Fox il riquadro di sinistra e' l'elenco degli Hound che chiamano, non le decodifiche: non passa all'altro profilo
+  h.band = "FT8" == m_mode && SpecOp::FOX == m_specOp ? nullptr : ui->decodedTextBrowser->nbmTakeLines (kKeptRows);
   h.rx = ui->decodedTextBrowser2->nbmTakeLines (kKeptRows);
   // gli spot in attesa sono di questo nominativo (come nel cambio dei leggeri)
   if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport (true);
-  // QSO ancora in coda per Wavelog, QRZ e Club Log: se nel profilo nuovo l'indirizzo, la chiave o il nominativo sono altri
-  // finirebbero nel log sbagliato: aspettano nelle impostazioni di questo. Con gli stessi continuano a partire
+  // QSO ancora in coda per Wavelog, QRZ e Club Log
   delete m_nbmWavelogQueue;
   delete m_nbmLogUpload;
-  auto const to = nbm::fullprof::groupOf (m_multi_settings->configuration_name ()) + '/';
-  auto const hold = [this, to] (char const * key, char const * file, QStringList const& same) {
-      for (auto const& k : same)
-        if (m_settings->value (k).toString () != m_settings->value (to + k).toString ())
-          {
-            nbm::fullprof::holdQueue (*m_settings, QLatin1String {key}, dataFile (file));
-            return;
-          }
-    };
-  hold (kWavelogHeld, kWavelogFile, {"Configuration/CloudLog", "Configuration/CloudLogApiUrl", "Configuration/CloudLogStationID"
-                                     , "Configuration/CloudLogKeyAccount"});
-  hold (kUploadsHeld, kUploadsFile, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"});
+  holdQueues (*m_settings, {}, nbm::fullprof::groupOf (m_multi_settings->configuration_name ()) + '/');
   // stati che nel programma sono uno solo e che la finestra nuova troverebbe accesi: con Wait & Pounce armato avrebbe chiamato da
   // sola il primo CQ, col nominativo e la radio dell'altro profilo
   pounce = keepTx5 = no_logging = m_txing = no_Fox_alert = false;
@@ -600,6 +613,11 @@ void MainWindow::nbmFullTake ()
 
 void MainWindow::nbmFullOpen ()
 {
+  // aperto con --config, o ripartito da solo con un altro profilo: in coda possono esserci i QSO di quello dell'ultima volta
+  auto const full = m_multi_settings ? m_multi_settings->configuration_name () : QString {};
+  auto const last = m_settings->value (kLastFull).toString ();
+  if (!handover ().valid && last != full && m_multi_settings && m_multi_settings->configurations ().contains (last))
+    holdQueues (*m_settings, nbm::fullprof::groupOf (last) + '/', {});
   nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
   nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
   auto& h = handover ();
@@ -628,6 +646,11 @@ void MainWindow::nbmFullPut ()
   auto const name = shown (m_multi_settings->configuration_name ());
   SwitchNotice::step (tr ("Starting the radio and the audio…"));
   auto const line = QStringLiteral ("=== %1 ===").arg (name);
+  if ("FT8" == m_mode && SpecOp::FOX == m_specOp)   // elenco degli Hound: Invio chiama la prima riga, che sarebbe una vecchia
+    {
+      delete h.band;
+      h.band = nullptr;
+    }
   int const band = ui->decodedTextBrowser->nbmPutLines (h.band, line);
   int const rx = ui->decodedTextBrowser2->nbmPutLines (h.rx, line);
   SwitchNotice::done ();
@@ -643,6 +666,11 @@ void MainWindow::nbmFullPut ()
   if (!m_settings->value ("NBM/Sdr/IqOut").toBool () && nbm::Map65Window::programListening (*m_settings))
     nbmShowAlert (QStringLiteral ("profmap65"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Profiles"),
                   tr ("MAP65 or QMAP is still open, but the profile %1 does not send it any signal.").arg (name));
+}
+
+void nbm::fullprof::hideNotice ()
+{
+  SwitchNotice::done ();
 }
 
 // dalle Impostazioni: se cambiano nominativo o locatore, il profilo attivo li segue
@@ -853,7 +881,7 @@ void MainWindow::nbmProfSetup ()
   auto others = m_multi_settings ? m_multi_settings->configurations () : QStringList {};
   others.removeOne (full);
   bool const merged = nbm::subprof::shareLists (m_settings, others);
-  bool const sameFull = !m_settings->contains (kLastFull) || (!merged && m_settings->value (kLastFull).toString () == full);
+  bool const sameFull = !merged && m_settings->value (kLastFull).toString () == full;
   m_settings->setValue (kLastFull, full);
   auto const call = m_config.my_callsign ().trimmed ().toUpper ();
   auto const grid = m_config.my_fixed_grid ().trimmed ();

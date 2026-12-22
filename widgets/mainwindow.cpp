@@ -248,6 +248,7 @@
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
 #include "widgets/NbmMshvEngine.hpp"   // voce 483 (seguito): stesso limite alla fase tardiva e al secondo canale SDR
+#include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima, avviso del cambio
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
 #include "Audio/ShortPeriodDecodePolicy.hpp"
 
@@ -6973,7 +6974,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
 #else
   bool const windowsSession = false;
 #endif
-  if (windowsSession || m_nbmSwitchByProgram) m_nbmExitConfirmed = true;   // anche se il JTTY rimanda la chiusura
+  // voce 650, revisione: fra la scelta del profilo e il cambio passa un istante: una chiusura chiesta li' e' una chiusura vera
+  if (windowsSession || (m_nbmSwitchByProgram && m_multi_settings->restarting ())) m_nbmExitConfirmed = true;   // anche se il JTTY rimanda la chiusura
   if (nbm::closing::askOperator (m_closing, m_nbmExitConfirmed, m_valid, isVisible (), nbm::interactiveSession (), windowsSession))
     {
       // IC8TEM-Claude (8/12, IC8TEM: «se è attiva la ft8 activity del mercoledì: nel popup di chiusura del programma chiedi
@@ -7141,6 +7143,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
     m_decoderBackend->shutdownAtClose ();
   }
   if (m_multi_settings && m_multi_settings->restarting ()) nbmFullTake ();   // voce 650: le decodifiche passano alla finestra nuova
+  else nbm::fullprof::hideNotice ();
   Q_EMIT finished ();
   QMainWindow::closeEvent (e);
   close.finish ();
@@ -17860,8 +17863,13 @@ void MainWindow::replayDecodes ()
       return;
     }
 
+  // IC8TEM-Claude (22/12, voce 650): le righe del profilo di prima no: andrebbero agli altri programmi con la banda di adesso
+  auto block = ui->decodedTextBrowser->document ()->firstBlock ();
+  for (auto b = ui->decodedTextBrowser->document ()->lastBlock (); b.isValid (); b = b.previous ())
+    if (nbm::fullprof::isProfileLine (b.userState ())) {block = b.next (); break;}
+
   // attempt to parse the decoded text
-  for (QTextBlock block = ui->decodedTextBrowser->document ()->firstBlock (); block.isValid (); block = block.next ())
+  for (; block.isValid (); block = block.next ())
     {
       auto message = block.text ();
       message = message.left (message.indexOf (QChar::Nbsp)); // discard

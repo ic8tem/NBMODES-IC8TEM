@@ -103,6 +103,21 @@ private Q_SLOTS:
     QCOMPARE (loadList (&s).size (), 3);
     QCOMPARE (loadList (&s).last ().call, QString {"IK1XYZ"});
   }
+  // profilo copiato in un'istanza nuova (--config con --rig-name): arriva gia' segnato come unito, ma qui l'elenco comune non c'e'
+  void listOfACopiedProfile ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QSettings s {dir.filePath ("p.ini"), QSettings::IniFormat};
+    QList<Profile> const mine {{"Casa", "IC8TEM", "JN35"}, {"Portatile", "IC8TEM/P", "JN44"}};
+    saveListAt (&s, kGroup, mine);
+    s.setValue ("NBM/SubProfiles/Active", 1);
+    s.setValue ("NBM/SubProfiles/Shared", textOf (mine));
+    QVERIFY (shareLists (&s, {}));
+    QVERIFY (sharedReady (&s));
+    QCOMPARE (loadList (&s), mine);
+    QCOMPARE (loadActive (&s, 2), 1);
+  }
   void firstList ()
   {
     QTemporaryDir dir;

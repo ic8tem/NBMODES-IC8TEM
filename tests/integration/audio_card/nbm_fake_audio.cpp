@@ -8,6 +8,7 @@
 // IC8TEM-Claude (22/12, voce 650): comandi per i profili completi (tests/integration/profiles), sempre sulla finestra principale a
 // video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «riga banda TESTO» e «riga rx
 // TESTO» aggiungono una riga ad Attivita' di banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
+// «doppio banda TESTO» fa doppio clic sull'ultima riga con quel testo e scrive «DOPPIO dx=... tx=acceso|spento»;
 // «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
 // «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»
 #include <QtMultimedia/qaudiosystem.h>
@@ -28,9 +29,13 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QMetaObject>
+#include <QMouseEvent>
 #include <QMutex>
 #include <QPushButton>
 #include <QStringList>
+#include <QTextBlock>
+#include <QTextCursor>
+#include <QTextDocument>
 #include <QTextEdit>
 #include <QThread>
 #include <QTimer>
@@ -201,6 +206,27 @@ namespace
     if (QLatin1String ("testo") == what)
       {
         note (QStringLiteral ("TESTO ") + which + QLatin1Char (' ') + pane->toPlainText ());
+        return true;
+      }
+    if (QLatin1String ("doppio") == what)
+      {
+        auto const text = rest.section (QLatin1Char (' '), 1);
+        auto row = pane->document ()->lastBlock ();
+        while (row.isValid () && !row.text ().contains (text)) row = row.previous ();
+        auto * dx = station->findChild<QLineEdit *> (QStringLiteral ("dxCallEntry"));
+        auto * tx = station->findChild<QAbstractButton *> (QStringLiteral ("autoButton"));
+        if (!row.isValid () || !dx || !tx) return false;
+        QTextCursor cursor {row};
+        pane->setTextCursor (cursor);
+        pane->ensureCursorVisible ();
+        QPointF const at = pane->cursorRect (cursor).center () + QPoint {6, 0};
+        for (auto type : {QEvent::MouseButtonPress, QEvent::MouseButtonRelease, QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease})
+          {
+            QMouseEvent event {type, at, pane->viewport ()->mapToGlobal (at.toPoint ()), Qt::LeftButton
+                               , QEvent::MouseButtonRelease == type ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier};
+            QApplication::sendEvent (pane->viewport (), &event);
+          }
+        note (QStringLiteral ("DOPPIO dx=%1 tx=%2").arg (dx->text (), tx->isChecked () ? QStringLiteral ("acceso") : QStringLiteral ("spento")));
         return true;
       }
     return QMetaObject::invokeMethod (pane, "insertText", Q_ARG (QString, rest.section (QLatin1Char (' '), 1)));
@@ -464,7 +490,7 @@ private:
           return;
         }
     // voce 650: durante un cambio di profilo si aspetta la finestra nuova
-    for (auto const * name : {"profilo", "profili", "riga", "testo", "ascolto"})
+    for (auto const * name : {"profilo", "profili", "riga", "testo", "doppio", "ascolto"})
       if (QLatin1String (name) == words.at (0))
         {
           auto * station = stationWindow ();

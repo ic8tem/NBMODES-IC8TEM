@@ -55,6 +55,7 @@
 #include "logbook/logbook.h"
 #include "Logger.hpp"
 #include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
+#include "widgets/NbmFullProfiles.hpp"      // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 
 #include "qt_helpers.hpp"
@@ -115,6 +116,15 @@ namespace
     b.setUserState (m.state);
     b.setUserData (m.color.isValid () ? new NbmMarkData {m.color} : nullptr);
   }
+  // IC8TEM-Claude (22/12, voce 650, revisione): righe rimesse dopo un cambio di profilo, sopra «=== profilo ===»: quella stazione
+  // la riceveva un'altra radio. Un doppio clic l'avrebbe chiamata con la radio, la frequenza e il nominativo di adesso: se ne
+  // prende solo il nominativo, senza TX, e il tasto destro non offre ne' la chiamata ne' lo spot
+  bool nbmOfOtherProfile (QTextBlock b)
+  {
+    for (; b.isValid (); b = b.next ()) if (nbm::fullprof::isProfileLine (b.userState ())) return true;
+    return false;
+  }
+  constexpr char const * kOtherProfile = "nbmOtherProfile";   // la riga premuta (captureClick) e' una di quelle
   // IC8TEM-Claude (9/12, voce 8): riga della striscia «chi mi chiama» nel documento (dal fondo, ultime 600)
   QTextBlock nbmFindLine (QTextDocument const * doc, QString const& text)
   {
@@ -173,7 +183,8 @@ DisplayText::DisplayText(QWidget *parent)
   connect (this, &DisplayText::customContextMenuRequested, [this] (QPoint const& position) {
       auto * menu = createStandardContextMenu (position);
       // IC8TEM-Claude (5/12, Tx1 dal clic destro): prima le voci «Chiama con...», poi quelle del cluster
-      if (nbm_call_menu_hook_)
+      bool const other = nbmOfOtherProfile (cursorForPosition (position).block ());   // voce 650
+      if (nbm_call_menu_hook_ && !other)
         {
           auto const line = nbmLineText (cursorForPosition (position).block ());
           auto const before = menu->actions ().size ();
@@ -185,7 +196,7 @@ DisplayText::DisplayText(QWidget *parent)
               delete sep;
             }
         }
-      if (nbm_context_hook_)
+      if (nbm_context_hook_ && !other)
         {
           auto const line = nbmLineText (cursorForPosition (position).block ());
           menu->addSeparator ();
@@ -968,6 +979,7 @@ void DisplayText::captureClick (QMouseEvent const * event)
 {
   auto cursor = cursorForPosition (event->pos ());
   pressed_line_ = nbmLineText (cursor.block ());
+  setProperty (kOtherProfile, nbmOfOtherProfile (cursor.block ()));
   auto click_position = cursor.position () - cursor.block ().position ();
   if (int const mask = cursor.block ().blockFormat ().property (kNbmCompactProperty).toInt ())
     {
@@ -1026,7 +1038,11 @@ void DisplayText::mouseDoubleClickEvent (QMouseEvent * event)
   pressed_button_ = Qt::NoButton;
   click_state_ = ClickState::None;
   auto const token = pressed_token_;
-  Q_EMIT selectCallsign (line, word, event->modifiers (), token);
+  bool const other = property (kOtherProfile).toBool ();   // voce 650: Alt = solo il nominativo, TX spenta
+  Q_EMIT selectCallsign (line, word, other ? Qt::KeyboardModifiers {Qt::AltModifier} : event->modifiers (), token);
+  if (other)
+    QToolTip::showText (event->globalPos ()
+                        , tr ("This line is from the profile used before: only the callsign is taken, nothing is transmitted."), this);
   nbmScrollLeft ();   // voce 132: la selezione della parola poteva portare la vista a destra
 }
 
@@ -1112,7 +1128,11 @@ int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
   if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
   nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
   following_live_activity_ = true;
-  if (!separator.isEmpty ()) insertLineSpacer (separator);
+  if (!separator.isEmpty ())
+    {
+      insertLineSpacer (separator);
+      document ()->lastBlock ().setUserState (nbm::fullprof::kProfileLine);
+    }
   nbmFitWholeLines ();
   live_scroll_position_ = verticalScrollBar ()->maximum ();
   scrollToLiveActivity ();

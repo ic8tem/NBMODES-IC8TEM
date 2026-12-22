@@ -28,6 +28,18 @@ namespace nbm
     // gruppo comune a tutti i profili completi: il nome contiene «MultiSettings», e per questo ne' un cambio di profilo ne'
     // una copia lo toccano (nemmeno nelle versioni vecchie), ma non e' un profilo
     constexpr char const * kShared = "NbmMultiSettingsShared";
+    // QSO di questo profilo che aspettano di andare a Wavelog, QRZ o Club Log (holdQueue): una copia del profilo non li ripete
+    constexpr char const * kHeld = "NBM/Held/";
+    // profilo completo usato l'ultima volta: suoi sono il leggero in uso e i QSO rimasti in coda
+    constexpr char const * kLastFull = "NbmMultiSettingsShared/LastFull";
+
+    // segno, nello stato del blocco, della riga «=== profilo ===» in fondo alle righe rimesse dopo un cambio: quelle sopra sono di
+    // un'altra radio. I pannelli usano i bit fino a 128
+    constexpr int kProfileLine = 4096;
+    inline bool isProfileLine (int blockState) {return blockState > 0 && (blockState & kProfileLine);}
+
+    // via l'avviso «Cambio profilo» (mainwindow_profili.cpp): sta sopra a tutto e coprirebbe un messaggio d'errore
+    void hideNotice ();
 
     // «MultiSettings/CurrentName» e «MultiSettings/<nome>»
     inline QString currentKey () {return QLatin1String (kRoot) + QLatin1Char ('/') + QLatin1String (kCurrentName);}
@@ -87,6 +99,14 @@ namespace nbm
 
     constexpr int kMaxName = 40;
 
+    // «Casa», «Casa (2)»...: il primo che non c'e'
+    inline QString freeName (QString const& wanted, QStringList const& taken)
+    {
+      auto name = wanted;
+      for (int k = 2; taken.contains (name, Qt::CaseInsensitive); ++k) name = QStringLiteral ("%1 (%2)").arg (wanted).arg (k);
+      return name;
+    }
+
     // perche' un nome scritto dall'operatore non va («» = va bene). I nomi sono gruppi del .ini, che su Windows non
     // distingue maiuscole e minuscole; reserved = chiavi di [MultiSettings] e gruppi che non sono profili
     inline QString nameProblem (QString const& typed, QStringList const& taken, QStringList const& reserved)
@@ -111,13 +131,14 @@ namespace nbm
       bool multiAnswer {false};    // stazioni in corso o in coda nella Multi Answer
       bool hunt {false};
       bool callArm {false};        // Aggancio
+      bool fox {false};            // Fox con Hound in corso
       bool qso {false};
       bool logWindow {false};
       bool logQueue {false};
       bool importing {false};      // importazione di QSO
       bool window {false};         // finestra o menu aperti: solo per un cambio chiesto da un altro programma
     };
-    enum class Busy {No, Tx, EnableTx, Tuner, MultiAnswer, Hunt, CallArm, Qso, LogWindow, LogQueue, Importing, Window};
+    enum class Busy {No, Tx, EnableTx, Tuner, MultiAnswer, Hunt, CallArm, Fox, Qso, LogWindow, LogQueue, Importing, Window};
 
     inline Busy busy (Station const& s)
     {
@@ -127,6 +148,7 @@ namespace nbm
       if (s.hunt) return Busy::Hunt;
       if (s.multiAnswer) return Busy::MultiAnswer;
       if (s.callArm) return Busy::CallArm;
+      if (s.fox) return Busy::Fox;
       if (s.qso) return Busy::Qso;
       if (s.logWindow) return Busy::LogWindow;
       if (s.logQueue) return Busy::LogQueue;
@@ -147,6 +169,7 @@ namespace nbm
         case Busy::MultiAnswer: return "Multi Answer in corso";
         case Busy::Hunt: return "Caccia accesa";
         case Busy::CallArm: return "Aggancio acceso";
+        case Busy::Fox: return "Fox con QSO in corso";
         case Busy::Qso: return "QSO in corso";
         case Busy::LogWindow: return "finestra Log QSO aperta";
         case Busy::LogQueue: return "QSO da registrare";
@@ -202,6 +225,13 @@ namespace nbm
       if (QSettings::NoError == s.status ()) f.remove ();   // prima al sicuro di la', poi si toglie di qua
     }
 
+    // vero se una di queste chiavi ha un valore diverso in due profili (gruppo con «/» in fondo; «» = quello in uso)
+    inline bool differ (QSettings& s, QString const& one, QString const& other, QStringList const& keys)
+    {
+      for (auto const& k : keys) if (s.value (one + k).toString () != s.value (other + k).toString ()) return true;
+      return false;
+    }
+
     inline void releaseQueue (QSettings& s, QString const& key, QString const& path)
     {
       auto const text = s.value (key).toByteArray ();
@@ -241,16 +271,42 @@ namespace nbm
       bool const inUse = name == currentName (from);
       if (!inUse) from.beginGroup (groupOf (name));
       for (auto const& k : from.allKeys ())
-        if (!k.contains (QLatin1String (kRoot))) all.insert (k, from.value (k));
+        if (!k.contains (QLatin1String (kRoot)) && !k.startsWith (QLatin1String (kHeld))) all.insert (k, from.value (k));
       if (!inUse) from.endGroup ();
       if (all.isEmpty ()) return false;
-      bool const fresh = to.allKeys ().isEmpty ();
-      if (fresh) to.setValue (currentKey (), name);
+      // istanza nuova: al massimo c'e' il nome di serie, che MultiSettings scrive appena apre il file
+      to.beginGroup (QLatin1String (kRoot));
+      bool fresh = to.childGroups ().isEmpty ();
+      to.endGroup ();
+      for (auto const& k : to.allKeys ()) fresh = fresh && k.contains (QLatin1String (kRoot));
+      if (fresh)
+        {
+          to.setValue (currentKey (), name);
+          auto const language = QLatin1String (kRoot) + QStringLiteral ("/UiLanguage");   // la stessa, se la principale ne ha una scelta
+          if (from.contains (language) && !to.contains (language)) to.setValue (language, from.value (language));
+        }
       else to.beginGroup (groupOf (name));
       for (auto i = all.constBegin (); i != all.constEnd (); ++i) to.setValue (i.key (), i.value ());
       if (!fresh) to.endGroup ();
       to.sync ();
       return QSettings::NoError == to.status ();
+    }
+
+    // argomenti per far ripartire il programma da solo (aggiornamento, radio bloccata) con la stessa istanza e lo stesso profilo:
+    // chi ha aperto con --config e poi ha cambiato profilo ritrova quello in uso (vale l'ultimo); la seconda istanza aperta dalla
+    // finestra non ha --rig-name e senza ripartirebbe la principale. always: --config anche se all'avvio non c'era
+    inline QStringList restartArguments (QStringList args, QString const& instance, QString const& profile, bool always)
+    {
+      args.removeAll (QStringLiteral ("--force-setup"));
+      bool config {always}, rig {instance.isEmpty () || args.contains (QStringLiteral ("--test-mode"))};
+      for (auto const& a : args)
+        {
+          config |= a.startsWith (QLatin1String ("--c")) || a.startsWith (QLatin1String ("-c"));
+          rig |= a.startsWith (QLatin1String ("--r")) || a.startsWith (QLatin1String ("-r"));
+        }
+      if (!rig) args << QStringLiteral ("--rig-name=") + instance;
+      if (config && !profile.isEmpty ()) args << QStringLiteral ("--config=") + profile;
+      return args;
     }
   }
 }

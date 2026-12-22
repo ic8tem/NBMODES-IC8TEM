@@ -126,10 +126,12 @@ namespace nbm
                                           QRegularExpression::CaseInsensitiveOption};
       return re.match (key).hasMatch ();
     }
-    // chiavi che non si importano: lo stato di questa installazione (finestre, file recenti, blocchi d'istanza)
+    // chiavi che non si importano: lo stato di questa installazione (finestre, file recenti, blocchi d'istanza). Voce 650: anche
+    // l'elenco dei profili leggeri, che e' uno solo per tutti: quello di un altro operatore lo cancellava
     inline bool isLocalStateKey (QString const& key)
     {
-      static QRegularExpression const re {QStringLiteral ("(geometry|Geometry|/state$|State$|SplitterState|MRU|^NBM/ImportDone|^MultiSettings)")};
+      static QRegularExpression const re {QStringLiteral ("(geometry|Geometry|/state$|State$|SplitterState|MRU|^NBM/ImportDone|^(Nbm)?MultiSettings"
+                                                          "|^NBM/SubProfiles|^NBM/Held)")};
       return re.match (key).hasMatch ();
     }
 

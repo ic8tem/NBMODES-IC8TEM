@@ -3,6 +3,8 @@
 // il riavvio in sospeso: la chiusura vera dopo riapriva il programma e, dopo un «Azzera», cancellava la configurazione.
 #include <QtTest>
 #include <QCloseEvent>
+#include <QDir>
+#include <QFileInfo>
 #include <QLineEdit>
 #include <QMainWindow>
 #include <QMenu>
@@ -12,6 +14,7 @@
 #include <QTimer>
 #include <functional>
 #include "MultiSettings.hpp"
+#include "widgets/NbmFullProfiles.hpp"
 
 namespace
 {
@@ -379,6 +382,39 @@ private slots:
     ms.open_configuration ("Nessuna");
     QCOMPARE (ms.missing_configuration (), QStringLiteral ("Nessuna"));
     QCOMPARE (call (ms), QStringLiteral ("K1ABC/M"));
+  }
+
+  // istanza nuova: il .ini si apre vuoto, il profilo si copia dalla principale e poi si sceglie (main.cpp): non deve svuotarsi
+  void openJustBorrowed ()
+  {
+    auto const mine = QFileInfo {ini_}.dir ().filePath ("istanza.ini");
+    QFile::remove (mine);
+    MultiSettings ms {QString {}, mine};
+    QVERIFY (nbm::fullprof::borrow (ini_, mine, "contest"));
+    ms.open_configuration ("contest");
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Contest"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+    QCOMPARE (ms.configurations (), QStringList {"Contest"});
+    QVERIFY (ms.exit ());
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+  }
+
+  // «Default» e «default» (le versioni vecchie li lasciavano creare): su Windows sono lo stesso gruppo e quello lasciato spariva
+  void sameNameOtherCase ()
+  {
+    {
+      QSettings s {ini_, QSettings::IniFormat};
+      s.setValue ("MultiSettings/default/Configuration/MyCall", "K9XYZ");
+    }
+    MultiSettings ms {QString {}, ini_};
+    ms.select_configuration ("default");
+    QVERIFY (!ms.exit ());
+    QCOMPARE (call (ms), QStringLiteral ("K9XYZ"));
+    QCOMPARE (onDisk ("MultiSettings/Default (2)/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    ms.select_configuration ("Default (2)");
+    QVERIFY (!ms.exit ());
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
+    QCOMPARE (onDisk ("MultiSettings/default/Configuration/MyCall").toString (), QStringLiteral ("K9XYZ"));
   }
 
   void ordinaryNo ()

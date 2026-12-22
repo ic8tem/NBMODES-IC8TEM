@@ -93,7 +93,7 @@ private Q_SLOTS:
     struct {bool Station::* what; Busy why;} const rows[] {
       {&Station::transmitting, Busy::Tx}, {&Station::enableTx, Busy::EnableTx}, {&Station::tune, Busy::EnableTx},
       {&Station::tuner, Busy::Tuner}, {&Station::multiAnswer, Busy::MultiAnswer}, {&Station::hunt, Busy::Hunt},
-      {&Station::callArm, Busy::CallArm}, {&Station::qso, Busy::Qso}, {&Station::logWindow, Busy::LogWindow},
+      {&Station::callArm, Busy::CallArm}, {&Station::fox, Busy::Fox}, {&Station::qso, Busy::Qso}, {&Station::logWindow, Busy::LogWindow},
       {&Station::logQueue, Busy::LogQueue}, {&Station::importing, Busy::Importing}, {&Station::window, Busy::Window}};
     for (auto const& r : rows)
       {
@@ -138,6 +138,35 @@ private Q_SLOTS:
     QVERIFY (keepDial (none, "FT8", rigOf (s), "FT8", 14074000ull));            // senza CAT tutti e due
   }
 
+  void freeNames ()
+  {
+    QCOMPARE (freeName ("Casa", {"Default"}), QString {"Casa"});
+    QCOMPARE (freeName ("Default", {"default"}), QString {"Default (2)"});
+    QCOMPARE (freeName ("Default", {"default", "DEFAULT (2)"}), QString {"Default (3)"});
+  }
+
+  // riga «=== profilo ===» nei pannelli: gli stati degli altri segni (e -1, nessun segno) non la imitano
+  void profileLine ()
+  {
+    QVERIFY (isProfileLine (kProfileLine));
+    for (int state : {-1, 0, 1, 2, 4, 32, 64, 128, 255}) QVERIFY2 (!isProfileLine (state), qPrintable (QString::number (state)));
+  }
+
+  // il programma riparte da solo (aggiornamento, radio bloccata): stessa istanza e profilo in uso, non quelli del collegamento
+  void restartsWithTheProfileInUse ()
+  {
+    QCOMPARE (restartArguments ({}, {}, "Casa", false), QStringList {});                 // avvio di sempre: niente da aggiungere
+    QCOMPARE (restartArguments ({"--force-setup"}, {}, "Casa", false), QStringList {});  // voce 147
+    QCOMPARE (restartArguments ({}, {}, "Casa", true), QStringList {"--config=Casa"});
+    QCOMPARE (restartArguments ({"--config=QO-100"}, {}, "Casa", false), (QStringList {"--config=QO-100", "--config=Casa"}));   // vale l'ultimo
+    QCOMPARE (restartArguments ({"-c", "QO-100"}, {}, "144 && 432", false), (QStringList {"-c", "QO-100", "--config=144 && 432"}));
+    QCOMPARE (restartArguments ({"-r", "SAT"}, "SAT", "Casa", false), (QStringList {"-r", "SAT"}));
+    QCOMPARE (restartArguments ({"--rig-name=SAT"}, "SAT", "Casa", true), (QStringList {"--rig-name=SAT", "--config=Casa"}));
+    // seconda istanza aperta dalla finestra «gia' aperto»: senza --rig-name ripartirebbe la principale
+    QCOMPARE (restartArguments ({}, "IC9700", "Casa", false), QStringList {"--rig-name=IC9700"});
+    QCOMPARE (restartArguments ({"--test-mode"}, "prova", "Casa", false), QStringList {"--test-mode"});
+  }
+
   // --config=QO-100 --rig-name=SAT, prima volta: l'istanza nasce col profilo della principale; il .ini della principale non cambia
   void borrowIntoANewInstance ()
   {
@@ -150,7 +179,12 @@ private Q_SLOTS:
       s.setValue ("MultiSettings/QO-100/Configuration/MyCall", "K1ABC/P");
       s.setValue ("MultiSettings/QO-100/Configuration/Rig", "Icom IC-9700");
       s.setValue ("MultiSettings/QO-100/NBM/SubProfiles/List/size", 0);
+      s.setValue ("MultiSettings/QO-100/NBM/Held/Wavelog", "<call:5>K9XYZ <eor>");   // li manda la principale, una volta sola
+      s.setValue ("MultiSettings/UiLanguage", "it");
       s.setValue ("NbmMultiSettingsShared/SubProfiles/Ready", true);
+      QSettings t {mine, QSettings::IniFormat};              // MultiSettings, aprendo il file, ci ha gia' scritto il nome di serie
+      t.setValue ("MultiSettings/CurrentName", "Default");
+      t.setValue ("NbmMultiSettingsShared/LastFull", "Default");
     }
     auto const before = bytes (main);
     QVERIFY (!before.isEmpty ());
@@ -163,6 +197,8 @@ private Q_SLOTS:
       QCOMPARE (s.value ("Configuration/Rig").toString (), QString {"Icom IC-9700"});
       QCOMPARE (s.value ("Configuration/MyCall").toString (), QString {"K1ABC/P"});
       QVERIFY (!s.contains ("NbmMultiSettingsShared/SubProfiles/Ready"));
+      QVERIFY (!s.contains ("NBM/Held/Wavelog"));
+      QCOMPARE (s.value ("MultiSettings/UiLanguage").toString (), QString {"it"});
     }
     QVERIFY (!borrow (main, mine, "QO-100"));         // c'e' gia': non si riscrive
     QVERIFY (!borrow (main, mine, "Nessuno"));        // non c'e' da nessuna parte
@@ -223,6 +259,22 @@ private Q_SLOTS:
     s.setValue ("NBM/Held/Wavelog", text);
     releaseQueue (s, "NBM/Held/Wavelog", dir_.filePath ("non-c-e/coda.adi"));   // file che non si scrive: restano qui
     QCOMPARE (s.value ("NBM/Held/Wavelog").toByteArray (), text);
+  }
+
+  // i QSO in coda aspettano solo se nell'altro profilo cambia dove vanno
+  void differentLog ()
+  {
+    QSettings s {ini ("a"), QSettings::IniFormat};
+    s.setValue ("Configuration/CloudLog", true);
+    s.setValue ("Configuration/CloudLogStationID", 1);
+    s.setValue ("MultiSettings/QO-100/Configuration/CloudLog", true);
+    s.setValue ("MultiSettings/QO-100/Configuration/CloudLogStationID", 1);
+    QStringList const keys {"Configuration/CloudLog", "Configuration/CloudLogStationID", "Configuration/CloudLogApiUrl"};
+    QVERIFY (!differ (s, "", "MultiSettings/QO-100/", keys));
+    s.setValue ("MultiSettings/QO-100/Configuration/CloudLogStationID", 2);
+    QVERIFY (differ (s, "", "MultiSettings/QO-100/", keys));
+    QVERIFY (differ (s, "MultiSettings/QO-100/", "", keys));
+    QVERIFY (!differ (s, "MultiSettings/QO-100/", "", {"Configuration/CloudLog"}));
   }
 
   // chiave Wavelog nel portachiavi: quella nuova di un profilo non copre quella di un altro

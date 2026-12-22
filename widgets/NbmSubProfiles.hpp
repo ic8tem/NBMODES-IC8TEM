@@ -165,7 +165,8 @@ namespace nbm
         {
           auto const list = loadListAt (s, g);
           auto const text = textOf (list);
-          if (list.isEmpty () || s->value (g + QStringLiteral ("/Shared")).toString () == text) continue;
+          // il segno vale solo se l'elenco comune c'e': un profilo copiato in un'altra istanza arriva gia' segnato
+          if (list.isEmpty () || (ready && s->value (g + QStringLiteral ("/Shared")).toString () == text)) continue;
           changed |= merge (all, list);
           s->setValue (g + QStringLiteral ("/Shared"), text);
         }

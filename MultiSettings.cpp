@@ -434,6 +434,9 @@ MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_n
 void MultiSettings::impl::open (QString const& config_name)
 {
   if (config_name.isEmpty ()) return;
+  // un'istanza nuova lo ha appena copiato dalla principale ed e' gia' quello in uso (main.cpp, nbm::fullprof::borrow)
+  auto const in_use = nbm::fullprof::currentName (settings_);
+  if (!in_use.isEmpty ()) current_ = in_use;
   auto const wanted = nbm::fullprof::findName (config_name, nbm::fullprof::names (settings_));
   missing_ = wanted.isEmpty () ? config_name : QString {};
   if (wanted.size () && wanted != current_)
@@ -464,7 +467,11 @@ bool MultiSettings::impl::reposition ()
         Dictionary saved_settings {get_settings ()};
         SettingsGroup alternatives {&settings_, multi_settings_root_group};
         // get the current configuration name
-        auto const& previous_group_name = settings_.value (multi_settings_current_name_key, tr (default_string)).toString ();
+        auto previous_group_name = settings_.value (multi_settings_current_name_key, tr (default_string)).toString ();
+        // IC8TEM-Claude (22/12, voce 650): «Default» e «default» (le versioni vecchie li lasciavano creare) su Windows sono lo stesso
+        // gruppo: il profilo lasciato spariva con la pulizia di quello nuovo, qui sotto. Ora prende un nome libero
+        if (previous_group_name != current_ && 0 == previous_group_name.compare (current_, Qt::CaseInsensitive))
+          previous_group_name = nbm::fullprof::freeName (previous_group_name, settings_.childGroups () << current_);
         SettingsGroup save_group {&settings_, previous_group_name};
         insert (saved_settings, true);
       }
@@ -956,9 +963,10 @@ bool MultiSettings::impl::copy_current (QString const& new_name)
 {
   if (!exit_flag_) return false;   // si sta gia' cambiando
   QSettings s {settings_.fileName (), QSettings::IniFormat};
+  if (!s.isWritable ()) return false;   // prima di toccare: se no la modifica restava in memoria e si scriveva piu' tardi
   Dictionary all;
   for (auto const& key : s.allKeys ())
-    if (!key.contains (multi_settings_root_group)) all[key] = s.value (key);
+    if (!key.contains (multi_settings_root_group) && !key.startsWith (nbm::fullprof::kHeld)) all[key] = s.value (key);
   s.beginGroup (nbm::fullprof::groupOf (new_name));
   for (auto i = all.constBegin (); i != all.constEnd (); ++i) s.setValue (i.key (), i.value ());
   if (all.isEmpty ()) s.setValue (multi_settings_place_holder_key, QVariant {});
@@ -992,6 +1000,7 @@ bool MultiSettings::impl::rename (QString const& name, QString const& new_name)
     {
       {
         QSettings s {settings_.fileName (), QSettings::IniFormat};
+        if (!s.isWritable ()) return false;
         s.setValue (nbm::fullprof::currentKey (), new_name);
         s.sync ();
       }
@@ -1000,13 +1009,15 @@ bool MultiSettings::impl::rename (QString const& name, QString const& new_name)
       Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
       return true;
     }
-  if (!parent_->configurations ().contains (name)) return false;
+  if (!parent_->configurations ().contains (name)
+      || !QSettings {settings_.fileName (), QSettings::IniFormat}.isWritable ()) return false;
   bool done {false};
   if (0 == name.compare (new_name, Qt::CaseInsensitive))
     {
       // su Windows «qo-100» e «QO-100» sono la stessa chiave e resterebbe scritto come prima: si passa da un nome provvisorio
       auto const temporary = new_name + QStringLiteral (" ~");
-      done = move_group (name, temporary) && move_group (temporary, new_name);
+      done = move_group (name, temporary);
+      done = move_group (temporary, new_name) && done;   // anche se il file non si e' scritto: il nome provvisorio non resta
     }
   else
     {
@@ -1022,6 +1033,7 @@ bool MultiSettings::impl::remove (QString const& name)
   if (!exit_flag_ || name.isEmpty () || 0 == name.compare (current_, Qt::CaseInsensitive)
       || !parent_->configurations ().contains (name)) return false;
   QSettings s {settings_.fileName (), QSettings::IniFormat};
+  if (!s.isWritable ()) return false;
   s.beginGroup (nbm::fullprof::groupOf (name));
   s.remove (QString {});
   s.endGroup ();

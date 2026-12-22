@@ -9,7 +9,7 @@ add_executable (test_nbm_profiles test_nbm_profiles.cpp)
 target_link_libraries (test_nbm_profiles Qt5::Test Qt5::Network)
 add_dependencies (test_nbm_profiles nbm_fake_audio wsjtx)
 
-foreach (_nbm_case IN ITEMS switchRadioAndAudio refusedWhileEnableTx decodesStay frequencyStaysOnTheSameRadio
+foreach (_nbm_case IN ITEMS switchRadioAndAudio refusedWhileEnableTx decodesStay oldRowsDoNotCall frequencyStaysOnTheSameRadio
     oldConfigurationsFound startWithConfig qsoToLogIsKept newRenameDelete tenSwitches)
   add_test (NAME test_nbm_profiles_${_nbm_case} COMMAND test_nbm_profiles ${_nbm_case})
   set_tests_properties (test_nbm_profiles_${_nbm_case} PROPERTIES

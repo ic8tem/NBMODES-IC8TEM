@@ -432,6 +432,9 @@ namespace
       return asked (QStringLiteral ("testo ") + pane, QStringLiteral ("TESTO %1 ").arg (pane)).split (QStringLiteral (" / "));
     }
 
+    // doppio clic sulla riga di Attivita' di banda con questo testo: nominativo nel campo DX Call e Abilita TX
+    QString doubleClick (QString const& text) {return asked (QStringLiteral ("doppio banda ") + text, QStringLiteral ("DOPPIO "));}
+
     // programmi con questo nome avviati da NBMODES e ancora aperti; -1 = qui non si contano
     int children (QString const& name) const
     {
@@ -670,8 +673,11 @@ private Q_SLOTS:
     QStringList const rx {QStringLiteral ("190045  -7  0.2 1500 ~  IU8TST K1ABC FN42"), QStringLiteral ("190115  -5  0.2 1500 ~  IU8TST K1ABC R-10"),
                           QStringLiteral ("190145  -6  0.2 1500 ~  IU8TST K1ABC 73")};
     Station s {QStringLiteral ("PROFRIGHE")};
-    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000),
-                    {{kSecond, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, 0, 14074000)}}));
+    auto home = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    auto second = profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, 0, 14074000);
+    // «Cancella le decodifiche al cambio di banda»: la prima frequenza di una finestra nuova non e' un cambio di banda
+    for (auto * p : {&home, &second}) p->insert (QStringLiteral ("Configuration/erase_BandActivity"), true);
+    CHECK (s.start (home, {{kSecond, second}}));
     CHECK (s.wait (kListening + kInputA, 120));
     CHECK (s.ready ());
     for (auto const& row : band) CHECK (s.done (QStringLiteral ("riga banda ") + row));
@@ -687,6 +693,32 @@ private Q_SLOTS:
         CHECK (onceInOrder (s.rows (QStringLiteral ("banda")), band));
         CHECK (onceInOrder (s.rows (QStringLiteral ("rx")), rx));
       }
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  // una riga del profilo di prima e' di un'altra radio: il doppio clic ne prende il nominativo e basta. Quelle nuove chiamano come sempre
+  void oldRowsDoNotCall ()
+  {
+    FakeRig one {14074000}, two {50313000};
+    QVERIFY (one.port () && two.port ());
+    Station s {QStringLiteral ("PROFCLIC"), {&one, &two}};
+    auto second = profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, two.port (), 50313000);
+    second.insert (QStringLiteral ("Configuration/QuickCall"), true);
+    second.insert (QStringLiteral ("Configuration/erase_BandActivity"), true);
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000), {{kSecond, second}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 14074000));
+    CHECK (s.done (QStringLiteral ("riga banda 190000  -3  0.2  634 ~  CQ K1ABC FN42")));
+    int const from = s.log ().size ();
+    CHECK (!s.switchTo (kSecond).isEmpty ());
+    CHECK (s.wait (kListening + kInputB, 60, from));
+    CHECK (s.settled (two, 50313000));
+    CHECK (s.done (QStringLiteral ("riga banda 190030   2 -0.1 2011 ~  CQ G4ABC IO91")));
+    SAME (s.doubleClick (QStringLiteral ("K1ABC")), QStringLiteral ("dx=K1ABC tx=spento"));
+    SAME (s.doubleClick (QStringLiteral ("G4ABC")), QStringLiteral ("dx=G4ABC tx=acceso"));
+    CHECK (s.done (QStringLiteral ("clic autoButton")));
     CHECK (s.silent ());
     CHECK (s.close ());
   }

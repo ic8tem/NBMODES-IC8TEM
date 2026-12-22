@@ -77,6 +77,7 @@
 #include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
 #include "NbmNewsRule.hpp"     // IC8TEM-Claude (18/12, voce 491 punto 6): novità della versione, una volta sola
 #include "NbmInstance.hpp"
+#include "NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): riavvio con lo stesso profilo
 #include "NbmMskDecoders.hpp"   // IC8TEM-Claude (6/12, voce 9c)   // IC8TEM-Claude (6/12, vista compatta): nome e colore dell'istanza
 #include "NbmLiveTropo.hpp"
 #include "Audio/NbmSdrAngel.hpp"
@@ -22317,8 +22318,12 @@ void MainWindow::nbmSetupUpdater ()
       if (m_nbmUpdateIdleTicks < 6) return;
       m_nbmUpdateIdleTicks = 0;
       // IC8TEM-Claude (10/12, voce 147, revisione): il riavvio dopo l'aggiornamento non riapre il primo avvio
-      auto restartArgs = QCoreApplication::arguments ().mid (1);
-      restartArgs.removeAll (QStringLiteral ("--force-setup"));
+      // voce 650: ne' un altro profilo (--config di un collegamento, se poi si e' cambiato), ne' l'istanza principale al posto di
+      // una seconda aperta dalla finestra
+      auto const restartArgs = nbm::fullprof::restartArguments (QCoreApplication::arguments ().mid (1)
+                                                                , nbm::instance::nameFromAppName (QCoreApplication::applicationName ())
+                                                                , m_multi_settings ? m_multi_settings->configuration_name () : QString {}
+                                                                , false);
       if (m_nbmUpdater->applyAndRestart (restartArgs))
         {
           m_nbmExitConfirmed = true;   // niente popup di chiusura
